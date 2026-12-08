@@ -1,4 +1,4 @@
-"""Read-only structural anchor verifier and dynamic slot probe (Stage 1).
+"""Read-only structural anchor verifier and dynamic slot probe (Stage 1-2).
 
 Adapted provenance (VENDOR.md):
 - Structural table/PK anchor checking adapted from Kyouka-Asset-Explorer-Beta
@@ -87,11 +87,7 @@ def load_profile_spec(
     *,
     quarantine_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Load and structurally validate an adapter anchor profile JSON.
-
-    When *profile_path* is None, loads the default `derived-v1` profile bundled
-    as package data via `importlib.resources` (safe for non-editable wheel installs).
-    """
+    """Load and structurally validate an adapter anchor profile JSON."""
     if profile_path is None:
         spec = _load_packaged_profile_spec(DEFAULT_PROFILE_RESOURCE)
         source_label = f"package:mimi.masterio.profiles/{DEFAULT_PROFILE_RESOURCE}"
@@ -155,7 +151,7 @@ def probe_derived_schema(
     conn: sqlite3.Connection,
     profile_spec: dict[str, Any],
 ) -> SchemaProbeReport:
-    """Verify structural anchors and detect dynamic slot additions on a read-only DB."""
+    """Verify structural anchors, required columns, and dynamic slot additions."""
     profile_id = str(profile_spec["profile_id"])
     required_tables: dict[str, dict[str, Any]] = dict(profile_spec.get("required_tables", {}))
     optional_tables: dict[str, dict[str, Any]] = dict(profile_spec.get("optional_tables", {}))
@@ -165,11 +161,29 @@ def probe_derived_schema(
 
     missing_required: list[str] = []
     pk_mismatches: list[dict[str, Any]] = []
+    missing_columns: list[dict[str, Any]] = []
     verified_required: list[str] = []
     present_optional: list[str] = []
     missing_optional: list[str] = []
     dynamic_slots: dict[str, list[str]] = {}
     warnings: list[DriftWarning] = []
+
+    def _check_required_cols(table_name: str, table_spec: dict[str, Any], *, required: bool) -> bool:
+        req_cols = [str(c) for c in table_spec.get("required_columns", [])]
+        if not req_cols:
+            return True
+        actual_names = {col_name for col_name, _, _, _ in schema[table_name]}
+        absent = [c for c in req_cols if c not in actual_names]
+        if absent:
+            missing_columns.append(
+                {
+                    "table": table_name,
+                    "missing_columns": absent,
+                    "required_table": required,
+                }
+            )
+            return False
+        return True
 
     for table_name in sorted(required_tables):
         table_spec = required_tables[table_name]
@@ -188,6 +202,9 @@ def probe_derived_schema(
                     "required": True,
                 }
             )
+            continue
+
+        if not _check_required_cols(table_name, table_spec, required=True):
             continue
 
         verified_required.append(table_name)
@@ -218,6 +235,9 @@ def probe_derived_schema(
             )
             continue
 
+        if not _check_required_cols(table_name, table_spec, required=False):
+            continue
+
         present_optional.append(table_name)
         _inspect_dynamic_families(
             table_name,
@@ -227,17 +247,19 @@ def probe_derived_schema(
             warnings,
         )
 
-    if missing_required or pk_mismatches:
+    if missing_required or pk_mismatches or missing_columns:
         raise SchemaDriftError(
             f"Master DB failed `{profile_id}` anchor verification: "
             f"{len(missing_required)} missing required table(s), "
-            f"{len(pk_mismatches)} primary key mismatch(es).",
+            f"{len(pk_mismatches)} primary key mismatch(es), "
+            f"{len(missing_columns)} table(s) missing required column(s).",
             error_code="SCHEMA_ANCHOR_MISMATCH",
             detail={
                 "profile_id": profile_id,
                 "schema_fingerprint": fingerprint,
                 "missing_required_tables": missing_required,
                 "pk_mismatches": pk_mismatches,
+                "missing_required_columns": missing_columns,
             },
         )
 

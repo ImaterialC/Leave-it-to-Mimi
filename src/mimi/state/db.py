@@ -1,23 +1,4 @@
-"""Fail-closed SQLite State DB manager (ADR-0001, RFC-0001 §3.1, Stage 2 migrations).
-
-Key invariants:
-- Rejects directories and non-regular filesystem objects BEFORE header checks or
-  quarantine (never moves or renames an ordinary directory).
-- Detects orphaned `-wal`/`-shm`/`-journal` sidecars when the main DB is missing,
-  quarantining the orphaned set fail-closed rather than creating a fresh DB over it.
-- Pre-connect header validation checks SQLite main-file magic and non-empty `-wal`
-  header magic before `sqlite3.connect()` so SQLite never unlinks corrupt sidecars.
-- Multi-file quarantine is rollback-safe and collision-free: closes all SQLite handles
-  first (`WinError 32`), chooses a shared colon-free microsecond UTC token
-  (`YYYYMMDDTHHMMSSffffffZ`, `WinError 123`) that collides with none of the targets,
-  rolls back any already-moved files if a subsequent rename fails, and always raises
-  `CorruptStateDBError` (Exit 6).
-- Runs packaged versioned SQL migrations (`0001_init.sql`, `0002_workflow.sql`, ...)
-  in lexical order inside `BEGIN IMMEDIATE`, recording applied versions in
-  `schema_migrations` and `schema_meta`.
-- `open_state_db` opens existing DBs strictly via SQLite URI `?mode=rw`, enforces
-  `foreign_keys = ON` and `busy_timeout`, and maps contention to Exit 8.
-"""
+"""Fail-closed SQLite State DB manager (ADR-0001, RFC-0001 §3.1, Stage 2 migrations)."""
 
 from __future__ import annotations
 
@@ -182,12 +163,7 @@ def _select_collision_free_destinations(candidates: list[Path], token: str) -> l
 
 
 def quarantine_state_db(db_path: Path, *, stamp: str | None = None) -> list[Path]:
-    """Atomically (rollback-safely) quarantine *db_path* and any sidecars as one set.
-
-    Refuses to move directories or symlinks, avoids overwriting any pre-existing
-    quarantine destination, rolls back all already-moved files if any rename fails,
-    and raises `CorruptStateDBError` (Exit 6) on partial-rename failure.
-    """
+    """Atomically (rollback-safely) quarantine *db_path* and any sidecars as one set."""
     existing: list[Path] = []
     for candidate in _all_state_paths(db_path):
         if is_reparse_or_symlink(candidate):
@@ -252,6 +228,10 @@ def _verify_integrity(conn: sqlite3.Connection, *, full: bool) -> None:
     rows = conn.execute(pragma).fetchall()
     if rows != [("ok",)]:
         raise sqlite3.DatabaseError(f"{pragma} failed: {rows}")
+    if full:
+        fk_rows = conn.execute("PRAGMA foreign_key_check;").fetchall()
+        if fk_rows:
+            raise sqlite3.DatabaseError(f"PRAGMA foreign_key_check failed: {fk_rows[:5]}")
 
 
 def _configure_connection(conn: sqlite3.Connection, *, busy_timeout_ms: int) -> None:
@@ -300,7 +280,6 @@ def _apply_migrations_in_tx(
         newly_applied.append(version)
         applied.add(version)
 
-    # Ensure schema_migrations accurately records every applied version (including upgraded 0001).
     if _table_exists(conn, "schema_migrations"):
         for version in sorted(applied):
             conn.execute(
