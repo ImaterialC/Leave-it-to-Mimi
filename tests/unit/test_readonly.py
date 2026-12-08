@@ -58,7 +58,7 @@ def test_readonly_handles_special_uri_characters(tmp_path: Path) -> None:
         assert handle.connection.execute("SELECT COUNT(*) FROM skill_data;").fetchone() == (1,)
 
 
-@pytest.mark.parametrize("budget", [1, 50, 999, 1_000])
+@pytest.mark.parametrize("budget", [1, 50, 999, 1_000, 1_001, 1_500])
 def test_readonly_progress_handler_enforces_exact_instruction_budget(
     tmp_path: Path,
     budget: int,
@@ -75,6 +75,39 @@ def test_readonly_progress_handler_enforces_exact_instruction_budget(
 
     assert exc_info.value.exit_code == ExitCode.MASTER_DB_ERROR
     assert exc_info.value.error_code == "MASTER_DB_TIMEOUT"
+
+
+def test_readonly_progress_handler_resizes_final_step_for_non_multiple_budget(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """PR #4 P2-6: 1,001 ticks must shrink final step to 1 tick instead of overshooting to 2,000."""
+    db_path = build_synthetic_derived_db(tmp_path / "master_1001.db")
+    recorded_steps: list[int] = []
+    real_connect = sqlite3.connect
+
+    class _TrackingConnection(sqlite3.Connection):
+        def set_progress_handler(self, handler, n):
+            if handler is not None:
+                recorded_steps.append(int(n))
+            return super().set_progress_handler(handler, n)
+
+    def _connect_tracking(*args, **kwargs):
+        kwargs["factory"] = _TrackingConnection
+        return real_connect(*args, **kwargs)
+
+    monkeypatch.setattr(sqlite3, "connect", _connect_tracking)
+
+    with pytest.raises(MasterReadOnlyError) as exc_info:
+        with open_master_readonly(db_path, max_progress_ticks=1_001) as handle:
+            handle.connection.execute(
+                "WITH RECURSIVE cnt(x) AS ("
+                "SELECT 1 UNION ALL SELECT x + 1 FROM cnt WHERE x < 100000"
+                ") SELECT SUM(x) FROM cnt;"
+            ).fetchall()
+
+    assert exc_info.value.error_code == "MASTER_DB_TIMEOUT"
+    assert recorded_steps == [1_000, 1]
 
 
 def test_readonly_progress_handler_allows_default_2m_budget(tmp_path: Path) -> None:
@@ -100,13 +133,11 @@ def test_readonly_verifies_immutability_on_schema_drift_and_runtime_errors(
 
     monkeypatch.setattr("mimi.masterio.readonly._verify_post_close_immutability", _counting_verify)
 
-    # 1. Consumer raises SchemaDriftError -> post-close check still runs & error propagates
     with pytest.raises(SchemaDriftError):
         with open_master_readonly(db_path):
             raise SchemaDriftError("simulated drift")
     assert verify_calls == 1
 
-    # 2. Consumer raises ordinary sqlite3.OperationalError -> mapped to MasterReadOnlyError (Exit 3)
     with pytest.raises(MasterReadOnlyError) as sql_exc:
         with open_master_readonly(db_path) as handle:
             handle.connection.execute("SELECT * FROM nonexistent_table_xyz;")
@@ -114,7 +145,6 @@ def test_readonly_verifies_immutability_on_schema_drift_and_runtime_errors(
     assert sql_exc.value.error_code == "MASTER_DB_SQLITE_ERROR"
     assert verify_calls == 2
 
-    # 3. Consumer raises unrelated Python RuntimeError -> post-close check runs & error propagates
     with pytest.raises(RuntimeError, match="unrelated"):
         with open_master_readonly(db_path):
             raise RuntimeError("unrelated consumer failure")
@@ -125,7 +155,6 @@ def test_readonly_detects_mutation_even_when_consumer_raises(tmp_path: Path) -> 
     db_path = build_synthetic_derived_db(tmp_path / "mutated.db")
     sidecar = Path(f"{db_path}-wal")
 
-    # 4. External sidecar/mutation occurs before consumer raises -> immutability violation wins
     with pytest.raises(MasterReadOnlyError) as exc_info:
         with open_master_readonly(db_path):
             sidecar.write_bytes(b"unexpected wal")

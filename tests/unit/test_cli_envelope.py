@@ -15,7 +15,7 @@ from mimi import __version__
 from mimi.cli import main as cli_main
 from mimi.exit_codes import ExitCode
 from mimi.state.db import BUSY_TIMEOUT_ENV_VAR, init_state_db
-from tests.fixtures.synthetic_master import build_synthetic_derived_db
+from tests.fixtures.synthetic_master import build_stage2_derived_db, build_synthetic_derived_db
 
 ENVELOPE_KEYS = {
     "contract_version",
@@ -71,6 +71,7 @@ def test_cli_json_init_and_db_inspect_success(tmp_path: Path) -> None:
     assert rc == ExitCode.OK
     assert init_env["command"] == "init"
     assert init_env["summary"]["journal_mode"] == "wal"
+    assert init_env["summary"]["schema_version"] == "0002"
     assert Path(init_env["artifacts"]["state_db"]).is_file()
 
     master_db = build_synthetic_derived_db(tmp_path / "master_cdb_derived.db")
@@ -88,6 +89,85 @@ def test_cli_json_init_and_db_inspect_success(tmp_path: Path) -> None:
     assert inspect_env["command"] == "db inspect"
     assert inspect_env["summary"]["profile_id"] == "derived-v1"
     assert len(inspect_env["summary"]["master_db_sha256"]) == 64
+
+
+def test_cli_json_stage2_ingest_noop_status_export_and_mass_removal(tmp_path: Path) -> None:
+    ws = tmp_path / "ws"
+    rc, _ = _run_mimi("--json", "--workspace", str(ws), "init")
+    assert rc == ExitCode.OK
+
+    m1 = build_stage2_derived_db(tmp_path / "m1.db", item_count=25)
+    rc, ing1 = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "ingest",
+        "--master-db",
+        str(m1),
+    )
+    assert rc == ExitCode.OK
+    assert ing1["command"] == "ingest"
+    assert ing1["summary"]["noop"] is False
+    assert ing1["summary"]["counts"]["new"] == ing1["summary"]["total_extracted"]
+
+    # Re-ingest same DB -> Exit 0 with summary.noop == True
+    rc, ing_noop = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "ingest",
+        "--master-db",
+        str(m1),
+    )
+    assert rc == ExitCode.OK
+    assert ing_noop["summary"]["noop"] is True
+
+    # Status reports COMPLETE snapshot and ACTIVE entries
+    rc, st_env = _run_mimi("--json", "--workspace", str(ws), "status")
+    assert rc == ExitCode.OK
+    assert st_env["command"] == "status"
+    assert st_env["summary"]["snapshots_by_status"]["COMPLETE"] == 1
+    assert st_env["summary"]["entries_by_presence"]["ACTIVE"] == ing1["summary"]["total_extracted"]
+
+    # Export JSONL writes exact record count
+    jsonl_out = ws / "reports" / "snap.jsonl"
+    rc, exp_env = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "export-jsonl",
+        "--output",
+        str(jsonl_out),
+    )
+    assert rc == ExitCode.OK
+    assert exp_env["command"] == "export-jsonl"
+    assert exp_env["summary"]["record_count"] == ing1["summary"]["total_extracted"]
+    assert jsonl_out.is_file()
+
+    # Mass-removal trips Exit 4 unless --allow-mass-removal is passed
+    m2_drop = build_stage2_derived_db(tmp_path / "m2_drop.db", item_count=19)
+    rc, drop_blocked = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "ingest",
+        "--master-db",
+        str(m2_drop),
+    )
+    assert rc == ExitCode.SCHEMA_DRIFT_OR_MASS_REMOVAL
+    assert drop_blocked["errors"][0]["code"] == "MASS_REMOVAL_BREAKER_TRIPPED"
+
+    rc, drop_ok = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "ingest",
+        "--master-db",
+        str(m2_drop),
+        "--allow-mass-removal",
+    )
+    assert rc == ExitCode.OK
+    assert drop_ok["summary"]["counts"]["removed"] == 12
 
 
 def test_cli_json_argument_error_emits_envelope_exit_2() -> None:
@@ -213,7 +293,6 @@ def test_cli_init_rejects_workspace_link_before_creating_subdirs(tmp_path: Path)
     )
     assert rc == ExitCode.MASTER_DB_ERROR
     assert env["errors"][0]["code"] == "REPARSE_OR_SYMLINK_FORBIDDEN"
-    # Zero subdirectories created through the junction/symlink, and no State DB created
     assert list(real_target.iterdir()) == []
     assert not outside_state.exists()
 
