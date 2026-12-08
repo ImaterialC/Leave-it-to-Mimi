@@ -202,19 +202,25 @@ def open_master_readonly(
     uri = build_readonly_uri(resolved)
 
     conn: sqlite3.Connection | None = None
-    progress_step = min(1_000, max_progress_ticks)
+    current_step = min(1_000, max_progress_ticks)
     ticks_consumed = 0
 
     def _bounded_progress() -> int:
-        nonlocal ticks_consumed
-        ticks_consumed += progress_step
-        return 1 if ticks_consumed >= max_progress_ticks else 0
+        nonlocal ticks_consumed, current_step
+        ticks_consumed += current_step
+        remaining = max_progress_ticks - ticks_consumed
+        if remaining <= 0:
+            return 1
+        if remaining < current_step and conn is not None:
+            current_step = remaining
+            conn.set_progress_handler(_bounded_progress, current_step)
+        return 0
 
     pending_exc: BaseException | None = None
     try:
         try:
             conn = sqlite3.connect(uri, uri=True, check_same_thread=True)
-            conn.set_progress_handler(_bounded_progress, progress_step)
+            conn.set_progress_handler(_bounded_progress, current_step)
             conn.execute("PRAGMA query_only = ON;")
             q_row = conn.execute("PRAGMA query_only;").fetchone()
             if q_row is None or int(q_row[0]) != 1:

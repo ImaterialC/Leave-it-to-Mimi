@@ -166,7 +166,15 @@ def load_json_config(
     in_place_quarantine: bool = False,
 ) -> dict[str, Any]:
     """Load a JSON object config fail-closed, quarantining corrupt/unreadable files (Exit 6)."""
-    safe_path = reject_link_components(path)
+    try:
+        safe_path = reject_link_components(path)
+    except OSError as exc:
+        raise CorruptConfigError(
+            f"Failed to inspect configuration path {path}: {exc}",
+            error_code="CONFIG_READ_ERROR",
+            detail={"path": str(path), "os_error": str(exc)},
+        ) from exc
+
     try:
         st = safe_path.lstat()
     except FileNotFoundError as exc:
