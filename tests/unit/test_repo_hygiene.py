@@ -87,9 +87,10 @@ def test_hygiene_git_ls_files_z_preserves_leading_space_and_special_names(tmp_pa
         expected_hits += 2
 
     violations = hygiene.scan_repository(tmp_path)
-    assert len(violations) >= expected_hits
+    assert len(violations) == expected_hits
     assert any(" leading.db" in v for v in violations)
     if os.name != "nt":
+        assert any("trailing.db " in v for v in violations)
         assert any("line1\\nline2.db" in v for v in violations)
 
 
@@ -108,7 +109,6 @@ def test_parse_git_ls_files_z_does_not_strip_whitespace(tmp_path: Path) -> None:
         parsed_posix = hygiene.parse_git_ls_files_z(b"a\nb.txt\x00trail.txt \x00", tmp_path)
         assert set(parsed_posix) == {nl_file, tr_file}
     else:
-        # Verify NUL splitting preserves raw bytes even on Windows without stripping
         assert hygiene.parse_git_ls_files_z(b"  nonexistent  \x00", tmp_path) == []
 
 

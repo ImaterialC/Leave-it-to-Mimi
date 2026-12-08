@@ -112,11 +112,12 @@ def _iter_repo_files(root: Path) -> list[Path]:
 
 
 def _is_forbidden_binary_name(filename: str) -> bool:
-    lower = filename.lower()
-    suffix = Path(lower).suffix
+    """Detect forbidden binary/sidecar filenames even with trailing whitespace."""
+    normalized = filename.lower().rstrip()
+    suffix = Path(normalized).suffix
     if suffix in FORBIDDEN_EXTENSIONS:
         return True
-    return any(fnmatch.fnmatch(lower, pattern) for pattern in FORBIDDEN_NAME_GLOBS)
+    return any(fnmatch.fnmatch(normalized, pattern) for pattern in FORBIDDEN_NAME_GLOBS)
 
 
 def scan_repository(root: Path, files: Iterable[Path] | None = None) -> list[str]:
