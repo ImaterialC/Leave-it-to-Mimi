@@ -1,0 +1,121 @@
+{
+  "profile_id": "derived-v1",
+  "schema_version": 1,
+  "description": "Stage 1 anchor-only structural specification for Kyouka master_cdb_derived.db.",
+  "required_tables": {
+    "unit_data": {
+      "primary_key": ["unit_id"]
+    },
+    "unit_profile": {
+      "primary_key": ["unit_id"]
+    },
+    "unit_comments": {
+      "primary_key": ["id"]
+    },
+    "room_unit_comments": {
+      "primary_key": ["id", "unit_id", "time", "trigger"]
+    },
+    "unit_skill_data": {
+      "primary_key": ["unit_id"],
+      "dynamic_column_families": [
+        "^main_skill_\\d+$",
+        "^main_skill_evolution_\\d+$",
+        "^sp_skill_\\d+$",
+        "^sp_skill_evolution_\\d+$",
+        "^ex_skill_\\d+$",
+        "^ex_skill_evolution_\\d+$"
+      ],
+      "known_dynamic_columns": [
+        "main_skill_1",
+        "main_skill_2",
+        "main_skill_evolution_1",
+        "main_skill_evolution_2",
+        "sp_skill_1",
+        "sp_skill_2",
+        "sp_skill_3",
+        "sp_skill_4",
+        "sp_skill_5",
+        "sp_skill_evolution_1",
+        "sp_skill_evolution_2",
+        "ex_skill_1",
+        "ex_skill_evolution_1"
+      ]
+    },
+    "skill_data": {
+      "primary_key": ["skill_id"],
+      "dynamic_column_families": [
+        "^action_\\d+$",
+        "^depend_action_\\d+$"
+      ],
+      "known_dynamic_columns": [
+        "action_1",
+        "action_2",
+        "action_3",
+        "action_4",
+        "action_5",
+        "action_6",
+        "action_7",
+        "action_8",
+        "action_9",
+        "action_10",
+        "depend_action_1",
+        "depend_action_2",
+        "depend_action_3",
+        "depend_action_4",
+        "depend_action_5",
+        "depend_action_6",
+        "depend_action_7",
+        "depend_action_8",
+        "depend_action_9",
+        "depend_action_10"
+      ]
+    },
+    "skill_action": {
+      "primary_key": ["action_id"]
+    }
+  },
+  "optional_tables": {
+    "unit_skill_data_rf": {
+      "primary_key": ["id"]
+    },
+    "story_detail": {
+      "primary_key": ["story_id"]
+    },
+    "item_data": {
+      "primary_key": ["item_id"]
+    },
+    "equipment_data": {
+      "primary_key": ["equipment_id"]
+    },
+    "unique_equipment_data": {
+      "primary_key": ["equipment_id"]
+    },
+    "ex_equipment_data": {
+      "primary_key": ["ex_equipment_id"]
+    },
+    "room_item": {
+      "primary_key": ["id"]
+    },
+    "room_item_detail": {
+      "primary_key": ["id", "lv"]
+    },
+    "caravan_dish": {
+      "primary_key": ["dish_id"]
+    },
+    "emblem_data": {
+      "primary_key": ["emblem_id"]
+    },
+    "tips": {
+      "primary_key": ["id"]
+    },
+    "quest_data": {
+      "primary_key": ["quest_id"]
+    },
+    "quest_area_data": {
+      "primary_key": ["area_id"]
+    },
+    "daily_mission_data": {
+      "primary_key": ["daily_mission_id"]
+    }
+  }
+}
