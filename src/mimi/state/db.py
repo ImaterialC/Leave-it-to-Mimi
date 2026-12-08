@@ -1,21 +1,19 @@
 """Fail-closed SQLite State DB manager (ADR-0001, RFC-0001 §3.1).
 
 Key invariants:
-- `init_state_db` creates or verifies `mimi_state.sqlite3` with WAL, foreign_keys=ON,
-  synchronous=FULL, busy_timeout=5000, runs packaged migrations, and verifies
-  `PRAGMA integrity_check`.
-- `open_state_db` opens existing DBs strictly via SQLite URI `?mode=rw` (failing closed
-  if missing rather than silently creating a blank DB), enforces foreign_keys=ON and
-  busy_timeout=5000, and runs `PRAGMA quick_check`.
-- Pre-connect header validation verifies SQLite main-file magic and any non-empty
-  `-wal` header magic BEFORE invoking `sqlite3.connect()`, preventing SQLite from
-  silently unlinking or overwriting corrupt `-wal`/`-shm` sidecars before quarantine.
-- On lock contention (`SQLITE_BUSY` / `SQLITE_LOCKED`), raises `StateDBBusyError` (Exit 8).
-- On corruption, closes all open SQLite handles first (avoids Windows WinError 32),
-  generates a colon-free microsecond UTC token (`YYYYMMDDTHHMMSSffffffZ`, avoids
-  WinError 123), and renames the main DB together with any `-wal`/`-shm`/`-journal`
-  sidecars as one recoverable set under `.corrupt.<UTC>.bak` before raising
+- Rejects directories and non-regular filesystem objects BEFORE header checks or
+  quarantine (never moves or renames an ordinary directory).
+- Detects orphaned `-wal`/`-shm`/`-journal` sidecars when the main DB is missing,
+  quarantining the orphaned set fail-closed rather than creating a fresh DB over it.
+- Pre-connect header validation checks SQLite main-file magic and non-empty `-wal`
+  header magic before `sqlite3.connect()` so SQLite never unlinks corrupt sidecars.
+- Multi-file quarantine is rollback-safe and collision-free: closes all SQLite handles
+  first (`WinError 32`), chooses a shared colon-free microsecond UTC token
+  (`YYYYMMDDTHHMMSSffffffZ`, `WinError 123`) that collides with none of the targets,
+  rolls back any already-moved files if a subsequent rename fails, and always raises
   `CorruptStateDBError` (Exit 6).
+- `open_state_db` opens existing DBs strictly via SQLite URI `?mode=rw`, enforces
+  `foreign_keys = ON` and `busy_timeout`, and maps contention to Exit 8.
 """
 
 from __future__ import annotations
@@ -23,12 +21,14 @@ from __future__ import annotations
 import importlib.resources
 import os
 import sqlite3
+import stat
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from mimi.config import reject_link_components, utc_quarantine_stamp
+from mimi.config import is_reparse_or_symlink, reject_link_components, utc_quarantine_stamp
 from mimi.exit_codes import (
+    CliUsageError,
     CorruptStateDBError,
     PathSafetyError,
     StateDBBusyError,
@@ -36,11 +36,36 @@ from mimi.exit_codes import (
 )
 
 DEFAULT_BUSY_TIMEOUT_MS = 5_000
+BUSY_TIMEOUT_ENV_VAR = "MIMI_STATE_BUSY_TIMEOUT_MS"
 STATE_SIDECAR_SUFFIXES = ("-wal", "-shm", "-journal")
 FOUNDATION_SCHEMA_VERSION = "0001"
 SQLITE_HEADER_MAGIC = b"SQLite format 3\x00"
 WAL_HEADER_LEN = 32
 WAL_HEADER_MAGICS = (b"\x37\x7f\x06\x82", b"\x37\x7f\x06\x83")
+
+
+def resolve_busy_timeout_ms(explicit_ms: int | None = None) -> int:
+    """Resolve SQLite busy timeout (ms), honoring optional MIMI_STATE_BUSY_TIMEOUT_MS."""
+    if explicit_ms is not None:
+        if explicit_ms <= 0:
+            raise ValueError("busy_timeout_ms must be positive.")
+        return int(explicit_ms)
+    raw_env = os.environ.get(BUSY_TIMEOUT_ENV_VAR)
+    if raw_env is None or not raw_env.strip():
+        return DEFAULT_BUSY_TIMEOUT_MS
+    try:
+        parsed = int(raw_env.strip())
+    except ValueError as exc:
+        raise CliUsageError(
+            f"Invalid integer for {BUSY_TIMEOUT_ENV_VAR}: {raw_env!r}",
+            error_code="INVALID_BUSY_TIMEOUT",
+        ) from exc
+    if parsed <= 0:
+        raise CliUsageError(
+            f"{BUSY_TIMEOUT_ENV_VAR} must be positive, got {parsed}.",
+            error_code="INVALID_BUSY_TIMEOUT",
+        )
+    return parsed
 
 
 def _is_busy_error(exc: sqlite3.Error) -> bool:
@@ -67,13 +92,44 @@ def _load_migration_sql(filename: str) -> str:
     return resource.read_text(encoding="utf-8")
 
 
-def _preflight_state_headers(db_path: Path) -> str | None:
-    """Validate SQLite main header and non-empty WAL header before calling sqlite3.connect.
+def _all_state_paths(db_path: Path) -> list[Path]:
+    base = str(db_path)
+    return [db_path] + [Path(f"{base}{suffix}") for suffix in STATE_SIDECAR_SUFFIXES]
 
-    Returns an error reason string if corruption is detected, or None if headers look valid.
-    Checking headers before opening prevents SQLite from silently deleting corrupt `-wal`/`-shm`
-    sidecars during open/close cleanup.
-    """
+
+def _existing_sidecars(db_path: Path) -> list[Path]:
+    base = str(db_path)
+    found: list[Path] = []
+    for suffix in STATE_SIDECAR_SUFFIXES:
+        candidate = Path(f"{base}{suffix}")
+        if candidate.exists() or candidate.is_symlink():
+            found.append(candidate)
+    return found
+
+
+def _assert_regular_if_present(path: Path, *, label: str) -> bool:
+    """Return True if *path* exists and is a regular file; reject non-regular objects."""
+    if is_reparse_or_symlink(path):
+        raise CorruptStateDBError(
+            f"{label} is a symlink or reparse point: {path}",
+            error_code="REPARSE_OR_SYMLINK_FORBIDDEN",
+            detail={"path": str(path)},
+        )
+    try:
+        st = os.lstat(path)
+    except FileNotFoundError:
+        return False
+    if not stat.S_ISREG(st.st_mode):
+        raise CliUsageError(
+            f"{label} path is not a regular file (refusing to overwrite or quarantine): {path}",
+            error_code="STATE_DB_NOT_REGULAR_FILE",
+            detail={"path": str(path)},
+        )
+    return True
+
+
+def _preflight_state_headers(db_path: Path) -> str | None:
+    """Validate SQLite main header and non-empty WAL header before calling sqlite3.connect."""
     try:
         db_size = db_path.stat().st_size
         if db_size < len(SQLITE_HEADER_MAGIC):
@@ -99,18 +155,77 @@ def _preflight_state_headers(db_path: Path) -> str | None:
     return None
 
 
+def _select_collision_free_destinations(candidates: list[Path], token: str) -> list[Path]:
+    """Choose a single suffix applied to *candidates* that collides with no existing path."""
+    suffix = f".corrupt.{token}.bak"
+    idx = 0
+    while True:
+        dests = [c.parent / f"{c.name}{suffix}" for c in candidates]
+        if not any(d.exists() or d.is_symlink() for d in dests):
+            return dests
+        idx += 1
+        suffix = f".corrupt.{token}.{idx}.bak"
+
+
 def quarantine_state_db(db_path: Path, *, stamp: str | None = None) -> list[Path]:
-    """Rename *db_path* and any present -wal/-shm/-journal sidecars as one set."""
+    """Atomically (rollback-safely) quarantine *db_path* and any sidecars as one set.
+
+    Refuses to move directories or symlinks, avoids overwriting any pre-existing
+    quarantine destination, rolls back all already-moved files if any rename fails,
+    and raises `CorruptStateDBError` (Exit 6) on partial-rename failure.
+    """
+    existing: list[Path] = []
+    for candidate in _all_state_paths(db_path):
+        if is_reparse_or_symlink(candidate):
+            raise CorruptStateDBError(
+                f"Refusing to quarantine symlink/reparse point: {candidate}",
+                error_code="STATE_DB_QUARANTINE_UNSAFE_TARGET",
+                detail={"path": str(candidate)},
+            )
+        try:
+            st = os.lstat(candidate)
+        except FileNotFoundError:
+            continue
+        if not stat.S_ISREG(st.st_mode):
+            raise CorruptStateDBError(
+                f"Refusing to quarantine non-regular filesystem object: {candidate}",
+                error_code="STATE_DB_QUARANTINE_UNSAFE_TARGET",
+                detail={"path": str(candidate)},
+            )
+        existing.append(candidate)
+
+    if not existing:
+        return []
+
     token = stamp or utc_quarantine_stamp()
-    quarantined: list[Path] = []
-    base = str(db_path)
-    candidates = [db_path] + [Path(f"{base}{suffix}") for suffix in STATE_SIDECAR_SUFFIXES]
-    for candidate in candidates:
-        if candidate.exists():
-            dest = candidate.parent / f"{candidate.name}.corrupt.{token}.bak"
-            os.replace(candidate, dest)
-            quarantined.append(dest)
-    return quarantined
+    destinations = _select_collision_free_destinations(existing, token)
+    moved: list[tuple[Path, Path]] = []
+
+    for src, dest in zip(existing, destinations, strict=True):
+        try:
+            os.replace(src, dest)
+            moved.append((src, dest))
+        except OSError as exc:
+            rollback_errors: list[str] = []
+            for prev_src, prev_dest in reversed(moved):
+                try:
+                    os.replace(prev_dest, prev_src)
+                except OSError as rb_exc:
+                    rollback_errors.append(f"{prev_dest.name} -> {prev_src.name}: {rb_exc}")
+            raise CorruptStateDBError(
+                f"Failed to quarantine State DB set at `{src.name}`; rolled back "
+                f"{len(moved)} moved file(s): {exc}",
+                error_code="STATE_DB_QUARANTINE_FAILED",
+                detail={
+                    "path": str(db_path),
+                    "failed_file": str(src),
+                    "os_error": str(exc),
+                    "rolled_back": [str(prev_src) for prev_src, _ in reversed(moved)],
+                    "rollback_errors": rollback_errors,
+                },
+            ) from exc
+
+    return [dest for _, dest in moved]
 
 
 def _build_rw_uri(db_path: Path) -> str:
@@ -133,9 +248,10 @@ def _configure_connection(conn: sqlite3.Connection, *, busy_timeout_ms: int) -> 
 def init_state_db(
     db_path: str | Path,
     *,
-    busy_timeout_ms: int = DEFAULT_BUSY_TIMEOUT_MS,
+    busy_timeout_ms: int | None = None,
 ) -> dict[str, Any]:
     """Initialize (or verify existing) Mimi State DB with Stage 1 foundation schema."""
+    timeout_ms = resolve_busy_timeout_ms(busy_timeout_ms)
     try:
         safe_path = reject_link_components(Path(db_path))
     except PathSafetyError as exc:
@@ -145,8 +261,25 @@ def init_state_db(
             detail=exc.detail,
         ) from exc
 
+    existed = _assert_regular_if_present(safe_path, label="State DB")
+    sidecars = _existing_sidecars(safe_path)
+    for sc in sidecars:
+        _assert_regular_if_present(sc, label=f"State DB sidecar ({sc.name})")
+
+    if not existed and sidecars:
+        quarantined = quarantine_state_db(safe_path)
+        raise CorruptStateDBError(
+            f"Orphaned SQLite sidecar(s) found without main State DB; quarantined "
+            f"{len(quarantined)} file(s): {[p.name for p in sidecars]}",
+            error_code="ORPHANED_STATE_SIDECARS",
+            detail={
+                "path": str(safe_path),
+                "orphaned_sidecars": [str(p) for p in sidecars],
+                "quarantined_files": [str(p) for p in quarantined],
+            },
+        )
+
     safe_path.parent.mkdir(parents=True, exist_ok=True)
-    existed = safe_path.exists()
 
     if existed:
         header_err = _preflight_state_headers(safe_path)
@@ -164,10 +297,10 @@ def init_state_db(
     try:
         conn = sqlite3.connect(
             str(safe_path),
-            timeout=busy_timeout_ms / 1000.0,
+            timeout=timeout_ms / 1000.0,
             isolation_level=None,
         )
-        _configure_connection(conn, busy_timeout_ms=busy_timeout_ms)
+        _configure_connection(conn, busy_timeout_ms=timeout_ms)
         if existed:
             _verify_integrity(conn, full=True)
 
@@ -209,10 +342,10 @@ def init_state_db(
         conn = None
         if _is_busy_error(exc):
             raise StateDBBusyError(
-                f"State DB locked during init after {busy_timeout_ms}ms: {exc}",
-                detail={"path": str(safe_path), "busy_timeout_ms": busy_timeout_ms},
+                f"State DB locked during init after {timeout_ms}ms: {exc}",
+                detail={"path": str(safe_path), "busy_timeout_ms": timeout_ms},
             ) from exc
-        quarantined = quarantine_state_db(safe_path) if safe_path.exists() else []
+        quarantined = quarantine_state_db(safe_path)
         raise CorruptStateDBError(
             f"State DB initialization failed and was quarantined: {exc}",
             detail={
@@ -223,7 +356,7 @@ def init_state_db(
     except sqlite3.DatabaseError as exc:
         _safe_close(conn)
         conn = None
-        quarantined = quarantine_state_db(safe_path) if safe_path.exists() else []
+        quarantined = quarantine_state_db(safe_path)
         raise CorruptStateDBError(
             f"Corrupt State DB quarantined: {exc}",
             detail={
@@ -246,10 +379,11 @@ def init_state_db(
 def open_state_db(
     db_path: str | Path,
     *,
-    busy_timeout_ms: int = DEFAULT_BUSY_TIMEOUT_MS,
+    busy_timeout_ms: int | None = None,
     full_integrity_check: bool = False,
 ) -> sqlite3.Connection:
     """Open an existing State DB strictly via `?mode=rw` with fail-closed quarantine."""
+    timeout_ms = resolve_busy_timeout_ms(busy_timeout_ms)
     try:
         safe_path = reject_link_components(Path(db_path))
     except PathSafetyError as exc:
@@ -259,7 +393,24 @@ def open_state_db(
             detail=exc.detail,
         ) from exc
 
-    if not safe_path.is_file():
+    existed = _assert_regular_if_present(safe_path, label="State DB")
+    sidecars = _existing_sidecars(safe_path)
+    for sc in sidecars:
+        _assert_regular_if_present(sc, label=f"State DB sidecar ({sc.name})")
+
+    if not existed:
+        if sidecars:
+            quarantined = quarantine_state_db(safe_path)
+            raise CorruptStateDBError(
+                f"Orphaned SQLite sidecar(s) found without main State DB; quarantined "
+                f"{len(quarantined)} file(s): {[p.name for p in sidecars]}",
+                error_code="ORPHANED_STATE_SIDECARS",
+                detail={
+                    "path": str(safe_path),
+                    "orphaned_sidecars": [str(p) for p in sidecars],
+                    "quarantined_files": [str(p) for p in quarantined],
+                },
+            )
         raise StateDBMissingError(
             f"State DB does not exist (run `mimi init` first): {safe_path}",
             detail={"path": str(safe_path)},
@@ -282,10 +433,10 @@ def open_state_db(
         conn = sqlite3.connect(
             uri,
             uri=True,
-            timeout=busy_timeout_ms / 1000.0,
+            timeout=timeout_ms / 1000.0,
             isolation_level=None,
         )
-        _configure_connection(conn, busy_timeout_ms=busy_timeout_ms)
+        _configure_connection(conn, busy_timeout_ms=timeout_ms)
         _verify_integrity(conn, full=full_integrity_check)
         ver_row = conn.execute(
             "SELECT value FROM schema_meta WHERE key = 'schema_version';"
@@ -297,8 +448,8 @@ def open_state_db(
         _safe_close(conn)
         if _is_busy_error(exc):
             raise StateDBBusyError(
-                f"State DB locked after {busy_timeout_ms}ms: {exc}",
-                detail={"path": str(safe_path), "busy_timeout_ms": busy_timeout_ms},
+                f"State DB locked after {timeout_ms}ms: {exc}",
+                detail={"path": str(safe_path), "busy_timeout_ms": timeout_ms},
             ) from exc
         quarantined = quarantine_state_db(safe_path)
         raise CorruptStateDBError(

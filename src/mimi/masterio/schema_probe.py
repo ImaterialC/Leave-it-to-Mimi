@@ -8,6 +8,7 @@ Adapted provenance (VENDOR.md):
 from __future__ import annotations
 
 import hashlib
+import importlib.resources
 import json
 import re
 import sqlite3
@@ -16,9 +17,10 @@ from pathlib import Path
 from typing import Any
 
 from mimi.config import load_json_config
-from mimi.exit_codes import SchemaDriftError
+from mimi.exit_codes import CorruptConfigError, SchemaDriftError
 
 _SAFE_SQL_IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+DEFAULT_PROFILE_RESOURCE = "adapters_derived_v1.json"
 
 
 @dataclass(frozen=True)
@@ -58,9 +60,26 @@ class SchemaProbeReport:
         }
 
 
-def default_profile_config_path() -> Path:
-    """Locate `config/adapters_derived_v1.json` relative to the repository checkout."""
-    return Path(__file__).resolve().parents[3] / "config" / "adapters_derived_v1.json"
+def _load_packaged_profile_spec(filename: str = DEFAULT_PROFILE_RESOURCE) -> dict[str, Any]:
+    """Load the default adapter profile bundled inside `mimi.masterio.profiles`."""
+    try:
+        resource = importlib.resources.files("mimi.masterio.profiles").joinpath(filename)
+        raw_text = resource.read_text(encoding="utf-8")
+        data = json.loads(raw_text)
+    except (FileNotFoundError, OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise CorruptConfigError(
+            f"Failed to load packaged adapter profile `{filename}`: {exc}",
+            error_code="PACKAGED_PROFILE_ERROR",
+            detail={"resource": filename},
+        ) from exc
+
+    if not isinstance(data, dict):
+        raise CorruptConfigError(
+            f"Packaged adapter profile `{filename}` must be a JSON object.",
+            error_code="PACKAGED_PROFILE_TYPE",
+            detail={"resource": filename},
+        )
+    return data
 
 
 def load_profile_spec(
@@ -68,14 +87,28 @@ def load_profile_spec(
     *,
     quarantine_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Load and structurally validate an adapter anchor profile JSON."""
-    target = profile_path if profile_path is not None else default_profile_config_path()
-    spec = load_json_config(target, quarantine_dir=quarantine_dir, in_place_quarantine=False)
+    """Load and structurally validate an adapter anchor profile JSON.
+
+    When *profile_path* is None, loads the default `derived-v1` profile bundled
+    as package data via `importlib.resources` (safe for non-editable wheel installs).
+    """
+    if profile_path is None:
+        spec = _load_packaged_profile_spec(DEFAULT_PROFILE_RESOURCE)
+        source_label = f"package:mimi.masterio.profiles/{DEFAULT_PROFILE_RESOURCE}"
+    else:
+        spec = load_json_config(
+            profile_path,
+            quarantine_dir=quarantine_dir,
+            in_place_quarantine=False,
+        )
+        source_label = str(profile_path)
+
     if "profile_id" not in spec or "required_tables" not in spec:
         raise SchemaDriftError(
-            f"Adapter profile missing required keys (`profile_id`, `required_tables`): {target}",
+            f"Adapter profile missing required keys (`profile_id`, `required_tables`): "
+            f"{source_label}",
             error_code="INVALID_PROFILE_SPEC",
-            detail={"path": str(target)},
+            detail={"source": source_label},
         )
     return spec
 

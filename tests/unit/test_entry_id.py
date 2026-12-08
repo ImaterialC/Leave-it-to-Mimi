@@ -43,6 +43,8 @@ def test_kyouka_entry_id_parity_vectors(
 
 def test_format_record_key_single_and_composite() -> None:
     assert format_record_key([("skill_id", 1001001)]) == "skill_id=1001001"
+    assert format_record_key({"skill_id": 1001001}) == "skill_id=1001001"
+
     composite = format_record_key(
         [("id", 51), ("unit_id", 100201), ("time", 1), ("trigger", 1)]
     )
@@ -51,6 +53,37 @@ def test_format_record_key_single_and_composite() -> None:
         compute_entry_id("room_unit_comments", composite, "description")
         == "9e81b6607aea08bdf6516e3a82a06ad32dbfe3843024d580fd5c147d47360105"
     )
+
+
+def test_format_record_key_sorts_reversed_composite_mapping_by_ordinal() -> None:
+    reversed_mapping = {
+        "trigger": 1,
+        "time": 1,
+        "unit_id": 100201,
+        "id": 51,
+    }
+    with pytest.raises(ValueError, match="pk_order"):
+        format_record_key(reversed_mapping)
+
+    by_ordinals = format_record_key(
+        reversed_mapping,
+        pk_ordinals={"id": 1, "unit_id": 2, "time": 3, "trigger": 4},
+    )
+    by_order = format_record_key(
+        reversed_mapping,
+        pk_order=["id", "unit_id", "time", "trigger"],
+    )
+    expected = "id=51, unit_id=100201, time=1, trigger=1"
+    assert by_ordinals == expected
+    assert by_order == expected
+
+
+def test_format_record_key_matches_kyouka_bytes_and_null_handling() -> None:
+    # Bytes decode as UTF-8 with replacement (not Python bytes.__str__())
+    assert format_record_key([("key", b"abc\xff")]) == "key=abc\ufffd"
+    assert format_record_key([("key", memoryview(b"xyz"))]) == "key=xyz"
+    # NULL PK values are omitted per Kyouka _record_key()
+    assert format_record_key([("id", 10), ("sub", None), ("lv", 2)]) == "id=10, lv=2"
 
 
 def test_entry_id_rejects_empty_inputs() -> None:

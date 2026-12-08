@@ -1,7 +1,11 @@
-"""Tests for src/mimi/masterio/schema_probe.py."""
+"""Tests for src/mimi/masterio/schema_probe.py and packaged wheel profile loading."""
 
 from __future__ import annotations
 
+import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -10,6 +14,15 @@ from mimi.exit_codes import ExitCode, SchemaDriftError
 from mimi.masterio.readonly import open_master_readonly
 from mimi.masterio.schema_probe import load_profile_spec, probe_derived_schema
 from tests.fixtures.synthetic_master import build_synthetic_derived_db
+
+
+def test_packaged_profile_matches_repo_config() -> None:
+    repo_root = Path(__file__).resolve().parents[2]
+    repo_cfg = json.loads(
+        (repo_root / "config" / "adapters_derived_v1.json").read_text(encoding="utf-8")
+    )
+    packaged = load_profile_spec(None)
+    assert packaged == repo_cfg
 
 
 def test_schema_probe_passes_healthy_derived_v1(tmp_path: Path) -> None:
@@ -67,3 +80,72 @@ def test_schema_probe_blocks_primary_key_mismatch(tmp_path: Path) -> None:
     mismatches = exc_info.value.detail["pk_mismatches"]
     assert len(mismatches) == 1
     assert mismatches[0]["table"] == "unit_data"
+
+
+def test_non_editable_wheel_install_locates_default_profile(tmp_path: Path) -> None:
+    """Install a non-editable wheel into an isolated target dir and invoke mimi db inspect."""
+    repo_root = Path(__file__).resolve().parents[2]
+    site_dir = tmp_path / "isolated_site"
+    site_dir.mkdir()
+
+    install_proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "pip",
+            "install",
+            "--no-deps",
+            "--target",
+            str(site_dir),
+            str(repo_root),
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    assert install_proc.returncode == 0, install_proc.stderr
+
+    db_path = build_synthetic_derived_db(tmp_path / "wheel_test.db")
+    ws = tmp_path / "wheel_ws"
+
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(site_dir)
+
+    # Confirm mimi imports strictly from isolated_site (not editable repo checkout)
+    origin_proc = subprocess.run(
+        [sys.executable, "-c", "import mimi; print(mimi.__file__)"],
+        cwd=str(tmp_path),
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
+    )
+    assert Path(origin_proc.stdout.strip()).resolve().is_relative_to(site_dir.resolve())
+
+    # Invoke advertised CLI command from outside the repo checkout with no config/ tree
+    cli_proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "mimi",
+            "--json",
+            "--workspace",
+            str(ws),
+            "db",
+            "inspect",
+            "--master-db",
+            str(db_path),
+        ],
+        cwd=str(tmp_path),
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    assert cli_proc.returncode == ExitCode.OK, cli_proc.stdout + cli_proc.stderr
+    payload = json.loads(cli_proc.stdout)
+    assert payload["ok"] is True
+    assert payload["summary"]["profile_id"] == "derived-v1"

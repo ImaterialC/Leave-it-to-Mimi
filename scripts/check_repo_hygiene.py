@@ -67,26 +67,38 @@ WALK_SKIP_DIRS = frozenset(
 )
 
 
+def parse_git_ls_files_z(stdout_bytes: bytes, root: Path) -> list[Path]:
+    """Parse NUL-delimited `git ls-files -z` output without stripping whitespace/newlines."""
+    files: list[Path] = []
+    for raw_entry in stdout_bytes.split(b"\x00"):
+        if not raw_entry:
+            continue
+        rel_str = raw_entry.decode("utf-8", errors="surrogateescape")
+        candidate = root / Path(rel_str)
+        if candidate.is_file():
+            files.append(candidate)
+    return sorted(set(files))
+
+
 def _iter_repo_files(root: Path) -> list[Path]:
-    """Return tracked + untracked non-ignored files, falling back to os.walk."""
+    """Return tracked + untracked non-ignored files using NUL-safe `git ls-files -z`."""
     if (root / ".git").exists():
         proc = subprocess.run(
-            ["git", "-C", str(root), "ls-files", "--cached", "--others", "--exclude-standard"],
+            [
+                "git",
+                "-C",
+                str(root),
+                "ls-files",
+                "-z",
+                "--cached",
+                "--others",
+                "--exclude-standard",
+            ],
             capture_output=True,
-            text=True,
-            encoding="utf-8",
             check=False,
         )
         if proc.returncode == 0:
-            files: list[Path] = []
-            for raw_line in proc.stdout.splitlines():
-                line = raw_line.strip()
-                if not line:
-                    continue
-                candidate = root / Path(line)
-                if candidate.is_file():
-                    files.append(candidate)
-            return sorted(set(files))
+            return parse_git_ls_files_z(proc.stdout, root)
 
     found: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(root):
@@ -121,26 +133,26 @@ def scan_repository(root: Path, files: Iterable[Path] | None = None) -> list[str
         rel_posix = rel.as_posix()
 
         if _is_forbidden_binary_name(path.name):
-            violations.append(f"[FORBIDDEN_BINARY] {rel_posix}")
+            violations.append(f"[FORBIDDEN_BINARY] {rel_posix!r}")
             continue
 
         try:
             size = path.stat().st_size
         except OSError as exc:
-            violations.append(f"[STAT_ERROR] {rel_posix}: {exc}")
+            violations.append(f"[STAT_ERROR] {rel_posix!r}: {exc}")
             continue
 
         if size > MAX_FILE_BYTES:
             violations.append(
-                f"[FILE_TOO_LARGE] {rel_posix}: {size} bytes exceeds {MAX_FILE_BYTES} bytes"
+                f"[FILE_TOO_LARGE] {rel_posix!r}: {size} bytes exceeds {MAX_FILE_BYTES} bytes"
             )
 
         top_dir = rel.parts[0] if len(rel.parts) > 1 else ""
         if top_dir in JP_SCAN_ROOTS:
             try:
                 text = path.read_text(encoding="utf-8")
-            except UnicodeDecodeError:
-                violations.append(f"[NON_UTF8_TEXT] {rel_posix}: expected UTF-8 text")
+            except (UnicodeDecodeError, OSError) as exc:
+                violations.append(f"[NON_UTF8_TEXT] {rel_posix!r}: {exc}")
                 continue
 
             for lineno, line in enumerate(text.splitlines(), start=1):

@@ -65,6 +65,25 @@ def build_readonly_uri(db_path: Path) -> str:
     return f"{resolved.as_uri()}?mode=ro&immutable=1"
 
 
+def _map_sqlite_error(
+    exc: sqlite3.Error,
+    *,
+    resolved: Path,
+    max_progress_ticks: int,
+) -> MasterReadOnlyError:
+    if isinstance(exc, sqlite3.OperationalError) and "interrupted" in str(exc).lower():
+        return MasterReadOnlyError(
+            f"Master DB query exceeded progress budget ({max_progress_ticks} ticks).",
+            error_code="MASTER_DB_TIMEOUT",
+            detail={"path": str(resolved), "max_progress_ticks": max_progress_ticks},
+        )
+    return MasterReadOnlyError(
+        f"Master DB SQLite error: {exc}",
+        error_code="MASTER_DB_SQLITE_ERROR",
+        detail={"path": str(resolved)},
+    )
+
+
 def _validate_master_file_preflight(db_path: Path, *, max_db_bytes: int) -> tuple[Path, int, int]:
     try:
         abs_path = reject_link_components(db_path)
@@ -120,6 +139,49 @@ def _validate_master_file_preflight(db_path: Path, *, max_db_bytes: int) -> tupl
     return resolved, st.st_size, st.st_mtime_ns
 
 
+def _verify_post_close_immutability(
+    resolved: Path,
+    *,
+    pre_sha256: str,
+    pre_size: int,
+    pre_mtime_ns: int,
+) -> None:
+    post_sidecars = find_sqlite_sidecars(resolved)
+    if post_sidecars:
+        raise MasterReadOnlyError(
+            f"SQLite sidecars appeared after read-only access: {[s.name for s in post_sidecars]}",
+            error_code="MASTER_DB_SIDECAR_CREATED",
+            detail={"path": str(resolved), "sidecars": [str(s) for s in post_sidecars]},
+        )
+
+    try:
+        post_stat = resolved.lstat()
+        post_sha256 = compute_file_sha256(resolved)
+    except OSError as exc:
+        raise MasterReadOnlyError(
+            f"Master DB became inaccessible after read-only session: {exc}",
+            error_code="MASTER_DB_MUTATED",
+            detail={"path": str(resolved), "pre_sha256": pre_sha256},
+        ) from exc
+
+    if (
+        post_sha256 != pre_sha256
+        or post_stat.st_size != pre_size
+        or post_stat.st_mtime_ns != pre_mtime_ns
+    ):
+        raise MasterReadOnlyError(
+            "Master DB file changed during read-only session (immutability violation).",
+            error_code="MASTER_DB_MUTATED",
+            detail={
+                "path": str(resolved),
+                "pre_sha256": pre_sha256,
+                "post_sha256": post_sha256,
+                "pre_size": pre_size,
+                "post_size": post_stat.st_size,
+            },
+        )
+
+
 @contextmanager
 def open_master_readonly(
     db_path: str | Path,
@@ -128,7 +190,7 @@ def open_master_readonly(
     max_progress_ticks: int = DEFAULT_MAX_PROGRESS_TICKS,
     run_quick_check: bool = False,
 ) -> Iterator[MasterDBHandle]:
-    """Open a Master DB strictly read-only/immutable and verify zero mutation on close."""
+    """Open a Master DB strictly read-only/immutable and verify zero mutation on ALL exits."""
     if max_progress_ticks <= 0:
         raise ValueError("max_progress_ticks must be positive.")
 
@@ -146,8 +208,9 @@ def open_master_readonly(
     def _bounded_progress() -> int:
         nonlocal ticks_consumed
         ticks_consumed += progress_step
-        return 1 if ticks_consumed > max_progress_ticks else 0
+        return 1 if ticks_consumed >= max_progress_ticks else 0
 
+    pending_exc: BaseException | None = None
     try:
         try:
             conn = sqlite3.connect(uri, uri=True, check_same_thread=True)
@@ -168,23 +231,11 @@ def open_master_readonly(
                         error_code="MASTER_DB_QUICK_CHECK_FAILED",
                         detail={"path": str(resolved), "result": [r[0] for r in qc_rows]},
                     )
-        except sqlite3.OperationalError as exc:
-            if "interrupted" in str(exc).lower():
-                raise MasterReadOnlyError(
-                    f"Master DB query exceeded progress budget ({max_progress_ticks} ticks).",
-                    error_code="MASTER_DB_TIMEOUT",
-                    detail={"path": str(resolved), "max_progress_ticks": max_progress_ticks},
-                ) from exc
-            raise MasterReadOnlyError(
-                f"Failed to open Master DB read-only: {exc}",
-                error_code="MASTER_DB_OPEN_FAILED",
-                detail={"path": str(resolved)},
-            ) from exc
-        except sqlite3.DatabaseError as exc:
-            raise MasterReadOnlyError(
-                f"Master DB SQLite error: {exc}",
-                error_code="MASTER_DB_SQLITE_ERROR",
-                detail={"path": str(resolved)},
+        except sqlite3.Error as exc:
+            raise _map_sqlite_error(
+                exc,
+                resolved=resolved,
+                max_progress_ticks=max_progress_ticks,
             ) from exc
 
         try:
@@ -196,14 +247,18 @@ def open_master_readonly(
                 size_bytes=pre_size,
                 mtime_ns=pre_mtime_ns,
             )
-        except sqlite3.OperationalError as exc:
-            if "interrupted" in str(exc).lower():
-                raise MasterReadOnlyError(
-                    f"Master DB query exceeded progress budget ({max_progress_ticks} ticks).",
-                    error_code="MASTER_DB_TIMEOUT",
-                    detail={"path": str(resolved), "max_progress_ticks": max_progress_ticks},
-                ) from exc
-            raise
+        except sqlite3.Error as exc:
+            mapped = _map_sqlite_error(
+                exc,
+                resolved=resolved,
+                max_progress_ticks=max_progress_ticks,
+            )
+            mapped.__cause__ = exc
+            pending_exc = mapped
+        except BaseException as exc:
+            pending_exc = exc
+    except BaseException as exc:
+        pending_exc = exc
     finally:
         if conn is not None:
             try:
@@ -215,29 +270,18 @@ def open_master_readonly(
             except sqlite3.Error:
                 pass
 
-    post_sidecars = find_sqlite_sidecars(resolved)
-    if post_sidecars:
-        raise MasterReadOnlyError(
-            f"SQLite sidecars appeared after read-only access: {[s.name for s in post_sidecars]}",
-            error_code="MASTER_DB_SIDECAR_CREATED",
-            detail={"path": str(resolved), "sidecars": [str(s) for s in post_sidecars]},
-        )
+        # Unconditionally run post-close immutability verification even on exceptional exits.
+        try:
+            _verify_post_close_immutability(
+                resolved,
+                pre_sha256=pre_sha256,
+                pre_size=pre_size,
+                pre_mtime_ns=pre_mtime_ns,
+            )
+        except BaseException as verify_exc:
+            if pending_exc is not None:
+                raise verify_exc from pending_exc
+            raise
 
-    post_stat = resolved.lstat()
-    post_sha256 = compute_file_sha256(resolved)
-    if (
-        post_sha256 != pre_sha256
-        or post_stat.st_size != pre_size
-        or post_stat.st_mtime_ns != pre_mtime_ns
-    ):
-        raise MasterReadOnlyError(
-            "Master DB file changed during read-only session (immutability violation).",
-            error_code="MASTER_DB_MUTATED",
-            detail={
-                "path": str(resolved),
-                "pre_sha256": pre_sha256,
-                "post_sha256": post_sha256,
-                "pre_size": pre_size,
-                "post_size": post_stat.st_size,
-            },
-        )
+    if pending_exc is not None:
+        raise pending_exc

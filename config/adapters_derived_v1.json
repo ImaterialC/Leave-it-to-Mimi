@@ -2,6 +2,9 @@
   "profile_id": "derived-v1",
   "schema_version": 1,
   "description": "Stage 1 anchor-only structural specification for Kyouka master_cdb_derived.db.",
+  "contract_notes": {
+    "unit_data": "Intentionally required by Mimi (stricter than Kyouka's optional=True anchor) because RFC-0001 §3.2 relational unit ownership depends on unit_data."
+  },
   "required_tables": {
     "unit_data": {
       "primary_key": ["unit_id"]

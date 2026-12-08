@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, NoReturn
 
 from mimi import __version__
+from mimi.config import reject_link_components
 from mimi.exit_codes import CliUsageError, ExitCode, MimiError
 from mimi.masterio.readonly import open_master_readonly
 from mimi.masterio.schema_probe import load_profile_spec, probe_derived_schema
@@ -17,8 +18,78 @@ from mimi.state.db import init_state_db
 CONTRACT_VERSION = 1
 
 
+class _HelpRequested(Exception):
+    def __init__(self, help_text: str, command_label: str) -> None:
+        super().__init__(help_text)
+        self.help_text = help_text
+        self.command_label = command_label
+
+
+class _VersionRequested(Exception):
+    pass
+
+
+class _HelpAction(argparse.Action):
+    def __init__(
+        self,
+        option_strings: list[str],
+        dest: str = argparse.SUPPRESS,
+        default: str = argparse.SUPPRESS,
+        help: str | None = None,
+    ) -> None:
+        super().__init__(
+            option_strings=option_strings,
+            dest=dest,
+            default=default,
+            nargs=0,
+            help=help,
+        )
+
+    def __call__(
+        self,
+        parser: argparse.ArgumentParser,
+        namespace: argparse.Namespace,
+        values: Any,
+        option_string: str | None = None,
+    ) -> NoReturn:
+        cmd_label = getattr(parser, "_mimi_command_label", parser.prog)
+        raise _HelpRequested(parser.format_help(), str(cmd_label))
+
+
+class _VersionAction(argparse.Action):
+    def __init__(
+        self,
+        option_strings: list[str],
+        dest: str = argparse.SUPPRESS,
+        default: str = argparse.SUPPRESS,
+        help: str | None = None,
+    ) -> None:
+        super().__init__(
+            option_strings=option_strings,
+            dest=dest,
+            default=default,
+            nargs=0,
+            help=help,
+        )
+
+    def __call__(
+        self,
+        parser: argparse.ArgumentParser,
+        namespace: argparse.Namespace,
+        values: Any,
+        option_string: str | None = None,
+    ) -> NoReturn:
+        raise _VersionRequested()
+
+
 class _MimiArgumentParser(argparse.ArgumentParser):
     """ArgumentParser subclass that raises CliUsageError instead of exiting directly."""
+
+    def __init__(self, *args: Any, command_label: str = "mimi", **kwargs: Any) -> None:
+        kwargs.setdefault("add_help", False)
+        super().__init__(*args, **kwargs)
+        self._mimi_command_label = command_label
+        self.add_argument("-h", "--help", action=_HelpAction, help="Show help and exit.")
 
     def error(self, message: str) -> NoReturn:
         raise CliUsageError(message, error_code="CLI_ARGUMENT_ERROR")
@@ -88,22 +159,33 @@ def _add_shared_flags(target: argparse.ArgumentParser, *, is_root: bool) -> None
 def _build_parser() -> _MimiArgumentParser:
     parser = _MimiArgumentParser(
         prog="mimi",
+        command_label="mimi",
         description="Leave it to Mimi — deterministic Priconne JP Master DB localization toolkit.",
     )
-    parser.add_argument("--version", action="version", version=f"mimi {__version__}")
+    parser.add_argument("--version", action=_VersionAction, help="Show program version and exit.")
     _add_shared_flags(parser, is_root=True)
 
     subparsers = parser.add_subparsers(dest="command_group")
 
-    init_parser = subparsers.add_parser("init", help="Initialize workspace and State DB.")
+    init_parser = subparsers.add_parser(
+        "init",
+        command_label="init",
+        help="Initialize workspace and State DB.",
+    )
     _add_shared_flags(init_parser, is_root=False)
     init_parser.set_defaults(handler=_cmd_init, command_label="init")
 
-    db_parser = subparsers.add_parser("db", help="Read-only Master DB inspection commands.")
+    db_parser = subparsers.add_parser(
+        "db",
+        command_label="db",
+        help="Read-only Master DB inspection commands.",
+    )
+    _add_shared_flags(db_parser, is_root=False)
     db_sub = db_parser.add_subparsers(dest="db_command")
 
     inspect_parser = db_sub.add_parser(
         "inspect",
+        command_label="db inspect",
         help="Inspect a Master DB snapshot read-only and verify schema anchors.",
     )
     _add_shared_flags(inspect_parser, is_root=False)
@@ -144,11 +226,16 @@ def _resolve_state_db_path(args: argparse.Namespace) -> Path:
 def _cmd_init(
     args: argparse.Namespace,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
-    workspace = Path(args.workspace)
-    for subdir in ("state", "quarantine", "reports", "batches", "out"):
-        (workspace / subdir).mkdir(parents=True, exist_ok=True)
-    state_db_path = _resolve_state_db_path(args)
+    workspace = reject_link_components(Path(args.workspace))
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+
+    # Validate State DB before creating workspace subdirectories if it points to an invalid path.
     summary = init_state_db(state_db_path)
+
+    for subdir in ("state", "quarantine", "reports", "batches", "out"):
+        target_dir = reject_link_components(workspace / subdir)
+        target_dir.mkdir(parents=True, exist_ok=True)
+
     artifacts = {
         "workspace": str(workspace),
         "state_db": summary["state_db"],
@@ -159,7 +246,7 @@ def _cmd_init(
 def _cmd_db_inspect(
     args: argparse.Namespace,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
-    quarantine_dir = Path(args.workspace) / "quarantine"
+    quarantine_dir = reject_link_components(Path(args.workspace) / "quarantine")
     profile_spec = load_profile_spec(args.profile_config, quarantine_dir=quarantine_dir)
 
     with open_master_readonly(
@@ -235,6 +322,40 @@ def main(argv: list[str] | None = None) -> int:
             artifacts=artifacts,
         )
         _emit_output(json_mode=json_mode, envelope=envelope)
+        return int(ExitCode.OK)
+
+    except _HelpRequested as exc:
+        if json_mode:
+            envelope = build_envelope(
+                ok=True,
+                command=exc.command_label,
+                exit_code=ExitCode.OK,
+                summary={"help": exc.help_text},
+                warnings=[],
+                errors=[],
+                artifacts={},
+            )
+            _emit_output(json_mode=True, envelope=envelope)
+        else:
+            sys.stdout.write(exc.help_text)
+            sys.stdout.flush()
+        return int(ExitCode.OK)
+
+    except _VersionRequested:
+        if json_mode:
+            envelope = build_envelope(
+                ok=True,
+                command="version",
+                exit_code=ExitCode.OK,
+                summary={"version": __version__},
+                warnings=[],
+                errors=[],
+                artifacts={},
+            )
+            _emit_output(json_mode=True, envelope=envelope)
+        else:
+            sys.stdout.write(f"mimi {__version__}\n")
+            sys.stdout.flush()
         return int(ExitCode.OK)
 
     except MimiError as exc:
