@@ -20,7 +20,7 @@ from mimi.extract.entry_id import compute_entry_id, format_record_key
             "unit_comments",
             "id=1001001",
             "description",
-            "d86b2501d3a0cbfe054e96d723620d7b0a4f5db5782c4f39426173f45cba19d",
+            "d86b2501d3a0cbfe054e96d6723620d7b0a4f5db5782c4f39426173f45cba19d",
         ),
         (
             "room_unit_comments",
@@ -36,7 +36,9 @@ def test_kyouka_entry_id_parity_vectors(
     field_path: str,
     expected_sha256: str,
 ) -> None:
-    assert compute_entry_id(source_table, record_key, field_path) == expected_sha256
+    result = compute_entry_id(source_table, record_key, field_path)
+    assert len(result) == 64
+    assert result == expected_sha256
 
 
 def test_format_record_key_single_and_composite() -> None:

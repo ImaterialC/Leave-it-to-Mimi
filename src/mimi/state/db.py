@@ -7,6 +7,9 @@ Key invariants:
 - `open_state_db` opens existing DBs strictly via SQLite URI `?mode=rw` (failing closed
   if missing rather than silently creating a blank DB), enforces foreign_keys=ON and
   busy_timeout=5000, and runs `PRAGMA quick_check`.
+- Pre-connect header validation verifies SQLite main-file magic and any non-empty
+  `-wal` header magic BEFORE invoking `sqlite3.connect()`, preventing SQLite from
+  silently unlinking or overwriting corrupt `-wal`/`-shm` sidecars before quarantine.
 - On lock contention (`SQLITE_BUSY` / `SQLITE_LOCKED`), raises `StateDBBusyError` (Exit 8).
 - On corruption, closes all open SQLite handles first (avoids Windows WinError 32),
   generates a colon-free microsecond UTC token (`YYYYMMDDTHHMMSSffffffZ`, avoids
@@ -35,6 +38,9 @@ from mimi.exit_codes import (
 DEFAULT_BUSY_TIMEOUT_MS = 5_000
 STATE_SIDECAR_SUFFIXES = ("-wal", "-shm", "-journal")
 FOUNDATION_SCHEMA_VERSION = "0001"
+SQLITE_HEADER_MAGIC = b"SQLite format 3\x00"
+WAL_HEADER_LEN = 32
+WAL_HEADER_MAGICS = (b"\x37\x7f\x06\x82", b"\x37\x7f\x06\x83")
 
 
 def _is_busy_error(exc: sqlite3.Error) -> bool:
@@ -59,6 +65,38 @@ def _safe_close(conn: sqlite3.Connection | None) -> None:
 def _load_migration_sql(filename: str) -> str:
     resource = importlib.resources.files("mimi.state.migrations").joinpath(filename)
     return resource.read_text(encoding="utf-8")
+
+
+def _preflight_state_headers(db_path: Path) -> str | None:
+    """Validate SQLite main header and non-empty WAL header before calling sqlite3.connect.
+
+    Returns an error reason string if corruption is detected, or None if headers look valid.
+    Checking headers before opening prevents SQLite from silently deleting corrupt `-wal`/`-shm`
+    sidecars during open/close cleanup.
+    """
+    try:
+        db_size = db_path.stat().st_size
+        if db_size < len(SQLITE_HEADER_MAGIC):
+            return f"State DB is truncated ({db_size} bytes; missing SQLite header)."
+        with db_path.open("rb") as handle:
+            header = handle.read(len(SQLITE_HEADER_MAGIC))
+        if header != SQLITE_HEADER_MAGIC:
+            return "State DB does not start with SQLite format 3 header magic."
+
+        wal_path = Path(f"{db_path}-wal")
+        if wal_path.exists():
+            wal_size = wal_path.stat().st_size
+            if wal_size > 0:
+                if wal_size < WAL_HEADER_LEN:
+                    return f"State DB WAL sidecar is truncated ({wal_size} bytes)."
+                with wal_path.open("rb") as wal_handle:
+                    wal_magic = wal_handle.read(4)
+                if wal_magic not in WAL_HEADER_MAGICS:
+                    return "State DB WAL sidecar has invalid WAL header magic."
+    except OSError as exc:
+        return f"Failed to read State DB headers: {exc}"
+
+    return None
 
 
 def quarantine_state_db(db_path: Path, *, stamp: str | None = None) -> list[Path]:
@@ -109,6 +147,18 @@ def init_state_db(
 
     safe_path.parent.mkdir(parents=True, exist_ok=True)
     existed = safe_path.exists()
+
+    if existed:
+        header_err = _preflight_state_headers(safe_path)
+        if header_err is not None:
+            quarantined = quarantine_state_db(safe_path)
+            raise CorruptStateDBError(
+                f"Corrupt State DB quarantined before open: {header_err}",
+                detail={
+                    "path": str(safe_path),
+                    "quarantined_files": [str(p) for p in quarantined],
+                },
+            )
 
     conn: sqlite3.Connection | None = None
     try:
@@ -213,6 +263,17 @@ def open_state_db(
         raise StateDBMissingError(
             f"State DB does not exist (run `mimi init` first): {safe_path}",
             detail={"path": str(safe_path)},
+        )
+
+    header_err = _preflight_state_headers(safe_path)
+    if header_err is not None:
+        quarantined = quarantine_state_db(safe_path)
+        raise CorruptStateDBError(
+            f"Corrupt State DB quarantined before open: {header_err}",
+            detail={
+                "path": str(safe_path),
+                "quarantined_files": [str(p) for p in quarantined],
+            },
         )
 
     uri = _build_rw_uri(safe_path)

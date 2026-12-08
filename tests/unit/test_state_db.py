@@ -103,6 +103,42 @@ def test_corrupt_state_db_quarantines_main_and_wal_sidecars_colon_free(tmp_path:
         assert q_path.name.endswith(".bak")
 
 
+def test_valid_db_with_corrupt_wal_sidecar_quarantines_full_set(tmp_path: Path) -> None:
+    db_path = tmp_path / "mimi_state.sqlite3"
+    init_state_db(db_path)
+    wal_path = Path(f"{db_path}-wal")
+    shm_path = Path(f"{db_path}-shm")
+    wal_path.write_bytes(b"BAD_WAL_HEADER" + b"\x00" * 40)
+    shm_path.write_bytes(b"stale shm")
+
+    with pytest.raises(CorruptStateDBError) as exc_info:
+        open_state_db(db_path)
+
+    assert exc_info.value.exit_code == ExitCode.CORRUPT_STATE_OR_CONFIG
+    assert not db_path.exists()
+    assert not wal_path.exists()
+    assert not shm_path.exists()
+    assert len(exc_info.value.detail["quarantined_files"]) == 3
+
+
+def test_corrupt_btree_after_valid_header_closes_handle_and_quarantines(tmp_path: Path) -> None:
+    db_path = tmp_path / "mimi_state.sqlite3"
+    init_state_db(db_path)
+    raw = bytearray(db_path.read_bytes())
+    # Corrupt B-tree page payload while preserving the 16-byte SQLite magic header
+    raw[100:256] = b"\xff" * 156
+    db_path.write_bytes(bytes(raw))
+
+    with pytest.raises(CorruptStateDBError) as exc_info:
+        open_state_db(db_path)
+
+    assert exc_info.value.exit_code == ExitCode.CORRUPT_STATE_OR_CONFIG
+    assert not db_path.exists()
+    quarantined = [Path(p) for p in exc_info.value.detail["quarantined_files"]]
+    assert len(quarantined) >= 1
+    assert all(p.exists() and ":" not in p.name for p in quarantined)
+
+
 def test_state_db_busy_raises_exit_8_without_quarantine(tmp_path: Path) -> None:
     db_path = tmp_path / "mimi_state.sqlite3"
     init_state_db(db_path)
