@@ -132,7 +132,9 @@ def quarantine_corrupt_file(
         os.replace(safe_src, dest)
         return dest
 
-    raw_target_dir = quarantine_dir if quarantine_dir is not None else safe_src.parent / "quarantine"
+    raw_target_dir = (
+        quarantine_dir if quarantine_dir is not None else safe_src.parent / "quarantine"
+    )
     safe_target_dir = reject_link_components(raw_target_dir)
     safe_target_dir.mkdir(parents=True, exist_ok=True)
     dest = _unique_quarantine_dest(safe_target_dir, safe_src.name, token)

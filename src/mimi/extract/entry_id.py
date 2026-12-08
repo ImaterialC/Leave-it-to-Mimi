@@ -15,7 +15,7 @@ from collections.abc import Mapping, Sequence
 
 def _as_text(value: object) -> str:
     """Convert a SQLite column value to text matching Kyouka `_as_text()`."""
-    if isinstance(value, (bytes, bytearray)):
+    if isinstance(value, bytes | bytearray):
         return bytes(value).decode("utf-8", errors="replace")
     if isinstance(value, memoryview):
         return value.tobytes().decode("utf-8", errors="replace")
@@ -98,6 +98,8 @@ def format_record_key(
 def compute_entry_id(source_table: str, record_key: str, field_path: str) -> str:
     """Return the deterministic SHA-256 entry_id matching Kyouka byte-for-byte."""
     if not source_table or not record_key or not field_path:
-        raise ValueError("source_table, record_key, and field_path must all be non-empty strings.")
+        raise ValueError(
+            "source_table, record_key, and field_path must all be non-empty strings."
+        )
     identity = "|".join((source_table, record_key, field_path))
     return hashlib.sha256(identity.encode("utf-8")).hexdigest()
