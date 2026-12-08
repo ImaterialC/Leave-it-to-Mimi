@@ -1,0 +1,40 @@
+# Runtime workspace (contains local State DB, Master DB snapshots, AI batches, staging builds)
+workspace/
+var/
+staging/
+out/
+
+# Game binaries & SQLite databases + all sidecars (never commit to public repo)
+*.db
+*.db-*
+*.sqlite
+*.sqlite*
+*.cdb
+*.sig
+*.unity3d
+*.exe
+*.dll
+*.corrupt.*.bak
+
+# Python build & tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

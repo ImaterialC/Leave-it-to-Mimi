@@ -1,0 +1,8 @@
+# ADR-0007: Reader-Faithful XUAT Codec, `\uXXXX` Support, and `//` + `%3D` Hard Blocks
+
+- **Status:** Updated (Rev 2 — Audit F14 / F15 / BOM & `\uXXXX` Fixes)
+- **Context:** Upstream `bbepis/XUnity.AutoTranslator` `TextHelper.cs` (and `PriconneRe-TL`'s shipped `Kevga/XUnity.AutoTranslator` fork + `AutoTranslatorConfig.ini`) has critical reader/writer asymmetries: the reader decodes `\uXXXX` (throwing on malformed sequences), retains `\` on unknown escapes, decodes legacy `%3D` -> `=` in both keys and values (while the writer never escapes `%`), treats unescaped `//` as inline comments (while the writer emits `\/\/`, which the reader's unknown-escape branch retains as `\/\/`), rejects lines with `>= 2` unescaped `=`, skips empty keys/values, and passes literal tabs through unmodified. Windows-edited `.txt` files in `PriconneRe-TL` may also carry UTF-8 BOMs.
+- **Decision:**
+  1. Separate **reader** (byte-faithful port of fork-pinned `ReadTranslationLineAndDecode` used by `indexer.py`/`auditor.py`, reading with `utf-8-sig`) from **writer** (single-pass encoder writing UTF-8 no-BOM + LF), pinned during Stage 3 census of `PriconneRe-TL`'s exact fork and `AutoTranslatorConfig.ini`.
+  2. Hard-block at compile (**Exit `7`**) any key or value containing literal `//` (`XUAT_DOUBLE_SLASH_UNVERIFIED`, until fork round-trip is golden-proven), literal `%3D` (`XUAT_LEGACY_PERCENT3D_HAZARD`), malformed `\uXXXX`, empty translations, or decoded keys/AI outputs starting with `r:` or `sr:`.
+- **Consequences:** External `PriconneRe-TL` indexing matches actual runtime keys without BOM or `\uXXXX` drift, and unverified `//` or `%3D` hazards can never silently corrupt compiled output.
