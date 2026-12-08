@@ -10,10 +10,12 @@ from typing import Any, NoReturn
 
 from mimi import __version__
 from mimi.config import reject_link_components
+from mimi.delta.engine import get_state_status, ingest_master_snapshot
 from mimi.exit_codes import CliUsageError, ExitCode, MimiError
+from mimi.extract.export_jsonl import export_snapshot_jsonl
 from mimi.masterio.readonly import open_master_readonly
 from mimi.masterio.schema_probe import load_profile_spec, probe_derived_schema
-from mimi.state.db import init_state_db
+from mimi.state.db import init_state_db, open_state_db
 
 CONTRACT_VERSION = 1
 
@@ -170,7 +172,7 @@ def _build_parser() -> _MimiArgumentParser:
     init_parser = subparsers.add_parser(
         "init",
         command_label="init",
-        help="Initialize workspace and State DB.",
+        help="Initialize or migrate workspace and State DB.",
     )
     _add_shared_flags(init_parser, is_root=False)
     init_parser.set_defaults(handler=_cmd_init, command_label="init")
@@ -199,7 +201,7 @@ def _build_parser() -> _MimiArgumentParser:
         "--profile",
         choices=("derived-v1",),
         default="derived-v1",
-        help="Adapter profile to verify (Stage 1 supports derived-v1).",
+        help="Adapter profile to verify (Stage 1-2 supports derived-v1).",
     )
     inspect_parser.add_argument(
         "--profile-config",
@@ -213,6 +215,70 @@ def _build_parser() -> _MimiArgumentParser:
         help="Run SQLite PRAGMA quick_check(2) on the read-only Master DB.",
     )
     inspect_parser.set_defaults(handler=_cmd_db_inspect, command_label="db inspect")
+
+    ingest_parser = subparsers.add_parser(
+        "ingest",
+        command_label="ingest",
+        help="Extract a finalized Master DB read-only and publish a Delta snapshot.",
+    )
+    _add_shared_flags(ingest_parser, is_root=False)
+    ingest_parser.add_argument(
+        "--master-db",
+        type=Path,
+        required=True,
+        help="Path to finalized read-only Master DB (e.g. master_cdb_derived.db).",
+    )
+    ingest_parser.add_argument(
+        "--profile",
+        choices=("derived-v1",),
+        default="derived-v1",
+        help="Adapter profile to extract (Stage 2 supports derived-v1).",
+    )
+    ingest_parser.add_argument(
+        "--profile-config",
+        type=Path,
+        default=None,
+        help="Optional explicit path to adapter anchor JSON config.",
+    )
+    ingest_parser.add_argument(
+        "--allow-mass-removal",
+        action="store_true",
+        help="Explicitly override the >20%% per-table mass-removal circuit breaker.",
+    )
+    ingest_parser.add_argument(
+        "--quick-check",
+        action="store_true",
+        help="Run SQLite PRAGMA quick_check(2) on the read-only Master DB.",
+    )
+    ingest_parser.set_defaults(handler=_cmd_ingest, command_label="ingest")
+
+    export_parser = subparsers.add_parser(
+        "export-jsonl",
+        command_label="export-jsonl",
+        help="Export a COMPLETE snapshot from State DB into a Kyouka-compatible JSONL file.",
+    )
+    _add_shared_flags(export_parser, is_root=False)
+    export_parser.add_argument(
+        "--output",
+        type=Path,
+        required=True,
+        help="Destination path for the exported UTF-8 JSONL file.",
+    )
+    export_parser.add_argument(
+        "--snapshot-id",
+        type=int,
+        default=None,
+        help="Specific COMPLETE snapshot_id to export (defaults to latest COMPLETE).",
+    )
+    export_parser.set_defaults(handler=_cmd_export_jsonl, command_label="export-jsonl")
+
+    status_parser = subparsers.add_parser(
+        "status",
+        command_label="status",
+        help="Report State DB snapshot, presence, and workflow counts.",
+    )
+    _add_shared_flags(status_parser, is_root=False)
+    status_parser.set_defaults(handler=_cmd_status, command_label="status")
 
     return parser
 
@@ -229,7 +295,6 @@ def _cmd_init(
     workspace = reject_link_components(Path(args.workspace))
     state_db_path = reject_link_components(_resolve_state_db_path(args))
 
-    # Validate State DB before creating workspace subdirectories if it points to an invalid path.
     summary = init_state_db(state_db_path)
 
     for subdir in ("state", "quarantine", "reports", "batches", "out"):
@@ -264,6 +329,65 @@ def _cmd_db_inspect(
     warnings = [w.to_dict() for w in report.warnings]
     artifacts = {"master_db": master_path}
     return summary, warnings, artifacts
+
+
+def _cmd_ingest(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    quarantine_dir = reject_link_components(Path(args.workspace) / "quarantine")
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+
+    conn = open_state_db(state_db_path, require_latest_schema=True)
+    try:
+        report = ingest_master_snapshot(
+            conn,
+            args.master_db,
+            profile_config_path=args.profile_config,
+            quarantine_dir=quarantine_dir,
+            allow_mass_removal=bool(args.allow_mass_removal),
+            run_quick_check=bool(args.quick_check),
+        )
+    finally:
+        conn.close()
+
+    artifacts = {
+        "state_db": str(state_db_path),
+        "master_db": str(Path(args.master_db).resolve()),
+    }
+    return report.to_summary_dict(), list(report.warnings), artifacts
+
+
+def _cmd_export_jsonl(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+    out_path = reject_link_components(Path(args.output))
+
+    conn = open_state_db(state_db_path, require_latest_schema=True)
+    try:
+        summary = export_snapshot_jsonl(conn, out_path, snapshot_id=args.snapshot_id)
+    finally:
+        conn.close()
+
+    artifacts = {
+        "state_db": str(state_db_path),
+        "jsonl": summary["output_path"],
+    }
+    return summary, [], artifacts
+
+
+def _cmd_status(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+    conn = open_state_db(state_db_path, require_latest_schema=True)
+    try:
+        summary = get_state_status(conn)
+    finally:
+        conn.close()
+
+    artifacts = {"state_db": str(state_db_path)}
+    return summary, [], artifacts
 
 
 def _detect_command_label(argv: list[str]) -> str:
@@ -307,7 +431,8 @@ def main(argv: list[str] | None = None) -> int:
         handler = getattr(args, "handler", None)
         if handler is None:
             raise CliUsageError(
-                "A subcommand is required (try `mimi init` or `mimi db inspect --master-db ...`).",
+                "A subcommand is required (try `mimi init`, `mimi db inspect`, "
+                "`mimi ingest`, `mimi export-jsonl`, or `mimi status`).",
                 error_code="MISSING_SUBCOMMAND",
             )
         command_label = str(getattr(args, "command_label", command_label))
