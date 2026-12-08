@@ -20,8 +20,12 @@ def build_synthetic_derived_db(
     if db_path.exists():
         db_path.unlink()
 
-    unit_skill_extra = f", {extra_unit_skill_col} INTEGER DEFAULT 0" if extra_unit_skill_col else ""
-    skill_data_extra = f", {extra_skill_action_col} INTEGER DEFAULT 0" if extra_skill_action_col else ""
+    unit_skill_extra = (
+        f", {extra_unit_skill_col} INTEGER DEFAULT 0" if extra_unit_skill_col else ""
+    )
+    skill_data_extra = (
+        f", {extra_skill_action_col} INTEGER DEFAULT 0" if extra_skill_action_col else ""
+    )
 
     tables: dict[str, str] = {
         "unit_data": (
@@ -127,13 +131,23 @@ def build_synthetic_derived_db(
         if "unit_data" in tables and wrong_pk_table != "unit_data":
             conn.execute(
                 "INSERT INTO unit_data(unit_id, unit_name, comment) VALUES (?, ?, ?);",
-                (100101, "\u30c6\u30b9\u30c8\u30e6\u30cb\u30c3\u30c8", "\u3053\u3093\u306b\u3061\u306f"),
+                (
+                    100101,
+                    "\u30c6\u30b9\u30c8\u30e6\u30cb\u30c3\u30c8",
+                    "\u3053\u3093\u306b\u3061\u306f",
+                ),
             )
         if "skill_data" in tables and wrong_pk_table != "skill_data":
             conn.execute(
                 "INSERT INTO skill_data(skill_id, name, description, action_1, action_2) "
                 "VALUES (?, ?, ?, ?, ?);",
-                (1001001, "\u30c6\u30b9\u30c8\u30b9\u30ad\u30eb", "\u30c6\u30b9\u30c8", 100100101, 0),
+                (
+                    1001001,
+                    "\u30c6\u30b9\u30c8\u30b9\u30ad\u30eb",
+                    "\u30c6\u30b9\u30c8",
+                    100100101,
+                    0,
+                ),
             )
         if "room_unit_comments" in tables and wrong_pk_table != "room_unit_comments":
             conn.execute(

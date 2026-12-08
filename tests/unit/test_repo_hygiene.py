@@ -22,7 +22,10 @@ def test_hygiene_passes_clean_ascii_escape_repo(tmp_path: Path) -> None:
     (tmp_path / "config").mkdir()
     (tmp_path / "DraftPlan").mkdir()
 
-    (tmp_path / "src" / "clean.py").write_text('SAMPLE = "\\u30c6\\u30b9\\u30c8"\n', encoding="utf-8")
+    (tmp_path / "src" / "clean.py").write_text(
+        'SAMPLE = "\\u30c6\\u30b9\\u30c8"\n',
+        encoding="utf-8",
+    )
     (tmp_path / "config" / "cfg.json").write_text('{"k": "\\u3042"}\n', encoding="utf-8")
     # DraftPlan historical notes are excluded from raw-JP text checks
     (tmp_path / "DraftPlan" / "notes.md").write_text("\u30c6\u30b9\u30c8\n", encoding="utf-8")

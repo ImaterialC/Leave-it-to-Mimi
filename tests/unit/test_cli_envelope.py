@@ -75,7 +75,15 @@ def test_cli_json_sidecar_and_schema_drift_exit_codes(tmp_path: Path) -> None:
     ws = tmp_path / "ws"
     db_wal = build_synthetic_derived_db(tmp_path / "with_wal.db")
     Path(f"{db_wal}-wal").write_bytes(b"wal")
-    rc, env = _run_mimi("--json", "--workspace", str(ws), "db", "inspect", "--master-db", str(db_wal))
+    rc, env = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "db",
+        "inspect",
+        "--master-db",
+        str(db_wal),
+    )
     assert rc == ExitCode.MASTER_DB_ERROR
     assert env["errors"][0]["code"] == "MASTER_DB_SIDECAR_PRESENT"
 
