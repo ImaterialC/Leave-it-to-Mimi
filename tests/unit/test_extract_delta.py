@@ -69,7 +69,8 @@ def test_db_text_normalization_per_field_policy_and_signatures() -> None:
     assert extract_placeholder_signature("{{A}}") != extract_placeholder_signature("{A}")
     assert extract_placeholder_signature("{{A}}") != extract_placeholder_signature("{{A}")
 
-    assert json.loads(extract_tag_signature("[b]Bold[/b] [FF00AA]Red[-] <color=#fff>X</color>")) == [
+    tag_sample = "[b]Bold[/b] [FF00AA]Red[-] <color=#fff>X</color>"
+    assert json.loads(extract_tag_signature(tag_sample)) == [
         "[b]",
         "[/b]",
         "[FF00AA]",

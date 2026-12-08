@@ -168,7 +168,12 @@ def probe_derived_schema(
     dynamic_slots: dict[str, list[str]] = {}
     warnings: list[DriftWarning] = []
 
-    def _check_required_cols(table_name: str, table_spec: dict[str, Any], *, required: bool) -> bool:
+    def _check_required_cols(
+        table_name: str,
+        table_spec: dict[str, Any],
+        *,
+        required: bool,
+    ) -> bool:
         req_cols = [str(c) for c in table_spec.get("required_columns", [])]
         if not req_cols:
             return True
