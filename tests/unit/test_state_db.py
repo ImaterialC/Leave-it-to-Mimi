@@ -24,6 +24,7 @@ from mimi.state.db import LATEST_SCHEMA_VERSION, init_state_db, open_state_db, q
 EXPECTED_STAGE2_TABLES = {
     "schema_meta",
     "schema_migrations",
+    "ingest_leases",
     "master_snapshots",
     "snapshot_tables",
     "entries",
@@ -80,6 +81,63 @@ def test_init_and_open_state_db_stage2_schema(tmp_path: Path) -> None:
                 "INSERT INTO master_snapshots"
                 "(status, db_sha256, schema_fingerprint, adapter_profile, run_hash, created_at) "
                 "VALUES ('COMPLETE', 'a', 'b', 'derived-v1', 'run_1', '2026-12-08T00:00:02Z');"
+            )
+    finally:
+        conn.close()
+
+
+def test_entry_unit_links_enforces_snapshot_entries_composite_fk(tmp_path: Path) -> None:
+    """PR #6 P2-1: entry_unit_links must reject (snapshot_id, entry_id) absent from snapshot."""
+    db_path = tmp_path / "state" / "mimi_state.sqlite3"
+    init_state_db(db_path)
+
+    conn = open_state_db(db_path, require_latest_schema=True)
+    try:
+        conn.execute(
+            "INSERT INTO master_snapshots("
+            "snapshot_id, status, db_sha256, schema_fingerprint, adapter_profile, "
+            "run_hash, created_at"
+            ") VALUES (1, 'COMPLETE', 'a', 'fa', 'derived-v1', 'r1', '2026-12-08T00:00:00Z');"
+        )
+        conn.execute(
+            "INSERT INTO master_snapshots("
+            "snapshot_id, status, db_sha256, schema_fingerprint, adapter_profile, "
+            "run_hash, created_at"
+            ") VALUES (2, 'COMPLETE', 'b', 'fb', 'derived-v1', 'r2', '2026-12-08T00:01:00Z');"
+        )
+        conn.execute(
+            "INSERT INTO units(unit_id, unit_name_jp, unit_name_en, folder_slug) "
+            "VALUES (100101, 'UnitA', NULL, 'unit_100101');"
+        )
+        conn.execute(
+            "INSERT INTO entries(entry_id, source_table, record_key, field_path) "
+            "VALUES ('e1', 'unit_data', 'unit_id=100101', 'unit_name');"
+        )
+        conn.execute(
+            "INSERT INTO source_versions("
+            "source_version_id, entry_id, raw_text, key_text, source_sha256, "
+            "placeholder_sig, tag_sig"
+            ") VALUES (1, 'e1', 'x', 'x', 'h', '[]', '[]');"
+        )
+        # Entry e1 belongs ONLY to snapshot 2, NOT snapshot 1
+        conn.execute(
+            "INSERT INTO snapshot_entries("
+            "snapshot_id, entry_id, source_version_id, raw_text, routing_scope, "
+            "context_sha256, context_json"
+            ") VALUES (2, 'e1', 1, 'x', 'SINGLE_UNIT', 'ctx', '{}');"
+        )
+
+        # Valid link on snapshot 2 succeeds
+        conn.execute(
+            "INSERT INTO entry_unit_links(snapshot_id, entry_id, unit_id, relation_type) "
+            "VALUES (2, 'e1', 100101, 'unit_data');"
+        )
+
+        # Invalid link on snapshot 1 (where e1 is not in snapshot_entries) is rejected by FK
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO entry_unit_links(snapshot_id, entry_id, unit_id, relation_type) "
+                "VALUES (1, 'e1', 100101, 'unit_data');"
             )
     finally:
         conn.close()
@@ -328,7 +386,6 @@ def test_corrupt_and_unreadable_config_return_exit_6(
     assert quarantined.parent == q_dir
     assert ":" not in quarantined.name
 
-    # Unreadable config (OSError on read_text) -> Exit 6
     unreadable = tmp_path / "unreadable.json"
     unreadable.write_text('{"ok": true}', encoding="utf-8")
     real_read_text = Path.read_text
@@ -344,7 +401,6 @@ def test_corrupt_and_unreadable_config_return_exit_6(
     assert read_exc.value.exit_code == ExitCode.CORRUPT_STATE_OR_CONFIG
     assert read_exc.value.error_code == "CONFIG_READ_ERROR"
 
-    # PR #4 P2-8: Early OSError during reject_link_components() -> Exit 6 (never raw Exit 1)
     def _deny_link_walk(_path: Path):
         raise PermissionError("simulated early path inspection denial")
 

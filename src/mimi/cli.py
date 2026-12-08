@@ -365,7 +365,12 @@ def _cmd_export_jsonl(
 
     conn = open_state_db(state_db_path, require_latest_schema=True)
     try:
-        summary = export_snapshot_jsonl(conn, out_path, snapshot_id=args.snapshot_id)
+        summary = export_snapshot_jsonl(
+            conn,
+            out_path,
+            snapshot_id=args.snapshot_id,
+            protected_db_path=state_db_path,
+        )
     finally:
         conn.close()
 

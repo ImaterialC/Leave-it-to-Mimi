@@ -104,16 +104,42 @@ def _declared_pk_columns(conn: sqlite3.Connection, table_name: str) -> tuple[lis
     return all_cols, [name for _, name in pk_cols]
 
 
+def _resolve_field_policies(
+    profile_spec: dict[str, Any],
+    table_name: str,
+) -> list[tuple[str, bool]]:
+    """Return `(field_name, unescape_db_newlines)` pairs from profile_spec or defaults."""
+    table_spec: dict[str, Any] = {}
+    for section in ("required_tables", "optional_tables"):
+        sec_map = profile_spec.get(section, {})
+        if isinstance(sec_map, dict) and table_name in sec_map:
+            table_spec = dict(sec_map[table_name])
+            break
+
+    configured = table_spec.get("text_fields")
+    if isinstance(configured, dict) and configured:
+        policies: list[tuple[str, bool]] = []
+        for field_name, cfg in configured.items():
+            unescape = True
+            if isinstance(cfg, dict) and "unescape_db_newlines" in cfg:
+                unescape = bool(cfg["unescape_db_newlines"])
+            policies.append((str(field_name), unescape))
+        return policies
+
+    return [(col, True) for col in DERIVED_V1_TEXT_FIELDS.get(table_name, ())]
+
+
 def _extract_table(
     conn: sqlite3.Connection,
     *,
     table_name: str,
-    candidate_fields: tuple[str, ...],
+    field_policies: list[tuple[str, bool]],
     graph: RelationGraph,
 ) -> tuple[TableExtractionSummary, list[ExtractedEntry]]:
     all_cols, pk_cols = _declared_pk_columns(conn, table_name)
     all_col_set = set(all_cols)
-    text_fields = [col for col in candidate_fields if col in all_col_set]
+    active_policies = [(col, unescape) for col, unescape in field_policies if col in all_col_set]
+    text_fields = [col for col, _ in active_policies]
 
     needed_cols: list[str] = []
     for col in [*pk_cols, "unit_id", "skill_id", "action_id", *text_fields]:
@@ -138,11 +164,14 @@ def _extract_table(
         pk_hasher.update(b"\n")
 
         context = graph.resolve_context(table_name, row_dict)
-        for field_path in text_fields:
+        for field_path, unescape_newlines in active_policies:
             raw_val = row_dict.get(field_path)
             if not is_extractable_text(raw_val):
                 continue
-            normalized = normalize_db_text(str(raw_val))
+            normalized = normalize_db_text(
+                str(raw_val),
+                unescape_db_newlines=unescape_newlines,
+            )
             entry_id = compute_entry_id(table_name, record_key, field_path)
             entry = ExtractedEntry(
                 entry_id=entry_id,
@@ -196,27 +225,43 @@ def extract_derived_v1(
         graph = RelationGraph.from_connection(handle.connection)
 
         present_tables = set(probe.required_tables_verified) | set(probe.optional_tables_present)
-        ordered_tables = sorted(t for t in DERIVED_V1_TEXT_FIELDS if t in present_tables)
+        candidate_tables = set(DERIVED_V1_TEXT_FIELDS)
+        for sec in ("required_tables", "optional_tables"):
+            sec_map = profile_spec.get(sec, {})
+            if isinstance(sec_map, dict):
+                for tbl_name, tbl_cfg in sec_map.items():
+                    if isinstance(tbl_cfg, dict) and tbl_cfg.get("text_fields"):
+                        candidate_tables.add(str(tbl_name))
+
+        ordered_tables = sorted(t for t in candidate_tables if t in present_tables)
 
         table_summaries: list[TableExtractionSummary] = []
         all_entries: list[ExtractedEntry] = []
 
         for table_name in ordered_tables:
+            field_policies = _resolve_field_policies(profile_spec, table_name)
+            if not field_policies:
+                continue
             summary, table_entries = _extract_table(
                 handle.connection,
                 table_name=table_name,
-                candidate_fields=DERIVED_V1_TEXT_FIELDS[table_name],
+                field_policies=field_policies,
                 graph=graph,
             )
             table_summaries.append(summary)
             all_entries.extend(table_entries)
 
+        policy_digest = hashlib.sha256(
+            json.dumps(profile_spec, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+            .encode("utf-8")
+        ).hexdigest()
         run_hash_input = "|".join(
             (
                 EXTRACTOR_VERSION,
                 probe.profile_id,
                 handle.sha256,
                 probe.schema_fingerprint,
+                policy_digest,
             )
         )
         run_hash = hashlib.sha256(run_hash_input.encode("utf-8")).hexdigest()

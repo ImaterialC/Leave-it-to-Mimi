@@ -3,12 +3,78 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
+import stat
 from pathlib import Path
 from typing import Any
 
-from mimi.config import write_atomic_text
+from mimi.config import reject_link_components, write_atomic_text
 from mimi.exit_codes import CliUsageError
+from mimi.state.db import STATE_SIDECAR_SUFFIXES
+
+
+def _normalize_path_key(path: Path) -> set[str]:
+    """Return normalized case-folded path strings (abspath and resolved) for comparison."""
+    keys: set[str] = set()
+    abs_str = os.path.abspath(os.fspath(path))
+    keys.add(os.path.normcase(abs_str))
+    try:
+        resolved_str = os.fspath(path.resolve(strict=False))
+        keys.add(os.path.normcase(resolved_str))
+    except OSError:
+        pass
+    return keys
+
+
+def _collect_protected_state_db_keys(
+    conn: sqlite3.Connection,
+    protected_db_path: Path | None,
+) -> set[str]:
+    db_paths: list[Path] = []
+    if protected_db_path is not None:
+        db_paths.append(Path(protected_db_path))
+
+    for _seq, _name, raw_file in conn.execute("PRAGMA database_list;").fetchall():
+        if raw_file:
+            db_paths.append(Path(str(raw_file)))
+
+    protected_keys: set[str] = set()
+    for base_path in db_paths:
+        protected_keys.update(_normalize_path_key(base_path))
+        base_str = os.fspath(base_path)
+        for suffix in STATE_SIDECAR_SUFFIXES:
+            protected_keys.update(_normalize_path_key(Path(f"{base_str}{suffix}")))
+    return protected_keys
+
+
+def ensure_safe_export_destination(
+    conn: sqlite3.Connection,
+    output_path: Path,
+    *,
+    protected_db_path: Path | None = None,
+) -> Path:
+    """Reject export destinations that target an open State DB, its sidecars, or a directory."""
+    safe_out = reject_link_components(output_path)
+
+    if safe_out.exists():
+        st = safe_out.lstat()
+        if not stat.S_ISREG(st.st_mode):
+            raise CliUsageError(
+                f"Export output path is not a regular file: {safe_out}",
+                error_code="EXPORT_NOT_REGULAR_FILE",
+                detail={"output_path": str(safe_out)},
+            )
+
+    protected_keys = _collect_protected_state_db_keys(conn, protected_db_path)
+    out_keys = _normalize_path_key(safe_out)
+    if out_keys & protected_keys:
+        raise CliUsageError(
+            f"Refusing to overwrite State DB or SQLite sidecar with JSONL export: {safe_out}",
+            error_code="EXPORT_OVERWRITES_STATE_DB",
+            detail={"output_path": str(safe_out)},
+        )
+    return safe_out
 
 
 def _resolve_complete_snapshot_id(
@@ -52,10 +118,15 @@ def export_snapshot_jsonl(
     output_path: str | Path,
     *,
     snapshot_id: int | None = None,
+    protected_db_path: Path | None = None,
 ) -> dict[str, Any]:
     """Export all entries from a COMPLETE snapshot into an atomically written UTF-8 JSONL file."""
+    safe_out = ensure_safe_export_destination(
+        conn,
+        Path(output_path),
+        protected_db_path=protected_db_path,
+    )
     target_snapshot_id = _resolve_complete_snapshot_id(conn, snapshot_id)
-    out_path = Path(output_path)
 
     rows = conn.execute(
         """
@@ -121,10 +192,10 @@ def export_snapshot_jsonl(
         lines.append(json.dumps(record, sort_keys=True, ensure_ascii=False))
 
     content = ("\n".join(lines) + "\n") if lines else ""
-    write_atomic_text(out_path, content, encoding="utf-8", newline="\n")
+    write_atomic_text(safe_out, content, encoding="utf-8", newline="\n")
 
     return {
         "snapshot_id": target_snapshot_id,
         "record_count": len(lines),
-        "output_path": str(out_path.resolve()),
+        "output_path": str(safe_out.resolve()),
     }

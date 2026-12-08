@@ -1,28 +1,32 @@
 """Two-transaction `PREPARING -> COMPLETE` Delta engine (RFC-0001 §3.3-§3.5, ADR-0003).
 
 Invariants enforced:
-- Startup sweep marks any stale/crashed `PREPARING` snapshots as `FAILED`.
-- Baseline is strictly the latest `COMPLETE` snapshot (never `PREPARING` or `FAILED`).
-- Idempotent no-op: if `run_hash` already exists with `status = 'COMPLETE'`, returns
-  Exit 0 with `noop = True` and zero State DB mutations.
-- Mass-removal circuit breaker: per-table check against `ACTIVE` entries in the previous
-  `COMPLETE` snapshot (`prev_active >= 20 AND removed_count / prev_active > 0.20`).
-  Aborts with Exit 4 (`MassRemovalError`) before Tx 2 publication unless overridden.
+- Single-active-ingest lease (`ingest_leases`) acquired in Tx 1 BEFORE Master DB extraction
+  so extraction failures leave an explicit `FAILED` attempt record and live concurrent
+  ingests are never swept or corrupted.
+- Startup sweep marks ONLY demonstrably abandoned `PREPARING` snapshots (no active
+  unexpired lease) as `FAILED`.
+- Duplicate `run_hash` detection, latest `COMPLETE` baseline load, mass-removal circuit
+  breaker evaluation, and `UPDATE master_snapshots ... WHERE status = 'PREPARING'`
+  all execute atomically inside Tx 2's `BEGIN IMMEDIATE` write lock.
+- Manually `ARCHIVED` entries are NEVER automatically resurrected to `ACTIVE` by ingestion.
 - `UNCHANGED` is defined by exact `key_text` equality (`source_version_id`); raw SQLite
   representation changes log `RAW_REPRESENTATION_DRIFT` while preserving approvals.
-- `CONTEXT_CHANGED` demotes `APPROVED`/`REVIEWED -> DRAFTED` so stale approvals cannot
-  remain compile-eligible.
-- Tx 2 publishes `COMPLETE` status, `snapshot_tables`, `snapshot_entries`,
-  `entry_unit_links`, presence updates, and `entry_work` transitions atomically, then
-  verifies `PRAGMA integrity_check`.
+- `CONTEXT_CHANGED` demotes `APPROVED`/`REVIEWED -> DRAFTED` whenever owner/scope or RF
+  replacement metadata changes.
+- Post-ingest verification executes both `PRAGMA integrity_check` and
+  `PRAGMA foreign_key_check`.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
+import uuid
 from collections import defaultdict
 from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -42,6 +46,7 @@ from mimi.state.transitions import (
 
 MASS_REMOVAL_MIN_PREV_ACTIVE = 20
 MASS_REMOVAL_RATIO_THRESHOLD = 0.20
+DEFAULT_LEASE_TTL_SECONDS = 300
 
 
 @dataclass(frozen=True)
@@ -64,6 +69,7 @@ class DeltaIngestReport:
     modified_count: int
     removed_count: int
     restored_count: int
+    archived_preserved_count: int
     warnings: list[dict[str, Any]]
 
     def to_summary_dict(self) -> dict[str, Any]:
@@ -85,6 +91,7 @@ class DeltaIngestReport:
                 "modified": self.modified_count,
                 "removed": self.removed_count,
                 "restored": self.restored_count,
+                "archived_preserved": self.archived_preserved_count,
             },
         }
 
@@ -100,36 +107,46 @@ class _BaselineEntry:
     presence: str
 
 
+def _utc_plus_seconds_iso(seconds: int) -> str:
+    return (datetime.now(UTC) + timedelta(seconds=seconds)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def sweep_abandoned_preparing_snapshots(
     conn: sqlite3.Connection,
     *,
     now_utc: str | None = None,
 ) -> list[int]:
-    """Mark all stale `PREPARING` snapshots as `FAILED` inside the active transaction."""
+    """Mark demonstrably abandoned `PREPARING` snapshots (no active lease) as `FAILED`."""
     ts = now_utc or utc_now_iso()
     stale_ids = [
         int(row[0])
         for row in conn.execute(
             "SELECT snapshot_id FROM master_snapshots "
-            "WHERE status = 'PREPARING' ORDER BY snapshot_id ASC;"
+            "WHERE status = 'PREPARING' "
+            "  AND snapshot_id NOT IN ("
+            "      SELECT snapshot_id FROM ingest_leases WHERE expires_at > ?"
+            "  ) "
+            "ORDER BY snapshot_id ASC;",
+            (ts,),
         ).fetchall()
     ]
     for sid in stale_ids:
-        conn.execute(
+        cur = conn.execute(
             "UPDATE master_snapshots SET status = 'FAILED', completed_at = ? "
-            "WHERE snapshot_id = ?;",
+            "WHERE snapshot_id = ? AND status = 'PREPARING';",
             (ts, sid),
         )
-        record_state_event(
-            conn,
-            entity_type="master_snapshot",
-            entity_id=str(sid),
-            from_state="PREPARING",
-            to_state="FAILED",
-            actor="delta",
-            reason="ABANDONED_PREPARING_SWEEP",
-            created_at=ts,
-        )
+        if cur.rowcount == 1:
+            record_state_event(
+                conn,
+                entity_type="master_snapshot",
+                entity_id=str(sid),
+                from_state="PREPARING",
+                to_state="FAILED",
+                actor="delta",
+                reason="ABANDONED_PREPARING_SWEEP",
+                created_at=ts,
+            )
     return stale_ids
 
 
@@ -141,32 +158,39 @@ def _rollback_quietly(conn: sqlite3.Connection) -> None:
         pass
 
 
-def _mark_snapshot_failed(
+def _abort_preparing_snapshot(
     conn: sqlite3.Connection,
     *,
     snapshot_id: int,
+    owner_token: str,
     reason: str,
     detail: dict[str, Any] | None = None,
 ) -> None:
+    """Mark an owned `PREPARING` snapshot `FAILED` and release its lease if still owned."""
     ts = utc_now_iso()
     conn.execute("BEGIN IMMEDIATE;")
     try:
-        conn.execute(
+        cur = conn.execute(
             "UPDATE master_snapshots SET status = 'FAILED', completed_at = ? "
-            "WHERE snapshot_id = ?;",
+            "WHERE snapshot_id = ? AND status = 'PREPARING';",
             (ts, snapshot_id),
         )
-        record_state_event(
-            conn,
-            entity_type="master_snapshot",
-            entity_id=str(snapshot_id),
-            from_state="PREPARING",
-            to_state="FAILED",
-            actor="delta",
-            reason=reason,
-            detail=detail,
-            created_at=ts,
+        conn.execute(
+            "DELETE FROM ingest_leases WHERE lease_id = 1 AND owner_token = ?;",
+            (owner_token,),
         )
+        if cur.rowcount == 1:
+            record_state_event(
+                conn,
+                entity_type="master_snapshot",
+                entity_id=str(snapshot_id),
+                from_state="PREPARING",
+                to_state="FAILED",
+                actor="delta",
+                reason=reason,
+                detail=detail,
+                created_at=ts,
+            )
         conn.execute("COMMIT;")
     except Exception:
         _rollback_quietly(conn)
@@ -345,78 +369,51 @@ def _handle_context_change_on_existing_work(
         )
 
 
-def ingest_master_snapshot(
-    state_conn: sqlite3.Connection,
-    master_db_path: str | Path,
-    *,
-    profile_config_path: Path | None = None,
-    quarantine_dir: Path | None = None,
-    allow_mass_removal: bool = False,
-    run_quick_check: bool = False,
-) -> DeltaIngestReport:
-    """Extract a Master DB read-only and publish a `COMPLETE` snapshot via two transactions."""
-    bundle = extract_derived_v1(
-        master_db_path,
-        profile_config_path=profile_config_path,
-        quarantine_dir=quarantine_dir,
-        run_quick_check=run_quick_check,
-    )
-    return _publish_extraction_bundle(
-        state_conn,
-        bundle,
-        allow_mass_removal=allow_mass_removal,
-    )
-
-
-def _publish_extraction_bundle(
+def _acquire_preparing_lease(
     conn: sqlite3.Connection,
-    bundle: ExtractionBundle,
     *,
-    allow_mass_removal: bool,
-) -> DeltaIngestReport:
-    warnings_dicts = [w.to_dict() for w in bundle.warnings]
+    master_db_path: Path,
+    owner_token: str,
+    lease_ttl_seconds: int,
+) -> tuple[int, int]:
+    """Tx 1: Acquire singleton ingest lease, sweep abandoned PREPARING rows, insert PREPARING."""
+    if lease_ttl_seconds <= 0:
+        raise ValueError("lease_ttl_seconds must be positive.")
 
-    # --- Tx 1: Sweep stale PREPARING snapshots, check idempotent no-op, create PREPARING row ---
     now_tx1 = utc_now_iso()
-    abandoned_swept: list[int] = []
-    snapshot_id: int | None = None
+    expires_at = _utc_plus_seconds_iso(lease_ttl_seconds)
+
     try:
         conn.execute("BEGIN IMMEDIATE;")
-        abandoned_swept = sweep_abandoned_preparing_snapshots(conn, now_utc=now_tx1)
-
-        existing = conn.execute(
-            "SELECT snapshot_id FROM master_snapshots "
-            "WHERE run_hash = ? AND status = 'COMPLETE' LIMIT 1;",
-            (bundle.run_hash,),
+        lease_row = conn.execute(
+            "SELECT owner_token, snapshot_id, expires_at FROM ingest_leases WHERE lease_id = 1;"
         ).fetchone()
-        if existing is not None:
-            conn.execute("COMMIT;")
-            return DeltaIngestReport(
-                snapshot_id=int(existing[0]),
-                baseline_snapshot_id=int(existing[0]),
-                noop=True,
-                abandoned_swept=len(abandoned_swept),
-                master_db_sha256=bundle.master_db_sha256,
-                schema_fingerprint=bundle.schema_fingerprint,
-                run_hash=bundle.run_hash,
-                profile_id=bundle.profile_id,
-                total_extracted=len(bundle.entries),
-                new_count=0,
-                unchanged_count=len(bundle.entries),
-                raw_drift_count=0,
-                context_changed_count=0,
-                modified_count=0,
-                removed_count=0,
-                restored_count=0,
-                warnings=warnings_dicts,
-            )
+        if lease_row is not None:
+            active_owner = str(lease_row[0])
+            active_sid = int(lease_row[1])
+            active_expires = str(lease_row[2])
+            if active_expires > now_tx1:
+                conn.execute("ROLLBACK;")
+                raise StateDBBusyError(
+                    f"Another ingest is already active (snapshot_id={active_sid}, "
+                    f"owner={active_owner}, expires_at={active_expires}).",
+                    error_code="INGEST_LEASE_BUSY",
+                    detail={
+                        "active_owner": active_owner,
+                        "active_snapshot_id": active_sid,
+                        "expires_at": active_expires,
+                    },
+                )
+            # Expired lease: clear it so its abandoned PREPARING snapshot can be swept.
+            conn.execute("DELETE FROM ingest_leases WHERE lease_id = 1;")
 
-        provenance_json = json.dumps(
+        abandoned = sweep_abandoned_preparing_snapshots(conn, now_utc=now_tx1)
+
+        provisional_run_hash = f"preparing:{owner_token}"
+        provisional_prov = json.dumps(
             {
-                "master_db_path": bundle.master_db_path,
-                "master_db_size_bytes": bundle.master_db_size_bytes,
-                "table_count": len(bundle.tables),
-                "entry_count": len(bundle.entries),
+                "master_db_path": str(master_db_path),
+                "owner_token": owner_token,
             },
             sort_keys=True,
             separators=(",", ":"),
@@ -426,19 +423,19 @@ def _publish_extraction_bundle(
             "INSERT INTO master_snapshots("
             "status, db_sha256, schema_fingerprint, adapter_profile, "
             "provenance_json, run_hash, created_at"
-            ") VALUES ('PREPARING', ?, ?, ?, ?, ?, ?);",
-            (
-                bundle.master_db_sha256,
-                bundle.schema_fingerprint,
-                bundle.profile_id,
-                provenance_json,
-                bundle.run_hash,
-                now_tx1,
-            ),
+            ") VALUES ('PREPARING', '', '', 'pending', ?, ?, ?);",
+            (provisional_prov, provisional_run_hash, now_tx1),
         )
         if cur.lastrowid is None:
             raise RuntimeError("Failed to obtain snapshot_id for PREPARING snapshot.")
         snapshot_id = int(cur.lastrowid)
+
+        conn.execute(
+            "INSERT INTO ingest_leases("
+            "lease_id, owner_token, snapshot_id, acquired_at, expires_at"
+            ") VALUES (1, ?, ?, ?, ?);",
+            (owner_token, snapshot_id, now_tx1, expires_at),
+        )
         record_state_event(
             conn,
             entity_type="master_snapshot",
@@ -447,10 +444,14 @@ def _publish_extraction_bundle(
             to_state="PREPARING",
             actor="delta",
             reason="INGEST_STARTED",
-            detail={"run_hash": bundle.run_hash, "db_sha256": bundle.master_db_sha256},
+            detail={"owner_token": owner_token, "master_db_path": str(master_db_path)},
             created_at=now_tx1,
         )
         conn.execute("COMMIT;")
+        return snapshot_id, len(abandoned)
+    except StateDBBusyError:
+        _rollback_quietly(conn)
+        raise
     except sqlite3.OperationalError as exc:
         _rollback_quietly(conn)
         if is_busy_error(exc):
@@ -463,34 +464,115 @@ def _publish_extraction_bundle(
         _rollback_quietly(conn)
         raise
 
-    assert snapshot_id is not None
 
-    # --- Baseline & Mass-Removal Circuit Breaker (evaluated privately before Tx 2) ---
-    baseline_id, baseline = _load_latest_complete_baseline(conn)
-    extracted_ids = {entry.entry_id for entry in bundle.entries}
+def ingest_master_snapshot(
+    state_conn: sqlite3.Connection,
+    master_db_path: str | Path,
+    *,
+    profile_config_path: Path | None = None,
+    quarantine_dir: Path | None = None,
+    allow_mass_removal: bool = False,
+    run_quick_check: bool = False,
+    lease_ttl_seconds: int = DEFAULT_LEASE_TTL_SECONDS,
+    owner_token: str | None = None,
+) -> DeltaIngestReport:
+    """Acquire lease + PREPARING attempt, extract Master DB read-only, and publish atomically."""
+    resolved_owner = owner_token or f"pid:{os.getpid()}:{uuid.uuid4().hex}"
+    snapshot_id, abandoned_swept = _acquire_preparing_lease(
+        state_conn,
+        master_db_path=Path(master_db_path),
+        owner_token=resolved_owner,
+        lease_ttl_seconds=lease_ttl_seconds,
+    )
 
-    if baseline_id is not None and not allow_mass_removal:
-        tripped = _check_mass_removal_breaker(baseline, extracted_ids)
-        if tripped:
-            _mark_snapshot_failed(
-                conn,
+    try:
+        bundle = extract_derived_v1(
+            master_db_path,
+            profile_config_path=profile_config_path,
+            quarantine_dir=quarantine_dir,
+            run_quick_check=run_quick_check,
+        )
+    except BaseException as exc:
+        try:
+            _abort_preparing_snapshot(
+                state_conn,
                 snapshot_id=snapshot_id,
-                reason="MASS_REMOVAL_BREAKER_TRIPPED",
-                detail={"baseline_snapshot_id": baseline_id, "tripped_tables": tripped},
+                owner_token=resolved_owner,
+                reason="EXTRACTION_FAILED",
+                detail={"error": f"{type(exc).__name__}: {exc}"},
             )
-            raise MassRemovalError(
-                f"Mass-removal circuit breaker tripped on {len(tripped)} table(s); "
-                f"snapshot {snapshot_id} marked FAILED with zero removals committed "
-                f"(pass --allow-mass-removal to override).",
-                detail={
-                    "snapshot_id": snapshot_id,
-                    "baseline_snapshot_id": baseline_id,
-                    "tripped_tables": tripped,
-                },
-            )
+        except sqlite3.Error:
+            pass
+        raise
 
-    # --- Tx 2: Single Atomic Publication Boundary (PREPARING -> COMPLETE) ---
+    return _publish_extraction_bundle_tx2(
+        state_conn,
+        bundle,
+        snapshot_id=snapshot_id,
+        owner_token=resolved_owner,
+        abandoned_swept=abandoned_swept,
+        allow_mass_removal=allow_mass_removal,
+    )
+
+
+def _verify_active_lease_and_preparing(
+    conn: sqlite3.Connection,
+    *,
+    snapshot_id: int,
+    owner_token: str,
+) -> None:
+    lease_row = conn.execute(
+        "SELECT owner_token, snapshot_id FROM ingest_leases WHERE lease_id = 1;"
+    ).fetchone()
+    if (
+        lease_row is None
+        or str(lease_row[0]) != owner_token
+        or int(lease_row[1]) != snapshot_id
+    ):
+        raise StateDBBusyError(
+            f"Ingest lease for snapshot {snapshot_id} (owner={owner_token}) was lost before Tx 2.",
+            error_code="INGEST_LEASE_LOST",
+            detail={"snapshot_id": snapshot_id, "owner_token": owner_token},
+        )
+
+    snap_row = conn.execute(
+        "SELECT status FROM master_snapshots WHERE snapshot_id = ?;",
+        (snapshot_id,),
+    ).fetchone()
+    if snap_row is None or str(snap_row[0]) != "PREPARING":
+        actual = str(snap_row[0]) if snap_row is not None else "MISSING"
+        raise StateDBBusyError(
+            f"Snapshot {snapshot_id} is no longer PREPARING (actual={actual}); aborting Tx 2.",
+            error_code="INGEST_LEASE_LOST",
+            detail={"snapshot_id": snapshot_id, "actual_status": actual},
+        )
+
+
+def _publish_extraction_bundle_tx2(
+    conn: sqlite3.Connection,
+    bundle: ExtractionBundle,
+    *,
+    snapshot_id: int,
+    owner_token: str,
+    abandoned_swept: int,
+    allow_mass_removal: bool,
+) -> DeltaIngestReport:
+    warnings_dicts = [w.to_dict() for w in bundle.warnings]
     now_tx2 = utc_now_iso()
+    provenance_json = json.dumps(
+        {
+            "master_db_path": bundle.master_db_path,
+            "master_db_size_bytes": bundle.master_db_size_bytes,
+            "owner_token": owner_token,
+            "table_count": len(bundle.tables),
+            "entry_count": len(bundle.entries),
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+    )
+
+    baseline_id: int | None = None
     new_count = 0
     unchanged_count = 0
     raw_drift_count = 0
@@ -498,10 +580,118 @@ def _publish_extraction_bundle(
     modified_count = 0
     removed_count = 0
     restored_count = 0
+    archived_preserved_count = 0
 
     try:
         conn.execute("BEGIN IMMEDIATE;")
 
+        # 1. Verify we still own the ingest lease and our snapshot is still PREPARING.
+        _verify_active_lease_and_preparing(
+            conn,
+            snapshot_id=snapshot_id,
+            owner_token=owner_token,
+        )
+
+        # 2. Recheck duplicate COMPLETE run_hash strictly under the Tx 2 write lock.
+        existing = conn.execute(
+            "SELECT snapshot_id FROM master_snapshots "
+            "WHERE run_hash = ? AND status = 'COMPLETE' LIMIT 1;",
+            (bundle.run_hash,),
+        ).fetchone()
+        if existing is not None:
+            existing_id = int(existing[0])
+            conn.execute(
+                "DELETE FROM ingest_leases WHERE lease_id = 1 AND owner_token = ?;",
+                (owner_token,),
+            )
+            conn.execute(
+                "DELETE FROM master_snapshots WHERE snapshot_id = ? AND status = 'PREPARING';",
+                (snapshot_id,),
+            )
+            record_state_event(
+                conn,
+                entity_type="master_snapshot",
+                entity_id=str(existing_id),
+                from_state="COMPLETE",
+                to_state="COMPLETE",
+                actor="delta",
+                reason="INGEST_IDEMPOTENT_NOOP",
+                detail={"run_hash": bundle.run_hash, "discarded_preparing_id": snapshot_id},
+                created_at=now_tx2,
+            )
+            conn.execute("COMMIT;")
+            return DeltaIngestReport(
+                snapshot_id=existing_id,
+                baseline_snapshot_id=existing_id,
+                noop=True,
+                abandoned_swept=abandoned_swept,
+                master_db_sha256=bundle.master_db_sha256,
+                schema_fingerprint=bundle.schema_fingerprint,
+                run_hash=bundle.run_hash,
+                profile_id=bundle.profile_id,
+                total_extracted=len(bundle.entries),
+                new_count=0,
+                unchanged_count=len(bundle.entries),
+                raw_drift_count=0,
+                context_changed_count=0,
+                modified_count=0,
+                removed_count=0,
+                restored_count=0,
+                archived_preserved_count=0,
+                warnings=warnings_dicts,
+            )
+
+        # 3. Load latest COMPLETE baseline & evaluate mass-removal breaker inside Tx 2 lock.
+        baseline_id, baseline = _load_latest_complete_baseline(conn)
+        extracted_ids = {entry.entry_id for entry in bundle.entries}
+
+        if baseline_id is not None and not allow_mass_removal:
+            tripped = _check_mass_removal_breaker(baseline, extracted_ids)
+            if tripped:
+                conn.execute(
+                    "UPDATE master_snapshots "
+                    "SET status = 'FAILED', db_sha256 = ?, schema_fingerprint = ?, "
+                    "    adapter_profile = ?, provenance_json = ?, run_hash = ?, "
+                    "    completed_at = ? "
+                    "WHERE snapshot_id = ? AND status = 'PREPARING';",
+                    (
+                        bundle.master_db_sha256,
+                        bundle.schema_fingerprint,
+                        bundle.profile_id,
+                        provenance_json,
+                        bundle.run_hash,
+                        now_tx2,
+                        snapshot_id,
+                    ),
+                )
+                conn.execute(
+                    "DELETE FROM ingest_leases WHERE lease_id = 1 AND owner_token = ?;",
+                    (owner_token,),
+                )
+                record_state_event(
+                    conn,
+                    entity_type="master_snapshot",
+                    entity_id=str(snapshot_id),
+                    from_state="PREPARING",
+                    to_state="FAILED",
+                    actor="delta",
+                    reason="MASS_REMOVAL_BREAKER_TRIPPED",
+                    detail={"baseline_snapshot_id": baseline_id, "tripped_tables": tripped},
+                    created_at=now_tx2,
+                )
+                conn.execute("COMMIT;")
+                raise MassRemovalError(
+                    f"Mass-removal circuit breaker tripped on {len(tripped)} table(s); "
+                    f"snapshot {snapshot_id} marked FAILED with zero removals committed "
+                    f"(pass --allow-mass-removal to override).",
+                    detail={
+                        "snapshot_id": snapshot_id,
+                        "baseline_snapshot_id": baseline_id,
+                        "tripped_tables": tripped,
+                    },
+                )
+
+        # 4. Publish units, snapshot_tables, entries, versions, links, work rows & COMPLETE.
         for unit in bundle.units:
             conn.execute(
                 "INSERT INTO units(unit_id, unit_name_jp, unit_name_en, folder_slug) "
@@ -572,7 +762,6 @@ def _publish_extraction_bundle(
             base_entry = baseline.get(entry.entry_id)
 
             if prior_presence is None:
-                # Brand-new entry
                 conn.execute(
                     "INSERT INTO entry_work("
                     "entry_id, source_version_id, workflow_state, selected_revision_id, "
@@ -594,8 +783,25 @@ def _publish_extraction_bundle(
                 new_count += 1
                 continue
 
-            if prior_presence in ("REMOVED", "ARCHIVED"):
-                # Entry previously removed/archived has returned
+            if prior_presence == "ARCHIVED":
+                # RFC-0001 §3.4: Manually ARCHIVED entries must NEVER auto-resurrect to ACTIVE.
+                existing_work = conn.execute(
+                    "SELECT workflow_state, context_sha256 FROM entry_work "
+                    "WHERE entry_id = ? AND source_version_id = ?;",
+                    (entry.entry_id, sv_id),
+                ).fetchone()
+                if existing_work is None:
+                    conn.execute(
+                        "INSERT INTO entry_work("
+                        "entry_id, source_version_id, workflow_state, selected_revision_id, "
+                        "context_sha256, updated_at"
+                        ") VALUES (?, ?, 'UNTRANSLATED', NULL, ?, ?);",
+                        (entry.entry_id, sv_id, entry.context.context_sha256, now_tx2),
+                    )
+                archived_preserved_count += 1
+                continue
+
+            if prior_presence == "REMOVED":
                 transition_entry_presence(
                     conn,
                     entry_id=entry.entry_id,
@@ -634,7 +840,6 @@ def _publish_extraction_bundle(
 
             # Existing ACTIVE entry
             if base_entry is not None and base_entry.source_version_id == sv_id:
-                # Exact key_text equality -> UNCHANGED (or CONTEXT_CHANGED / RAW_DRIFT)
                 if entry.raw_text != base_entry.raw_text:
                     raw_drift_count += 1
                     record_state_event(
@@ -666,7 +871,6 @@ def _publish_extraction_bundle(
                 else:
                     unchanged_count += 1
             else:
-                # key_text changed (or entry existed previously without baseline row) -> MODIFIED
                 existing_work = conn.execute(
                     "SELECT workflow_state, context_sha256 FROM entry_work "
                     "WHERE entry_id = ? AND source_version_id = ?;",
@@ -698,7 +902,6 @@ def _publish_extraction_bundle(
                         created_at=now_tx2,
                     )
                 else:
-                    # Source text reverted to a prior known source_version_id
                     if str(existing_work[1]) != entry.context.context_sha256:
                         _handle_context_change_on_existing_work(
                             conn,
@@ -740,10 +943,31 @@ def _publish_extraction_bundle(
                 )
                 removed_count += 1
 
+        pub_cur = conn.execute(
+            "UPDATE master_snapshots "
+            "SET status = 'COMPLETE', db_sha256 = ?, schema_fingerprint = ?, "
+            "    adapter_profile = ?, provenance_json = ?, run_hash = ?, completed_at = ? "
+            "WHERE snapshot_id = ? AND status = 'PREPARING';",
+            (
+                bundle.master_db_sha256,
+                bundle.schema_fingerprint,
+                bundle.profile_id,
+                provenance_json,
+                bundle.run_hash,
+                now_tx2,
+                snapshot_id,
+            ),
+        )
+        if pub_cur.rowcount != 1:
+            raise StateDBBusyError(
+                f"Failed to publish snapshot {snapshot_id}: expected status='PREPARING'.",
+                error_code="INGEST_LEASE_LOST",
+                detail={"snapshot_id": snapshot_id},
+            )
+
         conn.execute(
-            "UPDATE master_snapshots SET status = 'COMPLETE', completed_at = ? "
-            "WHERE snapshot_id = ?;",
-            (now_tx2, snapshot_id),
+            "DELETE FROM ingest_leases WHERE lease_id = 1 AND owner_token = ?;",
+            (owner_token,),
         )
         record_state_event(
             conn,
@@ -762,17 +986,24 @@ def _publish_extraction_bundle(
                 "modified": modified_count,
                 "removed": removed_count,
                 "restored": restored_count,
+                "archived_preserved": archived_preserved_count,
             },
             created_at=now_tx2,
         )
         conn.execute("COMMIT;")
+    except MassRemovalError:
+        raise
+    except StateDBBusyError:
+        _rollback_quietly(conn)
+        raise
     except sqlite3.OperationalError as exc:
         _rollback_quietly(conn)
         if is_busy_error(exc):
             try:
-                _mark_snapshot_failed(
+                _abort_preparing_snapshot(
                     conn,
                     snapshot_id=snapshot_id,
+                    owner_token=owner_token,
                     reason="STATE_DB_BUSY_TX2",
                 )
             except sqlite3.Error:
@@ -782,9 +1013,10 @@ def _publish_extraction_bundle(
                 detail={"snapshot_id": snapshot_id, "phase": "tx2_publish"},
             ) from exc
         try:
-            _mark_snapshot_failed(
+            _abort_preparing_snapshot(
                 conn,
                 snapshot_id=snapshot_id,
+                owner_token=owner_token,
                 reason="INGEST_TX2_FAILED",
                 detail={"error": str(exc)},
             )
@@ -794,9 +1026,10 @@ def _publish_extraction_bundle(
     except Exception as exc:
         _rollback_quietly(conn)
         try:
-            _mark_snapshot_failed(
+            _abort_preparing_snapshot(
                 conn,
                 snapshot_id=snapshot_id,
+                owner_token=owner_token,
                 reason="INGEST_TX2_FAILED",
                 detail={"error": f"{type(exc).__name__}: {exc}"},
             )
@@ -804,7 +1037,7 @@ def _publish_extraction_bundle(
             pass
         raise
 
-    # Post-ingest full integrity verification per ADR-0001
+    # Post-ingest full integrity and foreign-key verification per ADR-0001
     ic_rows = conn.execute("PRAGMA integrity_check;").fetchall()
     if ic_rows != [("ok",)]:
         raise CorruptStateDBError(
@@ -812,12 +1045,19 @@ def _publish_extraction_bundle(
             error_code="POST_INGEST_INTEGRITY_FAILED",
             detail={"snapshot_id": snapshot_id, "result": [str(r[0]) for r in ic_rows]},
         )
+    fk_rows = conn.execute("PRAGMA foreign_key_check;").fetchall()
+    if fk_rows:
+        raise CorruptStateDBError(
+            f"State DB failed post-ingest PRAGMA foreign_key_check: {fk_rows[:5]}",
+            error_code="POST_INGEST_FK_FAILED",
+            detail={"snapshot_id": snapshot_id, "violations": len(fk_rows)},
+        )
 
     return DeltaIngestReport(
         snapshot_id=snapshot_id,
         baseline_snapshot_id=baseline_id,
         noop=False,
-        abandoned_swept=len(abandoned_swept),
+        abandoned_swept=abandoned_swept,
         master_db_sha256=bundle.master_db_sha256,
         schema_fingerprint=bundle.schema_fingerprint,
         run_hash=bundle.run_hash,
@@ -830,6 +1070,7 @@ def _publish_extraction_bundle(
         modified_count=modified_count,
         removed_count=removed_count,
         restored_count=restored_count,
+        archived_preserved_count=archived_preserved_count,
         warnings=warnings_dicts,
     )
 

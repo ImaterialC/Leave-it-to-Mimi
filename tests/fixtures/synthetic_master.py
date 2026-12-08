@@ -14,6 +14,7 @@ def build_synthetic_derived_db(
     extra_unit_skill_col: str | None = None,
     drop_table: str | None = None,
     wrong_pk_table: str | None = None,
+    malformed_rf_table: bool = False,
 ) -> Path:
     """Create a closed, journal-free synthetic `master_cdb_derived.db` fixture."""
     db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -88,13 +89,21 @@ def build_synthetic_derived_db(
     }
 
     if include_optional:
-        tables["unit_skill_data_rf"] = (
-            "CREATE TABLE unit_skill_data_rf ("
-            "id INTEGER PRIMARY KEY, "
-            "skill_id INTEGER NOT NULL, "
-            "rf_skill_id INTEGER NOT NULL"
-            ");"
-        )
+        if malformed_rf_table:
+            tables["unit_skill_data_rf"] = (
+                "CREATE TABLE unit_skill_data_rf ("
+                "id INTEGER PRIMARY KEY, "
+                "renamed_col INTEGER NOT NULL"
+                ");"
+            )
+        else:
+            tables["unit_skill_data_rf"] = (
+                "CREATE TABLE unit_skill_data_rf ("
+                "id INTEGER PRIMARY KEY, "
+                "skill_id INTEGER NOT NULL, "
+                "rf_skill_id INTEGER NOT NULL"
+                ");"
+            )
         tables["item_data"] = (
             "CREATE TABLE item_data ("
             "item_id INTEGER PRIMARY KEY, "
@@ -170,14 +179,18 @@ def build_stage2_derived_db(
     modify_unit1_comment: bool = False,
     drop_unit2_comment: bool = False,
     item_count: int = 25,
+    rf_base_skill_id: int = 1001001,
+    unit1_name: str = "\u30e6\u30cb\u30c3\u30c8A",
+    extra_rf_chain_depth: int = 0,
 ) -> Path:
     """Create a rich Stage 2 synthetic Master DB for relational + delta tests.
 
     Uses pure ASCII \\uXXXX escapes only.
     - Units: 100101 (Unit A), 100201 (Unit B).
     - Skills:
-      - 1001001: owned by Unit A (or shared with Unit B when `share_unit1_skill=True`).
-      - 1001999: RF upgrade of 1001001 via `unit_skill_data_rf`.
+      - 1001001: Unit A `union_burst` (or also shared with Unit B when `share_unit1_skill=True`).
+      - 1001002: Unit A `ex_skill_1` (lets tests retarget RF base skill within same Unit A).
+      - 1001999: RF upgrade of `rf_base_skill_id` via `unit_skill_data_rf`.
       - 9000001: shared skill owned by both Unit A and Unit B.
       - 9000002: unowned skill (`SHARED`).
     - Actions:
@@ -259,7 +272,7 @@ def build_stage2_derived_db(
         conn.executemany(
             "INSERT INTO unit_data(unit_id, unit_name, comment) VALUES (?, ?, ?);",
             [
-                (100101, "\u30e6\u30cb\u30c3\u30c8A", unit1_comment),
+                (100101, unit1_name, unit1_comment),
                 (100201, "\u30e6\u30cb\u30c3\u30c8B", "\u304a\u306f\u3088\u3046"),
             ],
         )
@@ -287,47 +300,72 @@ def build_stage2_derived_db(
             "unit_id, union_burst, main_skill_1, main_skill_2, ex_skill_1"
             ") VALUES (?, ?, ?, ?, ?);",
             [
-                (100101, 1001001, 9000001, 0, 0),
+                (100101, 1001001, 9000001, 0, 1001002),
                 (100201, 0, 9000001, unit2_main_skill_2, 0),
             ],
         )
-        conn.execute(
+        rf_rows: list[tuple[int, int, int]] = [(1, rf_base_skill_id, 1001999)]
+        skill_rows: list[tuple[int, str, str, int, int]] = [
+            (
+                1001001,
+                "\u30b9\u30ad\u30ebA",
+                "<color=#FF0000>{0}</color>\u30c0\u30e1\u30fc\u30b8",
+                100100101,
+                0,
+            ),
+            (
+                1001002,
+                "\u30b9\u30ad\u30ebA-EX",
+                "\u653b\u6483\u529b\u30a2\u30c3\u30d7",
+                0,
+                0,
+            ),
+            (
+                1001999,
+                "\u30b9\u30ad\u30ebA+",
+                "\u5f37\u5316{0}\u30c0\u30e1\u30fc\u30b8",
+                0,
+                0,
+            ),
+            (
+                9000001,
+                "\u5171\u6709\u30b9\u30ad\u30eb",
+                "\u5171\u6709\u52b9\u679c",
+                0,
+                900000101,
+            ),
+            (
+                9000002,
+                "\u672a\u5272\u5f53\u30b9\u30ad\u30eb",
+                "\u5358\u4f53\u52b9\u679c",
+                0,
+                0,
+            ),
+        ]
+
+        # Optional deep RF chain (> 8 hops) plus cycle edge back to base to test full closure
+        if extra_rf_chain_depth > 0:
+            prev_sid = 1001999
+            rf_id = 2
+            for hop in range(1, extra_rf_chain_depth + 1):
+                next_sid = 2000000 + hop
+                rf_rows.append((rf_id, prev_sid, next_sid))
+                rf_id += 1
+                skill_rows.append(
+                    (next_sid, f"RFChain{hop}", f"RFChainDesc{hop}", 0, 0)
+                )
+                prev_sid = next_sid
+            # Add cycle back-edge from tail to 1001999 to verify termination
+            rf_rows.append((rf_id, prev_sid, 1001999))
+
+        conn.executemany(
             "INSERT INTO unit_skill_data_rf(id, skill_id, rf_skill_id) VALUES (?, ?, ?);",
-            (1, 1001001, 1001999),
+            rf_rows,
         )
         conn.executemany(
             "INSERT INTO skill_data(skill_id, name, description, action_1, depend_action_1) "
             "VALUES (?, ?, ?, ?, ?);",
-            [
-                (
-                    1001001,
-                    "\u30b9\u30ad\u30ebA",
-                    "<color=#FF0000>{0}</color>\u30c0\u30e1\u30fc\u30b8",
-                    100100101,
-                    0,
-                ),
-                (
-                    1001999,
-                    "\u30b9\u30ad\u30ebA+",
-                    "\u5f37\u5316{0}\u30c0\u30e1\u30fc\u30b8",
-                    0,
-                    0,
-                ),
-                (
-                    9000001,
-                    "\u5171\u6709\u30b9\u30ad\u30eb",
-                    "\u5171\u6709\u52b9\u679c",
-                    0,
-                    900000101,
-                ),
-                (
-                    9000002,
-                    "\u672a\u5272\u5f53\u30b9\u30ad\u30eb",
-                    "\u5358\u4f53\u52b9\u679c",
-                    0,
-                    0,
-                ),
-            ],
+            skill_rows,
         )
         conn.executemany(
             "INSERT INTO skill_action(action_id, description) VALUES (?, ?);",

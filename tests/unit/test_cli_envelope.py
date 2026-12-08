@@ -110,7 +110,6 @@ def test_cli_json_stage2_ingest_noop_status_export_and_mass_removal(tmp_path: Pa
     assert ing1["summary"]["noop"] is False
     assert ing1["summary"]["counts"]["new"] == ing1["summary"]["total_extracted"]
 
-    # Re-ingest same DB -> Exit 0 with summary.noop == True
     rc, ing_noop = _run_mimi(
         "--json",
         "--workspace",
@@ -122,14 +121,12 @@ def test_cli_json_stage2_ingest_noop_status_export_and_mass_removal(tmp_path: Pa
     assert rc == ExitCode.OK
     assert ing_noop["summary"]["noop"] is True
 
-    # Status reports COMPLETE snapshot and ACTIVE entries
     rc, st_env = _run_mimi("--json", "--workspace", str(ws), "status")
     assert rc == ExitCode.OK
     assert st_env["command"] == "status"
     assert st_env["summary"]["snapshots_by_status"]["COMPLETE"] == 1
     assert st_env["summary"]["entries_by_presence"]["ACTIVE"] == ing1["summary"]["total_extracted"]
 
-    # Export JSONL writes exact record count
     jsonl_out = ws / "reports" / "snap.jsonl"
     rc, exp_env = _run_mimi(
         "--json",
@@ -144,7 +141,6 @@ def test_cli_json_stage2_ingest_noop_status_export_and_mass_removal(tmp_path: Pa
     assert exp_env["summary"]["record_count"] == ing1["summary"]["total_extracted"]
     assert jsonl_out.is_file()
 
-    # Mass-removal trips Exit 4 unless --allow-mass-removal is passed
     m2_drop = build_stage2_derived_db(tmp_path / "m2_drop.db", item_count=19)
     rc, drop_blocked = _run_mimi(
         "--json",
@@ -168,6 +164,44 @@ def test_cli_json_stage2_ingest_noop_status_export_and_mass_removal(tmp_path: Pa
     )
     assert rc == ExitCode.OK
     assert drop_ok["summary"]["counts"]["removed"] == 12
+
+
+def test_cli_export_jsonl_refuses_state_db_and_sidecar_overwrite(tmp_path: Path) -> None:
+    """PR #6 P1-1: Subprocess CLI rejects State DB + sidecar targets and leaves DB untouched."""
+    ws = tmp_path / "ws"
+    rc, init_env = _run_mimi("--json", "--workspace", str(ws), "init")
+    assert rc == ExitCode.OK
+    state_db = Path(init_env["artifacts"]["state_db"])
+
+    m1 = build_stage2_derived_db(tmp_path / "m1.db", item_count=3)
+    rc, _ = _run_mimi("--json", "--workspace", str(ws), "ingest", "--master-db", str(m1))
+    assert rc == ExitCode.OK
+
+    original_bytes = state_db.read_bytes()
+    forbidden_targets = [
+        str(state_db),
+        f"{state_db}-wal",
+        f"{state_db}-shm",
+        f"{state_db}-journal",
+    ]
+    if os.name == "nt":
+        forbidden_targets.append(str(state_db).upper())
+
+    for target in forbidden_targets:
+        rc, err_env = _run_mimi(
+            "--json",
+            "--workspace",
+            str(ws),
+            "--state-db",
+            str(state_db),
+            "export-jsonl",
+            "--output",
+            target,
+        )
+        assert rc == ExitCode.CLI_USAGE_ERROR
+        assert err_env["errors"][0]["code"] == "EXPORT_OVERWRITES_STATE_DB"
+
+    assert state_db.read_bytes() == original_bytes
 
 
 def test_cli_json_argument_error_emits_envelope_exit_2() -> None:

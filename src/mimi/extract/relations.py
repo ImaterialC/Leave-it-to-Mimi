@@ -6,9 +6,11 @@ import hashlib
 import json
 import re
 import sqlite3
-from collections import defaultdict
+from collections import defaultdict, deque
 from dataclasses import dataclass
 from typing import Any
+
+from mimi.exit_codes import SchemaDriftError
 
 _UNIT_SKILL_COL_PATTERNS = (
     re.compile(r"^union_burst$"),
@@ -36,6 +38,9 @@ DIRECT_UNIT_TABLES = frozenset(
     }
 )
 
+# Tuple shape: (base_skill_id, rf_skill_id, unit_id, origin_slot)
+RFMetadataTuple = tuple[int, int, int, str]
+
 
 @dataclass(frozen=True)
 class UnitRecord:
@@ -48,11 +53,12 @@ class UnitRecord:
 
 @dataclass(frozen=True)
 class EntryContext:
-    """Deterministic routing scope, unit ownership links, and context hash for an entry."""
+    """Deterministic routing scope, unit ownership links, RF metadata, and context hash."""
 
     routing_scope: str
     owner_unit_ids: tuple[int, ...]
     relations: tuple[tuple[int, str], ...]
+    rf_metadata: tuple[RFMetadataTuple, ...]
     context_json: str
     context_sha256: str
 
@@ -92,19 +98,22 @@ class RelationGraph:
         *,
         units: dict[int, UnitRecord],
         skill_owners: dict[int, set[tuple[int, str]]],
+        skill_rf_metadata: dict[int, set[RFMetadataTuple]],
         action_owners: dict[int, set[tuple[int, str]]],
+        action_rf_metadata: dict[int, set[RFMetadataTuple]],
     ) -> None:
         self.units = units
         self.skill_owners = skill_owners
+        self.skill_rf_metadata = skill_rf_metadata
         self.action_owners = action_owners
+        self.action_rf_metadata = action_rf_metadata
 
     @classmethod
     def from_connection(cls, conn: sqlite3.Connection) -> RelationGraph:
         """Build deterministic unit/skill/action ownership graph from a read-only connection."""
         units: dict[int, UnitRecord] = {}
         unit_cols = set(_list_columns(conn, "unit_data"))
-        name_col = "unit_name" if "unit_name" in unit_cols else None
-        if name_col is not None:
+        if "unit_name" in unit_cols:
             unit_rows = conn.execute(
                 'SELECT unit_id, unit_name FROM "unit_data" ORDER BY unit_id ASC;'
             ).fetchall()
@@ -133,6 +142,9 @@ class RelationGraph:
                 )
 
         skill_owners: dict[int, set[tuple[int, str]]] = defaultdict(set)
+        # Work-queue seeds: (skill_id, unit_id, origin_slot)
+        rf_queue: deque[tuple[int, int, str]] = deque()
+        visited_propagation: set[tuple[int, int, str]] = set()
 
         if _table_exists(conn, "unit_skill_data"):
             usd_cols = _list_columns(conn, "unit_skill_data")
@@ -149,40 +161,54 @@ class RelationGraph:
                     for idx, col_name in enumerate(slot_cols, start=1):
                         skill_id = _to_positive_int(row[idx])
                         if skill_id is not None:
-                            skill_owners[skill_id].add((uid, f"unit_skill:{col_name}"))
+                            origin_slot = f"unit_skill:{col_name}"
+                            skill_owners[skill_id].add((uid, origin_slot))
+                            seed = (skill_id, uid, origin_slot)
+                            if seed not in visited_propagation:
+                                visited_propagation.add(seed)
+                                rf_queue.append(seed)
 
-        # Propagate ownership across optional `unit_skill_data_rf` (RF skill overrides)
+        skill_rf_metadata: dict[int, set[RFMetadataTuple]] = defaultdict(set)
+
+        # Full closure propagation across optional `unit_skill_data_rf` (fail-closed on schema)
         if _table_exists(conn, "unit_skill_data_rf"):
             rf_cols = set(_list_columns(conn, "unit_skill_data_rf"))
-            if {"skill_id", "rf_skill_id"}.issubset(rf_cols):
-                rf_edges: list[tuple[int, int]] = []
-                rf_rows = conn.execute(
-                    'SELECT skill_id, rf_skill_id FROM "unit_skill_data_rf" '
-                    "ORDER BY skill_id ASC, rf_skill_id ASC;"
-                ).fetchall()
-                for raw_src, raw_dst in rf_rows:
-                    src_sid = _to_positive_int(raw_src)
-                    dst_sid = _to_positive_int(raw_dst)
-                    if src_sid is not None and dst_sid is not None and src_sid != dst_sid:
-                        rf_edges.append((src_sid, dst_sid))
+            missing_rf_cols = [c for c in ("skill_id", "rf_skill_id") if c not in rf_cols]
+            if missing_rf_cols:
+                raise SchemaDriftError(
+                    f"Optional table `unit_skill_data_rf` is missing required relationship "
+                    f"column(s): {missing_rf_cols}",
+                    error_code="SCHEMA_ANCHOR_MISMATCH",
+                    detail={
+                        "table": "unit_skill_data_rf",
+                        "missing_columns": missing_rf_cols,
+                    },
+                )
 
-                # Bounded fixed-point propagation (max 8 hops prevents cycles)
-                for _ in range(8):
-                    changed = False
-                    for src_sid, dst_sid in rf_edges:
-                        src_owners = skill_owners.get(src_sid)
-                        if not src_owners:
-                            continue
-                        dst_set = skill_owners[dst_sid]
-                        for uid, _ in list(src_owners):
-                            pair = (uid, "unit_skill_rf")
-                            if pair not in dst_set:
-                                dst_set.add(pair)
-                                changed = True
-                    if not changed:
-                        break
+            rf_by_src: dict[int, list[int]] = defaultdict(list)
+            rf_rows = conn.execute(
+                'SELECT skill_id, rf_skill_id FROM "unit_skill_data_rf" '
+                "ORDER BY skill_id ASC, rf_skill_id ASC;"
+            ).fetchall()
+            for raw_src, raw_dst in rf_rows:
+                src_sid = _to_positive_int(raw_src)
+                dst_sid = _to_positive_int(raw_dst)
+                if src_sid is not None and dst_sid is not None and src_sid != dst_sid:
+                    rf_by_src[src_sid].append(dst_sid)
+
+            # Complete graph closure via work queue + visited set (handles arbitrary depth & cycles)
+            while rf_queue:
+                src_sid, uid, origin_slot = rf_queue.popleft()
+                for dst_sid in rf_by_src.get(src_sid, ()):
+                    skill_owners[dst_sid].add((uid, "unit_skill_rf"))
+                    skill_rf_metadata[dst_sid].add((src_sid, dst_sid, uid, origin_slot))
+                    next_state = (dst_sid, uid, origin_slot)
+                    if next_state not in visited_propagation:
+                        visited_propagation.add(next_state)
+                        rf_queue.append(next_state)
 
         action_owners: dict[int, set[tuple[int, str]]] = defaultdict(set)
+        action_rf_metadata: dict[int, set[RFMetadataTuple]] = defaultdict(set)
         if _table_exists(conn, "skill_data"):
             sd_cols = _list_columns(conn, "skill_data")
             action_cols = [c for c in sd_cols if _matches_any(c, _SKILL_ACTION_COL_PATTERNS)]
@@ -196,28 +222,40 @@ class RelationGraph:
                     if sid is None:
                         continue
                     owners = skill_owners.get(sid)
-                    if not owners:
+                    rf_meta = skill_rf_metadata.get(sid)
+                    if not owners and not rf_meta:
                         continue
-                    unique_uids = sorted({uid for uid, _ in owners})
+                    unique_uids = sorted({uid for uid, _ in owners}) if owners else []
                     for idx, col_name in enumerate(action_cols, start=1):
                         aid = _to_positive_int(row[idx])
                         if aid is not None:
                             rel_type = f"skill_action:{col_name}"
                             for uid in unique_uids:
                                 action_owners[aid].add((uid, rel_type))
+                            if rf_meta:
+                                action_rf_metadata[aid].update(rf_meta)
 
         return cls(
             units=units,
             skill_owners=dict(skill_owners),
+            skill_rf_metadata=dict(skill_rf_metadata),
             action_owners=dict(action_owners),
+            action_rf_metadata=dict(action_rf_metadata),
         )
 
     def sorted_units(self) -> list[UnitRecord]:
         return [self.units[uid] for uid in sorted(self.units)]
 
-    def resolve_context(self, source_table: str, row_data: dict[str, Any]) -> EntryContext:
-        """Compute deterministic routing scope, unit links, and `context_sha256`."""
+    def resolve_context(
+        self,
+        source_table: str,
+        row_data: dict[str, Any],
+        *,
+        min_ui_char_budget: int | None = None,
+    ) -> EntryContext:
+        """Compute deterministic routing scope, unit links, RF metadata, and `context_sha256`."""
         relations: set[tuple[int, str]] = set()
+        rf_meta: set[RFMetadataTuple] = set()
         routing_scope: str
 
         if source_table in DIRECT_UNIT_TABLES:
@@ -231,22 +269,36 @@ class RelationGraph:
             sid = _to_positive_int(row_data.get("skill_id"))
             if sid is not None:
                 relations.update(self.skill_owners.get(sid, set()))
+                rf_meta.update(self.skill_rf_metadata.get(sid, set()))
             unique_uids = {uid for uid, _ in relations}
             routing_scope = "SINGLE_UNIT" if len(unique_uids) == 1 else "SHARED"
         elif source_table == "skill_action":
             aid = _to_positive_int(row_data.get("action_id"))
             if aid is not None:
                 relations.update(self.action_owners.get(aid, set()))
+                rf_meta.update(self.action_rf_metadata.get(aid, set()))
             unique_uids = {uid for uid, _ in relations}
             routing_scope = "SINGLE_UNIT" if len(unique_uids) == 1 else "SHARED"
         else:
             routing_scope = "GLOBAL"
 
         sorted_relations = tuple(sorted(relations))
+        sorted_rf_meta = tuple(sorted(rf_meta))
         owner_unit_ids = tuple(sorted({uid for uid, _ in sorted_relations}))
         payload: dict[str, Any] = {
+            "category": source_table,
+            "min_ui_char_budget": min_ui_char_budget,
             "owner_unit_ids": list(owner_unit_ids),
             "relations": [[uid, rel] for uid, rel in sorted_relations],
+            "rf_metadata": [
+                {
+                    "base_skill_id": base_sid,
+                    "origin_slot": slot,
+                    "rf_skill_id": rf_sid,
+                    "unit_id": uid,
+                }
+                for base_sid, rf_sid, uid, slot in sorted_rf_meta
+            ],
             "routing_scope": routing_scope,
             "source_table": source_table,
         }
@@ -256,6 +308,7 @@ class RelationGraph:
             routing_scope=routing_scope,
             owner_unit_ids=owner_unit_ids,
             relations=sorted_relations,
+            rf_metadata=sorted_rf_meta,
             context_json=context_json,
             context_sha256=context_sha256,
         )
