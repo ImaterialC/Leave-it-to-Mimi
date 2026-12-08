@@ -1,6 +1,9 @@
-# ADR-0006: Safe `PriconneRe-TL` Seeding with Explicit Clean-Only Promotion
+# ADR-0006: Safe `PriconneRe-TL` Seeding with Full 7-Gate Validation
 
-- **Status:** Proposed (RFC-0001)
-- **Context:** `ImaterialC/PriconneRe-TL` already contains thousands of community-translated XUAT lines under `src/BepInEx/Translation/en/Text/`. Re-reviewing every clean legacy line from scratch would stall solo maintenance, while blind auto-approval would propagate existing tag/collision bugs.
-- **Decision:** Seed exact decoded matches into `translation_revisions` (`origin = 'PRICONNERE_SEED'`). Quarantine anomalous, broken-tag, or conflicting lines as `FLAGGED`. Allow clean, anomaly-free, collision-free seeds to be bulk-promoted via an explicit human CLI command (`mimi approve --import-run <id> --clean-only`) accompanied by a sampled spot-check.
-- **Consequences:** Preserves community translation momentum immediately without sacrificing deterministic hygiene or human release authority.
+- **Status:** Updated (Rev 2 — Audit F1 State-Machine & 7-Gate Alignment)
+- **Context:** `ImaterialC/PriconneRe-TL` contains thousands of community-translated XUAT lines under `src/BepInEx/Translation/en/Text/`. Re-translating every clean legacy line from scratch stalls solo maintenance, but bypassing the 7-Gate validator or the `REVIEWED -> APPROVED` state transition would smuggle legacy CJK leakage, numeric errors, or UI budget overflows into production.
+- **Decision:** Decode external keys via fork-pinned `ReadTranslationLineAndDecode` and run every matched community translation through the **full 7-Gate deterministic validator** plus global collision checks:
+  - Entries with anomalies, collisions, or any validator failure seed as `FLAGGED`.
+  - Clean, collision-free entries passing all 7 gates seed as `REVIEWED` (`origin = 'PRICONNERE_SEED'`, `validator_verdict = 'PASS'`).
+  - Maintainer may bulk-promote only `REVIEWED` clean seeds to `APPROVED` via explicit human command `mimi approve --import-run <id> --clean-only`, recording a sampled spot-check audit event in `state_events`.
+- **Consequences:** Preserves community translation momentum while maintaining a single unbroken invariant: every `APPROVED` entry passed all 7 deterministic gates and reached `APPROVED` strictly from `REVIEWED` via explicit human authorization.

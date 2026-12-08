@@ -4,16 +4,11 @@ var/
 staging/
 out/
 
-# Game binaries & SQLite databases (never commit to public repo)
+# Game binaries & SQLite databases + all sidecars (never commit to public repo)
 *.db
-*.db-wal
-*.db-shm
-*.db-journal
+*.db-*
 *.sqlite
-*.sqlite3
-*.sqlite3-wal
-*.sqlite3-shm
-*.sqlite3-journal
+*.sqlite*
 *.cdb
 *.sig
 *.unity3d
