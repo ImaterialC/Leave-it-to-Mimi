@@ -30,7 +30,7 @@ from mimi.extract.entry_id import compute_entry_id
 from mimi.extract.export_jsonl import export_snapshot_jsonl
 from mimi.extract.relations import RelationGraph
 from mimi.masterio.readonly import open_master_readonly
-from mimi.state.db import init_state_db, open_state_db
+from mimi.state.db import init_state_db, is_busy_error, open_state_db
 from mimi.state.transitions import (
     create_revision,
     transition_entry_presence,
@@ -340,15 +340,26 @@ def test_delta_concurrent_lease_protection_and_expired_lease_takeover(
         conn2.close()
 
 
+def _assert_competing_writer_is_locked(competing_conn: sqlite3.Connection) -> None:
+    """Prove another connection holds SQLite's BEGIN IMMEDIATE write lock right now."""
+    competing_conn.execute("PRAGMA busy_timeout = 0;")
+    with pytest.raises(sqlite3.OperationalError) as exc_info:
+        competing_conn.execute("BEGIN IMMEDIATE;")
+    assert is_busy_error(exc_info.value)
+    assert competing_conn.in_transaction is False
+
+
 def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """PR #6 P1-4: Directly verify Tx 2 write-lock duplicate/baseline rechecks & rowcount guard."""
     real_extract = extract_derived_v1
+    real_verify_lease = delta_engine._verify_active_lease_and_preparing
     real_load_baseline = delta_engine._load_latest_complete_baseline
 
-    # 1. Duplicate run_hash committed between Tx 1 and Tx 2 -> Tx 2 returns idempotent noop=True
+    # 1. Duplicate run_hash committed between Tx 1 and Tx 2 -> Tx 2 holds immediate write lock
+    #    during revalidation (competing BEGIN IMMEDIATE fails BUSY) and returns noop=True.
     db_dup = tmp_path / "dup" / "mimi_state.sqlite3"
     init_state_db(db_dup)
     m1 = build_stage2_derived_db(tmp_path / "m1.db", item_count=3)
@@ -357,6 +368,13 @@ def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
     conn2 = open_state_db(db_dup, require_latest_schema=True)
     try:
         concurrent_id: int | None = None
+        dup_lock_proven = False
+
+        def _spy_verify_for_dup(conn: sqlite3.Connection, **kwargs):
+            nonlocal dup_lock_proven
+            _assert_competing_writer_is_locked(conn2)
+            dup_lock_proven = True
+            return real_verify_lease(conn, **kwargs)
 
         def _extract_then_insert_concurrent_complete(path, **kwargs):
             nonlocal concurrent_id
@@ -378,10 +396,15 @@ def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
             return bundle
 
         monkeypatch.setattr(
+            "mimi.delta.engine._verify_active_lease_and_preparing",
+            _spy_verify_for_dup,
+        )
+        monkeypatch.setattr(
             "mimi.delta.engine.extract_derived_v1",
             _extract_then_insert_concurrent_complete,
         )
         r_dup = ingest_master_snapshot(conn1, m1, owner_token="owner-dup")
+        assert dup_lock_proven is True
         assert r_dup.noop is True
         assert r_dup.snapshot_id == concurrent_id
         assert conn1.execute("SELECT COUNT(*) FROM ingest_leases;").fetchone() == (0,)
@@ -391,11 +414,16 @@ def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
             ).fetchone()
             == (0,)
         )
+        # Write lock was genuinely released after Tx 2 committed
+        conn2.execute("BEGIN IMMEDIATE;")
+        conn2.execute("ROLLBACK;")
     finally:
         conn1.close()
         conn2.close()
 
-    # 2. Baseline loaded strictly inside Tx 2's BEGIN IMMEDIATE transaction and sees mid-flight row
+    # 2. Baseline loaded strictly under Tx 2's BEGIN IMMEDIATE write lock (competing writer
+    #    blocked before any Tx 2 writes execute) and sees a mid-flight COMPLETE baseline.
+    monkeypatch.undo()
     db_base = tmp_path / "base" / "mimi_state.sqlite3"
     init_state_db(db_base)
     m2_drop = build_stage2_derived_db(
@@ -406,11 +434,14 @@ def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
     conn_b1 = open_state_db(db_base, require_latest_schema=True)
     conn_b2 = open_state_db(db_base, require_latest_schema=True)
     try:
-        tx_states_during_baseline: list[bool] = []
+        baseline_lock_proven = False
         injected_baseline_id: int | None = None
 
         def _spy_baseline(conn: sqlite3.Connection):
-            tx_states_during_baseline.append(bool(conn.in_transaction))
+            nonlocal baseline_lock_proven
+            assert conn.in_transaction is True
+            _assert_competing_writer_is_locked(conn_b2)
+            baseline_lock_proven = True
             return real_load_baseline(conn)
 
         def _extract_then_inject_complete_baseline(path, **kwargs):
@@ -453,9 +484,12 @@ def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
             _extract_then_inject_complete_baseline,
         )
         r_base = ingest_master_snapshot(conn_b1, m2_drop, owner_token="owner-base")
-        assert tx_states_during_baseline == [True]
+        assert baseline_lock_proven is True
         assert r_base.baseline_snapshot_id == injected_baseline_id
         assert r_base.removed_count == 1
+        # Write lock was genuinely released after Tx 2 committed
+        conn_b2.execute("BEGIN IMMEDIATE;")
+        conn_b2.execute("ROLLBACK;")
     finally:
         conn_b1.close()
         conn_b2.close()
@@ -489,7 +523,6 @@ def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
 
         assert rc_exc.value.error_code == "INGEST_LEASE_LOST"
         assert "expected status='PREPARING'" in str(rc_exc.value)
-        # Tx 2 rolled back completely: zero snapshot_entries persisted and status stays FAILED
         assert conn_r1.execute("SELECT COUNT(*) FROM snapshot_entries;").fetchone() == (0,)
         assert (
             conn_r1.execute("SELECT status FROM master_snapshots WHERE snapshot_id = 1;").fetchone()
@@ -506,7 +539,6 @@ def test_delta_post_ingest_detects_foreign_key_violation(tmp_path: Path) -> None
     init_state_db(state_db)
     master = build_stage2_derived_db(tmp_path / "m1.db", item_count=3)
 
-    # Inject a broken FK row directly (B-tree stays valid so open_state_db quick_check passes)
     raw = sqlite3.connect(str(state_db))
     try:
         raw.execute("PRAGMA foreign_keys = OFF;")
@@ -830,7 +862,6 @@ def test_state_transitions_enforce_review_gate_and_atomic_audit_rollback(
         conn.execute("COMMIT;")
         monkeypatch.undo()
 
-        # Outer caller's write committed cleanly; both failed nested transitions rolled back
         assert (
             conn.execute(
                 "SELECT value FROM schema_meta WHERE key = 'outer_tx_marker';"
@@ -869,7 +900,6 @@ def test_state_transitions_enforce_review_gate_and_atomic_audit_rollback(
             reason="APPROVE",
         )
 
-        # Cross-entry revision still blocked by guard and composite FK
         rev_on_eid2 = create_revision(
             conn,
             entry_id=eid2,
