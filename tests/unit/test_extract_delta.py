@@ -8,9 +8,11 @@ from pathlib import Path
 
 import pytest
 
+from mimi.delta import engine as delta_engine
 from mimi.delta.engine import get_state_status, ingest_master_snapshot
 from mimi.exit_codes import (
     CliUsageError,
+    CorruptStateDBError,
     ExitCode,
     IllegalStateTransitionError,
     MassRemovalError,
@@ -38,7 +40,6 @@ from tests.fixtures.synthetic_master import build_stage2_derived_db, build_synth
 
 
 def test_db_text_normalization_per_field_policy_and_signatures() -> None:
-    # Per-field unescape_db_newlines policy (PR #6 P2-2)
     assert decode_db_text("A\\nB\r\nC\rD", unescape_db_newlines=True) == "A\nB\nC\nD"
     assert decode_db_text("A\\nB\r\nC\rD", unescape_db_newlines=False) == "A\\nB\nC\nD"
 
@@ -60,7 +61,6 @@ def test_db_text_normalization_per_field_policy_and_signatures() -> None:
     assert norm_literal.key_text != norm_escaped.key_text
     assert norm_literal.source_sha256 != norm_escaped.source_sha256
 
-    # Double-brace vs single-brace placeholders & NGUI [b]/[/b] tags (PR #6 P2-3)
     assert json.loads(extract_placeholder_signature("{{A}} and {0} %s")) == [
         "{{A}}",
         "{0}",
@@ -93,22 +93,18 @@ def test_extract_derived_v1_per_field_newline_policy_and_deep_rf_closure(tmp_pat
     bundle = extract_derived_v1(master)
     by_id = {e.entry_id: e for e in bundle.entries}
 
-    # unit_name has unescape_db_newlines=false -> preserves literal '\\n'
     name_entry = by_id[compute_entry_id("unit_data", "unit_id=100101", "unit_name")]
     assert name_entry.key_text == "Unit\\nLiteral"
 
-    # comment has unescape_db_newlines=true -> decodes '\\n' to LF
     comment_entry = by_id[compute_entry_id("unit_data", "unit_id=100101", "comment")]
     assert "\n" in comment_entry.key_text
     assert "\\n" not in comment_entry.key_text
 
-    # Deep 12-hop RF chain (with cycle back-edge) propagates ownership completely (PR #6 P2-4)
     tail_rf = by_id[compute_entry_id("skill_data", "skill_id=2000012", "name")]
     assert tail_rf.context.routing_scope == "SINGLE_UNIT"
     assert tail_rf.context.owner_unit_ids == (100101,)
     assert len(tail_rf.context.rf_metadata) >= 1
 
-    # Direct RelationGraph call on malformed unit_skill_data_rf fails closed (PR #6 P2-4)
     bad_rf = build_synthetic_derived_db(tmp_path / "bad_rf.db", malformed_rf_table=True)
     with open_master_readonly(bad_rf) as handle:
         with pytest.raises(SchemaDriftError):
@@ -162,8 +158,6 @@ def test_rf_base_skill_retargeting_changes_context_sha256_and_demotes_approval(
             reason="APPROVE",
         )
 
-        # Ingest m2: RF skill 1001999 still belongs ONLY to Unit 100101,
-        # but its RF base skill moved from 1001001 (union_burst) -> 1001002 (ex_skill_1).
         r2 = ingest_master_snapshot(conn, m2)
         assert r2.context_changed_count >= 1
 
@@ -232,31 +226,56 @@ def test_delta_never_auto_resurrects_manually_archived_entry(tmp_path: Path) -> 
         conn.close()
 
 
-def test_delta_preparing_created_before_extraction_and_marks_failed_on_drift(
+def test_delta_observes_preparing_row_before_extraction_and_marks_failed_on_drift(
     tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """PR #6 P2-5: SchemaDriftError during extraction leaves a FAILED snapshot + releases lease."""
+    """PR #6 P2-5: PREPARING row and active lease MUST exist before extract_derived_v1 starts."""
     state_db = tmp_path / "state" / "mimi_state.sqlite3"
     init_state_db(state_db)
     bad_master = build_synthetic_derived_db(tmp_path / "drift.db", drop_table="skill_data")
     good_master = build_stage2_derived_db(tmp_path / "good.db", item_count=3)
 
+    real_extract = extract_derived_v1
+    observed_before_extract: list[tuple[int, str, str]] = []
+
+    def _observing_extract(path, **kwargs):
+        observer = open_state_db(state_db, require_latest_schema=True)
+        try:
+            prep_rows = observer.execute(
+                "SELECT snapshot_id, status FROM master_snapshots WHERE status = 'PREPARING';"
+            ).fetchall()
+            lease_rows = observer.execute(
+                "SELECT owner_token, snapshot_id FROM ingest_leases WHERE lease_id = 1;"
+            ).fetchall()
+            assert len(prep_rows) == 1
+            assert len(lease_rows) == 1
+            assert int(lease_rows[0][1]) == int(prep_rows[0][0])
+            observed_before_extract.append(
+                (int(prep_rows[0][0]), str(prep_rows[0][1]), str(lease_rows[0][0]))
+            )
+        finally:
+            observer.close()
+        return real_extract(path, **kwargs)
+
+    monkeypatch.setattr("mimi.delta.engine.extract_derived_v1", _observing_extract)
+
     conn = open_state_db(state_db, require_latest_schema=True)
     try:
         with pytest.raises(SchemaDriftError):
-            ingest_master_snapshot(conn, bad_master)
+            ingest_master_snapshot(conn, bad_master, owner_token="owner-drift")
 
+        assert observed_before_extract == [(1, "PREPARING", "owner-drift")]
         failed = conn.execute(
-            "SELECT status FROM master_snapshots ORDER BY snapshot_id DESC LIMIT 1;"
+            "SELECT status FROM master_snapshots WHERE snapshot_id = 1;"
         ).fetchone()
         assert failed == ("FAILED",)
-        lease = conn.execute("SELECT COUNT(*) FROM ingest_leases;").fetchone()
-        assert lease == (0,)
+        assert conn.execute("SELECT COUNT(*) FROM ingest_leases;").fetchone() == (0,)
 
-        # Subsequent valid ingest succeeds cleanly
-        r_ok = ingest_master_snapshot(conn, good_master)
+        r_ok = ingest_master_snapshot(conn, good_master, owner_token="owner-ok")
+        assert observed_before_extract[-1] == (r_ok.snapshot_id, "PREPARING", "owner-ok")
         assert r_ok.noop is False
-        assert r_ok.snapshot_id > 1
+        assert conn.execute("SELECT COUNT(*) FROM ingest_leases;").fetchone() == (0,)
     finally:
         conn.close()
 
@@ -276,8 +295,6 @@ def test_delta_concurrent_lease_protection_and_expired_lease_takeover(
     try:
         real_extract = extract_derived_v1
 
-        # Case A: While conn1 holds an active lease mid-extraction, conn2 must get Exit 8 BUSY
-        # and must NOT sweep conn1's PREPARING snapshot.
         observed_conn2_busy = False
 
         def _hook_live_collision(path, **kwargs):
@@ -295,15 +312,12 @@ def test_delta_concurrent_lease_protection_and_expired_lease_takeover(
         assert observed_conn2_busy is True
         assert r1.noop is False
 
-        # Case B: Simulate conn1's lease expiring mid-extraction, conn2 sweeping & publishing,
-        # then zombie conn1 reaching Tx 2 and aborting cleanly without flipping FAILED -> COMPLETE.
         zombie_triggered = False
 
         def _hook_expired_takeover(path, **kwargs):
             nonlocal zombie_triggered
             if Path(path) == m2 and not zombie_triggered:
                 zombie_triggered = True
-                # Force conn1's lease to be expired so conn2 legally takes over
                 conn2.execute(
                     "UPDATE ingest_leases SET expires_at = '2020-01-01T00:00:00Z' "
                     "WHERE lease_id = 1;"
@@ -317,7 +331,6 @@ def test_delta_concurrent_lease_protection_and_expired_lease_takeover(
             ingest_master_snapshot(conn1, m2, owner_token="owner-zombie")
         assert zombie_exc.value.error_code == "INGEST_LEASE_LOST"
 
-        # Confirm zombie snapshot remained FAILED (never flipped to COMPLETE)
         statuses = conn1.execute(
             "SELECT status FROM master_snapshots ORDER BY snapshot_id ASC;"
         ).fetchall()
@@ -325,6 +338,194 @@ def test_delta_concurrent_lease_protection_and_expired_lease_takeover(
     finally:
         conn1.close()
         conn2.close()
+
+
+def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """PR #6 P1-4: Directly verify Tx 2 write-lock duplicate/baseline rechecks & rowcount guard."""
+    real_extract = extract_derived_v1
+    real_load_baseline = delta_engine._load_latest_complete_baseline
+
+    # 1. Duplicate run_hash committed between Tx 1 and Tx 2 -> Tx 2 returns idempotent noop=True
+    db_dup = tmp_path / "dup" / "mimi_state.sqlite3"
+    init_state_db(db_dup)
+    m1 = build_stage2_derived_db(tmp_path / "m1.db", item_count=3)
+
+    conn1 = open_state_db(db_dup, require_latest_schema=True)
+    conn2 = open_state_db(db_dup, require_latest_schema=True)
+    try:
+        concurrent_id: int | None = None
+
+        def _extract_then_insert_concurrent_complete(path, **kwargs):
+            nonlocal concurrent_id
+            bundle = real_extract(path, **kwargs)
+            cur = conn2.execute(
+                "INSERT INTO master_snapshots("
+                "status, db_sha256, schema_fingerprint, adapter_profile, "
+                "run_hash, created_at, completed_at"
+                ") VALUES ('COMPLETE', ?, ?, ?, ?, '2026-12-08T00:00:00Z', "
+                "'2026-12-08T00:00:01Z');",
+                (
+                    bundle.master_db_sha256,
+                    bundle.schema_fingerprint,
+                    bundle.profile_id,
+                    bundle.run_hash,
+                ),
+            )
+            concurrent_id = int(cur.lastrowid)
+            return bundle
+
+        monkeypatch.setattr(
+            "mimi.delta.engine.extract_derived_v1",
+            _extract_then_insert_concurrent_complete,
+        )
+        r_dup = ingest_master_snapshot(conn1, m1, owner_token="owner-dup")
+        assert r_dup.noop is True
+        assert r_dup.snapshot_id == concurrent_id
+        assert conn1.execute("SELECT COUNT(*) FROM ingest_leases;").fetchone() == (0,)
+        assert (
+            conn1.execute(
+                "SELECT COUNT(*) FROM master_snapshots WHERE status = 'PREPARING';"
+            ).fetchone()
+            == (0,)
+        )
+    finally:
+        conn1.close()
+        conn2.close()
+
+    # 2. Baseline loaded strictly inside Tx 2's BEGIN IMMEDIATE transaction and sees mid-flight row
+    db_base = tmp_path / "base" / "mimi_state.sqlite3"
+    init_state_db(db_base)
+    m2_drop = build_stage2_derived_db(
+        tmp_path / "m2_drop.db",
+        drop_unit2_comment=True,
+        item_count=3,
+    )
+    conn_b1 = open_state_db(db_base, require_latest_schema=True)
+    conn_b2 = open_state_db(db_base, require_latest_schema=True)
+    try:
+        tx_states_during_baseline: list[bool] = []
+        injected_baseline_id: int | None = None
+
+        def _spy_baseline(conn: sqlite3.Connection):
+            tx_states_during_baseline.append(bool(conn.in_transaction))
+            return real_load_baseline(conn)
+
+        def _extract_then_inject_complete_baseline(path, **kwargs):
+            nonlocal injected_baseline_id
+            bundle = real_extract(path, **kwargs)
+            eid = compute_entry_id("unit_comments", "id=1002001", "description")
+            conn_b2.execute("BEGIN IMMEDIATE;")
+            cur = conn_b2.execute(
+                "INSERT INTO master_snapshots("
+                "status, db_sha256, schema_fingerprint, adapter_profile, "
+                "run_hash, created_at, completed_at"
+                ") VALUES ('COMPLETE', 'prev', 'prev', 'derived-v1', 'prev_run', "
+                "'2026-12-08T00:00:00Z', '2026-12-08T00:00:01Z');"
+            )
+            injected_baseline_id = int(cur.lastrowid)
+            conn_b2.execute(
+                "INSERT INTO entries(entry_id, source_table, record_key, field_path, presence) "
+                "VALUES (?, 'unit_comments', 'id=1002001', 'description', 'ACTIVE');",
+                (eid,),
+            )
+            sv_cur = conn_b2.execute(
+                "INSERT INTO source_versions("
+                "entry_id, raw_text, key_text, source_sha256, placeholder_sig, tag_sig"
+                ") VALUES (?, 'c', 'c', 'h', '[]', '[]');",
+                (eid,),
+            )
+            conn_b2.execute(
+                "INSERT INTO snapshot_entries("
+                "snapshot_id, entry_id, source_version_id, raw_text, "
+                "routing_scope, context_sha256, context_json"
+                ") VALUES (?, ?, ?, 'c', 'SINGLE_UNIT', 'ctx', '{}');",
+                (injected_baseline_id, eid, int(sv_cur.lastrowid)),
+            )
+            conn_b2.execute("COMMIT;")
+            return bundle
+
+        monkeypatch.setattr("mimi.delta.engine._load_latest_complete_baseline", _spy_baseline)
+        monkeypatch.setattr(
+            "mimi.delta.engine.extract_derived_v1",
+            _extract_then_inject_complete_baseline,
+        )
+        r_base = ingest_master_snapshot(conn_b1, m2_drop, owner_token="owner-base")
+        assert tx_states_during_baseline == [True]
+        assert r_base.baseline_snapshot_id == injected_baseline_id
+        assert r_base.removed_count == 1
+    finally:
+        conn_b1.close()
+        conn_b2.close()
+
+    # 3. Final publication `UPDATE ... WHERE status = 'PREPARING'` rowcount == 1 guard
+    monkeypatch.undo()
+    db_rc = tmp_path / "rowcount" / "mimi_state.sqlite3"
+    init_state_db(db_rc)
+    conn_r1 = open_state_db(db_rc, require_latest_schema=True)
+    conn_r2 = open_state_db(db_rc, require_latest_schema=True)
+    try:
+        def _extract_and_flip_status_externally(path, **kwargs):
+            bundle = real_extract(path, **kwargs)
+            conn_r2.execute(
+                "UPDATE master_snapshots SET status = 'FAILED' WHERE status = 'PREPARING';"
+            )
+            return bundle
+
+        # Bypass pre-check so execution reaches the final UPDATE ... WHERE status = 'PREPARING'
+        monkeypatch.setattr(
+            "mimi.delta.engine._verify_active_lease_and_preparing",
+            lambda *_a, **_kw: None,
+        )
+        monkeypatch.setattr(
+            "mimi.delta.engine.extract_derived_v1",
+            _extract_and_flip_status_externally,
+        )
+
+        with pytest.raises(StateDBBusyError) as rc_exc:
+            ingest_master_snapshot(conn_r1, m1, owner_token="owner-rc")
+
+        assert rc_exc.value.error_code == "INGEST_LEASE_LOST"
+        assert "expected status='PREPARING'" in str(rc_exc.value)
+        # Tx 2 rolled back completely: zero snapshot_entries persisted and status stays FAILED
+        assert conn_r1.execute("SELECT COUNT(*) FROM snapshot_entries;").fetchone() == (0,)
+        assert (
+            conn_r1.execute("SELECT status FROM master_snapshots WHERE snapshot_id = 1;").fetchone()
+            == ("FAILED",)
+        )
+    finally:
+        conn_r1.close()
+        conn_r2.close()
+
+
+def test_delta_post_ingest_detects_foreign_key_violation(tmp_path: Path) -> None:
+    """PR #6 P2-1: Post-ingest PRAGMA foreign_key_check catches pre-existing FK corruption."""
+    state_db = tmp_path / "state" / "mimi_state.sqlite3"
+    init_state_db(state_db)
+    master = build_stage2_derived_db(tmp_path / "m1.db", item_count=3)
+
+    # Inject a broken FK row directly (B-tree stays valid so open_state_db quick_check passes)
+    raw = sqlite3.connect(str(state_db))
+    try:
+        raw.execute("PRAGMA foreign_keys = OFF;")
+        raw.execute(
+            "INSERT INTO entry_unit_links(snapshot_id, entry_id, unit_id, relation_type) "
+            "VALUES (999, 'missing', 999999, 'unit_data');"
+        )
+        raw.commit()
+    finally:
+        raw.close()
+
+    conn = open_state_db(state_db, require_latest_schema=True)
+    try:
+        with pytest.raises(CorruptStateDBError) as exc_info:
+            ingest_master_snapshot(conn, master)
+        assert exc_info.value.exit_code == ExitCode.CORRUPT_STATE_OR_CONFIG
+        assert exc_info.value.error_code == "POST_INGEST_FK_FAILED"
+    finally:
+        conn.close()
 
 
 def test_delta_ingest_idempotent_noop_and_preparing_sweep(tmp_path: Path) -> None:
@@ -353,7 +554,6 @@ def test_delta_ingest_idempotent_noop_and_preparing_sweep(tmp_path: Path) -> Non
         ).fetchone()
         assert crashed_status == ("FAILED",)
 
-        # Re-ingesting exact same Master DB is an idempotent no-op with zero FAILED clutter
         r2 = ingest_master_snapshot(conn, master)
         assert r2.noop is True
         assert r2.snapshot_id == r1.snapshot_id
@@ -523,7 +723,7 @@ def test_state_transitions_enforce_review_gate_and_atomic_audit_rollback(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """PR #6 P1-2 & P2-6: Block DRAFTED -> APPROVED; rollback UPDATE if audit insert fails."""
+    """PR #6 P1-2 & P2-6: Block DRAFTED -> APPROVED; rollback standalone and nested SAVEPOINT."""
     state_db = tmp_path / "state" / "mimi_state.sqlite3"
     init_state_db(state_db)
     master = build_stage2_derived_db(tmp_path / "m1.db", item_count=2)
@@ -578,7 +778,7 @@ def test_state_transitions_enforce_review_gate_and_atomic_audit_rollback(
             )
         assert exc_bypass.value.exit_code == ExitCode.CLI_USAGE_ERROR
 
-        # P2-6: Audit insert failure must roll back the workflow UPDATE atomically
+        # P2-6 (standalone): Audit failure rolls back workflow UPDATE
         def _boom_audit(*args, **kwargs):
             raise RuntimeError("simulated audit write failure")
 
@@ -593,14 +793,62 @@ def test_state_transitions_enforce_review_gate_and_atomic_audit_rollback(
                 reason="REVIEW",
                 selected_revision_id=rev1,
             )
+        assert (
+            conn.execute(
+                "SELECT workflow_state FROM entry_work "
+                "WHERE entry_id = ? AND source_version_id = ?;",
+                (eid1, sv1),
+            ).fetchone()
+            == ("DRAFTED",)
+        )
+
+        # P2-6 (nested SAVEPOINT): Audit failure inside caller's outer tx rolls back ONLY
+        # the nested transition while preserving the caller's outer transaction writes.
+        conn.execute("BEGIN IMMEDIATE;")
+        conn.execute(
+            "INSERT INTO schema_meta(key, value) VALUES ('outer_tx_marker', 'preserved');"
+        )
+        with pytest.raises(RuntimeError, match="simulated audit write failure"):
+            transition_work_state(
+                conn,
+                entry_id=eid1,
+                source_version_id=sv1,
+                to_state="REVIEWED",
+                actor="reviewer",
+                reason="NESTED_REVIEW",
+                selected_revision_id=rev1,
+            )
+        with pytest.raises(RuntimeError, match="simulated audit write failure"):
+            transition_entry_presence(
+                conn,
+                entry_id=eid1,
+                to_presence="ARCHIVED",
+                actor="human",
+                reason="NESTED_ARCHIVE",
+            )
+        assert conn.in_transaction is True
+        conn.execute("COMMIT;")
         monkeypatch.undo()
 
-        # State must still be DRAFTED after rollback
-        state_after_rollback = conn.execute(
-            "SELECT workflow_state FROM entry_work WHERE entry_id = ? AND source_version_id = ?;",
-            (eid1, sv1),
-        ).fetchone()
-        assert state_after_rollback == ("DRAFTED",)
+        # Outer caller's write committed cleanly; both failed nested transitions rolled back
+        assert (
+            conn.execute(
+                "SELECT value FROM schema_meta WHERE key = 'outer_tx_marker';"
+            ).fetchone()
+            == ("preserved",)
+        )
+        assert (
+            conn.execute(
+                "SELECT workflow_state FROM entry_work "
+                "WHERE entry_id = ? AND source_version_id = ?;",
+                (eid1, sv1),
+            ).fetchone()
+            == ("DRAFTED",)
+        )
+        assert (
+            conn.execute("SELECT presence FROM entries WHERE entry_id = ?;", (eid1,)).fetchone()
+            == ("ACTIVE",)
+        )
 
         # Legitimate sequence DRAFTED -> REVIEWED -> APPROVED succeeds
         transition_work_state(
@@ -664,7 +912,6 @@ def test_export_jsonl_writes_deterministic_records_and_protects_state_db(tmp_pat
         master = build_stage2_derived_db(tmp_path / "m1.db", item_count=3)
         r1 = ingest_master_snapshot(conn, master)
 
-        # Refuses State DB and all 3 sidecars via library API
         for forbidden in (
             state_db,
             Path(f"{state_db}-wal"),

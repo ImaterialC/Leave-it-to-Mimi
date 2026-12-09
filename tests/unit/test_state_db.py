@@ -119,7 +119,6 @@ def test_entry_unit_links_enforces_snapshot_entries_composite_fk(tmp_path: Path)
             "placeholder_sig, tag_sig"
             ") VALUES (1, 'e1', 'x', 'x', 'h', '[]', '[]');"
         )
-        # Entry e1 belongs ONLY to snapshot 2, NOT snapshot 1
         conn.execute(
             "INSERT INTO snapshot_entries("
             "snapshot_id, entry_id, source_version_id, raw_text, routing_scope, "
@@ -127,13 +126,11 @@ def test_entry_unit_links_enforces_snapshot_entries_composite_fk(tmp_path: Path)
             ") VALUES (2, 'e1', 1, 'x', 'SINGLE_UNIT', 'ctx', '{}');"
         )
 
-        # Valid link on snapshot 2 succeeds
         conn.execute(
             "INSERT INTO entry_unit_links(snapshot_id, entry_id, unit_id, relation_type) "
             "VALUES (2, 'e1', 100101, 'unit_data');"
         )
 
-        # Invalid link on snapshot 1 (where e1 is not in snapshot_entries) is rejected by FK
         with pytest.raises(sqlite3.IntegrityError):
             conn.execute(
                 "INSERT INTO entry_unit_links(snapshot_id, entry_id, unit_id, relation_type) "
@@ -141,6 +138,34 @@ def test_entry_unit_links_enforces_snapshot_entries_composite_fk(tmp_path: Path)
             )
     finally:
         conn.close()
+
+
+def test_full_integrity_check_detects_foreign_key_violation(tmp_path: Path) -> None:
+    """PR #6 P2-1: Deliberate FK corruption passes B-tree integrity_check but fails fk_check."""
+    db_path = tmp_path / "state" / "fk_corrupt.sqlite3"
+    init_state_db(db_path)
+
+    raw_conn = sqlite3.connect(str(db_path))
+    try:
+        raw_conn.execute("PRAGMA foreign_keys = OFF;")
+        raw_conn.execute(
+            "INSERT INTO entry_unit_links(snapshot_id, entry_id, unit_id, relation_type) "
+            "VALUES (999, 'missing_entry', 999999, 'unit_data');"
+        )
+        raw_conn.commit()
+        # Confirm B-tree integrity_check alone reports ok while foreign_key_check catches it
+        assert raw_conn.execute("PRAGMA integrity_check;").fetchall() == [("ok",)]
+        assert len(raw_conn.execute("PRAGMA foreign_key_check;").fetchall()) > 0
+    finally:
+        raw_conn.close()
+
+    with pytest.raises(CorruptStateDBError) as exc_info:
+        open_state_db(db_path, full_integrity_check=True)
+
+    assert exc_info.value.exit_code == ExitCode.CORRUPT_STATE_OR_CONFIG
+    assert "foreign_key_check" in str(exc_info.value)
+    assert not db_path.exists()
+    assert len(exc_info.value.detail["quarantined_files"]) >= 1
 
 
 def test_upgrade_stage1_0001_db_to_stage2_0002(tmp_path: Path) -> None:
