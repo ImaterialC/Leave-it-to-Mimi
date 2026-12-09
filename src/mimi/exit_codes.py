@@ -81,6 +81,11 @@ class MassRemovalError(MimiError):
     error_code = "MASS_REMOVAL_BREAKER_TRIPPED"
 
 
+class GlobalCollisionError(MimiError):
+    exit_code = ExitCode.GLOBAL_COLLISION_BLOCKED
+    error_code = "GLOBAL_COLLISION_BLOCKED"
+
+
 class CorruptConfigError(MimiError):
     exit_code = ExitCode.CORRUPT_STATE_OR_CONFIG
     error_code = "CORRUPT_CONFIG"
@@ -89,6 +94,11 @@ class CorruptConfigError(MimiError):
 class CorruptStateDBError(MimiError):
     exit_code = ExitCode.CORRUPT_STATE_OR_CONFIG
     error_code = "CORRUPT_STATE_DB"
+
+
+class XuatCodecError(MimiError):
+    exit_code = ExitCode.VALIDATION_OR_CODEC_BLOCKED
+    error_code = "XUAT_CODEC_BLOCKED"
 
 
 class StateDBMissingError(MimiError):
