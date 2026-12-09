@@ -76,6 +76,13 @@ def test_xuat_codec_escapes_and_hard_blocks() -> None:
     assert parsed.decoded_key == k
     assert parsed.decoded_value == v
 
+    # Non-ASCII long-s (\u017f) must NOT be misclassified as ASCII `sr:` or `#set`
+    long_s_line = encode_xuat_line("\u017fr:literal", "#\u017fet literal")
+    long_s_parsed = parse_xuat_line(long_s_line)
+    assert long_s_parsed.kind == "ENTRY"
+    assert long_s_parsed.decoded_key == "\u017fr:literal"
+    assert long_s_parsed.decoded_value == "#\u017fet literal"
+
     # Reader decodes \uXXXX and legacy %3D -> '=' with hazard flag
     dec_u, had_p3d = decode_xuat_segment("\\u30c6\\u30b9\\u30c8%3D1")
     assert dec_u == "\u30c6\u30b9\u30c8=1"
@@ -424,7 +431,7 @@ def test_global_collision_gate_classes_a_b_c_d(tmp_path: Path) -> None:
         with pytest.raises(GlobalCollisionError) as exc_c:
             run_global_collision_gate(conn)
         assert exc_c.value.exit_code == ExitCode.GLOBAL_COLLISION_BLOCKED
-        assert exc_c.value.detail["class_c_count"] >= 1
+        assert exc_c.value.detail["class_c_count"] == 1
 
         # Align eid4 target to clear Mimi-vs-Mimi Class C
         sv4 = int(
@@ -448,7 +455,7 @@ def test_global_collision_gate_classes_a_b_c_d(tmp_path: Path) -> None:
         )
 
         # 4. Class D (unmanaged external exact match identical -> baseline_satisfied;
-        #    unmanaged external whitespace-variant conflict -> Class C;
+        #    unmanaged external whitespace-variant conflict -> single Class C cluster;
         #    unmanaged external exact conflict -> Class D)
         tl_dir = tmp_path / "tl_d"
         tl_dir.mkdir()
@@ -463,6 +470,12 @@ def test_global_collision_gate_classes_a_b_c_d(tmp_path: Path) -> None:
         assert exc_c_ext.value.detail["class_c_count"] == 1
         assert exc_c_ext.value.detail["baseline_satisfied_count"] == 1
         assert exc_c_ext.value.detail["class_a_count"] == 0
+        c_item = exc_c_ext.value.detail["blocking_items"][0]
+        assert set(c_item["detail"]["matched_forms"]) == {
+            "trimmed",
+            "ws_collapsed",
+            "trimmed_ws_collapsed",
+        }
 
         # Now replace with direct Class D exact-key conflict
         (tl_dir / "ext.txt").write_text("SharedKey=External Conflict Value\n", encoding="utf-8")

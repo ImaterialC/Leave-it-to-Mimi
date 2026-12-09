@@ -5,7 +5,8 @@ Deterministic evaluation order:
    target translations.
 2. Class C (BLOCK, Exit 5): Distinct exact keys across `Mimi candidates U unmanaged external_keys`
    that collapse under XUAT's 4 whitespace forms (`trimmed`, `ws_collapsed`,
-   `trimmed_ws_collapsed`) with conflicting target translations.
+   `trimmed_ws_collapsed`) with conflicting target translations, grouped canonically by the
+   coarsest `trimmed_ws_collapsed` equivalence class with all triggering `matched_forms`.
 3. Class D (BLOCK, Exit 5): Active Mimi candidate whose exact `key_text` collides with an
    unmanaged `external_keys` entry carrying a conflicting translation (identical external
    translation marks the key baseline-satisfied without blocking).
@@ -218,6 +219,32 @@ def _load_unmanaged_external_candidates(conn: sqlite3.Connection) -> list[_Exter
     return out
 
 
+def _detect_matched_ws_forms(
+    m_group: list[_MimiCandidate],
+    e_group: list[_ExternalCandidate],
+) -> list[str]:
+    """Return every whitespace normalization form exhibiting a Class C conflict in this cluster."""
+    matched: list[str] = []
+    for form_kind in ("trimmed", "ws_collapsed", "trimmed_ws_collapsed"):
+        sub_exact: dict[str, set[str]] = defaultdict(set)
+        sub_targets: dict[str, set[str]] = defaultdict(set)
+        sub_has_mimi: set[str] = set()
+        for m in m_group:
+            fk = getattr(m.forms, form_kind)
+            sub_exact[fk].add(m.forms.exact)
+            sub_targets[fk].add(m.target_text)
+            sub_has_mimi.add(fk)
+        for e in e_group:
+            fk = getattr(e.forms, form_kind)
+            sub_exact[fk].add(e.forms.exact)
+            sub_targets[fk].add(e.target_text)
+        if any(
+            len(sub_exact[fk]) >= 2 and len(sub_targets[fk]) >= 2 for fk in sub_has_mimi
+        ):
+            matched.append(form_kind)
+    return matched
+
+
 def run_global_collision_gate(
     conn: sqlite3.Connection,
     *,
@@ -268,54 +295,49 @@ def run_global_collision_gate(
             )
 
     # 2. Class C: Distinct exact keys across (Mimi U unmanaged external) colliding under
-    #    trimmed / ws_collapsed / trimmed_ws_collapsed with conflicting target translations
-    #    (at least one participant must be a Mimi candidate).
-    emitted_class_c_signatures: set[tuple[tuple[str, ...], tuple[str, ...]]] = set()
-    for form_kind in ("trimmed", "ws_collapsed", "trimmed_ws_collapsed"):
-        mimi_bucket: dict[str, list[_MimiCandidate]] = defaultdict(list)
-        ext_bucket: dict[str, list[_ExternalCandidate]] = defaultdict(list)
-        for item in mimi_items:
-            mimi_bucket[getattr(item.forms, form_kind)].append(item)
-        for ext in ext_items:
-            ext_bucket[getattr(ext.forms, form_kind)].append(ext)
+    #    trimmed / ws_collapsed / trimmed_ws_collapsed with conflicting target translations.
+    #    Grouped canonically by `trimmed_ws_collapsed` so one equivalence class emits one finding.
+    mimi_by_norm: dict[str, list[_MimiCandidate]] = defaultdict(list)
+    ext_by_norm: dict[str, list[_ExternalCandidate]] = defaultdict(list)
+    for item in mimi_items:
+        mimi_by_norm[item.forms.trimmed_ws_collapsed].append(item)
+    for ext in ext_items:
+        ext_by_norm[ext.forms.trimmed_ws_collapsed].append(ext)
 
-        for norm_key in sorted(mimi_bucket):
-            m_group = mimi_bucket[norm_key]
-            e_group = ext_bucket.get(norm_key, [])
-            distinct_exact_keys = sorted(
-                {m.forms.exact for m in m_group} | {e.forms.exact for e in e_group}
-            )
-            if len(distinct_exact_keys) < 2:
-                continue
-            distinct_targets = sorted(
-                {m.target_text for m in m_group} | {e.target_text for e in e_group}
-            )
-            if len(distinct_targets) <= 1:
-                continue
+    for norm_key in sorted(mimi_by_norm):
+        m_group = mimi_by_norm[norm_key]
+        e_group = ext_by_norm.get(norm_key, [])
+        distinct_exact_keys = sorted(
+            {m.forms.exact for m in m_group} | {e.forms.exact for e in e_group}
+        )
+        if len(distinct_exact_keys) < 2:
+            continue
+        distinct_targets = sorted(
+            {m.target_text for m in m_group} | {e.target_text for e in e_group}
+        )
+        if len(distinct_targets) <= 1:
+            continue
 
-            sig = (tuple(distinct_exact_keys), tuple(distinct_targets))
-            if sig in emitted_class_c_signatures:
-                continue
-            emitted_class_c_signatures.add(sig)
-            class_c_count += 1
-            norm_sha = hashlib.sha256(norm_key.encode("utf-8")).hexdigest()
-            findings.append(
-                CollisionFinding(
-                    collision_class="C",
-                    severity="BLOCK",
-                    normalized_form=f"{form_kind}:{norm_sha}",
-                    detail={
-                        "form_kind": form_kind,
-                        "normalized_sha256": norm_sha,
-                        "distinct_exact_key_count": len(distinct_exact_keys),
-                        "mimi_entry_ids": [m.entry_id for m in m_group],
-                        "external_refs": [
-                            {"rel_path": e.rel_path, "line_no": e.line_no} for e in e_group
-                        ],
-                        "distinct_targets": distinct_targets,
-                    },
-                )
+        matched_forms = _detect_matched_ws_forms(m_group, e_group)
+        class_c_count += 1
+        norm_sha = hashlib.sha256(norm_key.encode("utf-8")).hexdigest()
+        findings.append(
+            CollisionFinding(
+                collision_class="C",
+                severity="BLOCK",
+                normalized_form=f"trimmed_ws_collapsed:{norm_sha}",
+                detail={
+                    "matched_forms": matched_forms,
+                    "normalized_sha256": norm_sha,
+                    "distinct_exact_key_count": len(distinct_exact_keys),
+                    "mimi_entry_ids": [m.entry_id for m in m_group],
+                    "external_refs": [
+                        {"rel_path": e.rel_path, "line_no": e.line_no} for e in e_group
+                    ],
+                    "distinct_targets": distinct_targets,
+                },
             )
+        )
 
     # 3. Class D: Exact-key conflict against unmanaged PriconneRe-TL external keys
     baseline_satisfied_keys: set[str] = set()

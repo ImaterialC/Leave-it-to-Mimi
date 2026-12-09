@@ -56,11 +56,10 @@ def check_unity_tag_balance(text: str) -> list[str]:
             continue
         if not is_close:
             stack.append(tag_name)
+        elif not stack or stack[-1] != tag_name:
+            errors.append(f"UNBALANCED_UNITY_TAG:</{tag_name}>")
         else:
-            if not stack or stack[-1] != tag_name:
-                errors.append(f"UNBALANCED_UNITY_TAG:</{tag_name}>")
-            else:
-                stack.pop()
+            stack.pop()
     for unclosed in reversed(stack):
         errors.append(f"UNCLOSED_UNITY_TAG:<{unclosed}>")
     return errors

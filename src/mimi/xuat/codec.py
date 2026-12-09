@@ -18,9 +18,9 @@ from dataclasses import dataclass
 
 from mimi.exit_codes import XuatCodecError
 
-_HEX4 = re.compile(r"^[0-9A-Fa-f]{4}$")
-_DIRECTIVE_PREFIX = re.compile(r"^#(?:set|unset)\b", re.IGNORECASE)
-_REGEX_PREFIX = re.compile(r"^(?:sr|r):", re.IGNORECASE)
+_HEX4 = re.compile(r"^[0-9A-Fa-f]{4}$", re.ASCII)
+_DIRECTIVE_PREFIX = re.compile(r"^#(?:set|unset)\b", re.IGNORECASE | re.ASCII)
+_REGEX_PREFIX = re.compile(r"^(?:sr|r):", re.IGNORECASE | re.ASCII)
 
 
 @dataclass(frozen=True)
@@ -116,10 +116,6 @@ def _scan_xuat_boundaries(line: str) -> tuple[list[int], int | None]:
     while i < length:
         ch = line[i]
         if ch == "\\" and i + 1 < length:
-            nxt = line[i + 1]
-            if nxt == "u":
-                i += 2
-                continue
             i += 2
             continue
 
