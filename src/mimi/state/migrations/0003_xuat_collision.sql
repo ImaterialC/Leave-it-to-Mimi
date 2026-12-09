@@ -5,10 +5,11 @@
 CREATE TABLE IF NOT EXISTS external_files (
     file_id INTEGER PRIMARY KEY AUTOINCREMENT,
     root_kind TEXT NOT NULL,
-    rel_path TEXT NOT NULL UNIQUE,
+    rel_path TEXT NOT NULL,
     file_sha256 TEXT NOT NULL,
     line_count INTEGER NOT NULL CHECK (line_count >= 0),
-    indexed_at TEXT NOT NULL
+    indexed_at TEXT NOT NULL,
+    UNIQUE (root_kind, rel_path)
 );
 
 CREATE INDEX IF NOT EXISTS idx_external_files_root_kind
@@ -27,7 +28,9 @@ CREATE TABLE IF NOT EXISTS external_keys (
     form_ws_collapsed TEXT NOT NULL,
     form_trimmed_ws_collapsed TEXT NOT NULL,
     managed_status TEXT NOT NULL CHECK (managed_status IN ('MANAGED', 'UNMANAGED')),
-    owner_tag TEXT
+    owner_tag TEXT,
+    has_percent3d_hazard INTEGER NOT NULL DEFAULT 0 CHECK (has_percent3d_hazard IN (0, 1)),
+    scope_json TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_external_keys_file_id
@@ -47,6 +50,25 @@ CREATE INDEX IF NOT EXISTS idx_external_keys_form_ws_collapsed
 
 CREATE INDEX IF NOT EXISTS idx_external_keys_form_trimmed_ws_collapsed
     ON external_keys(form_trimmed_ws_collapsed);
+
+CREATE TABLE IF NOT EXISTS external_regex_rules (
+    rule_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    file_id INTEGER NOT NULL REFERENCES external_files(file_id) ON DELETE CASCADE,
+    line_no INTEGER NOT NULL CHECK (line_no >= 1),
+    rule_kind TEXT NOT NULL CHECK (rule_kind IN ('REGEX', 'SPLITTER_REGEX')),
+    raw_key TEXT NOT NULL,
+    decoded_key TEXT NOT NULL,
+    decoded_value TEXT NOT NULL,
+    managed_status TEXT NOT NULL CHECK (managed_status IN ('MANAGED', 'UNMANAGED')),
+    owner_tag TEXT,
+    scope_json TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_external_regex_rules_file_id
+    ON external_regex_rules(file_id);
+
+CREATE INDEX IF NOT EXISTS idx_external_regex_rules_managed
+    ON external_regex_rules(managed_status);
 
 CREATE TABLE IF NOT EXISTS collision_reports (
     report_id INTEGER PRIMARY KEY AUTOINCREMENT,

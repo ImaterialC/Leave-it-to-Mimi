@@ -37,6 +37,7 @@ EXPECTED_STAGE3_TABLES = {
     "entry_unit_links",
     "external_files",
     "external_keys",
+    "external_regex_rules",
     "collision_reports",
     "collision_items",
 }
@@ -231,6 +232,31 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0003(tmp_path: Path) -
     upgraded2 = init_state_db(db_0002)
     assert upgraded2["schema_version"] == "0003"
     assert upgraded2["migrations_applied"] == ["0003"]
+
+    # Verify composite UNIQUE(root_kind, rel_path) and ON DELETE CASCADE on external_regex_rules
+    conn_u2 = open_state_db(db_0002, full_integrity_check=True, require_latest_schema=True)
+    try:
+        conn_u2.execute(
+            "INSERT INTO external_files(root_kind, rel_path, file_sha256, line_count, indexed_at) "
+            "VALUES ('root_a', 'shared.txt', 'aaa', 1, '2026-12-10T00:00:00Z'), "
+            "('root_b', 'shared.txt', 'bbb', 1, '2026-12-10T00:00:00Z');"
+        )
+        fid = int(
+            conn_u2.execute(
+                "SELECT file_id FROM external_files WHERE root_kind = 'root_a';"
+            ).fetchone()[0]
+        )
+        conn_u2.execute(
+            "INSERT INTO external_regex_rules("
+            "file_id, line_no, rule_kind, raw_key, decoded_key, decoded_value, managed_status"
+            ") VALUES (?, 1, 'REGEX', 'r:^a$', 'r:^a$', 'b', 'UNMANAGED');",
+            (fid,),
+        )
+        conn_u2.execute("DELETE FROM external_files WHERE file_id = ?;", (fid,))
+        assert conn_u2.execute("SELECT COUNT(*) FROM external_regex_rules;").fetchone() == (0,)
+        assert conn_u2.execute("PRAGMA foreign_key_check;").fetchall() == []
+    finally:
+        conn_u2.close()
 
 
 def test_open_state_db_fails_closed_when_missing(tmp_path: Path) -> None:

@@ -6,13 +6,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 
-from mimi.extract.db_text import extract_placeholder_signature
-
-_PLACEHOLDER_TOKEN = re.compile(
-    r"\{\{[0-9A-Za-z_]+(?::[^}]*)?\}\}"
-    r"|(?<!\{)\{[0-9A-Za-z_]+(?::[^}]*)?\}(?!\})"
-    r"|%(?:\d+\$)?[-+0 #]*(?:\d+)?(?:\.\d+)?[sdifuxX%]"
-)
+from mimi.extract.db_text import extract_placeholder_signature, extract_placeholder_tokens
 
 # Unity rich-text open/close tags
 _UNITY_TAG = re.compile(
@@ -42,7 +36,7 @@ class TagValidationResult:
 
 def extract_placeholder_multiset(text: str) -> Counter[str]:
     """Return exact Counter of placeholder tokens in *text*."""
-    return Counter(_PLACEHOLDER_TOKEN.findall(text))
+    return Counter(extract_placeholder_tokens(text))
 
 
 def check_unity_tag_balance(text: str) -> list[str]:

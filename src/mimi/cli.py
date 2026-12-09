@@ -16,7 +16,7 @@ from mimi.extract.export_jsonl import export_snapshot_jsonl
 from mimi.masterio.readonly import open_master_readonly
 from mimi.masterio.schema_probe import load_profile_spec, probe_derived_schema
 from mimi.state.db import init_state_db, open_state_db
-from mimi.xuat.collision import run_global_collision_gate
+from mimi.xuat.collision import run_codec_validation_gate, run_global_collision_gate
 from mimi.xuat.indexer import index_tl_root, seed_from_external_keys
 
 CONTRACT_VERSION = 1
@@ -294,6 +294,11 @@ def _build_parser() -> _MimiArgumentParser:
         required=True,
         help="Path to PriconneRe-TL repository root or Translation/en/Text directory.",
     )
+    index_tl_parser.add_argument(
+        "--allow-empty",
+        action="store_true",
+        help="Allow clearing an existing external index when the scanned TL root has no keys.",
+    )
     index_tl_parser.set_defaults(handler=_cmd_index_tl, command_label="index-tl")
 
     seed_tl_parser = subparsers.add_parser(
@@ -328,6 +333,20 @@ def _build_parser() -> _MimiArgumentParser:
         help="Specific COMPLETE snapshot_id to check (defaults to latest COMPLETE).",
     )
     collisions_parser.set_defaults(handler=_cmd_check_collisions, command_label="check-collisions")
+
+    codec_parser = subparsers.add_parser(
+        "check-codec",
+        command_label="check-codec",
+        help="Validate active translated candidates against XUAT codec & tag/placeholder rules.",
+    )
+    _add_shared_flags(codec_parser, is_root=False)
+    codec_parser.add_argument(
+        "--snapshot-id",
+        type=int,
+        default=None,
+        help="Specific COMPLETE snapshot_id to validate (defaults to latest COMPLETE).",
+    )
+    codec_parser.set_defaults(handler=_cmd_check_codec, command_label="check-codec")
 
     return parser
 
@@ -450,7 +469,7 @@ def _cmd_index_tl(
     state_db_path = reject_link_components(_resolve_state_db_path(args))
     conn = open_state_db(state_db_path, require_latest_schema=True)
     try:
-        report = index_tl_root(conn, args.tl_root)
+        report = index_tl_root(conn, args.tl_root, allow_empty=bool(args.allow_empty))
     finally:
         conn.close()
 
@@ -505,6 +524,24 @@ def _cmd_check_collisions(
     return report.to_summary_dict(), [], artifacts
 
 
+def _cmd_check_codec(
+    args: argparse.Namespace,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    state_db_path = reject_link_components(_resolve_state_db_path(args))
+    conn = open_state_db(state_db_path, require_latest_schema=True)
+    try:
+        report = run_codec_validation_gate(
+            conn,
+            snapshot_id=args.snapshot_id,
+            raise_on_block=True,
+        )
+    finally:
+        conn.close()
+
+    artifacts = {"state_db": str(state_db_path)}
+    return report.to_summary_dict(), [], artifacts
+
+
 def _detect_command_label(argv: list[str]) -> str:
     tokens = [tok for tok in argv if not tok.startswith("-")]
     if not tokens:
@@ -548,7 +585,7 @@ def main(argv: list[str] | None = None) -> int:
             raise CliUsageError(
                 "A subcommand is required (try `mimi init`, `mimi db inspect`, "
                 "`mimi ingest`, `mimi export-jsonl`, `mimi status`, "
-                "`mimi index-tl`, `mimi seed-tl`, or `mimi check-collisions`).",
+                "`mimi index-tl`, `mimi seed-tl`, `mimi check-collisions`, or `mimi check-codec`).",
                 error_code="MISSING_SUBCOMMAND",
             )
         command_label = str(getattr(args, "command_label", command_label))

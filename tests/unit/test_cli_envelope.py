@@ -222,6 +222,64 @@ def test_cli_json_stage3_index_seed_and_check_collisions(tmp_path: Path) -> None
     assert col_blocked["errors"][0]["code"] == "GLOBAL_COLLISION_BLOCKED"
     assert col_blocked["errors"][0]["detail"]["class_d_count"] == 1
 
+    # Stage 3 check-codec passes on clean drafted entries (Exit 0)
+    rc, codec_ok = _run_mimi("--json", "--workspace", str(ws), "check-codec")
+    assert rc == ExitCode.OK
+    assert codec_ok["command"] == "check-codec"
+    assert codec_ok["summary"]["checked_count"] == 1
+    assert codec_ok["summary"]["violation_count"] == 0
+
+    # Empty TL directory fails closed without wiping existing external index (P1-3)
+    empty_dir = tmp_path / "empty_tl"
+    empty_dir.mkdir()
+    rc, empty_err = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "index-tl",
+        "--tl-root",
+        str(empty_dir),
+    )
+    assert rc == ExitCode.CLI_USAGE_ERROR
+    assert empty_err["errors"][0]["code"] == "TL_ROOT_EMPTY"
+    rc, still_blocked = _run_mimi("--json", "--workspace", str(ws), "check-collisions")
+    assert rc == ExitCode.GLOBAL_COLLISION_BLOCKED
+
+    # Explicit --allow-empty clears the external index cleanly
+    rc, cleared = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "index-tl",
+        "--tl-root",
+        str(empty_dir),
+        "--allow-empty",
+    )
+    assert rc == ExitCode.OK
+    assert cleared["summary"]["keys_indexed"] == 0
+
+    # Inject a codec-hazardous draft revision ('//') -> check-codec fails closed with Exit 7 (P2-6)
+    state_db = ws / "state" / "mimi_state.sqlite3"
+    conn = sqlite3.connect(str(state_db))
+    try:
+        conn.execute(
+            "UPDATE revisions SET target_text = 'Bad // Inline Comment' "
+            "WHERE origin = 'PRICONNERE_SEED';"
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+    rc, codec_blocked = _run_mimi("--json", "--workspace", str(ws), "check-codec")
+    assert rc == ExitCode.VALIDATION_OR_CODEC_BLOCKED
+    assert codec_blocked["command"] == "check-codec"
+    assert codec_blocked["errors"][0]["code"] == "XUAT_CODEC_VALIDATION_BLOCKED"
+    assert codec_blocked["errors"][0]["detail"]["violation_count"] == 1
+    assert (
+        codec_blocked["errors"][0]["detail"]["violations"][0]["code"]
+        == "XUAT_DOUBLE_SLASH_UNVERIFIED"
+    )
+
 
 def test_cli_export_jsonl_refuses_state_db_and_sidecar_overwrite(tmp_path: Path) -> None:
     """PR #6 P1-1: Subprocess CLI rejects State DB + sidecar targets and leaves DB untouched."""

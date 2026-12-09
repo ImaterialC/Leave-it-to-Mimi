@@ -1,15 +1,20 @@
-"""Global 4-form whitespace XUAT collision gate (RFC-0001 §4.2, ADR-0008).
+"""Global 4-form whitespace XUAT collision gate & Stage 3 codec gate (RFC-0001 §4.2, ADR-0008).
 
 Deterministic evaluation order:
-1. Class B (BLOCK, Exit 5): Same exact `key_text` across active Mimi entries with conflicting
-   target translations.
+1. Class B (BLOCK, Exit 5): Same exact `key_text` across active translated Mimi entries
+   (`DRAFTED`, `REVIEWED`, `APPROVED`) with conflicting target translations.
 2. Class C (BLOCK, Exit 5): Distinct exact keys across `Mimi candidates U unmanaged external_keys`
-   that collapse under XUAT's 4 whitespace forms (`trimmed`, `ws_collapsed`,
+   that collapse under XUAT's upstream 4 whitespace forms (`trimmed`, `ws_collapsed`,
    `trimmed_ws_collapsed`) with conflicting target translations, grouped canonically by the
    coarsest `trimmed_ws_collapsed` equivalence class with all triggering `matched_forms`.
-3. Class D (BLOCK, Exit 5): Active Mimi candidate whose exact `key_text` collides with an
-   unmanaged `external_keys` entry carrying a conflicting translation (identical external
-   translation marks the key baseline-satisfied without blocking).
+3. Class D (BLOCK, Exit 5):
+   - Active Mimi candidate whose exact `key_text` collides with an unmanaged `external_keys`
+     entry carrying a conflicting translation (identical unscoped external translation marks
+     the key baseline-satisfied without blocking; scoped external entries never satisfy global
+     baseline).
+   - Unmanaged `external_regex_rules` (`r:` / `sr:`) matching any active Mimi candidate's
+     4 whitespace forms, or unverifiable (`.NET`-only / malformed) external regex rules
+     failing closed whenever active Mimi candidates exist.
 4. Class A (INFO, non-blocking): Same exact `key_text` + identical target translation across
    >= 2 active Mimi entries (not already baseline-satisfied by Class D), consolidated with
    lexicographic-min `source_table` tie-break.
@@ -24,10 +29,22 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any
 
-from mimi.exit_codes import CliUsageError, GlobalCollisionError, StateDBBusyError
+from mimi.exit_codes import GlobalCollisionError, StateDBBusyError, XuatCodecError
 from mimi.state.db import is_busy_error
 from mimi.state.transitions import record_state_event, utc_now_iso
+from mimi.xuat.codec import encode_xuat_line
+from mimi.xuat.indexer import resolve_complete_snapshot
 from mimi.xuat.lookup_forms import WhitespaceForms, compute_whitespace_forms
+from mimi.xuat.regex_rules import (
+    CompiledExternalRegex,
+    compile_external_regex_rule,
+    parse_scope_json,
+)
+from mimi.xuat.tags import validate_tags_and_placeholders
+
+# Only active translated states participate in collision & codec gates (excludes
+# UNTRANSLATED, NEEDS_RETRANSLATION, and FLAGGED even if a stale revision pointer exists).
+COLLISION_CANDIDATE_STATES = ("DRAFTED", "REVIEWED", "APPROVED")
 
 
 @dataclass(frozen=True)
@@ -76,6 +93,23 @@ class CollisionGateReport:
 
 
 @dataclass(frozen=True)
+class CodecGateReport:
+    """Structured result of Stage 3 XUAT codec & tag/placeholder validation over active drafts."""
+
+    snapshot_id: int
+    checked_count: int
+    violation_count: int
+    violations: list[dict[str, Any]]
+
+    def to_summary_dict(self) -> dict[str, Any]:
+        return {
+            "snapshot_id": self.snapshot_id,
+            "checked_count": self.checked_count,
+            "violation_count": self.violation_count,
+        }
+
+
+@dataclass(frozen=True)
 class _MimiCandidate:
     entry_id: str
     source_table: str
@@ -93,40 +127,8 @@ class _ExternalCandidate:
     line_no: int
     key_text: str
     target_text: str
+    scope_json: str | None
     forms: WhitespaceForms
-
-
-def _resolve_complete_snapshot(conn: sqlite3.Connection, snapshot_id: int | None) -> int:
-    if snapshot_id is not None:
-        row = conn.execute(
-            "SELECT snapshot_id, status FROM master_snapshots WHERE snapshot_id = ?;",
-            (snapshot_id,),
-        ).fetchone()
-        if row is None:
-            raise CliUsageError(
-                f"Snapshot {snapshot_id} does not exist.",
-                error_code="SNAPSHOT_NOT_FOUND",
-                detail={"snapshot_id": snapshot_id},
-            )
-        if str(row[1]) != "COMPLETE":
-            raise CliUsageError(
-                f"Snapshot {snapshot_id} has status `{row[1]}`; only COMPLETE snapshots "
-                "may be checked for collisions.",
-                error_code="SNAPSHOT_NOT_COMPLETE",
-                detail={"snapshot_id": snapshot_id, "status": str(row[1])},
-            )
-        return int(row[0])
-
-    row = conn.execute(
-        "SELECT snapshot_id FROM master_snapshots "
-        "WHERE status = 'COMPLETE' ORDER BY snapshot_id DESC LIMIT 1;"
-    ).fetchone()
-    if row is None:
-        raise CliUsageError(
-            "No COMPLETE snapshot exists in State DB (run `mimi ingest` first).",
-            error_code="NO_COMPLETE_SNAPSHOT",
-        )
-    return int(row[0])
 
 
 def _load_active_mimi_candidates(
@@ -159,6 +161,7 @@ def _load_active_mimi_candidates(
         WHERE se.snapshot_id = ?
           AND e.presence = 'ACTIVE'
           AND e.compile_policy != 'EXCLUDE'
+          AND ew.workflow_state IN ('DRAFTED', 'REVIEWED', 'APPROVED')
         ORDER BY e.source_table ASC, e.record_key ASC, e.field_path ASC;
         """,
         (snapshot_id,),
@@ -189,6 +192,7 @@ def _load_unmanaged_external_candidates(conn: sqlite3.Connection) -> list[_Exter
             ek.line_no,
             ek.decoded_key,
             ek.decoded_value,
+            ek.scope_json,
             ek.form_exact,
             ek.form_trimmed,
             ek.form_ws_collapsed,
@@ -208,15 +212,56 @@ def _load_unmanaged_external_candidates(conn: sqlite3.Connection) -> list[_Exter
                 line_no=int(row[1]),
                 key_text=str(row[2]),
                 target_text=str(row[3]),
+                scope_json=str(row[4]) if row[4] is not None else None,
                 forms=WhitespaceForms(
-                    exact=str(row[4]),
-                    trimmed=str(row[5]),
-                    ws_collapsed=str(row[6]),
-                    trimmed_ws_collapsed=str(row[7]),
+                    exact=str(row[5]),
+                    trimmed=str(row[6]),
+                    ws_collapsed=str(row[7]),
+                    trimmed_ws_collapsed=str(row[8]),
                 ),
             )
         )
     return out
+
+
+def _load_unmanaged_regex_rules(conn: sqlite3.Connection) -> list[CompiledExternalRegex]:
+    rows = conn.execute(
+        """
+        SELECT
+            er.rule_id,
+            ef.rel_path,
+            er.line_no,
+            er.rule_kind,
+            er.decoded_key,
+            er.decoded_value,
+            er.scope_json
+        FROM external_regex_rules AS er
+        JOIN external_files AS ef
+            ON ef.file_id = er.file_id
+        WHERE er.managed_status = 'UNMANAGED'
+        ORDER BY ef.rel_path ASC, er.line_no ASC, er.rule_id ASC;
+        """
+    ).fetchall()
+    return [
+        compile_external_regex_rule(
+            rule_id=int(row[0]),
+            rel_path=str(row[1]),
+            line_no=int(row[2]),
+            rule_kind=str(row[3]),
+            decoded_key=str(row[4]),
+            decoded_value=str(row[5]),
+            scope_json=str(row[6]) if row[6] is not None else None,
+        )
+        for row in rows
+    ]
+
+
+def _format_external_ref(ext: _ExternalCandidate) -> dict[str, Any]:
+    ref: dict[str, Any] = {"rel_path": ext.rel_path, "line_no": ext.line_no}
+    scope = parse_scope_json(ext.scope_json)
+    if scope is not None:
+        ref["scope"] = scope
+    return ref
 
 
 def _detect_matched_ws_forms(
@@ -252,9 +297,14 @@ def run_global_collision_gate(
     raise_on_block: bool = True,
 ) -> CollisionGateReport:
     """Evaluate global 4-class XUAT collisions (B -> C -> D -> A) and persist the report."""
-    target_sid = _resolve_complete_snapshot(conn, snapshot_id)
+    target_sid = resolve_complete_snapshot(
+        conn,
+        snapshot_id,
+        action_label="checked for collisions",
+    )
     mimi_items = _load_active_mimi_candidates(conn, target_sid)
     ext_items = _load_unmanaged_external_candidates(conn)
+    ext_regex_rules = _load_unmanaged_regex_rules(conn)
 
     findings: list[CollisionFinding] = []
     class_b_count = 0
@@ -331,15 +381,13 @@ def run_global_collision_gate(
                     "normalized_sha256": norm_sha,
                     "distinct_exact_key_count": len(distinct_exact_keys),
                     "mimi_entry_ids": [m.entry_id for m in m_group],
-                    "external_refs": [
-                        {"rel_path": e.rel_path, "line_no": e.line_no} for e in e_group
-                    ],
+                    "external_refs": [_format_external_ref(e) for e in e_group],
                     "distinct_targets": distinct_targets,
                 },
             )
         )
 
-    # 3. Class D: Exact-key conflict against unmanaged PriconneRe-TL external keys
+    # 3a. Class D (literal): Exact-key conflict against unmanaged PriconneRe-TL external keys
     baseline_satisfied_keys: set[str] = set()
     for exact_key in sorted(mimi_by_exact):
         ext_group = ext_by_exact.get(exact_key)
@@ -349,8 +397,10 @@ def run_global_collision_gate(
         mimi_targets = sorted({m.target_text for m in m_group})
         ext_targets = sorted({e.target_text for e in ext_group})
         if len(mimi_targets) == 1 and len(ext_targets) == 1 and mimi_targets[0] == ext_targets[0]:
-            baseline_satisfied_keys.add(exact_key)
-            baseline_satisfied_count += 1
+            # Only unscoped global external entries satisfy Mimi's global baseline
+            if any(e.scope_json is None for e in ext_group):
+                baseline_satisfied_keys.add(exact_key)
+                baseline_satisfied_count += 1
             continue
 
         class_d_count += 1
@@ -361,16 +411,79 @@ def run_global_collision_gate(
                 severity="BLOCK",
                 normalized_form=f"external_exact:{key_sha}",
                 detail={
+                    "conflict_kind": "LITERAL_EXACT",
                     "key_sha256": key_sha,
                     "mimi_entry_ids": [m.entry_id for m in m_group],
                     "mimi_targets": mimi_targets,
                     "external_targets": ext_targets,
-                    "external_refs": [
-                        {"rel_path": e.rel_path, "line_no": e.line_no} for e in ext_group
-                    ],
+                    "external_refs": [_format_external_ref(e) for e in ext_group],
                 },
             )
         )
+
+    # 3b. Class D (regex/splitter): Unmanaged `r:`/`sr:` overrides (fail-closed if unverifiable)
+    if mimi_items and ext_regex_rules:
+        for rule in ext_regex_rules:
+            scope_dict = parse_scope_json(rule.scope_json)
+            if not rule.verifiable:
+                class_d_count += 1
+                detail: dict[str, Any] = {
+                    "conflict_kind": "UNVERIFIABLE_EXTERNAL_REGEX",
+                    "rule_id": rule.rule_id,
+                    "rule_kind": rule.rule_kind,
+                    "rel_path": rule.rel_path,
+                    "line_no": rule.line_no,
+                    "pattern": rule.pattern,
+                    "compile_error": rule.compile_error,
+                    "mimi_candidate_count": len(mimi_items),
+                }
+                if scope_dict is not None:
+                    detail["scope"] = scope_dict
+                findings.append(
+                    CollisionFinding(
+                        collision_class="D",
+                        severity="BLOCK",
+                        normalized_form=f"external_regex_unverifiable:{rule.rule_id}",
+                        detail=detail,
+                    )
+                )
+                continue
+
+            matched_eids: list[str] = []
+            matched_form_names: set[str] = set()
+            for item in mimi_items:
+                hits = rule.match_forms(item.forms)
+                if hits:
+                    matched_eids.append(item.entry_id)
+                    matched_form_names.update(hits)
+
+            if matched_eids:
+                class_d_count += 1
+                conflict_kind = (
+                    "SPLITTER_REGEX_OVERRIDE"
+                    if rule.rule_kind == "SPLITTER_REGEX"
+                    else "REGEX_OVERRIDE"
+                )
+                rx_detail: dict[str, Any] = {
+                    "conflict_kind": conflict_kind,
+                    "rule_id": rule.rule_id,
+                    "rule_kind": rule.rule_kind,
+                    "rel_path": rule.rel_path,
+                    "line_no": rule.line_no,
+                    "pattern": rule.pattern,
+                    "matched_forms": sorted(matched_form_names),
+                    "mimi_entry_ids": matched_eids,
+                }
+                if scope_dict is not None:
+                    rx_detail["scope"] = scope_dict
+                findings.append(
+                    CollisionFinding(
+                        collision_class="D",
+                        severity="BLOCK",
+                        normalized_form=f"external_regex:{rule.rule_id}",
+                        detail=rx_detail,
+                    )
+                )
 
     # 4. Class A (INFO): Same exact key + identical translation across >= 2 active Mimi entries
     #    (excluding baseline-satisfied Class D keys and Class B conflicts).
@@ -504,6 +617,72 @@ def run_global_collision_gate(
             detail={
                 **report.to_summary_dict(),
                 "blocking_items": blocking_preview,
+            },
+        )
+
+    return report
+
+
+def run_codec_validation_gate(
+    conn: sqlite3.Connection,
+    *,
+    snapshot_id: int | None = None,
+    raise_on_block: bool = True,
+) -> CodecGateReport:
+    """Validate all active translated Mimi candidates against XUAT codec & tag/placeholder rules.
+
+    Raises `XuatCodecError` (Exit 7, `VALIDATION_OR_CODEC_BLOCKED`) when any active candidate
+    fails `encode_xuat_line()` round-trip safety or `validate_tags_and_placeholders()`.
+    """
+    target_sid = resolve_complete_snapshot(
+        conn,
+        snapshot_id,
+        action_label="validated",
+    )
+    mimi_items = _load_active_mimi_candidates(conn, target_sid)
+    violations: list[dict[str, Any]] = []
+
+    for item in mimi_items:
+        try:
+            encode_xuat_line(item.key_text, item.target_text)
+        except XuatCodecError as exc:
+            violations.append(
+                {
+                    "entry_id": item.entry_id,
+                    "kind": "CODEC",
+                    "code": exc.error_code,
+                    "message": str(exc),
+                    "detail": dict(exc.detail),
+                }
+            )
+
+        tag_result = validate_tags_and_placeholders(item.key_text, item.target_text)
+        if not tag_result.ok:
+            violations.append(
+                {
+                    "entry_id": item.entry_id,
+                    "kind": "TAG_OR_PLACEHOLDER",
+                    "code": "TAG_OR_PLACEHOLDER_MISMATCH",
+                    "message": ", ".join(tag_result.errors),
+                    "detail": {"errors": list(tag_result.errors)},
+                }
+            )
+
+    report = CodecGateReport(
+        snapshot_id=target_sid,
+        checked_count=len(mimi_items),
+        violation_count=len(violations),
+        violations=violations,
+    )
+
+    if raise_on_block and violations:
+        raise XuatCodecError(
+            f"XUAT codec/tag validation BLOCKED snapshot {target_sid}: "
+            f"{len(violations)} violation(s) across {len(mimi_items)} active candidate(s).",
+            error_code="XUAT_CODEC_VALIDATION_BLOCKED",
+            detail={
+                **report.to_summary_dict(),
+                "violations": violations[:20],
             },
         )
 

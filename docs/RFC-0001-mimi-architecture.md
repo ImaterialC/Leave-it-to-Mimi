@@ -232,10 +232,11 @@ Mimi separates **reader** (faithful port of fork-pinned `TextHelper.ReadTranslat
 | **4. Class A** | Same exact `key_text` + identical `en_text` across `>= 2` Mimi entries/units (and not already baseline-satisfied by Class D) | Consolidate to **one** line under `Shared/<domain>.txt` using deterministic **lexicographic-min category tie-break** recorded in manifest |
 
 ### 4.3 `PriconneRe-TL` Audit & Safe Seeding (`ADR-0006`)
-* `mimi tl audit --tl-root D:\PriconneRe-TL` scans read-only using loader-faithful discovery and emits dual coverage metrics (**entry coverage** AND **unique-JP-key coverage**) plus anomaly reports (`DUPLICATE_IDENTICAL`, `DUPLICATE_CONFLICT`, `BAD_ESCAPE`, `TAG_OR_PLACEHOLDER_MISMATCH`, `REGEX_DIRECTIVE`, `PERCENT3D_HAZARD`, `UNMATCHED_EXTERNAL`).
-* `mimi tl seed --tl-root D:\PriconneRe-TL` decodes external keys via `ReadTranslationLineAndDecode` and matches exact `key_text`. Every seeded candidate runs through the **full 7-Gate deterministic validator**:
-  - Anomalous, conflicting, or failing seeds land in `FLAGGED`.
-  - Clean, collision-free seeds passing all 7 gates land in `REVIEWED` (`origin = 'PRICONNERE_SEED'`, `validator_verdict = 'PASS'`), enabling explicit human bulk promotion via `mimi approve --import-run <id> --clean-only` (with recorded spot-check audit event) without bypassing the `REVIEWED -> APPROVED` state machine invariant.
+* **Stage 3 (`mimi index-tl`, `mimi seed-tl`, `mimi check-collisions`, `mimi check-codec`):**
+  - `mimi index-tl --tl-root D:\PriconneRe-TL` scans read-only using loader-faithful discovery (`.txt` and `.zip` with streaming byte/member caps, strict CR/LF/CRLF line splitting, `#set`/`#unset` scope tracking, `external_regex_rules` persistence for `r:`/`sr:`, and `%3D` hazard provenance) and emits structured anomaly findings (`DUPLICATE_IDENTICAL`, `DUPLICATE_CONFLICT`, `BAD_ESCAPE`, `REGEX_DIRECTIVE`, `PERCENT3D_HAZARD`, `MALFORMED_LINE`). Empty or non-TL directories fail closed unless `--allow-empty` is supplied.
+  - `mimi seed-tl` performs **conservative Stage 3 seeding**: exact `key_text` match against **`UNMANAGED`, unscoped** `external_keys` only, skipping `EXCLUDE`-policy entries, `%3D`-sourced keys, ambiguous duplicates, codec hazards, placeholder/tag mismatches, and Class B/C/D (including `r:`/`sr:`) collision preflight conflicts. Clean candidates land strictly in **`DRAFTED`** (`origin = 'PRICONNERE_SEED'`) and are **never** promoted to `REVIEWED` or `APPROVED`.
+* **Stage 4 (`mimi tl audit` & Full 7-Gate Seeding Upgrade):**
+  - Extends auditing with dual coverage metrics (**entry coverage** AND **unique-JP-key coverage**) and upgrades seeding to run every candidate through the **full 7-Gate deterministic validator** (`FLAGGED` on failure/anomaly/collision; `REVIEWED` with `validator_verdict = 'PASS'` on clean pass), enabling explicit human bulk promotion via `mimi approve --import-run <id> --clean-only` (with recorded spot-check audit event) without bypassing the `REVIEWED -> APPROVED` invariant.
 
 ---
 

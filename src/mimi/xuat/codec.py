@@ -1,14 +1,16 @@
 """Reader-faithful XUAT codec with strict //, %3D, \\uXXXX, and r:/sr: guards (ADR-0007).
 
 Separates:
-- Reader (`parse_xuat_line` / `decode_xuat_segment`): mirrors XUnity.AutoTranslator's
-  `TextHelper.ReadTranslationLineAndDecode` semantics for indexing existing `PriconneRe-TL`
-  files (`\\`, `\\=`, `\\n`, `\\r`, `\\uXXXX`, legacy `%3D` -> `=`, inline `//` comments,
-  literal tabs preserved, rejecting >= 2 unescaped `=` or malformed `\\uXXXX`).
+- Reader (`parse_xuat_line` / `decode_xuat_segment` / `split_xuat_lines`): mirrors upstream
+  `bbepis/XUnity.AutoTranslator` `TextHelper.ReadTranslationLineAndDecode` and
+  `TextTranslationCache.LoadTranslationsInFile` semantics (`\\`, `\\=`, `\\n`, `\\r`,
+  `\\uXXXX` including valid UTF-16 surrogate pairs, uppercase-only legacy `%3D` -> `=`,
+  inline `//` comments, strict CR/LF/CRLF line splitting, upstream EOF trailing-backslash
+  handling, literal tabs preserved, rejecting >= 2 unescaped `=` or malformed `\\uXXXX`).
 - Writer (`encode_xuat_line` / `encode_xuat_segment`): single-pass encoder with strict
-  hard-blocks (`XuatCodecError`, Exit 7) for `//` asymmetry, `%3D` legacy decode hazard,
-  `r:`/`sr:` regex directives, raw control chars (`\\x00`), lone surrogates, and verified
-  parse-back round-trip equality.
+  hard-blocks (`XuatCodecError`, Exit 7) for `//` asymmetry, uppercase `%3D` legacy decode
+  hazard, `r:`/`sr:` regex directives and `#set`/`#unset`/`#enable` directives on keys only,
+  raw control chars (`\\x00`), lone surrogates, and verified parse-back round-trip equality.
 """
 
 from __future__ import annotations
@@ -19,8 +21,10 @@ from dataclasses import dataclass
 from mimi.exit_codes import XuatCodecError
 
 _HEX4 = re.compile(r"^[0-9A-Fa-f]{4}$", re.ASCII)
-_DIRECTIVE_PREFIX = re.compile(r"^#(?:set|unset)\b", re.IGNORECASE | re.ASCII)
-_REGEX_PREFIX = re.compile(r"^(?:sr|r):", re.IGNORECASE | re.ASCII)
+_DIRECTIVE_PREFIX = re.compile(r"^#(?:set|unset|enable)\b", re.IGNORECASE | re.ASCII)
+_REGEX_READER_PREFIX = re.compile(r"^(?:sr|r):", re.ASCII)
+_REGEX_WRITER_KEY_PREFIX = re.compile(r"^(?:sr|r):", re.IGNORECASE | re.ASCII)
+_XUAT_LINE_SPLIT = re.compile(r"\r\n|\n|\r")
 
 
 @dataclass(frozen=True)
@@ -39,11 +43,28 @@ class ParsedXuatLine:
     has_inline_comment: bool = False
 
 
+def split_xuat_lines(text: str) -> list[str]:
+    """Split XUAT text strictly on CRLF, LF, or CR (never Unicode line separators).
+
+    Mirrors upstream `TextTranslationCache.cs` `.Split(new char[] { '\\r', '\\n' })`
+    while preserving empty lines for accurate 1-based line numbers.
+    """
+    if not text:
+        return []
+    parts = _XUAT_LINE_SPLIT.split(text)
+    if parts and parts[-1] == "":
+        parts.pop()
+    return parts
+
+
 def decode_xuat_segment(raw: str) -> tuple[str, bool]:
     """Decode one XUAT key or value segment in a single pass.
 
     Returns `(decoded_text, had_percent3d_hazard)`.
-    Raises `XuatCodecError` (Exit 7) on malformed/incomplete `\\uXXXX` escapes.
+    Raises `XuatCodecError` (Exit 7) on malformed/incomplete `\\uXXXX` or lone surrogates.
+    Combines valid UTF-16 surrogate pairs (`\\uD800`-`\\uDBFF` + `\\uDC00`-`\\uDFFF`).
+    Mirrors upstream `TextHelper.ReadTranslationLineAndDecode` on uppercase-only `%3D`
+    and dangling trailing backslash at EOF.
     """
     out: list[str] = []
     i = 0
@@ -52,7 +73,11 @@ def decode_xuat_segment(raw: str) -> tuple[str, bool]:
 
     while i < length:
         ch = raw[i]
-        if ch == "\\" and i + 1 < length:
+        if ch == "\\":
+            if i + 1 >= length:
+                # Upstream TextHelper sets escapeNext=true on a dangling trailing '\'
+                # at EOF and exits the loop without appending it.
+                break
             nxt = raw[i + 1]
             if nxt == "\\":
                 out.append("\\")
@@ -79,22 +104,46 @@ def decode_xuat_segment(raw: str) -> tuple[str, bool]:
                         detail={"sequence": raw[i : i + 6]},
                     )
                 codepoint = int(hex_part, 16)
-                if 0xD800 <= codepoint <= 0xDFFF:
+                if 0xD800 <= codepoint <= 0xDBFF:
+                    # Check for immediately following UTF-16 low surrogate \uDC00..\uDFFF
+                    if (
+                        i + 11 < length
+                        and raw[i + 6] == "\\"
+                        and raw[i + 7] == "u"
+                        and _HEX4.match(raw[i + 8 : i + 12]) is not None
+                    ):
+                        low_code = int(raw[i + 8 : i + 12], 16)
+                        if 0xDC00 <= low_code <= 0xDFFF:
+                            scalar = (
+                                0x10000
+                                + ((codepoint - 0xD800) << 10)
+                                + (low_code - 0xDC00)
+                            )
+                            out.append(chr(scalar))
+                            i += 12
+                            continue
                     raise XuatCodecError(
-                        f"Lone UTF-16 surrogate escape \\u{hex_part} is forbidden in XUAT.",
+                        f"Unpaired UTF-16 high surrogate escape \\u{hex_part} is forbidden.",
+                        error_code="XUAT_MALFORMED_UNICODE_ESCAPE",
+                        detail={"sequence": raw[i : i + 6]},
+                    )
+                if 0xDC00 <= codepoint <= 0xDFFF:
+                    raise XuatCodecError(
+                        f"Unpaired UTF-16 low surrogate escape \\u{hex_part} is forbidden in XUAT.",
                         error_code="XUAT_MALFORMED_UNICODE_ESCAPE",
                         detail={"sequence": raw[i : i + 6]},
                     )
                 out.append(chr(codepoint))
                 i += 6
                 continue
-            # Upstream XUAT reader retains backslash on unknown escapes (e.g. `\/`).
+            # Upstream XUAT reader retains backslash on unknown escapes (e.g. `\/`, `\d`).
             out.append("\\")
             out.append(nxt)
             i += 2
             continue
 
-        if ch == "%" and i + 2 < length and raw[i + 1 : i + 3].upper() == "3D":
+        # Upstream TextHelper checks exact uppercase '%3D' only (lowercase '%3d' stays literal)
+        if ch == "%" and i + 2 < length and raw[i + 1 : i + 3] == "3D":
             out.append("=")
             had_percent3d = True
             i += 3
@@ -140,8 +189,15 @@ def parse_xuat_line(raw_line: str, *, line_no: int = 1) -> ParsedXuatLine:
     if stripped.startswith("//"):
         return ParsedXuatLine(kind="COMMENT", line_no=line_no, raw_line=line)
 
-    if _DIRECTIVE_PREFIX.match(stripped):
-        return ParsedXuatLine(kind="DIRECTIVE", line_no=line_no, raw_line=line)
+    # Mirror upstream TranslationFileDirective.Create: strip inline '//' before directive check
+    directive_candidate = stripped.split("//", 1)[0].strip()
+    if _DIRECTIVE_PREFIX.match(directive_candidate):
+        return ParsedXuatLine(
+            kind="DIRECTIVE",
+            line_no=line_no,
+            raw_line=line,
+            has_inline_comment="//" in stripped,
+        )
 
     eq_positions, comment_pos = _scan_xuat_boundaries(line)
     effective_line = line[:comment_pos] if comment_pos is not None else line
@@ -175,17 +231,6 @@ def parse_xuat_line(raw_line: str, *, line_no: int = 1) -> ParsedXuatLine:
     raw_key = effective_line[:split_idx]
     raw_val = effective_line[split_idx + 1 :]
 
-    if _REGEX_PREFIX.match(raw_key.lstrip()):
-        return ParsedXuatLine(
-            kind="REGEX",
-            line_no=line_no,
-            raw_line=line,
-            raw_key=raw_key,
-            decoded_key=raw_key,
-            decoded_value=raw_val,
-            has_inline_comment=has_inline_comment,
-        )
-
     try:
         decoded_key, key_p3d = decode_xuat_segment(raw_key)
         decoded_val, val_p3d = decode_xuat_segment(raw_val)
@@ -214,7 +259,8 @@ def parse_xuat_line(raw_line: str, *, line_no: int = 1) -> ParsedXuatLine:
             has_inline_comment=has_inline_comment,
         )
 
-    if _REGEX_PREFIX.match(decoded_key.lstrip()):
+    # Mirror upstream TextTranslationCache: regex detection runs on decoded key (case-sensitive)
+    if _REGEX_READER_PREFIX.match(decoded_key):
         return ParsedXuatLine(
             kind="REGEX",
             line_no=line_no,
@@ -266,7 +312,7 @@ def _check_segment_hazards(text: str, *, field_name: str) -> None:
             error_code="XUAT_DOUBLE_SLASH_UNVERIFIED",
             detail={"field": field_name},
         )
-    if "%3d" in text.lower():
+    if "%3D" in text:
         raise XuatCodecError(
             f"Literal '%3D' in XUAT {field_name} is hard-blocked due to legacy XUAT decoding "
             "(ADR-0007).",
@@ -275,13 +321,13 @@ def _check_segment_hazards(text: str, *, field_name: str) -> None:
         )
     if field_name == "key" and _DIRECTIVE_PREFIX.match(text.lstrip()):
         raise XuatCodecError(
-            "XUAT directive prefix (#set/#unset) is forbidden in literal managed keys.",
+            "XUAT directive prefix (#set/#unset/#enable) is forbidden in literal managed keys.",
             error_code="XUAT_DIRECTIVE_FORBIDDEN",
             detail={"field": field_name},
         )
-    if _REGEX_PREFIX.match(text.lstrip()):
+    if field_name == "key" and _REGEX_WRITER_KEY_PREFIX.match(text.lstrip()):
         raise XuatCodecError(
-            f"Regex directive prefix ('r:'/'sr:') is forbidden in managed XUAT {field_name}.",
+            "Regex directive prefix ('r:'/'sr:') is forbidden in literal managed XUAT keys.",
             error_code="XUAT_REGEX_DIRECTIVE_FORBIDDEN",
             detail={"field": field_name},
         )
