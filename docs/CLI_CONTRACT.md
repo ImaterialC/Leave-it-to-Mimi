@@ -4,8 +4,11 @@
 `Kyouka-Asset-Explorer-Beta` invokes Mimi as a standalone Python 3.12 child process with zero shared Python imports (`ADR-0002`):
 
 ```powershell
-py -3.12 -m mimi --json db inspect --master-db "D:\CDN\master_cdb_derived.db"
 py -3.12 -m mimi --json init --workspace "D:\Leave-it-to-Mimi\workspace"
+py -3.12 -m mimi --json db inspect --master-db "D:\CDN\master_cdb_derived.db"
+py -3.12 -m mimi --json ingest --master-db "D:\CDN\master_cdb_derived.db"
+py -3.12 -m mimi --json export-jsonl --output "D:\Leave-it-to-Mimi\workspace\reports\snapshot.jsonl"
+py -3.12 -m mimi --json status
 ```
 
 ## Producer Handshake (Master DB Read-Only Safety)
@@ -28,7 +31,7 @@ Because Mimi opens Master DB inputs strictly via SQLite URI `?mode=ro&immutable=
 {
   "contract_version": 1,
   "ok": true,
-  "command": "db inspect",
+  "command": "ingest",
   "exit_code": 0,
   "summary": {},
   "warnings": [],
@@ -44,7 +47,7 @@ A non-zero `exit_code` MUST NEVER be paired with `"ok": true`.
 | :-: | :--- | :--- |
 | `0` | `OK` | Success (including `--help`, `--version`, and idempotent no-op re-ingest with `summary.noop = true`) |
 | `1` | `INTERNAL_ERROR` | Unexpected internal or OS error |
-| `2` | `CLI_USAGE_ERROR` | Invalid CLI arguments, non-regular State DB path (e.g. directory), missing State DB on non-`init`, or illegal state transition |
+| `2` | `CLI_USAGE_ERROR` | Invalid CLI arguments, non-regular State DB path (e.g. directory), missing State DB on non-`init`, outdated schema version, or illegal state transition |
 | `3` | `MASTER_DB_ERROR` | Master DB read-only, sidecar, reparse/symlink, timeout, SQLite error, or immutability violation |
 | `4` | `SCHEMA_DRIFT_OR_MASS_REMOVAL` | Blocking Master DB schema anchor mismatch or mass-removal circuit breaker abort |
 | `5` | `GLOBAL_COLLISION_BLOCKED` | Global XUAT key-space collision hard-block (Classes B/C/D) |

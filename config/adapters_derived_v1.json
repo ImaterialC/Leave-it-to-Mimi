@@ -1,22 +1,45 @@
 {
   "profile_id": "derived-v1",
   "schema_version": 1,
-  "description": "Stage 1 anchor-only structural specification for Kyouka master_cdb_derived.db.",
+  "description": "Stage 1-2 structural specification and per-field newline policies for Kyouka master_cdb_derived.db.",
   "contract_notes": {
     "unit_data": "Intentionally required by Mimi (stricter than Kyouka's optional=True anchor) because RFC-0001 §3.2 relational unit ownership depends on unit_data."
   },
   "required_tables": {
     "unit_data": {
-      "primary_key": ["unit_id"]
+      "primary_key": ["unit_id"],
+      "text_fields": {
+        "unit_name": { "unescape_db_newlines": false },
+        "comment": { "unescape_db_newlines": true }
+      }
     },
     "unit_profile": {
-      "primary_key": ["unit_id"]
+      "primary_key": ["unit_id"],
+      "text_fields": {
+        "age": { "unescape_db_newlines": false },
+        "height": { "unescape_db_newlines": false },
+        "weight": { "unescape_db_newlines": false },
+        "birth_month": { "unescape_db_newlines": false },
+        "birth_day": { "unescape_db_newlines": false },
+        "blood_type": { "unescape_db_newlines": false },
+        "favorite": { "unescape_db_newlines": true },
+        "voice": { "unescape_db_newlines": false },
+        "catch_copy": { "unescape_db_newlines": true },
+        "self_text": { "unescape_db_newlines": true },
+        "guild": { "unescape_db_newlines": false }
+      }
     },
     "unit_comments": {
-      "primary_key": ["id"]
+      "primary_key": ["id"],
+      "text_fields": {
+        "description": { "unescape_db_newlines": true }
+      }
     },
     "room_unit_comments": {
-      "primary_key": ["id", "unit_id", "time", "trigger"]
+      "primary_key": ["id", "unit_id", "time", "trigger"],
+      "text_fields": {
+        "description": { "unescape_db_newlines": true }
+      }
     },
     "unit_skill_data": {
       "primary_key": ["unit_id"],
@@ -46,6 +69,10 @@
     },
     "skill_data": {
       "primary_key": ["skill_id"],
+      "text_fields": {
+        "name": { "unescape_db_newlines": false },
+        "description": { "unescape_db_newlines": true }
+      },
       "dynamic_column_families": [
         "^action_\\d+$",
         "^depend_action_\\d+$"
@@ -74,51 +101,103 @@
       ]
     },
     "skill_action": {
-      "primary_key": ["action_id"]
+      "primary_key": ["action_id"],
+      "text_fields": {
+        "description": { "unescape_db_newlines": true }
+      }
     }
   },
   "optional_tables": {
     "unit_skill_data_rf": {
-      "primary_key": ["id"]
+      "primary_key": ["id"],
+      "required_columns": ["skill_id", "rf_skill_id"]
     },
     "story_detail": {
-      "primary_key": ["story_id"]
+      "primary_key": ["story_id"],
+      "text_fields": {
+        "title": { "unescape_db_newlines": false },
+        "sub_title": { "unescape_db_newlines": true }
+      }
     },
     "item_data": {
-      "primary_key": ["item_id"]
+      "primary_key": ["item_id"],
+      "text_fields": {
+        "item_name": { "unescape_db_newlines": false },
+        "description": { "unescape_db_newlines": true }
+      }
     },
     "equipment_data": {
-      "primary_key": ["equipment_id"]
+      "primary_key": ["equipment_id"],
+      "text_fields": {
+        "equipment_name": { "unescape_db_newlines": false },
+        "description": { "unescape_db_newlines": true }
+      }
     },
     "unique_equipment_data": {
-      "primary_key": ["equipment_id"]
+      "primary_key": ["equipment_id"],
+      "text_fields": {
+        "equipment_name": { "unescape_db_newlines": false },
+        "description": { "unescape_db_newlines": true }
+      }
     },
     "ex_equipment_data": {
-      "primary_key": ["ex_equipment_id"]
+      "primary_key": ["ex_equipment_id"],
+      "text_fields": {
+        "name": { "unescape_db_newlines": false },
+        "description": { "unescape_db_newlines": true }
+      }
     },
     "room_item": {
-      "primary_key": ["id"]
+      "primary_key": ["id"],
+      "text_fields": {
+        "name": { "unescape_db_newlines": false },
+        "description": { "unescape_db_newlines": true }
+      }
     },
     "room_item_detail": {
-      "primary_key": ["id", "lv"]
+      "primary_key": ["id", "lv"],
+      "text_fields": {
+        "description": { "unescape_db_newlines": true }
+      }
     },
     "caravan_dish": {
-      "primary_key": ["dish_id"]
+      "primary_key": ["dish_id"],
+      "text_fields": {
+        "name": { "unescape_db_newlines": false },
+        "description": { "unescape_db_newlines": true }
+      }
     },
     "emblem_data": {
-      "primary_key": ["emblem_id"]
+      "primary_key": ["emblem_id"],
+      "text_fields": {
+        "emblem_name": { "unescape_db_newlines": false },
+        "description": { "unescape_db_newlines": true }
+      }
     },
     "tips": {
-      "primary_key": ["id"]
+      "primary_key": ["id"],
+      "text_fields": {
+        "title": { "unescape_db_newlines": false },
+        "message": { "unescape_db_newlines": true }
+      }
     },
     "quest_data": {
-      "primary_key": ["quest_id"]
+      "primary_key": ["quest_id"],
+      "text_fields": {
+        "quest_name": { "unescape_db_newlines": false }
+      }
     },
     "quest_area_data": {
-      "primary_key": ["area_id"]
+      "primary_key": ["area_id"],
+      "text_fields": {
+        "area_name": { "unescape_db_newlines": false }
+      }
     },
     "daily_mission_data": {
-      "primary_key": ["daily_mission_id"]
+      "primary_key": ["daily_mission_id"],
+      "text_fields": {
+        "description": { "unescape_db_newlines": true }
+      }
     }
   }
 }

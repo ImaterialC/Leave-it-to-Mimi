@@ -56,6 +56,11 @@ class CliUsageError(MimiError):
     error_code = "CLI_USAGE_ERROR"
 
 
+class IllegalStateTransitionError(CliUsageError):
+    exit_code = ExitCode.CLI_USAGE_ERROR
+    error_code = "ILLEGAL_STATE_TRANSITION"
+
+
 class PathSafetyError(MimiError):
     exit_code = ExitCode.MASTER_DB_ERROR
     error_code = "PATH_SAFETY_ERROR"
@@ -69,6 +74,11 @@ class MasterReadOnlyError(MimiError):
 class SchemaDriftError(MimiError):
     exit_code = ExitCode.SCHEMA_DRIFT_OR_MASS_REMOVAL
     error_code = "SCHEMA_DRIFT_BLOCKED"
+
+
+class MassRemovalError(MimiError):
+    exit_code = ExitCode.SCHEMA_DRIFT_OR_MASS_REMOVAL
+    error_code = "MASS_REMOVAL_BREAKER_TRIPPED"
 
 
 class CorruptConfigError(MimiError):

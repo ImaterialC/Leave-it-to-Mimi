@@ -1,7 +1,8 @@
-"""Tests for State DB foundation, Windows-safe quarantine, and config guards (ADR-0001)."""
+"""Tests for State DB migrations, Windows-safe quarantine, and config guards (ADR-0001)."""
 
 from __future__ import annotations
 
+import importlib.resources
 import os
 import sqlite3
 from pathlib import Path
@@ -18,27 +19,35 @@ from mimi.exit_codes import (
     StateDBBusyError,
     StateDBMissingError,
 )
-from mimi.state.db import init_state_db, open_state_db, quarantine_state_db
+from mimi.state.db import LATEST_SCHEMA_VERSION, init_state_db, open_state_db, quarantine_state_db
 
-EXPECTED_FOUNDATION_TABLES = {
+EXPECTED_STAGE2_TABLES = {
     "schema_meta",
+    "schema_migrations",
+    "ingest_leases",
     "master_snapshots",
     "snapshot_tables",
     "entries",
     "source_versions",
     "state_events",
+    "units",
+    "snapshot_entries",
+    "revisions",
+    "entry_work",
+    "entry_unit_links",
 }
 
 
-def test_init_and_open_state_db_foundation_schema(tmp_path: Path) -> None:
+def test_init_and_open_state_db_stage2_schema(tmp_path: Path) -> None:
     db_path = tmp_path / "state" / "mimi_state.sqlite3"
     info = init_state_db(db_path)
     assert info["created"] is True
     assert info["journal_mode"] == "wal"
     assert info["foreign_keys"] is True
-    assert info["schema_version"] == "0001"
+    assert info["schema_version"] == LATEST_SCHEMA_VERSION
+    assert info["migrations_applied"] == ["0001", "0002"]
 
-    conn = open_state_db(db_path, full_integrity_check=True)
+    conn = open_state_db(db_path, full_integrity_check=True, require_latest_schema=True)
     try:
         tables = {
             row[0]
@@ -47,7 +56,15 @@ def test_init_and_open_state_db_foundation_schema(tmp_path: Path) -> None:
                 "WHERE type = 'table' AND name NOT LIKE 'sqlite_%';"
             ).fetchall()
         }
-        assert tables == EXPECTED_FOUNDATION_TABLES
+        assert tables == EXPECTED_STAGE2_TABLES
+
+        applied = [
+            row[0]
+            for row in conn.execute(
+                "SELECT version FROM schema_migrations ORDER BY version ASC;"
+            ).fetchall()
+        ]
+        assert applied == ["0001", "0002"]
 
         conn.execute(
             "INSERT INTO master_snapshots"
@@ -69,6 +86,127 @@ def test_init_and_open_state_db_foundation_schema(tmp_path: Path) -> None:
         conn.close()
 
 
+def test_entry_unit_links_enforces_snapshot_entries_composite_fk(tmp_path: Path) -> None:
+    """PR #6 P2-1: entry_unit_links must reject (snapshot_id, entry_id) absent from snapshot."""
+    db_path = tmp_path / "state" / "mimi_state.sqlite3"
+    init_state_db(db_path)
+
+    conn = open_state_db(db_path, require_latest_schema=True)
+    try:
+        conn.execute(
+            "INSERT INTO master_snapshots("
+            "snapshot_id, status, db_sha256, schema_fingerprint, adapter_profile, "
+            "run_hash, created_at"
+            ") VALUES (1, 'COMPLETE', 'a', 'fa', 'derived-v1', 'r1', '2026-12-08T00:00:00Z');"
+        )
+        conn.execute(
+            "INSERT INTO master_snapshots("
+            "snapshot_id, status, db_sha256, schema_fingerprint, adapter_profile, "
+            "run_hash, created_at"
+            ") VALUES (2, 'COMPLETE', 'b', 'fb', 'derived-v1', 'r2', '2026-12-08T00:01:00Z');"
+        )
+        conn.execute(
+            "INSERT INTO units(unit_id, unit_name_jp, unit_name_en, folder_slug) "
+            "VALUES (100101, 'UnitA', NULL, 'unit_100101');"
+        )
+        conn.execute(
+            "INSERT INTO entries(entry_id, source_table, record_key, field_path) "
+            "VALUES ('e1', 'unit_data', 'unit_id=100101', 'unit_name');"
+        )
+        conn.execute(
+            "INSERT INTO source_versions("
+            "source_version_id, entry_id, raw_text, key_text, source_sha256, "
+            "placeholder_sig, tag_sig"
+            ") VALUES (1, 'e1', 'x', 'x', 'h', '[]', '[]');"
+        )
+        conn.execute(
+            "INSERT INTO snapshot_entries("
+            "snapshot_id, entry_id, source_version_id, raw_text, routing_scope, "
+            "context_sha256, context_json"
+            ") VALUES (2, 'e1', 1, 'x', 'SINGLE_UNIT', 'ctx', '{}');"
+        )
+
+        conn.execute(
+            "INSERT INTO entry_unit_links(snapshot_id, entry_id, unit_id, relation_type) "
+            "VALUES (2, 'e1', 100101, 'unit_data');"
+        )
+
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO entry_unit_links(snapshot_id, entry_id, unit_id, relation_type) "
+                "VALUES (1, 'e1', 100101, 'unit_data');"
+            )
+    finally:
+        conn.close()
+
+
+def test_full_integrity_check_detects_foreign_key_violation(tmp_path: Path) -> None:
+    """PR #6 P2-1: Deliberate FK corruption passes B-tree integrity_check but fails fk_check."""
+    db_path = tmp_path / "state" / "fk_corrupt.sqlite3"
+    init_state_db(db_path)
+
+    raw_conn = sqlite3.connect(str(db_path))
+    try:
+        raw_conn.execute("PRAGMA foreign_keys = OFF;")
+        raw_conn.execute(
+            "INSERT INTO entry_unit_links(snapshot_id, entry_id, unit_id, relation_type) "
+            "VALUES (999, 'missing_entry', 999999, 'unit_data');"
+        )
+        raw_conn.commit()
+        # Confirm B-tree integrity_check alone reports ok while foreign_key_check catches it
+        assert raw_conn.execute("PRAGMA integrity_check;").fetchall() == [("ok",)]
+        assert len(raw_conn.execute("PRAGMA foreign_key_check;").fetchall()) > 0
+    finally:
+        raw_conn.close()
+
+    with pytest.raises(CorruptStateDBError) as exc_info:
+        open_state_db(db_path, full_integrity_check=True)
+
+    assert exc_info.value.exit_code == ExitCode.CORRUPT_STATE_OR_CONFIG
+    assert "foreign_key_check" in str(exc_info.value)
+    assert not db_path.exists()
+    assert len(exc_info.value.detail["quarantined_files"]) >= 1
+
+
+def test_upgrade_stage1_0001_db_to_stage2_0002(tmp_path: Path) -> None:
+    db_path = tmp_path / "state" / "legacy_0001.sqlite3"
+    db_path.parent.mkdir(parents=True)
+    sql_0001 = (
+        importlib.resources.files("mimi.state.migrations")
+        .joinpath("0001_init.sql")
+        .read_text(encoding="utf-8")
+    )
+    conn = sqlite3.connect(str(db_path))
+    try:
+        conn.executescript(sql_0001)
+        conn.execute("INSERT INTO schema_meta(key, value) VALUES ('schema_version', '0001');")
+        conn.commit()
+    finally:
+        conn.close()
+
+    with pytest.raises(CliUsageError) as outdated_exc:
+        open_state_db(db_path, require_latest_schema=True)
+    assert outdated_exc.value.exit_code == ExitCode.CLI_USAGE_ERROR
+    assert outdated_exc.value.error_code == "STATE_DB_MIGRATION_REQUIRED"
+
+    upgraded = init_state_db(db_path)
+    assert upgraded["created"] is False
+    assert upgraded["schema_version"] == "0002"
+    assert upgraded["migrations_applied"] == ["0002"]
+
+    conn2 = open_state_db(db_path, require_latest_schema=True)
+    try:
+        applied = [
+            r[0]
+            for r in conn2.execute(
+                "SELECT version FROM schema_migrations ORDER BY version ASC;"
+            ).fetchall()
+        ]
+        assert applied == ["0001", "0002"]
+    finally:
+        conn2.close()
+
+
 def test_open_state_db_fails_closed_when_missing(tmp_path: Path) -> None:
     missing = tmp_path / "state" / "does_not_exist.sqlite3"
     with pytest.raises(StateDBMissingError) as exc_info:
@@ -81,10 +219,10 @@ def test_open_state_db_fails_closed_when_missing(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("sidecar_name", "payload"),
     [
-        ("-wal", b"\x37\x7f\x06\x82" + b"\x00" * 60),  # valid WAL header
-        ("-wal", b"BAD_WAL_HEADER" + b"\x00" * 40),  # invalid WAL header
-        ("-shm", b"orphaned shm bytes"),  # SHM only
-        ("-journal", b"orphaned journal bytes"),  # journal only
+        ("-wal", b"\x37\x7f\x06\x82" + b"\x00" * 60),
+        ("-wal", b"BAD_WAL_HEADER" + b"\x00" * 40),
+        ("-shm", b"orphaned shm bytes"),
+        ("-journal", b"orphaned journal bytes"),
     ],
 )
 def test_init_preserves_and_quarantines_orphaned_sidecars_when_main_missing(
@@ -127,7 +265,6 @@ def test_init_and_open_reject_directory_without_quarantining_it(tmp_path: Path) 
     assert open_exc.value.exit_code == ExitCode.CLI_USAGE_ERROR
     assert open_exc.value.error_code == "STATE_DB_NOT_REGULAR_FILE"
 
-    # Directory and contents must remain untouched in-place
     assert ordinary_dir.is_dir()
     assert sentinel.read_text(encoding="utf-8") == "precious user data"
     assert list(tmp_path.glob("*.corrupt.*.bak")) == []
@@ -184,7 +321,6 @@ def test_quarantine_rolls_back_on_second_rename_failure_and_raises_exit_6(
 
     assert exc_info.value.exit_code == ExitCode.CORRUPT_STATE_OR_CONFIG
     assert exc_info.value.error_code == "STATE_DB_QUARANTINE_FAILED"
-    # First moved file (main DB) was rolled back cleanly to its original path
     assert db_path.exists()
     assert db_path.read_bytes() == b"main bytes"
     assert wal_path.exists()
@@ -275,7 +411,6 @@ def test_corrupt_and_unreadable_config_return_exit_6(
     assert quarantined.parent == q_dir
     assert ":" not in quarantined.name
 
-    # Unreadable config (OSError on read_text) also maps to Exit 6 (never raw Exit 1)
     unreadable = tmp_path / "unreadable.json"
     unreadable.write_text('{"ok": true}', encoding="utf-8")
     real_read_text = Path.read_text
@@ -290,6 +425,15 @@ def test_corrupt_and_unreadable_config_return_exit_6(
         load_json_config(unreadable, quarantine_dir=q_dir, in_place_quarantine=False)
     assert read_exc.value.exit_code == ExitCode.CORRUPT_STATE_OR_CONFIG
     assert read_exc.value.error_code == "CONFIG_READ_ERROR"
+
+    def _deny_link_walk(_path: Path):
+        raise PermissionError("simulated early path inspection denial")
+
+    monkeypatch.setattr("mimi.config.reject_link_components", _deny_link_walk)
+    with pytest.raises(CorruptConfigError) as early_exc:
+        load_json_config(unreadable, quarantine_dir=q_dir, in_place_quarantine=False)
+    assert early_exc.value.exit_code == ExitCode.CORRUPT_STATE_OR_CONFIG
+    assert early_exc.value.error_code == "CONFIG_READ_ERROR"
 
 
 def test_atomic_write_and_path_containment(tmp_path: Path) -> None:

@@ -82,6 +82,22 @@ def test_schema_probe_blocks_primary_key_mismatch(tmp_path: Path) -> None:
     assert mismatches[0]["table"] == "unit_data"
 
 
+def test_schema_probe_blocks_malformed_optional_rf_columns(tmp_path: Path) -> None:
+    """PR #6 P2-4: unit_skill_data_rf missing skill_id/rf_skill_id must fail closed."""
+    db_path = build_synthetic_derived_db(tmp_path / "bad_rf.db", malformed_rf_table=True)
+    spec = load_profile_spec()
+
+    with open_master_readonly(db_path) as handle:
+        with pytest.raises(SchemaDriftError) as exc_info:
+            probe_derived_schema(handle.connection, spec)
+
+    assert exc_info.value.exit_code == ExitCode.SCHEMA_DRIFT_OR_MASS_REMOVAL
+    missing = exc_info.value.detail["missing_required_columns"]
+    assert len(missing) == 1
+    assert missing[0]["table"] == "unit_skill_data_rf"
+    assert missing[0]["missing_columns"] == ["skill_id", "rf_skill_id"]
+
+
 def test_non_editable_wheel_install_locates_default_profile(tmp_path: Path) -> None:
     """Install a non-editable wheel into an isolated target dir and invoke mimi db inspect."""
     repo_root = Path(__file__).resolve().parents[2]
@@ -112,7 +128,6 @@ def test_non_editable_wheel_install_locates_default_profile(tmp_path: Path) -> N
     env = os.environ.copy()
     env["PYTHONPATH"] = str(site_dir)
 
-    # Confirm mimi imports strictly from isolated_site (not editable repo checkout)
     origin_proc = subprocess.run(
         [sys.executable, "-c", "import mimi; print(mimi.__file__)"],
         cwd=str(tmp_path),
@@ -124,7 +139,6 @@ def test_non_editable_wheel_install_locates_default_profile(tmp_path: Path) -> N
     )
     assert Path(origin_proc.stdout.strip()).resolve().is_relative_to(site_dir.resolve())
 
-    # Invoke advertised CLI command from outside the repo checkout with no config/ tree
     cli_proc = subprocess.run(
         [
             sys.executable,

@@ -1,20 +1,4 @@
-"""Fail-closed SQLite State DB manager (ADR-0001, RFC-0001 §3.1).
-
-Key invariants:
-- Rejects directories and non-regular filesystem objects BEFORE header checks or
-  quarantine (never moves or renames an ordinary directory).
-- Detects orphaned `-wal`/`-shm`/`-journal` sidecars when the main DB is missing,
-  quarantining the orphaned set fail-closed rather than creating a fresh DB over it.
-- Pre-connect header validation checks SQLite main-file magic and non-empty `-wal`
-  header magic before `sqlite3.connect()` so SQLite never unlinks corrupt sidecars.
-- Multi-file quarantine is rollback-safe and collision-free: closes all SQLite handles
-  first (`WinError 32`), chooses a shared colon-free microsecond UTC token
-  (`YYYYMMDDTHHMMSSffffffZ`, `WinError 123`) that collides with none of the targets,
-  rolls back any already-moved files if a subsequent rename fails, and always raises
-  `CorruptStateDBError` (Exit 6).
-- `open_state_db` opens existing DBs strictly via SQLite URI `?mode=rw`, enforces
-  `foreign_keys = ON` and `busy_timeout`, and maps contention to Exit 8.
-"""
+"""Fail-closed SQLite State DB manager (ADR-0001, RFC-0001 §3.1, Stage 2 migrations)."""
 
 from __future__ import annotations
 
@@ -39,6 +23,7 @@ DEFAULT_BUSY_TIMEOUT_MS = 5_000
 BUSY_TIMEOUT_ENV_VAR = "MIMI_STATE_BUSY_TIMEOUT_MS"
 STATE_SIDECAR_SUFFIXES = ("-wal", "-shm", "-journal")
 FOUNDATION_SCHEMA_VERSION = "0001"
+LATEST_SCHEMA_VERSION = "0002"
 SQLITE_HEADER_MAGIC = b"SQLite format 3\x00"
 WAL_HEADER_LEN = 32
 WAL_HEADER_MAGICS = (b"\x37\x7f\x06\x82", b"\x37\x7f\x06\x83")
@@ -68,7 +53,8 @@ def resolve_busy_timeout_ms(explicit_ms: int | None = None) -> int:
     return parsed
 
 
-def _is_busy_error(exc: sqlite3.Error) -> bool:
+def is_busy_error(exc: sqlite3.Error) -> bool:
+    """Return True if *exc* represents SQLite lock contention (BUSY / LOCKED)."""
     code = getattr(exc, "sqlite_errorcode", None)
     if code in (
         getattr(sqlite3, "SQLITE_BUSY", 5),
@@ -87,9 +73,18 @@ def _safe_close(conn: sqlite3.Connection | None) -> None:
             pass
 
 
-def _load_migration_sql(filename: str) -> str:
-    resource = importlib.resources.files("mimi.state.migrations").joinpath(filename)
-    return resource.read_text(encoding="utf-8")
+def list_packaged_migrations() -> list[tuple[str, str]]:
+    """Return `(version_id, sql_text)` pairs for all packaged SQL migrations in lexical order."""
+    root = importlib.resources.files("mimi.state.migrations")
+    sql_entries = sorted(
+        (entry for entry in root.iterdir() if entry.name.endswith(".sql")),
+        key=lambda item: item.name,
+    )
+    migrations: list[tuple[str, str]] = []
+    for entry in sql_entries:
+        version = entry.name.split("_", 1)[0]
+        migrations.append((version, entry.read_text(encoding="utf-8")))
+    return migrations
 
 
 def _all_state_paths(db_path: Path) -> list[Path]:
@@ -168,12 +163,7 @@ def _select_collision_free_destinations(candidates: list[Path], token: str) -> l
 
 
 def quarantine_state_db(db_path: Path, *, stamp: str | None = None) -> list[Path]:
-    """Atomically (rollback-safely) quarantine *db_path* and any sidecars as one set.
-
-    Refuses to move directories or symlinks, avoids overwriting any pre-existing
-    quarantine destination, rolls back all already-moved files if any rename fails,
-    and raises `CorruptStateDBError` (Exit 6) on partial-rename failure.
-    """
+    """Atomically (rollback-safely) quarantine *db_path* and any sidecars as one set."""
     existing: list[Path] = []
     for candidate in _all_state_paths(db_path):
         if is_reparse_or_symlink(candidate):
@@ -238,6 +228,10 @@ def _verify_integrity(conn: sqlite3.Connection, *, full: bool) -> None:
     rows = conn.execute(pragma).fetchall()
     if rows != [("ok",)]:
         raise sqlite3.DatabaseError(f"{pragma} failed: {rows}")
+    if full:
+        fk_rows = conn.execute("PRAGMA foreign_key_check;").fetchall()
+        if fk_rows:
+            raise sqlite3.DatabaseError(f"PRAGMA foreign_key_check failed: {fk_rows[:5]}")
 
 
 def _configure_connection(conn: sqlite3.Connection, *, busy_timeout_ms: int) -> None:
@@ -245,12 +239,72 @@ def _configure_connection(conn: sqlite3.Connection, *, busy_timeout_ms: int) -> 
     conn.execute("PRAGMA foreign_keys = ON;")
 
 
+def _table_exists(conn: sqlite3.Connection, table_name: str) -> bool:
+    row = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?;",
+        (table_name,),
+    ).fetchone()
+    return row is not None
+
+
+def _apply_migrations_in_tx(
+    conn: sqlite3.Connection,
+    *,
+    now_utc: str,
+) -> tuple[str, list[str]]:
+    """Apply all pending packaged SQL migrations inside an active write transaction."""
+    migrations = list_packaged_migrations()
+    if not migrations:
+        raise sqlite3.DatabaseError("No packaged SQL migrations found.")
+
+    applied: set[str] = set()
+    if _table_exists(conn, "schema_migrations"):
+        applied = {
+            str(r[0]) for r in conn.execute("SELECT version FROM schema_migrations;").fetchall()
+        }
+    elif _table_exists(conn, "schema_meta"):
+        ver_row = conn.execute(
+            "SELECT value FROM schema_meta WHERE key = 'schema_version';"
+        ).fetchone()
+        if ver_row is not None and str(ver_row[0]) == FOUNDATION_SCHEMA_VERSION:
+            applied.add(FOUNDATION_SCHEMA_VERSION)
+
+    newly_applied: list[str] = []
+    latest_version = migrations[-1][0]
+
+    for version, sql_text in migrations:
+        if version in applied:
+            continue
+        for statement in _split_sql_statements(sql_text):
+            conn.execute(statement)
+        newly_applied.append(version)
+        applied.add(version)
+
+    if _table_exists(conn, "schema_migrations"):
+        for version in sorted(applied):
+            conn.execute(
+                "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?);",
+                (version, now_utc),
+            )
+
+    conn.execute(
+        "INSERT INTO schema_meta(key, value) VALUES ('schema_version', ?) "
+        "ON CONFLICT(key) DO UPDATE SET value = excluded.value;",
+        (latest_version,),
+    )
+    conn.execute(
+        "INSERT OR IGNORE INTO schema_meta(key, value) VALUES ('initialized_at_utc', ?);",
+        (now_utc,),
+    )
+    return latest_version, newly_applied
+
+
 def init_state_db(
     db_path: str | Path,
     *,
     busy_timeout_ms: int | None = None,
 ) -> dict[str, Any]:
-    """Initialize (or verify existing) Mimi State DB with Stage 1 foundation schema."""
+    """Initialize or migrate Mimi State DB with all packaged migrations."""
     timeout_ms = resolve_busy_timeout_ms(busy_timeout_ms)
     try:
         safe_path = reject_link_components(Path(db_path))
@@ -294,6 +348,7 @@ def init_state_db(
             )
 
     conn: sqlite3.Connection | None = None
+    newly_applied: list[str] = []
     try:
         conn = sqlite3.connect(
             str(safe_path),
@@ -307,22 +362,11 @@ def init_state_db(
         conn.execute("PRAGMA journal_mode = WAL;")
         conn.execute("PRAGMA synchronous = FULL;")
 
-        migration_sql = _load_migration_sql("0001_init.sql")
         now_utc = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
         conn.execute("BEGIN IMMEDIATE;")
         try:
-            for statement in _split_sql_statements(migration_sql):
-                conn.execute(statement)
-            conn.execute(
-                "INSERT INTO schema_meta(key, value) VALUES ('schema_version', ?) "
-                "ON CONFLICT(key) DO UPDATE SET value = excluded.value;",
-                (FOUNDATION_SCHEMA_VERSION,),
-            )
-            conn.execute(
-                "INSERT OR IGNORE INTO schema_meta(key, value) VALUES ('initialized_at_utc', ?);",
-                (now_utc,),
-            )
+            latest_version, newly_applied = _apply_migrations_in_tx(conn, now_utc=now_utc)
             conn.execute("COMMIT;")
         except Exception:
             try:
@@ -340,7 +384,7 @@ def init_state_db(
     except sqlite3.OperationalError as exc:
         _safe_close(conn)
         conn = None
-        if _is_busy_error(exc):
+        if is_busy_error(exc):
             raise StateDBBusyError(
                 f"State DB locked during init after {timeout_ms}ms: {exc}",
                 detail={"path": str(safe_path), "busy_timeout_ms": timeout_ms},
@@ -370,7 +414,8 @@ def init_state_db(
     return {
         "state_db": str(safe_path),
         "created": not existed,
-        "schema_version": str(ver_row[0]) if ver_row else FOUNDATION_SCHEMA_VERSION,
+        "schema_version": str(ver_row[0]) if ver_row else latest_version,
+        "migrations_applied": newly_applied,
         "journal_mode": str(jm_row[0]).lower() if jm_row else "wal",
         "foreign_keys": bool(fk_row and int(fk_row[0]) == 1),
     }
@@ -381,6 +426,7 @@ def open_state_db(
     *,
     busy_timeout_ms: int | None = None,
     full_integrity_check: bool = False,
+    require_latest_schema: bool = False,
 ) -> sqlite3.Connection:
     """Open an existing State DB strictly via `?mode=rw` with fail-closed quarantine."""
     timeout_ms = resolve_busy_timeout_ms(busy_timeout_ms)
@@ -443,10 +489,25 @@ def open_state_db(
         ).fetchone()
         if ver_row is None:
             raise sqlite3.DatabaseError("schema_meta missing schema_version row.")
+        current_ver = str(ver_row[0])
+        if require_latest_schema and current_ver != LATEST_SCHEMA_VERSION:
+            _safe_close(conn)
+            raise CliUsageError(
+                f"State DB schema version is `{current_ver}`, expected `{LATEST_SCHEMA_VERSION}` "
+                f"(run `mimi init` to migrate): {safe_path}",
+                error_code="STATE_DB_MIGRATION_REQUIRED",
+                detail={
+                    "path": str(safe_path),
+                    "current_version": current_ver,
+                    "required_version": LATEST_SCHEMA_VERSION,
+                },
+            )
         return conn
+    except CliUsageError:
+        raise
     except sqlite3.OperationalError as exc:
         _safe_close(conn)
-        if _is_busy_error(exc):
+        if is_busy_error(exc):
             raise StateDBBusyError(
                 f"State DB locked after {timeout_ms}ms: {exc}",
                 detail={"path": str(safe_path), "busy_timeout_ms": timeout_ms},
