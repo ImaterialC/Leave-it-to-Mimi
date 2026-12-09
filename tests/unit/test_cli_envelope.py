@@ -71,7 +71,7 @@ def test_cli_json_init_and_db_inspect_success(tmp_path: Path) -> None:
     assert rc == ExitCode.OK
     assert init_env["command"] == "init"
     assert init_env["summary"]["journal_mode"] == "wal"
-    assert init_env["summary"]["schema_version"] == "0002"
+    assert init_env["summary"]["schema_version"] == "0003"
     assert Path(init_env["artifacts"]["state_db"]).is_file()
 
     master_db = build_synthetic_derived_db(tmp_path / "master_cdb_derived.db")
@@ -164,6 +164,62 @@ def test_cli_json_stage2_ingest_noop_status_export_and_mass_removal(tmp_path: Pa
     )
     assert rc == ExitCode.OK
     assert drop_ok["summary"]["counts"]["removed"] == 12
+
+
+def test_cli_json_stage3_index_seed_and_check_collisions(tmp_path: Path) -> None:
+    ws = tmp_path / "ws"
+    rc, _ = _run_mimi("--json", "--workspace", str(ws), "init")
+    assert rc == ExitCode.OK
+
+    m1 = build_stage2_derived_db(tmp_path / "m1.db", item_count=3)
+    rc, _ = _run_mimi("--json", "--workspace", str(ws), "ingest", "--master-db", str(m1))
+    assert rc == ExitCode.OK
+
+    tl_root = tmp_path / "tl_repo"
+    text_dir = tl_root / "src" / "BepInEx" / "Translation" / "en" / "Text"
+    text_dir.mkdir(parents=True)
+    (text_dir / "items.txt").write_text("\u30a2\u30a4\u30c6\u30e01=Item One\n", encoding="utf-8")
+
+    rc, idx_env = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "index-tl",
+        "--tl-root",
+        str(tl_root),
+    )
+    assert rc == ExitCode.OK
+    assert idx_env["command"] == "index-tl"
+    assert idx_env["summary"]["keys_indexed"] == 1
+
+    rc, seed_env = _run_mimi("--json", "--workspace", str(ws), "seed-tl")
+    assert rc == ExitCode.OK
+    assert seed_env["command"] == "seed-tl"
+    assert seed_env["summary"]["seeded_drafted"] == 1
+
+    # Clean collision check (baseline-satisfied by identical unmanaged external key)
+    rc, col_ok = _run_mimi("--json", "--workspace", str(ws), "check-collisions")
+    assert rc == ExitCode.OK
+    assert col_ok["command"] == "check-collisions"
+    assert col_ok["summary"]["blocking_count"] == 0
+    assert col_ok["summary"]["baseline_satisfied_count"] == 1
+
+    # Introduce Class D conflict in external TL and re-index -> check-collisions returns Exit 5
+    (text_dir / "items.txt").write_text("\u30a2\u30a4\u30c6\u30e01=Changed External\n", encoding="utf-8")
+    rc, _ = _run_mimi(
+        "--json",
+        "--workspace",
+        str(ws),
+        "index-tl",
+        "--tl-root",
+        str(tl_root),
+    )
+    assert rc == ExitCode.OK
+
+    rc, col_blocked = _run_mimi("--json", "--workspace", str(ws), "check-collisions")
+    assert rc == ExitCode.GLOBAL_COLLISION_BLOCKED
+    assert col_blocked["errors"][0]["code"] == "GLOBAL_COLLISION_BLOCKED"
+    assert col_blocked["errors"][0]["detail"]["class_d_count"] == 1
 
 
 def test_cli_export_jsonl_refuses_state_db_and_sidecar_overwrite(tmp_path: Path) -> None:
