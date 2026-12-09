@@ -118,7 +118,7 @@ def _detect_managed_status(lines: list[str], rel_path: str) -> tuple[str, str | 
 
 
 def _resolve_tl_scan_root(tl_root: Path) -> Path:
-    """Validate *tl_root* (no symlinks/reparse points) and resolve Translation/en/Text if present."""
+    """Validate *tl_root* (no links) and resolve Translation/en/Text if present."""
     safe_root = reject_link_components(tl_root)
     if not safe_root.exists():
         raise CliUsageError(

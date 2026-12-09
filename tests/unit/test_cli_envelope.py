@@ -178,7 +178,8 @@ def test_cli_json_stage3_index_seed_and_check_collisions(tmp_path: Path) -> None
     tl_root = tmp_path / "tl_repo"
     text_dir = tl_root / "src" / "BepInEx" / "Translation" / "en" / "Text"
     text_dir.mkdir(parents=True)
-    (text_dir / "items.txt").write_text("\u30a2\u30a4\u30c6\u30e01=Item One\n", encoding="utf-8")
+    item1_key = "\u30a2\u30a4\u30c6\u30e01"
+    (text_dir / "items.txt").write_text(f"{item1_key}=Item One\n", encoding="utf-8")
 
     rc, idx_env = _run_mimi(
         "--json",
@@ -205,7 +206,7 @@ def test_cli_json_stage3_index_seed_and_check_collisions(tmp_path: Path) -> None
     assert col_ok["summary"]["baseline_satisfied_count"] == 1
 
     # Introduce Class D conflict in external TL and re-index -> check-collisions returns Exit 5
-    (text_dir / "items.txt").write_text("\u30a2\u30a4\u30c6\u30e01=Changed External\n", encoding="utf-8")
+    (text_dir / "items.txt").write_text(f"{item1_key}=Changed External\n", encoding="utf-8")
     rc, _ = _run_mimi(
         "--json",
         "--workspace",

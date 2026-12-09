@@ -252,14 +252,15 @@ def run_global_collision_gate(
         if len(distinct_targets) > 1:
             class_b_exact_keys.add(exact_key)
             class_b_count += 1
+            key_sha = hashlib.sha256(exact_key.encode("utf-8")).hexdigest()
             findings.append(
                 CollisionFinding(
                     collision_class="B",
                     severity="BLOCK",
-                    normalized_form=f"exact:{hashlib.sha256(exact_key.encode('utf-8')).hexdigest()}",
+                    normalized_form=f"exact:{key_sha}",
                     detail={
                         "form_kind": "exact",
-                        "key_sha256": hashlib.sha256(exact_key.encode("utf-8")).hexdigest(),
+                        "key_sha256": key_sha,
                         "entry_ids": [item.entry_id for item in group],
                         "distinct_targets": distinct_targets,
                     },

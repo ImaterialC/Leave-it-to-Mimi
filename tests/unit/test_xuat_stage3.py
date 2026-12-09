@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sqlite3
 import subprocess
 import zipfile
 from pathlib import Path
@@ -44,10 +45,8 @@ _SAFE_CHARS = st.characters(
 def _is_valid_managed_segment(text: str) -> bool:
     if not text or "//" in text or "%3d" in text.lower():
         return False
-    stripped = text.lstrip()
-    if stripped.lower().startswith(("r:", "sr:", "#set", "#unset")):
-        return False
-    return True
+    stripped = text.lstrip().lower()
+    return not stripped.startswith(("r:", "sr:", "#set", "#unset"))
 
 
 _SAFE_SEGMENTS = st.text(_SAFE_CHARS, min_size=1, max_size=40).filter(_is_valid_managed_segment)
@@ -257,7 +256,7 @@ def test_conservative_seeder_drafts_only_never_approves_and_skips_unsafe(tmp_pat
     # 1. Clean exact match for item 1 name -> seeded as DRAFTED
     # 2. Conflicting duplicate for item 2 name -> skipped ambiguous
     # 3. Tag/placeholder mismatch for skill 1001001 description -> skipped tag mismatch
-    # 4. Codec hazard (//) for item 3 name -> skipped codec hazard (inline comment stripped or //)
+    # 4. Codec hazard (r:) for item 3 name -> skipped codec hazard
     (tl_root / "a.txt").write_text(
         "\u30a2\u30a4\u30c6\u30e01=Item One\n"
         "\u30a2\u30a4\u30c6\u30e02=Item Two A\n"
@@ -314,7 +313,7 @@ def test_conservative_seeder_drafts_only_never_approves_and_skips_unsafe(tmp_pat
 
 
 def _draft_entry(
-    conn,
+    conn: sqlite3.Connection,
     snapshot_id: int,
     entry_id: str,
     target_text: str,
@@ -352,8 +351,6 @@ def test_global_collision_gate_classes_a_b_c_d(tmp_path: Path) -> None:
     # Build a synthetic Master DB where two entries share identical key_text, and another pair
     # differs only by internal/external whitespace.
     master = build_stage2_derived_db(tmp_path / "m_col.db", item_count=4)
-    import sqlite3
-
     raw = sqlite3.connect(str(master))
     try:
         # Make item 1 & item 2 have identical key_text ("SharedKey") for Class A / Class B
@@ -465,7 +462,7 @@ def test_global_collision_gate_classes_a_b_c_d(tmp_path: Path) -> None:
             run_global_collision_gate(conn)
         assert exc_c_ext.value.detail["class_c_count"] == 1
         assert exc_c_ext.value.detail["baseline_satisfied_count"] == 1
-        assert exc_c_ext.value.detail["class_a_count"] == 0  # baseline-satisfied excludes Class A
+        assert exc_c_ext.value.detail["class_a_count"] == 0
 
         # Now replace with direct Class D exact-key conflict
         (tl_dir / "ext.txt").write_text("SharedKey=External Conflict Value\n", encoding="utf-8")
