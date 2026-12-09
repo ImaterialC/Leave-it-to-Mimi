@@ -43,7 +43,7 @@ def test_schema_probe_warns_on_new_dynamic_slots(tmp_path: Path) -> None:
     db_path = build_synthetic_derived_db(
         tmp_path / "derived_slots.db",
         extra_skill_action_col="action_11",
-        extra_unit_skill_col="main_skill_3",
+        extra_unit_skill_col="main_skill_5",
     )
     spec = load_profile_spec()
 
@@ -51,9 +51,9 @@ def test_schema_probe_warns_on_new_dynamic_slots(tmp_path: Path) -> None:
         report = probe_derived_schema(handle.connection, spec)
 
     warn_cols = {w.detail["column"] for w in report.warnings if w.code == "SCHEMA_DRIFT_NEW_SLOT"}
-    assert warn_cols == {"action_11", "main_skill_3"}
+    assert warn_cols == {"action_11", "main_skill_5"}
     assert "action_11" in report.dynamic_slots_detected["skill_data"]
-    assert "main_skill_3" in report.dynamic_slots_detected["unit_skill_data"]
+    assert "main_skill_5" in report.dynamic_slots_detected["unit_skill_data"]
 
 
 def test_schema_probe_blocks_missing_required_table(tmp_path: Path) -> None:

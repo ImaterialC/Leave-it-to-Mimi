@@ -18,6 +18,7 @@ _UNIT_SKILL_COL_PATTERNS = (
     re.compile(r"^sp_union_burst$"),
     re.compile(r"^main_skill_\d+$"),
     re.compile(r"^main_skill_evolution_\d+$"),
+    re.compile(r"^main_skill_revolution_\d+$"),
     re.compile(r"^sp_skill_\d+$"),
     re.compile(r"^sp_skill_evolution_\d+$"),
     re.compile(r"^ex_skill_\d+$"),
@@ -35,6 +36,7 @@ DIRECT_UNIT_TABLES = frozenset(
         "unit_profile",
         "unit_comments",
         "room_unit_comments",
+        "unit_background",
     }
 )
 
