@@ -52,12 +52,14 @@ def build_synthetic_derived_db(
         ),
         "room_unit_comments": (
             "CREATE TABLE room_unit_comments ("
-            "id INTEGER NOT NULL, "
             "unit_id INTEGER NOT NULL, "
-            "time INTEGER NOT NULL, "
             "trigger INTEGER NOT NULL, "
+            "voice_id INTEGER NOT NULL, "
+            "time INTEGER NOT NULL, "
             "description TEXT NOT NULL, "
-            "PRIMARY KEY (id, unit_id, time, trigger)"
+            "face_id INTEGER NOT NULL DEFAULT 0, "
+            "id INTEGER NOT NULL DEFAULT 0, "
+            "PRIMARY KEY (unit_id, trigger, voice_id, time)"
             ");"
         ),
         "unit_skill_data": (
@@ -66,6 +68,9 @@ def build_synthetic_derived_db(
             "union_burst INTEGER NOT NULL, "
             "main_skill_1 INTEGER NOT NULL, "
             "main_skill_2 INTEGER NOT NULL, "
+            "main_skill_3 INTEGER NOT NULL DEFAULT 0, "
+            "main_skill_4 INTEGER NOT NULL DEFAULT 0, "
+            "main_skill_revolution_1 INTEGER NOT NULL DEFAULT 0, "
             "ex_skill_1 INTEGER NOT NULL"
             f"{unit_skill_extra}"
             ");"
@@ -113,10 +118,10 @@ def build_synthetic_derived_db(
         )
         tables["room_item_detail"] = (
             "CREATE TABLE room_item_detail ("
-            "id INTEGER NOT NULL, "
-            "lv INTEGER NOT NULL, "
-            "description TEXT NOT NULL, "
-            "PRIMARY KEY (id, lv)"
+            "room_item_id INTEGER NOT NULL, "
+            "level INTEGER NOT NULL, "
+            "item_detail TEXT NOT NULL, "
+            "PRIMARY KEY (room_item_id, level)"
             ");"
         )
 
@@ -160,9 +165,10 @@ def build_synthetic_derived_db(
             )
         if "room_unit_comments" in tables and wrong_pk_table != "room_unit_comments":
             conn.execute(
-                "INSERT INTO room_unit_comments(id, unit_id, time, trigger, description) "
-                "VALUES (?, ?, ?, ?, ?);",
-                (51, 100201, 1, 1, "\u304a\u306f\u3088\u3046"),
+                "INSERT INTO room_unit_comments("
+                "unit_id, trigger, voice_id, time, description, face_id, id"
+                ") VALUES (?, ?, ?, ?, ?, ?, ?);",
+                (100201, 1, 10, 1, "\u304a\u306f\u3088\u3046", 0, 51),
             )
         conn.commit()
     finally:
@@ -190,6 +196,7 @@ def build_stage2_derived_db(
     - Skills:
       - 1001001: Unit A `union_burst` (or also shared with Unit B when `share_unit1_skill=True`).
       - 1001002: Unit A `ex_skill_1` (lets tests retarget RF base skill within same Unit A).
+      - 1001003: Unit A `main_skill_revolution_1` (verifies revolution slot ownership).
       - 1001999: RF upgrade of `rf_base_skill_id` via `unit_skill_data_rf`.
       - 9000001: shared skill owned by both Unit A and Unit B.
       - 9000002: unowned skill (`SHARED`).
@@ -231,18 +238,21 @@ def build_stage2_derived_db(
                 description TEXT NOT NULL
             );
             CREATE TABLE room_unit_comments (
-                id INTEGER NOT NULL,
                 unit_id INTEGER NOT NULL,
-                time INTEGER NOT NULL,
                 trigger INTEGER NOT NULL,
+                voice_id INTEGER NOT NULL,
+                time INTEGER NOT NULL,
                 description TEXT NOT NULL,
-                PRIMARY KEY (id, unit_id, time, trigger)
+                face_id INTEGER NOT NULL DEFAULT 0,
+                id INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY (unit_id, trigger, voice_id, time)
             );
             CREATE TABLE unit_skill_data (
                 unit_id INTEGER PRIMARY KEY,
                 union_burst INTEGER NOT NULL,
                 main_skill_1 INTEGER NOT NULL,
                 main_skill_2 INTEGER NOT NULL,
+                main_skill_revolution_1 INTEGER NOT NULL DEFAULT 0,
                 ex_skill_1 INTEGER NOT NULL
             );
             CREATE TABLE unit_skill_data_rf (
@@ -265,6 +275,12 @@ def build_stage2_derived_db(
                 item_id INTEGER PRIMARY KEY,
                 item_name TEXT NOT NULL,
                 description TEXT NOT NULL
+            );
+            CREATE TABLE room_item_detail (
+                room_item_id INTEGER NOT NULL,
+                level INTEGER NOT NULL,
+                item_detail TEXT NOT NULL,
+                PRIMARY KEY (room_item_id, level)
             );
             """
         )
@@ -291,17 +307,23 @@ def build_stage2_derived_db(
             comments,
         )
         conn.execute(
-            "INSERT INTO room_unit_comments(id, unit_id, time, trigger, description) "
-            "VALUES (?, ?, ?, ?, ?);",
-            (51, 100201, 1, 1, "\u30ae\u30eb\u30c9\u30cf\u30a6\u30b9"),
+            "INSERT INTO room_unit_comments("
+            "unit_id, trigger, voice_id, time, description, face_id, id"
+            ") VALUES (?, ?, ?, ?, ?, ?, ?);",
+            (100201, 1, 10, 1, "\u30ae\u30eb\u30c9\u30cf\u30a6\u30b9", 0, 51),
+        )
+        conn.execute(
+            "INSERT INTO room_item_detail(room_item_id, level, item_detail) VALUES (?, ?, ?);",
+            (10001, 1, "\u30eb\u30fc\u30e0\u8a73\u7d30"),
         )
         conn.executemany(
             "INSERT INTO unit_skill_data("
-            "unit_id, union_burst, main_skill_1, main_skill_2, ex_skill_1"
-            ") VALUES (?, ?, ?, ?, ?);",
+            "unit_id, union_burst, main_skill_1, main_skill_2, "
+            "main_skill_revolution_1, ex_skill_1"
+            ") VALUES (?, ?, ?, ?, ?, ?);",
             [
-                (100101, 1001001, 9000001, 0, 1001002),
-                (100201, 0, 9000001, unit2_main_skill_2, 0),
+                (100101, 1001001, 9000001, 0, 1001003, 1001002),
+                (100201, 0, 9000001, unit2_main_skill_2, 0, 0),
             ],
         )
         rf_rows: list[tuple[int, int, int]] = [(1, rf_base_skill_id, 1001999)]
@@ -317,6 +339,13 @@ def build_stage2_derived_db(
                 1001002,
                 "\u30b9\u30ad\u30ebA-EX",
                 "\u653b\u6483\u529b\u30a2\u30c3\u30d7",
+                0,
+                0,
+            ),
+            (
+                1001003,
+                "\u30b9\u30ad\u30ebA-REV",
+                "\u9769\u547d\u30b9\u30ad\u30eb",
                 0,
                 0,
             ),
@@ -343,7 +372,6 @@ def build_stage2_derived_db(
             ),
         ]
 
-        # Optional deep RF chain (> 8 hops) plus cycle edge back to base to test full closure
         if extra_rf_chain_depth > 0:
             prev_sid = 1001999
             rf_id = 2
@@ -355,7 +383,6 @@ def build_stage2_derived_db(
                     (next_sid, f"RFChain{hop}", f"RFChainDesc{hop}", 0, 0)
                 )
                 prev_sid = next_sid
-            # Add cycle back-edge from tail to 1001999 to verify termination
             rf_rows.append((rf_id, prev_sid, 1001999))
 
         conn.executemany(

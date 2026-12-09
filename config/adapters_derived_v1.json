@@ -1,7 +1,7 @@
 {
   "profile_id": "derived-v1",
   "schema_version": 1,
-  "description": "Stage 1-2 structural specification and per-field newline policies for Kyouka master_cdb_derived.db.",
+  "description": "Structural anchor specification and per-field newline policies aligned with Kyouka master_cdb_derived.db (34 derived tables).",
   "contract_notes": {
     "unit_data": "Intentionally required by Mimi (stricter than Kyouka's optional=True anchor) because RFC-0001 §3.2 relational unit ownership depends on unit_data."
   },
@@ -16,6 +16,7 @@
     "unit_profile": {
       "primary_key": ["unit_id"],
       "text_fields": {
+        "unit_name": { "unescape_db_newlines": false },
         "age": { "unescape_db_newlines": false },
         "height": { "unescape_db_newlines": false },
         "weight": { "unescape_db_newlines": false },
@@ -26,7 +27,8 @@
         "voice": { "unescape_db_newlines": false },
         "catch_copy": { "unescape_db_newlines": true },
         "self_text": { "unescape_db_newlines": true },
-        "guild": { "unescape_db_newlines": false }
+        "guild": { "unescape_db_newlines": false },
+        "race": { "unescape_db_newlines": false }
       }
     },
     "unit_comments": {
@@ -36,7 +38,7 @@
       }
     },
     "room_unit_comments": {
-      "primary_key": ["id", "unit_id", "time", "trigger"],
+      "primary_key": ["unit_id", "trigger", "voice_id", "time"],
       "text_fields": {
         "description": { "unescape_db_newlines": true }
       }
@@ -46,6 +48,7 @@
       "dynamic_column_families": [
         "^main_skill_\\d+$",
         "^main_skill_evolution_\\d+$",
+        "^main_skill_revolution_\\d+$",
         "^sp_skill_\\d+$",
         "^sp_skill_evolution_\\d+$",
         "^ex_skill_\\d+$",
@@ -54,8 +57,12 @@
       "known_dynamic_columns": [
         "main_skill_1",
         "main_skill_2",
+        "main_skill_3",
+        "main_skill_4",
         "main_skill_evolution_1",
         "main_skill_evolution_2",
+        "main_skill_revolution_1",
+        "main_skill_revolution_2",
         "sp_skill_1",
         "sp_skill_2",
         "sp_skill_3",
@@ -103,7 +110,8 @@
     "skill_action": {
       "primary_key": ["action_id"],
       "text_fields": {
-        "description": { "unescape_db_newlines": true }
+        "description": { "unescape_db_newlines": true },
+        "level_up_disp": { "unescape_db_newlines": true }
       }
     }
   },
@@ -112,18 +120,52 @@
       "primary_key": ["id"],
       "required_columns": ["skill_id", "rf_skill_id"]
     },
-    "story_detail": {
+    "caravan_dish": {
+      "primary_key": ["dish_id"],
+      "text_fields": {
+        "name": { "unescape_db_newlines": false },
+        "new_line_name": { "unescape_db_newlines": true },
+        "description": { "unescape_db_newlines": true },
+        "effect_description": { "unescape_db_newlines": true },
+        "sub_effect_description": { "unescape_db_newlines": true }
+      }
+    },
+    "caravan_navi_comment": {
+      "primary_key": ["comment_id"],
+      "text_fields": {
+        "character_name": { "unescape_db_newlines": false },
+        "description": { "unescape_db_newlines": true }
+      }
+    },
+    "chara_story_status": {
+      "primary_key": ["story_id"],
+      "text_fields": {
+        "unlock_story_name": { "unescape_db_newlines": false }
+      }
+    },
+    "daily_mission_data": {
+      "primary_key": ["daily_mission_id"],
+      "text_fields": {
+        "description": { "unescape_db_newlines": true }
+      }
+    },
+    "dear_story_detail": {
       "primary_key": ["story_id"],
       "text_fields": {
         "title": { "unescape_db_newlines": false },
         "sub_title": { "unescape_db_newlines": true }
       }
     },
-    "item_data": {
-      "primary_key": ["item_id"],
+    "emblem_data": {
+      "primary_key": ["emblem_id"],
       "text_fields": {
-        "item_name": { "unescape_db_newlines": false },
-        "description": { "unescape_db_newlines": true }
+        "emblem_name": { "unescape_db_newlines": false }
+      }
+    },
+    "enemy_comment_override": {
+      "primary_key": ["enemy_id"],
+      "text_fields": {
+        "comment": { "unescape_db_newlines": true }
       }
     },
     "equipment_data": {
@@ -133,11 +175,26 @@
         "description": { "unescape_db_newlines": true }
       }
     },
-    "unique_equipment_data": {
-      "primary_key": ["equipment_id"],
+    "event_navi_comment": {
+      "primary_key": ["comment_id"],
       "text_fields": {
-        "equipment_name": { "unescape_db_newlines": false },
+        "character_name": { "unescape_db_newlines": false },
         "description": { "unescape_db_newlines": true }
+      }
+    },
+    "event_story_detail": {
+      "primary_key": ["story_id"],
+      "text_fields": {
+        "title": { "unescape_db_newlines": false },
+        "sub_title": { "unescape_db_newlines": true }
+      }
+    },
+    "ex_equipment_category": {
+      "primary_key": ["category"],
+      "text_fields": {
+        "category_base": { "unescape_db_newlines": false },
+        "category_name": { "unescape_db_newlines": false },
+        "outline": { "unescape_db_newlines": true }
       }
     },
     "ex_equipment_data": {
@@ -147,38 +204,18 @@
         "description": { "unescape_db_newlines": true }
       }
     },
-    "room_item": {
-      "primary_key": ["id"],
+    "item_data": {
+      "primary_key": ["item_id"],
       "text_fields": {
-        "name": { "unescape_db_newlines": false },
+        "item_name": { "unescape_db_newlines": false },
         "description": { "unescape_db_newlines": true }
       }
     },
-    "room_item_detail": {
-      "primary_key": ["id", "lv"],
+    "quest_area_data": {
+      "primary_key": ["area_id"],
       "text_fields": {
-        "description": { "unescape_db_newlines": true }
-      }
-    },
-    "caravan_dish": {
-      "primary_key": ["dish_id"],
-      "text_fields": {
-        "name": { "unescape_db_newlines": false },
-        "description": { "unescape_db_newlines": true }
-      }
-    },
-    "emblem_data": {
-      "primary_key": ["emblem_id"],
-      "text_fields": {
-        "emblem_name": { "unescape_db_newlines": false },
-        "description": { "unescape_db_newlines": true }
-      }
-    },
-    "tips": {
-      "primary_key": ["id"],
-      "text_fields": {
-        "title": { "unescape_db_newlines": false },
-        "message": { "unescape_db_newlines": true }
+        "area_name": { "unescape_db_newlines": false },
+        "area_display_name": { "unescape_db_newlines": false }
       }
     },
     "quest_data": {
@@ -187,16 +224,74 @@
         "quest_name": { "unescape_db_newlines": false }
       }
     },
-    "quest_area_data": {
-      "primary_key": ["area_id"],
+    "room_item": {
+      "primary_key": ["id"],
       "text_fields": {
-        "area_name": { "unescape_db_newlines": false }
+        "name": { "unescape_db_newlines": false }
       }
     },
-    "daily_mission_data": {
-      "primary_key": ["daily_mission_id"],
+    "room_item_detail": {
+      "primary_key": ["room_item_id", "level"],
       "text_fields": {
+        "item_detail": { "unescape_db_newlines": true }
+      }
+    },
+    "seven_navi_comment": {
+      "primary_key": ["comment_id"],
+      "text_fields": {
+        "character_name": { "unescape_db_newlines": false },
         "description": { "unescape_db_newlines": true }
+      }
+    },
+    "seven_story_data": {
+      "primary_key": ["story_id"],
+      "text_fields": {
+        "title": { "unescape_db_newlines": false },
+        "sub_title": { "unescape_db_newlines": true }
+      }
+    },
+    "still": {
+      "primary_key": ["still_id"]
+    },
+    "story_detail": {
+      "primary_key": ["story_id"],
+      "text_fields": {
+        "title": { "unescape_db_newlines": false },
+        "sub_title": { "unescape_db_newlines": true }
+      }
+    },
+    "tips": {
+      "primary_key": ["id"],
+      "text_fields": {
+        "title": { "unescape_db_newlines": false }
+      }
+    },
+    "tower_story_detail": {
+      "primary_key": ["story_id"],
+      "text_fields": {
+        "title": { "unescape_db_newlines": false },
+        "sub_title": { "unescape_db_newlines": true }
+      }
+    },
+    "unique_equipment_data": {
+      "primary_key": ["equipment_id"],
+      "text_fields": {
+        "equipment_name": { "unescape_db_newlines": false },
+        "description": { "unescape_db_newlines": true }
+      }
+    },
+    "unit_background": {
+      "primary_key": ["unit_id"],
+      "text_fields": {
+        "bg_name": { "unescape_db_newlines": false },
+        "unit_name": { "unescape_db_newlines": false }
+      }
+    },
+    "unit_enemy_data": {
+      "primary_key": ["unit_id"],
+      "text_fields": {
+        "unit_name": { "unescape_db_newlines": false },
+        "comment": { "unescape_db_newlines": true }
       }
     }
   }
