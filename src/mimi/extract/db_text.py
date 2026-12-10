@@ -7,12 +7,15 @@ import json
 import re
 from dataclasses import dataclass
 
-# Match double-brace placeholders (`{{A}}`) before single-brace placeholders (`{0}`, `{A}`)
-# so `{A}` is never extracted as a partial substring of `{{A}}`.
+# Match double-brace placeholders (`{{A}}`) before single-brace placeholders (`{0}`, `{A}`),
+# literal escaped printf percent (`%%`), and real printf specifiers. Space flags are supported
+# while requiring a conversion boundary to avoid reading English prose such as "Crit % down".
 _PLACEHOLDER_PATTERN = re.compile(
     r"\{\{[0-9A-Za-z_]+(?::[^}]*)?\}\}"
     r"|(?<!\{)\{[0-9A-Za-z_]+(?::[^}]*)?\}(?!\})"
-    r"|%(?:\d+\$)?[-+0 #]*(?:\d+)?(?:\.\d+)?[sdifuxX%]"
+    r"|%%"
+    r"|(?<![0-9])%(?:\d+\$)?[-+ 0#]*(?:\d+)?(?:\.\d+)?[sdifuxX](?![A-RT-Za-rt-z])",
+    re.ASCII,
 )
 
 # Match Unity TMP/rich-text `<...>` tags and NGUI `[b]`, `[/b]`, `[i]`, `[/i]`, `[u]`, `[/u]`,
@@ -51,9 +54,14 @@ def decode_db_text(raw_text: str, *, unescape_db_newlines: bool = True) -> str:
     return unified
 
 
+def extract_placeholder_tokens(key_text: str) -> list[str]:
+    """Return ordered list of format placeholder tokens in *key_text*."""
+    return _PLACEHOLDER_PATTERN.findall(key_text)
+
+
 def extract_placeholder_signature(key_text: str) -> str:
     """Return a canonical JSON signature of format placeholders in *key_text*."""
-    tokens = _PLACEHOLDER_PATTERN.findall(key_text)
+    tokens = extract_placeholder_tokens(key_text)
     return json.dumps(tokens, separators=(",", ":"), ensure_ascii=True)
 
 

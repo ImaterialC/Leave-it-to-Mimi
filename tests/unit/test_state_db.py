@@ -1,4 +1,4 @@
-"""Tests for State DB migrations, Windows-safe quarantine, and config guards (ADR-0001)."""
+"""Tests for State DB migrations (0001..0003), quarantine, and config guards (ADR-0001)."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from mimi.exit_codes import (
 )
 from mimi.state.db import LATEST_SCHEMA_VERSION, init_state_db, open_state_db, quarantine_state_db
 
-EXPECTED_STAGE2_TABLES = {
+EXPECTED_STAGE3_TABLES = {
     "schema_meta",
     "schema_migrations",
     "ingest_leases",
@@ -35,17 +35,22 @@ EXPECTED_STAGE2_TABLES = {
     "revisions",
     "entry_work",
     "entry_unit_links",
+    "external_files",
+    "external_keys",
+    "external_regex_rules",
+    "collision_reports",
+    "collision_items",
 }
 
 
-def test_init_and_open_state_db_stage2_schema(tmp_path: Path) -> None:
+def test_init_and_open_state_db_stage3_schema(tmp_path: Path) -> None:
     db_path = tmp_path / "state" / "mimi_state.sqlite3"
     info = init_state_db(db_path)
     assert info["created"] is True
     assert info["journal_mode"] == "wal"
     assert info["foreign_keys"] is True
     assert info["schema_version"] == LATEST_SCHEMA_VERSION
-    assert info["migrations_applied"] == ["0001", "0002"]
+    assert info["migrations_applied"] == ["0001", "0002", "0003"]
 
     conn = open_state_db(db_path, full_integrity_check=True, require_latest_schema=True)
     try:
@@ -56,7 +61,7 @@ def test_init_and_open_state_db_stage2_schema(tmp_path: Path) -> None:
                 "WHERE type = 'table' AND name NOT LIKE 'sqlite_%';"
             ).fetchall()
         }
-        assert tables == EXPECTED_STAGE2_TABLES
+        assert tables == EXPECTED_STAGE3_TABLES
 
         applied = [
             row[0]
@@ -64,7 +69,7 @@ def test_init_and_open_state_db_stage2_schema(tmp_path: Path) -> None:
                 "SELECT version FROM schema_migrations ORDER BY version ASC;"
             ).fetchall()
         ]
-        assert applied == ["0001", "0002"]
+        assert applied == ["0001", "0002", "0003"]
 
         conn.execute(
             "INSERT INTO master_snapshots"
@@ -153,7 +158,6 @@ def test_full_integrity_check_detects_foreign_key_violation(tmp_path: Path) -> N
             "VALUES (999, 'missing_entry', 999999, 'unit_data');"
         )
         raw_conn.commit()
-        # Confirm B-tree integrity_check alone reports ok while foreign_key_check catches it
         assert raw_conn.execute("PRAGMA integrity_check;").fetchall() == [("ok",)]
         assert len(raw_conn.execute("PRAGMA foreign_key_check;").fetchall()) > 0
     finally:
@@ -168,15 +172,15 @@ def test_full_integrity_check_detects_foreign_key_violation(tmp_path: Path) -> N
     assert len(exc_info.value.detail["quarantined_files"]) >= 1
 
 
-def test_upgrade_stage1_0001_db_to_stage2_0002(tmp_path: Path) -> None:
-    db_path = tmp_path / "state" / "legacy_0001.sqlite3"
-    db_path.parent.mkdir(parents=True)
-    sql_0001 = (
-        importlib.resources.files("mimi.state.migrations")
-        .joinpath("0001_init.sql")
-        .read_text(encoding="utf-8")
-    )
-    conn = sqlite3.connect(str(db_path))
+def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0003(tmp_path: Path) -> None:
+    mig_pkg = importlib.resources.files("mimi.state.migrations")
+    sql_0001 = mig_pkg.joinpath("0001_init.sql").read_text(encoding="utf-8")
+    sql_0002 = mig_pkg.joinpath("0002_workflow.sql").read_text(encoding="utf-8")
+
+    # 1. Upgrade 0001 -> 0002 -> 0003
+    db_0001 = tmp_path / "state" / "legacy_0001.sqlite3"
+    db_0001.parent.mkdir(parents=True)
+    conn = sqlite3.connect(str(db_0001))
     try:
         conn.executescript(sql_0001)
         conn.execute("INSERT INTO schema_meta(key, value) VALUES ('schema_version', '0001');")
@@ -185,26 +189,74 @@ def test_upgrade_stage1_0001_db_to_stage2_0002(tmp_path: Path) -> None:
         conn.close()
 
     with pytest.raises(CliUsageError) as outdated_exc:
-        open_state_db(db_path, require_latest_schema=True)
+        open_state_db(db_0001, require_latest_schema=True)
     assert outdated_exc.value.exit_code == ExitCode.CLI_USAGE_ERROR
     assert outdated_exc.value.error_code == "STATE_DB_MIGRATION_REQUIRED"
 
-    upgraded = init_state_db(db_path)
-    assert upgraded["created"] is False
-    assert upgraded["schema_version"] == "0002"
-    assert upgraded["migrations_applied"] == ["0002"]
+    upgraded1 = init_state_db(db_0001)
+    assert upgraded1["created"] is False
+    assert upgraded1["schema_version"] == "0003"
+    assert upgraded1["migrations_applied"] == ["0002", "0003"]
 
-    conn2 = open_state_db(db_path, require_latest_schema=True)
+    conn_check = open_state_db(db_0001, full_integrity_check=True, require_latest_schema=True)
     try:
         applied = [
             r[0]
-            for r in conn2.execute(
+            for r in conn_check.execute(
                 "SELECT version FROM schema_migrations ORDER BY version ASC;"
             ).fetchall()
         ]
-        assert applied == ["0001", "0002"]
+        assert applied == ["0001", "0002", "0003"]
+    finally:
+        conn_check.close()
+
+    # 2. Upgrade 0002 -> 0003
+    db_0002 = tmp_path / "state" / "legacy_0002.sqlite3"
+    conn2 = sqlite3.connect(str(db_0002))
+    try:
+        conn2.executescript(sql_0001)
+        conn2.executescript(sql_0002)
+        conn2.execute(
+            "INSERT INTO schema_migrations(version, applied_at) "
+            "VALUES ('0001', '2026-12-08T00:00:00Z'), ('0002', '2026-12-08T00:00:00Z');"
+        )
+        conn2.execute("INSERT INTO schema_meta(key, value) VALUES ('schema_version', '0002');")
+        conn2.commit()
     finally:
         conn2.close()
+
+    with pytest.raises(CliUsageError) as outdated2:
+        open_state_db(db_0002, require_latest_schema=True)
+    assert outdated2.value.error_code == "STATE_DB_MIGRATION_REQUIRED"
+
+    upgraded2 = init_state_db(db_0002)
+    assert upgraded2["schema_version"] == "0003"
+    assert upgraded2["migrations_applied"] == ["0003"]
+
+    # Verify composite UNIQUE(root_kind, rel_path) and ON DELETE CASCADE on external_regex_rules
+    conn_u2 = open_state_db(db_0002, full_integrity_check=True, require_latest_schema=True)
+    try:
+        conn_u2.execute(
+            "INSERT INTO external_files(root_kind, rel_path, file_sha256, line_count, indexed_at) "
+            "VALUES ('root_a', 'shared.txt', 'aaa', 1, '2026-12-10T00:00:00Z'), "
+            "('root_b', 'shared.txt', 'bbb', 1, '2026-12-10T00:00:00Z');"
+        )
+        fid = int(
+            conn_u2.execute(
+                "SELECT file_id FROM external_files WHERE root_kind = 'root_a';"
+            ).fetchone()[0]
+        )
+        conn_u2.execute(
+            "INSERT INTO external_regex_rules("
+            "file_id, line_no, rule_kind, raw_key, decoded_key, decoded_value, managed_status"
+            ") VALUES (?, 1, 'REGEX', 'r:^a$', 'r:^a$', 'b', 'UNMANAGED');",
+            (fid,),
+        )
+        conn_u2.execute("DELETE FROM external_files WHERE file_id = ?;", (fid,))
+        assert conn_u2.execute("SELECT COUNT(*) FROM external_regex_rules;").fetchone() == (0,)
+        assert conn_u2.execute("PRAGMA foreign_key_check;").fetchall() == []
+    finally:
+        conn_u2.close()
 
 
 def test_open_state_db_fails_closed_when_missing(tmp_path: Path) -> None:

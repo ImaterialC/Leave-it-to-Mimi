@@ -1,4 +1,4 @@
-"""Fail-closed SQLite State DB manager (ADR-0001, RFC-0001 §3.1, Stage 2 migrations)."""
+"""Fail-closed SQLite State DB manager (ADR-0001, RFC-0001 §3.1, Stage 3 migrations)."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ DEFAULT_BUSY_TIMEOUT_MS = 5_000
 BUSY_TIMEOUT_ENV_VAR = "MIMI_STATE_BUSY_TIMEOUT_MS"
 STATE_SIDECAR_SUFFIXES = ("-wal", "-shm", "-journal")
 FOUNDATION_SCHEMA_VERSION = "0001"
-LATEST_SCHEMA_VERSION = "0002"
+LATEST_SCHEMA_VERSION = "0003"
 SQLITE_HEADER_MAGIC = b"SQLite format 3\x00"
 WAL_HEADER_LEN = 32
 WAL_HEADER_MAGICS = (b"\x37\x7f\x06\x82", b"\x37\x7f\x06\x83")

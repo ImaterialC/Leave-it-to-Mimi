@@ -188,11 +188,24 @@ def transition_work_state(
                 },
             )
 
-        next_rev_id = (
-            selected_revision_id
-            if selected_revision_id is not None
-            else (current_rev_id if keep_selected_revision else None)
-        )
+        if to_state == "UNTRANSLATED":
+            if selected_revision_id is not None:
+                raise IllegalStateTransitionError(
+                    "Transition to UNTRANSLATED cannot retain or set a selected_revision_id.",
+                    detail={
+                        "entry_id": entry_id,
+                        "source_version_id": source_version_id,
+                        "to_state": to_state,
+                        "selected_revision_id": selected_revision_id,
+                    },
+                )
+            next_rev_id = None
+        else:
+            next_rev_id = (
+                selected_revision_id
+                if selected_revision_id is not None
+                else (current_rev_id if keep_selected_revision else None)
+            )
         if to_state in ("REVIEWED", "APPROVED") and next_rev_id is None:
             raise IllegalStateTransitionError(
                 f"Transition to {to_state} requires a non-null selected_revision_id.",
