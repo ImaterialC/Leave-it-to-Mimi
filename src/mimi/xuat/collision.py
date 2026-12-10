@@ -37,9 +37,8 @@ from mimi.xuat.indexer import resolve_complete_snapshot
 from mimi.xuat.lookup_forms import WhitespaceForms, compute_whitespace_forms
 from mimi.xuat.regex_rules import (
     CompiledExternalRegex,
-    ExternalRegexEvaluationError,
     compile_external_regex_rule,
-    evaluate_external_regexes,
+    evaluate_external_regexes_detailed,
     parse_scope_json,
 )
 from mimi.xuat.tags import validate_tags_and_placeholders
@@ -80,6 +79,8 @@ class CollisionGateReport:
     blocking_count: int
     baseline_satisfied_count: int
     findings: list[CollisionFinding]
+    regex_unverifiable_count: int = 0
+    regex_timeout_count: int = 0
 
     def to_summary_dict(self) -> dict[str, Any]:
         return {
@@ -91,6 +92,8 @@ class CollisionGateReport:
             "class_d_count": self.class_d_count,
             "blocking_count": self.blocking_count,
             "baseline_satisfied_count": self.baseline_satisfied_count,
+            "regex_unverifiable_count": self.regex_unverifiable_count,
+            "regex_timeout_count": self.regex_timeout_count,
         }
 
 
@@ -236,7 +239,8 @@ def _load_unmanaged_regex_rules(conn: sqlite3.Connection) -> list[CompiledExtern
             er.rule_kind,
             er.decoded_key,
             er.decoded_value,
-            er.scope_json
+            er.scope_json,
+            er.has_encoding_hazard
         FROM external_regex_rules AS er
         JOIN external_files AS ef
             ON ef.file_id = er.file_id
@@ -253,6 +257,7 @@ def _load_unmanaged_regex_rules(conn: sqlite3.Connection) -> list[CompiledExtern
             decoded_key=str(row[4]),
             decoded_value=str(row[5]),
             scope_json=str(row[6]) if row[6] is not None else None,
+            has_encoding_hazard=bool(row[7]),
         )
         for row in rows
     ]
@@ -309,15 +314,19 @@ def run_global_collision_gate(
     ext_regex_rules = _load_unmanaged_regex_rules(conn)
 
     regex_matches: dict[int, list[list[str]]] = {}
+    regex_unverifiable: dict[int, str] = {}
+    regex_timeout_count = 0
     if mimi_items and ext_regex_rules:
-        try:
-            regex_matches = evaluate_external_regexes(
-                ext_regex_rules, [item.forms for item in mimi_items]
-            )
-        except ExternalRegexEvaluationError as exc:
+        regex_result = evaluate_external_regexes_detailed(
+            ext_regex_rules, [item.forms for item in mimi_items]
+        )
+        regex_matches = regex_result.matches
+        regex_unverifiable = regex_result.unverifiable
+        regex_timeout_count = regex_result.timed_out_count
+        if regex_unverifiable:
             ext_regex_rules = [
-                replace(rule, verifiable=False, compile_error=str(exc))
-                if rule.verifiable
+                replace(rule, verifiable=False, compile_error=regex_unverifiable[rule.rule_id])
+                if rule.rule_id in regex_unverifiable
                 else rule
                 for rule in ext_regex_rules
             ]
@@ -467,9 +476,9 @@ def run_global_collision_gate(
 
             matched_eids: list[str] = []
             matched_form_names: set[str] = set()
-            rule_matches = regex_matches.get(rule.rule_id, [])
-            for item_index, item in enumerate(mimi_items):
-                hits = rule_matches[item_index] if item_index < len(rule_matches) else []
+            rule_matches = regex_matches.get(rule.rule_id, {})
+            for item_index, hits in rule_matches.items():
+                item = mimi_items[item_index]
                 if hits:
                     matched_eids.append(item.entry_id)
                     matched_form_names.update(hits)
@@ -540,6 +549,8 @@ def run_global_collision_gate(
         "class_d_count": class_d_count,
         "blocking_count": blocking_count,
         "baseline_satisfied_count": baseline_satisfied_count,
+        "regex_unverifiable_count": sum(not rule.verifiable for rule in ext_regex_rules),
+        "regex_timeout_count": regex_timeout_count,
         "findings": [f.to_dict() for f in findings],
     }
     report_json = json.dumps(report_payload, sort_keys=True, separators=(",", ":"))
@@ -623,6 +634,8 @@ def run_global_collision_gate(
         blocking_count=blocking_count,
         baseline_satisfied_count=baseline_satisfied_count,
         findings=findings,
+        regex_unverifiable_count=sum(not rule.verifiable for rule in ext_regex_rules),
+        regex_timeout_count=regex_timeout_count,
     )
 
     if raise_on_block and blocking_count > 0:
