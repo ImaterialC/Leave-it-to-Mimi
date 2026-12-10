@@ -48,6 +48,7 @@ MAX_ZIP_TOTAL_BYTES = 128 * 1024 * 1024  # 128 MiB aggregate decompressed cap pe
 MAX_ZIP_MEMBERS = 4_096  # Defensive member-count cap per zip archive
 MAX_TOTAL_INDEX_BYTES = 256 * 1024 * 1024  # 256 MiB aggregate cap per index-tl run
 _READ_CHUNK_BYTES = 64 * 1024
+_INDEX_WRITE_CACHE_KIB = 128 * 1024
 
 
 @dataclass(frozen=True)
@@ -977,6 +978,8 @@ def index_tl_root(
         )
 
     now_utc = utc_now_iso()
+    prior_cache_size = int(conn.execute("PRAGMA cache_size;").fetchone()[0])
+    conn.execute(f"PRAGMA cache_size = -{_INDEX_WRITE_CACHE_KIB};")
     try:
         conn.execute("BEGIN IMMEDIATE;")
         conn.execute("DELETE FROM external_files WHERE root_kind = ?;", (root_kind,))
@@ -1078,6 +1081,8 @@ def index_tl_root(
         if conn.in_transaction:
             conn.execute("ROLLBACK;")
         raise
+    finally:
+        conn.execute(f"PRAGMA cache_size = {prior_cache_size};")
 
     return IndexSummary(
         root_path=str(scan_root),
