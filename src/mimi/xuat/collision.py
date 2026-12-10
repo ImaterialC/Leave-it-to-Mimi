@@ -133,6 +133,7 @@ class _ExternalCandidate:
     key_text: str
     target_text: str
     scope_json: str | None
+    has_encoding_hazard: bool
     forms: WhitespaceForms
 
 
@@ -201,7 +202,8 @@ def _load_unmanaged_external_candidates(conn: sqlite3.Connection) -> list[_Exter
             ek.form_exact,
             ek.form_trimmed,
             ek.form_ws_collapsed,
-            ek.form_trimmed_ws_collapsed
+            ek.form_trimmed_ws_collapsed,
+            ek.has_encoding_hazard
         FROM external_keys AS ek
         JOIN external_files AS ef
             ON ef.file_id = ek.file_id
@@ -218,6 +220,7 @@ def _load_unmanaged_external_candidates(conn: sqlite3.Connection) -> list[_Exter
                 key_text=str(row[2]),
                 target_text=str(row[3]),
                 scope_json=str(row[4]) if row[4] is not None else None,
+                has_encoding_hazard=bool(row[9]),
                 forms=WhitespaceForms(
                     exact=str(row[5]),
                     trimmed=str(row[6]),
@@ -421,12 +424,17 @@ def run_global_collision_gate(
         m_group = mimi_by_exact[exact_key]
         mimi_targets = sorted({m.target_text for m in m_group})
         ext_targets = sorted({e.target_text for e in ext_group})
-        if len(mimi_targets) == 1 and len(ext_targets) == 1 and mimi_targets[0] == ext_targets[0]:
+        targets_match = (
+            len(mimi_targets) == 1 and len(ext_targets) == 1 and mimi_targets[0] == ext_targets[0]
+        )
+        if targets_match:
             # Only unscoped global external entries satisfy Mimi's global baseline
-            if any(e.scope_json is None for e in ext_group):
+            if any(e.scope_json is None and not e.has_encoding_hazard for e in ext_group):
                 baseline_satisfied_keys.add(exact_key)
                 baseline_satisfied_count += 1
-            continue
+                continue
+            if not any(e.has_encoding_hazard for e in ext_group):
+                continue
 
         class_d_count += 1
         key_sha = hashlib.sha256(exact_key.encode("utf-8")).hexdigest()
@@ -436,7 +444,9 @@ def run_global_collision_gate(
                 severity="BLOCK",
                 normalized_form=f"external_exact:{key_sha}",
                 detail={
-                    "conflict_kind": "LITERAL_EXACT",
+                    "conflict_kind": (
+                        "LITERAL_ENCODING_HAZARD" if targets_match else "LITERAL_EXACT"
+                    ),
                     "key_sha256": key_sha,
                     "mimi_entry_ids": [m.entry_id for m in m_group],
                     "mimi_targets": mimi_targets,

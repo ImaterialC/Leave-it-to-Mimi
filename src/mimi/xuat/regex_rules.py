@@ -235,12 +235,37 @@ def _required_literal(pattern: str) -> str | None:
     The parser is part of the Python stdlib. Unknown tokens and case-insensitive rules
     intentionally disable pruning; this function must never remove a possible match.
     """
-    if re.IGNORECASE & re.compile(pattern).flags or "(?i" in pattern:
-        return None
     parser = getattr(re, "_parser", None)
     constants = getattr(re, "_constants", None)
     if parser is None or constants is None:
         return None
+
+    def has_case_insensitive_subpattern(tokens: Any) -> bool:
+        for operation, argument in tokens:
+            if operation is constants.SUBPATTERN:
+                _group, add_flags, _del_flags, child = argument
+                if add_flags & re.IGNORECASE or has_case_insensitive_subpattern(child):
+                    return True
+            elif operation is constants.BRANCH:
+                if any(has_case_insensitive_subpattern(branch) for branch in argument[1]):
+                    return True
+            elif operation in (
+                constants.MAX_REPEAT,
+                constants.MIN_REPEAT,
+                getattr(constants, "POSSESSIVE_REPEAT", object()),
+            ):
+                if has_case_insensitive_subpattern(argument[2]):
+                    return True
+            elif operation is constants.ASSERT:
+                if has_case_insensitive_subpattern(argument[1]):
+                    return True
+            elif operation is constants.GROUPREF_EXISTS:
+                _group, yes_branch, no_branch = argument
+                if has_case_insensitive_subpattern(yes_branch) or (
+                    no_branch is not None and has_case_insensitive_subpattern(no_branch)
+                ):
+                    return True
+        return False
 
     def requirements(tokens: Any) -> set[str]:
         found: set[str] = set()
@@ -289,7 +314,9 @@ def _required_literal(pattern: str) -> str | None:
         return found
 
     try:
-        parsed = parser.parse(pattern, re.ASCII)
+        parsed = parser.parse(pattern)
+        if parsed.state.flags & re.IGNORECASE or has_case_insensitive_subpattern(parsed):
+            return None
         return max(requirements(parsed), key=len, default=None)
     except (AttributeError, IndexError, TypeError, ValueError, re.error):
         return None
@@ -365,7 +392,7 @@ def _has_nested_repeats(pattern: str) -> bool:
         # Without the parser, be conservative about syntactically obvious nested repeats.
         return bool(re.search(r"\([^)]*[+*][^)]*\)[+*]", pattern))
     try:
-        parsed = parser.parse(pattern, re.ASCII)
+        parsed = parser.parse(pattern)
     except re.error:
         return True
 
@@ -406,7 +433,7 @@ def _evaluate_regex_batch(
     try:
         for rule_id, pattern in rules:
             connection.send(("start", rule_id))
-            compiled = re.compile(pattern, re.ASCII)
+            compiled = re.compile(pattern)
             literal = required_literals.get(rule_id)
             hit_bits = bytearray((len(forms) + 7) // 8)
             for candidate_index, value in enumerate(forms):
@@ -522,6 +549,7 @@ def evaluate_external_regexes_detailed(
                             "Regex evaluation exceeded "
                             f"{total_timeout_seconds:.1f} second total safety limit."
                         )
+                        timed_out_count += 1
                 break
             if current_rule is not None and now - current_started >= timeout_seconds:
                 if worker.is_alive():
@@ -653,7 +681,7 @@ def compile_external_regex_rule(
         )
 
     try:
-        compiled = re.compile(pattern, re.ASCII)
+        compiled = re.compile(pattern)
     except re.error as exc:
         return CompiledExternalRegex(
             rule_id=rule_id,

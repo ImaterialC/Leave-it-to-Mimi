@@ -39,6 +39,7 @@ from mimi.xuat.indexer import index_tl_root, seed_from_external_keys
 from mimi.xuat.lookup_forms import compute_whitespace_forms, is_dotnet_whitespace
 from mimi.xuat.regex_rules import (
     ScopeTracker,
+    _required_literal,
     compile_external_regex_rule,
     evaluate_external_regexes_detailed,
     translate_dotnet_regex,
@@ -180,6 +181,88 @@ def test_external_regex_timeout_marks_rule_unverifiable_and_keeps_prior_matches(
     assert result.timed_out_count == 1
 
 
+def test_scoped_case_insensitive_regex_disables_literal_pruning() -> None:
+    rule = compile_external_regex_rule(
+        rule_id=8,
+        rel_path="rules.txt",
+        line_no=1,
+        rule_kind="REGEX",
+        decoded_key=r"r:(?mi:alpha)",
+        decoded_value="x",
+        scope_json=None,
+    )
+    assert rule.verifiable
+    assert _required_literal(r"(?mi:alpha)") is None
+
+    result = evaluate_external_regexes_detailed([rule], [compute_whitespace_forms("ALPHA")])
+    assert result.unverifiable == {}
+    assert result.matches[8] == {
+        0: ["exact", "trimmed", "ws_collapsed", "trimmed_ws_collapsed"]
+    }
+
+
+def test_total_regex_deadline_counts_unfinished_rules_as_timeouts() -> None:
+    rule = compile_external_regex_rule(
+        rule_id=9,
+        rel_path="rules.txt",
+        line_no=1,
+        rule_kind="REGEX",
+        decoded_key="r:^safe$",
+        decoded_value="x",
+        scope_json=None,
+    )
+    result = evaluate_external_regexes_detailed(
+        [rule], [compute_whitespace_forms("safe")], total_timeout_seconds=0.0
+    )
+    assert result.timed_out_count == 1
+    assert 9 in result.unverifiable
+
+
+def test_unicode_word_regex_blocks_seed_and_collision_for_japanese_key(tmp_path: Path) -> None:
+    state = tmp_path / "state.sqlite3"
+    init_state_db(state)
+    master = build_stage2_derived_db(tmp_path / "master.db", item_count=1)
+    raw = sqlite3.connect(str(master))
+    try:
+        raw.execute(
+            "UPDATE item_data SET item_name = ? WHERE item_id = 1;",
+            ("\u30ab\u30bf\u30ab\u30ca\u6f22\u5b57",),
+        )
+        raw.commit()
+    finally:
+        raw.close()
+
+    conn = open_state_db(state, require_latest_schema=True)
+    try:
+        ingest_master_snapshot(conn, master)
+        root = tmp_path / "tl"
+        root.mkdir()
+        (root / "rules.txt").write_text(
+            "\u30ab\u30bf\u30ab\u30ca\u6f22\u5b57=Same Translation\n"
+            "r:^\\w+$=Regex Override\n",
+            encoding="utf-8",
+        )
+        index_tl_root(conn, root)
+
+        seed = seed_from_external_keys(conn, dry_run=True)
+        assert seed.matched_exact == 1
+        assert seed.skipped_collision == 1
+        assert seed.seeded_drafted == 0
+
+        entry_id = compute_entry_id("item_data", "item_id=1", "item_name")
+        _draft_entry(conn, 1, entry_id, "Same Translation")
+        with pytest.raises(GlobalCollisionError) as collision:
+            run_global_collision_gate(conn)
+        assert collision.value.detail["class_d_count"] == 1
+        assert any(
+            item["detail"].get("conflict_kind") == "REGEX_OVERRIDE"
+            and item["detail"].get("pattern") == r"^\w+$"
+            for item in collision.value.detail["blocking_items"]
+        )
+    finally:
+        conn.close()
+
+
 def test_invalid_utf8_source_is_indexed_visible_and_seed_hazard(tmp_path: Path) -> None:
     parsed = indexer_mod._parse_text_source("bad.txt", b"BadKey=bad\x81\xae\n")
     assert len(parsed) == 9
@@ -230,7 +313,7 @@ def test_replacement_decoded_key_stays_collision_visible_but_cannot_seed(
         root = tmp_path / "tl"
         root.mkdir()
         (root / "corrupt.txt").write_bytes(
-            key_text.encode("utf-8") + b"=Unsafe candidate\x81\xae\n"
+            key_text.encode("utf-8") + b"=Different safe draft // \x81\xae\n"
         )
         index_tl_root(conn, root)
         entry_id = compute_entry_id("item_data", "item_id=1", "item_name")
@@ -239,10 +322,14 @@ def test_replacement_decoded_key_stays_collision_visible_but_cannot_seed(
         assert seed.seeded_drafted == 0
         assert seed.skipped_codec_hazard == 1
 
-        _draft_entry(conn, 1, entry_id, "Different safe draft")
+        _draft_entry(conn, 1, entry_id, "Different safe draft ")
         with pytest.raises(GlobalCollisionError) as collision:
             run_global_collision_gate(conn)
         assert collision.value.detail["class_d_count"] == 1
+        assert collision.value.detail["baseline_satisfied_count"] == 0
+        assert collision.value.detail["blocking_items"][0]["detail"]["conflict_kind"] == (
+            "LITERAL_ENCODING_HAZARD"
+        )
     finally:
         conn.close()
 
