@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import os
+import re
 import sqlite3
 import subprocess
 import zipfile
@@ -37,7 +38,13 @@ from mimi.xuat.codec import (
 from mimi.xuat.collision import run_codec_validation_gate, run_global_collision_gate
 from mimi.xuat.indexer import index_tl_root, seed_from_external_keys
 from mimi.xuat.lookup_forms import compute_whitespace_forms, is_dotnet_whitespace
-from mimi.xuat.regex_rules import ScopeTracker
+from mimi.xuat.regex_rules import (
+    ScopeTracker,
+    _required_literal,
+    compile_external_regex_rule,
+    evaluate_external_regexes_detailed,
+    translate_dotnet_regex,
+)
 from mimi.xuat.tags import validate_tags_and_placeholders, visible_len
 from tests.fixtures.synthetic_master import build_stage2_derived_db
 
@@ -62,6 +69,336 @@ def _is_valid_managed_value(text: str) -> bool:
 
 _SAFE_KEYS = st.text(_SAFE_CHARS, min_size=1, max_size=40).filter(_is_valid_managed_key)
 _SAFE_VALUES = st.text(_SAFE_CHARS, min_size=1, max_size=40).filter(_is_valid_managed_value)
+
+
+def test_streamreader_decode_replaces_bad_utf8_and_detects_utf16_bom() -> None:
+    raw = b"Key=Value\nBroken=bad\x81\xae\n"
+    text, encoding, hazards = indexer_mod._decode_streamreader_text(raw)
+    assert encoding == "UTF-8"
+    assert text == "Key=Value\nBroken=bad\ufffd\ufffd\n"
+    assert [item["byte_offset"] for item in hazards] == [20, 21]
+    assert [item["line_no"] for item in hazards] == [2, 2]
+    assert [item["bad_bytes_hex"] for item in hazards] == ["81", "ae"]
+
+    utf16 = "Key=Value\r\n".encode("utf-16")
+    text16, encoding16, hazards16 = indexer_mod._decode_streamreader_text(utf16)
+    assert text16 == "Key=Value\r\n"
+    assert encoding16 == "UTF-16LE"
+    assert hazards16 == []
+
+
+def test_dotnet_regex_named_group_translation_and_unsupported_fail_closed() -> None:
+    translated, error = translate_dotnet_regex(
+        r"(?<=id:)(?<name>[A-Z]+)-\k<name>-[\k'name']"
+    )
+    assert error is None
+    assert translated == r"(?<=id:)(?P<name>[A-Z]+)-(?P=name)-[\k'name']"
+    translated, error = translate_dotnet_regex(r"(?<word>ab)\k<word>")
+    assert error is None
+    assert translated == r"(?P<word>ab)(?P=word)"
+    translated, error = translate_dotnet_regex(r"(?'word'ab)\k'word'")
+    assert error is None
+    assert translated == r"(?P<word>ab)(?P=word)"
+    assert translate_dotnet_regex(r"(?'open-close'a)")[0] is None
+
+    for pattern in (r"[](?<name>a)]", r"[^](?<name>a)]"):
+        translated, error = translate_dotnet_regex(pattern)
+        assert error is None
+        assert translated == pattern
+        compiled = re.compile(translated)
+        if pattern.startswith("[]"):
+            assert compiled.fullmatch("]") is not None
+        else:
+            assert compiled.fullmatch("]") is None
+
+    translated, error = translate_dotnet_regex(r"[\W_]+")
+    assert error is None
+    compiled = re.compile(translated)
+    assert compiled.fullmatch("!") and compiled.fullmatch("_")
+    assert compiled.fullmatch("\u3099") is None
+    word, error = translate_dotnet_regex(r"^\w$")
+    assert error is None
+    assert re.fullmatch(word, "\u203f") is not None  # Pc connector punctuation
+    assert re.fullmatch(word, "\u2160") is None  # Nl is not in .NET's \w set
+    assert re.fullmatch(word, "\u00bd") is None  # No is not in .NET's \w set
+    boundary, error = translate_dotnet_regex(r"^\b\w+\b$")
+    assert error is None
+    assert re.fullmatch(boundary, "\u304b\u3099") is not None
+
+    balancing = compile_external_regex_rule(
+        rule_id=1,
+        rel_path="rules.txt",
+        line_no=1,
+        rule_kind="REGEX",
+        decoded_key="r:(?<open-close>a)",
+        decoded_value="x",
+        scope_json=None,
+    )
+    unicode_category = compile_external_regex_rule(
+        rule_id=2,
+        rel_path="rules.txt",
+        line_no=2,
+        rule_kind="REGEX",
+        decoded_key=r"r:\p{L}+",
+        decoded_value="x",
+        scope_json=None,
+    )
+    pathological = compile_external_regex_rule(
+        rule_id=3,
+        rel_path="rules.txt",
+        line_no=3,
+        rule_kind="REGEX",
+        decoded_key=r"r:^(a+)+$",
+        decoded_value="x",
+        scope_json=None,
+    )
+    assert not balancing.verifiable
+    assert not unicode_category.verifiable
+    assert not pathological.verifiable
+
+
+def test_external_regex_evaluator_deduplicates_forms_and_keeps_named_rule_matches() -> None:
+    rule = compile_external_regex_rule(
+        rule_id=7,
+        rel_path="rules.txt",
+        line_no=1,
+        rule_kind="REGEX",
+        decoded_key=r"r:^(?<token>Alpha)\k<token>$",
+        decoded_value="x",
+        scope_json=None,
+    )
+    assert rule.verifiable
+    forms = compute_whitespace_forms("AlphaAlpha")
+    result = evaluate_external_regexes_detailed([rule], [forms, forms])
+    assert result.unverifiable == {}
+    assert result.evaluated_count == 1
+    assert result.matches[7] == {
+        0: ["exact", "trimmed", "ws_collapsed", "trimmed_ws_collapsed"],
+        1: ["exact", "trimmed", "ws_collapsed", "trimmed_ws_collapsed"],
+    }
+
+
+def test_external_regex_timeout_marks_rule_unverifiable_and_keeps_prior_matches() -> None:
+    safe = compile_external_regex_rule(
+        rule_id=10,
+        rel_path="rules.txt",
+        line_no=1,
+        rule_kind="REGEX",
+        decoded_key="r:^safe$",
+        decoded_value="x",
+        scope_json=None,
+    )
+    slow = compile_external_regex_rule(
+        rule_id=11,
+        rel_path="rules.txt",
+        line_no=2,
+        rule_kind="REGEX",
+        decoded_key="r:^(?:a|aa)+$",
+        decoded_value="x",
+        scope_json=None,
+    )
+    assert safe.verifiable and slow.verifiable
+    result = evaluate_external_regexes_detailed(
+        [safe, slow],
+        [compute_whitespace_forms("safe"), compute_whitespace_forms("a" * 50 + "!")],
+        timeout_seconds=0.05,
+        total_timeout_seconds=2.0,
+    )
+    assert 10 in result.matches
+    assert result.matches[10][0] == ["exact", "trimmed", "ws_collapsed", "trimmed_ws_collapsed"]
+    assert 11 in result.unverifiable
+    assert result.timed_out_count == 1
+
+
+def test_scoped_case_insensitive_regex_disables_literal_pruning() -> None:
+    rule = compile_external_regex_rule(
+        rule_id=8,
+        rel_path="rules.txt",
+        line_no=1,
+        rule_kind="REGEX",
+        decoded_key=r"r:(?mi:alpha)",
+        decoded_value="x",
+        scope_json=None,
+    )
+    assert rule.verifiable
+    assert _required_literal(r"(?mi:alpha)") is None
+
+    result = evaluate_external_regexes_detailed([rule], [compute_whitespace_forms("ALPHA")])
+    assert result.unverifiable == {}
+    assert result.matches[8] == {
+        0: ["exact", "trimmed", "ws_collapsed", "trimmed_ws_collapsed"]
+    }
+
+
+def test_total_regex_deadline_counts_unfinished_rules_as_timeouts() -> None:
+    rule = compile_external_regex_rule(
+        rule_id=9,
+        rel_path="rules.txt",
+        line_no=1,
+        rule_kind="REGEX",
+        decoded_key="r:^safe$",
+        decoded_value="x",
+        scope_json=None,
+    )
+    result = evaluate_external_regexes_detailed(
+        [rule], [compute_whitespace_forms("safe")], total_timeout_seconds=0.0
+    )
+    assert result.timed_out_count == 1
+    assert 9 in result.unverifiable
+
+
+def test_total_deadline_counts_an_actively_running_rule() -> None:
+    safe = compile_external_regex_rule(
+        rule_id=11,
+        rel_path="rules.txt",
+        line_no=1,
+        rule_kind="REGEX",
+        decoded_key="r:^safe$",
+        decoded_value="x",
+        scope_json=None,
+    )
+    slow = compile_external_regex_rule(
+        rule_id=12,
+        rel_path="rules.txt",
+        line_no=2,
+        rule_kind="REGEX",
+        decoded_key="r:^(?:a|aa)+$",
+        decoded_value="x",
+        scope_json=None,
+    )
+    result = evaluate_external_regexes_detailed(
+        [safe, slow],
+        [compute_whitespace_forms("safe"), compute_whitespace_forms("a" * 5000 + "!")],
+        timeout_seconds=10.0,
+        total_timeout_seconds=1.0,
+    )
+    assert result.evaluated_count == 1
+    assert result.timed_out_count == 1
+    assert 12 in result.unverifiable
+
+
+def test_unicode_word_regex_blocks_seed_and_collision_for_japanese_key(tmp_path: Path) -> None:
+    state = tmp_path / "state.sqlite3"
+    init_state_db(state)
+    master = build_stage2_derived_db(tmp_path / "master.db", item_count=1)
+    raw = sqlite3.connect(str(master))
+    try:
+        raw.execute(
+            "UPDATE item_data SET item_name = ? WHERE item_id = 1;",
+            ("\u30ab\u3099\u30bf\u30ab\u30ca\u6f22\u5b57",),
+        )
+        raw.commit()
+    finally:
+        raw.close()
+
+    conn = open_state_db(state, require_latest_schema=True)
+    try:
+        ingest_master_snapshot(conn, master)
+        root = tmp_path / "tl"
+        root.mkdir()
+        (root / "rules.txt").write_text(
+            "\u30ab\u3099\u30bf\u30ab\u30ca\u6f22\u5b57=Same Translation\n"
+            "r:^\\w+$=Regex Override\n",
+            encoding="utf-8",
+        )
+        index_tl_root(conn, root)
+
+        seed = seed_from_external_keys(conn, dry_run=True)
+        assert seed.matched_exact == 1
+        assert seed.skipped_collision == 1
+        assert seed.seeded_drafted == 0
+
+        entry_id = compute_entry_id("item_data", "item_id=1", "item_name")
+        _draft_entry(conn, 1, entry_id, "Same Translation")
+        with pytest.raises(GlobalCollisionError) as collision:
+            run_global_collision_gate(conn)
+        assert collision.value.detail["class_d_count"] == 1
+        assert any(
+            item["detail"].get("conflict_kind") == "REGEX_OVERRIDE"
+            for item in collision.value.detail["blocking_items"]
+        )
+    finally:
+        conn.close()
+
+
+def test_invalid_utf8_source_is_indexed_visible_and_seed_hazard(tmp_path: Path) -> None:
+    parsed = indexer_mod._parse_text_source("bad.txt", b"BadKey=bad\x81\xae\n")
+    assert len(parsed) == 9
+    assert parsed[4][0]["decoded_key"] == "BadKey"
+    assert parsed[4][0]["decoded_value"] == "bad\ufffd\ufffd"
+    assert parsed[4][0]["has_encoding_hazard"] == 1
+    assert parsed[7][0]["code"] == "TL_INVALID_UTF8_REPLACED"
+    assert parsed[8][0]["byte_offset"] == 10
+
+    state = tmp_path / "state.sqlite3"
+    init_state_db(state)
+    conn = open_state_db(state, require_latest_schema=True)
+    try:
+        root = tmp_path / "tl"
+        root.mkdir()
+        (root / "bad.txt").write_bytes(b"BadKey=bad\x81\xae\n")
+        summary = index_tl_root(conn, root)
+        assert summary.encoding_hazard_count == 2
+        assert summary.encoding_hazard_files_count == 1
+        visible = conn.execute(
+            "SELECT decoded_key, has_encoding_hazard FROM external_keys WHERE decoded_key='BadKey';"
+        ).fetchone()
+        assert visible == ("BadKey", 1)
+        provenance = conn.execute(
+            "SELECT encoding_hazards_json FROM external_files WHERE rel_path='bad.txt';"
+        ).fetchone()
+        assert '"byte_offset":10' in provenance[0]
+    finally:
+        conn.close()
+
+
+def test_malformed_utf16_reports_utf16_anomaly_code() -> None:
+    malformed = b"\xff\xfe" + "Key=Value\n".encode("utf-16-le") + b"\x00\xd8"
+    parsed = indexer_mod._parse_text_source("bad16.txt", malformed)
+    anomalies = [item for item in parsed[7] if item["code"] == "TL_INVALID_UTF16_REPLACED"]
+    assert len(anomalies) == 1
+    assert anomalies[0]["code"] == "TL_INVALID_UTF16_REPLACED"
+    assert anomalies[0]["detail"]["encoding"] == "UTF-16LE"
+
+
+def test_replacement_decoded_key_stays_collision_visible_but_cannot_seed(
+    tmp_path: Path,
+) -> None:
+    state = tmp_path / "state.sqlite3"
+    init_state_db(state)
+    master = build_stage2_derived_db(tmp_path / "master.db", item_count=1)
+    raw = sqlite3.connect(str(master))
+    try:
+        row = raw.execute("SELECT item_name FROM item_data WHERE item_id=1;").fetchone()
+        key_text = str(row[0])
+    finally:
+        raw.close()
+
+    conn = open_state_db(state, require_latest_schema=True)
+    try:
+        ingest_master_snapshot(conn, master)
+        root = tmp_path / "tl"
+        root.mkdir()
+        (root / "corrupt.txt").write_bytes(
+            key_text.encode("utf-8") + b"=Different safe draft // \x81\xae\n"
+        )
+        index_tl_root(conn, root)
+        entry_id = compute_entry_id("item_data", "item_id=1", "item_name")
+        seed = seed_from_external_keys(conn, dry_run=True)
+        assert seed.matched_exact == 1
+        assert seed.seeded_drafted == 0
+        assert seed.skipped_codec_hazard == 1
+
+        _draft_entry(conn, 1, entry_id, "Different safe draft ")
+        with pytest.raises(GlobalCollisionError) as collision:
+            run_global_collision_gate(conn)
+        assert collision.value.detail["class_d_count"] == 1
+        assert collision.value.detail["baseline_satisfied_count"] == 0
+        assert collision.value.detail["blocking_items"][0]["detail"]["conflict_kind"] == (
+            "LITERAL_ENCODING_HAZARD"
+        )
+    finally:
+        conn.close()
 
 
 @given(key=_SAFE_KEYS, value=_SAFE_VALUES)

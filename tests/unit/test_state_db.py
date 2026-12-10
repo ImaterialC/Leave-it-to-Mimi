@@ -50,7 +50,7 @@ def test_init_and_open_state_db_stage3_schema(tmp_path: Path) -> None:
     assert info["journal_mode"] == "wal"
     assert info["foreign_keys"] is True
     assert info["schema_version"] == LATEST_SCHEMA_VERSION
-    assert info["migrations_applied"] == ["0001", "0002", "0003"]
+    assert info["migrations_applied"] == ["0001", "0002", "0003", "0004"]
 
     conn = open_state_db(db_path, full_integrity_check=True, require_latest_schema=True)
     try:
@@ -69,7 +69,7 @@ def test_init_and_open_state_db_stage3_schema(tmp_path: Path) -> None:
                 "SELECT version FROM schema_migrations ORDER BY version ASC;"
             ).fetchall()
         ]
-        assert applied == ["0001", "0002", "0003"]
+        assert applied == ["0001", "0002", "0003", "0004"]
 
         conn.execute(
             "INSERT INTO master_snapshots"
@@ -172,12 +172,12 @@ def test_full_integrity_check_detects_foreign_key_violation(tmp_path: Path) -> N
     assert len(exc_info.value.detail["quarantined_files"]) >= 1
 
 
-def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0003(tmp_path: Path) -> None:
+def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -> None:
     mig_pkg = importlib.resources.files("mimi.state.migrations")
     sql_0001 = mig_pkg.joinpath("0001_init.sql").read_text(encoding="utf-8")
     sql_0002 = mig_pkg.joinpath("0002_workflow.sql").read_text(encoding="utf-8")
 
-    # 1. Upgrade 0001 -> 0002 -> 0003
+    # 1. Upgrade 0001 -> 0002 -> 0003 -> 0004
     db_0001 = tmp_path / "state" / "legacy_0001.sqlite3"
     db_0001.parent.mkdir(parents=True)
     conn = sqlite3.connect(str(db_0001))
@@ -195,8 +195,8 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0003(tmp_path: Path) -
 
     upgraded1 = init_state_db(db_0001)
     assert upgraded1["created"] is False
-    assert upgraded1["schema_version"] == "0003"
-    assert upgraded1["migrations_applied"] == ["0002", "0003"]
+    assert upgraded1["schema_version"] == "0004"
+    assert upgraded1["migrations_applied"] == ["0002", "0003", "0004"]
 
     conn_check = open_state_db(db_0001, full_integrity_check=True, require_latest_schema=True)
     try:
@@ -206,11 +206,52 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0003(tmp_path: Path) -
                 "SELECT version FROM schema_migrations ORDER BY version ASC;"
             ).fetchall()
         ]
-        assert applied == ["0001", "0002", "0003"]
+        assert applied == ["0001", "0002", "0003", "0004"]
     finally:
         conn_check.close()
 
-    # 2. Upgrade 0002 -> 0003
+    # 3. Upgrade a database already at 0003 with the new additive migration only.
+    db_0003 = tmp_path / "state" / "legacy_0003.sqlite3"
+    conn3 = sqlite3.connect(str(db_0003))
+    try:
+        for version, migration in (("0001", sql_0001), ("0002", sql_0002)):
+            conn3.executescript(migration)
+            if version == "0001":
+                conn3.execute(
+                    "CREATE TABLE schema_migrations("
+                    "version TEXT PRIMARY KEY, applied_at TEXT NOT NULL);"
+                )
+            conn3.execute(
+                "INSERT INTO schema_migrations(version, applied_at) VALUES (?, ?);",
+                (version, "2026-12-08T00:00:00Z"),
+            )
+        sql_0003 = mig_pkg.joinpath("0003_xuat_collision.sql").read_text(encoding="utf-8")
+        conn3.executescript(sql_0003)
+        conn3.execute(
+            "INSERT INTO schema_migrations(version, applied_at) VALUES ('0003', ?);",
+            ("2026-12-08T00:00:00Z",),
+        )
+        conn3.execute(
+            "INSERT INTO schema_meta(key, value) VALUES ('schema_version', '0003');"
+        )
+        conn3.commit()
+    finally:
+        conn3.close()
+
+    upgraded3 = init_state_db(db_0003)
+    assert upgraded3["schema_version"] == "0004"
+    assert upgraded3["migrations_applied"] == ["0004"]
+    conn_check3 = open_state_db(db_0003, full_integrity_check=True, require_latest_schema=True)
+    try:
+        columns = {
+            row[1]
+            for row in conn_check3.execute("PRAGMA table_info(external_keys);").fetchall()
+        }
+        assert "has_encoding_hazard" in columns
+    finally:
+        conn_check3.close()
+
+    # 2. Upgrade 0002 -> 0003 -> 0004
     db_0002 = tmp_path / "state" / "legacy_0002.sqlite3"
     conn2 = sqlite3.connect(str(db_0002))
     try:
@@ -230,8 +271,8 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0003(tmp_path: Path) -
     assert outdated2.value.error_code == "STATE_DB_MIGRATION_REQUIRED"
 
     upgraded2 = init_state_db(db_0002)
-    assert upgraded2["schema_version"] == "0003"
-    assert upgraded2["migrations_applied"] == ["0003"]
+    assert upgraded2["schema_version"] == "0004"
+    assert upgraded2["migrations_applied"] == ["0003", "0004"]
 
     # Verify composite UNIQUE(root_kind, rel_path) and ON DELETE CASCADE on external_regex_rules
     conn_u2 = open_state_db(db_0002, full_integrity_check=True, require_latest_schema=True)
