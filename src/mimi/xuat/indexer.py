@@ -608,7 +608,11 @@ def _parse_text_source(
     for line_no, line_hazards in sorted(grouped.items()):
         anomalies.append(
             {
-                "code": "TL_INVALID_UTF8_REPLACED",
+                "code": (
+                    "TL_INVALID_UTF16_REPLACED"
+                    if encoding.startswith("UTF-16")
+                    else "TL_INVALID_UTF8_REPLACED"
+                ),
                 "rel_path": rel_path,
                 "line_no": line_no,
                 "detail": {

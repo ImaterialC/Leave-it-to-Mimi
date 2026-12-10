@@ -16,6 +16,7 @@ import json
 import multiprocessing
 import re
 import time
+import unicodedata
 import zlib
 from dataclasses import dataclass, field
 from typing import Any
@@ -24,6 +25,97 @@ from mimi.xuat.lookup_forms import WhitespaceForms
 
 REGEX_EVALUATION_TIMEOUT_SECONDS = 2.0
 REGEX_EVALUATION_TOTAL_TIMEOUT_SECONDS = 20.0
+
+
+def _unicode_category_ranges(wanted: set[str]) -> str:
+    """Build compact regex ranges for a set of Unicode general categories."""
+    ranges: list[str] = []
+    first: int | None = None
+    previous: int | None = None
+    for codepoint in range(0x110000):
+        if unicodedata.category(chr(codepoint)) in wanted:
+            if first is None:
+                first = previous = codepoint
+            elif codepoint == previous + 1:
+                previous = codepoint
+            else:
+                ranges.append(_codepoint_range(first, previous))
+                first = previous = codepoint
+    if first is not None and previous is not None:
+        ranges.append(_codepoint_range(first, previous))
+    return "".join(ranges)
+
+
+def _dotnet_word_class(*, negate: bool = False) -> str:
+    """Build .NET's Unicode word set (letters, Mn, Nd, and Pc) as a Python class."""
+    body = _unicode_category_ranges({"Ll", "Lu", "Lt", "Lm", "Lo", "Mn", "Nd", "Pc"})
+    return f"[^{body}]" if negate else f"[{body}]"
+
+
+def _codepoint_range(first: int, last: int) -> str:
+    if first == last:
+        return f"\\u{first:04x}" if first <= 0xFFFF else f"\\U{first:08x}"
+    start = f"\\u{first:04x}" if first <= 0xFFFF else f"\\U{first:08x}"
+    end = f"\\u{last:04x}" if last <= 0xFFFF else f"\\U{last:08x}"
+    return f"{start}-{end}"
+
+
+def _translate_character_class(pattern: str, start: int) -> tuple[str | None, int]:
+    """Translate one class, including .NET word classes and leading literal `]`."""
+    i = start + 1
+    negated = i < len(pattern) and pattern[i] == "^"
+    if negated:
+        i += 1
+    content_start = i
+    if i < len(pattern) and pattern[i] == "]":
+        i += 1  # In .NET, a first `]` is a literal class member.
+    while i < len(pattern):
+        if pattern[i] == "\\":
+            i += 2
+            continue
+        if pattern[i] == "]":
+            raw = pattern[content_start:i]
+            tokens: list[str] = []
+            has_nonword = False
+            j = 0
+            while j < len(raw):
+                if raw.startswith(r"\W", j):
+                    has_nonword = True
+                    j += 2
+                elif raw.startswith(r"\w", j):
+                    tokens.append(_DOTNET_WORD[1:-1])
+                    j += 2
+                else:
+                    if raw[j] == "\\" and j + 1 < len(raw):
+                        tokens.extend(("\\", raw[j + 1]))
+                        j += 2
+                    else:
+                        tokens.append(raw[j])
+                        j += 1
+            body = "".join(tokens)
+            if not has_nonword:
+                return f"[{ '^' if negated else ''}{body}]", i + 1
+            if negated:
+                if not body:
+                    return _DOTNET_WORD, i + 1
+                if r"\W" in body:
+                    return None, i + 1
+                return f"(?:(?![{body}]){_DOTNET_WORD})", i + 1
+            if not body:
+                return _DOTNET_NONWORD, i + 1
+            if r"\W" in body:
+                return r"[\s\S]", i + 1
+            return f"(?:{_DOTNET_NONWORD}|[{body}])", i + 1
+        i += 1
+    return None, len(pattern)
+
+
+_DOTNET_WORD = _dotnet_word_class()
+_DOTNET_NONWORD = _dotnet_word_class(negate=True)
+_DOTNET_MISSING_FROM_PYTHON_WORD = "[" + _unicode_category_ranges({"Mn", "Pc"}) + "]"
+_PYTHON_EXTRA_WORD = "[" + _unicode_category_ranges({"Nl", "No"}) + "]"
+_DOTNET_WORD_ATOM = f"(?:(?!{_PYTHON_EXTRA_WORD})\\w|{_DOTNET_MISSING_FROM_PYTHON_WORD})"
+_DOTNET_NONWORD_ATOM = f"(?!(?:{_DOTNET_WORD_ATOM}))[\\s\\S]"
 
 
 @dataclass
@@ -329,12 +421,37 @@ def translate_dotnet_regex(pattern: str) -> tuple[str | None, str | None]:
     i = 0
     while i < len(pattern):
         char = pattern[i]
+        if char == "[" and not in_class:
+            translated_class, next_index = _translate_character_class(pattern, i)
+            if translated_class is None:
+                return None, "Unterminated or unsupported character class."
+            result.append(translated_class)
+            i = next_index
+            continue
         if char == "\\":
             if i + 1 >= len(pattern):
                 result.append(char)
                 i += 1
                 continue
             nxt = pattern[i + 1]
+            if nxt == "w":
+                result.append(_DOTNET_WORD[1:-1] if in_class else _DOTNET_WORD_ATOM)
+                i += 2
+                continue
+            if nxt == "W":
+                result.append(_DOTNET_NONWORD_ATOM if not in_class else _DOTNET_NONWORD[1:-1])
+                i += 2
+                continue
+            if not in_class and nxt in ("b", "B"):
+                boundary = (
+                    f"(?:(?<={_DOTNET_WORD})(?!{_DOTNET_WORD})|(?<!{_DOTNET_WORD})(?={_DOTNET_WORD}))"
+                )
+                nonboundary = (
+                    f"(?:(?<={_DOTNET_WORD})(?={_DOTNET_WORD})|(?<!{_DOTNET_WORD})(?!{_DOTNET_WORD}))"
+                )
+                result.append(boundary if nxt == "b" else nonboundary)
+                i += 2
+                continue
             if not in_class and nxt == "p" and i + 2 < len(pattern) and pattern[i + 2] == "{":
                 return None, ".NET Unicode category escapes \\p{...} are not verifiable in Python."
             if not in_class and nxt == "k" and i + 2 < len(pattern):
@@ -353,22 +470,24 @@ def translate_dotnet_regex(pattern: str) -> tuple[str | None, str | None]:
             result.extend((char, nxt))
             i += 2
             continue
-        if char == "[" and not in_class:
-            in_class = True
-            result.append(char)
-            i += 1
-            continue
-        if char == "]" and in_class:
-            in_class = False
-            result.append(char)
-            i += 1
-            continue
         if not in_class and pattern.startswith("(?<", i):
             if pattern.startswith("(?<=", i) or pattern.startswith("(?<!", i):
                 result.append("(?<")
                 i += 3
                 continue
             end = pattern.find(">", i + 3)
+            if end < 0:
+                return None, "Unterminated .NET named capture group."
+            name = pattern[i + 3 : end]
+            if "-" in name or "+" in name:
+                return None, "Balancing .NET capture groups are not verifiable in Python."
+            if not re.fullmatch(r"[A-Za-z_]\w*", name, re.ASCII):
+                return None, "Unsupported .NET named capture group syntax."
+            result.append(f"(?P<{name}>")
+            i = end + 1
+            continue
+        if not in_class and pattern.startswith("(?'", i):
+            end = pattern.find("'", i + 3)
             if end < 0:
                 return None, "Unterminated .NET named capture group."
             name = pattern[i + 3 : end]
@@ -543,6 +662,7 @@ def evaluate_external_regexes_detailed(
                         "Regex evaluation exceeded "
                         f"{total_timeout_seconds:.1f} second total safety limit."
                     )
+                    timed_out_count += 1
                 for rule_id, _pattern in pending:
                     if rule_id not in completed and rule_id not in unverifiable:
                         unverifiable[rule_id] = (

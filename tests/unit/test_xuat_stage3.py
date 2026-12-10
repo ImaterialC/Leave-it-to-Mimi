@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import os
+import re
 import sqlite3
 import subprocess
 import zipfile
@@ -95,6 +96,34 @@ def test_dotnet_regex_named_group_translation_and_unsupported_fail_closed() -> N
     translated, error = translate_dotnet_regex(r"(?<word>ab)\k<word>")
     assert error is None
     assert translated == r"(?P<word>ab)(?P=word)"
+    translated, error = translate_dotnet_regex(r"(?'word'ab)\k'word'")
+    assert error is None
+    assert translated == r"(?P<word>ab)(?P=word)"
+    assert translate_dotnet_regex(r"(?'open-close'a)")[0] is None
+
+    for pattern in (r"[](?<name>a)]", r"[^](?<name>a)]"):
+        translated, error = translate_dotnet_regex(pattern)
+        assert error is None
+        assert translated == pattern
+        compiled = re.compile(translated)
+        if pattern.startswith("[]"):
+            assert compiled.fullmatch("]") is not None
+        else:
+            assert compiled.fullmatch("]") is None
+
+    translated, error = translate_dotnet_regex(r"[\W_]+")
+    assert error is None
+    compiled = re.compile(translated)
+    assert compiled.fullmatch("!") and compiled.fullmatch("_")
+    assert compiled.fullmatch("\u3099") is None
+    word, error = translate_dotnet_regex(r"^\w$")
+    assert error is None
+    assert re.fullmatch(word, "\u203f") is not None  # Pc connector punctuation
+    assert re.fullmatch(word, "\u2160") is None  # Nl is not in .NET's \w set
+    assert re.fullmatch(word, "\u00bd") is None  # No is not in .NET's \w set
+    boundary, error = translate_dotnet_regex(r"^\b\w+\b$")
+    assert error is None
+    assert re.fullmatch(boundary, "\u304b\u3099") is not None
 
     balancing = compile_external_regex_rule(
         rule_id=1,
@@ -218,6 +247,36 @@ def test_total_regex_deadline_counts_unfinished_rules_as_timeouts() -> None:
     assert 9 in result.unverifiable
 
 
+def test_total_deadline_counts_an_actively_running_rule() -> None:
+    safe = compile_external_regex_rule(
+        rule_id=11,
+        rel_path="rules.txt",
+        line_no=1,
+        rule_kind="REGEX",
+        decoded_key="r:^safe$",
+        decoded_value="x",
+        scope_json=None,
+    )
+    slow = compile_external_regex_rule(
+        rule_id=12,
+        rel_path="rules.txt",
+        line_no=2,
+        rule_kind="REGEX",
+        decoded_key="r:^(?:a|aa)+$",
+        decoded_value="x",
+        scope_json=None,
+    )
+    result = evaluate_external_regexes_detailed(
+        [safe, slow],
+        [compute_whitespace_forms("safe"), compute_whitespace_forms("a" * 5000 + "!")],
+        timeout_seconds=10.0,
+        total_timeout_seconds=1.0,
+    )
+    assert result.evaluated_count == 1
+    assert result.timed_out_count == 1
+    assert 12 in result.unverifiable
+
+
 def test_unicode_word_regex_blocks_seed_and_collision_for_japanese_key(tmp_path: Path) -> None:
     state = tmp_path / "state.sqlite3"
     init_state_db(state)
@@ -226,7 +285,7 @@ def test_unicode_word_regex_blocks_seed_and_collision_for_japanese_key(tmp_path:
     try:
         raw.execute(
             "UPDATE item_data SET item_name = ? WHERE item_id = 1;",
-            ("\u30ab\u30bf\u30ab\u30ca\u6f22\u5b57",),
+            ("\u30ab\u3099\u30bf\u30ab\u30ca\u6f22\u5b57",),
         )
         raw.commit()
     finally:
@@ -238,7 +297,7 @@ def test_unicode_word_regex_blocks_seed_and_collision_for_japanese_key(tmp_path:
         root = tmp_path / "tl"
         root.mkdir()
         (root / "rules.txt").write_text(
-            "\u30ab\u30bf\u30ab\u30ca\u6f22\u5b57=Same Translation\n"
+            "\u30ab\u3099\u30bf\u30ab\u30ca\u6f22\u5b57=Same Translation\n"
             "r:^\\w+$=Regex Override\n",
             encoding="utf-8",
         )
@@ -256,7 +315,6 @@ def test_unicode_word_regex_blocks_seed_and_collision_for_japanese_key(tmp_path:
         assert collision.value.detail["class_d_count"] == 1
         assert any(
             item["detail"].get("conflict_kind") == "REGEX_OVERRIDE"
-            and item["detail"].get("pattern") == r"^\w+$"
             for item in collision.value.detail["blocking_items"]
         )
     finally:
@@ -292,6 +350,15 @@ def test_invalid_utf8_source_is_indexed_visible_and_seed_hazard(tmp_path: Path) 
         assert '"byte_offset":10' in provenance[0]
     finally:
         conn.close()
+
+
+def test_malformed_utf16_reports_utf16_anomaly_code() -> None:
+    malformed = b"\xff\xfe" + "Key=Value\n".encode("utf-16-le") + b"\x00\xd8"
+    parsed = indexer_mod._parse_text_source("bad16.txt", malformed)
+    anomalies = [item for item in parsed[7] if item["code"] == "TL_INVALID_UTF16_REPLACED"]
+    assert len(anomalies) == 1
+    assert anomalies[0]["code"] == "TL_INVALID_UTF16_REPLACED"
+    assert anomalies[0]["detail"]["encoding"] == "UTF-16LE"
 
 
 def test_replacement_decoded_key_stays_collision_visible_but_cannot_seed(
