@@ -37,6 +37,7 @@ from mimi.xuat.codec import (
 from mimi.xuat.collision import run_codec_validation_gate, run_global_collision_gate
 from mimi.xuat.indexer import index_tl_root, seed_from_external_keys
 from mimi.xuat.lookup_forms import compute_whitespace_forms, is_dotnet_whitespace
+from mimi.xuat.regex_rules import ScopeTracker
 from mimi.xuat.tags import validate_tags_and_placeholders, visible_len
 from tests.fixtures.synthetic_master import build_stage2_derived_db
 
@@ -244,6 +245,9 @@ def test_whitespace_forms_upstream_parity_and_printf_percentages() -> None:
         "50%+10%",
         "20%up",
         "100%dmg",
+        "Crit % down",
+        "TP % up",
+        "ATK % for 12s",
     ):
         assert extract_placeholder_tokens(pct_phrase) == []
         res = validate_tags_and_placeholders("\u30c0\u30e1\u30fc\u30b8100%", pct_phrase)
@@ -258,6 +262,8 @@ def test_whitespace_forms_upstream_parity_and_printf_percentages() -> None:
         "%%",
     ]
     assert extract_placeholder_tokens("Lasts %ds") == ["%d"]
+    assert extract_placeholder_tokens("Signed % d and padded % 5d") == ["% d", "% 5d"]
+    assert extract_placeholder_tokens("Crit % down; TP % up; ATK % for 12s") == []
     assert validate_tags_and_placeholders("HP %d%%", "HP %d%%").ok is True
     assert validate_tags_and_placeholders("HP %d%%", "HP 100%").ok is False
 
@@ -270,6 +276,39 @@ def test_whitespace_forms_upstream_parity_and_printf_percentages() -> None:
     assert validate_tags_and_placeholders(src, "<color=#FF0000>{0}</color> [b]{A}[/b]").ok is False
     assert validate_tags_and_placeholders(src, "<color=#FF0000>{0} [b]{{A}}[/b]").ok is False
     assert validate_tags_and_placeholders(src, "<color=#FF0000>{0}</color> {{A}}[/b]").ok is False
+
+
+def test_enable_only_scope_is_persisted_for_literal_and_regex_rules(tmp_path: Path) -> None:
+    tracker = ScopeTracker()
+    tracker.apply_directive("#enable Zeta")
+    tracker.apply_directive("#enable Alpha")
+    assert tracker.to_scope_json() == '{"enabled_tags":["alpha","zeta"]}'
+
+    state_db = tmp_path / "state" / "mimi_state.sqlite3"
+    init_state_db(state_db)
+    tl_root = tmp_path / "tl"
+    tl_root.mkdir()
+    (tl_root / "enabled.txt").write_text(
+        "#enable fallback\nLiteral Enabled=Value\nr:^regex-enabled$=Value\n",
+        encoding="utf-8",
+    )
+
+    conn = open_state_db(state_db, require_latest_schema=True)
+    try:
+        index_tl_root(conn, tl_root)
+        literal_scope = conn.execute(
+            "SELECT scope_json FROM external_keys WHERE decoded_key = ?;",
+            ("Literal Enabled",),
+        ).fetchone()
+        regex_scope = conn.execute(
+            "SELECT scope_json FROM external_regex_rules WHERE decoded_key = ?;",
+            ("r:^regex-enabled$",),
+        ).fetchone()
+        expected_scope = '{"enabled_tags":["fallback"]}'
+        assert literal_scope == (expected_scope,)
+        assert regex_scope == (expected_scope,)
+    finally:
+        conn.close()
 
 
 def test_indexer_reads_txt_zip_bom_scopes_unicode_lines_and_hard_guards(tmp_path: Path) -> None:

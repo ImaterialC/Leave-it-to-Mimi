@@ -9,7 +9,7 @@ import stat
 import zipfile
 import zlib
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import IO, Any
 
@@ -32,8 +32,10 @@ from mimi.xuat.codec import parse_xuat_line, split_xuat_lines, validate_xuat_lit
 from mimi.xuat.lookup_forms import WhitespaceForms, compute_whitespace_forms
 from mimi.xuat.regex_rules import (
     CompiledExternalRegex,
+    ExternalRegexEvaluationError,
     ScopeTracker,
     compile_external_regex_rule,
+    evaluate_external_regexes,
     parse_scope_json,
 )
 from mimi.xuat.tags import validate_tags_and_placeholders
@@ -1077,9 +1079,6 @@ def seed_from_external_keys(
         mimi_by_exact[mimi_row.key_text].append(mimi_row)
         mimi_by_norm[mimi_row.forms.trimmed_ws_collapsed].append(mimi_row)
 
-    unverifiable_regexes = [r for r in ext_regex_rules if not r.verifiable]
-    verifiable_regexes = [r for r in ext_regex_rules if r.verifiable]
-
     snap_rows = conn.execute(
         """
         SELECT
@@ -1103,6 +1102,28 @@ def seed_from_external_keys(
         """,
         (target_sid,),
     ).fetchall()
+
+    regex_candidate_indexes: dict[str, int] = {}
+    regex_candidate_forms: list[WhitespaceForms] = []
+    for _entry_id, _sv_id, key_text, _wf_state in snap_rows:
+        ktext = str(key_text)
+        if ktext in ext_all_by_exact and ktext not in regex_candidate_indexes:
+            regex_candidate_indexes[ktext] = len(regex_candidate_forms)
+            regex_candidate_forms.append(compute_whitespace_forms(ktext))
+
+    regex_matches: dict[int, list[list[str]]] = {}
+    if regex_candidate_forms and ext_regex_rules:
+        try:
+            regex_matches = evaluate_external_regexes(ext_regex_rules, regex_candidate_forms)
+        except ExternalRegexEvaluationError as exc:
+            ext_regex_rules = [
+                replace(rule, verifiable=False, compile_error=str(exc))
+                if rule.verifiable
+                else rule
+                for rule in ext_regex_rules
+            ]
+    unverifiable_regexes = [r for r in ext_regex_rules if not r.verifiable]
+    verifiable_regexes = [r for r in ext_regex_rules if r.verifiable]
 
     matched_exact = 0
     seeded_drafted = 0
@@ -1293,7 +1314,13 @@ def seed_from_external_keys(
 
         matched_regex: tuple[CompiledExternalRegex, list[str]] | None = None
         for rule in verifiable_regexes:
-            hit_forms = rule.match_forms(forms)
+            rule_matches = regex_matches.get(rule.rule_id, [])
+            candidate_index = regex_candidate_indexes.get(ktext)
+            hit_forms = (
+                rule_matches[candidate_index]
+                if candidate_index is not None and candidate_index < len(rule_matches)
+                else []
+            )
             if hit_forms:
                 matched_regex = (rule, hit_forms)
                 break

@@ -13,11 +13,15 @@ collision gate) so preflight and gate semantics never drift.
 from __future__ import annotations
 
 import json
+import multiprocessing
 import re
+import time
 from dataclasses import dataclass, field
 from typing import Any
 
 from mimi.xuat.lookup_forms import WhitespaceForms
+
+REGEX_EVALUATION_TIMEOUT_SECONDS = 2.0
 
 
 @dataclass
@@ -80,6 +84,8 @@ class ScopeTracker:
             scope["exes"] = sorted(self.exes)
         if self.required_resolution is not None:
             scope["required_resolution"] = self.required_resolution
+        if self.enabled_tags:
+            scope["enabled_tags"] = sorted(self.enabled_tags)
         return scope or None
 
     def to_scope_json(self) -> str | None:
@@ -191,6 +197,100 @@ class CompiledExternalRegex:
             if self.compiled.search(getattr(forms, form_name)) is not None:
                 matched.append(form_name)
         return matched
+
+
+class ExternalRegexEvaluationError(RuntimeError):
+    """External regex matching could not be completed within its safety bound."""
+
+
+def _evaluate_regex_batch(
+    connection: Any,
+    rules: list[tuple[int, str]],
+    forms: list[tuple[str, str, str, str]],
+) -> None:
+    """Child process target; evaluate all external regexes against candidate forms."""
+    try:
+        result: dict[int, list[list[str]]] = {}
+        for rule_id, pattern in rules:
+            compiled = re.compile(pattern)
+            per_candidate: list[list[str]] = []
+            for candidate_forms in forms:
+                hits = [
+                    name
+                    for name, text in zip(
+                        ("exact", "trimmed", "ws_collapsed", "trimmed_ws_collapsed"),
+                        candidate_forms,
+                        strict=True,
+                    )
+                    if compiled.search(text) is not None
+                ]
+                per_candidate.append(hits)
+            result[rule_id] = per_candidate
+        connection.send((True, result))
+    except BaseException as exc:  # child failures must be reported as unverifiable
+        try:
+            connection.send((False, f"Regex worker failed: {type(exc).__name__}: {exc}"))
+        except (BrokenPipeError, OSError):
+            pass
+    finally:
+        connection.close()
+
+
+def evaluate_external_regexes(
+    rules: list[CompiledExternalRegex],
+    forms: list[WhitespaceForms],
+    *,
+    timeout_seconds: float = REGEX_EVALUATION_TIMEOUT_SECONDS,
+) -> dict[int, list[list[str]]]:
+    """Evaluate external rules in a killable worker with a hard time bound.
+
+    If any regex stalls or the worker fails, the caller must treat all rules in this batch
+    as unverifiable and fail closed.
+    """
+    verifiable = [rule for rule in rules if rule.verifiable and rule.pattern is not None]
+    if not verifiable or not forms:
+        return {}
+
+    rule_payload = [(rule.rule_id, str(rule.pattern)) for rule in verifiable]
+    form_payload = [
+        (item.exact, item.trimmed, item.ws_collapsed, item.trimmed_ws_collapsed)
+        for item in forms
+    ]
+    recv_conn, send_conn = multiprocessing.Pipe(duplex=False)
+    worker = multiprocessing.Process(
+        target=_evaluate_regex_batch,
+        args=(send_conn, rule_payload, form_payload),
+        daemon=True,
+    )
+    started = time.monotonic()
+    try:
+        worker.start()
+        send_conn.close()
+        remaining = max(0.0, timeout_seconds - (time.monotonic() - started))
+        if not recv_conn.poll(remaining):
+            worker.terminate()
+            worker.join()
+            raise ExternalRegexEvaluationError(
+                f"Regex evaluation exceeded {timeout_seconds:.1f} second safety limit."
+            )
+        ok, payload = recv_conn.recv()
+        worker.join(timeout=0.1)
+        if worker.is_alive():
+            worker.terminate()
+            worker.join()
+        if not ok:
+            raise ExternalRegexEvaluationError(str(payload))
+        return payload
+    except ExternalRegexEvaluationError:
+        raise
+    except (EOFError, OSError, RuntimeError, ValueError) as exc:
+        raise ExternalRegexEvaluationError(f"Regex worker could not verify rules: {exc}") from exc
+    finally:
+        recv_conn.close()
+        send_conn.close()
+        if worker.is_alive():
+            worker.terminate()
+            worker.join()
 
 
 def compile_external_regex_rule(

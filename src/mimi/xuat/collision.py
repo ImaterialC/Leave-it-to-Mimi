@@ -26,7 +26,7 @@ import hashlib
 import json
 import sqlite3
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 from mimi.exit_codes import GlobalCollisionError, StateDBBusyError, XuatCodecError
@@ -37,7 +37,9 @@ from mimi.xuat.indexer import resolve_complete_snapshot
 from mimi.xuat.lookup_forms import WhitespaceForms, compute_whitespace_forms
 from mimi.xuat.regex_rules import (
     CompiledExternalRegex,
+    ExternalRegexEvaluationError,
     compile_external_regex_rule,
+    evaluate_external_regexes,
     parse_scope_json,
 )
 from mimi.xuat.tags import validate_tags_and_placeholders
@@ -306,6 +308,20 @@ def run_global_collision_gate(
     ext_items = _load_unmanaged_external_candidates(conn)
     ext_regex_rules = _load_unmanaged_regex_rules(conn)
 
+    regex_matches: dict[int, list[list[str]]] = {}
+    if mimi_items and ext_regex_rules:
+        try:
+            regex_matches = evaluate_external_regexes(
+                ext_regex_rules, [item.forms for item in mimi_items]
+            )
+        except ExternalRegexEvaluationError as exc:
+            ext_regex_rules = [
+                replace(rule, verifiable=False, compile_error=str(exc))
+                if rule.verifiable
+                else rule
+                for rule in ext_regex_rules
+            ]
+
     findings: list[CollisionFinding] = []
     class_b_count = 0
     class_c_count = 0
@@ -451,8 +467,9 @@ def run_global_collision_gate(
 
             matched_eids: list[str] = []
             matched_form_names: set[str] = set()
-            for item in mimi_items:
-                hits = rule.match_forms(item.forms)
+            rule_matches = regex_matches.get(rule.rule_id, [])
+            for item_index, item in enumerate(mimi_items):
+                hits = rule_matches[item_index] if item_index < len(rule_matches) else []
                 if hits:
                     matched_eids.append(item.entry_id)
                     matched_form_names.update(hits)

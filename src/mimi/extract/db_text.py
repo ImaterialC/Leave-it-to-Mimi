@@ -8,13 +8,13 @@ import re
 from dataclasses import dataclass
 
 # Match double-brace placeholders (`{{A}}`) before single-brace placeholders (`{0}`, `{A}`),
-# literal escaped printf percent (`%%`), and real printf specifiers (excluding space flag and
-# digit-preceded percentage prose like "100% damage", "10% for 12s", "50% + 10%").
+# literal escaped printf percent (`%%`), and real printf specifiers. Space flags are supported
+# while requiring a conversion boundary to avoid reading English prose such as "Crit % down".
 _PLACEHOLDER_PATTERN = re.compile(
     r"\{\{[0-9A-Za-z_]+(?::[^}]*)?\}\}"
     r"|(?<!\{)\{[0-9A-Za-z_]+(?::[^}]*)?\}(?!\})"
     r"|%%"
-    r"|(?<![0-9])%(?:\d+\$)?[-+0#]*(?:\d+)?(?:\.\d+)?[sdifuxX]",
+    r"|(?<![0-9])%(?:\d+\$)?[-+ 0#]*(?:\d+)?(?:\.\d+)?[sdifuxX](?![A-RT-Za-rt-z])",
     re.ASCII,
 )
 

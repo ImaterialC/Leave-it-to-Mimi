@@ -281,6 +281,127 @@ def test_cli_json_stage3_index_seed_and_check_collisions(tmp_path: Path) -> None
     )
 
 
+def test_cli_check_codec_exit_7_emits_error_envelope_for_active_invalid_candidate(
+    tmp_path: Path,
+) -> None:
+    ws = tmp_path / "ws"
+    rc, _ = _run_mimi("--json", "--workspace", str(ws), "init")
+    assert rc == ExitCode.OK
+    master = build_stage2_derived_db(tmp_path / "master.db", item_count=1)
+    rc, _ = _run_mimi("--json", "--workspace", str(ws), "ingest", "--master-db", str(master))
+    assert rc == ExitCode.OK
+
+    tl_root = tmp_path / "tl"
+    tl_root.mkdir()
+    (tl_root / "items.txt").write_text("\u30a2\u30a4\u30c6\u30e01=Item One\n", encoding="utf-8")
+    rc, _ = _run_mimi(
+        "--json", "--workspace", str(ws), "index-tl", "--tl-root", str(tl_root)
+    )
+    assert rc == ExitCode.OK
+    rc, _ = _run_mimi("--json", "--workspace", str(ws), "seed-tl")
+    assert rc == ExitCode.OK
+
+    state_db = ws / "state" / "mimi_state.sqlite3"
+    with sqlite3.connect(state_db) as conn:
+        conn.execute(
+            "UPDATE revisions SET target_text = 'Bad // inline' "
+            "WHERE origin = 'PRICONNERE_SEED';"
+        )
+
+    proc = subprocess.run(
+        [sys.executable, "-m", "mimi", "--json", "--workspace", str(ws), "check-codec"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+        timeout=15,
+    )
+    envelope = json.loads(proc.stdout)
+    assert set(envelope) == ENVELOPE_KEYS
+    assert envelope["contract_version"] == 1
+    assert envelope["command"] == "check-codec"
+    assert proc.returncode == ExitCode.VALIDATION_OR_CODEC_BLOCKED
+    assert envelope["exit_code"] == proc.returncode
+    assert envelope["ok"] is False
+    assert envelope["errors"][0]["code"] == "XUAT_CODEC_VALIDATION_BLOCKED"
+
+
+def test_external_pathological_regex_fails_closed_with_bounded_cli_runtime(
+    tmp_path: Path,
+) -> None:
+    candidate = f"{'a' * 36}!"
+
+    def prepare_workspace(name: str) -> tuple[Path, Path, Path]:
+        ws = tmp_path / name
+        rc, _ = _run_mimi("--json", "--workspace", str(ws), "init")
+        assert rc == ExitCode.OK
+        master = build_stage2_derived_db(tmp_path / f"{name}.db", item_count=1)
+        with sqlite3.connect(master) as conn:
+            conn.execute("UPDATE item_data SET item_name = ? WHERE item_id = 1;", (candidate,))
+        rc, _ = _run_mimi(
+            "--json", "--workspace", str(ws), "ingest", "--master-db", str(master)
+        )
+        assert rc == ExitCode.OK
+        return ws, master, tmp_path / f"{name}_tl"
+
+    def run_bounded_cli(ws: Path, command: str) -> dict:
+        proc = subprocess.run(
+            [sys.executable, "-m", "mimi", "--json", "--workspace", str(ws), command],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+            timeout=12,
+        )
+        envelope = json.loads(proc.stdout)
+        assert set(envelope) == ENVELOPE_KEYS
+        assert envelope["contract_version"] == 1
+        assert envelope["command"] == command
+        assert envelope["exit_code"] == proc.returncode
+        return envelope
+
+    # The seed preflight must terminate and refuse to seed when regex execution times out.
+    seed_ws, _seed_master, seed_tl = prepare_workspace("seed_ws")
+    seed_tl.mkdir()
+    (seed_tl / "items.txt").write_text(
+        f"{candidate}=Safe Translation\nr:^(a+)+$=Regex Translation\n", encoding="utf-8"
+    )
+    rc, _ = _run_mimi(
+        "--json", "--workspace", str(seed_ws), "index-tl", "--tl-root", str(seed_tl)
+    )
+    assert rc == ExitCode.OK
+    seed_env = run_bounded_cli(seed_ws, "seed-tl")
+    assert seed_env["exit_code"] == ExitCode.OK
+    assert seed_env["summary"]["seeded_drafted"] == 0
+    assert any(
+        warning["detail"].get("conflict_kind") == "UNVERIFIABLE_EXTERNAL_REGEX"
+        for warning in seed_env["warnings"]
+    )
+
+    # A previously active candidate must make collision checking return Class D BLOCK.
+    collision_ws, _collision_master, collision_tl = prepare_workspace("collision_ws")
+    collision_tl.mkdir()
+    collision_file = collision_tl / "items.txt"
+    collision_file.write_text(f"{candidate}=Safe Translation\n", encoding="utf-8")
+    rc, _ = _run_mimi(
+        "--json", "--workspace", str(collision_ws), "index-tl", "--tl-root", str(collision_tl)
+    )
+    assert rc == ExitCode.OK
+    rc, _ = _run_mimi("--json", "--workspace", str(collision_ws), "seed-tl")
+    assert rc == ExitCode.OK
+    collision_file.write_text(
+        f"{candidate}=Safe Translation\nr:^(a+)+$=Regex Translation\n", encoding="utf-8"
+    )
+    rc, _ = _run_mimi(
+        "--json", "--workspace", str(collision_ws), "index-tl", "--tl-root", str(collision_tl)
+    )
+    assert rc == ExitCode.OK
+    collision_env = run_bounded_cli(collision_ws, "check-collisions")
+    assert collision_env["exit_code"] == ExitCode.GLOBAL_COLLISION_BLOCKED
+    assert collision_env["errors"][0]["code"] == "GLOBAL_COLLISION_BLOCKED"
+    assert collision_env["errors"][0]["detail"]["class_d_count"] >= 1
+
+
 def test_cli_export_jsonl_refuses_state_db_and_sidecar_overwrite(tmp_path: Path) -> None:
     """PR #6 P1-1: Subprocess CLI rejects State DB + sidecar targets and leaves DB untouched."""
     ws = tmp_path / "ws"
