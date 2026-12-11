@@ -352,7 +352,8 @@ def _handle_context_change_on_existing_work(
         )
     else:
         conn.execute(
-            "UPDATE entry_work SET context_sha256 = ?, updated_at = ? "
+            "UPDATE entry_work SET context_sha256 = ?, reviewed_context_sha256 = NULL, "
+            "approved_by = NULL, approved_at = NULL, updated_at = ? "
             "WHERE entry_id = ? AND source_version_id = ?;",
             (new_context_sha256, now_utc, entry_id, source_version_id),
         )
@@ -524,11 +525,7 @@ def _verify_active_lease_and_preparing(
     lease_row = conn.execute(
         "SELECT owner_token, snapshot_id FROM ingest_leases WHERE lease_id = 1;"
     ).fetchone()
-    if (
-        lease_row is None
-        or str(lease_row[0]) != owner_token
-        or int(lease_row[1]) != snapshot_id
-    ):
+    if lease_row is None or str(lease_row[0]) != owner_token or int(lease_row[1]) != snapshot_id:
         raise StateDBBusyError(
             f"Ingest lease for snapshot {snapshot_id} (owner={owner_token}) was lost before Tx 2.",
             error_code="INGEST_LEASE_LOST",
@@ -1077,9 +1074,7 @@ def _publish_extraction_bundle_tx2(
 
 def get_state_status(conn: sqlite3.Connection) -> dict[str, Any]:
     """Return a deterministic status summary of snapshots, presence, and workflow counts."""
-    ver_row = conn.execute(
-        "SELECT value FROM schema_meta WHERE key = 'schema_version';"
-    ).fetchone()
+    ver_row = conn.execute("SELECT value FROM schema_meta WHERE key = 'schema_version';").fetchone()
     schema_version = str(ver_row[0]) if ver_row else "unknown"
 
     snap_counts: dict[str, int] = {"COMPLETE": 0, "PREPARING": 0, "FAILED": 0}

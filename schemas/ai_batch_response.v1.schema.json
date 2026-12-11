@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai_batch_response.v1.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["entry_id", "translation"],
+    "properties": {
+      "entry_id": {"type": "string", "minLength": 1},
+      "translation": {"type": "string", "minLength": 1},
+      "review_note": {"type": "string"}
+    }
+  }
+}

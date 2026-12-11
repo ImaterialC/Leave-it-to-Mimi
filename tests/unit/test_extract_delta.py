@@ -139,6 +139,8 @@ def test_rf_base_skill_retargeting_changes_context_sha256_and_demotes_approval(
             source_version_id=sv1,
             target_text="Skill A+",
             origin="HUMAN",
+            validator_verdict="PASS",
+            validator_policy_sha256="a" * 64,
         )
         transition_work_state(
             conn,
@@ -156,14 +158,16 @@ def test_rf_base_skill_retargeting_changes_context_sha256_and_demotes_approval(
             to_state="APPROVED",
             actor="tester",
             reason="APPROVE",
+            expected_context_sha256=ctx1,
+            expected_policy_sha256="a" * 64,
+            approved_by="tester",
         )
 
         r2 = ingest_master_snapshot(conn, m2)
         assert r2.context_changed_count >= 1
 
         row2 = conn.execute(
-            "SELECT context_sha256 FROM snapshot_entries "
-            "WHERE snapshot_id = ? AND entry_id = ?;",
+            "SELECT context_sha256 FROM snapshot_entries WHERE snapshot_id = ? AND entry_id = ?;",
             (r2.snapshot_id, rf_eid),
         ).fetchone()
         assert row2 is not None
@@ -408,12 +412,9 @@ def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
         assert r_dup.noop is True
         assert r_dup.snapshot_id == concurrent_id
         assert conn1.execute("SELECT COUNT(*) FROM ingest_leases;").fetchone() == (0,)
-        assert (
-            conn1.execute(
-                "SELECT COUNT(*) FROM master_snapshots WHERE status = 'PREPARING';"
-            ).fetchone()
-            == (0,)
-        )
+        assert conn1.execute(
+            "SELECT COUNT(*) FROM master_snapshots WHERE status = 'PREPARING';"
+        ).fetchone() == (0,)
         # Write lock was genuinely released after Tx 2 committed
         conn2.execute("BEGIN IMMEDIATE;")
         conn2.execute("ROLLBACK;")
@@ -501,6 +502,7 @@ def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
     conn_r1 = open_state_db(db_rc, require_latest_schema=True)
     conn_r2 = open_state_db(db_rc, require_latest_schema=True)
     try:
+
         def _extract_and_flip_status_externally(path, **kwargs):
             bundle = real_extract(path, **kwargs)
             conn_r2.execute(
@@ -524,10 +526,9 @@ def test_delta_tx2_revalidates_duplicate_baseline_and_rowcount_guard(
         assert rc_exc.value.error_code == "INGEST_LEASE_LOST"
         assert "expected status='PREPARING'" in str(rc_exc.value)
         assert conn_r1.execute("SELECT COUNT(*) FROM snapshot_entries;").fetchone() == (0,)
-        assert (
-            conn_r1.execute("SELECT status FROM master_snapshots WHERE snapshot_id = 1;").fetchone()
-            == ("FAILED",)
-        )
+        assert conn_r1.execute(
+            "SELECT status FROM master_snapshots WHERE snapshot_id = 1;"
+        ).fetchone() == ("FAILED",)
     finally:
         conn_r1.close()
         conn_r2.close()
@@ -625,6 +626,8 @@ def test_delta_raw_drift_context_demotion_modified_removed_restored(tmp_path: Pa
                 target_text=text,
                 origin="HUMAN",
                 confidence=1.0,
+                validator_verdict="PASS",
+                validator_policy_sha256="a" * 64,
             )
             transition_work_state(
                 conn,
@@ -642,6 +645,14 @@ def test_delta_raw_drift_context_demotion_modified_removed_restored(tmp_path: Pa
                 to_state="APPROVED",
                 actor="tester",
                 reason="APPROVE",
+                expected_context_sha256=str(
+                    conn.execute(
+                        "SELECT context_sha256 FROM snapshot_entries WHERE snapshot_id=? AND entry_id=?",
+                        (r1.snapshot_id, eid),
+                    ).fetchone()[0]
+                ),
+                expected_policy_sha256="a" * 64,
+                approved_by="tester",
             )
             return sv_id, rev_id
 
@@ -786,6 +797,8 @@ def test_state_transitions_enforce_review_gate_and_atomic_audit_rollback(
             source_version_id=sv1,
             target_text="Item 1",
             origin="AI_DRAFT",
+            validator_verdict="PASS",
+            validator_policy_sha256="a" * 64,
         )
         transition_work_state(
             conn,
@@ -825,21 +838,15 @@ def test_state_transitions_enforce_review_gate_and_atomic_audit_rollback(
                 reason="REVIEW",
                 selected_revision_id=rev1,
             )
-        assert (
-            conn.execute(
-                "SELECT workflow_state FROM entry_work "
-                "WHERE entry_id = ? AND source_version_id = ?;",
-                (eid1, sv1),
-            ).fetchone()
-            == ("DRAFTED",)
-        )
+        assert conn.execute(
+            "SELECT workflow_state FROM entry_work WHERE entry_id = ? AND source_version_id = ?;",
+            (eid1, sv1),
+        ).fetchone() == ("DRAFTED",)
 
         # P2-6 (nested SAVEPOINT): Audit failure inside caller's outer tx rolls back ONLY
         # the nested transition while preserving the caller's outer transaction writes.
         conn.execute("BEGIN IMMEDIATE;")
-        conn.execute(
-            "INSERT INTO schema_meta(key, value) VALUES ('outer_tx_marker', 'preserved');"
-        )
+        conn.execute("INSERT INTO schema_meta(key, value) VALUES ('outer_tx_marker', 'preserved');")
         with pytest.raises(RuntimeError, match="simulated audit write failure"):
             transition_work_state(
                 conn,
@@ -862,24 +869,16 @@ def test_state_transitions_enforce_review_gate_and_atomic_audit_rollback(
         conn.execute("COMMIT;")
         monkeypatch.undo()
 
-        assert (
-            conn.execute(
-                "SELECT value FROM schema_meta WHERE key = 'outer_tx_marker';"
-            ).fetchone()
-            == ("preserved",)
-        )
-        assert (
-            conn.execute(
-                "SELECT workflow_state FROM entry_work "
-                "WHERE entry_id = ? AND source_version_id = ?;",
-                (eid1, sv1),
-            ).fetchone()
-            == ("DRAFTED",)
-        )
-        assert (
-            conn.execute("SELECT presence FROM entries WHERE entry_id = ?;", (eid1,)).fetchone()
-            == ("ACTIVE",)
-        )
+        assert conn.execute(
+            "SELECT value FROM schema_meta WHERE key = 'outer_tx_marker';"
+        ).fetchone() == ("preserved",)
+        assert conn.execute(
+            "SELECT workflow_state FROM entry_work WHERE entry_id = ? AND source_version_id = ?;",
+            (eid1, sv1),
+        ).fetchone() == ("DRAFTED",)
+        assert conn.execute(
+            "SELECT presence FROM entries WHERE entry_id = ?;", (eid1,)
+        ).fetchone() == ("ACTIVE",)
 
         # Legitimate sequence DRAFTED -> REVIEWED -> APPROVED succeeds
         transition_work_state(
@@ -898,6 +897,14 @@ def test_state_transitions_enforce_review_gate_and_atomic_audit_rollback(
             to_state="APPROVED",
             actor="human",
             reason="APPROVE",
+            expected_context_sha256=str(
+                conn.execute(
+                    "SELECT context_sha256 FROM snapshot_entries WHERE snapshot_id=? AND entry_id=?",
+                    (r1.snapshot_id, eid1),
+                ).fetchone()[0]
+            ),
+            expected_policy_sha256="a" * 64,
+            approved_by="human",
         )
 
         rev_on_eid2 = create_revision(

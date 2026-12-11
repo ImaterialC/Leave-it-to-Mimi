@@ -41,10 +41,13 @@ FORBIDDEN_NAME_GLOBS = (
     "*.corrupt.*.bak",
 )
 
-JP_SCAN_ROOTS = frozenset({"src", "tests", "scripts", "config"})
+JP_SCAN_ROOTS = frozenset({"src", "tests", "scripts", "config", "schemas", "docs"})
+ASCII_CONFIG_PATHS = frozenset(
+    {"config/routing_rules.json", "config/glossary.json", "config/aliases.json"}
+)
 
 RAW_JP_PATTERN = re.compile(
-    r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0002fa1f\uff66-\uff9d]"
+    r"[\u3000-\u30ff\u31f0-\u33ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff01-\uff9f\U0001aff0-\U0001b16f\U0001f200-\U0001f2ff\U00020000-\U0002fa1f\U00030000-\U000323af]"
 )
 
 WALK_SKIP_DIRS = frozenset(
@@ -165,6 +168,15 @@ def scan_repository(root: Path, files: Iterable[Path] | None = None) -> list[str
                         f"raw Japanese character {codepoint} (use ASCII \\uXXXX escape)"
                     )
                     break
+
+        if rel_posix in ASCII_CONFIG_PATHS or (
+            rel_posix.startswith("src/mimi/workflow/config/") and rel_posix.endswith(".json")
+        ):
+            try:
+                if any(byte >= 0x80 for byte in path.read_bytes()):
+                    violations.append(f"[NON_ASCII_WORKFLOW_CONFIG] {rel_posix!r}")
+            except OSError as exc:
+                violations.append(f"[READ_ERROR] {rel_posix!r}: {exc}")
 
     return sorted(violations)
 

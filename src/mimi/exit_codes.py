@@ -101,6 +101,28 @@ class XuatCodecError(MimiError):
     error_code = "XUAT_CODEC_BLOCKED"
 
 
+class WorkflowValidationError(MimiError):
+    """Structured Exit 7 for Stage 4 workflow validation failures."""
+
+    exit_code = ExitCode.VALIDATION_OR_CODEC_BLOCKED
+    error_code = "WORKFLOW_VALIDATION_FAILED"
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        error_code: str | None = None,
+        detail: dict[str, Any] | None = None,
+        summary: dict[str, Any] | None = None,
+        warnings: list[dict[str, Any]] | None = None,
+        artifacts: dict[str, Any] | None = None,
+    ) -> None:
+        super().__init__(message, error_code=error_code, detail=detail)
+        self.summary = dict(summary or {})
+        self.warnings = list(warnings or [])
+        self.artifacts = dict(artifacts or {})
+
+
 class StateDBMissingError(MimiError):
     exit_code = ExitCode.CLI_USAGE_ERROR
     error_code = "STATE_DB_NOT_FOUND"

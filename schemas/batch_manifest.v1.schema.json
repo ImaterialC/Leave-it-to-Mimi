@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "batch_manifest.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["batch_id", "snapshot_id", "scope_key", "items"],
+  "properties": {
+    "batch_id": {"type": "integer"},
+    "snapshot_id": {"type": "integer"},
+    "scope_key": {"type": "string"},
+    "items": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["entry_id", "source_version_id", "context_sha256", "item_order"],
+      "properties": {
+        "entry_id": {"type": "string"},
+        "source_version_id": {"type": "integer"},
+        "context_sha256": {"type": "string"},
+        "item_order": {"type": "integer", "minimum": 0}
+      }
+    }}
+  }
+}

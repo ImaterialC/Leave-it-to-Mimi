@@ -10,9 +10,9 @@ from mimi.extract.db_text import extract_placeholder_signature, extract_placehol
 
 # Unity rich-text open/close tags
 _UNITY_TAG = re.compile(
-    r"<(/?)(color|size|b|i|material|quad|ruby|rt|rb|sprite|link|align|alpha|indent|"
+    r"<(/?)(color|size|b|i|material|quad|ruby|rt|rb|sprite|br|link|align|alpha|indent|"
     r"line-height|margin|mark|mspace|noparse|page|pos|rotate|s|u|sub|sup|voffset|"
-    r"width|cspace)(?:=[^<>]*)?>",
+    r"width|cspace)(?:[ \t]+[^<>]*|=[^<>]*)?\s*/?>",
     re.IGNORECASE,
 )
 
@@ -46,6 +46,8 @@ def check_unity_tag_balance(text: str) -> list[str]:
     for match in _UNITY_TAG.finditer(text):
         is_close = match.group(1) == "/"
         tag_name = match.group(2).lower()
+        if tag_name == "br" and re.fullmatch(r"<br\s*/?>", match.group(0), re.IGNORECASE) is None:
+            continue
         if tag_name in _VOID_UNITY_TAGS:
             continue
         if not is_close:
@@ -66,7 +68,15 @@ def extract_ngui_tag_multiset(text: str) -> Counter[str]:
 
 def visible_len(text: str) -> int:
     """Compute visible UI character count after stripping invisible Unity/NGUI markup."""
-    without_unity = _UNITY_TAG.sub("", text)
+    without_unity = _UNITY_TAG.sub(
+        lambda match: (
+            ""
+            if match.group(2).lower() != "br"
+            or re.fullmatch(r"<br\s*/?>", match.group(0), re.IGNORECASE)
+            else match.group(0)
+        ),
+        text,
+    )
     without_ngui = _NGUI_TAG.sub("", without_unity)
     return len(without_ngui)
 

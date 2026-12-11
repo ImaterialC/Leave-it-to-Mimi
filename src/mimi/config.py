@@ -23,6 +23,19 @@ from mimi.exit_codes import CorruptConfigError, PathSafetyError
 FILE_ATTRIBUTE_REPARSE_POINT = 0x0400
 
 
+def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def _reject_json_constant(value: str) -> None:
+    raise ValueError(f"Non-finite JSON constant is forbidden: {value}")
+
+
 def utc_quarantine_stamp() -> str:
     """Return a Windows-safe, colon-free microsecond UTC timestamp."""
     return datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
@@ -240,8 +253,12 @@ def load_json_config(
         ) from exc
 
     try:
-        data = json.loads(raw_text)
-    except json.JSONDecodeError as exc:
+        data = json.loads(
+            raw_text,
+            object_pairs_hook=_reject_duplicate_json_keys,
+            parse_constant=_reject_json_constant,
+        )
+    except (json.JSONDecodeError, ValueError) as exc:
         quarantined, q_err = _try_quarantine_config(
             safe_path,
             quarantine_dir=quarantine_dir,

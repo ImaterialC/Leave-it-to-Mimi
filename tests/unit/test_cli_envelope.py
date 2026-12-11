@@ -71,7 +71,7 @@ def test_cli_json_init_and_db_inspect_success(tmp_path: Path) -> None:
     assert rc == ExitCode.OK
     assert init_env["command"] == "init"
     assert init_env["summary"]["journal_mode"] == "wal"
-    assert init_env["summary"]["schema_version"] == "0004"
+    assert init_env["summary"]["schema_version"] == "0005"
     assert Path(init_env["artifacts"]["state_db"]).is_file()
 
     master_db = build_synthetic_derived_db(tmp_path / "master_cdb_derived.db")
@@ -294,9 +294,7 @@ def test_cli_check_codec_exit_7_emits_error_envelope_for_active_invalid_candidat
     tl_root = tmp_path / "tl"
     tl_root.mkdir()
     (tl_root / "items.txt").write_text("\u30a2\u30a4\u30c6\u30e01=Item One\n", encoding="utf-8")
-    rc, _ = _run_mimi(
-        "--json", "--workspace", str(ws), "index-tl", "--tl-root", str(tl_root)
-    )
+    rc, _ = _run_mimi("--json", "--workspace", str(ws), "index-tl", "--tl-root", str(tl_root))
     assert rc == ExitCode.OK
     rc, _ = _run_mimi("--json", "--workspace", str(ws), "seed-tl")
     assert rc == ExitCode.OK
@@ -304,8 +302,7 @@ def test_cli_check_codec_exit_7_emits_error_envelope_for_active_invalid_candidat
     state_db = ws / "state" / "mimi_state.sqlite3"
     with sqlite3.connect(state_db) as conn:
         conn.execute(
-            "UPDATE revisions SET target_text = 'Bad // inline' "
-            "WHERE origin = 'PRICONNERE_SEED';"
+            "UPDATE revisions SET target_text = 'Bad // inline' WHERE origin = 'PRICONNERE_SEED';"
         )
 
     proc = subprocess.run(
@@ -338,9 +335,7 @@ def test_external_pathological_regex_fails_closed_with_bounded_cli_runtime(
         master = build_stage2_derived_db(tmp_path / f"{name}.db", item_count=1)
         with sqlite3.connect(master) as conn:
             conn.execute("UPDATE item_data SET item_name = ? WHERE item_id = 1;", (candidate,))
-        rc, _ = _run_mimi(
-            "--json", "--workspace", str(ws), "ingest", "--master-db", str(master)
-        )
+        rc, _ = _run_mimi("--json", "--workspace", str(ws), "ingest", "--master-db", str(master))
         assert rc == ExitCode.OK
         return ws, master, tmp_path / f"{name}_tl"
 
@@ -366,9 +361,7 @@ def test_external_pathological_regex_fails_closed_with_bounded_cli_runtime(
     (seed_tl / "items.txt").write_text(
         f"{candidate}=Safe Translation\nr:^(a+)+$=Regex Translation\n", encoding="utf-8"
     )
-    rc, _ = _run_mimi(
-        "--json", "--workspace", str(seed_ws), "index-tl", "--tl-root", str(seed_tl)
-    )
+    rc, _ = _run_mimi("--json", "--workspace", str(seed_ws), "index-tl", "--tl-root", str(seed_tl))
     assert rc == ExitCode.OK
     seed_env = run_bounded_cli(seed_ws, "seed-tl")
     assert seed_env["exit_code"] == ExitCode.OK

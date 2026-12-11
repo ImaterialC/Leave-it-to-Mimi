@@ -40,6 +40,13 @@ EXPECTED_STAGE3_TABLES = {
     "external_regex_rules",
     "collision_reports",
     "collision_items",
+    "seed_runs",
+    "batches",
+    "batch_items",
+    "review_events",
+    "global_key_overrides",
+    "compile_runs",
+    "compile_items",
 }
 
 
@@ -50,15 +57,15 @@ def test_init_and_open_state_db_stage3_schema(tmp_path: Path) -> None:
     assert info["journal_mode"] == "wal"
     assert info["foreign_keys"] is True
     assert info["schema_version"] == LATEST_SCHEMA_VERSION
-    assert info["migrations_applied"] == ["0001", "0002", "0003", "0004"]
+    assert info["migrations_applied"] == ["0001", "0002", "0003", "0004", "0005"]
 
     conn = open_state_db(db_path, full_integrity_check=True, require_latest_schema=True)
     try:
+        assert conn.execute("PRAGMA foreign_key_check;").fetchall() == []
         tables = {
             row[0]
             for row in conn.execute(
-                "SELECT name FROM sqlite_master "
-                "WHERE type = 'table' AND name NOT LIKE 'sqlite_%';"
+                "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%';"
             ).fetchall()
         }
         assert tables == EXPECTED_STAGE3_TABLES
@@ -69,7 +76,7 @@ def test_init_and_open_state_db_stage3_schema(tmp_path: Path) -> None:
                 "SELECT version FROM schema_migrations ORDER BY version ASC;"
             ).fetchall()
         ]
-        assert applied == ["0001", "0002", "0003", "0004"]
+        assert applied == ["0001", "0002", "0003", "0004", "0005"]
 
         conn.execute(
             "INSERT INTO master_snapshots"
@@ -195,18 +202,19 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
 
     upgraded1 = init_state_db(db_0001)
     assert upgraded1["created"] is False
-    assert upgraded1["schema_version"] == "0004"
-    assert upgraded1["migrations_applied"] == ["0002", "0003", "0004"]
+    assert upgraded1["schema_version"] == "0005"
+    assert upgraded1["migrations_applied"] == ["0002", "0003", "0004", "0005"]
 
     conn_check = open_state_db(db_0001, full_integrity_check=True, require_latest_schema=True)
     try:
+        assert conn_check.execute("PRAGMA foreign_key_check;").fetchall() == []
         applied = [
             r[0]
             for r in conn_check.execute(
                 "SELECT version FROM schema_migrations ORDER BY version ASC;"
             ).fetchall()
         ]
-        assert applied == ["0001", "0002", "0003", "0004"]
+        assert applied == ["0001", "0002", "0003", "0004", "0005"]
     finally:
         conn_check.close()
 
@@ -231,21 +239,19 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
             "INSERT INTO schema_migrations(version, applied_at) VALUES ('0003', ?);",
             ("2026-12-08T00:00:00Z",),
         )
-        conn3.execute(
-            "INSERT INTO schema_meta(key, value) VALUES ('schema_version', '0003');"
-        )
+        conn3.execute("INSERT INTO schema_meta(key, value) VALUES ('schema_version', '0003');")
         conn3.commit()
     finally:
         conn3.close()
 
     upgraded3 = init_state_db(db_0003)
-    assert upgraded3["schema_version"] == "0004"
-    assert upgraded3["migrations_applied"] == ["0004"]
+    assert upgraded3["schema_version"] == "0005"
+    assert upgraded3["migrations_applied"] == ["0004", "0005"]
     conn_check3 = open_state_db(db_0003, full_integrity_check=True, require_latest_schema=True)
     try:
+        assert conn_check3.execute("PRAGMA foreign_key_check;").fetchall() == []
         columns = {
-            row[1]
-            for row in conn_check3.execute("PRAGMA table_info(external_keys);").fetchall()
+            row[1] for row in conn_check3.execute("PRAGMA table_info(external_keys);").fetchall()
         }
         assert "has_encoding_hazard" in columns
     finally:
@@ -271,12 +277,13 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
     assert outdated2.value.error_code == "STATE_DB_MIGRATION_REQUIRED"
 
     upgraded2 = init_state_db(db_0002)
-    assert upgraded2["schema_version"] == "0004"
-    assert upgraded2["migrations_applied"] == ["0003", "0004"]
+    assert upgraded2["schema_version"] == "0005"
+    assert upgraded2["migrations_applied"] == ["0003", "0004", "0005"]
 
     # Verify composite UNIQUE(root_kind, rel_path) and ON DELETE CASCADE on external_regex_rules
     conn_u2 = open_state_db(db_0002, full_integrity_check=True, require_latest_schema=True)
     try:
+        assert conn_u2.execute("PRAGMA foreign_key_check;").fetchall() == []
         conn_u2.execute(
             "INSERT INTO external_files(root_kind, rel_path, file_sha256, line_count, indexed_at) "
             "VALUES ('root_a', 'shared.txt', 'aaa', 1, '2026-12-10T00:00:00Z'), "
@@ -298,6 +305,39 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
         assert conn_u2.execute("PRAGMA foreign_key_check;").fetchall() == []
     finally:
         conn_u2.close()
+
+
+def test_upgrade_exact_0004_to_0005_is_additive_and_fk_clean(tmp_path: Path) -> None:
+    migrations = importlib.resources.files("mimi.state.migrations")
+    path = tmp_path / "exact_0004.sqlite3"
+    conn = sqlite3.connect(path)
+    try:
+        for version in ("0001", "0002", "0003", "0004"):
+            sql_path = next(p for p in migrations.iterdir() if p.name.startswith(version))
+            conn.executescript(sql_path.read_text(encoding="utf-8"))
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS schema_migrations(version TEXT PRIMARY KEY, applied_at TEXT NOT NULL)"
+        )
+        conn.executemany(
+            "INSERT INTO schema_migrations(version,applied_at) VALUES(?,?)",
+            [(version, "2026-12-11T00:00:00Z") for version in ("0001", "0002", "0003", "0004")],
+        )
+        conn.execute("INSERT INTO schema_meta(key,value) VALUES('schema_version','0004')")
+        conn.commit()
+    finally:
+        conn.close()
+
+    result = init_state_db(path)
+    assert result["schema_version"] == "0005"
+    assert result["migrations_applied"] == ["0005"]
+    checked = open_state_db(path, full_integrity_check=True, require_latest_schema=True)
+    try:
+        assert checked.execute("PRAGMA foreign_key_check").fetchall() == []
+        assert checked.execute(
+            "SELECT value FROM schema_meta WHERE key='schema_version'"
+        ).fetchone() == ("0005",)
+    finally:
+        checked.close()
 
 
 def test_open_state_db_fails_closed_when_missing(tmp_path: Path) -> None:

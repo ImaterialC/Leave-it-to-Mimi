@@ -14,7 +14,8 @@ _PLACEHOLDER_PATTERN = re.compile(
     r"\{\{[0-9A-Za-z_]+(?::[^}]*)?\}\}"
     r"|(?<!\{)\{[0-9A-Za-z_]+(?::[^}]*)?\}(?!\})"
     r"|%%"
-    r"|(?<![0-9])%(?:\d+\$)?[-+ 0#]*(?:\d+)?(?:\.\d+)?[sdifuxX](?![A-RT-Za-rt-z])",
+    r"|(?<![0-9])%(?:\d+\$)?[-+0#]*(?:\d+)?(?:\.\d+)?[sdifuxX](?![A-RT-Za-rt-z])"
+    r"|(?<![0-9])%(?:\d+\$)?[-+0#]* (?:\d+)?(?:\.\d+)?[sdifuxX](?![A-Za-z])",
     re.ASCII,
 )
 
@@ -22,9 +23,9 @@ _PLACEHOLDER_PATTERN = re.compile(
 # `[s]`, `[/s]`, `[sub]`, `[/sub]`, `[sup]`, `[/sup]`, `[c]`, `[/c]`, `[url=...]`, `[/url]`,
 # `[-]`, and `[RRGGBB]`/`[RRGGBBAA]` color markers.
 _TAG_PATTERN = re.compile(
-    r"</?(?:color|size|b|i|material|quad|ruby|rt|rb|sprite|link|align|alpha|indent|"
+    r"</?(?:color|size|b|i|material|quad|ruby|rt|rb|sprite|br|link|align|alpha|indent|"
     r"line-height|margin|mark|mspace|noparse|page|pos|rotate|s|u|sub|sup|voffset|"
-    r"width|cspace)(?:=[^<>]*)?>"
+    r"width|cspace)(?:[ \t]+[^<>]*|=[^<>]*)?\s*/?>"
     r"|\[(?:/?(?:b|i|u|s|sub|sup|c|url)(?:=[^\[\]]*)?|-|[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?)\]",
     re.IGNORECASE,
 )
