@@ -25,12 +25,21 @@ _FENCE = re.compile(r"\A[ \t\r\n]*```json\r?\n(.*?)\r?\n```[ \t\r\n]*\Z", re.DOT
 _PLACEHOLDER = re.compile(r"\{\{[^{}]+\}\}|\{[^{}]+\}")
 _COLOR_MARKUP = re.compile(r"\[[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?\]")
 _NUM = re.compile(r"(?<![A-Za-z0-9])([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?!\d)")
-_EN_UNIT = re.compile(
-    r"(?<![A-Za-z])(?:seconds?|secs?|sec|turns?|times?|percent|pct|x|\u00d7|%|-fold)(?![A-Za-z])",
-    re.I,
+_JP_MAGNITUDE = re.compile(
+    r"(?<![A-Za-z0-9])(?P<body>\d+(?:\.\d+)?(?:[\u5104\u4e07\u5343]\d*)+)"
+    r"(?P<unit>\u79d2\u9593|\u79d2|\u30bf\u30fc\u30f3|\u56de|\u500d)?"
 )
 _UNITY = re.compile(
-    r"<(?P<close>/)?(?P<name>color|size|b|i|material|quad|ruby|rt|rb|sprite|br|link|align|alpha|indent|line-height|margin|mark|mspace|noparse|page|pos|rotate|s|u|sub|sup|voffset|width|cspace)(?P<attrs>(?:[ \t]+[^<>]*|=[^<>]*)?)\s*/?>",
+    "<(?P<close>/)?(?P<name>color|size|b|i|material|quad|ruby|rt|"
+    "rb|sprite|br|link|align|alpha|indent|line-height|margin|mark"
+    "|mspace|noparse|page|pos|rotate|s|u|sub|sup|voffset|width|cspace)"
+    "(?P<attrs>(?:[ \\t]+[A-Za-z_:][A-Za-z0-9_.:-]*[ \\t]*=[ \\t]*(?"
+    ":\\\"[^\\\"]*\\\"|'[^']*'|[^\\s<>/]+))*(?:=[^<>]*)?)"
+    r"[ \t]*(?P<slash>/)?>",
+    re.I,
+)
+_NGUI_MARKUP = re.compile(
+    r"\[(?:/?(?:b|i|u|s|sub|sup|c|url)(?:=[^\[\]]*)?|-|[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?)\]",
     re.I,
 )
 _BLOCKED_RANGES = (
@@ -119,15 +128,15 @@ def parse_json_payload(payload: str | bytes, *, expected_ids: set[str]) -> list[
             error_code="GATE_1_FAILED",
             detail={"gate_errors": raw_errors},
         )
-    fenced = _FENCE.fullmatch(text)
-    if fenced:
+    if text.lstrip().startswith("```"):
+        fenced = _FENCE.fullmatch(text)
+        if fenced is None:
+            raise WorkflowValidationError(
+                "Only one complete outer json fence is accepted.",
+                error_code="GATE_1_FAILED",
+                detail={"gate_errors": ["INVALID_JSON_FENCE"]},
+            )
         text = fenced.group(1)
-    elif "```" in text:
-        raise WorkflowValidationError(
-            "Only one complete outer json fence is accepted.",
-            error_code="GATE_1_FAILED",
-            detail={"gate_errors": ["INVALID_JSON_FENCE"]},
-        )
     try:
         data = json.loads(
             text,
@@ -209,8 +218,10 @@ def _tag_attribute_signature(text: str) -> Counter[tuple[str, str, str]]:
     for match in _UNITY.finditer(text):
         name = match.group("name").lower()
         attrs = match.group("attrs").strip()
-        raw = match.group(0)
-        if name == "br" and re.fullmatch(r"<br\s*/?>", raw, re.I) is None:
+        if name == "br" and not match.group("close") and not attrs:
+            tokens[("", "br", "")] += 1
+            continue
+        if name == "br" and (match.group("close") or attrs or match.group("slash")):
             continue
         # Canonicalize attribute whitespace but preserve attribute/value spelling.
         attrs = re.sub(r"\s*=\s*", "=", attrs)
@@ -220,7 +231,17 @@ def _tag_attribute_signature(text: str) -> Counter[tuple[str, str, str]]:
 
 
 def _check_braces(text: str) -> bool:
-    masked = _PLACEHOLDER.sub("", text)
+    valid = Counter(extract_placeholder_tokens(text))
+    masked_parts: list[str] = []
+    cursor = 0
+    for match in _PLACEHOLDER.finditer(text):
+        token = match.group(0)
+        if valid[token]:
+            masked_parts.append(text[cursor : match.start()])
+            cursor = match.end()
+            valid[token] -= 1
+    masked_parts.append(text[cursor:])
+    masked = "".join(masked_parts)
     return "{" in masked or "}" in masked
 
 
@@ -237,12 +258,10 @@ def _normalize_digits(text: str) -> str:
 
 def _numeric_multiset(text: str, configs: dict[str, Any]) -> Counter[tuple[Decimal | None, str]]:
     original_text = text
-    text = _UNITY.sub(" ", text)
-    text = _COLOR_MARKUP.sub(" ", text)
-    text = _PLACEHOLDER.sub(" ", text)
-    for placeholder in extract_placeholder_tokens(text):
-        text = text.replace(placeholder, " ")
-    source = _normalize_digits(text)
+    clean_text = _PLACEHOLDER.sub(
+        " ", _NGUI_MARKUP.sub(" ", _COLOR_MARKUP.sub(" ", _UNITY.sub(" ", text)))
+    )
+    source = _normalize_digits(clean_text)
     synonyms = configs.get("unit_synonyms", {})
     aliases: list[tuple[str, str]] = []
     for kind, key in (
@@ -254,19 +273,64 @@ def _numeric_multiset(text: str, configs: dict[str, Any]) -> Counter[tuple[Decim
     ):
         aliases.extend((str(term), kind) for term in synonyms.get(key, []))
     aliases.sort(key=lambda item: (-len(item[0]), item[0].casefold()))
-    units = {alias.casefold(): kind for alias, kind in aliases}
+    aliases.sort(key=lambda item: (-len(item[0]), item[0].casefold()))
     tokens: Counter[tuple[Decimal | None, str]] = Counter()
-    for placeholder in extract_placeholder_tokens(original_text):
-        position = original_text.find(placeholder)
-        tail = original_text[position + len(placeholder) :].lstrip()
-        if tail.startswith(("%", "\uff05")):
+    consumed: list[tuple[int, int]] = []
+
+    def alias_after(value: str) -> tuple[str, str, int] | None:
+        leading = len(value) - len(value.lstrip())
+        tail = value[leading:]
+        for alias, kind in aliases:
+            candidate = tail[: len(alias)]
+            if candidate.casefold() != alias.casefold():
+                continue
+            if alias.isascii() and alias[-1:].isalnum():
+                following = tail[len(alias) : len(alias) + 1]
+                if following and following[0].isascii() and following[0].isalnum():
+                    continue
+            return alias, kind, leading + len(alias)
+        return None
+
+    # Real placeholder occurrences must be walked by span; repeated identical tokens can
+    # bind to different adjacent units and must not share the first occurrence's tail.
+    remaining_placeholders = Counter(extract_placeholder_tokens(original_text))
+    for placeholder in _PLACEHOLDER.finditer(original_text):
+        token = placeholder.group(0)
+        if not remaining_placeholders[token]:
+            continue
+        remaining_placeholders[token] -= 1
+        tail = original_text[placeholder.end() :]
+        if tail.lstrip().startswith(("%", "\uff05")):
             tokens[(None, "percent")] += 1
             continue
-        for alias, kind in aliases:
-            if tail[: len(alias)].casefold() == alias.casefold():
-                tokens[(None, kind)] += 1
-                break
-    consumed: list[tuple[int, int]] = []
+        match = alias_after(tail)
+        if match:
+            alias, kind, _length = match
+            if alias.casefold() == "times":
+                kind = "multiplier_or_count"
+            tokens[(None, kind)] += 1
+
+    compound_spans: list[tuple[int, int]] = []
+    for compound in _JP_MAGNITUDE.finditer(source):
+        body = compound.group("body")
+        value = Decimal(0)
+        scales = {
+            "\u5104": Decimal(100000000),
+            "\u4e07": Decimal(10000),
+            "\u5343": Decimal(1000),
+        }
+        for segment in re.finditer(r"(\d+(?:\.\d+)?)([\u5104\u4e07\u5343]?)", body):
+            part = Decimal(segment.group(1))
+            scale = scales.get(segment.group(2), Decimal(1))
+            value += part * scale
+        unit_text = compound.group("unit") or ""
+        unit = next(
+            (kind for alias, kind in aliases if alias == unit_text and unit_text),
+            "dimensionless",
+        )
+        tokens[(value, unit)] += 1
+        compound_spans.append(compound.span())
+
     # Prefix multiplier tokens; the left boundary deliberately prevents parsing 0x1F as x1.
     for prefix in ("x", "\u00d7"):
         for prefixed in re.finditer(
@@ -278,29 +342,22 @@ def _numeric_multiset(text: str, configs: dict[str, Any]) -> Counter[tuple[Decim
                 pass
             consumed.append(prefixed.span())
     for match in _NUM.finditer(source):
-        if any(begin <= match.start() < end for begin, end in consumed):
+        if any(begin <= match.start() < end for begin, end in consumed + compound_spans):
             continue
         raw_num = match.group(1).replace(",", "")
         end = match.end()
         tail = source[end:]
-        unit = ""
-        if tail.lstrip().casefold().startswith("times"):
-            unit = "times"
-        for alias, _kind in () if unit else aliases:
-            if tail[: len(alias)].casefold() == alias.casefold():
-                unit = alias
-                break
-            stripped = tail.lstrip()
-            if stripped[: len(alias)].casefold() == alias.casefold():
-                unit = alias
-                break
+        ordinal_suffix = re.match(r"(st|nd|rd|th)\b", tail, re.I)
+        if ordinal_suffix:
+            consumed.append((match.start(), end + ordinal_suffix.end()))
+            continue
+        alias_match = alias_after(tail)
+        unit, unit_kind, unit_length = alias_match if alias_match else ("", "", 0)
         immediate_letters = re.match(r"[A-Za-z]+", tail)
         if immediate_letters and not unit:
-            ordinal = re.match(r"(?:st|nd|rd|th)\b", tail, re.I)
-            if ordinal is None:
-                consumed.append(match.span())
-                continue
-        kind = units.get(unit.casefold(), "dimensionless") if unit else "dimensionless"
+            consumed.append(match.span())
+            continue
+        kind = unit_kind if unit else "dimensionless"
         try:
             value = Decimal(raw_num)
         except InvalidOperation:
@@ -312,7 +369,7 @@ def _numeric_multiset(text: str, configs: dict[str, Any]) -> Counter[tuple[Decim
             consumed.append(match.span())
             continue
         tokens[(value, kind)] += 1
-        consumed.append(match.span())
+        consumed.append((match.start(), end + unit_length))
     ordinal_words = {
         "first": 1,
         "second": 2,
@@ -326,10 +383,17 @@ def _numeric_multiset(text: str, configs: dict[str, Any]) -> Counter[tuple[Decim
         "tenth": 10,
     }
     for word in re.finditer(
-        r"(?<![A-Za-z0-9])(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)(?![A-Za-z0-9])",
+        (
+            "(?<![A-Za-z0-9])(?:first|second|third|fourth|fifth|sixth|sev"
+            "enth|eighth|ninth|tenth)(?![A-Za-z0-9])"
+        ),
         source,
         re.I,
     ):
+        if any(start <= word.start() < stop for start, stop in consumed):
+            continue
+        if re.search(r"\b(?:per|every)\s+$", source[: word.start()], re.I):
+            continue
         ordinal = ordinal_words[word.group(0).casefold()]
         tokens[(Decimal(ordinal), "ordinal")] += 1
     # Digit and word ordinals share an ordinal kind; 1\u756a\u76ee maps to first/1st.
@@ -347,49 +411,28 @@ def _numeric_multiset(text: str, configs: dict[str, Any]) -> Counter[tuple[Decim
             tokens[base] -= 1
             if not tokens[base]:
                 del tokens[base]
-    # Deterministic common multi-part suffix forms: 1\u4e075000 -> 15000,
-    # with thousand/hundred-million forms handled by the same arithmetic.
-    suffixes = (
-        ("\u5104", Decimal(100000000)),
-        ("\u4e07", Decimal(10000)),
-        ("\u5343", Decimal(1000)),
-    )
-    for suffix, scale in suffixes:
-        pattern = rf"(?<!\d)(\d+){suffix}(\d+)?"
-        for match in re.finditer(pattern, source):
-            tokens[
-                (Decimal(match.group(1)) * scale + Decimal(match.group(2) or 0), "dimensionless")
-            ] += 1
-            # Remove ordinary tokens consumed by this compound.
-            for raw_match in list(_NUM.finditer(source)):
-                if match.start() <= raw_match.start() < match.end():
-                    key = (Decimal(raw_match.group(1).replace(",", "")), "dimensionless")
-                    if tokens[key]:
-                        tokens[key] -= 1
-                        if not tokens[key]:
-                            del tokens[key]
     return tokens
 
 
 def _compare_counters(source: Counter, target: Counter) -> bool:
-    # Resolve ambiguous English "times" only against unmatched equal-value count/multiplier tokens.
+    source = Counter(source)
+    target = Counter(target)
+    # Resolve every ambiguous "times" token against the remaining matching kind multiset.
     for (value, kind), count in list(target.items()):
         if kind != "multiplier_or_count":
             continue
         remaining = count
-        resolved: str | None = None
         for candidate in ("multiplier", "count"):
             available = source[(value, candidate)] - target[(value, candidate)]
             used = min(remaining, max(0, available))
             remaining -= used
             if used:
-                resolved = candidate
+                target[(value, candidate)] += used
             if remaining == 0:
                 break
         if remaining:
             return False
         del target[(value, kind)]
-        target[(value, resolved or "multiplier")] += count
     return source == target
 
 
@@ -410,20 +453,21 @@ def _gate4(text: str, config: dict[str, Any]) -> list[str]:
         (0xFF66, 0xFF9F),
         (0x1AFF0, 0x1B16F),
     )
-    allowed_chars: set[str] = set()
-    for token in allowed_tokens:
-        for char in token:
-            cp = ord(char)
-            if unicodedata.category(char)[0] in {"P", "S"} and not any(
-                start <= cp <= end for start, end in script_ranges
-            ):
-                allowed_chars.add(char)
+    allowed_spans = [
+        (match.start(), match.end())
+        for token in allowed_tokens
+        if token
+        for match in re.finditer(re.escape(token), text)
+    ]
     failures: list[str] = []
-    for char in text:
+    for index, char in enumerate(text):
         cp = ord(char)
         blocked = any(start <= cp <= end for start, end in _BLOCKED_RANGES)
         is_punctuation_symbol = unicodedata.category(char)[0] in {"P", "S"}
-        exempt = (cp in allowed_points and is_punctuation_symbol) or char in allowed_chars
+        token_exempt = any(begin <= index < end for begin, end in allowed_spans)
+        exempt = (cp in allowed_points and is_punctuation_symbol) or (
+            token_exempt and is_punctuation_symbol
+        )
         if (
             blocked
             and exempt
@@ -460,28 +504,39 @@ def validate_candidate(
     if not tag_result.ok:
         errors.extend(f"G2_{item}" for item in tag_result.errors)
     if any(
-        match.group("name").lower() == "br"
-        and re.fullmatch(r"<br\s*/?>", match.group(0), re.I) is None
-        for match in _UNITY.finditer(translation)
+        re.fullmatch(r"<br\s*/?>", match.group(0), re.I) is None
+        for match in re.finditer(r"</?br(?:[ \t]+[^<>]*|=[^<>]*)?[ \t]*/?>", translation, re.I)
     ):
         errors.append("G2_BR_ATTRIBUTES_FORBIDDEN")
+    if _UNITY.sub("", translation) != translation:
+        # Dedicated validation rejects malformed closes and self-closing paired tags.
+        for match in _UNITY.finditer(translation):
+            name = match.group("name").lower()
+            if (match.group("close") and (match.group("attrs") or match.group("slash"))) or (
+                not match.group("close")
+                and match.group("slash")
+                and name not in {"quad", "sprite", "br", "page"}
+            ):
+                errors.append("G2_INVALID_UNITY_TAG_FORM")
+                break
     if _tag_attribute_signature(source_key_text) != _tag_attribute_signature(translation):
         errors.append("G2_UNITY_ATTRIBUTE_MISMATCH")
     if _check_braces(translation):
         errors.append("G2_STRAY_BRACE")
 
-    for label, value in (("source", source_key_text), ("translation", translation)):
-        for char in value:
-            cp = ord(char)
-            cat = unicodedata.category(char)
-            if (
-                0xD800 <= cp <= 0xDFFF
-                or cat == "Cf"
-                or (cat == "Cc" and char not in "\n\t")
-                or cp in (0x2028, 0x2029)
-            ):
-                errors.append(f"G3_UNSAFE_TEXT:{label}:U+{cp:04X}")
-                break
+    if not translation.strip():
+        errors.append("G3_EMPTY_TRANSLATION")
+    for char in translation:
+        cp = ord(char)
+        cat = unicodedata.category(char)
+        if (
+            0xD800 <= cp <= 0xDFFF
+            or cat in {"Cc", "Cf"}
+            and char not in "\n\t"
+            or cp in (0x2028, 0x2029)
+        ):
+            errors.append(f"G3_UNSAFE_TEXT:translation:U+{cp:04X}")
+            break
     try:
         encode_xuat_line(source_key_text, translation)
     except Exception as exc:
@@ -509,39 +564,66 @@ def validate_candidate(
         single_target_omission = single_target and _compare_counters(
             source_without_single_target, Counter(target_nums)
         )
-        if numeric_policy == "FAIL" and not single_target_omission:
+        source_nonordinal = Counter(
+            {key: count for key, count in source_nums.items() if key[1] != "ordinal"}
+        )
+        target_nonordinal = Counter(
+            {key: count for key, count in target_nums.items() if key[1] != "ordinal"}
+        )
+        ordinal_only_mismatch = source_nonordinal == target_nonordinal
+        if numeric_policy == "FAIL" and not single_target_omission and not ordinal_only_mismatch:
             errors.append(code)
         else:
             warnings.append(code)
 
     magnitude_policy = str(route.get("magnitude_policy", "WARN")).upper()
     source_tiers: Counter[str] = Counter()
-    magnitude_chars: set[str] = set()
-    classified_magnitude = False
-    for tier in glossary.get("magnitude_tiers", []):
+    magnitude_candidates: list[tuple[int, int, int, str]] = []
+    for tier_index, tier in enumerate(glossary.get("magnitude_tiers", [])):
         phrases = tier.get("source_jp", [])
         if isinstance(phrases, str):
             phrases = [phrases]
-        magnitude_chars.update(char for phrase in phrases for char in str(phrase))
-        excluded = [str(value) for value in tier.get("excluded_jp_compounds", [])]
-        allowed = [str(value) for value in tier.get("allowed_jp_compounds", [])]
-        phrase_match = any(str(phrase) in source_key_text for phrase in phrases)
-        excluded_match = any(value and value in source_key_text for value in excluded)
-        allowed_match = not allowed or any(value and value in source_key_text for value in allowed)
-        if phrase_match and not excluded_match and allowed_match:
-            source_tiers[str(tier.get("tier", ""))] += 1
-            classified_magnitude = True
-    if any(char in source_key_text for char in magnitude_chars) and not classified_magnitude:
+        for phrase in phrases:
+            phrase = str(phrase)
+            if not phrase:
+                continue
+            for match in re.finditer(re.escape(phrase), source_key_text):
+                magnitude_candidates.append(
+                    (match.start(), match.end(), tier_index, str(tier.get("tier", "")))
+                )
+    used_magnitude_spans: list[tuple[int, int]] = []
+    for start, end, _tier_index, tier_name in sorted(
+        magnitude_candidates, key=lambda item: (-(item[1] - item[0]), item[0], item[2])
+    ):
+        if any(start < old_end and end > old_start for old_start, old_end in used_magnitude_spans):
+            continue
+        source_tiers[tier_name] += 1
+        used_magnitude_spans.append((start, end))
+    markers = glossary.get("magnitude_markers", [])
+    if any(str(marker) in source_key_text for marker in markers) and not used_magnitude_spans:
         warnings.append("G5_UNKNOWN_MAGNITUDE_COMPOUND")
-    target_folded = translation.casefold()
+    target_folded = re.sub(
+        r"\s+",
+        " ",
+        _NGUI_MARKUP.sub(" ", _PLACEHOLDER.sub(" ", _UNITY.sub(" ", translation))),
+    ).casefold()
     target_tiers: Counter[str] = Counter()
-    for tier in glossary.get("magnitude_tiers", []):
+    target_candidates: list[tuple[int, int, int, str]] = []
+    for tier_index, tier in enumerate(glossary.get("magnitude_tiers", [])):
         for target in tier.get("target_en", []):
-            if re.search(
-                rf"(?<![A-Za-z0-9]){re.escape(str(target).casefold())}(?![A-Za-z0-9])",
-                target_folded,
-            ):
-                target_tiers[str(tier.get("tier", ""))] += 1
+            pattern = rf"(?<![A-Za-z0-9]){re.escape(str(target))}(?![A-Za-z0-9])"
+            target_candidates.extend(
+                (match.start(), match.end(), tier_index, str(tier.get("tier", "")))
+                for match in re.finditer(pattern, target_folded, re.I)
+            )
+    used_target_spans: list[tuple[int, int]] = []
+    for start, end, _tier_index, tier_name in sorted(
+        target_candidates, key=lambda item: (-(item[1] - item[0]), item[0], item[2])
+    ):
+        if any(start < old_end and end > old_start for old_start, old_end in used_target_spans):
+            continue
+        target_tiers[tier_name] += 1
+        used_target_spans.append((start, end))
     if source_tiers != target_tiers:
         if magnitude_policy == "FAIL":
             errors.append("G5_MAGNITUDE_TIER_MISMATCH")
@@ -549,7 +631,7 @@ def validate_candidate(
             warnings.append("G5_MAGNITUDE_TIER_MISMATCH")
 
     budget = int(route.get("min_ui_char_budget", rules.get("default_min_ui_char_budget", 120)))
-    has_field_route = any(
+    has_field_route = source_table in rules.get("tables", {}) or any(
         rule.get("source_table") == source_table and rule.get("field_path") in {field_path, "*"}
         for rule in rules.get("rules", [])
     )

@@ -15,7 +15,7 @@ _PLACEHOLDER_PATTERN = re.compile(
     r"|(?<!\{)\{[0-9A-Za-z_]+(?::[^}]*)?\}(?!\})"
     r"|%%"
     r"|(?<![0-9])%(?:\d+\$)?[-+0#]*(?:\d+)?(?:\.\d+)?[sdifuxX](?![A-RT-Za-rt-z])"
-    r"|(?<![0-9])%(?:\d+\$)?[-+0#]* (?:\d+)?(?:\.\d+)?[sdifuxX](?![A-Za-z])",
+    r"|(?<![0-9])%(?:\d+\$)?[-+0# ]*(?:\d+)?(?:\.\d+)?[sdifuxX](?![A-Za-z])",
     re.ASCII,
 )
 
@@ -24,8 +24,9 @@ _PLACEHOLDER_PATTERN = re.compile(
 # `[-]`, and `[RRGGBB]`/`[RRGGBBAA]` color markers.
 _TAG_PATTERN = re.compile(
     r"</?(?:color|size|b|i|material|quad|ruby|rt|rb|sprite|br|link|align|alpha|indent|"
-    r"line-height|margin|mark|mspace|noparse|page|pos|rotate|s|u|sub|sup|voffset|"
-    r"width|cspace)(?:[ \t]+[^<>]*|=[^<>]*)?\s*/?>"
+    r"line-height|margin|mark|mspace|noparse|page|pos|rotate|s|u|sub|sup|voffset|width|cspace)"
+    r"(?:[ \t]+[A-Za-z_:][A-Za-z0-9_.:-]*[ \t]*=[ \t]*(?:\"[^\"]*\"|'[^']*'|[^\s<>/]+))*"
+    r"(?:=[^<>]*)?[ \t]*/?>"
     r"|\[(?:/?(?:b|i|u|s|sub|sup|c|url)(?:=[^\[\]]*)?|-|[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?)\]",
     re.IGNORECASE,
 )

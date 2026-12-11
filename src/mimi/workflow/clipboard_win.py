@@ -5,6 +5,7 @@ from __future__ import annotations
 import ctypes
 import sys
 import time
+from ctypes import wintypes
 
 from mimi.exit_codes import CliUsageError
 
@@ -16,25 +17,30 @@ def copy_text(text: str) -> None:
         )
     if "\x00" in text:
         raise CliUsageError("Clipboard text may not contain NUL.", error_code="CLIPBOARD_NUL")
+    try:
+        payload = text.encode("utf-16-le", errors="strict") + b"\x00\x00"
+    except UnicodeEncodeError as exc:
+        raise CliUsageError(
+            "Clipboard text contains an unpaired surrogate.", error_code="CLIPBOARD_TEXT_INVALID"
+        ) from exc
     user32 = ctypes.WinDLL("user32", use_last_error=True)
     kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
     user32.OpenClipboard.argtypes = [ctypes.c_void_p]
-    user32.OpenClipboard.restype = ctypes.c_bool
+    user32.OpenClipboard.restype = wintypes.BOOL
     user32.EmptyClipboard.argtypes = []
-    user32.EmptyClipboard.restype = ctypes.c_bool
-    user32.SetClipboardData.argtypes = [ctypes.c_uint, ctypes.c_void_p]
+    user32.EmptyClipboard.restype = wintypes.BOOL
+    user32.SetClipboardData.argtypes = [wintypes.UINT, wintypes.HANDLE]
     user32.SetClipboardData.restype = ctypes.c_void_p
     user32.CloseClipboard.argtypes = []
-    user32.CloseClipboard.restype = ctypes.c_bool
+    user32.CloseClipboard.restype = wintypes.BOOL
     kernel32.GlobalAlloc.argtypes = [ctypes.c_uint, ctypes.c_size_t]
     kernel32.GlobalAlloc.restype = ctypes.c_void_p
     kernel32.GlobalLock.argtypes = [ctypes.c_void_p]
     kernel32.GlobalLock.restype = ctypes.c_void_p
     kernel32.GlobalUnlock.argtypes = [ctypes.c_void_p]
-    kernel32.GlobalUnlock.restype = ctypes.c_bool
+    kernel32.GlobalUnlock.restype = wintypes.BOOL
     kernel32.GlobalFree.argtypes = [ctypes.c_void_p]
     kernel32.GlobalFree.restype = ctypes.c_void_p
-    payload = text.encode("utf-16-le", errors="strict") + b"\x00\x00"
     handle = kernel32.GlobalAlloc(0x0002, len(payload))  # GMEM_MOVEABLE
     if not handle:
         raise CliUsageError(

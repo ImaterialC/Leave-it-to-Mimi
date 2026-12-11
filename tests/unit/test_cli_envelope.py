@@ -571,3 +571,47 @@ def test_cli_json_unexpected_exception_emits_exit_1(monkeypatch, capsys) -> None
     assert payload["exit_code"] == 1
     assert payload["ok"] is False
     assert payload["errors"][0]["code"] == "INTERNAL_ERROR"
+
+
+def test_stage4_status_counts_and_nested_usage_labels_are_additive(tmp_path: Path) -> None:
+    workspace = tmp_path / "stage4_status"
+    rc, initialized = _run_mimi(
+        "--json", "--workspace", str(workspace), "init"
+    )
+    assert rc == ExitCode.OK
+    assert initialized["summary"]["schema_version"] == "0005"
+
+    rc, status = _run_mimi("--json", "--workspace", str(workspace), "status")
+    assert rc == ExitCode.OK
+    assert "schema_version" in status["summary"]
+    assert "snapshots_by_status" in status["summary"]
+    assert status["summary"]["stage4"]["compiled_rows"] == 0
+    assert status["summary"]["stage4"]["batches_open"] == 0
+
+    rc, error = _run_mimi(
+        "--json",
+        "--workspace",
+        str(workspace),
+        "batch",
+        "import",
+        "--batch-id",
+        "1",
+    )
+    assert rc == ExitCode.CLI_USAGE_ERROR
+    assert error["command"] == "batch import"
+
+
+def test_approve_batch_id_zero_is_not_treated_as_missing(tmp_path: Path) -> None:
+    workspace = tmp_path / "approve_zero"
+    rc, _ = _run_mimi("--json", "--workspace", str(workspace), "init")
+    assert rc == ExitCode.OK
+    rc, error = _run_mimi(
+        "--json",
+        "--workspace",
+        str(workspace),
+        "approve",
+        "--batch-id",
+        "0",
+    )
+    assert rc == ExitCode.CLI_USAGE_ERROR
+    assert error["command"] == "approve"

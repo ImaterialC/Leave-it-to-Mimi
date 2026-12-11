@@ -98,8 +98,6 @@ def format_record_key(
 def compute_entry_id(source_table: str, record_key: str, field_path: str) -> str:
     """Return the deterministic SHA-256 entry_id matching Kyouka byte-for-byte."""
     if not source_table or not record_key or not field_path:
-        raise ValueError(
-            "source_table, record_key, and field_path must all be non-empty strings."
-        )
+        raise ValueError("source_table, record_key, and field_path must all be non-empty strings.")
     identity = "|".join((source_table, record_key, field_path))
     return hashlib.sha256(identity.encode("utf-8")).hexdigest()

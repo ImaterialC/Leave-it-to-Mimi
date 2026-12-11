@@ -53,9 +53,27 @@ Workflow error codes include `BATCH_NOT_IMPORTABLE`, `BATCH_SNAPSHOT_SUPERSEDED`
 `BATCH_PIN_STALE`, `RETRY_FLAG_REQUIRED`, `RETRY_CAP_EXCEEDED`,
 `REVIEW_STATE_INVALID`, `REVIEW_VALIDATION_FAILED`, `VALIDATION_WAIVER_INVALID`,
 `APPROVAL_ENTRY_NOT_CURRENT`, `VALIDATOR_POLICY_STALE`,
-`ENTRY_ABSENT_IN_CURRENT_SNAPSHOT`, `EXTERNAL_INDEX_EMPTY`, and `TL_INDEX_STALE`.
+`ENTRY_ABSENT_IN_CURRENT_SNAPSHOT`, `EXTERNAL_INDEX_EMPTY`, `TL_INDEX_STALE`,
+`GATE_1_FAILED`, `GATE_2_FAILED`, `GATE_3_FAILED`, `GATE_4_FAILED`,
+`GATE_5_FAILED`, `GATE_6_FAILED`, `GATE_7_FAILED`, `PAYLOAD_TOO_LARGE`,
+`WORKFLOW_INPUT_UNREADABLE`, `BATCH_PARTIAL_VALIDATION_FAILED`,
+`OVERSIZED_ENTRY_MANUAL_REQUIRED`, `UNENCODABLE_KEY_SKIPPED`,
+`BATCH_ITEM_BECAME_INELIGIBLE`, `HUMAN_RESOLUTION_REQUIRED`,
+`BATCH_ARTIFACT_REPLACE_FAILED`, `BATCH_CONFIG_DRIFT`,
+`CLIPBOARD_PACKS_SKIPPED`, `CLIPBOARD_NO_BATCH`,
+`ENTRY_ABSENT_IN_CURRENT_SNAPSHOT`, and `APPROVAL_POLICY_STALE`.
 The existing `status` summary keys remain stable; Stage 4 workflow and `v_compiled`
 counts are additive.
+
+Operational notes:
+
+- `--config-dir` changes the gate-affecting policy inputs. Imported revisions pin the
+  resulting `validator_policy_sha256`; approval checks that pin against the active
+  configuration.
+- If an entry in a batch is reviewed outside its batch, cancel the batch before using
+  single-entry approval so batch pins and membership remain consistent.
+- An all-`SKIPPED` imported batch is a no-op for approval. Retire it with
+  `mimi batch cancel --batch-id ID --reason TEXT`.
 
 ## Producer Handshake (Master DB Read-Only Safety)
 Because Mimi opens Master DB inputs strictly via SQLite URI `?mode=ro&immutable=1` (`PRAGMA query_only = ON`), upstream producers (including Kyouka) MUST:

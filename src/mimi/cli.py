@@ -663,12 +663,36 @@ def _workflow_db(args: argparse.Namespace):
     )
 
 
+def _read_workflow_input(path: Path) -> bytes:
+    try:
+        safe = reject_link_components(path)
+        if not safe.is_file():
+            raise OSError("input is not a regular file")
+        if safe.stat().st_size > 8 * 1024 * 1024:
+            from mimi.exit_codes import WorkflowValidationError
+
+            raise WorkflowValidationError(
+                "Workflow input exceeds 8 MiB.",
+                error_code="PAYLOAD_TOO_LARGE",
+                detail={"max_bytes": 8 * 1024 * 1024},
+            )
+        return safe.read_bytes()
+    except MimiError:
+        raise
+    except OSError as exc:
+        raise CliUsageError(
+            f"Cannot read workflow input {path}: {exc}", error_code="WORKFLOW_INPUT_UNREADABLE"
+        ) from exc
+
+
 def _cmd_batch_create(args: argparse.Namespace):
     if args.clipboard and sys.platform != "win32":
         raise CliUsageError(
             "Clipboard support is available only on Windows.", error_code="PLATFORM_UNSUPPORTED"
         )
-    config = load_workflow_configs(args.config_dir)
+    config = load_workflow_configs(
+        args.config_dir, quarantine_dir=Path(args.workspace) / "quarantine"
+    )
     conn = _workflow_db(args)
     staged = []
     try:
@@ -683,23 +707,52 @@ def _cmd_batch_create(args: argparse.Namespace):
             max_batches=args.max_batches,
         )
         conn.execute("COMMIT")
-        finish_batch_artifacts(staged)
+        try:
+            finish_batch_artifacts(staged)
+        except OSError as exc:
+            warnings.append(
+                {
+                    "code": "BATCH_ARTIFACT_REPLACE_FAILED",
+                    "message": (
+                        "Batch was committed but artifact replacement failed; "
+                        "regenerate with batch status."
+                    ),
+                    "detail": {"error": str(exc)},
+                }
+            )
     except Exception:
         if conn.in_transaction:
             conn.execute("ROLLBACK")
+        for temp_path, _target_path in staged:
+            temp_path.unlink(missing_ok=True)
         raise
     finally:
         conn.close()
-    if args.clipboard and summary.get("batches_created"):
-        if len(summary["batches_created"]) != 1:
+    if args.clipboard:
+        if not summary.get("batches_created"):
             warnings.append(
                 {
-                    "code": "CLIPBOARD_REQUIRES_SINGLE_BATCH",
-                    "message": "Use --clipboard with exactly one created batch.",
+                    "code": "CLIPBOARD_NO_BATCH",
+                    "message": "No batch was created; clipboard was not changed.",
                     "detail": {},
                 }
             )
         else:
+            if len(summary["batches_created"]) > 1:
+                warnings.append(
+                    {
+                        "code": "CLIPBOARD_PACKS_SKIPPED",
+                        "message": (
+                            "Copied the first deterministic batch; "
+                            "remaining packs were not copied."
+                        ),
+                        "detail": {
+                            "skipped_batch_ids": [
+                                b["batch_id"] for b in summary["batches_created"][1:]
+                            ]
+                        },
+                    }
+                )
             from mimi.workflow.clipboard_win import copy_text
 
             batch_path = (
@@ -713,13 +766,15 @@ def _cmd_batch_create(args: argparse.Namespace):
 
 
 def _cmd_batch_import(args: argparse.Namespace):
-    config = load_workflow_configs(args.config_dir)
+    config = load_workflow_configs(
+        args.config_dir, quarantine_dir=Path(args.workspace) / "quarantine"
+    )
     conn = _workflow_db(args)
     try:
         summary, warnings, artifacts = import_batch(
             conn,
             batch_id=args.batch_id,
-            payload=reject_link_components(args.input).read_bytes(),
+            payload=_read_workflow_input(args.input),
             origin=args.origin,
             retry=args.retry,
             config=config,
@@ -733,11 +788,20 @@ def _cmd_batch_import(args: argparse.Namespace):
 
 
 def _cmd_batch_status(args: argparse.Namespace):
+    config = (
+        load_workflow_configs(args.config_dir, quarantine_dir=Path(args.workspace) / "quarantine")
+        if args.regenerate_artifacts
+        else None
+    )
     conn = _workflow_db(args)
+    staged = []
     try:
         if args.regenerate_artifacts:
             conn.execute("BEGIN IMMEDIATE")
-        sql = "SELECT batch_id,snapshot_id,scope_key,status,retry_count,prompt_sha256 FROM batches"
+        sql = (
+            "SELECT batch_id,snapshot_id,scope_key,status,retry_count,pro"
+            "mpt_sha256,manifest_path,unit_id,category FROM batches"
+        )
         rows = conn.execute(
             sql + (" WHERE batch_id=?" if args.batch_id is not None else "") + " ORDER BY batch_id",
             ((args.batch_id,) if args.batch_id is not None else ()),
@@ -753,6 +817,9 @@ def _cmd_batch_status(args: argparse.Namespace):
                             "status",
                             "retry_count",
                             "prompt_sha256",
+                            "manifest_path",
+                            "unit_id",
+                            "category",
                         ),
                         row,
                         strict=True,
@@ -764,27 +831,91 @@ def _cmd_batch_status(args: argparse.Namespace):
         warnings = []
         if args.regenerate_artifacts:
             from mimi.state.transitions import record_state_event
+            from mimi.workflow.batch_builder import _canonical_json, _write_after_commit
+            from mimi.workflow.glossary_matcher import filtered_glossary
 
             for row in rows:
-                batch_id, _snapshot, _scope, status, _retry, old_hash = row
-                manifest_row = conn.execute(
-                    "SELECT manifest_path FROM batches WHERE batch_id=?", (batch_id,)
-                ).fetchone()
-                prompt = Path(manifest_row[0]).parent / "prompt_translate_gemini.md"
-                try:
-                    raw_prompt = prompt.read_bytes()
-                except OSError:
-                    warnings.append(
+                (
+                    batch_id,
+                    snapshot,
+                    scope,
+                    status,
+                    _retry,
+                    old_hash,
+                    manifest_raw,
+                    unit_id,
+                    category,
+                ) = row
+                manifest_path = reject_link_components(Path(manifest_raw))
+                batch_items = conn.execute(
+                    """SELECT bi.entry_id,bi.source_version_id,bi.context_sha256,bi.item_order,
+                              bi.status,bi.revision_id,bi.validation_report_json,sv.key_text
+                       FROM batch_items bi JOIN source_versions sv ON sv.entry_id=bi.entry_id
+                        AND sv.source_version_id=bi.source_version_id
+                       WHERE bi.batch_id=? ORDER BY bi.item_order""",
+                    (batch_id,),
+                ).fetchall()
+                manifest = {
+                    "batch_id": batch_id,
+                    "snapshot_id": snapshot,
+                    "scope_key": scope,
+                    "items": [
                         {
-                            "code": "BATCH_ARTIFACT_MISSING",
-                            "message": "Batch prompt artifact is missing.",
-                            "detail": {"batch_id": batch_id},
+                            "entry_id": item[0],
+                            "source_version_id": item[1],
+                            "context_sha256": item[2],
+                            "item_order": item[3],
                         }
+                        for item in batch_items
+                    ],
+                }
+                glossary_items = filtered_glossary(
+                    [str(item[7]) for item in batch_items], config["glossary"]
+                )
+                prompt_lines = [
+                    "Translate each entry. Return only a JSON array.",
+                    "",
+                    f"Scope: {scope}",
+                    "",
+                    "Voice card: Use the configured unit voice card.",
+                    "",
+                    "Glossary:",
+                    *[
+                        f"- {term.get('source_jp', '')} => {term.get('target_en', '')}"
+                        for term in glossary_items
+                    ],
+                    "",
+                    "Entries:",
+                ]
+                for item in batch_items:
+                    prompt_lines.extend([f"[{item[0]}] {item[7]}", "UI budget: 120"])
+                prompt_text = "\n".join(prompt_lines) + "\n"
+                new_hash = hashlib.sha256(prompt_text.encode("utf-8")).hexdigest()
+                staged.append(_write_after_commit(manifest_path, _canonical_json(manifest) + "\n"))
+                staged.append(
+                    _write_after_commit(
+                        manifest_path.parent / "prompt_translate_gemini.md", prompt_text
                     )
-                    continue
-                new_hash = hashlib.sha256(raw_prompt).hexdigest()
+                )
+                if status == "REPAIR_NEEDED":
+                    failures = [item for item in batch_items if item[4] == "FAILED"]
+                    repair = (
+                        "Repair only these failed entries and return the exact JSON "
+                        "response shape.\n\n"
+                    )
+                    repair += "\n".join(
+                        f"[{item[0]}] {item[6] or 'GATE_FAILURE'}" for item in failures
+                    )
+                    staged.append(
+                        _write_after_commit(
+                            manifest_path.parent / "repair_prompt.md", repair + "\n"
+                        )
+                    )
                 conn.execute(
-                    "UPDATE batches SET prompt_sha256=?,updated_at=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE batch_id=?",
+                    (
+                        "UPDATE batches SET prompt_sha256=?,updated_at=strftime('%Y-%"
+                        "m-%dT%H:%M:%SZ','now') WHERE batch_id=?"
+                    ),
                     (new_hash, batch_id),
                 )
                 record_state_event(
@@ -806,9 +937,33 @@ def _cmd_batch_status(args: argparse.Namespace):
                         }
                     )
             conn.execute("COMMIT")
+            try:
+                finish_batch_artifacts(staged)
+            except OSError as exc:
+                warnings.append(
+                    {
+                        "code": "BATCH_ARTIFACT_REPLACE_FAILED",
+                        "message": (
+                            "Database status is current but artifacts need another "
+                            "regeneration attempt."
+                        ),
+                        "detail": {"error": str(exc)},
+                    }
+                )
+            summary["batches"] = [
+                {
+                    **batch,
+                    "prompt_sha256": conn.execute(
+                        "SELECT prompt_sha256 FROM batches WHERE batch_id=?", (batch["batch_id"],)
+                    ).fetchone()[0],
+                }
+                for batch in summary["batches"]
+            ]
     except Exception:
         if conn.in_transaction:
             conn.execute("ROLLBACK")
+        for temp, _target in staged:
+            temp.unlink(missing_ok=True)
         raise
     finally:
         conn.close()
@@ -833,11 +988,15 @@ def _cmd_batch_cancel(args: argparse.Namespace):
                 "Batch cannot be cancelled in this state.", error_code="BATCH_NOT_CANCELLABLE"
             )
         conn.execute(
-            "UPDATE batch_items SET status='SKIPPED' WHERE batch_id=? AND status IN ('PENDING','FAILED')",
+            "UPDATE batch_items SET status='SKIPPED' WHERE batch_id=? "
+            "AND status IN ('PENDING','FAILED')",
             (args.batch_id,),
         )
         conn.execute(
-            "UPDATE batches SET status='CANCELLED',updated_at=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE batch_id=?",
+            (
+                "UPDATE batches SET status='CANCELLED',updated_at=strftime('%"
+                "Y-%m-%dT%H:%M:%SZ','now') WHERE batch_id=?"
+            ),
             (args.batch_id,),
         )
         from mimi.state.transitions import record_state_event
@@ -862,12 +1021,14 @@ def _cmd_batch_cancel(args: argparse.Namespace):
 
 
 def _cmd_review_import(args: argparse.Namespace):
-    config = load_workflow_configs(args.config_dir)
+    config = load_workflow_configs(
+        args.config_dir, quarantine_dir=Path(args.workspace) / "quarantine"
+    )
     conn = _workflow_db(args)
     try:
         summary, warnings = review_import(
             conn,
-            payload=reject_link_components(args.input).read_bytes(),
+            payload=_read_workflow_input(args.input),
             role=args.role,
             configs=config,
             batch_id=args.batch_id,
@@ -880,7 +1041,9 @@ def _cmd_review_import(args: argparse.Namespace):
 
 
 def _cmd_approve(args: argparse.Namespace):
-    config = load_workflow_configs(args.config_dir)
+    config = load_workflow_configs(
+        args.config_dir, quarantine_dir=Path(args.workspace) / "quarantine"
+    )
     conn = _workflow_db(args)
     approved = []
     summary = {}
@@ -907,7 +1070,7 @@ def _cmd_approve(args: argparse.Namespace):
                 policy_hash=validator_policy_sha256(config),
             )
             approved.append(args.entry_id)
-        elif args.batch_id:
+        elif args.batch_id is not None:
             if args.source_version_id or args.clean_only or args.spot_check_note:
                 raise CliUsageError(
                     "Batch approval does not accept entry or seed-run flags.",
@@ -967,7 +1130,9 @@ def _cmd_entry_presence(args: argparse.Namespace):
 def _cmd_tl_seed(args: argparse.Namespace):
     from mimi.xuat.indexer import fingerprint_tl_root, seed_from_external_keys
 
-    config = load_workflow_configs(args.config_dir)
+    config = load_workflow_configs(
+        args.config_dir, quarantine_dir=Path(args.workspace) / "quarantine"
+    )
     conn = _workflow_db(args)
     try:
         disk_fingerprint = fingerprint_tl_root(args.tl_root) if args.tl_root else None
@@ -981,13 +1146,26 @@ def _cmd_tl_seed(args: argparse.Namespace):
             expected_fingerprint=disk_fingerprint,
             recheck_drafted_seeds=bool(args.recheck_drafted_seeds),
         )
-        return report.to_summary_dict(), report.warnings, {"seed_run_id": report.seed_run_id}
+        return report.to_summary_dict(), report.warnings[:50], {"seed_run_id": report.seed_run_id}
     finally:
         conn.close()
 
 
 def _detect_command_label(argv: list[str]) -> str:
-    tokens = [tok for tok in argv if not tok.startswith("-")]
+    value_options = {"--workspace", "--state-db", "--config-dir"}
+    tokens: list[str] = []
+    skip_value = False
+    for token in argv:
+        if skip_value:
+            skip_value = False
+            continue
+        if token in value_options:
+            skip_value = True
+            continue
+        if token.startswith(tuple(f"{option}=" for option in value_options)):
+            continue
+        if not token.startswith("-"):
+            tokens.append(token)
     if not tokens:
         return "mimi"
     if tokens[0] in {"db", "batch", "review", "entry", "tl"} and len(tokens) >= 2:
@@ -1015,7 +1193,7 @@ def _emit_output(*, json_mode: bool, envelope: dict[str, Any]) -> None:
 
 def _sanitize_envelope(value: Any) -> Any:
     if isinstance(value, str):
-        return "".join("\ufffd" if 0xD800 <= ord(ch) <= 0xDFFF else ch for ch in value)
+        return "".join("[SURROGATE]" if 0xD800 <= ord(ch) <= 0xDFFF else ch for ch in value)
     if isinstance(value, list):
         return [_sanitize_envelope(item) for item in value]
     if isinstance(value, dict):

@@ -114,11 +114,7 @@ def decode_xuat_segment(raw: str) -> tuple[str, bool]:
                     ):
                         low_code = int(raw[i + 8 : i + 12], 16)
                         if 0xDC00 <= low_code <= 0xDFFF:
-                            scalar = (
-                                0x10000
-                                + ((codepoint - 0xD800) << 10)
-                                + (low_code - 0xDC00)
-                            )
+                            scalar = 0x10000 + ((codepoint - 0xD800) << 10) + (low_code - 0xDC00)
                             out.append(chr(scalar))
                             i += 12
                             continue

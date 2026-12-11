@@ -71,6 +71,29 @@ def test_hygiene_blocks_raw_jp_in_src_tests_scripts_config(tmp_path: Path) -> No
     assert all("[RAW_JP_LITERAL]" in v for v in violations)
 
 
+def test_workflow_config_ascii_is_strict_and_adapters_profile_is_not(tmp_path: Path) -> None:
+    hygiene = _load_hygiene_module()
+    (tmp_path / "config").mkdir()
+    (tmp_path / "src" / "mimi" / "workflow" / "config").mkdir(parents=True)
+    (tmp_path / "config" / "routing_rules.json").write_bytes(b'{"label":"\xc2\xa7"}')
+    (tmp_path / "config" / "adapters_derived_v1.json").write_bytes(b'{"label":"\xc2\xa7"}')
+    (tmp_path / "src" / "mimi" / "workflow" / "config" / "aliases.json").write_bytes(
+        b'{"label":"\xc2\xa7"}'
+    )
+    violations = hygiene.scan_repository(tmp_path)
+    assert sum("[NON_ASCII_WORKFLOW_CONFIG]" in item for item in violations) == 2
+    assert not any("adapters_derived_v1.json" in item for item in violations)
+
+
+def test_schemas_are_scanned_for_raw_japanese_literals(tmp_path: Path) -> None:
+    hygiene = _load_hygiene_module()
+    (tmp_path / "schemas").mkdir()
+    (tmp_path / "schemas" / "schema.json").write_text('{"text":"\u30c6"}', encoding="utf-8")
+    violations = hygiene.scan_repository(tmp_path)
+    assert len(violations) == 1
+    assert "[RAW_JP_LITERAL]" in violations[0]
+
+
 def test_hygiene_git_ls_files_z_preserves_leading_space_and_special_names(tmp_path: Path) -> None:
     hygiene = _load_hygiene_module()
     subprocess.run(["git", "init", str(tmp_path)], check=True, capture_output=True)

@@ -17,6 +17,7 @@ from mimi.exit_codes import CliUsageError, WorkflowValidationError
 from mimi.state.transitions import create_revision, transition_work_state
 from mimi.workflow.glossary_matcher import filtered_glossary, routing_for
 from mimi.workflow.validator import parse_json_payload, validate_candidate
+from mimi.xuat.codec import encode_xuat_segment
 
 
 def _canonical_json(value: Any) -> str:
@@ -48,26 +49,30 @@ def _prior_translation(
     conn: Any, entry_id: str, current_sv: int, current_snapshot: int
 ) -> tuple[str, str] | None:
     rows = conn.execute(
-        """
-        SELECT se.source_version_id, sv.key_text, ew.workflow_state, ew.selected_revision_id,
-               COALESCE((SELECT MAX(ev.event_id) FROM state_events AS ev
-                         WHERE ev.entity_type='entry_work'
-                           AND ev.entity_id = ew.entry_id || ':' || ew.source_version_id), 0) AS event_id,
-               r.revision_id, r.target_text
-        FROM snapshot_entries AS se
-        JOIN master_snapshots AS ms ON ms.snapshot_id = se.snapshot_id AND ms.status='COMPLETE'
-        JOIN source_versions AS sv ON sv.source_version_id=se.source_version_id AND sv.entry_id=se.entry_id
-        JOIN entry_work AS ew ON ew.entry_id=se.entry_id AND ew.source_version_id=se.source_version_id
-        LEFT JOIN revisions AS r ON r.revision_id=ew.selected_revision_id
-          AND r.entry_id=ew.entry_id AND r.source_version_id=ew.source_version_id
-        WHERE se.entry_id=? AND se.source_version_id != ? AND se.snapshot_id < ?
-          AND ew.workflow_state IN ('APPROVED','REVIEWED','DRAFTED')
-          AND ew.selected_revision_id IS NOT NULL
-        ORDER BY se.snapshot_id DESC,
-          CASE ew.workflow_state WHEN 'APPROVED' THEN 3 WHEN 'REVIEWED' THEN 2 ELSE 1 END DESC,
-          event_id DESC, r.revision_id DESC
-        LIMIT 1;
-        """,
+        (
+            "\n        SELECT se.source_version_id, sv.key_text, ew.workfl"
+            "ow_state, ew.selected_revision_id,\n               COALESCE(("
+            "SELECT MAX(ev.event_id) FROM state_events AS ev\n            "
+            "             WHERE ev.entity_type='entry_work'\n             "
+            "              AND ev.entity_id = ew.entry_id || ':' || ew.so"
+            "urce_version_id), 0) AS event_id,\n               r.revision_"
+            "id, r.target_text\n        FROM snapshot_entries AS se\n      "
+            "  JOIN master_snapshots AS ms ON ms.snapshot_id = se.snapsho"
+            "t_id AND ms.status='COMPLETE'\n        JOIN source_versions A"
+            "S sv ON sv.source_version_id=se.source_version_id AND sv.ent"
+            "ry_id=se.entry_id\n        JOIN entry_work AS ew ON ew.entry_"
+            "id=se.entry_id AND ew.source_version_id=se.source_version_id"
+            "\n        LEFT JOIN revisions AS r ON r.revision_id=ew.select"
+            "ed_revision_id\n          AND r.entry_id=ew.entry_id AND r.so"
+            "urce_version_id=ew.source_version_id\n        WHERE se.entry_"
+            "id=? AND se.source_version_id != ? AND se.snapshot_id < ?\n  "
+            "        AND ew.workflow_state IN ('APPROVED','REVIEWED','DRA"
+            "FTED')\n          AND ew.selected_revision_id IS NOT NULL\n   "
+            "     ORDER BY se.snapshot_id DESC,\n          CASE ew.workflo"
+            "w_state WHEN 'APPROVED' THEN 3 WHEN 'REVIEWED' THEN 2 ELSE 1"
+            " END DESC,\n          event_id DESC, r.revision_id DESC\n     "
+            "   LIMIT 1;\n        "
+        ),
         (entry_id, current_sv, current_snapshot),
     ).fetchone()
     return (str(rows[1]), str(rows[6])) if rows is not None and rows[6] is not None else None
@@ -98,31 +103,43 @@ def create_batches(
     active = {
         (str(row[0]), int(row[1]))
         for row in conn.execute(
-            """SELECT DISTINCT bi.entry_id, bi.source_version_id
-               FROM batches b JOIN batch_items bi ON bi.batch_id=b.batch_id
-               LEFT JOIN entry_work ew ON ew.entry_id=bi.entry_id AND ew.source_version_id=bi.source_version_id
-               WHERE b.snapshot_id=? AND (
-                 (b.status IN ('OPEN','REPAIR_NEEDED') AND bi.status IN ('PENDING','PASSED','FAILED'))
-                 OR (b.status='IMPORTED' AND bi.status='PASSED' AND ew.selected_revision_id=bi.revision_id)
-               );""",
+            (
+                "SELECT DISTINCT bi.entry_id, bi.source_version_id\n          "
+                "     FROM batches b JOIN batch_items bi ON bi.batch_id=b.bat"
+                "ch_id\n               LEFT JOIN entry_work ew ON ew.entry_id="
+                "bi.entry_id AND ew.source_version_id=bi.source_version_id\n  "
+                "             WHERE b.snapshot_id=? AND (\n                 (b"
+                ".status IN ('OPEN','REPAIR_NEEDED') AND bi.status IN ('PENDI"
+                "NG','PASSED','FAILED'))\n                 OR (b.status='IMPOR"
+                "TED' AND bi.status='PASSED' AND ew.selected_revision_id=bi.r"
+                "evision_id)\n               );"
+            ),
             (current,),
         ).fetchall()
     }
     rows = conn.execute(
-        """SELECT se.entry_id,se.source_version_id,se.context_sha256,se.routing_scope,
-                  sv.key_text,e.source_table,e.field_path,e.presence,e.compile_policy,ew.workflow_state
-           FROM snapshot_entries se
-           JOIN entries e ON e.entry_id=se.entry_id
-           JOIN source_versions sv ON sv.source_version_id=se.source_version_id AND sv.entry_id=se.entry_id
-           JOIN entry_work ew ON ew.entry_id=se.entry_id AND ew.source_version_id=se.source_version_id
-           WHERE se.snapshot_id=? AND e.presence='ACTIVE' AND e.compile_policy!='EXCLUDE'
-             AND ew.workflow_state IN ('UNTRANSLATED','NEEDS_RETRANSLATION','DRAFTED','FLAGGED')
-           ORDER BY e.entry_id;""",
+        (
+            "SELECT se.entry_id,se.source_version_id,se.context_sha256,se"
+            ".routing_scope,\n                  sv.key_text,e.source_table"
+            ",e.field_path,e.presence,e.compile_policy,ew.workflow_state\n"
+            "           FROM snapshot_entries se\n           JOIN entries "
+            "e ON e.entry_id=se.entry_id\n           JOIN source_versions "
+            "sv ON sv.source_version_id=se.source_version_id AND sv.entry"
+            "_id=se.entry_id\n           JOIN entry_work ew ON ew.entry_id"
+            "=se.entry_id AND ew.source_version_id=se.source_version_id\n "
+            "          WHERE se.snapshot_id=? AND e.presence='ACTIVE' AND"
+            " e.compile_policy!='EXCLUDE'\n             AND ew.workflow_st"
+            "ate IN ('UNTRANSLATED','NEEDS_RETRANSLATION','DRAFTED','FLAG"
+            "GED')\n           ORDER BY e.entry_id;"
+        ),
         (current,),
     ).fetchall()
     units: dict[str, list[int]] = defaultdict(list)
     for _sid, eid, uid in conn.execute(
-        "SELECT DISTINCT snapshot_id, entry_id, unit_id FROM entry_unit_links WHERE snapshot_id=? ORDER BY unit_id;",
+        (
+            "SELECT DISTINCT snapshot_id, entry_id, unit_id FROM entry_un"
+            "it_links WHERE snapshot_id=? ORDER BY unit_id;"
+        ),
         (current,),
     ).fetchall():
         units[str(eid)].append(int(uid))
@@ -135,8 +152,22 @@ def create_batches(
         if (eid, sv) in active:
             continue
         key = str(key)
-        if any(unicodedata_category_control(ch) for ch in key):
-            warnings.append({"code": "UNENCODABLE_KEY_SKIPPED", "entry_id": eid})
+        unsafe_key = any(
+            (unicodedata_category_control(ch) and ch not in "\n\t") or ch in "\r\u2028\u2029"
+            for ch in key
+        )
+        try:
+            encode_xuat_segment(key, field_name="key")
+        except (ValueError, UnicodeError):
+            unsafe_key = True
+        if unsafe_key:
+            warnings.append(
+                {
+                    "code": "UNENCODABLE_KEY_SKIPPED",
+                    "message": "Entry key cannot be safely encoded for XUAT.",
+                    "detail": {"entry_id": eid},
+                }
+            )
             continue
         route = routing_for(rules, str(table), str(field), str(scope))
         category = str(route.get("category", rules.get("default_category", "GENERAL")))
@@ -193,8 +224,13 @@ def create_batches(
                 warnings.append(
                     {
                         "code": "OVERSIZED_ENTRY_MANUAL_REQUIRED",
-                        "entry_id": item["entry_id"],
-                        "source_codepoints": length,
+                        "message": (
+                            "Entry exceeds the batch source length limit and needs manual handling."
+                        ),
+                        "detail": {
+                            "entry_id": item["entry_id"],
+                            "source_codepoints": length,
+                        },
                     }
                 )
                 continue
@@ -232,8 +268,10 @@ def create_batches(
             )
             source_texts.append(item["key_text"])
         inserted = conn.execute(
-            "INSERT INTO batches(snapshot_id,scope_key,unit_id,category,status,prompt_sha256,manifest_path,retry_count,created_at,updated_at) "
-            "VALUES(?,?,?,?, 'OPEN', ?, ?, 0, strftime('%Y-%m-%dT%H:%M:%SZ','now'), strftime('%Y-%m-%dT%H:%M:%SZ','now'));",
+            "INSERT INTO batches(snapshot_id,scope_key,unit_id,category,status,"
+            "prompt_sha256,manifest_path,retry_count,created_at,updated_at) "
+            "VALUES(?,?,?,?, 'OPEN', ?, ?, 0, strftime('%Y-%m-%dT%H:%M:%SZ','now'), "
+            "strftime('%Y-%m-%dT%H:%M:%SZ','now'));",
             (current, scope_key, uid, category, "pending", "pending"),
         )
         batch_id = int(inserted.lastrowid)
@@ -258,29 +296,37 @@ def create_batches(
                 "Glossary:",
             ]
         )
+        prompt_lines.extend(
+            f"- {term.get('source_jp', '')} => {term.get('target_en', '')}"
+            for term in glossary_rows
+        )
         sibling_examples: list[tuple[str, str]] = []
         for mapping in aliases.get("sibling_mappings", []):
             if uid is None or int(mapping.get("unit_id", -1)) != uid:
                 continue
             base_unit_id = int(mapping.get("base_unit_id", -1))
             example_rows = conn.execute(
-                """SELECT sv.key_text,r.target_text FROM entry_unit_links link
-                   JOIN snapshot_entries se ON se.snapshot_id=link.snapshot_id AND se.entry_id=link.entry_id
-                   JOIN source_versions sv ON sv.entry_id=se.entry_id AND sv.source_version_id=se.source_version_id
-                   JOIN entry_work ew ON ew.entry_id=se.entry_id AND ew.source_version_id=se.source_version_id
-                   JOIN revisions r ON r.revision_id=ew.selected_revision_id AND r.entry_id=ew.entry_id AND r.source_version_id=ew.source_version_id
-                   WHERE link.snapshot_id=? AND link.unit_id=? AND ew.workflow_state='APPROVED'
-                     AND r.validator_verdict='PASS' ORDER BY se.entry_id LIMIT 3""",
+                (
+                    "SELECT sv.key_text,r.target_text FROM entry_unit_links link\n"
+                    "                   JOIN snapshot_entries se ON se.snapshot_i"
+                    "d=link.snapshot_id AND se.entry_id=link.entry_id\n           "
+                    "        JOIN source_versions sv ON sv.entry_id=se.entry_id A"
+                    "ND sv.source_version_id=se.source_version_id\n               "
+                    "    JOIN entry_work ew ON ew.entry_id=se.entry_id AND ew.sou"
+                    "rce_version_id=se.source_version_id\n                   JOIN "
+                    "revisions r ON r.revision_id=ew.selected_revision_id AND r.e"
+                    "ntry_id=ew.entry_id AND r.source_version_id=ew.source_versio"
+                    "n_id\n                   WHERE link.snapshot_id=? AND link.un"
+                    "it_id=? AND ew.workflow_state='APPROVED'\n                   "
+                    "  AND r.validator_verdict='PASS' ORDER BY se.entry_id LIMIT "
+                    "3"
+                ),
                 (current, base_unit_id),
             ).fetchall()
             sibling_examples.extend((str(ex[0]), str(ex[1])) for ex in example_rows)
         if sibling_examples:
             prompt_lines.extend(["", "Base-unit sibling examples:"])
             prompt_lines.extend(f"- {key} => {target}" for key, target in sibling_examples)
-        prompt_lines.extend(
-            f"- {term.get('source_jp', '')} => {term.get('target_en', '')}"
-            for term in glossary_rows
-        )
         prompt_lines.extend(["", "Entries:"])
         for item in items:
             prompt_lines.append(f"[{item['entry_id']}] {item['key_text']}")
@@ -298,7 +344,11 @@ def create_batches(
         )
         for order, item in enumerate(items):
             conn.execute(
-                "INSERT INTO batch_items(batch_id,entry_id,source_version_id,context_sha256,item_order,status) VALUES(?,?,?,?,?,'PENDING')",
+                (
+                    "INSERT INTO batch_items(batch_id,entry_id,source_version_id,"
+                    "context_sha256,item_order,status) VALUES(?,?,?,?,?,'PENDING'"
+                    ")"
+                ),
                 (
                     batch_id,
                     item["entry_id"],
@@ -383,8 +433,20 @@ def import_batch(
                 (now, batch_id),
             )
             conn.execute(
-                "UPDATE batch_items SET status='SKIPPED' WHERE batch_id=? AND status IN ('PENDING','FAILED')",
+                "UPDATE batch_items SET status='SKIPPED' WHERE batch_id=? "
+                "AND status IN ('PENDING','FAILED')",
                 (batch_id,),
+            )
+            from mimi.state.transitions import record_state_event
+
+            record_state_event(
+                conn,
+                entity_type="batch",
+                entity_id=str(batch_id),
+                from_state=str(batch[1]),
+                to_state="CANCELLED",
+                actor="system",
+                reason="BATCH_SNAPSHOT_SUPERSEDED",
             )
             conn.execute("COMMIT")
             raise CliUsageError(
@@ -406,16 +468,22 @@ def import_batch(
                     "AI repair import requires --retry.", error_code="RETRY_FLAG_REQUIRED"
                 )
         rows = conn.execute(
-            """SELECT bi.entry_id,bi.source_version_id,bi.context_sha256,bi.status,
-                      se.context_sha256,sv.key_text,e.source_table,e.field_path,se.routing_scope,
-                      e.presence,e.compile_policy,ew.workflow_state
-               FROM batch_items bi JOIN batches b ON b.batch_id=bi.batch_id
-               JOIN snapshot_entries se ON se.snapshot_id=b.snapshot_id AND se.entry_id=bi.entry_id
-                 AND se.source_version_id=bi.source_version_id
-               JOIN source_versions sv ON sv.entry_id=bi.entry_id AND sv.source_version_id=bi.source_version_id
-               JOIN entries e ON e.entry_id=bi.entry_id
-               LEFT JOIN entry_work ew ON ew.entry_id=bi.entry_id AND ew.source_version_id=bi.source_version_id
-               WHERE bi.batch_id=? ORDER BY bi.item_order""",
+            (
+                "SELECT bi.entry_id,bi.source_version_id,bi.context_sha256,bi"
+                ".status,\n                      se.context_sha256,sv.key_text"
+                ",e.source_table,e.field_path,se.routing_scope,\n             "
+                "         e.presence,e.compile_policy,ew.workflow_state\n     "
+                "          FROM batch_items bi JOIN batches b ON b.batch_id=b"
+                "i.batch_id\n               JOIN snapshot_entries se ON se.sna"
+                "pshot_id=b.snapshot_id AND se.entry_id=bi.entry_id\n         "
+                "        AND se.source_version_id=bi.source_version_id\n      "
+                "         JOIN source_versions sv ON sv.entry_id=bi.entry_id "
+                "AND sv.source_version_id=bi.source_version_id\n              "
+                " JOIN entries e ON e.entry_id=bi.entry_id\n               LEF"
+                "T JOIN entry_work ew ON ew.entry_id=bi.entry_id AND ew.sourc"
+                "e_version_id=bi.source_version_id\n               WHERE bi.ba"
+                "tch_id=? ORDER BY bi.item_order"
+            ),
             (batch_id,),
         ).fetchall()
         eligible = [r for r in rows if r[3] in ({"PENDING"} if batch[1] == "OPEN" else {"FAILED"})]
@@ -485,7 +553,10 @@ def import_batch(
             )
             if outcome.ok:
                 conn.execute(
-                    "UPDATE batch_items SET status='PASSED',revision_id=?,validation_report_json=? WHERE batch_id=? AND entry_id=?",
+                    (
+                        "UPDATE batch_items SET status='PASSED',revision_id=?,validat"
+                        "ion_report_json=? WHERE batch_id=? AND entry_id=?"
+                    ),
                     (revision, report, batch_id, eid),
                 )
                 transition_work_state(
@@ -503,33 +574,39 @@ def import_batch(
                 )
                 if origin == "human" and outcome.report.get("waived"):
                     conn.execute(
-                        "INSERT INTO review_events(entry_id,source_version_id,revision_id,reviewer_role,decision,note,created_at) "
+                        "INSERT INTO review_events(entry_id,source_version_id,revision_id,"
+                        "reviewer_role,decision,note,created_at) "
                         "VALUES(?,?,?,'HUMAN','PASS',?,?)",
                         (eid, sv, revision, waiver_reason, now),
                     )
                 passed.append({"entry_id": eid, "revision_id": revision})
             else:
                 conn.execute(
-                    "UPDATE batch_items SET status='FAILED',revision_id=?,validation_report_json=? WHERE batch_id=? AND entry_id=?",
+                    (
+                        "UPDATE batch_items SET status='FAILED',revision_id=?,validat"
+                        "ion_report_json=? WHERE batch_id=? AND entry_id=?"
+                    ),
                     (revision, report, batch_id, eid),
                 )
-                if origin == "human" or (batch[1] == "REPAIR_NEEDED" and int(batch[2]) == 1):
-                    if batch[1] == "REPAIR_NEEDED" and int(batch[2]) == 1:
-                        transition_work_state(
-                            conn,
-                            entry_id=str(eid),
-                            source_version_id=int(sv),
-                            to_state="FLAGGED",
-                            actor=origin,
-                            reason="BATCH_RETRY_CAP_EXHAUSTED",
-                            selected_revision_id=revision,
-                            context_sha256=str(current_ctx),
-                        )
+                if (origin == "ai" and int(batch[2]) == 1) or (
+                    origin == "human" and batch[1] == "REPAIR_NEEDED" and int(batch[2]) == 2
+                ):
+                    transition_work_state(
+                        conn,
+                        entry_id=str(eid),
+                        source_version_id=int(sv),
+                        to_state="FLAGGED",
+                        actor=origin,
+                        reason="BATCH_RETRY_CAP_EXHAUSTED",
+                        selected_revision_id=revision,
+                        context_sha256=str(current_ctx),
+                    )
                 failed.append({"entry_id": eid, "revision_id": revision, "errors": outcome.errors})
         retry_count = int(batch[2]) + (1 if origin == "ai" and batch[1] == "REPAIR_NEEDED" else 0)
         pending = int(
             conn.execute(
-                "SELECT COUNT(*) FROM batch_items WHERE batch_id=? AND status IN ('PENDING','FAILED')",
+                "SELECT COUNT(*) FROM batch_items WHERE batch_id=? "
+                "AND status IN ('PENDING','FAILED')",
                 (batch_id,),
             ).fetchone()[0]
         )
@@ -539,7 +616,7 @@ def import_batch(
             (status, retry_count, now, batch_id),
         )
         artifacts: dict[str, Any] = {}
-        if failed and not (origin == "ai" and retry_count >= 2):
+        if failed and origin == "ai" and retry_count < 2:
             artifact_dir = reject_link_components(workspace / "batches" / str(batch_id))
             repair_path = artifact_dir / "repair_prompt.md"
             content = (
@@ -552,12 +629,27 @@ def import_batch(
             warnings.append(
                 {
                     "code": "HUMAN_RESOLUTION_REQUIRED",
-                    "message": "AI retry cap reached; no further AI repair prompt was created.",
-                    "detail": {"batch_id": batch_id},
+                    "message": (
+                        "Failed items require manual human resolution; "
+                        "no AI repair prompt was created."
+                    ),
+                    "detail": {"batch_id": batch_id, "origin": origin},
                 }
             )
         conn.execute("COMMIT")
-        finish_batch_artifacts(staged)
+        try:
+            finish_batch_artifacts(staged)
+        except OSError as exc:
+            warnings.append(
+                {
+                    "code": "BATCH_ARTIFACT_REPLACE_FAILED",
+                    "message": (
+                        "Batch database updates committed; regenerate artifacts "
+                        "with batch status."
+                    ),
+                    "detail": {"error": str(exc)},
+                }
+            )
     except Exception:
         if conn.in_transaction:
             conn.execute("ROLLBACK")

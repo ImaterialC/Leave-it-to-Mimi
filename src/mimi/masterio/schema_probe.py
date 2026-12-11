@@ -130,8 +130,7 @@ def _introspect_tables(conn: sqlite3.Connection) -> dict[str, list[tuple[str, st
         quoted = _quote_ident(str(table_name))
         col_rows = conn.execute(f"PRAGMA table_info({quoted});").fetchall()
         schema[str(table_name)] = [
-            (str(col[1]), str(col[2] or "").upper(), int(col[3]), int(col[5]))
-            for col in col_rows
+            (str(col[1]), str(col[2] or "").upper(), int(col[3]), int(col[5])) for col in col_rows
         ]
     return schema
 

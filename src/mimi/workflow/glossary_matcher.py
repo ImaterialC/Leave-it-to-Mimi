@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import importlib.resources
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -28,14 +29,16 @@ def _reject_constant(value: str) -> None:
     raise ValueError(f"Non-finite JSON constant: {value}")
 
 
-def load_workflow_configs(config_dir: Path | None = None) -> dict[str, dict[str, Any]]:
+def load_workflow_configs(
+    config_dir: Path | None = None, *, quarantine_dir: Path | None = None
+) -> dict[str, dict[str, Any]]:
     """Load validated workflow JSON from an override directory or package resources."""
     configs: dict[str, dict[str, Any]] = {}
     for filename in CONFIG_NAMES:
         if config_dir is not None:
             root = reject_link_components(config_dir)
             path = reject_link_components(root / filename)
-            value = load_json_config(path, in_place_quarantine=False)
+            value = load_json_config(path, quarantine_dir=quarantine_dir, in_place_quarantine=False)
         else:
             resource = importlib.resources.files("mimi.workflow.config").joinpath(filename)
             try:
@@ -56,6 +59,44 @@ def load_workflow_configs(config_dir: Path | None = None) -> dict[str, dict[str,
                     f"Workflow config root must be an object: {filename}",
                     error_code="WORKFLOW_CONFIG_TYPE",
                 )
+        if not isinstance(value, dict):
+            raise CorruptConfigError(
+                f"Workflow config root must be an object: {filename}",
+                error_code="WORKFLOW_CONFIG_TYPE",
+            )
+        expected_types = {
+            "routing_rules.json": dict,
+            "glossary.json": dict,
+            "aliases.json": dict,
+        }
+        if not isinstance(value, expected_types[filename]):
+            raise CorruptConfigError(
+                f"Workflow config has an invalid top-level type: {filename}",
+                error_code="WORKFLOW_CONFIG_TYPE",
+            )
+        required = {
+            "routing_rules.json": {
+                "policy_version": str,
+                "default_min_ui_char_budget": int,
+                "tables": dict,
+                "rules": list,
+                "gate4_allowlist": dict,
+            },
+            "glossary.json": {
+                "locked_terms": list,
+                "advisory_terms": list,
+                "magnitude_tiers": list,
+                "unit_synonyms": dict,
+            },
+            "aliases.json": {"voice_cards": list, "sibling_mappings": list},
+        }[filename]
+        if any(
+            key not in value or not isinstance(value[key], kind) for key, kind in required.items()
+        ):
+            raise CorruptConfigError(
+                f"Workflow config is missing required properties: {filename}",
+                error_code="WORKFLOW_CONFIG_SCHEMA_INVALID",
+            )
         configs[filename.removesuffix(".json")] = value
     return configs
 
@@ -65,7 +106,7 @@ def validator_policy_sha256(configs: dict[str, dict[str, Any]]) -> str:
     rules = configs["routing_rules"]
     glossary = configs["glossary"]
     policy = {
-        "validator_code_version": VALIDATOR_CODE_VERSION,
+        "validator_code_version": rules.get("validator_code_version", VALIDATOR_CODE_VERSION),
         "policy_version": rules.get("policy_version", "stage4a-policy-1"),
         "gate4_allowlist": rules.get("gate4_allowlist", {}),
         "gate5_strictness_and_compounds": [
@@ -107,11 +148,15 @@ def terms_present(source_text: str, glossary: dict[str, Any]) -> list[dict[str, 
     masked: list[tuple[int, int]] = []
     for term in candidates:
         jp = str(term["source_jp"])
-        start = source_text.find(jp)
-        if any(start < end and start + len(jp) > begin for begin, end in masked):
-            continue
-        selected.append(term)
-        masked.append((start, start + len(jp)))
+        matches = list(re.finditer(re.escape(jp), source_text))
+        fresh: list[tuple[int, int]] = []
+        for match in matches:
+            span = (match.start(), match.end())
+            if not any(span[0] < end and span[1] > begin for begin, end in masked):
+                fresh.append(span)
+        if fresh:
+            selected.append(term)
+            masked.extend(fresh)
     return selected
 
 
@@ -143,6 +188,7 @@ def routing_for(
         (source_table, field_path, "*"),
         (source_table, "*", routing_scope),
         (source_table, "*", "*"),
+        ("*", "*", "*"),
     )
     for key in keys:
         for rule in rules.get("rules", []):

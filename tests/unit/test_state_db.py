@@ -316,7 +316,8 @@ def test_upgrade_exact_0004_to_0005_is_additive_and_fk_clean(tmp_path: Path) -> 
             sql_path = next(p for p in migrations.iterdir() if p.name.startswith(version))
             conn.executescript(sql_path.read_text(encoding="utf-8"))
         conn.execute(
-            "CREATE TABLE IF NOT EXISTS schema_migrations(version TEXT PRIMARY KEY, applied_at TEXT NOT NULL)"
+            "CREATE TABLE IF NOT EXISTS schema_migrations("
+            "version TEXT PRIMARY KEY, applied_at TEXT NOT NULL)"
         )
         conn.executemany(
             "INSERT INTO schema_migrations(version,applied_at) VALUES(?,?)",
@@ -338,6 +339,116 @@ def test_upgrade_exact_0004_to_0005_is_additive_and_fk_clean(tmp_path: Path) -> 
         ).fetchone() == ("0005",)
     finally:
         checked.close()
+
+
+def test_v_compiled_requires_all_current_approval_pins_and_latest_ok_compile(
+    tmp_path: Path,
+) -> None:
+    db_path = tmp_path / "state" / "vcompiled.sqlite3"
+    init_state_db(db_path)
+    conn = open_state_db(db_path, require_latest_schema=True)
+    try:
+        conn.execute(
+            "INSERT INTO master_snapshots(snapshot_id,status,db_sha256,sc"
+            "hema_fingerprint,adapter_profile,run_hash,created_at) VALUES"
+            "(1,'COMPLETE','a','s','derived-v1','r','now')"
+        )
+        conn.execute(
+            "INSERT INTO entries(entry_id,source_table,record_key,field_path) "
+            "VALUES('e','tips','k','text')"
+        )
+        conn.execute(
+            "INSERT INTO source_versions(source_version_id,entry_id,raw_t"
+            "ext,key_text,source_sha256,placeholder_sig,tag_sig) VALUES(1"
+            ",'e','k','k','h','[]','[]')"
+        )
+        conn.execute(
+            "INSERT INTO snapshot_entries(snapshot_id,entry_id,source_ver"
+            "sion_id,raw_text,routing_scope,context_sha256,context_json) "
+            "VALUES(1,'e',1,'k','GLOBAL','ctx','{}')"
+        )
+        conn.execute(
+            "INSERT INTO revisions(entry_id,source_version_id,target_text"
+            ",origin,created_at,validator_verdict,validator_policy_sha256"
+            ") VALUES('e',1,'en','HUMAN','now','PASS','policy')"
+        )
+        revision = conn.execute("SELECT revision_id FROM revisions").fetchone()[0]
+        conn.execute(
+            (
+                "INSERT INTO entry_work(entry_id,source_version_id,workflow_s"
+                "tate,selected_revision_id,context_sha256,reviewed_context_sh"
+                "a256,approved_by,approved_at,updated_at) VALUES('e',1,'APPRO"
+                "VED',?,'ctx','ctx','maintainer','now','now')"
+            ),
+            (revision,),
+        )
+        conn.execute(
+            "INSERT INTO compile_runs(compile_id,snapshot_id,status,manif"
+            "est_sha256,output_dir,summary_json,created_at) "
+            "VALUES(1,1,'OK','m','out','{}','now')"
+        )
+        conn.execute(
+            (
+                "INSERT INTO compile_items(compile_id,entry_id,source_version"
+                "_id,revision_id,context_sha256,output_path,key_text,en_text,"
+                "emitted_en_sha256) VALUES(1,'e',1,?,'ctx','f','k','en','hash"
+                "')"
+            ),
+            (revision,),
+        )
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 1
+        conn.execute(
+            "INSERT INTO compile_runs(compile_id,snapshot_id,status,summary_json,created_at) "
+            "VALUES(2,1,'BLOCKED','{}','later')"
+        )
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 1
+        conn.execute(
+            "INSERT INTO revisions(entry_id,source_version_id,target_text"
+            ",origin,created_at,validator_verdict,validator_policy_sha256"
+            ") VALUES('e',1,'new','HUMAN','later','PASS','policy')"
+        )
+        new_revision = conn.execute("SELECT MAX(revision_id) FROM revisions").fetchone()[0]
+        conn.execute(
+            "UPDATE entry_work SET selected_revision_id=? WHERE entry_id='e'", (new_revision,)
+        )
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 0
+        conn.execute(
+            "UPDATE entry_work SET selected_revision_id=?,reviewed_context_sha256='stale'",
+            (revision,),
+        )
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 0
+    finally:
+        conn.close()
+
+
+def test_migration_0005_rejects_invalid_enums_and_retry_bounds(tmp_path: Path) -> None:
+    db_path = tmp_path / "state" / "checks.sqlite3"
+    init_state_db(db_path)
+    conn = open_state_db(db_path, require_latest_schema=True)
+    try:
+        conn.execute(
+            "INSERT INTO master_snapshots(snapshot_id,status,db_sha256,sc"
+            "hema_fingerprint,adapter_profile,run_hash,created_at) VALUES"
+            "(1,'COMPLETE','a','s','derived-v1','r','now')"
+        )
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO batches(snapshot_id,scope_key,category,status,pr"
+                "ompt_sha256,manifest_path,retry_count,created_at,updated_at)"
+                " VALUES(1,'GLOBAL','GENERAL','INVALID','h','p',0,'now','now'"
+                ")"
+            )
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO compile_runs(snapshot_id,status,created_at) VALUES(1,'OK','now')"
+            )
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO seed_runs(snapshot_id,tl_fingerprint_sha256,mode"
+                ",created_at,summary_json) VALUES(1,'h','DRY_RUN','now','{}')"
+            )
+    finally:
+        conn.close()
 
 
 def test_open_state_db_fails_closed_when_missing(tmp_path: Path) -> None:

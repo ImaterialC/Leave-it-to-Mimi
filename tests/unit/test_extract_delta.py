@@ -174,11 +174,12 @@ def test_rf_base_skill_retargeting_changes_context_sha256_and_demotes_approval(
         assert str(row2[0]) != ctx1
 
         work2 = conn.execute(
-            "SELECT workflow_state, selected_revision_id FROM entry_work "
+            "SELECT workflow_state, selected_revision_id, reviewed_context_sha256, "
+            "approved_by, approved_at FROM entry_work "
             "WHERE entry_id = ? AND source_version_id = ?;",
             (rf_eid, sv1),
         ).fetchone()
-        assert work2 == ("DRAFTED", rev1)
+        assert work2 == ("DRAFTED", rev1, None, None, None)
 
         ev = conn.execute(
             "SELECT from_state, to_state, reason FROM state_events "
@@ -647,7 +648,8 @@ def test_delta_raw_drift_context_demotion_modified_removed_restored(tmp_path: Pa
                 reason="APPROVE",
                 expected_context_sha256=str(
                     conn.execute(
-                        "SELECT context_sha256 FROM snapshot_entries WHERE snapshot_id=? AND entry_id=?",
+                        "SELECT context_sha256 FROM snapshot_entries "
+                        "WHERE snapshot_id=? AND entry_id=?",
                         (r1.snapshot_id, eid),
                     ).fetchone()[0]
                 ),
@@ -899,7 +901,8 @@ def test_state_transitions_enforce_review_gate_and_atomic_audit_rollback(
             reason="APPROVE",
             expected_context_sha256=str(
                 conn.execute(
-                    "SELECT context_sha256 FROM snapshot_entries WHERE snapshot_id=? AND entry_id=?",
+                    "SELECT context_sha256 FROM snapshot_entries "
+                    "WHERE snapshot_id=? AND entry_id=?",
                     (r1.snapshot_id, eid1),
                 ).fetchone()[0]
             ),

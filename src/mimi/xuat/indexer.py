@@ -863,17 +863,27 @@ def fingerprint_tl_root(tl_root: str | Path) -> str:
             )
             total_bytes += read_bytes
             for member_rel, member_bytes in members:
+                if "\t" in member_rel or "\n" in member_rel:
+                    raise CliUsageError(
+                        "TL relative path contains a forbidden delimiter.",
+                        error_code="TL_INDEX_STALE",
+                    )
                 parsed = _parse_text_source(member_rel, member_bytes)
                 files.append((member_rel, str(parsed[0])))
         else:
             raw = _read_bounded_text_file(source, rel, run_bytes_remaining=remaining)
             total_bytes += len(raw)
+            if "\t" in rel or "\n" in rel:
+                raise CliUsageError(
+                    "TL relative path contains a forbidden delimiter.", error_code="TL_INDEX_STALE"
+                )
             parsed = _parse_text_source(rel, raw)
             files.append((rel, str(parsed[0])))
     files.sort(key=lambda item: (item[0], item[1]))
-    return hashlib.sha256(
-        json.dumps(files, separators=(",", ":"), ensure_ascii=True).encode("ascii")
-    ).hexdigest()
+    framed = b"".join(
+        rel.encode("utf-8") + b"\t" + digest.encode("ascii") + b"\n" for rel, digest in files
+    )
+    return hashlib.sha256(framed).hexdigest()
 
 
 def index_tl_root(
@@ -1289,21 +1299,29 @@ def seed_from_external_keys(
                 "Stage 4 tl seed accepts only the current complete snapshot.",
                 error_code="SNAPSHOT_NOT_CURRENT",
             )
+        if root_kind is None:
+            root_kind = "priconnere_tl"
+        if workflow_configs is None:
+            from mimi.workflow.glossary_matcher import load_workflow_configs
+
+            workflow_configs = load_workflow_configs()
 
     ext_all = _load_unmanaged_external_keys(conn, root_kind=root_kind)
     ext_regex_rules = _load_unmanaged_regex_rules(conn, root_kind=root_kind)
     fingerprint_rows = conn.execute(
-        "SELECT rel_path,file_sha256 FROM external_files WHERE (? IS NULL OR root_kind=?) ORDER BY rel_path,file_sha256",
+        (
+            "SELECT rel_path,file_sha256 FROM external_files WHERE (? IS "
+            "NULL OR root_kind=?) ORDER BY rel_path,file_sha256"
+        ),
         (root_kind, root_kind),
     ).fetchall()
     if stage4 and not fingerprint_rows:
         raise CliUsageError("PriconneRe-TL index is empty.", error_code="EXTERNAL_INDEX_EMPTY")
     fingerprint_sha256 = hashlib.sha256(
-        json.dumps(
-            [(str(row[0]), str(row[1])) for row in fingerprint_rows],
-            separators=(",", ":"),
-            ensure_ascii=True,
-        ).encode("ascii")
+        b"".join(
+            str(row[0]).encode("utf-8") + b"\t" + str(row[1]).encode("ascii") + b"\n"
+            for row in fingerprint_rows
+        )
     ).hexdigest()
     if expected_fingerprint is not None and expected_fingerprint != fingerprint_sha256:
         raise CliUsageError(
@@ -1356,13 +1374,18 @@ def seed_from_external_keys(
         recheck_targets = {
             str(row[0]): str(row[1])
             for row in conn.execute(
-                """SELECT ew.entry_id,r.target_text FROM entry_work ew
-                   JOIN revisions r ON r.revision_id=ew.selected_revision_id
-                    AND r.entry_id=ew.entry_id AND r.source_version_id=ew.source_version_id
-                   JOIN snapshot_entries se ON se.entry_id=ew.entry_id AND se.source_version_id=ew.source_version_id
-                   WHERE se.snapshot_id=? AND ew.workflow_state='DRAFTED'
-                     AND r.origin='PRICONNERE_SEED' AND r.validator_verdict IS NULL
-                     AND r.seed_run_id IS NULL""",
+                (
+                    "SELECT ew.entry_id,r.target_text FROM entry_work ew\n        "
+                    "           JOIN revisions r ON r.revision_id=ew.selected_rev"
+                    "ision_id\n                    AND r.entry_id=ew.entry_id AND "
+                    "r.source_version_id=ew.source_version_id\n                   "
+                    "JOIN snapshot_entries se ON se.entry_id=ew.entry_id AND se.s"
+                    "ource_version_id=ew.source_version_id\n                   WHE"
+                    "RE se.snapshot_id=? AND ew.workflow_state='DRAFTED'\n        "
+                    "             AND r.origin='PRICONNERE_SEED' AND r.validator_"
+                    "verdict IS NULL\n                     AND r.seed_run_id IS NU"
+                    "LL"
+                ),
                 (target_sid,),
             ).fetchall()
         }
@@ -1406,12 +1429,28 @@ def seed_from_external_keys(
     skipped_collision = 0
     warnings: list[dict[str, Any]] = []
     candidate_plan: list[_PlannedSeed] = []
+    preflight_states: dict[str, tuple[Any, ...]] = {}
 
     for entry_id, sv_id, key_text, wf_state in snap_rows:
         eid = str(entry_id)
         sv = int(sv_id)
         ktext = str(key_text)
         state = str(wf_state)
+        if stage4 and recheck_drafted_seeds and eid not in recheck_targets:
+            continue
+        if stage4:
+            preflight_states[eid] = conn.execute(
+                (
+                    "SELECT e.presence,e.compile_policy,ew.workflow_state,ew.sele"
+                    "cted_revision_id,r.target_text\n                   FROM entri"
+                    "es e JOIN entry_work ew ON ew.entry_id=e.entry_id\n          "
+                    "         LEFT JOIN revisions r ON r.revision_id=ew.selected_"
+                    "revision_id\n                    AND r.entry_id=ew.entry_id A"
+                    "ND r.source_version_id=ew.source_version_id\n                "
+                    "   WHERE e.entry_id=? AND ew.source_version_id=?"
+                ),
+                (eid, sv),
+            ).fetchone()
 
         all_candidates = ext_all_by_exact.get(ktext)
         if not all_candidates:
@@ -1496,8 +1535,22 @@ def seed_from_external_keys(
             continue
 
         chosen_val = chosen.decoded_value
+        effective_target = recheck_targets.get(eid, chosen_val)
+        if stage4 and eid in recheck_targets and effective_target != chosen_val:
+            warnings.append(
+                {
+                    "code": "SEED_RECHECK_CLASS_D_DRIFT",
+                    "message": (
+                        "Drafted seed differs from the current external literal; "
+                        "it was left unchanged."
+                    ),
+                    "detail": {"entry_id": eid},
+                }
+            )
+            continue
         try:
-            validate_xuat_literal_pair(ktext, chosen_val)
+            if not stage4:
+                validate_xuat_literal_pair(ktext, chosen_val)
         except XuatCodecError as exc:
             skipped_codec_hazard += 1
             warnings.append(
@@ -1515,7 +1568,7 @@ def seed_from_external_keys(
             continue
 
         tag_check = validate_tags_and_placeholders(ktext, chosen_val)
-        if not tag_check.ok:
+        if not stage4 and not tag_check.ok:
             skipped_tag_mismatch += 1
             warnings.append(
                 {
@@ -1537,7 +1590,8 @@ def seed_from_external_keys(
         conflicting_mimi_exact = [
             m
             for m in mimi_by_exact.get(ktext, [])
-            if m.entry_id != eid and m.target_text != chosen_val
+            if (m.entry_id != eid or eid not in recheck_targets)
+            and m.target_text != effective_target
         ]
         if conflicting_mimi_exact:
             skipped_collision += 1
@@ -1558,12 +1612,14 @@ def seed_from_external_keys(
         conflicting_ext_ws = [
             e
             for e in ext_all_by_norm.get(forms.trimmed_ws_collapsed, [])
-            if e.forms.exact != forms.exact and e.decoded_value != chosen_val
+            if e.forms.exact != forms.exact and e.decoded_value != effective_target
         ]
         conflicting_mimi_ws = [
             m
             for m in mimi_by_norm.get(forms.trimmed_ws_collapsed, [])
-            if m.entry_id != eid and m.forms.exact != forms.exact and m.target_text != chosen_val
+            if (m.entry_id != eid or eid not in recheck_targets)
+            and m.forms.exact != forms.exact
+            and m.target_text != effective_target
         ]
         if conflicting_ext_ws or conflicting_mimi_ws:
             skipped_collision += 1
@@ -1651,7 +1707,7 @@ def seed_from_external_keys(
                 entry_id=eid,
                 source_version_id=sv,
                 key_text=ktext,
-                target_text=recheck_targets.get(eid, chosen_val),
+                target_text=effective_target,
                 source_rel=chosen.rel_path,
                 source_line=chosen.line_no,
                 forms=forms,
@@ -1692,6 +1748,39 @@ def seed_from_external_keys(
     seed_run_id: int | None = None
     reviewed_count = 0
     flagged_count = 0
+    if dry_run and stage4:
+        from mimi.workflow.validator import validate_candidate
+
+        for item in seed_plan:
+            source = conn.execute(
+                """SELECT se.routing_scope,e.source_table,e.field_path FROM snapshot_entries se
+                   JOIN entries e ON e.entry_id=se.entry_id
+                   WHERE se.snapshot_id=? AND se.entry_id=? AND se.source_version_id=?
+                     AND e.presence='ACTIVE' AND e.compile_policy!='EXCLUDE'""",
+                (target_sid, item.entry_id, item.source_version_id),
+            ).fetchone()
+            if source is None:
+                continue
+            result = validate_candidate(
+                entry_id=item.entry_id,
+                source_key_text=item.key_text,
+                translation=item.target_text,
+                source_table=str(source[1]),
+                field_path=str(source[2]),
+                routing_scope=str(source[0]),
+                configs=workflow_configs or {},
+            )
+            if result.ok:
+                reviewed_count += 1
+            else:
+                flagged_count += 1
+                warnings.append(
+                    {
+                        "code": "SEED_GATES_FAILED",
+                        "message": "Matched seed would fail deterministic gates.",
+                        "detail": {"entry_id": item.entry_id, "gate_errors": result.errors},
+                    }
+                )
     if not dry_run and (seed_plan or stage4):
         now_utc = utc_now_iso()
         try:
@@ -1705,22 +1794,25 @@ def seed_from_external_keys(
                         "Snapshot changed during seed preflight.", error_code="SNAPSHOT_NOT_CURRENT"
                     )
                 inside_fingerprint = conn.execute(
-                    "SELECT rel_path,file_sha256 FROM external_files WHERE root_kind=? ORDER BY rel_path,file_sha256",
+                    "SELECT rel_path,file_sha256 FROM external_files "
+                    "WHERE root_kind=? ORDER BY rel_path,file_sha256",
                     (root_kind,),
                 ).fetchall()
                 digest_inside = hashlib.sha256(
-                    json.dumps(
-                        [(str(row[0]), str(row[1])) for row in inside_fingerprint],
-                        separators=(",", ":"),
-                        ensure_ascii=True,
-                    ).encode("ascii")
+                    b"".join(
+                        str(row[0]).encode("utf-8") + b"\t" + str(row[1]).encode("ascii") + b"\n"
+                        for row in inside_fingerprint
+                    )
                 ).hexdigest()
                 if digest_inside != fingerprint_sha256:
                     raise CliUsageError(
                         "External index changed during seed preflight.", error_code="TL_INDEX_STALE"
                     )
                 cur = conn.execute(
-                    "INSERT INTO seed_runs(snapshot_id,tl_fingerprint_sha256,mode,created_at,summary_json) VALUES(?,?,?,?,?)",
+                    (
+                        "INSERT INTO seed_runs(snapshot_id,tl_fingerprint_sha256,mode"
+                        ",created_at,summary_json) VALUES(?,?,?,?,?)"
+                    ),
                     (
                         target_sid,
                         fingerprint_sha256,
@@ -1740,25 +1832,53 @@ def seed_from_external_keys(
                     from mimi.workflow.validator import validate_candidate
 
                     source = conn.execute(
-                        """SELECT se.context_sha256,se.routing_scope,e.source_table,e.field_path,
-                                  ew.workflow_state,ew.selected_revision_id
-                           FROM snapshot_entries se JOIN entries e ON e.entry_id=se.entry_id
-                           JOIN entry_work ew ON ew.entry_id=se.entry_id AND ew.source_version_id=se.source_version_id
-                           WHERE se.snapshot_id=? AND se.entry_id=? AND se.source_version_id=?
-                             AND e.presence='ACTIVE' AND e.compile_policy!='EXCLUDE'""",
+                        (
+                            "SELECT se.context_sha256,se.routing_scope,e.source_table,e.f"
+                            "ield_path,\n                                  ew.workflow_sta"
+                            "te,ew.selected_revision_id,e.presence,e.compile_policy,r.tar"
+                            "get_text\n                           FROM snapshot_entries se"
+                            " JOIN entries e ON e.entry_id=se.entry_id\n                  "
+                            "         JOIN entry_work ew ON ew.entry_id=se.entry_id AND e"
+                            "w.source_version_id=se.source_version_id\n                   "
+                            "        LEFT JOIN revisions r ON r.revision_id=ew.selected_r"
+                            "evision_id\n                            AND r.entry_id=ew.ent"
+                            "ry_id AND r.source_version_id=ew.source_version_id\n         "
+                            "                  WHERE se.snapshot_id=? AND se.entry_id=? A"
+                            "ND se.source_version_id=?\n                             AND e"
+                            ".presence='ACTIVE' AND e.compile_policy!='EXCLUDE'"
+                        ),
                         (target_sid, item.entry_id, item.source_version_id),
                     ).fetchone()
-                    if source is None:
-                        continue
+                    expected_state = preflight_states.get(item.entry_id)
+                    actual_state = (
+                        (source[6], source[7], source[4], source[5], source[8])
+                        if source is not None
+                        else None
+                    )
+                    if (
+                        actual_state is None
+                        or expected_state is None
+                        or actual_state != tuple(expected_state)
+                    ):
+                        raise CliUsageError(
+                            "Candidate changed during seed preflight.",
+                            error_code="TL_INDEX_STALE",
+                            detail={"entry_id": item.entry_id},
+                        )
                     if item.entry_id in recheck_targets:
                         selected = conn.execute(
-                            "SELECT origin,validator_verdict,seed_run_id FROM revisions WHERE revision_id=?",
+                            "SELECT origin,validator_verdict,seed_run_id FROM revisions "
+                            "WHERE revision_id=?",
                             (source[5],),
                         ).fetchone()
                         if source[4] != "DRAFTED" or selected != ("PRICONNERE_SEED", None, None):
                             continue
                     elif source[4] not in ("UNTRANSLATED", "NEEDS_RETRANSLATION"):
-                        continue
+                        raise CliUsageError(
+                            "Candidate state changed during seed preflight.",
+                            error_code="TL_INDEX_STALE",
+                            detail={"entry_id": item.entry_id},
+                        )
                     result = validate_candidate(
                         entry_id=item.entry_id,
                         source_key_text=item.key_text,
@@ -1877,7 +1997,7 @@ def seed_from_external_keys(
                 conn.execute("ROLLBACK;")
             raise
     else:
-        seeded_drafted = len(seed_plan)
+        seeded_drafted = 0 if stage4 else len(seed_plan)
 
     return SeedSummary(
         snapshot_id=target_sid,

@@ -139,7 +139,8 @@ def create_revision(
         cursor = conn.execute(
             "INSERT INTO revisions("
             "entry_id, source_version_id, target_text, origin, confidence, notes, created_at, "
-            "validator_verdict, validator_report_json, validator_policy_sha256, agent_role, seed_run_id"
+            "validator_verdict, validator_report_json, validator_policy_sha256, "
+            "agent_role, seed_run_id"
             ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);",
             (
                 entry_id,
@@ -270,11 +271,18 @@ def transition_work_state(
                 "SELECT se.context_sha256 FROM snapshot_entries AS se "
                 "JOIN master_snapshots AS ms ON ms.snapshot_id = se.snapshot_id "
                 "WHERE se.entry_id = ? AND se.source_version_id = ? AND ms.status = 'COMPLETE' "
-                "ORDER BY ms.snapshot_id DESC LIMIT 1;",
+                "AND ms.snapshot_id = (SELECT MAX(snapshot_id) FROM master_snapshots "
+                "WHERE status='COMPLETE') "
+                "LIMIT 1;",
                 (entry_id, source_version_id),
             ).fetchone()
-            if current_row is not None:
-                next_ctx = str(current_row[0])
+            if current_row is None:
+                raise WorkflowValidationError(
+                    "No current COMPLETE snapshot context exists for review.",
+                    error_code="REVIEW_CONTEXT_STALE",
+                    detail={"entry_id": entry_id, "source_version_id": source_version_id},
+                )
+            next_ctx = str(current_row[0])
             if context_sha256 is not None and next_ctx != context_sha256:
                 raise WorkflowValidationError(
                     "Review context is stale.",
