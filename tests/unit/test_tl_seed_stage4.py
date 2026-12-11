@@ -96,6 +96,63 @@ def test_stage4_dry_run_validates_candidate_without_any_database_writes(tmp_path
     conn.close()
 
 
+def test_stage4_apply_reviews_clean_candidate_and_flags_gate_failure(tmp_path):
+    conn = make_workflow_db(
+        tmp_path,
+        [
+            {"entry_id": "clean", "key": "A plain key"},
+            {"entry_id": "bad-tags", "key": "A tagged key"},
+        ],
+    )
+    _insert_external(conn, "priconnere_tl", "clean.txt", "A plain key", "Translated")
+    _insert_external(conn, "priconnere_tl", "bad.txt", "A tagged key", "<b>open")
+    conn.commit()
+    report = seed_from_external_keys(
+        conn,
+        dry_run=False,
+        root_kind="priconnere_tl",
+        stage4=True,
+        workflow_configs=load_workflow_configs(),
+    )
+    assert report.seed_run_id is not None
+    assert report.reviewed_count == 1
+    assert report.flagged_count == 1
+    rows = {
+        row[0]: (row[1], row[3])
+        for row in conn.execute(
+            "SELECT ew.entry_id,ew.workflow_state,ew.selected_revision_id,r.validator_verdict "
+            "FROM entry_work ew JOIN revisions r ON r.revision_id=ew.selected_revision_id "
+            "WHERE ew.entry_id IN ('clean','bad-tags')"
+        )
+    }
+    assert rows == {"clean": ("REVIEWED", "PASS"), "bad-tags": ("FLAGGED", "FAIL")}
+    assert conn.execute(
+        "SELECT COUNT(*) FROM revisions WHERE seed_run_id=?", (report.seed_run_id,)
+    ).fetchone()[0] == 2
+    conn.close()
+
+
+def test_stage4_skips_unencodable_source_keys_before_gate_validation(tmp_path):
+    conn = make_workflow_db(tmp_path, [{"entry_id": "directive", "key": "r:"}])
+    _insert_external(conn, "priconnere_tl", "directive.txt", "r:", "translation")
+    conn.commit()
+    report = seed_from_external_keys(
+        conn,
+        dry_run=False,
+        root_kind="priconnere_tl",
+        stage4=True,
+        workflow_configs=load_workflow_configs(),
+    )
+    assert report.flagged_count == 0
+    assert report.seeded_drafted == 0
+    assert any(w["code"] == "SEED_SKIPPED_CODEC_HAZARD" for w in report.warnings)
+    assert conn.execute("SELECT COUNT(*) FROM revisions").fetchone()[0] == 0
+    assert conn.execute(
+        "SELECT workflow_state FROM entry_work WHERE entry_id='directive'"
+    ).fetchone()[0] == "UNTRANSLATED"
+    conn.close()
+
+
 def test_tl_root_fingerprint_uses_sorted_path_hash_framing(tmp_path):
     (tmp_path / "a.txt").write_bytes(b"one=two\n")
     (tmp_path / "b.txt").write_bytes(b"three=four\n")

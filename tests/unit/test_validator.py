@@ -77,7 +77,15 @@ def test_gate2_attribute_syntax_does_not_consume_prose_and_parity_keeps_attribut
         routing_scope="GLOBAL",
         configs=configs,
     )
+    assert prose.ok
+    assert prose.errors == []
     assert "G2_UNITY_ATTRIBUTE_MISMATCH" not in prose.errors
+    from mimi.xuat.tags import _UNITY_TAG
+
+    spaced = _UNITY_TAG.search("<sprite=3 />")
+    plain = _UNITY_TAG.search("<sprite=3>")
+    assert spaced is not None and plain is not None
+    assert spaced.group("attrs") == plain.group("attrs") == "=3"
 
 
 def test_gate3_empty_translation_and_unrelated_source_cr_are_not_blocked(configs):
@@ -187,6 +195,30 @@ def test_gate5_magnitude_longest_match_masks_overlapping_phrase(configs):
     )
     assert "G5_MAGNITUDE_TIER_MISMATCH" not in result.errors
     assert "G5_MAGNITUDE_TIER_MISMATCH" not in result.warnings
+
+
+def test_gate5_ordinal_and_magnitude_exclusions(configs):
+    ordinal = validate_candidate(
+        entry_id="e",
+        source_key_text="\u521d\u6483\u3067\u0033\u56de\u653b\u6483",
+        translation="First attack hits 3 times",
+        source_table="skill_data",
+        field_path="description",
+        routing_scope="GLOBAL",
+        configs=configs,
+    )
+    assert ordinal.ok
+    for source in ("\u767a\u52d5\u4e2d", "\u6700\u5927HP"):
+        result = validate_candidate(
+            entry_id="e",
+            source_key_text=source,
+            translation="ordinary text",
+            source_table="skill_data",
+            field_path="description",
+            routing_scope="GLOBAL",
+            configs=configs,
+        )
+        assert "G5_UNKNOWN_MAGNITUDE_COMPOUND" not in result.warnings
 
 
 def test_gate6_route_catch_all_and_mapped_table(configs):

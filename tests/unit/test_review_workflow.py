@@ -2,13 +2,57 @@
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from mimi.exit_codes import CliUsageError, IllegalStateTransitionError, WorkflowValidationError
 from mimi.state.transitions import create_revision
+from mimi.workflow.batch_builder import create_batches, finish_batch_artifacts
 from mimi.workflow.glossary_matcher import load_workflow_configs, validator_policy_sha256
-from mimi.workflow.review import _parse_review, approve_entry, archive_entry, review_import
+from mimi.workflow.review import (
+    _parse_review,
+    approve_batch,
+    approve_entry,
+    archive_entry,
+    review_import,
+)
 from tests.unit.workflow_fixtures import make_workflow_db
+
+
+def _make_imported_batch(conn, tmp_path, *, state="REVIEWED", policy=None):
+    configs = load_workflow_configs()
+    conn.execute("BEGIN IMMEDIATE")
+    created, _warnings, staged = create_batches(
+        conn,
+        workspace=tmp_path / "workspace",
+        snapshot_id=None,
+        config=configs,
+    )
+    conn.commit()
+    finish_batch_artifacts(staged)
+    batch_id = created["batches_created"][0]["batch_id"]
+    revision = create_revision(
+        conn,
+        entry_id="e1",
+        source_version_id=1,
+        target_text="translated",
+        origin="AI_DRAFT",
+        validator_verdict="PASS",
+        validator_policy_sha256=policy or validator_policy_sha256(configs),
+    )
+    conn.execute(
+        "UPDATE entry_work SET workflow_state=?,selected_revision_id=?,"
+        "reviewed_context_sha256='ctx1' WHERE entry_id='e1'",
+        (state, revision),
+    )
+    conn.execute(
+        "UPDATE batch_items SET status='PASSED',revision_id=? WHERE batch_id=?",
+        (revision, batch_id),
+    )
+    conn.execute("UPDATE batches SET status='IMPORTED' WHERE batch_id=?", (batch_id,))
+    conn.commit()
+    return batch_id, revision, configs
 
 
 def test_review_note_requires_string_and_approve_decision_is_forbidden():
@@ -130,3 +174,267 @@ def test_unarchive_rejects_removed_and_demotes_stale_review(tmp_path):
     assert (
         conn.execute("SELECT presence FROM entries WHERE entry_id='e1'").fetchone()[0] == "ACTIVE"
     )
+
+
+@pytest.mark.parametrize(
+    ("key", "target", "expected_batch", "expected_verdict"),
+    [
+        ("plain", "translated", "IMPORTED", "PASS"),
+        ("3", "4", "REPAIR_NEEDED", "FAIL"),
+    ],
+)
+def test_review_pass_batch_binding_and_failure_repair_transition(
+    tmp_path, key, target, expected_batch, expected_verdict
+):
+    table = "skill_data" if key == "3" else "tips"
+    conn = make_workflow_db(
+        tmp_path, [{"entry_id": "e1", "key": key, "source_table": table}]
+    )
+    configs = load_workflow_configs()
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        created, _warnings, staged = create_batches(
+            conn,
+            workspace=tmp_path / "workspace",
+            snapshot_id=None,
+            config=configs,
+        )
+        conn.commit()
+        finish_batch_artifacts(staged)
+        batch_id = created["batches_created"][0]["batch_id"]
+        revision = create_revision(
+            conn,
+            entry_id="e1",
+            source_version_id=1,
+            target_text=target,
+            origin="AI_DRAFT",
+            validator_verdict="PASS",
+            validator_policy_sha256="stale-policy",
+        )
+        conn.execute(
+            "UPDATE entry_work SET workflow_state='DRAFTED',selected_revision_id=? "
+            "WHERE entry_id='e1'",
+            (revision,),
+        )
+        conn.execute(
+            "UPDATE batch_items SET status='PASSED',revision_id=? WHERE batch_id=?",
+            (revision, batch_id),
+        )
+        conn.execute("UPDATE batches SET status='IMPORTED' WHERE batch_id=?", (batch_id,))
+        conn.commit()
+        payload = '[{"entry_id":"e1","decision":"PASS"}]'
+        if expected_verdict == "PASS":
+            result, _warnings = review_import(
+                conn, payload=payload, role="chatgpt", configs=configs, batch_id=batch_id
+            )
+            assert result["results"][0]["revision_id"] != revision
+        else:
+            with pytest.raises(WorkflowValidationError):
+                review_import(
+                    conn, payload=payload, role="chatgpt", configs=configs, batch_id=batch_id
+                )
+        status, item_status, selected = conn.execute(
+            "SELECT b.status,bi.status,ew.selected_revision_id FROM batches b "
+            "JOIN batch_items bi ON bi.batch_id=b.batch_id "
+            "JOIN entry_work ew ON ew.entry_id=bi.entry_id WHERE b.batch_id=?",
+            (batch_id,),
+        ).fetchone()
+        assert status == expected_batch
+        assert item_status == ("PASSED" if expected_verdict == "PASS" else "FAILED")
+        assert conn.execute(
+            "SELECT validator_verdict FROM revisions WHERE revision_id=?", (selected,)
+        ).fetchone()[0] == expected_verdict
+    finally:
+        conn.close()
+
+
+def test_review_fix_batch_pass_updates_revision_and_completes_repair(tmp_path):
+    conn = make_workflow_db(tmp_path, [{"entry_id": "e1", "key": "plain"}])
+    configs = load_workflow_configs()
+    conn.execute("BEGIN IMMEDIATE")
+    created, _warnings, staged = create_batches(
+        conn,
+        workspace=tmp_path / "workspace",
+        snapshot_id=None,
+        config=configs,
+    )
+    conn.commit()
+    finish_batch_artifacts(staged)
+    batch_id = created["batches_created"][0]["batch_id"]
+    failed_revision = create_revision(
+        conn,
+        entry_id="e1",
+        source_version_id=1,
+        target_text="old",
+        origin="AI_DRAFT",
+        validator_verdict="FAIL",
+    )
+    conn.execute(
+        "UPDATE entry_work SET workflow_state='FLAGGED',selected_revision_id=? "
+        "WHERE entry_id='e1'",
+        (failed_revision,),
+    )
+    conn.execute(
+        "UPDATE batch_items SET status='FAILED',revision_id=? WHERE batch_id=?",
+        (failed_revision, batch_id),
+    )
+    conn.execute(
+        "UPDATE batches SET status='REPAIR_NEEDED' WHERE batch_id=?", (batch_id,)
+    )
+    conn.commit()
+    result, _warnings = review_import(
+        conn,
+        payload='[{"entry_id":"e1","decision":"FIX","translation":"translated"}]',
+        role="human",
+        configs=configs,
+        batch_id=batch_id,
+    )
+    revision_id = result["results"][0]["revision_id"]
+    assert conn.execute(
+        "SELECT status,revision_id FROM batch_items WHERE batch_id=?", (batch_id,)
+    ).fetchone() == ("PASSED", revision_id)
+    assert conn.execute("SELECT status FROM batches WHERE batch_id=?", (batch_id,)).fetchone()[
+        0
+    ] == "IMPORTED"
+    assert conn.execute(
+        "SELECT validator_verdict FROM revisions WHERE revision_id=?", (revision_id,)
+    ).fetchone()[0] == "PASS"
+    conn.close()
+
+
+@pytest.mark.parametrize("decision", ["ESCALATE", "FLAG"])
+def test_escalate_and_flag_are_successful_review_decisions(tmp_path, decision):
+    conn = make_workflow_db(tmp_path, [{"entry_id": "e1", "key": "plain"}])
+    revision = create_revision(
+        conn, entry_id="e1", source_version_id=1, target_text="plain", origin="AI_DRAFT"
+    )
+    conn.execute(
+        "UPDATE entry_work SET workflow_state='DRAFTED',selected_revision_id=? "
+        "WHERE entry_id='e1'",
+        (revision,),
+    )
+    conn.commit()
+    summary, _warnings = review_import(
+        conn,
+        payload=json.dumps([{"entry_id": "e1", "decision": decision, "note": "check"}]),
+        role="qwen",
+        configs=load_workflow_configs(),
+    )
+    assert summary["results"][0]["decision"] == decision
+    assert conn.execute(
+        "SELECT workflow_state FROM entry_work WHERE entry_id='e1'"
+    ).fetchone()[0] == "FLAGGED"
+    assert conn.execute(
+        "SELECT decision FROM review_events WHERE entry_id='e1'"
+    ).fetchone()[0] == decision
+    conn.close()
+
+
+def test_human_review_waiver_is_audited_on_revision_review_and_state(tmp_path):
+    conn = make_workflow_db(
+        tmp_path, [{"entry_id": "e1", "key": "3", "source_table": "skill_data"}]
+    )
+    revision = create_revision(
+        conn, entry_id="e1", source_version_id=1, target_text="4", origin="AI_DRAFT"
+    )
+    conn.execute(
+        "UPDATE entry_work SET workflow_state='DRAFTED',selected_revision_id=? "
+        "WHERE entry_id='e1'",
+        (revision,),
+    )
+    conn.commit()
+    summary, _warnings = review_import(
+        conn,
+        payload='[{"entry_id":"e1","decision":"FIX","translation":"4"}]',
+        role="human",
+        configs=load_workflow_configs(),
+        waiver_gates={"G5"},
+        waiver_reason="human checked the numeric exception",
+    )
+    new_revision = summary["results"][0]["revision_id"]
+    verdict, report = conn.execute(
+        "SELECT validator_verdict,validator_report_json FROM revisions WHERE revision_id=?",
+        (new_revision,),
+    ).fetchone()
+    assert verdict == "PASS"
+    assert "G5_NUMERIC_OR_UNIT_MISMATCH" in json.loads(report)["waived"]
+    assert conn.execute(
+        "SELECT reviewer_role,decision,note FROM review_events WHERE revision_id=?",
+        (new_revision,),
+    ).fetchone() == ("HUMAN", "FIX", "human checked the numeric exception")
+    event = conn.execute(
+        "SELECT detail_json FROM state_events WHERE entity_type='entry_work' "
+        "AND entity_id='e1:1' ORDER BY event_id DESC LIMIT 1"
+    ).fetchone()
+    assert json.loads(event[0])["waiver_reason"] == "human checked the numeric exception"
+    conn.close()
+
+
+def test_approve_batch_skipped_item_warning_is_top_level_cli_envelope(tmp_path, capsys):
+    conn = make_workflow_db(tmp_path, [{"entry_id": "e1", "key": "plain"}])
+    batch_id, _revision, _configs = _make_imported_batch(conn, tmp_path)
+    conn.execute("UPDATE entries SET presence='ARCHIVED' WHERE entry_id='e1'")
+    conn.commit()
+    conn.close()
+    from mimi.cli import main
+
+    result = main(
+        [
+            "--json",
+            "--workspace",
+            str(tmp_path / "workspace"),
+            "--state-db",
+            str(tmp_path / "state.sqlite3"),
+            "approve",
+            "--batch-id",
+            str(batch_id),
+        ]
+    )
+    envelope = json.loads(capsys.readouterr().out)
+    assert result == 0
+    assert envelope["warnings"][0]["code"] == "BATCH_APPROVAL_ITEM_SKIPPED"
+    assert "warnings" not in envelope["summary"]
+
+
+@pytest.mark.parametrize(
+    ("state", "policy", "error_type"),
+    [("DRAFTED", None, IllegalStateTransitionError),
+     ("REVIEWED", "stale-policy", WorkflowValidationError)],
+)
+def test_approve_batch_distinguishes_illegal_state_from_stale_policy(
+    tmp_path, state, policy, error_type
+):
+    conn = make_workflow_db(tmp_path, [{"entry_id": "e1", "key": "plain"}])
+    batch_id, _revision, configs = _make_imported_batch(
+        conn, tmp_path, state=state, policy=policy
+    )
+    with pytest.raises(error_type):
+        approve_batch(
+            conn,
+            batch_id,
+            approved_by="maintainer",
+            policy_hash=validator_policy_sha256(configs),
+        )
+    conn.close()
+
+
+def test_unarchive_reconciles_nonreview_context_and_records_event(tmp_path):
+    conn = make_workflow_db(tmp_path, [{"entry_id": "e1", "key": "plain"}])
+    conn.execute(
+        "UPDATE entries SET presence='ARCHIVED' WHERE entry_id='e1'"
+    )
+    conn.execute(
+        "UPDATE entry_work SET workflow_state='DRAFTED',context_sha256='stale' "
+        "WHERE entry_id='e1'"
+    )
+    conn.commit()
+    result = archive_entry(conn, "e1", reason="restore source", unarchive=True)
+    assert result["workflow_state"] == "DRAFTED"
+    assert conn.execute(
+        "SELECT context_sha256 FROM entry_work WHERE entry_id='e1'"
+    ).fetchone()[0] == "ctx1"
+    assert conn.execute(
+        "SELECT reason FROM state_events WHERE entity_type='entry_work' "
+        "AND entity_id='e1:1' ORDER BY event_id DESC LIMIT 1"
+    ).fetchone()[0] == "UNARCHIVE_CONTEXT_RECONCILED"
+    conn.close()

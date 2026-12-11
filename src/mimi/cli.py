@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -831,8 +830,13 @@ def _cmd_batch_status(args: argparse.Namespace):
         warnings = []
         if args.regenerate_artifacts:
             from mimi.state.transitions import record_state_event
-            from mimi.workflow.batch_builder import _canonical_json, _write_after_commit
-            from mimi.workflow.glossary_matcher import filtered_glossary
+            from mimi.workflow.batch_builder import (
+                _canonical_json,
+                _prior_translation,
+                _write_after_commit,
+                render_batch_artifacts,
+                render_repair_prompt,
+            )
 
             for row in rows:
                 (
@@ -840,7 +844,7 @@ def _cmd_batch_status(args: argparse.Namespace):
                     snapshot,
                     scope,
                     status,
-                    _retry,
+                    retry_count,
                     old_hash,
                     manifest_raw,
                     unit_id,
@@ -849,66 +853,66 @@ def _cmd_batch_status(args: argparse.Namespace):
                 manifest_path = reject_link_components(Path(manifest_raw))
                 batch_items = conn.execute(
                     """SELECT bi.entry_id,bi.source_version_id,bi.context_sha256,bi.item_order,
-                              bi.status,bi.revision_id,bi.validation_report_json,sv.key_text
+                              bi.status,bi.revision_id,bi.validation_report_json,sv.key_text,
+                              e.source_table,e.field_path,se.routing_scope,ew.workflow_state
                        FROM batch_items bi JOIN source_versions sv ON sv.entry_id=bi.entry_id
                         AND sv.source_version_id=bi.source_version_id
+                       JOIN entries e ON e.entry_id=bi.entry_id
+                       JOIN snapshot_entries se ON se.snapshot_id=? AND se.entry_id=bi.entry_id
+                        AND se.source_version_id=bi.source_version_id
+                       LEFT JOIN entry_work ew ON ew.entry_id=bi.entry_id
+                        AND ew.source_version_id=bi.source_version_id
                        WHERE bi.batch_id=? ORDER BY bi.item_order""",
-                    (batch_id,),
+                    (snapshot, batch_id),
                 ).fetchall()
-                manifest = {
-                    "batch_id": batch_id,
-                    "snapshot_id": snapshot,
-                    "scope_key": scope,
-                    "items": [
-                        {
-                            "entry_id": item[0],
-                            "source_version_id": item[1],
-                            "context_sha256": item[2],
-                            "item_order": item[3],
-                        }
-                        for item in batch_items
-                    ],
-                }
-                glossary_items = filtered_glossary(
-                    [str(item[7]) for item in batch_items], config["glossary"]
-                )
-                prompt_lines = [
-                    "Translate each entry. Return only a JSON array.",
-                    "",
-                    f"Scope: {scope}",
-                    "",
-                    "Voice card: Use the configured unit voice card.",
-                    "",
-                    "Glossary:",
-                    *[
-                        f"- {term.get('source_jp', '')} => {term.get('target_en', '')}"
-                        for term in glossary_items
-                    ],
-                    "",
-                    "Entries:",
-                ]
+                render_items = []
                 for item in batch_items:
-                    prompt_lines.extend([f"[{item[0]}] {item[7]}", "UI budget: 120"])
-                prompt_text = "\n".join(prompt_lines) + "\n"
-                new_hash = hashlib.sha256(prompt_text.encode("utf-8")).hexdigest()
+                    prior = None
+                    prior = _prior_translation(conn, str(item[0]), int(item[1]), int(snapshot))
+                    render_items.append(
+                        {
+                            "entry_id": str(item[0]),
+                            "source_version_id": int(item[1]),
+                            "context_sha256": str(item[2]),
+                            "key_text": str(item[7]),
+                            "source_table": str(item[8]),
+                            "field_path": str(item[9]),
+                            "routing_scope": str(item[10]),
+                            "prior": prior,
+                        }
+                    )
+                manifest, prompt_text, new_hash = render_batch_artifacts(
+                    conn,
+                    batch_id=int(batch_id),
+                    snapshot_id=int(snapshot),
+                    scope_key=str(scope),
+                    unit_id=unit_id,
+                    category=str(category),
+                    items=render_items,
+                    config=config,
+                )
                 staged.append(_write_after_commit(manifest_path, _canonical_json(manifest) + "\n"))
                 staged.append(
                     _write_after_commit(
                         manifest_path.parent / "prompt_translate_gemini.md", prompt_text
                     )
                 )
-                if status == "REPAIR_NEEDED":
+                if status == "REPAIR_NEEDED" and int(retry_count) < 2:
                     failures = [item for item in batch_items if item[4] == "FAILED"]
-                    repair = (
-                        "Repair only these failed entries and return the exact JSON "
-                        "response shape.\n\n"
-                    )
-                    repair += "\n".join(
-                        f"[{item[0]}] {item[6] or 'GATE_FAILURE'}" for item in failures
-                    )
+                    repair_rows = []
+                    for item in failures:
+                        try:
+                            report = json.loads(item[6] or "{}")
+                        except (TypeError, ValueError):
+                            report = {}
+                        errors = report.get("errors", []) if isinstance(report, dict) else []
+                        repair_rows.append(
+                            {"entry_id": item[0], "errors": errors or ["GATE_FAILURE"]}
+                        )
                     staged.append(
                         _write_after_commit(
-                            manifest_path.parent / "repair_prompt.md", repair + "\n"
+                            manifest_path.parent / "repair_prompt.md",
+                            render_repair_prompt(repair_rows),
                         )
                     )
                 conn.execute(
@@ -1113,7 +1117,8 @@ def _cmd_approve(args: argparse.Namespace):
         conn.close()
     if args.entry_id:
         return {"approved": approved, "approved_count": len(approved)}, [], {}
-    return summary, [], {}
+    warnings = summary.pop("warnings", []) if args.batch_id is not None else []
+    return summary, warnings, {}
 
 
 def _cmd_entry_presence(args: argparse.Namespace):

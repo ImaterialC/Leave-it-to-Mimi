@@ -62,3 +62,47 @@ def test_win32_signatures_and_success_transfer_ownership(monkeypatch):
     assert User32.OpenClipboard.restype is clipboard_win.wintypes.BOOL
     assert User32.SetClipboardData.argtypes[0] is clipboard_win.wintypes.UINT
     assert frees == []
+
+
+def test_lock_failure_frees_allocation_and_open_retries(monkeypatch):
+    monkeypatch.setattr(clipboard_win.sys, "platform", "win32")
+    monkeypatch.setattr(clipboard_win.time, "sleep", lambda _delay: None)
+    allocation = ctypes.create_string_buffer(64)
+    pointer = ctypes.addressof(allocation)
+    freed = []
+
+    class FakeFn:
+        def __init__(self, values):
+            self.values = list(values) if isinstance(values, list) else [values]
+            self.argtypes = None
+            self.restype = None
+            self.calls = 0
+
+        def __call__(self, *args):
+            self.calls += 1
+            value = self.values.pop(0) if len(self.values) > 1 else self.values[0]
+            return value(*args) if callable(value) else value
+
+    class User32:
+        OpenClipboard = FakeFn([0, 0, 1])
+        EmptyClipboard = FakeFn(1)
+        SetClipboardData = FakeFn(1)
+        CloseClipboard = FakeFn(1)
+
+    class Kernel32:
+        GlobalAlloc = FakeFn(pointer)
+        GlobalLock = FakeFn([0, pointer])
+        GlobalUnlock = FakeFn(1)
+        GlobalFree = FakeFn(lambda handle: freed.append(handle) or 0)
+
+    libs = {"user32": User32(), "kernel32": Kernel32()}
+    monkeypatch.setattr(ctypes, "WinDLL", lambda name, **_kwargs: libs[name], raising=False)
+    with pytest.raises(CliUsageError, match="lock clipboard"):
+        clipboard_win.copy_text("text")
+    assert freed == [pointer]
+
+    Kernel32.GlobalLock = FakeFn(pointer)
+    freed.clear()
+    clipboard_win.copy_text("text")
+    assert User32.OpenClipboard.calls == 3
+    assert freed == []

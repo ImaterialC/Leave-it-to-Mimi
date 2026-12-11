@@ -78,6 +78,121 @@ def _prior_translation(
     return (str(rows[1]), str(rows[6])) if rows is not None and rows[6] is not None else None
 
 
+def render_batch_artifacts(
+    conn: Any,
+    *,
+    batch_id: int,
+    snapshot_id: int,
+    scope_key: str,
+    unit_id: int | None,
+    category: str,
+    items: list[dict[str, Any]],
+    config: dict[str, dict[str, Any]],
+) -> tuple[dict[str, Any], str, str]:
+    """Render a stable manifest and prompt from pinned batch rows and current configs."""
+    rules = config["routing_rules"]
+    glossary = config["glossary"]
+    aliases = config["aliases"]
+    manifest_items: list[dict[str, Any]] = []
+    source_texts: list[str] = []
+    normalized_items: list[dict[str, Any]] = []
+    for order, item in enumerate(items):
+        manifest_items.append(
+            {
+                "entry_id": str(item["entry_id"]),
+                "source_version_id": int(item["source_version_id"]),
+                "context_sha256": str(item["context_sha256"]),
+                "item_order": order,
+            }
+        )
+        key_text = str(item["key_text"])
+        source_texts.append(key_text)
+        route = routing_for(
+            rules,
+            str(item.get("source_table", "")),
+            str(item.get("field_path", "")),
+            str(item.get("routing_scope", "GLOBAL")),
+        )
+        normalized_items.append(
+            {
+                **item,
+                "key_text": key_text,
+                "min_ui_char_budget": int(route.get("min_ui_char_budget", 120)),
+            }
+        )
+    manifest = {
+        "batch_id": batch_id,
+        "snapshot_id": snapshot_id,
+        "scope_key": scope_key,
+        "items": manifest_items,
+    }
+    voice_card = None
+    for card in aliases.get("voice_cards", []):
+        if card.get("category") == category and (
+            unit_id is None or card.get("unit_id") == unit_id
+        ):
+            voice_card = str(card.get("text", ""))
+            break
+    prompt_lines = [
+        "Translate each entry. Return only a JSON array.",
+        "",
+        f"Scope: {scope_key}",
+    ]
+    if voice_card:
+        prompt_lines.extend(["", f"Voice card: {voice_card}"])
+    prompt_lines.extend(["", "Glossary:"])
+    prompt_lines.extend(
+        f"- {term.get('source_jp', '')} => {term.get('target_en', '')}"
+        for term in filtered_glossary(source_texts, glossary)
+    )
+    sibling_examples: list[tuple[str, str]] = []
+    if unit_id is not None:
+        for mapping in aliases.get("sibling_mappings", []):
+            if int(mapping.get("unit_id", -1)) != unit_id:
+                continue
+            base_unit_id = int(mapping.get("base_unit_id", -1))
+            example_rows = conn.execute(
+                "SELECT sv.key_text,r.target_text FROM entry_unit_links link "
+                "JOIN snapshot_entries se ON se.snapshot_id=link.snapshot_id "
+                "AND se.entry_id=link.entry_id "
+                "JOIN source_versions sv ON sv.entry_id=se.entry_id "
+                "AND sv.source_version_id=se.source_version_id "
+                "JOIN entry_work ew ON ew.entry_id=se.entry_id "
+                "AND ew.source_version_id=se.source_version_id "
+                "JOIN revisions r ON r.revision_id=ew.selected_revision_id "
+                "AND r.entry_id=ew.entry_id AND r.source_version_id=ew.source_version_id "
+                "WHERE link.snapshot_id=? AND link.unit_id=? "
+                "AND ew.workflow_state='APPROVED' AND r.validator_verdict='PASS' "
+                "ORDER BY se.entry_id LIMIT 3",
+                (snapshot_id, base_unit_id),
+            ).fetchall()
+            sibling_examples.extend((str(row[0]), str(row[1])) for row in example_rows)
+    if sibling_examples:
+        prompt_lines.extend(["", "Base-unit sibling examples:"])
+        prompt_lines.extend(f"- {key} => {target}" for key, target in sibling_examples)
+    prompt_lines.extend(["", "Entries:"])
+    for item in normalized_items:
+        prompt_lines.append(f"[{item['entry_id']}] {item['key_text']}")
+        prompt_lines.append(f"UI budget: {item['min_ui_char_budget']}")
+        prior = item.get("prior")
+        if prior:
+            prev_key, prev_en = prior
+            prompt_lines.append(f"CHANGED: previous key={prev_key}; previous en={prev_en}")
+    return manifest, "\n".join(prompt_lines) + "\n", hashlib.sha256(
+        ("\n".join(prompt_lines) + "\n").encode("utf-8")
+    ).hexdigest()
+
+
+def render_repair_prompt(failures: list[dict[str, Any]]) -> str:
+    """Format failed-entry diagnostics identically for imports and artifact recovery."""
+    lines = ["Repair only these failed entries and return the exact JSON response shape.", ""]
+    lines.extend(
+        f"[{item['entry_id']}] " + "; ".join(str(error) for error in item.get("errors", []))
+        for item in failures
+    )
+    return "\n".join(lines) + "\n"
+
+
 def create_batches(
     conn: Any,
     *,
@@ -99,7 +214,7 @@ def create_batches(
             "Batch create accepts only the current COMPLETE snapshot.",
             error_code="SNAPSHOT_NOT_CURRENT",
         )
-    rules, glossary, aliases = config["routing_rules"], config["glossary"], config["aliases"]
+    rules = config["routing_rules"]
     active = {
         (str(row[0]), int(row[1]))
         for row in conn.execute(
@@ -184,11 +299,7 @@ def create_batches(
             uid, scope_key = None, f"SHARED:{category}"
         if unit_id_filter is not None and uid != unit_id_filter:
             continue
-        prior = (
-            _prior_translation(conn, eid, sv, current)
-            if str(state) == "NEEDS_RETRANSLATION"
-            else None
-        )
+        prior = _prior_translation(conn, eid, sv, current)
         groups[(scope_key, uid, category)].append(
             {
                 "entry_id": eid,
@@ -254,19 +365,6 @@ def create_batches(
     staged: list[tuple[Path, Path]] = []
     created: list[dict[str, Any]] = []
     for (scope_key, uid, category), items in packs:
-        manifest_items = []
-        prompt_lines = ["Translate each entry. Return only a JSON array.", ""]
-        source_texts = []
-        for order, item in enumerate(items):
-            manifest_items.append(
-                {
-                    "entry_id": item["entry_id"],
-                    "source_version_id": item["source_version_id"],
-                    "context_sha256": item["context_sha256"],
-                    "item_order": order,
-                }
-            )
-            source_texts.append(item["key_text"])
         inserted = conn.execute(
             "INSERT INTO batches(snapshot_id,scope_key,unit_id,category,status,"
             "prompt_sha256,manifest_path,retry_count,created_at,updated_at) "
@@ -275,67 +373,16 @@ def create_batches(
             (current, scope_key, uid, category, "pending", "pending"),
         )
         batch_id = int(inserted.lastrowid)
-        manifest = {
-            "batch_id": batch_id,
-            "snapshot_id": current,
-            "scope_key": scope_key,
-            "items": manifest_items,
-        }
-        glossary_rows = filtered_glossary(source_texts, glossary)
-        voice_card = "Use the configured unit voice card."
-        for card in aliases.get("voice_cards", []):
-            if card.get("category") == category and (uid is None or card.get("unit_id") == uid):
-                voice_card = str(card.get("text", voice_card))
-                break
-        prompt_lines.extend(
-            [
-                f"Scope: {scope_key}",
-                "",
-                f"Voice card: {voice_card}",
-                "",
-                "Glossary:",
-            ]
+        manifest, prompt, digest = render_batch_artifacts(
+            conn,
+            batch_id=batch_id,
+            snapshot_id=current,
+            scope_key=scope_key,
+            unit_id=uid,
+            category=category,
+            items=items,
+            config=config,
         )
-        prompt_lines.extend(
-            f"- {term.get('source_jp', '')} => {term.get('target_en', '')}"
-            for term in glossary_rows
-        )
-        sibling_examples: list[tuple[str, str]] = []
-        for mapping in aliases.get("sibling_mappings", []):
-            if uid is None or int(mapping.get("unit_id", -1)) != uid:
-                continue
-            base_unit_id = int(mapping.get("base_unit_id", -1))
-            example_rows = conn.execute(
-                (
-                    "SELECT sv.key_text,r.target_text FROM entry_unit_links link\n"
-                    "                   JOIN snapshot_entries se ON se.snapshot_i"
-                    "d=link.snapshot_id AND se.entry_id=link.entry_id\n           "
-                    "        JOIN source_versions sv ON sv.entry_id=se.entry_id A"
-                    "ND sv.source_version_id=se.source_version_id\n               "
-                    "    JOIN entry_work ew ON ew.entry_id=se.entry_id AND ew.sou"
-                    "rce_version_id=se.source_version_id\n                   JOIN "
-                    "revisions r ON r.revision_id=ew.selected_revision_id AND r.e"
-                    "ntry_id=ew.entry_id AND r.source_version_id=ew.source_versio"
-                    "n_id\n                   WHERE link.snapshot_id=? AND link.un"
-                    "it_id=? AND ew.workflow_state='APPROVED'\n                   "
-                    "  AND r.validator_verdict='PASS' ORDER BY se.entry_id LIMIT "
-                    "3"
-                ),
-                (current, base_unit_id),
-            ).fetchall()
-            sibling_examples.extend((str(ex[0]), str(ex[1])) for ex in example_rows)
-        if sibling_examples:
-            prompt_lines.extend(["", "Base-unit sibling examples:"])
-            prompt_lines.extend(f"- {key} => {target}" for key, target in sibling_examples)
-        prompt_lines.extend(["", "Entries:"])
-        for item in items:
-            prompt_lines.append(f"[{item['entry_id']}] {item['key_text']}")
-            prompt_lines.append(f"UI budget: {item['min_ui_char_budget']}")
-            if item["prior"]:
-                prev_key, prev_en = item["prior"]
-                prompt_lines.append(f"CHANGED: previous key={prev_key}; previous en={prev_en}")
-        prompt = "\n".join(prompt_lines) + "\n"
-        digest = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
         manifest_path = root / str(batch_id) / "batch_manifest.json"
         prompt_path = root / str(batch_id) / "prompt_translate_gemini.md"
         conn.execute(
@@ -619,11 +666,7 @@ def import_batch(
         if failed and origin == "ai" and retry_count < 2:
             artifact_dir = reject_link_components(workspace / "batches" / str(batch_id))
             repair_path = artifact_dir / "repair_prompt.md"
-            content = (
-                "Repair only these failed entries and return the exact JSON response shape.\n\n"
-                + "\n".join(f"[{item['entry_id']}] " + "; ".join(item["errors"]) for item in failed)
-            )
-            staged.append(_write_after_commit(repair_path, content + "\n"))
+            staged.append(_write_after_commit(repair_path, render_repair_prompt(failed)))
             artifacts["repair_prompt"] = str(repair_path)
         elif failed:
             warnings.append(

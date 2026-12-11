@@ -34,7 +34,7 @@ _UNITY = re.compile(
     "rb|sprite|br|link|align|alpha|indent|line-height|margin|mark"
     "|mspace|noparse|page|pos|rotate|s|u|sub|sup|voffset|width|cspace)"
     "(?P<attrs>(?:[ \\t]+[A-Za-z_:][A-Za-z0-9_.:-]*[ \\t]*=[ \\t]*(?"
-    ":\\\"[^\\\"]*\\\"|'[^']*'|[^\\s<>/]+))*(?:=[^<>]*)?)"
+    ":\\\"[^\\\"]*\\\"|'[^']*'|[^\\s<>/]+))*(?:=[^<>/]*?)?)"
     r"[ \t]*(?P<slash>/)?>",
     re.I,
 )
@@ -570,7 +570,7 @@ def validate_candidate(
         target_nonordinal = Counter(
             {key: count for key, count in target_nums.items() if key[1] != "ordinal"}
         )
-        ordinal_only_mismatch = source_nonordinal == target_nonordinal
+        ordinal_only_mismatch = _compare_counters(source_nonordinal, target_nonordinal)
         if numeric_policy == "FAIL" and not single_target_omission and not ordinal_only_mismatch:
             errors.append(code)
         else:
@@ -579,7 +579,16 @@ def validate_candidate(
     magnitude_policy = str(route.get("magnitude_policy", "WARN")).upper()
     source_tiers: Counter[str] = Counter()
     magnitude_candidates: list[tuple[int, int, int, str]] = []
+    tier_exclusions: list[tuple[int, int]] = []
+    tier_allowances: list[tuple[int, int]] = []
     for tier_index, tier in enumerate(glossary.get("magnitude_tiers", [])):
+        for key, spans in (
+            ("excluded_jp_compounds", tier_exclusions),
+            ("allowed_jp_compounds", tier_allowances),
+        ):
+            for compound in tier.get(key, []):
+                for match in re.finditer(re.escape(str(compound)), source_key_text):
+                    spans.append((match.start(), match.end()))
         phrases = tier.get("source_jp", [])
         if isinstance(phrases, str):
             phrases = [phrases]
@@ -595,12 +604,26 @@ def validate_candidate(
     for start, end, _tier_index, tier_name in sorted(
         magnitude_candidates, key=lambda item: (-(item[1] - item[0]), item[0], item[2])
     ):
+        if any(
+            start < span_end and end > span_start
+            for span_start, span_end in tier_exclusions + tier_allowances
+        ):
+            continue
         if any(start < old_end and end > old_start for old_start, old_end in used_magnitude_spans):
             continue
         source_tiers[tier_name] += 1
         used_magnitude_spans.append((start, end))
     markers = glossary.get("magnitude_markers", [])
-    if any(str(marker) in source_key_text for marker in markers) and not used_magnitude_spans:
+    covered_spans = used_magnitude_spans + tier_exclusions + tier_allowances
+    has_uncovered_marker = any(
+        not any(
+            match.start() < span_end and match.end() > span_start
+            for span_start, span_end in covered_spans
+        )
+        for marker in markers
+        for match in re.finditer(re.escape(str(marker)), source_key_text)
+    )
+    if has_uncovered_marker:
         warnings.append("G5_UNKNOWN_MAGNITUDE_COMPOUND")
     target_folded = re.sub(
         r"\s+",

@@ -13,7 +13,7 @@ _UNITY_TAG = re.compile(
     r"<(?P<close>/)?(?P<name>color|size|b|i|material|quad|ruby|rt|rb|sprite|br|link|align|alpha|indent|"
     r"line-height|margin|mark|mspace|noparse|page|pos|rotate|s|u|sub|sup|voffset|width|cspace)"
     r"(?P<attrs>(?:[ \t]+[A-Za-z_:][A-Za-z0-9_.:-]*[ \t]*=[ \t]*"
-    r"(?:\"[^\"]*\"|'[^']*'|[^\s<>/]+))*(?:=[^<>]*)?)"
+    r"(?:\"[^\"]*\"|'[^']*'|[^\s<>/]+))*(?:=[^<>/]*?)?)"
     r"[ \t]*(?P<slash>/)?>",
     re.IGNORECASE,
 )
@@ -61,6 +61,11 @@ def check_unity_tag_balance(text: str) -> list[str]:
         is_close = bool(candidate.group("close"))
         valid_void = tag_name == "br" and not is_close and re.fullmatch(r"\s*/?\s*", rest)
         if valid_void:
+            continue
+        if not is_close and tag_name in {"i", "s"} and not _ATTRS.fullmatch(
+            rest.rstrip().removesuffix("/")
+        ):
+            # Angle-bracketed prose such as <i think> is not Unity markup.
             continue
         if is_close and rest.strip():
             errors.append(f"INVALID_UNITY_CLOSING_TAG:</{tag_name}>")

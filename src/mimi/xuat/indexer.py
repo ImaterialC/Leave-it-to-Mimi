@@ -30,7 +30,12 @@ from mimi.state.transitions import (
     transition_work_state,
     utc_now_iso,
 )
-from mimi.xuat.codec import parse_xuat_line, split_xuat_lines, validate_xuat_literal_pair
+from mimi.xuat.codec import (
+    encode_xuat_segment,
+    parse_xuat_line,
+    split_xuat_lines,
+    validate_xuat_literal_pair,
+)
 from mimi.xuat.lookup_forms import WhitespaceForms, compute_whitespace_forms
 from mimi.xuat.regex_rules import (
     CompiledExternalRegex,
@@ -1438,20 +1443,6 @@ def seed_from_external_keys(
         state = str(wf_state)
         if stage4 and recheck_drafted_seeds and eid not in recheck_targets:
             continue
-        if stage4:
-            preflight_states[eid] = conn.execute(
-                (
-                    "SELECT e.presence,e.compile_policy,ew.workflow_state,ew.sele"
-                    "cted_revision_id,r.target_text\n                   FROM entri"
-                    "es e JOIN entry_work ew ON ew.entry_id=e.entry_id\n          "
-                    "         LEFT JOIN revisions r ON r.revision_id=ew.selected_"
-                    "revision_id\n                    AND r.entry_id=ew.entry_id A"
-                    "ND r.source_version_id=ew.source_version_id\n                "
-                    "   WHERE e.entry_id=? AND ew.source_version_id=?"
-                ),
-                (eid, sv),
-            ).fetchone()
-
         all_candidates = ext_all_by_exact.get(ktext)
         if not all_candidates:
             if eid in recheck_targets:
@@ -1464,6 +1455,17 @@ def seed_from_external_keys(
                 )
             continue
         matched_exact += 1
+
+        if stage4:
+            preflight_states[eid] = conn.execute(
+                "SELECT e.presence,e.compile_policy,ew.workflow_state,"
+                "ew.selected_revision_id,r.target_text FROM entries e "
+                "JOIN entry_work ew ON ew.entry_id=e.entry_id "
+                "LEFT JOIN revisions r ON r.revision_id=ew.selected_revision_id "
+                "AND r.entry_id=ew.entry_id AND r.source_version_id=ew.source_version_id "
+                "WHERE e.entry_id=? AND ew.source_version_id=?",
+                (eid, sv),
+            ).fetchone()
 
         if state not in ("UNTRANSLATED", "NEEDS_RETRANSLATION") and eid not in recheck_targets:
             skipped_already_translated += 1
@@ -1536,6 +1538,22 @@ def seed_from_external_keys(
 
         chosen_val = chosen.decoded_value
         effective_target = recheck_targets.get(eid, chosen_val)
+        if stage4 and not recheck_drafted_seeds:
+            try:
+                encode_xuat_segment(ktext, field_name="key")
+            except (XuatCodecError, ValueError, UnicodeError) as exc:
+                skipped_codec_hazard += 1
+                warnings.append(
+                    {
+                        "code": "SEED_SKIPPED_CODEC_HAZARD",
+                        "message": "Source key is not safely encodable for XUAT.",
+                        "detail": {
+                            "entry_id": eid,
+                            "codec_error": getattr(exc, "error_code", type(exc).__name__),
+                        },
+                    }
+                )
+                continue
         if stage4 and eid in recheck_targets and effective_target != chosen_val:
             warnings.append(
                 {
