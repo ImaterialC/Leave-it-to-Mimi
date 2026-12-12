@@ -94,7 +94,7 @@ def _translate_character_class(pattern: str, start: int) -> tuple[str | None, in
                         j += 1
             body = "".join(tokens)
             if not has_nonword:
-                return f"[{ '^' if negated else ''}{body}]", i + 1
+                return f"[{'^' if negated else ''}{body}]", i + 1
             if negated:
                 if not body:
                     return _DOTNET_WORD, i + 1
@@ -444,10 +444,12 @@ def translate_dotnet_regex(pattern: str) -> tuple[str | None, str | None]:
                 continue
             if not in_class and nxt in ("b", "B"):
                 boundary = (
-                    f"(?:(?<={_DOTNET_WORD})(?!{_DOTNET_WORD})|(?<!{_DOTNET_WORD})(?={_DOTNET_WORD}))"
+                    f"(?:(?<={_DOTNET_WORD})(?!{_DOTNET_WORD})|"
+                    f"(?<!{_DOTNET_WORD})(?={_DOTNET_WORD}))"
                 )
                 nonboundary = (
-                    f"(?:(?<={_DOTNET_WORD})(?={_DOTNET_WORD})|(?<!{_DOTNET_WORD})(?!{_DOTNET_WORD}))"
+                    f"(?:(?<={_DOTNET_WORD})(?={_DOTNET_WORD})|"
+                    f"(?<!{_DOTNET_WORD})(?!{_DOTNET_WORD}))"
                 )
                 result.append(boundary if nxt == "b" else nonboundary)
                 i += 2

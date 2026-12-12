@@ -23,7 +23,7 @@ DEFAULT_BUSY_TIMEOUT_MS = 5_000
 BUSY_TIMEOUT_ENV_VAR = "MIMI_STATE_BUSY_TIMEOUT_MS"
 STATE_SIDECAR_SUFFIXES = ("-wal", "-shm", "-journal")
 FOUNDATION_SCHEMA_VERSION = "0001"
-LATEST_SCHEMA_VERSION = "0004"
+LATEST_SCHEMA_VERSION = "0005"
 SQLITE_HEADER_MAGIC = b"SQLite format 3\x00"
 WAL_HEADER_LEN = 32
 WAL_HEADER_MAGICS = (b"\x37\x7f\x06\x82", b"\x37\x7f\x06\x83")
@@ -63,6 +63,18 @@ def is_busy_error(exc: sqlite3.Error) -> bool:
         return True
     msg = str(exc).lower()
     return "database is locked" in msg or "database table is locked" in msg or "busy" in msg
+
+
+def begin_immediate(conn: sqlite3.Connection, operation: str) -> None:
+    """Start a write transaction and normalize SQLite lock contention to Exit 8."""
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+    except sqlite3.OperationalError as exc:
+        if conn.in_transaction:
+            conn.rollback()
+        if is_busy_error(exc):
+            raise StateDBBusyError(f"State DB locked during {operation}: {exc}") from exc
+        raise
 
 
 def _safe_close(conn: sqlite3.Connection | None) -> None:

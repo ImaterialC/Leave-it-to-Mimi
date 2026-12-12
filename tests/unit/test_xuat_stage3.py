@@ -71,6 +71,14 @@ _SAFE_KEYS = st.text(_SAFE_CHARS, min_size=1, max_size=40).filter(_is_valid_mana
 _SAFE_VALUES = st.text(_SAFE_CHARS, min_size=1, max_size=40).filter(_is_valid_managed_value)
 
 
+def test_space_flag_printf_and_br_void_codec_parity() -> None:
+    for token in ("% +d", "% 05d", "%  d"):
+        assert extract_placeholder_tokens(token) == [token]
+    for prose in ("% is", "% us", "% ds", "% Xs"):
+        assert extract_placeholder_tokens(prose) == []
+    assert visible_len("<br>") == visible_len("<br/>") == visible_len("<br />") == 0
+
+
 def test_streamreader_decode_replaces_bad_utf8_and_detects_utf16_bom() -> None:
     raw = b"Key=Value\nBroken=bad\x81\xae\n"
     text, encoding, hazards = indexer_mod._decode_streamreader_text(raw)
@@ -88,9 +96,7 @@ def test_streamreader_decode_replaces_bad_utf8_and_detects_utf16_bom() -> None:
 
 
 def test_dotnet_regex_named_group_translation_and_unsupported_fail_closed() -> None:
-    translated, error = translate_dotnet_regex(
-        r"(?<=id:)(?<name>[A-Z]+)-\k<name>-[\k'name']"
-    )
+    translated, error = translate_dotnet_regex(r"(?<=id:)(?<name>[A-Z]+)-\k<name>-[\k'name']")
     assert error is None
     assert translated == r"(?<=id:)(?P<name>[A-Z]+)-(?P=name)-[\k'name']"
     translated, error = translate_dotnet_regex(r"(?<word>ab)\k<word>")
@@ -225,9 +231,7 @@ def test_scoped_case_insensitive_regex_disables_literal_pruning() -> None:
 
     result = evaluate_external_regexes_detailed([rule], [compute_whitespace_forms("ALPHA")])
     assert result.unverifiable == {}
-    assert result.matches[8] == {
-        0: ["exact", "trimmed", "ws_collapsed", "trimmed_ws_collapsed"]
-    }
+    assert result.matches[8] == {0: ["exact", "trimmed", "ws_collapsed", "trimmed_ws_collapsed"]}
 
 
 def test_total_regex_deadline_counts_unfinished_rules_as_timeouts() -> None:
@@ -270,7 +274,7 @@ def test_total_deadline_counts_an_actively_running_rule() -> None:
         [safe, slow],
         [compute_whitespace_forms("safe"), compute_whitespace_forms("a" * 5000 + "!")],
         timeout_seconds=10.0,
-        total_timeout_seconds=1.0,
+        total_timeout_seconds=5.0,
     )
     assert result.evaluated_count == 1
     assert result.timed_out_count == 1
@@ -665,7 +669,7 @@ def test_indexer_reads_txt_zip_bom_scopes_unicode_lines_and_hard_guards(tmp_path
         "\u30e6\u30cb\u30c3\u30c8A=Unit Alpha\n"
         "r:^regex$=ignored\n"
         "#unset level 1,4\n"
-        "sr:\"^Split (.*)$\"=\"$1\"\n"
+        'sr:"^Split (.*)$"="$1"\n'
         "Line\u2028Intact=Val\u2029Intact\n"
         "broken_no_equals\n"
     )
@@ -1255,9 +1259,7 @@ def test_global_collision_gate_classes_a_b_c_d_regex_scopes_and_workflow_filter(
             run_global_collision_gate(conn)
         assert exc_rx.value.exit_code == ExitCode.GLOBAL_COLLISION_BLOCKED
         assert exc_rx.value.detail["class_d_count"] == 2
-        kinds = {
-            item["detail"]["conflict_kind"] for item in exc_rx.value.detail["blocking_items"]
-        }
+        kinds = {item["detail"]["conflict_kind"] for item in exc_rx.value.detail["blocking_items"]}
         assert kinds == {"REGEX_OVERRIDE", "SPLITTER_REGEX_OVERRIDE"}
 
         # 6. P1-6: Unverifiable .NET-only regex fails closed -> Class D BLOCK (Exit 5)

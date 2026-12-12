@@ -45,9 +45,7 @@ def test_format_record_key_single_and_composite() -> None:
     assert format_record_key([("skill_id", 1001001)]) == "skill_id=1001001"
     assert format_record_key({"skill_id": 1001001}) == "skill_id=1001001"
 
-    composite = format_record_key(
-        [("id", 51), ("unit_id", 100201), ("time", 1), ("trigger", 1)]
-    )
+    composite = format_record_key([("id", 51), ("unit_id", 100201), ("time", 1), ("trigger", 1)])
     assert composite == "id=51, unit_id=100201, time=1, trigger=1"
     assert (
         compute_entry_id("room_unit_comments", composite, "description")

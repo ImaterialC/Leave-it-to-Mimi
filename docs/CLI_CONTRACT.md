@@ -26,6 +26,57 @@ py -3.12 -m mimi --json check-codec --workspace "D:\Leave-it-to-Mimi\workspace"
 - `mimi check-collisions [--snapshot-id <id>]` — Run the 4-class global collision gate (`B -> C -> D -> A`) over active translated candidates (`DRAFTED`/`REVIEWED`/`APPROVED`) and unmanaged external keys + `r:`/`sr:` rules, persist `collision_reports`/`collision_items`, and exit `0` (clean/Class A only) or `5` (Class B/C/D blocked).
 - `mimi check-codec [--snapshot-id <id>]` — Validate active translated candidates (`DRAFTED`/`REVIEWED`/`APPROVED`) against ADR-0007 XUAT codec round-trip safety and placeholder/tag parity, exiting `0` (clean) or `7` (`VALIDATION_OR_CODEC_BLOCKED`).
 
+## Stage 4A Workflow Commands
+
+All Stage 4A commands accept `--json`, `--workspace`, `--state-db`, and `--config-dir`.
+
+```text
+mimi batch create [--snapshot-id ID] [--unit-id ID] [--category NAME] [--max-batches N] [--clipboard]
+mimi batch import --batch-id ID --input PATH [--retry] [--origin ai|human] [--waive-gates G5,G6,G7 --waive-reason TEXT]
+mimi batch status [--batch-id ID] [--regenerate-artifacts]
+mimi batch cancel --batch-id ID --reason TEXT
+mimi review import --input PATH --role chatgpt|qwen|human [--batch-id ID] [--waive-gates G5,G6,G7 --waive-reason TEXT]
+mimi approve (--entry-id ID --source-version-id ID | --batch-id ID | --import-run ID --clean-only --spot-check-note TEXT) [--approved-by TEXT]
+mimi entry archive ENTRY_ID --reason TEXT
+mimi entry unarchive ENTRY_ID --reason TEXT
+mimi tl seed [--snapshot-id ID] [--dry-run] [--recheck-drafted-seeds] [--tl-root PATH]
+```
+
+AI batch response JSON is an array of objects with exactly `entry_id` and `translation`,
+plus optional `review_note`. Review response JSON is an array of objects with exactly
+`entry_id` and `decision`, optional `note`, and `translation` only for `FIX`.
+Review decisions are `PASS`, `FIX`, `ESCALATE`, and `FLAG`; `APPROVE` is never a
+review-import decision. Gate 1 and stale-pin errors write no import revisions. Gate
+2–7 partial failures return Exit 7 with per-item summary and repair artifact metadata.
+
+Workflow error codes include `BATCH_NOT_IMPORTABLE`, `BATCH_SNAPSHOT_SUPERSEDED`,
+`BATCH_PIN_STALE`, `RETRY_FLAG_REQUIRED`, `RETRY_CAP_EXCEEDED`,
+`REVIEW_STATE_INVALID`, `REVIEW_VALIDATION_FAILED`, `VALIDATION_WAIVER_INVALID`,
+`APPROVAL_ENTRY_NOT_CURRENT`, `VALIDATOR_POLICY_STALE`,
+`ENTRY_ABSENT_IN_CURRENT_SNAPSHOT`, `EXTERNAL_INDEX_EMPTY`, `TL_INDEX_STALE`,
+`GATE_1_FAILED`, `GATE_2_FAILED`, `GATE_3_FAILED`, `GATE_4_FAILED`,
+`GATE_5_FAILED`, `GATE_6_FAILED`, `GATE_7_FAILED`, `PAYLOAD_TOO_LARGE`,
+`WORKFLOW_INPUT_UNREADABLE`, `BATCH_PARTIAL_VALIDATION_FAILED`,
+`OVERSIZED_ENTRY_MANUAL_REQUIRED`, `UNENCODABLE_KEY_SKIPPED`,
+`BATCH_ITEM_BECAME_INELIGIBLE`, `HUMAN_RESOLUTION_REQUIRED`,
+`BATCH_ARTIFACT_REPLACE_FAILED`, `BATCH_CONFIG_DRIFT`,
+`CLIPBOARD_PACKS_SKIPPED`, `CLIPBOARD_NO_BATCH`, `BATCH_APPROVAL_STALE`,
+`BATCH_NOT_APPROVABLE`, `BATCH_NOT_CANCELLABLE`, `BATCH_NOT_REVIEWABLE`,
+`SEED_RUN_NOT_FOUND`, `REVIEW_CONTEXT_STALE`, `REVISION_NOT_VALIDATED`,
+`PLATFORM_UNSUPPORTED`, `STATE_DB_BUSY`, and `INVALID_EXTERNAL_REL_PATH`.
+The existing `status` summary keys remain stable; Stage 4 workflow and `v_compiled`
+counts are additive.
+
+Operational notes:
+
+- `--config-dir` changes the gate-affecting policy inputs. Imported revisions pin the
+  resulting `validator_policy_sha256`; approval checks that pin against the active
+  configuration.
+- If an entry in a batch is reviewed outside its batch, cancel the batch before using
+  single-entry approval so batch pins and membership remain consistent.
+- An all-`SKIPPED` imported batch is a no-op for approval. Retire it with
+  `mimi batch cancel --batch-id ID --reason TEXT`.
+
 ## Producer Handshake (Master DB Read-Only Safety)
 Because Mimi opens Master DB inputs strictly via SQLite URI `?mode=ro&immutable=1` (`PRAGMA query_only = ON`), upstream producers (including Kyouka) MUST:
 1. Cleanly close and checkpoint any SQLite connection writing `master_cdb_derived.db`.

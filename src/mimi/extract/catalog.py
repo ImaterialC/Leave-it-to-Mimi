@@ -272,8 +272,9 @@ def extract_derived_v1(
             all_entries.extend(table_entries)
 
         policy_digest = hashlib.sha256(
-            json.dumps(profile_spec, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
-            .encode("utf-8")
+            json.dumps(
+                profile_spec, sort_keys=True, separators=(",", ":"), ensure_ascii=True
+            ).encode("utf-8")
         ).hexdigest()
         run_hash_input = "|".join(
             (

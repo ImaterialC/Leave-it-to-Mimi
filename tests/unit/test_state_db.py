@@ -40,6 +40,13 @@ EXPECTED_STAGE3_TABLES = {
     "external_regex_rules",
     "collision_reports",
     "collision_items",
+    "seed_runs",
+    "batches",
+    "batch_items",
+    "review_events",
+    "global_key_overrides",
+    "compile_runs",
+    "compile_items",
 }
 
 
@@ -50,15 +57,15 @@ def test_init_and_open_state_db_stage3_schema(tmp_path: Path) -> None:
     assert info["journal_mode"] == "wal"
     assert info["foreign_keys"] is True
     assert info["schema_version"] == LATEST_SCHEMA_VERSION
-    assert info["migrations_applied"] == ["0001", "0002", "0003", "0004"]
+    assert info["migrations_applied"] == ["0001", "0002", "0003", "0004", "0005"]
 
     conn = open_state_db(db_path, full_integrity_check=True, require_latest_schema=True)
     try:
+        assert conn.execute("PRAGMA foreign_key_check;").fetchall() == []
         tables = {
             row[0]
             for row in conn.execute(
-                "SELECT name FROM sqlite_master "
-                "WHERE type = 'table' AND name NOT LIKE 'sqlite_%';"
+                "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%';"
             ).fetchall()
         }
         assert tables == EXPECTED_STAGE3_TABLES
@@ -69,7 +76,7 @@ def test_init_and_open_state_db_stage3_schema(tmp_path: Path) -> None:
                 "SELECT version FROM schema_migrations ORDER BY version ASC;"
             ).fetchall()
         ]
-        assert applied == ["0001", "0002", "0003", "0004"]
+        assert applied == ["0001", "0002", "0003", "0004", "0005"]
 
         conn.execute(
             "INSERT INTO master_snapshots"
@@ -195,18 +202,19 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
 
     upgraded1 = init_state_db(db_0001)
     assert upgraded1["created"] is False
-    assert upgraded1["schema_version"] == "0004"
-    assert upgraded1["migrations_applied"] == ["0002", "0003", "0004"]
+    assert upgraded1["schema_version"] == "0005"
+    assert upgraded1["migrations_applied"] == ["0002", "0003", "0004", "0005"]
 
     conn_check = open_state_db(db_0001, full_integrity_check=True, require_latest_schema=True)
     try:
+        assert conn_check.execute("PRAGMA foreign_key_check;").fetchall() == []
         applied = [
             r[0]
             for r in conn_check.execute(
                 "SELECT version FROM schema_migrations ORDER BY version ASC;"
             ).fetchall()
         ]
-        assert applied == ["0001", "0002", "0003", "0004"]
+        assert applied == ["0001", "0002", "0003", "0004", "0005"]
     finally:
         conn_check.close()
 
@@ -231,21 +239,19 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
             "INSERT INTO schema_migrations(version, applied_at) VALUES ('0003', ?);",
             ("2026-12-08T00:00:00Z",),
         )
-        conn3.execute(
-            "INSERT INTO schema_meta(key, value) VALUES ('schema_version', '0003');"
-        )
+        conn3.execute("INSERT INTO schema_meta(key, value) VALUES ('schema_version', '0003');")
         conn3.commit()
     finally:
         conn3.close()
 
     upgraded3 = init_state_db(db_0003)
-    assert upgraded3["schema_version"] == "0004"
-    assert upgraded3["migrations_applied"] == ["0004"]
+    assert upgraded3["schema_version"] == "0005"
+    assert upgraded3["migrations_applied"] == ["0004", "0005"]
     conn_check3 = open_state_db(db_0003, full_integrity_check=True, require_latest_schema=True)
     try:
+        assert conn_check3.execute("PRAGMA foreign_key_check;").fetchall() == []
         columns = {
-            row[1]
-            for row in conn_check3.execute("PRAGMA table_info(external_keys);").fetchall()
+            row[1] for row in conn_check3.execute("PRAGMA table_info(external_keys);").fetchall()
         }
         assert "has_encoding_hazard" in columns
     finally:
@@ -271,12 +277,13 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
     assert outdated2.value.error_code == "STATE_DB_MIGRATION_REQUIRED"
 
     upgraded2 = init_state_db(db_0002)
-    assert upgraded2["schema_version"] == "0004"
-    assert upgraded2["migrations_applied"] == ["0003", "0004"]
+    assert upgraded2["schema_version"] == "0005"
+    assert upgraded2["migrations_applied"] == ["0003", "0004", "0005"]
 
     # Verify composite UNIQUE(root_kind, rel_path) and ON DELETE CASCADE on external_regex_rules
     conn_u2 = open_state_db(db_0002, full_integrity_check=True, require_latest_schema=True)
     try:
+        assert conn_u2.execute("PRAGMA foreign_key_check;").fetchall() == []
         conn_u2.execute(
             "INSERT INTO external_files(root_kind, rel_path, file_sha256, line_count, indexed_at) "
             "VALUES ('root_a', 'shared.txt', 'aaa', 1, '2026-12-10T00:00:00Z'), "
@@ -298,6 +305,150 @@ def test_upgrade_stage1_0001_and_stage2_0002_db_to_stage3_0004(tmp_path: Path) -
         assert conn_u2.execute("PRAGMA foreign_key_check;").fetchall() == []
     finally:
         conn_u2.close()
+
+
+def test_upgrade_exact_0004_to_0005_is_additive_and_fk_clean(tmp_path: Path) -> None:
+    migrations = importlib.resources.files("mimi.state.migrations")
+    path = tmp_path / "exact_0004.sqlite3"
+    conn = sqlite3.connect(path)
+    try:
+        for version in ("0001", "0002", "0003", "0004"):
+            sql_path = next(p for p in migrations.iterdir() if p.name.startswith(version))
+            conn.executescript(sql_path.read_text(encoding="utf-8"))
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS schema_migrations("
+            "version TEXT PRIMARY KEY, applied_at TEXT NOT NULL)"
+        )
+        conn.executemany(
+            "INSERT INTO schema_migrations(version,applied_at) VALUES(?,?)",
+            [(version, "2026-12-11T00:00:00Z") for version in ("0001", "0002", "0003", "0004")],
+        )
+        conn.execute("INSERT INTO schema_meta(key,value) VALUES('schema_version','0004')")
+        conn.commit()
+    finally:
+        conn.close()
+
+    result = init_state_db(path)
+    assert result["schema_version"] == "0005"
+    assert result["migrations_applied"] == ["0005"]
+    checked = open_state_db(path, full_integrity_check=True, require_latest_schema=True)
+    try:
+        assert checked.execute("PRAGMA foreign_key_check").fetchall() == []
+        assert checked.execute(
+            "SELECT value FROM schema_meta WHERE key='schema_version'"
+        ).fetchone() == ("0005",)
+    finally:
+        checked.close()
+
+
+def test_v_compiled_requires_all_current_approval_pins_and_latest_ok_compile(
+    tmp_path: Path,
+) -> None:
+    db_path = tmp_path / "state" / "vcompiled.sqlite3"
+    init_state_db(db_path)
+    conn = open_state_db(db_path, require_latest_schema=True)
+    try:
+        conn.execute(
+            "INSERT INTO master_snapshots(snapshot_id,status,db_sha256,sc"
+            "hema_fingerprint,adapter_profile,run_hash,created_at) VALUES"
+            "(1,'COMPLETE','a','s','derived-v1','r','now')"
+        )
+        conn.execute(
+            "INSERT INTO entries(entry_id,source_table,record_key,field_path) "
+            "VALUES('e','tips','k','text')"
+        )
+        conn.execute(
+            "INSERT INTO source_versions(source_version_id,entry_id,raw_t"
+            "ext,key_text,source_sha256,placeholder_sig,tag_sig) VALUES(1"
+            ",'e','k','k','h','[]','[]')"
+        )
+        conn.execute(
+            "INSERT INTO snapshot_entries(snapshot_id,entry_id,source_ver"
+            "sion_id,raw_text,routing_scope,context_sha256,context_json) "
+            "VALUES(1,'e',1,'k','GLOBAL','ctx','{}')"
+        )
+        conn.execute(
+            "INSERT INTO revisions(entry_id,source_version_id,target_text"
+            ",origin,created_at,validator_verdict,validator_policy_sha256"
+            ") VALUES('e',1,'en','HUMAN','now','PASS','policy')"
+        )
+        revision = conn.execute("SELECT revision_id FROM revisions").fetchone()[0]
+        conn.execute(
+            (
+                "INSERT INTO entry_work(entry_id,source_version_id,workflow_s"
+                "tate,selected_revision_id,context_sha256,reviewed_context_sh"
+                "a256,approved_by,approved_at,updated_at) VALUES('e',1,'APPRO"
+                "VED',?,'ctx','ctx','maintainer','now','now')"
+            ),
+            (revision,),
+        )
+        conn.execute(
+            "INSERT INTO compile_runs(compile_id,snapshot_id,status,manif"
+            "est_sha256,output_dir,summary_json,created_at) "
+            "VALUES(1,1,'OK','m','out','{}','now')"
+        )
+        conn.execute(
+            (
+                "INSERT INTO compile_items(compile_id,entry_id,source_version"
+                "_id,revision_id,context_sha256,output_path,key_text,en_text,"
+                "emitted_en_sha256) VALUES(1,'e',1,?,'ctx','f','k','en','hash"
+                "')"
+            ),
+            (revision,),
+        )
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 1
+        conn.execute(
+            "INSERT INTO compile_runs(compile_id,snapshot_id,status,summary_json,created_at) "
+            "VALUES(2,1,'BLOCKED','{}','later')"
+        )
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 1
+        conn.execute(
+            "INSERT INTO revisions(entry_id,source_version_id,target_text"
+            ",origin,created_at,validator_verdict,validator_policy_sha256"
+            ") VALUES('e',1,'new','HUMAN','later','PASS','policy')"
+        )
+        new_revision = conn.execute("SELECT MAX(revision_id) FROM revisions").fetchone()[0]
+        conn.execute(
+            "UPDATE entry_work SET selected_revision_id=? WHERE entry_id='e'", (new_revision,)
+        )
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 0
+        conn.execute(
+            "UPDATE entry_work SET selected_revision_id=?,reviewed_context_sha256='stale'",
+            (revision,),
+        )
+        assert conn.execute("SELECT COUNT(*) FROM v_compiled").fetchone()[0] == 0
+    finally:
+        conn.close()
+
+
+def test_migration_0005_rejects_invalid_enums_and_retry_bounds(tmp_path: Path) -> None:
+    db_path = tmp_path / "state" / "checks.sqlite3"
+    init_state_db(db_path)
+    conn = open_state_db(db_path, require_latest_schema=True)
+    try:
+        conn.execute(
+            "INSERT INTO master_snapshots(snapshot_id,status,db_sha256,sc"
+            "hema_fingerprint,adapter_profile,run_hash,created_at) VALUES"
+            "(1,'COMPLETE','a','s','derived-v1','r','now')"
+        )
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO batches(snapshot_id,scope_key,category,status,pr"
+                "ompt_sha256,manifest_path,retry_count,created_at,updated_at)"
+                " VALUES(1,'GLOBAL','GENERAL','INVALID','h','p',0,'now','now'"
+                ")"
+            )
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO compile_runs(snapshot_id,status,created_at) VALUES(1,'OK','now')"
+            )
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(
+                "INSERT INTO seed_runs(snapshot_id,tl_fingerprint_sha256,mode"
+                ",created_at,summary_json) VALUES(1,'h','DRY_RUN','now','{}')"
+            )
+    finally:
+        conn.close()
 
 
 def test_open_state_db_fails_closed_when_missing(tmp_path: Path) -> None:

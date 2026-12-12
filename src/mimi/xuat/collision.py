@@ -293,9 +293,7 @@ def _detect_matched_ws_forms(
             fk = getattr(e.forms, form_kind)
             sub_exact[fk].add(e.forms.exact)
             sub_targets[fk].add(e.target_text)
-        if any(
-            len(sub_exact[fk]) >= 2 and len(sub_targets[fk]) >= 2 for fk in sub_has_mimi
-        ):
+        if any(len(sub_exact[fk]) >= 2 and len(sub_targets[fk]) >= 2 for fk in sub_has_mimi):
             matched.append(form_kind)
     return matched
 

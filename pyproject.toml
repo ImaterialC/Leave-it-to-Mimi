@@ -29,6 +29,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 "mimi.masterio.profiles" = ["*.json"]
 "mimi.state.migrations" = ["*.sql"]
+"mimi.workflow.config" = ["*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

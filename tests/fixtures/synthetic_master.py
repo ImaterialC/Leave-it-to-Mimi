@@ -21,9 +21,7 @@ def build_synthetic_derived_db(
     if db_path.exists():
         db_path.unlink()
 
-    unit_skill_extra = (
-        f", {extra_unit_skill_col} INTEGER DEFAULT 0" if extra_unit_skill_col else ""
-    )
+    unit_skill_extra = f", {extra_unit_skill_col} INTEGER DEFAULT 0" if extra_unit_skill_col else ""
     skill_data_extra = (
         f", {extra_skill_action_col} INTEGER DEFAULT 0" if extra_skill_action_col else ""
     )
@@ -86,10 +84,7 @@ def build_synthetic_derived_db(
             ");"
         ),
         "skill_action": (
-            "CREATE TABLE skill_action ("
-            "action_id INTEGER PRIMARY KEY, "
-            "description TEXT NOT NULL"
-            ");"
+            "CREATE TABLE skill_action (action_id INTEGER PRIMARY KEY, description TEXT NOT NULL);"
         ),
     }
 
@@ -379,9 +374,7 @@ def build_stage2_derived_db(
                 next_sid = 2000000 + hop
                 rf_rows.append((rf_id, prev_sid, next_sid))
                 rf_id += 1
-                skill_rows.append(
-                    (next_sid, f"RFChain{hop}", f"RFChainDesc{hop}", 0, 0)
-                )
+                skill_rows.append((next_sid, f"RFChain{hop}", f"RFChainDesc{hop}", 0, 0))
                 prev_sid = next_sid
             rf_rows.append((rf_id, prev_sid, 1001999))
 
