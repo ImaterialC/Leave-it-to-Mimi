@@ -14,6 +14,7 @@ from mimi.workflow.review import (
     _parse_review,
     approve_batch,
     approve_entry,
+    approve_seed_run,
     archive_entry,
     review_import,
 )
@@ -53,6 +54,15 @@ def _make_imported_batch(conn, tmp_path, *, state="REVIEWED", policy=None):
     conn.execute("UPDATE batches SET status='IMPORTED' WHERE batch_id=?", (batch_id,))
     conn.commit()
     return batch_id, revision, configs
+
+
+def _make_seed_run(conn, *, created_at="2026-12-12T00:00:00Z"):
+    cursor = conn.execute(
+        "INSERT INTO seed_runs(snapshot_id,tl_fingerprint_sha256,mode,created_at,summary_json) "
+        "VALUES(1,?,'APPLY',?,'{}')",
+        ("f" * 64, created_at),
+    )
+    return int(cursor.lastrowid)
 
 
 def test_review_note_requires_string_and_approve_decision_is_forbidden():
@@ -437,4 +447,120 @@ def test_unarchive_reconciles_nonreview_context_and_records_event(tmp_path):
         "SELECT reason FROM state_events WHERE entity_type='entry_work' "
         "AND entity_id='e1:1' ORDER BY event_id DESC LIMIT 1"
     ).fetchone()[0] == "UNARCHIVE_CONTEXT_RECONCILED"
+    conn.close()
+
+
+def test_approve_seed_run_counts_and_skips_stale_policy_rows(tmp_path):
+    conn = make_workflow_db(
+        tmp_path,
+        [
+            {"entry_id": "current", "key": "one"},
+            {"entry_id": "stale", "key": "two"},
+            {"entry_id": "flagged", "key": "three"},
+            {"entry_id": "approved", "key": "four"},
+        ],
+    )
+    configs = load_workflow_configs()
+    policy = validator_policy_sha256(configs)
+    run_id = _make_seed_run(conn)
+    for eid, state, row_policy in (
+        ("current", "REVIEWED", policy),
+        ("stale", "REVIEWED", "stale-policy"),
+        ("flagged", "FLAGGED", policy),
+        ("approved", "APPROVED", policy),
+    ):
+        revision = create_revision(
+            conn,
+            entry_id=eid,
+            source_version_id=int({"current": 1, "stale": 2, "flagged": 3, "approved": 4}[eid]),
+            target_text="translation",
+            origin="PRICONNERE_SEED",
+            validator_verdict="PASS",
+            validator_policy_sha256=row_policy,
+            agent_role="SEEDER",
+            seed_run_id=run_id,
+        )
+        conn.execute(
+            "UPDATE entry_work SET workflow_state=?,selected_revision_id=?,"
+            "reviewed_context_sha256=?,approved_by=?,approved_at=? WHERE entry_id=?",
+            (
+                state,
+                revision,
+                f"ctx{ {'current': 1, 'stale': 2, 'flagged': 3, 'approved': 4}[eid] }"
+                if state in {"REVIEWED", "APPROVED"}
+                else None,
+                "maintainer" if state == "APPROVED" else None,
+                "2026-12-12T00:00:00Z" if state == "APPROVED" else None,
+                eid,
+            ),
+        )
+    conn.commit()
+    summary = approve_seed_run(
+        conn,
+        run_id,
+        approved_by="maintainer",
+        policy_hash=policy,
+        spot_check_note="spot checked one seed",
+    )
+    assert summary == {
+        "seed_run_id": run_id,
+        "approved_count": 1,
+        "flagged_count": 1,
+        "already_approved_count": 1,
+        "skipped_count": 1,
+    }
+    states = {
+        row[0]: row[1]
+        for row in conn.execute("SELECT entry_id,workflow_state FROM entry_work")
+    }
+    assert states == {
+        "current": "APPROVED",
+        "stale": "REVIEWED",
+        "flagged": "FLAGGED",
+        "approved": "APPROVED",
+    }
+    assert conn.execute(
+        "SELECT COUNT(*) FROM review_events WHERE decision='APPROVE' AND entry_id='current'"
+    ).fetchone()[0] == 1
+    audit = conn.execute(
+        "SELECT reason,detail_json FROM state_events WHERE entity_type='seed_run' "
+        "AND entity_id=?",
+        (str(run_id),),
+    ).fetchone()
+    assert audit[0] == "MANDATORY_SPOT_CHECK"
+    assert json.loads(audit[1])["approved_count"] == 1
+
+
+def test_approve_seed_run_unknown_id_and_zero_eligible_noop(tmp_path):
+    conn = make_workflow_db(tmp_path, [])
+    configs = load_workflow_configs()
+    policy = validator_policy_sha256(configs)
+    with pytest.raises(CliUsageError) as missing:
+        approve_seed_run(
+            conn,
+            999,
+            approved_by="maintainer",
+            policy_hash=policy,
+            spot_check_note="checked",
+        )
+    assert missing.value.error_code == "SEED_RUN_NOT_FOUND"
+    run_id = _make_seed_run(conn)
+    summary = approve_seed_run(
+        conn,
+        run_id,
+        approved_by="maintainer",
+        policy_hash=policy,
+        spot_check_note="checked empty run",
+    )
+    assert summary == {
+        "seed_run_id": run_id,
+        "approved_count": 0,
+        "flagged_count": 0,
+        "already_approved_count": 0,
+        "skipped_count": 0,
+    }
+    assert conn.execute(
+        "SELECT reason FROM state_events WHERE entity_type='seed_run' AND entity_id=?",
+        (str(run_id),),
+    ).fetchone()[0] == "MANDATORY_SPOT_CHECK"
     conn.close()

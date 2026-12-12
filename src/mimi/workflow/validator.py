@@ -582,16 +582,13 @@ def validate_candidate(
     tier_exclusions: list[tuple[int, int]] = []
     tier_allowances: list[tuple[int, int]] = []
     for tier_index, tier in enumerate(glossary.get("magnitude_tiers", [])):
-        for key, spans in (
-            ("excluded_jp_compounds", tier_exclusions),
-            ("allowed_jp_compounds", tier_allowances),
-        ):
-            for compound in tier.get(key, []):
-                for match in re.finditer(re.escape(str(compound)), source_key_text):
-                    spans.append((match.start(), match.end()))
+        for compound in tier.get("excluded_jp_compounds", []):
+            for match in re.finditer(re.escape(str(compound)), source_key_text):
+                tier_exclusions.append((match.start(), match.end()))
         phrases = tier.get("source_jp", [])
         if isinstance(phrases, str):
             phrases = [phrases]
+        phrases = [*phrases, *tier.get("allowed_jp_compounds", [])]
         for phrase in phrases:
             phrase = str(phrase)
             if not phrase:
@@ -600,13 +597,15 @@ def validate_candidate(
                 magnitude_candidates.append(
                     (match.start(), match.end(), tier_index, str(tier.get("tier", "")))
                 )
+                if phrase in tier.get("allowed_jp_compounds", []):
+                    tier_allowances.append((match.start(), match.end()))
     used_magnitude_spans: list[tuple[int, int]] = []
     for start, end, _tier_index, tier_name in sorted(
         magnitude_candidates, key=lambda item: (-(item[1] - item[0]), item[0], item[2])
     ):
         if any(
             start < span_end and end > span_start
-            for span_start, span_end in tier_exclusions + tier_allowances
+            for span_start, span_end in tier_exclusions
         ):
             continue
         if any(start < old_end and end > old_start for old_start, old_end in used_magnitude_spans):

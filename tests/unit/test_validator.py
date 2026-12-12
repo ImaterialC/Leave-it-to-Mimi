@@ -221,6 +221,55 @@ def test_gate5_ordinal_and_magnitude_exclusions(configs):
         assert "G5_UNKNOWN_MAGNITUDE_COMPOUND" not in result.warnings
 
 
+def test_gate5_allowed_magnitude_compound_counts_but_exclusion_suppresses(configs):
+    rules = configs["routing_rules"]
+    rules["rules"] = [
+        {
+            **rule,
+            "magnitude_policy": "FAIL",
+        }
+        if rule.get("source_table") == "skill_data"
+        else rule
+        for rule in rules["rules"]
+    ]
+    small = configs["glossary"]["magnitude_tiers"][0]
+    large = configs["glossary"]["magnitude_tiers"][2]
+    small["allowed_jp_compounds"] = ["\u5fae\u5c0f\u306a\u56de\u5fa9"]
+    large["excluded_jp_compounds"] = ["\u5927\u56de\u5fa9"]
+
+    present = validate_candidate(
+        entry_id="allowed-present",
+        source_key_text="\u5fae\u5c0f\u306a\u56de\u5fa9",
+        translation="small recovery",
+        source_table="skill_data",
+        field_path="description",
+        routing_scope="GLOBAL",
+        configs=configs,
+    )
+    omitted = validate_candidate(
+        entry_id="allowed-omitted",
+        source_key_text="\u5fae\u5c0f\u306a\u56de\u5fa9",
+        translation="recovery",
+        source_table="skill_data",
+        field_path="description",
+        routing_scope="GLOBAL",
+        configs=configs,
+    )
+    excluded = validate_candidate(
+        entry_id="excluded",
+        source_key_text="\u5927\u56de\u5fa9",
+        translation="ordinary recovery",
+        source_table="skill_data",
+        field_path="description",
+        routing_scope="GLOBAL",
+        configs=configs,
+    )
+    assert "G5_MAGNITUDE_TIER_MISMATCH" not in present.errors
+    assert "G5_MAGNITUDE_TIER_MISMATCH" in omitted.errors
+    assert "G5_MAGNITUDE_TIER_MISMATCH" not in excluded.errors
+    assert "G5_UNKNOWN_MAGNITUDE_COMPOUND" not in excluded.warnings
+
+
 def test_gate6_route_catch_all_and_mapped_table(configs):
     route = routing_for(configs["routing_rules"], "unknown_table", "text", "GLOBAL")
     assert route["numeric_policy"] == "WARN"
