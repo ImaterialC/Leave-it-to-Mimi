@@ -26,7 +26,7 @@ _TAG_PATTERN = re.compile(
     r"</?(?:color|size|b|i|material|quad|ruby|rt|rb|sprite|br|link|align|alpha|indent|"
     r"line-height|margin|mark|mspace|noparse|page|pos|rotate|s|u|sub|sup|voffset|width|cspace)"
     r"(?:[ \t]+[A-Za-z_:][A-Za-z0-9_.:-]*[ \t]*=[ \t]*(?:\"[^\"]*\"|'[^']*'|[^\s<>/]+))*"
-    r"(?:=[^<>]*)?[ \t]*/?>"
+    r"(?:=(?:\"[^\"]*\"|'[^']*'|[^<>/]*?))?[ \t]*/?>"
     r"|\[(?:/?(?:b|i|u|s|sub|sup|c|url)(?:=[^\[\]]*)?|-|[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?)\]",
     re.IGNORECASE,
 )

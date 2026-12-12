@@ -13,7 +13,8 @@ from pathlib import Path
 from typing import Any
 
 from mimi.config import reject_link_components
-from mimi.exit_codes import CliUsageError, WorkflowValidationError
+from mimi.exit_codes import CliUsageError, WorkflowValidationError, XuatCodecError
+from mimi.state.db import begin_immediate
 from mimi.state.transitions import create_revision, transition_work_state
 from mimi.workflow.glossary_matcher import filtered_glossary, routing_for
 from mimi.workflow.validator import parse_json_payload, validate_candidate
@@ -129,7 +130,7 @@ def render_batch_artifacts(
     voice_card = None
     for card in aliases.get("voice_cards", []):
         if card.get("category") == category and (
-            unit_id is None or card.get("unit_id") == unit_id
+            card.get("unit_id") == unit_id
         ):
             voice_card = str(card.get("text", ""))
             break
@@ -273,7 +274,7 @@ def create_batches(
         )
         try:
             encode_xuat_segment(key, field_name="key")
-        except (ValueError, UnicodeError):
+        except (XuatCodecError, ValueError, UnicodeError):
             unsafe_key = True
         if unsafe_key:
             warnings.append(
@@ -464,7 +465,7 @@ def import_batch(
     failed: list[dict[str, Any]] = []
     passed: list[dict[str, Any]] = []
     staged: list[tuple[Path, Path]] = []
-    conn.execute("BEGIN IMMEDIATE")
+    begin_immediate(conn, "batch import")
     try:
         batch = conn.execute(
             "SELECT snapshot_id,status,retry_count FROM batches WHERE batch_id=?", (batch_id,)

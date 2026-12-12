@@ -15,7 +15,7 @@ from mimi.exit_codes import CliUsageError, ExitCode, MimiError
 from mimi.extract.export_jsonl import export_snapshot_jsonl
 from mimi.masterio.readonly import open_master_readonly
 from mimi.masterio.schema_probe import load_profile_spec, probe_derived_schema
-from mimi.state.db import init_state_db, open_state_db
+from mimi.state.db import begin_immediate, init_state_db, open_state_db
 from mimi.workflow.batch_builder import create_batches, finish_batch_artifacts, import_batch
 from mimi.workflow.glossary_matcher import load_workflow_configs
 from mimi.workflow.review import (
@@ -695,7 +695,7 @@ def _cmd_batch_create(args: argparse.Namespace):
     conn = _workflow_db(args)
     staged = []
     try:
-        conn.execute("BEGIN IMMEDIATE")
+        begin_immediate(conn, "batch create")
         summary, warnings, staged = create_batches(
             conn,
             workspace=Path(args.workspace),
@@ -727,7 +727,9 @@ def _cmd_batch_create(args: argparse.Namespace):
         raise
     finally:
         conn.close()
-    if args.clipboard:
+    if args.clipboard and not any(
+        warning.get("code") == "BATCH_ARTIFACT_REPLACE_FAILED" for warning in warnings
+    ):
         if not summary.get("batches_created"):
             warnings.append(
                 {
@@ -796,7 +798,7 @@ def _cmd_batch_status(args: argparse.Namespace):
     staged = []
     try:
         if args.regenerate_artifacts:
-            conn.execute("BEGIN IMMEDIATE")
+            begin_immediate(conn, "batch status artifact regeneration")
         sql = (
             "SELECT batch_id,snapshot_id,scope_key,status,retry_count,pro"
             "mpt_sha256,manifest_path,unit_id,category FROM batches"
@@ -854,7 +856,8 @@ def _cmd_batch_status(args: argparse.Namespace):
                 batch_items = conn.execute(
                     """SELECT bi.entry_id,bi.source_version_id,bi.context_sha256,bi.item_order,
                               bi.status,bi.revision_id,bi.validation_report_json,sv.key_text,
-                              e.source_table,e.field_path,se.routing_scope,ew.workflow_state
+                              e.source_table,e.field_path,se.routing_scope,ew.workflow_state,
+                              r.origin,r.agent_role
                        FROM batch_items bi JOIN source_versions sv ON sv.entry_id=bi.entry_id
                         AND sv.source_version_id=bi.source_version_id
                        JOIN entries e ON e.entry_id=bi.entry_id
@@ -862,6 +865,7 @@ def _cmd_batch_status(args: argparse.Namespace):
                         AND se.source_version_id=bi.source_version_id
                        LEFT JOIN entry_work ew ON ew.entry_id=bi.entry_id
                         AND ew.source_version_id=bi.source_version_id
+                       LEFT JOIN revisions r ON r.revision_id=bi.revision_id
                        WHERE bi.batch_id=? ORDER BY bi.item_order""",
                     (snapshot, batch_id),
                 ).fetchall()
@@ -897,7 +901,13 @@ def _cmd_batch_status(args: argparse.Namespace):
                         manifest_path.parent / "prompt_translate_gemini.md", prompt_text
                     )
                 )
-                if status == "REPAIR_NEEDED" and int(retry_count) < 2:
+                ai_failed = any(
+                    item[4] == "FAILED"
+                    and item[5] is not None
+                    and (item[12] == "AI_DRAFT" or item[13] == "GEMINI")
+                    for item in batch_items
+                )
+                if status == "REPAIR_NEEDED" and int(retry_count) < 2 and ai_failed:
                     failures = [item for item in batch_items if item[4] == "FAILED"]
                     repair_rows = []
                     for item in failures:
@@ -983,7 +993,7 @@ def _cmd_batch_cancel(args: argparse.Namespace):
         )
     conn = _workflow_db(args)
     try:
-        conn.execute("BEGIN IMMEDIATE")
+        begin_immediate(conn, "batch cancel")
         row = conn.execute(
             "SELECT status FROM batches WHERE batch_id=?", (args.batch_id,)
         ).fetchone()
@@ -1052,9 +1062,9 @@ def _cmd_approve(args: argparse.Namespace):
     approved = []
     summary = {}
     try:
-        conn.execute("BEGIN IMMEDIATE")
+        begin_immediate(conn, "approve")
         if args.entry_id:
-            if args.clean_only or args.spot_check_note:
+            if args.clean_only or args.spot_check_note is not None:
                 raise CliUsageError(
                     "Seed-run approval flags cannot be used with --entry-id.",
                     error_code="APPROVAL_MODE_FLAGS_INVALID",
@@ -1075,7 +1085,11 @@ def _cmd_approve(args: argparse.Namespace):
             )
             approved.append(args.entry_id)
         elif args.batch_id is not None:
-            if args.source_version_id or args.clean_only or args.spot_check_note:
+            if (
+                args.source_version_id is not None
+                or args.clean_only
+                or args.spot_check_note is not None
+            ):
                 raise CliUsageError(
                     "Batch approval does not accept entry or seed-run flags.",
                     error_code="APPROVAL_MODE_FLAGS_INVALID",
@@ -1094,7 +1108,11 @@ def _cmd_approve(args: argparse.Namespace):
                     "--source-version-id cannot be used with --import-run.",
                     error_code="APPROVAL_MODE_FLAGS_INVALID",
                 )
-            if not args.clean_only or not args.spot_check_note or not args.spot_check_note.strip():
+            if (
+                not args.clean_only
+                or args.spot_check_note is None
+                or not args.spot_check_note.strip()
+            ):
                 raise CliUsageError(
                     "--import-run requires --clean-only and nonblank --spot-check-note",
                     error_code="IMPORT_RUN_APPROVAL_ARGS",

@@ -13,7 +13,7 @@ _UNITY_TAG = re.compile(
     r"<(?P<close>/)?(?P<name>color|size|b|i|material|quad|ruby|rt|rb|sprite|br|link|align|alpha|indent|"
     r"line-height|margin|mark|mspace|noparse|page|pos|rotate|s|u|sub|sup|voffset|width|cspace)"
     r"(?P<attrs>(?:[ \t]+[A-Za-z_:][A-Za-z0-9_.:-]*[ \t]*=[ \t]*"
-    r"(?:\"[^\"]*\"|'[^']*'|[^\s<>/]+))*(?:=[^<>/]*?)?)"
+    r"(?:\"[^\"]*\"|'[^']*'|[^\s<>/]+))*(?:=(?:\"[^\"]*\"|'[^']*'|[^<>/]*?))?)"
     r"[ \t]*(?P<slash>/)?>",
     re.IGNORECASE,
 )
@@ -28,7 +28,7 @@ _UNITY_CANDIDATE = re.compile(
 )
 _ATTRS = re.compile(
     r"(?:[ \t]+[A-Za-z_:][A-Za-z0-9_.:-]*[ \t]*=[ \t]*(?:\"[^\"]*\"|'[^']*'|[^\s<>/]+))*"
-    r"(?:=[^<>]*)?[ \t]*"
+    r"(?:=(?:\"[^\"]*\"|'[^']*'|[^<>/]*?))?[ \t]*"
 )
 
 # Strict NGUI formatting tokens (never matches literal game tags like [EX] or [SP])

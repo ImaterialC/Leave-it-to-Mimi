@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from decimal import Decimal
 
 import pytest
@@ -86,6 +87,20 @@ def test_gate2_attribute_syntax_does_not_consume_prose_and_parity_keeps_attribut
     plain = _UNITY_TAG.search("<sprite=3>")
     assert spaced is not None and plain is not None
     assert spaced.group("attrs") == plain.group("attrs") == "=3"
+
+
+def test_gate2_unity_quoted_slashes_parse_as_attributes():
+    from mimi.extract.db_text import normalize_db_text
+    from mimi.xuat.tags import _UNITY_TAG
+
+    for tag in ('<link="https://example.com">text</link>', '<sprite="icons/star">'):
+        match = _UNITY_TAG.search(tag)
+        assert match is not None
+        assert match.group("attrs").startswith("=")
+        assert normalize_db_text(tag).tag_sig
+        assert check_unity_tag_balance(tag) == []
+    spaced = _UNITY_TAG.search("<sprite=3 />")
+    assert spaced is not None and spaced.group("attrs") == "=3"
 
 
 def test_gate3_empty_translation_and_unrelated_source_cr_are_not_blocked(configs):
@@ -219,6 +234,58 @@ def test_gate5_ordinal_and_magnitude_exclusions(configs):
             configs=configs,
         )
         assert "G5_UNKNOWN_MAGNITUDE_COMPOUND" not in result.warnings
+
+
+def test_gate5_keeps_english_digit_ordinals_when_japanese_also_has_a_count(configs):
+    valid = validate_candidate(
+        entry_id="valid-ordinal",
+        source_key_text="2\u4f53\u306b\u30c0\u30e1\u30fc\u30b8\u30012\u756a\u76ee\u306e\u6575\u3092\u30b9\u30bf\u30f3",
+        translation="Deal damage to 2 enemies and stun the 2nd enemy",
+        source_table="skill_data",
+        field_path="description",
+        routing_scope="GLOBAL",
+        configs=configs,
+    )
+    assert valid.ok
+    hallucinated_count = validate_candidate(
+        entry_id="hallucinated-count",
+        source_key_text="2\u756a\u76ee\u306e\u6575\u3092\u30b9\u30bf\u30f3",
+        translation="Deal damage to 2 enemies and stun the 2nd enemy",
+        source_table="skill_data",
+        field_path="description",
+        routing_scope="GLOBAL",
+        configs=configs,
+    )
+    assert "G5_NUMERIC_OR_UNIT_MISMATCH" in hallucinated_count.errors
+
+
+def test_gate5_placeholder_adjacent_units_do_not_create_ordinal_numbers(configs):
+    assert _numeric_multiset("{0} second", configs["glossary"]) == Counter(
+        {(None, "seconds"): 1}
+    )
+    assert _numeric_multiset("%d\u79d2", configs["glossary"]) == Counter(
+        {(None, "seconds"): 1}
+    )
+    assert _numeric_multiset("%d%", configs["glossary"]) == Counter(
+        {(None, "percent"): 1}
+    )
+
+
+def test_gate5_japanese_magnitude_percent_is_a_percent_counter(configs):
+    assert _numeric_multiset("10\u4e07%", configs["glossary"]) == Counter(
+        {(Decimal(100000), "percent"): 1}
+    )
+
+
+def test_gate5_ambiguous_times_matches_count_or_multiplier_symmetrically(configs):
+    ambiguous = Counter({(Decimal(3), "multiplier_or_count"): 1})
+    assert _compare_counters(ambiguous, Counter({(Decimal(3), "count"): 1}))
+    assert _compare_counters(ambiguous, Counter({(Decimal(3), "multiplier"): 1}))
+    assert _compare_counters(Counter({(Decimal(3), "count"): 1}), ambiguous)
+    assert _compare_counters(Counter({(Decimal(3), "multiplier"): 1}), ambiguous)
+    source = _numeric_multiset("3 times", configs["glossary"])
+    for target_text in ("3 times", "3\u56de", "3\u500d"):
+        assert _compare_counters(source, _numeric_multiset(target_text, configs["glossary"]))
 
 
 def test_gate5_allowed_magnitude_compound_counts_but_exclusion_suppresses(configs):

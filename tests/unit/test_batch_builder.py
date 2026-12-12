@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import sqlite3
 from pathlib import Path
 
 import pytest
@@ -46,10 +47,132 @@ def test_multiline_master_entries_are_packable_and_warning_shapes_are_v1(tmp_pat
         conn.close()
 
 
+def test_unencodable_keys_are_skipped_without_aborting_sibling_batches(tmp_path: Path):
+    conn = make_workflow_db(
+        tmp_path,
+        [
+            {"entry_id": "r-prefix", "key": "r:rule"},
+            {"entry_id": "double-slash", "key": "a//b"},
+            {"entry_id": "encoded-equals", "key": "a%3Db"},
+            {"entry_id": "valid", "key": "safe key"},
+        ],
+    )
+    try:
+        summary, warnings = _create(conn, tmp_path / "workspace")
+        assert [item["entry_count"] for item in summary["batches_created"]] == [1]
+        assert [item["code"] for item in warnings] == ["UNENCODABLE_KEY_SKIPPED"] * 3
+        assert all(set(item) == {"code", "message", "detail"} for item in warnings)
+        assert {item["detail"]["entry_id"] for item in warnings} == {
+            "r-prefix",
+            "double-slash",
+            "encoded-equals",
+        }
+    finally:
+        conn.close()
+
+
+def test_batch_create_lock_contention_is_exit8_with_v1_json(
+    tmp_path: Path, capsys, monkeypatch
+):
+    conn = make_workflow_db(tmp_path, [{"entry_id": "e1", "key": "safe"}])
+    conn.close()
+    state_path = tmp_path / "state.sqlite3"
+    locker = sqlite3.connect(state_path, timeout=0.01, isolation_level=None)
+    try:
+        locker.execute("BEGIN IMMEDIATE")
+        monkeypatch.setenv("MIMI_STATE_BUSY_TIMEOUT_MS", "10")
+        from mimi.cli import main
+
+        code = main(
+            [
+                "--json",
+                "--workspace",
+                str(tmp_path / "workspace"),
+                "--state-db",
+                str(state_path),
+                "batch",
+                "create",
+            ]
+        )
+        envelope = json.loads(capsys.readouterr().out)
+        assert code == 8
+        assert envelope["contract_version"] == 1
+        assert envelope["exit_code"] == 8
+        assert envelope["errors"][0]["code"] == "STATE_DB_BUSY"
+    finally:
+        locker.rollback()
+        locker.close()
+
+
+def test_status_regeneration_omits_repair_prompt_for_human_failure(tmp_path: Path, capsys):
+    conn = make_workflow_db(tmp_path, [{"entry_id": "human", "key": "safe"}])
+    workspace = tmp_path / "workspace"
+    try:
+        created, _ = _create(conn, workspace)
+        batch_id = created["batches_created"][0]["batch_id"]
+        revision = create_revision(
+            conn,
+            entry_id="human",
+            source_version_id=1,
+            target_text="failed human translation",
+            origin="HUMAN",
+            agent_role="HUMAN",
+            validator_verdict="FAIL",
+        )
+        conn.execute(
+            "UPDATE batches SET status='REPAIR_NEEDED' WHERE batch_id=?", (batch_id,)
+        )
+        conn.execute(
+            "UPDATE batch_items SET status='FAILED',revision_id=? WHERE batch_id=?",
+            (revision, batch_id),
+        )
+        conn.commit()
+        conn.close()
+
+        from mimi.cli import main
+
+        code = main(
+            [
+                "--json",
+                "--workspace",
+                str(workspace),
+                "--state-db",
+                str(tmp_path / "state.sqlite3"),
+                "batch",
+                "status",
+                "--batch-id",
+                str(batch_id),
+                "--regenerate-artifacts",
+            ]
+        )
+        envelope = json.loads(capsys.readouterr().out)
+        assert code == 0
+        assert envelope["ok"] is True
+        assert not (workspace / "batches" / str(batch_id) / "repair_prompt.md").exists()
+    finally:
+        if conn:
+            conn.close()
+
+
 def test_status_regeneration_uses_shared_skill_budget_renderer(tmp_path: Path, capsys, monkeypatch):
     conn = make_workflow_db(
         tmp_path,
-        [{"entry_id": "skill", "key": "A skill", "source_table": "skill_data"}],
+        [
+            {
+                "entry_id": "skill",
+                "key": "A skill",
+                "source_table": "skill_data",
+                "routing_scope": "SINGLE_UNIT",
+            }
+        ],
+    )
+    conn.execute(
+        "INSERT INTO units(unit_id,unit_name_jp,unit_name_en,folder_slug) "
+        "VALUES(1,'test','test','test')"
+    )
+    conn.execute(
+        "INSERT INTO entry_unit_links(snapshot_id,entry_id,unit_id,relation_type) "
+        "VALUES(1,'skill',1,'PRIMARY')"
     )
     workspace = tmp_path / "workspace"
     config_dir = tmp_path / "workflow-config"

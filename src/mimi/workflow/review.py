@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from mimi.exit_codes import CliUsageError, WorkflowValidationError
+from mimi.state.db import begin_immediate
 from mimi.state.transitions import (
     create_revision,
     record_state_event,
@@ -160,7 +161,7 @@ def review_import(
     any_failed = False
     warnings: list[dict[str, Any]] = []
     results: list[dict[str, Any]] = []
-    conn.execute("BEGIN IMMEDIATE;")
+    begin_immediate(conn, "review import")
     try:
         batch = None
         if batch_id is not None:
@@ -594,7 +595,7 @@ def archive_entry(
 ) -> dict[str, Any]:
     if not reason.strip():
         raise CliUsageError("A nonblank reason is required.", error_code="ENTRY_REASON_REQUIRED")
-    conn.execute("BEGIN IMMEDIATE;")
+    begin_immediate(conn, "entry archive")
     try:
         if not unarchive:
             transition_entry_presence(

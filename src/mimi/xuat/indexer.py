@@ -1322,6 +1322,11 @@ def seed_from_external_keys(
     ).fetchall()
     if stage4 and not fingerprint_rows:
         raise CliUsageError("PriconneRe-TL index is empty.", error_code="EXTERNAL_INDEX_EMPTY")
+    if any("\t" in str(row[0]) or "\n" in str(row[0]) for row in fingerprint_rows):
+        raise CliUsageError(
+            "Indexed external file paths cannot contain tabs or newlines.",
+            error_code="INVALID_EXTERNAL_REL_PATH",
+        )
     fingerprint_sha256 = hashlib.sha256(
         b"".join(
             str(row[0]).encode("utf-8") + b"\t" + str(row[1]).encode("ascii") + b"\n"
@@ -1816,6 +1821,14 @@ def seed_from_external_keys(
                     "WHERE root_kind=? ORDER BY rel_path,file_sha256",
                     (root_kind,),
                 ).fetchall()
+                if any(
+                    "\t" in str(row[0]) or "\n" in str(row[0])
+                    for row in inside_fingerprint
+                ):
+                    raise CliUsageError(
+                        "Indexed external file paths cannot contain tabs or newlines.",
+                        error_code="INVALID_EXTERNAL_REL_PATH",
+                    )
                 digest_inside = hashlib.sha256(
                     b"".join(
                         str(row[0]).encode("utf-8") + b"\t" + str(row[1]).encode("ascii") + b"\n"

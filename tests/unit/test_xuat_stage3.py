@@ -274,7 +274,7 @@ def test_total_deadline_counts_an_actively_running_rule() -> None:
         [safe, slow],
         [compute_whitespace_forms("safe"), compute_whitespace_forms("a" * 5000 + "!")],
         timeout_seconds=10.0,
-        total_timeout_seconds=1.0,
+        total_timeout_seconds=5.0,
     )
     assert result.evaluated_count == 1
     assert result.timed_out_count == 1

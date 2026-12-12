@@ -11,7 +11,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from mimi.exit_codes import WorkflowValidationError
-from mimi.extract.db_text import extract_placeholder_tokens
+from mimi.extract.db_text import _PLACEHOLDER_PATTERN, extract_placeholder_tokens
 from mimi.workflow.glossary_matcher import (
     routing_for,
     terms_present,
@@ -27,14 +27,14 @@ _COLOR_MARKUP = re.compile(r"\[[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?\]")
 _NUM = re.compile(r"(?<![A-Za-z0-9])([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?!\d)")
 _JP_MAGNITUDE = re.compile(
     r"(?<![A-Za-z0-9])(?P<body>\d+(?:\.\d+)?(?:[\u5104\u4e07\u5343]\d*)+)"
-    r"(?P<unit>\u79d2\u9593|\u79d2|\u30bf\u30fc\u30f3|\u56de|\u500d)?"
+    r"(?P<unit>\u79d2\u9593|\u79d2|\u30bf\u30fc\u30f3|\u56de|\u500d|%|\uff05)?"
 )
 _UNITY = re.compile(
     "<(?P<close>/)?(?P<name>color|size|b|i|material|quad|ruby|rt|"
     "rb|sprite|br|link|align|alpha|indent|line-height|margin|mark"
     "|mspace|noparse|page|pos|rotate|s|u|sub|sup|voffset|width|cspace)"
     "(?P<attrs>(?:[ \\t]+[A-Za-z_:][A-Za-z0-9_.:-]*[ \\t]*=[ \\t]*(?"
-    ":\\\"[^\\\"]*\\\"|'[^']*'|[^\\s<>/]+))*(?:=[^<>/]*?)?)"
+    ":\\\"[^\\\"]*\\\"|'[^']*'|[^\\s<>/]+))*(?:=(?:\\\"[^\\\"]*\\\"|'[^']*'|[^<>/]*?))?)"
     r"[ \t]*(?P<slash>/)?>",
     re.I,
 )
@@ -257,10 +257,7 @@ def _normalize_digits(text: str) -> str:
 
 
 def _numeric_multiset(text: str, configs: dict[str, Any]) -> Counter[tuple[Decimal | None, str]]:
-    original_text = text
-    clean_text = _PLACEHOLDER.sub(
-        " ", _NGUI_MARKUP.sub(" ", _COLOR_MARKUP.sub(" ", _UNITY.sub(" ", text)))
-    )
+    clean_text = _NGUI_MARKUP.sub(" ", _COLOR_MARKUP.sub(" ", _UNITY.sub(" ", text)))
     source = _normalize_digits(clean_text)
     synonyms = configs.get("unit_synonyms", {})
     aliases: list[tuple[str, str]] = []
@@ -272,7 +269,6 @@ def _numeric_multiset(text: str, configs: dict[str, Any]) -> Counter[tuple[Decim
         ("count", "counts"),
     ):
         aliases.extend((str(term), kind) for term in synonyms.get(key, []))
-    aliases.sort(key=lambda item: (-len(item[0]), item[0].casefold()))
     aliases.sort(key=lambda item: (-len(item[0]), item[0].casefold()))
     tokens: Counter[tuple[Decimal | None, str]] = Counter()
     consumed: list[tuple[int, int]] = []
@@ -293,22 +289,22 @@ def _numeric_multiset(text: str, configs: dict[str, Any]) -> Counter[tuple[Decim
 
     # Real placeholder occurrences must be walked by span; repeated identical tokens can
     # bind to different adjacent units and must not share the first occurrence's tail.
-    remaining_placeholders = Counter(extract_placeholder_tokens(original_text))
-    for placeholder in _PLACEHOLDER.finditer(original_text):
-        token = placeholder.group(0)
-        if not remaining_placeholders[token]:
-            continue
-        remaining_placeholders[token] -= 1
-        tail = original_text[placeholder.end() :]
+    for placeholder in _PLACEHOLDER_PATTERN.finditer(source):
+        tail = source[placeholder.end() :]
         if tail.lstrip().startswith(("%", "\uff05")):
             tokens[(None, "percent")] += 1
+            percent_len = len(tail) - len(tail.lstrip()) + 1
+            consumed.append((placeholder.start(), placeholder.end() + percent_len))
             continue
         match = alias_after(tail)
         if match:
-            alias, kind, _length = match
+            alias, kind, unit_length = match
             if alias.casefold() == "times":
                 kind = "multiplier_or_count"
             tokens[(None, kind)] += 1
+            consumed.append((placeholder.start(), placeholder.end() + unit_length))
+        else:
+            consumed.append(placeholder.span())
 
     compound_spans: list[tuple[int, int]] = []
     for compound in _JP_MAGNITUDE.finditer(source):
@@ -326,7 +322,7 @@ def _numeric_multiset(text: str, configs: dict[str, Any]) -> Counter[tuple[Decim
         unit_text = compound.group("unit") or ""
         unit = next(
             (kind for alias, kind in aliases if alias == unit_text and unit_text),
-            "dimensionless",
+            "percent" if unit_text in {"%", "\uff05"} else "dimensionless",
         )
         tokens[(value, unit)] += 1
         compound_spans.append(compound.span())
@@ -349,6 +345,10 @@ def _numeric_multiset(text: str, configs: dict[str, Any]) -> Counter[tuple[Decim
         tail = source[end:]
         ordinal_suffix = re.match(r"(st|nd|rd|th)\b", tail, re.I)
         if ordinal_suffix:
+            try:
+                tokens[(Decimal(raw_num), "ordinal")] += 1
+            except InvalidOperation:
+                pass
             consumed.append((match.start(), end + ordinal_suffix.end()))
             continue
         alias_match = alias_after(tail)
@@ -404,35 +404,35 @@ def _numeric_multiset(text: str, configs: dict[str, Any]) -> Counter[tuple[Decim
             tokens[base] -= 1
             if not tokens[base]:
                 del tokens[base]
-    for match in re.finditer(r"(?<![A-Za-z0-9])(\d+)(st|nd|rd|th)(?![A-Za-z])", source, re.I):
-        tokens[(Decimal(match.group(1)), "ordinal")] += 1
-        base = (Decimal(match.group(1)), "dimensionless")
-        if tokens[base]:
-            tokens[base] -= 1
-            if not tokens[base]:
-                del tokens[base]
     return tokens
 
 
 def _compare_counters(source: Counter, target: Counter) -> bool:
     source = Counter(source)
     target = Counter(target)
-    # Resolve every ambiguous "times" token against the remaining matching kind multiset.
-    for (value, kind), count in list(target.items()):
-        if kind != "multiplier_or_count":
-            continue
-        remaining = count
-        for candidate in ("multiplier", "count"):
-            available = source[(value, candidate)] - target[(value, candidate)]
-            used = min(remaining, max(0, available))
-            remaining -= used
-            if used:
-                target[(value, candidate)] += used
-            if remaining == 0:
-                break
-        if remaining:
+    values = {
+        value
+        for value, kind in source.keys() | target.keys()
+        if kind in {"multiplier", "count", "multiplier_or_count"}
+    }
+    for value in values:
+        s_count, s_mult, s_any = (
+            source[(value, kind)]
+            for kind in ("count", "multiplier", "multiplier_or_count")
+        )
+        t_count, t_mult, t_any = (
+            target[(value, kind)]
+            for kind in ("count", "multiplier", "multiplier_or_count")
+        )
+        if s_count + s_mult + s_any != t_count + t_mult + t_any:
             return False
-        del target[(value, kind)]
+        if s_count > t_count + t_any or s_mult > t_mult + t_any:
+            return False
+        if t_count > s_count + s_any or t_mult > s_mult + s_any:
+            return False
+        for kind in ("count", "multiplier", "multiplier_or_count"):
+            source.pop((value, kind), None)
+            target.pop((value, kind), None)
     return source == target
 
 
@@ -571,7 +571,7 @@ def validate_candidate(
             {key: count for key, count in target_nums.items() if key[1] != "ordinal"}
         )
         ordinal_only_mismatch = _compare_counters(source_nonordinal, target_nonordinal)
-        if numeric_policy == "FAIL" and not single_target_omission and not ordinal_only_mismatch:
+        if numeric_policy == "FAIL" and not (single_target_omission or ordinal_only_mismatch):
             errors.append(code)
         else:
             warnings.append(code)
@@ -583,6 +583,8 @@ def validate_candidate(
     tier_allowances: list[tuple[int, int]] = []
     for tier_index, tier in enumerate(glossary.get("magnitude_tiers", [])):
         for compound in tier.get("excluded_jp_compounds", []):
+            if not str(compound):
+                continue
             for match in re.finditer(re.escape(str(compound)), source_key_text):
                 tier_exclusions.append((match.start(), match.end()))
         phrases = tier.get("source_jp", [])
@@ -663,9 +665,12 @@ def validate_candidate(
         errors.append(f"G6_UI_BUDGET_EXCEEDED:{visible_len(translation)}>{budget}")
 
     for term in terms_present(source_key_text, glossary):
-        target_terms = term.get("accepted_targets", term.get("target_en", []))
-        if isinstance(target_terms, str):
-            target_terms = [target_terms]
+        target_terms = [term.get("target_en", []), term.get("accepted_targets", [])]
+        target_terms = [
+            target
+            for value in target_terms
+            for target in (value if isinstance(value, list) else [value])
+        ]
         found = any(
             re.search(
                 rf"(?<![A-Za-z0-9]){re.escape(str(target).casefold())}"

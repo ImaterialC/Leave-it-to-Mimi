@@ -176,19 +176,25 @@ def routing_for(
     tables = rules.get("tables", {})
     table_default = dict(tables.get(source_table, {}))
     fallback = {
-        "category": table_default.get("category", rules.get("default_category", "GENERAL")),
-        "min_ui_char_budget": table_default.get(
-            "min_ui_char_budget", rules.get("default_min_ui_char_budget", 120)
-        ),
+        "category": rules.get("default_category", "GENERAL"),
+        "min_ui_char_budget": rules.get("default_min_ui_char_budget", 120),
         "numeric_policy": rules.get("default_numeric_policy", "WARN"),
         "magnitude_policy": rules.get("default_magnitude_policy", "WARN"),
     }
+    for rule in rules.get("rules", []):
+        if (rule.get("source_table"), rule.get("field_path"), rule.get("routing_scope")) == (
+            "*",
+            "*",
+            "*",
+        ):
+            fallback.update(rule)
+            break
+    fallback.update(table_default)
     keys = (
         (source_table, field_path, routing_scope),
         (source_table, field_path, "*"),
         (source_table, "*", routing_scope),
         (source_table, "*", "*"),
-        ("*", "*", "*"),
     )
     for key in keys:
         for rule in rules.get("rules", []):

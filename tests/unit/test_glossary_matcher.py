@@ -12,9 +12,21 @@ import pytest
 from mimi.exit_codes import CorruptConfigError
 from mimi.workflow.glossary_matcher import (
     load_workflow_configs,
+    routing_for,
     terms_present,
     validator_policy_sha256,
 )
+
+
+def test_table_defaults_precede_global_catch_all_fields():
+    rules = load_workflow_configs()["routing_rules"]
+    assert routing_for(rules, "unit_profile", "catch_copy", "SINGLE_UNIT")[
+        "category"
+    ] == "PROFILE"
+    rules["tables"]["tips"]["min_ui_char_budget"] = 222
+    assert routing_for(rules, "tips", "catch_copy", "GLOBAL")[
+        "min_ui_char_budget"
+    ] == 222
 
 
 def test_terms_present_masks_all_longest_first_occurrences():

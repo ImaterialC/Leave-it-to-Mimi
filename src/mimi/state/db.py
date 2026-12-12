@@ -65,6 +65,18 @@ def is_busy_error(exc: sqlite3.Error) -> bool:
     return "database is locked" in msg or "database table is locked" in msg or "busy" in msg
 
 
+def begin_immediate(conn: sqlite3.Connection, operation: str) -> None:
+    """Start a write transaction and normalize SQLite lock contention to Exit 8."""
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+    except sqlite3.OperationalError as exc:
+        if conn.in_transaction:
+            conn.rollback()
+        if is_busy_error(exc):
+            raise StateDBBusyError(f"State DB locked during {operation}: {exc}") from exc
+        raise
+
+
 def _safe_close(conn: sqlite3.Connection | None) -> None:
     if conn is not None:
         try:
