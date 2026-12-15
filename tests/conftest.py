@@ -1,0 +1,359 @@
+"""Shared pure-Python synthetic fixtures for Leave-it-to-Mimi test suites."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from mimi.config import MimiConfig, load_config, repo_root
+
+
+def create_synthetic_derived_db(
+    db_path: Path,
+    *,
+    changed_comment: bool = False,
+    omit_optional: bool = False,
+    omit_required: bool = False,
+    drop_item_2: bool = False,
+) -> Path:
+    """Create a synthetic master_cdb_derived.db using ASCII \\uXXXX escapes only."""
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    if db_path.exists():
+        db_path.unlink()
+    conn = sqlite3.connect(str(db_path))
+    try:
+        conn.executescript(
+            """
+            CREATE TABLE unit_data (
+                unit_id INTEGER PRIMARY KEY,
+                atk_type INTEGER,
+                comment TEXT,
+                guild_id INTEGER,
+                kana TEXT,
+                motion_type INTEGER,
+                move_speed INTEGER,
+                prefab_id INTEGER,
+                prefab_id_battle INTEGER,
+                rarity INTEGER,
+                search_area_width INTEGER,
+                unit_name TEXT
+            );
+            CREATE TABLE unit_profile (
+                unit_id INTEGER PRIMARY KEY,
+                age TEXT, birth_day TEXT, birth_month TEXT, blood_type TEXT,
+                catch_copy TEXT, favorite TEXT, guild TEXT, height TEXT,
+                race TEXT, self_text TEXT, unit_name TEXT, voice TEXT, weight TEXT
+            );
+            CREATE TABLE unit_comments (
+                id INTEGER PRIMARY KEY,
+                description TEXT,
+                target_unit_id INTEGER,
+                unit_id INTEGER,
+                use_type INTEGER,
+                voice_id INTEGER
+            );
+            CREATE TABLE room_unit_comments (
+                unit_id INTEGER,
+                trigger INTEGER,
+                voice_id INTEGER,
+                time INTEGER,
+                description TEXT,
+                face_id INTEGER,
+                id INTEGER,
+                PRIMARY KEY (unit_id, trigger, voice_id, time)
+            );
+            CREATE TABLE unit_skill_data (
+                unit_id INTEGER PRIMARY KEY,
+                union_burst INTEGER,
+                union_burst_evolution INTEGER,
+                main_skill_1 INTEGER,
+                main_skill_2 INTEGER,
+                main_skill_evolution_1 INTEGER,
+                main_skill_revolution_1 INTEGER,
+                ex_skill_1 INTEGER,
+                ex_skill_evolution_1 INTEGER,
+                sp_skill_1 INTEGER,
+                sp_skill_2 INTEGER,
+                sp_skill_evolution_1 INTEGER,
+                sp_union_burst INTEGER
+            );
+            CREATE TABLE unit_skill_data_rf (
+                id INTEGER PRIMARY KEY,
+                min_lv INTEGER,
+                max_lv INTEGER,
+                skill_id INTEGER,
+                rf_skill_id INTEGER
+            );
+            CREATE TABLE skill_data (
+                skill_id INTEGER PRIMARY KEY,
+                action_1 INTEGER,
+                action_2 INTEGER,
+                action_3 INTEGER,
+                action_4 INTEGER,
+                action_5 INTEGER,
+                boss_ub_cool_time REAL,
+                depend_action_1 INTEGER,
+                depend_action_2 INTEGER,
+                description TEXT,
+                icon_type INTEGER,
+                name TEXT,
+                skill_area_width INTEGER,
+                skill_cast_time REAL,
+                skill_type INTEGER
+            );
+            """
+        )
+        if not omit_required:
+            conn.executescript(
+                """
+                CREATE TABLE skill_action (
+                    action_id INTEGER PRIMARY KEY,
+                    action_detail_1 INTEGER, action_detail_2 INTEGER, action_detail_3 INTEGER,
+                    action_type INTEGER,
+                    action_value_1 REAL, action_value_2 REAL, action_value_3 REAL,
+                    class_id INTEGER, description TEXT, level_up_disp TEXT,
+                    target_area INTEGER, target_assignment INTEGER, target_count INTEGER,
+                    target_number INTEGER, target_range INTEGER, target_type INTEGER
+                );
+                """
+            )
+        if not omit_optional:
+            conn.executescript(
+                """
+                CREATE TABLE item_data (
+                    item_id INTEGER PRIMARY KEY,
+                    description TEXT,
+                    item_name TEXT
+                );
+                CREATE TABLE equipment_data (
+                    equipment_id INTEGER PRIMARY KEY,
+                    description TEXT,
+                    equipment_name TEXT
+                );
+                CREATE TABLE chara_story_status (
+                    story_id INTEGER PRIMARY KEY,
+                    chara_id_1 INTEGER,
+                    unlock_story_name TEXT
+                );
+                CREATE TABLE story_detail (
+                    story_id INTEGER PRIMARY KEY,
+                    love_level INTEGER, pre_story_id INTEGER, requirement_id INTEGER,
+                    story_group_id INTEGER, sub_title TEXT, title TEXT
+                );
+                CREATE TABLE still (
+                    still_id INTEGER PRIMARY KEY,
+                    my_page_flag INTEGER, story_id INTEGER, unit_id_1 INTEGER
+                );
+                """
+            )
+
+        # Units: Kyouka (103601) and Kyouka (Halloween) (110701)
+        kyouka_jp = "\u30ad\u30e7\u30a6\u30ab"
+        kyouka_hw_jp = "\u30ad\u30e7\u30a6\u30ab\uff08\u30cf\u30ed\u30a6\u30a3\u30f3\uff09"
+        comment_103601 = (
+            "\u5f8c\u885b\u306e\u9b54\u6cd5\u653b\u6483\u5f79\\n\u6539\u5b9a\u7248"
+            if changed_comment
+            else "\u5f8c\u885b\u306e\u9b54\u6cd5\u653b\u6483\u5f79\\n\u30c6\u30b9\u30c8"
+        )
+        conn.executemany(
+            "INSERT INTO unit_data(unit_id, atk_type, comment, guild_id, kana, rarity, unit_name) VALUES (?,?,?,?,?,?,?)",
+            [
+                (103601, 2, comment_103601, 10, "\u304d\u3087\u3046\u304b", 3, kyouka_jp),
+                (110701, 2, "\u30cf\u30ed\u30a6\u30a3\u30f3\u9b54\u6cd5", 10, "\u304d\u3087\u3046\u304b", 3, kyouka_hw_jp),
+            ],
+        )
+        conn.execute(
+            "INSERT INTO unit_profile(unit_id, age, guild, self_text, unit_name) VALUES (?,?,?,?,?)",
+            (103601, "8", "\u30ea\u30c8\u30eb\u30ea\u30ea\u30ab\u30eb", "\u512a\u7b49\u751f\\n\u3067\u3059", kyouka_jp),
+        )
+        # unit_comments with 01/31/61 suffix resolution
+        conn.executemany(
+            "INSERT INTO unit_comments(id, description, target_unit_id, unit_id, use_type, voice_id) VALUES (?,?,?,?,?,?)",
+            [
+                (1, "\u3078\u3093\u305f\u3044\u3075\u3057\u3093\u3057\u3083\\n\u3055\u3093\uff01", 0, 103601, 1, 1),
+                (2, "\u30b9\u30ad\u30f3\u30bb\u30ea\u30d5\\n\u3067\u3059", 0, 103631, 1, 2),
+                (3, "\u661f\uff16\u30bb\u30ea\u30d5", 0, 103661, 1, 3),
+                (4, "\u30cf\u30ed\u30a6\u30a3\u30f3\u30bb\u30ea\u30d5", 0, 110701, 1, 4),
+            ],
+        )
+        conn.execute(
+            "INSERT INTO room_unit_comments(unit_id, trigger, voice_id, time, description, face_id, id) VALUES (?,?,?,?,?,?,?)",
+            (103631, 1, 1, 0, "\u30eb\u30fc\u30e0\u30c6\u30b9\u30c8", 1, 10),
+        )
+        # Skills + RF propagation
+        conn.executemany(
+            "INSERT INTO unit_skill_data(unit_id, union_burst, main_skill_1) VALUES (?,?,?)",
+            [(103601, 1036001, 1036002), (110701, 1107001, 0)],
+        )
+        conn.execute(
+            "INSERT INTO unit_skill_data_rf(id, min_lv, max_lv, skill_id, rf_skill_id) VALUES (?,?,?,?,?)",
+            (1, 261, -1, 1036002, 1036099),
+        )
+        conn.executemany(
+            "INSERT INTO skill_data(skill_id, action_1, description, name) VALUES (?,?,?,?)",
+            [
+                (1036001, 103600101, "\u9b54\u6cd5\u30c0\u30e1\u30fc\u30b8\u3092\u4e0e\u3048\u308b", "\u30b3\u30b9\u30e2\u30d6\u30eb\u30fc"),
+                (1036002, 0, "\u9b54\u653b\u30a2\u30c3\u30d7", "\u30a2\u30a4\u30b9\u30e9\u30f3\u30b9"),
+                (1036099, 0, "\u5f37\u5316\u9b54\u653b\u30a2\u30c3\u30d7", "\u30a2\u30a4\u30b9\u30e9\u30f3\u30b9+"),
+                (1107001, 0, "\u30cf\u30ed\u30a6\u30a3\u30f3\u653b\u6483", "\u30c8\u30ea\u30c3\u30af\u30dc\u30eb\u30c8"),
+                (9990001, 0, "\u5171\u901a\u30b9\u30ad\u30eb", "\u5171\u901a\u6280"),
+            ],
+        )
+        if not omit_required:
+            conn.executemany(
+                "INSERT INTO skill_action(action_id, description, level_up_disp) VALUES (?,?,?)",
+                [
+                    (103600101, "\u6575\u5358\u4f53\u306b{0}\u306e\u9b54\u6cd5\u30c0\u30e1\u30fc\u30b8", ""),
+                    (999000101, "\u5473\u65b9\u5168\u4f53\u306e\u653b\u6483\u529b\u3092\u5c0f\u30a2\u30c3\u30d7", ""),
+                ],
+            )
+        if not omit_optional:
+            items = [(1, "\u56de\u5fa9\u30a2\u30a4\u30c6\u30e0", "\u30dd\u30fc\u30b7\u30e7\u30f3")]
+            if not drop_item_2:
+                items.append((2, "\u5f37\u5316\u77f3", "\u30de\u30ca\u30b9\u30c8\u30fc\u30f3"))
+            conn.executemany("INSERT INTO item_data(item_id, description, item_name) VALUES (?,?,?)", items)
+            conn.execute(
+                "INSERT INTO chara_story_status(story_id, chara_id_1, unlock_story_name) VALUES (?,?,?)",
+                (1036001, 1036, "\u7b2c\uff11\u8a71"),
+            )
+            conn.execute(
+                "INSERT INTO story_detail(story_id, story_group_id, title, sub_title) VALUES (?,?,?,?)",
+                (1036001, 1036, "\u30ad\u30e7\u30a6\u30ab \u7b2c1\u8a71", "\u30b5\u30d6\u30bf\u30a4\u30c8\u30eb"),
+            )
+
+        conn.commit()
+    finally:
+        conn.close()
+    return db_path
+
+
+def create_synthetic_priconne_tl(tl_root: Path) -> Path:
+    """Create a synthetic PriconneRe-TL directory tree with config, glossaries, and Text/ files."""
+    cfg_dir = tl_root / "src" / "BepInEx" / "config"
+    text_dir = tl_root / "src" / "BepInEx" / "Translation" / "en" / "Text"
+    docs_gl = tl_root / "docs" / "glossary"
+    ag_gl = tl_root / ".agent" / "glossary"
+    ag_rules = tl_root / ".agent" / "rules"
+    for d in (cfg_dir, text_dir, docs_gl, ag_gl, ag_rules):
+        d.mkdir(parents=True, exist_ok=True)
+
+    (cfg_dir / "AutoTranslatorConfig.ini").write_text(
+        "[Behaviour]\nIgnoreWhitespaceInDialogue=True\nMaxCharactersPerTranslation=2000\n"
+        "[Files]\nOutputFile=Translation\\{Lang}\\Text\\_AutoGeneratedTranslations.txt\n",
+        encoding="utf-8",
+    )
+    (docs_gl / "VOLUME_I_CHARACTER_NAMES.md").write_text(
+        "# Volume I\n\n## Explicit spelling decisions\n\n"
+        "| Japanese | Canonical English | Other forms / audit notes |\n"
+        "|---|---|---|\n"
+        "| \u30ad\u30e3\u30eb | Kyaru | Karyl (Global) |\n"
+        "| \u30ad\u30e7\u30a6\u30ab | Kyouka | Kyoka |\n",
+        encoding="utf-8",
+    )
+    (ag_gl / "names.json").write_text(
+        json.dumps(
+            {
+                "characters": [
+                    {
+                        "jp": "\u30ad\u30e3\u30eb",
+                        "preferred": "Kyaru",
+                        "avoid_official_or_wrong": ["Karyl"],
+                    },
+                    {
+                        "jp": "\u30ad\u30e7\u30a6\u30ab",
+                        "preferred": "Kyouka",
+                        "avoid_official_or_wrong": ["Kyoka"],
+                    },
+                ]
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    (ag_gl / "guilds_and_terms.json").write_text(
+        json.dumps(
+            {
+                "guilds": [
+                    {"jp": "\u30ea\u30c8\u30eb\u30ea\u30ea\u30ab\u30eb", "fan_tl": "Little Lyrical"}
+                ]
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    (ag_gl / "honorifics_and_nicknames.json").write_text(
+        json.dumps(
+            {
+                "suffixes": {"\u3055\u3093": "-san"},
+                "signature_nicknames": [
+                    {"jp": "\u4e3b\u3055\u307e", "fan_tl": "Aruji-sama", "avoid": ["My Lord"]}
+                ],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    (ag_gl / "character_voices.json").write_text(
+        json.dumps(
+            {
+                "profiles": [
+                    {
+                        "name": "Kyouka",
+                        "jp_name": "\u30ad\u30e7\u30a6\u30ab",
+                        "calls_yuuki": "Hentai Fushinsha-san",
+                        "tone": "Polite, slightly stiff honor student",
+                        "tl_guidance": "Formal diction.",
+                    }
+                ]
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    (ag_rules / "01-xunity-syntax.md").write_text("# Rule 01\nUse %3D for =\n", encoding="utf-8")
+
+    # Sample legacy files
+    skills_dir = text_dir / "Skills"
+    skills_dir.mkdir(parents=True, exist_ok=True)
+    (skills_dir / "LegacySkills.txt").write_text(
+        "\u30b3\u30b9\u30e2\u30d6\u30eb\u30fc=Cosmo Blue\n"
+        "\u672a\u767b\u9332\u30b9\u30ad\u30eb=Custom Legacy Skill\n"
+        'r:"^\u30c0\u30e1\u30fc\u30b8(\\d+)$"=Deals $1 damage\n',
+        encoding="utf-8",
+    )
+    (text_dir / "Common.txt").write_text(
+        "\u30dd\u30fc\u30b7\u30e7\u30f3=Potion\n"
+        "\u5473\u65b9\u5168\u4f53\u306e\u653b\u6483\u529b\u3092\u5c0f\u30a2\u30c3\u30d7=Slightly boosts all allies' ATK.\n"
+        "\u3042\u3042\u3042\\n\u3044\u3044\u3044=Line A\n",
+        encoding="utf-8",
+    )
+    # Ignored files that should never be indexed
+    (text_dir / "_AutoGeneratedTranslations.txt").write_text("\u30c0\u30df\u30fc=Dummy\n", encoding="utf-8")
+    (text_dir / "Common.txt.bak").write_text("\u30dd\u30fc\u30b7\u30e7\u30f3=OldPotion\n", encoding="utf-8")
+
+    return tl_root
+
+
+@pytest.fixture
+def synthetic_env(tmp_path: Path) -> tuple[MimiConfig, Path, Path]:
+    derived_db = create_synthetic_derived_db(tmp_path / "inputs" / "master_cdb_derived.db")
+    tl_root = create_synthetic_priconne_tl(tmp_path / "PriconneRe-TL")
+    root = repo_root()
+    cfg = load_config(
+        project_root=root,
+        overrides={
+            "derived_db_path": str(derived_db),
+            "priconne_tl_root": str(tl_root),
+            "workspace_db_path": str(tmp_path / "data" / "mimi.db"),
+            "archive_dir": str(tmp_path / "data" / "archive"),
+            "workpack_dir": str(tmp_path / "workspace"),
+            "staging_dir": str(tmp_path / "out" / "xuat"),
+            "reports_dir": str(tmp_path / "reports"),
+            "extraction_schema_path": str(root / "config" / "extraction_schema.json"),
+            "glossary_overrides_path": str(root / "config" / "glossary_overrides.json"),
+        },
+    )
+    return cfg, derived_db, tl_root

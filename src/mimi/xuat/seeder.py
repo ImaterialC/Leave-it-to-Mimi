@@ -1,0 +1,135 @@
+"""Conservative 4-form seeder from indexed PriconneRe-TL entries into mimi.db."""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from dataclasses import dataclass
+from typing import Any
+
+from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.extract.text_utils import extract_placeholders, extract_rich_tags
+
+from .lookup_forms import compute_four_forms
+
+
+@dataclass(slots=True)
+class SeedResult:
+    candidates_checked: int
+    seeded_count: int
+    skipped_conflict: int
+    skipped_placeholder_mismatch: int
+    skipped_hazard: int
+    already_translated: int
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "candidates_checked": self.candidates_checked,
+            "seeded_count": self.seeded_count,
+            "skipped_conflict": self.skipped_conflict,
+            "skipped_placeholder_mismatch": self.skipped_placeholder_mismatch,
+            "skipped_hazard": self.skipped_hazard,
+            "already_translated": self.already_translated,
+        }
+
+
+def seed_from_corpus(store: WorkspaceStore) -> SeedResult:
+    """Seed UNTRANSLATED active entries from unscoped UNMANAGED/LEGACY_RENAMED PriconneRe-TL keys."""
+    # Load all unscoped unmanaged/legacy corpus entries grouped by exact & collapsed hashes
+    exact_map: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    collapsed_map: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+    corpus_rows = store.conn.execute(
+        """
+        SELECT
+            ce.form_exact_sha,
+            ce.form_trim_collapsed_sha,
+            ce.en_value,
+            ce.has_percent3d_hazard,
+            ce.line_no,
+            cf.rel_path
+        FROM tl_corpus_entries ce
+        JOIN tl_corpus_files cf ON cf.file_id = ce.file_id
+        WHERE cf.ownership IN ('UNMANAGED', 'LEGACY_RENAMED')
+          AND ce.scope_json IS NULL
+        """
+    ).fetchall()
+
+    for r in corpus_rows:
+        item = dict(r)
+        exact_map[str(r["form_exact_sha"])].append(item)
+        collapsed_map[str(r["form_trim_collapsed_sha"])].append(item)
+
+    active_rows = store.conn.execute(
+        """
+        SELECT
+            e.entry_id,
+            e.decoded_jp,
+            e.source_sha256,
+            e.placeholders_json,
+            e.tags_json,
+            t.status AS tl_status
+        FROM entries e
+        LEFT JOIN translations t ON t.entry_id = e.entry_id
+        WHERE e.presence_status = 'ACTIVE'
+        """
+    ).fetchall()
+
+    seeded = 0
+    skipped_conflict = 0
+    skipped_ph = 0
+    skipped_hazard = 0
+    already_tl = 0
+    checked = 0
+    now = utc_now_iso()
+
+    with store.transaction():
+        for r in active_rows:
+            if r["tl_status"] and r["tl_status"] != "UNTRANSLATED":
+                already_tl += 1
+                continue
+            checked += 1
+            decoded_jp = str(r["decoded_jp"])
+            forms = compute_four_forms(decoded_jp)
+            matches = exact_map.get(forms.exact_sha) or collapsed_map.get(forms.trimmed_collapsed_sha)
+            if not matches:
+                continue
+
+            if any(m["has_percent3d_hazard"] for m in matches):
+                skipped_hazard += 1
+                continue
+
+            distinct_values = {str(m["en_value"]).strip() for m in matches if str(m["en_value"]).strip()}
+            if len(distinct_values) != 1:
+                skipped_conflict += 1
+                continue
+
+            en_val = next(iter(distinct_values))
+            expected_ph = sorted(json.loads(str(r["placeholders_json"])))
+            actual_ph = sorted(extract_placeholders(en_val))
+            expected_tags = sorted(json.loads(str(r["tags_json"])))
+            actual_tags = sorted(extract_rich_tags(en_val))
+            if expected_ph != actual_ph or expected_tags != actual_tags:
+                skipped_ph += 1
+                continue
+
+            ref = matches[0]
+            store.upsert_translation(
+                entry_id=str(r["entry_id"]),
+                source_sha256=str(r["source_sha256"]),
+                en_text=en_val,
+                status="SEEDED",
+                origin="priconnere_tl_seed",
+                origin_ref=f"{ref['rel_path']}:{ref['line_no']}",
+                now_iso=now,
+            )
+            seeded += 1
+
+    return SeedResult(
+        candidates_checked=checked,
+        seeded_count=seeded,
+        skipped_conflict=skipped_conflict,
+        skipped_placeholder_mismatch=skipped_ph,
+        skipped_hazard=skipped_hazard,
+        already_translated=already_tl,
+    )

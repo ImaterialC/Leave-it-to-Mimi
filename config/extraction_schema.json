@@ -1,0 +1,732 @@
+{
+  "schema_version": 1,
+  "provider": "kyouka_derived",
+  "tables": {
+    "unit_data": {
+      "required": true,
+      "pk_columns": ["unit_id"],
+      "owner_column": "unit_id",
+      "fields": {
+        "unit_name": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "kana", "rarity", "guild_id"]
+        },
+        "comment": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name", "atk_type", "rarity"]
+        }
+      }
+    },
+    "unit_profile": {
+      "required": true,
+      "pk_columns": ["unit_id"],
+      "owner_column": "unit_id",
+      "fields": {
+        "unit_name": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "guild", "race"]
+        },
+        "age": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name"]
+        },
+        "birth_day": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name", "birth_month"]
+        },
+        "birth_month": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name", "birth_day"]
+        },
+        "blood_type": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name"]
+        },
+        "catch_copy": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name", "guild"]
+        },
+        "favorite": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name"]
+        },
+        "guild": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name"]
+        },
+        "height": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name"]
+        },
+        "race": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name"]
+        },
+        "self_text": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name", "guild", "catch_copy"]
+        },
+        "voice": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name"]
+        },
+        "weight": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name"]
+        }
+      }
+    },
+    "unit_comments": {
+      "required": true,
+      "pk_columns": ["id"],
+      "owner_column": "unit_id",
+      "fields": {
+        "description": {
+          "category": "HomeScreen",
+          "folder": "HomeScreen",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["id", "unit_id", "target_unit_id", "use_type", "voice_id"]
+        }
+      }
+    },
+    "room_unit_comments": {
+      "required": true,
+      "pk_columns": ["unit_id", "trigger", "voice_id", "time"],
+      "owner_column": "unit_id",
+      "fields": {
+        "description": {
+          "category": "GuildHouse",
+          "folder": "GuildHouse",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "trigger", "voice_id", "time", "face_id"]
+        }
+      }
+    },
+    "unit_skill_data": {
+      "required": true,
+      "pk_columns": ["unit_id"],
+      "relation_only": true,
+      "fields": {}
+    },
+    "unit_skill_data_rf": {
+      "required": false,
+      "pk_columns": ["id"],
+      "relation_only": true,
+      "fields": {}
+    },
+    "skill_data": {
+      "required": true,
+      "pk_columns": ["skill_id"],
+      "fields": {
+        "name": {
+          "category": "Skills",
+          "folder": "Skills",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["skill_id", "skill_type", "skill_cast_time"]
+        },
+        "description": {
+          "category": "Skills",
+          "folder": "Skills",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["skill_id", "name", "skill_type", "skill_cast_time", "skill_area_width"]
+        }
+      }
+    },
+    "skill_action": {
+      "required": true,
+      "pk_columns": ["action_id"],
+      "fields": {
+        "description": {
+          "category": "Skills",
+          "folder": "Skills",
+          "decode_literal_newline": true,
+          "export_mode": "skill_action_regex",
+          "context_columns": [
+            "action_id", "action_type", "action_detail_1", "action_detail_2", "action_detail_3",
+            "action_value_1", "action_value_2", "action_value_3",
+            "target_assignment", "target_area", "target_range", "target_type", "target_number", "target_count"
+          ]
+        },
+        "level_up_disp": {
+          "category": "Skills",
+          "folder": "Skills",
+          "decode_literal_newline": false,
+          "export_mode": "skill_action_regex",
+          "context_columns": ["action_id", "action_type", "description"]
+        }
+      }
+    },
+    "caravan_dish": {
+      "required": false,
+      "pk_columns": ["dish_id"],
+      "fields": {
+        "name": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Dishes",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["dish_id"]
+        },
+        "new_line_name": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Dishes",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["dish_id", "name"]
+        },
+        "description": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Dishes",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["dish_id", "name"]
+        },
+        "effect_description": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Dishes",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["dish_id", "name"]
+        },
+        "sub_effect_description": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Dishes",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["dish_id", "name"]
+        }
+      }
+    },
+    "caravan_navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "fields": {
+        "character_name": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "NaviComments",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["comment_id", "character_id"]
+        },
+        "description": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "NaviComments",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["comment_id", "character_id", "character_name", "voice_id"]
+        }
+      }
+    },
+    "chara_story_status": {
+      "required": false,
+      "pk_columns": ["story_id"],
+      "fields": {
+        "unlock_story_name": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "CharacterStories",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["story_id", "chara_id_1"]
+        }
+      }
+    },
+    "daily_mission_data": {
+      "required": false,
+      "pk_columns": ["daily_mission_id"],
+      "fields": {
+        "description": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "DailyMissions",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["daily_mission_id"]
+        }
+      }
+    },
+    "dear_story_detail": {
+      "required": false,
+      "pk_columns": ["story_id"],
+      "fields": {
+        "title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "DearStories",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["story_id", "story_group_id"]
+        },
+        "sub_title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "DearStories",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["story_id", "story_group_id", "title"]
+        }
+      }
+    },
+    "emblem_data": {
+      "required": false,
+      "pk_columns": ["emblem_id"],
+      "fields": {
+        "emblem_name": {
+          "category": "Emblems",
+          "folder": "Emblems",
+          "file_stem": "Emblems",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["emblem_id"]
+        }
+      }
+    },
+    "enemy_comment_override": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "fields": {
+        "comment": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "EnemyComments",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "equipment_data": {
+      "required": false,
+      "pk_columns": ["equipment_id"],
+      "fields": {
+        "equipment_name": {
+          "category": "Equipment",
+          "folder": "Equipment",
+          "file_stem": "Equipment",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["equipment_id"]
+        },
+        "description": {
+          "category": "Equipment",
+          "folder": "Equipment",
+          "file_stem": "EquipmentDescriptions",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["equipment_id", "equipment_name"]
+        }
+      }
+    },
+    "event_navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "fields": {
+        "character_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "EventNaviComments",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["comment_id", "event_id", "character_id"]
+        },
+        "description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "EventNaviComments",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["comment_id", "event_id", "character_id", "character_name", "voice_id"]
+        }
+      }
+    },
+    "event_story_detail": {
+      "required": false,
+      "pk_columns": ["story_id"],
+      "fields": {
+        "title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "EventStories",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["story_id", "story_group_id"]
+        },
+        "sub_title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "EventStories",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["story_id", "story_group_id", "title"]
+        }
+      }
+    },
+    "ex_equipment_category": {
+      "required": false,
+      "pk_columns": ["category"],
+      "fields": {
+        "category_base": {
+          "category": "ExEquipment",
+          "folder": "ExEquipment",
+          "file_stem": "ExEquipmentCategories",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["category"]
+        },
+        "category_name": {
+          "category": "ExEquipment",
+          "folder": "ExEquipment",
+          "file_stem": "ExEquipmentCategories",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["category", "category_base"]
+        },
+        "outline": {
+          "category": "ExEquipment",
+          "folder": "ExEquipment",
+          "file_stem": "ExEquipmentCategories",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["category", "category_name"]
+        }
+      }
+    },
+    "ex_equipment_data": {
+      "required": false,
+      "pk_columns": ["ex_equipment_id"],
+      "fields": {
+        "name": {
+          "category": "ExEquipment",
+          "folder": "ExEquipment",
+          "file_stem": "ExEquipment",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["ex_equipment_id"]
+        },
+        "description": {
+          "category": "ExEquipment",
+          "folder": "ExEquipment",
+          "file_stem": "ExEquipment",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["ex_equipment_id", "name"]
+        }
+      }
+    },
+    "item_data": {
+      "required": false,
+      "pk_columns": ["item_id"],
+      "fields": {
+        "item_name": {
+          "category": "Items",
+          "folder": "Items",
+          "file_stem": "Items",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["item_id"]
+        },
+        "description": {
+          "category": "Items",
+          "folder": "Items",
+          "file_stem": "Items",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["item_id", "item_name"]
+        }
+      }
+    },
+    "quest_area_data": {
+      "required": false,
+      "pk_columns": ["area_id"],
+      "fields": {
+        "area_name": {
+          "category": "Quests",
+          "folder": "Quests",
+          "file_stem": "Areas",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["area_id"]
+        },
+        "area_display_name": {
+          "category": "Quests",
+          "folder": "Quests",
+          "file_stem": "Areas",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["area_id", "area_name"]
+        }
+      }
+    },
+    "quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "fields": {
+        "quest_name": {
+          "category": "Quests",
+          "folder": "Quests",
+          "file_stem": "Quests",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "room_item": {
+      "required": false,
+      "pk_columns": ["id"],
+      "fields": {
+        "name": {
+          "category": "GuildHouse",
+          "folder": "GuildHouse",
+          "file_stem": "Furniture",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "room_item_detail": {
+      "required": false,
+      "pk_columns": ["room_item_id", "level"],
+      "fields": {
+        "item_detail": {
+          "category": "GuildHouse",
+          "folder": "GuildHouse",
+          "file_stem": "Furniture",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["room_item_id", "level"]
+        }
+      }
+    },
+    "seven_navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "fields": {
+        "character_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "SevenNaviComments",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["comment_id", "event_id", "character_id"]
+        },
+        "description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "SevenNaviComments",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["comment_id", "event_id", "character_id", "character_name", "voice_id"]
+        }
+      }
+    },
+    "seven_story_data": {
+      "required": false,
+      "pk_columns": ["story_id"],
+      "fields": {
+        "title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "SevenStories",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["story_id", "event_id"]
+        },
+        "sub_title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "SevenStories",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["story_id", "event_id", "title"]
+        }
+      }
+    },
+    "still": {
+      "required": false,
+      "pk_columns": ["still_id"],
+      "relation_only": true,
+      "fields": {}
+    },
+    "story_detail": {
+      "required": false,
+      "pk_columns": ["story_id"],
+      "fields": {
+        "title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "StoryDetails",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["story_id", "story_group_id", "love_level"]
+        },
+        "sub_title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "StoryDetails",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["story_id", "story_group_id", "title", "love_level"]
+        }
+      }
+    },
+    "tips": {
+      "required": false,
+      "pk_columns": ["id"],
+      "fields": {
+        "title": {
+          "category": "Tips",
+          "folder": "Tips",
+          "file_stem": "Tips",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "tower_story_detail": {
+      "required": false,
+      "pk_columns": ["story_id"],
+      "fields": {
+        "title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "TowerStories",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["story_id", "story_group_id"]
+        },
+        "sub_title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "TowerStories",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["story_id", "story_group_id", "title"]
+        }
+      }
+    },
+    "unique_equipment_data": {
+      "required": false,
+      "pk_columns": ["equipment_id"],
+      "fields": {
+        "equipment_name": {
+          "category": "UniqueEquipment",
+          "folder": "UniqueEquipment",
+          "file_stem": "UniqueEquipment",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["equipment_id"]
+        },
+        "description": {
+          "category": "UniqueEquipment",
+          "folder": "UniqueEquipment",
+          "file_stem": "UniqueEquipment",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["equipment_id", "equipment_name"]
+        }
+      }
+    },
+    "unit_background": {
+      "required": false,
+      "pk_columns": ["unit_id"],
+      "owner_column": "unit_id",
+      "fields": {
+        "unit_name": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "bg_id"]
+        },
+        "bg_name": {
+          "category": "Character",
+          "folder": "Character",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "bg_id", "unit_name"]
+        }
+      }
+    },
+    "unit_enemy_data": {
+      "required": false,
+      "pk_columns": ["unit_id"],
+      "fields": {
+        "unit_name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "atk_type"]
+        },
+        "comment": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "context_columns": ["unit_id", "unit_name"]
+        }
+      }
+    }
+  }
+}

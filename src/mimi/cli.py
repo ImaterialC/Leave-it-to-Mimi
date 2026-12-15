@@ -1,0 +1,440 @@
+"""Command-line interface for Leave-it-to-Mimi."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
+
+from mimi import __version__
+from mimi.audit.auditor import audit_priconnere_tl
+from mimi.audit.reporter import emit_audit_fix_workpacks, write_audit_reports
+from mimi.config import MimiConfig, load_config
+from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.extract.extractor import SchemaDriftError, extract_derived_db
+from mimi.extract.glossary_sync import load_and_sync_glossary
+from mimi.extract.readonly import DatabaseSafetyError
+from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
+from mimi.workpack.env_builder import build_translation_environment
+from mimi.workpack.importer import import_responses
+from mimi.workpack.splitter import split_workpacks
+from mimi.workpack.validator import validate_translation
+from mimi.xuat.archiver import list_archive_runs, undo_run
+from mimi.xuat.exporter import export_translations
+from mimi.xuat.indexer import index_priconnere_tl, sync_manual_edits
+from mimi.xuat.seeder import seed_from_corpus
+
+
+def _emit(payload: dict[str, Any], *, as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return
+    for k, v in payload.items():
+        if isinstance(v, (dict, list)):
+            print(f"{k}: {json.dumps(v, ensure_ascii=False)}")
+        else:
+            print(f"{k}: {v}")
+
+
+def _prompt_archive_confirm(dup_count: int, file_count: int, run_id: str) -> bool:
+    if not sys.stdin.isatty():
+        return True
+    ans = input(
+        f"Archive {dup_count} duplicate line(s) across {file_count} legacy file(s) "
+        f"into data/archive/{run_id}/ (reversible via 'mimi undo')? [Y/n]: "
+    ).strip().lower()
+    return ans in ("", "y", "yes")
+
+
+def _parse_csv(val: str | None) -> list[str] | None:
+    if not val:
+        return None
+    parts = [p.strip() for p in val.split(",") if p.strip()]
+    return parts or None
+
+
+def _parse_int_csv(val: str | None) -> list[int] | None:
+    parts = _parse_csv(val)
+    return [int(p) for p in parts] if parts else None
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="mimi",
+        description="Leave-it-to-Mimi: Princess Connect! Re:Dive localization pipeline for PriconneRe-TL",
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument("--config", type=Path, default=None, help="Path to override JSON config")
+    parser.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output")
+    parser.add_argument("--derived-db", type=str, default=None, help="Override master_cdb_derived.db path")
+    parser.add_argument("--ref-master-db", type=str, default=None, help="Optional read-only master.db path")
+    parser.add_argument("--tl-root", type=str, default=None, help="Override PriconneRe-TL root directory")
+    parser.add_argument("--workspace-db", type=str, default=None, help="Override mimi.db path")
+
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_ext = sub.add_parser("extract", help="Extract translatable text from master_cdb_derived.db into mimi.db")
+    p_ext.add_argument("--copy-snapshot", action="store_true", help="Copy DB to temp dir before reading")
+
+    sub.add_parser("index-tl", help="Index PriconneRe-TL Text/ with 3-state ownership awareness")
+    sub.add_parser("sync-edits", help="Import manual human edits from Mimi-managed files back into mimi.db")
+    sub.add_parser("seed", help="Conservatively seed UNTRANSLATED entries from PriconneRe-TL")
+    sub.add_parser("status", help="Show workspace, migration, archive, and translation status")
+
+    p_split = sub.add_parser("split", help="Split target entries into JSON workpacks + Web AI .prompt.md files")
+    p_split.add_argument("--category", type=str, default=None, help="Comma-separated categories (e.g. Skills,HomeScreen)")
+    p_split.add_argument("--unit", type=str, default=None, help="Comma-separated unit IDs")
+    p_split.add_argument("--status", type=str, default=None, help="Comma-separated statuses (default: UNTRANSLATED,STALE,FLAGGED)")
+    p_split.add_argument("--limit", type=int, default=None, help="Maximum entries to pack")
+    p_split.add_argument("--max-entries", type=int, default=None, help="Max entries per batch")
+
+    sub.add_parser("env-init", help="Generate self-contained workspace/ (AGENTS.md, GEMINI.md, rules, glossary, prompts)")
+
+    p_imp = sub.add_parser("import", help="Import JSON/Markdown responses from workspace/responses/ with 7-Gate validation")
+    p_imp.add_argument("--responses-dir", type=Path, default=None)
+    p_imp.add_argument("--origin", type=str, default="web_ai")
+    p_imp.add_argument("--promote-clean", action="store_true", help="Mark clean passing entries as REVIEWED")
+
+    p_val = sub.add_parser("validate", help="Re-run 7-Gate validation on existing translations in mimi.db")
+    p_val.add_argument("--status", type=str, default="DRAFT,REVIEWED,FLAGGED")
+
+    p_app = sub.add_parser("approve", help="Promote REVIEWED (or DRAFT) entries to APPROVED")
+    p_app.add_argument("--category", type=str, default=None)
+    p_app.add_argument("--include-draft", action="store_true")
+
+    p_exp = sub.add_parser("export", help="Export XUAT .txt files directly into DB-category folders (+ X_legacy & archive)")
+    p_exp.add_argument("--min-status", type=str, default="REVIEWED", choices=["SEEDED", "DRAFT", "REVIEWED", "APPROVED"])
+    p_exp.add_argument("--category", type=str, default=None)
+    p_exp.add_argument("--unit", type=str, default=None)
+    p_exp.add_argument("--apply", action="store_true", help="Write directly into PriconneRe-TL/Text/")
+    p_exp.add_argument("--dry-run", action="store_true", help="Preview plan without writing files")
+    p_exp.add_argument("--force", action="store_true", help="Overwrite Mimi-managed files even if manually edited")
+    p_exp.add_argument("--archive-duplicates", dest="archive_mode", action="store_const", const="yes", default="prompt")
+    p_exp.add_argument("--no-archive-duplicates", dest="archive_mode", action="store_const", const="no")
+
+    p_undo = sub.add_parser("undo", help="Revert an export/archive run or selectively restore one legacy file")
+    p_undo.add_argument("--list", action="store_true", dest="list_runs", help="List recorded archive/export runs")
+    p_undo.add_argument("--latest", action="store_true", help="Undo the latest active run")
+    p_undo.add_argument("--run-id", type=str, default=None, help="Specific run_id to undo")
+    p_undo.add_argument("--file", type=str, default=None, dest="target_file", help="Selectively restore one relative file")
+
+    p_aud = sub.add_parser("audit", help="Run read-only audit on PriconneRe-TL Text/")
+    p_aud.add_argument("--out-dir", type=Path, default=None)
+    p_aud.add_argument("--emit-fix-workpacks", action="store_true")
+
+    p_run = sub.add_parser("run", help="One-click end-to-end pipeline (prepare | api | agent-cli)")
+    p_run.add_argument("--backend", type=str, default="prepare", choices=["prepare", "api", "agent-cli"])
+    p_run.add_argument("--category", type=str, default=None)
+    p_run.add_argument("--unit", type=str, default=None)
+    p_run.add_argument("--limit", type=int, default=None)
+    p_run.add_argument("--apply", action="store_true")
+    p_run.add_argument("--copy-snapshot", action="store_true")
+    p_run.add_argument("--agent-cmd", type=str, default=None)
+    p_run.add_argument("--archive-duplicates", dest="archive_mode", action="store_const", const="yes", default="prompt")
+    p_run.add_argument("--no-archive-duplicates", dest="archive_mode", action="store_const", const="no")
+
+    p_fin = sub.add_parser("finish", help="Finish Web AI workflow: import -> export -> audit")
+    p_fin.add_argument("--responses-dir", type=Path, default=None)
+    p_fin.add_argument("--category", type=str, default=None)
+    p_fin.add_argument("--apply", action="store_true")
+    p_fin.add_argument("--archive-duplicates", dest="archive_mode", action="store_const", const="yes", default="prompt")
+    p_fin.add_argument("--no-archive-duplicates", dest="archive_mode", action="store_const", const="no")
+
+    return parser
+
+
+def _load_cfg_from_args(args: argparse.Namespace) -> MimiConfig:
+    overrides: dict[str, Any] = {}
+    if args.derived_db:
+        overrides["derived_db_path"] = args.derived_db
+    if args.ref_master_db:
+        overrides["ref_master_db_path"] = args.ref_master_db
+    if args.tl_root:
+        overrides["priconne_tl_root"] = args.tl_root
+    if args.workspace_db:
+        overrides["workspace_db_path"] = args.workspace_db
+    if getattr(args, "agent_cmd", None):
+        overrides.setdefault("runner", {})["agent_cli_cmd"] = args.agent_cmd
+    if getattr(args, "max_entries", None):
+        overrides.setdefault("split", {})["max_entries_per_batch"] = args.max_entries
+    return load_config(config_path=args.config, overrides=overrides)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    cfg = _load_cfg_from_args(args)
+
+    try:
+        with WorkspaceStore(cfg.workspace_db_path) as store:
+            cmd = args.command
+
+            if cmd == "extract":
+                glossary = load_and_sync_glossary(
+                    store,
+                    priconne_tl_root=cfg.priconne_tl_root,
+                    overrides_path=cfg.glossary_overrides_path,
+                )
+                res = extract_derived_db(
+                    store=store,
+                    derived_db_path=cfg.derived_db_path,
+                    schema_path=cfg.extraction_schema_path,
+                    glossary=glossary,
+                    ref_master_db_path=cfg.ref_master_db_path,
+                    copy_snapshot=args.copy_snapshot,
+                )
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "index-tl":
+                res = index_priconnere_tl(
+                    store=store,
+                    tl_text_dir=cfg.tl_text_dir,
+                    tl_config_ini=cfg.tl_config_ini,
+                )
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "sync-edits":
+                res = sync_manual_edits(store=store, tl_text_dir=cfg.tl_text_dir)
+                _emit(res, as_json=args.as_json)
+                return 0
+
+            if cmd == "seed":
+                res = seed_from_corpus(store)
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "status":
+                _emit(store.get_status_summary(), as_json=args.as_json)
+                return 0
+
+            if cmd == "split":
+                glossary = load_and_sync_glossary(
+                    store,
+                    priconne_tl_root=cfg.priconne_tl_root,
+                    overrides_path=cfg.glossary_overrides_path,
+                )
+                res = split_workpacks(
+                    store=store,
+                    workpack_dir=cfg.workpack_dir,
+                    glossary=glossary,
+                    split_config=cfg.split,
+                    statuses=_parse_csv(args.status),
+                    categories=_parse_csv(args.category),
+                    unit_ids=_parse_int_csv(args.unit),
+                    limit=args.limit,
+                )
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "env-init":
+                glossary = load_and_sync_glossary(
+                    store,
+                    priconne_tl_root=cfg.priconne_tl_root,
+                    overrides_path=cfg.glossary_overrides_path,
+                )
+                res = build_translation_environment(
+                    workpack_dir=cfg.workpack_dir,
+                    priconne_tl_root=cfg.priconne_tl_root,
+                    glossary=glossary,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0
+
+            if cmd == "import":
+                glossary = load_and_sync_glossary(
+                    store,
+                    priconne_tl_root=cfg.priconne_tl_root,
+                    overrides_path=cfg.glossary_overrides_path,
+                )
+                res = import_responses(
+                    store=store,
+                    responses_dir=args.responses_dir or (cfg.workpack_dir / "responses"),
+                    glossary=glossary,
+                    val_config=cfg.validation,
+                    origin=args.origin,
+                    promote_clean=args.promote_clean,
+                )
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0 if not res.parse_errors else 5
+
+            if cmd == "validate":
+                glossary = load_and_sync_glossary(
+                    store,
+                    priconne_tl_root=cfg.priconne_tl_root,
+                    overrides_path=cfg.glossary_overrides_path,
+                )
+                statuses = _parse_csv(args.status) or ["DRAFT", "REVIEWED", "FLAGGED"]
+                ph = ",".join("?" for _ in statuses)
+                rows = [
+                    dict(r)
+                    for r in store.conn.execute(
+                        f"""
+                        SELECT e.*, t.en_text, t.status AS tl_status, t.origin, t.origin_ref
+                        FROM entries e
+                        JOIN translations t ON t.entry_id = e.entry_id
+                        WHERE e.presence_status = 'ACTIVE' AND t.status IN ({ph})
+                        """,
+                        statuses,
+                    ).fetchall()
+                ]
+                passed = 0
+                flagged = 0
+                now = utc_now_iso()
+                with store.transaction():
+                    for r in rows:
+                        vres = validate_translation(
+                            entry=r,
+                            en_text=str(r["en_text"]),
+                            glossary=glossary,
+                            val_config=cfg.validation,
+                            store=store,
+                        )
+                        if vres.ok:
+                            passed += 1
+                            new_status = "REVIEWED" if r["tl_status"] == "FLAGGED" else str(r["tl_status"])
+                        else:
+                            flagged += 1
+                            new_status = "FLAGGED"
+                        store.upsert_translation(
+                            entry_id=str(r["entry_id"]),
+                            source_sha256=str(r["source_sha256"]),
+                            en_text=str(r["en_text"]),
+                            status=new_status,
+                            origin=str(r["origin"]),
+                            origin_ref=str(r["origin_ref"]),
+                            validation=vres.to_dict(),
+                            now_iso=now,
+                        )
+                _emit({"checked": len(rows), "passed": passed, "flagged": flagged}, as_json=args.as_json)
+                return 0 if flagged == 0 else 5
+
+            if cmd == "approve":
+                allowed = ["REVIEWED", "DRAFT"] if args.include_draft else ["REVIEWED"]
+                ph = ",".join("?" for _ in allowed)
+                sql = f"""
+                    UPDATE translations
+                    SET status = 'APPROVED', updated_at = ?
+                    WHERE status IN ({ph})
+                      AND entry_id IN (SELECT entry_id FROM entries WHERE presence_status = 'ACTIVE'
+                """
+                params: list[Any] = [utc_now_iso(), *allowed]
+                cats = _parse_csv(args.category)
+                if cats:
+                    cph = ",".join("?" for _ in cats)
+                    sql += f" AND category IN ({cph})"
+                    params.extend(cats)
+                sql += ")"
+                with store.transaction() as conn:
+                    cur = conn.execute(sql, params)
+                    approved = cur.rowcount
+                _emit({"approved": approved}, as_json=args.as_json)
+                return 0
+
+            if cmd == "export":
+                res = export_translations(
+                    store=store,
+                    tl_root=cfg.priconne_tl_root,
+                    tl_text_dir=cfg.tl_text_dir,
+                    staging_dir=cfg.staging_dir,
+                    archive_dir=cfg.archive_dir,
+                    min_status=args.min_status,
+                    categories=_parse_csv(args.category),
+                    unit_ids=_parse_int_csv(args.unit),
+                    apply_to_tl=args.apply,
+                    dry_run=args.dry_run,
+                    force_overwrite_manual=args.force,
+                    archive_duplicates_mode=args.archive_mode,
+                    confirm_archive_fn=None if args.as_json else _prompt_archive_confirm,
+                )
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "undo":
+                if args.list_runs:
+                    _emit({"runs": list_archive_runs(store)}, as_json=args.as_json)
+                    return 0
+                if not args.latest and not args.run_id:
+                    parser.error("Specify --list, --latest, or --run-id <id>")
+                res = undo_run(
+                    store=store,
+                    tl_text_dir=cfg.tl_text_dir,
+                    run_id=None if args.latest else args.run_id,
+                    target_file=args.target_file,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0
+
+            if cmd == "audit":
+                glossary = load_and_sync_glossary(
+                    store,
+                    priconne_tl_root=cfg.priconne_tl_root,
+                    overrides_path=cfg.glossary_overrides_path,
+                )
+                rep = audit_priconnere_tl(
+                    tl_text_dir=cfg.tl_text_dir,
+                    glossary=glossary,
+                    val_config=cfg.validation,
+                    store=store,
+                )
+                out_dir = args.out_dir or cfg.reports_dir
+                jpath, mpath = write_audit_reports(rep, out_dir)
+                payload: dict[str, Any] = {
+                    "json_report": str(jpath),
+                    "md_report": str(mpath),
+                    "files_scanned": rep.files_scanned,
+                    "entries_scanned": rep.entries_scanned,
+                    "counts_by_severity": rep.counts_by_severity,
+                    "counts_by_category": rep.counts_by_category,
+                }
+                if args.emit_fix_workpacks:
+                    payload["fix_workpacks"] = emit_audit_fix_workpacks(rep, cfg.workpack_dir)
+                _emit(payload, as_json=args.as_json)
+                return 0
+
+            if cmd == "run":
+                res = run_full_pipeline(
+                    cfg=cfg,
+                    store=store,
+                    backend_name=args.backend,
+                    categories=_parse_csv(args.category),
+                    unit_ids=_parse_int_csv(args.unit),
+                    limit=args.limit,
+                    apply_to_tl=args.apply,
+                    archive_duplicates_mode=args.archive_mode,
+                    confirm_archive_fn=None if args.as_json else _prompt_archive_confirm,
+                    copy_snapshot=args.copy_snapshot,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0
+
+            if cmd == "finish":
+                res = run_finish_pipeline(
+                    cfg=cfg,
+                    store=store,
+                    responses_dir=args.responses_dir,
+                    categories=_parse_csv(args.category),
+                    apply_to_tl=args.apply,
+                    archive_duplicates_mode=args.archive_mode,
+                    confirm_archive_fn=None if args.as_json else _prompt_archive_confirm,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0
+
+            return 2
+    except DatabaseSafetyError as exc:
+        _emit({"error": "DATABASE_SAFETY_ERROR", "message": str(exc)}, as_json=args.as_json)
+        return 3
+    except SchemaDriftError as exc:
+        _emit({"error": "SCHEMA_DRIFT", "message": str(exc)}, as_json=args.as_json)
+        return 4
+    except FileNotFoundError as exc:
+        _emit({"error": "NOT_FOUND", "message": str(exc)}, as_json=args.as_json)
+        return 3
+    except Exception as exc:
+        _emit({"error": type(exc).__name__, "message": str(exc)}, as_json=args.as_json)
+        return 1

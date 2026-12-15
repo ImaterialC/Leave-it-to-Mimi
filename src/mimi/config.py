@@ -1,0 +1,181 @@
+"""Configuration loader for Leave-it-to-Mimi."""
+
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+
+def repo_root() -> Path:
+    """Return the Leave-it-to-Mimi project root directory."""
+    return Path(__file__).resolve().parents[2]
+
+
+@dataclass(slots=True)
+class SplitConfig:
+    max_entries_per_batch: int = 80
+    max_jp_chars_per_batch: int = 6000
+
+
+@dataclass(slots=True)
+class ValidationConfig:
+    max_dialogue_line_chars: int = 65
+    max_dialogue_lines: int = 3
+    max_ui_label_chars: int = 80
+
+
+@dataclass(slots=True)
+class RunnerConfig:
+    api_base: str = "https://generativelanguage.googleapis.com/v1beta/openai"
+    model: str = "gemini-2.5-flash"
+    api_key_env: str = "MIMI_API_KEY"
+    concurrency: int = 4
+    timeout_seconds: int = 120
+    max_retries: int = 3
+    max_repair_rounds: int = 1
+    agent_cli_cmd: str = ""
+
+
+@dataclass(slots=True)
+class MimiConfig:
+    project_root: Path
+    derived_db_path: Path
+    ref_master_db_path: Path | None
+    priconne_tl_root: Path
+    workspace_db_path: Path
+    archive_dir: Path
+    workpack_dir: Path
+    staging_dir: Path
+    reports_dir: Path
+    extraction_schema_path: Path
+    glossary_overrides_path: Path
+    split: SplitConfig = field(default_factory=SplitConfig)
+    validation: ValidationConfig = field(default_factory=ValidationConfig)
+    runner: RunnerConfig = field(default_factory=RunnerConfig)
+
+    @property
+    def tl_text_dir(self) -> Path:
+        return self.priconne_tl_root / "src" / "BepInEx" / "Translation" / "en" / "Text"
+
+    @property
+    def tl_config_ini(self) -> Path:
+        return self.priconne_tl_root / "src" / "BepInEx" / "config" / "AutoTranslatorConfig.ini"
+
+
+def _resolve_path(root: Path, raw: str | None) -> Path | None:
+    if not raw:
+        return None
+    p = Path(raw)
+    if p.is_absolute():
+        return p
+    return (root / p).resolve()
+
+
+def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
+    out = dict(base)
+    for k, v in override.items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _deep_merge(out[k], v)
+        else:
+            out[k] = v
+    return out
+
+
+def load_config(
+    *,
+    config_path: Path | None = None,
+    project_root: Path | None = None,
+    overrides: dict[str, Any] | None = None,
+) -> MimiConfig:
+    """Load merged configuration: default_config.json -> local_config.json -> env -> overrides."""
+    root = (project_root or repo_root()).resolve()
+    default_file = root / "config" / "default_config.json"
+    data: dict[str, Any] = {}
+    if default_file.is_file():
+        data = json.loads(default_file.read_text(encoding="utf-8"))
+
+    local_file = root / "local_config.json"
+    if local_file.is_file():
+        data = _deep_merge(data, json.loads(local_file.read_text(encoding="utf-8")))
+
+    if config_path is not None and config_path.is_file():
+        data = _deep_merge(data, json.loads(config_path.read_text(encoding="utf-8")))
+
+    env_map = {
+        "MIMI_DERIVED_DB": ("derived_db_path",),
+        "MIMI_REF_MASTER_DB": ("ref_master_db_path",),
+        "MIMI_TL_ROOT": ("priconne_tl_root",),
+        "MIMI_WORKSPACE_DB": ("workspace_db_path",),
+        "MIMI_ARCHIVE_DIR": ("archive_dir",),
+        "MIMI_WORKPACK_DIR": ("workpack_dir",),
+        "MIMI_STAGING_DIR": ("staging_dir",),
+        "MIMI_REPORTS_DIR": ("reports_dir",),
+        "MIMI_API_BASE": ("runner", "api_base"),
+        "MIMI_MODEL": ("runner", "model"),
+        "MIMI_AGENT_CLI_CMD": ("runner", "agent_cli_cmd"),
+    }
+    for env_key, path_keys in env_map.items():
+        val = os.environ.get(env_key)
+        if val:
+            if len(path_keys) == 1:
+                data[path_keys[0]] = val
+            else:
+                section = data.setdefault(path_keys[0], {})
+                section[path_keys[1]] = val
+
+    if overrides:
+        clean_overrides = {k: v for k, v in overrides.items() if v is not None}
+        data = _deep_merge(data, clean_overrides)
+
+    split_raw = data.get("split", {})
+    val_raw = data.get("validation", {})
+    run_raw = data.get("runner", {})
+
+    return MimiConfig(
+        project_root=root,
+        derived_db_path=_resolve_path(root, data.get("derived_db_path", "master_cdb_derived.db"))
+        or (root / "master_cdb_derived.db"),
+        ref_master_db_path=_resolve_path(root, data.get("ref_master_db_path")),
+        priconne_tl_root=_resolve_path(root, data.get("priconne_tl_root", "PriconneRe-TL"))
+        or (root / "PriconneRe-TL"),
+        workspace_db_path=_resolve_path(root, data.get("workspace_db_path", "data/mimi.db"))
+        or (root / "data" / "mimi.db"),
+        archive_dir=_resolve_path(root, data.get("archive_dir", "data/archive"))
+        or (root / "data" / "archive"),
+        workpack_dir=_resolve_path(root, data.get("workpack_dir", "workspace"))
+        or (root / "workspace"),
+        staging_dir=_resolve_path(root, data.get("staging_dir", "out/xuat"))
+        or (root / "out" / "xuat"),
+        reports_dir=_resolve_path(root, data.get("reports_dir", "reports"))
+        or (root / "reports"),
+        extraction_schema_path=_resolve_path(
+            root, data.get("extraction_schema_path", "config/extraction_schema.json")
+        )
+        or (root / "config" / "extraction_schema.json"),
+        glossary_overrides_path=_resolve_path(
+            root, data.get("glossary_overrides_path", "config/glossary_overrides.json")
+        )
+        or (root / "config" / "glossary_overrides.json"),
+        split=SplitConfig(
+            max_entries_per_batch=int(split_raw.get("max_entries_per_batch", 80)),
+            max_jp_chars_per_batch=int(split_raw.get("max_jp_chars_per_batch", 6000)),
+        ),
+        validation=ValidationConfig(
+            max_dialogue_line_chars=int(val_raw.get("max_dialogue_line_chars", 65)),
+            max_dialogue_lines=int(val_raw.get("max_dialogue_lines", 3)),
+            max_ui_label_chars=int(val_raw.get("max_ui_label_chars", 80)),
+        ),
+        runner=RunnerConfig(
+            api_base=str(run_raw.get("api_base", RunnerConfig.api_base)),
+            model=str(run_raw.get("model", RunnerConfig.model)),
+            api_key_env=str(run_raw.get("api_key_env", "MIMI_API_KEY")),
+            concurrency=int(run_raw.get("concurrency", 4)),
+            timeout_seconds=int(run_raw.get("timeout_seconds", 120)),
+            max_retries=int(run_raw.get("max_retries", 3)),
+            max_repair_rounds=int(run_raw.get("max_repair_rounds", 1)),
+            agent_cli_cmd=str(run_raw.get("agent_cli_cmd", "")),
+        ),
+    )
