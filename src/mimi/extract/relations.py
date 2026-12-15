@@ -153,7 +153,7 @@ def build_relation_graph(
             raw_jp = str(r["unit_name"] or "").strip()
             base_jp, variant_jp = split_unit_variant_jp(raw_jp)
             en_name, raw_stem = glossary.resolve_unit_name(base_jp, variant_jp, uid)
-            stem = sanitize_filename(raw_stem, fallback=f"Unit_{uid}")
+            stem = sanitize_filename(raw_stem, fallback=f"Unit_#{uid}")
             stem_key = stem.casefold()
             if stem_key in used_stems:
                 stem = f"{stem}_{uid}"

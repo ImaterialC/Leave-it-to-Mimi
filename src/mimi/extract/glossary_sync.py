@@ -42,13 +42,26 @@ class GlossaryBundle:
     voices_by_en: dict[str, CharacterVoice] = field(default_factory=dict)
 
     def resolve_unit_name(self, base_jp: str, variant_jp: str, unit_id: int) -> tuple[str, str]:
-        """Return (english_display_name, file_stem) for a unit form."""
+        """Return (english_display_name, file_stem) for a unit form.
+
+        Canonical output ``file_stem`` format:
+        - Base unit: ``Name_#ID`` (e.g. ``Kyouka_#103601``)
+        - Variant unit: ``Name(Variant)_#ID`` (e.g. ``Kyouka(Halloween)_#110701``)
+        - Unknown unit: ``Unit_#ID`` (e.g. ``Unit_#109901``)
+        """
         base_entry = self.characters.get(base_jp)
         base_en = base_entry.preferred_en if base_entry else ""
         if not base_en:
-            return "", f"Unit_{unit_id}"
+            if variant_jp:
+                full_entry = self.characters.get(f"{base_jp}（{variant_jp}）") or self.characters.get(
+                    f"{base_jp}({variant_jp})"
+                )
+                if full_entry:
+                    compact_stem = re.sub(r"\s+\(", "(", full_entry.preferred_en)
+                    return full_entry.preferred_en, f"{compact_stem}_#{unit_id}"
+            return "", f"Unit_#{unit_id}"
         if not variant_jp:
-            return base_en, base_en
+            return base_en, f"{base_en}_#{unit_id}"
         var_en = self.variants.get(variant_jp, "")
         if not var_en:
             # Check if full form is explicitly in characters
@@ -56,10 +69,11 @@ class GlossaryBundle:
                 f"{base_jp}({variant_jp})"
             )
             if full_entry:
-                return full_entry.preferred_en, full_entry.preferred_en
-            return f"{base_en} ({unit_id})", f"{base_en} ({unit_id})"
+                compact_stem = re.sub(r"\s+\(", "(", full_entry.preferred_en)
+                return full_entry.preferred_en, f"{compact_stem}_#{unit_id}"
+            return f"{base_en} ({unit_id})", f"{base_en}_#{unit_id}"
         full_en = f"{base_en} ({var_en})"
-        return full_en, full_en
+        return full_en, f"{base_en}({var_en})_#{unit_id}"
 
     def match_relevant_terms(self, texts: list[str]) -> list[GlossaryEntry]:
         """Return only glossary entries whose JP text appears in at least one string."""

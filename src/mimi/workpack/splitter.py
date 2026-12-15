@@ -237,9 +237,10 @@ def split_workpacks(
                     }
 
             for batch_idx, chunk in enumerate(chunks, start=1):
-                wp_id = f"{cat.lower()}_{safe_label}_p{batch_idx:02d}"
-                if uid is not None:
-                    wp_id = f"{cat.lower()}_{safe_label}_{uid}_p{batch_idx:02d}"
+                if uid is not None and f"#{uid}" not in safe_label:
+                    wp_id = f"{cat.lower()}_{safe_label}_#{uid}_p{batch_idx:02d}"
+                else:
+                    wp_id = f"{cat.lower()}_{safe_label}_p{batch_idx:02d}"
                 wp_id = sanitize_filename(wp_id, f"wp_{batch_idx:02d}")
 
                 packed_entries: list[dict[str, Any]] = []

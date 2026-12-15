@@ -77,7 +77,7 @@ def test_manual_edit_detection_and_sync_edits(synthetic_env) -> None:
         )
 
         # Register a Mimi-managed file on disk and in managed_files
-        rel = "Skills/Kyouka.txt"
+        rel = "Skills/Kyouka_#103601.txt"
         target = text_dir / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         initial = (

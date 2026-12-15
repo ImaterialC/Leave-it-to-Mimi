@@ -90,8 +90,8 @@ def test_direct_export_legacy_rename_archive_and_full_undo(synthetic_env) -> Non
         assert exp.applied is True
         assert ("Skills", "Skills_legacy") in exp.folders_to_rename
         assert (text_dir / "Skills_legacy" / "LegacySkills.txt").is_file()
-        assert (text_dir / "Skills" / "Kyouka.txt").is_file()
-        assert (text_dir / "Skills" / "Kyouka (Halloween).txt").is_file()
+        assert (text_dir / "Skills" / "Kyouka_#103601.txt").is_file()
+        assert (text_dir / "Skills" / "Kyouka(Halloween)_#110701.txt").is_file()
         assert (text_dir / "Skills" / "SkillActions_Regex.txt").is_file()
         assert (text_dir / "Items" / "Items.txt").is_file()
 
@@ -132,7 +132,7 @@ def test_direct_export_legacy_rename_archive_and_full_undo(synthetic_env) -> Non
         assert extra_dup.is_file()
         assert (text_dir / "Skills" / "LegacySkills.txt").is_file()
         assert not (text_dir / "Skills_legacy").exists()
-        assert not (text_dir / "Skills" / "Kyouka.txt").exists()
+        assert not (text_dir / "Skills" / "Kyouka_#103601.txt").exists()
         assert "Cosmo Blue" in (text_dir / "Skills" / "LegacySkills.txt").read_text(encoding="utf-8")
 
 
@@ -184,13 +184,13 @@ def test_selective_undo_and_manual_edit_guard(synthetic_env) -> None:
         assert exp2.duplicate_candidates_count == 0
 
         # Manual edit to a Mimi-managed file blocks blind overwrite unless --force
-        kyouka_file = text_dir / "Skills" / "Kyouka.txt"
+        kyouka_file = text_dir / "Skills" / "Kyouka_#103601.txt"
         kyouka_file.write_text(
             kyouka_file.read_text(encoding="utf-8") + "\n// manual edit\n",
             encoding="utf-8",
         )
         idx = index_priconnere_tl(store=store, tl_text_dir=text_dir)
-        assert "Skills/Kyouka.txt" in idx.modified_managed_files
+        assert "Skills/Kyouka_#103601.txt" in idx.modified_managed_files
         with pytest.raises(RuntimeError, match="Manual edits detected"):
             export_translations(
                 store=store,

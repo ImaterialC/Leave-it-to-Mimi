@@ -10,8 +10,41 @@ from tests.conftest import create_synthetic_derived_db
 
 from mimi.db.store import WorkspaceStore
 from mimi.extract.extractor import SchemaDriftError, extract_derived_db
-from mimi.extract.glossary_sync import load_and_sync_glossary
+from mimi.extract.glossary_sync import GlossaryBundle, GlossaryEntry, load_and_sync_glossary
 from mimi.extract.readonly import DatabaseSafetyError
+
+
+def test_resolve_unit_name_filename_format() -> None:
+    bundle = GlossaryBundle(
+        characters={
+            "\u30ad\u30e7\u30a6\u30ab": GlossaryEntry(
+                kind="character", jp="\u30ad\u30e7\u30a6\u30ab", preferred_en="Kyouka"
+            ),
+            "\u30a2\u30ad\u30ce\uff08\u30b5\u30de\u30fc\uff09": GlossaryEntry(
+                kind="character",
+                jp="\u30a2\u30ad\u30ce\uff08\u30b5\u30de\u30fc\uff09",
+                preferred_en="Akino (Summer)",
+            ),
+        },
+        variants={"\u30cf\u30ed\u30a6\u30a3\u30f3": "Halloween"},
+    )
+    assert bundle.resolve_unit_name("\u30ad\u30e7\u30a6\u30ab", "", 103601) == (
+        "Kyouka",
+        "Kyouka_#103601",
+    )
+    assert bundle.resolve_unit_name(
+        "\u30ad\u30e7\u30a6\u30ab", "\u30cf\u30ed\u30a6\u30a3\u30f3", 110701
+    ) == ("Kyouka (Halloween)", "Kyouka(Halloween)_#110701")
+    # Explicit full-name entry compacts space before '(' in file_stem
+    assert bundle.resolve_unit_name(
+        "\u30a2\u30ad\u30ce", "\u30b5\u30de\u30fc", 114801
+    ) == ("Akino (Summer)", "Akino(Summer)_#114801")
+    # Unknown variant falls back cleanly without duplicating unit_id
+    assert bundle.resolve_unit_name(
+        "\u30ad\u30e7\u30a6\u30ab", "\u672a\u77e5", 119901
+    ) == ("Kyouka (119901)", "Kyouka_#119901")
+    # Unknown base unit uses Unit_#ID
+    assert bundle.resolve_unit_name("\u672a\u767b\u9332", "", 999901) == ("", "Unit_#999901")
 
 
 def test_extract_relations_variants_and_deltas(synthetic_env, tmp_path: Path) -> None:
@@ -34,13 +67,13 @@ def test_extract_relations_variants_and_deltas(synthetic_env, tmp_path: Path) ->
         assert res1.new_entries == res1.total_extracted
         assert res1.changed_entries_marked_stale == 0
 
-        # Verify unit variant naming
+        # Verify unit variant naming with _#ID suffix
         units = {
             r["unit_id"]: dict(r)
             for r in store.conn.execute("SELECT * FROM units").fetchall()
         }
-        assert units[103601]["file_stem"] == "Kyouka"
-        assert units[110701]["file_stem"] == "Kyouka (Halloween)"
+        assert units[103601]["file_stem"] == "Kyouka_#103601"
+        assert units[110701]["file_stem"] == "Kyouka(Halloween)_#110701"
 
         # Verify RF skill (1036099) inherited Kyouka (103601) ownership
         rf_row = store.conn.execute(

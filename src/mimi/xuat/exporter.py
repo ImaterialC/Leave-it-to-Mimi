@@ -169,7 +169,7 @@ def _route_entry(row: dict[str, Any], unit_stems: dict[int, str]) -> tuple[str, 
     unit_id = row["primary_unit_id"]
     if row["owner_scope"] == "SINGLE_UNIT" and unit_id is not None:
         uid = int(unit_id)
-        stem = unit_stems.get(uid, f"Unit_{uid}")
+        stem = unit_stems.get(uid, f"Unit_#{uid}")
         return f"{folder}/{stem}.txt", uid
 
     hint = str(row["file_stem_hint"] or "").strip()
