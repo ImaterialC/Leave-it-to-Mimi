@@ -17,8 +17,8 @@ You are translating *Princess Connect! Re:Dive* (JP -> EN) workpacks targeting *
 
 ## Workflow
 1. Read `workpacks/MANIFEST.json` and pick `OPEN` workpacks.
-2. For each workpack `<workpack_id>`, read `workpacks/<category>/<workpack_id>.workpack.json` (and its companion `.prompt.md` for speaker voice & matched glossary terms).
-3. Consult `glossary/glossary.json`, `glossary/character_voices.json`, and `rules/`.
+2. For each workpack `<workpack_id>`, read `workpacks/<category>/<workpack_id>.workpack.json` (and its companion `.prompt.md` if needed).
+3. **Token-Efficient Glossary Rule**: Do **NOT** load the full `glossary/glossary.json` into context. Rely on each workpack's embedded `relevant_glossary` and `speaker_profile` (only run a targeted lookup/grep into `glossary/glossary.json` if you are genuinely uncertain about a specific term), backed by post-import Gate 5 validation and micro-repair. Consult `rules/` for XUAT syntax and Fan-TL conventions.
 4. Write the completed translations to `responses/<workpack_id>.json` in this exact format:
    ```json
    {
@@ -32,7 +32,7 @@ You are translating *Princess Connect! Re:Dive* (JP -> EN) workpacks targeting *
 6. If any entries are `FLAGGED`, re-split (`py -3.12 -m mimi split --status FLAGGED`) and fix all errors.
 
 ## Mandatory Rules
-- **Fan-TL Style**: Preserve Japanese honorifics (`-san`, `-kun`, `-chan`, `-sama`, `-senpai`, `Onii-chan`, `Onee-chan`, `Aruji-sama`, `Kishi-kun`) and canonical spellings (`Kyaru`, `Kuuka`, `Kyouka`, `Yuuki`, `Illya`, `Quria`, `Riri`, etc.).
+- **Fan-TL Style**: Preserve Japanese honorifics (`-san`, `-kun`, `-chan`, `-sama`, `-senpai`, `Onii-chan`, `Onee-chan`, `Aruji-sama`, `Kishi-kun`, `Do-S-san`, `Assistant-kun`, `Hentai Fushinsha-san`, `Ouji-han`) and canonical spellings (`Kyaru`, `Kuuka`, `Kyouka`, `Yuuki`, `Illya`, `Lima`, `Ameth`, `Vikala`, `Quria`, `Riri`, etc.).
 - **No Hallucinated Voice Tics on Shared/Global Strings**: Only apply character-specific verbal tics when `owner_scope == "SINGLE_UNIT"` and matching JP markers exist.
 - **Strict Token Safety**: Preserve every `{0}`, `{1}`, `%s`, `%d`, `{playername}`, `<color=...>`, `<b>`, `<i>`, `[FF0000]...[-]` verbatim. Never include `TL Note:` or leftover Japanese kana/kanji.
 - **Line Wrapping**: Use `\\n` for dialogue breaks (<= 65 chars/line, <= 3 lines).
@@ -61,11 +61,11 @@ def _autonomous_agent_prompt() -> str:
     return """You are operating inside a Leave-it-to-Mimi translation workspace.
 Read `AGENTS.md` and `workpacks/MANIFEST.json`.
 For every `OPEN` workpack listed in `workpacks/MANIFEST.json`:
-1. Read its `.workpack.json` and `.prompt.md`.
-2. Translate all entries following `rules/` and `glossary/`.
+1. Read its `.workpack.json` (which already embeds `speaker_profile` and batch-filtered `relevant_glossary`). Do NOT load the full `glossary/glossary.json` into context; only grep it if genuinely uncertain.
+2. Translate all entries following `rules/`, `speaker_profile`, and `relevant_glossary`.
 3. Save the JSON output to `responses/<workpack_id>.json`.
 4. After translating all batches, run `py -3.12 -m mimi import --promote-clean`.
-5. If any entries are `FLAGGED`, inspect their validation errors, fix the responses, and re-run `py -3.12 -m mimi import --promote-clean` until 0 errors remain.
+5. If any entries are `FLAGGED`, inspect their Gate 5 / validation errors, fix the responses, and re-run `py -3.12 -m mimi import --promote-clean` until 0 errors remain.
 6. Report the final counts (imported, reviewed, flagged).
 """
 
@@ -97,51 +97,67 @@ def build_translation_environment(
             shutil.copy2(rule_file, rules_dir / rule_file.name)
             copied_rules.append(rule_file.name)
 
-    # Export compiled glossary & character voices
-    compiled_glossary = {
-        "characters": [
-            {
-                "jp": e.jp,
-                "preferred_en": e.preferred_en,
-                "avoid": e.avoid,
-                "notes": e.notes,
-                "source": e.source_ref,
-            }
-            for e in sorted(glossary.characters.values(), key=lambda x: x.jp)
-        ],
-        "terms": [
+    # Remove stale legacy workspace/glossary/character_voices.json if present
+    stale_voices = glossary_dir / "character_voices.json"
+    if stale_voices.is_file():
+        stale_voices.unlink()
+
+    # Copy canonical glossary.json directly when available; otherwise export structured snapshot
+    dst_glossary = glossary_dir / "glossary.json"
+    src_glossary = Path(glossary.source_path) if glossary.source_path else None
+    if src_glossary is not None and src_glossary.is_file():
+        shutil.copy2(src_glossary, dst_glossary)
+    else:
+        seen_chars: set[str] = set()
+        chars_out = []
+        for e in sorted(glossary.characters.values(), key=lambda x: x.jp):
+            if e.jp in seen_chars:
+                continue
+            seen_chars.add(e.jp)
+            chars_out.append(
+                {
+                    "jp": e.jp,
+                    "en": e.preferred_en,
+                    "avoid": e.avoid,
+                    "jp_exclude": e.jp_exclude,
+                    "enforce": e.enforce,
+                    "notes": e.notes,
+                }
+            )
+        terms_out = [
             {
                 "kind": e.kind,
                 "jp": e.jp,
-                "preferred_en": e.preferred_en,
+                "en": e.preferred_en,
                 "avoid": e.avoid,
+                "jp_exclude": e.jp_exclude,
+                "enforce": e.enforce,
                 "notes": e.notes,
-                "source": e.source_ref,
             }
             for e in sorted(glossary.terms.values(), key=lambda x: (x.kind, x.jp))
-        ],
-        "variants": glossary.variants,
-        "honorifics": glossary.honorifics,
-    }
-    (glossary_dir / "glossary.json").write_text(
-        json.dumps(compiled_glossary, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-
-    voices_out = [
-        {
-            "name": v.name,
-            "jp_name": v.jp_name,
-            "first_person_jp": v.first_person_jp,
-            "calls_yuuki": v.calls_yuuki,
-            "speech_markers_jp": v.speech_markers_jp,
-            "tone": v.tone,
-            "tl_guidance": v.tl_guidance,
+        ]
+        voices_out = [
+            {
+                "name": v.name,
+                "jp_name": v.jp_name,
+                "exclude_unit_ids": sorted(v.exclude_unit_ids),
+                "first_person_jp": v.first_person_jp,
+                "calls_yuuki": v.calls_yuuki,
+                "speech_markers_jp": v.speech_markers_jp,
+                "tone": v.tone,
+                "tl_guidance": v.tl_guidance,
+            }
+            for v in sorted(glossary.voices_by_jp.values(), key=lambda x: x.name)
+        ]
+        snapshot = {
+            "schema_version": 2,
+            "characters": {"exceptions": chars_out, "standard_defaults": {}},
+            "variants": glossary.variants,
+            "terms": terms_out,
+            "honorifics": {"suffixes": glossary.honorifics},
+            "character_voices": voices_out,
         }
-        for v in sorted(glossary.voices_by_jp.values(), key=lambda x: x.name)
-    ]
-    (glossary_dir / "character_voices.json").write_text(
-        json.dumps({"profiles": voices_out}, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+        dst_glossary.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
 
     (prompts_dir / "PARALLEL_WEB_AI_GUIDE.md").write_text(_parallel_web_ai_guide(), encoding="utf-8")
     (prompts_dir / "AUTONOMOUS_AGENT_PROMPT.md").write_text(
@@ -151,7 +167,7 @@ def build_translation_environment(
     return {
         "workspace_dir": str(workpack_dir),
         "rules_copied": copied_rules,
-        "glossary_characters": len(glossary.characters),
+        "glossary_characters": len({e.jp for e in glossary.characters.values()}),
         "glossary_terms": len(glossary.terms),
-        "voice_profiles": len(voices_out),
+        "voice_profiles": len(glossary.voices_by_jp),
     }

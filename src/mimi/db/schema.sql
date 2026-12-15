@@ -216,7 +216,9 @@ CREATE TABLE IF NOT EXISTS glossary_terms (
     preferred_en TEXT NOT NULL,
     avoid_json TEXT NOT NULL DEFAULT '[]',
     notes TEXT NOT NULL DEFAULT '',
-    source_ref TEXT NOT NULL DEFAULT ''
+    source_ref TEXT NOT NULL DEFAULT '',
+    enforce TEXT NOT NULL DEFAULT 'advisory',
+    jp_exclude_json TEXT NOT NULL DEFAULT '[]'
 );
 
 CREATE INDEX IF NOT EXISTS idx_glossary_jp ON glossary_terms(kind, jp);

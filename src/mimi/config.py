@@ -51,7 +51,7 @@ class MimiConfig:
     staging_dir: Path
     reports_dir: Path
     extraction_schema_path: Path
-    glossary_overrides_path: Path
+    glossary_path: Path | None = None
     split: SplitConfig = field(default_factory=SplitConfig)
     validation: ValidationConfig = field(default_factory=ValidationConfig)
     runner: RunnerConfig = field(default_factory=RunnerConfig)
@@ -63,6 +63,12 @@ class MimiConfig:
     @property
     def tl_config_ini(self) -> Path:
         return self.priconne_tl_root / "src" / "BepInEx" / "config" / "AutoTranslatorConfig.ini"
+
+    @property
+    def resolved_glossary_path(self) -> Path:
+        if self.glossary_path is not None:
+            return self.glossary_path
+        return self.priconne_tl_root / "docs" / "glossary" / "glossary.json"
 
 
 def _resolve_path(root: Path, raw: str | None) -> Path | None:
@@ -108,6 +114,7 @@ def load_config(
         "MIMI_DERIVED_DB": ("derived_db_path",),
         "MIMI_REF_MASTER_DB": ("ref_master_db_path",),
         "MIMI_TL_ROOT": ("priconne_tl_root",),
+        "MIMI_GLOSSARY_PATH": ("glossary_path",),
         "MIMI_WORKSPACE_DB": ("workspace_db_path",),
         "MIMI_ARCHIVE_DIR": ("archive_dir",),
         "MIMI_WORKPACK_DIR": ("workpack_dir",),
@@ -155,10 +162,7 @@ def load_config(
             root, data.get("extraction_schema_path", "config/extraction_schema.json")
         )
         or (root / "config" / "extraction_schema.json"),
-        glossary_overrides_path=_resolve_path(
-            root, data.get("glossary_overrides_path", "config/glossary_overrides.json")
-        )
-        or (root / "config" / "glossary_overrides.json"),
+        glossary_path=_resolve_path(root, data.get("glossary_path")),
         split=SplitConfig(
             max_entries_per_batch=int(split_raw.get("max_entries_per_batch", 80)),
             max_jp_chars_per_batch=int(split_raw.get("max_jp_chars_per_batch", 6000)),

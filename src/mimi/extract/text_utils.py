@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import unicodedata
 from typing import Any
 
 # Hiragana, Katakana, CJK Unified Ideographs, CJK Compatibility, Half-width Katakana
@@ -85,6 +86,31 @@ def split_unit_variant_jp(unit_name_jp: str) -> tuple[str, str]:
     if not m:
         return s, ""
     return m.group("base").strip(), m.group("variant").strip()
+
+
+def ascii_fold(text: str) -> str:
+    """Fold Latin diacritics to ASCII for safe filenames (e.g. Café -> Cafe)."""
+    decomposed = unicodedata.normalize("NFKD", text)
+    return decomposed.encode("ascii", "ignore").decode("ascii")
+
+
+def normalize_variant_jp(variant_jp: str) -> str:
+    """Normalize full-width ampersands and whitespace for duo/costume variant lookups."""
+    s = variant_jp.strip().replace("\uff06", "&")
+    return re.sub(r"\s*&\s*", "&", re.sub(r"\s+", " ", s))
+
+
+def compile_term_pattern(term: str) -> re.Pattern[str]:
+    """Compile an apostrophe- and possessive-safe boundary regex for a forbidden EN term.
+
+    Left boundary excludes ASCII letters/digits and apostrophes; right boundary excludes
+    ASCII letters/digits only so possessive forms (e.g. Karyl's, Vikara's) are caught
+    while terms containing apostrophes (e.g. Dragon's Nest) or hyphens remain safe.
+    """
+    return re.compile(
+        rf"(?<![A-Za-z0-9'\u2019]){re.escape(term)}(?![A-Za-z0-9])",
+        re.IGNORECASE,
+    )
 
 
 def sanitize_filename(name: str, fallback: str) -> str:

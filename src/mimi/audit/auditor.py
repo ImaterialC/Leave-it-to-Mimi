@@ -11,8 +11,13 @@ from typing import Any
 
 from mimi.config import ValidationConfig
 from mimi.db.store import WorkspaceStore, utc_now_iso
-from mimi.extract.glossary_sync import GlossaryBundle
-from mimi.extract.text_utils import contains_japanese, extract_placeholders, extract_rich_tags
+from mimi.extract.glossary_sync import GlossaryBundle, GlossaryEntry
+from mimi.extract.text_utils import (
+    compile_term_pattern,
+    contains_japanese,
+    extract_placeholders,
+    extract_rich_tags,
+)
 from mimi.xuat.codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
 from mimi.xuat.indexer import should_skip_text_file
 from mimi.xuat.lookup_forms import compute_four_forms
@@ -101,14 +106,19 @@ def audit_priconnere_tl(
     compiled_regexes: list[tuple[str, int, str, re.Pattern[str]]] = []
     all_corpus_collapsed_shas: set[str] = set()
 
-    # Pre-compile glossary forbidden patterns once
-    glossary_checks: list[tuple[str, str, str, re.Pattern[str]]] = []
+    # Pre-compile glossary forbidden patterns once (deduplicated, apostrophe-/possessive-safe)
+    glossary_checks: list[tuple[GlossaryEntry, str, re.Pattern[str]]] = []
+    seen_entries: set[tuple[str, str]] = set()
     for g in (*glossary.characters.values(), *glossary.terms.values()):
+        key_id = (g.kind, g.jp)
+        if key_id in seen_entries:
+            continue
+        seen_entries.add(key_id)
+        if not g.avoid or g.enforce == "advisory":
+            continue
         for bad in g.avoid:
             if bad:
-                glossary_checks.append(
-                    (g.jp, g.preferred_en, bad, re.compile(rf"\b{re.escape(bad)}\b", re.IGNORECASE))
-                )
+                glossary_checks.append((g, bad, compile_term_pattern(bad)))
 
     for root, dirs, files in os.walk(tl_text_dir):
         dirs[:] = sorted(d for d in dirs if not d.startswith("."))
@@ -297,16 +307,16 @@ def audit_priconnere_tl(
                         )
                     )
 
-                # Glossary forbidden spelling checks (scoped to JP referent in key)
-                for g_jp, g_pref, g_bad, g_pat in glossary_checks:
-                    if g_jp in key and g_pat.search(val):
+                # Glossary forbidden spelling checks (scoped to JP referent with jp_exclude)
+                for g_entry, g_bad, g_pat in glossary_checks:
+                    if g_entry.matches_jp(key) and g_pat.search(val):
                         findings.append(
                             AuditFinding(
                                 "WARNING",
                                 "GLOSSARY_VIOLATION",
                                 rel,
                                 idx,
-                                f"Found '{g_bad}' instead of '{g_pref}' for '{g_jp}'",
+                                f"Found '{g_bad}' instead of '{g_entry.preferred_en}' for '{g_entry.jp}'",
                                 _preview(key),
                                 _preview(val),
                             )

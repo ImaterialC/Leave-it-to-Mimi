@@ -21,7 +21,7 @@ def test_extract_relations_variants_and_deltas(synthetic_env, tmp_path: Path) ->
         glossary = load_and_sync_glossary(
             store,
             priconne_tl_root=tl_root,
-            overrides_path=cfg.glossary_overrides_path,
+
         )
         res1 = extract_derived_db(
             store=store,
@@ -39,8 +39,8 @@ def test_extract_relations_variants_and_deltas(synthetic_env, tmp_path: Path) ->
             r["unit_id"]: dict(r)
             for r in store.conn.execute("SELECT * FROM units").fetchall()
         }
-        assert units[103601]["file_stem"] == "Kyouka"
-        assert units[110701]["file_stem"] == "Kyouka (Halloween)"
+        assert units[103601]["file_stem"] == "Kyouka_103601"
+        assert units[110701]["file_stem"] == "Kyouka(Halloween)_110701"
 
         # Verify RF skill (1036099) inherited Kyouka (103601) ownership
         rf_row = store.conn.execute(

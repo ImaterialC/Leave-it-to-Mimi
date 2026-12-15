@@ -27,6 +27,8 @@ $env:MIMI_API_KEY = "your-key"
 - `mimi extract` — Extract Kyouka's `master_cdb_derived.db` into `data/mimi.db` with patch-delta tracking.
 - `mimi index-tl` / `mimi sync-edits` / `mimi seed` — 3-state `PriconneRe-TL` indexer (`MANAGED`, `LEGACY_RENAMED`, `UNMANAGED`), manual-edit sync, and conservative 4-form seeder.
 - `mimi split` / `mimi env-init` / `mimi import` / `mimi validate` / `mimi approve` — Context-aware batching, self-contained AI workspace, and 7-gate deterministic validation.
-- `mimi export [--apply]` — Direct DB-category folder export (`Text/Skills/Kyouka.txt`, `Text/Skills/Kyouka (Halloween).txt`), `X -> X_legacy` unmanaged folder rename, and archive-first duplicate cleanup into `data/archive/<run_id>/`.
+- `mimi export [--apply]` — Direct DB-category folder export (`Text/Skills/Kyouka_103601.txt`, `Text/Skills/Kyouka(Halloween)_110701.txt`), `X -> X_legacy` unmanaged folder rename, and archive-first duplicate cleanup into `data/archive/<run_id>/`.
 - `mimi undo [--list | --latest | --run-id ID | --file PATH]` — Full or selective undo.
 - `mimi audit [--emit-fix-workpacks]` — Read-only syntax, collision, JP-leak, glossary, and DB coverage auditor.
+
+- `mimi validate-glossary [--json]` — Validate the canonical schema v2 glossary at `docs/glossary/glossary.json` against the repository database.

@@ -1,4 +1,4 @@
-"""Glossary loader and synchronizer from PriconneRe-TL docs/glossary and .agent/glossary."""
+"""Canonical v2 glossary loader, DB validator, and synchronizer."""
 
 from __future__ import annotations
 
@@ -10,21 +10,58 @@ from typing import Any
 
 from mimi.db.store import WorkspaceStore
 
+from .readonly import open_readonly_sqlite
+from .text_utils import ascii_fold, normalize_variant_jp, split_unit_variant_jp
+
+_VALID_ENFORCE = frozenset({"error", "warning", "advisory"})
+
+
+class GlossarySchemaError(ValueError):
+    """Raised when canonical glossary.json violates schema_version 2 invariants."""
+
 
 @dataclass(slots=True)
 class GlossaryEntry:
-    kind: str  # character | variant | guild | term | honorific | nickname
+    kind: str  # character | variant | guild | term | nickname | title | kinship | catchphrase
     jp: str
     preferred_en: str
+    aliases_jp: list[str] = field(default_factory=list)
+    jp_exclude: list[str] = field(default_factory=list)
     avoid: list[str] = field(default_factory=list)
+    enforce: str = "advisory"  # error | warning | advisory
+    context_only: bool = False
+    plural_en: str = ""
     notes: str = ""
     source_ref: str = ""
+
+    def matches_jp(self, text: str) -> bool:
+        """Return True if jp or any alias appears in text after stripping jp_exclude substrings."""
+        if not text:
+            return False
+        stripped = text
+        if self.jp_exclude:
+            for ex in sorted(self.jp_exclude, key=len, reverse=True):
+                if ex:
+                    stripped = stripped.replace(ex, "")
+        if self.jp and self.jp in stripped:
+            return True
+        return any(alias and alias in stripped for alias in self.aliases_jp)
+
+
+@dataclass(slots=True)
+class UnitOverride:
+    unit_id: int
+    display_en: str
+    base_en: str
+    variant_en: str = ""
+    notes: str = ""
 
 
 @dataclass(slots=True)
 class CharacterVoice:
     name: str
     jp_name: str
+    exclude_unit_ids: set[int] = field(default_factory=set)
     first_person_jp: list[str] = field(default_factory=list)
     calls_yuuki: str = ""
     speech_markers_jp: list[str] = field(default_factory=list)
@@ -33,248 +70,302 @@ class CharacterVoice:
 
 
 @dataclass(slots=True)
+class ForbiddenPattern:
+    rule_id: str
+    pattern: str
+    reason: str
+    compiled: re.Pattern[str]
+
+
+@dataclass(slots=True)
 class GlossaryBundle:
     characters: dict[str, GlossaryEntry] = field(default_factory=dict)  # jp -> entry
-    variants: dict[str, str] = field(default_factory=dict)  # jp variant -> EN variant
+    unit_overrides: dict[int, UnitOverride] = field(default_factory=dict)  # unit_id -> override
+    non_playable_units: dict[int, str] = field(default_factory=dict)  # unit_id -> display label
+    variants: dict[str, str] = field(default_factory=dict)  # normalized jp variant -> EN display
     terms: dict[str, GlossaryEntry] = field(default_factory=dict)  # jp -> guild/term/nickname
     honorifics: dict[str, str] = field(default_factory=dict)  # jp suffix -> EN suffix
     voices_by_jp: dict[str, CharacterVoice] = field(default_factory=dict)
     voices_by_en: dict[str, CharacterVoice] = field(default_factory=dict)
+    forbidden_rhs_patterns: list[ForbiddenPattern] = field(default_factory=list)
+    protected_contexts: list[str] = field(default_factory=list)
+    source_path: str = ""
+
+    def resolve_voice(self, base_jp: str, unit_id: int | None = None) -> CharacterVoice | None:
+        """Resolve a character voice profile while respecting unit_id exclusions."""
+        voice = self.voices_by_jp.get(base_jp)
+        if voice is None:
+            return None
+        if unit_id is not None and unit_id in voice.exclude_unit_ids:
+            return None
+        return voice
+
+    def resolve_variant(self, variant_jp: str) -> str:
+        """Resolve a JP variant suffix using ampersand/whitespace normalization."""
+        if not variant_jp:
+            return ""
+        return self.variants.get(normalize_variant_jp(variant_jp), "")
 
     def resolve_unit_name(self, base_jp: str, variant_jp: str, unit_id: int) -> tuple[str, str]:
-        """Return (english_display_name, file_stem) for a unit form."""
+        """Return (english_display_name, file_stem) for a unit form.
+
+        Canonical Mimi ``file_stem`` format (no ``#``, diacritics ASCII-folded):
+        - Base unit: ``Name_ID`` (e.g. ``Kyouka_103601``)
+        - Variant unit: ``Name(Variant)_ID`` (e.g. ``Kyouka(Halloween)_110701``, ``Tamaki(Cafe)_123401``)
+        - Unknown unit: ``Unit_ID`` (e.g. ``Unit_109901``)
+        """
+        override = self.unit_overrides.get(unit_id)
+        if override is not None:
+            stem_base = ascii_fold(override.base_en).strip() or override.base_en
+            if override.variant_en:
+                stem_var = ascii_fold(override.variant_en).strip() or override.variant_en
+                return override.display_en, f"{stem_base}({stem_var})_{unit_id}"
+            return override.display_en, f"{stem_base}_{unit_id}"
+
+        non_playable = self.non_playable_units.get(unit_id)
+        if non_playable:
+            stem_base = ascii_fold(non_playable).strip() or non_playable
+            if variant_jp:
+                var_en = self.resolve_variant(variant_jp)
+                if var_en:
+                    stem_var = ascii_fold(var_en).strip() or var_en
+                    return f"{non_playable} ({var_en})", f"{stem_base}({stem_var})_{unit_id}"
+            return non_playable, f"{stem_base}_{unit_id}"
+
         base_entry = self.characters.get(base_jp)
         base_en = base_entry.preferred_en if base_entry else ""
         if not base_en:
+            if variant_jp:
+                full_entry = self.characters.get(f"{base_jp}\uff08{variant_jp}\uff09") or self.characters.get(
+                    f"{base_jp}({variant_jp})"
+                )
+                if full_entry:
+                    compact_stem = re.sub(r"\s+\(", "(", ascii_fold(full_entry.preferred_en))
+                    return full_entry.preferred_en, f"{compact_stem}_{unit_id}"
             return "", f"Unit_{unit_id}"
+
+        stem_base = ascii_fold(base_en).strip() or base_en
         if not variant_jp:
-            return base_en, base_en
-        var_en = self.variants.get(variant_jp, "")
+            return base_en, f"{stem_base}_{unit_id}"
+
+        var_en = self.resolve_variant(variant_jp)
         if not var_en:
-            # Check if full form is explicitly in characters
-            full_entry = self.characters.get(f"{base_jp}（{variant_jp}）") or self.characters.get(
+            full_entry = self.characters.get(f"{base_jp}\uff08{variant_jp}\uff09") or self.characters.get(
                 f"{base_jp}({variant_jp})"
             )
             if full_entry:
-                return full_entry.preferred_en, full_entry.preferred_en
-            return f"{base_en} ({unit_id})", f"{base_en} ({unit_id})"
-        full_en = f"{base_en} ({var_en})"
-        return full_en, full_en
+                compact_stem = re.sub(r"\s+\(", "(", ascii_fold(full_entry.preferred_en))
+                return full_entry.preferred_en, f"{compact_stem}_{unit_id}"
+            return f"{base_en} ({unit_id})", f"{stem_base}_{unit_id}"
+
+        stem_var = ascii_fold(var_en).strip() or var_en
+        return f"{base_en} ({var_en})", f"{stem_base}({stem_var})_{unit_id}"
 
     def match_relevant_terms(self, texts: list[str]) -> list[GlossaryEntry]:
-        """Return only glossary entries whose JP text appears in at least one string."""
+        """Return only glossary entries matching at least one JP text (honoring jp_exclude)."""
         combined = "\n".join(texts)
         matched: list[GlossaryEntry] = []
         seen: set[tuple[str, str]] = set()
         for mapping in (self.characters, self.terms):
-            for jp, entry in mapping.items():
-                if jp and jp in combined and (entry.kind, jp) not in seen:
-                    seen.add((entry.kind, jp))
+            for entry in mapping.values():
+                if entry.context_only:
+                    continue
+                if entry.matches_jp(combined) and (entry.kind, entry.jp) not in seen:
+                    seen.add((entry.kind, entry.jp))
                     matched.append(entry)
         matched.sort(key=lambda e: (e.kind, e.jp))
         return matched
 
 
-_MD_TABLE_ROW_RE = re.compile(r"^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|$")
-
-
-def _parse_volume_i_markdown(md_path: Path) -> list[GlossaryEntry]:
-    if not md_path.is_file():
+def _clean_str_list(raw: Any) -> list[str]:
+    if not isinstance(raw, list):
         return []
-    text = md_path.read_text(encoding="utf-8")
-    entries: list[GlossaryEntry] = []
-    in_section = False
-    for raw_line in text.splitlines():
-        line = raw_line.strip()
-        if line.startswith("## Explicit spelling decisions"):
-            in_section = True
-            continue
-        if in_section and line.startswith("## "):
-            break
-        if not in_section or not line.startswith("|"):
-            continue
-        m = _MD_TABLE_ROW_RE.match(line)
-        if not m:
-            continue
-        jp, canonical, notes = m.group(1).strip(), m.group(2).strip(), m.group(3).strip()
-        if jp.lower() == "japanese" or set(jp) <= {"-", ":"}:
-            continue
-        avoid: list[str] = []
-        if notes:
-            # Extract simple alternative spellings from comma-separated notes before parentheses
-            for part in notes.split(","):
-                tok = re.sub(r"\([^)]*\)", "", part).strip()
-                if tok and tok.isascii() and len(tok.split()) <= 3 and tok != canonical:
-                    avoid.append(tok)
-        entries.append(
-            GlossaryEntry(
-                kind="character",
-                jp=jp,
-                preferred_en=canonical,
-                avoid=avoid,
-                notes=notes,
-                source_ref="docs/glossary/VOLUME_I_CHARACTER_NAMES.md",
-            )
-        )
-    return entries
+    return [str(x).strip() for x in raw if str(x).strip()]
 
 
-def _load_json_safe(path: Path) -> dict[str, Any]:
-    if not path.is_file():
-        return {}
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
+def _parse_enforce(raw: Any, context: str) -> str:
+    val = str(raw or "advisory").strip().lower()
+    if val not in _VALID_ENFORCE:
+        raise GlossarySchemaError(f"Invalid enforce level {val!r} in {context}")
+    return val
 
 
 def load_glossary_bundle(
     *,
-    priconne_tl_root: Path,
-    overrides_path: Path | None = None,
+    glossary_path: Path | None = None,
+    priconne_tl_root: Path | None = None,
 ) -> GlossaryBundle:
-    """Load unified glossary: .agent/glossary -> docs/glossary/VOLUME_I -> glossary_overrides."""
-    bundle = GlossaryBundle()
-    agent_glossary = priconne_tl_root / ".agent" / "glossary"
+    """Load the single canonical schema_version=2 glossary.json."""
+    resolved = glossary_path
+    if resolved is None:
+        if priconne_tl_root is None:
+            raise ValueError("Either glossary_path or priconne_tl_root must be provided")
+        resolved = priconne_tl_root / "docs" / "glossary" / "glossary.json"
 
-    # 1. Base: .agent/glossary/names.json
-    names_data = _load_json_safe(agent_glossary / "names.json")
-    for item in names_data.get("characters", []):
+    bundle = GlossaryBundle(source_path=str(resolved))
+    if not resolved.is_file():
+        return bundle
+
+    try:
+        data = json.loads(resolved.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise GlossarySchemaError(f"Failed to parse canonical glossary {resolved}: {exc}") from exc
+
+    if data.get("schema_version") != 2:
+        raise GlossarySchemaError(
+            f"Unsupported glossary schema_version={data.get('schema_version')!r} in {resolved} (expected 2)"
+        )
+
+    source_ref = "docs/glossary/glossary.json"
+    chars_sec = data.get("characters") or {}
+
+    # 1. Character exceptions
+    exception_jps: set[str] = set()
+    for item in chars_sec.get("exceptions") or []:
         jp = str(item.get("jp", "")).strip()
-        pref = str(item.get("preferred", "")).strip()
-        if jp and pref:
-            bundle.characters[jp] = GlossaryEntry(
-                kind="character",
-                jp=jp,
-                preferred_en=pref,
-                avoid=[str(x) for x in item.get("avoid_official_or_wrong", []) if str(x).strip()],
-                notes=str(item.get("notes", "")),
-                source_ref=".agent/glossary/names.json",
-            )
+        en = str(item.get("en", "")).strip()
+        if not jp or not en:
+            raise GlossarySchemaError(f"Character exception missing jp/en: {item!r}")
+        if jp in exception_jps:
+            raise GlossarySchemaError(f"Duplicate character exception key: {jp!r}")
+        exception_jps.add(jp)
+        entry = GlossaryEntry(
+            kind="character",
+            jp=jp,
+            preferred_en=en,
+            aliases_jp=_clean_str_list(item.get("aliases_jp")),
+            jp_exclude=_clean_str_list(item.get("jp_exclude")),
+            avoid=_clean_str_list(item.get("avoid")),
+            enforce=_parse_enforce(item.get("enforce", "advisory"), f"characters.exceptions[{jp}]"),
+            context_only=bool(item.get("context_only", False)),
+            notes=str(item.get("notes", "")).strip(),
+            source_ref=source_ref,
+        )
+        bundle.characters[jp] = entry
+        for alias in entry.aliases_jp:
+            bundle.characters.setdefault(alias, entry)
 
-    # 2. Base: .agent/glossary/guilds_and_terms.json
-    guilds_data = _load_json_safe(agent_glossary / "guilds_and_terms.json")
-    for section_key, kind in (("guilds", "guild"), ("locations", "term"), ("mechanics", "term"), ("terms", "term")):
-        for item in guilds_data.get(section_key, []):
+    # 2. Standard defaults (must be disjoint from exceptions)
+    for jp_raw, en_raw in (chars_sec.get("standard_defaults") or {}).items():
+        jp = str(jp_raw).strip()
+        en = str(en_raw).strip()
+        if not jp or not en:
+            raise GlossarySchemaError(f"Empty standard_defaults entry: {jp_raw!r}={en_raw!r}")
+        if jp in exception_jps:
+            raise GlossarySchemaError(
+                f"Character key {jp!r} appears in both characters.exceptions and characters.standard_defaults"
+            )
+        bundle.characters[jp] = GlossaryEntry(
+            kind="character",
+            jp=jp,
+            preferred_en=en,
+            enforce="advisory",
+            source_ref=source_ref,
+        )
+
+    # 3. Unit overrides & non-playable unit labels
+    for uid_str, ov in (chars_sec.get("unit_overrides") or {}).items():
+        uid = int(uid_str)
+        display_en = str(ov.get("display_en", "")).strip()
+        base_en = str(ov.get("base_en", "")).strip()
+        variant_en = str(ov.get("variant_en", "")).strip()
+        if not display_en or not base_en:
+            raise GlossarySchemaError(f"unit_overrides[{uid}] missing display_en or base_en")
+        bundle.unit_overrides[uid] = UnitOverride(
+            unit_id=uid,
+            display_en=display_en,
+            base_en=base_en,
+            variant_en=variant_en,
+            notes=str(ov.get("notes", "")).strip(),
+        )
+
+    for uid_str, label in (chars_sec.get("non_playable_units") or {}).items():
+        uid = int(uid_str)
+        lbl = str(label).strip()
+        if lbl:
+            bundle.non_playable_units[uid] = lbl
+
+    # 4. Variants (normalized key)
+    for jp_raw, en_raw in (data.get("variants") or {}).items():
+        norm_jp = normalize_variant_jp(str(jp_raw))
+        en = str(en_raw).strip()
+        if not norm_jp or not en:
+            raise GlossarySchemaError(f"Empty variant entry: {jp_raw!r}={en_raw!r}")
+        if norm_jp in bundle.variants:
+            raise GlossarySchemaError(f"Duplicate normalized variant key: {norm_jp!r}")
+        bundle.variants[norm_jp] = en
+
+    # 5. Guilds, terms, nicknames_and_titles
+    def _ingest_entries(items: list[dict[str, Any]], default_kind: str, sec_name: str) -> None:
+        for item in items:
             jp = str(item.get("jp", "")).strip()
-            pref = str(item.get("preferred_short") or item.get("fan_tl") or item.get("preferred") or "").strip()
-            if jp and pref:
-                bundle.terms[jp] = GlossaryEntry(
-                    kind=kind,
-                    jp=jp,
-                    preferred_en=pref,
-                    avoid=[str(x) for x in item.get("avoid", []) if str(x).strip()],
-                    notes=str(item.get("notes", "")),
-                    source_ref=".agent/glossary/guilds_and_terms.json",
-                )
-
-    # 3. Base: .agent/glossary/honorifics_and_nicknames.json
-    hon_data = _load_json_safe(agent_glossary / "honorifics_and_nicknames.json")
-    for k, v in (hon_data.get("suffixes") or {}).items():
-        bundle.honorifics[str(k)] = str(v)
-    for item in hon_data.get("signature_nicknames", []):
-        jp = str(item.get("jp", "")).strip()
-        pref = str(item.get("fan_tl", "")).strip()
-        if jp and pref:
-            bundle.terms[jp] = GlossaryEntry(
-                kind="nickname",
+            en = str(item.get("en", "")).strip()
+            if not jp or not en:
+                raise GlossarySchemaError(f"{sec_name} entry missing jp/en: {item!r}")
+            kind = str(item.get("kind") or default_kind).strip()
+            entry = GlossaryEntry(
+                kind=kind,
                 jp=jp,
-                preferred_en=pref,
-                avoid=[str(x) for x in item.get("avoid", []) if str(x).strip()],
-                notes=str(item.get("notes", "")),
-                source_ref=".agent/glossary/honorifics_and_nicknames.json",
+                preferred_en=en,
+                aliases_jp=_clean_str_list(item.get("aliases_jp")),
+                jp_exclude=_clean_str_list(item.get("jp_exclude")),
+                avoid=_clean_str_list(item.get("avoid")),
+                enforce=_parse_enforce(item.get("enforce", "advisory"), f"{sec_name}[{jp}]"),
+                context_only=bool(item.get("context_only", False)),
+                plural_en=str(item.get("plural_en", "")).strip(),
+                notes=str(item.get("notes", "")).strip(),
+                source_ref=source_ref,
             )
+            bundle.terms[jp] = entry
 
-    # 4. Base: .agent/glossary/character_voices.json
-    voices_data = _load_json_safe(agent_glossary / "character_voices.json")
-    for item in voices_data.get("profiles", []):
+    _ingest_entries(data.get("guilds") or [], "guild", "guilds")
+    _ingest_entries(data.get("terms") or [], "term", "terms")
+    _ingest_entries(data.get("nicknames_and_titles") or [], "nickname", "nicknames_and_titles")
+
+    # 6. Honorifics
+    hon_sec = data.get("honorifics") or {}
+    for k, v in (hon_sec.get("suffixes") or {}).items():
+        ks, vs = str(k).strip(), str(v).strip()
+        if ks and vs:
+            bundle.honorifics[ks] = vs
+
+    # 7. Character voices
+    for item in data.get("character_voices") or []:
         jp_name = str(item.get("jp_name", "")).strip()
         en_name = str(item.get("name", "")).strip()
         if not en_name:
             continue
+        excl_ids = {int(x) for x in (item.get("exclude_unit_ids") or [])}
         voice = CharacterVoice(
             name=en_name,
             jp_name=jp_name,
-            first_person_jp=[str(x) for x in item.get("first_person_jp", [])],
-            calls_yuuki=str(item.get("calls_yuuki", "")),
-            speech_markers_jp=[str(x) for x in item.get("speech_markers_jp", [])],
-            tone=str(item.get("tone", "")),
-            tl_guidance=str(item.get("tl_guidance", "")),
+            exclude_unit_ids=excl_ids,
+            first_person_jp=_clean_str_list(item.get("first_person_jp")),
+            calls_yuuki=str(item.get("calls_yuuki", "")).strip(),
+            speech_markers_jp=_clean_str_list(item.get("speech_markers_jp")),
+            tone=str(item.get("tone", "")).strip(),
+            tl_guidance=str(item.get("tl_guidance", "")).strip(),
         )
         if jp_name:
             bundle.voices_by_jp[jp_name] = voice
-            if jp_name not in bundle.characters:
-                bundle.characters[jp_name] = GlossaryEntry(
-                    kind="character",
-                    jp=jp_name,
-                    preferred_en=en_name,
-                    source_ref=".agent/glossary/character_voices.json",
-                )
         bundle.voices_by_en[en_name.casefold()] = voice
 
-    # 5. Higher precedence: docs/glossary/VOLUME_I_CHARACTER_NAMES.md
-    vol1_path = priconne_tl_root / "docs" / "glossary" / "VOLUME_I_CHARACTER_NAMES.md"
-    for entry in _parse_volume_i_markdown(vol1_path):
-        existing = bundle.characters.get(entry.jp)
-        if existing:
-            merged_avoid = list(dict.fromkeys([*entry.avoid, *existing.avoid]))
-            entry.avoid = [a for a in merged_avoid if a != entry.preferred_en]
-        bundle.characters[entry.jp] = entry
-
-    # 6. Highest precedence: config/glossary_overrides.json
-    if overrides_path:
-        ov = _load_json_safe(overrides_path)
-        for jp, val in (ov.get("variants") or {}).items():
-            bundle.variants[str(jp)] = str(val)
-        for jp, val in (ov.get("characters") or {}).items():
-            if isinstance(val, str):
-                bundle.characters[str(jp)] = GlossaryEntry(
-                    kind="character",
-                    jp=str(jp),
-                    preferred_en=val,
-                    source_ref="config/glossary_overrides.json",
+    # 8. Exclusions & guardrails
+    guard_sec = data.get("exclusions_and_guardrails") or {}
+    for pat_item in guard_sec.get("forbidden_rhs_patterns") or []:
+        rid = str(pat_item.get("id", "")).strip()
+        pat = str(pat_item.get("pattern", "")).strip()
+        reason = str(pat_item.get("reason", "")).strip()
+        if rid and pat:
+            bundle.forbidden_rhs_patterns.append(
+                ForbiddenPattern(
+                    rule_id=rid,
+                    pattern=pat,
+                    reason=reason or f"Forbidden pattern matched ({rid})",
+                    compiled=re.compile(pat, re.IGNORECASE),
                 )
-            elif isinstance(val, dict):
-                bundle.characters[str(jp)] = GlossaryEntry(
-                    kind="character",
-                    jp=str(jp),
-                    preferred_en=str(val.get("preferred", "")),
-                    avoid=[str(x) for x in val.get("avoid", [])],
-                    notes=str(val.get("notes", "")),
-                    source_ref="config/glossary_overrides.json",
-                )
-        for jp, val in (ov.get("terms") or {}).items():
-            pref = val if isinstance(val, str) else str(val.get("preferred", ""))
-            avoid = [] if isinstance(val, str) else [str(x) for x in val.get("avoid", [])]
-            if pref:
-                bundle.terms[str(jp)] = GlossaryEntry(
-                    kind="term",
-                    jp=str(jp),
-                    preferred_en=pref,
-                    avoid=avoid,
-                    source_ref="config/glossary_overrides.json",
-                )
-
-    # Also seed base names from PriconneRe-TL Character/1_Names.txt if missing from glossary
-    names_txt = priconne_tl_root / "src" / "BepInEx" / "Translation" / "en" / "Text" / "Character" / "1_Names.txt"
-    if names_txt.is_file():
-        try:
-            for raw_line in names_txt.read_text(encoding="utf-8-sig", errors="replace").splitlines():
-                line = raw_line.strip()
-                if not line or line.startswith("//") or "=" not in line:
-                    continue
-                jp, en = line.split("=", 1)
-                jp = jp.strip()
-                en = en.strip()
-                if jp and en and jp not in bundle.characters and not jp.startswith(("r:", "sr:")):
-                    bundle.characters[jp] = GlossaryEntry(
-                        kind="character",
-                        jp=jp,
-                        preferred_en=en,
-                        source_ref="Text/Character/1_Names.txt",
-                    )
-        except OSError:
-            pass
+            )
+    bundle.protected_contexts = _clean_str_list(guard_sec.get("protected_contexts"))
 
     return bundle
 
@@ -282,15 +373,19 @@ def load_glossary_bundle(
 def load_and_sync_glossary(
     store: WorkspaceStore,
     *,
-    priconne_tl_root: Path,
-    overrides_path: Path | None = None,
+    glossary_path: Path | None = None,
+    priconne_tl_root: Path | None = None,
 ) -> GlossaryBundle:
-    """Load glossary bundle and sync terms into mimi.db."""
-    bundle = load_glossary_bundle(priconne_tl_root=priconne_tl_root, overrides_path=overrides_path)
+    """Load canonical glossary bundle and sync terms into mimi.db."""
+    bundle = load_glossary_bundle(glossary_path=glossary_path, priconne_tl_root=priconne_tl_root)
     with store.transaction() as conn:
         conn.execute("DELETE FROM glossary_terms")
-        rows: list[tuple[str, str, str, str, str, str]] = []
-        for entry in (*bundle.characters.values(), *bundle.terms.values()):
+        rows: list[tuple[str, str, str, str, str, str, str, str]] = []
+        seen_char_jps: set[str] = set()
+        for entry in bundle.characters.values():
+            if entry.jp in seen_char_jps:
+                continue
+            seen_char_jps.add(entry.jp)
             rows.append(
                 (
                     entry.kind,
@@ -299,13 +394,79 @@ def load_and_sync_glossary(
                     json.dumps(entry.avoid, ensure_ascii=False),
                     entry.notes,
                     entry.source_ref,
+                    entry.enforce,
+                    json.dumps(entry.jp_exclude, ensure_ascii=False),
+                )
+            )
+        for entry in bundle.terms.values():
+            rows.append(
+                (
+                    entry.kind,
+                    entry.jp,
+                    entry.preferred_en,
+                    json.dumps(entry.avoid, ensure_ascii=False),
+                    entry.notes,
+                    entry.source_ref,
+                    entry.enforce,
+                    json.dumps(entry.jp_exclude, ensure_ascii=False),
                 )
             )
         for jp, en in bundle.variants.items():
-            rows.append(("variant", jp, en, "[]", "", "config/glossary_overrides.json"))
+            rows.append(("variant", jp, en, "[]", "", bundle.source_path or "docs/glossary/glossary.json", "advisory", "[]"))
         conn.executemany(
-            "INSERT INTO glossary_terms(kind, jp, preferred_en, avoid_json, notes, source_ref) "
-            "VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT INTO glossary_terms("
+            "kind, jp, preferred_en, avoid_json, notes, source_ref, enforce, jp_exclude_json"
+            ") VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
             rows,
         )
     return bundle
+
+
+def validate_glossary_against_db(
+    *,
+    glossary_path: Path,
+    derived_db_path: Path,
+) -> dict[str, Any]:
+    """Verify canonical glossary schema and coverage against master_cdb_derived.db."""
+    bundle = load_glossary_bundle(glossary_path=glossary_path)
+    missing_playable_units: list[dict[str, Any]] = []
+    missing_variants: set[str] = set()
+    missing_guilds: list[str] = []
+
+    placeholder_names = {"ユニットロール", "宝箱"}
+    with open_readonly_sqlite(derived_db_path) as conn:
+        for row in conn.execute("SELECT unit_id, unit_name FROM unit_data ORDER BY unit_id"):
+            uid = int(row["unit_id"])
+            uname = str(row["unit_name"] or "").strip()
+            base_jp, variant_jp = split_unit_variant_jp(uname)
+            if variant_jp and not bundle.resolve_variant(variant_jp):
+                missing_variants.add(variant_jp)
+            if uid < 200000 and base_jp not in placeholder_names:
+                en_name, stem = bundle.resolve_unit_name(base_jp, variant_jp, uid)
+                if not en_name or stem.startswith("Unit_") or (variant_jp and f"({uid})" in en_name):
+                    missing_playable_units.append(
+                        {"unit_id": uid, "unit_name_jp": uname, "resolved_en": en_name, "stem": stem}
+                    )
+
+        for row in conn.execute(
+            "SELECT DISTINCT guild FROM unit_profile WHERE guild IS NOT NULL AND guild != '' ORDER BY guild"
+        ):
+            guild_jp = str(row["guild"]).strip()
+            if guild_jp in ("-", "？？？"):
+                continue
+            if guild_jp not in bundle.terms:
+                missing_guilds.append(guild_jp)
+
+    ok = not missing_playable_units and not missing_variants and not missing_guilds
+    return {
+        "ok": ok,
+        "glossary_path": str(glossary_path),
+        "derived_db_path": str(derived_db_path),
+        "characters_loaded": len({e.jp for e in bundle.characters.values()}),
+        "variants_loaded": len(bundle.variants),
+        "terms_loaded": len(bundle.terms),
+        "voices_loaded": len(bundle.voices_by_jp),
+        "missing_playable_units": missing_playable_units,
+        "missing_variants": sorted(missing_variants),
+        "missing_guilds": missing_guilds,
+    }

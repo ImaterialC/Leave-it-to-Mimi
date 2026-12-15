@@ -15,7 +15,11 @@ from mimi.audit.reporter import emit_audit_fix_workpacks, write_audit_reports
 from mimi.config import MimiConfig, load_config
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.extractor import SchemaDriftError, extract_derived_db
-from mimi.extract.glossary_sync import load_and_sync_glossary
+from mimi.extract.glossary_sync import (
+    GlossarySchemaError,
+    load_and_sync_glossary,
+    validate_glossary_against_db,
+)
 from mimi.extract.readonly import DatabaseSafetyError
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
 from mimi.workpack.env_builder import build_translation_environment
@@ -125,6 +129,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_aud.add_argument("--out-dir", type=Path, default=None)
     p_aud.add_argument("--emit-fix-workpacks", action="store_true")
 
+    sub.add_parser(
+        "validate-glossary",
+        help="Validate canonical docs/glossary/glossary.json schema and live master_cdb_derived.db coverage",
+    )
+
     p_run = sub.add_parser("run", help="One-click end-to-end pipeline (prepare | api | agent-cli)")
     p_run.add_argument("--backend", type=str, default="prepare", choices=["prepare", "api", "agent-cli"])
     p_run.add_argument("--category", type=str, default=None)
@@ -175,8 +184,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if cmd == "extract":
                 glossary = load_and_sync_glossary(
                     store,
-                    priconne_tl_root=cfg.priconne_tl_root,
-                    overrides_path=cfg.glossary_overrides_path,
+                    glossary_path=cfg.resolved_glossary_path,
                 )
                 res = extract_derived_db(
                     store=store,
@@ -215,8 +223,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if cmd == "split":
                 glossary = load_and_sync_glossary(
                     store,
-                    priconne_tl_root=cfg.priconne_tl_root,
-                    overrides_path=cfg.glossary_overrides_path,
+                    glossary_path=cfg.resolved_glossary_path,
                 )
                 res = split_workpacks(
                     store=store,
@@ -234,8 +241,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if cmd == "env-init":
                 glossary = load_and_sync_glossary(
                     store,
-                    priconne_tl_root=cfg.priconne_tl_root,
-                    overrides_path=cfg.glossary_overrides_path,
+                    glossary_path=cfg.resolved_glossary_path,
                 )
                 res = build_translation_environment(
                     workpack_dir=cfg.workpack_dir,
@@ -248,8 +254,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if cmd == "import":
                 glossary = load_and_sync_glossary(
                     store,
-                    priconne_tl_root=cfg.priconne_tl_root,
-                    overrides_path=cfg.glossary_overrides_path,
+                    glossary_path=cfg.resolved_glossary_path,
                 )
                 res = import_responses(
                     store=store,
@@ -265,8 +270,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if cmd == "validate":
                 glossary = load_and_sync_glossary(
                     store,
-                    priconne_tl_root=cfg.priconne_tl_root,
-                    overrides_path=cfg.glossary_overrides_path,
+                    glossary_path=cfg.resolved_glossary_path,
                 )
                 statuses = _parse_csv(args.status) or ["DRAFT", "REVIEWED", "FLAGGED"]
                 ph = ",".join("?" for _ in statuses)
@@ -372,8 +376,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if cmd == "audit":
                 glossary = load_and_sync_glossary(
                     store,
-                    priconne_tl_root=cfg.priconne_tl_root,
-                    overrides_path=cfg.glossary_overrides_path,
+                    glossary_path=cfg.resolved_glossary_path,
                 )
                 rep = audit_priconnere_tl(
                     tl_text_dir=cfg.tl_text_dir,
@@ -395,6 +398,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                     payload["fix_workpacks"] = emit_audit_fix_workpacks(rep, cfg.workpack_dir)
                 _emit(payload, as_json=args.as_json)
                 return 0
+
+            if cmd == "validate-glossary":
+                res = validate_glossary_against_db(
+                    glossary_path=cfg.resolved_glossary_path,
+                    derived_db_path=cfg.derived_db_path,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0 if res["ok"] else 5
 
             if cmd == "run":
                 res = run_full_pipeline(
@@ -429,6 +440,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     except DatabaseSafetyError as exc:
         _emit({"error": "DATABASE_SAFETY_ERROR", "message": str(exc)}, as_json=args.as_json)
         return 3
+    except GlossarySchemaError as exc:
+        _emit({"error": "GLOSSARY_SCHEMA_ERROR", "message": str(exc)}, as_json=args.as_json)
+        return 4
     except SchemaDriftError as exc:
         _emit({"error": "SCHEMA_DRIFT", "message": str(exc)}, as_json=args.as_json)
         return 4
