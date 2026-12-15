@@ -12,6 +12,7 @@ from mimi.config import ValidationConfig
 from mimi.db.store import WorkspaceStore
 from mimi.extract.glossary_sync import GlossaryBundle
 from mimi.extract.text_utils import (
+    compile_term_pattern,
     contains_japanese,
     extract_placeholders,
     extract_rich_tags,
@@ -129,25 +130,34 @@ def validate_translation(
         )
 
     # Gate 5: Fan-TL Glossary & Naming Compliance
-    if _TL_NOTE_RE.search(cleaned_en):
+    if glossary.forbidden_rhs_patterns:
+        for fpat in glossary.forbidden_rhs_patterns:
+            if fpat.compiled.search(cleaned_en):
+                errors.append(ValidationFinding(5, fpat.rule_id, "ERROR", fpat.reason))
+    elif _TL_NOTE_RE.search(cleaned_en):
         errors.append(
             ValidationFinding(5, "TL_NOTE_LEAK", "ERROR", "Translator note ('TL Note:') is forbidden in XUAT value")
         )
+
+    seen_glossary_entries: set[tuple[str, str]] = set()
     for g_entry in (*glossary.characters.values(), *glossary.terms.values()):
-        if not g_entry.avoid or g_entry.jp not in jp:
+        key_id = (g_entry.kind, g_entry.jp)
+        if key_id in seen_glossary_entries:
+            continue
+        seen_glossary_entries.add(key_id)
+        if not g_entry.avoid or g_entry.enforce == "advisory":
+            continue
+        if not g_entry.matches_jp(jp):
             continue
         for bad in g_entry.avoid:
             if not bad:
                 continue
-            if re.search(rf"\b{re.escape(bad)}\b", cleaned_en, re.IGNORECASE):
-                errors.append(
-                    ValidationFinding(
-                        5,
-                        "GLOSSARY_FORBIDDEN_SPELLING",
-                        "ERROR",
-                        f"Use '{g_entry.preferred_en}' instead of '{bad}' for '{g_entry.jp}'",
-                    )
-                )
+            if compile_term_pattern(bad).search(cleaned_en):
+                msg = f"Use '{g_entry.preferred_en}' instead of '{bad}' for '{g_entry.jp}'"
+                if g_entry.enforce == "error":
+                    errors.append(ValidationFinding(5, "GLOSSARY_FORBIDDEN_SPELLING", "ERROR", msg))
+                else:
+                    warnings.append(ValidationFinding(5, "GLOSSARY_FORBIDDEN_SPELLING", "WARNING", msg))
 
     # Gate 6: Dialogue / UI Length & Line Count Warnings
     lines = cleaned_en.split("\n")

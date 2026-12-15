@@ -33,6 +33,19 @@ class WorkspaceStore:
     def _init_schema(self) -> None:
         schema_sql = (Path(__file__).resolve().parent / "schema.sql").read_text(encoding="utf-8")
         self._conn.executescript(schema_sql)
+        # Idempotent v1 -> v2 migration for existing mimi.db workspaces
+        cols = {
+            str(r[1])
+            for r in self._conn.execute('PRAGMA table_info("glossary_terms")').fetchall()
+        }
+        if "enforce" not in cols:
+            self._conn.execute(
+                "ALTER TABLE glossary_terms ADD COLUMN enforce TEXT NOT NULL DEFAULT 'advisory'"
+            )
+        if "jp_exclude_json" not in cols:
+            self._conn.execute(
+                "ALTER TABLE glossary_terms ADD COLUMN jp_exclude_json TEXT NOT NULL DEFAULT '[]'"
+            )
         self._conn.execute(
             "INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', ?)",
             (SCHEMA_VERSION,),

@@ -40,8 +40,20 @@ def _render_prompt_md(
     speaker = workpack.get("speaker_profile")
     entries = workpack["entries"]
 
-    jp_texts = [e["jp"] for e in entries]
-    matched_terms = glossary.match_relevant_terms(jp_texts)
+    matched_terms_raw = workpack.get("relevant_glossary")
+    if matched_terms_raw is None:
+        jp_texts = [e["jp"] for e in entries]
+        matched_terms_raw = [
+            {
+                "kind": t.kind,
+                "jp": t.jp,
+                "preferred_en": t.preferred_en,
+                "avoid": t.avoid,
+                "enforce": t.enforce,
+                "notes": t.notes,
+            }
+            for t in glossary.match_relevant_terms(jp_texts)
+        ]
 
     lines: list[str] = [
         f"# Translation Workpack: `{wp_id}`",
@@ -78,11 +90,12 @@ def _render_prompt_md(
             ]
         )
 
-    if matched_terms:
+    if matched_terms_raw:
         lines.append("## Relevant Glossary Terms (Mandatory)")
-        for term in matched_terms[:60]:
-            avoid_str = f" (AVOID: {', '.join(term.avoid)})" if term.avoid else ""
-            lines.append(f"- `{term.jp}` -> **{term.preferred_en}**{avoid_str}")
+        for term in matched_terms_raw[:60]:
+            avoid_list = term.get("avoid") or []
+            avoid_str = f" (AVOID: {', '.join(avoid_list)})" if avoid_list else ""
+            lines.append(f"- `{term['jp']}` -> **{term['preferred_en']}**{avoid_str}")
         lines.append("")
 
     compact_entries = []
@@ -226,7 +239,7 @@ def split_workpacks(
             speaker_profile: dict[str, Any] | None = None
             if uid is not None and uid in unit_rows:
                 base_jp = str(unit_rows[uid]["base_name_jp"])
-                voice = glossary.voices_by_jp.get(base_jp)
+                voice = glossary.resolve_voice(base_jp, uid)
                 if voice is not None:
                     speaker_profile = {
                         "name": voice.name,
@@ -237,9 +250,10 @@ def split_workpacks(
                     }
 
             for batch_idx, chunk in enumerate(chunks, start=1):
-                wp_id = f"{cat.lower()}_{safe_label}_p{batch_idx:02d}"
-                if uid is not None:
+                if uid is not None and not safe_label.endswith(f"_{uid}"):
                     wp_id = f"{cat.lower()}_{safe_label}_{uid}_p{batch_idx:02d}"
+                else:
+                    wp_id = f"{cat.lower()}_{safe_label}_p{batch_idx:02d}"
                 wp_id = sanitize_filename(wp_id, f"wp_{batch_idx:02d}")
 
                 packed_entries: list[dict[str, Any]] = []
@@ -268,6 +282,18 @@ def split_workpacks(
                         }
                     )
 
+                relevant_glossary = [
+                    {
+                        "kind": term.kind,
+                        "jp": term.jp,
+                        "preferred_en": term.preferred_en,
+                        "avoid": term.avoid,
+                        "enforce": term.enforce,
+                        "notes": term.notes,
+                    }
+                    for term in glossary.match_relevant_terms([e["jp"] for e in packed_entries])[:60]
+                ]
+
                 workpack_obj = {
                     "schema_version": 1,
                     "workpack_id": wp_id,
@@ -275,6 +301,7 @@ def split_workpacks(
                     "unit_id": uid,
                     "owner_scope": "SINGLE_UNIT" if uid is not None else str(chunk[0]["owner_scope"]),
                     "speaker_profile": speaker_profile,
+                    "relevant_glossary": relevant_glossary,
                     "created_at": now,
                     "entries": packed_entries,
                 }

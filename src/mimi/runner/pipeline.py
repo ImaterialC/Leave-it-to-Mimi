@@ -51,8 +51,7 @@ def run_full_pipeline(
     # 1. Sync glossary & extract derived DB
     glossary = load_and_sync_glossary(
         store,
-        priconne_tl_root=cfg.priconne_tl_root,
-        overrides_path=cfg.glossary_overrides_path,
+        glossary_path=cfg.resolved_glossary_path,
     )
     ext_res = extract_derived_db(
         store=store,
@@ -204,8 +203,7 @@ def run_finish_pipeline(
     """One-click finish after parallel Web AI sessions: import -> export -> audit."""
     glossary = load_and_sync_glossary(
         store,
-        priconne_tl_root=cfg.priconne_tl_root,
-        overrides_path=cfg.glossary_overrides_path,
+        glossary_path=cfg.resolved_glossary_path,
     )
     resp_dir = responses_dir or (cfg.workpack_dir / "responses")
     imp_res = import_responses(
