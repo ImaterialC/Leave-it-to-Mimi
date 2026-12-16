@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -27,9 +26,12 @@ from mimi.workpack.importer import import_responses
 from mimi.workpack.splitter import split_workpacks
 from mimi.workpack.validator import validate_translation
 from mimi.xuat.archiver import list_archive_runs, undo_run
-from mimi.xuat.exporter import export_translations
+from mimi.xuat.exporter import build_export_plans, export_translations
 from mimi.xuat.indexer import index_priconnere_tl, sync_manual_edits
+from mimi.xuat.ownership import MANAGED_ROOT, ExportConflictError
+from mimi.xuat.patterns import load_pattern_rules
 from mimi.xuat.seeder import seed_from_corpus
+from mimi.xuat.simulator import diff_effective_maps, simulate_xuat_load
 
 
 def _emit(payload: dict[str, Any], *, as_json: bool) -> None:
@@ -41,16 +43,6 @@ def _emit(payload: dict[str, Any], *, as_json: bool) -> None:
             print(f"{k}: {json.dumps(v, ensure_ascii=False)}")
         else:
             print(f"{k}: {v}")
-
-
-def _prompt_archive_confirm(dup_count: int, file_count: int, run_id: str) -> bool:
-    if not sys.stdin.isatty():
-        return True
-    ans = input(
-        f"Archive {dup_count} duplicate line(s) across {file_count} legacy file(s) "
-        f"into data/archive/{run_id}/ (reversible via 'mimi undo')? [Y/n]: "
-    ).strip().lower()
-    return ans in ("", "y", "yes")
 
 
 def _parse_csv(val: str | None) -> list[str] | None:
@@ -88,12 +80,13 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("seed", help="Conservatively seed UNTRANSLATED entries from PriconneRe-TL")
     sub.add_parser("status", help="Show workspace, migration, archive, and translation status")
 
-    p_split = sub.add_parser("split", help="Split target entries into JSON workpacks + Web AI .prompt.md files")
+    p_split = sub.add_parser("split", help="Split target entries into deduplicated JSON workpacks + Web AI .prompt.md files")
     p_split.add_argument("--category", type=str, default=None, help="Comma-separated categories (e.g. Skills,HomeScreen)")
     p_split.add_argument("--unit", type=str, default=None, help="Comma-separated unit IDs")
     p_split.add_argument("--status", type=str, default=None, help="Comma-separated statuses (default: UNTRANSLATED,STALE,FLAGGED)")
-    p_split.add_argument("--limit", type=int, default=None, help="Maximum entries to pack")
+    p_split.add_argument("--limit", type=int, default=None, help="Maximum entries to pack (applied after sibling grouping)")
     p_split.add_argument("--max-entries", type=int, default=None, help="Max entries per batch")
+    p_split.add_argument("--clean-stale", action="store_true", help="Prune VALIDATED stale workpack files")
 
     sub.add_parser("env-init", help="Generate self-contained workspace/ (AGENTS.md, GEMINI.md, rules, glossary, prompts)")
 
@@ -109,21 +102,34 @@ def build_parser() -> argparse.ArgumentParser:
     p_app.add_argument("--category", type=str, default=None)
     p_app.add_argument("--include-draft", action="store_true")
 
-    p_exp = sub.add_parser("export", help="Export XUAT .txt files directly into DB-category folders (+ X_legacy & archive)")
+    p_exp = sub.add_parser("export", help="Export XUAT .txt files under Text/0_MasterDB/ (non-mutating default on unmanaged files)")
     p_exp.add_argument("--min-status", type=str, default="REVIEWED", choices=["SEEDED", "DRAFT", "REVIEWED", "APPROVED"])
-    p_exp.add_argument("--category", type=str, default=None)
-    p_exp.add_argument("--unit", type=str, default=None)
-    p_exp.add_argument("--apply", action="store_true", help="Write directly into PriconneRe-TL/Text/")
-    p_exp.add_argument("--dry-run", action="store_true", help="Preview plan without writing files")
+    p_exp.add_argument("--category", type=str, default=None, help="Filter categories (staging / dry-run only)")
+    p_exp.add_argument("--unit", type=str, default=None, help="Filter unit IDs (staging / dry-run only)")
+    p_exp.add_argument("--apply", action="store_true", help="Write full Text/0_MasterDB/ tree into PriconneRe-TL/Text/")
+    p_exp.add_argument("--stage", action="store_true", help="Write staged Text/0_MasterDB/ tree into out/xuat/")
+    p_exp.add_argument("--dry-run", action="store_true", help="Preview plan without writing any files")
     p_exp.add_argument("--force", action="store_true", help="Overwrite Mimi-managed files even if manually edited")
-    p_exp.add_argument("--archive-duplicates", dest="archive_mode", action="store_const", const="yes", default="prompt")
-    p_exp.add_argument("--no-archive-duplicates", dest="archive_mode", action="store_const", const="no")
+    p_exp.add_argument(
+        "--retire-duplicates",
+        type=str,
+        default="none",
+        choices=["none", "identical", "all"],
+        help="Opt-in duplicate retirement on unmanaged files (default: none)",
+    )
+    p_exp.add_argument("--allow-vertical-wrap", action="store_true", help="Allow \\n? in skill_action regexes")
+    p_exp.add_argument("--verify-dotnet", action="store_true", help="Verify generated regexes with .NET Regex")
 
-    p_undo = sub.add_parser("undo", help="Revert an export/archive run or selectively restore one legacy file")
+    p_eff = sub.add_parser("effective-map", help="Simulate Kevga XUAT 5.2 load order and diff effective translations")
+    p_eff.add_argument("--staged", action="store_true", help="Overlay staged out/xuat/0_MasterDB/ files")
+    p_eff.add_argument("--min-status", type=str, default="REVIEWED", choices=["SEEDED", "DRAFT", "REVIEWED", "APPROVED"])
+
+    p_undo = sub.add_parser("undo", help="Revert an export/retirement run (LIFO) or selectively restore one file")
     p_undo.add_argument("--list", action="store_true", dest="list_runs", help="List recorded archive/export runs")
     p_undo.add_argument("--latest", action="store_true", help="Undo the latest active run")
     p_undo.add_argument("--run-id", type=str, default=None, help="Specific run_id to undo")
     p_undo.add_argument("--file", type=str, default=None, dest="target_file", help="Selectively restore one relative file")
+    p_undo.add_argument("--force", action="store_true", help="Bypass LIFO and destination hash guards")
 
     p_aud = sub.add_parser("audit", help="Run read-only audit on PriconneRe-TL Text/")
     p_aud.add_argument("--out-dir", type=Path, default=None)
@@ -134,23 +140,31 @@ def build_parser() -> argparse.ArgumentParser:
         help="Validate canonical docs/glossary/glossary.json schema and live master_cdb_derived.db coverage",
     )
 
-    p_run = sub.add_parser("run", help="One-click end-to-end pipeline (prepare | api | agent-cli)")
-    p_run.add_argument("--backend", type=str, default="prepare", choices=["prepare", "api", "agent-cli"])
+    p_run = sub.add_parser("run", help="One-click $0-budget pipeline (prepare | agent-cli)")
+    p_run.add_argument("--backend", type=str, default="prepare", choices=["prepare", "agent-cli"])
     p_run.add_argument("--category", type=str, default=None)
     p_run.add_argument("--unit", type=str, default=None)
     p_run.add_argument("--limit", type=int, default=None)
     p_run.add_argument("--apply", action="store_true")
     p_run.add_argument("--copy-snapshot", action="store_true")
     p_run.add_argument("--agent-cmd", type=str, default=None)
-    p_run.add_argument("--archive-duplicates", dest="archive_mode", action="store_const", const="yes", default="prompt")
-    p_run.add_argument("--no-archive-duplicates", dest="archive_mode", action="store_const", const="no")
+    p_run.add_argument(
+        "--retire-duplicates",
+        type=str,
+        default="none",
+        choices=["none", "identical", "all"],
+    )
 
     p_fin = sub.add_parser("finish", help="Finish Web AI workflow: import -> export -> audit")
     p_fin.add_argument("--responses-dir", type=Path, default=None)
     p_fin.add_argument("--category", type=str, default=None)
     p_fin.add_argument("--apply", action="store_true")
-    p_fin.add_argument("--archive-duplicates", dest="archive_mode", action="store_const", const="yes", default="prompt")
-    p_fin.add_argument("--no-archive-duplicates", dest="archive_mode", action="store_const", const="no")
+    p_fin.add_argument(
+        "--retire-duplicates",
+        type=str,
+        default="none",
+        choices=["none", "identical", "all"],
+    )
 
     return parser
 
@@ -192,6 +206,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     schema_path=cfg.extraction_schema_path,
                     glossary=glossary,
                     ref_master_db_path=cfg.ref_master_db_path,
+                    reports_dir=cfg.reports_dir,
                     copy_snapshot=args.copy_snapshot,
                 )
                 _emit(res.to_dict(), as_json=args.as_json)
@@ -207,9 +222,18 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0
 
             if cmd == "sync-edits":
-                res = sync_manual_edits(store=store, tl_text_dir=cfg.tl_text_dir)
+                glossary = load_and_sync_glossary(
+                    store,
+                    glossary_path=cfg.resolved_glossary_path,
+                )
+                res = sync_manual_edits(
+                    store=store,
+                    tl_text_dir=cfg.tl_text_dir,
+                    glossary=glossary,
+                    val_config=cfg.validation,
+                )
                 _emit(res, as_json=args.as_json)
-                return 0
+                return 0 if res.get("files_blocked", 0) == 0 else 5
 
             if cmd == "seed":
                 res = seed_from_corpus(store)
@@ -234,6 +258,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                     categories=_parse_csv(args.category),
                     unit_ids=_parse_int_csv(args.unit),
                     limit=args.limit,
+                    pattern_rules_path=cfg.pattern_rules_path,
+                    clean_stale=args.clean_stale,
                 )
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0
@@ -346,16 +372,43 @@ def main(argv: Sequence[str] | None = None) -> int:
                     tl_text_dir=cfg.tl_text_dir,
                     staging_dir=cfg.staging_dir,
                     archive_dir=cfg.archive_dir,
+                    pattern_rules_path=cfg.pattern_rules_path,
                     min_status=args.min_status,
                     categories=_parse_csv(args.category),
                     unit_ids=_parse_int_csv(args.unit),
                     apply_to_tl=args.apply,
                     dry_run=args.dry_run,
+                    stage=args.stage,
                     force_overwrite_manual=args.force,
-                    archive_duplicates_mode=args.archive_mode,
-                    confirm_archive_fn=None if args.as_json else _prompt_archive_confirm,
+                    retire_duplicates=args.retire_duplicates,
+                    allow_vertical_wrap=args.allow_vertical_wrap,
+                    verify_dotnet=args.verify_dotnet,
                 )
                 _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "effective-map":
+                before = simulate_xuat_load(cfg.tl_text_dir)
+                overlay: dict[str, str] = {}
+                if args.staged:
+                    staged_root = cfg.staging_dir / MANAGED_ROOT
+                    if not staged_root.is_dir():
+                        raise FileNotFoundError(f"Staged directory not found: {staged_root}")
+                    for fpath in sorted(staged_root.rglob("*.txt")):
+                        rel = fpath.relative_to(cfg.staging_dir).as_posix()
+                        overlay[rel] = fpath.read_text(encoding="utf-8-sig", errors="replace")
+                else:
+                    rules = load_pattern_rules(cfg.pattern_rules_path)
+                    plans, _sk, _w, _op = build_export_plans(
+                        store=store,
+                        min_status=args.min_status,
+                        pattern_rules=rules,
+                    )
+                    for p in plans:
+                        overlay[p.rel_path] = p.content
+                after = simulate_xuat_load(cfg.tl_text_dir, overlay_files=overlay)
+                diff = diff_effective_maps(before, after, managed_prefix=f"{MANAGED_ROOT}/")
+                _emit(diff, as_json=args.as_json)
                 return 0
 
             if cmd == "undo":
@@ -369,6 +422,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     tl_text_dir=cfg.tl_text_dir,
                     run_id=None if args.latest else args.run_id,
                     target_file=args.target_file,
+                    force=args.force,
                 )
                 _emit(res, as_json=args.as_json)
                 return 0
@@ -416,8 +470,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     unit_ids=_parse_int_csv(args.unit),
                     limit=args.limit,
                     apply_to_tl=args.apply,
-                    archive_duplicates_mode=args.archive_mode,
-                    confirm_archive_fn=None if args.as_json else _prompt_archive_confirm,
+                    retire_duplicates=args.retire_duplicates,
                     copy_snapshot=args.copy_snapshot,
                 )
                 _emit(res, as_json=args.as_json)
@@ -430,13 +483,22 @@ def main(argv: Sequence[str] | None = None) -> int:
                     responses_dir=args.responses_dir,
                     categories=_parse_csv(args.category),
                     apply_to_tl=args.apply,
-                    archive_duplicates_mode=args.archive_mode,
-                    confirm_archive_fn=None if args.as_json else _prompt_archive_confirm,
+                    retire_duplicates=args.retire_duplicates,
                 )
                 _emit(res, as_json=args.as_json)
                 return 0
 
             return 2
+    except ExportConflictError as exc:
+        _emit(
+            {
+                "error": "EXPORT_CONFLICT",
+                "message": str(exc),
+                "conflicts": [c.to_dict() for c in exc.conflicts],
+            },
+            as_json=args.as_json,
+        )
+        return 5
     except DatabaseSafetyError as exc:
         _emit({"error": "DATABASE_SAFETY_ERROR", "message": str(exc)}, as_json=args.as_json)
         return 3

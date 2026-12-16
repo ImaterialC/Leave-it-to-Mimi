@@ -1,34 +1,42 @@
 # Leave-it-to-Mimi
 
-Clean, CLI-first **Python 3.12 (stdlib-only runtime)** localization pipeline for *Princess Connect! Re:Dive* targeting **[ImaterialC/PriconneRe-TL](https://github.com/ImaterialC/PriconneRe-TL)**, powered by Kyouka's `master_cdb_derived.db` (independent of RoboNinon's `master.db`).
+Python 3.12, stdlib-only localization tooling for *Princess Connect! Re:Dive*. Mimi reads Kyouka's `master_cdb_derived.db` and treats PriconneRe-TL as a read-only corpus unless a full-tree export is explicitly applied.
 
-## Quickstart
+## Zero budget workflow
 
 ```powershell
-# 1. Extract from Kyouka's master_cdb_derived.db, index PriconneRe-TL, seed existing translations,
-#    and build parallel Web AI prompt packs + autonomous agent workspace/
-.\mimi.bat run --backend prepare
+# Extract, index, seed existing translations, and prepare Web AI workpacks.
+py -3.12 -m mimi run --backend prepare
 
-# 2. After pasting Web AI JSON outputs into workspace/responses/, import, validate, export, and audit:
-.\mimi.bat finish --apply
+# Translate with a local agent command, when configured.
+py -3.12 -m mimi run --backend agent-cli --agent-cmd 'agent --input {workpack} --output {response}'
 
-# 3. Or run one-click autonomous execution via OpenAI/Gemini-compatible API:
-$env:MIMI_API_KEY = "your-key"
-.\mimi.bat run --backend api --category Skills --apply
+# Import Web AI responses, validate, and stage clean translations.
+py -3.12 -m mimi finish
 
-# 4. Audit PriconneRe-TL (read-only) and optionally emit fix workpacks:
-.\mimi.bat audit --emit-fix-workpacks
-
-# 5. Undo the latest export/archive run (restores archived lines, empty files, and un-renames *_legacy):
-.\mimi.bat undo --latest
+# Inspect the simulated effective translation map.
+py -3.12 -m mimi effective-map --staged
 ```
 
-## Core Commands
-- `mimi extract` — Extract Kyouka's `master_cdb_derived.db` into `data/mimi.db` with patch-delta tracking.
-- `mimi index-tl` / `mimi sync-edits` / `mimi seed` — 3-state `PriconneRe-TL` indexer (`MANAGED`, `LEGACY_RENAMED`, `UNMANAGED`), manual-edit sync, and conservative 4-form seeder.
-- `mimi split` / `mimi env-init` / `mimi import` / `mimi validate` / `mimi approve` — Context-aware batching, self-contained AI workspace, and 7-gate deterministic validation.
-- `mimi export [--apply]` — Direct DB-category folder export (`Text/Skills/Kyouka_103601.txt`, `Text/Skills/Kyouka(Halloween)_110701.txt`), `X -> X_legacy` unmanaged folder rename, and archive-first duplicate cleanup into `data/archive/<run_id>/`.
-- `mimi undo [--list | --latest | --run-id ID | --file PATH]` — Full or selective undo.
-- `mimi audit [--emit-fix-workpacks]` — Read-only syntax, collision, JP-leak, glossary, and DB coverage auditor.
+The workflow uses Web AI tabs or an agent CLI supplied by the user. Mimi has no paid API backend.
 
-- `mimi validate-glossary [--json]` — Validate the canonical schema v2 glossary at `docs/glossary/glossary.json` against the repository database.
+## XUAT output and safety
+
+Exports use `Text/0_MasterDB/` as the managed root:
+
+- `Text/0_MasterDB/Z_Shared.txt` contains shared keys.
+- `Text/0_MasterDB/Units/` contains playable unit-owned keys.
+- `Text/0_MasterDB/<Category>.txt` contains category catalog keys.
+
+Use `mimi export --dry-run` for a zero-write preview. `mimi export --stage` writes only to `out/xuat/0_MasterDB/`. `mimi export --apply` writes the complete managed tree into PriconneRe-TL and rejects partial `--category` or `--unit` filters. Duplicate retirement is strictly opt-in: `--retire-duplicates identical` retires identical translations, while `--retire-duplicates all` also retires conflicting translations. The default is `none`.
+
+`mimi effective-map --staged` simulates Kevga XUAT 5.2 file precedence and reports effective translation changes and blocked duplicate regexes.
+
+## Commands
+
+- `extract`, `index-tl`, `sync-edits`, and `seed` maintain the local workspace database.
+- `split`, `env-init`, `import`, `validate`, and `approve` manage translation workpacks.
+- `export`, `effective-map`, and `undo` stage, simulate, apply, or reverse managed exports.
+- `audit` performs a read-only corpus audit; `validate-glossary` checks the canonical glossary.
+
+Use `py -3.12 -m mimi --help` for options. Global flags such as `--json` and `--workspace-db` go before the subcommand.

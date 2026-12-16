@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from .backends import AgentCLIBackend, OpenAICompatBackend, PrepareOnlyBackend, TranslatorBackend
+from .backends import AgentCLIBackend, PrepareOnlyBackend, TranslatorBackend
 from .pipeline import run_finish_pipeline, run_full_pipeline
 
 __all__ = [
     "AgentCLIBackend",
-    "OpenAICompatBackend",
     "PrepareOnlyBackend",
     "TranslatorBackend",
     "run_finish_pipeline",

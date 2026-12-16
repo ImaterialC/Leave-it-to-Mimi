@@ -33,8 +33,25 @@ class SeedResult:
         }
 
 
+STORY_TITLE_TABLES = frozenset(
+    {
+        "story_detail",
+        "event_story_detail",
+        "dear_story_detail",
+        "tower_story_detail",
+        "seven_story_data",
+    }
+)
+CURATED_STORY_TITLES_REL = "en_story_titles.txt"
+
+
 def seed_from_corpus(store: WorkspaceStore) -> SeedResult:
-    """Seed UNTRANSLATED active entries from unscoped UNMANAGED/LEGACY_RENAMED PriconneRe-TL keys."""
+    """Seed UNTRANSLATED active entries from unscoped UNMANAGED PriconneRe-TL keys.
+
+    - Valid %3D escapes (e.g. <color%3D#FF5500>) are seeded cleanly (only true hazards skipped).
+    - For StoryTitles tables, curated matches from root 'en_story_titles.txt' take priority
+      when other unmanaged files hold conflicting values.
+    """
     # Load all unscoped unmanaged/legacy corpus entries grouped by exact & collapsed hashes
     exact_map: dict[str, list[dict[str, Any]]] = defaultdict(list)
     collapsed_map: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -64,6 +81,7 @@ def seed_from_corpus(store: WorkspaceStore) -> SeedResult:
         """
         SELECT
             e.entry_id,
+            e.source_table,
             e.decoded_jp,
             e.source_sha256,
             e.placeholders_json,
@@ -95,11 +113,25 @@ def seed_from_corpus(store: WorkspaceStore) -> SeedResult:
             if not matches:
                 continue
 
-            if any(m["has_percent3d_hazard"] for m in matches):
+            # For StoryTitles, prefer curated root en_story_titles.txt if present
+            candidate_matches = matches
+            if str(r["source_table"]) in STORY_TITLE_TABLES:
+                curated = [
+                    m for m in matches
+                    if str(m["rel_path"]).casefold() == CURATED_STORY_TITLES_REL
+                ]
+                if curated:
+                    candidate_matches = curated
+
+            if any(m["has_percent3d_hazard"] for m in candidate_matches):
                 skipped_hazard += 1
                 continue
 
-            distinct_values = {str(m["en_value"]).strip() for m in matches if str(m["en_value"]).strip()}
+            distinct_values = {
+                str(m["en_value"]).strip()
+                for m in candidate_matches
+                if str(m["en_value"]).strip()
+            }
             if len(distinct_values) != 1:
                 skipped_conflict += 1
                 continue
@@ -113,7 +145,7 @@ def seed_from_corpus(store: WorkspaceStore) -> SeedResult:
                 skipped_ph += 1
                 continue
 
-            ref = matches[0]
+            ref = candidate_matches[0]
             store.upsert_translation(
                 entry_id=str(r["entry_id"]),
                 source_sha256=str(r["source_sha256"]),

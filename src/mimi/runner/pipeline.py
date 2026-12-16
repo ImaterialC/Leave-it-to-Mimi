@@ -1,4 +1,4 @@
-"""End-to-end one-click pipeline orchestrator for Leave-it-to-Mimi."""
+"""End-to-end $0-budget pipeline orchestrator for Leave-it-to-Mimi."""
 
 from __future__ import annotations
 
@@ -18,18 +18,16 @@ from mimi.xuat.exporter import export_translations
 from mimi.xuat.indexer import index_priconnere_tl
 from mimi.xuat.seeder import seed_from_corpus
 
-from .backends import AgentCLIBackend, OpenAICompatBackend, PrepareOnlyBackend, TranslatorBackend
+from .backends import AgentCLIBackend, PrepareOnlyBackend, TranslatorBackend
 
 
 def _make_backend(name: str, cfg: MimiConfig) -> TranslatorBackend:
     low = name.lower()
-    if low == "api":
-        return OpenAICompatBackend(cfg.runner)
     if low == "agent-cli":
         return AgentCLIBackend(cfg.runner)
     if low == "prepare":
         return PrepareOnlyBackend()
-    raise ValueError(f"Unsupported backend: {name}")
+    raise ValueError(f"Unsupported backend: {name} (allowed: prepare, agent-cli)")
 
 
 def run_full_pipeline(
@@ -41,11 +39,10 @@ def run_full_pipeline(
     unit_ids: list[int] | None = None,
     limit: int | None = None,
     apply_to_tl: bool = False,
-    archive_duplicates_mode: str = "prompt",
-    confirm_archive_fn: Any = None,
+    retire_duplicates: str = "none",
     copy_snapshot: bool = False,
 ) -> dict[str, Any]:
-    """Execute extract -> index -> seed -> split -> env-init -> [translate -> import/repair -> export -> audit]."""
+    """Execute extract -> index -> seed -> split -> env-init -> [agent-cli -> import/repair -> export -> audit]."""
     results: dict[str, Any] = {"backend": backend_name}
 
     # 1. Sync glossary & extract derived DB
@@ -59,11 +56,12 @@ def run_full_pipeline(
         schema_path=cfg.extraction_schema_path,
         glossary=glossary,
         ref_master_db_path=cfg.ref_master_db_path,
+        reports_dir=cfg.reports_dir,
         copy_snapshot=copy_snapshot,
     )
     results["extract"] = ext_res.to_dict()
 
-    # 2. Index PriconneRe-TL (3-state) & seed
+    # 2. Index PriconneRe-TL & seed
     if cfg.tl_text_dir.is_dir():
         idx_res = index_priconnere_tl(
             store=store,
@@ -74,7 +72,7 @@ def run_full_pipeline(
         seed_res = seed_from_corpus(store)
         results["seed"] = seed_res.to_dict()
 
-    # 3. Split workpacks & build self-contained workspace
+    # 3. Split deduplicated paired workpacks & build self-contained workspace
     split_res = split_workpacks(
         store=store,
         workpack_dir=cfg.workpack_dir,
@@ -83,6 +81,8 @@ def run_full_pipeline(
         categories=categories,
         unit_ids=unit_ids,
         limit=limit,
+        pattern_rules_path=cfg.pattern_rules_path,
+        clean_stale=True,
     )
     results["split"] = split_res.to_dict()
     results["env"] = build_translation_environment(
@@ -94,7 +94,7 @@ def run_full_pipeline(
     if backend_name == "prepare":
         return results
 
-    # 4. Autonomous translation + import + optional repair pass
+    # 4. Local agent CLI execution + import + repair pass
     backend = _make_backend(backend_name, cfg)
     tr_res = backend.translate_workpacks(
         workpack_dir=cfg.workpack_dir,
@@ -102,7 +102,7 @@ def run_full_pipeline(
     )
     results["translate"] = tr_res.to_dict()
 
-    origin = "llm_api" if backend_name == "api" else "agent_auto"
+    origin = "agent_auto"
     imp_res = import_responses(
         store=store,
         responses_dir=cfg.workpack_dir / "responses",
@@ -113,7 +113,6 @@ def run_full_pipeline(
     )
     results["import"] = imp_res.to_dict()
 
-    # Automatic repair rounds for FLAGGED entries
     repair_rounds: list[dict[str, Any]] = []
     for rnd in range(1, cfg.runner.max_repair_rounds + 1):
         if imp_res.entries_flagged == 0:
@@ -126,10 +125,11 @@ def run_full_pipeline(
             statuses=["FLAGGED"],
             categories=categories,
             unit_ids=unit_ids,
+            pattern_rules_path=cfg.pattern_rules_path,
+            clean_stale=False,
         )
         if rep_split.workpacks_created == 0:
             break
-        # Clear previous response files for repair workpacks so backend re-runs them
         for wp_id in rep_split.workpack_ids:
             old_resp = cfg.workpack_dir / "responses" / f"{wp_id}.json"
             if old_resp.is_file():
@@ -157,19 +157,20 @@ def run_full_pipeline(
     if repair_rounds:
         results["repair_rounds"] = repair_rounds
 
-    # 5. Export & optional audit
+    # 5. Export (full 0_MasterDB/ tree on --apply; staged otherwise) & audit
     exp_res = export_translations(
         store=store,
         tl_root=cfg.priconne_tl_root,
         tl_text_dir=cfg.tl_text_dir,
         staging_dir=cfg.staging_dir,
         archive_dir=cfg.archive_dir,
+        pattern_rules_path=cfg.pattern_rules_path,
         min_status="REVIEWED",
-        categories=categories,
-        unit_ids=unit_ids,
+        categories=None if apply_to_tl else categories,
+        unit_ids=None if apply_to_tl else unit_ids,
         apply_to_tl=apply_to_tl,
-        archive_duplicates_mode=archive_duplicates_mode,
-        confirm_archive_fn=confirm_archive_fn,
+        stage=not apply_to_tl,
+        retire_duplicates=retire_duplicates,
     )
     results["export"] = exp_res.to_dict()
 
@@ -197,8 +198,7 @@ def run_finish_pipeline(
     responses_dir: Path | None = None,
     categories: list[str] | None = None,
     apply_to_tl: bool = False,
-    archive_duplicates_mode: str = "prompt",
-    confirm_archive_fn: Any = None,
+    retire_duplicates: str = "none",
 ) -> dict[str, Any]:
     """One-click finish after parallel Web AI sessions: import -> export -> audit."""
     glossary = load_and_sync_glossary(
@@ -220,11 +220,12 @@ def run_finish_pipeline(
         tl_text_dir=cfg.tl_text_dir,
         staging_dir=cfg.staging_dir,
         archive_dir=cfg.archive_dir,
+        pattern_rules_path=cfg.pattern_rules_path,
         min_status="REVIEWED",
-        categories=categories,
+        categories=None if apply_to_tl else categories,
         apply_to_tl=apply_to_tl,
-        archive_duplicates_mode=archive_duplicates_mode,
-        confirm_archive_fn=confirm_archive_fn,
+        stage=not apply_to_tl,
+        retire_duplicates=retire_duplicates,
     )
     out: dict[str, Any] = {
         "import": imp_res.to_dict(),

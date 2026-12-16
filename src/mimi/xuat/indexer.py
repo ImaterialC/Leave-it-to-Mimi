@@ -11,10 +11,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from mimi.config import ValidationConfig
 from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.extract.glossary_sync import GlossaryBundle
+from mimi.workpack.validator import validate_translation
 
 from .codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
 from .lookup_forms import compute_four_forms
+from .ownership import MANAGED_ROOT
 
 MAX_TEXT_FILE_BYTES = 32 * 1024 * 1024
 
@@ -128,17 +132,11 @@ def index_priconnere_tl(
 
     cfg_settings = read_autotranslator_config(tl_config_ini) if tl_config_ini else {}
 
-    # Load known managed files & active legacy renames from DB
+    # Load known managed files from DB
     known_managed: dict[str, str] = {
         str(r["rel_path"]): str(r["file_sha256"])
         for r in store.conn.execute("SELECT rel_path, file_sha256 FROM managed_files").fetchall()
     }
-    legacy_prefixes: list[str] = [
-        str(r["new_rel_path"]).rstrip("/")
-        for r in store.conn.execute(
-            "SELECT new_rel_path FROM archive_renames WHERE status = 'ACTIVE'"
-        ).fetchall()
-    ]
 
     discovered: list[tuple[str, Path]] = []
     for root, dirs, files in os.walk(tl_text_dir):
@@ -171,19 +169,12 @@ def index_priconnere_tl(
             lines = split_xuat_lines(text)
 
             header_meta = parse_mimi_header(lines[0]) if lines else None
-            if header_meta is not None or rel in known_managed:
+            if rel.startswith(f"{MANAGED_ROOT}/") or header_meta is not None or rel in known_managed:
                 ownership = "MANAGED"
                 managed_category = (header_meta or {}).get("category", "")
                 managed_count += 1
                 if rel in known_managed and known_managed[rel] != file_sha:
                     modified_managed.append(rel)
-            elif any(
-                rel == pref or rel.startswith(f"{pref}/")
-                for pref in legacy_prefixes
-            ) or "_legacy/" in rel or rel.endswith("_legacy.txt"):
-                ownership = "LEGACY_RENAMED"
-                managed_category = ""
-                legacy_count += 1
             else:
                 ownership = "UNMANAGED"
                 managed_category = ""
@@ -306,29 +297,68 @@ def sync_manual_edits(
     *,
     store: WorkspaceStore,
     tl_text_dir: Path,
+    glossary: GlossaryBundle | None = None,
+    val_config: ValidationConfig | None = None,
 ) -> dict[str, Any]:
-    """Import manual human edits from modified Mimi-managed .txt files back into mimi.db."""
+    """Import 7-gate validated literal manual edits from modified 0_MasterDB/ files into mimi.db.
+
+    - Validates every modified literal against all 7 gates (when glossary & val_config supplied).
+    - Detects manual regex edits/additions or deleted managed lines (by comparing against the
+      last exported baseline in tl_corpus or archive_runs) and BLOCKS advancing file_sha256
+      for affected files instead of silently dropping edits on the next export.
+    """
     managed_rows = store.conn.execute(
-        "SELECT rel_path, file_sha256 FROM managed_files"
+        "SELECT rel_path, file_sha256, entry_count, last_run_id FROM managed_files"
     ).fetchall()
     if not managed_rows:
-        return {"files_checked": 0, "files_synced": 0, "entries_updated": 0}
+        return {
+            "files_checked": 0,
+            "files_synced": 0,
+            "files_blocked": 0,
+            "entries_updated": 0,
+            "validation_errors": [],
+            "blocked_reasons": [],
+        }
 
     # Build lookup from collapsed_sha -> list of active entries
     entry_lookup: dict[str, list[dict[str, Any]]] = {}
     for r in store.conn.execute(
         """
-        SELECT e.entry_id, e.decoded_jp, e.source_sha256, t.en_text
+        SELECT e.*, t.en_text
         FROM entries e
         LEFT JOIN translations t ON t.entry_id = e.entry_id
         WHERE e.presence_status = 'ACTIVE'
         """
     ).fetchall():
-        forms = compute_four_forms(str(r["decoded_jp"]))
-        entry_lookup.setdefault(forms.trimmed_collapsed_sha, []).append(dict(r))
+        ksha = str(r["key_collapsed_sha"] or "") or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+        entry_lookup.setdefault(ksha, []).append(dict(r))
+
+    # Load last-indexed corpus snapshot for managed files to detect regex edits & deletions
+    prev_corpus_by_file: dict[str, tuple[set[str], set[str]]] = {}
+    for cf in store.conn.execute(
+        "SELECT file_id, rel_path FROM tl_corpus_files WHERE ownership = 'MANAGED'"
+    ).fetchall():
+        fid = int(cf["file_id"])
+        rel_p = str(cf["rel_path"])
+        prev_keys = {
+            str(r["form_trim_collapsed_sha"])
+            for r in store.conn.execute(
+                "SELECT form_trim_collapsed_sha FROM tl_corpus_entries WHERE file_id = ?", (fid,)
+            ).fetchall()
+        }
+        prev_regexes = {
+            f"{r['kind']}:{r['pattern']}={r['replacement']}"
+            for r in store.conn.execute(
+                "SELECT kind, pattern, replacement FROM tl_corpus_regexes WHERE file_id = ?", (fid,)
+            ).fetchall()
+        }
+        prev_corpus_by_file[rel_p] = (prev_keys, prev_regexes)
 
     files_synced = 0
+    files_blocked = 0
     entries_updated = 0
+    validation_errors: list[str] = []
+    blocked_reasons: list[str] = []
     now = utc_now_iso()
 
     with store.transaction() as conn:
@@ -336,29 +366,109 @@ def sync_manual_edits(
             rel = str(mr["rel_path"])
             full = tl_text_dir / rel
             if not full.is_file():
+                files_blocked += 1
+                blocked_reasons.append(f"{rel}: managed file deleted on disk")
                 continue
             raw_bytes = full.read_bytes()
             new_sha = hashlib.sha256(raw_bytes).hexdigest()
             if new_sha == str(mr["file_sha256"]):
                 continue
+
             text = raw_bytes.decode("utf-8-sig", errors="replace")
+            cur_keys: set[str] = set()
+            cur_regexes: set[str] = set()
+            parsed_entries: list[tuple[int, str, str, str]] = []
+            file_blocked = False
+            file_errors: list[str] = []
+
             for idx, raw_line in enumerate(split_xuat_lines(text), start=1):
                 parsed = parse_xuat_line(raw_line, idx)
-                if parsed.kind != "entry" or not parsed.decoded_value.strip():
+                if parsed.kind == "malformed":
+                    file_blocked = True
+                    file_errors.append(f"{rel}:{idx}: malformed XUAT line ({parsed.error})")
+                    continue
+                if parsed.kind == "regex":
+                    cur_regexes.add(f"{parsed.regex_kind}:{parsed.decoded_key}={parsed.decoded_value}")
+                    continue
+                if parsed.kind != "entry":
                     continue
                 forms = compute_four_forms(parsed.decoded_key)
-                for candidate in entry_lookup.get(forms.trimmed_collapsed_sha, ()):
-                    if candidate["en_text"] != parsed.decoded_value:
-                        store.upsert_translation(
-                            entry_id=str(candidate["entry_id"]),
-                            source_sha256=str(candidate["source_sha256"]),
-                            en_text=parsed.decoded_value,
-                            status="APPROVED",
-                            origin="human",
-                            origin_ref=f"{rel}:{idx}",
-                            now_iso=now,
+                cur_keys.add(forms.trimmed_collapsed_sha)
+                if parsed.decoded_value.strip():
+                    parsed_entries.append((idx, parsed.decoded_key, forms.trimmed_collapsed_sha, parsed.decoded_value))
+
+            # Detect manual regex edits/additions or deleted literal lines against previous corpus baseline
+            prev_snap = prev_corpus_by_file.get(rel)
+            if prev_snap is not None:
+                prev_keys, prev_regexes = prev_snap
+                if cur_regexes != prev_regexes:
+                    file_blocked = True
+                    blocked_reasons.append(
+                        f"{rel}: manual regex edit/addition/deletion detected (regex sync is blocked; "
+                        f"update skill_action/pattern_rules in DB or re-export)"
+                    )
+                deleted_keys = prev_keys - cur_keys
+                if deleted_keys:
+                    file_blocked = True
+                    blocked_reasons.append(
+                        f"{rel}: {len(deleted_keys)} managed literal line(s) deleted on disk "
+                        f"(deletion sync is blocked to prevent silent resurrection on re-export)"
+                    )
+            else:
+                # Fallback deletion check via entry_count when index-tl was not run after last export
+                expected_count = int(mr["entry_count"] or 0)
+                if expected_count > 0 and (len(cur_keys) + len(cur_regexes)) < expected_count:
+                    file_blocked = True
+                    blocked_reasons.append(
+                        f"{rel}: entry count dropped from {expected_count} to {len(cur_keys) + len(cur_regexes)} "
+                        f"(possible manual deletion)"
+                    )
+
+            # Validate all modified literal lines through 7 gates before writing to mimi.db
+            staged_updates: list[tuple[dict[str, Any], str, int, dict[str, Any]]] = []
+            for idx, _dec_k, ksha, dec_val in parsed_entries:
+                for candidate in entry_lookup.get(ksha, ()):
+                    if candidate["en_text"] == dec_val:
+                        continue
+                    val_dict: dict[str, Any] = {}
+                    if glossary is not None and val_config is not None:
+                        vres = validate_translation(
+                            entry=candidate,
+                            en_text=dec_val,
+                            glossary=glossary,
+                            val_config=val_config,
+                            store=store,
                         )
-                        entries_updated += 1
+                        val_dict = vres.to_dict()
+                        if not vres.ok:
+                            file_blocked = True
+                            msgs = "; ".join(e.message for e in vres.errors)
+                            file_errors.append(f"{rel}:{idx}: 7-gate validation failed ({msgs})")
+                            continue
+                    staged_updates.append((candidate, dec_val, idx, val_dict))
+
+            if file_errors:
+                validation_errors.extend(file_errors)
+
+            if file_blocked:
+                files_blocked += 1
+                if file_errors:
+                    blocked_reasons.append(f"{rel}: blocked due to {len(file_errors)} validation/syntax error(s)")
+                continue
+
+            for candidate, dec_val, idx, val_dict in staged_updates:
+                store.upsert_translation(
+                    entry_id=str(candidate["entry_id"]),
+                    source_sha256=str(candidate["source_sha256"]),
+                    en_text=dec_val,
+                    status="APPROVED",
+                    origin="human",
+                    origin_ref=f"{rel}:{idx}",
+                    validation=val_dict,
+                    now_iso=now,
+                )
+                entries_updated += 1
+
             conn.execute(
                 "UPDATE managed_files SET file_sha256 = ?, updated_at = ? WHERE rel_path = ?",
                 (new_sha, now, rel),
@@ -368,5 +478,8 @@ def sync_manual_edits(
     return {
         "files_checked": len(managed_rows),
         "files_synced": files_synced,
+        "files_blocked": files_blocked,
         "entries_updated": entries_updated,
+        "validation_errors": validation_errors,
+        "blocked_reasons": blocked_reasons,
     }

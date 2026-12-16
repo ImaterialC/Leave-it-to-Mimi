@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "rule_id": "chara_story_episode",
+      "kind": "sr",
+      "pattern": "^(.+)のエピソード第([0-9]+)話$",
+      "replacement": "$1's Episode ${2}",
+      "target_tables": ["chara_story_status"],
+      "requires_group1_dict": true,
+      "enabled": true,
+      "notes": "Covers 1,629 chara_story_status rows; ASCII digits only so full-width numerals never leak into EN; requires group-1 character/variant literal dictionary coverage."
+    },
+    {
+      "rule_id": "tower_story_episode",
+      "kind": "r",
+      "pattern": "^ルナの塔 第([0-9]+)章 第([0-9]+)話$",
+      "replacement": "Tower of Luna Ch. ${1} Ep. ${2}",
+      "target_tables": ["tower_story_detail"],
+      "requires_group1_dict": false,
+      "enabled": true,
+      "notes": "Parameterized Tower of Luna chapter/episode titles (ASCII digits only)."
+    },
+    {
+      "rule_id": "tower_story_opening",
+      "kind": "r",
+      "pattern": "^ルナの塔 第([0-9]+)章 オープニング$",
+      "replacement": "Tower of Luna Ch. ${1} Opening",
+      "target_tables": ["tower_story_detail"],
+      "requires_group1_dict": false,
+      "enabled": true,
+      "notes": "Parameterized Tower of Luna chapter opening titles (ASCII digits only)."
+    }
+  ]
+}

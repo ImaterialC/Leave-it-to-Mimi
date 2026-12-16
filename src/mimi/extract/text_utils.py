@@ -12,11 +12,20 @@ JAPANESE_CHAR_RE = re.compile(
     r"[\u3040-\u309f\u30a0-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9d]"
 )
 
-# Strictly ASCII printf/format placeholders without matching English percentages like "100% damage".
+# Strictly ASCII printf/format placeholders without matching English percentages like "100%damage" or "100%s".
 PLACEHOLDER_RE = re.compile(
-    r"\{(?:\d+|playername)\}|%%|%(?:[+-0#]?\d*(?:\.\d+)?)?(?<![0-9])[sdifuxX]",
+    r"\{(?:\d+|playername)\}|%%|(?<![0-9%])%(?:[+-0#]?\d*(?:\.\d+)?)?[sdifuxX]",
     re.ASCII,
 )
+
+# Full-width characters/symbols that represent valid display tokens even without kana/kanji
+# (e.g. '？？？', 'ＳＰ', 'ＥＸ', 'CONQUEST！').
+FULLWIDTH_DISPLAY_RE = re.compile(r"[\uff01-\uff5e]")
+
+_DUMMY_ASCII_VALUES = frozenset({"sample", "test", "ohoho", "none", "null", "dummy", "todo"})
+_HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$")
+_PURE_NUMERIC_OR_PUNCT_RE = re.compile(r"^[0-9\s.,:;/+\-?？!%()\[\]_~]+$")
+_BLOOD_TYPE_ASCII_RE = re.compile(r"^(?:A|B|O|AB)$")
 
 # Unity rich-text tags (with '=' or '%3D') and NGUI bracket tags ([FF0000], [-], [b], [/b], etc.)
 UNITY_TAG_RE = re.compile(
@@ -54,6 +63,39 @@ def decode_db_text(raw: str, *, decode_literal_newline: bool) -> str:
 
 def is_extractable_text(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
+
+
+def is_translatable_field_value(
+    text: str,
+    *,
+    policy: str = "require_jp_or_fullwidth",
+    table: str = "",
+    field: str = "",
+) -> tuple[bool, str]:
+    """Field-aware non-JP filter returning (keep, quarantine_reason).
+
+    Preserves Japanese strings and valid full-width/special display tokens ('？？？', 'ＳＰ', 'ＥＸ',
+    'CONQUEST！'), while quarantining pure ASCII numbers/punctuation, hex colors, and dummy values.
+    """
+    stripped = text.strip()
+    if not stripped:
+        return False, "empty"
+    if _HEX_COLOR_RE.match(stripped):
+        return False, "hex_color_metadata"
+    if stripped.casefold() in _DUMMY_ASCII_VALUES:
+        return False, "dummy_placeholder_string"
+    if contains_japanese(stripped):
+        return True, ""
+    # Preserve valid full-width display tokens (e.g. ？？？, ＳＰ, ＥＸ, 1st Round Clear！)
+    if FULLWIDTH_DISPLAY_RE.search(stripped):
+        return True, ""
+    if table == "unit_profile" and field == "blood_type" and _BLOOD_TYPE_ASCII_RE.match(stripped):
+        return False, "ascii_blood_type"
+    if _PURE_NUMERIC_OR_PUNCT_RE.match(stripped):
+        return False, "pure_numeric_or_punct"
+    if policy == "allow_ascii":
+        return True, ""
+    return False, "non_jp_ascii"
 
 
 def contains_japanese(text: str) -> bool:

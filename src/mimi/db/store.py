@@ -10,7 +10,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = "1"
+from mimi.xuat.lookup_forms import compute_four_forms
+
+SCHEMA_VERSION = "2"
 
 
 def utc_now_iso() -> str:
@@ -33,24 +35,140 @@ class WorkspaceStore:
     def _init_schema(self) -> None:
         schema_sql = (Path(__file__).resolve().parent / "schema.sql").read_text(encoding="utf-8")
         self._conn.executescript(schema_sql)
-        # Idempotent v1 -> v2 migration for existing mimi.db workspaces
-        cols = {
-            str(r[1])
-            for r in self._conn.execute('PRAGMA table_info("glossary_terms")').fetchall()
-        }
-        if "enforce" not in cols:
-            self._conn.execute(
-                "ALTER TABLE glossary_terms ADD COLUMN enforce TEXT NOT NULL DEFAULT 'advisory'"
+        self._migrate_schema()
+
+    def _table_columns(self, table: str) -> set[str]:
+        return {str(r[1]) for r in self._conn.execute(f'PRAGMA table_info("{table}")').fetchall()}
+
+    def _migrate_schema(self) -> None:
+        """Transactional idempotent v1 -> v2 migration with post-backfill index creation."""
+        with self.transaction() as conn:
+            # 1. glossary_terms columns
+            g_cols = self._table_columns("glossary_terms")
+            if "enforce" not in g_cols:
+                conn.execute(
+                    "ALTER TABLE glossary_terms ADD COLUMN enforce TEXT NOT NULL DEFAULT 'advisory'"
+                )
+            if "jp_exclude_json" not in g_cols:
+                conn.execute(
+                    "ALTER TABLE glossary_terms ADD COLUMN jp_exclude_json TEXT NOT NULL DEFAULT '[]'"
+                )
+
+            # 2. entries columns
+            e_cols = self._table_columns("entries")
+            if "record_group_key" not in e_cols:
+                conn.execute(
+                    "ALTER TABLE entries ADD COLUMN record_group_key TEXT NOT NULL DEFAULT ''"
+                )
+            if "field_order" not in e_cols:
+                conn.execute(
+                    "ALTER TABLE entries ADD COLUMN field_order INTEGER NOT NULL DEFAULT 0"
+                )
+            if "key_collapsed_sha" not in e_cols:
+                conn.execute(
+                    "ALTER TABLE entries ADD COLUMN key_collapsed_sha TEXT NOT NULL DEFAULT ''"
+                )
+            if "pattern_rule_id" not in e_cols:
+                conn.execute(
+                    "ALTER TABLE entries ADD COLUMN pattern_rule_id TEXT NOT NULL DEFAULT ''"
+                )
+
+            # 3. workpack_items deduplication/propagation column
+            wi_cols = self._table_columns("workpack_items")
+            if "linked_entries_json" not in wi_cols:
+                conn.execute(
+                    "ALTER TABLE workpack_items ADD COLUMN linked_entries_json TEXT NOT NULL DEFAULT '[]'"
+                )
+
+            # 4. managed_files min_status column
+            mf_cols = self._table_columns("managed_files")
+            if "min_status" not in mf_cols:
+                conn.execute(
+                    "ALTER TABLE managed_files ADD COLUMN min_status TEXT NOT NULL DEFAULT 'REVIEWED'"
+                )
+
+            # 5. archived_lines CHECK constraint upgrade ('ARCHIVED', 'RESTORED', 'UNDONE')
+            al_sql_row = conn.execute(
+                "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'archived_lines'"
+            ).fetchone()
+            if al_sql_row and "'UNDONE'" not in str(al_sql_row["sql"]):
+                conn.execute(
+                    """
+                    CREATE TABLE archived_lines_v2 (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        run_id TEXT NOT NULL REFERENCES archive_runs(run_id) ON DELETE CASCADE,
+                        original_rel_path TEXT NOT NULL,
+                        original_line_no INTEGER NOT NULL,
+                        raw_line TEXT NOT NULL,
+                        raw_line_sha256 TEXT NOT NULL,
+                        decoded_key TEXT NOT NULL,
+                        form_collapsed_sha TEXT NOT NULL,
+                        en_value TEXT NOT NULL,
+                        superseded_by_rel_path TEXT NOT NULL,
+                        status TEXT NOT NULL CHECK (status IN ('ARCHIVED', 'RESTORED', 'UNDONE'))
+                    )
+                    """
+                )
+                conn.execute(
+                    """
+                    INSERT INTO archived_lines_v2(
+                        id, run_id, original_rel_path, original_line_no, raw_line,
+                        raw_line_sha256, decoded_key, form_collapsed_sha, en_value,
+                        superseded_by_rel_path, status
+                    )
+                    SELECT
+                        id, run_id, original_rel_path, original_line_no, raw_line,
+                        raw_line_sha256, decoded_key, form_collapsed_sha, en_value,
+                        superseded_by_rel_path, status
+                    FROM archived_lines
+                    """
+                )
+                conn.execute("DROP TABLE archived_lines")
+                conn.execute("ALTER TABLE archived_lines_v2 RENAME TO archived_lines")
+                conn.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_archived_lines_run ON archived_lines(run_id)"
+                )
+                conn.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_archived_lines_lookup "
+                    "ON archived_lines(original_rel_path, form_collapsed_sha, status)"
+                )
+
+            # 6. Backfill key_collapsed_sha & record_group_key BEFORE creating indexes
+            rows_to_backfill = conn.execute(
+                "SELECT entry_id, source_table, record_key, decoded_jp, record_group_key, key_collapsed_sha "
+                "FROM entries WHERE key_collapsed_sha = '' OR record_group_key = ''"
+            ).fetchall()
+            if rows_to_backfill:
+                updates: list[tuple[str, str, str]] = []
+                for r in rows_to_backfill:
+                    ksha = (
+                        str(r["key_collapsed_sha"])
+                        or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+                    )
+                    rgk = (
+                        str(r["record_group_key"])
+                        or f"{r['source_table']}|{r['record_key']}"
+                    )
+                    updates.append((ksha, rgk, str(r["entry_id"])))
+                conn.executemany(
+                    "UPDATE entries SET key_collapsed_sha = ?, record_group_key = ? WHERE entry_id = ?",
+                    updates,
+                )
+
+            # 7. Create indexes strictly AFTER ALTER TABLE + backfill
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_entries_collapsed_sha ON entries(key_collapsed_sha)"
             )
-        if "jp_exclude_json" not in cols:
-            self._conn.execute(
-                "ALTER TABLE glossary_terms ADD COLUMN jp_exclude_json TEXT NOT NULL DEFAULT '[]'"
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_entries_group "
+                "ON entries(category, record_group_key, field_order)"
             )
-        self._conn.execute(
-            "INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', ?)",
-            (SCHEMA_VERSION,),
-        )
-        self._conn.commit()
+
+            conn.execute(
+                "INSERT INTO meta(key, value) VALUES ('schema_version', ?) "
+                "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+                (SCHEMA_VERSION,),
+            )
 
     @property
     def conn(self) -> sqlite3.Connection:

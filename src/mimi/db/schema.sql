@@ -47,13 +47,19 @@ CREATE TABLE IF NOT EXISTS entries (
     context_json TEXT NOT NULL DEFAULT '{}',
     presence_status TEXT NOT NULL DEFAULT 'ACTIVE',
     first_snapshot_id INTEGER NOT NULL REFERENCES snapshots(snapshot_id),
-    last_snapshot_id INTEGER NOT NULL REFERENCES snapshots(snapshot_id)
+    last_snapshot_id INTEGER NOT NULL REFERENCES snapshots(snapshot_id),
+    record_group_key TEXT NOT NULL DEFAULT '',
+    field_order INTEGER NOT NULL DEFAULT 0,
+    key_collapsed_sha TEXT NOT NULL DEFAULT '',
+    pattern_rule_id TEXT NOT NULL DEFAULT ''
 );
 
 CREATE INDEX IF NOT EXISTS idx_entries_category ON entries(category, presence_status);
 CREATE INDEX IF NOT EXISTS idx_entries_unit ON entries(primary_unit_id, category);
 CREATE INDEX IF NOT EXISTS idx_entries_source_sha ON entries(source_sha256);
 CREATE INDEX IF NOT EXISTS idx_entries_table ON entries(source_table, field_path);
+-- Note: idx_entries_collapsed_sha and idx_entries_group are created in store._migrate_schema()
+-- strictly AFTER ALTER TABLE + backfill inside a BEGIN IMMEDIATE transaction.
 
 CREATE TABLE IF NOT EXISTS entry_unit_links (
     entry_id TEXT NOT NULL REFERENCES entries(entry_id) ON DELETE CASCADE,
@@ -146,7 +152,8 @@ CREATE TABLE IF NOT EXISTS managed_files (
     file_sha256 TEXT NOT NULL,
     entry_count INTEGER NOT NULL DEFAULT 0,
     last_run_id TEXT NOT NULL,
-    updated_at TEXT NOT NULL
+    updated_at TEXT NOT NULL,
+    min_status TEXT NOT NULL DEFAULT 'REVIEWED'
 );
 
 CREATE TABLE IF NOT EXISTS archive_runs (
@@ -174,7 +181,7 @@ CREATE TABLE IF NOT EXISTS archived_lines (
     form_collapsed_sha TEXT NOT NULL,
     en_value TEXT NOT NULL,
     superseded_by_rel_path TEXT NOT NULL,
-    status TEXT NOT NULL CHECK (status IN ('ARCHIVED', 'RESTORED'))
+    status TEXT NOT NULL CHECK (status IN ('ARCHIVED', 'RESTORED', 'UNDONE'))
 );
 
 CREATE INDEX IF NOT EXISTS idx_archived_lines_run ON archived_lines(run_id);
@@ -206,6 +213,7 @@ CREATE TABLE IF NOT EXISTS workpack_items (
     workpack_id TEXT NOT NULL REFERENCES workpacks(workpack_id) ON DELETE CASCADE,
     entry_id TEXT NOT NULL,
     source_sha256 TEXT NOT NULL,
+    linked_entries_json TEXT NOT NULL DEFAULT '[]',
     PRIMARY KEY (workpack_id, entry_id)
 );
 

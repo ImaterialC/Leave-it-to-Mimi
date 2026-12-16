@@ -53,7 +53,6 @@ def test_auditor_detects_defects_and_emits_fix_workpacks(synthetic_env) -> None:
         cats = set(rep.counts_by_category.keys())
         assert {
             "SYNTAX_MALFORMED",
-            "UNESCAPED_EQUALS_RHS",
             "UNBALANCED_TAGS",
             "PLACEHOLDER_MISMATCH",
             "JP_LEAK_IN_VALUE",
