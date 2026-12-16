@@ -1,13 +1,11 @@
-"""Direct DB-category XUAT exporter with X_legacy renaming and post-export duplicate archival."""
+"""Full-tree Text/0_MasterDB/ XUAT exporter with write-ahead manifests and opt-in retirement."""
 
 from __future__ import annotations
 
 import hashlib
 import json
 import os
-import re
-import shutil
-from collections import defaultdict
+import threading
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -17,17 +15,25 @@ from mimi.db.store import WorkspaceStore, utc_now_iso
 
 from .archiver import (
     ArchiveSummary,
+    _prune_empty_managed_dirs,
     archive_duplicates,
+    assert_archive_outside_tl_root,
     find_duplicate_lines,
 )
 from .codec import (
     XuatCodecError,
     escape_xuat_field,
     format_mimi_header,
-    parse_mimi_header,
-    split_xuat_lines,
 )
 from .lookup_forms import compute_four_forms
+from .ownership import (
+    MANAGED_ROOT,
+    SHARED_REL_PATH,
+    UNITS_SUBDIR,
+    OwnershipPlan,
+    resolve_corpus_ownership,
+)
+from .patterns import PatternRule, build_skill_action_regex, load_pattern_rules
 
 STATUS_RANK = {
     "UNTRANSLATED": 0,
@@ -38,8 +44,6 @@ STATUS_RANK = {
     "REVIEWED": 3,
     "APPROVED": 4,
 }
-
-_PLACEHOLDER_TOKEN_RE = re.compile(r"\{(\d+)\}")
 
 
 @dataclass(slots=True)
@@ -59,12 +63,14 @@ class ExportResult:
     run_id: str
     applied: bool
     dry_run: bool
+    staged: bool
     output_root: str
     files_planned: int
     entries_exported: int
     entries_skipped_codec: int
-    folders_to_rename: list[tuple[str, str]] = field(default_factory=list)
-    duplicate_candidates_count: int = 0
+    orphans_pruned: int = 0
+    duplicate_identical_count: int = 0
+    duplicate_conflicting_count: int = 0
     duplicate_files_count: int = 0
     archive_summary: ArchiveSummary | None = None
     warnings: list[str] = field(default_factory=list)
@@ -74,110 +80,36 @@ class ExportResult:
             "run_id": self.run_id,
             "applied": self.applied,
             "dry_run": self.dry_run,
+            "staged": self.staged,
             "output_root": self.output_root,
             "files_planned": self.files_planned,
             "entries_exported": self.entries_exported,
             "entries_skipped_codec": self.entries_skipped_codec,
-            "folders_to_rename": [
-                {"old": old, "new": new} for old, new in self.folders_to_rename
-            ],
-            "duplicate_candidates_count": self.duplicate_candidates_count,
+            "orphans_pruned": self.orphans_pruned,
+            "duplicate_identical_count": self.duplicate_identical_count,
+            "duplicate_conflicting_count": self.duplicate_conflicting_count,
             "duplicate_files_count": self.duplicate_files_count,
             "archive_summary": self.archive_summary.to_dict() if self.archive_summary else None,
             "warnings": self.warnings,
         }
 
 
+_RUN_ID_LOCK = threading.Lock()
+_RUN_ID_SEQ = 0
+
+
 def _make_run_id() -> str:
-    return datetime.now(UTC).strftime("run_%Y%m%d_%H%M%S_%f")[:22]
+    global _RUN_ID_SEQ
+    with _RUN_ID_LOCK:
+        _RUN_ID_SEQ += 1
+        seq = _RUN_ID_SEQ
+        ts = datetime.now(UTC).strftime("run_%Y%m%d_%H%M%S_%f")
+    return f"{ts}_{seq:06d}"
 
 
 def _build_skill_action_regex(jp: str, en: str) -> str | None:
-    """Convert parameterized skill_action JP/EN with {0},{1} into a safe XUAT r: rule."""
-    jp_parts = _PLACEHOLDER_TOKEN_RE.split(jp)
-    if len(jp_parts) < 3:
-        return None
-    pattern_chunks: list[str] = ["^"]
-    idx_to_group: dict[str, int] = {}
-    group_num = 0
-    for i, part in enumerate(jp_parts):
-        if i % 2 == 0:
-            pattern_chunks.append(re.escape(part).replace('"', '\\"'))
-        else:
-            group_num += 1
-            idx_to_group[part] = group_num
-            pattern_chunks.append(r"(\d+(?:\.\d+)?)")
-    pattern_chunks.append("$")
-    pattern = "".join(pattern_chunks)
-
-    def _replace_en(match: re.Match[str]) -> str:
-        g = idx_to_group.get(match.group(1))
-        return f"${g}" if g is not None else match.group(0)
-
-    rep = _PLACEHOLDER_TOKEN_RE.sub(_replace_en, en)
-    rep = rep.replace("\\", "\\\\").replace("\n", "\\n").replace('"', '\\"')
-    try:
-        re.compile(pattern)
-    except re.error:
-        return None
-    return f'r:"{pattern}"="{rep}"'
-
-
-def _is_dir_mimi_managed(folder: Path, rel_folder: str, managed_paths: set[str]) -> bool:
-    if any(p.startswith(f"{rel_folder}/") for p in managed_paths):
-        return True
-    for root, dirs, files in os.walk(folder):
-        dirs[:] = [d for d in dirs if not d.startswith(".")]
-        for fname in files:
-            p = Path(root) / fname
-            if not fname.casefold().endswith(".txt"):
-                continue
-            try:
-                first_line = p.read_bytes()[:256].decode("utf-8-sig", errors="replace").splitlines()[0]
-                if parse_mimi_header(first_line) is not None:
-                    return True
-            except (OSError, IndexError):
-                continue
-    return False
-
-
-def _choose_legacy_name(parent: Path, name: str, *, is_dir: bool) -> str:
-    if is_dir:
-        candidate = f"{name}_legacy"
-        idx = 2
-        while (parent / candidate).exists():
-            candidate = f"{name}_legacy_{idx}"
-            idx += 1
-        return candidate
-    stem = Path(name).stem
-    suffix = Path(name).suffix
-    candidate = f"{stem}_legacy{suffix}"
-    idx = 2
-    while (parent / candidate).exists():
-        candidate = f"{stem}_legacy_{idx}{suffix}"
-        idx += 1
-    return candidate
-
-
-def _route_entry(row: dict[str, Any], unit_stems: dict[int, str]) -> tuple[str, int | None]:
-    """Determine clean target relative path under Text/ for an entry."""
-    folder = str(row["folder_name"])
-    export_mode = str(row["export_mode"])
-    if export_mode == "skill_action_regex":
-        return f"{folder}/SkillActions_Regex.txt", None
-
-    unit_id = row["primary_unit_id"]
-    if row["owner_scope"] == "SINGLE_UNIT" and unit_id is not None:
-        uid = int(unit_id)
-        stem = unit_stems.get(uid, f"Unit_{uid}")
-        return f"{folder}/{stem}.txt", uid
-
-    hint = str(row["file_stem_hint"] or "").strip()
-    if hint:
-        return f"{folder}/{hint}.txt", None
-    if folder == "Skills":
-        return "Skills/Shared_Skills.txt", None
-    return f"{folder}/Shared.txt", None
+    """Backward-compatible wrapper around patterns.build_skill_action_regex."""
+    return build_skill_action_regex(jp, en)
 
 
 def build_export_plans(
@@ -186,106 +118,135 @@ def build_export_plans(
     min_status: str = "REVIEWED",
     categories: list[str] | None = None,
     unit_ids: list[int] | None = None,
-) -> tuple[list[ExportFilePlan], int, list[str]]:
-    """Compile eligible translations from mimi.db into deterministic ExportFilePlan objects."""
+    pattern_rules: list[PatternRule] | None = None,
+    allow_vertical_wrap: bool = False,
+    verify_dotnet: bool = False,
+) -> tuple[list[ExportFilePlan], int, list[str], OwnershipPlan]:
+    """Compile eligible translations from mimi.db into deterministic Text/0_MasterDB/ plans.
+
+    Always resolves key-level ownership corpus-wide FIRST; optional categories/unit_ids filter
+    selects complete target files (for staging/dry-run inspection only).
+    Hard-fails via ExportConflictError on divergent EN translations for identical keys/templates.
+    """
     min_rank = STATUS_RANK.get(min_status.upper(), STATUS_RANK["REVIEWED"])
     allowed_statuses = [st for st, rk in STATUS_RANK.items() if rk >= min_rank and rk > 0]
-    placeholders = ",".join("?" for _ in allowed_statuses)
 
-    sql = f"""
-        SELECT
-            e.entry_id, e.source_table, e.field_path, e.category, e.folder_name,
-            e.file_stem_hint, e.export_mode, e.owner_scope, e.primary_unit_id,
-            e.decoded_jp, t.en_text, t.status
-        FROM entries e
-        JOIN translations t ON t.entry_id = e.entry_id
-        WHERE e.presence_status = 'ACTIVE'
-          AND t.status IN ({placeholders})
-    """
-    params: list[Any] = list(allowed_statuses)
-    if categories:
-        cat_ph = ",".join("?" for _ in categories)
-        sql += f" AND e.category IN ({cat_ph})"
-        params.extend(categories)
-    if unit_ids:
-        uid_ph = ",".join("?" for _ in unit_ids)
-        sql += f" AND e.primary_unit_id IN ({uid_ph})"
-        params.extend(unit_ids)
-    sql += " ORDER BY e.folder_name, e.primary_unit_id, e.source_table, e.field_path, e.entry_id"
+    ownership_plan = resolve_corpus_ownership(
+        store=store,
+        allowed_statuses=allowed_statuses,
+        pattern_rules=pattern_rules,
+        verify_dotnet=verify_dotnet,
+    )
 
-    unit_stems = {
-        int(r["unit_id"]): str(r["file_stem"])
-        for r in store.conn.execute("SELECT unit_id, file_stem FROM units").fetchall()
-    }
-
-    rows = [dict(r) for r in store.conn.execute(sql, params).fetchall()]
-    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    file_meta: dict[str, tuple[str, int | None]] = {}
-
-    for r in rows:
-        rel_path, uid = _route_entry(r, unit_stems)
-        grouped[rel_path].append(r)
-        file_meta[rel_path] = (str(r["category"]), uid)
+    cat_filter = set(categories) if categories else None
+    uid_filter = set(unit_ids) if unit_ids else None
 
     plans: list[ExportFilePlan] = []
     skipped_codec = 0
-    warnings: list[str] = []
+    warnings = list(ownership_plan.warnings)
 
-    for rel_path in sorted(grouped.keys()):
-        items = grouped[rel_path]
-        category, uid = file_meta[rel_path]
-        tables = sorted({str(i["source_table"]) for i in items})
+    for rel_path in sorted(ownership_plan.items_by_file.keys()):
+        items = ownership_plan.items_by_file[rel_path]
+        category, uid = ownership_plan.file_meta[rel_path]
+        if cat_filter is not None and category not in cat_filter:
+            if not any(i.category in cat_filter for i in items):
+                continue
+        if uid_filter is not None and uid not in uid_filter:
+            continue
+
+        tables = sorted({i.source_table for i in items if i.source_table})
         header = format_mimi_header(category=category, tables=tables, unit_id=uid)
 
         lines: list[str] = [header, ""]
-        seen_keys: dict[str, str] = {}
+        seen_rules: set[str] = set()
+        seen_literal_shas: set[str] = set()
         current_section = ""
+        prev_group_key = ""
+        is_catalog_file = not rel_path.startswith(f"{UNITS_SUBDIR}/") and rel_path != SHARED_REL_PATH
         exported_in_file = 0
 
         for item in items:
-            jp = str(item["decoded_jp"])
-            en = str(item["en_text"]).strip()
-            if not en:
-                continue
-            section = f"{item['source_table']}.{item['field_path']}"
-            if item["export_mode"] == "skill_action_regex":
-                rule = _build_skill_action_regex(jp, en)
-                if not rule:
-                    skipped_codec += 1
-                    continue
-                if rule in seen_keys:
-                    continue
-                seen_keys[rule] = en
-                if section != current_section:
-                    if current_section:
-                        lines.append("")
-                    lines.append(f"// --- {section} ---")
-                    current_section = section
-                lines.append(rule)
-                exported_in_file += 1
-            else:
+            if item.kind == "pattern_rule" and item.pattern_rule is not None:
                 try:
-                    ek = escape_xuat_field(jp, is_key=True)
-                    ev = escape_xuat_field(en, is_key=False)
+                    rule_line = item.pattern_rule.format_xuat_line()
                 except XuatCodecError as exc:
                     skipped_codec += 1
-                    warnings.append(f"Codec skip ({item['entry_id'][:8]}): {exc}")
+                    warnings.append(f"Pattern codec skip ({item.pattern_rule.rule_id}): {exc}")
                     continue
-                forms = compute_four_forms(jp)
-                if forms.trimmed_collapsed_sha in seen_keys:
-                    if seen_keys[forms.trimmed_collapsed_sha] != en:
-                        warnings.append(
-                            f"Intra-file key conflict in {rel_path}: kept first value for {jp[:30]!r}"
-                        )
+                if rule_line in seen_rules:
                     continue
-                seen_keys[forms.trimmed_collapsed_sha] = en
+                seen_rules.add(rule_line)
+                section = "Pattern Rules (Curated)"
                 if section != current_section:
                     if current_section:
                         lines.append("")
                     lines.append(f"// --- {section} ---")
                     current_section = section
-                lines.append(f"{ek}={ev}")
+                lines.append(rule_line)
                 exported_in_file += 1
+                prev_group_key = ""
+                continue
+
+            if item.kind == "skill_action_regex":
+                rule_line = build_skill_action_regex(
+                    item.decoded_jp,
+                    item.en_text,
+                    allow_vertical_wrap=allow_vertical_wrap,
+                    verify_dotnet=verify_dotnet,
+                )
+                if not rule_line:
+                    skipped_codec += 1
+                    warnings.append(f"Skill action regex skip: {item.decoded_jp[:40]!r}")
+                    continue
+                if rule_line in seen_rules:
+                    continue
+                seen_rules.add(rule_line)
+                section = f"{item.source_table}.{item.field_path} (regex)"
+                if section != current_section:
+                    if current_section:
+                        lines.append("")
+                    lines.append(f"// --- {section} ---")
+                    current_section = section
+                lines.append(rule_line)
+                exported_in_file += 1
+                prev_group_key = ""
+                continue
+
+            # Standard literal entry
+            try:
+                ek = escape_xuat_field(item.decoded_jp, is_key=True)
+                ev = escape_xuat_field(item.en_text, is_key=False)
+            except XuatCodecError as exc:
+                skipped_codec += 1
+                warnings.append(f"Codec skip ({item.decoded_jp[:30]!r}): {exc}")
+                continue
+            forms = compute_four_forms(item.decoded_jp)
+            if forms.trimmed_collapsed_sha in seen_literal_shas:
+                continue
+            seen_literal_shas.add(forms.trimmed_collapsed_sha)
+
+            if is_catalog_file:
+                section = item.source_table
+                if section != current_section:
+                    if current_section:
+                        lines.append("")
+                    lines.append(f"// --- {section} ---")
+                    current_section = section
+                    prev_group_key = ""
+                elif prev_group_key and item.record_group_key != prev_group_key:
+                    lines.append("")
+                prev_group_key = item.record_group_key
+            else:
+                section = f"{item.source_table}.{item.field_path}"
+                if section != current_section:
+                    if current_section:
+                        lines.append("")
+                    lines.append(f"// --- {section} ---")
+                    current_section = section
+                prev_group_key = item.record_group_key
+
+            lines.append(f"{ek}={ev}")
+            exported_in_file += 1
 
         if exported_in_file == 0:
             continue
@@ -303,7 +264,22 @@ def build_export_plans(
             )
         )
 
-    return plans, skipped_codec, warnings
+    return plans, skipped_codec, warnings, ownership_plan
+
+
+def _extract_projected_key_map(plans: list[ExportFilePlan]) -> dict[str, tuple[str, str]]:
+    projected: dict[str, tuple[str, str]] = {}
+    for p in plans:
+        for line in p.lines:
+            if not line or line.startswith("//") or line.startswith(('r:"', 'sr:"')):
+                continue
+            if "=" in line:
+                raw_k, raw_v = line.split("=", 1)
+                dec_k = raw_k.replace("\\n", "\n").replace("%3D", "=").replace("\\=", "=")
+                dec_v = raw_v.replace("\\n", "\n").replace("%3D", "=").replace("\\=", "=")
+                forms = compute_four_forms(dec_k)
+                projected[forms.trimmed_collapsed_sha] = (p.rel_path, dec_v)
+    return projected
 
 
 def export_translations(
@@ -313,87 +289,112 @@ def export_translations(
     tl_text_dir: Path,
     staging_dir: Path,
     archive_dir: Path,
+    pattern_rules_path: Path | None = None,
     min_status: str = "REVIEWED",
     categories: list[str] | None = None,
     unit_ids: list[int] | None = None,
     apply_to_tl: bool = False,
     dry_run: bool = False,
+    stage: bool = False,
     force_overwrite_manual: bool = False,
-    archive_duplicates_mode: str = "prompt",  # "yes" | "no" | "prompt"
-    confirm_archive_fn: Any = None,
+    retire_duplicates: str = "none",  # "none" | "identical" | "all"
+    allow_vertical_wrap: bool = False,
+    verify_dotnet: bool = False,
 ) -> ExportResult:
-    """Export translations to staging or directly into PriconneRe-TL/Text/ with legacy rename & archive."""
-    plans, skipped_codec, warnings = build_export_plans(
+    """Export translations to dry-run preview, staging, or full Text/0_MasterDB/ apply.
+
+    - --dry-run writes ZERO files anywhere.
+    - --apply ALWAYS emits the complete Text/0_MasterDB/ tree (rejects partial filters).
+    - Default retire_duplicates='none' is strictly non-mutating on unmanaged files.
+    """
+    retire_mode = retire_duplicates.lower()
+    if retire_mode not in ("none", "identical", "all"):
+        raise ValueError(f"Unsupported retire_duplicates mode: {retire_duplicates!r}")
+
+    if apply_to_tl and not dry_run and (categories or unit_ids):
+        raise ValueError(
+            "Partial --category / --unit filters are not allowed with --apply. "
+            "Always emit the full Text/0_MasterDB/ tree on --apply (use --dry-run or --stage for filtered inspection)."
+        )
+
+    rules = load_pattern_rules(pattern_rules_path)
+    plans, skipped_codec, warnings, ownership_plan = build_export_plans(
         store=store,
         min_status=min_status,
         categories=categories,
         unit_ids=unit_ids,
+        pattern_rules=rules,
+        allow_vertical_wrap=allow_vertical_wrap,
+        verify_dotnet=verify_dotnet,
     )
     run_id = _make_run_id()
     total_entries = sum(p.entry_count for p in plans)
+    projected_keys = _extract_projected_key_map(plans)
 
-    known_managed: dict[str, str] = {
-        str(r["rel_path"]): str(r["file_sha256"])
-        for r in store.conn.execute("SELECT rel_path, file_sha256 FROM managed_files").fetchall()
-    }
-    managed_paths = set(known_managed.keys())
+    dup_cands, skipped_restored = (
+        find_duplicate_lines(store=store, tl_text_dir=tl_text_dir, managed_keys=projected_keys)
+        if tl_text_dir.is_dir()
+        else ([], 0)
+    )
+    dup_identical = sum(1 for c in dup_cands if c.is_identical)
+    dup_conflicting = len(dup_cands) - dup_identical
+    dup_files = len({c.rel_path for c in dup_cands})
 
-    # Plan unmanaged folder/file renames to *_legacy
-    target_folders = sorted({p.rel_path.split("/")[0] for p in plans if "/" in p.rel_path})
-    renames_planned: list[tuple[str, str]] = []
-    if tl_text_dir.is_dir():
-        for folder in target_folders:
-            fpath = tl_text_dir / folder
-            if fpath.is_dir() and not _is_dir_mimi_managed(fpath, folder, managed_paths):
-                legacy_name = _choose_legacy_name(tl_text_dir, folder, is_dir=True)
-                renames_planned.append((folder, legacy_name))
-
-    # Build projected managed key map to preview duplicate count even on dry-run
-    projected_keys: dict[str, str] = {}
-    for p in plans:
-        for line in p.lines:
-            if not line or line.startswith("//") or line.startswith(('r:"', 'sr:"')):
-                continue
-            if "=" in line:
-                raw_k = line.split("=", 1)[0]
-                forms = compute_four_forms(raw_k.replace("\\n", "\n").replace("%3D", "="))
-                projected_keys[forms.trimmed_collapsed_sha] = p.rel_path
-
-    if not apply_to_tl or dry_run:
-        # Stage to out/xuat/ unless dry_run
-        if not dry_run:
-            for p in plans:
-                dest = staging_dir / p.rel_path
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_text(p.content, encoding="utf-8", newline="\n")
-        dup_cands, _ = (
-            find_duplicate_lines(store=store, tl_text_dir=tl_text_dir, managed_keys=projected_keys)
-            if tl_text_dir.is_dir()
-            else ([], 0)
-        )
-        dup_files = len({c.rel_path for c in dup_cands})
+    # 1. Dry-run: strictly zero file writes anywhere
+    if dry_run:
         return ExportResult(
             run_id=run_id,
             applied=False,
-            dry_run=dry_run,
-            output_root=str(tl_text_dir if dry_run else staging_dir),
+            dry_run=True,
+            staged=False,
+            output_root=str(tl_text_dir / MANAGED_ROOT),
             files_planned=len(plans),
             entries_exported=total_entries,
             entries_skipped_codec=skipped_codec,
-            folders_to_rename=renames_planned,
-            duplicate_candidates_count=len(dup_cands),
+            duplicate_identical_count=dup_identical,
+            duplicate_conflicting_count=dup_conflicting,
             duplicate_files_count=dup_files,
             warnings=warnings,
         )
 
-    # Guard against clobbering un-synced manual edits in Mimi-managed files
+    # 2. Staging mode (non-apply): write only to staging_dir
+    if not apply_to_tl:
+        if stage or not dry_run:
+            for p in plans:
+                dest = staging_dir / p.rel_path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_text(p.content, encoding="utf-8", newline="\n")
+        return ExportResult(
+            run_id=run_id,
+            applied=False,
+            dry_run=False,
+            staged=True,
+            output_root=str(staging_dir / MANAGED_ROOT),
+            files_planned=len(plans),
+            entries_exported=total_entries,
+            entries_skipped_codec=skipped_codec,
+            duplicate_identical_count=dup_identical,
+            duplicate_conflicting_count=dup_conflicting,
+            duplicate_files_count=dup_files,
+            warnings=warnings,
+        )
+
+    # 3. Full-tree --apply to PriconneRe-TL/Text/0_MasterDB/
+    assert_archive_outside_tl_root(archive_dir, tl_root)
+
+    known_managed: dict[str, dict[str, Any]] = {
+        str(r["rel_path"]): dict(r)
+        for r in store.conn.execute("SELECT * FROM managed_files").fetchall()
+    }
+
+    # Guard against clobbering unsynced manual edits in managed files
     if not force_overwrite_manual:
         dirty: list[str] = []
         for p in plans:
             dest = tl_text_dir / p.rel_path
             if dest.is_file() and p.rel_path in known_managed:
                 cur_sha = hashlib.sha256(dest.read_bytes()).hexdigest()
-                if cur_sha != known_managed[p.rel_path]:
+                if cur_sha != str(known_managed[p.rel_path]["file_sha256"]):
                     dirty.append(p.rel_path)
         if dirty:
             raise RuntimeError(
@@ -401,67 +402,119 @@ def export_translations(
                 f"Run 'mimi sync-edits' first or pass --force."
             )
 
+    # Compute --min-status-safe orphans under 0_MasterDB/
+    planned_paths = {p.rel_path for p in plans}
+    cur_min_rank = STATUS_RANK.get(min_status.upper(), STATUS_RANK["REVIEWED"])
+    orphans: list[dict[str, Any]] = []
+    for rel, mrow in sorted(known_managed.items()):
+        if not rel.startswith(f"{MANAGED_ROOT}/") or rel in planned_paths:
+            continue
+        prev_min_rank = STATUS_RANK.get(str(mrow.get("min_status", "REVIEWED")).upper(), STATUS_RANK["REVIEWED"])
+        # Safe to prune iff routed file is no longer in active corpus OR current min_status is not stricter
+        if rel not in ownership_plan.all_active_target_files or cur_min_rank <= prev_min_rank:
+            orphans.append(mrow)
+        else:
+            warnings.append(
+                f"Preserved {rel} (exported at {mrow.get('min_status')}, stricter --min-status {min_status} active)"
+            )
+
     run_dir = archive_dir / run_id
     prev_managed_dir = run_dir / "prev_managed"
+    removed_managed_dir = run_dir / "removed_managed"
     run_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = run_dir / "manifest.json"
+
+    # Write-ahead manifest BEFORE mutating target files
     manifest: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
+        "state": "IN_PROGRESS",
         "run_id": run_id,
         "tl_root": str(tl_root),
+        "min_status": min_status.upper(),
         "created_at": utc_now_iso(),
-        "renames": [],
         "created_managed_files": [],
         "updated_managed_files": [],
+        "removed_managed_files": [],
         "archived_files": [],
         "archived_empty_files": [],
     }
 
-    # 1. Execute unmanaged folder renames (X -> X_legacy)
-    for old_rel, new_rel in renames_planned:
-        shutil.move(str(tl_text_dir / old_rel), str(tl_text_dir / new_rel))
-        manifest["renames"].append(
-            {"old_rel_path": old_rel, "new_rel_path": new_rel, "is_dir": 1}
-        )
+    # Pre-populate backups & write-ahead manifest entries
+    for p in plans:
+        dest = tl_text_dir / p.rel_path
+        if dest.is_file():
+            prev_bytes = dest.read_bytes()
+            prev_sha = hashlib.sha256(prev_bytes).hexdigest()
+            backup = prev_managed_dir / p.rel_path
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            backup.write_bytes(prev_bytes)
+            mrow = known_managed.get(p.rel_path, {})
+            manifest["updated_managed_files"].append(
+                {
+                    "rel_path": p.rel_path,
+                    "prev_sha256": prev_sha,
+                    "post_sha256": p.content_sha256,
+                    "prev_entry_count": mrow.get("entry_count"),
+                    "prev_min_status": mrow.get("min_status"),
+                    "prev_last_run_id": mrow.get("last_run_id"),
+                }
+            )
+        else:
+            manifest["created_managed_files"].append(
+                {
+                    "rel_path": p.rel_path,
+                    "post_sha256": p.content_sha256,
+                }
+            )
 
-    # 2. Write Mimi-managed files atomically (backing up previous managed versions)
+    for mrow in orphans:
+        rel = str(mrow["rel_path"])
+        dest = tl_text_dir / rel
+        if dest.is_file():
+            prev_bytes = dest.read_bytes()
+            prev_sha = hashlib.sha256(prev_bytes).hexdigest()
+            backup = removed_managed_dir / rel
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            backup.write_bytes(prev_bytes)
+            manifest["removed_managed_files"].append(
+                {
+                    "rel_path": rel,
+                    "category": str(mrow.get("category", "")),
+                    "unit_id": mrow.get("unit_id"),
+                    "prev_sha256": prev_sha,
+                    "prev_entry_count": int(mrow.get("entry_count", 0)),
+                    "prev_min_status": str(mrow.get("min_status", "REVIEWED")),
+                    "prev_last_run_id": str(mrow.get("last_run_id", "")),
+                }
+            )
+
+    # Flush write-ahead manifest to disk BEFORE any write/unlink in tl_text_dir
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Execute atomic managed writes
     now = utc_now_iso()
-    written_meta: list[tuple[str, str, int | None, str, int, str, str]] = []
+    written_meta: list[tuple[str, str, int | None, str, int, str, str, str]] = []
     for p in plans:
         dest = tl_text_dir / p.rel_path
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if dest.is_file():
-            prev_bytes = dest.read_bytes()
-            first = split_xuat_lines(prev_bytes.decode("utf-8-sig", errors="replace"))
-            if first and parse_mimi_header(first[0]) is None and p.rel_path not in known_managed:
-                # Single unmanaged file collision -> rename to *_legacy.txt
-                leg_name = _choose_legacy_name(dest.parent, dest.name, is_dir=False)
-                leg_rel = (dest.parent / leg_name).relative_to(tl_text_dir).as_posix()
-                shutil.move(str(dest), str(dest.parent / leg_name))
-                manifest["renames"].append(
-                    {"old_rel_path": p.rel_path, "new_rel_path": leg_rel, "is_dir": 0}
-                )
-                manifest["created_managed_files"].append(p.rel_path)
-            else:
-                prev_sha = hashlib.sha256(prev_bytes).hexdigest()
-                backup = prev_managed_dir / p.rel_path
-                backup.parent.mkdir(parents=True, exist_ok=True)
-                backup.write_bytes(prev_bytes)
-                manifest["updated_managed_files"].append(
-                    {"rel_path": p.rel_path, "prev_sha256": prev_sha}
-                )
-        else:
-            manifest["created_managed_files"].append(p.rel_path)
-
         tmp = dest.with_name(f".{dest.name}.mimi.tmp")
         tmp.write_bytes(p.content.encode("utf-8"))
         os.replace(tmp, dest)
         written_meta.append(
-            (p.rel_path, p.category, p.unit_id, p.content_sha256, p.entry_count, run_id, now)
+            (p.rel_path, p.category, p.unit_id, p.content_sha256, p.entry_count, run_id, now, min_status.upper())
         )
 
-    (run_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    # Prune verified orphans
+    orphans_pruned = 0
+    for item in manifest["removed_managed_files"]:
+        p = tl_text_dir / str(item["rel_path"])
+        if p.is_file():
+            p.unlink()
+            orphans_pruned += 1
+            _prune_empty_managed_dirs(p.parent, tl_text_dir)
+
+    manifest["state"] = "COMMITTED"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
     with store.transaction() as conn:
         conn.execute(
@@ -469,66 +522,55 @@ def export_translations(
             INSERT INTO archive_runs(
                 run_id, action, tl_root, archive_path, status,
                 folders_renamed, files_written, lines_archived, empty_files_archived, created_at
-            ) VALUES (?, 'export', ?, ?, 'ACTIVE', ?, ?, 0, 0, ?)
+            ) VALUES (?, 'export', ?, ?, 'ACTIVE', 0, ?, 0, 0, ?)
             """,
-            (run_id, str(tl_root), str(run_dir), len(manifest["renames"]), len(written_meta), now),
+            (run_id, str(tl_root), str(run_dir), len(written_meta), now),
         )
-        for item in manifest["renames"]:
-            conn.execute(
-                "INSERT INTO archive_renames(run_id, old_rel_path, new_rel_path, is_dir, status) "
-                "VALUES (?, ?, ?, ?, 'ACTIVE')",
-                (run_id, item["old_rel_path"], item["new_rel_path"], item["is_dir"]),
-            )
         conn.executemany(
             """
-            INSERT INTO managed_files(rel_path, category, unit_id, file_sha256, entry_count, last_run_id, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO managed_files(
+                rel_path, category, unit_id, file_sha256, entry_count, last_run_id, updated_at, min_status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(rel_path) DO UPDATE SET
                 category = excluded.category,
                 unit_id = excluded.unit_id,
                 file_sha256 = excluded.file_sha256,
                 entry_count = excluded.entry_count,
                 last_run_id = excluded.last_run_id,
-                updated_at = excluded.updated_at
+                updated_at = excluded.updated_at,
+                min_status = excluded.min_status
             """,
             written_meta,
         )
+        for item in manifest["removed_managed_files"]:
+            conn.execute("DELETE FROM managed_files WHERE rel_path = ?", (str(item["rel_path"]),))
 
-    # 3. Post-export duplicate detection & archive (default: Yes)
-    dup_cands, skipped_restored = find_duplicate_lines(store=store, tl_text_dir=tl_text_dir)
-    dup_files = len({c.rel_path for c in dup_cands})
+    # 4. Strictly opt-in duplicate retirement (default: none)
     archive_summary: ArchiveSummary | None = None
-
-    if dup_cands:
-        should_archive = False
-        if archive_duplicates_mode == "yes":
-            should_archive = True
-        elif archive_duplicates_mode == "no":
-            should_archive = False
-        elif callable(confirm_archive_fn):
-            should_archive = bool(confirm_archive_fn(len(dup_cands), dup_files, run_id))
-
-        if should_archive:
-            archive_summary = archive_duplicates(
-                store=store,
-                tl_root=tl_root,
-                tl_text_dir=tl_text_dir,
-                archive_root=archive_dir,
-                run_id=run_id,
-                candidates=dup_cands,
-                skipped_restored=skipped_restored,
-            )
+    if retire_mode in ("identical", "all") and dup_cands:
+        archive_summary = archive_duplicates(
+            store=store,
+            tl_root=tl_root,
+            tl_text_dir=tl_text_dir,
+            archive_root=archive_dir,
+            run_id=run_id,
+            candidates=dup_cands,
+            retire_mode=retire_mode,
+            skipped_restored=skipped_restored,
+        )
 
     return ExportResult(
         run_id=run_id,
         applied=True,
         dry_run=False,
-        output_root=str(tl_text_dir),
+        staged=False,
+        output_root=str(tl_text_dir / MANAGED_ROOT),
         files_planned=len(plans),
         entries_exported=total_entries,
         entries_skipped_codec=skipped_codec,
-        folders_to_rename=[(r["old_rel_path"], r["new_rel_path"]) for r in manifest["renames"]],
-        duplicate_candidates_count=len(dup_cands),
+        orphans_pruned=orphans_pruned,
+        duplicate_identical_count=dup_identical,
+        duplicate_conflicting_count=dup_conflicting,
         duplicate_files_count=dup_files,
         archive_summary=archive_summary,
         warnings=warnings,

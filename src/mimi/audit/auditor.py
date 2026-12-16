@@ -21,6 +21,8 @@ from mimi.extract.text_utils import (
 from mimi.xuat.codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
 from mimi.xuat.indexer import should_skip_text_file
 from mimi.xuat.lookup_forms import compute_four_forms
+from mimi.xuat.ownership import MANAGED_ROOT
+from mimi.xuat.simulator import simulate_xuat_load
 
 _TL_NOTE_RE = re.compile(r"\bTL\s*Note\s*:", re.IGNORECASE)
 _CAPTURE_REF_RE = re.compile(r"\$(\d+)")
@@ -143,11 +145,9 @@ def audit_priconnere_tl(
                 )
 
             lines = split_xuat_lines(text)
-            is_managed = bool(lines and parse_mimi_header(lines[0]) is not None)
+            is_managed = rel.startswith(f"{MANAGED_ROOT}/") or bool(lines and parse_mimi_header(lines[0]) is not None)
             if is_managed:
                 ownership_counts["MANAGED"] += 1
-            elif "_legacy/" in rel or rel.endswith("_legacy.txt"):
-                ownership_counts["LEGACY_RENAMED"] += 1
             else:
                 ownership_counts["UNMANAGED"] += 1
 
@@ -415,6 +415,22 @@ def audit_priconnere_tl(
                     "mimi_db_translated": cat_mimi_translated[cat],
                 }
             )
+
+    # Simulator-backed XUAT 5.2 load precedence checks for 0_MasterDB/
+    if ownership_counts.get("MANAGED", 0) > 0:
+        sim = simulate_xuat_load(tl_text_dir)
+        for pat, kind, blk_rel, blk_ln, win_rel, win_ln in sim.blocked_regexes:
+            if blk_rel.startswith(f"{MANAGED_ROOT}/") and not win_rel.startswith(f"{MANAGED_ROOT}/"):
+                findings.append(
+                    AuditFinding(
+                        "WARNING",
+                        "REGEX_EXACT_DUPLICATE_BLOCKED",
+                        blk_rel,
+                        blk_ln,
+                        f"Managed {kind}: regex blocked by earlier-loaded unmanaged {win_rel}:{win_ln}",
+                        _preview(pat),
+                    )
+                )
 
     sev_counts = Counter(f.severity for f in findings)
     cat_counts = Counter(f.category for f in findings)

@@ -91,7 +91,8 @@ def test_parse_xuat_line_variants() -> None:
 
     ent = parse_xuat_line("a%3Db=c%3Dd\\ne", 5)
     assert ent.kind == "entry" and ent.decoded_key == "a=b" and ent.decoded_value == "c=d\ne"
-    assert ent.has_percent3d_hazard is True
+    assert ent.has_percent3d_escape is True
+    assert ent.has_percent3d_hazard is False
 
     assert parse_xuat_line("no_equals_here", 6).kind == "malformed"
 

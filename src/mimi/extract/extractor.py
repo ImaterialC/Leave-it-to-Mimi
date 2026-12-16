@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.xuat.lookup_forms import compute_four_forms
 
 from .glossary_sync import GlossaryBundle
 from .readonly import load_kyouka_provenance, open_readonly_sqlite, sha256_file
@@ -20,6 +21,7 @@ from .text_utils import (
     extract_rich_tags,
     format_record_key,
     is_extractable_text,
+    is_translatable_field_value,
     sha256_text,
 )
 
@@ -40,6 +42,8 @@ class ExtractResult:
     changed_entries_marked_stale: int
     removed_entries: int
     unit_count: int
+    quarantined_non_jp: int = 0
+    quarantine_report_path: str = ""
     warnings: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
@@ -54,6 +58,8 @@ class ExtractResult:
             "changed_entries_marked_stale": self.changed_entries_marked_stale,
             "removed_entries": self.removed_entries,
             "unit_count": self.unit_count,
+            "quarantined_non_jp": self.quarantined_non_jp,
+            "quarantine_report_path": self.quarantine_report_path,
             "warnings": self.warnings,
         }
 
@@ -69,6 +75,44 @@ def _table_columns(conn: sqlite3.Connection, table: str) -> set[str]:
     return {str(r[1]) for r in conn.execute(f'PRAGMA table_info("{table}")').fetchall()}
 
 
+def _write_quarantine_report(
+    reports_dir: Path,
+    quarantined: list[dict[str, Any]],
+) -> str:
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    json_path = reports_dir / "quarantined_non_jp.json"
+    md_path = reports_dir / "quarantined_non_jp.md"
+
+    by_field: dict[str, dict[str, Any]] = {}
+    for item in quarantined:
+        key = f"{item['table']}.{item['field']} ({item['reason']})"
+        bucket = by_field.setdefault(key, {"count": 0, "samples": []})
+        bucket["count"] += 1
+        if len(bucket["samples"]) < 8 and item["value"] not in bucket["samples"]:
+            bucket["samples"].append(item["value"])
+
+    payload = {
+        "total_quarantined": len(quarantined),
+        "summary_by_field_reason": by_field,
+        "items": quarantined,
+    }
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    lines = [
+        "# Quarantined Non-JP / Non-Translatable Field Values",
+        "",
+        f"- **Total Quarantined:** {len(quarantined):,}",
+        "",
+        "| Field (Reason) | Count | Sample Values |",
+        "|---|---:|---|",
+    ]
+    for label, info in sorted(by_field.items(), key=lambda x: (-x[1]["count"], x[0])):
+        samples = ", ".join(repr(s) for s in info["samples"][:5]).replace("|", "\\|")
+        lines.append(f"| `{label}` | {info['count']:,} | `{samples}` |")
+    md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return str(md_path)
+
+
 def extract_derived_db(
     *,
     store: WorkspaceStore,
@@ -76,6 +120,7 @@ def extract_derived_db(
     schema_path: Path,
     glossary: GlossaryBundle,
     ref_master_db_path: Path | None = None,
+    reports_dir: Path | None = None,
     copy_snapshot: bool = False,
 ) -> ExtractResult:
     """Extract all configured text fields from master_cdb_derived.db and apply delta to mimi.db."""
@@ -105,6 +150,7 @@ def extract_derived_db(
 
             extracted_rows: list[dict[str, Any]] = []
             extracted_links: list[tuple[str, int, str]] = []
+            quarantined: list[dict[str, Any]] = []
             tables_processed = 0
 
             for tbl_name, spec in table_specs.items():
@@ -123,6 +169,9 @@ def extract_derived_db(
                 needed_cols: set[str] = set(pk_cols)
                 if spec.get("owner_column") and spec["owner_column"] in cols:
                     needed_cols.add(spec["owner_column"])
+                rg_col = spec.get("record_group_column")
+                if rg_col and rg_col in cols:
+                    needed_cols.add(str(rg_col))
                 for field_name, fspec in fields_spec.items():
                     if field_name not in cols:
                         if spec.get("required"):
@@ -148,8 +197,14 @@ def extract_derived_db(
                     row_dict = dict(db_row)
                     pk_vals = [row_dict[c] for c in pk_cols]
                     record_key = format_record_key(pk_cols, pk_vals)
+                    rg_prefix = str(spec.get("record_group_prefix") or tbl_name)
+                    if rg_col and rg_col in row_dict and row_dict[rg_col] is not None:
+                        record_group_key = f"{rg_prefix}|{row_dict[rg_col]}"
+                    else:
+                        record_group_key = f"{rg_prefix}|{record_key}"
                     links, owner_scope = graph.resolve_entry_owners(tbl_name, row_dict)
                     primary_unit_id = links[0][0] if owner_scope == "SINGLE_UNIT" and links else None
+                    table_order = int(spec.get("table_order", 100))
 
                     for field_name, fspec in active_fields.items():
                         raw_val = row_dict.get(field_name)
@@ -159,10 +214,30 @@ def extract_derived_db(
                             raw_val,
                             decode_literal_newline=bool(fspec.get("decode_literal_newline", False)),
                         )
+                        non_jp_policy = str(fspec.get("non_jp_policy", "require_jp_or_fullwidth"))
+                        keep_val, q_reason = is_translatable_field_value(
+                            decoded,
+                            policy=non_jp_policy,
+                            table=tbl_name,
+                            field=field_name,
+                        )
+                        if not keep_val:
+                            quarantined.append(
+                                {
+                                    "table": tbl_name,
+                                    "record_key": record_key,
+                                    "field": field_name,
+                                    "reason": q_reason,
+                                    "value": decoded,
+                                }
+                            )
+                            continue
                         entry_id = compute_entry_id(tbl_name, record_key, field_name)
                         source_sha = sha256_text(decoded)
+                        key_collapsed_sha = compute_four_forms(decoded).trimmed_collapsed_sha
                         placeholders = extract_placeholders(decoded)
                         tags = extract_rich_tags(decoded)
+                        field_order = table_order * 1000 + int(fspec.get("field_order", 10))
 
                         ctx: dict[str, Any] = {}
                         for ctx_col in fspec.get("context_columns", []):
@@ -208,6 +283,9 @@ def extract_derived_db(
                                 "placeholders_json": json.dumps(placeholders, ensure_ascii=False),
                                 "tags_json": json.dumps(tags, ensure_ascii=False),
                                 "context_json": json.dumps(ctx, ensure_ascii=False),
+                                "record_group_key": record_group_key,
+                                "field_order": field_order,
+                                "key_collapsed_sha": key_collapsed_sha,
                             }
                         )
                         for uid, rel in links:
@@ -301,11 +379,13 @@ def extract_derived_db(
             INSERT INTO entries(
                 entry_id, source_table, record_key, field_path, category, folder_name, file_stem_hint,
                 export_mode, owner_scope, primary_unit_id, raw_jp, decoded_jp, source_sha256,
-                placeholders_json, tags_json, context_json, presence_status, first_snapshot_id, last_snapshot_id
+                placeholders_json, tags_json, context_json, presence_status, first_snapshot_id, last_snapshot_id,
+                record_group_key, field_order, key_collapsed_sha
             ) VALUES (
                 :entry_id, :source_table, :record_key, :field_path, :category, :folder_name, :file_stem_hint,
                 :export_mode, :owner_scope, :primary_unit_id, :raw_jp, :decoded_jp, :source_sha256,
-                :placeholders_json, :tags_json, :context_json, 'ACTIVE', :snapshot_id, :snapshot_id
+                :placeholders_json, :tags_json, :context_json, 'ACTIVE', :snapshot_id, :snapshot_id,
+                :record_group_key, :field_order, :key_collapsed_sha
             )
             ON CONFLICT(entry_id) DO UPDATE SET
                 category = excluded.category,
@@ -321,7 +401,10 @@ def extract_derived_db(
                 tags_json = excluded.tags_json,
                 context_json = excluded.context_json,
                 presence_status = 'ACTIVE',
-                last_snapshot_id = excluded.last_snapshot_id
+                last_snapshot_id = excluded.last_snapshot_id,
+                record_group_key = excluded.record_group_key,
+                field_order = excluded.field_order,
+                key_collapsed_sha = excluded.key_collapsed_sha
             """,
             [{**r, "snapshot_id": snapshot_id} for r in extracted_rows],
         )
@@ -353,6 +436,10 @@ def extract_derived_db(
                 extracted_links,
             )
 
+    quarantine_report_path = ""
+    if reports_dir is not None and quarantined:
+        quarantine_report_path = _write_quarantine_report(reports_dir, quarantined)
+
     return ExtractResult(
         snapshot_id=snapshot_id,
         game_version=game_version,
@@ -364,5 +451,7 @@ def extract_derived_db(
         changed_entries_marked_stale=changed_stale,
         removed_entries=removed_entries,
         unit_count=len(graph.units),
+        quarantined_non_jp=len(quarantined),
+        quarantine_report_path=quarantine_report_path,
         warnings=warnings,
     )

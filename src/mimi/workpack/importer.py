@@ -134,13 +134,20 @@ def import_responses(
                 continue
 
             files_processed += 1
-            expected_shas = {
-                str(r["entry_id"]): str(r["source_sha256"])
-                for r in conn.execute(
-                    "SELECT entry_id, source_sha256 FROM workpack_items WHERE workpack_id = ?",
-                    (wp_id,),
-                ).fetchall()
-            }
+            wp_items_meta: dict[str, tuple[str, list[dict[str, str]]]] = {}
+            for r in conn.execute(
+                "SELECT entry_id, source_sha256, linked_entries_json FROM workpack_items WHERE workpack_id = ?",
+                (wp_id,),
+            ).fetchall():
+                linked: list[dict[str, str]] = []
+                raw_linked = str(r["linked_entries_json"] or "[]")
+                try:
+                    parsed_linked = json.loads(raw_linked)
+                    if isinstance(parsed_linked, list):
+                        linked = [x for x in parsed_linked if isinstance(x, dict) and x.get("entry_id")]
+                except json.JSONDecodeError:
+                    linked = []
+                wp_items_meta[str(r["entry_id"])] = (str(r["source_sha256"]), linked)
 
             all_clean = True
             for eid, en_text in pairs:
@@ -149,33 +156,53 @@ def import_responses(
                     entries_skipped_unknown += 1
                     continue
                 entry_dict = dict(row)
-                vres = validate_translation(
-                    entry=entry_dict,
-                    en_text=en_text,
-                    glossary=glossary,
-                    val_config=val_config,
-                    store=store,
-                    expected_source_sha=expected_shas.get(eid),
-                )
-                if vres.ok:
-                    status = "REVIEWED" if promote_clean else "DRAFT"
-                    entries_passed += 1
-                else:
-                    status = "FLAGGED"
-                    entries_flagged += 1
-                    all_clean = False
+                item_meta = wp_items_meta.get(eid)
+                expected_sha = item_meta[0] if item_meta else None
+                linked_targets = item_meta[1] if item_meta else []
+                if not linked_targets:
+                    linked_targets = [{"entry_id": eid, "source_sha256": expected_sha or str(entry_dict["source_sha256"])}]
 
-                store.upsert_translation(
-                    entry_id=eid,
-                    source_sha256=str(entry_dict["source_sha256"]),
-                    en_text=en_text.strip(),
-                    status=status,
-                    origin=origin,
-                    origin_ref=resp_file.name,
-                    validation=vres.to_dict(),
-                    now_iso=now,
-                )
-                entries_imported += 1
+                # Propagate validated translation across all deduplicated linked entry_ids with per-entry drift checks
+                seen_targets: set[str] = set()
+                for tgt in linked_targets:
+                    t_eid = str(tgt.get("entry_id") or "")
+                    if not t_eid or t_eid in seen_targets:
+                        continue
+                    seen_targets.add(t_eid)
+                    t_row = entry_dict if t_eid == eid else conn.execute(
+                        "SELECT * FROM entries WHERE entry_id = ?", (t_eid,)
+                    ).fetchone()
+                    if t_row is None:
+                        continue
+                    t_dict = dict(t_row)
+                    t_expected_sha = str(tgt.get("source_sha256") or "") or None
+                    vres = validate_translation(
+                        entry=t_dict,
+                        en_text=en_text,
+                        glossary=glossary,
+                        val_config=val_config,
+                        store=store,
+                        expected_source_sha=t_expected_sha,
+                    )
+                    if vres.ok:
+                        status = "REVIEWED" if promote_clean else "DRAFT"
+                        entries_passed += 1
+                    else:
+                        status = "FLAGGED"
+                        entries_flagged += 1
+                        all_clean = False
+
+                    store.upsert_translation(
+                        entry_id=t_eid,
+                        source_sha256=str(t_dict["source_sha256"]),
+                        en_text=en_text.strip(),
+                        status=status,
+                        origin=origin,
+                        origin_ref=resp_file.name,
+                        validation=vres.to_dict(),
+                        now_iso=now,
+                    )
+                    entries_imported += 1
 
             wp_status = "VALIDATED" if all_clean and pairs else "IMPORTED"
             conn.execute(

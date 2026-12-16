@@ -17,6 +17,20 @@ _SKILL_COL_RE = re.compile(
 )
 _ACTION_COL_RE = re.compile(r"^(?:depend_)?action_\d+$")
 
+# Tables whose true single-unit entries consolidate into Text/0_MasterDB/Units/<stem>.txt
+UNIT_CONSOLIDATED_TABLES = frozenset(
+    {
+        "unit_data",
+        "unit_profile",
+        "unit_background",
+        "unique_equipment_data",
+        "unit_comments",
+        "room_unit_comments",
+        "skill_data",
+        "skill_action",
+    }
+)
+
 
 @dataclass(slots=True)
 class UnitRecord:
@@ -28,11 +42,13 @@ class UnitRecord:
     file_stem: str
     kana: str = ""
     guild_jp: str = ""
+    is_playable: bool = True
 
 
 @dataclass(slots=True)
 class RelationGraph:
     units: dict[int, UnitRecord] = field(default_factory=dict)
+    playable_unit_ids: set[int] = field(default_factory=set)
     skill_owners: dict[int, set[int]] = field(default_factory=lambda: defaultdict(set))
     skill_slots: dict[int, list[str]] = field(default_factory=lambda: defaultdict(list))
     action_owners: dict[int, set[int]] = field(default_factory=lambda: defaultdict(set))
@@ -40,18 +56,43 @@ class RelationGraph:
     story_owners: dict[int, set[int]] = field(default_factory=lambda: defaultdict(set))
     enemy_unit_ids: set[int] = field(default_factory=set)
 
-    def resolve_unit_id(self, raw_unit_id: int | None) -> tuple[int | None, str]:
-        """Resolve direct unit_id or 01/31/61 skin/star6 suffix to playable unit_data.unit_id."""
+    def resolve_unit_id(
+        self,
+        raw_unit_id: int | None,
+        *,
+        allow_suffix_02: bool = False,
+        playable_only: bool = True,
+    ) -> tuple[int | None, str]:
+        """Resolve direct unit_id or skin/star6 suffix to unit_data.unit_id.
+
+        Suffix 02 resolution is strictly opt-in (scoped to room_unit_comments only).
+        """
         if raw_unit_id is None or raw_unit_id <= 0:
             return None, ""
-        if raw_unit_id in self.units:
+        target_pool = self.playable_unit_ids if playable_only else self.units
+        if raw_unit_id in target_pool:
             return raw_unit_id, "direct"
         suffix = raw_unit_id % 100
-        if suffix in (31, 32, 61):
+        allowed_suffixes = (2, 31, 32, 61) if allow_suffix_02 else (31, 32, 61)
+        if suffix in allowed_suffixes:
             base = (raw_unit_id // 100) * 100 + 1
-            if base in self.units:
-                rel = "star6_61_resolved" if suffix == 61 else "skin_31_resolved"
+            if base in target_pool:
+                if suffix == 61:
+                    rel = "star6_61_resolved"
+                elif suffix == 2:
+                    rel = "room_02_resolved"
+                else:
+                    rel = "skin_31_resolved"
                 return base, rel
+        return None, ""
+
+    def resolve_unique_equipment_unit(self, equipment_id: int | None) -> tuple[int | None, str]:
+        """Map unique_equipment_data.equipment_id (13XXXX) deterministically to playable unit_id."""
+        if equipment_id is None or equipment_id < 130000:
+            return None, ""
+        cand_uid = ((equipment_id - 130000) // 10 + 1000) * 100 + 1
+        if cand_uid in self.playable_unit_ids:
+            return cand_uid, "unique_equipment_owner"
         return None, ""
 
     def resolve_entry_owners(
@@ -59,48 +100,68 @@ class RelationGraph:
         table: str,
         row: dict[str, Any],
     ) -> tuple[list[tuple[int, str]], str]:
-        """Return ([(unit_id, relation_type), ...], owner_scope) for a table row."""
+        """Return ([(unit_id, relation_type), ...], owner_scope) for a table row.
+
+        Story title tables and feature navi comments stay catalog-scoped ('GLOBAL')
+        while still recording unit links for context.
+        """
         links: list[tuple[int, str]] = []
         if table in ("unit_data", "unit_profile", "unit_background"):
-            uid, rel = self.resolve_unit_id(_as_int(row.get("unit_id")))
+            uid, rel = self.resolve_unit_id(_as_int(row.get("unit_id")), playable_only=True)
             if uid is not None:
                 links.append((uid, rel))
-        elif table in ("unit_comments", "room_unit_comments"):
-            uid, rel = self.resolve_unit_id(_as_int(row.get("unit_id")))
+        elif table == "unit_comments":
+            uid, rel = self.resolve_unit_id(_as_int(row.get("unit_id")), playable_only=True)
+            if uid is not None:
+                links.append((uid, rel))
+        elif table == "room_unit_comments":
+            uid, rel = self.resolve_unit_id(
+                _as_int(row.get("unit_id")),
+                allow_suffix_02=True,
+                playable_only=True,
+            )
+            if uid is not None:
+                links.append((uid, rel))
+        elif table == "unique_equipment_data":
+            uid, rel = self.resolve_unique_equipment_unit(_as_int(row.get("equipment_id")))
             if uid is not None:
                 links.append((uid, rel))
         elif table == "skill_data":
             sid = _as_int(row.get("skill_id"))
             if sid is not None:
                 for uid in sorted(self.skill_owners.get(sid, ())):
-                    links.append((uid, "skill_owner"))
+                    if uid in self.playable_unit_ids:
+                        links.append((uid, "skill_owner"))
         elif table == "skill_action":
             aid = _as_int(row.get("action_id"))
             if aid is not None:
                 for uid in sorted(self.action_owners.get(aid, ())):
-                    links.append((uid, "action_owner"))
+                    if uid in self.playable_unit_ids:
+                        links.append((uid, "action_owner"))
         elif table == "chara_story_status":
             cid = _as_int(row.get("chara_id_1"))
             if cid is not None and cid > 0:
-                uid, rel = self.resolve_unit_id(cid * 100 + 1)
+                uid, rel = self.resolve_unit_id(cid * 100 + 1, playable_only=True)
                 if uid is not None:
                     links.append((uid, f"chara_story_{rel}"))
+            return links, "GLOBAL"
         elif table == "story_detail":
             sid = _as_int(row.get("story_id"))
             if sid is not None:
                 for uid in sorted(self.story_owners.get(sid, ())):
                     links.append((uid, "story_owner"))
+            return links, "GLOBAL"
         elif table in ("caravan_navi_comment", "event_navi_comment", "seven_navi_comment"):
             cid = _as_int(row.get("character_id"))
-            uid, rel = self.resolve_unit_id(cid)
+            uid, rel = self.resolve_unit_id(cid, playable_only=True)
             if uid is not None:
                 links.append((uid, f"navi_{rel}"))
+            return links, "GLOBAL"
 
-        unit_tables = {"unit_data", "unit_profile", "unit_background", "unit_comments", "room_unit_comments"}
         unique_units = sorted({u for u, _ in links})
-        if len(unique_units) == 1:
-            return links, "SINGLE_UNIT"
-        if len(unique_units) > 1 or table in unit_tables:
+        if table in UNIT_CONSOLIDATED_TABLES:
+            if len(unique_units) == 1:
+                return links, "SINGLE_UNIT"
             return links, "SHARED"
         return links, "GLOBAL"
 
@@ -134,23 +195,55 @@ def build_relation_graph(
     """Build deterministic unit, skill, RF, action, and story ownership graph."""
     graph = RelationGraph()
 
-    # 1. Load playable units from unit_data + unit_profile
+    # 1. Gather DB evidence for playable units (gated by profile / skills / dialogue, not ID range alone)
+    profile_unit_ids: set[int] = set()
     guild_by_unit: dict[int, str] = {}
     if _table_exists(conn, "unit_profile"):
         for r in conn.execute("SELECT unit_id, guild FROM unit_profile"):
             uid = _as_int(r["unit_id"])
-            if uid is not None and r["guild"]:
-                guild_by_unit[uid] = str(r["guild"])
+            if uid is not None:
+                profile_unit_ids.add(uid)
+                if r["guild"]:
+                    guild_by_unit[uid] = str(r["guild"])
+
+    dialogue_unit_ids: set[int] = set()
+    for tbl in ("unit_comments", "room_unit_comments", "unit_background"):
+        if _table_exists(conn, tbl):
+            for r in conn.execute(f'SELECT DISTINCT unit_id FROM "{tbl}"'):
+                uid = _as_int(r["unit_id"])
+                if uid is not None and uid > 0:
+                    dialogue_unit_ids.add(uid)
+                    if uid % 100 in (2, 31, 32, 61):
+                        dialogue_unit_ids.add((uid // 100) * 100 + 1)
+
+    skill_table_unit_ids: set[int] = set()
+    if _table_exists(conn, "unit_skill_data"):
+        for r in conn.execute("SELECT DISTINCT unit_id FROM unit_skill_data"):
+            uid = _as_int(r["unit_id"])
+            if uid is not None and uid > 0:
+                skill_table_unit_ids.add(uid)
 
     used_stems: dict[str, int] = {}
     if _table_exists(conn, "unit_data"):
         cols = set(_table_columns(conn, "unit_data"))
         kana_expr = "kana" if "kana" in cols else "'' AS kana"
+        comment_expr = "comment" if "comment" in cols else "'' AS comment"
         for r in conn.execute(
-            f"SELECT unit_id, unit_name, {kana_expr} FROM unit_data ORDER BY unit_id"
+            f"SELECT unit_id, unit_name, {kana_expr}, {comment_expr} FROM unit_data ORDER BY unit_id"
         ):
             uid = int(r["unit_id"])
             raw_jp = str(r["unit_name"] or "").strip()
+            has_comment = bool(str(r["comment"] or "").strip())
+            # Playable gating by DB table evidence:
+            # - Has unit_profile (361 units), OR
+            # - Has unit_comments / room_unit_comments / unit_background (captures duo/trio sub-cards), OR
+            # - Has unit_skill_data AND a non-empty unit_data.comment (captures playable collab units like Djeeta
+            #   without promoting summons/dummies such as 407701/193001).
+            is_playable = (
+                uid in profile_unit_ids
+                or uid in dialogue_unit_ids
+                or (uid in skill_table_unit_ids and has_comment)
+            )
             base_jp, variant_jp = split_unit_variant_jp(raw_jp)
             en_name, raw_stem = glossary.resolve_unit_name(base_jp, variant_jp, uid)
             stem = sanitize_filename(raw_stem, fallback=f"Unit_{uid}")
@@ -168,7 +261,10 @@ def build_relation_graph(
                 file_stem=stem,
                 kana=str(r["kana"] or ""),
                 guild_jp=guild_by_unit.get(uid, ""),
+                is_playable=is_playable,
             )
+            if is_playable:
+                graph.playable_unit_ids.add(uid)
 
     if _table_exists(conn, "unit_enemy_data"):
         for r in conn.execute("SELECT unit_id FROM unit_enemy_data"):
@@ -187,7 +283,7 @@ def build_relation_graph(
         select_sql = ", ".join(f'"{c}"' for c in ["unit_id", *skill_cols])
         for r in src_conn.execute(f"SELECT {select_sql} FROM unit_skill_data"):
             uid = _as_int(r["unit_id"])
-            if uid is None or uid not in graph.units:
+            if uid is None or uid not in graph.playable_unit_ids:
                 continue
             for col in skill_cols:
                 sid = _as_int(r[col])
@@ -250,13 +346,13 @@ def build_relation_graph(
     if ref_master_conn is not None:
         _ingest_skill_actions(ref_master_conn)
 
-    # 5. Story ownership from chara_story_status
+    # 5. Story ownership from chara_story_status (for context links)
     if _table_exists(conn, "chara_story_status"):
         for r in conn.execute("SELECT story_id, chara_id_1 FROM chara_story_status"):
             sid = _as_int(r["story_id"])
             cid = _as_int(r["chara_id_1"])
             if sid is not None and cid is not None and cid > 0:
-                uid, _ = graph.resolve_unit_id(cid * 100 + 1)
+                uid, _ = graph.resolve_unit_id(cid * 100 + 1, playable_only=True)
                 if uid is not None:
                     graph.story_owners[sid].add(uid)
 

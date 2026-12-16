@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from pathlib import Path
 
@@ -173,3 +174,60 @@ def test_optional_ref_master_db_never_imports_english(synthetic_env, tmp_path: P
         assert sk["owner_scope"] == "SINGLE_UNIT"
         assert sk["primary_unit_id"] == 103601
         assert store.conn.execute("SELECT COUNT(*) FROM translations").fetchone()[0] == 0
+
+
+def test_room_suffix_equipment_playable_gate_and_non_jp_quarantine(synthetic_env, tmp_path: Path) -> None:
+    cfg, derived_db, tl_root = synthetic_env
+    conn = sqlite3.connect(derived_db)
+    try:
+        # Unit 999001 has a DB name but no profile, dialogue, or nonempty skill evidence.
+        conn.execute(
+            "INSERT INTO unit_data(unit_id, unit_name, comment) VALUES (?,?,?)",
+            (999001, "\u30c0\u30df\u30fc", ""),
+        )
+        for uid, token in (
+            (200001, "\uff1f\uff1f\uff1f"),
+            (200101, "\uff33\uff30"),
+            (200201, "\uff25\uff38"),
+        ):
+            conn.execute(
+                "INSERT INTO unit_data(unit_id, unit_name, comment) VALUES (?,?,?)",
+                (uid, "\u30c6\u30b9\u30c8", ""),
+            )
+            conn.execute(
+                "INSERT INTO unit_profile(unit_id, age, unit_name) VALUES (?,?,?)",
+                (uid, token, "\u30c6\u30b9\u30c8"),
+            )
+        conn.commit()
+    finally:
+        conn.close()
+
+    reports = tmp_path / "reports"
+    with WorkspaceStore(cfg.workspace_db_path) as store:
+        glossary = load_and_sync_glossary(store, priconne_tl_root=tl_root)
+        extract_derived_db(
+            store=store, derived_db_path=derived_db, schema_path=cfg.extraction_schema_path,
+            glossary=glossary, reports_dir=reports,
+        )
+        room = store.conn.execute(
+            "SELECT primary_unit_id FROM entries WHERE source_table='room_unit_comments' AND record_key LIKE 'unit_id=103602%'"
+        ).fetchone()
+        assert room["primary_unit_id"] == 103601
+        equipment = store.conn.execute(
+            "SELECT owner_scope, primary_unit_id FROM entries WHERE source_table='unique_equipment_data' AND record_key='equipment_id=130360'"
+        ).fetchone()
+        assert equipment["owner_scope"] == "SINGLE_UNIT"
+        assert equipment["primary_unit_id"] == 103601
+        dummy = store.conn.execute(
+            "SELECT owner_scope, primary_unit_id FROM entries WHERE source_table='unit_data' AND record_key='unit_id=999001' AND field_path='unit_name'"
+        ).fetchone()
+        assert dummy["owner_scope"] == "SHARED" and dummy["primary_unit_id"] is None
+        age_values = {
+            row[0] for row in store.conn.execute(
+                "SELECT decoded_jp FROM entries WHERE source_table='unit_profile' AND field_path='age'"
+            )
+        }
+        assert {"\uff1f\uff1f\uff1f", "\uff33\uff30", "\uff25\uff38"} <= age_values
+        report = json.loads((reports / "quarantined_non_jp.json").read_text(encoding="utf-8"))
+        assert report["total_quarantined"] > 0
+        assert (reports / "quarantined_non_jp.md").is_file()

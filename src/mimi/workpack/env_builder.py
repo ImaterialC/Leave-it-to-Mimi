@@ -30,6 +30,18 @@ You are translating *Princess Connect! Re:Dive* (JP -> EN) workpacks targeting *
    ```
 5. Validate and import with `py -3.12 -m mimi import --promote-clean`.
 6. If any entries are `FLAGGED`, re-split (`py -3.12 -m mimi split --status FLAGGED`) and fix all errors.
+7. Preview with `py -3.12 -m mimi export --dry-run`, then stage with `py -3.12 -m mimi export --stage`.
+8. Review load precedence with `py -3.12 -m mimi effective-map --staged`.
+
+## Export Layout
+- Managed output is under `Text/0_MasterDB/`.
+- Shared keys go to `Text/0_MasterDB/Z_Shared.txt`.
+- Playable unit keys go to `Text/0_MasterDB/Units/`.
+- Category catalogs go to `Text/0_MasterDB/<Category>.txt`.
+- `--dry-run` writes no files; `--stage` writes only to `out/xuat/0_MasterDB/`.
+- `--apply` writes the full managed tree. Do not combine it with partial `--category` or `--unit` filters.
+- Duplicate retirement is opt-in with `--retire-duplicates identical` or `--retire-duplicates all`; default is `none`.
+- This is a `$0-budget` workflow using Web AI tabs or a user-configured local agent CLI.
 
 ## Mandatory Rules
 - **Fan-TL Style**: Preserve Japanese honorifics (`-san`, `-kun`, `-chan`, `-sama`, `-senpai`, `Onii-chan`, `Onee-chan`, `Aruji-sama`, `Kishi-kun`, `Do-S-san`, `Assistant-kun`, `Hentai Fushinsha-san`, `Ouji-han`) and canonical spellings (`Kyaru`, `Kuuka`, `Kyouka`, `Yuuki`, `Illya`, `Lima`, `Ameth`, `Vikala`, `Quria`, `Riri`, etc.).
@@ -42,7 +54,7 @@ You are translating *Princess Connect! Re:Dive* (JP -> EN) workpacks targeting *
 def _parallel_web_ai_guide() -> str:
     return """# Parallel Web AI Editing Guide
 
-This workspace is designed for **$0 parallel translation** across multiple Web AI tabs (Gemini, ChatGPT, Claude, Qwen):
+This workspace supports **$0-budget translation** across Web AI tabs or a user-configured local agent CLI:
 
 1. Open `workpacks/MANIFEST.json` to see all pending batches (`*.prompt.md`).
 2. Open 3–6 Web AI chats in parallel and paste/upload one `.prompt.md` file per tab.
@@ -53,7 +65,10 @@ This workspace is designed for **$0 parallel translation** across multiple Web A
    ```powershell
    .\\mimi.bat finish
    ```
-   Mimi will run all 7 validation gates, import passing translations, generate targeted repair packs for any `FLAGGED` entries, stage/export clean XUAT `.txt` files, and offer to archive duplicate legacy lines (with full `mimi undo`).
+   Mimi will run all 7 validation gates, import passing translations, generate targeted repair packs for any `FLAGGED` entries, and stage clean XUAT files under `out/xuat/0_MasterDB/`.
+5. Inspect the simulator with `py -3.12 -m mimi effective-map --staged`.
+
+Exports route shared keys to `Z_Shared.txt`, playable unit keys to `Units/`, and catalog keys to category files under `Text/0_MasterDB/`. `mimi export --dry-run` writes nothing; `--stage` writes only to staging; `--apply` writes the complete tree. Duplicate retirement remains disabled by default and requires `--retire-duplicates identical` or `all`.
 """
 
 
@@ -66,7 +81,7 @@ For every `OPEN` workpack listed in `workpacks/MANIFEST.json`:
 3. Save the JSON output to `responses/<workpack_id>.json`.
 4. After translating all batches, run `py -3.12 -m mimi import --promote-clean`.
 5. If any entries are `FLAGGED`, inspect their Gate 5 / validation errors, fix the responses, and re-run `py -3.12 -m mimi import --promote-clean` until 0 errors remain.
-6. Report the final counts (imported, reviewed, flagged).
+6. Review `py -3.12 -m mimi effective-map --staged` and report the final counts (imported, reviewed, flagged).
 """
 
 

@@ -29,12 +29,7 @@ class ValidationConfig:
 
 @dataclass(slots=True)
 class RunnerConfig:
-    api_base: str = "https://generativelanguage.googleapis.com/v1beta/openai"
-    model: str = "gemini-2.5-flash"
-    api_key_env: str = "MIMI_API_KEY"
-    concurrency: int = 4
     timeout_seconds: int = 120
-    max_retries: int = 3
     max_repair_rounds: int = 1
     agent_cli_cmd: str = ""
 
@@ -51,6 +46,7 @@ class MimiConfig:
     staging_dir: Path
     reports_dir: Path
     extraction_schema_path: Path
+    pattern_rules_path: Path = field(default_factory=lambda: repo_root() / "config" / "pattern_rules.json")
     glossary_path: Path | None = None
     split: SplitConfig = field(default_factory=SplitConfig)
     validation: ValidationConfig = field(default_factory=ValidationConfig)
@@ -120,8 +116,6 @@ def load_config(
         "MIMI_WORKPACK_DIR": ("workpack_dir",),
         "MIMI_STAGING_DIR": ("staging_dir",),
         "MIMI_REPORTS_DIR": ("reports_dir",),
-        "MIMI_API_BASE": ("runner", "api_base"),
-        "MIMI_MODEL": ("runner", "model"),
         "MIMI_AGENT_CLI_CMD": ("runner", "agent_cli_cmd"),
     }
     for env_key, path_keys in env_map.items():
@@ -162,6 +156,10 @@ def load_config(
             root, data.get("extraction_schema_path", "config/extraction_schema.json")
         )
         or (root / "config" / "extraction_schema.json"),
+        pattern_rules_path=_resolve_path(
+            root, data.get("pattern_rules_path", "config/pattern_rules.json")
+        )
+        or (root / "config" / "pattern_rules.json"),
         glossary_path=_resolve_path(root, data.get("glossary_path")),
         split=SplitConfig(
             max_entries_per_batch=int(split_raw.get("max_entries_per_batch", 80)),
@@ -173,12 +171,7 @@ def load_config(
             max_ui_label_chars=int(val_raw.get("max_ui_label_chars", 80)),
         ),
         runner=RunnerConfig(
-            api_base=str(run_raw.get("api_base", RunnerConfig.api_base)),
-            model=str(run_raw.get("model", RunnerConfig.model)),
-            api_key_env=str(run_raw.get("api_key_env", "MIMI_API_KEY")),
-            concurrency=int(run_raw.get("concurrency", 4)),
             timeout_seconds=int(run_raw.get("timeout_seconds", 120)),
-            max_retries=int(run_raw.get("max_retries", 3)),
             max_repair_rounds=int(run_raw.get("max_repair_rounds", 1)),
             agent_cli_cmd=str(run_raw.get("agent_cli_cmd", "")),
         ),

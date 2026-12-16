@@ -133,6 +133,11 @@ def create_synthetic_derived_db(
                     description TEXT,
                     equipment_name TEXT
                 );
+                CREATE TABLE unique_equipment_data (
+                    equipment_id INTEGER PRIMARY KEY,
+                    description TEXT,
+                    equipment_name TEXT
+                );
                 CREATE TABLE chara_story_status (
                     story_id INTEGER PRIMARY KEY,
                     chara_id_1 INTEGER,
@@ -182,6 +187,14 @@ def create_synthetic_derived_db(
         conn.execute(
             "INSERT INTO room_unit_comments(unit_id, trigger, voice_id, time, description, face_id, id) VALUES (?,?,?,?,?,?,?)",
             (103631, 1, 1, 0, "\u30eb\u30fc\u30e0\u30c6\u30b9\u30c8", 1, 10),
+        )
+        conn.execute(
+            "INSERT INTO room_unit_comments(unit_id, trigger, voice_id, time, description, face_id, id) VALUES (?,?,?,?,?,?,?)",
+            (103602, 2, 1, 0, "\u30eb\u30fc\u30e0\u30c02", 1, 11),
+        )
+        conn.execute(
+            "INSERT INTO unique_equipment_data(equipment_id, description, equipment_name) VALUES (?,?,?)",
+            (130360, "\u56fa\u6709\u88c5\u5099", "\u30c6\u30b9\u30c8\u88c5\u5099"),
         )
         # Skills + RF propagation
         conn.executemany(

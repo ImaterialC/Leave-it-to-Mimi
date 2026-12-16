@@ -1,17 +1,20 @@
-"""Strict XUnity.AutoTranslator (XUAT) line codec and [mimi:managed] header helpers."""
+"""Strict Kevga XUnity.AutoTranslator 5.2 line codec and [mimi:managed] header helpers."""
 
 from __future__ import annotations
 
 import re
+import subprocess
 from dataclasses import dataclass
 
 MIMI_MANAGED_PREFIX = "// [mimi:managed]"
 
 _LINE_SPLIT_RE = re.compile(r"\r\n|\n|\r")
 _DIRECTIVE_RE = re.compile(r"^#(set|unset|enable|disable)\s+(.*)$", re.IGNORECASE)
-_REGEX_LINE_RE = re.compile(r'^(sr|r):"((?:\\.|[^"\\])*)"="((?:\\.|[^"\\])*)"$')
 _REGEX_PREFIX_RE = re.compile(r"^(?:sr|r):", re.IGNORECASE)
 _HEX4_RE = re.compile(r"^[0-9a-fA-F]{4}$")
+
+# Exact .NET System.Text.RegularExpressions.Regex.Escape metacharacter set
+_DOTNET_REGEX_META = frozenset(r"\*+?|{[()^$.#")
 
 
 class XuatCodecError(ValueError):
@@ -30,6 +33,7 @@ class XuatLine:
     regex_kind: str = ""  # r | sr
     directive_name: str = ""
     directive_arg: str = ""
+    has_percent3d_escape: bool = False
     has_percent3d_hazard: bool = False
     error: str = ""
 
@@ -93,24 +97,152 @@ def _check_no_lone_surrogates(text: str) -> None:
             raise XuatCodecError(f"Lone surrogate code point U+{code:04X} is not allowed")
 
 
-def unescape_xuat_field(raw: str) -> tuple[str, bool]:
-    """Decode XUAT escapes (\\n, \\r, \\t, \\\\, \\=, \\uXXXX, uppercase %3D).
+def _read_translation_line_and_decode(line: str) -> tuple[str, str, str, str, bool] | None:
+    """Port of Kevga/XUnity.AutoTranslator TextHelper.ReadTranslationLineAndDecode.
 
-    Returns (decoded_text, had_percent3d_escape).
+    Returns (raw_key, decoded_key, raw_value, decoded_value, had_percent3d) or None if
+    the line has 0 or >1 unescaped '=' separators or an inline '//' before '='.
+    Raises XuatCodecError on invalid \\uXXXX escapes or lone surrogates.
     """
-    had_percent3d = "%3D" in raw
+    if not line:
+        return None
+
+    parts: list[str] = []
+    raw_eq_idx = -1
+    raw_end_idx = len(line)
+    buf: list[str] = []
+    escape_next = False
+    had_percent3d = False
+    i = 0
+    n = len(line)
+
+    while i < n:
+        c = line[i]
+        if escape_next:
+            if c == "=" or c == "\\":
+                buf.append(c)
+            elif c == "n":
+                buf.append("\n")
+            elif c == "r":
+                buf.append("\r")
+            elif c == "u":
+                if i + 4 < n and _HEX4_RE.match(line[i + 1 : i + 5]):
+                    code = int(line[i + 1 : i + 5], 16)
+                    if 0xD800 <= code <= 0xDBFF:
+                        if (
+                            i + 10 < n
+                            and line[i + 5 : i + 7] == "\\u"
+                            and _HEX4_RE.match(line[i + 7 : i + 11])
+                        ):
+                            low = int(line[i + 7 : i + 11], 16)
+                            if 0xDC00 <= low <= 0xDFFF:
+                                cp = 0x10000 + ((code - 0xD800) << 10) + (low - 0xDC00)
+                                buf.append(chr(cp))
+                                i += 10
+                                escape_next = False
+                                i += 1
+                                continue
+                        raise XuatCodecError(f"Unpaired high surrogate \\u{line[i + 1 : i + 5]}")
+                    if 0xDC00 <= code <= 0xDFFF:
+                        raise XuatCodecError(f"Unpaired low surrogate \\u{line[i + 1 : i + 5]}")
+                    buf.append(chr(code))
+                    i += 4
+                else:
+                    raise XuatCodecError(f"Invalid unicode escape in line: {line[:60]!r}")
+            else:
+                # Mirror Kevga TextHelper.cs default branch: preserve '\\' + c verbatim
+                # (including '\\t', '\\"', '\\d', '\\[', etc.)
+                buf.append("\\")
+                buf.append(c)
+            escape_next = False
+            i += 1
+            continue
+
+        if c == "\\":
+            escape_next = True
+            i += 1
+            continue
+
+        if c == "=":
+            if len(parts) >= 1:
+                # Mirror Kevga TextHelper.cs: >1 unescaped '=' drops the entire line
+                return None
+            parts.append("".join(buf))
+            buf.clear()
+            raw_eq_idx = i
+            i += 1
+            continue
+
+        if c == "%":
+            if i + 2 < n and line[i + 1] == "3" and line[i + 2] == "D":
+                buf.append("=")
+                had_percent3d = True
+                i += 3
+                continue
+            buf.append(c)
+            i += 1
+            continue
+
+        if c == "/":
+            if i + 1 < n and line[i + 1] == "/":
+                # Inline '//' comment terminates the line
+                parts.append("".join(buf))
+                raw_end_idx = i
+                if len(parts) == 2:
+                    dec_k, dec_v = parts[0], parts[1]
+                    _check_no_lone_surrogates(dec_k)
+                    _check_no_lone_surrogates(dec_v)
+                    return (
+                        line[:raw_eq_idx],
+                        dec_k,
+                        line[raw_eq_idx + 1 : raw_end_idx],
+                        dec_v,
+                        had_percent3d,
+                    )
+                return None
+            buf.append(c)
+            i += 1
+            continue
+
+        buf.append(c)
+        i += 1
+
+    # Dangling trailing backslash at EOF is dropped (matching TextHelper.cs)
+    if len(parts) != 1:
+        return None
+
+    parts.append("".join(buf))
+    dec_k, dec_v = parts[0], parts[1]
+    _check_no_lone_surrogates(dec_k)
+    _check_no_lone_surrogates(dec_v)
+    return (
+        line[:raw_eq_idx],
+        dec_k,
+        line[raw_eq_idx + 1 : raw_end_idx],
+        dec_v,
+        had_percent3d,
+    )
+
+
+def unescape_xuat_field(raw: str) -> tuple[str, bool]:
+    """Decode a single XUAT field matching Kevga TextHelper.ReadTranslationLineAndDecode.
+
+    Decodes \\\\, \\=, \\n, \\r, \\uXXXX, and uppercase %3D.
+    Preserves \\t and all unknown \\x sequences verbatim (\\ + x).
+    """
+    had_percent3d = False
     out: list[str] = []
     i = 0
     n = len(raw)
     while i < n:
         ch = raw[i]
-        if ch == "%" and raw[i : i + 3] == "%3D":
+        if ch == "%" and i + 2 < n and raw[i + 1] == "3" and raw[i + 2] == "D":
             out.append("=")
+            had_percent3d = True
             i += 3
             continue
         if ch == "\\":
             if i + 1 >= n:
-                # Mirror upstream TextHelper.cs: dangling single backslash at EOF is dropped.
                 break
             nxt = raw[i + 1]
             if nxt == "n":
@@ -118,9 +250,6 @@ def unescape_xuat_field(raw: str) -> tuple[str, bool]:
                 i += 2
             elif nxt == "r":
                 out.append("\r")
-                i += 2
-            elif nxt == "t":
-                out.append("\t")
                 i += 2
             elif nxt == "\\":
                 out.append("\\")
@@ -131,7 +260,6 @@ def unescape_xuat_field(raw: str) -> tuple[str, bool]:
             elif nxt == "u" and i + 6 <= n and _HEX4_RE.match(raw[i + 2 : i + 6]):
                 code = int(raw[i + 2 : i + 6], 16)
                 if 0xD800 <= code <= 0xDBFF:
-                    # Try combining valid UTF-16 surrogate pair
                     if (
                         i + 12 <= n
                         and raw[i + 6 : i + 8] == "\\u"
@@ -149,6 +277,7 @@ def unescape_xuat_field(raw: str) -> tuple[str, bool]:
                 out.append(chr(code))
                 i += 6
             else:
+                out.append("\\")
                 out.append(nxt)
                 i += 2
         else:
@@ -160,13 +289,20 @@ def unescape_xuat_field(raw: str) -> tuple[str, bool]:
 
 
 def escape_xuat_field(text: str, *, is_key: bool) -> str:
-    """Encode a decoded string safely for a standard XUAT Key=Value line."""
+    """Encode a decoded string safely for a standard XUAT Key=Value line.
+
+    Aligns with Kevga TextHelper.ReadTranslationLineAndDecode + Rule 01 (%3D for '=').
+    Rejects '//' (which TextHelper strips as an inline comment and cannot round-trip).
+    Leaves literal tab untouched because TextHelper does not decode '\\t'.
+    """
     _check_no_lone_surrogates(text)
     if is_key:
         if not text:
             raise XuatCodecError("XUAT key cannot be empty")
         if text.startswith("//") or text.startswith("#") or _REGEX_PREFIX_RE.match(text):
             raise XuatCodecError(f"XUAT key starts with reserved prefix: {text[:16]!r}")
+    if "//" in text:
+        raise XuatCodecError("XUAT field contains '//' which TextHelper treats as an inline comment")
     out: list[str] = []
     for ch in text:
         if ch == "\\":
@@ -175,13 +311,154 @@ def escape_xuat_field(text: str, *, is_key: bool) -> str:
             out.append("\\n")
         elif ch == "\r":
             out.append("\\r")
-        elif ch == "\t":
-            out.append("\\t")
         elif ch == "=":
             out.append("%3D")
         else:
             out.append(ch)
     return "".join(out)
+
+
+def dotnet_regex_escape(text: str) -> str:
+    """Escape a literal substring for .NET System.Text.RegularExpressions.Regex.
+
+    Escapes only .NET regex metacharacters (\\ * + ? | { [ ( ) ^ $ . #) and encodes
+    newlines/CR as \\n / \\r so generated patterns remain strictly single-line.
+    """
+    out: list[str] = []
+    for ch in text:
+        if ch == "\n":
+            out.append("\\n")
+        elif ch == "\r":
+            out.append("\\r")
+        elif ch in _DOTNET_REGEX_META:
+            out.append("\\" + ch)
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _encode_for_texthelper_regex(text: str) -> str:
+    """Encode a regex pattern or replacement so Kevga TextHelper decodes it back verbatim.
+
+    - Encodes '=' as '\\=' (preventing TextHelper lidx > 1 drop).
+    - Encodes raw '\\n' / '\\r' as '\\n' / '\\r'.
+    - Doubles backslashes that TextHelper would otherwise consume ('\\\\', '\\=', '\\n', '\\r',
+      '\\u' followed by 4 hex digits, or trailing '\\'), while leaving regex escapes like '\\d',
+      '\\[', '\\.' intact (since TextHelper preserves unknown '\\x' verbatim).
+    - Rejects '//' (which TextHelper treats as an inline comment).
+    """
+    _check_no_lone_surrogates(text)
+    if "//" in text:
+        raise XuatCodecError("XUAT regex contains '//' which TextHelper strips as an inline comment")
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "=":
+            out.append("\\=")
+            i += 1
+            continue
+        if ch == "\n":
+            out.append("\\n")
+            i += 1
+            continue
+        if ch == "\r":
+            out.append("\\r")
+            i += 1
+            continue
+        if ch == "\\":
+            if i + 1 >= n:
+                out.append("\\\\")
+                i += 1
+                continue
+            nxt = text[i + 1]
+            if nxt in ("\\", "=", "n", "r"):
+                out.append("\\\\")
+                i += 1
+                continue
+            if nxt == "u" and i + 6 <= n and _HEX4_RE.match(text[i + 2 : i + 6]):
+                out.append("\\\\")
+                i += 1
+                continue
+            out.append("\\")
+            i += 1
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def format_xuat_regex_line(kind: str, pattern: str, replacement: str) -> str:
+    """Serialize a safe, single-line XUAT r:/sr: rule matching Kevga TextHelper + RegexTranslation.
+
+    Does NOT apply bogus '\\"' escaping (RegexTranslation slices IndexOf('\"')..LastIndexOf('\"')).
+    Round-trip verifies through parse_xuat_line before returning.
+    """
+    k = kind.lower()
+    if k not in ("r", "sr"):
+        raise XuatCodecError(f"Unsupported regex kind: {kind!r}")
+    if not pattern:
+        raise XuatCodecError("XUAT regex pattern cannot be empty")
+    if "\n" in pattern or "\r" in pattern:
+        raise XuatCodecError("Regex pattern contains raw newline; encode as \\\\n before formatting")
+
+    enc_pat = _encode_for_texthelper_regex(pattern)
+    enc_rep = _encode_for_texthelper_regex(replacement)
+    if "\n" in enc_pat or "\r" in enc_pat or "\n" in enc_rep or "\r" in enc_rep:
+        raise XuatCodecError("Formatted regex line must be strictly single-line")
+
+    line = f'{k}:"{enc_pat}"="{enc_rep}"'
+    parsed = parse_xuat_line(line, 1)
+    if parsed.kind != "regex" or parsed.regex_kind != k:
+        raise XuatCodecError(f"Formatted regex failed round-trip parse: {parsed.error}")
+    if parsed.decoded_key != pattern or parsed.decoded_value != replacement:
+        raise XuatCodecError("Formatted regex failed exact round-trip decode")
+    return line
+
+
+def verify_dotnet_regex(pattern: str, *, use_powershell: bool = False) -> tuple[bool, str]:
+    """Verify regex compiles (Python baseline, plus optional .NET Regex compile check on Windows)."""
+    try:
+        re.compile(pattern)
+    except re.error as exc:
+        return False, f"Python regex error: {exc}"
+    if not use_powershell:
+        return True, ""
+    try:
+        proc = subprocess.run(
+            [
+                "powershell",
+                "-NoProfile",
+                "-NonInteractive",
+                "-Command",
+                "$p = [Console]::In.ReadToEnd(); [void][System.Text.RegularExpressions.Regex]::new($p)",
+            ],
+            input=pattern,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=10,
+            check=False,
+        )
+        if proc.returncode != 0:
+            err = (proc.stderr or proc.stdout).strip().splitlines()[0] if (proc.stderr or proc.stdout).strip() else "exit != 0"
+            return False, f".NET regex error: {err}"
+        return True, ""
+    except (OSError, subprocess.SubprocessError):
+        return True, ""
+
+
+def _slice_xuat_regex_quotes(text: str, *, label: str) -> str:
+    """Mirror Kevga RegexTranslation.cs quote slicing (IndexOf('\"')..LastIndexOf('\"'))."""
+    start_idx = text.find('"')
+    if start_idx == -1:
+        return text
+    start_idx += 1
+    end_idx = text.rfind('"')
+    if end_idx != start_idx - 1:
+        return text[start_idx:end_idx]
+    raise XuatCodecError(f"Regex {label} starts with '\"' without a closing '\"'")
 
 
 def find_unescaped_equals(line: str) -> int:
@@ -200,7 +477,7 @@ def find_unescaped_equals(line: str) -> int:
 
 
 def parse_xuat_line(raw_line: str, line_no: int) -> XuatLine:
-    """Parse a single physical line from a XUAT .txt file."""
+    """Parse a single physical line matching Kevga TextTranslationCache + TextHelper + RegexTranslation."""
     line = raw_line[1:] if line_no == 1 and raw_line.startswith("\ufeff") else raw_line
     stripped = line.strip()
     if not stripped:
@@ -223,67 +500,65 @@ def parse_xuat_line(raw_line: str, line_no: int) -> XuatLine:
         # Legacy section dividers like ---story_detail---
         return XuatLine(line_no=line_no, kind="comment", raw_line=line)
 
-    if _REGEX_PREFIX_RE.match(stripped):
-        rm = _REGEX_LINE_RE.match(stripped)
-        if rm:
-            return XuatLine(
-                line_no=line_no,
-                kind="regex",
-                raw_line=line,
-                regex_kind=rm.group(1).lower(),
-                raw_key=rm.group(2),
-                decoded_key=rm.group(2),
-                raw_value=rm.group(3),
-                decoded_value=rm.group(3),
-            )
-        # Fallback for PriconneRe-TL unquoted RHS regexes like: r:"^pattern$"=Replacement
-        if stripped.startswith(('r:"', 'sr:"')):
-            prefix, rest = stripped.split(":", 1)
-            eq_idx = rest.find('"=')
-            if eq_idx > 1:
-                pat = rest[1:eq_idx]
-                rep = rest[eq_idx + 2 :]
-                if rep.startswith('"') and rep.endswith('"') and len(rep) >= 2:
-                    rep = rep[1:-1]
-                return XuatLine(
-                    line_no=line_no,
-                    kind="regex",
-                    raw_line=line,
-                    regex_kind=prefix.lower(),
-                    raw_key=pat,
-                    decoded_key=pat,
-                    raw_value=rep,
-                    decoded_value=rep,
-                )
-        return XuatLine(
-            line_no=line_no,
-            kind="malformed",
-            raw_line=line,
-            error="Malformed regex translation line",
-        )
-
-    eq_pos = find_unescaped_equals(line)
-    if eq_pos <= 0:
-        return XuatLine(
-            line_no=line_no,
-            kind="malformed",
-            raw_line=line,
-            error="Missing '=' separator",
-        )
-
-    raw_key = line[:eq_pos]
-    raw_val = line[eq_pos + 1 :]
     try:
-        dec_key, key_p3d = unescape_xuat_field(raw_key)
-        dec_val, val_p3d = unescape_xuat_field(raw_val)
+        decoded = _read_translation_line_and_decode(line)
     except XuatCodecError as exc:
+        return XuatLine(
+            line_no=line_no,
+            kind="malformed",
+            raw_line=line,
+            error=str(exc),
+        )
+
+    if decoded is None:
+        return XuatLine(
+            line_no=line_no,
+            kind="malformed",
+            raw_line=line,
+            error="Missing or multiple unescaped '=' separator(s) (or '//' before '=')",
+        )
+
+    raw_key, dec_key, raw_val, dec_val, had_p3d = decoded
+    if not dec_key:
         return XuatLine(
             line_no=line_no,
             kind="malformed",
             raw_line=line,
             raw_key=raw_key,
             raw_value=raw_val,
-            error=str(exc),
+            error="Empty key",
+        )
+
+    # Kevga TextTranslationCache checks key.StartsWith("sr:") / "r:" AFTER TextHelper decode
+    if dec_key.startswith("sr:") or dec_key.startswith("r:"):
+        rkind = "sr" if dec_key.startswith("sr:") else "r"
+        key_body = dec_key[len(rkind) + 1 :]
+        val_body = dec_val
+        if val_body.startswith(f"{rkind}:"):
+            val_body = val_body[len(rkind) + 1 :]
+        try:
+            pat = _slice_xuat_regex_quotes(key_body, label="key")
+            rep = _slice_xuat_regex_quotes(val_body, label="value")
+        except XuatCodecError as exc:
+            return XuatLine(
+                line_no=line_no,
+                kind="malformed",
+                raw_line=line,
+                raw_key=raw_key,
+                raw_value=raw_val,
+                error=str(exc),
+            )
+        return XuatLine(
+            line_no=line_no,
+            kind="regex",
+            raw_line=line,
+            regex_kind=rkind,
+            raw_key=pat,
+            decoded_key=pat,
+            raw_value=rep,
+            decoded_value=rep,
+            has_percent3d_escape=had_p3d,
+            has_percent3d_hazard=False,
         )
 
     return XuatLine(
@@ -294,5 +569,6 @@ def parse_xuat_line(raw_line: str, line_no: int) -> XuatLine:
         decoded_key=dec_key,
         raw_value=raw_val,
         decoded_value=dec_val,
-        has_percent3d_hazard=key_p3d or val_p3d,
+        has_percent3d_escape=had_p3d,
+        has_percent3d_hazard=False,
     )

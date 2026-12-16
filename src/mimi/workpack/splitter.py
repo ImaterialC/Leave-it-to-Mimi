@@ -12,6 +12,8 @@ from mimi.config import SplitConfig
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.glossary_sync import GlossaryBundle
 from mimi.extract.text_utils import sanitize_filename
+from mimi.xuat.lookup_forms import compute_four_forms
+from mimi.xuat.patterns import load_pattern_rules, preflight_pattern_rules
 
 
 @dataclass(slots=True)
@@ -145,6 +147,16 @@ def _render_prompt_md(
     return "\n".join(lines)
 
 
+def _group_sort_key(record_group_key: str) -> tuple[str, int, str]:
+    if "|" in record_group_key:
+        prefix, tail = record_group_key.split("|", 1)
+        try:
+            return (prefix, int(tail), "")
+        except ValueError:
+            return (prefix, 0, tail)
+    return ("", 0, record_group_key)
+
+
 def split_workpacks(
     *,
     store: WorkspaceStore,
@@ -155,16 +167,19 @@ def split_workpacks(
     categories: list[str] | None = None,
     unit_ids: list[int] | None = None,
     limit: int | None = None,
+    pattern_rules_path: Path | None = None,
+    clean_stale: bool = False,
 ) -> SplitResult:
-    """Split target DB entries into coherent JSON workpacks and Web AI .prompt.md files."""
+    """Split target DB entries into deduplicated, sibling-paired JSON + Web AI .prompt.md packs."""
     target_statuses = [s.upper() for s in (statuses or ["UNTRANSLATED", "STALE", "FLAGGED"])]
     st_ph = ",".join("?" for _ in target_statuses)
 
     sql = f"""
         SELECT
             e.entry_id, e.source_table, e.record_key, e.field_path, e.category,
-            e.owner_scope, e.primary_unit_id, e.decoded_jp, e.source_sha256,
+            e.export_mode, e.owner_scope, e.primary_unit_id, e.decoded_jp, e.source_sha256,
             e.placeholders_json, e.tags_json, e.context_json,
+            e.record_group_key, e.field_order, e.key_collapsed_sha,
             COALESCE(t.status, 'UNTRANSLATED') AS tl_status,
             t.en_text AS prior_en,
             t.validation_json AS prior_validation
@@ -182,30 +197,125 @@ def split_workpacks(
         uid_ph = ",".join("?" for _ in unit_ids)
         sql += f" AND e.primary_unit_id IN ({uid_ph})"
         params.extend(unit_ids)
-    sql += " ORDER BY e.category, e.primary_unit_id, e.source_table, e.field_path, e.entry_id"
-    if limit and limit > 0:
-        sql += f" LIMIT {int(limit)}"
+    sql += " ORDER BY e.category, e.primary_unit_id, e.record_group_key, e.field_order, e.entry_id"
 
     rows = [dict(r) for r in store.conn.execute(sql, params).fetchall()]
+
+    # Exclude entries already covered by active verified pattern_rules.json rules
+    covered_ids: set[str] = set()
+    rules = load_pattern_rules(pattern_rules_path)
+    if rules:
+        known_shas = {
+            str(r[0])
+            for r in store.conn.execute(
+                "SELECT DISTINCT ce.form_trim_collapsed_sha FROM tl_corpus_entries ce "
+                "JOIN tl_corpus_files cf ON cf.file_id = ce.file_id "
+                "WHERE cf.ownership = 'UNMANAGED' AND ce.scope_json IS NULL"
+            ).fetchall()
+        }
+        for r in store.conn.execute(
+            "SELECT e.key_collapsed_sha FROM entries e JOIN translations t ON t.entry_id = e.entry_id "
+            "WHERE e.presence_status = 'ACTIVE' AND t.status IN ('SEEDED','DRAFT','REVIEWED','APPROVED')"
+        ).fetchall():
+            if r[0]:
+                known_shas.add(str(r[0]))
+        pf = preflight_pattern_rules(store=store, rules=rules, known_literal_shas=known_shas)
+        covered_ids = set(pf.covered_entry_ids.keys())
+
+    # Deduplicate by canonical key (4-form sha) or skill_action template, preserving all linked entries
+    dedup_map: dict[tuple[str, str], dict[str, Any]] = {}
+    dedup_rows: list[dict[str, Any]] = []
+    for r in rows:
+        if str(r["entry_id"]) in covered_ids:
+            continue
+        is_sa_rx = str(r.get("export_mode", "literal")) == "skill_action_regex"
+        if is_sa_rx:
+            canon = ("skill_action_regex", str(r["decoded_jp"]))
+        else:
+            ksha = str(r.get("key_collapsed_sha") or "") or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+            canon = ("literal", ksha)
+        link_obj = {"entry_id": str(r["entry_id"]), "source_sha256": str(r["source_sha256"])}
+        if canon in dedup_map:
+            dedup_map[canon]["_linked_entries"].append(link_obj)
+        else:
+            r["_linked_entries"] = [link_obj]
+            dedup_map[canon] = r
+            dedup_rows.append(r)
+
+    # Pre-load already-translated sibling fields by record_group_key for read-only context injection
+    rg_keys = {str(r["record_group_key"]) for r in dedup_rows if r.get("record_group_key")}
+    sibling_en_by_group: dict[str, dict[str, str]] = defaultdict(dict)
+    if rg_keys:
+        for r in store.conn.execute(
+            """
+            SELECT e.record_group_key, e.field_path, t.en_text
+            FROM entries e
+            JOIN translations t ON t.entry_id = e.entry_id
+            WHERE e.presence_status = 'ACTIVE'
+              AND t.status IN ('SEEDED', 'DRAFT', 'REVIEWED', 'APPROVED')
+              AND e.record_group_key != ''
+            """
+        ).fetchall():
+            rgk = str(r["record_group_key"])
+            if rgk in rg_keys and str(r["en_text"]).strip():
+                sibling_en_by_group[rgk][str(r["field_path"])] = str(r["en_text"]).strip()
+
     unit_rows = {
         int(r["unit_id"]): dict(r)
         for r in store.conn.execute("SELECT * FROM units").fetchall()
     }
 
-    # Group coherently by (category, primary_unit_id or source_table)
-    groups: dict[tuple[str, int | None, str], list[dict[str, Any]]] = defaultdict(list)
-    for r in rows:
+    # Build atomic sibling bundles per (category, uid, grp_label, record_group_key)
+    bundles_by_group: dict[tuple[str, int | None, str], dict[str, list[dict[str, Any]]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
+    for r in dedup_rows:
         uid = int(r["primary_unit_id"]) if r["primary_unit_id"] is not None else None
         grp_label = (
             unit_rows[uid]["file_stem"]
             if uid is not None and uid in unit_rows
-            else str(r["source_table"])
+            else str(r["category"])
         )
-        groups[(str(r["category"]), uid, grp_label)].append(r)
+        rgk = str(r.get("record_group_key") or f"{r['source_table']}|{r['record_key']}")
+        bundles_by_group[(str(r["category"]), uid, grp_label)][rgk].append(r)
+
+    # Apply --limit AFTER cross-table sibling grouping at atomic bundle boundaries
+    ordered_group_bundles: list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]] = []
+    remaining = int(limit) if limit and limit > 0 else None
+    for grp_key in sorted(bundles_by_group.keys(), key=lambda x: (x[0], x[2])):
+        rg_dict = bundles_by_group[grp_key]
+        selected_bundles: list[list[dict[str, Any]]] = []
+        for rgk in sorted(rg_dict.keys(), key=_group_sort_key):
+            bundle = sorted(
+                rg_dict[rgk],
+                key=lambda x: (int(x.get("field_order") or 0), str(x["entry_id"])),
+            )
+            if remaining is not None:
+                if remaining <= 0:
+                    break
+                if len(bundle) > remaining and (selected_bundles or ordered_group_bundles):
+                    remaining = 0
+                    break
+                remaining -= len(bundle)
+            selected_bundles.append(bundle)
+        if selected_bundles:
+            ordered_group_bundles.append((grp_key, selected_bundles))
+        if remaining is not None and remaining <= 0:
+            break
 
     wp_root = workpack_dir / "workpacks"
     wp_root.mkdir(parents=True, exist_ok=True)
     (workpack_dir / "responses").mkdir(parents=True, exist_ok=True)
+
+    # Prune ONLY VALIDATED stale workpack files when clean_stale=True (preserve OPEN/IMPORTED/repair)
+    if clean_stale:
+        for r in store.conn.execute(
+            "SELECT json_path, prompt_path FROM workpacks WHERE status = 'VALIDATED'"
+        ).fetchall():
+            for p_str in (r["json_path"], r["prompt_path"]):
+                p = Path(str(p_str))
+                if p.is_file():
+                    p.unlink(missing_ok=True)
 
     now = utc_now_iso()
     manifest_items: list[dict[str, Any]] = []
@@ -213,22 +323,23 @@ def split_workpacks(
     total_packed = 0
 
     with store.transaction() as conn:
-        for (cat, uid, grp_label), items in sorted(groups.items(), key=lambda x: (x[0][0], x[0][2])):
-            # Chunk by max_entries_per_batch and max_jp_chars_per_batch
+        for (cat, uid, grp_label), bundles in ordered_group_bundles:
+            # Chunk by whole sibling bundle so sibling fields never split across workpacks
             chunks: list[list[dict[str, Any]]] = []
             cur_chunk: list[dict[str, Any]] = []
             cur_chars = 0
-            for item in items:
-                jp_len = len(str(item["decoded_jp"]))
+            for bundle in bundles:
+                b_len = len(bundle)
+                b_chars = sum(len(str(it["decoded_jp"])) for it in bundle)
                 if cur_chunk and (
-                    len(cur_chunk) >= split_config.max_entries_per_batch
-                    or cur_chars + jp_len > split_config.max_jp_chars_per_batch
+                    len(cur_chunk) + b_len > split_config.max_entries_per_batch
+                    or cur_chars + b_chars > split_config.max_jp_chars_per_batch
                 ):
                     chunks.append(cur_chunk)
                     cur_chunk = []
                     cur_chars = 0
-                cur_chunk.append(item)
-                cur_chars += jp_len
+                cur_chunk.extend(bundle)
+                cur_chars += b_chars
             if cur_chunk:
                 chunks.append(cur_chunk)
 
@@ -265,20 +376,32 @@ def split_workpacks(
                             val_errs = [str(e.get("message", "")) for e in vdata.get("errors", [])]
                         except json.JSONDecodeError:
                             pass
+                    ctx = json.loads(str(item["context_json"]))
+                    rgk = str(item.get("record_group_key") or "")
+                    sib_map = sibling_en_by_group.get(rgk)
+                    if sib_map:
+                        other_sibs = {
+                            k: v for k, v in sib_map.items() if k != str(item["field_path"])
+                        }
+                        if other_sibs:
+                            ctx["sibling_en"] = other_sibs
                     packed_entries.append(
                         {
                             "entry_id": str(item["entry_id"]),
                             "source_table": str(item["source_table"]),
                             "record_key": str(item["record_key"]),
+                            "record_group_key": rgk,
                             "field_path": str(item["field_path"]),
                             "jp": str(item["decoded_jp"]),
                             "source_sha256": str(item["source_sha256"]),
+                            "linked_entry_count": len(item.get("_linked_entries", [])),
                             "placeholders": json.loads(str(item["placeholders_json"])),
                             "tags": json.loads(str(item["tags_json"])),
-                            "context": json.loads(str(item["context_json"])),
+                            "context": ctx,
                             "prior_en": str(item["prior_en"] or ""),
                             "validation_errors": val_errs,
                             "en": "",
+                            "_linked_entries": item.get("_linked_entries", []),
                         }
                     )
 
@@ -294,8 +417,11 @@ def split_workpacks(
                     for term in glossary.match_relevant_terms([e["jp"] for e in packed_entries])[:60]
                 ]
 
+                public_entries = [
+                    {k: v for k, v in e.items() if k != "_linked_entries"} for e in packed_entries
+                ]
                 workpack_obj = {
-                    "schema_version": 1,
+                    "schema_version": 2,
                     "workpack_id": wp_id,
                     "category": cat,
                     "unit_id": uid,
@@ -303,7 +429,7 @@ def split_workpacks(
                     "speaker_profile": speaker_profile,
                     "relevant_glossary": relevant_glossary,
                     "created_at": now,
-                    "entries": packed_entries,
+                    "entries": public_entries,
                 }
 
                 json_path = cat_dir / f"{wp_id}.workpack.json"
@@ -332,8 +458,17 @@ def split_workpacks(
                 )
                 conn.execute("DELETE FROM workpack_items WHERE workpack_id = ?", (wp_id,))
                 conn.executemany(
-                    "INSERT INTO workpack_items(workpack_id, entry_id, source_sha256) VALUES (?, ?, ?)",
-                    [(wp_id, e["entry_id"], e["source_sha256"]) for e in packed_entries],
+                    "INSERT INTO workpack_items(workpack_id, entry_id, source_sha256, linked_entries_json) "
+                    "VALUES (?, ?, ?, ?)",
+                    [
+                        (
+                            wp_id,
+                            e["entry_id"],
+                            e["source_sha256"],
+                            json.dumps(e["_linked_entries"], ensure_ascii=False),
+                        )
+                        for e in packed_entries
+                    ],
                 )
 
                 manifest_items.append(
