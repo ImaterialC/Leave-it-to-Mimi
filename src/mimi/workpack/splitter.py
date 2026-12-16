@@ -22,6 +22,8 @@ class SplitResult:
     entries_packed: int
     manifest_path: str
     workpack_ids: list[str] = field(default_factory=list)
+    skipped_skill_action_regex: int = 0
+    warnings: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -29,6 +31,8 @@ class SplitResult:
             "entries_packed": self.entries_packed,
             "manifest_path": self.manifest_path,
             "workpack_ids": self.workpack_ids,
+            "skipped_skill_action_regex": self.skipped_skill_action_regex,
+            "warnings": self.warnings,
         }
 
 
@@ -169,6 +173,7 @@ def split_workpacks(
     limit: int | None = None,
     pattern_rules_path: Path | None = None,
     clean_stale: bool = False,
+    include_skill_action_regex: bool = False,
 ) -> SplitResult:
     """Split target DB entries into deduplicated, sibling-paired JSON + Web AI .prompt.md packs."""
     target_statuses = [s.upper() for s in (statuses or ["UNTRANSLATED", "STALE", "FLAGGED"])]
@@ -225,11 +230,15 @@ def split_workpacks(
     # Deduplicate by canonical key (4-form sha) or skill_action template, preserving all linked entries
     dedup_map: dict[tuple[str, str], dict[str, Any]] = {}
     dedup_rows: list[dict[str, Any]] = []
+    skipped_skill_action_regex = 0
     for r in rows:
         if str(r["entry_id"]) in covered_ids:
             continue
         is_sa_rx = str(r.get("export_mode", "literal")) == "skill_action_regex"
         if is_sa_rx:
+            if not include_skill_action_regex:
+                skipped_skill_action_regex += 1
+                continue
             canon = ("skill_action_regex", str(r["decoded_jp"]))
         else:
             ksha = str(r.get("key_collapsed_sha") or "") or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
@@ -241,6 +250,15 @@ def split_workpacks(
             r["_linked_entries"] = [link_obj]
             dedup_map[canon] = r
             dedup_rows.append(r)
+
+    warnings: list[str] = []
+    if not include_skill_action_regex and skipped_skill_action_regex > 0:
+        warnings.append(
+            f"Skipped {skipped_skill_action_regex} skill_action_regex entry/entries: "
+            "skill_action regex workpack generation is disabled by default until multi-action "
+            "_detailTextList assembly parity is verified; pass --include-skill-action-regex "
+            "to opt in (see docs/ledger/PLUGINS_AND_SKILL_HOOKS.md)."
+        )
 
     # Pre-load already-translated sibling fields by record_group_key for read-only context injection
     rg_keys = {str(r["record_group_key"]) for r in dedup_rows if r.get("record_group_key")}
@@ -492,6 +510,9 @@ def split_workpacks(
             {
                 "generated_at": now,
                 "statuses_included": target_statuses,
+                "include_skill_action_regex": include_skill_action_regex,
+                "skipped_skill_action_regex": skipped_skill_action_regex,
+                "warnings": warnings,
                 "workpack_count": len(manifest_items),
                 "total_entries": total_packed,
                 "workpacks": manifest_items,
@@ -507,4 +528,6 @@ def split_workpacks(
         entries_packed=total_packed,
         manifest_path=str(manifest_path),
         workpack_ids=wp_ids,
+        skipped_skill_action_regex=skipped_skill_action_regex,
+        warnings=warnings,
     )

@@ -163,7 +163,7 @@ def test_min_status_orphan_pruning_and_sync_edits_blocks_regex_and_deletion(synt
         export_translations(
             store=store, tl_root=tl_root, tl_text_dir=cfg.tl_text_dir,
             staging_dir=cfg.staging_dir, archive_dir=cfg.archive_dir,
-            min_status="REVIEWED", apply_to_tl=True,
+            min_status="REVIEWED", apply_to_tl=True, include_skill_action_regex=True,
         )
         managed_files = store.conn.execute("SELECT rel_path FROM managed_files").fetchall()
         assert managed_files
@@ -173,7 +173,7 @@ def test_min_status_orphan_pruning_and_sync_edits_blocks_regex_and_deletion(synt
         strict = export_translations(
             store=store, tl_root=tl_root, tl_text_dir=cfg.tl_text_dir,
             staging_dir=cfg.staging_dir, archive_dir=cfg.archive_dir,
-            min_status="APPROVED", apply_to_tl=True,
+            min_status="APPROVED", apply_to_tl=True, include_skill_action_regex=True,
         )
         assert strict.orphans_pruned == 0
         assert any("Preserved" in warning for warning in strict.warnings)
@@ -181,7 +181,7 @@ def test_min_status_orphan_pruning_and_sync_edits_blocks_regex_and_deletion(synt
         pruned = export_translations(
             store=store, tl_root=tl_root, tl_text_dir=cfg.tl_text_dir,
             staging_dir=cfg.staging_dir, archive_dir=cfg.archive_dir,
-            min_status="REVIEWED", apply_to_tl=True,
+            min_status="REVIEWED", apply_to_tl=True, include_skill_action_regex=True,
         )
         assert pruned.orphans_pruned == len(managed_files)
 
@@ -191,7 +191,7 @@ def test_min_status_orphan_pruning_and_sync_edits_blocks_regex_and_deletion(synt
         export_translations(
             store=store, tl_root=tl_root, tl_text_dir=cfg.tl_text_dir,
             staging_dir=cfg.staging_dir, archive_dir=cfg.archive_dir,
-            min_status="REVIEWED", apply_to_tl=True,
+            min_status="REVIEWED", apply_to_tl=True, include_skill_action_regex=True,
         )
         index_priconnere_tl(store=store, tl_text_dir=cfg.tl_text_dir)
         unit_file = next(

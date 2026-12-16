@@ -192,8 +192,12 @@ def build_skill_action_regex(
 ) -> str | None:
     """Convert parameterized skill_action JP/EN ({0}, {1}, ...) into a Kevga-safe XUAT r: rule.
 
+    Single-row template only (no multi-action _detailTextList grouping; opt-in via
+    --include-skill-action-regex). Key normalization aligns with verified plugin IL:
+    - Strips U+3000 (PriconneTLFixup.dll SkillPopupPatch.Postfix).
+    - Strips '\\n' by default (PriconneSkillTLFixup.dll SkillTranslationPatch.Prefix)
+      or emits '\\n?' when allow_vertical_wrap=True, while preserving '\\r'.
     - Uses .NET-safe dotnet_regex_escape (never Python re.escape).
-    - Handles multiline templates safely on a single physical line.
     - Handles repeated placeholders (e.g. {0} appearing twice) via backreference \\<g>.
     - Uses tightened grouped-number capture that rejects bare commas / malformed groupings.
     - Uses ${N} syntax in replacements so adjacent digits never misparse ($10 vs ${1}0).
@@ -211,11 +215,14 @@ def build_skill_action_regex(
 
     for i, part in enumerate(jp_parts):
         if i % 2 == 0:
-            escaped = dotnet_regex_escape(part)
+            norm_part = part.replace("\u3000", "")
+            if not allow_vertical_wrap:
+                norm_part = norm_part.replace("\n", "")
+            escaped = dotnet_regex_escape(norm_part)
             if allow_vertical_wrap:
                 escaped = escaped.replace("\\n", "\\n?")
             pattern_chunks.append(escaped)
-            sample_chunks.append(part)
+            sample_chunks.append(norm_part)
         else:
             if part in idx_to_group:
                 # Repeated placeholder in same template: backreference the first capture group
@@ -227,6 +234,10 @@ def build_skill_action_regex(
                 pattern_chunks.append(SKILL_NUMBER_CAPTURE)
                 sample_vals[part] = str(100 + group_num)
                 sample_chunks.append(sample_vals[part])
+
+    # Refuse bare-number wildcard regexes if normalization leaves zero literal text
+    if not any(sample_chunks[idx] for idx in range(0, len(sample_chunks), 2)):
+        return None
 
     pattern_chunks.append("$")
     pattern = "".join(pattern_chunks)
@@ -240,6 +251,9 @@ def build_skill_action_regex(
         comp = re.compile(pattern)
         if not comp.fullmatch(sample_str):
             return None
+        if allow_vertical_wrap and "\n" in sample_str:
+            if not comp.fullmatch(sample_str.replace("\n", "")):
+                return None
     except re.error:
         return None
 

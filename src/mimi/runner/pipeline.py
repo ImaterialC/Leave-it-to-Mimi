@@ -41,6 +41,7 @@ def run_full_pipeline(
     apply_to_tl: bool = False,
     retire_duplicates: str = "none",
     copy_snapshot: bool = False,
+    include_skill_action_regex: bool = False,
 ) -> dict[str, Any]:
     """Execute extract -> index -> seed -> split -> env-init -> [agent-cli -> import/repair -> export -> audit]."""
     results: dict[str, Any] = {"backend": backend_name}
@@ -83,6 +84,7 @@ def run_full_pipeline(
         limit=limit,
         pattern_rules_path=cfg.pattern_rules_path,
         clean_stale=True,
+        include_skill_action_regex=include_skill_action_regex,
     )
     results["split"] = split_res.to_dict()
     results["env"] = build_translation_environment(
@@ -127,6 +129,7 @@ def run_full_pipeline(
             unit_ids=unit_ids,
             pattern_rules_path=cfg.pattern_rules_path,
             clean_stale=False,
+            include_skill_action_regex=include_skill_action_regex,
         )
         if rep_split.workpacks_created == 0:
             break
@@ -171,6 +174,7 @@ def run_full_pipeline(
         apply_to_tl=apply_to_tl,
         stage=not apply_to_tl,
         retire_duplicates=retire_duplicates,
+        include_skill_action_regex=include_skill_action_regex,
     )
     results["export"] = exp_res.to_dict()
 
@@ -199,6 +203,7 @@ def run_finish_pipeline(
     categories: list[str] | None = None,
     apply_to_tl: bool = False,
     retire_duplicates: str = "none",
+    include_skill_action_regex: bool = False,
 ) -> dict[str, Any]:
     """One-click finish after parallel Web AI sessions: import -> export -> audit."""
     glossary = load_and_sync_glossary(
@@ -226,6 +231,7 @@ def run_finish_pipeline(
         apply_to_tl=apply_to_tl,
         stage=not apply_to_tl,
         retire_duplicates=retire_duplicates,
+        include_skill_action_regex=include_skill_action_regex,
     )
     out: dict[str, Any] = {
         "import": imp_res.to_dict(),

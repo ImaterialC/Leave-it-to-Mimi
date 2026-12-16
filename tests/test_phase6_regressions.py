@@ -31,10 +31,12 @@ from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.ownership import ExportConflictError
 from mimi.xuat.patterns import (
     SKILL_NUMBER_CAPTURE,
+    PatternRule,
     build_skill_action_regex,
     load_pattern_rules,
     preflight_pattern_rules,
 )
+from mimi.xuat.seeder import seed_from_corpus
 from mimi.xuat.simulator import simulate_xuat_load
 
 
@@ -123,7 +125,19 @@ def test_dotnet_literal_escape_and_skill_number_regex_rules() -> None:
     assert not re.fullmatch(SKILL_NUMBER_CAPTURE, "12,34")
     assert re.fullmatch(SKILL_NUMBER_CAPTURE, "1,234")
     multiline = build_skill_action_regex("Line 1\nLine {0}", "Line")
-    assert multiline is not None and "\n" not in multiline and "\\n" in multiline
+    assert multiline is not None
+    parsed_default = parse_xuat_line(multiline, 1)
+    assert parsed_default.kind == "regex"
+    assert re.search(parsed_default.decoded_key, "Line 1Line 100")
+    assert not re.search(parsed_default.decoded_key, "Line 1\nLine 100")
+    wrapped = build_skill_action_regex("Line 1\nLine {0}", "Line", allow_vertical_wrap=True)
+    assert wrapped is not None
+    parsed_wrapped = parse_xuat_line(wrapped, 1)
+    assert parsed_wrapped.kind == "regex"
+    assert "\\n?" in parsed_wrapped.decoded_key
+    assert re.search(parsed_wrapped.decoded_key, "Line 1Line 100")
+    assert re.search(parsed_wrapped.decoded_key, "Line 1\nLine 100")
+    assert build_skill_action_regex("\u3000{0}\n{1}", "Bare numbers") is None
 
 
 def test_simulator_duplicate_regex_original_is_first_wins(tmp_path: Path) -> None:
@@ -174,7 +188,130 @@ def test_refactor_cli_flags_and_global_flag_order() -> None:
     assert staged.stage and staged.retire_duplicates == "all"
     effective = parser.parse_args(["effective-map", "--staged"])
     assert effective.command == "effective-map" and effective.staged
+    for command in ("split", "export", "effective-map", "run", "finish"):
+        args = parser.parse_args([command, "--include-skill-action-regex"])
+        assert args.include_skill_action_regex
     assert set(parser._subparsers._group_actions[0].choices["run"]._option_string_actions["--backend"].choices) == {"prepare", "agent-cli"}
+
+
+def test_skill_action_regex_is_opt_in_for_split_export_and_simulation(synthetic_env) -> None:
+    cfg, derived_db, tl_root = synthetic_env
+    with WorkspaceStore(cfg.workspace_db_path) as store:
+        glossary = load_and_sync_glossary(store, priconne_tl_root=tl_root)
+        extract_derived_db(
+            store=store, derived_db_path=derived_db,
+            schema_path=cfg.extraction_schema_path, glossary=glossary,
+        )
+        index_priconnere_tl(store=store, tl_text_dir=cfg.tl_text_dir)
+        seed_from_corpus(store)
+        skill_regex_row = store.conn.execute(
+            "SELECT entry_id FROM entries WHERE source_table='skill_action' AND export_mode='skill_action_regex' LIMIT 1"
+        ).fetchone()
+        assert skill_regex_row is not None
+        regex_entry_id = str(skill_regex_row["entry_id"])
+
+        split_default = split_workpacks(
+            store=store, workpack_dir=cfg.workpack_dir, glossary=glossary,
+            split_config=cfg.split, categories=["Skills"],
+        )
+        manifest = json.loads(Path(split_default.manifest_path).read_text(encoding="utf-8"))
+        assert split_default.skipped_skill_action_regex > 0
+        assert any("--include-skill-action-regex" in warning for warning in split_default.warnings)
+        assert manifest["skipped_skill_action_regex"] == split_default.skipped_skill_action_regex
+        assert manifest["warnings"] == split_default.warnings
+        assert store.conn.execute(
+            "SELECT 1 FROM entries WHERE entry_id=? AND export_mode='skill_action_regex'", (regex_entry_id,)
+        ).fetchone() is not None
+        assert store.conn.execute(
+            "SELECT 1 FROM translations t JOIN entries e USING(entry_id) "
+            "WHERE e.source_table='skill_data' AND e.field_path IN ('name','description') "
+            "AND t.status='SEEDED' LIMIT 1"
+        ).fetchone() is not None
+
+        split_opt_in = split_workpacks(
+            store=store, workpack_dir=cfg.workpack_dir, glossary=glossary,
+            split_config=cfg.split, categories=["Skills"], include_skill_action_regex=True,
+        )
+        assert split_opt_in.skipped_skill_action_regex == 0
+        assert store.conn.execute(
+            "SELECT 1 FROM workpack_items WHERE entry_id=?", (regex_entry_id,)
+        ).fetchone() is not None
+
+        regex_rows = store.conn.execute(
+            "SELECT entry_id, source_sha256 FROM entries WHERE source_table='skill_action' "
+            "AND export_mode='skill_action_regex' AND presence_status='ACTIVE'"
+        ).fetchall()
+        assert regex_rows
+        for row in regex_rows:
+            store.upsert_translation(
+                entry_id=str(row["entry_id"]), source_sha256=str(row["source_sha256"]),
+                en_text="Translated skill {0}", status="REVIEWED", origin="test", commit=True,
+            )
+        curated = PatternRule(
+            rule_id="test_curated_skill", kind="r", pattern="^\\u30b3\\u30b9\\u30e2\\u30d6\\u30eb\\u30fc$",
+            replacement="Curated skill", target_tables=("skill_data",),
+        )
+        literal_rows = store.conn.execute(
+            "SELECT entry_id, source_sha256 FROM entries WHERE source_table='skill_data' "
+            "AND field_path IN ('name','description') AND presence_status='ACTIVE'"
+        ).fetchall()
+        for row in literal_rows:
+            store.upsert_translation(
+                entry_id=str(row["entry_id"]), source_sha256=str(row["source_sha256"]),
+                en_text="Skill literal", status="REVIEWED", origin="test", commit=True,
+            )
+
+        plans, _skipped, warnings, _ownership = build_export_plans(
+            store=store, min_status="REVIEWED", pattern_rules=[curated],
+        )
+        combined = "\n".join(plan.content for plan in plans)
+        assert "skill_action_regex" in " ".join(warnings)
+        assert "--include-skill-action-regex" in " ".join(warnings)
+        assert "Curated skill" in combined
+        assert "Skill literal" in combined
+        assert "Translated skill" not in combined
+
+        dry_export = export_translations(
+            store=store, tl_root=tl_root, tl_text_dir=cfg.tl_text_dir,
+            staging_dir=cfg.staging_dir, archive_dir=cfg.archive_dir,
+            min_status="REVIEWED", dry_run=True,
+        )
+        stage_export = export_translations(
+            store=store, tl_root=tl_root, tl_text_dir=cfg.tl_text_dir,
+            staging_dir=cfg.staging_dir, archive_dir=cfg.archive_dir,
+            min_status="REVIEWED", stage=True,
+        )
+        apply_export = export_translations(
+            store=store, tl_root=tl_root, tl_text_dir=cfg.tl_text_dir,
+            staging_dir=cfg.staging_dir, archive_dir=cfg.archive_dir,
+            min_status="REVIEWED", apply_to_tl=True,
+        )
+        for result in (dry_export, stage_export, apply_export):
+            assert any("--include-skill-action-regex" in warning for warning in result.warnings)
+        assert dry_export.dry_run and not dry_export.applied and not dry_export.staged
+        assert stage_export.staged and not stage_export.applied
+        assert apply_export.applied and not apply_export.staged
+        for output in (cfg.staging_dir / "0_MasterDB", cfg.tl_text_dir / "0_MasterDB"):
+            if output.is_dir():
+                assert not any(
+                    line.startswith(("r:", "sr:"))
+                    for path in output.rglob("*.txt")
+                    for line in path.read_text(encoding="utf-8").splitlines()
+                    if "skill_action" in str(path)
+                )
+
+        opt_in_plans, _skipped, _warnings, _ownership = build_export_plans(
+            store=store, min_status="REVIEWED", pattern_rules=[curated],
+            include_skill_action_regex=True,
+        )
+        opt_in_combined = "\n".join(plan.content for plan in opt_in_plans)
+        assert "Translated skill ${1}" in opt_in_combined
+        overlay = {plan.rel_path: plan.content for plan in opt_in_plans}
+        simulated = simulate_xuat_load(cfg.tl_text_dir, overlay_files=overlay)
+        assert any(
+            rep == "Translated skill ${1}"
+            for _kind, rep, _rel, _ln in simulated.registered_regexes.values()
+        )
 
 
 def test_chara_story_regex_requires_ascii_numbers_and_group1_dictionary(synthetic_env) -> None:

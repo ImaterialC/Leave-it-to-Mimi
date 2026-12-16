@@ -121,6 +121,7 @@ def build_export_plans(
     pattern_rules: list[PatternRule] | None = None,
     allow_vertical_wrap: bool = False,
     verify_dotnet: bool = False,
+    include_skill_action_regex: bool = False,
 ) -> tuple[list[ExportFilePlan], int, list[str], OwnershipPlan]:
     """Compile eligible translations from mimi.db into deterministic Text/0_MasterDB/ plans.
 
@@ -136,6 +137,7 @@ def build_export_plans(
         allowed_statuses=allowed_statuses,
         pattern_rules=pattern_rules,
         verify_dotnet=verify_dotnet,
+        include_skill_action_regex=include_skill_action_regex,
     )
 
     cat_filter = set(categories) if categories else None
@@ -188,6 +190,8 @@ def build_export_plans(
                 continue
 
             if item.kind == "skill_action_regex":
+                if not include_skill_action_regex:
+                    continue
                 rule_line = build_skill_action_regex(
                     item.decoded_jp,
                     item.en_text,
@@ -300,6 +304,7 @@ def export_translations(
     retire_duplicates: str = "none",  # "none" | "identical" | "all"
     allow_vertical_wrap: bool = False,
     verify_dotnet: bool = False,
+    include_skill_action_regex: bool = False,
 ) -> ExportResult:
     """Export translations to dry-run preview, staging, or full Text/0_MasterDB/ apply.
 
@@ -326,6 +331,7 @@ def export_translations(
         pattern_rules=rules,
         allow_vertical_wrap=allow_vertical_wrap,
         verify_dotnet=verify_dotnet,
+        include_skill_action_regex=include_skill_action_regex,
     )
     run_id = _make_run_id()
     total_entries = sum(p.entry_count for p in plans)
