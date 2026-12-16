@@ -30,6 +30,8 @@ Exports use `Text/0_MasterDB/` as the managed root:
 
 Use `mimi export --dry-run` for a zero-write preview. `mimi export --stage` writes only to `out/xuat/0_MasterDB/`. `mimi export --apply` writes the complete managed tree into PriconneRe-TL and rejects partial `--category` or `--unit` filters. Duplicate retirement is strictly opt-in: `--retire-duplicates identical` retires identical translations, while `--retire-duplicates all` also retires conflicting translations. The default is `none`.
 
+`skill_action` regex splitting and export are disabled by default because shipped plugins concatenate multiple actions before translation; single-row templates may not match that runtime behavior. After reviewing `docs/ledger/PLUGINS_AND_SKILL_HOOKS.md`, opt in with `--include-skill-action-regex` on `split`, `export`, `effective-map`, `run`, or `finish`.
+
 `mimi effective-map --staged` simulates Kevga XUAT 5.2 file precedence and reports effective translation changes and blocked duplicate regexes.
 
 ## Commands

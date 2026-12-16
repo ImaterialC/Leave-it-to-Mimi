@@ -87,6 +87,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_split.add_argument("--limit", type=int, default=None, help="Maximum entries to pack (applied after sibling grouping)")
     p_split.add_argument("--max-entries", type=int, default=None, help="Max entries per batch")
     p_split.add_argument("--clean-stale", action="store_true", help="Prune VALIDATED stale workpack files")
+    p_split.add_argument(
+        "--include-skill-action-regex",
+        action="store_true",
+        help="Opt in to packing skill_action_regex template entries (disabled by default)",
+    )
 
     sub.add_parser("env-init", help="Generate self-contained workspace/ (AGENTS.md, GEMINI.md, rules, glossary, prompts)")
 
@@ -119,10 +124,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_exp.add_argument("--allow-vertical-wrap", action="store_true", help="Allow \\n? in skill_action regexes")
     p_exp.add_argument("--verify-dotnet", action="store_true", help="Verify generated regexes with .NET Regex")
+    p_exp.add_argument(
+        "--include-skill-action-regex",
+        action="store_true",
+        help="Opt in to exporting single-row skill_action_regex rules (disabled by default)",
+    )
 
     p_eff = sub.add_parser("effective-map", help="Simulate Kevga XUAT 5.2 load order and diff effective translations")
     p_eff.add_argument("--staged", action="store_true", help="Overlay staged out/xuat/0_MasterDB/ files")
     p_eff.add_argument("--min-status", type=str, default="REVIEWED", choices=["SEEDED", "DRAFT", "REVIEWED", "APPROVED"])
+    p_eff.add_argument(
+        "--include-skill-action-regex",
+        action="store_true",
+        help="Opt in to including skill_action_regex rules when simulating without --staged",
+    )
 
     p_undo = sub.add_parser("undo", help="Revert an export/retirement run (LIFO) or selectively restore one file")
     p_undo.add_argument("--list", action="store_true", dest="list_runs", help="List recorded archive/export runs")
@@ -154,6 +169,11 @@ def build_parser() -> argparse.ArgumentParser:
         default="none",
         choices=["none", "identical", "all"],
     )
+    p_run.add_argument(
+        "--include-skill-action-regex",
+        action="store_true",
+        help="Opt in to skill_action_regex workpacks and export (disabled by default)",
+    )
 
     p_fin = sub.add_parser("finish", help="Finish Web AI workflow: import -> export -> audit")
     p_fin.add_argument("--responses-dir", type=Path, default=None)
@@ -164,6 +184,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=str,
         default="none",
         choices=["none", "identical", "all"],
+    )
+    p_fin.add_argument(
+        "--include-skill-action-regex",
+        action="store_true",
+        help="Opt in to exporting skill_action_regex rules (disabled by default)",
     )
 
     return parser
@@ -260,6 +285,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     limit=args.limit,
                     pattern_rules_path=cfg.pattern_rules_path,
                     clean_stale=args.clean_stale,
+                    include_skill_action_regex=args.include_skill_action_regex,
                 )
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0
@@ -383,6 +409,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     retire_duplicates=args.retire_duplicates,
                     allow_vertical_wrap=args.allow_vertical_wrap,
                     verify_dotnet=args.verify_dotnet,
+                    include_skill_action_regex=args.include_skill_action_regex,
                 )
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0
@@ -403,6 +430,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         store=store,
                         min_status=args.min_status,
                         pattern_rules=rules,
+                        include_skill_action_regex=args.include_skill_action_regex,
                     )
                     for p in plans:
                         overlay[p.rel_path] = p.content
@@ -472,6 +500,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     apply_to_tl=args.apply,
                     retire_duplicates=args.retire_duplicates,
                     copy_snapshot=args.copy_snapshot,
+                    include_skill_action_regex=args.include_skill_action_regex,
                 )
                 _emit(res, as_json=args.as_json)
                 return 0
@@ -484,6 +513,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     categories=_parse_csv(args.category),
                     apply_to_tl=args.apply,
                     retire_duplicates=args.retire_duplicates,
+                    include_skill_action_regex=args.include_skill_action_regex,
                 )
                 _emit(res, as_json=args.as_json)
                 return 0

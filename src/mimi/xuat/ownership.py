@@ -138,6 +138,7 @@ def resolve_corpus_ownership(
     allowed_statuses: list[str],
     pattern_rules: list[PatternRule] | None = None,
     verify_dotnet: bool = False,
+    include_skill_action_regex: bool = False,
 ) -> OwnershipPlan:
     """Compute corpus-wide key-level routing over ALL active DB entries + hard-fail conflict gate."""
     unit_stems: dict[int, str] = {}
@@ -207,15 +208,31 @@ def resolve_corpus_ownership(
     # Partition active entries into literal groups (by 4-form sha) and skill_action_regex groups (by template)
     literal_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     regex_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    skipped_sa_total = 0
+    skipped_sa_eligible = 0
 
     for r in all_rows:
         if str(r["entry_id"]) in pf.covered_entry_ids:
             continue
         if r["export_mode"] == "skill_action_regex":
+            if not include_skill_action_regex:
+                skipped_sa_total += 1
+                if r["tl_status"] in allowed_set and str(r["en_text"] or "").strip():
+                    skipped_sa_eligible += 1
+                continue
             regex_groups[str(r["decoded_jp"])].append(r)
         else:
             ksha = str(r["key_collapsed_sha"]) or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
             literal_groups[ksha].append(r)
+
+    if not include_skill_action_regex and skipped_sa_total > 0:
+        plan.warnings.append(
+            f"Skipped {skipped_sa_total} skill_action_regex entry/entries "
+            f"({skipped_sa_eligible} eligible at current min_status): "
+            "skill_action regex export is disabled by default until multi-action "
+            "_detailTextList assembly parity is verified; pass --include-skill-action-regex "
+            "to opt in (see docs/ledger/PLUGINS_AND_SKILL_HOOKS.md)."
+        )
 
     conflicts: list[ExportConflict] = []
     items_by_file: dict[str, list[RoutedItem]] = defaultdict(list)
