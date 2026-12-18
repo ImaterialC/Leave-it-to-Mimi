@@ -601,6 +601,82 @@ def test_ascii_filename_folding_and_sanitization(tmp_path: Path, glossary: dict[
     assert "()" not in cleaned_empty_parens.file_stem
 
 
+@pytest.mark.parametrize(
+    ("record", "is_npc", "expected_stem", "expected_strategy"),
+    [
+        ({"display_en": "Mira #1"}, False, "Mira 1_190105", "display_compact"),
+        ({"display_en": "Ｍｉｒａ ＃１"}, False, "Mira 1_190105", "display_compact"),
+        ({"display_en": "#＃"}, False, "Unit_190105", "unit_id_fallback"),
+        ({"display_en": "Mira (#＃)"}, False, "Mira_190105", "display_compact"),
+        (
+            {"display_en": "Mira (#1)", "base_en": "Mira", "variant_en": "#1"},
+            False,
+            "Mira(1)_190105",
+            "components",
+        ),
+        (
+            {"display_en": "Mira (Summer ＃2)", "base_en": "Mira", "variant_en": "Summer ＃2"},
+            False,
+            "Mira(Summer 2)_190105",
+            "components",
+        ),
+        (
+            {"display_en": "Mira (#＃)", "base_en": "Mira", "variant_en": "#＃"},
+            False,
+            "Mira_190105",
+            "components",
+        ),
+        ({"display_en": "Guest #1"}, True, "Guest 1_190105", "display_compact"),
+        ({"display_en": "＃"}, True, "Unit_190105", "unit_id_fallback"),
+    ],
+)
+def test_hash_free_routing_stems_preserve_display(
+    tmp_path: Path,
+    glossary: dict[str, Any],
+    record: dict[str, str],
+    is_npc: bool,
+    expected_stem: str,
+    expected_strategy: disp.StemStrategy,
+) -> None:
+    """ASCII and fullwidth hashes affect routing only, not authoritative spellings."""
+    if is_npc:
+        glossary["non_playable_units"]["190105"] = record
+    else:
+        glossary["unit_overrides"]["190105"] = {"entry_id": 1901, **record}
+    composer = disp.GlossaryV3DisplayComposer(_load(tmp_path, glossary))
+
+    res = composer.resolve_unit("ミラ（夏）", unit_id=190105)
+    assert res.display_en == record["display_en"]
+    assert res.file_stem == expected_stem
+    assert "#" not in res.file_stem
+    assert res.stem_strategy == expected_strategy
+    assert res.source == ("non_playable_unit" if is_npc else "unit_override")
+    assert res.base_en == record.get("base_en")
+    assert res.variant_en == record.get("variant_en")
+
+
+def test_hash_free_lexical_components(tmp_path: Path, glossary: dict[str, Any]) -> None:
+    """Base-only and base/variant routes exclude folded hashes while lexical display is exact."""
+    for entry in glossary["entries"]:
+        if entry["id"] == 1902:
+            entry["en"] = "Éclair #1"
+        elif entry["id"] == 5902:
+            entry["en"] = "Café ＃2"
+
+    composer = disp.GlossaryV3DisplayComposer(_load(tmp_path, glossary))
+    base = composer.resolve_unit("エクレール", unit_id=190201)
+    assert base.display_en == "Éclair #1"
+    assert base.file_stem == "Eclair 1_190201"
+    assert base.stem_strategy == "components"
+    variant = composer.resolve_unit("エクレール（カフェ）", unit_id=190202)
+    assert variant.display_en == "Éclair #1 (Café ＃2)"
+    assert variant.file_stem == "Eclair 1(Cafe 2)_190202"
+    assert variant.stem_strategy == "components"
+    lexical = composer.resolve_lexical("エクレール（カフェ）")
+    assert lexical.display_en == variant.display_en
+    assert lexical.file_stem is None
+
+
 def test_lexical_lookup_separated_from_id_override_and_npc(
     tmp_path: Path, glossary: dict[str, Any]
 ) -> None:

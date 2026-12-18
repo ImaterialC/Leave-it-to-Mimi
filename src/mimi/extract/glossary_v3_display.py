@@ -139,7 +139,8 @@ def _strip_unusable_parentheticals(folded: str) -> str:
 
 
 def _ascii_component_for_stem(value: str) -> str:
-    folded = _strip_unusable_parentheticals(ascii_fold(value))
+    # Remove hashes after folding so fullwidth hashes are excluded as well.
+    folded = _strip_unusable_parentheticals(ascii_fold(value).replace("#", ""))
     folded = re.sub(r"\s+", " ", folded).strip().rstrip(". ")
     if not folded or not _has_usable_filename_content(folded):
         return ""
@@ -149,7 +150,7 @@ def _ascii_component_for_stem(value: str) -> str:
 
 
 def _compact_display_for_stem(display_en: str) -> str:
-    folded = _strip_unusable_parentheticals(ascii_fold(display_en))
+    folded = _strip_unusable_parentheticals(ascii_fold(display_en).replace("#", ""))
     folded = re.sub(r"\s+", " ", folded).strip()
     folded = re.sub(r"\s*\(\s*", "(", folded)
     folded = re.sub(r"\s*\)", ")", folded)
@@ -179,7 +180,7 @@ def build_unit_file_stem(
        when provided): ``Name_<id>`` (``stem_strategy="components"``).
     3. Incomplete custom override components or exact NPC label (``display_en`` only,
        or custom ``display_en`` differing from ``base_en``): ASCII-fold ``display_en``,
-       strip empty/unusable folded parenthetical groups, compact parenthetical
+       remove hashes, strip empty/unusable folded parenthetical groups, compact parenthetical
        spacing (``Name (Variant)`` -> ``Name(Variant)``), sanitize filename
        characters, and append ``_<id>`` (``stem_strategy="display_compact"``).
     4. Unresolved display or labels with no usable ASCII-foldable filename characters:
