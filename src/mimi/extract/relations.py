@@ -186,6 +186,64 @@ def _table_columns(conn: sqlite3.Connection, table: str) -> list[str]:
     return [str(r[1]) for r in conn.execute(f'PRAGMA table_info("{table}")').fetchall()]
 
 
+@dataclass(slots=True)
+class PlayableEvidence:
+    """Shared DB evidence sets used to determine graph-playable units."""
+
+    profile_unit_ids: set[int] = field(default_factory=set)
+    dialogue_unit_ids: set[int] = field(default_factory=set)
+    skill_table_unit_ids: set[int] = field(default_factory=set)
+    guild_by_unit: dict[int, str] = field(default_factory=dict)
+
+    def evidence_sources(self, unit_id: int, *, has_comment: bool) -> tuple[str, ...]:
+        """Return ordered graph-playability evidence tags for ``unit_id``."""
+        sources: list[str] = []
+        if unit_id in self.profile_unit_ids:
+            sources.append("unit_profile")
+        if unit_id in self.dialogue_unit_ids:
+            sources.append("dialogue_or_background")
+        if unit_id in self.skill_table_unit_ids and has_comment:
+            sources.append("unit_skill_data_with_comment")
+        return tuple(sources)
+
+    def is_playable(self, unit_id: int, *, has_comment: bool) -> bool:
+        """Return True iff DB graph evidence marks ``unit_id`` as playable."""
+        return (
+            unit_id in self.profile_unit_ids
+            or unit_id in self.dialogue_unit_ids
+            or (unit_id in self.skill_table_unit_ids and has_comment)
+        )
+
+
+def collect_playable_evidence(conn: sqlite3.Connection) -> PlayableEvidence:
+    """Collect shared DB table evidence for playable units (profile, dialogue/background, skill)."""
+    evidence = PlayableEvidence()
+    if _table_exists(conn, "unit_profile"):
+        for r in conn.execute("SELECT unit_id, guild FROM unit_profile"):
+            uid = _as_int(r["unit_id"])
+            if uid is not None:
+                evidence.profile_unit_ids.add(uid)
+                if r["guild"]:
+                    evidence.guild_by_unit[uid] = str(r["guild"])
+
+    for tbl in ("unit_comments", "room_unit_comments", "unit_background"):
+        if _table_exists(conn, tbl):
+            for r in conn.execute(f'SELECT DISTINCT unit_id FROM "{tbl}"'):
+                uid = _as_int(r["unit_id"])
+                if uid is not None and uid > 0:
+                    evidence.dialogue_unit_ids.add(uid)
+                    if uid % 100 in (2, 31, 32, 61):
+                        evidence.dialogue_unit_ids.add((uid // 100) * 100 + 1)
+
+    if _table_exists(conn, "unit_skill_data"):
+        for r in conn.execute("SELECT DISTINCT unit_id FROM unit_skill_data"):
+            uid = _as_int(r["unit_id"])
+            if uid is not None and uid > 0:
+                evidence.skill_table_unit_ids.add(uid)
+
+    return evidence
+
+
 def build_relation_graph(
     conn: sqlite3.Connection,
     glossary: GlossaryBundle,
@@ -196,32 +254,8 @@ def build_relation_graph(
     graph = RelationGraph()
 
     # 1. Gather DB evidence for playable units (gated by profile / skills / dialogue, not ID range alone)
-    profile_unit_ids: set[int] = set()
-    guild_by_unit: dict[int, str] = {}
-    if _table_exists(conn, "unit_profile"):
-        for r in conn.execute("SELECT unit_id, guild FROM unit_profile"):
-            uid = _as_int(r["unit_id"])
-            if uid is not None:
-                profile_unit_ids.add(uid)
-                if r["guild"]:
-                    guild_by_unit[uid] = str(r["guild"])
-
-    dialogue_unit_ids: set[int] = set()
-    for tbl in ("unit_comments", "room_unit_comments", "unit_background"):
-        if _table_exists(conn, tbl):
-            for r in conn.execute(f'SELECT DISTINCT unit_id FROM "{tbl}"'):
-                uid = _as_int(r["unit_id"])
-                if uid is not None and uid > 0:
-                    dialogue_unit_ids.add(uid)
-                    if uid % 100 in (2, 31, 32, 61):
-                        dialogue_unit_ids.add((uid // 100) * 100 + 1)
-
-    skill_table_unit_ids: set[int] = set()
-    if _table_exists(conn, "unit_skill_data"):
-        for r in conn.execute("SELECT DISTINCT unit_id FROM unit_skill_data"):
-            uid = _as_int(r["unit_id"])
-            if uid is not None and uid > 0:
-                skill_table_unit_ids.add(uid)
+    evidence = collect_playable_evidence(conn)
+    guild_by_unit = evidence.guild_by_unit
 
     used_stems: dict[str, int] = {}
     if _table_exists(conn, "unit_data"):
@@ -239,11 +273,7 @@ def build_relation_graph(
             # - Has unit_comments / room_unit_comments / unit_background (captures duo/trio sub-cards), OR
             # - Has unit_skill_data AND a non-empty unit_data.comment (captures playable collab units like Djeeta
             #   without promoting summons/dummies such as 407701/193001).
-            is_playable = (
-                uid in profile_unit_ids
-                or uid in dialogue_unit_ids
-                or (uid in skill_table_unit_ids and has_comment)
-            )
+            is_playable = evidence.is_playable(uid, has_comment=has_comment)
             base_jp, variant_jp = split_unit_variant_jp(raw_jp)
             en_name, raw_stem = glossary.resolve_unit_name(base_jp, variant_jp, uid)
             stem = sanitize_filename(raw_stem, fallback=f"Unit_{uid}")

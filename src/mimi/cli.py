@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -15,10 +16,16 @@ from mimi.config import MimiConfig, load_config
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.extractor import SchemaDriftError, extract_derived_db
 from mimi.extract.glossary_sync import (
+    GlossaryBundle,
+    GlossaryProfileError,
     GlossarySchemaError,
     load_and_sync_glossary,
+    load_glossary_bundle,
+    require_v2_runtime_profile,
     validate_glossary_against_db,
+    validate_glossary_profile,
 )
+from mimi.extract.glossary_v3 import GlossaryV3Error
 from mimi.extract.readonly import DatabaseSafetyError
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
 from mimi.workpack.env_builder import build_translation_environment
@@ -33,16 +40,65 @@ from mimi.xuat.patterns import load_pattern_rules
 from mimi.xuat.seeder import seed_from_corpus
 from mimi.xuat.simulator import diff_effective_maps, simulate_xuat_load
 
+# Explicit RT-02 CLI command classification (evaluated before WorkspaceStore construction):
+# 1. validate-glossary: strictly read-only, never constructs WorkspaceStore, supports v2 & v3-safe-external-1.
+# 2. _GLOSSARY_SYNC_COMMANDS: require v2 profile and pre-validated v2 glossary before opening WorkspaceStore.
+# 3. _V3_HELD_NO_GLOSSARY_COMMANDS: held for v3-safe-external-1 pending RT-03/M-GCV3-02, no v2 glossary file requirement.
+# 4. _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS: workspace inspection; no glossary file or v3 hold, rejects unknown profile.
+# 5. _RECOVERY_COMMANDS: recovery/undo; completely independent of current glossary state or profile.
+_GLOSSARY_SYNC_COMMANDS = frozenset(
+    {
+        "extract",
+        "sync-edits",
+        "split",
+        "env-init",
+        "import",
+        "validate",
+        "audit",
+        "run",
+        "finish",
+    }
+)
+_V3_HELD_NO_GLOSSARY_COMMANDS = frozenset(
+    {
+        "index-tl",
+        "seed",
+        "approve",
+        "export",
+        "effective-map",
+    }
+)
+_GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS = frozenset({"status"})
+_RECOVERY_COMMANDS = frozenset({"undo"})
+
+
+def _can_encode(text: str, encoding: str) -> bool:
+    """Return True if text can be strictly encoded with encoding."""
+    try:
+        text.encode(encoding)
+        return True
+    except UnicodeEncodeError:
+        return False
+
 
 def _emit(payload: dict[str, Any], *, as_json: bool) -> None:
+    enc = getattr(sys.stdout, "encoding", None) or "utf-8"
     if as_json:
-        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        text = json.dumps(payload, ensure_ascii=False, indent=2)
+        if not _can_encode(text, enc):
+            text = json.dumps(payload, ensure_ascii=True, indent=2)
+        print(text)
         return
     for k, v in payload.items():
         if isinstance(v, (dict, list)):
-            print(f"{k}: {json.dumps(v, ensure_ascii=False)}")
+            line = f"{k}: {json.dumps(v, ensure_ascii=False)}"
+            if not _can_encode(line, enc):
+                line = f"{k}: {json.dumps(v, ensure_ascii=True)}"
         else:
-            print(f"{k}: {v}")
+            line = f"{k}: {v}"
+        if not _can_encode(line, enc):
+            line = line.encode(enc, errors="backslashreplace").decode(enc)
+        print(line)
 
 
 def _parse_csv(val: str | None) -> list[str] | None:
@@ -68,6 +124,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--derived-db", type=str, default=None, help="Override master_cdb_derived.db path")
     parser.add_argument("--ref-master-db", type=str, default=None, help="Optional read-only master.db path")
     parser.add_argument("--tl-root", type=str, default=None, help="Override PriconneRe-TL root directory")
+    parser.add_argument("--glossary-path", type=str, default=None, help="Override canonical glossary.json path")
+    parser.add_argument(
+        "--glossary-profile",
+        type=str,
+        default=None,
+        help="Glossary profile to use (default: v2; explicit opt-in: v3-safe-external-1)",
+    )
     parser.add_argument("--workspace-db", type=str, default=None, help="Override mimi.db path")
 
     sub = parser.add_subparsers(dest="command", required=True)
@@ -202,6 +265,10 @@ def _load_cfg_from_args(args: argparse.Namespace) -> MimiConfig:
         overrides["ref_master_db_path"] = args.ref_master_db
     if args.tl_root:
         overrides["priconne_tl_root"] = args.tl_root
+    if args.glossary_path:
+        overrides["glossary_path"] = args.glossary_path
+    if args.glossary_profile is not None:
+        overrides["glossary_profile"] = args.glossary_profile
     if args.workspace_db:
         overrides["workspace_db_path"] = args.workspace_db
     if getattr(args, "agent_cmd", None):
@@ -214,16 +281,43 @@ def _load_cfg_from_args(args: argparse.Namespace) -> MimiConfig:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    cfg = _load_cfg_from_args(args)
 
     try:
-        with WorkspaceStore(cfg.workspace_db_path) as store:
-            cmd = args.command
+        cfg = _load_cfg_from_args(args)
+        cmd = args.command
 
+        if cmd == "validate-glossary":
+            res = validate_glossary_against_db(
+                glossary_path=cfg.resolved_glossary_path,
+                derived_db_path=cfg.derived_db_path,
+                profile=cfg.glossary_profile,
+            )
+            _emit(res, as_json=args.as_json)
+            return 0 if res["ok"] else 5
+
+        preloaded_glossary: GlossaryBundle | None = None
+        if cmd in _GLOSSARY_SYNC_COMMANDS:
+            require_v2_runtime_profile(cfg.glossary_profile, operation=cmd)
+            preloaded_glossary = load_glossary_bundle(
+                glossary_path=cfg.resolved_glossary_path,
+                profile=cfg.glossary_profile,
+            )
+        elif cmd in _V3_HELD_NO_GLOSSARY_COMMANDS:
+            require_v2_runtime_profile(cfg.glossary_profile, operation=cmd)
+        elif cmd in _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS:
+            validate_glossary_profile(cfg.glossary_profile)
+        elif cmd in _RECOVERY_COMMANDS:
+            pass
+        else:
+            return 2
+
+        with WorkspaceStore(cfg.workspace_db_path) as store:
             if cmd == "extract":
                 glossary = load_and_sync_glossary(
                     store,
                     glossary_path=cfg.resolved_glossary_path,
+                    profile=cfg.glossary_profile,
+                    bundle=preloaded_glossary,
                 )
                 res = extract_derived_db(
                     store=store,
@@ -250,6 +344,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 glossary = load_and_sync_glossary(
                     store,
                     glossary_path=cfg.resolved_glossary_path,
+                    profile=cfg.glossary_profile,
+                    bundle=preloaded_glossary,
                 )
                 res = sync_manual_edits(
                     store=store,
@@ -273,6 +369,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 glossary = load_and_sync_glossary(
                     store,
                     glossary_path=cfg.resolved_glossary_path,
+                    profile=cfg.glossary_profile,
+                    bundle=preloaded_glossary,
                 )
                 res = split_workpacks(
                     store=store,
@@ -294,6 +392,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 glossary = load_and_sync_glossary(
                     store,
                     glossary_path=cfg.resolved_glossary_path,
+                    profile=cfg.glossary_profile,
+                    bundle=preloaded_glossary,
                 )
                 res = build_translation_environment(
                     workpack_dir=cfg.workpack_dir,
@@ -307,6 +407,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 glossary = load_and_sync_glossary(
                     store,
                     glossary_path=cfg.resolved_glossary_path,
+                    profile=cfg.glossary_profile,
+                    bundle=preloaded_glossary,
                 )
                 res = import_responses(
                     store=store,
@@ -323,6 +425,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 glossary = load_and_sync_glossary(
                     store,
                     glossary_path=cfg.resolved_glossary_path,
+                    profile=cfg.glossary_profile,
+                    bundle=preloaded_glossary,
                 )
                 statuses = _parse_csv(args.status) or ["DRAFT", "REVIEWED", "FLAGGED"]
                 ph = ",".join("?" for _ in statuses)
@@ -459,6 +563,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 glossary = load_and_sync_glossary(
                     store,
                     glossary_path=cfg.resolved_glossary_path,
+                    profile=cfg.glossary_profile,
+                    bundle=preloaded_glossary,
                 )
                 rep = audit_priconnere_tl(
                     tl_text_dir=cfg.tl_text_dir,
@@ -480,14 +586,6 @@ def main(argv: Sequence[str] | None = None) -> int:
                     payload["fix_workpacks"] = emit_audit_fix_workpacks(rep, cfg.workpack_dir)
                 _emit(payload, as_json=args.as_json)
                 return 0
-
-            if cmd == "validate-glossary":
-                res = validate_glossary_against_db(
-                    glossary_path=cfg.resolved_glossary_path,
-                    derived_db_path=cfg.derived_db_path,
-                )
-                _emit(res, as_json=args.as_json)
-                return 0 if res["ok"] else 5
 
             if cmd == "run":
                 res = run_full_pipeline(
@@ -532,6 +630,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     except DatabaseSafetyError as exc:
         _emit({"error": "DATABASE_SAFETY_ERROR", "message": str(exc)}, as_json=args.as_json)
         return 3
+    except GlossaryProfileError as exc:
+        _emit({"error": "GLOSSARY_PROFILE_ERROR", "message": str(exc)}, as_json=args.as_json)
+        return 4
+    except GlossaryV3Error as exc:
+        _emit(
+            {
+                "error": "GLOSSARY_V3_ERROR",
+                "code": exc.code,
+                "location": exc.location,
+                "message": str(exc),
+            },
+            as_json=args.as_json,
+        )
+        return 4
     except GlossarySchemaError as exc:
         _emit({"error": "GLOSSARY_SCHEMA_ERROR", "message": str(exc)}, as_json=args.as_json)
         return 4

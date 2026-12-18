@@ -8,6 +8,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from mimi.config import (
+    GLOSSARY_PROFILE_V2,
+    GLOSSARY_PROFILE_V3,
+    SUPPORTED_GLOSSARY_PROFILES,
+)
 from mimi.db.store import WorkspaceStore
 
 from .readonly import open_readonly_sqlite
@@ -16,8 +21,35 @@ from .text_utils import ascii_fold, normalize_variant_jp, split_unit_variant_jp
 _VALID_ENFORCE = frozenset({"error", "warning", "advisory"})
 
 
+class GlossaryProfileError(ValueError):
+    """Raised when an unknown, malformed, or currently held glossary profile is requested."""
+
+
 class GlossarySchemaError(ValueError):
     """Raised when canonical glossary.json violates schema_version 2 invariants."""
+
+
+def validate_glossary_profile(profile: Any) -> str:
+    """Validate that ``profile`` is an exact supported glossary profile identifier."""
+    if type(profile) is not str or profile not in SUPPORTED_GLOSSARY_PROFILES:
+        supported = ", ".join(SUPPORTED_GLOSSARY_PROFILES)
+        raise GlossaryProfileError(
+            f"Unsupported glossary_profile={profile!r} (supported: {supported}; "
+            "no automatic schema switching or fallback to v2)"
+        )
+    return profile
+
+
+def require_v2_runtime_profile(profile: Any, *, operation: str) -> str:
+    """Validate profile and enforce the RT-02 hold blocking v3 downstream operations."""
+    validated = validate_glossary_profile(profile)
+    if validated != GLOSSARY_PROFILE_V2:
+        raise GlossaryProfileError(
+            f"Glossary profile {validated!r} is not enabled for {operation!r} in RT-02; "
+            "only read-only 'validate-glossary' is currently supported for v3-safe-external-1 "
+            "(downstream extraction/workpack/approval/export paths remain held pending RT-03 and M-GCV3-02)"
+        )
+    return validated
 
 
 @dataclass(slots=True)
@@ -194,30 +226,51 @@ def load_glossary_bundle(
     *,
     glossary_path: Path | None = None,
     priconne_tl_root: Path | None = None,
+    profile: str = GLOSSARY_PROFILE_V2,
 ) -> GlossaryBundle:
-    """Load the single canonical schema_version=2 glossary.json."""
+    """Load the single canonical schema_version=2 glossary.json (fail-closed)."""
+    validated_profile = require_v2_runtime_profile(profile, operation="load_glossary_bundle")
     resolved = glossary_path
     if resolved is None:
         if priconne_tl_root is None:
             raise ValueError("Either glossary_path or priconne_tl_root must be provided")
         resolved = priconne_tl_root / "docs" / "glossary" / "glossary.json"
 
-    bundle = GlossaryBundle(source_path=str(resolved))
+    if not resolved.exists():
+        raise FileNotFoundError(
+            f"Canonical v2 glossary not found: {resolved} "
+            "(fail-closed: missing glossary cannot fall back to an empty bundle)"
+        )
     if not resolved.is_file():
-        return bundle
+        raise GlossarySchemaError(f"Canonical glossary path is not a regular file: {resolved}")
+
+    bundle = GlossaryBundle(source_path=str(resolved))
 
     try:
         data = json.loads(resolved.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise GlossarySchemaError(f"Failed to parse canonical glossary {resolved}: {exc}") from exc
 
-    if data.get("schema_version") != 2:
+    if not isinstance(data, dict):
+        raise GlossarySchemaError(f"Canonical glossary {resolved} must be a JSON object")
+
+    schema_version = data.get("schema_version")
+    if type(schema_version) is not int or schema_version != 2:
+        hint = (
+            " (select explicit profile 'v3-safe-external-1' for schema_version 3; "
+            "automatic schema-based switching is disabled)"
+            if type(schema_version) is int and schema_version == 3
+            else ""
+        )
         raise GlossarySchemaError(
-            f"Unsupported glossary schema_version={data.get('schema_version')!r} in {resolved} (expected 2)"
+            f"Unsupported glossary schema_version={schema_version!r} in {resolved} "
+            f"for profile {validated_profile!r} (expected 2){hint}"
         )
 
     source_ref = "docs/glossary/glossary.json"
     chars_sec = data.get("characters") or {}
+    if not isinstance(chars_sec, dict):
+        raise GlossarySchemaError(f"Expected object for 'characters' in {resolved}")
 
     # 1. Character exceptions
     exception_jps: set[str] = set()
@@ -286,7 +339,10 @@ def load_glossary_bundle(
             bundle.non_playable_units[uid] = lbl
 
     # 4. Variants (normalized key)
-    for jp_raw, en_raw in (data.get("variants") or {}).items():
+    variants_sec = data.get("variants") or {}
+    if not isinstance(variants_sec, dict):
+        raise GlossarySchemaError(f"Expected object for 'variants' in {resolved}")
+    for jp_raw, en_raw in variants_sec.items():
         norm_jp = normalize_variant_jp(str(jp_raw))
         en = str(en_raw).strip()
         if not norm_jp or not en:
@@ -296,8 +352,12 @@ def load_glossary_bundle(
         bundle.variants[norm_jp] = en
 
     # 5. Guilds, terms, nicknames_and_titles
-    def _ingest_entries(items: list[dict[str, Any]], default_kind: str, sec_name: str) -> None:
+    def _ingest_entries(items: Any, default_kind: str, sec_name: str) -> None:
+        if not isinstance(items, list):
+            raise GlossarySchemaError(f"Expected array for {sec_name!r} in {resolved}")
         for item in items:
+            if not isinstance(item, dict):
+                raise GlossarySchemaError(f"Expected object item in {sec_name!r}: {item!r}")
             jp = str(item.get("jp", "")).strip()
             en = str(item.get("en", "")).strip()
             if not jp or not en:
@@ -324,6 +384,8 @@ def load_glossary_bundle(
 
     # 6. Honorifics
     hon_sec = data.get("honorifics") or {}
+    if not isinstance(hon_sec, dict):
+        raise GlossarySchemaError(f"Expected object for 'honorifics' in {resolved}")
     for k, v in (hon_sec.get("suffixes") or {}).items():
         ks, vs = str(k).strip(), str(v).strip()
         if ks and vs:
@@ -352,6 +414,8 @@ def load_glossary_bundle(
 
     # 8. Exclusions & guardrails
     guard_sec = data.get("exclusions_and_guardrails") or {}
+    if not isinstance(guard_sec, dict):
+        raise GlossarySchemaError(f"Expected object for 'exclusions_and_guardrails' in {resolved}")
     for pat_item in guard_sec.get("forbidden_rhs_patterns") or []:
         rid = str(pat_item.get("id", "")).strip()
         pat = str(pat_item.get("pattern", "")).strip()
@@ -375,9 +439,17 @@ def load_and_sync_glossary(
     *,
     glossary_path: Path | None = None,
     priconne_tl_root: Path | None = None,
+    profile: str = GLOSSARY_PROFILE_V2,
+    bundle: GlossaryBundle | None = None,
 ) -> GlossaryBundle:
-    """Load canonical glossary bundle and sync terms into mimi.db."""
-    bundle = load_glossary_bundle(glossary_path=glossary_path, priconne_tl_root=priconne_tl_root)
+    """Load canonical v2 glossary bundle and sync terms into mimi.db (fail-closed before write)."""
+    validated_profile = require_v2_runtime_profile(profile, operation="load_and_sync_glossary")
+    if bundle is None:
+        bundle = load_glossary_bundle(
+            glossary_path=glossary_path,
+            priconne_tl_root=priconne_tl_root,
+            profile=validated_profile,
+        )
     with store.transaction() as conn:
         conn.execute("DELETE FROM glossary_terms")
         rows: list[tuple[str, str, str, str, str, str, str, str]] = []
@@ -426,9 +498,19 @@ def validate_glossary_against_db(
     *,
     glossary_path: Path,
     derived_db_path: Path,
+    profile: str = GLOSSARY_PROFILE_V2,
 ) -> dict[str, Any]:
-    """Verify canonical glossary schema and coverage against master_cdb_derived.db."""
-    bundle = load_glossary_bundle(glossary_path=glossary_path)
+    """Verify canonical glossary schema and read-only MasterDB coverage for the selected profile."""
+    validated_profile = validate_glossary_profile(profile)
+    if validated_profile == GLOSSARY_PROFILE_V3:
+        from .glossary_v3_coverage import validate_glossary_v3_against_db
+
+        return validate_glossary_v3_against_db(
+            glossary_path=glossary_path,
+            derived_db_path=derived_db_path,
+        )
+
+    bundle = load_glossary_bundle(glossary_path=glossary_path, profile=validated_profile)
     missing_playable_units: list[dict[str, Any]] = []
     missing_variants: set[str] = set()
     missing_guilds: list[str] = []
@@ -460,6 +542,8 @@ def validate_glossary_against_db(
     ok = not missing_playable_units and not missing_variants and not missing_guilds
     return {
         "ok": ok,
+        "profile": validated_profile,
+        "schema_version": 2,
         "glossary_path": str(glossary_path),
         "derived_db_path": str(derived_db_path),
         "characters_loaded": len({e.jp for e in bundle.characters.values()}),

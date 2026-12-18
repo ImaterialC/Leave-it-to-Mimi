@@ -39,6 +39,29 @@ Use `mimi export --dry-run` for a zero-write preview. `mimi export --stage` writ
 - `extract`, `index-tl`, `sync-edits`, and `seed` maintain the local workspace database.
 - `split`, `env-init`, `import`, `validate`, and `approve` manage translation workpacks.
 - `export`, `effective-map`, and `undo` stage, simulate, apply, or reverse managed exports.
-- `audit` performs a read-only corpus audit; `validate-glossary` checks the canonical glossary.
+- `audit` performs a read-only corpus audit; `validate-glossary` performs strictly read-only glossary and MasterDB coverage validation without creating or modifying `mimi.db`.
 
-Use `py -3.12 -m mimi --help` for options. Global flags such as `--json` and `--workspace-db` go before the subcommand.
+## Glossary profile selection and read-only validation
+
+Mimi defaults to the trusted schema-v2 glossary profile (`v2`). Canonical Glossary v3 is opt-in only via the explicit `v3-safe-external-1` profile; Mimi never auto-switches by `schema_version` and never falls back to `v2` or an empty bundle on missing, malformed, or mismatched glossary files.
+
+Selector precedence (lowest to highest):
+
+1. `config/default_config.json` (`"glossary_profile": "v2"`, `"glossary_path": ""`)
+2. `local_config.json` and `--config <path>`
+3. Environment variables: `MIMI_GLOSSARY_PROFILE`, `MIMI_GLOSSARY_PATH`
+4. Global CLI flags (before the subcommand): `--glossary-profile <profile>`, `--glossary-path <path>`
+
+Read-only validation invocation (no workspace creation, migration, sync, or file writes):
+
+```powershell
+# Default / explicit v2 validation
+py -3.12 -m mimi --json --glossary-profile v2 validate-glossary
+
+# Explicit v3-safe-external-1 read-only MasterDB coverage validation
+py -3.12 -m mimi --json --glossary-profile v3-safe-external-1 --glossary-path <path-to-v3-glossary.json> --derived-db <path-to-master_cdb_derived.db> validate-glossary
+```
+
+In RT-02, `v3-safe-external-1` supports read-only `validate-glossary` only; downstream extraction, workpack, approval, audit, export, and pipeline commands fail closed before opening `mimi.db`. Recovery (`undo`) remains independent of current glossary state.
+
+Use `py -3.12 -m mimi --help` for options. Global flags such as `--json`, `--glossary-profile`, `--glossary-path`, and `--workspace-db` go before the subcommand.
