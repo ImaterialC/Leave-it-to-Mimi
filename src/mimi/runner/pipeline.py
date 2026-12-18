@@ -10,7 +10,11 @@ from mimi.audit.reporter import write_audit_reports
 from mimi.config import MimiConfig
 from mimi.db.store import WorkspaceStore
 from mimi.extract.extractor import extract_derived_db
-from mimi.extract.glossary_sync import load_and_sync_glossary, require_v2_runtime_profile
+from mimi.extract.glossary_sync import (
+    load_and_sync_glossary,
+    require_v2_runtime_profile,
+    require_v2_workspace_snapshot,
+)
 from mimi.workpack.env_builder import build_translation_environment
 from mimi.workpack.importer import import_responses
 from mimi.workpack.splitter import split_workpacks
@@ -45,6 +49,7 @@ def run_full_pipeline(
 ) -> dict[str, Any]:
     """Execute extract -> index -> seed -> split -> env-init -> [agent-cli -> import/repair -> export -> audit]."""
     require_v2_runtime_profile(cfg.glossary_profile, operation="run_full_pipeline")
+    require_v2_workspace_snapshot(store, operation="run_full_pipeline")
     results: dict[str, Any] = {"backend": backend_name}
 
     # 1. Sync glossary & extract derived DB
@@ -209,6 +214,7 @@ def run_finish_pipeline(
 ) -> dict[str, Any]:
     """One-click finish after parallel Web AI sessions: import -> export -> audit."""
     require_v2_runtime_profile(cfg.glossary_profile, operation="run_finish_pipeline")
+    require_v2_workspace_snapshot(store, operation="run_finish_pipeline")
     glossary = load_and_sync_glossary(
         store,
         glossary_path=cfg.resolved_glossary_path,
