@@ -41,15 +41,42 @@ def validate_glossary_profile(profile: Any) -> str:
 
 
 def require_v2_runtime_profile(profile: Any, *, operation: str) -> str:
-    """Validate profile and enforce the RT-02 hold blocking v3 downstream operations."""
+    """Validate profile and enforce the hold blocking v3 downstream operations."""
     validated = validate_glossary_profile(profile)
     if validated != GLOSSARY_PROFILE_V2:
         raise GlossaryProfileError(
-            f"Glossary profile {validated!r} is not enabled for {operation!r} in RT-02; "
-            "only read-only 'validate-glossary' is currently supported for v3-safe-external-1 "
-            "(downstream extraction/workpack/approval/export paths remain held pending RT-03 and M-GCV3-02)"
+            f"Glossary profile {validated!r} is not enabled for {operation!r}; "
+            "only read-only 'validate-glossary' and 'extract' (plus profile-checked 'status' "
+            "and glossary-independent 'undo') are currently supported for v3-safe-external-1 "
+            "(downstream indexing/seeding/workpack/approval/export/audit paths remain held pending M-GCV3-02)"
         )
     return validated
+
+
+def require_v2_workspace_snapshot(store: WorkspaceStore, *, operation: str) -> None:
+    """Fail closed if the workspace's latest snapshot was extracted under a non-v2 profile.
+
+    Legacy snapshots without a ``provenance_json.glossary.profile`` marker are treated as ``v2``.
+    A fresh ``v2`` ``extract`` records ``glossary.profile = 'v2'`` and restores v2 eligibility.
+    """
+    snap = store.latest_snapshot()
+    if snap is None:
+        return
+    raw_prov = snap.get("provenance_json") or "{}"
+    try:
+        prov = json.loads(raw_prov) if isinstance(raw_prov, str) else {}
+    except json.JSONDecodeError:
+        prov = {}
+    glossary_meta = prov.get("glossary") if isinstance(prov, dict) else None
+    snap_profile = glossary_meta.get("profile") if isinstance(glossary_meta, dict) else None
+    if snap_profile is None or snap_profile == GLOSSARY_PROFILE_V2:
+        return
+    raise GlossaryProfileError(
+        f"Workspace latest snapshot (snapshot_id={snap.get('snapshot_id')}) was extracted "
+        f"under glossary profile {snap_profile!r}; v2 downstream operation {operation!r} "
+        "cannot consume v3-extracted workspace rows (run a fresh v2 'extract' to restore "
+        "v2 downstream eligibility, or use a separate workspace)"
+    )
 
 
 @dataclass(slots=True)

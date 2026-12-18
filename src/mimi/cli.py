@@ -12,7 +12,7 @@ from typing import Any
 from mimi import __version__
 from mimi.audit.auditor import audit_priconnere_tl
 from mimi.audit.reporter import emit_audit_fix_workpacks, write_audit_reports
-from mimi.config import MimiConfig, load_config
+from mimi.config import GLOSSARY_PROFILE_V2, GLOSSARY_PROFILE_V3, MimiConfig, load_config
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.extractor import SchemaDriftError, extract_derived_db
 from mimi.extract.glossary_sync import (
@@ -22,10 +22,11 @@ from mimi.extract.glossary_sync import (
     load_and_sync_glossary,
     load_glossary_bundle,
     require_v2_runtime_profile,
+    require_v2_workspace_snapshot,
     validate_glossary_against_db,
     validate_glossary_profile,
 )
-from mimi.extract.glossary_v3 import GlossaryV3Error
+from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error, load_glossary_v3
 from mimi.extract.readonly import DatabaseSafetyError
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
 from mimi.workpack.env_builder import build_translation_environment
@@ -40,15 +41,15 @@ from mimi.xuat.patterns import load_pattern_rules
 from mimi.xuat.seeder import seed_from_corpus
 from mimi.xuat.simulator import diff_effective_maps, simulate_xuat_load
 
-# Explicit RT-02 CLI command classification (evaluated before WorkspaceStore construction):
+# Explicit RT-03 CLI command classification (evaluated before WorkspaceStore construction):
 # 1. validate-glossary: strictly read-only, never constructs WorkspaceStore, supports v2 & v3-safe-external-1.
-# 2. _GLOSSARY_SYNC_COMMANDS: require v2 profile and pre-validated v2 glossary before opening WorkspaceStore.
-# 3. _V3_HELD_NO_GLOSSARY_COMMANDS: held for v3-safe-external-1 pending RT-03/M-GCV3-02, no v2 glossary file requirement.
-# 4. _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS: workspace inspection; no glossary file or v3 hold, rejects unknown profile.
-# 5. _RECOVERY_COMMANDS: recovery/undo; completely independent of current glossary state or profile.
-_GLOSSARY_SYNC_COMMANDS = frozenset(
+# 2. extract: explicit dual-profile command (v2 & v3-safe-external-1), pre-validated before WorkspaceStore.
+# 3. _V2_ONLY_GLOSSARY_SYNC_COMMANDS: require v2 profile, pre-validated v2 glossary, and non-v3 workspace snapshot.
+# 4. _V3_HELD_NO_GLOSSARY_COMMANDS: held for v3-safe-external-1 pending M-GCV3-02, plus non-v3 workspace snapshot guard.
+# 5. _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS: workspace inspection; no glossary file or v3 hold, rejects unknown profile.
+# 6. _RECOVERY_COMMANDS: recovery/undo; completely independent of current glossary state, profile, or snapshot profile.
+_V2_ONLY_GLOSSARY_SYNC_COMMANDS = frozenset(
     {
-        "extract",
         "sync-edits",
         "split",
         "env-init",
@@ -296,14 +297,27 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0 if res["ok"] else 5
 
         preloaded_glossary: GlossaryBundle | None = None
-        if cmd in _GLOSSARY_SYNC_COMMANDS:
+        preloaded_v3_snapshot: GlossarySnapshot | None = None
+        check_v2_workspace = False
+        if cmd == "extract":
+            validated_profile = validate_glossary_profile(cfg.glossary_profile)
+            if validated_profile == GLOSSARY_PROFILE_V2:
+                preloaded_glossary = load_glossary_bundle(
+                    glossary_path=cfg.resolved_glossary_path,
+                    profile=validated_profile,
+                )
+            elif validated_profile == GLOSSARY_PROFILE_V3:
+                preloaded_v3_snapshot = load_glossary_v3(cfg.resolved_glossary_path)
+        elif cmd in _V2_ONLY_GLOSSARY_SYNC_COMMANDS:
             require_v2_runtime_profile(cfg.glossary_profile, operation=cmd)
             preloaded_glossary = load_glossary_bundle(
                 glossary_path=cfg.resolved_glossary_path,
                 profile=cfg.glossary_profile,
             )
+            check_v2_workspace = True
         elif cmd in _V3_HELD_NO_GLOSSARY_COMMANDS:
             require_v2_runtime_profile(cfg.glossary_profile, operation=cmd)
+            check_v2_workspace = True
         elif cmd in _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS:
             validate_glossary_profile(cfg.glossary_profile)
         elif cmd in _RECOVERY_COMMANDS:
@@ -312,22 +326,38 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 2
 
         with WorkspaceStore(cfg.workspace_db_path) as store:
+            if check_v2_workspace:
+                require_v2_workspace_snapshot(store, operation=cmd)
+
             if cmd == "extract":
-                glossary = load_and_sync_glossary(
-                    store,
-                    glossary_path=cfg.resolved_glossary_path,
-                    profile=cfg.glossary_profile,
-                    bundle=preloaded_glossary,
-                )
-                res = extract_derived_db(
-                    store=store,
-                    derived_db_path=cfg.derived_db_path,
-                    schema_path=cfg.extraction_schema_path,
-                    glossary=glossary,
-                    ref_master_db_path=cfg.ref_master_db_path,
-                    reports_dir=cfg.reports_dir,
-                    copy_snapshot=args.copy_snapshot,
-                )
+                if preloaded_v3_snapshot is not None:
+                    res = extract_derived_db(
+                        store=store,
+                        derived_db_path=cfg.derived_db_path,
+                        schema_path=cfg.extraction_schema_path,
+                        glossary=preloaded_v3_snapshot,
+                        ref_master_db_path=cfg.ref_master_db_path,
+                        reports_dir=cfg.reports_dir,
+                        copy_snapshot=args.copy_snapshot,
+                        glossary_path=cfg.resolved_glossary_path,
+                    )
+                else:
+                    glossary = load_and_sync_glossary(
+                        store,
+                        glossary_path=cfg.resolved_glossary_path,
+                        profile=cfg.glossary_profile,
+                        bundle=preloaded_glossary,
+                    )
+                    res = extract_derived_db(
+                        store=store,
+                        derived_db_path=cfg.derived_db_path,
+                        schema_path=cfg.extraction_schema_path,
+                        glossary=glossary,
+                        ref_master_db_path=cfg.ref_master_db_path,
+                        reports_dir=cfg.reports_dir,
+                        copy_snapshot=args.copy_snapshot,
+                        glossary_path=cfg.resolved_glossary_path,
+                    )
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0
 

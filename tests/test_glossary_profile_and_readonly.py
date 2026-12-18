@@ -763,11 +763,15 @@ def test_existing_glossary_terms_and_workspace_bytes_unchanged_on_failure(
     before_db_sha = sha256_file(cfg.workspace_db_path)
 
     # 1. CLI failures MUST reject before opening WorkspaceStore -> DB bytes untouched
+    v2_path = tl_root / "docs" / "glossary" / "glossary.json"
     for extra_args, expected_rc in (
         (["--glossary-path", str(missing_path), "extract"], 3),
         (["--glossary-path", str(malformed_path), "extract"], 4),
         (["--glossary-path", str(v3_path), "extract"], 4),
-        (["--glossary-profile", GLOSSARY_PROFILE_V3, "--glossary-path", str(v3_path), "extract"], 4),
+        (["--glossary-profile", GLOSSARY_PROFILE_V3, "--glossary-path", str(missing_path), "extract"], 4),
+        (["--glossary-profile", GLOSSARY_PROFILE_V3, "--glossary-path", str(malformed_path), "extract"], 4),
+        (["--glossary-profile", GLOSSARY_PROFILE_V3, "--glossary-path", str(v2_path), "extract"], 4),
+        (["--glossary-profile", GLOSSARY_PROFILE_V3, "--glossary-path", str(v3_path), "split"], 4),
         (["--glossary-profile", "unknown-prof", "extract"], 4),
     ):
         rc = cli.main(
@@ -811,7 +815,6 @@ def test_existing_glossary_terms_and_workspace_bytes_unchanged_on_failure(
 @pytest.mark.parametrize(
     "cmd_argv",
     [
-        ["extract"],
         ["index-tl"],
         ["sync-edits"],
         ["seed"],
