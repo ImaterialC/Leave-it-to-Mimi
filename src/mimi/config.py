@@ -14,6 +14,14 @@ def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+GLOSSARY_PROFILE_V2 = "v2"
+GLOSSARY_PROFILE_V3 = "v3-safe-external-1"
+SUPPORTED_GLOSSARY_PROFILES: tuple[str, ...] = (
+    GLOSSARY_PROFILE_V2,
+    GLOSSARY_PROFILE_V3,
+)
+
+
 @dataclass(slots=True)
 class SplitConfig:
     max_entries_per_batch: int = 80
@@ -48,6 +56,7 @@ class MimiConfig:
     extraction_schema_path: Path
     pattern_rules_path: Path = field(default_factory=lambda: repo_root() / "config" / "pattern_rules.json")
     glossary_path: Path | None = None
+    glossary_profile: str = GLOSSARY_PROFILE_V2
     split: SplitConfig = field(default_factory=SplitConfig)
     validation: ValidationConfig = field(default_factory=ValidationConfig)
     runner: RunnerConfig = field(default_factory=RunnerConfig)
@@ -111,6 +120,7 @@ def load_config(
         "MIMI_REF_MASTER_DB": ("ref_master_db_path",),
         "MIMI_TL_ROOT": ("priconne_tl_root",),
         "MIMI_GLOSSARY_PATH": ("glossary_path",),
+        "MIMI_GLOSSARY_PROFILE": ("glossary_profile",),
         "MIMI_WORKSPACE_DB": ("workspace_db_path",),
         "MIMI_ARCHIVE_DIR": ("archive_dir",),
         "MIMI_WORKPACK_DIR": ("workpack_dir",),
@@ -134,6 +144,11 @@ def load_config(
     split_raw = data.get("split", {})
     val_raw = data.get("validation", {})
     run_raw = data.get("runner", {})
+    raw_glossary_profile = (
+        data["glossary_profile"]
+        if "glossary_profile" in data
+        else GLOSSARY_PROFILE_V2
+    )
 
     return MimiConfig(
         project_root=root,
@@ -161,6 +176,7 @@ def load_config(
         )
         or (root / "config" / "pattern_rules.json"),
         glossary_path=_resolve_path(root, data.get("glossary_path")),
+        glossary_profile=raw_glossary_profile,
         split=SplitConfig(
             max_entries_per_batch=int(split_raw.get("max_entries_per_batch", 80)),
             max_jp_chars_per_batch=int(split_raw.get("max_jp_chars_per_batch", 6000)),
