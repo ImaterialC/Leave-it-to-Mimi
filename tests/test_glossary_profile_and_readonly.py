@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import io
 import json
 import sqlite3
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -1032,3 +1034,49 @@ def test_undo_and_unaffected_v2_commands_stay_independent_of_glossary_state(
         assert run["status"] == "UNDONE"
         assert run["undone_at"] is not None
     assert not managed_items.exists()
+
+
+def test_cli_json_emit_falls_back_to_ascii_on_cp1252_stdout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    v3_path = _write_v3_glossary(tmp_path / "glossary_v3.json")
+    db_path = _create_graph_evidence_db(tmp_path / "master_cdb_derived.db")
+    absent_ws = tmp_path / "never_created_cp1252" / "mimi.db"
+
+    raw_buf = io.BytesIO()
+    cp1252_stdout = io.TextIOWrapper(raw_buf, encoding="cp1252", errors="strict")
+    monkeypatch.setattr(sys, "stdout", cp1252_stdout)
+
+    rc = cli.main(
+        [
+            "--json",
+            "--glossary-profile",
+            GLOSSARY_PROFILE_V3,
+            "--glossary-path",
+            str(v3_path),
+            "--derived-db",
+            str(db_path),
+            "--workspace-db",
+            str(absent_ws),
+            "validate-glossary",
+        ]
+    )
+    cp1252_stdout.flush()
+    decoded = raw_buf.getvalue().decode("cp1252", errors="strict")
+    payload = json.loads(decoded)
+
+    assert rc == 0
+    assert payload["ok"] is True
+    assert payload["status"] == "ok"
+    assert not absent_ws.exists()
+    assert not absent_ws.parent.exists()
+
+    playable_jp_by_id = {u["unit_id"]: u["unit_name_jp"] for u in payload["resolved_playable_units"]}
+    assert playable_jp_by_id == {
+        103601: "\u30ad\u30e7\u30a6\u30ab",
+        110701: "\u30ad\u30e7\u30a6\u30ab\uff08\u30ab\u30d5\u30a7\uff09",
+        139301: "\u30de\u30db\uff08\u30ac\u30eb\u30d1\u30f3\uff09",
+        405101: "\u30b3\u30e9\u30dc\u52c7\u8005",
+        405201: "\u30df\u30e9",
+        405301: "\u30ad\u30e7\u30a6\u30ab\uff08\u30cf\u30ed\u30a6\u30a3\u30f3\uff09",
+    }

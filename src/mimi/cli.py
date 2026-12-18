@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -71,15 +72,33 @@ _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS = frozenset({"status"})
 _RECOVERY_COMMANDS = frozenset({"undo"})
 
 
+def _can_encode(text: str, encoding: str) -> bool:
+    """Return True if text can be strictly encoded with encoding."""
+    try:
+        text.encode(encoding)
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
 def _emit(payload: dict[str, Any], *, as_json: bool) -> None:
+    enc = getattr(sys.stdout, "encoding", None) or "utf-8"
     if as_json:
-        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        text = json.dumps(payload, ensure_ascii=False, indent=2)
+        if not _can_encode(text, enc):
+            text = json.dumps(payload, ensure_ascii=True, indent=2)
+        print(text)
         return
     for k, v in payload.items():
         if isinstance(v, (dict, list)):
-            print(f"{k}: {json.dumps(v, ensure_ascii=False)}")
+            line = f"{k}: {json.dumps(v, ensure_ascii=False)}"
+            if not _can_encode(line, enc):
+                line = f"{k}: {json.dumps(v, ensure_ascii=True)}"
         else:
-            print(f"{k}: {v}")
+            line = f"{k}: {v}"
+        if not _can_encode(line, enc):
+            line = line.encode(enc, errors="backslashreplace").decode(enc)
+        print(line)
 
 
 def _parse_csv(val: str | None) -> list[str] | None:
