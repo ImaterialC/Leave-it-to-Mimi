@@ -27,7 +27,7 @@ from mimi.extract.glossary_sync import (
     validate_glossary_profile,
 )
 from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error, load_glossary_v3
-from mimi.extract.readonly import DatabaseSafetyError
+from mimi.extract.readonly import DatabaseSafetyError, assert_workspace_not_aliasing_sources
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
 from mimi.workpack.env_builder import build_translation_environment
 from mimi.workpack.importer import import_responses
@@ -325,6 +325,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             return 2
 
+        # Guard before opening WorkspaceStore, which immediately enables WAL and runs migrations.
+        assert_workspace_not_aliasing_sources(
+            cfg.workspace_db_path,
+            (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+        )
         with WorkspaceStore(cfg.workspace_db_path) as store:
             if check_v2_workspace:
                 require_v2_workspace_snapshot(store, operation=cmd)

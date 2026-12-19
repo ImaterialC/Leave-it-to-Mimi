@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
 from dataclasses import dataclass
 
@@ -418,17 +419,20 @@ def format_xuat_regex_line(kind: str, pattern: str, replacement: str) -> str:
 
 
 def verify_dotnet_regex(pattern: str, *, use_powershell: bool = False) -> tuple[bool, str]:
-    """Verify regex compiles (Python baseline, plus optional .NET Regex compile check on Windows)."""
+    """Verify regex compiles (Python baseline, plus optional .NET Regex compile check via PowerShell)."""
     try:
         re.compile(pattern)
     except re.error as exc:
         return False, f"Python regex error: {exc}"
     if not use_powershell:
         return True, ""
+    powershell = shutil.which("powershell")
+    if not powershell:
+        return False, ".NET regex verification unavailable: PowerShell not found"
     try:
         proc = subprocess.run(
             [
-                "powershell",
+                powershell,
                 "-NoProfile",
                 "-NonInteractive",
                 "-Command",
@@ -445,8 +449,8 @@ def verify_dotnet_regex(pattern: str, *, use_powershell: bool = False) -> tuple[
             err = (proc.stderr or proc.stdout).strip().splitlines()[0] if (proc.stderr or proc.stdout).strip() else "exit != 0"
             return False, f".NET regex error: {err}"
         return True, ""
-    except (OSError, subprocess.SubprocessError):
-        return True, ""
+    except (OSError, subprocess.SubprocessError) as exc:
+        return False, f".NET regex verification unavailable: {exc}"
 
 
 def _slice_xuat_regex_quotes(text: str, *, label: str) -> str:
