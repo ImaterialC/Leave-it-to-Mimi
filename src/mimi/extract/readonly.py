@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import sqlite3
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
@@ -26,6 +27,25 @@ def sha256_file(path: Path) -> str:
         while chunk := f.read(1024 * 1024):
             h.update(chunk)
     return h.hexdigest()
+
+
+def assert_workspace_not_aliasing_sources(
+    workspace_db_path: Path,
+    source_paths: Sequence[Path | None],
+) -> None:
+    """Reject canonical-path or same-file collisions between workspace DB and input files."""
+    ws_resolved = workspace_db_path.resolve()
+    ws_exists = workspace_db_path.exists()
+    for source in source_paths:
+        if source is None:
+            continue
+        src_resolved = source.resolve()
+        if ws_resolved == src_resolved or (
+            ws_exists and source.exists() and os.path.samefile(workspace_db_path, source)
+        ):
+            raise DatabaseSafetyError(
+                f"Workspace database {workspace_db_path} aliases configured input file {source}."
+            )
 
 
 def detect_sidecars(db_path: Path) -> list[Path]:
@@ -52,7 +72,7 @@ def validate_sqlite_file(db_path: Path, *, allow_sidecars: bool = False) -> None
             names = ", ".join(p.name for p in sidecars)
             raise DatabaseSafetyError(
                 f"Active SQLite sidecars detected next to {db_path.name} ({names}). "
-                f"Use a clean Kyouka snapshot or pass --copy-snapshot."
+                f"Use a clean, checkpointed Kyouka snapshot."
             )
 
 
@@ -70,6 +90,20 @@ def open_readonly_sqlite(
 ) -> Iterator[sqlite3.Connection]:
     """Open a game SQLite DB strictly read-only with immutable mode."""
     validate_sqlite_file(db_path, allow_sidecars=copy_snapshot)
+    if copy_snapshot:
+        for sidecar in detect_sidecars(db_path):
+            # A zero-length regular WAL file contains no frames (kept for legacy compatibility).
+            # Refuse non-empty -wal, any -journal/-shm, symlinks, or non-regular sidecars.
+            if (
+                sidecar.is_symlink()
+                or not sidecar.is_file()
+                or not sidecar.name.endswith("-wal")
+                or sidecar.stat().st_size > 0
+            ):
+                raise DatabaseSafetyError(
+                    f"Active SQLite sidecar detected next to {db_path.name} ({sidecar.name}). "
+                    f"Use a closed, checkpointed snapshot without active sidecars."
+                )
     tmp_dir: tempfile.TemporaryDirectory[str] | None = None
     target = db_path
     try:

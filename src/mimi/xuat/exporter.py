@@ -337,11 +337,18 @@ def export_translations(
     total_entries = sum(p.entry_count for p in plans)
     projected_keys = _extract_projected_key_map(plans)
 
+    skipped_invalid: list[str] = []
     dup_cands, skipped_restored = (
-        find_duplicate_lines(store=store, tl_text_dir=tl_text_dir, managed_keys=projected_keys)
+        find_duplicate_lines(
+            store=store,
+            tl_text_dir=tl_text_dir,
+            managed_keys=projected_keys,
+            skipped_invalid=skipped_invalid,
+        )
         if tl_text_dir.is_dir()
         else ([], 0)
     )
+    warnings.extend(f"Invalid UTF-8, excluded from retirement: {rel}" for rel in skipped_invalid)
     dup_identical = sum(1 for c in dup_cands if c.is_identical)
     dup_conflicting = len(dup_cands) - dup_identical
     dup_files = len({c.rel_path for c in dup_cands})
@@ -393,21 +400,6 @@ def export_translations(
         for r in store.conn.execute("SELECT * FROM managed_files").fetchall()
     }
 
-    # Guard against clobbering unsynced manual edits in managed files
-    if not force_overwrite_manual:
-        dirty: list[str] = []
-        for p in plans:
-            dest = tl_text_dir / p.rel_path
-            if dest.is_file() and p.rel_path in known_managed:
-                cur_sha = hashlib.sha256(dest.read_bytes()).hexdigest()
-                if cur_sha != str(known_managed[p.rel_path]["file_sha256"]):
-                    dirty.append(p.rel_path)
-        if dirty:
-            raise RuntimeError(
-                f"Manual edits detected in Mimi-managed file(s): {', '.join(dirty[:5])}. "
-                f"Run 'mimi sync-edits' first or pass --force."
-            )
-
     # Compute --min-status-safe orphans under 0_MasterDB/
     planned_paths = {p.rel_path for p in plans}
     cur_min_rank = STATUS_RANK.get(min_status.upper(), STATUS_RANK["REVIEWED"])
@@ -423,6 +415,38 @@ def export_translations(
             warnings.append(
                 f"Preserved {rel} (exported at {mrow.get('min_status')}, stricter --min-status {min_status} active)"
             )
+
+    # Preflight the full write set (creates, replacements, orphan removals) before any mutation
+    tl_text_resolved = tl_text_dir.resolve()
+    untracked: list[str] = []
+    dirty: list[str] = []
+    for rel in sorted(planned_paths | {str(m["rel_path"]) for m in orphans}):
+        dest = tl_text_dir / rel
+        if dest.is_symlink() or not dest.resolve().is_relative_to(tl_text_resolved):
+            raise RuntimeError(f"Unsafe managed destination: {rel}")
+        if dest.exists() and not dest.is_file():
+            raise RuntimeError(f"Unsafe managed destination (not a regular file): {rel}")
+        if rel not in known_managed:
+            if dest.exists() and not force_overwrite_manual:
+                untracked.append(rel)
+            continue
+        if not force_overwrite_manual:
+            if not dest.is_file():
+                dirty.append(rel)
+            else:
+                cur_sha = hashlib.sha256(dest.read_bytes()).hexdigest()
+                if cur_sha != str(known_managed[rel]["file_sha256"]):
+                    dirty.append(rel)
+    if untracked:
+        raise RuntimeError(
+            f"Untracked destination file(s) would be overwritten: {', '.join(untracked[:5])}. "
+            f"Move aside before apply or pass --force."
+        )
+    if dirty:
+        raise RuntimeError(
+            f"Manual edits detected in Mimi-managed file(s): {', '.join(dirty[:5])}. "
+            f"Run 'mimi sync-edits' first or pass --force."
+        )
 
     run_dir = archive_dir / run_id
     prev_managed_dir = run_dir / "prev_managed"

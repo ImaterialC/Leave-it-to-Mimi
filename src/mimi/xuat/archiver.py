@@ -117,6 +117,7 @@ def find_duplicate_lines(
     tl_text_dir: Path,
     managed_keys: dict[str, tuple[str, str]] | None = None,
     rearchive_restored: bool = False,
+    skipped_invalid: list[str] | None = None,
 ) -> tuple[list[DuplicateCandidate], int]:
     """Scan all unmanaged .txt files under tl_text_dir for lines superseded by 0_MasterDB/.
 
@@ -147,7 +148,14 @@ def find_duplicate_lines(
             if rel.startswith(f"{MANAGED_ROOT}/"):
                 continue
             raw_bytes = full.read_bytes()
-            text = raw_bytes.decode("utf-8-sig", errors="replace")
+            # Never select a file that cannot be decoded losslessly as UTF-8.
+            try:
+                text = raw_bytes.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                if skipped_invalid is None:
+                    raise
+                skipped_invalid.append(rel)
+                continue
             lines = split_xuat_lines_with_eol(text)
             if lines and parse_mimi_header(lines[0][0]) is not None:
                 continue
@@ -277,8 +285,18 @@ def archive_duplicates(
         raw_bytes = full.read_bytes()
         has_bom = raw_bytes.startswith(b"\xef\xbb\xbf")
         pre_sha = _sha256_bytes(raw_bytes)
-        text = raw_bytes.decode("utf-8-sig", errors="replace")
+        try:
+            text = raw_bytes.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            warnings.append(f"Invalid UTF-8, skipped during archive: {rel}")
+            continue
         lines_with_eol = split_xuat_lines_with_eol(text)
+        for cand in file_cands:
+            if (
+                not 1 <= cand.line_no <= len(lines_with_eol)
+                or "".join(lines_with_eol[cand.line_no - 1]) != cand.raw_line
+            ):
+                raise RuntimeError(f"Retirement candidate changed: {rel}")
 
         remove_line_nos = {c.line_no for c in file_cands}
         orig_backup = originals_dir / rel
@@ -468,6 +486,51 @@ def undo_run(
     if not manifest_path.is_file():
         raise FileNotFoundError(f"Archive manifest missing for run {rid}: {manifest_path}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    # Validate run state, target Text root containment, backup integrity, and orphan absence before any write
+    if row["status"] != "ACTIVE" or manifest.get("run_id") != rid or manifest.get("state") != "COMMITTED":
+        raise RuntimeError(f"Archive run {rid} is not active and committed.")
+    root = Path(str(row["tl_root"])).resolve()
+    manifest_tl_root = manifest.get("tl_root")
+    tl_text_resolved = tl_text_dir.resolve()
+    if (
+        not manifest_tl_root
+        or Path(str(manifest_tl_root)).resolve() != root
+        or not tl_text_resolved.is_relative_to(root)
+    ):
+        raise RuntimeError(f"Restore root differs from recorded archive root for run {rid}.")
+    run_dir_resolved = run_dir.resolve()
+    for section, subdir in (
+        ("created_managed_files", None),
+        ("updated_managed_files", "prev_managed"),
+        ("removed_managed_files", "removed_managed"),
+        ("archived_files", "originals"),
+        ("archived_empty_files", "empty_files"),
+    ):
+        for item in manifest.get(section, []):
+            rel = item["rel_path"] if isinstance(item, dict) else str(item)
+            if norm_target and norm_target != rel:
+                continue
+            dest = tl_text_dir / rel
+            if dest.is_symlink() or not dest.resolve().is_relative_to(tl_text_resolved):
+                raise RuntimeError(f"Unsafe restore destination: {rel}")
+            if subdir:
+                backup = run_dir / subdir / rel
+                digest = (
+                    (item.get("prev_sha256") or item.get("pre_sha256"))
+                    if isinstance(item, dict)
+                    else ""
+                )
+                if (
+                    backup.is_symlink()
+                    or not backup.resolve().is_relative_to(run_dir_resolved)
+                    or not backup.is_file()
+                    or not digest
+                    or _sha256_bytes(backup.read_bytes()) != digest
+                ):
+                    raise RuntimeError(f"Missing or altered undo backup: {rel}")
+            if section == "removed_managed_files" and dest.exists() and not force:
+                raise RuntimeError(f"Removed destination has been recreated: {rel}")
 
     # Destination hash preflight on full-run undo (refuse to clobber post-run external edits without --force)
     if not norm_target and not force:

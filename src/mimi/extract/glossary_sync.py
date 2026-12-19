@@ -62,14 +62,25 @@ def require_v2_workspace_snapshot(store: WorkspaceStore, *, operation: str) -> N
     snap = store.latest_snapshot()
     if snap is None:
         return
-    raw_prov = snap.get("provenance_json") or "{}"
     try:
-        prov = json.loads(raw_prov) if isinstance(raw_prov, str) else {}
-    except json.JSONDecodeError:
-        prov = {}
-    glossary_meta = prov.get("glossary") if isinstance(prov, dict) else None
-    snap_profile = glossary_meta.get("profile") if isinstance(glossary_meta, dict) else None
-    if snap_profile is None or snap_profile == GLOSSARY_PROFILE_V2:
+        prov = json.loads(snap["provenance_json"])
+    except (TypeError, ValueError, KeyError) as exc:
+        raise GlossaryProfileError(
+            f"Workspace latest snapshot (snapshot_id={snap.get('snapshot_id')}) has unreadable provenance_json"
+        ) from exc
+    if not isinstance(prov, dict):
+        raise GlossaryProfileError(
+            f"Workspace latest snapshot (snapshot_id={snap.get('snapshot_id')}) has non-object provenance_json"
+        )
+    if "glossary" not in prov:
+        return  # Legacy workspace snapshot without glossary marker.
+    glossary_meta = prov["glossary"]
+    if not isinstance(glossary_meta, dict) or not isinstance(glossary_meta.get("profile"), str):
+        raise GlossaryProfileError(
+            f"Workspace latest snapshot (snapshot_id={snap.get('snapshot_id')}) has malformed glossary profile marker"
+        )
+    snap_profile = glossary_meta["profile"]
+    if snap_profile == GLOSSARY_PROFILE_V2:
         return
     raise GlossaryProfileError(
         f"Workspace latest snapshot (snapshot_id={snap.get('snapshot_id')}) was extracted "
