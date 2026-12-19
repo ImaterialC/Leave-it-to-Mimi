@@ -104,8 +104,9 @@ class AgentCLIBackend:
         if not manifest_path.is_file():
             return BackendRunSummary(self.name, 0, 0, 0, ["MANIFEST.json not found"])
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest_workpacks = manifest.get("workpacks", [])
         id_set = set(workpack_ids)
-        targets = [w for w in manifest.get("workpacks", []) if not id_set or w["workpack_id"] in id_set]
+        targets = [w for w in manifest_workpacks if not id_set or w["workpack_id"] in id_set]
         responses_dir = workpack_dir / "responses"
         responses_dir.mkdir(parents=True, exist_ok=True)
 
@@ -113,6 +114,11 @@ class AgentCLIBackend:
         succeeded = 0
         skipped = 0
         errors: list[str] = []
+
+        if id_set:
+            found_ids = {str(w["workpack_id"]) for w in targets}
+            for missing_id in sorted(id_set - found_ids):
+                errors.append(f"{missing_id}: requested workpack_id not found in MANIFEST.json")
 
         for item in targets:
             wp_id = str(item["workpack_id"])
@@ -131,6 +137,7 @@ class AgentCLIBackend:
                     "response": str(resp_path),
                     "workspace": str(workpack_dir),
                     "workpack_id": wp_id,
+                    "binding_sha256": str(item.get("binding_sha256") or ""),
                 },
             )
             try:

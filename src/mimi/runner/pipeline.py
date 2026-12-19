@@ -15,8 +15,9 @@ from mimi.extract.glossary_sync import (
     require_v2_runtime_profile,
     require_v2_workspace_snapshot,
 )
+from mimi.workpack.binding import load_latest_generation_meta, parse_json_unique_object
 from mimi.workpack.env_builder import build_translation_environment
-from mimi.workpack.importer import import_responses
+from mimi.workpack.importer import ImportResult, import_responses
 from mimi.workpack.splitter import split_workpacks
 from mimi.xuat.exporter import export_translations
 from mimi.xuat.indexer import index_priconnere_tl
@@ -104,50 +105,22 @@ def run_full_pipeline(
         return results
 
     # 4. Local agent CLI execution + import + repair pass
-    backend = _make_backend(backend_name, cfg)
-    tr_res = backend.translate_workpacks(
-        workpack_dir=cfg.workpack_dir,
-        workpack_ids=split_res.workpack_ids,
-    )
-    results["translate"] = tr_res.to_dict()
-
-    origin = "agent_auto"
-    imp_res = import_responses(
-        store=store,
-        responses_dir=cfg.workpack_dir / "responses",
-        glossary=glossary,
-        val_config=cfg.validation,
-        origin=origin,
-        promote_clean=True,
-    )
-    results["import"] = imp_res.to_dict()
-
-    repair_rounds: list[dict[str, Any]] = []
-    for rnd in range(1, cfg.runner.max_repair_rounds + 1):
-        if imp_res.entries_flagged == 0:
-            break
-        rep_split = split_workpacks(
-            store=store,
+    imp_res: ImportResult | None = None
+    if split_res.workpacks_created == 0:
+        results["translate"] = None
+        results["import"] = None
+    else:
+        backend = _make_backend(backend_name, cfg)
+        tr_res = backend.translate_workpacks(
             workpack_dir=cfg.workpack_dir,
-            glossary=glossary,
-            split_config=cfg.split,
-            statuses=["FLAGGED"],
-            categories=categories,
-            unit_ids=unit_ids,
-            pattern_rules_path=cfg.pattern_rules_path,
-            clean_stale=False,
-            include_skill_action_regex=include_skill_action_regex,
+            workpack_ids=split_res.workpack_ids,
         )
-        if rep_split.workpacks_created == 0:
-            break
-        for wp_id in rep_split.workpack_ids:
-            old_resp = cfg.workpack_dir / "responses" / f"{wp_id}.json"
-            if old_resp.is_file():
-                old_resp.unlink()
-        rep_tr = backend.translate_workpacks(
-            workpack_dir=cfg.workpack_dir,
-            workpack_ids=rep_split.workpack_ids,
-        )
+        results["translate"] = tr_res.to_dict()
+        if tr_res.errors:
+            raise RuntimeError(f"Translation backend failed before import: {tr_res.errors}")
+
+        origin = "agent_auto"
+        expected_ids = set(split_res.workpack_ids)
         imp_res = import_responses(
             store=store,
             responses_dir=cfg.workpack_dir / "responses",
@@ -155,17 +128,84 @@ def run_full_pipeline(
             val_config=cfg.validation,
             origin=origin,
             promote_clean=True,
+            expected_packs=expected_ids,
+            require_complete_packs=True,
         )
-        repair_rounds.append(
-            {
-                "round": rnd,
-                "split": rep_split.to_dict(),
-                "translate": rep_tr.to_dict(),
-                "import": imp_res.to_dict(),
-            }
+        results["import"] = imp_res.to_dict()
+        if imp_res.parse_errors or imp_res.partial_packs:
+            raise RuntimeError(
+                f"Import blocked before repair/export (parse_errors={len(imp_res.parse_errors)}, "
+                f"partial_packs={imp_res.partial_packs}): {imp_res.parse_errors[:3]}"
+            )
+
+        prev_wp_ids = list(split_res.workpack_ids)
+        repair_rounds: list[dict[str, Any]] = []
+        for rnd in range(1, cfg.runner.max_repair_rounds + 1):
+            if imp_res.entries_flagged == 0:
+                break
+            rep_split = split_workpacks(
+                store=store,
+                workpack_dir=cfg.workpack_dir,
+                glossary=glossary,
+                split_config=cfg.split,
+                statuses=["FLAGGED"],
+                categories=categories,
+                unit_ids=unit_ids,
+                pattern_rules_path=cfg.pattern_rules_path,
+                clean_stale=False,
+                include_skill_action_regex=include_skill_action_regex,
+                parent_workpack_ids=prev_wp_ids,
+            )
+            if rep_split.workpacks_created == 0:
+                break
+            for wp_id in rep_split.workpack_ids:
+                old_resp = cfg.workpack_dir / "responses" / f"{wp_id}.json"
+                if old_resp.is_file():
+                    old_resp.unlink()
+            rep_tr = backend.translate_workpacks(
+                workpack_dir=cfg.workpack_dir,
+                workpack_ids=rep_split.workpack_ids,
+            )
+            if rep_tr.errors:
+                raise RuntimeError(f"Repair round {rnd} backend failed: {rep_tr.errors}")
+            imp_res = import_responses(
+                store=store,
+                responses_dir=cfg.workpack_dir / "responses",
+                glossary=glossary,
+                val_config=cfg.validation,
+                origin=origin,
+                promote_clean=True,
+                expected_packs=set(rep_split.workpack_ids),
+                require_complete_packs=True,
+            )
+            repair_rounds.append(
+                {
+                    "round": rnd,
+                    "split": rep_split.to_dict(),
+                    "translate": rep_tr.to_dict(),
+                    "import": imp_res.to_dict(),
+                }
+            )
+            if imp_res.parse_errors or imp_res.partial_packs:
+                raise RuntimeError(
+                    f"Repair round {rnd} import failed (parse_errors={len(imp_res.parse_errors)}, "
+                    f"partial_packs={imp_res.partial_packs}): {imp_res.parse_errors[:3]}"
+                )
+            prev_wp_ids = list(rep_split.workpack_ids)
+        if repair_rounds:
+            results["repair_rounds"] = repair_rounds
+
+    if imp_res is not None and (
+        imp_res.parse_errors
+        or imp_res.partial_packs
+        or imp_res.entries_flagged > 0
+        or imp_res.entries_imported == 0
+    ):
+        raise RuntimeError(
+            "Pipeline stopped before export due to incomplete, invalid, or flagged import "
+            f"(imported={imp_res.entries_imported}, flagged={imp_res.entries_flagged}, "
+            f"partial_packs={imp_res.partial_packs}, parse_errors={len(imp_res.parse_errors)})"
         )
-    if repair_rounds:
-        results["repair_rounds"] = repair_rounds
 
     # 5. Export (full 0_MasterDB/ tree on --apply; staged otherwise) & audit
     exp_res = export_translations(
@@ -220,6 +260,48 @@ def run_finish_pipeline(
         glossary_path=cfg.resolved_glossary_path,
         profile=cfg.glossary_profile,
     )
+    manifest_path = cfg.workpack_dir / "workpacks" / "MANIFEST.json"
+    if not manifest_path.is_file():
+        raise RuntimeError(f"Cannot run finish without MANIFEST.json: {manifest_path}")
+    try:
+        manifest = parse_json_unique_object(
+            manifest_path.read_text(encoding="utf-8"), context="MANIFEST.json"
+        )
+    except (OSError, ValueError) as exc:
+        raise RuntimeError(f"Invalid MANIFEST.json ({manifest_path}): {exc}") from exc
+    if not isinstance(manifest, dict):
+        raise RuntimeError(f"MANIFEST.json must be a JSON object: {manifest_path}")
+    raw_wps = manifest.get("workpacks")
+    if not isinstance(raw_wps, list) or not raw_wps:
+        raise RuntimeError("MANIFEST.json contains no expected workpacks to finish")
+    expected: set[str] = set()
+    for idx, entry in enumerate(raw_wps):
+        if not isinstance(entry, dict):
+            raise RuntimeError(f"MANIFEST.json workpacks[{idx}] must be an object")
+        wp_id = entry.get("workpack_id")
+        if type(wp_id) is not str or not wp_id.strip():
+            raise RuntimeError(f"MANIFEST.json workpacks[{idx}] missing non-empty string 'workpack_id'")
+        clean_id = wp_id.strip()
+        if clean_id in expected:
+            raise RuntimeError(f"MANIFEST.json contains duplicate workpack_id {clean_id!r}")
+        expected.add(clean_id)
+
+    # Strict cross-check against DB latest generation (no fail-open when generation_id is omitted).
+    latest_gen = load_latest_generation_meta(store.conn)
+    if latest_gen is not None:
+        manifest_gen = manifest.get("generation_id")
+        if type(manifest_gen) is not str or manifest_gen != latest_gen["generation_id"]:
+            raise RuntimeError(
+                f"MANIFEST.json generation_id={manifest_gen!r} does not match workspace latest "
+                f"generation {latest_gen['generation_id']!r}"
+            )
+        expected_db = set(latest_gen["workpack_ids"])
+        if expected != expected_db:
+            raise RuntimeError(
+                "MANIFEST.json workpack_ids do not match workspace latest generation "
+                f"(manifest={sorted(expected)}, db={sorted(expected_db)})"
+            )
+
     resp_dir = responses_dir or (cfg.workpack_dir / "responses")
     imp_res = import_responses(
         store=store,
@@ -228,7 +310,20 @@ def run_finish_pipeline(
         val_config=cfg.validation,
         origin="web_ai",
         promote_clean=True,
+        expected_packs=expected,
+        require_complete_packs=True,
     )
+    if (
+        imp_res.parse_errors
+        or imp_res.partial_packs
+        or imp_res.entries_flagged > 0
+        or imp_res.entries_imported == 0
+    ):
+        raise RuntimeError(
+            "Finish blocked before export due to incomplete, invalid, drifted, or flagged responses "
+            f"(imported={imp_res.entries_imported}, flagged={imp_res.entries_flagged}, "
+            f"partial_packs={imp_res.partial_packs}, parse_errors={imp_res.parse_errors[:3]})"
+        )
     exp_res = export_translations(
         store=store,
         tl_root=cfg.priconne_tl_root,

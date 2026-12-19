@@ -2,6 +2,6 @@
 
 from __future__ import annotations
 
-from .store import WorkspaceStore
+from .store import ProtectedTranslationError, WorkspaceStore
 
-__all__ = ["WorkspaceStore"]
+__all__ = ["ProtectedTranslationError", "WorkspaceStore"]
