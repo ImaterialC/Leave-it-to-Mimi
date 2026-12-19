@@ -26,6 +26,7 @@ SUPPORTED_GLOSSARY_PROFILES: tuple[str, ...] = (
 class SplitConfig:
     max_entries_per_batch: int = 80
     max_jp_chars_per_batch: int = 6000
+    max_terms_per_batch: int = 60
 
 
 @dataclass(slots=True)
@@ -180,6 +181,7 @@ def load_config(
         split=SplitConfig(
             max_entries_per_batch=int(split_raw.get("max_entries_per_batch", 80)),
             max_jp_chars_per_batch=int(split_raw.get("max_jp_chars_per_batch", 6000)),
+            max_terms_per_batch=int(split_raw.get("max_terms_per_batch", 60)),
         ),
         validation=ValidationConfig(
             max_dialogue_line_chars=int(val_raw.get("max_dialogue_line_chars", 65)),
