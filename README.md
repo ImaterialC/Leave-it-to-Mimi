@@ -1,26 +1,31 @@
 # Leave-it-to-Mimi
 
-Python 3.12, stdlib-only localization tooling for *Princess Connect! Re:Dive*. Mimi reads Kyouka's `master_cdb_derived.db` and treats PriconneRe-TL as a read-only corpus unless a full-tree export is explicitly applied.
+Python 3.12, stdlib-only localization tooling for *Princess Connect! Re:Dive*. Mimi reads Kyouka's `master_cdb_derived.db` strictly read-only and treats `PriconneRe-TL` as a read-only corpus unless a full-tree export is explicitly applied.
 
-## Zero budget workflow
+> **Full Step-by-Step Operator Guide:** See [`docs/USAGE_GUIDE.md`](docs/USAGE_GUIDE.md) for complete setup, end-to-end `v3-safe-external-1` and `v2` workflows, command reference, exit codes, and crash-recovery procedures.
+
+## Zero-Budget Workflow
 
 ```powershell
-# Extract, index, seed existing translations, and prepare Web AI workpacks.
-py -3.12 -m mimi run --backend prepare
+# 1. Validate glossary & MasterDB coverage (read-only, zero DB writes)
+py -3.12 -m mimi --json --glossary-profile v3-safe-external-1 --glossary-path "C:\[Gacha]\PriconneRe-TL\docs\glossary\glossary.json" validate-glossary
 
-# Translate with a local agent command, when configured.
-py -3.12 -m mimi run --backend agent-cli --agent-cmd 'agent --input {workpack} --output {response}'
+# 2. Extract MasterDB, index PriconneRe-TL, seed existing translations, and prepare Web AI workpacks
+py -3.12 -m mimi --glossary-profile v3-safe-external-1 --glossary-path "C:\[Gacha]\PriconneRe-TL\docs\glossary\glossary.json" run --backend prepare --category Items --limit 40
 
-# Import Web AI responses, validate, and stage clean translations.
-py -3.12 -m mimi finish
+# 3. After saving Web AI JSON responses into workspace/responses/, import, validate, and stage
+py -3.12 -m mimi --glossary-profile v3-safe-external-1 --glossary-path "C:\[Gacha]\PriconneRe-TL\docs\glossary\glossary.json" finish
 
-# Inspect the simulated effective translation map.
-py -3.12 -m mimi effective-map --staged
+# 4. Inspect simulated Kevga XUAT 5.2 load precedence (DB-write-free)
+py -3.12 -m mimi --glossary-profile v3-safe-external-1 --glossary-path "C:\[Gacha]\PriconneRe-TL\docs\glossary\glossary.json" effective-map --staged
+
+# 5. Apply full Text/0_MasterDB/ tree once verified (reversible via mimi undo)
+py -3.12 -m mimi --glossary-profile v3-safe-external-1 --glossary-path "C:\[Gacha]\PriconneRe-TL\docs\glossary\glossary.json" export --apply
 ```
 
-The workflow uses Web AI tabs or an agent CLI supplied by the user. Mimi has no paid API backend.
+The workflow uses Web AI tabs or a user-configured local agent CLI (`--backend agent-cli`). Mimi has no paid API backend (`$0` external LLM API budget).
 
-## XUAT output and safety
+## XUAT Output and Safety
 
 Exports use `Text/0_MasterDB/` as the managed root:
 
@@ -28,44 +33,27 @@ Exports use `Text/0_MasterDB/` as the managed root:
 - `Text/0_MasterDB/Units/` contains playable unit-owned keys.
 - `Text/0_MasterDB/<Category>.txt` contains category catalog keys.
 
-Use `mimi export --dry-run` for a zero-write preview. `mimi export --stage` writes only to `out/xuat/0_MasterDB/`. `mimi export --apply` writes the complete managed tree into PriconneRe-TL and rejects partial `--category` or `--unit` filters. Duplicate retirement is strictly opt-in: `--retire-duplicates identical` retires identical translations, while `--retire-duplicates all` also retires conflicting translations. The default is `none`.
+Use `mimi export --dry-run` for a zero-write preview. `mimi export --stage` writes only to `out/xuat/0_MasterDB/` (plus `out/xuat/stage_manifest.json`). `mimi export --apply` writes the complete managed tree into `PriconneRe-TL` and rejects partial `--category` or `--unit` filters. Duplicate retirement is strictly opt-in: `--retire-duplicates identical` retires identical translations, while `--retire-duplicates all` also retires conflicting translations. The default is `none`.
 
-`skill_action` regex splitting and export are disabled by default because shipped plugins concatenate multiple actions before translation; single-row templates may not match that runtime behavior. After reviewing `docs/ledger/PLUGINS_AND_SKILL_HOOKS.md`, opt in with `--include-skill-action-regex` on `split`, `export`, `effective-map`, `run`, or `finish`.
+`skill_action` regex splitting and export are disabled by default because shipped plugins concatenate multiple actions before translation; single-row templates may not match that runtime behavior. After reviewing [`docs/ledger/PLUGINS_AND_SKILL_HOOKS.md`](docs/ledger/PLUGINS_AND_SKILL_HOOKS.md), opt in with `--include-skill-action-regex` on `split`, `export`, `effective-map`, `run`, or `finish`.
 
-`mimi effective-map --staged` simulates Kevga XUAT 5.2 file precedence and reports effective translation changes and blocked duplicate regexes.
+`mimi effective-map --staged` simulates Kevga XUAT 5.2 file precedence (including staged managed deletions) and reports effective translation changes, shadowing, blocked duplicate regexes, and unsimulated coverage (`.zip` archives and `#set`-scoped lines).
+
+## Glossary Profiles (`v2` Default vs. `v3-safe-external-1`)
+
+The default glossary profile remains `v2` (schema v2). To use canonical schema v3 (`docs/glossary/glossary.json`, `schema_version: 3`), opt in explicitly via `--glossary-profile v3-safe-external-1` (or `MIMI_GLOSSARY_PROFILE=v3-safe-external-1` / `"glossary_profile": "v3-safe-external-1"` in `local_config.json`). Mimi never auto-switches schemas.
+
+- **All 17 commands support `v3-safe-external-1`:** `validate-glossary`, `extract`, `index-tl`, `seed`, `sync-edits`, `split`, `env-init`, `import`, `validate`, `approve`, `export`, `effective-map`, `undo` (incl. `--recover`), `audit`, `status`, `run`, and `finish`.
+- **Snapshot & digest binding:** Snapshot-bound `v3` commands verify workspace profile and exact `glossary.sha256` read-only before opening `mimi.db`. `run` can initialize or refresh a `v3` workspace.
+- **Shared-key & naming safety:** Shared XUAT keys must agree across active entries. Export checks reserved deterministic names, manual-review naming constraints, protected `APPROVED`/human translations, and source drift before routing a key.
+- **Owner-only warning acknowledgement:** External AI response files can never auto-acknowledge `enforce="warning"` soft flags. Owners acknowledge warnings explicitly via `approve --ack-warnings` or `sync-edits --ack-warnings` (bound to a drift-detecting fingerprint).
+- **Crash-recoverable apply & glossary-independent undo:** `export --apply` writes a unified write-ahead manifest before mutating `Text/`. Interrupted applies are rolled back deterministically via `mimi undo --recover [--dry-run] [--force]`. Ordinary `undo --list` / `undo --latest` / `undo --run-id` / `undo --file` and `undo --recover` work independently of current glossary state or profile.
 
 ## Commands
 
-- `extract`, `index-tl`, `sync-edits`, and `seed` maintain the local workspace database.
-- `split`, `env-init`, `import`, `validate`, and `approve` manage translation workpacks.
-- `export`, `effective-map`, and `undo` stage, simulate, apply, or reverse managed exports.
-- `audit` performs a read-only corpus audit; `validate-glossary` performs strictly read-only glossary and MasterDB coverage validation without creating or modifying `mimi.db`.
+- `extract`, `index-tl`, `sync-edits`, and `seed` maintain the local workspace database (`data/mimi.db`).
+- `split`, `env-init`, `import`, `validate`, and `approve` manage snapshot-bound translation workpacks and 7-gate quality checks.
+- `export`, `effective-map`, and `undo` preview, stage, simulate, apply, recover, or reverse managed exports.
+- `audit` performs a read-only corpus audit; `validate-glossary` checks glossary schema and MasterDB coverage; `status` shows workspace summary; `run` and `finish` orchestrate end-to-end flows.
 
-## Glossary profile selection and read-only validation
-
-Mimi defaults to the trusted schema-v2 glossary profile (`v2`). Canonical Glossary v3 is opt-in only via the explicit `v3-safe-external-1` profile; Mimi never auto-switches by `schema_version` and never falls back to `v2` or an empty bundle on missing, malformed, or mismatched glossary files.
-
-Selector precedence (lowest to highest):
-
-1. `config/default_config.json` (`"glossary_profile": "v2"`, `"glossary_path": ""`)
-2. `local_config.json` and `--config <path>`
-3. Environment variables: `MIMI_GLOSSARY_PROFILE`, `MIMI_GLOSSARY_PATH`
-4. Global CLI flags (before the subcommand): `--glossary-profile <profile>`, `--glossary-path <path>`
-
-Read-only validation invocation (no workspace creation, migration, sync, or file writes):
-
-```powershell
-# Default / explicit v2 validation
-py -3.12 -m mimi --json --glossary-profile v2 validate-glossary
-
-# Explicit v3-safe-external-1 read-only MasterDB coverage validation
-py -3.12 -m mimi --json --glossary-profile v3-safe-external-1 --glossary-path <path-to-v3-glossary.json> --derived-db <path-to-master_cdb_derived.db> validate-glossary
-```
-
-The explicit `v3-safe-external-1` profile supports all 17 commands. These include `validate-glossary`, `extract`, `split`, `env-init`, `import`, `validate`, `approve`, `audit`, `status`, `index-tl`, `seed`, `sync-edits`, `export`, `effective-map`, `run`, `finish`, and `undo`. The default remains `v2`. The seven corpus and pipeline commands use the selected profile. Snapshot-bound commands require a matching workspace snapshot and glossary digest before opening the workspace. `run` can prepare a fresh workspace.
-
-Shared XUAT keys must agree across active entries. Export checks reserved deterministic names, manual-review naming constraints, protected translations, and source drift before routing a key. Resolve the reported conflicts before exporting. Warning acknowledgements remain owner-only through `approve --ack-warnings` with `--entry-id` and `--ack-reason`. External response files cannot acknowledge warnings. Acknowledgements are bound to a drift-detecting fingerprint.
-
-Use `export --stage` to inspect the staged files and `stage_manifest.json`, and `effective-map --staged` to simulate the staged changes, including managed deletions. `export --apply` records recovery information. `undo --recover` rolls back an interrupted apply independently of the current glossary profile. Ordinary undo also remains available through `undo --list` and `undo --latest --force`.
-
-Use `py -3.12 -m mimi --help` for options. Global flags such as `--json`, `--glossary-profile`, `--glossary-path`, and `--workspace-db` go before the subcommand.
+Use `py -3.12 -m mimi --help` for options. Global flags such as `--json`, `--config`, `--glossary-profile`, `--glossary-path`, `--derived-db`, `--tl-root`, and `--workspace-db` must appear **before** the subcommand.
