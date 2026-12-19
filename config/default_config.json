@@ -13,7 +13,8 @@
   "pattern_rules_path": "config\\pattern_rules.json",
   "split": {
     "max_entries_per_batch": 80,
-    "max_jp_chars_per_batch": 6000
+    "max_jp_chars_per_batch": 6000,
+    "max_terms_per_batch": 60
   },
   "validation": {
     "max_dialogue_line_chars": 65,
