@@ -11,6 +11,7 @@ from typing import Any
 from mimi.config import ValidationConfig
 from mimi.db.store import WorkspaceStore
 from mimi.extract.glossary_sync import GlossaryBundle
+from mimi.extract.glossary_v3 import GlossarySnapshot
 from mimi.extract.text_utils import (
     compile_term_pattern,
     contains_japanese,
@@ -21,6 +22,12 @@ from mimi.xuat.codec import XuatCodecError, escape_xuat_field, parse_xuat_line
 from mimi.xuat.lookup_forms import compute_four_forms
 
 _TL_NOTE_RE = re.compile(r"\bTL\s*Note\s*:", re.IGNORECASE)
+_WRAP_NORMALIZE_RE = re.compile(r"\\n|\r\n|\r|\n")
+# Contract §5 exact XU003 leak scanner: default Python Unicode semantics, NO IGNORECASE, NO ASCII.
+_V3_XU003_LEAK_RE = re.compile(
+    r"\[\[[Gg]_[^\]]*\]\]|\[\[[Gg]_|"
+    r"(?<![A-Za-z0-9_])[Gg]_[A-Za-z]+_\d{4,}(?::[A-Za-z0-9_]+)?(?![A-Za-z0-9_])"
+)
 _DIALOGUE_CATEGORIES = frozenset({"HomeScreen", "GuildHouse", "Events", "Caravan"})
 
 
@@ -58,12 +65,21 @@ def validate_translation(
     *,
     entry: dict[str, Any],
     en_text: str,
-    glossary: GlossaryBundle,
+    glossary: GlossaryBundle | GlossarySnapshot,
     val_config: ValidationConfig,
     store: WorkspaceStore | None = None,
     expected_source_sha: str | None = None,
 ) -> ValidationResult:
     """Run all 7 deterministic gates on a single (entry, en_text) candidate."""
+    if isinstance(glossary, GlossarySnapshot):
+        is_v3 = True
+    elif isinstance(glossary, GlossaryBundle):
+        is_v3 = False
+    else:
+        raise TypeError(
+            f"glossary must be GlossaryBundle or GlossarySnapshot, got {type(glossary).__name__}"
+        )
+
     errors: list[ValidationFinding] = []
     warnings: list[ValidationFinding] = []
 
@@ -72,8 +88,8 @@ def validate_translation(
     category = str(entry["category"])
     cleaned_en = en_text.strip()
 
-    # Gate 1: Identity & completeness
-    if expected_source_sha and expected_source_sha != source_sha:
+    # Gate 1: Identity & completeness (blank/corrupted expected_source_sha must not bypass drift)
+    if expected_source_sha is not None and expected_source_sha != source_sha:
         errors.append(
             ValidationFinding(1, "SOURCE_DRIFT", "ERROR", "JP source hash changed since workpack creation")
         )
@@ -129,35 +145,58 @@ def validate_translation(
             )
         )
 
-    # Gate 5: Fan-TL Glossary & Naming Compliance
-    if glossary.forbidden_rhs_patterns:
-        for fpat in glossary.forbidden_rhs_patterns:
-            if fpat.compiled.search(cleaned_en):
-                errors.append(ValidationFinding(5, fpat.rule_id, "ERROR", fpat.reason))
-    elif _TL_NOTE_RE.search(cleaned_en):
-        errors.append(
-            ValidationFinding(5, "TL_NOTE_LEAK", "ERROR", "Translator note ('TL Note:') is forbidden in XUAT value")
-        )
+    # Gate 5: Glossary & Guardrail Compliance
+    if is_v3:
+        # Contract §5 RT-05 safety floor: wrap-normalized TL_NOTE_LEAK + raw & normalized XU003.
+        norm_en = _WRAP_NORMALIZE_RE.sub(" ", cleaned_en)
+        if _TL_NOTE_RE.search(norm_en):
+            errors.append(
+                ValidationFinding(
+                    5,
+                    "TL_NOTE_LEAK",
+                    "ERROR",
+                    "Translator note ('TL Note:') is forbidden in XUAT value",
+                )
+            )
+        if _V3_XU003_LEAK_RE.search(cleaned_en) or _V3_XU003_LEAK_RE.search(norm_en):
+            errors.append(
+                ValidationFinding(
+                    5,
+                    "XU003_TOKEN_LEAK",
+                    "ERROR",
+                    "Forbidden placeholder/token leak detected (Contract §5 XU003)",
+                )
+            )
+    else:
+        assert isinstance(glossary, GlossaryBundle)
+        if glossary.forbidden_rhs_patterns:
+            for fpat in glossary.forbidden_rhs_patterns:
+                if fpat.compiled.search(cleaned_en):
+                    errors.append(ValidationFinding(5, fpat.rule_id, "ERROR", fpat.reason))
+        elif _TL_NOTE_RE.search(cleaned_en):
+            errors.append(
+                ValidationFinding(5, "TL_NOTE_LEAK", "ERROR", "Translator note ('TL Note:') is forbidden in XUAT value")
+            )
 
-    seen_glossary_entries: set[tuple[str, str]] = set()
-    for g_entry in (*glossary.characters.values(), *glossary.terms.values()):
-        key_id = (g_entry.kind, g_entry.jp)
-        if key_id in seen_glossary_entries:
-            continue
-        seen_glossary_entries.add(key_id)
-        if not g_entry.avoid or g_entry.enforce == "advisory":
-            continue
-        if not g_entry.matches_jp(jp):
-            continue
-        for bad in g_entry.avoid:
-            if not bad:
+        seen_glossary_entries: set[tuple[str, str]] = set()
+        for g_entry in (*glossary.characters.values(), *glossary.terms.values()):
+            key_id = (g_entry.kind, g_entry.jp)
+            if key_id in seen_glossary_entries:
                 continue
-            if compile_term_pattern(bad).search(cleaned_en):
-                msg = f"Use '{g_entry.preferred_en}' instead of '{bad}' for '{g_entry.jp}'"
-                if g_entry.enforce == "error":
-                    errors.append(ValidationFinding(5, "GLOSSARY_FORBIDDEN_SPELLING", "ERROR", msg))
-                else:
-                    warnings.append(ValidationFinding(5, "GLOSSARY_FORBIDDEN_SPELLING", "WARNING", msg))
+            seen_glossary_entries.add(key_id)
+            if not g_entry.avoid or g_entry.enforce == "advisory":
+                continue
+            if not g_entry.matches_jp(jp):
+                continue
+            for bad in g_entry.avoid:
+                if not bad:
+                    continue
+                if compile_term_pattern(bad).search(cleaned_en):
+                    msg = f"Use '{g_entry.preferred_en}' instead of '{bad}' for '{g_entry.jp}'"
+                    if g_entry.enforce == "error":
+                        errors.append(ValidationFinding(5, "GLOSSARY_FORBIDDEN_SPELLING", "ERROR", msg))
+                    else:
+                        warnings.append(ValidationFinding(5, "GLOSSARY_FORBIDDEN_SPELLING", "WARNING", msg))
 
     # Gate 6: Dialogue / UI Length & Line Count Warnings
     lines = cleaned_en.split("\n")

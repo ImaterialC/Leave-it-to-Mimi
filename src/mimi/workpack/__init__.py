@@ -2,6 +2,27 @@
 
 from __future__ import annotations
 
+from .binding import (
+    BINDING_SCHEMA_VERSION,
+    MATCHER_VERSION_V2,
+    MATCHER_VERSION_V3,
+    WORKPACK_BINDING_META_PREFIX,
+    WORKPACK_GENERATION_SEQ_KEY,
+    WORKPACK_LATEST_GENERATION_KEY,
+    LinkedTargetBinding,
+    WorkpackBindingRecord,
+    allocate_generation_id,
+    compute_binding_sha256,
+    compute_prior_en_sha256,
+    compute_v2_glossary_sha256,
+    format_workpack_id,
+    is_protected_translation,
+    is_sha256_hex,
+    load_latest_generation_meta,
+    load_workpack_binding,
+    save_latest_generation_meta,
+    save_workpack_binding,
+)
 from .env_builder import build_translation_environment
 from .importer import ImportResult, import_responses
 from .splitter import SplitResult, split_workpacks
@@ -25,9 +46,13 @@ from .v3_batching import (
 from .validator import ValidationFinding, ValidationResult, validate_translation
 
 __all__ = [
+    "BINDING_SCHEMA_VERSION",
     "BatchGlossaryTerm",
     "ImportResult",
     "LinkedOccurrence",
+    "LinkedTargetBinding",
+    "MATCHER_VERSION_V2",
+    "MATCHER_VERSION_V3",
     "MAX_BATCH_PLAN_WORK",
     "MAX_PROMPT_NOTE_CHARS",
     "MAX_SINGLE_ENTRY_TERMS",
@@ -38,13 +63,28 @@ __all__ = [
     "V3BatchPlan",
     "ValidationFinding",
     "ValidationResult",
+    "WORKPACK_BINDING_META_PREFIX",
+    "WORKPACK_GENERATION_SEQ_KEY",
+    "WORKPACK_LATEST_GENERATION_KEY",
+    "WorkpackBindingRecord",
+    "allocate_generation_id",
     "build_translation_environment",
+    "compute_binding_sha256",
+    "compute_prior_en_sha256",
+    "compute_v2_glossary_sha256",
+    "format_workpack_id",
     "import_responses",
     "is_entry_reserved_from_v3_llm",
+    "is_protected_translation",
+    "is_sha256_hex",
+    "load_latest_generation_meta",
+    "load_workpack_binding",
     "plan_v3_workpack_batches",
     "prepare_v3_workpack_items",
     "render_v3_glossary_prompt_block",
     "sanitize_v3_entry_context",
+    "save_latest_generation_meta",
+    "save_workpack_binding",
     "serialize_v3_relevant_glossary",
     "split_workpacks",
     "validate_translation",

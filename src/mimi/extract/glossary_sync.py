@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import json
 import re
+import sqlite3
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from mimi.config import (
     GLOSSARY_PROFILE_V2,
@@ -19,6 +22,16 @@ from .readonly import open_readonly_sqlite
 from .text_utils import ascii_fold, normalize_variant_jp, split_unit_variant_jp
 
 _VALID_ENFORCE = frozenset({"error", "warning", "advisory"})
+_SHA256_HEX_RE = re.compile(r"[0-9a-f]{64}")
+
+
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(f"Duplicate JSON object key: {key!r}")
+        out[key] = value
+    return out
 
 
 class GlossaryProfileError(ValueError):
@@ -46,11 +59,210 @@ def require_v2_runtime_profile(profile: Any, *, operation: str) -> str:
     if validated != GLOSSARY_PROFILE_V2:
         raise GlossaryProfileError(
             f"Glossary profile {validated!r} is not enabled for {operation!r}; "
-            "only read-only 'validate-glossary' and 'extract' (plus profile-checked 'status' "
-            "and glossary-independent 'undo') are currently supported for v3-safe-external-1 "
-            "(downstream indexing/seeding/workpack/approval/export/audit paths remain held pending M-GCV3-02)"
+            "supported for v3-safe-external-1 in RT-05: read-only 'validate-glossary', "
+            "'extract', 'split', and DB-write-free 'env-init' (plus profile-checked 'status' "
+            "and glossary-independent 'undo'); the remaining 11 downstream commands remain held "
+            "pending RT-06/RT-07"
         )
     return validated
+
+
+@dataclass(frozen=True, slots=True)
+class WorkspaceSnapshotInfo:
+    snapshot_id: int
+    db_sha256: str
+    game_version: str
+    profile: str
+    glossary_sha256: str
+    contract_revision: int | None
+    schema_version: int | None
+    created_at: str
+
+
+def _parse_snapshot_row(snap: Mapping[str, Any]) -> WorkspaceSnapshotInfo:
+    snap_dict = dict(snap)
+    sid = snap_dict.get("snapshot_id")
+    try:
+        prov = json.loads(snap_dict["provenance_json"], object_pairs_hook=_unique_json_object)
+    except (TypeError, ValueError, KeyError) as exc:
+        raise GlossaryProfileError(
+            f"Workspace latest snapshot (snapshot_id={sid}) has unreadable provenance_json"
+        ) from exc
+    if not isinstance(prov, dict):
+        raise GlossaryProfileError(
+            f"Workspace latest snapshot (snapshot_id={sid}) has non-object provenance_json"
+        )
+    if "glossary" not in prov:
+        return WorkspaceSnapshotInfo(
+            snapshot_id=int(snap_dict["snapshot_id"]),
+            db_sha256=str(snap_dict["db_sha256"]),
+            game_version=str(snap_dict.get("game_version") or ""),
+            profile=GLOSSARY_PROFILE_V2,
+            glossary_sha256="",
+            contract_revision=None,
+            schema_version=2,
+            created_at=str(snap_dict["created_at"]),
+        )
+    glossary_meta = prov["glossary"]
+    if not isinstance(glossary_meta, dict) or not isinstance(glossary_meta.get("profile"), str):
+        raise GlossaryProfileError(
+            f"Workspace latest snapshot (snapshot_id={sid}) has malformed glossary profile marker"
+        )
+    snap_profile = validate_glossary_profile(glossary_meta["profile"])
+    if snap_profile == GLOSSARY_PROFILE_V3:
+        sha = glossary_meta.get("sha256")
+        crev = glossary_meta.get("contract_revision")
+        sver = glossary_meta.get("schema_version")
+        if (
+            type(sha) is not str
+            or _SHA256_HEX_RE.fullmatch(sha) is None
+            or type(crev) is not int
+            or crev != 1
+            or type(sver) is not int
+            or sver != 3
+        ):
+            raise GlossaryProfileError(
+                f"Workspace latest v3 snapshot (snapshot_id={sid}) "
+                "has malformed glossary digest/version provenance"
+            )
+        return WorkspaceSnapshotInfo(
+            snapshot_id=int(snap_dict["snapshot_id"]),
+            db_sha256=str(snap_dict["db_sha256"]),
+            game_version=str(snap_dict.get("game_version") or ""),
+            profile=snap_profile,
+            glossary_sha256=sha,
+            contract_revision=crev,
+            schema_version=sver,
+            created_at=str(snap_dict["created_at"]),
+        )
+    return WorkspaceSnapshotInfo(
+        snapshot_id=int(snap_dict["snapshot_id"]),
+        db_sha256=str(snap_dict["db_sha256"]),
+        game_version=str(snap_dict.get("game_version") or ""),
+        profile=snap_profile,
+        glossary_sha256=str(glossary_meta.get("sha256") or ""),
+        contract_revision=None,
+        schema_version=2,
+        created_at=str(snap_dict["created_at"]),
+    )
+
+
+def inspect_workspace_snapshot_readonly(db_path: Path) -> WorkspaceSnapshotInfo | None:
+    """Inspect latest workspace snapshot strictly read-only BEFORE WorkspaceStore (zero WAL/DDL/writes).
+
+    Uses ``mode=ro&immutable=1`` when no active WAL/journal sidecars exist (guaranteeing zero
+    sidecar creation and zero byte mutation on closed DBs), or ``mode=ro`` when live WAL/journal
+    sidecars are present so uncheckpointed WAL snapshot rows remain visible without executing
+    ``PRAGMA journal_mode = WAL`` or DDL. An uncheckpointed ``-wal`` without ``-shm`` fails
+    closed with :class:`GlossaryProfileError` under ``mode=ro``.
+    """
+    if not db_path.is_file():
+        return None
+    has_active_sidecar = any(
+        Path(f"{db_path}{suffix}").exists() and Path(f"{db_path}{suffix}").stat().st_size > 0
+        for suffix in ("-wal", "-journal")
+    )
+    posix = db_path.resolve().as_posix()
+    encoded = quote(posix, safe="/:")
+    uri = f"file:{encoded}?mode=ro" if has_active_sidecar else f"file:{encoded}?mode=ro&immutable=1"
+    try:
+        conn = sqlite3.connect(uri, uri=True)
+    except sqlite3.Error as exc:
+        raise GlossaryProfileError(
+            f"Failed to inspect workspace database read-only ({db_path}): {exc}"
+        ) from exc
+    try:
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA query_only = ON;")
+        conn.execute("PRAGMA trusted_schema = OFF;")
+        has_table = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'snapshots'"
+        ).fetchone()
+        if has_table is None:
+            return None
+        row = conn.execute(
+            "SELECT * FROM snapshots ORDER BY snapshot_id DESC LIMIT 1"
+        ).fetchone()
+        if row is None:
+            return None
+        return _parse_snapshot_row(dict(row))
+    except sqlite3.Error as exc:
+        raise GlossaryProfileError(
+            f"Workspace database {db_path} has unreadable snapshots table: {exc}"
+        ) from exc
+    finally:
+        conn.close()
+
+
+def _validate_snapshot_info(
+    info: WorkspaceSnapshotInfo | None,
+    *,
+    expected_profile: str,
+    operation: str,
+    expected_glossary_sha256: str | None = None,
+    require_snapshot: bool = False,
+) -> WorkspaceSnapshotInfo | None:
+    validated = validate_glossary_profile(expected_profile)
+    if info is None:
+        if require_snapshot:
+            raise GlossaryProfileError(
+                f"Operation {operation!r} under profile {validated!r} requires an extracted "
+                "workspace snapshot (run 'extract' with the matching glossary profile first)"
+            )
+        return None
+    if info.profile != validated:
+        raise GlossaryProfileError(
+            f"Workspace latest snapshot (snapshot_id={info.snapshot_id}) was extracted under "
+            f"glossary profile {info.profile!r}; operation {operation!r} requested {validated!r}"
+        )
+    if expected_glossary_sha256 is not None and info.glossary_sha256 != expected_glossary_sha256:
+        raise GlossaryProfileError(
+            f"Workspace latest snapshot (snapshot_id={info.snapshot_id}) is bound to glossary "
+            f"sha256={info.glossary_sha256!r}, but loaded glossary has sha256={expected_glossary_sha256!r} "
+            f"(re-run 'extract' under {validated!r} before {operation!r})"
+        )
+    return info
+
+
+def inspect_latest_workspace_snapshot(store: WorkspaceStore) -> WorkspaceSnapshotInfo | None:
+    snap = store.latest_snapshot()
+    return _parse_snapshot_row(snap) if snap is not None else None
+
+
+def require_workspace_snapshot_profile_readonly(
+    db_path: Path,
+    *,
+    expected_profile: str,
+    operation: str,
+    expected_glossary_sha256: str | None = None,
+    require_snapshot: bool = False,
+) -> WorkspaceSnapshotInfo | None:
+    info = inspect_workspace_snapshot_readonly(db_path)
+    return _validate_snapshot_info(
+        info,
+        expected_profile=expected_profile,
+        operation=operation,
+        expected_glossary_sha256=expected_glossary_sha256,
+        require_snapshot=require_snapshot,
+    )
+
+
+def require_workspace_snapshot_profile(
+    store: WorkspaceStore,
+    *,
+    expected_profile: str,
+    operation: str,
+    expected_glossary_sha256: str | None = None,
+    require_snapshot: bool = False,
+) -> WorkspaceSnapshotInfo | None:
+    info = inspect_latest_workspace_snapshot(store)
+    return _validate_snapshot_info(
+        info,
+        expected_profile=expected_profile,
+        operation=operation,
+        expected_glossary_sha256=expected_glossary_sha256,
+        require_snapshot=require_snapshot,
+    )
 
 
 def require_v2_workspace_snapshot(store: WorkspaceStore, *, operation: str) -> None:
@@ -59,34 +271,11 @@ def require_v2_workspace_snapshot(store: WorkspaceStore, *, operation: str) -> N
     Legacy snapshots without a ``provenance_json.glossary.profile`` marker are treated as ``v2``.
     A fresh ``v2`` ``extract`` records ``glossary.profile = 'v2'`` and restores v2 eligibility.
     """
-    snap = store.latest_snapshot()
-    if snap is None:
-        return
-    try:
-        prov = json.loads(snap["provenance_json"])
-    except (TypeError, ValueError, KeyError) as exc:
-        raise GlossaryProfileError(
-            f"Workspace latest snapshot (snapshot_id={snap.get('snapshot_id')}) has unreadable provenance_json"
-        ) from exc
-    if not isinstance(prov, dict):
-        raise GlossaryProfileError(
-            f"Workspace latest snapshot (snapshot_id={snap.get('snapshot_id')}) has non-object provenance_json"
-        )
-    if "glossary" not in prov:
-        return  # Legacy workspace snapshot without glossary marker.
-    glossary_meta = prov["glossary"]
-    if not isinstance(glossary_meta, dict) or not isinstance(glossary_meta.get("profile"), str):
-        raise GlossaryProfileError(
-            f"Workspace latest snapshot (snapshot_id={snap.get('snapshot_id')}) has malformed glossary profile marker"
-        )
-    snap_profile = glossary_meta["profile"]
-    if snap_profile == GLOSSARY_PROFILE_V2:
-        return
-    raise GlossaryProfileError(
-        f"Workspace latest snapshot (snapshot_id={snap.get('snapshot_id')}) was extracted "
-        f"under glossary profile {snap_profile!r}; v2 downstream operation {operation!r} "
-        "cannot consume v3-extracted workspace rows (run a fresh v2 'extract' to restore "
-        "v2 downstream eligibility, or use a separate workspace)"
+    require_workspace_snapshot_profile(
+        store,
+        expected_profile=GLOSSARY_PROFILE_V2,
+        operation=operation,
+        require_snapshot=False,
     )
 
 

@@ -818,8 +818,6 @@ def test_existing_glossary_terms_and_workspace_bytes_unchanged_on_failure(
         ["index-tl"],
         ["sync-edits"],
         ["seed"],
-        ["split"],
-        ["env-init"],
         ["import"],
         ["validate"],
         ["approve"],
@@ -858,6 +856,154 @@ def test_blocked_v3_commands_reject_before_workspace_creation(
     assert payload["error"] == "GLOSSARY_PROFILE_ERROR"
     assert not absent_ws.exists()
     assert not absent_ws.parent.exists()
+
+
+@pytest.mark.parametrize("cmd_name", ["split", "env-init"])
+def test_v3_split_and_env_init_fail_closed_without_workspace_creation_or_db_mutation(
+    synthetic_env, tmp_path: Path, capsys: pytest.CaptureFixture[str], cmd_name: str
+) -> None:
+    cfg, derived_db, tl_root = synthetic_env
+    v3_path = _write_v3_glossary(tmp_path / "glossary_v3.json")
+    absent_ws = tmp_path / f"absent_v3_{cmd_name}" / "mimi.db"
+
+    # 1. Absent workspace -> exit 4, zero DB creation
+    rc_absent = cli.main(
+        [
+            "--json",
+            "--glossary-profile",
+            GLOSSARY_PROFILE_V3,
+            "--glossary-path",
+            str(v3_path),
+            "--derived-db",
+            str(derived_db),
+            "--tl-root",
+            str(tl_root),
+            "--workspace-db",
+            str(absent_ws),
+            cmd_name,
+        ]
+    )
+    out_absent = json.loads(capsys.readouterr().out)
+    assert rc_absent == 4
+    assert out_absent["error"] == "GLOSSARY_PROFILE_ERROR"
+    assert not absent_ws.exists()
+    assert not absent_ws.parent.exists()
+
+    # 2. v2-extracted workspace -> exit 4, byte-identical mimi.db
+    v2_ws = tmp_path / f"v2_ws_{cmd_name}" / "mimi.db"
+    rc_ext_v2 = cli.main(
+        [
+            "--json",
+            "--derived-db",
+            str(derived_db),
+            "--tl-root",
+            str(tl_root),
+            "--workspace-db",
+            str(v2_ws),
+            "extract",
+        ]
+    )
+    capsys.readouterr()
+    assert rc_ext_v2 == 0
+    before_v2_sha = sha256_file(v2_ws)
+
+    rc_mismatch = cli.main(
+        [
+            "--json",
+            "--glossary-profile",
+            GLOSSARY_PROFILE_V3,
+            "--glossary-path",
+            str(v3_path),
+            "--derived-db",
+            str(derived_db),
+            "--tl-root",
+            str(tl_root),
+            "--workspace-db",
+            str(v2_ws),
+            cmd_name,
+        ]
+    )
+    out_mismatch = json.loads(capsys.readouterr().out)
+    assert rc_mismatch == 4
+    assert out_mismatch["error"] == "GLOSSARY_PROFILE_ERROR"
+    assert sha256_file(v2_ws) == before_v2_sha
+
+    # 3. v3-extracted workspace + changed glossary.sha256 -> exit 4, byte-identical mimi.db
+    v3_ws = tmp_path / f"v3_ws_{cmd_name}" / "mimi.db"
+    rc_ext_v3 = cli.main(
+        [
+            "--json",
+            "--glossary-profile",
+            GLOSSARY_PROFILE_V3,
+            "--glossary-path",
+            str(v3_path),
+            "--derived-db",
+            str(derived_db),
+            "--tl-root",
+            str(tl_root),
+            "--workspace-db",
+            str(v3_ws),
+            "extract",
+        ]
+    )
+    capsys.readouterr()
+    assert rc_ext_v3 == 0
+    before_v3_sha = sha256_file(v3_ws)
+
+    v3_changed_data = _make_v3_glossary_dict()
+    v3_changed_data["meta"]["updated_at"] = "2026-12-20"
+    v3_changed_path = _write_v3_glossary(tmp_path / f"glossary_v3_changed_{cmd_name}.json", v3_changed_data)
+    rc_digest = cli.main(
+        [
+            "--json",
+            "--glossary-profile",
+            GLOSSARY_PROFILE_V3,
+            "--glossary-path",
+            str(v3_changed_path),
+            "--derived-db",
+            str(derived_db),
+            "--tl-root",
+            str(tl_root),
+            "--workspace-db",
+            str(v3_ws),
+            cmd_name,
+        ]
+    )
+    out_digest = json.loads(capsys.readouterr().out)
+    assert rc_digest == 4
+    assert out_digest["error"] == "GLOSSARY_PROFILE_ERROR"
+    assert sha256_file(v3_ws) == before_v3_sha
+
+    # 4. Matching v3 workspace + env-init succeeds with ZERO mimi.db byte mutation
+    if cmd_name == "env-init":
+        env_cfg = tmp_path / "env_only_cfg.json"
+        env_cfg.write_text(
+            json.dumps({"workpack_dir": str(tmp_path / "v3_env_out")}),
+            encoding="utf-8",
+        )
+        rc_ok = cli.main(
+            [
+                "--json",
+                "--config",
+                str(env_cfg),
+                "--glossary-profile",
+                GLOSSARY_PROFILE_V3,
+                "--glossary-path",
+                str(v3_path),
+                "--derived-db",
+                str(derived_db),
+                "--tl-root",
+                str(tl_root),
+                "--workspace-db",
+                str(v3_ws),
+                "env-init",
+            ]
+        )
+        out_ok = json.loads(capsys.readouterr().out)
+        assert rc_ok == 0
+        assert out_ok["profile"] == GLOSSARY_PROFILE_V3
+        assert out_ok["full_glossary_copied"] is False
+        assert sha256_file(v3_ws) == before_v3_sha
 
 
 def test_direct_run_and_finish_pipeline_guards_cannot_be_bypassed(

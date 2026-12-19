@@ -23,12 +23,15 @@ from mimi.extract.glossary_sync import (
     load_glossary_bundle,
     require_v2_runtime_profile,
     require_v2_workspace_snapshot,
+    require_workspace_snapshot_profile,
+    require_workspace_snapshot_profile_readonly,
     validate_glossary_against_db,
     validate_glossary_profile,
 )
 from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error, load_glossary_v3
 from mimi.extract.readonly import DatabaseSafetyError, assert_workspace_not_aliasing_sources
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
+from mimi.workpack.binding import load_latest_generation_meta
 from mimi.workpack.env_builder import build_translation_environment
 from mimi.workpack.importer import import_responses
 from mimi.workpack.splitter import split_workpacks
@@ -41,18 +44,19 @@ from mimi.xuat.patterns import load_pattern_rules
 from mimi.xuat.seeder import seed_from_corpus
 from mimi.xuat.simulator import diff_effective_maps, simulate_xuat_load
 
-# Explicit RT-03 CLI command classification (evaluated before WorkspaceStore construction):
+# Explicit RT-05 CLI command classification (evaluated before WorkspaceStore construction):
 # 1. validate-glossary: strictly read-only, never constructs WorkspaceStore, supports v2 & v3-safe-external-1.
 # 2. extract: explicit dual-profile command (v2 & v3-safe-external-1), pre-validated before WorkspaceStore.
-# 3. _V2_ONLY_GLOSSARY_SYNC_COMMANDS: require v2 profile, pre-validated v2 glossary, and non-v3 workspace snapshot.
-# 4. _V3_HELD_NO_GLOSSARY_COMMANDS: held for v3-safe-external-1 pending M-GCV3-02, plus non-v3 workspace snapshot guard.
-# 5. _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS: workspace inspection; no glossary file or v3 hold, rejects unknown profile.
-# 6. _RECOVERY_COMMANDS: recovery/undo; completely independent of current glossary state, profile, or snapshot profile.
+# 3. _DUAL_PROFILE_WORKPACK_COMMANDS (split, env-init): support v2 & v3-safe-external-1 with strict
+#    pre-WorkspaceStore read-only snapshot profile check (v3 env-init is completely DB-write-free).
+# 4. _V2_ONLY_GLOSSARY_SYNC_COMMANDS: require v2 profile, pre-validated v2 glossary, and non-v3 workspace snapshot.
+# 5. _V3_HELD_NO_GLOSSARY_COMMANDS: held for v3-safe-external-1 pending RT-06/RT-07, plus non-v3 workspace snapshot guard.
+# 6. _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS: workspace inspection; no glossary file or v3 hold, rejects unknown profile.
+# 7. _RECOVERY_COMMANDS: recovery/undo; completely independent of current glossary state, profile, or snapshot profile.
+_DUAL_PROFILE_WORKPACK_COMMANDS = frozenset({"split", "env-init"})
 _V2_ONLY_GLOSSARY_SYNC_COMMANDS = frozenset(
     {
         "sync-edits",
-        "split",
-        "env-init",
         "import",
         "validate",
         "audit",
@@ -150,6 +154,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_split.add_argument("--status", type=str, default=None, help="Comma-separated statuses (default: UNTRANSLATED,STALE,FLAGGED)")
     p_split.add_argument("--limit", type=int, default=None, help="Maximum entries to pack (applied after sibling grouping)")
     p_split.add_argument("--max-entries", type=int, default=None, help="Max entries per batch")
+    p_split.add_argument("--max-terms", type=int, default=None, help="Max matched glossary terms per batch")
     p_split.add_argument("--clean-stale", action="store_true", help="Prune VALIDATED stale workpack files")
     p_split.add_argument(
         "--include-skill-action-regex",
@@ -163,6 +168,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_imp.add_argument("--responses-dir", type=Path, default=None)
     p_imp.add_argument("--origin", type=str, default="web_ai")
     p_imp.add_argument("--promote-clean", action="store_true", help="Mark clean passing entries as REVIEWED")
+    p_imp.add_argument(
+        "--require-complete",
+        action="store_true",
+        help="Reject partial packs and abort with zero DB writes on any parse/drift/membership error",
+    )
+    p_imp.add_argument(
+        "--latest-generation",
+        action="store_true",
+        help="Scope import to the latest split generation's workpack IDs (ignores older response files)",
+    )
 
     p_val = sub.add_parser("validate", help="Re-run 7-Gate validation on existing translations in mimi.db")
     p_val.add_argument("--status", type=str, default="DRAFT,REVIEWED,FLAGGED")
@@ -274,8 +289,10 @@ def _load_cfg_from_args(args: argparse.Namespace) -> MimiConfig:
         overrides["workspace_db_path"] = args.workspace_db
     if getattr(args, "agent_cmd", None):
         overrides.setdefault("runner", {})["agent_cli_cmd"] = args.agent_cmd
-    if getattr(args, "max_entries", None):
+    if getattr(args, "max_entries", None) is not None:
         overrides.setdefault("split", {})["max_entries_per_batch"] = args.max_entries
+    if getattr(args, "max_terms", None) is not None:
+        overrides.setdefault("split", {})["max_terms_per_batch"] = args.max_terms
     return load_config(config_path=args.config, overrides=overrides)
 
 
@@ -308,6 +325,16 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
             elif validated_profile == GLOSSARY_PROFILE_V3:
                 preloaded_v3_snapshot = load_glossary_v3(cfg.resolved_glossary_path)
+        elif cmd in _DUAL_PROFILE_WORKPACK_COMMANDS:
+            validated_profile = validate_glossary_profile(cfg.glossary_profile)
+            if validated_profile == GLOSSARY_PROFILE_V2:
+                preloaded_glossary = load_glossary_bundle(
+                    glossary_path=cfg.resolved_glossary_path,
+                    profile=validated_profile,
+                )
+                check_v2_workspace = True
+            elif validated_profile == GLOSSARY_PROFILE_V3:
+                preloaded_v3_snapshot = load_glossary_v3(cfg.resolved_glossary_path)
         elif cmd in _V2_ONLY_GLOSSARY_SYNC_COMMANDS:
             require_v2_runtime_profile(cfg.glossary_profile, operation=cmd)
             preloaded_glossary = load_glossary_bundle(
@@ -330,9 +357,50 @@ def main(argv: Sequence[str] | None = None) -> int:
             cfg.workspace_db_path,
             (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
         )
+
+        # Strictly read-only pre-WorkspaceStore snapshot profile check (zero DB creation/byte mutation).
+        if cmd in _DUAL_PROFILE_WORKPACK_COMMANDS and preloaded_v3_snapshot is not None:
+            if not cfg.workspace_db_path.is_file():
+                raise GlossaryProfileError(
+                    f"Operation {cmd!r} under profile {GLOSSARY_PROFILE_V3!r} requires an extracted "
+                    f"workspace database at {cfg.workspace_db_path} (run 'extract' under "
+                    f"{GLOSSARY_PROFILE_V3!r} first)"
+                )
+            require_workspace_snapshot_profile_readonly(
+                cfg.workspace_db_path,
+                expected_profile=GLOSSARY_PROFILE_V3,
+                operation=cmd,
+                expected_glossary_sha256=preloaded_v3_snapshot.sha256,
+                require_snapshot=True,
+            )
+            # v3 env-init is completely DB-write-free: never construct a writable WorkspaceStore.
+            if cmd == "env-init":
+                res = build_translation_environment(
+                    workpack_dir=cfg.workpack_dir,
+                    priconne_tl_root=cfg.priconne_tl_root,
+                    glossary=preloaded_v3_snapshot,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0
+        elif check_v2_workspace and cfg.workspace_db_path.is_file():
+            require_workspace_snapshot_profile_readonly(
+                cfg.workspace_db_path,
+                expected_profile=GLOSSARY_PROFILE_V2,
+                operation=cmd,
+                require_snapshot=False,
+            )
+
         with WorkspaceStore(cfg.workspace_db_path) as store:
             if check_v2_workspace:
                 require_v2_workspace_snapshot(store, operation=cmd)
+            elif cmd in _DUAL_PROFILE_WORKPACK_COMMANDS and preloaded_v3_snapshot is not None:
+                require_workspace_snapshot_profile(
+                    store,
+                    expected_profile=GLOSSARY_PROFILE_V3,
+                    operation=cmd,
+                    expected_glossary_sha256=preloaded_v3_snapshot.sha256,
+                    require_snapshot=True,
+                )
 
             if cmd == "extract":
                 if preloaded_v3_snapshot is not None:
@@ -401,16 +469,19 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0
 
             if cmd == "split":
-                glossary = load_and_sync_glossary(
-                    store,
-                    glossary_path=cfg.resolved_glossary_path,
-                    profile=cfg.glossary_profile,
-                    bundle=preloaded_glossary,
-                )
+                if preloaded_v3_snapshot is not None:
+                    split_glossary: GlossaryBundle | GlossarySnapshot = preloaded_v3_snapshot
+                else:
+                    split_glossary = load_and_sync_glossary(
+                        store,
+                        glossary_path=cfg.resolved_glossary_path,
+                        profile=cfg.glossary_profile,
+                        bundle=preloaded_glossary,
+                    )
                 res = split_workpacks(
                     store=store,
                     workpack_dir=cfg.workpack_dir,
-                    glossary=glossary,
+                    glossary=split_glossary,
                     split_config=cfg.split,
                     statuses=_parse_csv(args.status),
                     categories=_parse_csv(args.category),
@@ -445,6 +516,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                     profile=cfg.glossary_profile,
                     bundle=preloaded_glossary,
                 )
+                expected_packs: set[str] | None = None
+                if args.latest_generation:
+                    latest_gen = load_latest_generation_meta(store.conn)
+                    if latest_gen is None or not latest_gen["workpack_ids"]:
+                        raise RuntimeError("No workpacks recorded in meta['workpack_latest_generation']")
+                    expected_packs = set(latest_gen["workpack_ids"])
                 res = import_responses(
                     store=store,
                     responses_dir=args.responses_dir or (cfg.workpack_dir / "responses"),
@@ -452,9 +529,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                     val_config=cfg.validation,
                     origin=args.origin,
                     promote_clean=args.promote_clean,
+                    expected_packs=expected_packs,
+                    require_complete_packs=args.require_complete,
                 )
                 _emit(res.to_dict(), as_json=args.as_json)
-                return 0 if not res.parse_errors else 5
+                return 0 if not res.parse_errors and not (args.require_complete and res.partial_packs) else 5
 
             if cmd == "validate":
                 glossary = load_and_sync_glossary(
@@ -463,13 +542,19 @@ def main(argv: Sequence[str] | None = None) -> int:
                     profile=cfg.glossary_profile,
                     bundle=preloaded_glossary,
                 )
-                statuses = _parse_csv(args.status) or ["DRAFT", "REVIEWED", "FLAGGED"]
+                statuses = [s.upper() for s in (_parse_csv(args.status) or ["DRAFT", "REVIEWED", "FLAGGED"])]
                 ph = ",".join("?" for _ in statuses)
                 rows = [
                     dict(r)
                     for r in store.conn.execute(
                         f"""
-                        SELECT e.*, t.en_text, t.status AS tl_status, t.origin, t.origin_ref
+                        SELECT
+                            e.*,
+                            t.source_sha256 AS tl_source_sha256,
+                            t.en_text,
+                            t.status AS tl_status,
+                            t.origin,
+                            t.origin_ref
                         FROM entries e
                         JOIN translations t ON t.entry_id = e.entry_id
                         WHERE e.presence_status = 'ACTIVE' AND t.status IN ({ph})
@@ -482,28 +567,44 @@ def main(argv: Sequence[str] | None = None) -> int:
                 now = utc_now_iso()
                 with store.transaction():
                     for r in rows:
+                        tl_sha = str(r["tl_source_sha256"])
+                        drifted = tl_sha != str(r["source_sha256"])
                         vres = validate_translation(
                             entry=r,
                             en_text=str(r["en_text"]),
                             glossary=glossary,
                             val_config=cfg.validation,
                             store=store,
+                            expected_source_sha=tl_sha,
                         )
-                        if vres.ok:
+                        tl_status = str(r["tl_status"])
+                        allow_protected = False
+                        if tl_status == "APPROVED":
+                            if vres.ok:
+                                passed += 1
+                            else:
+                                flagged += 1
+                            new_status = "APPROVED"
+                            allow_protected = True
+                        elif tl_status == "STALE" and drifted:
+                            flagged += 1
+                            new_status = "STALE"
+                        elif vres.ok:
                             passed += 1
-                            new_status = "REVIEWED" if r["tl_status"] == "FLAGGED" else str(r["tl_status"])
+                            new_status = "REVIEWED" if tl_status == "FLAGGED" else tl_status
                         else:
                             flagged += 1
                             new_status = "FLAGGED"
                         store.upsert_translation(
                             entry_id=str(r["entry_id"]),
-                            source_sha256=str(r["source_sha256"]),
+                            source_sha256=tl_sha,
                             en_text=str(r["en_text"]),
                             status=new_status,
                             origin=str(r["origin"]),
                             origin_ref=str(r["origin_ref"]),
                             validation=vres.to_dict(),
                             now_iso=now,
+                            allow_overwrite_protected=allow_protected,
                         )
                 _emit({"checked": len(rows), "passed": passed, "flagged": flagged}, as_json=args.as_json)
                 return 0 if flagged == 0 else 5

@@ -15,6 +15,10 @@ from mimi.xuat.lookup_forms import compute_four_forms
 SCHEMA_VERSION = "2"
 
 
+class ProtectedTranslationError(ValueError):
+    """Raised when a non-human write attempts to overwrite an APPROVED or human-origin translation."""
+
+
 def utc_now_iso() -> str:
     return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -223,16 +227,28 @@ class WorkspaceStore:
         validation: dict[str, Any] | None = None,
         now_iso: str | None = None,
         commit: bool = False,
+        allow_overwrite_protected: bool = False,
     ) -> None:
         ts = now_iso or utc_now_iso()
         existing = self._conn.execute(
             "SELECT source_sha256, en_text, status, origin, origin_ref FROM translations WHERE entry_id = ?",
             (entry_id,),
         ).fetchone()
+        if (
+            existing is not None
+            and (existing["status"] == "APPROVED" or existing["origin"] == "human")
+            and origin != "human"
+            and not allow_overwrite_protected
+        ):
+            raise ProtectedTranslationError(
+                f"Refusing non-human overwrite (origin={origin!r}) of protected translation "
+                f"for entry_id={entry_id!r} (status={existing['status']!r}, origin={existing['origin']!r})"
+            )
         if existing and (
             existing["en_text"] != en_text
             or existing["status"] != status
             or existing["source_sha256"] != source_sha256
+            or existing["origin"] != origin
         ):
             self._conn.execute(
                 "INSERT INTO translation_history(entry_id, source_sha256, en_text, status, origin, origin_ref, created_at) "
