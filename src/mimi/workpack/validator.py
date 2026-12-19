@@ -30,11 +30,11 @@ from mimi.workpack.warning_review import (
     WarningAck,
     WarningAckError,
     WarningAvoidHit,
-    build_warning_ack,
     compute_warning_digest,
     compute_warning_fingerprint,
     delete_warning_ack,
     load_warning_ack,
+    materialize_warning_ack_from_validation,
     save_warning_ack,
     verify_warning_ack,
 )
@@ -765,26 +765,12 @@ def approve_translations(
                 if wr is None:
                     clear_stale_ack = True
                 elif ack_warnings and wr.get("required") is True and "acked_at" not in wr:
-                    occ_ctx = str(wr["glossary_context"])
-                    hits = [
-                        WarningAvoidHit(
-                            glossary_entry_id=int(w["glossary_entry_id"]),
-                            avoid_literal=str(w["avoid_literal"]),
-                            recommended_en=str(w["recommended_en"]),
-                            matched_text=str(w["matched_text"]),
-                            en_span=(int(w["en_span"][0]), int(w["en_span"][1])),
-                        )
-                        for w in wr["warnings"]
-                    ]
-                    new_ack = build_warning_ack(
-                        profile=glossary.profile,
-                        contract_revision=glossary.contract_revision,
+                    new_ack = materialize_warning_ack_from_validation(
+                        snapshot=glossary,
                         entry_id=eid,
                         source_sha256=str(r["source_sha256"]),
-                        en_sha256=sha256_text(en_text.strip()),
-                        glossary_sha256=glossary.sha256,
-                        glossary_context=occ_ctx,
-                        hits=hits,
+                        cleaned_en=en_text.strip(),
+                        warning_review=wr,
                         reason=clean_reason,
                         acked_at=now,
                     )

@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import os
+import shutil
 import threading
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -16,10 +16,17 @@ from mimi.workpack.binding import parse_json_unique_object
 
 from .archiver import (
     ArchiveSummary,
+    InterruptedApplyError,
+    PlannedRetirement,
+    _atomic_write_bytes,
+    _atomic_write_json,
     _prune_empty_managed_dirs,
-    archive_duplicates,
     assert_archive_outside_tl_root,
+    execute_planned_retirement,
     find_duplicate_lines,
+    plan_duplicate_retirement,
+    scan_pending_apply_manifests,
+    write_retirement_backups,
 )
 from .codec import (
     XuatCodecError,
@@ -100,6 +107,7 @@ class ExportResult:
     entries_exported: int
     entries_skipped_codec: int
     orphans_pruned: int = 0
+    removed_managed_paths: list[str] = field(default_factory=list)
     duplicate_identical_count: int = 0
     duplicate_conflicting_count: int = 0
     duplicate_files_count: int = 0
@@ -117,6 +125,7 @@ class ExportResult:
             "entries_exported": self.entries_exported,
             "entries_skipped_codec": self.entries_skipped_codec,
             "orphans_pruned": self.orphans_pruned,
+            "removed_managed_paths": self.removed_managed_paths,
             "duplicate_identical_count": self.duplicate_identical_count,
             "duplicate_conflicting_count": self.duplicate_conflicting_count,
             "duplicate_files_count": self.duplicate_files_count,
@@ -178,6 +187,21 @@ def build_export_plans(
     skipped_codec = 0
     warnings = list(ownership_plan.warnings)
     violations: list[ExportValidationViolation] = []
+
+    # Independent SOURCE_DRIFT check across ownership_plan.drifted_entries (catches all-drifted files!)
+    for d in ownership_plan.drifted_entries:
+        if cat_filter is not None and d.category not in cat_filter:
+            continue
+        if uid_filter is not None and d.unit_id not in uid_filter:
+            continue
+        violations.append(
+            ExportValidationViolation(
+                code="SOURCE_DRIFT",
+                rel_path=d.rel_path,
+                entry_ids=(d.entry_id,),
+                message=d.reason,
+            )
+        )
 
     # Collect entry_ids ONLY from literal and skill_action_regex items (never pattern_rule.entry_ids,
     # which represent covered untranslated/unexported rows).
@@ -476,6 +500,37 @@ def _extract_projected_key_map(plans: list[ExportFilePlan]) -> dict[str, tuple[s
     return projected
 
 
+def compute_managed_orphans(
+    *,
+    store: WorkspaceStore,
+    planned_paths: set[str],
+    all_active_target_files: set[str],
+    min_status: str,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Compute --min-status-safe managed orphan files under 0_MasterDB/ (shared by export & effective-map)."""
+    known_managed: dict[str, dict[str, Any]] = {
+        str(r["rel_path"]): dict(r)
+        for r in store.conn.execute("SELECT * FROM managed_files").fetchall()
+    }
+    cur_min_rank = STATUS_RANK.get(min_status.upper(), STATUS_RANK["REVIEWED"])
+    orphans: list[dict[str, Any]] = []
+    warnings: list[str] = []
+    for rel, mrow in sorted(known_managed.items()):
+        if not rel.startswith(f"{MANAGED_ROOT}/") or rel in planned_paths:
+            continue
+        prev_min_rank = STATUS_RANK.get(
+            str(mrow.get("min_status", "REVIEWED")).upper(), STATUS_RANK["REVIEWED"]
+        )
+        # Safe to prune iff routed file is no longer in active corpus OR current min_status is not stricter
+        if rel not in all_active_target_files or cur_min_rank <= prev_min_rank:
+            orphans.append(mrow)
+        else:
+            warnings.append(
+                f"Preserved {rel} (exported at {mrow.get('min_status')}, stricter --min-status {min_status} active)"
+            )
+    return orphans, warnings
+
+
 def export_translations(
     *,
     store: WorkspaceStore,
@@ -543,6 +598,19 @@ def export_translations(
     dup_conflicting = len(dup_cands) - dup_identical
     dup_files = len({c.rel_path for c in dup_cands})
 
+    planned_paths = {p.rel_path for p in plans}
+    if not categories and not unit_ids:
+        orphans, orphan_warnings = compute_managed_orphans(
+            store=store,
+            planned_paths=planned_paths,
+            all_active_target_files=ownership_plan.all_active_target_files,
+            min_status=min_status,
+        )
+        warnings.extend(orphan_warnings)
+    else:
+        orphans = []
+    removed_managed_paths = [str(m["rel_path"]) for m in orphans]
+
     # 1. Dry-run: strictly zero file writes anywhere
     if dry_run:
         return ExportResult(
@@ -554,19 +622,36 @@ def export_translations(
             files_planned=len(plans),
             entries_exported=total_entries,
             entries_skipped_codec=skipped_codec,
+            orphans_pruned=len(orphans),
+            removed_managed_paths=removed_managed_paths,
             duplicate_identical_count=dup_identical,
             duplicate_conflicting_count=dup_conflicting,
             duplicate_files_count=dup_files,
             warnings=warnings,
         )
 
-    # 2. Staging mode (non-apply): write only to staging_dir
+    # 2. Staging mode (non-apply): purge stale staging_dir/0_MasterDB/ and write stage_manifest.json
     if not apply_to_tl:
         if stage or not dry_run:
+            staged_root = staging_dir / MANAGED_ROOT
+            if staged_root.exists():
+                shutil.rmtree(staged_root)
+            staged_root.mkdir(parents=True, exist_ok=True)
             for p in plans:
                 dest = staging_dir / p.rel_path
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_text(p.content, encoding="utf-8", newline="\n")
+            stage_manifest = {
+                "schema_version": 1,
+                "run_id": run_id,
+                "min_status": min_status.upper(),
+                "filtered": bool(categories or unit_ids),
+                "planned_files": sorted(planned_paths),
+                "removed_managed_files": removed_managed_paths,
+                "retire_mode": retire_mode,
+                "created_at": utc_now_iso(),
+            }
+            _atomic_write_json(staging_dir / "stage_manifest.json", stage_manifest)
         return ExportResult(
             run_id=run_id,
             applied=False,
@@ -576,6 +661,8 @@ def export_translations(
             files_planned=len(plans),
             entries_exported=total_entries,
             entries_skipped_codec=skipped_codec,
+            orphans_pruned=len(orphans),
+            removed_managed_paths=removed_managed_paths,
             duplicate_identical_count=dup_identical,
             duplicate_conflicting_count=dup_conflicting,
             duplicate_files_count=dup_files,
@@ -585,32 +672,25 @@ def export_translations(
     # 3. Full-tree --apply to PriconneRe-TL/Text/0_MasterDB/
     assert_archive_outside_tl_root(archive_dir, tl_root)
 
+    pending = scan_pending_apply_manifests(
+        archive_dir=archive_dir,
+        store=store,
+        tl_root=tl_root,
+        tl_text_dir=tl_text_dir,
+    )
+    if pending:
+        raise InterruptedApplyError(pending)
+
     known_managed: dict[str, dict[str, Any]] = {
         str(r["rel_path"]): dict(r)
         for r in store.conn.execute("SELECT * FROM managed_files").fetchall()
     }
 
-    # Compute --min-status-safe orphans under 0_MasterDB/
-    planned_paths = {p.rel_path for p in plans}
-    cur_min_rank = STATUS_RANK.get(min_status.upper(), STATUS_RANK["REVIEWED"])
-    orphans: list[dict[str, Any]] = []
-    for rel, mrow in sorted(known_managed.items()):
-        if not rel.startswith(f"{MANAGED_ROOT}/") or rel in planned_paths:
-            continue
-        prev_min_rank = STATUS_RANK.get(str(mrow.get("min_status", "REVIEWED")).upper(), STATUS_RANK["REVIEWED"])
-        # Safe to prune iff routed file is no longer in active corpus OR current min_status is not stricter
-        if rel not in ownership_plan.all_active_target_files or cur_min_rank <= prev_min_rank:
-            orphans.append(mrow)
-        else:
-            warnings.append(
-                f"Preserved {rel} (exported at {mrow.get('min_status')}, stricter --min-status {min_status} active)"
-            )
-
     # Preflight the full write set (creates, replacements, orphan removals) before any mutation
     tl_text_resolved = tl_text_dir.resolve()
     untracked: list[str] = []
     dirty: list[str] = []
-    for rel in sorted(planned_paths | {str(m["rel_path"]) for m in orphans}):
+    for rel in sorted(planned_paths | set(removed_managed_paths)):
         dest = tl_text_dir / rel
         if dest.is_symlink() or not dest.resolve().is_relative_to(tl_text_resolved):
             raise RuntimeError(f"Unsafe managed destination: {rel}")
@@ -638,19 +718,70 @@ def export_translations(
             f"Run 'mimi sync-edits' first or pass --force."
         )
 
+    # Pre-plan opt-in retirement purely in memory BEFORE creating run_dir or IN_PROGRESS manifest
+    planned_retirement: PlannedRetirement | None = None
+    if retire_mode in ("identical", "all") and dup_cands:
+        planned_retirement = plan_duplicate_retirement(
+            tl_text_dir=tl_text_dir,
+            candidates=dup_cands,
+            retire_mode=retire_mode,
+            skipped_restored=skipped_restored,
+        )
+        warnings.extend(planned_retirement.warnings)
+
+    has_retirement_mutations = planned_retirement is not None and planned_retirement.has_mutations
+    if not plans and not orphans and not has_retirement_mutations:
+        # True zero-mutation apply: create NO run_dir, NO manifest.json, and NO archive_runs row.
+        empty_summary = (
+            ArchiveSummary(
+                run_id=run_id,
+                archive_path="",
+                retire_mode=retire_mode,
+                files_modified=0,
+                lines_archived=0,
+                identical_archived=0,
+                conflicting_archived=0,
+                conflicting_skipped=planned_retirement.conflicting_skipped,
+                empty_files_archived=0,
+                skipped_restored=planned_retirement.skipped_restored,
+                warnings=planned_retirement.warnings,
+            )
+            if planned_retirement is not None
+            else None
+        )
+        return ExportResult(
+            run_id=run_id,
+            applied=True,
+            dry_run=False,
+            staged=False,
+            output_root=str(tl_text_dir / MANAGED_ROOT),
+            files_planned=0,
+            entries_exported=0,
+            entries_skipped_codec=skipped_codec,
+            orphans_pruned=0,
+            removed_managed_paths=[],
+            duplicate_identical_count=dup_identical,
+            duplicate_conflicting_count=dup_conflicting,
+            duplicate_files_count=dup_files,
+            archive_summary=empty_summary,
+            warnings=warnings,
+        )
+
     run_dir = archive_dir / run_id
     prev_managed_dir = run_dir / "prev_managed"
     removed_managed_dir = run_dir / "removed_managed"
     run_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = run_dir / "manifest.json"
 
-    # Write-ahead manifest BEFORE mutating target files
+    # Unified write-ahead manifest BEFORE mutating any file in tl_text_dir
     manifest: dict[str, Any] = {
         "schema_version": 2,
         "state": "IN_PROGRESS",
         "run_id": run_id,
         "tl_root": str(tl_root),
+        "tl_text_dir": str(tl_text_dir.resolve()),
         "min_status": min_status.upper(),
+        "retire_mode": retire_mode,
         "created_at": utc_now_iso(),
         "created_managed_files": [],
         "updated_managed_files": [],
@@ -665,13 +796,12 @@ def export_translations(
         if dest.is_file():
             prev_bytes = dest.read_bytes()
             prev_sha = hashlib.sha256(prev_bytes).hexdigest()
-            backup = prev_managed_dir / p.rel_path
-            backup.parent.mkdir(parents=True, exist_ok=True)
-            backup.write_bytes(prev_bytes)
+            _atomic_write_bytes(prev_managed_dir / p.rel_path, prev_bytes)
             mrow = known_managed.get(p.rel_path, {})
             manifest["updated_managed_files"].append(
                 {
                     "rel_path": p.rel_path,
+                    "was_managed": p.rel_path in known_managed,
                     "prev_sha256": prev_sha,
                     "post_sha256": p.content_sha256,
                     "prev_entry_count": mrow.get("entry_count"),
@@ -693,9 +823,7 @@ def export_translations(
         if dest.is_file():
             prev_bytes = dest.read_bytes()
             prev_sha = hashlib.sha256(prev_bytes).hexdigest()
-            backup = removed_managed_dir / rel
-            backup.parent.mkdir(parents=True, exist_ok=True)
-            backup.write_bytes(prev_bytes)
+            _atomic_write_bytes(removed_managed_dir / rel, prev_bytes)
             manifest["removed_managed_files"].append(
                 {
                     "rel_path": rel,
@@ -708,18 +836,25 @@ def export_translations(
                 }
             )
 
-    # Flush write-ahead manifest to disk BEFORE any write/unlink in tl_text_dir
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    if has_retirement_mutations and planned_retirement is not None:
+        write_retirement_backups(planned=planned_retirement, run_dir=run_dir, manifest=manifest)
 
-    # Execute atomic managed writes
+    # Atomically flush unified write-ahead manifest BEFORE any write/unlink in tl_text_dir
+    _atomic_write_json(manifest_path, manifest)
+
+    # Execute atomic managed writes (direct os.replace call keeps fault-injection hooks working)
     now = utc_now_iso()
     written_meta: list[tuple[str, str, int | None, str, int, str, str, str]] = []
     for p in plans:
         dest = tl_text_dir / p.rel_path
         dest.parent.mkdir(parents=True, exist_ok=True)
         tmp = dest.with_name(f".{dest.name}.mimi.tmp")
-        tmp.write_bytes(p.content.encode("utf-8"))
-        os.replace(tmp, dest)
+        try:
+            tmp.write_bytes(p.content.encode("utf-8"))
+            os.replace(tmp, dest)
+        except BaseException:
+            tmp.unlink(missing_ok=True)
+            raise
         written_meta.append(
             (p.rel_path, p.category, p.unit_id, p.content_sha256, p.entry_count, run_id, now, min_status.upper())
         )
@@ -733,51 +868,95 @@ def export_translations(
             orphans_pruned += 1
             _prune_empty_managed_dirs(p.parent, tl_text_dir)
 
-    manifest["state"] = "COMMITTED"
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Execute pre-planned opt-in duplicate retirements
+    archive_summary: ArchiveSummary | None = None
+    lines_archived = 0
+    empty_files_archived = 0
+    db_archived_rows: list[tuple[Any, ...]] = []
+    if has_retirement_mutations and planned_retirement is not None:
+        (
+            files_modified,
+            lines_archived,
+            identical_archived,
+            conflicting_archived,
+            empty_files_archived,
+            db_archived_rows,
+        ) = execute_planned_retirement(
+            planned=planned_retirement,
+            tl_text_dir=tl_text_dir,
+            run_id=run_id,
+        )
+        archive_summary = ArchiveSummary(
+            run_id=run_id,
+            archive_path=str(run_dir),
+            retire_mode=planned_retirement.retire_mode,
+            files_modified=files_modified,
+            lines_archived=lines_archived,
+            identical_archived=identical_archived,
+            conflicting_archived=conflicting_archived,
+            conflicting_skipped=planned_retirement.conflicting_skipped,
+            empty_files_archived=empty_files_archived,
+            skipped_restored=planned_retirement.skipped_restored,
+            warnings=planned_retirement.warnings,
+        )
+    elif planned_retirement is not None:
+        archive_summary = ArchiveSummary(
+            run_id=run_id,
+            archive_path=str(run_dir),
+            retire_mode=planned_retirement.retire_mode,
+            files_modified=0,
+            lines_archived=0,
+            identical_archived=0,
+            conflicting_archived=0,
+            conflicting_skipped=planned_retirement.conflicting_skipped,
+            empty_files_archived=0,
+            skipped_restored=planned_retirement.skipped_restored,
+            warnings=planned_retirement.warnings,
+        )
 
+    # Single atomic SQLite commit BEFORE flipping manifest state to COMMITTED
     with store.transaction() as conn:
         conn.execute(
             """
             INSERT INTO archive_runs(
                 run_id, action, tl_root, archive_path, status,
                 folders_renamed, files_written, lines_archived, empty_files_archived, created_at
-            ) VALUES (?, 'export', ?, ?, 'ACTIVE', 0, ?, 0, 0, ?)
+            ) VALUES (?, 'export', ?, ?, 'ACTIVE', 0, ?, ?, ?, ?)
             """,
-            (run_id, str(tl_root), str(run_dir), len(written_meta), now),
+            (run_id, str(tl_root), str(run_dir), len(written_meta), lines_archived, empty_files_archived, now),
         )
-        conn.executemany(
-            """
-            INSERT INTO managed_files(
-                rel_path, category, unit_id, file_sha256, entry_count, last_run_id, updated_at, min_status
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(rel_path) DO UPDATE SET
-                category = excluded.category,
-                unit_id = excluded.unit_id,
-                file_sha256 = excluded.file_sha256,
-                entry_count = excluded.entry_count,
-                last_run_id = excluded.last_run_id,
-                updated_at = excluded.updated_at,
-                min_status = excluded.min_status
-            """,
-            written_meta,
-        )
+        if written_meta:
+            conn.executemany(
+                """
+                INSERT INTO managed_files(
+                    rel_path, category, unit_id, file_sha256, entry_count, last_run_id, updated_at, min_status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(rel_path) DO UPDATE SET
+                    category = excluded.category,
+                    unit_id = excluded.unit_id,
+                    file_sha256 = excluded.file_sha256,
+                    entry_count = excluded.entry_count,
+                    last_run_id = excluded.last_run_id,
+                    updated_at = excluded.updated_at,
+                    min_status = excluded.min_status
+                """,
+                written_meta,
+            )
         for item in manifest["removed_managed_files"]:
             conn.execute("DELETE FROM managed_files WHERE rel_path = ?", (str(item["rel_path"]),))
+        if db_archived_rows:
+            conn.executemany(
+                """
+                INSERT INTO archived_lines(
+                    run_id, original_rel_path, original_line_no, raw_line, raw_line_sha256,
+                    decoded_key, form_collapsed_sha, en_value, superseded_by_rel_path, status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                db_archived_rows,
+            )
 
-    # 4. Strictly opt-in duplicate retirement (default: none)
-    archive_summary: ArchiveSummary | None = None
-    if retire_mode in ("identical", "all") and dup_cands:
-        archive_summary = archive_duplicates(
-            store=store,
-            tl_root=tl_root,
-            tl_text_dir=tl_text_dir,
-            archive_root=archive_dir,
-            run_id=run_id,
-            candidates=dup_cands,
-            retire_mode=retire_mode,
-            skipped_restored=skipped_restored,
-        )
+    manifest["state"] = "COMMITTED"
+    _atomic_write_json(manifest_path, manifest)
 
     return ExportResult(
         run_id=run_id,
@@ -789,6 +968,7 @@ def export_translations(
         entries_exported=total_entries,
         entries_skipped_codec=skipped_codec,
         orphans_pruned=orphans_pruned,
+        removed_managed_paths=[str(item["rel_path"]) for item in manifest["removed_managed_files"]],
         duplicate_identical_count=dup_identical,
         duplicate_conflicting_count=dup_conflicting,
         duplicate_files_count=dup_files,

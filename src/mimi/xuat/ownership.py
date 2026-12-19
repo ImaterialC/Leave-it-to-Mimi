@@ -6,7 +6,14 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any
 
+from mimi.config import GLOSSARY_PROFILE_V3
 from mimi.db.store import WorkspaceStore
+from mimi.extract.glossary_sync import WorkspaceSnapshotInfo, inspect_latest_workspace_snapshot
+from mimi.extract.glossary_v3_candidates import (
+    V3NameEntryMeta,
+    parse_v3_name_entry_meta,
+    summarize_v3_key_name_constraints,
+)
 from mimi.extract.relations import UNIT_CONSOLIDATED_TABLES
 
 from .lookup_forms import compute_four_forms
@@ -17,35 +24,53 @@ SHARED_REL_PATH = f"{MANAGED_ROOT}/Z_Shared.txt"
 UNITS_SUBDIR = f"{MANAGED_ROOT}/Units"
 
 
+@dataclass(frozen=True, slots=True)
+class DriftedEntry:
+    entry_id: str
+    rel_path: str
+    category: str
+    unit_id: int | None
+    reason: str
+
+
 @dataclass(slots=True)
 class ExportConflict:
-    kind: str  # literal | skill_action_regex
+    kind: str  # literal | skill_action_regex | protected_human_conflict | v3_reserved_name_conflict | v3_manual_review_name_conflict
     key_preview: str
     distinct_en: list[str]
     entry_ids: list[str]
     tables: list[str]
+    resolution_hint: str = ""
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "kind": self.kind,
             "key_preview": self.key_preview,
             "distinct_en": self.distinct_en,
             "entry_ids": self.entry_ids,
             "tables": self.tables,
         }
+        if self.resolution_hint:
+            out["resolution_hint"] = self.resolution_hint
+        return out
 
 
 class ExportConflictError(RuntimeError):
-    """Raised when identical 4-form keys or skill_action templates have divergent EN translations."""
+    """Raised when identical 4-form keys or skill_action templates violate export agreement."""
 
     def __init__(self, conflicts: list[ExportConflict]) -> None:
         self.conflicts = conflicts
-        preview = "; ".join(
-            f"[{c.kind}] {c.key_preview!r} -> {len(c.distinct_en)} variants ({c.distinct_en[:2]})"
-            for c in conflicts[:5]
-        )
+        parts: list[str] = []
+        for c in conflicts[:5]:
+            if len(c.distinct_en) > 1:
+                summary = f"[{c.kind}] {c.key_preview!r} -> {len(c.distinct_en)} variants ({c.distinct_en[:2]})"
+            else:
+                summary = f"[{c.kind}] {c.key_preview!r} ({c.distinct_en[:1]})"
+            if c.resolution_hint:
+                summary = f"{summary} — {c.resolution_hint}"
+            parts.append(summary)
         super().__init__(
-            f"Export blocked: {len(conflicts)} divergent translation conflict(s) detected. {preview}"
+            f"Export blocked: {len(conflicts)} divergent translation conflict(s) detected. {'; '.join(parts)}"
         )
 
 
@@ -71,6 +96,7 @@ class OwnershipPlan:
     file_meta: dict[str, tuple[str, int | None]] = field(default_factory=dict)
     covered_entry_ids: dict[str, str] = field(default_factory=dict)
     all_active_target_files: set[str] = field(default_factory=set)
+    drifted_entries: list[DriftedEntry] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
 
@@ -139,8 +165,12 @@ def resolve_corpus_ownership(
     pattern_rules: list[PatternRule] | None = None,
     verify_dotnet: bool = False,
     include_skill_action_regex: bool = False,
+    snapshot_info: WorkspaceSnapshotInfo | None = None,
 ) -> OwnershipPlan:
     """Compute corpus-wide key-level routing over ALL active DB entries + hard-fail conflict gate."""
+    active_snap = snapshot_info if snapshot_info is not None else inspect_latest_workspace_snapshot(store)
+    is_v3 = active_snap is not None and active_snap.profile == GLOSSARY_PROFILE_V3
+
     unit_stems: dict[int, str] = {}
     playable_units: set[int] = set()
     for r in store.conn.execute("SELECT unit_id, file_stem FROM units").fetchall():
@@ -165,8 +195,9 @@ def resolve_corpus_ownership(
                 e.entry_id, e.source_table, e.record_key, e.field_path, e.category,
                 e.folder_name, e.file_stem_hint, e.export_mode, e.owner_scope,
                 e.primary_unit_id, e.decoded_jp, e.record_group_key, e.field_order,
-                e.key_collapsed_sha,
-                t.en_text, t.status AS tl_status
+                e.key_collapsed_sha, e.source_sha256, e.context_json, e.last_snapshot_id,
+                t.en_text, t.status AS tl_status, t.source_sha256 AS tl_source_sha256,
+                t.origin AS tl_origin
             FROM entries e
             LEFT JOIN translations t ON t.entry_id = e.entry_id
             WHERE e.presence_status = 'ACTIVE'
@@ -175,12 +206,29 @@ def resolve_corpus_ownership(
         ).fetchall()
     ]
 
-    allowed_set = set(allowed_statuses)
+    v3_meta_by_eid: dict[str, V3NameEntryMeta | None] = {}
+    if is_v3:
+        assert active_snap is not None
+        for r in all_rows:
+            v3_meta_by_eid[str(r["entry_id"])] = parse_v3_name_entry_meta(
+                r, active_snapshot_id=active_snap.snapshot_id
+            )
 
-    # Known translated literal shas (from eligible DB translations + indexed unmanaged corpus)
+    allowed_set = set(allowed_statuses)
+    approved_only_mode = allowed_set == {"APPROVED"}
+
+    def _is_drifted(row: dict[str, Any]) -> bool:
+        return str(row.get("tl_source_sha256") or "") != str(row["source_sha256"])
+
+    # Known translated literal shas (non-drifted eligible DB translations + indexed unmanaged corpus)
     known_literal_shas: set[str] = set()
     for r in all_rows:
-        if r["export_mode"] != "skill_action_regex" and r["tl_status"] in allowed_set and str(r["en_text"] or "").strip():
+        if (
+            r["export_mode"] != "skill_action_regex"
+            and r["tl_status"] in allowed_set
+            and str(r["en_text"] or "").strip()
+            and not _is_drifted(r)
+        ):
             ksha = str(r["key_collapsed_sha"]) or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
             known_literal_shas.add(ksha)
     for r in store.conn.execute(
@@ -205,16 +253,16 @@ def resolve_corpus_ownership(
         warnings=list(pf.warnings),
     )
 
-    # Partition active entries into literal groups (by 4-form sha) and skill_action_regex groups (by template)
-    literal_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    # Build FULL active literal groups BEFORE pattern-rule or status filtering so siblings remain visible
+    all_literal_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     regex_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     skipped_sa_total = 0
     skipped_sa_eligible = 0
 
     for r in all_rows:
-        if str(r["entry_id"]) in pf.covered_entry_ids:
-            continue
         if r["export_mode"] == "skill_action_regex":
+            if str(r["entry_id"]) in pf.covered_entry_ids:
+                continue
             if not include_skill_action_regex:
                 skipped_sa_total += 1
                 if r["tl_status"] in allowed_set and str(r["en_text"] or "").strip():
@@ -223,7 +271,7 @@ def resolve_corpus_ownership(
             regex_groups[str(r["decoded_jp"])].append(r)
         else:
             ksha = str(r["key_collapsed_sha"]) or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
-            literal_groups[ksha].append(r)
+            all_literal_groups[ksha].append(r)
 
     if not include_skill_action_regex and skipped_sa_total > 0:
         plan.warnings.append(
@@ -260,17 +308,48 @@ def resolve_corpus_ownership(
                 )
             )
 
-    # Resolve literal groups
-    for _ksha, grp in literal_groups.items():
-        rel_path, cat, uid = _determine_key_destination(grp, unit_stems, playable_units, entry_links)
+    def _is_protected_human(row: dict[str, Any]) -> bool:
+        en_val = str(row.get("en_text") or "").strip()
+        if not en_val or _is_drifted(row):
+            return False
+        st = str(row.get("tl_status") or "")
+        if st == "APPROVED":
+            return True
+        if str(row.get("tl_origin") or "") == "human":
+            if st == "REVIEWED":
+                return True
+            if st == "DRAFT" and not approved_only_mode:
+                return True
+        return False
+
+    # Resolve literal groups against FULL active membership
+    for _ksha, full_grp in all_literal_groups.items():
+        uncovered_grp = [r for r in full_grp if str(r["entry_id"]) not in pf.covered_entry_ids]
+        if not uncovered_grp:
+            continue
+        rel_path, cat, uid = _determine_key_destination(uncovered_grp, unit_stems, playable_units, entry_links)
         plan.all_active_target_files.add(rel_path)
 
-        eligible = [
-            r for r in grp
-            if r["tl_status"] in allowed_set and str(r["en_text"] or "").strip()
-        ]
+        eligible: list[dict[str, Any]] = []
+        for r in uncovered_grp:
+            if r["tl_status"] not in allowed_set or not str(r["en_text"] or "").strip():
+                continue
+            if _is_drifted(r):
+                plan.drifted_entries.append(
+                    DriftedEntry(
+                        entry_id=str(r["entry_id"]),
+                        rel_path=rel_path,
+                        category=cat,
+                        unit_id=uid,
+                        reason="Translation source_sha256 differs from active entry source_sha256",
+                    )
+                )
+                continue
+            eligible.append(r)
+
         if not eligible:
             continue
+
         distinct_ens = sorted({str(r["en_text"]).strip() for r in eligible})
         if len(distinct_ens) > 1:
             conflicts.append(
@@ -280,9 +359,81 @@ def resolve_corpus_ownership(
                     distinct_en=distinct_ens,
                     entry_ids=[str(r["entry_id"]) for r in eligible],
                     tables=sorted({f"{r['source_table']}.{r['field_path']}" for r in eligible}),
+                    resolution_hint="Align all eligible translations for this shared key to a single EN value.",
                 )
             )
             continue
+
+        chosen_en = distinct_ens[0]
+        full_tables = sorted({f"{r['source_table']}.{r['field_path']}" for r in full_grp})
+        key_preview = str(eligible[0]["decoded_jp"])[:80]
+
+        # Protected human divergence check across full_grp (incl. pattern-covered rows)
+        divergent_protected = [
+            r for r in full_grp if _is_protected_human(r) and str(r["en_text"]).strip() != chosen_en
+        ]
+        if divergent_protected:
+            prot_vals = sorted({str(r["en_text"]).strip() for r in divergent_protected})
+            conflicts.append(
+                ExportConflict(
+                    kind="protected_human_conflict",
+                    key_preview=key_preview,
+                    distinct_en=sorted({chosen_en, *prot_vals}),
+                    entry_ids=sorted({str(r["entry_id"]) for r in (*eligible, *divergent_protected)}),
+                    tables=full_tables,
+                    resolution_hint="Reconcile sibling translation with protected APPROVED/human row(s).",
+                )
+            )
+            continue
+
+        # v3 deterministic-name & manual-review constraints across full_grp
+        if is_v3:
+            nc = summarize_v3_key_name_constraints(full_grp, v3_meta_by_eid)
+            if nc.reserved_candidates and (
+                len(nc.reserved_candidates) > 1 or nc.reserved_candidates[0] != chosen_en
+            ):
+                hint = (
+                    f"Align shared key translation to reserved candidate_en {nc.reserved_candidates[0]!r}."
+                    if len(nc.reserved_candidates) == 1
+                    else f"Conflicting reserved candidate_en values: {list(nc.reserved_candidates)}."
+                )
+                conflicts.append(
+                    ExportConflict(
+                        kind="v3_reserved_name_conflict",
+                        key_preview=key_preview,
+                        distinct_en=sorted({chosen_en, *nc.reserved_candidates}),
+                        entry_ids=sorted({str(r["entry_id"]) for r in eligible} | set(nc.reserved_entry_ids)),
+                        tables=full_tables,
+                        resolution_hint=hint,
+                    )
+                )
+                continue
+
+            if nc.manual_review_entry_ids:
+                by_eid = {str(r["entry_id"]): r for r in full_grp}
+                unresolved_rev_ids = [
+                    eid
+                    for eid in nc.manual_review_entry_ids
+                    if not (
+                        eid in by_eid
+                        and by_eid[eid]["tl_status"] == "APPROVED"
+                        and not _is_drifted(by_eid[eid])
+                        and str(by_eid[eid]["en_text"] or "").strip() == chosen_en
+                    )
+                ]
+                if unresolved_rev_ids:
+                    sample_ids = ", ".join(unresolved_rev_ids[:5])
+                    conflicts.append(
+                        ExportConflict(
+                            kind="v3_manual_review_name_conflict",
+                            key_preview=key_preview,
+                            distinct_en=[chosen_en],
+                            entry_ids=sorted({str(r["entry_id"]) for r in eligible} | set(unresolved_rev_ids)),
+                            tables=full_tables,
+                            resolution_hint=f"Review and approve manual-review entry_id(s): {sample_ids} with matching EN {chosen_en!r}.",
+                        )
+                    )
+                    continue
 
         rep = eligible[0]
         file_meta[rel_path] = (cat, uid)
@@ -297,7 +448,7 @@ def resolve_corpus_ownership(
                 record_group_key=str(rep["record_group_key"] or f"{rep['source_table']}|{rep['record_key']}"),
                 field_order=int(rep["field_order"] or 0),
                 decoded_jp=str(rep["decoded_jp"]),
-                en_text=distinct_ens[0],
+                en_text=chosen_en,
                 entry_ids=[str(r["entry_id"]) for r in eligible],
             )
         )
@@ -307,10 +458,23 @@ def resolve_corpus_ownership(
         rel_path, cat, uid = _determine_key_destination(grp, unit_stems, playable_units, entry_links)
         plan.all_active_target_files.add(rel_path)
 
-        eligible = [
-            r for r in grp
-            if r["tl_status"] in allowed_set and str(r["en_text"] or "").strip()
-        ]
+        eligible = []
+        for r in grp:
+            if r["tl_status"] not in allowed_set or not str(r["en_text"] or "").strip():
+                continue
+            if _is_drifted(r):
+                plan.drifted_entries.append(
+                    DriftedEntry(
+                        entry_id=str(r["entry_id"]),
+                        rel_path=rel_path,
+                        category=cat,
+                        unit_id=uid,
+                        reason="Translation source_sha256 differs from active entry source_sha256",
+                    )
+                )
+                continue
+            eligible.append(r)
+
         if not eligible:
             continue
         distinct_ens = sorted({str(r["en_text"]).strip() for r in eligible})

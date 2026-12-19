@@ -11,10 +11,29 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from mimi.config import ValidationConfig
+from mimi.config import GLOSSARY_PROFILE_V3, ValidationConfig
 from mimi.db.store import WorkspaceStore, utc_now_iso
-from mimi.extract.glossary_sync import GlossaryBundle
+from mimi.extract.glossary_sync import (
+    GlossaryBundle,
+    GlossaryProfileError,
+    inspect_latest_workspace_snapshot,
+    require_workspace_snapshot_profile,
+)
+from mimi.extract.glossary_v3 import GlossarySnapshot
+from mimi.extract.glossary_v3_candidates import (
+    V3NameEntryMeta,
+    parse_v3_name_entry_meta,
+    summarize_v3_key_name_constraints,
+)
+from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher
 from mimi.workpack.validator import validate_translation
+from mimi.workpack.warning_review import (
+    WarningAck,
+    WarningAckError,
+    delete_warning_ack,
+    materialize_warning_ack_from_validation,
+    save_warning_ack,
+)
 
 from .codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
 from .lookup_forms import compute_four_forms
@@ -298,16 +317,60 @@ def sync_manual_edits(
     *,
     store: WorkspaceStore,
     tl_text_dir: Path,
-    glossary: GlossaryBundle | None = None,
+    glossary: GlossaryBundle | GlossarySnapshot | None = None,
     val_config: ValidationConfig | None = None,
+    ack_warnings: bool = False,
+    ack_reason: str = "Acknowledged via sync-edits --ack-warnings",
+    archive_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Import 7-gate validated literal manual edits from modified 0_MasterDB/ files into mimi.db.
 
-    - Validates every modified literal against all 7 gates (when glossary & val_config supplied).
-    - Detects manual regex edits/additions or deleted managed lines (by comparing against the
-      last exported baseline in tl_corpus or archive_runs) and BLOCKS advancing file_sha256
-      for affected files instead of silently dropping edits on the next export.
+    - Runs all pre-sync safety guards (pending-manifest crash check, v3 profile/digest check,
+      ack_warnings check) BEFORE checking whether managed_files is empty.
+    - Blocks empty RHS values, unknown added keys, conflicting duplicate keys, regex edits,
+      and line deletions instead of silently advancing file_sha256.
+    - Under v3-safe-external-1, enforces shared-key reserved-name and manual-review constraints
+      and reuses the shared WarningAck helper for --ack-warnings parity with approve.
     """
+    is_v3_glossary = isinstance(glossary, GlossarySnapshot)
+    if ack_warnings and not is_v3_glossary:
+        raise WarningAckError(
+            "Warning acknowledgement (--ack-warnings) is only supported under profile 'v3-safe-external-1'"
+        )
+    if glossary is not None and not is_v3_glossary and not isinstance(glossary, GlossaryBundle):
+        raise TypeError(
+            f"glossary must be GlossaryBundle, GlossarySnapshot, or None, got {type(glossary).__name__}"
+        )
+
+    if archive_dir is not None:
+        from .archiver import InterruptedApplyError, scan_pending_apply_manifests
+
+        pending = scan_pending_apply_manifests(
+            archive_dir=archive_dir,
+            store=store,
+            tl_text_dir=tl_text_dir,
+        )
+        if pending:
+            raise InterruptedApplyError(pending)
+
+    snap_info = inspect_latest_workspace_snapshot(store)
+    is_v3_workspace = snap_info is not None and snap_info.profile == GLOSSARY_PROFILE_V3
+    v3_matcher: GlossaryV3Matcher | None = None
+    if is_v3_glossary:
+        assert isinstance(glossary, GlossarySnapshot)
+        snap_info = require_workspace_snapshot_profile(
+            store,
+            expected_profile=GLOSSARY_PROFILE_V3,
+            operation="sync_manual_edits",
+            expected_glossary_sha256=glossary.sha256,
+            require_snapshot=True,
+        )
+        v3_matcher = GlossaryV3Matcher(glossary)
+    elif is_v3_workspace:
+        raise GlossaryProfileError(
+            "sync_manual_edits on a v3-safe-external-1 workspace requires a matching GlossarySnapshot"
+        )
+
     managed_rows = store.conn.execute(
         "SELECT rel_path, file_sha256, entry_count, last_run_id FROM managed_files"
     ).fetchall()
@@ -317,22 +380,29 @@ def sync_manual_edits(
             "files_synced": 0,
             "files_blocked": 0,
             "entries_updated": 0,
+            "warnings_acked": 0,
             "validation_errors": [],
             "blocked_reasons": [],
         }
 
-    # Build lookup from collapsed_sha -> list of active entries
+    # Build lookup from collapsed_sha -> FULL list of active entries
     entry_lookup: dict[str, list[dict[str, Any]]] = {}
+    v3_meta_by_eid: dict[str, V3NameEntryMeta | None] = {}
     for r in store.conn.execute(
         """
-        SELECT e.*, t.en_text
+        SELECT e.*, t.en_text, t.status AS tl_status, t.source_sha256 AS tl_source_sha256
         FROM entries e
         LEFT JOIN translations t ON t.entry_id = e.entry_id
         WHERE e.presence_status = 'ACTIVE'
         """
     ).fetchall():
-        ksha = str(r["key_collapsed_sha"] or "") or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
-        entry_lookup.setdefault(ksha, []).append(dict(r))
+        rd = dict(r)
+        if is_v3_glossary and snap_info is not None:
+            v3_meta_by_eid[str(rd["entry_id"])] = parse_v3_name_entry_meta(
+                rd, active_snapshot_id=snap_info.snapshot_id
+            )
+        ksha = str(rd["key_collapsed_sha"] or "") or compute_four_forms(str(rd["decoded_jp"])).trimmed_collapsed_sha
+        entry_lookup.setdefault(ksha, []).append(rd)
 
     # Load last-indexed corpus snapshot for managed files to detect regex edits & deletions
     prev_corpus_by_file: dict[str, tuple[set[str], set[str]]] = {}
@@ -355,9 +425,13 @@ def sync_manual_edits(
         }
         prev_corpus_by_file[rel_p] = (prev_keys, prev_regexes)
 
+    active_val_cfg = val_config if val_config is not None else ValidationConfig()
+    clean_reason = ack_reason.strip() or "Acknowledged via sync-edits --ack-warnings"
+
     files_synced = 0
     files_blocked = 0
     entries_updated = 0
+    warnings_acked = 0
     validation_errors: list[str] = []
     blocked_reasons: list[str] = []
     now = utc_now_iso()
@@ -384,6 +458,7 @@ def sync_manual_edits(
             cur_keys: set[str] = set()
             cur_regexes: set[str] = set()
             parsed_entries: list[tuple[int, str, str, str]] = []
+            seen_key_values: dict[str, str] = {}
             file_blocked = False
             file_errors: list[str] = []
 
@@ -410,9 +485,23 @@ def sync_manual_edits(
                 if parsed.kind != "entry":
                     continue
                 forms = compute_four_forms(parsed.decoded_key)
-                cur_keys.add(forms.trimmed_collapsed_sha)
-                if parsed.decoded_value.strip():
-                    parsed_entries.append((idx, parsed.decoded_key, forms.trimmed_collapsed_sha, parsed.decoded_value))
+                ksha = forms.trimmed_collapsed_sha
+                cur_keys.add(ksha)
+                cleaned_val = parsed.decoded_value.strip()
+                if not cleaned_val:
+                    file_blocked = True
+                    file_errors.append(f"{rel}:{idx}: EMPTY_TRANSLATION (empty RHS in managed file)")
+                    continue
+                if ksha in seen_key_values and seen_key_values[ksha] != cleaned_val:
+                    file_blocked = True
+                    file_errors.append(f"{rel}:{idx}: DUPLICATE_KEY_CONFLICT (conflicting values for same key in file)")
+                    continue
+                seen_key_values[ksha] = cleaned_val
+                if ksha not in entry_lookup:
+                    file_blocked = True
+                    file_errors.append(f"{rel}:{idx}: UNKNOWN_MANAGED_KEY (key not found in active workspace entries)")
+                    continue
+                parsed_entries.append((idx, parsed.decoded_key, ksha, cleaned_val))
 
             # Detect manual regex edits/additions or deleted literal lines against previous corpus baseline
             prev_snap = prev_corpus_by_file.get(rel)
@@ -432,7 +521,6 @@ def sync_manual_edits(
                         f"(deletion sync is blocked to prevent silent resurrection on re-export)"
                     )
             else:
-                # Fallback deletion check via entry_count when index-tl was not run after last export
                 expected_count = int(mr["entry_count"] or 0)
                 if expected_count > 0 and (len(cur_keys) + len(cur_regexes)) < expected_count:
                     file_blocked = True
@@ -441,20 +529,80 @@ def sync_manual_edits(
                         f"(possible manual deletion)"
                     )
 
-            # Validate all modified literal lines through shared RHS/nesting guards + 7 gates before writing
-            staged_updates: list[tuple[dict[str, Any], str, int, dict[str, Any]]] = []
-            for idx, _dec_k, ksha, dec_val in parsed_entries:
-                for candidate in entry_lookup.get(ksha, ()):
-                    if candidate["en_text"] == dec_val:
+            # Validate modified literal lines through shared-key constraints, RHS/nesting guards & 7 gates
+            staged_updates: list[tuple[dict[str, Any], str, int, dict[str, Any], WarningAck | None, bool]] = []
+            seen_validated_kshas: set[str] = set()
+            for idx, _dec_k, ksha, cleaned_val in parsed_entries:
+                if ksha in seen_validated_kshas:
+                    continue
+                seen_validated_kshas.add(ksha)
+                candidates = entry_lookup.get(ksha, ())
+                if not candidates:
+                    continue
+
+                if is_v3_glossary:
+                    nc = summarize_v3_key_name_constraints(candidates, v3_meta_by_eid)
+                    if nc.reserved_candidates and (
+                        len(nc.reserved_candidates) > 1 or cleaned_val not in nc.reserved_candidates
+                    ):
+                        file_blocked = True
+                        file_errors.append(
+                            f"{rel}:{idx}: V3_RESERVED_NAME_CONFLICT "
+                            f"(value {cleaned_val!r} disagrees with reserved candidate_en {list(nc.reserved_candidates)})"
+                        )
                         continue
+                    if nc.manual_review_entry_ids:
+                        by_eid = {str(c["entry_id"]): c for c in candidates}
+                        unapproved_ids = [
+                            eid for eid in nc.manual_review_entry_ids if by_eid[eid]["tl_status"] != "APPROVED"
+                        ]
+                        if unapproved_ids:
+                            file_blocked = True
+                            file_errors.append(
+                                f"{rel}:{idx}: V3_MANUAL_REVIEW_NAME_BLOCK "
+                                f"(approve manual-review entry_id(s) first: {', '.join(unapproved_ids[:5])})"
+                            )
+                            continue
+
+                # Determine whether this key was actually edited on disk relative to existing translations.
+                translated_candidates = [
+                    c for c in candidates if str(c.get("en_text") or "").strip()
+                ]
+                has_matching_existing = any(
+                    str(c.get("en_text") or "").strip() == cleaned_val
+                    for c in translated_candidates
+                )
+                has_divergent_existing = any(
+                    str(c.get("en_text") or "").strip() != cleaned_val
+                    for c in translated_candidates
+                )
+                if translated_candidates and has_matching_existing and not has_divergent_existing:
+                    # Key value matches all translated siblings; do not spuriously promote untouched rows.
+                    continue
+
+                for candidate in candidates:
+                    cand_eid = str(candidate["entry_id"])
+                    cand_en = str(candidate.get("en_text") or "").strip()
+                    if cand_en == cleaned_val:
+                        continue
+                    # Never spuriously promote untouched UNTRANSLATED reserved deterministic name rows
+                    if is_v3_glossary and not cand_en:
+                        meta = v3_meta_by_eid.get(cand_eid)
+                        if meta is not None and meta.reserved_from_llm_workpack and meta.candidate_en == cleaned_val:
+                            continue
+
                     val_dict: dict[str, Any] = {}
-                    if glossary is not None and val_config is not None:
+                    new_ack: WarningAck | None = None
+                    clear_stale_ack = False
+                    if glossary is not None and (val_config is not None or is_v3_glossary):
                         vres = validate_translation(
                             entry=candidate,
-                            en_text=dec_val,
+                            en_text=cleaned_val,
                             glossary=glossary,
-                            val_config=val_config,
+                            val_config=active_val_cfg,
                             store=store,
+                            matcher=v3_matcher,
+                            ack_warnings=ack_warnings,
                         )
                         val_dict = vres.to_dict()
                         if not vres.ok:
@@ -462,8 +610,34 @@ def sync_manual_edits(
                             msgs = "; ".join(e.message for e in vres.errors)
                             file_errors.append(f"{rel}:{idx}: 7-gate validation failed ({msgs})")
                             continue
+                        if vres.soft_flags:
+                            file_blocked = True
+                            fp = vres.warning_review.get("fingerprint") if vres.warning_review else None
+                            msgs = "; ".join(s.message for s in vres.soft_flags)
+                            file_errors.append(
+                                f"{rel}:{idx}: unacknowledged v3 Gate 5 warning ({msgs}) "
+                                f"[fingerprint={fp}; re-run with 'sync-edits --ack-warnings']"
+                            )
+                            continue
+                        if is_v3_glossary:
+                            assert isinstance(glossary, GlossarySnapshot)
+                            wr = vres.warning_review
+                            if wr is None:
+                                clear_stale_ack = True
+                            elif ack_warnings and wr.get("required") is True and "acked_at" not in wr:
+                                new_ack = materialize_warning_ack_from_validation(
+                                    snapshot=glossary,
+                                    entry_id=cand_eid,
+                                    source_sha256=str(candidate["source_sha256"]),
+                                    cleaned_en=cleaned_val,
+                                    warning_review=wr,
+                                    reason=clean_reason,
+                                    acked_at=now,
+                                )
+                                val_dict["warning_review"]["acked_at"] = new_ack.acked_at
+                                val_dict["warning_review"]["reason"] = new_ack.reason
                     else:
-                        rhs_res = scan_translation_rhs(dec_val)
+                        rhs_res = scan_translation_rhs(cleaned_val)
                         if rhs_res.has_tl_note:
                             file_blocked = True
                             file_errors.append(f"{rel}:{idx}: TL_NOTE_LEAK detected in translation value")
@@ -472,12 +646,12 @@ def sync_manual_edits(
                             file_blocked = True
                             file_errors.append(f"{rel}:{idx}: XU003_TOKEN_LEAK detected in translation value")
                             continue
-                        nest_res = validate_rich_tag_nesting(dec_val, source_text=str(candidate["decoded_jp"]))
+                        nest_res = validate_rich_tag_nesting(cleaned_val, source_text=str(candidate["decoded_jp"]))
                         if not nest_res.ok:
                             file_blocked = True
                             file_errors.append(f"{rel}:{idx}: TAG_NESTING_ERROR ({nest_res.reason})")
                             continue
-                    staged_updates.append((candidate, dec_val, idx, val_dict))
+                    staged_updates.append((candidate, cleaned_val, idx, val_dict, new_ack, clear_stale_ack))
 
             if file_errors:
                 validation_errors.extend(file_errors)
@@ -488,16 +662,23 @@ def sync_manual_edits(
                     blocked_reasons.append(f"{rel}: blocked due to {len(file_errors)} validation/syntax error(s)")
                 continue
 
-            for candidate, dec_val, idx, val_dict in staged_updates:
+            for candidate, cleaned_val, idx, val_dict, new_ack, clear_stale_ack in staged_updates:
+                cand_eid = str(candidate["entry_id"])
+                if new_ack is not None:
+                    save_warning_ack(conn, new_ack)
+                    warnings_acked += 1
+                elif clear_stale_ack:
+                    delete_warning_ack(conn, cand_eid)
                 store.upsert_translation(
-                    entry_id=str(candidate["entry_id"]),
+                    entry_id=cand_eid,
                     source_sha256=str(candidate["source_sha256"]),
-                    en_text=dec_val,
+                    en_text=cleaned_val,
                     status="APPROVED",
                     origin="human",
                     origin_ref=f"{rel}:{idx}",
                     validation=val_dict,
                     now_iso=now,
+                    commit=False,
                 )
                 entries_updated += 1
 
@@ -512,6 +693,7 @@ def sync_manual_edits(
         "files_synced": files_synced,
         "files_blocked": files_blocked,
         "entries_updated": entries_updated,
+        "warnings_acked": warnings_acked,
         "validation_errors": validation_errors,
         "blocked_reasons": blocked_reasons,
     }

@@ -55,6 +55,12 @@ def test_rapid_exports_have_windows_safe_run_ids_and_same_second_lifo(synthetic_
         )
         store.conn.execute("UPDATE translations SET status='REVIEWED'")
         store.conn.commit()
+        # Exercise LIFO with actual output. Empty exports no longer create runs.
+        row = store.conn.execute(
+            "SELECT entry_id, source_sha256 FROM entries WHERE category='Items' LIMIT 1"
+        ).fetchone()
+        store.upsert_translation(entry_id=row["entry_id"], source_sha256=row["source_sha256"],
+                                 en_text="Reviewed item", status="REVIEWED", origin="human", commit=True)
 
         common = dict(
             store=store, tl_root=tl_root, tl_text_dir=cfg.tl_text_dir,

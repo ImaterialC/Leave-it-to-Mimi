@@ -824,34 +824,64 @@ def test_existing_glossary_terms_and_workspace_bytes_unchanged_on_failure(
         ["finish"],
     ],
 )
-def test_blocked_v3_commands_reject_before_workspace_creation(
+def test_v3_commands_check_workspace_before_opening_store(
     synthetic_env, tmp_path: Path, capsys: pytest.CaptureFixture[str], cmd_argv: list[str]
 ) -> None:
-    _cfg, derived_db, tl_root = synthetic_env
+    cfg, derived_db, tl_root = synthetic_env
     v3_path = _write_v3_glossary(tmp_path / "glossary_v3.json")
     absent_ws = tmp_path / f"blocked_{cmd_argv[0]}" / "mimi.db"
-
-    rc = cli.main(
-        [
-            "--json",
+    config = tmp_path / "guard_config.json"
+    config.write_text(json.dumps({
+        "workpack_dir": str(cfg.workpack_dir), "staging_dir": str(cfg.staging_dir),
+        "archive_dir": str(cfg.archive_dir), "reports_dir": str(cfg.reports_dir),
+    }), encoding="utf-8")
+    def invoke(ws: Path, glossary: Path, args: list[str]) -> int:
+        return cli.main([
+            "--json", "--config", str(config),
             "--glossary-profile",
             GLOSSARY_PROFILE_V3,
             "--glossary-path",
-            str(v3_path),
+            str(glossary),
             "--derived-db",
             str(derived_db),
             "--tl-root",
             str(tl_root),
             "--workspace-db",
-            str(absent_ws),
-            *cmd_argv,
-        ]
-    )
-    payload = json.loads(capsys.readouterr().out)
-    assert rc == 4
-    assert payload["error"] == "GLOSSARY_PROFILE_ERROR"
-    assert not absent_ws.exists()
-    assert not absent_ws.parent.exists()
+            str(ws),
+            *args,
+        ])
+
+    if cmd_argv[0] == "run":
+        # Fresh extraction is allowed for run. Use the normal fixture workspace.
+        assert invoke(cfg.workspace_db_path, v3_path, ["run", "--backend", "prepare", "--category", "Items", "--limit", "1"]) == 0
+        capsys.readouterr()
+    else:
+        rc = invoke(absent_ws, v3_path, cmd_argv)
+        payload = json.loads(capsys.readouterr().out)
+        assert rc == 4 and payload["error"] == "GLOSSARY_PROFILE_ERROR"
+        assert not absent_ws.parent.exists()
+    v2_ws = tmp_path / "v2" / "mimi.db"
+    assert cli.main(["--json", "--config", str(config), "--workspace-db", str(v2_ws), "--derived-db",
+                     str(derived_db), "--tl-root", str(tl_root), "extract"]) == 0
+    capsys.readouterr()
+    before = sha256_file(v2_ws)
+    assert invoke(v2_ws, v3_path, cmd_argv) == 4
+    assert json.loads(capsys.readouterr().out)["error"] == "GLOSSARY_PROFILE_ERROR"
+    assert sha256_file(v2_ws) == before
+    v3_ws = tmp_path / "v3" / "mimi.db"
+    assert invoke(v3_ws, v3_path, ["extract"]) == 0
+    capsys.readouterr()
+    before = sha256_file(v3_ws)
+    changed = _make_v3_glossary_dict()
+    changed["meta"]["updated_at"] = "2026-12-20"
+    changed_path = _write_v3_glossary(tmp_path / "changed.json", changed)
+    if cmd_argv[0] == "run":
+        assert invoke(v3_ws, changed_path, ["run", "--backend", "prepare", "--category", "Items", "--limit", "1"]) == 0
+        capsys.readouterr()
+        return
+    assert invoke(v3_ws, changed_path, cmd_argv) == 4
+    assert json.loads(capsys.readouterr().out)["error"] == "GLOSSARY_PROFILE_ERROR"
+    assert sha256_file(v3_ws) == before
 
 
 @pytest.mark.parametrize("cmd_name", ["split", "env-init"])
@@ -1005,12 +1035,17 @@ def test_v3_split_and_env_init_fail_closed_without_workspace_creation_or_db_muta
 def test_direct_run_and_finish_pipeline_guards_cannot_be_bypassed(
     synthetic_env, tmp_path: Path
 ) -> None:
-    cfg, _derived_db, tl_root = synthetic_env
+    cfg, derived_db, tl_root = synthetic_env
     v3_path = _write_v3_glossary(tmp_path / "glossary_v3.json")
     missing_path = tmp_path / "missing.json"
 
     with WorkspaceStore(cfg.workspace_db_path) as store:
-        load_and_sync_glossary(store, priconne_tl_root=tl_root)
+        glossary_v2 = load_and_sync_glossary(store, priconne_tl_root=tl_root)
+        from mimi.extract.extractor import extract_derived_db
+
+        extract_derived_db(store=store, derived_db_path=derived_db,
+                           schema_path=cfg.extraction_schema_path, glossary=glossary_v2,
+                           reports_dir=cfg.reports_dir)
         before_terms = store.conn.execute("SELECT COUNT(*) FROM glossary_terms").fetchone()[0]
         assert before_terms > 0
 
@@ -1065,9 +1100,25 @@ def test_direct_run_and_finish_pipeline_guards_cannot_be_bypassed(
             run_finish_pipeline(cfg=cfg_missing, store=store)
 
         assert store.conn.execute("SELECT COUNT(*) FROM glossary_terms").fetchone()[0] == before_terms
-        assert store.conn.execute("SELECT COUNT(*) FROM snapshots").fetchone()[0] == 0
+        assert store.conn.execute("SELECT COUNT(*) FROM snapshots").fetchone()[0] == 1
         assert not cfg.workpack_dir.exists()
         assert not cfg.staging_dir.exists()
+
+    from mimi.extract.extractor import extract_derived_db
+    from mimi.extract.glossary_v3 import load_glossary_v3
+
+    snap = load_glossary_v3(v3_path)
+    with WorkspaceStore(tmp_path / "direct_v3.db") as store:
+        with pytest.raises(GlossaryProfileError):
+            run_finish_pipeline(cfg=cfg_v3, store=store)
+        extract_derived_db(store=store, derived_db_path=cfg.derived_db_path,
+                           schema_path=cfg.extraction_schema_path, glossary=snap,
+                           glossary_path=v3_path, reports_dir=cfg.reports_dir)
+        changed = _make_v3_glossary_dict()
+        changed["meta"]["updated_at"] = "2026-12-20"
+        cfg_v3.glossary_path = _write_v3_glossary(tmp_path / "direct_changed.json", changed)
+        with pytest.raises(GlossaryProfileError):
+            run_finish_pipeline(cfg=cfg_v3, store=store)
 
 
 def test_undo_and_unaffected_v2_commands_stay_independent_of_glossary_state(

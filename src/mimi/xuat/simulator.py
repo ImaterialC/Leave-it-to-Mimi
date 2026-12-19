@@ -23,6 +23,10 @@ class SimulatedState:
     registered_regexes: dict[str, tuple[str, str, str, int]] = field(default_factory=dict)
     # Blocked duplicate regexes: (pattern, kind, blocked_rel_path, blocked_line, winner_rel_path, winner_line)
     blocked_regexes: list[tuple[str, str, str, int, str, int]] = field(default_factory=list)
+    # Prior collapsed_map writers overwritten by later-loaded files in XUAT descending load order
+    overwritten_collapsed: dict[str, list[tuple[str, str, int, str]]] = field(default_factory=dict)
+    skipped_scoped_entries: int = 0
+    skipped_zip_files: list[str] = field(default_factory=list)
 
 
 def _xuat_sort_key(full_path_str: str) -> tuple[bool, str]:
@@ -48,13 +52,19 @@ def simulate_xuat_load(
     removed = remove_rel_paths or set()
 
     file_sources: dict[str, tuple[Path, str | None]] = {}
+    skipped_zips: set[str] = set()
     if tl_text_dir.is_dir():
         for root, dirs, files in os.walk(tl_text_dir):
             dirs[:] = [d for d in dirs if not d.startswith(".") and d.casefold() != "plugins"]
             for fname in files:
                 full = Path(root) / fname
                 rel = full.relative_to(tl_text_dir).as_posix()
-                if rel in removed or should_skip_text_file(rel):
+                if rel in removed:
+                    continue
+                if not any(p.startswith(".") for p in rel.split("/")) and fname.casefold().endswith(".zip"):
+                    skipped_zips.add(rel)
+                    continue
+                if should_skip_text_file(rel):
                     continue
                 file_sources[rel] = (full, None)
 
@@ -70,7 +80,7 @@ def simulate_xuat_load(
         reverse=True,
     )
 
-    state = SimulatedState()
+    state = SimulatedState(skipped_zip_files=sorted(skipped_zips))
     for rel, (full_path, mem_content) in ordered:
         state.files_loaded.append(rel)
         if mem_content is not None:
@@ -94,6 +104,8 @@ def simulate_xuat_load(
                         active_scopes.clear()
                 continue
             if active_scopes:
+                if parsed.kind in ("entry", "regex"):
+                    state.skipped_scoped_entries += 1
                 continue
             if parsed.kind == "entry":
                 if not parsed.decoded_key or not parsed.decoded_value:
@@ -101,7 +113,11 @@ def simulate_xuat_load(
                 # Last-write wins in _translations[key] = value
                 state.exact_map[parsed.decoded_key] = (parsed.decoded_value, rel, idx)
                 forms = compute_four_forms(parsed.decoded_key)
-                state.collapsed_map[forms.trimmed_collapsed_sha] = (
+                sha = forms.trimmed_collapsed_sha
+                prev_entry = state.collapsed_map.get(sha)
+                if prev_entry is not None:
+                    state.overwritten_collapsed.setdefault(sha, []).append(prev_entry)
+                state.collapsed_map[sha] = (
                     parsed.decoded_value,
                     rel,
                     idx,
@@ -134,10 +150,27 @@ def diff_effective_maps(
 ) -> dict[str, Any]:
     """Compute effective-translation delta between before and after XUAT load states."""
     newly_translated = 0
+    removed_keys = 0
     value_changed = 0
     winner_moved_to_managed = 0
+    winner_moved_from_managed = 0
     still_shadowed_by_unmanaged = 0
+    still_shadowed_conflicting = 0
     changed_samples: list[dict[str, Any]] = []
+    removed_key_samples: list[dict[str, Any]] = []
+    shadowed_samples: list[dict[str, Any]] = []
+
+    for sha, (before_val, before_rel, _before_ln, jp_key) in before.collapsed_map.items():
+        if sha not in after.collapsed_map:
+            removed_keys += 1
+            if len(removed_key_samples) < 25:
+                removed_key_samples.append(
+                    {
+                        "jp": jp_key[:60],
+                        "before_en": before_val[:60],
+                        "before_file": before_rel,
+                    }
+                )
 
     for sha, (after_val, after_rel, _after_ln, jp_key) in after.collapsed_map.items():
         prev = before.collapsed_map.get(sha)
@@ -159,6 +192,28 @@ def diff_effective_maps(
                     )
             if not prev_rel.startswith(managed_prefix) and after_rel.startswith(managed_prefix):
                 winner_moved_to_managed += 1
+            elif prev_rel.startswith(managed_prefix) and not after_rel.startswith(managed_prefix):
+                winner_moved_from_managed += 1
+
+        if not after_rel.startswith(managed_prefix):
+            managed_writers = [
+                w for w in after.overwritten_collapsed.get(sha, ()) if w[1].startswith(managed_prefix)
+            ]
+            if managed_writers:
+                still_shadowed_by_unmanaged += 1
+                last_m_val, last_m_rel, _last_m_ln, _ = managed_writers[-1]
+                if last_m_val != after_val:
+                    still_shadowed_conflicting += 1
+                if len(shadowed_samples) < 25:
+                    shadowed_samples.append(
+                        {
+                            "jp": jp_key[:60],
+                            "managed_file": last_m_rel,
+                            "managed_en": last_m_val[:60],
+                            "winner_file": after_rel,
+                            "winner_en": after_val[:60],
+                        }
+                    )
 
     # Check if any managed regex was blocked by an earlier-loaded unmanaged identical regex.Original
     managed_regexes_blocked: list[dict[str, Any]] = []
@@ -173,16 +228,27 @@ def diff_effective_maps(
                 }
             )
 
+    zip_files_unsimulated = sorted(after.skipped_zip_files)
     return {
         "files_before": len(before.files_loaded),
         "files_after": len(after.files_loaded),
         "effective_keys_before": len(before.collapsed_map),
         "effective_keys_after": len(after.collapsed_map),
         "newly_translated_keys": newly_translated,
+        "removed_keys": removed_keys,
         "effective_value_changes": value_changed,
         "winner_moved_to_managed": winner_moved_to_managed,
+        "winner_moved_from_managed": winner_moved_from_managed,
         "still_shadowed_by_unmanaged": still_shadowed_by_unmanaged,
+        "still_shadowed_conflicting": still_shadowed_conflicting,
         "managed_regexes_blocked_count": len(managed_regexes_blocked),
         "managed_regexes_blocked": managed_regexes_blocked[:25],
         "value_change_samples": changed_samples,
+        "removed_key_samples": removed_key_samples,
+        "shadowed_samples": shadowed_samples,
+        "unsupported_coverage": {
+            "scoped_entries_skipped": after.skipped_scoped_entries,
+            "zip_files_unsimulated": zip_files_unsimulated,
+            "coverage_complete": after.skipped_scoped_entries == 0 and not zip_files_unsimulated,
+        },
     }
