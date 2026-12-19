@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
+from mimi.extract.glossary_v3 import GlossarySnapshot
+from mimi.extract.text_utils import sha256_text
 from mimi.workpack.binding import (
     compute_binding_sha256,
     is_sha256_hex,
@@ -317,4 +319,40 @@ def verify_warning_ack(
         and ack.glossary_sha256 == glossary_sha256
         and ack.glossary_context == glossary_context
         and ack.warning_digest == warning_digest
+    )
+
+
+def materialize_warning_ack_from_validation(
+    *,
+    snapshot: GlossarySnapshot,
+    entry_id: str,
+    source_sha256: str,
+    cleaned_en: str,
+    warning_review: Mapping[str, Any],
+    reason: str,
+    acked_at: str,
+) -> WarningAck:
+    """Build a canonical :class:`WarningAck` directly from ``ValidationResult.warning_review``."""
+    occ_ctx = str(warning_review["glossary_context"])
+    hits = [
+        WarningAvoidHit(
+            glossary_entry_id=int(w["glossary_entry_id"]),
+            avoid_literal=str(w["avoid_literal"]),
+            recommended_en=str(w["recommended_en"]),
+            matched_text=str(w["matched_text"]),
+            en_span=(int(w["en_span"][0]), int(w["en_span"][1])),
+        )
+        for w in warning_review["warnings"]
+    ]
+    return build_warning_ack(
+        profile=snapshot.profile,
+        contract_revision=snapshot.contract_revision,
+        entry_id=entry_id,
+        source_sha256=source_sha256,
+        en_sha256=sha256_text(cleaned_en.strip()),
+        glossary_sha256=snapshot.sha256,
+        glossary_context=occ_ctx,
+        hits=hits,
+        reason=reason,
+        acked_at=acked_at,
     )

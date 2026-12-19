@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
 
-from .glossary_v3 import GlossarySnapshot
+from .glossary_v3 import GlossarySnapshot, GlossaryV3Error
 from .glossary_v3_display import (
     DisplayResolution,
     GlossaryV3DisplayComposer,
@@ -1237,3 +1237,159 @@ def write_v3_naming_reports(
 
     _atomic_write_text(md_path, "\n".join(lines) + "\n")
     return str(json_path), str(md_path)
+
+
+@dataclass(frozen=True, slots=True)
+class V3NameEntryMeta:
+    """Validated subset of ``context_json['glossary_v3_name']`` for downstream safety gates."""
+
+    deterministic_name_field: bool
+    reserved_from_llm_workpack: bool
+    requires_manual_review: bool
+    resolved: bool
+    candidate_en: str | None
+    review_discrepancies: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class V3KeyNameConstraints:
+    """Aggregated v3 deterministic-name constraints across a full active XUAT key group."""
+
+    reserved_candidates: tuple[str, ...]
+    reserved_entry_ids: tuple[str, ...]
+    manual_review_entry_ids: tuple[str, ...]
+
+
+def parse_v3_name_entry_meta(
+    entry: Mapping[str, Any],
+    *,
+    active_snapshot_id: int,
+) -> V3NameEntryMeta | None:
+    """Strictly parse ``glossary_v3_name`` metadata for an active v3 row (fail-closed)."""
+    if type(active_snapshot_id) is not int:
+        raise TypeError(
+            f"active_snapshot_id must be an exact int, got {type(active_snapshot_id).__name__}"
+        )
+    eid = str(entry.get("entry_id", "<unknown>"))
+    last_sid = entry.get("last_snapshot_id")
+    if type(last_sid) is not int or last_sid != active_snapshot_id:
+        raise GlossaryV3Error(
+            "snapshot_mismatch",
+            f"entry[{eid}].last_snapshot_id",
+            f"expected active snapshot_id={active_snapshot_id}, got {last_sid!r}",
+        )
+
+    raw_ctx = entry.get("context_json")
+    if raw_ctx is None:
+        return None
+    if isinstance(raw_ctx, str):
+        if not raw_ctx.strip():
+            return None
+        try:
+            parsed = json.loads(raw_ctx)
+        except json.JSONDecodeError as exc:
+            raise GlossaryV3Error(
+                "invalid_context_json",
+                f"entry[{eid}].context_json",
+                f"malformed JSON: {exc.msg}",
+            ) from exc
+        if not isinstance(parsed, dict):
+            raise GlossaryV3Error(
+                "invalid_context_json",
+                f"entry[{eid}].context_json",
+                "expected JSON object",
+            )
+        ctx: Mapping[str, Any] = parsed
+    elif isinstance(raw_ctx, Mapping):
+        ctx = raw_ctx
+    else:
+        raise GlossaryV3Error(
+            "invalid_context_json",
+            f"entry[{eid}].context_json",
+            f"expected str or mapping, got {type(raw_ctx).__name__}",
+        )
+
+    if "glossary_v3_name" not in ctx:
+        return None
+    v3_meta = ctx["glossary_v3_name"]
+    if not isinstance(v3_meta, Mapping):
+        raise GlossaryV3Error(
+            "invalid_context_json",
+            f"entry[{eid}].context_json.glossary_v3_name",
+            "expected JSON object",
+        )
+
+    def _req_bool(key: str) -> bool:
+        val = v3_meta.get(key)
+        if type(val) is not bool:
+            raise GlossaryV3Error(
+                "invalid_context_json",
+                f"entry[{eid}].context_json.glossary_v3_name.{key}",
+                f"expected bool, got {val!r}",
+            )
+        return val
+
+    det = _req_bool("deterministic_name_field")
+    reserved = _req_bool("reserved_from_llm_workpack")
+    manual_rev = _req_bool("requires_manual_review")
+    resolved = _req_bool("resolved")
+
+    cand_raw = v3_meta.get("candidate_en")
+    if cand_raw is not None and type(cand_raw) is not str:
+        raise GlossaryV3Error(
+            "invalid_context_json",
+            f"entry[{eid}].context_json.glossary_v3_name.candidate_en",
+            f"expected str or None, got {type(cand_raw).__name__}",
+        )
+    cand_en = cand_raw.strip() if isinstance(cand_raw, str) else None
+    if cand_en == "":
+        cand_en = None
+
+    discs_raw = v3_meta.get("review_discrepancies", [])
+    if not isinstance(discs_raw, list) or not all(type(x) is str for x in discs_raw):
+        raise GlossaryV3Error(
+            "invalid_context_json",
+            f"entry[{eid}].context_json.glossary_v3_name.review_discrepancies",
+            "expected list of strings",
+        )
+
+    if reserved and (not resolved or not cand_en):
+        raise GlossaryV3Error(
+            "invalid_context_json",
+            f"entry[{eid}].context_json.glossary_v3_name",
+            "reserved_from_llm_workpack=True requires resolved=True and non-empty candidate_en",
+        )
+
+    return V3NameEntryMeta(
+        deterministic_name_field=det,
+        reserved_from_llm_workpack=reserved,
+        requires_manual_review=manual_rev,
+        resolved=resolved,
+        candidate_en=cand_en,
+        review_discrepancies=tuple(discs_raw),
+    )
+
+
+def summarize_v3_key_name_constraints(
+    rows: Sequence[Mapping[str, Any]],
+    meta_by_eid: Mapping[str, V3NameEntryMeta | None],
+) -> V3KeyNameConstraints:
+    """Aggregate reserved deterministic-name and manual-review constraints for one key group."""
+    reserved_cands: set[str] = set()
+    reserved_eids: list[str] = []
+    manual_rev_eids: list[str] = []
+    for r in rows:
+        eid = str(r["entry_id"])
+        meta = meta_by_eid.get(eid)
+        if meta is None:
+            continue
+        if meta.reserved_from_llm_workpack and meta.candidate_en:
+            reserved_cands.add(meta.candidate_en)
+            reserved_eids.append(eid)
+        if meta.requires_manual_review:
+            manual_rev_eids.append(eid)
+    return V3KeyNameConstraints(
+        reserved_candidates=tuple(sorted(reserved_cands)),
+        reserved_entry_ids=tuple(sorted(set(reserved_eids))),
+        manual_review_entry_ids=tuple(sorted(set(manual_rev_eids))),
+    )

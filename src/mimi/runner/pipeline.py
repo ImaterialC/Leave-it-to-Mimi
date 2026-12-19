@@ -7,14 +7,17 @@ from typing import Any
 
 from mimi.audit.auditor import audit_priconnere_tl
 from mimi.audit.reporter import write_audit_reports
-from mimi.config import MimiConfig
+from mimi.config import GLOSSARY_PROFILE_V3, MimiConfig
 from mimi.db.store import WorkspaceStore
 from mimi.extract.extractor import extract_derived_db
 from mimi.extract.glossary_sync import (
+    GlossaryBundle,
     load_and_sync_glossary,
-    require_v2_runtime_profile,
     require_v2_workspace_snapshot,
+    require_workspace_snapshot_profile,
+    validate_glossary_profile,
 )
+from mimi.extract.glossary_v3 import GlossarySnapshot, load_glossary_v3
 from mimi.workpack.binding import load_latest_generation_meta, parse_json_unique_object
 from mimi.workpack.env_builder import build_translation_environment
 from mimi.workpack.importer import ImportResult, import_responses
@@ -47,27 +50,56 @@ def run_full_pipeline(
     retire_duplicates: str = "none",
     copy_snapshot: bool = False,
     include_skill_action_regex: bool = False,
+    preloaded_v3_snapshot: GlossarySnapshot | None = None,
 ) -> dict[str, Any]:
     """Execute extract -> index -> seed -> split -> env-init -> [agent-cli -> import/repair -> export -> audit]."""
-    require_v2_runtime_profile(cfg.glossary_profile, operation="run_full_pipeline")
-    require_v2_workspace_snapshot(store, operation="run_full_pipeline")
+    validated_profile = validate_glossary_profile(cfg.glossary_profile)
+    is_v3 = validated_profile == GLOSSARY_PROFILE_V3
     results: dict[str, Any] = {"backend": backend_name}
 
-    # 1. Sync glossary & extract derived DB
-    glossary = load_and_sync_glossary(
-        store,
-        glossary_path=cfg.resolved_glossary_path,
-        profile=cfg.glossary_profile,
-    )
-    ext_res = extract_derived_db(
-        store=store,
-        derived_db_path=cfg.derived_db_path,
-        schema_path=cfg.extraction_schema_path,
-        glossary=glossary,
-        ref_master_db_path=cfg.ref_master_db_path,
-        reports_dir=cfg.reports_dir,
-        copy_snapshot=copy_snapshot,
-    )
+    # 1. Profile check, load glossary (no glossary_terms writes under v3) & extract derived DB
+    glossary: GlossaryBundle | GlossarySnapshot
+    if is_v3:
+        require_workspace_snapshot_profile(
+            store,
+            expected_profile=GLOSSARY_PROFILE_V3,
+            operation="run_full_pipeline",
+            expected_glossary_sha256=None,
+            require_snapshot=False,
+        )
+        v3_snap = (
+            preloaded_v3_snapshot
+            if preloaded_v3_snapshot is not None
+            else load_glossary_v3(cfg.resolved_glossary_path)
+        )
+        glossary = v3_snap
+        ext_res = extract_derived_db(
+            store=store,
+            derived_db_path=cfg.derived_db_path,
+            schema_path=cfg.extraction_schema_path,
+            glossary=v3_snap,
+            ref_master_db_path=cfg.ref_master_db_path,
+            reports_dir=cfg.reports_dir,
+            copy_snapshot=copy_snapshot,
+            glossary_path=cfg.resolved_glossary_path,
+        )
+    else:
+        require_v2_workspace_snapshot(store, operation="run_full_pipeline")
+        v3_snap = None
+        glossary = load_and_sync_glossary(
+            store,
+            glossary_path=cfg.resolved_glossary_path,
+            profile=validated_profile,
+        )
+        ext_res = extract_derived_db(
+            store=store,
+            derived_db_path=cfg.derived_db_path,
+            schema_path=cfg.extraction_schema_path,
+            glossary=glossary,
+            ref_master_db_path=cfg.ref_master_db_path,
+            reports_dir=cfg.reports_dir,
+            copy_snapshot=copy_snapshot,
+        )
     results["extract"] = ext_res.to_dict()
 
     # 2. Index PriconneRe-TL & seed
@@ -78,7 +110,7 @@ def run_full_pipeline(
             tl_config_ini=cfg.tl_config_ini,
         )
         results["index_tl"] = idx_res.to_dict()
-        seed_res = seed_from_corpus(store)
+        seed_res = seed_from_corpus(store, glossary=v3_snap)
         results["seed"] = seed_res.to_dict()
 
     # 3. Split deduplicated paired workpacks & build self-contained workspace
@@ -253,15 +285,32 @@ def run_finish_pipeline(
     apply_to_tl: bool = False,
     retire_duplicates: str = "none",
     include_skill_action_regex: bool = False,
+    preloaded_v3_snapshot: GlossarySnapshot | None = None,
 ) -> dict[str, Any]:
     """One-click finish after parallel Web AI sessions: import -> export -> audit."""
-    require_v2_runtime_profile(cfg.glossary_profile, operation="run_finish_pipeline")
-    require_v2_workspace_snapshot(store, operation="run_finish_pipeline")
-    glossary = load_and_sync_glossary(
-        store,
-        glossary_path=cfg.resolved_glossary_path,
-        profile=cfg.glossary_profile,
-    )
+    validated_profile = validate_glossary_profile(cfg.glossary_profile)
+    glossary: GlossaryBundle | GlossarySnapshot
+    if validated_profile == GLOSSARY_PROFILE_V3:
+        v3_snap = (
+            preloaded_v3_snapshot
+            if preloaded_v3_snapshot is not None
+            else load_glossary_v3(cfg.resolved_glossary_path)
+        )
+        require_workspace_snapshot_profile(
+            store,
+            expected_profile=GLOSSARY_PROFILE_V3,
+            operation="run_finish_pipeline",
+            expected_glossary_sha256=v3_snap.sha256,
+            require_snapshot=True,
+        )
+        glossary = v3_snap
+    else:
+        require_v2_workspace_snapshot(store, operation="run_finish_pipeline")
+        glossary = load_and_sync_glossary(
+            store,
+            glossary_path=cfg.resolved_glossary_path,
+            profile=validated_profile,
+        )
     manifest_path = cfg.workpack_dir / "workpacks" / "MANIFEST.json"
     if not manifest_path.is_file():
         raise RuntimeError(f"Cannot run finish without MANIFEST.json: {manifest_path}")

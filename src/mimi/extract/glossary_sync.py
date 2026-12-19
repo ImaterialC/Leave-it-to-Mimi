@@ -55,16 +55,12 @@ def validate_glossary_profile(profile: Any) -> str:
 
 
 def require_v2_runtime_profile(profile: Any, *, operation: str) -> str:
-    """Validate profile and enforce the hold blocking RT-07 v3 corpus-bridge/export operations."""
+    """Validate that ``profile`` is ``v2`` for v2-only helpers (e.g. ``load_glossary_bundle``)."""
     validated = validate_glossary_profile(profile)
     if validated != GLOSSARY_PROFILE_V2:
         raise GlossaryProfileError(
-            f"Glossary profile {validated!r} is not enabled for {operation!r}; "
-            "supported for v3-safe-external-1 in RT-06: read-only 'validate-glossary', "
-            "'extract', 'split', DB-write-free 'env-init', 'import', 'validate', 'approve', "
-            "and DB-write-free 'audit' (plus profile-checked 'status' and glossary-independent 'undo'); "
-            "the remaining 7 commands ('index-tl', 'seed', 'sync-edits', 'export', 'effective-map', "
-            "'run', 'finish') remain held pending RT-07"
+            f"Operation {operation!r} requires glossary profile {GLOSSARY_PROFILE_V2!r}, "
+            f"got {validated!r} (no automatic schema switching or fallback to v2)"
         )
     return validated
 

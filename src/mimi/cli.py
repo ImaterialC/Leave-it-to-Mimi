@@ -22,7 +22,6 @@ from mimi.extract.glossary_sync import (
     load_and_sync_glossary,
     load_glossary_bundle,
     open_workspace_readonly,
-    require_v2_runtime_profile,
     require_v2_workspace_snapshot,
     require_workspace_snapshot_profile,
     require_workspace_snapshot_profile_readonly,
@@ -33,35 +32,107 @@ from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error, load_glo
 from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher
 from mimi.extract.readonly import DatabaseSafetyError, assert_workspace_not_aliasing_sources
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
-from mimi.workpack.binding import load_latest_generation_meta
+from mimi.workpack.binding import load_latest_generation_meta, parse_json_unique_object
 from mimi.workpack.env_builder import build_translation_environment
 from mimi.workpack.importer import import_responses
 from mimi.workpack.splitter import split_workpacks
 from mimi.workpack.validator import approve_translations, validate_translation
 from mimi.workpack.warning_review import WarningAckError, delete_warning_ack
-from mimi.xuat.archiver import list_archive_runs, undo_run
-from mimi.xuat.exporter import ExportValidationError, build_export_plans, export_translations
+from mimi.xuat.archiver import (
+    InterruptedApplyError,
+    list_archive_runs,
+    recover_interrupted_apply,
+    scan_pending_apply_manifests,
+    undo_run,
+)
+from mimi.xuat.exporter import (
+    ExportValidationError,
+    build_export_plans,
+    compute_managed_orphans,
+    export_translations,
+)
 from mimi.xuat.indexer import index_priconnere_tl, sync_manual_edits
 from mimi.xuat.ownership import MANAGED_ROOT, ExportConflictError
 from mimi.xuat.patterns import load_pattern_rules
 from mimi.xuat.seeder import seed_from_corpus
 from mimi.xuat.simulator import diff_effective_maps, simulate_xuat_load
 
-# Explicit RT-06 CLI command classification (evaluated before WorkspaceStore construction):
+# Explicit RT-07 dual-profile CLI command classification (evaluated before WorkspaceStore construction):
 # 1. validate-glossary: strictly read-only, never constructs WorkspaceStore, supports v2 & v3-safe-external-1.
-# 2. extract: explicit dual-profile command (v2 & v3-safe-external-1), pre-validated before WorkspaceStore.
-# 3. _DUAL_PROFILE_OFFLINE_COMMANDS (split, env-init, import, validate, approve, audit):
-#    support v2 & v3-safe-external-1 with strict pre-WorkspaceStore read-only checks.
-#    (v3 env-init and v3 audit are completely DB-write-free; v2 approve stays glossary-file-optional.)
-# 4. _V3_HELD_RT07_GLOSSARY_COMMANDS: held for v3-safe-external-1 pending RT-07, require v2 glossary.
-# 5. _V3_HELD_RT07_NO_GLOSSARY_COMMANDS: held for v3-safe-external-1 pending RT-07, no glossary file required.
-# 6. _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS: workspace inspection; no glossary file or v3 hold.
-# 7. _RECOVERY_COMMANDS: recovery/undo; completely independent of current glossary state or snapshot profile.
-_DUAL_PROFILE_OFFLINE_COMMANDS = frozenset({"split", "env-init", "import", "validate", "approve", "audit"})
-_V3_HELD_RT07_GLOSSARY_COMMANDS = frozenset({"sync-edits", "run", "finish"})
-_V3_HELD_RT07_NO_GLOSSARY_COMMANDS = frozenset({"index-tl", "seed", "export", "effective-map"})
+# 2. extract & run: dual-profile commands that may create/refresh the workspace snapshot (on existing DBs,
+#    'run' enforces RO profile match without locking to an older glossary.sha256).
+# 3. _DUAL_PROFILE_SNAPSHOT_COMMANDS: all 12 snapshot-bound commands supporting v2 & v3-safe-external-1
+#    with strict pre-WorkspaceStore read-only checks (v3 requires exact glossary.sha256 match).
+#    (v3 env-init, v3 audit, and effective-map --staged are completely DB-write-free.)
+# 4. _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS: workspace inspection; no glossary file required.
+# 5. _RECOVERY_COMMANDS: recovery/undo (incl. --recover); 100% glossary- and profile-independent.
+_DUAL_PROFILE_SNAPSHOT_COMMANDS = frozenset(
+    {
+        "split",
+        "env-init",
+        "import",
+        "validate",
+        "approve",
+        "audit",
+        "index-tl",
+        "seed",
+        "sync-edits",
+        "export",
+        "effective-map",
+        "finish",
+    }
+)
+_V2_GLOSSARY_OPTIONAL_COMMANDS = frozenset({"approve", "index-tl", "seed", "export", "effective-map"})
 _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS = frozenset({"status"})
 _RECOVERY_COMMANDS = frozenset({"undo"})
+
+
+def _run_staged_effective_map(cfg: MimiConfig) -> dict[str, Any]:
+    """Run DB-write-free effective-map --staged with stage_manifest.json validation and removals."""
+    staged_root = cfg.staging_dir / MANAGED_ROOT
+    if not staged_root.is_dir():
+        raise FileNotFoundError(f"Staged directory not found: {staged_root}")
+
+    overlay: dict[str, str] = {}
+    for fpath in sorted(staged_root.rglob("*.txt")):
+        rel = fpath.relative_to(cfg.staging_dir).as_posix()
+        overlay[rel] = fpath.read_text(encoding="utf-8-sig", errors="replace")
+
+    remove_rel_paths: set[str] = set()
+    sm_warnings: list[str] = []
+    sm_path = cfg.staging_dir / "stage_manifest.json"
+    if sm_path.is_file():
+        sm_data = parse_json_unique_object(sm_path.read_text(encoding="utf-8"), context=str(sm_path))
+        if not isinstance(sm_data, dict):
+            raise ValueError(f"Invalid stage_manifest.json: expected JSON object ({sm_path})")
+        raw_removed = sm_data.get("removed_managed_files")
+        raw_filtered = sm_data.get("filtered")
+        if not isinstance(raw_removed, list) or not all(type(x) is str for x in raw_removed):
+            raise ValueError(
+                f"Invalid stage_manifest.json: 'removed_managed_files' must be a list of strings ({sm_path})"
+            )
+        if type(raw_filtered) is not bool:
+            raise ValueError(f"Invalid stage_manifest.json: 'filtered' must be a boolean ({sm_path})")
+        remove_rel_paths = set(raw_removed)
+        if raw_filtered:
+            sm_warnings.append(
+                "Stage manifest was generated with --category/--unit filters; orphan removals were not computed."
+            )
+    else:
+        sm_warnings.append(
+            f"Missing stage_manifest.json at {sm_path} (legacy stage); orphan removals cannot be verified."
+        )
+
+    before = simulate_xuat_load(cfg.tl_text_dir)
+    after = simulate_xuat_load(
+        cfg.tl_text_dir,
+        overlay_files=overlay,
+        remove_rel_paths=remove_rel_paths,
+    )
+    diff = diff_effective_maps(before, after, managed_prefix=f"{MANAGED_ROOT}/")
+    diff["warnings"] = sm_warnings
+    diff["staged_removals_applied"] = sorted(remove_rel_paths)
+    return diff
 
 
 def _can_encode(text: str, encoding: str) -> bool:
@@ -131,7 +202,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_ext.add_argument("--copy-snapshot", action="store_true", help="Copy DB to temp dir before reading")
 
     sub.add_parser("index-tl", help="Index PriconneRe-TL Text/ with 3-state ownership awareness")
-    sub.add_parser("sync-edits", help="Import manual human edits from Mimi-managed files back into mimi.db")
+    p_sync = sub.add_parser("sync-edits", help="Import manual human edits from Mimi-managed files back into mimi.db")
+    p_sync.add_argument(
+        "--ack-warnings",
+        action="store_true",
+        help="Acknowledge v3 Gate 5 enforce='warning' soft flags with a drift-detecting local fingerprint",
+    )
+    p_sync.add_argument(
+        "--ack-reason",
+        type=str,
+        default="Acknowledged via sync-edits --ack-warnings",
+        help="Optional reason stored with warning acknowledgements",
+    )
     sub.add_parser("seed", help="Conservatively seed UNTRANSLATED entries from PriconneRe-TL")
     sub.add_parser("status", help="Show workspace, migration, archive, and translation status")
 
@@ -223,12 +305,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="Opt in to including skill_action_regex rules when simulating without --staged",
     )
 
-    p_undo = sub.add_parser("undo", help="Revert an export/retirement run (LIFO) or selectively restore one file")
-    p_undo.add_argument("--list", action="store_true", dest="list_runs", help="List recorded archive/export runs")
+    p_undo = sub.add_parser("undo", help="Revert an export/retirement run (LIFO), recover an interrupted apply, or restore one file")
+    p_undo.add_argument("--list", action="store_true", dest="list_runs", help="List recorded archive/export runs and pending interrupted runs")
     p_undo.add_argument("--latest", action="store_true", help="Undo the latest active run")
-    p_undo.add_argument("--run-id", type=str, default=None, help="Specific run_id to undo")
+    p_undo.add_argument("--recover", action="store_true", help="Deterministically roll back an interrupted apply manifest (2-hash verified)")
+    p_undo.add_argument("--dry-run", action="store_true", help="Preview --recover actions without mutating disk, DB, or manifest")
+    p_undo.add_argument("--run-id", type=str, default=None, help="Specific run_id to undo or recover")
     p_undo.add_argument("--file", type=str, default=None, dest="target_file", help="Selectively restore one relative file")
-    p_undo.add_argument("--force", action="store_true", help="Bypass LIFO and destination hash guards")
+    p_undo.add_argument("--force", action="store_true", help="Bypass LIFO and destination hash / external-drift guards")
 
     p_aud = sub.add_parser("audit", help="Run read-only audit on PriconneRe-TL Text/")
     p_aud.add_argument("--out-dir", type=Path, default=None)
@@ -321,25 +405,25 @@ def main(argv: Sequence[str] | None = None) -> int:
         preloaded_glossary: GlossaryBundle | None = None
         preloaded_v3_snapshot: GlossarySnapshot | None = None
         check_v2_workspace = False
-        if cmd == "extract":
+        if cmd in ("extract", "run"):
             validated_profile = validate_glossary_profile(cfg.glossary_profile)
             if validated_profile == GLOSSARY_PROFILE_V2:
                 preloaded_glossary = load_glossary_bundle(
                     glossary_path=cfg.resolved_glossary_path,
                     profile=validated_profile,
                 )
+                if cmd == "run":
+                    check_v2_workspace = True
             elif validated_profile == GLOSSARY_PROFILE_V3:
                 preloaded_v3_snapshot = load_glossary_v3(cfg.resolved_glossary_path)
-        elif cmd in _DUAL_PROFILE_OFFLINE_COMMANDS:
+        elif cmd in _DUAL_PROFILE_SNAPSHOT_COMMANDS:
             validated_profile = validate_glossary_profile(cfg.glossary_profile)
             if validated_profile == GLOSSARY_PROFILE_V2:
-                # Preserve glossary-free v2 approve compatibility.
-                if cmd == "approve":
-                    if getattr(args, "ack_warnings", False):
-                        raise WarningAckError(
-                            "Warning acknowledgement (--ack-warnings) is only supported under profile 'v3-safe-external-1'"
-                        )
-                else:
+                if cmd in ("approve", "sync-edits") and getattr(args, "ack_warnings", False):
+                    raise WarningAckError(
+                        "Warning acknowledgement (--ack-warnings) is only supported under profile 'v3-safe-external-1'"
+                    )
+                if cmd not in _V2_GLOSSARY_OPTIONAL_COMMANDS:
                     preloaded_glossary = load_glossary_bundle(
                         glossary_path=cfg.resolved_glossary_path,
                         profile=validated_profile,
@@ -347,20 +431,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                 check_v2_workspace = True
             elif validated_profile == GLOSSARY_PROFILE_V3:
                 preloaded_v3_snapshot = load_glossary_v3(cfg.resolved_glossary_path)
-        elif cmd in _V3_HELD_RT07_GLOSSARY_COMMANDS:
-            require_v2_runtime_profile(cfg.glossary_profile, operation=cmd)
-            preloaded_glossary = load_glossary_bundle(
-                glossary_path=cfg.resolved_glossary_path,
-                profile=cfg.glossary_profile,
-            )
-            check_v2_workspace = True
-        elif cmd in _V3_HELD_RT07_NO_GLOSSARY_COMMANDS:
-            require_v2_runtime_profile(cfg.glossary_profile, operation=cmd)
-            check_v2_workspace = True
         elif cmd in _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS:
             validate_glossary_profile(cfg.glossary_profile)
         elif cmd in _RECOVERY_COMMANDS:
-            pass
+            if args.recover and args.target_file:
+                parser.error("--recover cannot be combined with --file")
+            if args.recover and args.list_runs:
+                parser.error("--recover cannot be combined with --list")
+            if args.dry_run and not args.recover:
+                parser.error("--dry-run is only supported with --recover")
         else:
             return 2
 
@@ -371,7 +450,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
 
         # Strictly read-only pre-WorkspaceStore snapshot profile check (zero DB creation/byte mutation).
-        if cmd in _DUAL_PROFILE_OFFLINE_COMMANDS and preloaded_v3_snapshot is not None:
+        if cmd == "run" and preloaded_v3_snapshot is not None and cfg.workspace_db_path.is_file():
+            require_workspace_snapshot_profile_readonly(
+                cfg.workspace_db_path,
+                expected_profile=GLOSSARY_PROFILE_V3,
+                operation=cmd,
+                expected_glossary_sha256=None,
+                require_snapshot=False,
+            )
+        elif cmd in _DUAL_PROFILE_SNAPSHOT_COMMANDS and preloaded_v3_snapshot is not None:
             # v3 audit is completely DB-write-free (works standalone when workspace DB is absent).
             if cmd == "audit":
                 out_dir = args.out_dir or cfg.reports_dir
@@ -435,6 +522,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
                 _emit(res, as_json=args.as_json)
                 return 0
+            # effective-map --staged is completely DB-write-free.
+            if cmd == "effective-map" and args.staged:
+                _emit(_run_staged_effective_map(cfg), as_json=args.as_json)
+                return 0
         elif check_v2_workspace and cfg.workspace_db_path.is_file():
             require_workspace_snapshot_profile_readonly(
                 cfg.workspace_db_path,
@@ -443,10 +534,23 @@ def main(argv: Sequence[str] | None = None) -> int:
                 require_snapshot=False,
             )
 
+        # v2 effective-map --staged is also completely DB-write-free.
+        if cmd == "effective-map" and args.staged:
+            _emit(_run_staged_effective_map(cfg), as_json=args.as_json)
+            return 0
+
         with WorkspaceStore(cfg.workspace_db_path) as store:
             if check_v2_workspace:
                 require_v2_workspace_snapshot(store, operation=cmd)
-            elif cmd in _DUAL_PROFILE_OFFLINE_COMMANDS and preloaded_v3_snapshot is not None:
+            elif cmd == "run" and preloaded_v3_snapshot is not None:
+                require_workspace_snapshot_profile(
+                    store,
+                    expected_profile=GLOSSARY_PROFILE_V3,
+                    operation=cmd,
+                    expected_glossary_sha256=None,
+                    require_snapshot=False,
+                )
+            elif cmd in _DUAL_PROFILE_SNAPSHOT_COMMANDS and preloaded_v3_snapshot is not None:
                 require_workspace_snapshot_profile(
                     store,
                     expected_profile=GLOSSARY_PROFILE_V3,
@@ -497,23 +601,29 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0
 
             if cmd == "sync-edits":
-                glossary = load_and_sync_glossary(
-                    store,
-                    glossary_path=cfg.resolved_glossary_path,
-                    profile=cfg.glossary_profile,
-                    bundle=preloaded_glossary,
-                )
+                if preloaded_v3_snapshot is not None:
+                    sync_glossary: GlossaryBundle | GlossarySnapshot = preloaded_v3_snapshot
+                else:
+                    sync_glossary = load_and_sync_glossary(
+                        store,
+                        glossary_path=cfg.resolved_glossary_path,
+                        profile=cfg.glossary_profile,
+                        bundle=preloaded_glossary,
+                    )
                 res = sync_manual_edits(
                     store=store,
                     tl_text_dir=cfg.tl_text_dir,
-                    glossary=glossary,
+                    glossary=sync_glossary,
                     val_config=cfg.validation,
+                    ack_warnings=args.ack_warnings,
+                    ack_reason=args.ack_reason,
+                    archive_dir=cfg.archive_dir,
                 )
                 _emit(res, as_json=args.as_json)
                 return 0 if res.get("files_blocked", 0) == 0 else 5
 
             if cmd == "seed":
-                res = seed_from_corpus(store)
+                res = seed_from_corpus(store, glossary=preloaded_v3_snapshot)
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0
 
@@ -736,40 +846,66 @@ def main(argv: Sequence[str] | None = None) -> int:
             if cmd == "effective-map":
                 before = simulate_xuat_load(cfg.tl_text_dir)
                 overlay: dict[str, str] = {}
-                if args.staged:
-                    staged_root = cfg.staging_dir / MANAGED_ROOT
-                    if not staged_root.is_dir():
-                        raise FileNotFoundError(f"Staged directory not found: {staged_root}")
-                    for fpath in sorted(staged_root.rglob("*.txt")):
-                        rel = fpath.relative_to(cfg.staging_dir).as_posix()
-                        overlay[rel] = fpath.read_text(encoding="utf-8-sig", errors="replace")
-                else:
-                    rules = load_pattern_rules(cfg.pattern_rules_path)
-                    plans, _sk, _w, _op = build_export_plans(
-                        store=store,
-                        min_status=args.min_status,
-                        pattern_rules=rules,
-                        include_skill_action_regex=args.include_skill_action_regex,
-                    )
-                    for p in plans:
-                        overlay[p.rel_path] = p.content
-                after = simulate_xuat_load(cfg.tl_text_dir, overlay_files=overlay)
+                rules = load_pattern_rules(cfg.pattern_rules_path)
+                plans, _sk, exp_warnings, ownership_plan = build_export_plans(
+                    store=store,
+                    min_status=args.min_status,
+                    pattern_rules=rules,
+                    include_skill_action_regex=args.include_skill_action_regex,
+                )
+                for p in plans:
+                    overlay[p.rel_path] = p.content
+                orphans, orphan_warnings = compute_managed_orphans(
+                    store=store,
+                    planned_paths={p.rel_path for p in plans},
+                    all_active_target_files=ownership_plan.all_active_target_files,
+                    min_status=args.min_status,
+                )
+                remove_rel_paths = {str(m["rel_path"]) for m in orphans}
+                after = simulate_xuat_load(
+                    cfg.tl_text_dir,
+                    overlay_files=overlay,
+                    remove_rel_paths=remove_rel_paths,
+                )
                 diff = diff_effective_maps(before, after, managed_prefix=f"{MANAGED_ROOT}/")
+                diff["warnings"] = [*exp_warnings, *orphan_warnings]
+                diff["staged_removals_applied"] = sorted(remove_rel_paths)
                 _emit(diff, as_json=args.as_json)
                 return 0
 
             if cmd == "undo":
                 if args.list_runs:
-                    _emit({"runs": list_archive_runs(store)}, as_json=args.as_json)
+                    _emit(
+                        {
+                            "runs": list_archive_runs(store),
+                            "pending_interrupted_runs": scan_pending_apply_manifests(
+                                archive_dir=cfg.archive_dir,
+                                store=store,
+                            ),
+                        },
+                        as_json=args.as_json,
+                    )
+                    return 0
+                if args.recover:
+                    res = recover_interrupted_apply(
+                        store=store,
+                        archive_dir=cfg.archive_dir,
+                        tl_text_dir=cfg.tl_text_dir,
+                        run_id=args.run_id,
+                        dry_run=args.dry_run,
+                        force=args.force,
+                    )
+                    _emit(res, as_json=args.as_json)
                     return 0
                 if not args.latest and not args.run_id:
-                    parser.error("Specify --list, --latest, or --run-id <id>")
+                    parser.error("Specify --list, --recover, --latest, or --run-id <id>")
                 res = undo_run(
                     store=store,
                     tl_text_dir=cfg.tl_text_dir,
                     run_id=None if args.latest else args.run_id,
                     target_file=args.target_file,
                     force=args.force,
+                    archive_dir=cfg.archive_dir,
                 )
                 _emit(res, as_json=args.as_json)
                 return 0
@@ -814,6 +950,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     retire_duplicates=args.retire_duplicates,
                     copy_snapshot=args.copy_snapshot,
                     include_skill_action_regex=args.include_skill_action_regex,
+                    preloaded_v3_snapshot=preloaded_v3_snapshot,
                 )
                 _emit(res, as_json=args.as_json)
                 return 0
@@ -827,11 +964,22 @@ def main(argv: Sequence[str] | None = None) -> int:
                     apply_to_tl=args.apply,
                     retire_duplicates=args.retire_duplicates,
                     include_skill_action_regex=args.include_skill_action_regex,
+                    preloaded_v3_snapshot=preloaded_v3_snapshot,
                 )
                 _emit(res, as_json=args.as_json)
                 return 0
 
             return 2
+    except InterruptedApplyError as exc:
+        _emit(
+            {
+                "error": "INTERRUPTED_APPLY",
+                "message": str(exc),
+                "pending_runs": exc.pending_runs,
+            },
+            as_json=args.as_json,
+        )
+        return 5
     except ExportConflictError as exc:
         _emit(
             {
