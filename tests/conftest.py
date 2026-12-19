@@ -317,3 +317,63 @@ def synthetic_env(tmp_path: Path) -> tuple[MimiConfig, Path, Path]:
         },
     )
     return cfg, derived_db, tl_root
+
+
+@pytest.fixture
+def v3_glossary_factory(tmp_path: Path):
+    """Write a small, independent v3 glossary for each requested set of entries."""
+    def write(entries: list[dict]) -> Path:
+        payload = {
+            "schema_version": 3,
+            "meta": {
+                "role": "Synthetic glossary",
+                "updated_at": "2026-12-18",
+                "policy": {"note": "synthetic only"},
+                "id_ranges": {
+                    "character": [1000, 1999],
+                    "nickname_or_title": [2000, 2999],
+                    "guild": [3000, 3999],
+                    "term_or_location": [4000, 4999],
+                    "variant": [5000, 5999],
+                },
+                "placeholder": {
+                    "template": "[[G_{tag}_{id}]]",
+                    "slotted_template": "[[G_{tag}_{id}:{slot}]]",
+                    "tags": ["F", "M", "PL", "IT", "U"],
+                    "regex": r"\[\[G_(F|M|PL|IT|U)_(\d{4,})(?::([a-z0-9_]+))?\]\]",
+                    "leak_regex": (
+                        r"\[\[[Gg]_[^\]]*\]\]|\[\[[Gg]_|"
+                        r"(?<![A-Za-z0-9_])[Gg]_[A-Za-z]+_\d{4,}(?::[A-Za-z0-9_]+)?(?![A-Za-z0-9_])"
+                    ),
+                },
+            },
+            "entries": entries,
+            "unit_overrides": {},
+            "non_playable_units": {},
+            "honorifics": {
+                "policy": "Preserve honorifics.",
+                "suffix_lexeme_excludes": [],
+                "standalone_or_kinship": [],
+                "suffixes": [
+                    {"slot": slot, "jp": [jp], "en": "-" + slot}
+                    for slot, jp in [
+                        ("san", "\u3055\u3093"), ("kun", "\u304f\u3093"),
+                        ("chan", "\u3061\u3083\u3093"), ("sama", "\u3055\u307e"),
+                        ("senpai", "\u305b\u3093\u3071\u3044"), ("sensei", "\u305b\u3093\u305b\u3044"),
+                        ("dono", "\u6bbf"), ("han", "\u306f\u3093"),
+                        ("tan", "\u305f\u3093"), ("cchi", "\u3063\u3061"),
+                    ]
+                ],
+            },
+            "character_voices": [],
+            "guardrails": {
+                "protected_contexts": ["skill"],
+                "forbidden_rhs_patterns": [
+                    {"id": "TL_NOTE_LEAK", "pattern": r"\bTL\s*Note\s*:", "reason": "No notes on RHS."}
+                ],
+            },
+        }
+        path = tmp_path / "glossary_v3.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return path
+    return write

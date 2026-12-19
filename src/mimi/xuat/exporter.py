@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.workpack.binding import parse_json_unique_object
 
 from .archiver import (
     ArchiveSummary,
@@ -34,6 +35,36 @@ from .ownership import (
     resolve_corpus_ownership,
 )
 from .patterns import PatternRule, build_skill_action_regex, load_pattern_rules
+from .rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
+
+_SQLITE_IN_CHUNK_SIZE = 500
+
+
+@dataclass(frozen=True, slots=True)
+class ExportValidationViolation:
+    code: str
+    rel_path: str
+    entry_ids: tuple[str, ...]
+    message: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "code": self.code,
+            "rel_path": self.rel_path,
+            "entry_ids": list(self.entry_ids),
+            "message": self.message,
+        }
+
+
+class ExportValidationError(RuntimeError):
+    """Raised when planned export output violates RHS guardrails, tag nesting, or warning review."""
+
+    def __init__(self, violations: list[ExportValidationViolation]) -> None:
+        self.violations = violations
+        preview = "; ".join(f"{v.rel_path}: {v.code}" for v in violations[:5])
+        super().__init__(
+            f"Export blocked by {len(violations)} validation violation(s): {preview}"
+        )
 
 STATUS_RANK = {
     "UNTRANSLATED": 0,
@@ -146,6 +177,135 @@ def build_export_plans(
     plans: list[ExportFilePlan] = []
     skipped_codec = 0
     warnings = list(ownership_plan.warnings)
+    violations: list[ExportValidationViolation] = []
+
+    # Collect entry_ids ONLY from literal and skill_action_regex items (never pattern_rule.entry_ids,
+    # which represent covered untranslated/unexported rows).
+    selected_entry_ids: set[str] = set()
+    for rel_path in sorted(ownership_plan.items_by_file.keys()):
+        items = ownership_plan.items_by_file[rel_path]
+        category, uid = ownership_plan.file_meta[rel_path]
+        if cat_filter is not None and category not in cat_filter:
+            if not any(i.category in cat_filter for i in items):
+                continue
+        if uid_filter is not None and uid not in uid_filter:
+            continue
+        for item in items:
+            if item.kind in ("literal", "skill_action_regex"):
+                selected_entry_ids.update(item.entry_ids)
+
+    # Chunk IN (...) queries to stay safely below SQLite's bind-parameter limit on full exports.
+    validation_json_by_eid: dict[str, str] = {}
+    ordered_eids = sorted(selected_entry_ids)
+    for start in range(0, len(ordered_eids), _SQLITE_IN_CHUNK_SIZE):
+        chunk = ordered_eids[start : start + _SQLITE_IN_CHUNK_SIZE]
+        ph = ",".join("?" for _ in chunk)
+        for vrow in store.conn.execute(
+            f"SELECT entry_id, validation_json FROM translations WHERE entry_id IN ({ph})",
+            chunk,
+        ).fetchall():
+            validation_json_by_eid[str(vrow["entry_id"])] = str(vrow["validation_json"] or "")
+
+    def _check_item_validation_json(rel_path: str, item_eids: list[str]) -> None:
+        for eid in item_eids:
+            raw_vj = validation_json_by_eid.get(eid, "").strip()
+            if not raw_vj or raw_vj == "{}":
+                continue
+            try:
+                parsed_vj = parse_json_unique_object(raw_vj, context=f"validation_json[{eid}]")
+            except ValueError as exc:
+                violations.append(
+                    ExportValidationViolation(
+                        code="MALFORMED_VALIDATION_JSON",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message=str(exc),
+                    )
+                )
+                continue
+            if not isinstance(parsed_vj, dict):
+                violations.append(
+                    ExportValidationViolation(
+                        code="MALFORMED_VALIDATION_JSON",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message="validation_json must be a JSON object",
+                    )
+                )
+                continue
+            wr = parsed_vj.get("warning_review")
+            if wr is None:
+                continue
+            if not isinstance(wr, dict):
+                violations.append(
+                    ExportValidationViolation(
+                        code="MALFORMED_VALIDATION_JSON",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message="validation_json.warning_review must be a JSON object",
+                    )
+                )
+                continue
+            req = wr.get("required")
+            ack = wr.get("acknowledged")
+            if type(req) is not bool or type(ack) is not bool:
+                violations.append(
+                    ExportValidationViolation(
+                        code="MALFORMED_VALIDATION_JSON",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message="validation_json.warning_review.required/acknowledged must be booleans",
+                    )
+                )
+                continue
+            if req and not ack:
+                violations.append(
+                    ExportValidationViolation(
+                        code="UNACKNOWLEDGED_WARNING_REVIEW",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message="Translation has unacknowledged v3 Gate 5 warning review",
+                    )
+                )
+
+    def _check_output_guards(
+        rel_path: str,
+        item_eids: tuple[str, ...],
+        *,
+        en_text: str,
+        rule_line: str,
+        source_text: str | None,
+    ) -> None:
+        raw_scan = scan_raw_xuat_line_rhs(rule_line)
+        dec_scan = scan_translation_rhs(en_text)
+        if raw_scan.has_tl_note or dec_scan.has_tl_note:
+            violations.append(
+                ExportValidationViolation(
+                    code="TL_NOTE_LEAK",
+                    rel_path=rel_path,
+                    entry_ids=item_eids,
+                    message="Translator note ('TL Note:') detected in planned export output",
+                )
+            )
+        if raw_scan.has_xu003 or dec_scan.has_xu003:
+            violations.append(
+                ExportValidationViolation(
+                    code="XU003_TOKEN_LEAK",
+                    rel_path=rel_path,
+                    entry_ids=item_eids,
+                    message="Forbidden placeholder/token leak (XU003) detected in planned export output",
+                )
+            )
+        nest_res = validate_rich_tag_nesting(en_text, source_text=source_text)
+        if not nest_res.ok:
+            violations.append(
+                ExportValidationViolation(
+                    code="TAG_NESTING_ERROR",
+                    rel_path=rel_path,
+                    entry_ids=item_eids,
+                    message=nest_res.reason,
+                )
+            )
 
     for rel_path in sorted(ownership_plan.items_by_file.keys()):
         items = ownership_plan.items_by_file[rel_path]
@@ -178,6 +338,15 @@ def build_export_plans(
                 if rule_line in seen_rules:
                     continue
                 seen_rules.add(rule_line)
+                # Pattern rules have regex LHS (never pass regex pattern as source_text to tag nesting)
+                # and are not bound to individual translation validation_json rows.
+                _check_output_guards(
+                    rel_path,
+                    (item.pattern_rule.rule_id,),
+                    en_text=item.pattern_rule.replacement,
+                    rule_line=rule_line,
+                    source_text=None,
+                )
                 section = "Pattern Rules (Curated)"
                 if section != current_section:
                     if current_section:
@@ -205,6 +374,14 @@ def build_export_plans(
                 if rule_line in seen_rules:
                     continue
                 seen_rules.add(rule_line)
+                _check_item_validation_json(rel_path, item.entry_ids)
+                _check_output_guards(
+                    rel_path,
+                    tuple(item.entry_ids),
+                    en_text=item.en_text,
+                    rule_line=rule_line,
+                    source_text=item.decoded_jp,
+                )
                 section = f"{item.source_table}.{item.field_path} (regex)"
                 if section != current_section:
                     if current_section:
@@ -229,6 +406,16 @@ def build_export_plans(
                 continue
             seen_literal_shas.add(forms.trimmed_collapsed_sha)
 
+            literal_line = f"{ek}={ev}"
+            _check_item_validation_json(rel_path, item.entry_ids)
+            _check_output_guards(
+                rel_path,
+                tuple(item.entry_ids),
+                en_text=item.en_text,
+                rule_line=literal_line,
+                source_text=item.decoded_jp,
+            )
+
             if is_catalog_file:
                 section = item.source_table
                 if section != current_section:
@@ -249,7 +436,7 @@ def build_export_plans(
                     current_section = section
                 prev_group_key = item.record_group_key
 
-            lines.append(f"{ek}={ev}")
+            lines.append(literal_line)
             exported_in_file += 1
 
         if exported_in_file == 0:
@@ -267,6 +454,9 @@ def build_export_plans(
                 content_sha256=hashlib.sha256(content.encode("utf-8")).hexdigest(),
             )
         )
+
+    if violations:
+        raise ExportValidationError(violations)
 
     return plans, skipped_codec, warnings, ownership_plan
 

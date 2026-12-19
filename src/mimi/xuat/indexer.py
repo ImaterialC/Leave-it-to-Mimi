@@ -19,6 +19,7 @@ from mimi.workpack.validator import validate_translation
 from .codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
 from .lookup_forms import compute_four_forms
 from .ownership import MANAGED_ROOT
+from .rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
 
 MAX_TEXT_FILE_BYTES = 32 * 1024 * 1024
 
@@ -374,7 +375,12 @@ def sync_manual_edits(
             if new_sha == str(mr["file_sha256"]):
                 continue
 
-            text = raw_bytes.decode("utf-8-sig", errors="replace")
+            try:
+                text = raw_bytes.decode("utf-8-sig")
+            except UnicodeDecodeError as exc:
+                files_blocked += 1
+                blocked_reasons.append(f"{rel}: invalid UTF-8 encoding ({exc})")
+                continue
             cur_keys: set[str] = set()
             cur_regexes: set[str] = set()
             parsed_entries: list[tuple[int, str, str, str]] = []
@@ -382,6 +388,17 @@ def sync_manual_edits(
             file_errors: list[str] = []
 
             for idx, raw_line in enumerate(split_xuat_lines(text), start=1):
+                raw_scan = scan_raw_xuat_line_rhs(raw_line)
+                if raw_scan.has_xu003:
+                    file_blocked = True
+                    file_errors.append(
+                        f"{rel}:{idx}: XU003_TOKEN_LEAK detected in raw RHS ({', '.join(raw_scan.xu003_matches)})"
+                    )
+                if raw_scan.has_tl_note:
+                    file_blocked = True
+                    file_errors.append(
+                        f"{rel}:{idx}: TL_NOTE_LEAK detected in raw RHS ({', '.join(raw_scan.tl_note_matches)})"
+                    )
                 parsed = parse_xuat_line(raw_line, idx)
                 if parsed.kind == "malformed":
                     file_blocked = True
@@ -424,7 +441,7 @@ def sync_manual_edits(
                         f"(possible manual deletion)"
                     )
 
-            # Validate all modified literal lines through 7 gates before writing to mimi.db
+            # Validate all modified literal lines through shared RHS/nesting guards + 7 gates before writing
             staged_updates: list[tuple[dict[str, Any], str, int, dict[str, Any]]] = []
             for idx, _dec_k, ksha, dec_val in parsed_entries:
                 for candidate in entry_lookup.get(ksha, ()):
@@ -444,6 +461,21 @@ def sync_manual_edits(
                             file_blocked = True
                             msgs = "; ".join(e.message for e in vres.errors)
                             file_errors.append(f"{rel}:{idx}: 7-gate validation failed ({msgs})")
+                            continue
+                    else:
+                        rhs_res = scan_translation_rhs(dec_val)
+                        if rhs_res.has_tl_note:
+                            file_blocked = True
+                            file_errors.append(f"{rel}:{idx}: TL_NOTE_LEAK detected in translation value")
+                            continue
+                        if rhs_res.has_xu003:
+                            file_blocked = True
+                            file_errors.append(f"{rel}:{idx}: XU003_TOKEN_LEAK detected in translation value")
+                            continue
+                        nest_res = validate_rich_tag_nesting(dec_val, source_text=str(candidate["decoded_jp"]))
+                        if not nest_res.ok:
+                            file_blocked = True
+                            file_errors.append(f"{rel}:{idx}: TAG_NESTING_ERROR ({nest_res.reason})")
                             continue
                     staged_updates.append((candidate, dec_val, idx, val_dict))
 

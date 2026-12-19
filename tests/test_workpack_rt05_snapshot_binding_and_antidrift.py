@@ -756,8 +756,9 @@ def test_finish_and_run_non_partial_gating_and_budget_cli_validation(
 
 
 def test_v3_snapshot_bound_lifecycle_reservation_batching_env_and_contract_conformance(
-    synthetic_env, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    synthetic_env, tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    monkeypatch.delenv("MIMI_WORKPACK_DIR", raising=False)
     cfg, derived_db, tl_root = synthetic_env
 
     # Add legacy contradictory rules to synthetic PriconneRe-TL to verify v3 env-init strips them

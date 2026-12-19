@@ -21,6 +21,7 @@ from mimi.extract.glossary_sync import (
     GlossarySchemaError,
     load_and_sync_glossary,
     load_glossary_bundle,
+    open_workspace_readonly,
     require_v2_runtime_profile,
     require_v2_workspace_snapshot,
     require_workspace_snapshot_profile,
@@ -29,50 +30,36 @@ from mimi.extract.glossary_sync import (
     validate_glossary_profile,
 )
 from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error, load_glossary_v3
+from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher
 from mimi.extract.readonly import DatabaseSafetyError, assert_workspace_not_aliasing_sources
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
 from mimi.workpack.binding import load_latest_generation_meta
 from mimi.workpack.env_builder import build_translation_environment
 from mimi.workpack.importer import import_responses
 from mimi.workpack.splitter import split_workpacks
-from mimi.workpack.validator import validate_translation
+from mimi.workpack.validator import approve_translations, validate_translation
+from mimi.workpack.warning_review import WarningAckError, delete_warning_ack
 from mimi.xuat.archiver import list_archive_runs, undo_run
-from mimi.xuat.exporter import build_export_plans, export_translations
+from mimi.xuat.exporter import ExportValidationError, build_export_plans, export_translations
 from mimi.xuat.indexer import index_priconnere_tl, sync_manual_edits
 from mimi.xuat.ownership import MANAGED_ROOT, ExportConflictError
 from mimi.xuat.patterns import load_pattern_rules
 from mimi.xuat.seeder import seed_from_corpus
 from mimi.xuat.simulator import diff_effective_maps, simulate_xuat_load
 
-# Explicit RT-05 CLI command classification (evaluated before WorkspaceStore construction):
+# Explicit RT-06 CLI command classification (evaluated before WorkspaceStore construction):
 # 1. validate-glossary: strictly read-only, never constructs WorkspaceStore, supports v2 & v3-safe-external-1.
 # 2. extract: explicit dual-profile command (v2 & v3-safe-external-1), pre-validated before WorkspaceStore.
-# 3. _DUAL_PROFILE_WORKPACK_COMMANDS (split, env-init): support v2 & v3-safe-external-1 with strict
-#    pre-WorkspaceStore read-only snapshot profile check (v3 env-init is completely DB-write-free).
-# 4. _V2_ONLY_GLOSSARY_SYNC_COMMANDS: require v2 profile, pre-validated v2 glossary, and non-v3 workspace snapshot.
-# 5. _V3_HELD_NO_GLOSSARY_COMMANDS: held for v3-safe-external-1 pending RT-06/RT-07, plus non-v3 workspace snapshot guard.
-# 6. _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS: workspace inspection; no glossary file or v3 hold, rejects unknown profile.
-# 7. _RECOVERY_COMMANDS: recovery/undo; completely independent of current glossary state, profile, or snapshot profile.
-_DUAL_PROFILE_WORKPACK_COMMANDS = frozenset({"split", "env-init"})
-_V2_ONLY_GLOSSARY_SYNC_COMMANDS = frozenset(
-    {
-        "sync-edits",
-        "import",
-        "validate",
-        "audit",
-        "run",
-        "finish",
-    }
-)
-_V3_HELD_NO_GLOSSARY_COMMANDS = frozenset(
-    {
-        "index-tl",
-        "seed",
-        "approve",
-        "export",
-        "effective-map",
-    }
-)
+# 3. _DUAL_PROFILE_OFFLINE_COMMANDS (split, env-init, import, validate, approve, audit):
+#    support v2 & v3-safe-external-1 with strict pre-WorkspaceStore read-only checks.
+#    (v3 env-init and v3 audit are completely DB-write-free; v2 approve stays glossary-file-optional.)
+# 4. _V3_HELD_RT07_GLOSSARY_COMMANDS: held for v3-safe-external-1 pending RT-07, require v2 glossary.
+# 5. _V3_HELD_RT07_NO_GLOSSARY_COMMANDS: held for v3-safe-external-1 pending RT-07, no glossary file required.
+# 6. _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS: workspace inspection; no glossary file or v3 hold.
+# 7. _RECOVERY_COMMANDS: recovery/undo; completely independent of current glossary state or snapshot profile.
+_DUAL_PROFILE_OFFLINE_COMMANDS = frozenset({"split", "env-init", "import", "validate", "approve", "audit"})
+_V3_HELD_RT07_GLOSSARY_COMMANDS = frozenset({"sync-edits", "run", "finish"})
+_V3_HELD_RT07_NO_GLOSSARY_COMMANDS = frozenset({"index-tl", "seed", "export", "effective-map"})
 _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS = frozenset({"status"})
 _RECOVERY_COMMANDS = frozenset({"undo"})
 
@@ -182,9 +169,27 @@ def build_parser() -> argparse.ArgumentParser:
     p_val = sub.add_parser("validate", help="Re-run 7-Gate validation on existing translations in mimi.db")
     p_val.add_argument("--status", type=str, default="DRAFT,REVIEWED,FLAGGED")
 
-    p_app = sub.add_parser("approve", help="Promote REVIEWED (or DRAFT) entries to APPROVED")
+    p_app = sub.add_parser("approve", help="Validate and promote REVIEWED (or DRAFT) entries to APPROVED")
     p_app.add_argument("--category", type=str, default=None)
+    p_app.add_argument(
+        "--entry-id",
+        action="append",
+        dest="entry_ids",
+        default=None,
+        help="Optional entry_id filter (repeatable or comma-separated)",
+    )
     p_app.add_argument("--include-draft", action="store_true")
+    p_app.add_argument(
+        "--ack-warnings",
+        action="store_true",
+        help="Acknowledge v3 Gate 5 enforce='warning' soft flags with a drift-detecting local fingerprint",
+    )
+    p_app.add_argument(
+        "--ack-reason",
+        type=str,
+        default="Acknowledged via approve --ack-warnings",
+        help="Optional reason stored with warning acknowledgements",
+    )
 
     p_exp = sub.add_parser("export", help="Export XUAT .txt files under Text/0_MasterDB/ (non-mutating default on unmanaged files)")
     p_exp.add_argument("--min-status", type=str, default="REVIEWED", choices=["SEEDED", "DRAFT", "REVIEWED", "APPROVED"])
@@ -325,24 +330,31 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
             elif validated_profile == GLOSSARY_PROFILE_V3:
                 preloaded_v3_snapshot = load_glossary_v3(cfg.resolved_glossary_path)
-        elif cmd in _DUAL_PROFILE_WORKPACK_COMMANDS:
+        elif cmd in _DUAL_PROFILE_OFFLINE_COMMANDS:
             validated_profile = validate_glossary_profile(cfg.glossary_profile)
             if validated_profile == GLOSSARY_PROFILE_V2:
-                preloaded_glossary = load_glossary_bundle(
-                    glossary_path=cfg.resolved_glossary_path,
-                    profile=validated_profile,
-                )
+                # Preserve glossary-free v2 approve compatibility.
+                if cmd == "approve":
+                    if getattr(args, "ack_warnings", False):
+                        raise WarningAckError(
+                            "Warning acknowledgement (--ack-warnings) is only supported under profile 'v3-safe-external-1'"
+                        )
+                else:
+                    preloaded_glossary = load_glossary_bundle(
+                        glossary_path=cfg.resolved_glossary_path,
+                        profile=validated_profile,
+                    )
                 check_v2_workspace = True
             elif validated_profile == GLOSSARY_PROFILE_V3:
                 preloaded_v3_snapshot = load_glossary_v3(cfg.resolved_glossary_path)
-        elif cmd in _V2_ONLY_GLOSSARY_SYNC_COMMANDS:
+        elif cmd in _V3_HELD_RT07_GLOSSARY_COMMANDS:
             require_v2_runtime_profile(cfg.glossary_profile, operation=cmd)
             preloaded_glossary = load_glossary_bundle(
                 glossary_path=cfg.resolved_glossary_path,
                 profile=cfg.glossary_profile,
             )
             check_v2_workspace = True
-        elif cmd in _V3_HELD_NO_GLOSSARY_COMMANDS:
+        elif cmd in _V3_HELD_RT07_NO_GLOSSARY_COMMANDS:
             require_v2_runtime_profile(cfg.glossary_profile, operation=cmd)
             check_v2_workspace = True
         elif cmd in _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS:
@@ -359,7 +371,48 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
 
         # Strictly read-only pre-WorkspaceStore snapshot profile check (zero DB creation/byte mutation).
-        if cmd in _DUAL_PROFILE_WORKPACK_COMMANDS and preloaded_v3_snapshot is not None:
+        if cmd in _DUAL_PROFILE_OFFLINE_COMMANDS and preloaded_v3_snapshot is not None:
+            # v3 audit is completely DB-write-free (works standalone when workspace DB is absent).
+            if cmd == "audit":
+                out_dir = args.out_dir or cfg.reports_dir
+                if cfg.workspace_db_path.is_file():
+                    require_workspace_snapshot_profile_readonly(
+                        cfg.workspace_db_path,
+                        expected_profile=GLOSSARY_PROFILE_V3,
+                        operation=cmd,
+                        expected_glossary_sha256=preloaded_v3_snapshot.sha256,
+                        require_snapshot=True,
+                    )
+                    with open_workspace_readonly(cfg.workspace_db_path) as ro_conn:
+                        rep = audit_priconnere_tl(
+                            tl_text_dir=cfg.tl_text_dir,
+                            glossary=preloaded_v3_snapshot,
+                            val_config=cfg.validation,
+                            store=None,
+                            ro_conn=ro_conn,
+                        )
+                else:
+                    rep = audit_priconnere_tl(
+                        tl_text_dir=cfg.tl_text_dir,
+                        glossary=preloaded_v3_snapshot,
+                        val_config=cfg.validation,
+                        store=None,
+                        ro_conn=None,
+                    )
+                jpath, mpath = write_audit_reports(rep, out_dir)
+                payload: dict[str, Any] = {
+                    "json_report": str(jpath),
+                    "md_report": str(mpath),
+                    "files_scanned": rep.files_scanned,
+                    "entries_scanned": rep.entries_scanned,
+                    "counts_by_severity": rep.counts_by_severity,
+                    "counts_by_category": rep.counts_by_category,
+                }
+                if args.emit_fix_workpacks:
+                    payload["fix_workpacks"] = emit_audit_fix_workpacks(rep, cfg.workpack_dir)
+                _emit(payload, as_json=args.as_json)
+                return 0
+
             if not cfg.workspace_db_path.is_file():
                 raise GlossaryProfileError(
                     f"Operation {cmd!r} under profile {GLOSSARY_PROFILE_V3!r} requires an extracted "
@@ -393,7 +446,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         with WorkspaceStore(cfg.workspace_db_path) as store:
             if check_v2_workspace:
                 require_v2_workspace_snapshot(store, operation=cmd)
-            elif cmd in _DUAL_PROFILE_WORKPACK_COMMANDS and preloaded_v3_snapshot is not None:
+            elif cmd in _DUAL_PROFILE_OFFLINE_COMMANDS and preloaded_v3_snapshot is not None:
                 require_workspace_snapshot_profile(
                     store,
                     expected_profile=GLOSSARY_PROFILE_V3,
@@ -510,12 +563,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0
 
             if cmd == "import":
-                glossary = load_and_sync_glossary(
-                    store,
-                    glossary_path=cfg.resolved_glossary_path,
-                    profile=cfg.glossary_profile,
-                    bundle=preloaded_glossary,
-                )
+                if preloaded_v3_snapshot is not None:
+                    imp_glossary: GlossaryBundle | GlossarySnapshot = preloaded_v3_snapshot
+                else:
+                    imp_glossary = load_and_sync_glossary(
+                        store,
+                        glossary_path=cfg.resolved_glossary_path,
+                        profile=cfg.glossary_profile,
+                        bundle=preloaded_glossary,
+                    )
                 expected_packs: set[str] | None = None
                 if args.latest_generation:
                     latest_gen = load_latest_generation_meta(store.conn)
@@ -525,7 +581,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 res = import_responses(
                     store=store,
                     responses_dir=args.responses_dir or (cfg.workpack_dir / "responses"),
-                    glossary=glossary,
+                    glossary=imp_glossary,
                     val_config=cfg.validation,
                     origin=args.origin,
                     promote_clean=args.promote_clean,
@@ -536,67 +592,85 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0 if not res.parse_errors and not (args.require_complete and res.partial_packs) else 5
 
             if cmd == "validate":
-                glossary = load_and_sync_glossary(
-                    store,
-                    glossary_path=cfg.resolved_glossary_path,
-                    profile=cfg.glossary_profile,
-                    bundle=preloaded_glossary,
-                )
+                if preloaded_v3_snapshot is not None:
+                    val_glossary: GlossaryBundle | GlossarySnapshot = preloaded_v3_snapshot
+                    v3_matcher: GlossaryV3Matcher | None = GlossaryV3Matcher(preloaded_v3_snapshot)
+                else:
+                    val_glossary = load_and_sync_glossary(
+                        store,
+                        glossary_path=cfg.resolved_glossary_path,
+                        profile=cfg.glossary_profile,
+                        bundle=preloaded_glossary,
+                    )
+                    v3_matcher = None
                 statuses = [s.upper() for s in (_parse_csv(args.status) or ["DRAFT", "REVIEWED", "FLAGGED"])]
                 ph = ",".join("?" for _ in statuses)
-                rows = [
-                    dict(r)
-                    for r in store.conn.execute(
-                        f"""
-                        SELECT
-                            e.*,
-                            t.source_sha256 AS tl_source_sha256,
-                            t.en_text,
-                            t.status AS tl_status,
-                            t.origin,
-                            t.origin_ref
-                        FROM entries e
-                        JOIN translations t ON t.entry_id = e.entry_id
-                        WHERE e.presence_status = 'ACTIVE' AND t.status IN ({ph})
-                        """,
-                        statuses,
-                    ).fetchall()
-                ]
                 passed = 0
+                soft_flagged = 0
                 flagged = 0
+                advisory_count = 0
                 now = utc_now_iso()
-                with store.transaction():
+                with store.transaction() as conn:
+                    rows = [
+                        dict(r)
+                        for r in conn.execute(
+                            f"""
+                            SELECT
+                                e.*,
+                                t.source_sha256 AS tl_source_sha256,
+                                t.en_text,
+                                t.status AS tl_status,
+                                t.origin,
+                                t.origin_ref
+                            FROM entries e
+                            JOIN translations t ON t.entry_id = e.entry_id
+                            WHERE e.presence_status = 'ACTIVE' AND t.status IN ({ph})
+                            """,
+                            statuses,
+                        ).fetchall()
+                    ]
                     for r in rows:
+                        eid = str(r["entry_id"])
                         tl_sha = str(r["tl_source_sha256"])
                         drifted = tl_sha != str(r["source_sha256"])
                         vres = validate_translation(
                             entry=r,
                             en_text=str(r["en_text"]),
-                            glossary=glossary,
+                            glossary=val_glossary,
                             val_config=cfg.validation,
                             store=store,
                             expected_source_sha=tl_sha,
+                            matcher=v3_matcher,
                         )
+                        advisory_count += len(vres.advisories)
                         tl_status = str(r["tl_status"])
                         allow_protected = False
+                        # Preserve human APPROVED work even when newly introduced warnings appear.
                         if tl_status == "APPROVED":
-                            if vres.ok:
-                                passed += 1
-                            else:
+                            if not vres.ok:
                                 flagged += 1
+                            elif vres.soft_flags:
+                                soft_flagged += 1
+                            else:
+                                passed += 1
                             new_status = "APPROVED"
                             allow_protected = True
                         elif tl_status == "STALE" and drifted:
                             flagged += 1
                             new_status = "STALE"
-                        elif vres.ok:
-                            passed += 1
-                            new_status = "REVIEWED" if tl_status == "FLAGGED" else tl_status
-                        else:
+                        elif not vres.ok:
                             flagged += 1
                             new_status = "FLAGGED"
+                        elif vres.soft_flags:
+                            soft_flagged += 1
+                            new_status = "DRAFT"
+                        else:
+                            passed += 1
+                            new_status = "REVIEWED" if tl_status == "FLAGGED" else tl_status
+                        if preloaded_v3_snapshot is not None and vres.warning_review is None:
+                            delete_warning_ack(conn, eid)
                         store.upsert_translation(
-                            entry_id=str(r["entry_id"]),
+                            entry_id=eid,
                             source_sha256=tl_sha,
                             en_text=str(r["en_text"]),
                             status=new_status,
@@ -604,32 +678,37 @@ def main(argv: Sequence[str] | None = None) -> int:
                             origin_ref=str(r["origin_ref"]),
                             validation=vres.to_dict(),
                             now_iso=now,
+                            commit=False,
                             allow_overwrite_protected=allow_protected,
                         )
-                _emit({"checked": len(rows), "passed": passed, "flagged": flagged}, as_json=args.as_json)
-                return 0 if flagged == 0 else 5
+                _emit(
+                    {
+                        "checked": len(rows),
+                        "passed": passed,
+                        "soft_flagged": soft_flagged,
+                        "flagged": flagged,
+                        "advisories": advisory_count,
+                    },
+                    as_json=args.as_json,
+                )
+                return 0 if flagged == 0 and soft_flagged == 0 else 5
 
             if cmd == "approve":
-                allowed = ["REVIEWED", "DRAFT"] if args.include_draft else ["REVIEWED"]
-                ph = ",".join("?" for _ in allowed)
-                sql = f"""
-                    UPDATE translations
-                    SET status = 'APPROVED', updated_at = ?
-                    WHERE status IN ({ph})
-                      AND entry_id IN (SELECT entry_id FROM entries WHERE presence_status = 'ACTIVE'
-                """
-                params: list[Any] = [utc_now_iso(), *allowed]
-                cats = _parse_csv(args.category)
-                if cats:
-                    cph = ",".join("?" for _ in cats)
-                    sql += f" AND category IN ({cph})"
-                    params.extend(cats)
-                sql += ")"
-                with store.transaction() as conn:
-                    cur = conn.execute(sql, params)
-                    approved = cur.rowcount
-                _emit({"approved": approved}, as_json=args.as_json)
-                return 0
+                entry_id_list: list[str] = []
+                for raw in args.entry_ids or ():
+                    entry_id_list.extend(_parse_csv(raw) or [])
+                res = approve_translations(
+                    store=store,
+                    categories=_parse_csv(args.category),
+                    entry_ids=entry_id_list or None,
+                    include_draft=args.include_draft,
+                    ack_warnings=args.ack_warnings,
+                    ack_reason=args.ack_reason,
+                    glossary=preloaded_v3_snapshot if preloaded_v3_snapshot is not None else None,
+                    val_config=cfg.validation,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0 if res["blocked"] == 0 else 5
 
             if cmd == "export":
                 res = export_translations(
@@ -762,6 +841,19 @@ def main(argv: Sequence[str] | None = None) -> int:
             },
             as_json=args.as_json,
         )
+        return 5
+    except ExportValidationError as exc:
+        _emit(
+            {
+                "error": "EXPORT_VALIDATION_ERROR",
+                "message": str(exc),
+                "violations": [v.to_dict() for v in exc.violations],
+            },
+            as_json=args.as_json,
+        )
+        return 5
+    except WarningAckError as exc:
+        _emit({"error": "WARNING_ACK_ERROR", "message": str(exc)}, as_json=args.as_json)
         return 5
     except DatabaseSafetyError as exc:
         _emit({"error": "DATABASE_SAFETY_ERROR", "message": str(exc)}, as_json=args.as_json)

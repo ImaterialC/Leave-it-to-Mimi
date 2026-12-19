@@ -102,6 +102,7 @@ def emit_audit_fix_workpacks(report: AuditReport, workpack_dir: Path, *, max_per
             "UNBALANCED_TAGS",
             "PLACEHOLDER_MISMATCH",
             "TL_NOTE_LEAK",
+            "XU003_TOKEN_LEAK",
             "DUPLICATE_KEY_CONFLICT",
         )
     ]
@@ -121,13 +122,24 @@ def emit_audit_fix_workpacks(report: AuditReport, workpack_dir: Path, *, max_per
         (fix_dir / f"{batch_id}.workpack.json").write_text(
             json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
         )
+        items_json = json.dumps(payload["items"], ensure_ascii=False, indent=2)
+        fence_len = 3
+        run = 0
+        for ch in items_json:
+            if ch == "`":
+                run += 1
+                if run >= fence_len:
+                    fence_len = run + 1
+            else:
+                run = 0
+        fence = "`" * fence_len
         prompt_lines = [
             f"# Audit Fix Batch: `{batch_id}`",
             "",
             "Fix each `PriconneRe-TL` defect listed below without changing any left-hand JP key.",
-            "```json",
-            json.dumps(payload["items"], ensure_ascii=False, indent=2),
-            "```",
+            f"{fence}json",
+            items_json,
+            fence,
             "",
         ]
         (fix_dir / f"{batch_id}.prompt.md").write_text("\n".join(prompt_lines), encoding="utf-8")

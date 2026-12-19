@@ -199,11 +199,13 @@ def run_full_pipeline(
         imp_res.parse_errors
         or imp_res.partial_packs
         or imp_res.entries_flagged > 0
+        or imp_res.entries_soft_flagged > 0
         or imp_res.entries_imported == 0
     ):
         raise RuntimeError(
-            "Pipeline stopped before export due to incomplete, invalid, or flagged import "
+            "Pipeline stopped before export due to incomplete, invalid, flagged, or soft-flagged import "
             f"(imported={imp_res.entries_imported}, flagged={imp_res.entries_flagged}, "
+            f"soft_flagged={imp_res.entries_soft_flagged}, "
             f"partial_packs={imp_res.partial_packs}, parse_errors={len(imp_res.parse_errors)})"
         )
 
@@ -317,11 +319,13 @@ def run_finish_pipeline(
         imp_res.parse_errors
         or imp_res.partial_packs
         or imp_res.entries_flagged > 0
+        or imp_res.entries_soft_flagged > 0
         or imp_res.entries_imported == 0
     ):
         raise RuntimeError(
-            "Finish blocked before export due to incomplete, invalid, drifted, or flagged responses "
+            "Finish blocked before export due to incomplete, invalid, drifted, flagged, or soft-flagged responses "
             f"(imported={imp_res.entries_imported}, flagged={imp_res.entries_flagged}, "
+            f"soft_flagged={imp_res.entries_soft_flagged}, "
             f"partial_packs={imp_res.partial_packs}, parse_errors={imp_res.parse_errors[:3]})"
         )
     exp_res = export_translations(
