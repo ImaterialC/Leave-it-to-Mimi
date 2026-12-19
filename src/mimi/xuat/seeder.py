@@ -10,7 +10,9 @@ from typing import Any
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.text_utils import extract_placeholders, extract_rich_tags
 
+from .codec import XuatCodecError, escape_xuat_field
 from .lookup_forms import compute_four_forms
+from .rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
 
 
 @dataclass(slots=True)
@@ -21,6 +23,8 @@ class SeedResult:
     skipped_placeholder_mismatch: int
     skipped_hazard: int
     already_translated: int
+    skipped_rhs_guard: int = 0
+    skipped_tag_nesting: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -29,6 +33,8 @@ class SeedResult:
             "skipped_conflict": self.skipped_conflict,
             "skipped_placeholder_mismatch": self.skipped_placeholder_mismatch,
             "skipped_hazard": self.skipped_hazard,
+            "skipped_rhs_guard": self.skipped_rhs_guard,
+            "skipped_tag_nesting": self.skipped_tag_nesting,
             "already_translated": self.already_translated,
         }
 
@@ -97,6 +103,8 @@ def seed_from_corpus(store: WorkspaceStore) -> SeedResult:
     skipped_conflict = 0
     skipped_ph = 0
     skipped_hazard = 0
+    skipped_rhs_guard = 0
+    skipped_tag_nesting = 0
     already_tl = 0
     checked = 0
     now = utc_now_iso()
@@ -145,6 +153,22 @@ def seed_from_corpus(store: WorkspaceStore) -> SeedResult:
                 skipped_ph += 1
                 continue
 
+            if scan_translation_rhs(en_val).has_any:
+                skipped_rhs_guard += 1
+                continue
+            try:
+                ek = escape_xuat_field(decoded_jp, is_key=True)
+                ev = escape_xuat_field(en_val, is_key=False)
+            except XuatCodecError:
+                skipped_hazard += 1
+                continue
+            if scan_raw_xuat_line_rhs(f"{ek}={ev}").has_any:
+                skipped_rhs_guard += 1
+                continue
+            if not validate_rich_tag_nesting(en_val, source_text=decoded_jp).ok:
+                skipped_tag_nesting += 1
+                continue
+
             ref = candidate_matches[0]
             store.upsert_translation(
                 entry_id=str(r["entry_id"]),
@@ -164,4 +188,6 @@ def seed_from_corpus(store: WorkspaceStore) -> SeedResult:
         skipped_placeholder_mismatch=skipped_ph,
         skipped_hazard=skipped_hazard,
         already_translated=already_tl,
+        skipped_rhs_guard=skipped_rhs_guard,
+        skipped_tag_nesting=skipped_tag_nesting,
     )

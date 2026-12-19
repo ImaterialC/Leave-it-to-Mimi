@@ -17,8 +17,9 @@ from mimi.extract.glossary_sync import (
     require_workspace_snapshot_profile,
 )
 from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error
-from mimi.extract.glossary_v3_matcher import resolve_v3_entry_context
+from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher, resolve_v3_entry_context
 from mimi.extract.text_utils import sha256_text
+from mimi.workpack.warning_review import delete_warning_ack
 
 from .binding import (
     BINDING_SCHEMA_VERSION,
@@ -56,6 +57,7 @@ class ImportResult:
     partial_packs: int = 0
     rejected_packs: int = 0
     drift_rejections: list[str] = field(default_factory=list)
+    entries_soft_flagged: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -63,6 +65,7 @@ class ImportResult:
             "entries_imported": self.entries_imported,
             "entries_passed": self.entries_passed,
             "entries_flagged": self.entries_flagged,
+            "entries_soft_flagged": self.entries_soft_flagged,
             "entries_skipped_unknown": self.entries_skipped_unknown,
             "parse_errors": self.parse_errors,
             "partial_packs": self.partial_packs,
@@ -303,6 +306,7 @@ def import_responses(
     entries_imported = 0
     entries_passed = 0
     entries_flagged = 0
+    entries_soft_flagged = 0
     entries_skipped_unknown = 0
     parse_errors: list[str] = []
     drift_rejections: list[str] = []
@@ -757,12 +761,14 @@ def import_responses(
             )
 
         # Phase 3: Apply ready packs only.
+        v3_matcher = GlossaryV3Matcher(glossary) if is_v3 else None
         for pack in ready_packs:
             files_processed += 1
             if not pack.complete:
                 partial_packs += 1
             all_clean = True
             for tgt in pack.targets:
+                # External AI responses may never acknowledge warnings (ack_warnings=False).
                 vres = validate_translation(
                     entry=tgt.entry_dict,
                     en_text=tgt.en_text,
@@ -770,17 +776,27 @@ def import_responses(
                     val_config=val_config,
                     store=store,
                     expected_source_sha=tgt.expected_source_sha,
+                    matcher=v3_matcher,
+                    ack_warnings=False,
                 )
-                if vres.ok:
-                    status = "REVIEWED" if promote_clean else "DRAFT"
-                    entries_passed += 1
-                else:
+                target_eid = str(tgt.entry_dict["entry_id"])
+                if not vres.ok:
                     status = "FLAGGED"
                     entries_flagged += 1
                     all_clean = False
+                elif vres.soft_flags:
+                    # Unacknowledged warning hits hold at DRAFT (never REVIEWED, even with --promote-clean).
+                    status = "DRAFT"
+                    entries_soft_flagged += 1
+                    all_clean = False
+                else:
+                    status = "REVIEWED" if promote_clean else "DRAFT"
+                    entries_passed += 1
+                    if is_v3 and vres.warning_review is None:
+                        delete_warning_ack(conn, target_eid)
 
                 store.upsert_translation(
-                    entry_id=str(tgt.entry_dict["entry_id"]),
+                    entry_id=target_eid,
                     source_sha256=str(tgt.entry_dict["source_sha256"]),
                     en_text=tgt.en_text.strip(),
                     status=status,
@@ -808,4 +824,5 @@ def import_responses(
         partial_packs=partial_packs,
         rejected_packs=rejected_packs,
         drift_rejections=drift_rejections,
+        entries_soft_flagged=entries_soft_flagged,
     )

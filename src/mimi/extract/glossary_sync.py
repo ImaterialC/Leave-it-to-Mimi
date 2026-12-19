@@ -5,7 +5,8 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -54,15 +55,16 @@ def validate_glossary_profile(profile: Any) -> str:
 
 
 def require_v2_runtime_profile(profile: Any, *, operation: str) -> str:
-    """Validate profile and enforce the hold blocking v3 downstream operations."""
+    """Validate profile and enforce the hold blocking RT-07 v3 corpus-bridge/export operations."""
     validated = validate_glossary_profile(profile)
     if validated != GLOSSARY_PROFILE_V2:
         raise GlossaryProfileError(
             f"Glossary profile {validated!r} is not enabled for {operation!r}; "
-            "supported for v3-safe-external-1 in RT-05: read-only 'validate-glossary', "
-            "'extract', 'split', and DB-write-free 'env-init' (plus profile-checked 'status' "
-            "and glossary-independent 'undo'); the remaining 11 downstream commands remain held "
-            "pending RT-06/RT-07"
+            "supported for v3-safe-external-1 in RT-06: read-only 'validate-glossary', "
+            "'extract', 'split', DB-write-free 'env-init', 'import', 'validate', 'approve', "
+            "and DB-write-free 'audit' (plus profile-checked 'status' and glossary-independent 'undo'); "
+            "the remaining 7 commands ('index-tl', 'seed', 'sync-edits', 'export', 'effective-map', "
+            "'run', 'finish') remain held pending RT-07"
         )
     return validated
 
@@ -147,17 +149,14 @@ def _parse_snapshot_row(snap: Mapping[str, Any]) -> WorkspaceSnapshotInfo:
     )
 
 
-def inspect_workspace_snapshot_readonly(db_path: Path) -> WorkspaceSnapshotInfo | None:
-    """Inspect latest workspace snapshot strictly read-only BEFORE WorkspaceStore (zero WAL/DDL/writes).
+@contextmanager
+def open_workspace_readonly(db_path: Path) -> Iterator[sqlite3.Connection]:
+    """Open an existing workspace SQLite database strictly read-only (zero WAL/DDL/writes).
 
-    Uses ``mode=ro&immutable=1`` when no active WAL/journal sidecars exist (guaranteeing zero
-    sidecar creation and zero byte mutation on closed DBs), or ``mode=ro`` when live WAL/journal
-    sidecars are present so uncheckpointed WAL snapshot rows remain visible without executing
-    ``PRAGMA journal_mode = WAL`` or DDL. An uncheckpointed ``-wal`` without ``-shm`` fails
-    closed with :class:`GlossaryProfileError` under ``mode=ro``.
+    Uses ``mode=ro&immutable=1`` on closed DBs (zero sidecar creation or byte mutation) and
+    ``mode=ro`` when live non-empty ``-wal``/``-journal`` sidecars exist so uncheckpointed
+    rows remain visible.
     """
-    if not db_path.is_file():
-        return None
     has_active_sidecar = any(
         Path(f"{db_path}{suffix}").exists() and Path(f"{db_path}{suffix}").stat().st_size > 0
         for suffix in ("-wal", "-journal")
@@ -175,23 +174,32 @@ def inspect_workspace_snapshot_readonly(db_path: Path) -> WorkspaceSnapshotInfo 
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA query_only = ON;")
         conn.execute("PRAGMA trusted_schema = OFF;")
-        has_table = conn.execute(
-            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'snapshots'"
-        ).fetchone()
-        if has_table is None:
-            return None
-        row = conn.execute(
-            "SELECT * FROM snapshots ORDER BY snapshot_id DESC LIMIT 1"
-        ).fetchone()
-        if row is None:
-            return None
-        return _parse_snapshot_row(dict(row))
+        yield conn
+    finally:
+        conn.close()
+
+
+def inspect_workspace_snapshot_readonly(db_path: Path) -> WorkspaceSnapshotInfo | None:
+    """Inspect latest workspace snapshot strictly read-only BEFORE WorkspaceStore (zero WAL/DDL/writes)."""
+    if not db_path.is_file():
+        return None
+    try:
+        with open_workspace_readonly(db_path) as conn:
+            has_table = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'snapshots'"
+            ).fetchone()
+            if has_table is None:
+                return None
+            row = conn.execute(
+                "SELECT * FROM snapshots ORDER BY snapshot_id DESC LIMIT 1"
+            ).fetchone()
+            if row is None:
+                return None
+            return _parse_snapshot_row(dict(row))
     except sqlite3.Error as exc:
         raise GlossaryProfileError(
             f"Workspace database {db_path} has unreadable snapshots table: {exc}"
         ) from exc
-    finally:
-        conn.close()
 
 
 def _validate_snapshot_info(
