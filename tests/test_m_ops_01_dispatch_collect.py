@@ -19,8 +19,8 @@ from mimi import cli
 from mimi.config import SplitConfig, load_config
 from mimi.db.store import SCHEMA_VERSION, WorkspaceStore
 from mimi.extract.glossary_sync import load_and_sync_glossary
-from mimi.ops import dashboard, github, manifest, zip_bundle
-from mimi.ops.capacity import PRESETS, Capacity, assign
+from mimi.ops import dashboard, github, manifest, protocol, zip_bundle
+from mimi.ops.capacity import PRESETS, Capacity, assign, required_ceiling
 
 
 def _init_v2_workspace(synthetic_env: tuple[Any, Path, Path], *, max_entries: int = 1) -> tuple[Any, Path]:
@@ -387,3 +387,97 @@ def test_github_board_enrollment_fail_closed_and_pr_provenance(monkeypatch) -> N
     with pytest.raises(github.BoardError) as exc:
         real_board.request()
     assert exc.value.status == 403 and "ghp_mock_token" not in str(exc.value)
+
+
+def test_real_variant_workpack_ids_and_identifier_safety() -> None:
+    real_like_ids = [
+        "character_Akari(Angel)_113701_p01_g0003_a1b2c3d4e5f6",
+        "character_Pecorine(Princess)_105801_p01_g0003_0123456789ab",
+        "character_Hatsune&Shiori_180701_p01_g0003_950e2da2d5b9",
+        "character_Maho(Dream_Park)_131001_p01_g0003_1b2ed35d5047",
+    ]
+    for wid in real_like_ids:
+        assert protocol.identifier(wid, label="workpack_id") == wid
+        pack = {"workpack_id": wid}
+        assert protocol.packet_name(pack) == f"packs/{wid}.workpack.json"
+        assert protocol.response_name(pack) == f"responses/{wid}.response.json"
+
+    # ZIP archive accepts real variant IDs in responses/<workpack_id>.response.json
+    env = {"protocol": "mimi-return", "version": 1, "run_id": "r1", "worker_id": "w01", "assignment_id": "a1"}
+    vid = real_like_ids[0]
+    eid = "a" * 64
+    bsha = "b" * 64
+    packet = {"workpack_id": vid, "binding_sha256": bsha, "entries": [{"entry_id": eid, "jp": "回復", "placeholders": [], "tags": []}]}
+    resp = {"workpack_id": vid, "binding_sha256": bsha, "translations": [{"entry_id": eid, "en": "Heal"}]}
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        for name, data in (
+            ("RETURN.json", json.dumps(env).encode()),
+            (f"responses/{vid}.response.json", json.dumps(resp).encode()),
+        ):
+            info = zipfile.ZipInfo(name)
+            info.external_attr = (stat.S_IFREG | 0o644) << 16
+            zf.writestr(info, data)
+    _, candidates = zip_bundle.inspect_archive(buf.getvalue(), "r1", {"w01": ({"return": env}, [packet])})
+    assert vid in candidates
+
+    # Invalid/unsafe identifiers still fail closed with diagnostic label and value
+    for bad in ("../evil", "a/b", r"a\b", "a..b", ".hidden", "trail.", " lead", "trail ", "CON", "NUL.txt", "a:b", "a\x00b", "a*b", ""):
+        with pytest.raises(ValueError, match="Invalid protocol workpack_id"):
+            protocol.identifier(bad, label="workpack_id")
+
+    # Path traversal and Windows device names remain rejected in ZIP return inspection
+    bad_buf = io.BytesIO()
+    with zipfile.ZipFile(bad_buf, "w") as zf:
+        for name, data in (
+            ("RETURN.json", json.dumps(env).encode()),
+            ("responses/CON.response.json", json.dumps(resp).encode()),
+        ):
+            info = zipfile.ZipInfo(name)
+            info.external_attr = (stat.S_IFREG | 0o644) << 16
+            zf.writestr(info, data)
+    with pytest.raises(ValueError, match="Invalid protocol workpack_id"):
+        zip_bundle.inspect_archive(bad_buf.getvalue(), "r1", {"w01": ({"return": env}, [packet])})
+
+
+def test_scoped_reuse_pack_scoped_close_and_allow_unverified(synthetic_env, capsys) -> None:
+    cfg, cfg_file = _init_v2_workspace(synthetic_env, max_entries=1)
+    base = ["--json", "--config", str(cfg_file)]
+    capsys.readouterr()
+
+    # required_ceiling helper
+    assert required_ceiling([]) == (0, 0)
+    assert required_ceiling(
+        [{"entry_ids": ["a", "b"], "jp_chars": 10}, {"entry_ids": ["c"], "jp_chars": 25}]
+    ) == (2, 25)
+
+    # Unverified mode without --allow-unverified or --synthetic is blocked
+    assert cli.main([*base, "dispatch", "--mode", "agent", "--reuse", "--category", "Items", "--limit", "1"]) == 5
+    assert "OPS_BLOCKED" in capsys.readouterr().out
+
+    # Scoped --reuse with --allow-unverified selects only 1 pack and does NOT poison synthetic_workspace
+    assert cli.main(
+        [*base, "dispatch", "--mode", "agent", "--reuse", "--allow-unverified", "--category", "Items", "--limit", "1"]
+    ) == 0
+    d1 = json.loads(capsys.readouterr().out)
+    assert d1["packs"] == 1
+    run1_id = d1["dispatch_id"]
+    ptr1 = manifest.get_pointer(cfg)
+    assert ptr1.get("synthetic_workspace") is False
+
+    # Close run1 with pending work -> only that 1 pack is abandoned; the other open pack stays reusable
+    assert cli.main([*base, "dispatch", "--close", run1_id, "--yes"]) == 0
+    closed = json.loads(capsys.readouterr().out)
+    assert closed["status"] == "CLOSED" and len(closed["unreceived"]) == 1
+    abandoned_id = closed["unreceived"][0]
+
+    assert cli.main(
+        [*base, "dispatch", "--mode", "agent", "--reuse", "--allow-unverified", "--category", "Items", "--limit", "1"]
+    ) == 0
+    d2 = json.loads(capsys.readouterr().out)
+    assert d2["packs"] == 1 and d2["skipped"].get("ABANDONED") == 1
+    _, run2, _, _ = manifest.load_run(cfg, d2["dispatch_id"])
+    picked_id = run2["workers"][0]["packs"][0]["workpack_id"]
+    assert picked_id != abandoned_id
+
+

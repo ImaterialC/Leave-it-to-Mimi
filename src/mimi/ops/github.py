@@ -183,7 +183,7 @@ class Board:
         return identity, head, sha, tree
 
     def publish(self, manifest, workers, attempts, remember):
-        run = identifier(manifest["run_id"])
+        run = identifier(manifest["run_id"], label="run_id")
         files = public_inputs(workers)
         if len(files) > 3000:
             raise BoardError("Run exceeds board file limit")
@@ -311,7 +311,7 @@ class Board:
         return merge, blobs
 
     def observe(self, manifest, state, workers):
-        run = identifier(manifest["run_id"])
+        run = identifier(manifest["run_id"], label="run_id")
         _, head, _, tree = self.verify(manifest["board"])
         published = git_id(state["publication_sha"])
         if not self.ancestor(published, head):

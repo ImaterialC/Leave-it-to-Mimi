@@ -14,13 +14,14 @@ from .protocol import (
     check_response,
     decode,
     digest,
+    identifier,
     read,
     response_name,
     safe_path,
 )
 
 MAX_INBOX_BYTES = 256 * 1024 * 1024
-MEMBER = re.compile(rf"(?:RETURN\.json|responses/|responses/{ID_PATTERN}\.response\.json)")
+MEMBER = re.compile(rf"(?:RETURN\.json|responses/|responses/({ID_PATTERN})\.response\.json)")
 
 
 def publish(directory, workers):
@@ -75,8 +76,11 @@ def inspect_archive(raw, run, workers):
         expanded = 0
         for info in infos:
             name = info.orig_filename
-            if not MEMBER.fullmatch(name) or name.casefold() in seen:
+            match = MEMBER.fullmatch(name)
+            if not match or name.casefold() in seen:
                 raise ValueError("Unsafe, duplicate or unexpected archive member")
+            if match.group(1) is not None:
+                identifier(match.group(1), label="workpack_id")
             seen.add(name.casefold())
             mode = stat.S_IFMT(info.external_attr >> 16)
             if name == "responses/":

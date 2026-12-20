@@ -9,10 +9,11 @@ from mimi.extract.glossary_sync import open_workspace_readonly
 from mimi.workpack.splitter import split_workpacks
 
 from . import agent_job, collector, dashboard, github, manifest, zip_bundle
-from .capacity import PRESETS, assign
+from .capacity import PRESETS, assign, required_ceiling
 from .protocol import atomic, decode, encode, lock, read, safe_path
 
 MODES = ("github", "zip", "agent")
+DEFAULT_LIMITS = {"agent": 2, "github": 5, "zip": 12}
 
 
 def positive(text):
@@ -43,15 +44,20 @@ def register(subs):
     source.add_argument("--reuse", action="store_true")
     source.add_argument("--prepare", action="store_true")
     source.add_argument("--repair", action="store_true")
-    dispatch.add_argument("--category")
-    dispatch.add_argument("--unit")
-    dispatch.add_argument("--limit", type=positive)
+    dispatch.add_argument("--category", help="Comma-separated category filter for reuse, prepare or repair")
+    dispatch.add_argument("--unit", help="Comma-separated unit ID filter for reuse, prepare or repair")
+    dispatch.add_argument("--limit", type=positive, help="Max open packs for reuse, or entry limit for prepare/repair")
     dispatch.add_argument("--packs-per-worker", type=positive)
     dispatch.add_argument("--max-entries-per-worker", type=positive)
     dispatch.add_argument("--max-jp-chars-per-worker", type=positive)
     dispatch.add_argument("--open", action="store_true")
     dispatch.add_argument("--yes", action="store_true", help="Confirm explicitly requested setup or closure")
-    dispatch.add_argument("--synthetic", action="store_true", help="Confirm the workspace contains synthetic pilot data")
+    dispatch.add_argument("--synthetic", action="store_true", help="Confirm the workspace contains isolated synthetic pilot data")
+    dispatch.add_argument(
+        "--allow-unverified",
+        action="store_true",
+        help="Allow a draft-only trial of an unverified mode without marking the workspace synthetic",
+    )
     collect = subs.add_parser("collect", help="Validate and collect complete worker responses as drafts")
     collect.add_argument("--dispatch-id")
     collect.add_argument("--dry-run", action="store_true")
@@ -178,9 +184,43 @@ def snapshot(cfg, directory, run, sha, state, args):
                **counts, **open_dashboard(path, args.open)}
 
 
+def _parse_csv(raw):
+    if not raw:
+        return None
+    items = [part.strip() for part in raw.split(",") if part.strip()]
+    return items or None
+
+
+def _parse_units(raw):
+    items = _parse_csv(raw)
+    if not items:
+        return None
+    try:
+        return [int(uid) for uid in items]
+    except ValueError:
+        raise ValueError("Unit filter must be comma-separated integers") from None
+
+
+def _format_preview(preview):
+    skipped = preview.get("skipped") or {}
+    skipped_text = ", ".join(f"{k}={v}" for k, v in sorted(skipped.items())) if skipped else "none"
+    return "\n".join([
+        "--- Dispatch Preview ---",
+        f"  Mode:           {preview['mode']} ({preview['profile']})",
+        f"  Preset:         {preview['preset']}",
+        f"  Packs:          {preview['packs']}",
+        f"  Entries:        {preview['representatives']} representatives ({preview['linked_targets']} linked targets)",
+        f"  Workers:        {preview['workers']}",
+        f"  Packet bytes:   {preview['packet_bytes']:,}",
+        f"  Skipped:        {skipped_text}",
+    ])
+
+
 def choose(cfg, args):
-    print("1. GitHub MCP    2. ZIP round trip    3. Agent    B. Set up board")
-    print("P. Progress      R. Resume           Q. Cancel")
+    print("1. GitHub MCP    2. ZIP round trip    3. Agent")
+    print("P. Progress      V. Review local      R. Resume")
+    print("H. Reopen hold   X. Close active      B. Set up board")
+    print("Q. Cancel")
     selection = input("Select dispatch action: ").strip().lower()
     if selection == "q" or not selection:
         return False
@@ -188,23 +228,62 @@ def choose(cfg, args):
         args.setup_board = True
     elif selection == "p":
         args.status, args.open = True, True
+    elif selection == "v":
+        args.review = True
     elif selection == "r":
         args.resume = manifest.get_pointer(cfg).get("run_id")
         if not args.resume:
             raise ValueError("No current dispatch to resume")
+    elif selection == "h":
+        entry_id = input("Held entry ID to reopen (Enter to cancel): ").strip()
+        if not entry_id:
+            return False
+        args.reopen_hold = entry_id
+    elif selection == "x":
+        active_run = manifest.get_pointer(cfg).get("run_id")
+        if not active_run:
+            raise ValueError("No current dispatch to close")
+        args.close = active_run
     elif selection in {"1", "2", "3"}:
         args.mode = MODES[int(selection) - 1]
-        preset = input("Capacity [precision / standard / bulk-zip, Enter for default]: ").strip().lower()
-        if preset and preset not in PRESETS:
-            raise ValueError("Unknown capacity preset")
-        args.preset = preset or None
         print("Prepare and repair write reusable workpacks before previewing the delivery.")
-        source = input("Input [reuse / prepare / repair]: ").strip().lower() or "reuse"
+        source = input("Input [reuse / prepare / repair, Enter for reuse]: ").strip().lower() or "reuse"
         if source not in {"reuse", "prepare", "repair"}:
             raise ValueError("Unknown workpack selection")
         setattr(args, source, True)
+        if source == "reuse" and cfg.workspace_db_path.is_file():
+            try:
+                with open_workspace_readonly(cfg.workspace_db_path) as conn:
+                    gen, cat_counts, total_open = manifest.list_open_categories(conn, cfg)
+                if gen and cat_counts:
+                    summary = ", ".join(f"{name} ({count})" for name, count in cat_counts.items())
+                    print(f"Open packs in {gen} ({total_open} total): {summary}")
+            except (OSError, ValueError):
+                pass
+        category_raw = input("Category [comma-separated, Enter for all]: ").strip()
+        if category_raw:
+            args.category = category_raw
+        default_limit = DEFAULT_LIMITS[args.mode]
+        limit_label = "Max packs" if source == "reuse" else "Entry limit"
+        limit_raw = input(f"{limit_label} [Enter for {default_limit}, or 'all']: ").strip().lower()
+        if limit_raw == "all":
+            args.limit = None
+        elif not limit_raw:
+            args.limit = default_limit if source == "reuse" else None
+        else:
+            args.limit = positive(limit_raw)
+        default_preset = getattr(cfg.ops, f"{args.mode}_preset")
+        preset = input(f"Capacity [precision / standard / bulk-zip, Enter for {default_preset}]: ").strip().lower()
+        if preset and preset not in PRESETS:
+            raise ValueError("Unknown capacity preset")
+        args.preset = preset or None
         if args.mode not in cfg.ops.pilot_verified_modes:
-            args.synthetic = confirm("Confirm the selected workspace contains only synthetic pilot data")
+            approved = confirm(
+                f"Mode '{args.mode}' is unverified. Collected rows stay DRAFT and will not export until approved. Continue?"
+            )
+            if not approved:
+                return False
+            args.allow_unverified = True
         args.open = True
     else:
         raise ValueError("Unknown dispatch action")
@@ -214,12 +293,16 @@ def choose(cfg, args):
 def start(cfg, glossary, args):
     if not args.mode:
         raise ValueError("Choose --mode github, zip or agent")
-    if args.mode not in cfg.ops.pilot_verified_modes and not args.synthetic:
-        raise ValueError("Transport pilot is unverified. Use synthetic pilot data with --synthetic.")
-    if not (args.prepare or args.repair) and (args.category or args.unit or args.limit):
-        raise ValueError("Category, unit and limit filters require --prepare or --repair")
+    if args.mode not in cfg.ops.pilot_verified_modes and not (args.synthetic or args.allow_unverified):
+        raise ValueError(
+            "Transport pilot is unverified. Pass --allow-unverified for a draft-only run "
+            "on this workspace or --synthetic on an isolated synthetic workspace."
+        )
     if manifest.get_pointer(cfg).get("active"):
         raise ValueError("An active dispatch already exists. Use --status, --resume or --close.")
+    categories = _parse_csv(args.category)
+    unit_ids = _parse_units(args.unit)
+    is_fresh_split = bool(args.prepare or args.repair)
     identity = manifest.current(cfg, glossary)
     preset = args.preset or getattr(cfg.ops, f"{args.mode}_preset")
     initial = PRESETS[preset]
@@ -229,7 +312,7 @@ def start(cfg, glossary, args):
     board = selected_board(cfg) if args.mode == "github" else None
     if board is not None:
         github.Board(cfg.ops.credential_name).verify(board)
-    if args.prepare or args.repair:
+    if is_fresh_split:
         statuses = ["FLAGGED"] if args.repair else ["UNTRANSLATED", "STALE"]
         parents = []
         if args.repair and manifest.get_pointer(cfg).get("run_id"):
@@ -239,19 +322,49 @@ def start(cfg, glossary, args):
             split_workpacks(
                 store=store, workpack_dir=cfg.workpack_dir, glossary=glossary,
                 split_config=capacity.split, statuses=statuses, limit=args.limit,
-                categories=args.category.split(",") if args.category else None,
-                unit_ids=[int(uid) for uid in args.unit.split(",")] if args.unit else None,
+                categories=categories,
+                unit_ids=unit_ids,
                 pattern_rules_path=cfg.pattern_rules_path, parent_workpack_ids=parents,
                 fail_on_v2_term_overflow=True,
             )
+    reuse_categories = None if is_fresh_split else categories
+    reuse_units = None if is_fresh_split else unit_ids
+    reuse_limit = None if is_fresh_split else args.limit
+    if args.interactive:
+        print("Verifying selected workpacks...")
     with open_workspace_readonly(cfg.workspace_db_path) as conn:
         conn.execute("BEGIN")
-        generation, packs, packets, skipped = manifest.verify_generation(conn, cfg, glossary, identity)
+        generation, packs, packets, skipped = manifest.verify_generation(
+            conn,
+            cfg,
+            glossary,
+            identity,
+            categories=reuse_categories,
+            unit_ids=reuse_units,
+            limit=reuse_limit,
+        )
     if not packs:
         return 0, {"status": "No open workpacks", "skipped": skipped}
     previous = manifest.get_pointer(cfg)
-    if previous.get("abandoned_generation") == generation:
+    if not is_fresh_split and previous.get("abandoned_generation") == generation:
         raise ValueError("Prepare a fresh generation before reassigning abandoned work")
+    max_n, max_c = required_ceiling(packs)
+    if (max_n > capacity.entries or max_c > capacity.jp_chars) and args.interactive and preset == "precision":
+        std = PRESETS["standard"]
+        std_cap = replace(
+            std,
+            entries=args.max_entries_per_worker or std.entries,
+            jp_chars=args.max_jp_chars_per_worker or std.jp_chars,
+            packs=args.packs_per_worker or std.packs,
+        )
+        if max_n <= std_cap.entries and max_c <= std_cap.jp_chars:
+            if confirm(
+                f"Selected packs require up to {max_n} entries and {max_c} JP characters "
+                f"(precision ceiling is {capacity.entries}/{capacity.jp_chars}). "
+                f"Use 'standard' ({std_cap.entries}/{std_cap.jp_chars}) for this dispatch?"
+            ):
+                preset = "standard"
+                capacity = std_cap
     groups = assign(packs, capacity)
     preview = {
         "mode": args.mode, "profile": identity["profile"], "preset": preset,
@@ -260,7 +373,7 @@ def start(cfg, glossary, args):
         "packet_bytes": sum(p["bytes"] for p in packs), "skipped": skipped,
     }
     if args.interactive:
-        print(encode(preview).decode("utf-8"))
+        print(_format_preview(preview))
         if args.repair:
             for pack in packs:
                 print(pack["workpack_id"], ", ".join(pack["target_ids"]))
@@ -269,9 +382,15 @@ def start(cfg, glossary, args):
         identity_now = manifest.current(cfg, glossary)
         with open_workspace_readonly(cfg.workspace_db_path) as conn:
             conn.execute("BEGIN")
-            if identity_now != identity or manifest.verify_generation(conn, cfg, glossary, identity) != (
-                generation, packs, packets, skipped
-            ):
+            if identity_now != identity or manifest.verify_generation(
+                conn,
+                cfg,
+                glossary,
+                identity,
+                categories=reuse_categories,
+                unit_ids=reuse_units,
+                limit=reuse_limit,
+            ) != (generation, packs, packets, skipped):
                 raise ValueError("Workspace changed while the preview was open")
     directory, run, _ = manifest.freeze(
         cfg, identity, generation, args.mode, capacity, packs, packets, board=board, synthetic=args.synthetic,
@@ -298,7 +417,11 @@ def dispatch(cfg, glossary, args):
         if pending and not (args.yes or confirm("Abandon " + ", ".join(pending) + "?")):
             return 0, {"status": "Cancelled", "unreceived": pending}
         selected = manifest.get_pointer(cfg)
-        atomic(manifest.pointer(cfg), encode(dict(selected, abandoned_generation=run["generation"])))
+        if pending:
+            abandoned = dict(selected.get("abandoned_pack_ids") or {})
+            prior_ids = set(abandoned.get(run["generation"]) or ())
+            abandoned[run["generation"]] = sorted(prior_ids | set(pending))
+            atomic(manifest.pointer(cfg), encode(dict(selected, abandoned_pack_ids=abandoned)))
         state = save_state(directory, state, "CLOSED", closed_at=manifest.timestamp())
         release(cfg)
         if args.open:

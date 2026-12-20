@@ -17,7 +17,7 @@ VERSION = 1
 MAX_RESPONSE = 16 * 1024 * 1024
 MAX_TOTAL = 64 * 1024 * 1024
 MAX_MEMBERS = 500
-ID_PATTERN = r"[\w.-]{1,170}"
+ID_PATTERN = r"[^\x00-\x1f<>:\"/\\|?*\x7f]{1,170}"
 ID = re.compile(ID_PATTERN)
 WINDOWS_DEVICE = re.compile(r"(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\.|$)", re.IGNORECASE)
 PLACEHOLDER = re.compile(r"\{(?:\d+|playername)\}|%%|(?<![0-9%])%(?:[+-0#]?\d*(?:\.\d+)?)?[sdifuxX]", re.ASCII)
@@ -65,12 +65,17 @@ def decode(raw):
     return parsed
 
 
-def identifier(value):
+def identifier(value, *, label="identifier"):
     if (
-        not isinstance(value, str) or not ID.fullmatch(value)
-        or value.startswith(".") or value.endswith(".") or WINDOWS_DEVICE.match(value)
+        not isinstance(value, str)
+        or not ID.fullmatch(value)
+        or value in {".", ".."}
+        or ".." in value
+        or value.startswith((".", " "))
+        or value.endswith((".", " "))
+        or WINDOWS_DEVICE.match(value)
     ):
-        raise ValueError("Invalid protocol identifier")
+        raise ValueError(f"Invalid protocol {label}: {value!r}")
     return value
 
 
@@ -142,11 +147,11 @@ def lock(path):
 
 
 def packet_name(pack):
-    return f"packs/{identifier(pack['workpack_id'])}.workpack.json"
+    return f"packs/{identifier(pack['workpack_id'], label='workpack_id')}.workpack.json"
 
 
 def response_name(pack):
-    return f"responses/{identifier(pack['workpack_id'])}.response.json"
+    return f"responses/{identifier(pack['workpack_id'], label='workpack_id')}.response.json"
 
 
 def response_digest(obj):
@@ -176,7 +181,7 @@ def check_response(raw, packet, *, protected=False):
     entries = {entry["entry_id"]: entry for entry in packet["entries"]}
     for item in obj["translations"]:
         exact(item, "entry_id", "en")
-        entry = entries.pop(identifier(item["entry_id"]), None)
+        entry = entries.pop(identifier(item["entry_id"], label="entry_id"), None)
         if entry is None:
             raise ValueError("Duplicate or unknown representative ID")
         check_answer(entry, item["en"], protected=protected)

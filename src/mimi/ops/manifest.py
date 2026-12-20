@@ -111,7 +111,7 @@ def target_state(conn, pid, record, *, check_live):
             raise ValueError(f"{pid}: missing linked representative")
         items[eid] = linked
         for item in linked:
-            target = identifier(item["entry_id"])
+            target = identifier(item["entry_id"], label="entry_id")
             if target in targets:
                 raise ValueError(f"{pid}: duplicate linked target {target}")
             targets.add(target)
@@ -195,7 +195,49 @@ def project_packet(doc, linked, *, include_speaker):
     return packet
 
 
-def verify_generation(conn, cfg, glossary, identity):
+def abandoned_for_generation(cfg, generation):
+    selected = get_pointer(cfg)
+    by_gen = selected.get("abandoned_pack_ids")
+    if isinstance(by_gen, dict):
+        return set(by_gen.get(generation) or ())
+    return set()
+
+
+def list_open_categories(conn, cfg):
+    base = root(cfg)
+    manifest_path = base / "workpacks" / "MANIFEST.json"
+    if not manifest_path.is_file():
+        return None, {}, 0
+    doc = decode(read(manifest_path))
+    generation = doc.get("generation_id")
+    if not generation:
+        return None, {}, 0
+    abandoned = abandoned_for_generation(cfg, generation)
+    listed_ids = {str(row["workpack_id"]) for row in doc.get("workpacks", ())}
+    rows = conn.execute(
+        "SELECT workpack_id, category, status FROM workpacks"
+    ).fetchall()
+    counts = {}
+    for row in rows:
+        wid = str(row["workpack_id"])
+        if wid not in listed_ids or row["status"] != "OPEN" or wid in abandoned:
+            continue
+        cat = str(row["category"])
+        counts[cat] = counts.get(cat, 0) + 1
+    return generation, dict(sorted(counts.items())), sum(counts.values())
+
+
+def verify_generation(
+    conn,
+    cfg,
+    glossary,
+    identity,
+    *,
+    categories=None,
+    unit_ids=None,
+    limit=None,
+    abandoned_packs=None,
+):
     base = root(cfg)
     doc = decode(read(base / "workpacks" / "MANIFEST.json"))
     latest = load_latest_generation_meta(conn)
@@ -210,30 +252,51 @@ def verify_generation(conn, cfg, glossary, identity):
     listed = doc["workpacks"]
     if [row["workpack_id"] for row in listed] != latest["workpack_ids"]:
         raise ValueError("Workpack manifest membership differs from the database")
+    abandoned_set = (
+        abandoned_for_generation(cfg, generation)
+        if abandoned_packs is None
+        else set(abandoned_packs)
+    )
+    category_filter = {c.casefold() for c in categories if c} if categories else None
+    unit_filter = set(unit_ids) if unit_ids else None
+    workpacks_by_id = {
+        str(row["workpack_id"]): row
+        for row in conn.execute("SELECT * FROM workpacks").fetchall()
+    }
     packs, raw_packets, skipped = [], {}, {}
     all_targets, all_paths = set(), set()
     for row in listed:
-        pid = identifier(row["workpack_id"])
-        workpack = conn.execute("SELECT * FROM workpacks WHERE workpack_id = ?", (pid,)).fetchone()
+        pid = identifier(row["workpack_id"], label="workpack_id")
+        relative = row["json_path"]
+        if relative.casefold() in all_paths:
+            raise ValueError(f"{pid}: invalid workpack location")
+        all_paths.add(relative.casefold())
+        workpack = workpacks_by_id.get(pid)
         if workpack is None:
             raise ValueError(f"{pid}: no workpack record")
-        relative = row["json_path"]
+        if pid in abandoned_set:
+            skipped["ABANDONED"] = skipped.get("ABANDONED", 0) + 1
+            continue
+        if workpack["status"] != "OPEN":
+            status = workpack["status"]
+            skipped[status] = skipped.get(status, 0) + 1
+            continue
+        if category_filter is not None and str(workpack["category"]).casefold() not in category_filter:
+            continue
+        if unit_filter is not None and workpack["unit_id"] not in unit_filter:
+            continue
+        if limit is not None and len(packs) >= limit:
+            continue
         path = safe_path(base, relative)
         if (
             Path(relative).is_absolute() or not path.is_relative_to(base / "workpacks")
             or path.name != f"{pid}.workpack.json"
             or path.resolve() != Path(workpack["json_path"]).resolve()
-            or relative.casefold() in all_paths
         ):
             raise ValueError(f"{pid}: invalid workpack location")
-        all_paths.add(relative.casefold())
         record = binding(conn, pid, identity, generation)
         if row["generation_id"] != generation or row["binding_sha256"] != record.binding_sha256:
             raise ValueError(f"{pid}: manifest binding mismatch")
-        if workpack["status"] != "OPEN":
-            status = workpack["status"]
-            skipped[status] = skipped.get(status, 0) + 1
-            continue
         pack = decode(read(path))
         exact(pack, "schema_version", "workpack_id", "generation_id", "binding_sha256",
               "snapshot_binding", "parent_workpack_ids", "category", "unit_id", "owner_scope",
@@ -260,7 +323,7 @@ def verify_generation(conn, cfg, glossary, identity):
             exact(entry, "entry_id", "source_table", "record_key", "record_group_key", "field_path",
                   "jp", "source_sha256", "linked_entry_count", "placeholders", "tags", "context",
                   "prior_en", "validation_errors", "en")
-            eid = identifier(entry["entry_id"])
+            eid = identifier(entry["entry_id"], label="entry_id")
             source = conn.execute(
                 "SELECT record_group_key, decoded_jp FROM entries WHERE entry_id = ?", (eid,)
             ).fetchone()
@@ -327,10 +390,16 @@ def freeze(cfg, identity, generation, mode, capacity, packs, packets, *, board=N
     raw = encode(manifest)
     atomic(directory / "manifest.json", raw)
     atomic(directory / "state.json", encode({"status": "PREPARED"}))
-    atomic(pointer(cfg), encode({
+    prior_pointer = get_pointer(cfg)
+    next_pointer = {
         "run_id": run, "manifest_sha256": digest(raw), "active": True,
-        "synthetic_workspace": synthetic or get_pointer(cfg).get("synthetic_workspace", False),
-    }))
+        "synthetic_workspace": bool(synthetic) or bool(prior_pointer.get("synthetic_workspace", False)),
+    }
+    if "abandoned_pack_ids" in prior_pointer:
+        next_pointer["abandoned_pack_ids"] = prior_pointer["abandoned_pack_ids"]
+    if "abandoned_generation" in prior_pointer:
+        next_pointer["abandoned_generation"] = prior_pointer["abandoned_generation"]
+    atomic(pointer(cfg), encode(next_pointer))
     return directory, manifest, digest(raw)
 
 
@@ -339,7 +408,7 @@ def load_run(cfg, requested=None):
     run = selected.get("run_id")
     if not run or requested and requested != run:
         raise ValueError("No matching current dispatch")
-    directory = safe_path(root(cfg), "dispatch", identifier(run))
+    directory = safe_path(root(cfg), "dispatch", identifier(run, label="run_id"))
     raw = read(directory / "manifest.json", 64 * 1024 * 1024)
     sha = digest(raw)
     doc = decode(raw)
@@ -351,7 +420,7 @@ def load_run(cfg, requested=None):
 def frozen_worker(directory, worker):
     from .protocol import load_job
 
-    folder = safe_path(directory, "out", identifier(worker["worker_id"]))
+    folder = safe_path(directory, "out", identifier(worker["worker_id"], label="worker_id"))
     if digest(read(folder / "ASSIGNMENT.json")) != worker["assignment_sha256"]:
         raise ValueError(f"{worker['worker_id']}: frozen assignment changed")
     helper_sha = worker["helper_sha256"]

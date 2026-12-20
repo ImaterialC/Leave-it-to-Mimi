@@ -20,6 +20,15 @@ PRESETS = {
 }
 
 
+def required_ceiling(packs):
+    if not packs:
+        return 0, 0
+    return (
+        max(len(pack["entry_ids"]) for pack in packs),
+        max(pack["jp_chars"] for pack in packs),
+    )
+
+
 def assign(packs, capacity):
     groups = []
     current = []
