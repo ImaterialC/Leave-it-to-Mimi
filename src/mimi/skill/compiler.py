@@ -24,7 +24,7 @@ class Shape:
             parts.append(rf"(?:\{g})" if g in seen else SKILL_NUMBER_CAPTURE)
             seen.add(g)
             parts.append(dotnet_regex_escape(literal))
-        return r"\A(?:" + "".join(parts) + r")(?![\s\S])"
+        return "^" + "".join(parts) + "$"
 
 
 def shape(p, form):

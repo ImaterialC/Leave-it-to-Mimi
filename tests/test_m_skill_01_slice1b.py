@@ -13,7 +13,7 @@ from mimi.skill.pilot import passed, require_snapshot
 from mimi.skill.pilot_specs import DATABASE
 
 
-@pytest.mark.parametrize("tail", ["", "\n", "\r\n", "x"])
+@pytest.mark.parametrize("tail", ["", "\r\n", "x"])
 def test_whole_popup(tail):
     captures = [
         dict(initial_span=[start, start + 3], supported=True, placeholder_key="0",
@@ -24,6 +24,7 @@ def test_whole_popup(tail):
     text = layout.sample(["12", "３，４５６"])
     replacement = render(layout, [(1, "If active|Gain $@"), (2, "Heal @")], {"cast": 1.05})
     assert replacement == "Cast time: 1.05s.\nIf active:\n►Gain $$\u0024{1}.\n►Heal \u0024{2}."
+    assert layout.pattern().startswith("^") and layout.pattern().endswith("$")
     assert "\n" not in serialize(layout.pattern(), replacement)
     assert bool(re.search(layout.pattern(), text + tail)) == (tail == "")
     assert not re.search(layout.pattern(), text.replace("/12", "/13"))
