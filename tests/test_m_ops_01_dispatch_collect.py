@@ -19,8 +19,8 @@ from mimi import cli
 from mimi.config import SplitConfig, load_config
 from mimi.db.store import SCHEMA_VERSION, WorkspaceStore
 from mimi.extract.glossary_sync import load_and_sync_glossary
-from mimi.ops import dashboard, github, manifest, protocol, zip_bundle
-from mimi.ops.capacity import PRESETS, Capacity, assign, required_ceiling
+from mimi.ops import agent_job, dashboard, github, manifest, protocol, wizard, zip_bundle
+from mimi.ops.capacity import PRESETS, Capacity, agent_capacity, assign, required_ceiling
 
 
 def _init_v2_workspace(synthetic_env: tuple[Any, Path, Path], *, max_entries: int = 1) -> tuple[Any, Path]:
@@ -135,9 +135,10 @@ def test_binding_reconstruction_rejects_tampered_jp(synthetic_env) -> None:
         glossary = load_and_sync_glossary(store, priconne_tl_root=cfg.priconne_tl_root)
         identity = manifest.current(cfg, glossary)
         # Tamper one JP row actually bound in the generated Items workpack
-        target_id = store.conn.execute("SELECT entry_id FROM entries WHERE category = 'Items' LIMIT 1").fetchone()[0]
-        store.conn.execute("UPDATE entries SET decoded_jp = 'TAMPERED_JP' WHERE entry_id = ?", (target_id,))
-        store.conn.commit()
+        with sqlite3.connect(str(cfg.workspace_db_path)) as conn:
+            target_id = conn.execute("SELECT entry_id FROM entries WHERE category = 'Items' LIMIT 1").fetchone()[0]
+            conn.execute("UPDATE entries SET decoded_jp = 'TAMPERED_JP' WHERE entry_id = ?", (target_id,))
+            conn.commit()
         with pytest.raises(ValueError):
             manifest.verify_generation(store.conn, cfg, glossary, identity)
 
@@ -335,6 +336,56 @@ def test_agent_protocol_idempotent_save_hold_reopen_and_independent_collect(synt
     assert rc_c2 == 0 and c2["committed"] is True and len(c2["new_packs"]) == 1 and not c2["pending"]
 
 
+def test_agent_pack_save_retry_reopen_and_collect(synthetic_env, capsys) -> None:
+    _, cfg_file = _init_v2_workspace(synthetic_env, max_entries=2)
+    base = ["--json", "--config", str(cfg_file)]
+    capsys.readouterr()
+    assert cli.main([*base, "dispatch", "--mode", "agent", "--reuse", "--synthetic"]) == 0
+    dispatch = json.loads(capsys.readouterr().out)
+    run_id = dispatch["dispatch_id"]
+    folder = Path(dispatch["job_dir"])
+
+    def worker(command, payload=None, *, rc=0):
+        proc = subprocess.run(
+            [sys.executable, str(folder / "worker.py"), command],
+            input=protocol.encode(payload) if payload is not None else None,
+            capture_output=True,
+        )
+        assert proc.returncode == rc, proc.stderr
+        return json.loads(proc.stdout) if rc == 0 else None
+
+    pack = worker("next-pack")
+    first, second = pack["entries"]
+    assert pack["status"] == "Pending" and first == worker("next")["current"]
+    answer = {"entry_id": first["entry_id"], "en": "Potion"}
+    hold = {"entry_id": second["entry_id"], "hold": "Unclear effect"}
+    worker("save-pack", [answer, answer], rc=5)
+    worker("save-pack", [answer, {"entry_id": second["entry_id"], "en": "Extra {0}"}], rc=5)
+    assert worker("next-pack") == pack
+
+    assert worker("save-pack", [answer, hold]) == {"confirmed": 2, "held": 1, "already_saved": 0}
+    other = worker("next-pack")
+    assert other["workpack_id"] != pack["workpack_id"]
+    assert worker("save-pack", [answer, hold])["already_saved"] == 2
+    worker("save-pack", [answer, dict(hold, hold="Changed")], rc=5)
+    answers = [{"entry_id": e["entry_id"], "en": f"Item {i}"} for i, e in enumerate(other["entries"])]
+    worker("save-pack", [answer, *answers], rc=5)
+    worker("save", answers[0])
+    assert worker("next-pack")["entries"] == other["entries"][1:]
+    assert worker("save-pack", answers)["already_saved"] == 1
+    assert worker("next-pack")["status"] == "Needs clarification"
+
+    assert cli.main([*base, "collect", "--dispatch-id", run_id]) == 5
+    assert json.loads(capsys.readouterr().out)["new_packs"] == [other["workpack_id"]]
+    assert cli.main([*base, "dispatch", "--reopen-hold", second["entry_id"]]) == 0
+    capsys.readouterr()
+    assert worker("next-pack")["entries"] == [second]
+    worker("save-pack", [{"entry_id": second["entry_id"], "en": "Restores health"}])
+    assert worker("next-pack")["status"] == "Ready for collection"
+    assert cli.main([*base, "collect", "--dispatch-id", run_id]) == 0
+    assert json.loads(capsys.readouterr().out)["new_packs"] == [pack["workpack_id"]]
+
+
 def test_github_board_enrollment_fail_closed_and_pr_provenance(monkeypatch) -> None:
     monkeypatch.setattr(github, "credential", lambda _name: "ghp_mock_token")
     board = github.Board("Mimi.PrivateWorkerBoard")
@@ -465,11 +516,45 @@ def test_scoped_reuse_pack_scoped_close_and_allow_unverified(synthetic_env, caps
     ptr1 = manifest.get_pointer(cfg)
     assert ptr1.get("synthetic_workspace") is False
 
-    # Close run1 with pending work -> only that 1 pack is abandoned; the other open pack stays reusable
+    # Close untouched run1 (0 receipts, 0 checkpoints) -> packs remain OPEN and reusable
     assert cli.main([*base, "dispatch", "--close", run1_id, "--yes"]) == 0
-    closed = json.loads(capsys.readouterr().out)
-    assert closed["status"] == "CLOSED" and len(closed["unreceived"]) == 1
-    abandoned_id = closed["unreceived"][0]
+    closed_untouched = json.loads(capsys.readouterr().out)
+    assert closed_untouched["status"] == "CLOSED" and closed_untouched["untouched"] is True
+    assert closed_untouched["abandoned"] == [] and len(closed_untouched["unreceived"]) == 1
+    first_pack_id = closed_untouched["unreceived"][0]
+
+    # Re-dispatching reuses the same open pack with 0 abandoned
+    assert cli.main(
+        [*base, "dispatch", "--mode", "agent", "--reuse", "--allow-unverified", "--category", "Items", "--limit", "1"]
+    ) == 0
+    d1_retry = json.loads(capsys.readouterr().out)
+    assert d1_retry["packs"] == 1 and d1_retry["skipped"].get("ABANDONED", 0) == 0
+    run1_retry_id = d1_retry["dispatch_id"]
+    job_dir = Path(d1_retry["job_dir"])
+    assert (job_dir / "PROMPT.txt").is_file()
+
+    # Save 1 hold checkpoint so partial work exists, then close -> only that pack is abandoned
+    next_proc = subprocess.run(
+        [sys.executable, str(job_dir / "worker.py"), "next"],
+        cwd=str(job_dir),
+        capture_output=True,
+        text=True,
+    )
+    assert next_proc.returncode == 0, next_proc.stderr
+    held_eid = json.loads(next_proc.stdout)["current"]["entry_id"]
+    save_proc = subprocess.run(
+        [sys.executable, str(job_dir / "worker.py"), "save"],
+        cwd=str(job_dir),
+        input=json.dumps({"entry_id": held_eid, "hold": "Needs owner check"}),
+        capture_output=True,
+        text=True,
+    )
+    assert save_proc.returncode == 0, save_proc.stderr
+
+    assert cli.main([*base, "dispatch", "--close", run1_retry_id, "--yes"]) == 0
+    closed_partial = json.loads(capsys.readouterr().out)
+    assert closed_partial["status"] == "CLOSED" and closed_partial["untouched"] is False
+    assert closed_partial["abandoned"] == [first_pack_id]
 
     assert cli.main(
         [*base, "dispatch", "--mode", "agent", "--reuse", "--allow-unverified", "--category", "Items", "--limit", "1"]
@@ -478,6 +563,338 @@ def test_scoped_reuse_pack_scoped_close_and_allow_unverified(synthetic_env, caps
     assert d2["packs"] == 1 and d2["skipped"].get("ABANDONED") == 1
     _, run2, _, _ = manifest.load_run(cfg, d2["dispatch_id"])
     picked_id = run2["workers"][0]["packs"][0]["workpack_id"]
-    assert picked_id != abandoned_id
+    assert picked_id != first_pack_id
+
+
+def test_agent_single_folder_many_packs_no_browser_and_explicit_split(
+    synthetic_env, capsys, monkeypatch
+) -> None:
+    # 1,500 packs exceeding every Web AI preset stay in 1 worker by default, and split only when overridden
+    many_packs = [
+        {"workpack_id": f"p{i:04d}", "entry_ids": [f"e{i}_{j}" for j in range(20)], "jp_chars": 400}
+        for i in range(1500)
+    ]
+    single_cap = agent_capacity(PRESETS["precision"], many_packs)
+    single_groups = assign(many_packs, single_cap)
+    assert len(single_groups) == 1 and len(single_groups[0]) == 1500
+
+    split_cap = agent_capacity(PRESETS["precision"], many_packs, packs_limit=500)
+    split_groups = assign(many_packs, split_cap)
+    assert [len(g) for g in split_groups] == [500, 500, 500]
+
+    # End-to-end workspace with >4 open packs (exceeds precision packs=4 limit)
+    cfg, derived_db, tl_root = synthetic_env
+    cfg_file = cfg.workspace_db_path.parent / "mops_agent_ux.json"
+    cfg_file.parent.mkdir(parents=True, exist_ok=True)
+    cfg_file.write_text(
+        json.dumps(
+            {
+                "derived_db_path": str(derived_db),
+                "priconne_tl_root": str(tl_root),
+                "glossary_profile": "v2",
+                "glossary_path": str(tl_root / "docs" / "glossary" / "glossary.json"),
+                "workspace_db_path": str(cfg.workspace_db_path),
+                "archive_dir": str(cfg.archive_dir),
+                "workpack_dir": str(cfg.workpack_dir),
+                "staging_dir": str(cfg.staging_dir),
+                "reports_dir": str(cfg.reports_dir),
+                "split": {"max_entries_per_batch": 1, "max_jp_chars_per_batch": 6000, "max_terms_per_batch": 60},
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert cli.main(["--json", "--config", str(cfg_file), "extract"]) == 0
+    assert cli.main(["--json", "--config", str(cfg_file), "split"]) == 0
+    capsys.readouterr()
+
+    # Interactive D -> 3 (Agent): minimal prompts (3, Enter, Enter, y), no browser, PROMPT.txt + clipboard
+    browser_calls: list[str] = []
+    clipboard_calls: list[str] = []
+    monkeypatch.setattr(wizard.webbrowser, "open", lambda url: browser_calls.append(url) or True)
+    monkeypatch.setattr(agent_job, "copy_to_clipboard", lambda text: clipboard_calls.append(text) or True)
+    answers = iter(["3", "", "", "y"])
+    monkeypatch.setattr("builtins.input", lambda _prompt="": next(answers))
+
+    rc = cli.main(["--config", str(cfg_file), "dispatch", "--interactive"])
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert not browser_calls
+    assert len(clipboard_calls) == 1
+
+    directory, run, _, _ = manifest.load_run(cfg)
+    assert run["mode"] == "agent"
+    assert len(run["workers"]) == 1
+    assert len(run["workers"][0]["packs"]) > PRESETS["precision"].packs
+    job_dir = directory / "jobs" / "w01"
+    prompt_file = job_dir / "PROMPT.txt"
+    expected_prompt = agent_job.prompt(run["run_id"], "w01", job_dir=job_dir)
+    assert prompt_file.read_text(encoding="utf-8") == expected_prompt
+    assert str(job_dir / "README_WORKER.md") in expected_prompt
+    assert f'py -3.12 "{job_dir / "worker.py"}" next-pack' in expected_prompt
+    assert f'py -3.12 "{job_dir / "worker.py"}" save-pack' in expected_prompt
+    assert "require confirmation before advancing" not in expected_prompt.lower()
+    assert "NEVER pause to ask the user for confirmation" in expected_prompt
+    assert "NEVER print per-entry JP/EN previews" in expected_prompt
+    assert "worker.py exits 0 and its JSON on stdout" in expected_prompt
+    assert clipboard_calls[0] == expected_prompt
+    assert str(job_dir) in out and "=== Agent Job Ready ===" in out
+
+    # Close untouched -> all packs remain reusable; explicit --packs-per-worker splits on demand
+    assert cli.main(["--json", "--config", str(cfg_file), "dispatch", "--close", run["run_id"], "--yes"]) == 0
+    closed = json.loads(capsys.readouterr().out)
+    assert closed["untouched"] is True and closed["abandoned"] == []
+
+    assert cli.main(
+        [
+            "--json",
+            "--config",
+            str(cfg_file),
+            "dispatch",
+            "--mode",
+            "agent",
+            "--reuse",
+            "--allow-unverified",
+            "--packs-per-worker",
+            "2",
+        ]
+    ) == 0
+    split_res = json.loads(capsys.readouterr().out)
+    assert split_res["workers"] > 1 and not browser_calls
+
+
+def test_interactive_dispatch_idle_menu_and_active_upfront_handling(
+    synthetic_env, capsys, monkeypatch
+) -> None:
+    cfg, cfg_file = _init_v2_workspace(synthetic_env, max_entries=1)
+    monkeypatch.setattr(wizard.webbrowser, "open", lambda _url: True)
+    monkeypatch.setattr(agent_job, "copy_to_clipboard", lambda _text: True)
+    capsys.readouterr()
+
+    # 1. Idle D menu shows only 1/2/3/B/Q (no P/V/R/H/X clutter)
+    monkeypatch.setattr("builtins.input", lambda _prompt="": "q")
+    assert cli.main(["--config", str(cfg_file), "dispatch", "--interactive"]) == 0
+    idle_out = capsys.readouterr().out
+    assert "1. GitHub MCP" in idle_out and "2. ZIP round trip" in idle_out and "3. Agent" in idle_out
+    assert "B. Set up board" in idle_out and "Q. Cancel" in idle_out
+    for clutter in ("P. Progress", "V. Review", "R. Resume", "H. Reopen hold", "X. Close"):
+        assert clutter not in idle_out
+
+    monkeypatch.setattr("builtins.input", lambda _prompt="": "p")
+    assert cli.main(["--config", str(cfg_file), "dispatch", "--interactive"]) == 5
+    assert "Unknown dispatch action" in capsys.readouterr().out
+
+    # 2. Active untouched run is detected up front and can be replaced in 1 key (N)
+    assert cli.main(
+        ["--json", "--config", str(cfg_file), "dispatch", "--mode", "agent", "--reuse", "--allow-unverified"]
+    ) == 0
+    run1 = json.loads(capsys.readouterr().out)
+    run1_id = run1["dispatch_id"]
+    total_packs = run1["packs"]
+
+    replace_inputs = iter(["n", "3", "", "", "y"])
+    monkeypatch.setattr("builtins.input", lambda _prompt="": next(replace_inputs))
+    assert cli.main(["--config", str(cfg_file), "dispatch", "--interactive"]) == 0
+    replace_out = capsys.readouterr().out
+    assert f"Active dispatch: {run1_id} (agent, 0/{total_packs} packs collected, untouched)" in replace_out
+    assert "N. Close & start new" in replace_out
+    assert f"Closed untouched dispatch {run1_id}." in replace_out
+    assert "OPS_BLOCKED" not in replace_out
+
+    run2_dir, run2, _, _ = manifest.load_run(cfg)
+    run2_id = run2["run_id"]
+    assert run2_id != run1_id
+    run1_state = json.loads((cfg.workpack_dir / "dispatch" / run1_id / "state.json").read_text(encoding="utf-8"))
+    assert run1_state["status"] == "CLOSED" and run1_state["untouched"] is True
+
+    # 3. Active agent run with checkpoint work shows active actions (including H) and no N/1/2/3
+    job_dir = run2_dir / "jobs" / "w01"
+    next_proc = subprocess.run(
+        [sys.executable, str(job_dir / "worker.py"), "next"],
+        cwd=str(job_dir),
+        capture_output=True,
+        text=True,
+    )
+    assert next_proc.returncode == 0, next_proc.stderr
+    held_eid = json.loads(next_proc.stdout)["current"]["entry_id"]
+    save_proc = subprocess.run(
+        [sys.executable, str(job_dir / "worker.py"), "save"],
+        cwd=str(job_dir),
+        input=json.dumps({"entry_id": held_eid, "hold": "Need context"}),
+        capture_output=True,
+        text=True,
+    )
+    assert save_proc.returncode == 0, save_proc.stderr
+
+    monkeypatch.setattr("builtins.input", lambda _prompt="": "q")
+    assert cli.main(["--config", str(cfg_file), "dispatch", "--interactive"]) == 0
+    active_agent_out = capsys.readouterr().out
+    assert f"Active dispatch: {run2_id} (agent, 0/{total_packs} packs collected, uncollected work)" in active_agent_out
+    for action in ("P. Progress", "V. Review", "R. Resume", "H. Reopen hold", "X. Close", "Q. Cancel"):
+        assert action in active_agent_out
+    assert "N. Close & start new" not in active_agent_out
+    assert "1. GitHub MCP" not in active_agent_out
+
+    reopen_inputs = iter(["h", held_eid])
+    monkeypatch.setattr("builtins.input", lambda _prompt="": next(reopen_inputs))
+    assert cli.main(["--config", str(cfg_file), "dispatch", "--interactive"]) == 0
+    capsys.readouterr()
+
+    # Close run2 cleanly (now untouched again after reopening its only hold) and verify non-agent ZIP active menu
+    assert cli.main(["--json", "--config", str(cfg_file), "dispatch", "--close", run2_id, "--yes"]) == 0
+    capsys.readouterr()
+    assert cli.main(
+        ["--json", "--config", str(cfg_file), "dispatch", "--mode", "zip", "--reuse", "--allow-unverified", "--packs-per-worker", "1"]
+    ) == 0
+    zip_run = json.loads(capsys.readouterr().out)
+    zip_id = zip_run["dispatch_id"]
+    zip_dir = cfg.workpack_dir / "dispatch" / zip_id
+    w1_zip = sorted((zip_dir / "out").glob("*.zip"))[0]
+    w1_extract = cfg.workpack_dir.parent / "w1_ux_extract"
+    w1_extract.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(w1_zip, "r") as zf:
+        zf.extractall(w1_extract)
+    assign_doc = json.loads((w1_extract / "ASSIGNMENT.json").read_text(encoding="utf-8"))
+    for spec in assign_doc["packs"]:
+        pkt = json.loads((w1_extract / spec["input_path"]).read_text(encoding="utf-8"))
+        out_path = w1_extract / spec["output_path"]
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(
+            json.dumps(
+                {
+                    "workpack_id": spec["workpack_id"],
+                    "binding_sha256": spec["binding_sha256"],
+                    "translations": [{"entry_id": e["entry_id"], "en": "Zip EN"} for e in pkt["entries"]],
+                }
+            ),
+            encoding="utf-8",
+        )
+    ret_zip = cfg.workpack_dir / "inbox" / "w01_ux_return.zip"
+    pack_proc = subprocess.run(
+        [sys.executable, str(w1_extract / "check_bundle.py"), "responses", "responses", "--out", str(ret_zip)],
+        cwd=str(w1_extract),
+        capture_output=True,
+        text=True,
+    )
+    assert pack_proc.returncode == 0, pack_proc.stderr
+    assert cli.main(["--json", "--config", str(cfg_file), "collect", "--dispatch-id", zip_id]) == 0
+    capsys.readouterr()
+
+    monkeypatch.setattr("builtins.input", lambda _prompt="": "q")
+    assert cli.main(["--config", str(cfg_file), "dispatch", "--interactive"]) == 0
+    active_zip_out = capsys.readouterr().out
+    assert f"Active dispatch: {zip_id} (zip, 1/{zip_run['packs']} packs collected)" in active_zip_out
+    assert "V. Review" in active_zip_out
+    assert "H. Reopen hold" not in active_zip_out
+    assert "N. Close & start new" not in active_zip_out
+
+    monkeypatch.setattr("builtins.input", lambda _prompt="": "h")
+    assert cli.main(["--config", str(cfg_file), "dispatch", "--interactive"]) == 5
+    assert "Unknown dispatch action" in capsys.readouterr().out
+
+
+def test_agent_external_jobs_dir_and_protected_overlap_guards(synthetic_env, capsys) -> None:
+    cfg, cfg_file = _init_v2_workspace(synthetic_env, max_entries=1)
+    raw_defaults = json.loads((cfg.project_root / "config" / "default_config.json").read_text(encoding="utf-8"))
+    assert raw_defaults["ops"]["agent_jobs_dir"] is None
+    assert load_config().ops.agent_jobs_dir is None
+
+    # Reject aliasing or overlapping protected inputs/outputs and managed workspace folders
+    base_cfg_data = json.loads(cfg_file.read_text(encoding="utf-8"))
+    for bad_path in (
+        cfg.derived_db_path.parent,
+        cfg.workspace_db_path.parent,
+        cfg.priconne_tl_root,
+        cfg.archive_dir,
+        cfg.staging_dir,
+        cfg.project_root / "src",
+        cfg.workpack_dir,
+    ):
+        bad_cfg = load_config(
+            project_root=cfg.project_root,
+            config_path=cfg_file,
+            overrides={"ops": {"agent_jobs_dir": str(bad_path)}},
+        )
+        with pytest.raises(ValueError, match="overlaps protected"):
+            manifest.agent_jobs_root(bad_cfg)
+
+    # Configure an external job root outside workpack_dir (simulating D:\Mimi\jobs)
+    external_root = cfg.workpack_dir.parent / "mimi_external"
+    external_jobs = external_root / "jobs"
+    external_root.mkdir(parents=True, exist_ok=True)
+    base_cfg_data["ops"] = {"agent_jobs_dir": str(external_jobs)}
+    cfg_file.write_text(json.dumps(base_cfg_data), encoding="utf-8")
+    ext_cfg = load_config(project_root=cfg.project_root, config_path=cfg_file)
+    base = ["--json", "--config", str(cfg_file)]
+    capsys.readouterr()
+
+    # Dispatch -> frozen manifest/out/state stay in workpack_dir, job publishes to external_jobs/<run>/<worker>
+    assert cli.main([*base, "dispatch", "--mode", "agent", "--reuse", "--synthetic"]) == 0
+    d_res = json.loads(capsys.readouterr().out)
+    run_id = d_res["dispatch_id"]
+    dispatch_dir = ext_cfg.workpack_dir / "dispatch" / run_id
+    job_dir = external_jobs / run_id / "w01"
+    assert d_res["job_dir"] == str(job_dir)
+    assert (dispatch_dir / "manifest.json").is_file()
+    assert (dispatch_dir / "state.json").is_file()
+    assert (dispatch_dir / "out" / "w01" / "ASSIGNMENT.json").is_file()
+    assert not (dispatch_dir / "jobs").exists()
+
+    # PROMPT.txt and dashboard embed exact paths and quoted worker.py commands
+    prompt_text = (job_dir / "PROMPT.txt").read_text(encoding="utf-8")
+    assert str(job_dir) in prompt_text
+    assert str(job_dir / "README_WORKER.md") in prompt_text
+    assert f'py -3.12 "{job_dir / "worker.py"}" next-pack' in prompt_text
+    assert f'py -3.12 "{job_dir / "worker.py"}" save-pack' in prompt_text
+    dash_html = (ext_cfg.workpack_dir / "worker_dashboard.html").read_text(encoding="utf-8")
+    assert json.dumps(str(job_dir))[1:-1] in dash_html
+
+    # Run worker.py via full path from a different CWD (external_root)
+    worker = str(job_dir / "worker.py")
+
+    def w_next() -> dict[str, Any]:
+        proc = subprocess.run([sys.executable, worker, "next"], cwd=str(external_root), capture_output=True, text=True)
+        assert proc.returncode == 0, proc.stderr
+        return json.loads(proc.stdout)
+
+    def w_save(payload: dict[str, Any]) -> None:
+        proc = subprocess.run(
+            [sys.executable, worker, "save"],
+            cwd=str(external_root),
+            input=json.dumps(payload),
+            capture_output=True,
+            text=True,
+        )
+        assert proc.returncode == 0, proc.stderr
+
+    held_id = w_next()["current"]["entry_id"]
+    w_save({"entry_id": held_id, "hold": "Needs check"})
+    assert not (external_root / "results").exists()
+    assert (job_dir / "results").is_dir()
+
+    n = 0
+    while (cur := w_next())["status"] == "Pending":
+        n += 1
+        w_save({"entry_id": cur["current"]["entry_id"], "en": f"External EN {n}"})
+    assert cur["status"] == "Needs clarification" and cur["held"] == 1
+
+    # Collect imports the completed pack from external_jobs; has_checkpoints sees the hold
+    _, run_doc, _, _ = manifest.load_run(ext_cfg, run_id)
+    assert agent_job.has_checkpoints(dispatch_dir, run_doc, jobs_dir=manifest.agent_jobs_run_dir(ext_cfg, dispatch_dir, run_doc))
+    rc_c1 = cli.main([*base, "collect", "--dispatch-id", run_id])
+    c1 = json.loads(capsys.readouterr().out)
+    assert rc_c1 == 5 and c1["committed"] is True and len(c1["new_packs"]) == 1 and len(c1["pending"]) == 1
+
+    # Reopen hold from external job_dir (archiving history inside dispatch_dir/events), resolve, and collect
+    assert cli.main([*base, "dispatch", "--reopen-hold", held_id]) == 0
+    capsys.readouterr()
+    assert any((dispatch_dir / "events").glob("*.hold.json"))
+    assert w_next()["current"]["entry_id"] == held_id
+    w_save({"entry_id": held_id, "en": "External Resolved"})
+    assert w_next()["status"] == "Ready for collection"
+
+    rc_c2 = cli.main([*base, "collect", "--dispatch-id", run_id])
+    c2 = json.loads(capsys.readouterr().out)
+    assert rc_c2 == 0 and c2["committed"] is True and len(c2["new_packs"]) == 1 and not c2["pending"]
+
 
 

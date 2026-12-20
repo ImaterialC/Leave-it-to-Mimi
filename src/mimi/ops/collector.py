@@ -10,7 +10,7 @@ from mimi.workpack.binding import compute_binding_sha256
 from mimi.workpack.importer import import_responses
 
 from . import agent_job, github, zip_bundle
-from .manifest import binding, current, frozen_worker, root, target_state
+from .manifest import agent_jobs_run_dir, binding, current, frozen_worker, root, target_state
 from .protocol import VERSION, decode, digest, response_digest
 
 
@@ -23,7 +23,8 @@ def observe(cfg, directory, manifest, state, workers, *, details=False):
     if state["status"] in {"PREPARED", "CLOSED"} or not state.get("published"):
         return {}, {}, [], 0, []
     if mode == "agent":
-        candidates, progress = agent_job.observe(directory, workers, details=details)
+        jobs_dir = agent_jobs_run_dir(cfg, directory, manifest)
+        candidates, progress = agent_job.observe(directory, workers, details=details, jobs_dir=jobs_dir)
         return candidates, progress, [], 0, []
     if mode == "zip":
         candidates, archives, ignored, diagnostics = zip_bundle.observe(root(cfg), manifest["run_id"], workers)

@@ -29,6 +29,18 @@ def required_ceiling(packs):
     )
 
 
+def agent_capacity(base, packs, *, entries=None, jp_chars=None, packs_limit=None):
+    """Build capacity for agent mode: single job folder unless explicitly split."""
+    total_entries = sum(len(pack["entry_ids"]) for pack in packs)
+    total_chars = sum(pack["jp_chars"] for pack in packs)
+    return Capacity(
+        split=base.split,
+        entries=entries or max(base.entries, total_entries, 1),
+        jp_chars=jp_chars or max(base.jp_chars, total_chars, 1),
+        packs=packs_limit or max(base.packs, len(packs), 1),
+    )
+
+
 def assign(packs, capacity):
     groups = []
     current = []
