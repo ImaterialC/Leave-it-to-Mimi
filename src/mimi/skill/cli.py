@@ -29,6 +29,10 @@ def register_skill(subparsers: argparse._SubParsersAction[argparse.ArgumentParse
     )
     skill_sub = p_skill.add_subparsers(dest="skill_command", required=True)
 
+    pilot = skill_sub.add_parser("verify-pilot", help="Compile and verify the private whole-popup pilot")
+    pilot.add_argument("--unit", type=int, help="Limit displayed details only")
+    pilot.add_argument("--copy-snapshot", action="store_true")
+
     p_inv = skill_sub.add_parser(
         "inventory",
         help="Validate 20-slot/7-value DB & provenance, build full corpus inventory + census, and write private JSON manifest",
@@ -116,6 +120,21 @@ def execute_skill(cfg: MimiConfig, args: argparse.Namespace) -> tuple[int, dict[
             "popup_count": len(matched),
             "popups": matched,
         }
+
+    if subcmd == "verify-pilot":
+        from .pilot import begin, verify
+
+        out_dir = resolve_safe_skill_output_dir(cfg)
+        run = begin(out_dir)
+        with open_readonly_sqlite(cfg.derived_db_path, copy_snapshot=copy_snapshot) as conn:
+            inv = build_skill_inventory(
+                conn,
+                cfg.derived_db_path,
+                ref_master_db_path=cfg.ref_master_db_path,
+                glossary_path=glossary_path,
+            )
+            columns = {row[1] for row in conn.execute("PRAGMA table_info(skill_action)")}
+        return verify(inv, cfg.tl_text_dir, columns, out_dir, args.unit, run)
 
     if subcmd == "verify-refs":
         out_dir = resolve_safe_skill_output_dir(cfg, getattr(args, "out_dir", None))
