@@ -20,6 +20,7 @@ from mimi.workpack.splitter import build_pack_binding_payload
 
 from .capacity import assign
 from .protocol import (
+    MAX_TOTAL,
     RULES,
     VERSION,
     atomic,
@@ -39,23 +40,63 @@ def timestamp():
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
-def root(cfg):
-    base = safe_path(cfg.workpack_dir)
-    for path in (
-        cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path,
-        cfg.workspace_db_path, cfg.priconne_tl_root, cfg.archive_dir, cfg.staging_dir,
-    ):
+def _assert_no_overlap(base, protected_paths, label):
+    resolved_base = base.resolve()
+    for path in protected_paths:
         if path is None:
             continue
         protected = path.resolve()
-        if protected.is_relative_to(base) or base.is_relative_to(protected):
-            raise ValueError("Dispatch workspace overlaps protected inputs or outputs")
+        if protected.is_relative_to(resolved_base) or resolved_base.is_relative_to(protected):
+            raise ValueError(f"{label} overlaps protected inputs or outputs")
+
+
+def _protected_paths(cfg):
+    return (
+        cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path,
+        cfg.workspace_db_path, cfg.priconne_tl_root, cfg.archive_dir, cfg.staging_dir,
+    )
+
+
+def agent_jobs_root(cfg, raw_path=None):
+    target = cfg.ops.agent_jobs_dir if raw_path is None else Path(raw_path)
+    if target is None:
+        return None
+    base = safe_path(target)
+    if base.exists() and not base.is_dir():
+        raise ValueError("Agent jobs directory must be a directory")
+    workpack_base = cfg.workpack_dir.resolve()
+    _assert_no_overlap(
+        base,
+        (
+            *_protected_paths(cfg),
+            cfg.project_root / "src",
+            workpack_base / "dispatch",
+            workpack_base / "workpacks",
+            workpack_base / "inbox",
+            workpack_base / "responses",
+        ),
+        "Agent jobs directory",
+    )
+    return base
+
+
+def agent_jobs_run_dir(cfg, directory, run):
+    raw = run.get("agent_jobs_dir") if isinstance(run, dict) else None
+    if raw:
+        return safe_path(agent_jobs_root(cfg, raw), identifier(run["run_id"], label="run_id"))
+    return safe_path(directory, "jobs")
+
+
+def root(cfg):
+    base = safe_path(cfg.workpack_dir)
+    _assert_no_overlap(base, _protected_paths(cfg), "Dispatch workspace")
     for name in ("dispatch", "inbox", "workpacks", "responses", "worker_dashboard.html"):
         safe_path(base, name)
     workpacks = base / "workpacks"
     if workpacks.exists():
         for item in workpacks.iterdir():
             safe_path(workpacks, item.name)
+    agent_jobs_root(cfg)
     return base
 
 
@@ -358,6 +399,7 @@ def verify_generation(
 def freeze(cfg, identity, generation, mode, capacity, packs, packets, *, board=None, synthetic=False):
     run = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid4().hex[:12]
     directory = safe_path(root(cfg), "dispatch", run)
+    external_jobs = agent_jobs_root(cfg) if mode == "agent" else None
     rules_path = "README_WORKER.md" if mode != "github" else "WORKER_RULES.md"
     rules = RULES.encode("utf-8")
     workers = []
@@ -387,6 +429,8 @@ def freeze(cfg, identity, generation, mode, capacity, packs, packets, *, board=N
     manifest = dict(identity, version=VERSION, run_id=run, generation=generation, mode=mode,
                     capacity=asdict(capacity), created_at=timestamp(), workers=workers, board=board,
                     synthetic=synthetic)
+    if external_jobs is not None:
+        manifest["agent_jobs_dir"] = str(external_jobs)
     raw = encode(manifest)
     atomic(directory / "manifest.json", raw)
     atomic(directory / "state.json", encode({"status": "PREPARED"}))
@@ -421,7 +465,7 @@ def frozen_worker(directory, worker):
     from .protocol import load_job
 
     folder = safe_path(directory, "out", identifier(worker["worker_id"], label="worker_id"))
-    if digest(read(folder / "ASSIGNMENT.json")) != worker["assignment_sha256"]:
+    if digest(read(folder / "ASSIGNMENT.json", MAX_TOTAL)) != worker["assignment_sha256"]:
         raise ValueError(f"{worker['worker_id']}: frozen assignment changed")
     helper_sha = worker["helper_sha256"]
     if helper_sha is not None and digest(read(folder / "helper.py")) != helper_sha:

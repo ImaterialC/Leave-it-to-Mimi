@@ -48,6 +48,7 @@ class OpsConfig:
     github_preset: str = "standard"
     zip_preset: str = "bulk-zip"
     agent_preset: str = "precision"
+    agent_jobs_dir: Path | None = None
     board_id: int | None = None
     credential_name: str = "Mimi.PrivateWorkerBoard"
     pilot_verified_modes: tuple[str, ...] = ()
@@ -138,6 +139,7 @@ def load_config(
         "MIMI_WORKPACK_DIR": ("workpack_dir",),
         "MIMI_STAGING_DIR": ("staging_dir",),
         "MIMI_REPORTS_DIR": ("reports_dir",),
+        "MIMI_AGENT_JOBS_DIR": ("ops", "agent_jobs_dir"),
         "MIMI_AGENT_CLI_CMD": ("runner", "agent_cli_cmd"),
     }
     for env_key, path_keys in env_map.items():
@@ -160,7 +162,16 @@ def load_config(
     verified = ops_raw.get("pilot_verified_modes", [])
     if type(verified) is not list or any(mode not in ("github", "zip", "agent") for mode in verified):
         raise ValueError("ops.pilot_verified_modes must list github, zip or agent")
-    ops = OpsConfig(**{**ops_raw, "pilot_verified_modes": tuple(verified)})
+    raw_agent_jobs_dir = ops_raw.get("agent_jobs_dir")
+    if raw_agent_jobs_dir is not None and not isinstance(raw_agent_jobs_dir, str):
+        raise ValueError("ops.agent_jobs_dir must be a string path or null")
+    ops = OpsConfig(
+        **{
+            **ops_raw,
+            "agent_jobs_dir": _resolve_path(root, raw_agent_jobs_dir.strip() if raw_agent_jobs_dir else None),
+            "pilot_verified_modes": tuple(verified),
+        }
+    )
     if any(preset not in ("precision", "standard", "bulk-zip")
            for preset in (ops.github_preset, ops.zip_preset, ops.agent_preset)):
         raise ValueError("Invalid ops default capacity preset")

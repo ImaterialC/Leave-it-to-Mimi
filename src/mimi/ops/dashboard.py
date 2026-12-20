@@ -1,7 +1,7 @@
 """Render a self-contained, local-only dispatch dashboard."""
 
 from . import agent_job, github
-from .manifest import root, timestamp
+from .manifest import agent_jobs_run_dir, root, timestamp
 from .protocol import atomic, encode
 
 HTML = """<!doctype html>
@@ -50,7 +50,9 @@ for(const worker of view.workers){
   const evidence=el("p",worker.status,card); cards[worker.id]=evidence;
   el("p",worker.entries+" entries · "+worker.jp+" JP characters · "+worker.bytes+
     " packet bytes · "+worker.targets+" linked targets · "+worker.received+" collected",card);
-  const list=el("ul","",card);
+  const packHost=worker.packs.length>10?el("details","",card):card;
+  if(worker.packs.length>10)el("summary","Packs ("+worker.packs.length+")",packHost);
+  const list=el("ul","",packHost);
   for(const pack of worker.packs)el("li",pack.id+" · "+pack.category,list);
   if(worker.held.length)el("p","Held IDs (see local dispatch --review): "+worker.held.join(", "),card);
   if(worker.path){el("p",worker.path,card);copy(worker.pathLabel,worker.path,card);}
@@ -159,6 +161,7 @@ if(view.mode==="github"&&view.board&&view.state!=="CLOSED"){
 
 def render(cfg, directory, manifest, state, progress, receipts, review, *, stale=False):
     run, mode = manifest["run_id"], manifest["mode"]
+    jobs_root = agent_jobs_run_dir(cfg, directory, manifest) if mode == "agent" else None
     view = {
         "run": run, "mode": mode, "profile": manifest["profile"], "state": state["status"],
         "checked": timestamp(), "received": len(receipts), "review": review, "workers": [],
@@ -187,9 +190,10 @@ def render(cfg, directory, manifest, state, progress, receipts, review, *, stale
                 info["status"] += " · Needs clarification" if hold_list else " · Ready for collection"
         if state.get("published") and state["status"] != "CLOSED" and not stale:
             if mode == "agent":
+                job_dir = jobs_root / wid
                 if observed.get("pending", 1):
-                    info["prompt"] = agent_job.prompt(run, wid)
-                info.update(path=str(directory / "jobs" / wid), pathLabel="Copy job path")
+                    info["prompt"] = agent_job.prompt(run, wid, job_dir=job_dir)
+                info.update(path=str(job_dir), pathLabel="Copy job path")
             elif mode == "zip":
                 path = directory / "out" / state["artifacts"][wid]
                 returned = f"{run}_{wid}_responses.zip"

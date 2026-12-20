@@ -190,37 +190,68 @@ def check_response(raw, packet, *, protected=False):
     return obj
 
 
-def load_job(root):
-    job = decode(read(root / "ASSIGNMENT.json"))
+def _read_child(parent, name, limit=MAX_RESPONSE):
+    path = parent / name
+    before = path.lstat()
+    if stat.S_ISLNK(before.st_mode) or getattr(before, "st_file_attributes", 0) & 0x400:
+        raise ValueError(f"Linked path is forbidden: {path.name}")
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > limit:
+        raise ValueError(f"Unsafe or oversized file: {path.name}")
+    with path.open("rb") as source:
+        raw = source.read(limit + 1)
+    after = path.lstat()
+    if len(raw) > limit or (before.st_size, before.st_mtime_ns, before.st_ino) != (
+        after.st_size, after.st_mtime_ns, after.st_ino
+    ):
+        raise ValueError(f"File changed while reading: {path.name}")
+    return raw
+
+
+def _load_assignment(root):
+    job = decode(read(root / "ASSIGNMENT.json", MAX_TOTAL))
     rules_name = job["rules_path"]
     if (
         job["version"] != VERSION or rules_name not in {"README_WORKER.md", "WORKER_RULES.md"}
         or digest(read(safe_path(root, rules_name))) != job["rules_sha256"]
     ):
         raise ValueError("Job rules or version changed")
-    packets = []
-    for spec in job["packs"]:
-        raw = read(safe_path(root, packet_name(spec)))
-        packet = decode(raw)
-        if (digest(raw), packet["workpack_id"], packet["binding_sha256"],
-            [item["entry_id"] for item in packet["entries"]]) != (
-            spec["packet_sha256"], spec["workpack_id"], spec["binding_sha256"], spec["entry_ids"]
-        ):
-            raise ValueError("Packet changed")
-        packets.append(packet)
-    return job, packets
+    return job
+
+
+def _load_packet(root, spec):
+    raw = read(safe_path(root, packet_name(spec)))
+    packet = decode(raw)
+    if (digest(raw), packet["workpack_id"], packet["binding_sha256"],
+        [item["entry_id"] for item in packet["entries"]]) != (
+        spec["packet_sha256"], spec["workpack_id"], spec["binding_sha256"], spec["entry_ids"]
+    ):
+        raise ValueError("Packet changed")
+    return packet
+
+
+def load_job(root):
+    job = _load_assignment(root)
+    return job, [_load_packet(root, spec) for spec in job["packs"]]
+
+
+def checkpoint_name_for(workpack_id, entry_id):
+    return digest(encode([workpack_id, entry_id])) + ".json"
 
 
 def checkpoint_name(packet, entry):
-    return digest(encode([packet["workpack_id"], entry["entry_id"]])) + ".json"
+    return checkpoint_name_for(packet["workpack_id"], entry["entry_id"])
 
 
-def checkpoint_binding(job, spec, entry):
+def checkpoint_binding_for(job, spec, entry_id):
     return {
         "assignment_id": job["assignment_id"], "workpack_id": spec["workpack_id"],
         "binding_sha256": spec["binding_sha256"], "packet_sha256": spec["packet_sha256"],
-        "entry_id": entry["entry_id"],
+        "entry_id": entry_id,
     }
+
+
+def checkpoint_binding(job, spec, entry):
+    return checkpoint_binding_for(job, spec, entry["entry_id"])
 
 
 def check_checkpoint(record, bound, entry):
@@ -238,18 +269,18 @@ def check_checkpoint(record, bound, entry):
 
 def scan_job(root, job, packets):
     results = safe_path(root, "results")
-    files = {item.name: item for item in results.iterdir()} if results.exists() else {}
+    files = {item.name for item in results.iterdir()} if results.exists() else set()
     completed = {}
     pending = []
     for spec, packet in zip(job["packs"], packets, strict=True):
         for entry in packet["entries"]:
             name = checkpoint_name(packet, entry)
             bound = checkpoint_binding(job, spec, entry)
-            path = files.pop(name, None)
-            if path is None:
+            if name not in files:
                 pending.append((packet, entry, name, bound))
                 continue
-            record = decode(read(path, 512 * 1024))
+            files.remove(name)
+            record = decode(_read_child(results, name, 512 * 1024))
             check_checkpoint(record, bound, entry)
             completed[name] = record
     if files:
@@ -257,36 +288,122 @@ def scan_job(root, job, packets):
     return completed, pending
 
 
+def _scan_agent_index(root, job):
+    results = safe_path(root, "results")
+    files = {item.name for item in results.iterdir()} if results.exists() else set()
+    expected_by_eid = {}
+    saved_items = []
+    saved_by_eid = {}
+    first_pending = None
+    pending_count = 0
+    for spec in job["packs"]:
+        pid = spec["workpack_id"]
+        for eid in spec["entry_ids"]:
+            if eid in expected_by_eid:
+                raise ValueError("Duplicate representative ID in assignment")
+            name = checkpoint_name_for(pid, eid)
+            expected_by_eid[eid] = (spec, name)
+            if name not in files:
+                if first_pending is None:
+                    first_pending = (spec, eid, name)
+                pending_count += 1
+            else:
+                files.remove(name)
+                saved_items.append((spec, eid, name))
+                saved_by_eid[eid] = (spec, name)
+    if files:
+        raise ValueError("Unknown result files")
+    return results, saved_by_eid, saved_items, first_pending, pending_count
+
+
+def _save_agent(root, job, results, saved_by_eid, first_pending, *, batch):
+    limit = MAX_RESPONSE if batch else 512 * 1024
+    raw = sys.stdin.buffer.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError("Save request too large")
+    payload = decode(raw)
+    items = payload if batch else [payload]
+    if type(items) is not list or not items:
+        raise ValueError("Expected a nonempty list of results")
+    for item in items:
+        exact(item, "entry_id", "hold" if type(item) is dict and "hold" in item else "en")
+        identifier(item["entry_id"], label="entry_id")
+
+    # A retry can start in a completed pack, even after the job has advanced.
+    first = items[0]["entry_id"]
+    if first in saved_by_eid:
+        spec, _ = saved_by_eid[first]
+    elif first_pending is not None and first == first_pending[1]:
+        spec = first_pending[0]
+    else:
+        raise ValueError("Save accepts only the current pending representative ID")
+    packet = _load_packet(root, spec)
+    entries = {entry["entry_id"]: entry for entry in packet["entries"]}
+    current_ids = first_pending[0]["entry_ids"] if first_pending else ()
+    pending = (eid for eid in current_ids if eid not in saved_by_eid)
+    writes = []
+    for item in items:
+        eid = item["entry_id"]
+        entry = entries.pop(eid, None)
+        if entry is None:
+            raise ValueError("Duplicate or unknown representative ID in pack")
+        bound = checkpoint_binding(job, spec, entry)
+        record = {**bound, **item}
+        check_checkpoint(record, bound, entry)
+        name = checkpoint_name(packet, entry)
+        if eid in saved_by_eid:
+            saved = decode(_read_child(results, name, 512 * 1024))
+            check_checkpoint(saved, bound, entry)
+            if saved != record:
+                raise ValueError("Conflicting saved result")
+        else:
+            if eid != next(pending, None):
+                raise ValueError("Save pending entries in pack order")
+            writes.append((name, record))
+
+    # Validate the entire request first. Each write remains independently resumable.
+    for name, record in writes:
+        atomic(results / name, encode(record))
+    if batch:
+        return {
+            "confirmed": len(items), "already_saved": len(items) - len(writes),
+            "held": sum("hold" in item for item in items),
+        }
+    if not writes:
+        return {"confirmed": first, "already_saved": True}
+    return {"confirmed": first, "held": "hold" in items[0]}
+
+
 def agent(root, args):
     with lock(root / ".worker.lock"):
-        job, packets = load_job(root)
-        completed, pending = scan_job(root, job, packets)
-        if args.command == "save":
-            raw = sys.stdin.buffer.read(512 * 1024 + 1)
-            if len(raw) > 512 * 1024:
-                raise ValueError("Save request too large")
-            item = decode(raw)
-            key = "hold" if type(item) is dict and "hold" in item else "en"
-            exact(item, "entry_id", key)
-            for saved in completed.values():
-                if saved["entry_id"] == item["entry_id"]:
-                    if {field: saved.get(field) for field in item} != item:
-                        raise ValueError("Conflicting saved result")
-                    return {"confirmed": item["entry_id"], "already_saved": True}
-            if not pending or pending[0][1]["entry_id"] != item["entry_id"]:
-                raise ValueError("Save accepts only the current pending representative ID")
-            _, entry, name, bound = pending[0]
-            record = dict(bound, **{key: item[key]})
-            check_checkpoint(record, bound, entry)
-            atomic(root / "results" / name, encode(record))
-            return {"confirmed": entry["entry_id"], "held": key == "hold"}
+        job = _load_assignment(root)
+        results, saved_by_eid, saved_items, first_pending, pending_count = _scan_agent_index(root, job)
+        if args.command in {"save", "save-pack"}:
+            return _save_agent(root, job, results, saved_by_eid, first_pending, batch=args.command == "save-pack")
 
-        holds = sum("hold" in value for value in completed.values())
-        counts = {"saved": len(completed) - holds, "held": holds, "remaining": len(pending)}
-        if not pending:
+        holds = 0
+        for spec, eid, name in saved_items:
+            bound = checkpoint_binding_for(job, spec, eid)
+            record = decode(_read_child(results, name, 512 * 1024))
+            if type(record) is not dict or any(record.get(k) != v for k, v in bound.items()):
+                raise ValueError("Checkpoint binding changed")
+            keys = set(record)
+            bound_keys = set(bound)
+            if keys == bound_keys | {"hold"}:
+                holds += 1
+            elif keys != bound_keys | {"en"}:
+                raise ValueError("Unexpected checkpoint fields")
+        counts = {"saved": len(saved_items) - holds, "held": holds, "remaining": pending_count}
+        if first_pending is None:
             return dict(counts, status="Needs clarification" if holds else "Ready for collection")
-        packet, entry, _, _ = pending[0]
-        reply = dict(counts, status="Pending", current=entry, glossary=packet["glossary"])
+        spec, eid, _name = first_pending
+        packet = _load_packet(root, spec)
+        reply = dict(counts, status="Pending", glossary=packet["glossary"])
+        if args.command == "next-pack":
+            reply["workpack_id"] = spec["workpack_id"]
+            reply["entries"] = [e for e in packet["entries"] if e["entry_id"] not in saved_by_eid]
+        else:
+            reply["current"] = next(e for e in packet["entries"] if e["entry_id"] == eid)
         if "speaker_guidance" in packet:
             reply["speaker_guidance"] = packet["speaker_guidance"]
         return reply
@@ -314,6 +431,8 @@ def main():
     subs = parser.add_subparsers(dest="command", required=True)
     subs.add_parser("next")
     subs.add_parser("save")
+    subs.add_parser("next-pack")
+    subs.add_parser("save-pack")
     bundle = subs.add_parser("responses")
     bundle.add_argument("directory", nargs="?", default="responses")
     bundle.add_argument("--out", type=Path, required=True)
