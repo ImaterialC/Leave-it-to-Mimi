@@ -16,6 +16,7 @@ from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.glossary_sync import GlossaryBundle, require_workspace_snapshot_profile
 from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error
 from mimi.extract.text_utils import sanitize_filename, sha256_text
+from mimi.progress import ProgressReporter, get_progress
 from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.patterns import load_pattern_rules, preflight_pattern_rules
 
@@ -364,6 +365,8 @@ def split_workpacks(
     include_skill_action_regex: bool = False,
     parent_workpack_ids: Sequence[str] | None = None,
     fail_on_v2_term_overflow: bool = False,
+    exclude_mimi_done: bool = False,
+    progress: ProgressReporter | None = None,
 ) -> SplitResult:
     """Split target DB entries into immutable, snapshot-bound JSON + Web AI .prompt.md packs."""
     if isinstance(glossary, GlossarySnapshot):
@@ -463,8 +466,18 @@ def split_workpacks(
     eligible_rows: list[dict[str, Any]] = []
     skipped_protected_entries = 0
     for r in rows:
-        if is_protected_translation(str(r.get("tl_status") or ""), str(r.get("prior_origin") or "")):
+        tl_st = str(r.get("tl_status") or "")
+        tl_or = str(r.get("prior_origin") or "")
+        if is_protected_translation(tl_st, tl_or):
             skipped_protected_entries += 1
+            continue
+        if (
+            exclude_mimi_done
+            and tl_st in ("REVIEWED", "APPROVED")
+            and tl_or not in ("seed", "")
+            and str(r.get("prior_source_sha256") or "") == str(r["source_sha256"])
+            and bool(str(r.get("prior_en") or "").strip())
+        ):
             continue
         eligible_rows.append(r)
     if skipped_protected_entries > 0:
@@ -836,10 +849,12 @@ def split_workpacks(
     total_packed = 0
 
     # Allocate generation_id, render ALL files in memory, and commit DB atomically before disk writes.
-    with store.transaction() as conn:
+    prog = get_progress(progress)
+    with store.transaction() as conn, prog.bar("Building ordinary packs", len(planned_batches), unit="packs") as bar:
         generation_id = allocate_generation_id(conn)
 
         for batch in planned_batches:
+            bar.update(1)
             cat = batch["category"]
             uid = batch["unit_id"]
             grp_label = batch["grp_label"]

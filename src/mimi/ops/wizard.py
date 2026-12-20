@@ -62,6 +62,7 @@ def register(subs):
     collect.add_argument("--dispatch-id")
     collect.add_argument("--dry-run", action="store_true")
     collect.add_argument("--require-all", action="store_true")
+    collect.add_argument("--promote-clean", action="store_true", help="Promote clean passing entries directly to REVIEWED")
 
 
 def guard_active_dispatch(cfg, *, output=False):
@@ -698,6 +699,7 @@ def execute(cfg, args, *, glossary_loader):
         record_event(directory, "collect", require_all=args.require_all)
         code, result, receipts = collector.collect(
             cfg, glossary, directory, run, sha, state, dry_run=False, require_all=args.require_all,
+            promote_clean=bool(getattr(args, "promote_clean", False)),
         )
         total = sum(len(worker["packs"]) for worker in run["workers"])
         try:

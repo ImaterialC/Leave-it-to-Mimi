@@ -394,6 +394,7 @@ def verify_inputs(board, row, files, *, allow_responses):
 
 def prompt(run, worker, publication, count):
     return (
+        f"MODE: TRANSLATION ONLY. Do NOT write code, helper scripts, plans, or external reports. "
         f"Use GitHub MCP in {REPO} at {publication}. Read runs/{run}/WORKER_RULES.md "
         f"and runs/{run}/assignments/{worker}.json. Create or resume worker/{run}/{worker} "
         f"at the pinned commit. Translate exactly {count} assigned packs. Commit only "

@@ -1,0 +1,459 @@
+"""Lean skill-effects workpack projection, batching, compilation, and verification."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from collections import defaultdict
+from datetime import UTC, datetime
+from typing import Any
+
+from mimi.extract.glossary_sync import GlossaryBundle
+from mimi.extract.glossary_v3 import GlossarySnapshot
+from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher
+from mimi.progress import ProgressReporter
+
+from . import collisions, dotnet
+from .compiler import (
+    Shape,
+    build_skill_verification_cases,
+    en_to_dotnet_replacement,
+    serialize,
+)
+from .state import recompute_skill_summary, save_skill_state
+
+SKILL_PACK_DEFAULT_SIZE = 8
+SKILL_PACK_MAX_JP_CHARS = 3500
+
+
+def _digest(obj: Any) -> str:
+    raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _shapes_from_state_record(group: dict[str, Any]) -> list[tuple[str, Shape]]:
+    out: list[tuple[str, Shape]] = []
+    for pspec in group.get("compile_patterns", ()):
+        lits = tuple(str(x) for x in pspec["literals"])
+        grps = tuple(int(x) for x in pspec["groups"])
+        max_g = max(grps, default=0)
+        out.append((str(pspec["form"]), Shape(lits, grps, tuple(range(1, max_g + 1)))))
+    return out
+
+
+def compile_group_en_from_state_record(group: dict[str, Any], en_text: str) -> dict[str, Any]:
+    """Compile flat skill EN ({1}..{K}) using a state.json group record (no SQLite needed)."""
+    shapes = _shapes_from_state_record(group)
+    if not shapes:
+        raise ValueError("Missing compiled pattern shapes in skill state")
+    capture_count = int(group.get("capture_count", 0))
+    replacement = en_to_dotnet_replacement(en_text, capture_count)
+
+    compiled_rules: list[str] = []
+    forms_compiled: list[tuple[str, str, Shape]] = []
+    for form_name, layout in shapes:
+        line = serialize(layout.pattern(), replacement)
+        if line not in compiled_rules:
+            compiled_rules.append(line)
+            forms_compiled.append((form_name, line, layout))
+
+    cases = build_skill_verification_cases(str(group["group_id"]), forms_compiled, en_text)
+    return {
+        "capture_count": capture_count,
+        "replacement": replacement,
+        "compiled_rules": compiled_rules,
+        "cases": cases,
+    }
+
+
+def _match_skill_glossary(
+    jp_texts: list[str],
+    glossary: GlossaryBundle | GlossarySnapshot | None,
+) -> list[dict[str, Any]]:
+    if glossary is None:
+        return []
+    combined = "\n".join(t for t in jp_texts if t)
+    if not combined:
+        return []
+    out: list[dict[str, Any]] = []
+    if isinstance(glossary, GlossarySnapshot):
+        matcher = GlossaryV3Matcher(glossary)
+        res = matcher.match_occurrence(combined, context="all")
+        seen: set[str] = set()
+        for hit in res.matched_terms:
+            if hit.jp in seen:
+                continue
+            seen.add(hit.jp)
+            item: dict[str, Any] = {"jp": hit.jp, "en": hit.en}
+            if hit.avoid:
+                item["avoid"] = list(hit.avoid)
+            if hit.enforce == "error":
+                item["enforce"] = True
+            if hit.notes:
+                item["notes"] = str(hit.notes)[:180]
+            out.append(item)
+            if len(out) >= 40:
+                break
+        return out
+
+    matched = glossary.match_relevant_terms(jp_texts)
+    for term in matched[:40]:
+        item = {"jp": term.jp, "en": term.preferred_en}
+        if term.avoid:
+            item["avoid"] = list(term.avoid)
+        if term.enforce == "hard":
+            item["enforce"] = True
+        if term.notes:
+            item["notes"] = str(term.notes)[:180]
+        out.append(item)
+    return out
+
+
+def project_skill_item(group: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Project one state.json skill group into (lean_prompt_item, compile_meta_for_worker)."""
+    owner_units = list(group.get("owner_units") or [])
+    unit_names = dict(group.get("unit_names") or {})
+    primary_uid = str(owner_units[0]) if owner_units else ""
+    primary_unit = unit_names.get(primary_uid, f"Unit_{primary_uid}")
+
+    item: dict[str, Any] = {
+        "id": str(group["group_id"]),
+        "unit": primary_unit,
+        "slot": str(group.get("slot_name") or ""),
+        "jp_popup": str(group["jp_popup"]),
+    }
+    if group.get("skill_name_jp"):
+        item["skill_name_jp"] = str(group["skill_name_jp"])
+    if group.get("skill_desc_jp"):
+        item["skill_desc_jp"] = str(group["skill_desc_jp"])
+    if group.get("cast_time") is not None and float(group["cast_time"]) > 0:
+        item["cast_time"] = group["cast_time"]
+    if group.get("placeholders"):
+        item["placeholders"] = list(group["placeholders"])
+    if group.get("actions"):
+        item["actions"] = list(group["actions"])
+    if len(owner_units) > 1:
+        names = [unit_names.get(str(u), f"Unit_{u}") for u in owner_units]
+        shown = names[:6]
+        if len(names) > 6:
+            shown.append(f"+{len(names) - 6} more")
+        item["shared_units"] = shown
+    if group.get("omitted_disputed"):
+        item["omitted_disputed"] = list(group["omitted_disputed"])
+    if group.get("status") == "STALE" and group.get("prior_en"):
+        item["prior_en"] = str(group["prior_en"])[:500]
+
+    # Build lightweight compile metadata stored in pack file on disk (stripped on worker next-pack stdout)
+    shapes = _shapes_from_state_record(group)
+    patterns_meta = []
+    for form_name, layout in shapes:
+        k = max(layout.groups, default=0)
+        vals = [str(100 + i * 17) for i in range(k)]
+        patterns_meta.append(
+            {
+                "form": form_name,
+                "pattern": layout.pattern(),
+                "sample_text": layout.sample(vals),
+                "sample_groups": vals,
+            }
+        )
+    compile_meta = {
+        "id": str(group["group_id"]),
+        "capture_count": int(group.get("capture_count", 0)),
+        "group_content_sha256": str(group["group_content_sha256"]),
+        "patterns": patterns_meta,
+    }
+    return item, compile_meta
+
+
+def build_skill_workpacks(
+    skill_state: dict[str, Any],
+    *,
+    glossary: GlossaryBundle | GlossarySnapshot | None = None,
+    unit_ids: list[int] | None = None,
+    max_packs: int | None = None,
+    pack_size: int = SKILL_PACK_DEFAULT_SIZE,
+    generation_tag: str = "sk01",
+) -> tuple[list[dict[str, Any]], dict[str, bytes]]:
+    """Build lean, unit-grouped skill_effects packet specs & encoded JSON bytes for ops dispatch."""
+    groups = skill_state.get("groups", {})
+    unit_filter = set(unit_ids) if unit_ids else None
+
+    pending: list[dict[str, Any]] = []
+    for g in groups.values():
+        if g.get("removed"):
+            continue
+        if g.get("status") not in ("PENDING", "STALE"):
+            continue
+        if unit_filter is not None and not (set(g.get("owner_units") or ()) & unit_filter):
+            continue
+        pending.append(g)
+
+    # Sort single-unit skills first (grouped by unit_id), then shared skills
+    pending.sort(
+        key=lambda g: (
+            len(g.get("owner_units") or ()) > 1,
+            int(g.get("primary_unit_id") or 0),
+            int((g.get("skill_ids") or [0])[0]),
+            str(g["group_id"]),
+        )
+    )
+
+    if not pending:
+        return [], {}
+
+    # Bucket by unit (or "Shared") and split cleanly into lean packs
+    buckets: dict[tuple[bool, int], list[dict[str, Any]]] = defaultdict(list)
+    for g in pending:
+        is_shared = len(g.get("owner_units") or ()) > 1
+        key = (is_shared, 0 if is_shared else int(g.get("primary_unit_id") or 0))
+        buckets[key].append(g)
+
+    raw_chunks: list[tuple[str, list[dict[str, Any]]]] = []
+    cur_label = ""
+    cur_chunk: list[dict[str, Any]] = []
+    cur_chars = 0
+
+    def _flush() -> None:
+        nonlocal cur_chunk, cur_chars, cur_label
+        if cur_chunk:
+            raw_chunks.append((cur_label, cur_chunk))
+            cur_chunk = []
+            cur_chars = 0
+            cur_label = ""
+
+    for (is_shared, uid), members in sorted(buckets.items()):
+        bucket_label = "shared" if is_shared else f"u{uid}"
+        # Keep small single-unit skills packed together up to pack_size without splitting a unit mid-way if avoidable
+        if cur_chunk and (
+            is_shared != (cur_label == "shared")
+            or len(cur_chunk) + len(members) > pack_size
+            or cur_chars + sum(len(str(m["jp_popup"])) for m in members) > SKILL_PACK_MAX_JP_CHARS
+        ):
+            _flush()
+        for m in members:
+            mlen = len(str(m["jp_popup"]))
+            if cur_chunk and (len(cur_chunk) >= pack_size or cur_chars + mlen > SKILL_PACK_MAX_JP_CHARS):
+                _flush()
+            if not cur_label:
+                cur_label = bucket_label
+            elif cur_label != bucket_label:
+                cur_label = "units"
+            cur_chunk.append(m)
+            cur_chars += mlen
+    _flush()
+
+    if max_packs is not None and max_packs > 0:
+        raw_chunks = raw_chunks[:max_packs]
+
+    specs: list[dict[str, Any]] = []
+    raw_packets: dict[str, bytes] = {}
+    for idx, (label, chunk) in enumerate(raw_chunks, start=1):
+        items = []
+        compile_meta: dict[str, dict[str, Any]] = {}
+        jp_texts: list[str] = []
+        for g in chunk:
+            it, cm = project_skill_item(g)
+            items.append(it)
+            compile_meta[it["id"]] = cm
+            jp_texts.append(it["jp_popup"])
+            if it.get("skill_name_jp"):
+                jp_texts.append(it["skill_name_jp"])
+            if it.get("skill_desc_jp"):
+                jp_texts.append(it["skill_desc_jp"])
+
+        glossary_hits = _match_skill_glossary(jp_texts, glossary)
+        binding_sha = _digest(
+            {
+                "pack_type": "skill_effects",
+                "db_sha256": skill_state.get("last_synced_db_sha256", ""),
+                "items": [(it["id"], compile_meta[it["id"]]["group_content_sha256"]) for it in items],
+            }
+        )
+        wp_id = f"skills_{label}_p{idx:02d}_{generation_tag}_{binding_sha[:12]}"
+        packet = {
+            "pack_type": "skill_effects",
+            "workpack_id": wp_id,
+            "binding_sha256": binding_sha,
+            "category": "SkillEffects",
+            "glossary": glossary_hits,
+            "entries": items,
+            "compile_meta": compile_meta,
+        }
+        raw = json.dumps(packet, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        raw_packets[wp_id] = raw
+        entry_ids = [it["id"] for it in items]
+        specs.append(
+            {
+                "pack_type": "skill_effects",
+                "workpack_id": wp_id,
+                "binding_sha256": binding_sha,
+                "category": "SkillEffects",
+                "entry_ids": entry_ids,
+                "target_ids": list(entry_ids),
+                "jp_chars": sum(len(it["jp_popup"]) for it in items),
+                "bytes": len(raw),
+                "packet_sha256": hashlib.sha256(raw).hexdigest(),
+                "linked_sha256": binding_sha,
+                "input_path": f"packs/{wp_id}.workpack.json",
+                "output_path": f"responses/{wp_id}.response.json",
+            }
+        )
+    return specs, raw_packets
+
+
+def _check_global_skill_collisions(
+    skill_state: dict[str, Any],
+    candidate_rules_by_gid: dict[str, list[str]],
+) -> dict[str, str]:
+    """Detect non-numeric skeleton overlaps across new + existing verified skill rules."""
+    # Map each compiled pattern to its owning group_id and shape
+    pattern_to_gid: dict[str, str] = {}
+    shape_by_pattern: dict[str, Shape] = {}
+    buckets: dict[str, set[str]] = defaultdict(set)
+
+    all_gids = set(candidate_rules_by_gid.keys())
+    for gid, g in skill_state.get("groups", {}).items():
+        if g.get("removed"):
+            continue
+        if gid in candidate_rules_by_gid or g.get("status") == "VERIFIED":
+            for _form, layout in _shapes_from_state_record(g):
+                pat = layout.pattern()
+                if pat in pattern_to_gid and pattern_to_gid[pat] != gid:
+                    # Identical pattern across distinct groups — should never occur after union-find
+                    continue
+                pattern_to_gid[pat] = gid
+                shape_by_pattern[pat] = layout
+                tpl = "".join(layout.literals)
+                skel = re.sub(collisions.NUM, "", tpl)
+                buckets[skel].add(pat)
+
+    failed_gids: dict[str, str] = {}
+    for _skel, pats in buckets.items():
+        if len(pats) < 2:
+            continue
+        pat_list = sorted(pats)
+        for i, pa in enumerate(pat_list):
+            ga = pattern_to_gid[pa]
+            for pb in pat_list[i + 1 :]:
+                gb = pattern_to_gid[pb]
+                if ga == gb:
+                    continue
+                if ga not in all_gids and gb not in all_gids:
+                    continue
+                samples = collisions.probes(shape_by_pattern[pa], shape_by_pattern[pb])
+                if samples is None:
+                    continue
+                # Check whether any probe sample matches BOTH regexes
+                ra = re.compile(pa)
+                rb = re.compile(pb)
+                if any(ra.search(s) and rb.search(s) for s in samples):
+                    if ga in all_gids:
+                        failed_gids[ga] = f"Regex overlap collision with {gb}"
+                    if gb in all_gids:
+                        failed_gids[gb] = f"Regex overlap collision with {ga}"
+    return failed_gids
+
+
+def commit_skill_answers(
+    *,
+    state_path: Any,
+    skill_state: dict[str, Any],
+    answers: dict[str, str],
+    holds: dict[str, str] | None = None,
+    origin: str = "worker_agent",
+    progress: ProgressReporter | None = None,
+) -> dict[str, Any]:
+    """Compile, .NET-verify, collision-check, and commit valid skill answers with partial recovery."""
+    groups = skill_state.get("groups", {})
+    now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    compiled: dict[str, dict[str, Any]] = {}
+    errors: dict[str, str] = {}
+    all_cases: list[dict[str, Any]] = []
+
+    for gid, en_text in sorted(answers.items()):
+        g = groups.get(gid)
+        if g is None or g.get("removed"):
+            errors[gid] = "Unknown or removed skill group ID"
+            continue
+        try:
+            res = compile_group_en_from_state_record(g, en_text)
+        except ValueError as exc:
+            errors[gid] = str(exc)
+            continue
+        # Check python_ok immediately
+        if not all(c["python_ok"] for c in res["cases"]):
+            errors[gid] = "Python regex match verification failed"
+            continue
+        compiled[gid] = {**res, "en_text": en_text}
+        all_cases.extend(res["cases"])
+
+    # Global collision check against existing VERIFIED + new candidate rules
+    if compiled:
+        col_errors = _check_global_skill_collisions(
+            skill_state,
+            {gid: info["compiled_rules"] for gid, info in compiled.items()},
+        )
+        for gid, reason in col_errors.items():
+            compiled.pop(gid, None)
+            errors[gid] = reason
+        if col_errors:
+            all_cases = [c for gid in compiled for c in compiled[gid]["cases"]]
+
+    # Authoritative local .NET batch verification
+    dotnet_ok_by_case: dict[str, bool] = {}
+    if all_cases:
+        batch = dotnet.run_batch(all_cases, progress=progress)
+        for c, row in zip(all_cases, batch["rows"], strict=True):
+            if c["groups"] is None:
+                ok = not row["success"]
+            else:
+                ok = (
+                    row["success"]
+                    and row["index"] == 0
+                    and row["length"] == len(c["text"].encode("utf-16le")) // 2
+                    and row["groups"] == c["groups"]
+                    and row["value"] == c["expected"]
+                )
+            dotnet_ok_by_case[str(c["id"])] = ok
+
+    verified_ids: list[str] = []
+    held_ids: list[str] = []
+    changed = False
+
+    for gid, info in compiled.items():
+        if not all(dotnet_ok_by_case.get(str(c["id"]), False) for c in info["cases"]):
+            errors[gid] = ".NET regex verification failed"
+            continue
+        g = groups[gid]
+        g["status"] = "VERIFIED"
+        g["en_text"] = info["en_text"]
+        g["compiled_rules"] = info["compiled_rules"]
+        g["origin"] = origin
+        g["hold_reason"] = ""
+        g["updated_at"] = now
+        verified_ids.append(gid)
+        changed = True
+
+    for gid, reason in sorted((holds or {}).items()):
+        g = groups.get(gid)
+        if g is None or g.get("removed") or gid in verified_ids:
+            continue
+        g["status"] = "HELD"
+        g["hold_reason"] = str(reason)[:500]
+        g["updated_at"] = now
+        held_ids.append(gid)
+        changed = True
+
+    if changed:
+        recompute_skill_summary(skill_state)
+        save_skill_state(state_path, skill_state)
+
+    return {
+        "verified": verified_ids,
+        "held": held_ids,
+        "errors": errors,
+        "summary": skill_state.get("summary", {}),
+    }

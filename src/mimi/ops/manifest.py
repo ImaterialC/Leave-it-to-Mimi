@@ -22,7 +22,11 @@ from .capacity import assign
 from .protocol import (
     AGENT_RULES,
     MAX_TOTAL,
+    MIXED_AGENT_RULES,
+    MIXED_RULES,
     RULES,
+    SKILL_AGENT_RULES,
+    SKILL_RULES,
     VERSION,
     atomic,
     decode,
@@ -31,6 +35,7 @@ from .protocol import (
     exact,
     identifier,
     packet_name,
+    packet_type,
     read,
     response_name,
     safe_path,
@@ -397,16 +402,32 @@ def verify_generation(
     return generation, packs, raw_packets, skipped
 
 
+def _rules_for(mode, group):
+    ptypes = {packet_type(pack) for pack in group}
+    if mode == "agent":
+        if ptypes == {"skill_effects"}:
+            return SKILL_AGENT_RULES
+        if "skill_effects" in ptypes:
+            return MIXED_AGENT_RULES
+        return AGENT_RULES
+    if ptypes == {"skill_effects"}:
+        return SKILL_RULES
+    if "skill_effects" in ptypes:
+        return MIXED_RULES
+    return RULES
+
+
 def freeze(cfg, identity, generation, mode, capacity, packs, packets, *, board=None, synthetic=False):
     run = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid4().hex[:12]
     directory = safe_path(root(cfg), "dispatch", run)
     external_jobs = agent_jobs_root(cfg) if mode == "agent" else None
     rules_path = "README_WORKER.md" if mode != "github" else "WORKER_RULES.md"
-    rules = (AGENT_RULES if mode == "agent" else RULES).encode("utf-8")
     workers = []
     helper = read(Path(__file__).with_name("protocol.py")) if mode != "github" else None
+    all_pack_types = sorted({packet_type(pack) for pack in packs})
     for index, group in enumerate(assign(packs, capacity), 1):
         worker = f"w{index:02}"
+        rules = _rules_for(mode, group).encode("utf-8")
         envelope = {"version": VERSION, "run_id": run, "worker_id": worker, "assignment_id": uuid4().hex}
         job = dict(envelope, profile=identity["profile"], rules_path=rules_path,
                    rules_sha256=digest(rules), return_=envelope)
@@ -430,6 +451,8 @@ def freeze(cfg, identity, generation, mode, capacity, packs, packets, *, board=N
     manifest = dict(identity, version=VERSION, run_id=run, generation=generation, mode=mode,
                     capacity=asdict(capacity), created_at=timestamp(), workers=workers, board=board,
                     synthetic=synthetic)
+    if all_pack_types != ["ordinary"]:
+        manifest["pack_types"] = all_pack_types
     if external_jobs is not None:
         manifest["agent_jobs_dir"] = str(external_jobs)
     raw = encode(manifest)

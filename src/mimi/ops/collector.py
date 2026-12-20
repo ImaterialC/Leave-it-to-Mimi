@@ -1,29 +1,40 @@
 """Observe deliveries, reconcile receipt history, and import only complete packs."""
 
+import json
 from pathlib import Path
 from sqlite3 import Error as SQLiteError
 from tempfile import TemporaryDirectory
 
-from mimi.db.store import WorkspaceStore
+from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.glossary_sync import open_workspace_readonly
+from mimi.progress import ProgressReporter
+from mimi.skill.state import load_skill_state, skill_state_path
+from mimi.skill.workflow import commit_skill_answers
 from mimi.workpack.binding import compute_binding_sha256
 from mimi.workpack.importer import import_responses
 
 from . import agent_job, github, zip_bundle
 from .manifest import agent_jobs_run_dir, binding, current, frozen_worker, root, target_state
-from .protocol import VERSION, decode, digest, response_digest
+from .protocol import VERSION, decode, digest, packet_type, response_digest
 
 
 def assignments(directory, manifest):
     return [frozen_worker(directory, worker) for worker in manifest["workers"]]
 
 
-def observe(cfg, directory, manifest, state, workers, *, details=False):
+def observe(cfg, directory, manifest, state, workers, *, details=False, include_partial=False):
     mode = manifest["mode"]
     if state["status"] in {"PREPARED", "CLOSED"} or not state.get("published"):
+        if include_partial:
+            return {}, {}, [], 0, [], {}
         return {}, {}, [], 0, []
     if mode == "agent":
         jobs_dir = agent_jobs_run_dir(cfg, directory, manifest)
+        if include_partial:
+            candidates, progress, partials = agent_job.observe(
+                directory, workers, details=details, jobs_dir=jobs_dir, include_partial=True,
+            )
+            return candidates, progress, [], 0, [], partials
         candidates, progress = agent_job.observe(directory, workers, details=details, jobs_dir=jobs_dir)
         return candidates, progress, [], 0, []
     if mode == "zip":
@@ -34,8 +45,12 @@ def observe(cfg, directory, manifest, state, workers, *, details=False):
             progress[job["worker_id"]] = {
                 "complete_packs": count, "delivery": "Returned and checked" if count else "Awaiting ZIP",
             }
+        if include_partial:
+            return candidates, progress, archives, ignored, diagnostics, {}
         return candidates, progress, archives, ignored, diagnostics
     candidates, progress = github.Board(cfg.ops.credential_name).observe(manifest, state, workers)
+    if include_partial:
+        return candidates, progress, [], 0, [], {}
     return candidates, progress, [], 0, []
 
 
@@ -122,6 +137,8 @@ def verify_pending(conn, manifest, identity, packs, receipts):
     for pid, (_, spec) in packs.items():
         if pid in receipts:
             continue
+        if packet_type(spec) == "skill_effects":
+            continue
         record = binding(conn, pid, identity, manifest["generation"])
         linked, targets = target_state(conn, pid, record, check_live=True)
         row = conn.execute("SELECT status FROM workpacks WHERE workpack_id = ?", (pid,)).fetchone()
@@ -133,14 +150,35 @@ def verify_pending(conn, manifest, identity, packs, receipts):
             raise ValueError(f"{pid}: local binding changed or workpack was imported externally")
 
 
-def collect(cfg, glossary, directory, manifest, manifest_sha, state, *, dry_run, require_all):
+def collect(
+    cfg,
+    glossary,
+    directory,
+    manifest,
+    manifest_sha,
+    state,
+    *,
+    dry_run,
+    require_all,
+    promote_clean=False,
+    include_partial=False,
+    progress: ProgressReporter | None = None,
+):
     if not state.get("published") or state["status"] == "CLOSED":
         raise ValueError("Only a published dispatch can be collected")
     identity = current(cfg, glossary)
     if any(manifest[key] != value for key, value in identity.items()):
         raise ValueError("Dispatch snapshot, profile or glossary changed. Close and dispatch again.")
     workers = assignments(directory, manifest)
-    candidates, progress, archives, ignored, diagnostics = observe(cfg, directory, manifest, state, workers)
+    if include_partial:
+        candidates, progress_map, archives, ignored, diagnostics, partials = observe(
+            cfg, directory, manifest, state, workers, details=True, include_partial=True,
+        )
+    else:
+        candidates, progress_map, archives, ignored, diagnostics = observe(
+            cfg, directory, manifest, state, workers,
+        )
+        partials = {}
     with open_workspace_readonly(cfg.workspace_db_path) as conn:
         conn.execute("BEGIN")
         packs, receipts, ready = inventory(conn, manifest, manifest_sha, candidates)
@@ -149,28 +187,124 @@ def collect(cfg, glossary, directory, manifest, manifest_sha, state, *, dry_run,
     missing = sorted(packs.keys() - receipts.keys() - ready.keys())
     result = {
         "committed": False, "ready": sorted(ready), "new_packs": [], "already_received": sorted(receipts),
-        "pending": missing, "cleanup_pending": [], "workers": progress, "ignored_archives": ignored,
-        "diagnostics": diagnostics, **counts,
+        "pending": missing, "cleanup_pending": [], "workers": progress_map, "ignored_archives": ignored,
+        "diagnostics": diagnostics, "skill_verified": 0, "skill_held": 0, "skill_errors": {},
+        "partial_ordinary_committed": False, **counts,
     }
     if require_all and missing:
         return 5, dict(result, next_action="Wait for or repair missing deliveries"), receipts
     if dry_run:
         return 0, dict(result, validation="pending", next_action="Run collect to apply ready packs"), receipts
-    if ready:
+
+    ready_ordinary = {pid: val for pid, val in ready.items() if packet_type(packs[pid][1]) != "skill_effects"}
+    ready_skill = {pid: val for pid, val in ready.items() if packet_type(packs[pid][1]) == "skill_effects"}
+    partial_ordinary = {
+        pid: info for pid, info in partials.items()
+        if pid not in receipts and pid not in ready and info["pack_type"] != "skill_effects" and info["reply"]["translations"]
+    }
+    partial_skill = {
+        pid: info for pid, info in partials.items()
+        if pid not in receipts and pid not in ready and info["pack_type"] == "skill_effects"
+    }
+
+    committed_packs = []
+    origin = f"worker_{manifest['mode']}"
+
+    if ready_ordinary:
         with TemporaryDirectory(prefix="stage-", dir=directory) as stage:
             staged = Path(stage)
-            for pid, (raw, _) in ready.items():
+            for pid, (raw, _) in ready_ordinary.items():
                 (staged / f"{pid}.response.json").write_bytes(raw)
             with WorkspaceStore(cfg.workspace_db_path) as store:
                 imported = import_responses(
                     store=store, responses_dir=staged, glossary=glossary, val_config=cfg.validation,
-                    origin=f"worker_{manifest['mode']}", promote_clean=False, expected_packs=set(ready),
-                    require_complete_packs=True, ops_receipts={pid: ctx for pid, (_, ctx) in ready.items()},
+                    origin=origin, promote_clean=promote_clean, expected_packs=set(ready_ordinary),
+                    require_complete_packs=True,
+                    ops_receipts={pid: ctx for pid, (_, ctx) in ready_ordinary.items()},
+                    allow_ops_promote=promote_clean,
                 )
             if imported.parse_errors:
                 return 5, dict(result, errors=imported.parse_errors,
                                next_action="Resolve strict import errors"), receipts
-        result.update(committed=True, new_packs=sorted(ready))
+        committed_packs.extend(sorted(ready_ordinary))
+
+    if partial_ordinary:
+        with TemporaryDirectory(prefix="stage-partial-", dir=directory) as stage:
+            staged = Path(stage)
+            for pid, info in partial_ordinary.items():
+                (staged / f"{pid}.response.json").write_bytes(info["raw"])
+            with WorkspaceStore(cfg.workspace_db_path) as store:
+                imported_p = import_responses(
+                    store=store, responses_dir=staged, glossary=glossary, val_config=cfg.validation,
+                    origin=origin, promote_clean=promote_clean, expected_packs=set(partial_ordinary),
+                    require_complete_packs=False, ops_receipts=None,
+                )
+            if imported_p.entries_imported > 0:
+                result["partial_ordinary_committed"] = True
+                result["committed"] = True
+
+    if ready_skill or partial_skill:
+        s_path = skill_state_path(cfg)
+        s_state = load_skill_state(s_path)
+        if s_state is None:
+            return 5, dict(result, errors=["Missing data/skill_effects/state.json"],
+                           next_action="Run auto-sync before collecting skill effects"), receipts
+        skill_answers = {}
+        skill_holds = {}
+        pack_item_ids = {}
+        for pid, (raw, _) in ready_skill.items():
+            obj = decode(raw)
+            ids = []
+            for item in obj["translations"]:
+                skill_answers[item["id"]] = item["en"]
+                ids.append(item["id"])
+            pack_item_ids[pid] = ids
+        for _pid, info in partial_skill.items():
+            for item in info["reply"]["translations"]:
+                skill_answers[item["id"]] = item["en"]
+            for gid, reason in info["holds"].items():
+                skill_holds[gid] = reason or "Held by worker"
+
+        sk_res = commit_skill_answers(
+            state_path=s_path,
+            skill_state=s_state,
+            answers=skill_answers,
+            holds=skill_holds,
+            origin=origin,
+            progress=progress,
+        )
+        verified_set = set(sk_res["verified"])
+        result["skill_verified"] = len(verified_set)
+        result["skill_held"] = len(sk_res["held"])
+        result["skill_errors"] = sk_res["errors"]
+        if verified_set or sk_res["held"]:
+            result["committed"] = True
+
+        # Persist ops_receipt in meta for complete skill packs whose items all verified cleanly
+        now = utc_now_iso()
+        skill_receipts_to_write = []
+        for pid, (_, ctx) in ready_skill.items():
+            ids = pack_item_ids.get(pid, [])
+            if ids and all(iid in verified_set for iid in ids):
+                rec = {k: v for k, v in ctx.items() if k != "key"}
+                rec.update(
+                    collected_at=now,
+                    pack_status="VALIDATED",
+                    pack_type="skill_effects",
+                    targets={iid: "VERIFIED" for iid in ids},
+                )
+                skill_receipts_to_write.append((ctx["key"], json.dumps(rec, ensure_ascii=False, sort_keys=True)))
+                committed_packs.append(pid)
+        if skill_receipts_to_write:
+            with WorkspaceStore(cfg.workspace_db_path) as store:
+                with store.transaction() as conn:
+                    conn.executemany(
+                        "INSERT OR IGNORE INTO meta(key, value) VALUES (?, ?)",
+                        skill_receipts_to_write,
+                    )
+
+    if committed_packs:
+        result.update(committed=True, new_packs=sorted(set(committed_packs)))
         try:
             with open_workspace_readonly(cfg.workspace_db_path) as conn:
                 _, receipts, _ = inventory(conn, manifest, manifest_sha, candidates)
@@ -178,12 +312,16 @@ def collect(cfg, glossary, directory, manifest, manifest_sha, state, *, dry_run,
         except (OSError, SQLiteError, ValueError, KeyError) as exc:
             return 5, dict(result, cleanup_pending=["Receipt refresh failed"],
                            diagnostics=[*diagnostics, str(exc)], next_action="Retry collection bookkeeping"), receipts
+    elif result["partial_ordinary_committed"]:
+        with open_workspace_readonly(cfg.workspace_db_path) as conn:
+            counts, _ = review(conn, receipts)
+
     cleanup = zip_bundle.archive_consumed(root(cfg), manifest["run_id"], archives, receipts)
     result.update(counts, cleanup_pending=cleanup)
     if cleanup:
         return 5, dict(result, next_action="Retry processed archive bookkeeping"), receipts
-    unresolved = counts["hard_flags"] or counts["soft_flags"] or any(
-        details.get("held") for details in progress.values()
+    unresolved = counts["hard_flags"] or counts["soft_flags"] or bool(result["skill_errors"]) or any(
+        details.get("held") for details in progress_map.values()
     )
     action = "Review flagged or held entries" if unresolved else (
         "Review imported drafts locally" if counts["drafts"] else

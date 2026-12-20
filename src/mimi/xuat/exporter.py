@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.progress import ProgressReporter, get_progress
 from mimi.workpack.binding import parse_json_unique_object
 
 from .archiver import (
@@ -162,6 +163,8 @@ def build_export_plans(
     allow_vertical_wrap: bool = False,
     verify_dotnet: bool = False,
     include_skill_action_regex: bool = False,
+    defer_manual_review_names: bool = False,
+    skill_state_path: Path | None = None,
 ) -> tuple[list[ExportFilePlan], int, list[str], OwnershipPlan]:
     """Compile eligible translations from mimi.db into deterministic Text/0_MasterDB/ plans.
 
@@ -178,6 +181,7 @@ def build_export_plans(
         pattern_rules=pattern_rules,
         verify_dotnet=verify_dotnet,
         include_skill_action_regex=include_skill_action_regex,
+        defer_manual_review_names=defer_manual_review_names,
     )
 
     cat_filter = set(categories) if categories else None
@@ -210,7 +214,7 @@ def build_export_plans(
         items = ownership_plan.items_by_file[rel_path]
         category, uid = ownership_plan.file_meta[rel_path]
         if cat_filter is not None and category not in cat_filter:
-            if not any(i.category in cat_filter for i in items):
+            if not any(i.category in cat_filter or bool(i.source_categories & cat_filter) for i in items):
                 continue
         if uid_filter is not None and uid not in uid_filter:
             continue
@@ -335,7 +339,7 @@ def build_export_plans(
         items = ownership_plan.items_by_file[rel_path]
         category, uid = ownership_plan.file_meta[rel_path]
         if cat_filter is not None and category not in cat_filter:
-            if not any(i.category in cat_filter for i in items):
+            if not any(i.category in cat_filter or bool(i.source_categories & cat_filter) for i in items):
                 continue
         if uid_filter is not None and uid not in uid_filter:
             continue
@@ -479,6 +483,105 @@ def build_export_plans(
             )
         )
 
+    # Merge verified Mimi skill-effect rules into the SAME per-character Units/<Unit>.txt & Z_Shared.txt files
+    if skill_state_path is not None and skill_state_path.is_file():
+        import json as _json
+
+        try:
+            skill_state = _json.loads(skill_state_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            skill_state = None
+        if isinstance(skill_state, dict) and isinstance(skill_state.get("groups"), dict):
+            unit_stems: dict[int, str] = {
+                int(r["unit_id"]): str(r["file_stem"])
+                for r in store.conn.execute("SELECT unit_id, file_stem FROM units").fetchall()
+            }
+            skills_by_file: dict[str, tuple[str, int | None, list[tuple[str, str, list[str]]]]] = {}
+            for g in sorted(
+                skill_state["groups"].values(),
+                key=lambda x: (
+                    int((x.get("skill_ids") or [0])[0]),
+                    str(x.get("group_id") or ""),
+                ),
+            ):
+                if g.get("removed") or g.get("status") != "VERIFIED":
+                    continue
+                compiled_rules = [str(r) for r in (g.get("compiled_rules") or ()) if str(r).strip()]
+                if not compiled_rules:
+                    continue
+                owners = [int(u) for u in (g.get("owner_units") or ())]
+                if len(owners) == 1:
+                    suid = owners[0]
+                    stem = unit_stems.get(suid, f"Unit_{suid}")
+                    srel = f"{UNITS_SUBDIR}/{stem}.txt"
+                    scat = "Units"
+                else:
+                    suid = None
+                    srel = SHARED_REL_PATH
+                    scat = "Shared"
+                ownership_plan.all_active_target_files.add(srel)
+                if cat_filter is not None and scat not in cat_filter and "Skills" not in cat_filter and "SkillEffects" not in cat_filter:
+                    continue
+                if uid_filter is not None and suid not in uid_filter:
+                    continue
+                gid = str(g["group_id"])
+                sha16 = str(g.get("group_content_sha256") or "")[:16]
+                bucket = skills_by_file.setdefault(srel, (scat, suid, []))
+                bucket[2].append((gid, sha16, compiled_rules))
+
+            plans_by_rel = {p.rel_path: p for p in plans}
+            for srel in sorted(skills_by_file):
+                scat, suid, entries_list = skills_by_file[srel]
+                existing_plan = plans_by_rel.get(srel)
+                if existing_plan is None:
+                    hdr = format_mimi_header(category=scat, tables=["skill_effects"], unit_id=suid)
+                    lines_buf: list[str] = [hdr, ""]
+                    tables_buf = ["skill_effects"]
+                    entry_cnt = 0
+                else:
+                    lines_buf = list(existing_plan.lines)
+                    tables_buf = sorted(set(existing_plan.tables) | {"skill_effects"})
+                    entry_cnt = existing_plan.entry_count
+                    if lines_buf and lines_buf[-1] != "":
+                        lines_buf.append("")
+
+                lines_buf.append("// --- Skill Effects (Whole-Popup Regex) ---")
+                seen_srules: set[str] = set()
+                added = 0
+                for gid, sha16, rule_lines in entries_list:
+                    for rline in rule_lines:
+                        if rline in seen_srules:
+                            continue
+                        seen_srules.add(rline)
+                        _check_output_guards(
+                            srel,
+                            (gid,),
+                            en_text=rline.split("=", 1)[1] if "=" in rline else "",
+                            rule_line=rline,
+                            source_text=None,
+                        )
+                        if sha16:
+                            lines_buf.append(f"// mimi:sk={gid}:{sha16}")
+                        lines_buf.append(rline)
+                        added += 1
+
+                if added == 0:
+                    continue
+                content = "\n".join(lines_buf) + "\n"
+                updated_plan = ExportFilePlan(
+                    rel_path=srel,
+                    category=scat,
+                    unit_id=suid,
+                    tables=tables_buf,
+                    lines=lines_buf,
+                    entry_count=entry_cnt + added,
+                    content=content,
+                    content_sha256=hashlib.sha256(content.encode("utf-8")).hexdigest(),
+                )
+                plans_by_rel[srel] = updated_plan
+
+            plans = [plans_by_rel[k] for k in sorted(plans_by_rel)]
+
     if violations:
         raise ExportValidationError(violations)
 
@@ -550,6 +653,10 @@ def export_translations(
     allow_vertical_wrap: bool = False,
     verify_dotnet: bool = False,
     include_skill_action_regex: bool = False,
+    defer_manual_review_names: bool = False,
+    skill_state_path: Path | None = None,
+    skip_unmanaged_scan: bool = False,
+    progress: ProgressReporter | None = None,
 ) -> ExportResult:
     """Export translations to dry-run preview, staging, or full Text/0_MasterDB/ apply.
 
@@ -577,6 +684,8 @@ def export_translations(
         allow_vertical_wrap=allow_vertical_wrap,
         verify_dotnet=verify_dotnet,
         include_skill_action_regex=include_skill_action_regex,
+        defer_manual_review_names=defer_manual_review_names,
+        skill_state_path=skill_state_path,
     )
     run_id = _make_run_id()
     total_entries = sum(p.entry_count for p in plans)
@@ -584,14 +693,18 @@ def export_translations(
 
     skipped_invalid: list[str] = []
     dup_cands, skipped_restored = (
-        find_duplicate_lines(
-            store=store,
-            tl_text_dir=tl_text_dir,
-            managed_keys=projected_keys,
-            skipped_invalid=skipped_invalid,
+        ([], 0)
+        if (skip_unmanaged_scan and retire_mode == "none")
+        else (
+            find_duplicate_lines(
+                store=store,
+                tl_text_dir=tl_text_dir,
+                managed_keys=projected_keys,
+                skipped_invalid=skipped_invalid,
+            )
+            if tl_text_dir.is_dir()
+            else ([], 0)
         )
-        if tl_text_dir.is_dir()
-        else ([], 0)
     )
     warnings.extend(f"Invalid UTF-8, excluded from retirement: {rel}" for rel in skipped_invalid)
     dup_identical = sum(1 for c in dup_cands if c.is_identical)
@@ -845,19 +958,22 @@ def export_translations(
     # Execute atomic managed writes (direct os.replace call keeps fault-injection hooks working)
     now = utc_now_iso()
     written_meta: list[tuple[str, str, int | None, str, int, str, str, str]] = []
-    for p in plans:
-        dest = tl_text_dir / p.rel_path
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        tmp = dest.with_name(f".{dest.name}.mimi.tmp")
-        try:
-            tmp.write_bytes(p.content.encode("utf-8"))
-            os.replace(tmp, dest)
-        except BaseException:
-            tmp.unlink(missing_ok=True)
-            raise
-        written_meta.append(
-            (p.rel_path, p.category, p.unit_id, p.content_sha256, p.entry_count, run_id, now, min_status.upper())
-        )
+    prog = get_progress(progress)
+    with prog.bar("Writing 0_MasterDB files", len(plans), unit="files") as bar:
+        for p in plans:
+            bar.update(1)
+            dest = tl_text_dir / p.rel_path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            tmp = dest.with_name(f".{dest.name}.mimi.tmp")
+            try:
+                tmp.write_bytes(p.content.encode("utf-8"))
+                os.replace(tmp, dest)
+            except BaseException:
+                tmp.unlink(missing_ok=True)
+                raise
+            written_meta.append(
+                (p.rel_path, p.category, p.unit_id, p.content_sha256, p.entry_count, run_id, now, min_status.upper())
+            )
 
     # Prune verified orphans
     orphans_pruned = 0

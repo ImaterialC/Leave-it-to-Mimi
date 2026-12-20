@@ -4,6 +4,8 @@ import json
 import shutil
 import subprocess
 
+from mimi.progress import ProgressReporter, get_progress
+
 SENTINEL = "かな►％"
 TIMEOUT_MS = 250
 DEADLINE = 60
@@ -24,17 +26,19 @@ $out = @{echo=$data.echo; runtime=[Environment]::Version.ToString()
 """
 
 
-def run_batch(cases):
+def run_batch(cases, *, progress: ProgressReporter | None = None):
     host = shutil.which("pwsh") or shutil.which("powershell")
     if not host:
         raise ValueError("NO_DOTNET_HOST")
     payload = dict(echo=SENTINEL, cases=cases, ms=TIMEOUT_MS)
     cmd = base64.b64encode(SCRIPT.encode("utf-16le")).decode("ascii")
-    result = subprocess.run(
-        [host, "-NoProfile", "-NonInteractive", "-EncodedCommand", cmd],
-        input=base64.b64encode(json.dumps(payload, ensure_ascii=False).encode()),
-        capture_output=True, check=True, timeout=DEADLINE,
-    )
+    prog = get_progress(progress)
+    with prog.stage(f"Verifying .NET skill regexes ({len(cases)} checks)"):
+        result = subprocess.run(
+            [host, "-NoProfile", "-NonInteractive", "-EncodedCommand", cmd],
+            input=base64.b64encode(json.dumps(payload, ensure_ascii=False).encode()),
+            capture_output=True, check=True, timeout=DEADLINE,
+        )
     data = json.loads(base64.b64decode(result.stdout.strip(), validate=True).decode("utf-8"))
     if not isinstance(data, dict) or data.get("echo") != SENTINEL:
         raise ValueError("TRANSPORT")

@@ -77,3 +77,144 @@ def review(p, sid, columns):
             if row["tag"] == "radius" and row["decision"] == "emit":
                 row["basis"] += ", one shared field radius on slot 3"
     return clauses, annotations, evidence
+
+
+def _nonzero_num(value):
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        if value == 0:
+            return None
+        return int(value) if float(value).is_integer() else round(float(value), 4)
+    return None
+
+
+def _extract_single_popup_facts(popup):
+    """Extract compact, non-zero DB action facts for any playable skill popup (non-pilot general path)."""
+    cast_raw = popup.get("skill_cast_time")
+    cast_time = _nonzero_num(cast_raw) if cast_raw is not None and cast_raw > 0 else None
+
+    slot_by_action_id = {
+        int(o["action_id"]): int(o["slot_index"])
+        for o in popup.get("occurrences", ())
+        if int(o.get("action_id") or 0) > 0
+    }
+    actions = []
+    for o in popup.get("occurrences", ()):
+        vis = str(o.get("visibility") or "")
+        params = o.get("action_params") or {}
+        if vis not in ("VISIBLE", "HIDDEN_EMPTY_DESC"):
+            continue
+        atype = params.get("action_type")
+        slot = int(o["slot_index"])
+        fact = {"slot": slot, "type": int(atype) if atype is not None else 0}
+        if vis == "HIDDEN_EMPTY_DESC":
+            fact["hidden"] = True
+
+        dep_id = int(o.get("depend_action_id") or 0)
+        if dep_id > 0:
+            fact["depend_slot"] = slot_by_action_id.get(dep_id, dep_id)
+
+        details = [
+            _nonzero_num(params.get(f"action_detail_{i}"))
+            for i in (1, 2, 3)
+        ]
+        clean_details = [d for d in details if d is not None]
+        if clean_details:
+            fact["detail"] = clean_details
+
+        dur_idx = DURATION.get(fact["type"])
+        if dur_idx is not None:
+            dur = _nonzero_num(params.get(f"action_value_{dur_idx}"))
+            if dur is not None and dur > 0:
+                fact["duration"] = dur
+        rad_idx = RADIUS.get(fact["type"])
+        if rad_idx is not None:
+            rad = _nonzero_num(params.get(f"action_value_{rad_idx}"))
+            if rad is not None and rad > 0:
+                fact["radius"] = rad
+
+        trange = _nonzero_num(params.get("target_range"))
+        if trange is not None and trange > 0:
+            fact["range"] = trange
+        tarea = _nonzero_num(params.get("target_area"))
+        if tarea is not None and tarea > 0:
+            fact["area"] = tarea
+
+        # Non-zero action_value_1..7 excluding already-labeled duration/radius slots
+        used_val_idxs = {idx for idx in (dur_idx, rad_idx) if idx is not None}
+        values = {}
+        for i in range(1, 8):
+            if i in used_val_idxs:
+                continue
+            v = _nonzero_num(params.get(f"action_value_{i}"))
+            if v is not None:
+                values[f"v{i}"] = v
+        if values:
+            fact["values"] = values
+
+        if vis == "HIDDEN_EMPTY_DESC" and not any(
+            k in fact for k in ("depend_slot", "detail", "duration", "radius", "range", "values")
+        ):
+            continue
+        actions.append(fact)
+
+    return {"cast_time": cast_time, "actions": actions}
+
+
+def extract_skill_group_metadata(members):
+    """Extract agreed non-zero DB metadata across all popups in a canonical lookup group.
+
+    Works across all 1,345 playable groups without hitting pilot_specs.OWNERS.
+    Any field disputed across shared owners (e.g., differing cast times or timers) is omitted
+    and recorded in ``omitted_disputed`` so shared rules never hardcode unit-specific numbers.
+    """
+    if not members:
+        return {"cast_time": None, "actions": [], "omitted_disputed": []}
+
+    per_member = [_extract_single_popup_facts(p) for p in members]
+    omitted_disputed = set()
+
+    # Cast time: emit only if every owner agrees on the same positive cast time
+    cast_vals = [m["cast_time"] for m in per_member]
+    distinct_casts = set(cast_vals)
+    if len(distinct_casts) == 1:
+        agreed_cast = cast_vals[0]
+    else:
+        agreed_cast = None
+        if any(c is not None for c in cast_vals):
+            omitted_disputed.add("cast_time")
+
+    # Align actions by slot index; intersect values when shared across >1 popup
+    if len(per_member) == 1:
+        agreed_actions = per_member[0]["actions"]
+    else:
+        by_slot_all = [
+            {a["slot"]: a for a in m["actions"]}
+            for m in per_member
+        ]
+        common_slots = sorted(set(by_slot_all[0]).intersection(*by_slot_all[1:]))
+        agreed_actions = []
+        for slot in common_slots:
+            entries = [m_map[slot] for m_map in by_slot_all]
+            base = {"slot": slot}
+            if len({e["type"] for e in entries}) == 1:
+                base["type"] = entries[0]["type"]
+            if all(e.get("hidden") for e in entries):
+                base["hidden"] = True
+            for key in ("depend_slot", "detail", "duration", "radius", "range", "area", "values"):
+                vals = [e.get(key) for e in entries]
+                first = vals[0]
+                if first is not None and all(v == first for v in vals[1:]):
+                    base[key] = first
+                elif any(v is not None for v in vals):
+                    omitted_disputed.add(f"slot{slot}.{key}")
+            agreed_actions.append(base)
+
+    return {
+        "cast_time": agreed_cast,
+        "actions": agreed_actions,
+        "omitted_disputed": sorted(omitted_disputed),
+    }
