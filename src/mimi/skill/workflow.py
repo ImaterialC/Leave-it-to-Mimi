@@ -172,6 +172,8 @@ def build_skill_workpacks(
     *,
     glossary: GlossaryBundle | GlossarySnapshot | None = None,
     unit_ids: list[int] | None = None,
+    priority_unit_ids: list[int] | None = None,
+    exclude_group_ids: set[str] | None = None,
     max_packs: int | None = None,
     pack_size: int = SKILL_PACK_DEFAULT_SIZE,
     generation_tag: str = "sk01",
@@ -179,6 +181,8 @@ def build_skill_workpacks(
     """Build lean, unit-grouped skill_effects packet specs & encoded JSON bytes for ops dispatch."""
     groups = skill_state.get("groups", {})
     unit_filter = set(unit_ids) if unit_ids else None
+    prio_units = set(priority_unit_ids or ())
+    excluded = exclude_group_ids or set()
 
     pending: list[dict[str, Any]] = []
     for g in groups.values():
@@ -186,29 +190,14 @@ def build_skill_workpacks(
             continue
         if g.get("status") not in ("PENDING", "STALE"):
             continue
+        if str(g["group_id"]) in excluded:
+            continue
         if unit_filter is not None and not (set(g.get("owner_units") or ()) & unit_filter):
             continue
         pending.append(g)
 
-    # Sort single-unit skills first (grouped by unit_id), then shared skills
-    pending.sort(
-        key=lambda g: (
-            len(g.get("owner_units") or ()) > 1,
-            int(g.get("primary_unit_id") or 0),
-            int((g.get("skill_ids") or [0])[0]),
-            str(g["group_id"]),
-        )
-    )
-
     if not pending:
         return [], {}
-
-    # Bucket by unit (or "Shared") and split cleanly into lean packs
-    buckets: dict[tuple[bool, int], list[dict[str, Any]]] = defaultdict(list)
-    for g in pending:
-        is_shared = len(g.get("owner_units") or ()) > 1
-        key = (is_shared, 0 if is_shared else int(g.get("primary_unit_id") or 0))
-        buckets[key].append(g)
 
     raw_chunks: list[tuple[str, list[dict[str, Any]]]] = []
     cur_label = ""
@@ -223,26 +212,65 @@ def build_skill_workpacks(
             cur_chars = 0
             cur_label = ""
 
-    for (is_shared, uid), members in sorted(buckets.items()):
-        bucket_label = "shared" if is_shared else f"u{uid}"
-        # Keep small single-unit skills packed together up to pack_size without splitting a unit mid-way if avoidable
-        if cur_chunk and (
-            is_shared != (cur_label == "shared")
-            or len(cur_chunk) + len(members) > pack_size
-            or cur_chars + sum(len(str(m["jp_popup"])) for m in members) > SKILL_PACK_MAX_JP_CHARS
-        ):
-            _flush()
-        for m in members:
+    if unit_filter is not None:
+        # Targeted character mode: pack a unit's single-unit and shared skills together cohesively
+        pending.sort(
+            key=lambda g: (
+                len(g.get("owner_units") or ()) > 1,
+                int(g.get("primary_unit_id") or 0),
+                int((g.get("skill_ids") or [0])[0]),
+                str(g["group_id"]),
+            )
+        )
+        target_label = f"u{next(iter(unit_filter))}" if len(unit_filter) == 1 else "units"
+        for m in pending:
             mlen = len(str(m["jp_popup"]))
             if cur_chunk and (len(cur_chunk) >= pack_size or cur_chars + mlen > SKILL_PACK_MAX_JP_CHARS):
                 _flush()
-            if not cur_label:
-                cur_label = bucket_label
-            elif cur_label != bucket_label:
-                cur_label = "units"
+            cur_label = target_label
             cur_chunk.append(m)
             cur_chars += mlen
-    _flush()
+        _flush()
+    else:
+        # Sort priority units first, then single-unit skills (by unit_id), then shared skills
+        pending.sort(
+            key=lambda g: (
+                len(g.get("owner_units") or ()) > 1,
+                0 if int(g.get("primary_unit_id") or 0) in prio_units else 1,
+                int(g.get("primary_unit_id") or 0),
+                int((g.get("skill_ids") or [0])[0]),
+                str(g["group_id"]),
+            )
+        )
+
+        # Bucket by unit (or "Shared") and split cleanly into lean packs
+        buckets: dict[tuple[bool, int, int], list[dict[str, Any]]] = defaultdict(list)
+        for g in pending:
+            is_shared = len(g.get("owner_units") or ()) > 1
+            p_uid = 0 if is_shared else int(g.get("primary_unit_id") or 0)
+            p_rank = 0 if (not is_shared and p_uid in prio_units) else 1
+            buckets[(is_shared, p_rank, p_uid)].append(g)
+
+        for (is_shared, _prank, uid), members in sorted(buckets.items()):
+            bucket_label = "shared" if is_shared else f"u{uid}"
+            # Keep small single-unit skills packed together up to pack_size without splitting a unit mid-way if avoidable
+            if cur_chunk and (
+                is_shared != (cur_label == "shared")
+                or len(cur_chunk) + len(members) > pack_size
+                or cur_chars + sum(len(str(m["jp_popup"])) for m in members) > SKILL_PACK_MAX_JP_CHARS
+            ):
+                _flush()
+            for m in members:
+                mlen = len(str(m["jp_popup"]))
+                if cur_chunk and (len(cur_chunk) >= pack_size or cur_chars + mlen > SKILL_PACK_MAX_JP_CHARS):
+                    _flush()
+                if not cur_label:
+                    cur_label = bucket_label
+                elif cur_label != bucket_label:
+                    cur_label = "units"
+                cur_chunk.append(m)
+                cur_chars += mlen
+        _flush()
 
     if max_packs is not None and max_packs > 0:
         raw_chunks = raw_chunks[:max_packs]

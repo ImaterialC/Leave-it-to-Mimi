@@ -26,7 +26,7 @@ from mimi.skill.state import (
     sync_skill_state,
 )
 from mimi.skill.workflow import build_skill_workpacks
-from mimi.workpack.materialize import materialize_v3_reserved_names
+from mimi.workpack.materialize import V3_DETERMINISTIC_ORIGIN, materialize_v3_reserved_names
 from mimi.workpack.splitter import split_workpacks
 from mimi.xuat.archiver import (
     list_archive_runs,
@@ -286,7 +286,37 @@ def auto_start(
 
     identity = manifest.current(cfg, glossary)
 
-    # 1. Ordinary packs from remaining Mimi-only delta
+    # Identify characters that already have partial Mimi progress so cohesive auto_start finishes them first
+    in_progress_units: list[int] = []
+    if categories is None and unit_ids is None:
+        prog_uids: set[int] = set()
+        for g in (skill_state.get("groups") or {}).values():
+            if g.get("removed") or g.get("status") != "VERIFIED":
+                continue
+            owners = [int(u) for u in (g.get("owner_units") or ())]
+            if len(owners) == 1:
+                prog_uids.add(owners[0])
+        if cfg.workspace_db_path.is_file():
+            with open_workspace_readonly(cfg.workspace_db_path) as ro:
+                for r in ro.execute(
+                    """
+                    SELECT DISTINCT e.primary_unit_id
+                    FROM entries e
+                    JOIN translations t ON t.entry_id = e.entry_id
+                    WHERE e.presence_status = 'ACTIVE'
+                      AND e.primary_unit_id IS NOT NULL
+                      AND t.status IN ('REVIEWED', 'APPROVED')
+                      AND COALESCE(t.origin, '') NOT IN ('seed', '', ?)
+                      AND t.source_sha256 = e.source_sha256
+                      AND COALESCE(t.en_text, '') != ''
+                    """,
+                    (V3_DETERMINISTIC_ORIGIN,),
+                ).fetchall():
+                    prog_uids.add(int(r["primary_unit_id"]))
+        in_progress_units = sorted(prog_uids)
+
+    # 1. Ordinary packs from remaining Mimi-only delta (character-first when no category filter is set)
+    ord_unit_ids: list[int] = []
     if ord_quota > 0:
         entry_limit = ord_quota * initial_cap.split.max_entries_per_batch
         with WorkspaceStore(cfg.workspace_db_path) as store:
@@ -302,6 +332,8 @@ def auto_start(
                 pattern_rules_path=cfg.pattern_rules_path,
                 exclude_mimi_done=True,
                 fail_on_v2_term_overflow=True,
+                unit_first=(categories is None),
+                priority_unit_ids=in_progress_units or None,
                 progress=progress,
             )
         if split_res.workpacks_created > 0:
@@ -310,21 +342,64 @@ def auto_start(
                 gen, ord_packs, ord_packets, _skipped = manifest.verify_generation(
                     conn, cfg, glossary, identity, limit=ord_quota,
                 )
+                seen_ouids: set[int] = set()
+                for p in ord_packs:
+                    wrow = conn.execute(
+                        "SELECT unit_id FROM workpacks WHERE workpack_id = ?",
+                        (p["workpack_id"],),
+                    ).fetchone()
+                    if wrow is not None and wrow["unit_id"] is not None:
+                        ouid = int(wrow["unit_id"])
+                        if ouid not in seen_ouids:
+                            seen_ouids.add(ouid)
+                            ord_unit_ids.append(ouid)
             generation_label = gen
             selected_packs.extend(ord_packs)
             selected_packets.update(ord_packets)
 
-    # If ordinary produced fewer packs than budgeted, give remaining slots to skill effects
+    # If ordinary produced fewer packs than budgeted, give remaining slots to skill effects.
+    # Pair skills with the exact character(s) chosen in ord_packs first (including shared skills they own).
     remaining_slots = pack_budget - len(selected_packs)
     if want_skills and remaining_slots > 0:
         target_sk_packs = max(skill_quota, remaining_slots)
-        sk_specs, sk_packets = build_skill_workpacks(
-            skill_state,
-            glossary=glossary,
-            unit_ids=unit_ids,
-            max_packs=target_sk_packs,
-            generation_tag=generation_label,
-        )
+        if unit_ids is not None:
+            sk_specs, sk_packets = build_skill_workpacks(
+                skill_state,
+                glossary=glossary,
+                unit_ids=unit_ids,
+                max_packs=target_sk_packs,
+                generation_tag=generation_label,
+            )
+        elif ord_unit_ids:
+            sk_specs, sk_packets = build_skill_workpacks(
+                skill_state,
+                glossary=glossary,
+                unit_ids=ord_unit_ids,
+                max_packs=target_sk_packs,
+                generation_tag=generation_label,
+            )
+            if len(sk_specs) < target_sk_packs:
+                picked_gids = {eid for sp in sk_specs for eid in sp["entry_ids"]}
+                extra_specs, extra_packets = build_skill_workpacks(
+                    skill_state,
+                    glossary=glossary,
+                    unit_ids=None,
+                    priority_unit_ids=in_progress_units or None,
+                    exclude_group_ids=picked_gids,
+                    max_packs=target_sk_packs - len(sk_specs),
+                    generation_tag=generation_label,
+                )
+                sk_specs.extend(extra_specs)
+                sk_packets.update(extra_packets)
+        else:
+            sk_specs, sk_packets = build_skill_workpacks(
+                skill_state,
+                glossary=glossary,
+                unit_ids=None,
+                priority_unit_ids=in_progress_units or None,
+                max_packs=target_sk_packs,
+                generation_tag=generation_label,
+            )
         selected_packs.extend(sk_specs)
         selected_packets.update(sk_packets)
 
@@ -367,7 +442,13 @@ def auto_start(
         jobs_root = manifest.agent_jobs_run_dir(cfg, directory, run)
         job_dir = jobs_root / run["workers"][0]["worker_id"]
         ptypes = sorted({str(p.get("pack_type") or "ordinary") for p in run["workers"][0]["packs"]})
-        prompt_text = agent_job.prompt(run["run_id"], run["workers"][0]["worker_id"], job_dir=job_dir, pack_types=ptypes)
+        prompt_text = agent_job.prompt(
+            run["run_id"],
+            run["workers"][0]["worker_id"],
+            job_dir=job_dir,
+            pack_types=ptypes,
+            project_root=cfg.project_root,
+        )
         result["job_dir"] = str(job_dir)
         result["prompt_file"] = str(job_dir / "PROMPT.txt")
         if len(run["workers"]) == 1:

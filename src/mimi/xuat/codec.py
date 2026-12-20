@@ -7,6 +7,8 @@ import shutil
 import subprocess
 from dataclasses import dataclass
 
+from .lookup_forms import strip_dotnet_whitespace
+
 MIMI_MANAGED_PREFIX = "// [mimi:managed]"
 
 _LINE_SPLIT_RE = re.compile(r"\r\n|\n|\r")
@@ -293,11 +295,14 @@ def escape_xuat_field(text: str, *, is_key: bool) -> str:
     """Encode a decoded string safely for a standard XUAT Key=Value line.
 
     Aligns with Kevga TextHelper.ReadTranslationLineAndDecode + Rule 01 (%3D for '=').
+    Trims outer .NET whitespace on literal keys (matched via XUnity 4-form trimmed lookup)
+    so raw leading/trailing tabs or spaces from MasterDB never leak onto exported LHS keys.
     Rejects '//' (which TextHelper strips as an inline comment and cannot round-trip).
-    Leaves literal tab untouched because TextHelper does not decode '\\t'.
+    Leaves internal literal tab untouched because TextHelper does not decode '\\t'.
     """
     _check_no_lone_surrogates(text)
     if is_key:
+        text = strip_dotnet_whitespace(text)
         if not text:
             raise XuatCodecError("XUAT key cannot be empty")
         if text.startswith("//") or text.startswith("#") or _REGEX_PREFIX_RE.match(text):
@@ -409,7 +414,9 @@ def format_xuat_regex_line(kind: str, pattern: str, replacement: str) -> str:
     if "\n" in enc_pat or "\r" in enc_pat or "\n" in enc_rep or "\r" in enc_rep:
         raise XuatCodecError("Formatted regex line must be strictly single-line")
 
-    line = f'{k}:"{enc_pat}"="{enc_rep}"'
+    needs_rhs_quotes = ('"' in enc_rep) or enc_rep.startswith(f"{k}:")
+    rhs = f'"{enc_rep}"' if needs_rhs_quotes else enc_rep
+    line = f'{k}:"{enc_pat}"={rhs}'
     parsed = parse_xuat_line(line, 1)
     if parsed.kind != "regex" or parsed.regex_kind != k:
         raise XuatCodecError(f"Formatted regex failed round-trip parse: {parsed.error}")

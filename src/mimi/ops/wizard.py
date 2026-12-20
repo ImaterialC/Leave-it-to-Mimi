@@ -126,7 +126,12 @@ def publish(cfg, directory, run, state):
     workers = collector.assignments(directory, run)
     try:
         if run["mode"] == "agent":
-            agent_job.publish(directory, workers, jobs_dir=manifest.agent_jobs_run_dir(cfg, directory, run))
+            agent_job.publish(
+                directory,
+                workers,
+                jobs_dir=manifest.agent_jobs_run_dir(cfg, directory, run),
+                project_root=cfg.project_root,
+            )
             changes = {}
         elif run["mode"] == "zip":
             changes = {"artifacts": zip_bundle.publish(directory, workers)}
@@ -606,10 +611,16 @@ def start(cfg, glossary, args):
         if not getattr(args, "as_json", False):
             copied = None
             if len(run["workers"]) == 1:
-                prompt_text = agent_job.prompt(run["run_id"], run["workers"][0]["worker_id"], job_dir=job_dirs[0])
+                prompt_text = agent_job.prompt(
+                    run["run_id"], run["workers"][0]["worker_id"], job_dir=job_dirs[0], project_root=cfg.project_root,
+                )
                 copied = agent_job.copy_to_clipboard(prompt_text)
                 result["clipboard_copied"] = copied
-            print(agent_job.format_handoff(directory, run, clipboard_copied=copied, jobs_dir=jobs_root))
+            print(
+                agent_job.format_handoff(
+                    directory, run, clipboard_copied=copied, jobs_dir=jobs_root, project_root=cfg.project_root,
+                )
+            )
     return 0, result
 
 

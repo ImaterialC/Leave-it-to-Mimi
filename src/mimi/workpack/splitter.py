@@ -45,6 +45,13 @@ from .v3_batching import (
 )
 
 _BACKTICK_RUN_RE = re.compile(r"`+")
+_UNIT_CATEGORY_PRIORITY: dict[str, int] = {
+    "Character": 0,
+    "Skills": 1,
+    "UniqueEquipment": 2,
+    "HomeScreen": 3,
+    "GuildHouse": 4,
+}
 
 
 @dataclass(slots=True)
@@ -366,6 +373,8 @@ def split_workpacks(
     parent_workpack_ids: Sequence[str] | None = None,
     fail_on_v2_term_overflow: bool = False,
     exclude_mimi_done: bool = False,
+    unit_first: bool = False,
+    priority_unit_ids: Sequence[int] | None = None,
     progress: ProgressReporter | None = None,
 ) -> SplitResult:
     """Split target DB entries into immutable, snapshot-bound JSON + Web AI .prompt.md packs."""
@@ -518,6 +527,22 @@ def split_workpacks(
     skipped_skill_action_regex = 0
     skipped_reserved_name_entries = 0
     planned_batches: list[dict[str, Any]] = []
+    prio_units = set(priority_unit_ids or ())
+
+    def _group_bucket_sort_key(grp_key: tuple[str, int | None, str]) -> tuple[Any, ...]:
+        cat, uid, grp_label = grp_key
+        if not unit_first:
+            return (cat, grp_label)
+        if uid is not None:
+            return (
+                0,
+                0 if uid in prio_units else 1,
+                uid,
+                _UNIT_CATEGORY_PRIORITY.get(cat, 50),
+                cat,
+                grp_label,
+            )
+        return (1, 0, 0, 0, cat, grp_label)
 
     if is_v3:
         assert isinstance(glossary, GlossarySnapshot)
@@ -557,7 +582,7 @@ def split_workpacks(
         # Apply --limit at atomic bundle boundaries
         ordered_v3_groups: list[tuple[tuple[str, int | None, str], list[list[PreparedV3Item]]]] = []
         remaining: int | None = limit
-        for grp_key in sorted(v3_bundles_by_group.keys(), key=lambda x: (x[0], x[2])):
+        for grp_key in sorted(v3_bundles_by_group.keys(), key=_group_bucket_sort_key):
             rg_dict = v3_bundles_by_group[grp_key]
             selected_bundles: list[list[PreparedV3Item]] = []
             for rgk in sorted(rg_dict.keys(), key=_group_sort_key):
@@ -723,7 +748,7 @@ def split_workpacks(
 
         ordered_group_bundles: list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]] = []
         remaining = limit
-        for grp_key in sorted(bundles_by_group.keys(), key=lambda x: (x[0], x[2])):
+        for grp_key in sorted(bundles_by_group.keys(), key=_group_bucket_sort_key):
             rg_dict = bundles_by_group[grp_key]
             selected_bundles_v2: list[list[dict[str, Any]]] = []
             for rgk in sorted(rg_dict.keys(), key=_group_sort_key):

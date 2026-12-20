@@ -424,7 +424,16 @@ def check_skill_answer(entry, answer, meta, *, protected=False, glossary=None):
         raise ValueError(f"Missing dynamic placeholder(s): {', '.join(f'{{{i}}}' for i in missing)}")
 
     # Build .NET replacement & check Python re + generate .NET cases
-    replacement = SKILL_CAPTURE_RE.sub(lambda m: "${" + m.group(1) + "}", answer.replace("$", "$$"))
+    escaped_answer = answer.replace("$", "$$")
+    replacement = SKILL_CAPTURE_RE.sub(
+        lambda m: (
+            f"${{{m.group(1)}}}"
+            if escaped_answer[m.end() : m.end() + 1].isascii()
+            and escaped_answer[m.end() : m.end() + 1].isdigit()
+            else f"${m.group(1)}"
+        ),
+        escaped_answer,
+    )
     cases = []
     if meta:
         for pinfo in meta.get("patterns", ()):

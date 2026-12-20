@@ -15,6 +15,7 @@ from mimi.extract.glossary_v3_candidates import (
     summarize_v3_key_name_constraints,
 )
 from mimi.extract.relations import UNIT_CONSOLIDATED_TABLES
+from mimi.workpack.materialize import V3_DETERMINISTIC_ORIGIN
 
 from .lookup_forms import compute_four_forms
 from .patterns import PatternPreflightResult, PatternRule, preflight_pattern_rules
@@ -89,6 +90,7 @@ class RoutedItem:
     entry_ids: list[str] = field(default_factory=list)
     pattern_rule: PatternRule | None = None
     source_categories: frozenset[str] = field(default_factory=frozenset)
+    is_deterministic_only: bool = False
 
 
 @dataclass(slots=True)
@@ -168,6 +170,7 @@ def resolve_corpus_ownership(
     include_skill_action_regex: bool = False,
     snapshot_info: WorkspaceSnapshotInfo | None = None,
     defer_manual_review_names: bool = False,
+    populated_skill_units: set[int] | None = None,
 ) -> OwnershipPlan:
     """Compute corpus-wide key-level routing over ALL active DB entries + hard-fail conflict gate."""
     active_snap = snapshot_info if snapshot_info is not None else inspect_latest_workspace_snapshot(store)
@@ -458,6 +461,9 @@ def resolve_corpus_ownership(
                 en_text=chosen_en,
                 entry_ids=[str(r["entry_id"]) for r in eligible],
                 source_categories=frozenset(str(r["category"]) for r in eligible),
+                is_deterministic_only=all(
+                    str(r.get("tl_origin") or "") == V3_DETERMINISTIC_ORIGIN for r in eligible
+                ),
             )
         )
 
@@ -514,11 +520,40 @@ def resolve_corpus_ownership(
                 en_text=distinct_ens[0],
                 entry_ids=[str(r["entry_id"]) for r in eligible],
                 source_categories=frozenset(str(r["category"]) for r in eligible),
+                is_deterministic_only=all(
+                    str(r.get("tl_origin") or "") == V3_DETERMINISTIC_ORIGIN for r in eligible
+                ),
             )
         )
 
     if conflicts:
         raise ExportConflictError(conflicts)
+
+    # Fold standalone auto-materialized glossary_v3_deterministic unit names into Z_Shared.txt
+    # until the unit has real translated content or verified single-unit skill effects.
+    skill_units = populated_skill_units or set()
+    sparse_unit_paths: list[str] = []
+    for rel_path, items in items_by_file.items():
+        if not rel_path.startswith(f"{UNITS_SUBDIR}/"):
+            continue
+        _cat, uid = file_meta.get(rel_path, ("Units", None))
+        if uid is not None and uid in skill_units:
+            continue
+        if items and all(it.kind == "literal" and it.is_deterministic_only for it in items):
+            sparse_unit_paths.append(rel_path)
+
+    if sparse_unit_paths:
+        file_meta[SHARED_REL_PATH] = ("Shared", None)
+        plan.all_active_target_files.add(SHARED_REL_PATH)
+        for rel_path in sparse_unit_paths:
+            moved = items_by_file.pop(rel_path)
+            file_meta.pop(rel_path, None)
+            plan.all_active_target_files.discard(rel_path)
+            for it in moved:
+                it.rel_path = SHARED_REL_PATH
+                it.category = "Shared"
+                it.unit_id = None
+                items_by_file[SHARED_REL_PATH].append(it)
 
     # Deterministic per-file ordering:
     # - Non-unit catalogs: pair sibling fields adjacently via (record_group_key numeric, field_order)

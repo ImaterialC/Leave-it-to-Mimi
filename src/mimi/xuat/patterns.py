@@ -20,8 +20,8 @@ from .lookup_forms import compute_four_forms
 _PLACEHOLDER_TOKEN_RE = re.compile(r"\{(\d+)\}")
 _TRAILING_DIGIT_RE = re.compile(r"^\d")
 
-# Tightened .NET/Python grouped number capture: rejects bare commas and malformed groupings
-SKILL_NUMBER_CAPTURE = r"([+-]?(?:[0-9０-９]{1,3}(?:[,，][0-9０-９]{3})+|[0-9０-９]+)(?:\.[0-9０-９]+)?)"
+# Standard PriconneRe-TL numeric capture matching upstream Character/*.txt skill regexes
+SKILL_NUMBER_CAPTURE = r"(\d+)"
 
 
 @dataclass(slots=True)
@@ -257,16 +257,18 @@ def build_skill_action_regex(
     except re.error:
         return None
 
-    # Build .NET-safe replacement using ${N} so following digits never corrupt group index
+    # Escape literal '$' in English text as '$$' for .NET Match.Result before substituting placeholders
+    en_safe = en.replace("$", "$$")
+
+    # Emit clean $N by default, falling back to ${N} only when immediately followed by ASCII 0-9
     def _replace_en(match: re.Match[str]) -> str:
         tok = match.group(1)
         g = idx_to_group.get(tok)
         if g is None:
             return match.group(0)
-        return f"${{{g}}}"
+        nxt = en_safe[match.end() : match.end() + 1]
+        return f"${{{g}}}" if nxt.isascii() and nxt.isdigit() else f"${g}"
 
-    # Escape literal '$' in English text as '$$' for .NET Match.Result before substituting placeholders
-    en_safe = en.replace("$", "$$")
     rep = _PLACEHOLDER_TOKEN_RE.sub(_replace_en, en_safe)
 
     try:

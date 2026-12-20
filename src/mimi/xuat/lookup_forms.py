@@ -21,7 +21,7 @@ def _is_dotnet_ws(ch: str) -> bool:
     return ch in _DOTNET_WHITESPACE
 
 
-def _dotnet_strip(text: str) -> str:
+def strip_dotnet_whitespace(text: str) -> str:
     start = 0
     end = len(text)
     while start < end and _is_dotnet_ws(text[start]):
@@ -29,6 +29,9 @@ def _dotnet_strip(text: str) -> str:
     while end > start and _is_dotnet_ws(text[end - 1]):
         end -= 1
     return text[start:end]
+
+
+_dotnet_strip = strip_dotnet_whitespace
 
 
 def perform_internal_trimming(text: str) -> str:

@@ -95,10 +95,16 @@ def test_texthelper_comment_equals_and_backslash_parity() -> None:
     for kind in ("r", "sr"):
         line = format_xuat_regex_line(kind, r"^A=B\\d+$", r"X=Y $1")
         assert "\\\"" not in line
+        assert line.endswith("=X\\=Y $1")
         parsed = parse_xuat_line(line, 1)
         assert parsed.kind == "regex"
         assert parsed.decoded_key == r"^A=B\\d+$"
         assert parsed.decoded_value == "X=Y $1"
+        quoted = format_xuat_regex_line(kind, r"^Q (\d+)$", 'Grants "Fury" $1')
+        assert quoted.endswith('="Grants "Fury" $1"')
+        parsed_q = parse_xuat_line(quoted, 1)
+        assert parsed_q.kind == "regex"
+        assert parsed_q.decoded_value == 'Grants "Fury" $1'
 
     decoded, _ = unescape_xuat_field(r"tab=\t unknown=\q regex=\d quote=\""
     )
@@ -123,13 +129,11 @@ def test_dotnet_literal_escape_and_skill_number_regex_rules() -> None:
     assert line is not None
     parsed = parse_xuat_line(line, 1)
     assert parsed.kind == "regex"
-    assert "${1}9" in parsed.decoded_value
+    assert parsed.decoded_value == "Hit $1 and ${1}9"
     assert re.search(r"\\1", parsed.decoded_key)
-    capture_ascii = SKILL_NUMBER_CAPTURE.encode("unicode_escape").decode("ascii")
-    assert r"[0-9\uff10-\uff19]" in capture_ascii.lower()
-    assert not re.fullmatch(SKILL_NUMBER_CAPTURE, ",123")
-    assert not re.fullmatch(SKILL_NUMBER_CAPTURE, "12,34")
-    assert re.fullmatch(SKILL_NUMBER_CAPTURE, "1,234")
+    assert SKILL_NUMBER_CAPTURE == r"(\d+)"
+    assert re.fullmatch(SKILL_NUMBER_CAPTURE, "1234")
+    assert not re.fullmatch(SKILL_NUMBER_CAPTURE, "1,234")
     multiline = build_skill_action_regex("Line 1\nLine {0}", "Line")
     assert multiline is not None
     parsed_default = parse_xuat_line(multiline, 1)
@@ -311,11 +315,11 @@ def test_skill_action_regex_is_opt_in_for_split_export_and_simulation(synthetic_
             include_skill_action_regex=True,
         )
         opt_in_combined = "\n".join(plan.content for plan in opt_in_plans)
-        assert "Translated skill ${1}" in opt_in_combined
+        assert "Translated skill $1" in opt_in_combined
         overlay = {plan.rel_path: plan.content for plan in opt_in_plans}
         simulated = simulate_xuat_load(cfg.tl_text_dir, overlay_files=overlay)
         assert any(
-            rep == "Translated skill ${1}"
+            rep == "Translated skill $1"
             for _kind, rep, _rel, _ln in simulated.registered_regexes.values()
         )
 

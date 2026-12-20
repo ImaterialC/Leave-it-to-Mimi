@@ -21,9 +21,9 @@ def test_whole_popup(tail):
         for start, g, repeat in [(1, 1, False), (5, 1, True), (10, 2, False)]
     ]
     layout = shape(dict(initial_lookup_template="a{0}/{0}0b{0}", captures=captures), "initial")
-    text = layout.sample(["12", "３，４５６"])
+    text = layout.sample(["12", "3456"])
     replacement = render(layout, [(1, "If active|Gain $@"), (2, "Heal @")], {"cast": 1.05})
-    assert replacement == "Cast time: 1.05s.\nIf active:\n►Gain $$\u0024{1}.\n►Heal \u0024{2}."
+    assert replacement == "Cast time: 1.05s.\nIf active:\n►Gain $$$1.\n►Heal $2."
     assert layout.pattern().startswith("^") and layout.pattern().endswith("$")
     assert "\n" not in serialize(layout.pattern(), replacement)
     assert bool(re.search(layout.pattern(), text + tail)) == (tail == "")

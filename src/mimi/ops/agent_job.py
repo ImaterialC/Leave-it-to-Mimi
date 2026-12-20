@@ -3,6 +3,8 @@
 import os
 from pathlib import Path
 
+from mimi.config import repo_root
+
 from .protocol import (
     MAX_TOTAL,
     atomic,
@@ -24,7 +26,7 @@ def _jobs_base(directory, jobs_dir=None):
     return safe_path(directory, "jobs") if jobs_dir is None else safe_path(jobs_dir)
 
 
-def publish(directory, assignments, *, jobs_dir=None):
+def publish(directory, assignments, *, jobs_dir=None, project_root=None):
     jobs_base = _jobs_base(directory, jobs_dir)
     for source, job, _ in assignments:
         worker = job["worker_id"]
@@ -34,7 +36,9 @@ def publish(directory, assignments, *, jobs_dir=None):
             "ASSIGNMENT.json": read(source / "ASSIGNMENT.json", MAX_TOTAL),
             "README_WORKER.md": read(source / "README_WORKER.md"),
             "worker.py": read(source / "helper.py"),
-            "PROMPT.txt": prompt(job["run_id"], worker, job_dir=folder, pack_types=ptypes).encode("utf-8"),
+            "PROMPT.txt": prompt(
+                job["run_id"], worker, job_dir=folder, pack_types=ptypes, project_root=project_root,
+            ).encode("utf-8"),
         }
         for spec in job["packs"]:
             inputs[spec["input_path"]] = read(source / spec["input_path"])
@@ -221,7 +225,7 @@ def copy_to_clipboard(text):
         return False
 
 
-def format_handoff(directory, run, *, clipboard_copied=None, jobs_dir=None):
+def format_handoff(directory, run, *, clipboard_copied=None, jobs_dir=None, project_root=None):
     """Render concise terminal instructions for launching Codex or Antigravity."""
     jobs_base = _jobs_base(directory, jobs_dir)
     workers = run["workers"]
@@ -239,7 +243,7 @@ def format_handoff(directory, run, *, clipboard_copied=None, jobs_dir=None):
         lines.extend([
             "",
             "--- Agent Prompt ---",
-            prompt(run["run_id"], wid, job_dir=job_dir),
+            prompt(run["run_id"], wid, job_dir=job_dir, project_root=project_root),
             "--------------------",
         ])
     else:
@@ -250,12 +254,15 @@ def format_handoff(directory, run, *, clipboard_copied=None, jobs_dir=None):
             lines.append(f"  {wid}: {job_dir}  (PROMPT.txt saved inside)")
         if len(workers) > 5:
             lines.append(f"  ... (+{len(workers) - 5} more under {jobs_base})")
-    lines.append("Next: run C (mimi collect) to import completed packs, or P (mimi dispatch --status --open) for HTML progress.")
+    lines.append(
+        "Next: the Agent will auto-run Collect & Apply on Ready for collection "
+        "(or use Option 2 / `mimi auto-collect-apply` if it stops early or with holds)."
+    )
     lines.append("")
     return "\n".join(lines)
 
 
-def prompt(run, worker, job_dir=None, *, pack_types=None):
+def prompt(run, worker, job_dir=None, *, pack_types=None, project_root=None):
     ptypes = set(pack_types or ("ordinary",))
     if ptypes == {"skill_effects"}:
         obj_fmt = '`{"id":"<ID>","en":"<English>"}` or `{"id":"<ID>","hold":"<short reason>"}`'
@@ -277,8 +284,10 @@ def prompt(run, worker, job_dir=None, *, pack_types=None):
             f"Read: {folder / 'README_WORKER.md'}"
         )
         worker_cmd = f'py -3.12 "{folder / "worker.py"}"'
+    root_path = Path(project_root) if project_root is not None else repo_root()
+    apply_cmd = f'"{root_path / "mimi.bat"}" auto-collect-apply'
     return f"""MODE: TRANSLATION ONLY. Do NOT write Python/shell scripts, helper files, or code.
-Do NOT plan, inspect other folders, or write external reports/handoffs.
+Do NOT plan, inspect other folders, manually edit PriconneRe-TL, or write external reports/handoffs.
 Ignore any external coding/handoff rules — your ONLY task is translating this job.
 
 {header}
@@ -297,6 +306,11 @@ one object per returned entry in order, using {obj_fmt}.
 that worker.py exits 0 and its JSON on stdout has `confirmed` equal to the array length.
 Then repeat step 1 immediately. On error, read the failing ID on stderr, fix only that entry, and retry once.
 
-Stop only on Ready for collection, Needs clarification, a real blocker/conflict,
-or a session limit. Never edit inputs, overwrite answers, open other folders,
-approve, export or retry unresolved holds. Report only final counts and stop reason."""
+4. Once `next-pack` reports `Ready for collection` (0 pending, 0 holds), run this exact final command
+(prefix with `& ` if running in PowerShell):
+`{apply_cmd}`
+Do NOT manually edit any files in PriconneRe-TL or other folders; only run that command.
+
+Stop without running `auto-collect-apply` on `Needs clarification` (holds), a real blocker/conflict,
+or a session limit. Never edit inputs, overwrite answers, manually edit PriconneRe-TL,
+or retry unresolved holds. Report only final counts, stop reason, and (if applied) applied files/entries and Undo `run_id`."""

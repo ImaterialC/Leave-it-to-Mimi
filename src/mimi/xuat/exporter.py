@@ -33,6 +33,7 @@ from .codec import (
     XuatCodecError,
     escape_xuat_field,
     format_mimi_header,
+    parse_xuat_line,
 )
 from .lookup_forms import compute_four_forms
 from .ownership import (
@@ -175,6 +176,26 @@ def build_export_plans(
     min_rank = STATUS_RANK.get(min_status.upper(), STATUS_RANK["REVIEWED"])
     allowed_statuses = [st for st, rk in STATUS_RANK.items() if rk >= min_rank and rk > 0]
 
+    skill_state: dict[str, Any] | None = None
+    populated_skill_units: set[int] = set()
+    if skill_state_path is not None and skill_state_path.is_file():
+        import json as _json
+
+        try:
+            loaded_sk = _json.loads(skill_state_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            loaded_sk = None
+        if isinstance(loaded_sk, dict) and isinstance(loaded_sk.get("groups"), dict):
+            skill_state = loaded_sk
+            for g in skill_state["groups"].values():
+                if g.get("removed") or g.get("status") != "VERIFIED":
+                    continue
+                owners = [int(u) for u in (g.get("owner_units") or ())]
+                if len(owners) == 1 and (
+                    g.get("compiled_rules") or (g.get("en_text") and g.get("compile_patterns"))
+                ):
+                    populated_skill_units.add(owners[0])
+
     ownership_plan = resolve_corpus_ownership(
         store=store,
         allowed_statuses=allowed_statuses,
@@ -182,6 +203,7 @@ def build_export_plans(
         verify_dotnet=verify_dotnet,
         include_skill_action_regex=include_skill_action_regex,
         defer_manual_review_names=defer_manual_review_names,
+        populated_skill_units=populated_skill_units,
     )
 
     cat_filter = set(categories) if categories else None
@@ -484,103 +506,115 @@ def build_export_plans(
         )
 
     # Merge verified Mimi skill-effect rules into the SAME per-character Units/<Unit>.txt & Z_Shared.txt files
-    if skill_state_path is not None and skill_state_path.is_file():
-        import json as _json
+    if skill_state is not None:
+        from mimi.skill.workflow import compile_group_en_from_state_record
 
-        try:
-            skill_state = _json.loads(skill_state_path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            skill_state = None
-        if isinstance(skill_state, dict) and isinstance(skill_state.get("groups"), dict):
-            unit_stems: dict[int, str] = {
-                int(r["unit_id"]): str(r["file_stem"])
-                for r in store.conn.execute("SELECT unit_id, file_stem FROM units").fetchall()
-            }
-            skills_by_file: dict[str, tuple[str, int | None, list[tuple[str, str, list[str]]]]] = {}
-            for g in sorted(
-                skill_state["groups"].values(),
-                key=lambda x: (
-                    int((x.get("skill_ids") or [0])[0]),
-                    str(x.get("group_id") or ""),
-                ),
-            ):
-                if g.get("removed") or g.get("status") != "VERIFIED":
-                    continue
+        unit_stems: dict[int, str] = {
+            int(r["unit_id"]): str(r["file_stem"])
+            for r in store.conn.execute("SELECT unit_id, file_stem FROM units").fetchall()
+        }
+        skills_by_file: dict[str, tuple[str, int | None, list[tuple[str, str, list[str]]]]] = {}
+        for g in sorted(
+            skill_state["groups"].values(),
+            key=lambda x: (
+                int((x.get("skill_ids") or [0])[0]),
+                str(x.get("group_id") or ""),
+            ),
+        ):
+            if g.get("removed") or g.get("status") != "VERIFIED":
+                continue
+            compiled_rules: list[str] = []
+            if g.get("en_text") and g.get("compile_patterns"):
+                try:
+                    compiled_rules = [
+                        str(r)
+                        for r in compile_group_en_from_state_record(g, str(g["en_text"]))["compiled_rules"]
+                        if str(r).strip()
+                    ]
+                except ValueError:
+                    compiled_rules = []
+            if not compiled_rules:
                 compiled_rules = [str(r) for r in (g.get("compiled_rules") or ()) if str(r).strip()]
-                if not compiled_rules:
-                    continue
-                owners = [int(u) for u in (g.get("owner_units") or ())]
-                if len(owners) == 1:
-                    suid = owners[0]
-                    stem = unit_stems.get(suid, f"Unit_{suid}")
-                    srel = f"{UNITS_SUBDIR}/{stem}.txt"
-                    scat = "Units"
-                else:
-                    suid = None
-                    srel = SHARED_REL_PATH
-                    scat = "Shared"
-                ownership_plan.all_active_target_files.add(srel)
-                if cat_filter is not None and scat not in cat_filter and "Skills" not in cat_filter and "SkillEffects" not in cat_filter:
-                    continue
-                if uid_filter is not None and suid not in uid_filter:
-                    continue
-                gid = str(g["group_id"])
-                sha16 = str(g.get("group_content_sha256") or "")[:16]
-                bucket = skills_by_file.setdefault(srel, (scat, suid, []))
-                bucket[2].append((gid, sha16, compiled_rules))
+            if not compiled_rules:
+                continue
+            owners = [int(u) for u in (g.get("owner_units") or ())]
+            if len(owners) == 1:
+                suid = owners[0]
+                stem = unit_stems.get(suid, f"Unit_{suid}")
+                srel = f"{UNITS_SUBDIR}/{stem}.txt"
+                scat = "Units"
+            else:
+                suid = None
+                srel = SHARED_REL_PATH
+                scat = "Shared"
+            ownership_plan.all_active_target_files.add(srel)
+            if cat_filter is not None and scat not in cat_filter and "Skills" not in cat_filter and "SkillEffects" not in cat_filter:
+                continue
+            if uid_filter is not None and suid not in uid_filter:
+                continue
+            gid = str(g["group_id"])
+            sha16 = str(g.get("group_content_sha256") or "")[:16]
+            bucket = skills_by_file.setdefault(srel, (scat, suid, []))
+            bucket[2].append((gid, sha16, compiled_rules))
 
-            plans_by_rel = {p.rel_path: p for p in plans}
-            for srel in sorted(skills_by_file):
-                scat, suid, entries_list = skills_by_file[srel]
-                existing_plan = plans_by_rel.get(srel)
-                if existing_plan is None:
-                    hdr = format_mimi_header(category=scat, tables=["skill_effects"], unit_id=suid)
-                    lines_buf: list[str] = [hdr, ""]
-                    tables_buf = ["skill_effects"]
-                    entry_cnt = 0
-                else:
-                    lines_buf = list(existing_plan.lines)
-                    tables_buf = sorted(set(existing_plan.tables) | {"skill_effects"})
-                    entry_cnt = existing_plan.entry_count
-                    if lines_buf and lines_buf[-1] != "":
-                        lines_buf.append("")
+        plans_by_rel = {p.rel_path: p for p in plans}
+        for srel in sorted(skills_by_file):
+            scat, suid, entries_list = skills_by_file[srel]
+            existing_plan = plans_by_rel.get(srel)
+            if existing_plan is None:
+                hdr = format_mimi_header(category=scat, tables=["skill_effects"], unit_id=suid)
+                lines_buf: list[str] = [hdr, ""]
+                tables_buf = ["skill_effects"]
+                entry_cnt = 0
+            else:
+                lines_buf = list(existing_plan.lines)
+                tables_buf = sorted(set(existing_plan.tables) | {"skill_effects"})
+                entry_cnt = existing_plan.entry_count
+                if lines_buf and lines_buf[-1] != "":
+                    lines_buf.append("")
 
-                lines_buf.append("// --- Skill Effects (Whole-Popup Regex) ---")
-                seen_srules: set[str] = set()
-                added = 0
-                for gid, sha16, rule_lines in entries_list:
-                    for rline in rule_lines:
-                        if rline in seen_srules:
-                            continue
-                        seen_srules.add(rline)
-                        _check_output_guards(
-                            srel,
-                            (gid,),
-                            en_text=rline.split("=", 1)[1] if "=" in rline else "",
-                            rule_line=rline,
-                            source_text=None,
-                        )
-                        if sha16:
-                            lines_buf.append(f"// mimi:sk={gid}:{sha16}")
-                        lines_buf.append(rline)
-                        added += 1
+            lines_buf.append("// --- Skill Effects (Whole-Popup Regex) ---")
+            seen_srules: set[str] = set()
+            added = 0
+            for gid, sha16, rule_lines in entries_list:
+                for rline in rule_lines:
+                    if rline in seen_srules:
+                        continue
+                    seen_srules.add(rline)
+                    parsed_rule = parse_xuat_line(rline, 1)
+                    rule_rhs = (
+                        parsed_rule.decoded_value
+                        if parsed_rule.kind == "regex"
+                        else (rline.split("=", 1)[1] if "=" in rline else "")
+                    )
+                    _check_output_guards(
+                        srel,
+                        (gid,),
+                        en_text=rule_rhs,
+                        rule_line=rline,
+                        source_text=None,
+                    )
+                    if sha16:
+                        lines_buf.append(f"// mimi:sk={gid}:{sha16}")
+                    lines_buf.append(rline)
+                    added += 1
 
-                if added == 0:
-                    continue
-                content = "\n".join(lines_buf) + "\n"
-                updated_plan = ExportFilePlan(
-                    rel_path=srel,
-                    category=scat,
-                    unit_id=suid,
-                    tables=tables_buf,
-                    lines=lines_buf,
-                    entry_count=entry_cnt + added,
-                    content=content,
-                    content_sha256=hashlib.sha256(content.encode("utf-8")).hexdigest(),
-                )
-                plans_by_rel[srel] = updated_plan
+            if added == 0:
+                continue
+            content = "\n".join(lines_buf) + "\n"
+            updated_plan = ExportFilePlan(
+                rel_path=srel,
+                category=scat,
+                unit_id=suid,
+                tables=tables_buf,
+                lines=lines_buf,
+                entry_count=entry_cnt + added,
+                content=content,
+                content_sha256=hashlib.sha256(content.encode("utf-8")).hexdigest(),
+            )
+            plans_by_rel[srel] = updated_plan
 
-            plans = [plans_by_rel[k] for k in sorted(plans_by_rel)]
+        plans = [plans_by_rel[k] for k in sorted(plans_by_rel)]
 
     if violations:
         raise ExportValidationError(violations)

@@ -77,7 +77,7 @@ for(const worker of view.workers){
     const d=el("details","",card);el("summary","View prompt",d);const t=el("textarea","",d);
     t.readOnly=true;t.value=worker.prompt;
   }
-  el("small","Next: when the worker finishes, click Option 2 (Collect & Apply to Game) in mimi.bat.",card);
+  el("small",view.mode==="agent"?"Next: the Agent will auto-run Collect & Apply on Ready for collection (or click Option 2 in mimi.bat if it stopped early/with holds).":"Next: when the worker finishes, click Option 2 (Collect & Apply to Game) in mimi.bat.",card);
 }
 if(view.mode==="github"&&view.board&&view.state!=="CLOSED"){
   const panel=el("aside","",parent);
@@ -208,7 +208,9 @@ def render(cfg, directory, manifest, state, progress, receipts, review, *, stale
             if mode == "agent":
                 job_dir = jobs_root / wid
                 if observed.get("pending", 1):
-                    info["prompt"] = agent_job.prompt(run, wid, job_dir=job_dir, pack_types=ptypes)
+                    info["prompt"] = agent_job.prompt(
+                        run, wid, job_dir=job_dir, pack_types=ptypes, project_root=cfg.project_root,
+                    )
                 info.update(path=str(job_dir), pathLabel="Copy job path")
             elif mode == "zip":
                 path = directory / "out" / state["artifacts"][wid]

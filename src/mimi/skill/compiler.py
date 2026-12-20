@@ -11,8 +11,13 @@ _RAW_DOTNET_CAPTURE_RE = re.compile(r"\$(?:\{\d+\}|\d+)")
 _JP_CHAR_RE = re.compile(
     r"[\u3040-\u309f\u30a0-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9d]"
 )
-_SKILL_SAMPLES_A = ("1234", "56.7", "890", "42", "1,234", "99", "321", "77", "555", "18", "64", "250")
-_SKILL_SAMPLES_B = ("9876", "12.5", "345", "99", "5,678", "11", "654", "33", "888", "27", "128", "500")
+_SKILL_SAMPLES_A = ("1234", "567", "890", "42", "12340", "99", "321", "77", "555", "18", "64", "250")
+_SKILL_SAMPLES_B = ("9876", "125", "345", "99", "56780", "11", "654", "33", "888", "27", "128", "500")
+
+
+def format_dotnet_group_ref(group: int | str, next_char: str) -> str:
+    """Emit clean $N unless immediately followed by an ASCII digit 0-9 (which requires ${N})."""
+    return f"${{{group}}}" if next_char.isascii() and next_char.isdigit() else f"${group}"
 
 
 @dataclass(frozen=True)
@@ -83,7 +88,11 @@ def render(layout, clauses, annotations):
         if "@" in text:
             g = layout.slots.index(slot) + 1
             used.append(slot)
-            text = text.replace("@", "$" + "{" + str(g) + "}")
+            text = re.sub(
+                r"@",
+                lambda m, grp=g, src=text: format_dotnet_group_ref(grp, src[m.end() : m.end() + 1]),
+                text,
+            )
         for tag, suffix in (("duration", "s"), ("radius", ""), ("range", "")):
             if "{" + tag + "}" in text:
                 text = text.replace("{" + tag + "}", f"{annotations[slot, tag]:g}{suffix}")
@@ -165,7 +174,10 @@ def en_to_dotnet_replacement(en_text: str, capture_count: int) -> str:
         )
 
     escaped = en_text.replace("$", "$$")
-    return _CAPTURE_PLACEHOLDER_RE.sub(lambda m: "${" + m.group(1) + "}", escaped)
+    return _CAPTURE_PLACEHOLDER_RE.sub(
+        lambda m: format_dotnet_group_ref(m.group(1), escaped[m.end() : m.end() + 1]),
+        escaped,
+    )
 
 
 def dotnet_replacement_to_en(replacement: str) -> str:

@@ -266,9 +266,9 @@ def test_skill_metadata_and_flat_compiler_round_trip() -> None:
     assert facts["actions"][0]["duration"] == 12
 
     # Flat placeholder validation & dollar escaping round-trip
-    rep = en_to_dotnet_replacement("Price: $ USD, deals {1} dmg", 1)
-    assert rep == "Price: $$ USD, deals ${1} dmg"
-    assert dotnet_replacement_to_en(rep) == "Price: $ USD, deals {1} dmg"
+    rep = en_to_dotnet_replacement("Price: $ USD, deals {1} dmg ({1}0 max)", 1)
+    assert rep == "Price: $$ USD, deals $1 dmg (${1}0 max)"
+    assert dotnet_replacement_to_en(rep) == "Price: $ USD, deals {1} dmg ({1}0 max)"
 
     with pytest.raises(ValueError, match="raw \\$1"):
         en_to_dotnet_replacement("Deals $1 dmg", 1)

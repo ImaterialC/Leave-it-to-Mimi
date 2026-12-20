@@ -25,6 +25,7 @@ from mimi.xuat.ownership import MANAGED_ROOT
 
 from . import collisions, dotnet
 from .compiler import (
+    Shape,
     build_action_prompt_text,
     build_skill_prompt_text,
     dotnet_replacement_to_en,
@@ -208,6 +209,35 @@ def recompute_skill_summary(state: dict[str, Any]) -> dict[str, int]:
     return summary
 
 
+def _refresh_cached_skill_patterns(state: dict[str, Any]) -> bool:
+    """Upgrade cached compile_patterns and VERIFIED compiled_rules in-place if compiler format changed."""
+    from .workflow import compile_group_en_from_state_record
+
+    changed = False
+    for g in state.get("groups", {}).values():
+        if g.get("removed"):
+            continue
+        for pspec in g.get("compile_patterns", ()):
+            lits = tuple(str(x) for x in pspec.get("literals", ()))
+            grps = tuple(int(x) for x in pspec.get("groups", ()))
+            if not lits:
+                continue
+            max_g = max(grps, default=0)
+            fresh_pat = Shape(lits, grps, tuple(range(1, max_g + 1))).pattern()
+            if pspec.get("pattern") != fresh_pat:
+                pspec["pattern"] = fresh_pat
+                changed = True
+        if g.get("status") == "VERIFIED" and g.get("en_text") and g.get("compile_patterns"):
+            try:
+                fresh_rules = compile_group_en_from_state_record(g, str(g["en_text"]))["compiled_rules"]
+            except ValueError:
+                continue
+            if list(g.get("compiled_rules") or []) != fresh_rules:
+                g["compiled_rules"] = fresh_rules
+                changed = True
+    return changed
+
+
 def sync_skill_state(
     cfg: MimiConfig,
     *,
@@ -230,8 +260,11 @@ def sync_skill_state(
         and existing.get("last_synced_db_sha256") == db_sha
         and existing.get("groups")
     ):
+        refreshed = _refresh_cached_skill_patterns(existing)
         recompute_skill_summary(existing)
-        return existing, False
+        if refreshed:
+            save_skill_state(path, existing)
+        return existing, refreshed
 
     glossary_path = cfg.resolved_glossary_path if cfg.resolved_glossary_path.is_file() else None
     with open_readonly_sqlite(cfg.derived_db_path, copy_snapshot=copy_snapshot) as conn:
@@ -424,7 +457,14 @@ def bootstrap_from_managed_tree(
             if g.get("removed") or g.get("status") == "VERIFIED":
                 continue
             for pspec in g.get("compile_patterns", ()):
-                groups_by_pattern[str(pspec["pattern"])].append(g)
+                lits = tuple(str(x) for x in pspec.get("literals", ()))
+                grps = tuple(int(x) for x in pspec.get("groups", ()))
+                if lits:
+                    max_g = max(grps, default=0)
+                    pat = Shape(lits, grps, tuple(range(1, max_g + 1))).pattern()
+                else:
+                    pat = str(pspec["pattern"])
+                groups_by_pattern[pat].append(g)
 
     v3_matcher = None
     if isinstance(glossary, GlossarySnapshot):
