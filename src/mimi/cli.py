@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 from collections.abc import Sequence
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,11 @@ from mimi.extract.glossary_sync import (
 from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error, load_glossary_v3
 from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher
 from mimi.extract.readonly import DatabaseSafetyError, assert_workspace_not_aliasing_sources
+from mimi.ops.manifest import operation_lock
+from mimi.ops.protocol import lock as ops_lock
+from mimi.ops.wizard import execute as execute_ops
+from mimi.ops.wizard import guard_active_dispatch
+from mimi.ops.wizard import register as register_ops
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
 from mimi.workpack.binding import load_latest_generation_meta, parse_json_unique_object
 from mimi.workpack.env_builder import build_translation_environment
@@ -61,7 +67,7 @@ from mimi.xuat.simulator import diff_effective_maps, simulate_xuat_load
 # 1. validate-glossary: strictly read-only, never constructs WorkspaceStore, supports v2 & v3-safe-external-1.
 # 2. extract & run: dual-profile commands that may create/refresh the workspace snapshot (on existing DBs,
 #    'run' enforces RO profile match without locking to an older glossary.sha256).
-# 3. _DUAL_PROFILE_SNAPSHOT_COMMANDS: all 12 snapshot-bound commands supporting v2 & v3-safe-external-1
+# 3. _DUAL_PROFILE_SNAPSHOT_COMMANDS: snapshot-bound commands supporting v2 & v3-safe-external-1
 #    with strict pre-WorkspaceStore read-only checks (v3 requires exact glossary.sha256 match).
 #    (v3 env-init, v3 audit, and effective-map --staged are completely DB-write-free.)
 # 4. _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS: workspace inspection; no glossary file required.
@@ -80,6 +86,8 @@ _DUAL_PROFILE_SNAPSHOT_COMMANDS = frozenset(
         "export",
         "effective-map",
         "finish",
+        "dispatch",
+        "collect",
     }
 )
 _V2_GLOSSARY_OPTIONAL_COMMANDS = frozenset({"approve", "index-tl", "seed", "export", "effective-map"})
@@ -359,6 +367,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Opt in to exporting skill_action_regex rules (disabled by default)",
     )
 
+    register_ops(sub)
     return parser
 
 
@@ -401,6 +410,28 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             _emit(res, as_json=args.as_json)
             return 0 if res["ok"] else 5
+
+        if cmd in ("dispatch", "collect"):
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+            )
+
+            def load_ops_glossary() -> GlossaryBundle | GlossarySnapshot:
+                profile = validate_glossary_profile(cfg.glossary_profile)
+                if profile == GLOSSARY_PROFILE_V3:
+                    return load_glossary_v3(cfg.resolved_glossary_path)
+                return load_glossary_bundle(glossary_path=cfg.resolved_glossary_path, profile=profile)
+
+            try:
+                code, payload = execute_ops(cfg, args, glossary_loader=load_ops_glossary)
+            except (GlossaryProfileError, GlossarySchemaError, GlossaryV3Error, DatabaseSafetyError):
+                raise
+            except (ValueError, OSError, KeyError, TypeError, EOFError) as exc:
+                _emit({"error": "OPS_BLOCKED", "message": str(exc)}, as_json=args.as_json)
+                return 5
+            _emit(payload, as_json=args.as_json)
+            return code
 
         preloaded_glossary: GlossaryBundle | None = None
         preloaded_v3_snapshot: GlossarySnapshot | None = None
@@ -539,7 +570,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             _emit(_run_staged_effective_map(cfg), as_json=args.as_json)
             return 0
 
-        with WorkspaceStore(cfg.workspace_db_path) as store:
+        with ExitStack() as stack:
+            if cmd in {"extract", "split", "run", "finish", "import"} or (
+                cmd == "export" and (args.apply or args.stage)
+            ):
+                try:
+                    stack.enter_context(ops_lock(operation_lock(cfg)))
+                    guard_active_dispatch(cfg, output=cmd in {"export", "run", "finish"})
+                except (ValueError, OSError) as exc:
+                    _emit({"error": "OPS_BLOCKED", "message": str(exc)}, as_json=args.as_json)
+                    return 5
+            store = stack.enter_context(WorkspaceStore(cfg.workspace_db_path))
             if check_v2_workspace:
                 require_v2_workspace_snapshot(store, operation=cmd)
             elif cmd == "run" and preloaded_v3_snapshot is not None:

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import json
 import re
 from collections import defaultdict
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass, field
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +27,8 @@ from .binding import (
     BINDING_SCHEMA_VERSION,
     MATCHER_VERSION_V2,
     MATCHER_VERSION_V3,
+    canonical_json_bytes,
+    compute_binding_sha256,
     compute_prior_en_sha256,
     compute_v2_glossary_sha256,
     is_protected_translation,
@@ -76,6 +80,7 @@ class ImportResult:
 
 @dataclass(slots=True)
 class _PreparedTarget:
+    rep_eid: str
     entry_dict: dict[str, Any]
     expected_source_sha: str
     en_text: str
@@ -255,8 +260,14 @@ def import_responses(
     promote_clean: bool = False,
     expected_packs: AbstractSet[str] | None = None,
     require_complete_packs: bool = False,
+    ops_receipts: dict[str, dict[str, Any]] | None = None,
 ) -> ImportResult:
     """Import .json/.md responses with strict pre-write anti-drift & membership preflight."""
+    if ops_receipts is not None and (
+        expected_packs is None or set(ops_receipts) != expected_packs
+        or not require_complete_packs or promote_clean
+    ):
+        raise ValueError("Dispatch receipts require exact pack membership and draft-only strict import")
     if isinstance(glossary, GlossarySnapshot):
         is_v3 = True
         active_profile = glossary.profile
@@ -326,7 +337,19 @@ def import_responses(
         try:
             if resp_file.stat().st_size > MAX_RESPONSE_BYTES:
                 raise ValueError(f"Response file exceeds maximum size ({MAX_RESPONSE_BYTES} bytes)")
-            raw_text = resp_file.read_text(encoding="utf-8-sig")
+            if ops_receipts is None:
+                raw_text = resp_file.read_text(encoding="utf-8-sig")
+            else:
+                raw_bytes = resp_file.read_bytes()
+                raw_text = raw_bytes.decode("utf-8")
+                strict_obj = parse_json_unique_object(raw_text)
+                context = ops_receipts[strict_obj["workpack_id"]]
+                canonical = dict(strict_obj, translations=sorted(
+                    strict_obj["translations"], key=lambda item: item["entry_id"]
+                ))
+                if (sha256(raw_bytes).hexdigest() != context["raw_sha256"]
+                    or sha256(canonical_json_bytes(canonical)).hexdigest() != context["canonical_sha256"]):
+                    raise ValueError("Dispatch response digest changed before import")
             payload = extract_json_payload(raw_text)
             wp_id, resp_binding_sha, pairs = _normalize_response_items(
                 payload, resp_file.stem, is_v3=is_v3
@@ -365,6 +388,17 @@ def import_responses(
                 if wp_row is None:
                     _reject(f"{resp_file.name}: Unknown workpack_id {wp_id!r}", is_drift=True)
                     continue
+                if ops_receipts is not None:
+                    context = ops_receipts[wp_id]
+                    receipt_exists = conn.execute(
+                        "SELECT 1 FROM meta WHERE key = ?", (context["key"],)
+                    ).fetchone()
+                    if wp_row["status"] != "OPEN" or receipt_exists is not None:
+                        _reject(f"{wp_id}: dispatch receipt or external import already exists", is_drift=True)
+                        continue
+                    if resp_binding_sha != context["binding_sha256"]:
+                        _reject(f"{wp_id}: dispatch binding changed", is_drift=True)
+                        continue
                 if str(wp_row["status"]) == "VALIDATED":
                     _reject(
                         f"{resp_file.name}: Workpack {wp_id!r} is already VALIDATED (re-import blocked)",
@@ -524,6 +558,12 @@ def import_responses(
                             is_drift=True,
                         )
                         continue
+
+                if ops_receipts is not None and compute_binding_sha256(
+                    {eid: links for eid, (_, links) in wp_items_meta.items()}
+                ) != ops_receipts[wp_id]["linked_sha256"]:
+                    _reject(f"{resp_file.name}: Frozen linked metadata changed", is_drift=True)
+                    continue
 
                 # Strict response membership check (unknown or out-of-pack entry_ids rejected).
                 unknown_eids = [eid for eid, _ in pairs if eid not in wp_items_meta]
@@ -690,6 +730,7 @@ def import_responses(
 
                         prepared_targets.append(
                             _PreparedTarget(
+                                rep_eid=rep_eid,
                                 entry_dict=live_row,
                                 expected_source_sha=t_expected_sha,
                                 en_text=en_text,
@@ -767,6 +808,7 @@ def import_responses(
             if not pack.complete:
                 partial_packs += 1
             all_clean = True
+            outcomes: dict[str, str] = {}
             for tgt in pack.targets:
                 # External AI responses may never acknowledge warnings (ack_warnings=False).
                 vres = validate_translation(
@@ -807,12 +849,26 @@ def import_responses(
                     allow_overwrite_protected=False,
                 )
                 entries_imported += 1
+                if ops_receipts is not None:
+                    outcomes[target_eid] = "SOFT" if vres.ok and vres.soft_flags else status
 
             wp_status = "VALIDATED" if all_clean and pack.complete else "IMPORTED"
             conn.execute(
                 "UPDATE workpacks SET status = ?, imported_at = ? WHERE workpack_id = ?",
                 (wp_status, now, pack.wp_id),
             )
+            if ops_receipts is not None:
+                context = ops_receipts[pack.wp_id]
+                receipt = {key: value for key, value in context.items() if key != "key"}
+                linked_groups: dict[str, list[str]] = defaultdict(list)
+                for target in pack.targets:
+                    linked_groups[target.rep_eid].append(target.entry_dict["entry_id"])
+                receipt.update(collected_at=now, pack_status=wp_status, targets=outcomes,
+                               linked_groups=dict(linked_groups))
+                conn.execute(
+                    "INSERT INTO meta(key, value) VALUES (?, ?)",
+                    (context["key"], json.dumps(receipt, ensure_ascii=False, sort_keys=True)),
+                )
 
     return ImportResult(
         files_processed=files_processed,

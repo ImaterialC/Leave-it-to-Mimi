@@ -318,6 +318,37 @@ def _atomic_write_text(target: Path, content: str) -> None:
     os.replace(tmp, target)
 
 
+def build_pack_binding_payload(
+    snapshot_binding: dict[str, Any],
+    *,
+    category: str,
+    unit_id: int | None,
+    owner_scope: str,
+    batch_index: int,
+    speaker_profile: Any,
+    relevant_glossary: list[dict[str, Any]],
+    packed_entries: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Build the canonical payload shared by splitting and dispatch verification."""
+    fields = (
+        "entry_id", "source_table", "record_key", "field_path", "jp", "source_sha256",
+        "placeholders", "tags", "context", "prior_en", "validation_errors",
+    )
+    return {
+        **snapshot_binding,
+        "category": category,
+        "unit_id": unit_id,
+        "owner_scope": owner_scope,
+        "batch_index": batch_index,
+        "speaker_profile": speaker_profile,
+        "relevant_glossary": relevant_glossary,
+        "entries": [
+            {**{key: entry[key] for key in fields}, "linked_entries": entry["_linked_entries"]}
+            for entry in packed_entries
+        ],
+    }
+
+
 def split_workpacks(
     *,
     store: WorkspaceStore,
@@ -332,6 +363,7 @@ def split_workpacks(
     clean_stale: bool = False,
     include_skill_action_regex: bool = False,
     parent_workpack_ids: Sequence[str] | None = None,
+    fail_on_v2_term_overflow: bool = False,
 ) -> SplitResult:
     """Split target DB entries into immutable, snapshot-bound JSON + Web AI .prompt.md packs."""
     if isinstance(glossary, GlossarySnapshot):
@@ -763,6 +795,9 @@ def split_workpacks(
                         }
                     )
 
+                matched_terms = glossary.match_relevant_terms([e["jp"] for e in packed_entries_v2])
+                if fail_on_v2_term_overflow and len(matched_terms) > 60:
+                    raise ValueError(f"{cat} batch {batch_idx} matches {len(matched_terms)} v2 glossary terms (limit 60)")
                 relevant_glossary = [
                     {
                         "kind": term.kind,
@@ -772,7 +807,7 @@ def split_workpacks(
                         "enforce": term.enforce,
                         "notes": term.notes,
                     }
-                    for term in glossary.match_relevant_terms([e["jp"] for e in packed_entries_v2])[:60]
+                    for term in matched_terms[:60]
                 ]
                 planned_batches.append(
                     {
@@ -814,39 +849,25 @@ def split_workpacks(
             relevant_glossary = batch["relevant_glossary"]
             packed_entries = batch["packed_entries"]
 
-            binding_payload = {
-                "binding_schema_version": BINDING_SCHEMA_VERSION,
-                "profile": active_profile,
-                "contract_revision": contract_revision,
-                "snapshot_id": snap_id,
-                "db_sha256": snap_db_sha,
-                "glossary_sha256": active_glossary_sha256,
-                "matcher_version": matcher_version,
-                "include_skill_action_regex": include_skill_action_regex,
-                "category": cat,
-                "unit_id": uid,
-                "owner_scope": owner_scope,
-                "batch_index": batch_idx,
-                "speaker_profile": speaker_profile,
-                "relevant_glossary": relevant_glossary,
-                "entries": [
-                    {
-                        "entry_id": e["entry_id"],
-                        "source_table": e["source_table"],
-                        "record_key": e["record_key"],
-                        "field_path": e["field_path"],
-                        "jp": e["jp"],
-                        "source_sha256": e["source_sha256"],
-                        "placeholders": e["placeholders"],
-                        "tags": e["tags"],
-                        "context": e["context"],
-                        "prior_en": e["prior_en"],
-                        "validation_errors": e["validation_errors"],
-                        "linked_entries": e["_linked_entries"],
-                    }
-                    for e in packed_entries
-                ],
-            }
+            binding_payload = build_pack_binding_payload(
+                {
+                    "binding_schema_version": BINDING_SCHEMA_VERSION,
+                    "profile": active_profile,
+                    "contract_revision": contract_revision,
+                    "snapshot_id": snap_id,
+                    "db_sha256": snap_db_sha,
+                    "glossary_sha256": active_glossary_sha256,
+                    "matcher_version": matcher_version,
+                    "include_skill_action_regex": include_skill_action_regex,
+                },
+                category=cat,
+                unit_id=uid,
+                owner_scope=owner_scope,
+                batch_index=batch_idx,
+                speaker_profile=speaker_profile,
+                relevant_glossary=relevant_glossary,
+                packed_entries=packed_entries,
+            )
             binding_sha256 = compute_binding_sha256(binding_payload)
             wp_id = format_workpack_id(
                 cat,

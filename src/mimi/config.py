@@ -44,6 +44,16 @@ class RunnerConfig:
 
 
 @dataclass(slots=True)
+class OpsConfig:
+    github_preset: str = "standard"
+    zip_preset: str = "bulk-zip"
+    agent_preset: str = "precision"
+    board_id: int | None = None
+    credential_name: str = "Mimi.PrivateWorkerBoard"
+    pilot_verified_modes: tuple[str, ...] = ()
+
+
+@dataclass(slots=True)
 class MimiConfig:
     project_root: Path
     derived_db_path: Path
@@ -61,6 +71,7 @@ class MimiConfig:
     split: SplitConfig = field(default_factory=SplitConfig)
     validation: ValidationConfig = field(default_factory=ValidationConfig)
     runner: RunnerConfig = field(default_factory=RunnerConfig)
+    ops: OpsConfig = field(default_factory=OpsConfig)
 
     @property
     def tl_text_dir(self) -> Path:
@@ -145,6 +156,16 @@ def load_config(
     split_raw = data.get("split", {})
     val_raw = data.get("validation", {})
     run_raw = data.get("runner", {})
+    ops_raw = data.get("ops", {})
+    verified = ops_raw.get("pilot_verified_modes", [])
+    if type(verified) is not list or any(mode not in ("github", "zip", "agent") for mode in verified):
+        raise ValueError("ops.pilot_verified_modes must list github, zip or agent")
+    ops = OpsConfig(**{**ops_raw, "pilot_verified_modes": tuple(verified)})
+    if any(preset not in ("precision", "standard", "bulk-zip")
+           for preset in (ops.github_preset, ops.zip_preset, ops.agent_preset)):
+        raise ValueError("Invalid ops default capacity preset")
+    if ops.board_id is not None and (type(ops.board_id) is not int or ops.board_id < 1):
+        raise ValueError("ops.board_id must be a positive integer")
     raw_glossary_profile = (
         data["glossary_profile"]
         if "glossary_profile" in data
@@ -188,6 +209,7 @@ def load_config(
             max_dialogue_lines=int(val_raw.get("max_dialogue_lines", 3)),
             max_ui_label_chars=int(val_raw.get("max_ui_label_chars", 80)),
         ),
+        ops=ops,
         runner=RunnerConfig(
             timeout_seconds=int(run_raw.get("timeout_seconds", 120)),
             max_repair_rounds=int(run_raw.get("max_repair_rounds", 1)),

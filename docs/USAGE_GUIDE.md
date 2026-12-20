@@ -222,7 +222,37 @@ If external edits occurred on disk after a crash, `undo --recover` refuses to gu
 
 ---
 
-## 5. Development & Verification Hygiene
+## 5. Multi-Mode Dispatch & Collection (M-OPS-01)
+
+Mimi supports three dispatch modes under the same frozen workpacks, strict local importer, and local-only HTML dashboard (`worker_dashboard.html`). **Keep `ops.pilot_verified_modes` empty (`[]`) until each mode passes its isolated live pilot.** Pilot collections always run with `promote_clean=False`, so clean rows land as `DRAFT` awaiting human review.
+
+### Launcher shortcuts (`mimi.bat`)
+- `D` — `mimi dispatch --interactive` (prepare/assign work in `github`, `zip`, or `agent` mode)
+- `P` — `mimi dispatch --status --open` (refresh local progress & receipts and open `worker_dashboard.html`)
+- `C` — `mimi collect` (validate and incrementally collect complete packs as `DRAFT`)
+
+### Mode workflows
+1. **ZIP round trip (`--mode zip`):**
+   ```powershell
+   py -3.12 -m mimi dispatch --mode zip --reuse --synthetic --packs-per-worker 1
+   ```
+   Hand out `workspace/dispatch/<run_id>/out/worker_XX.zip`. Workers pack verified returns using the bundled `check_bundle.py responses responses --out <return.zip>`. Place return ZIPs in `workspace/inbox/` and run `py -3.12 -m mimi collect`. Consumed archives move out of `inbox/` only after receipt commit.
+2. **Agent job (`--mode agent`):**
+   ```powershell
+   py -3.12 -m mimi dispatch --mode agent --reuse --synthetic
+   ```
+   Open only `workspace/dispatch/<run_id>/jobs/w01/` in Codex or Antigravity and paste the dashboard prompt. The standalone `worker.py` (`next` / `save` via JSON stdin) saves one entry atomically, supports idempotent retries, and lets ambiguous entries be held while complete packs are collected independently. Reopen a hold with `py -3.12 -m mimi dispatch --reopen-hold <entry_id>`.
+3. **Private GitHub worker board (`--mode github`):**
+   Enroll the private `ImaterialC/Mimi` board once with `py -3.12 -m mimi dispatch --setup-board`. Workers open PRs to `main` (never push directly); a single correction PR per assignment uses `worker/<run>/<worker>-correction`. The dashboard's optional read-only refresh keeps the token strictly in tab memory.
+
+### Review & approval
+- Inspect source, English, linked representative groups, and validation details locally with `py -3.12 -m mimi dispatch --review`.
+- Approve exact checked pilot IDs with `py -3.12 -m mimi approve --entry-id <id> --include-draft`, then run `dispatch --status` to refresh counts without replaying imports.
+- Synthetic pilot workspaces (`--synthetic`) block legacy staging/export (`export --stage` / `--apply`).
+
+---
+
+## 6. Development & Verification Hygiene
 
 When running local lint/tests on Windows:
 ```powershell

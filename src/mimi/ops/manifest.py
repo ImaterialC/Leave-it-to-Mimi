@@ -1,0 +1,361 @@
+"""Verify local workpacks and freeze the dispatch contract."""
+
+from dataclasses import asdict
+from datetime import UTC, datetime
+from pathlib import Path
+from uuid import uuid4
+
+from mimi.config import GLOSSARY_PROFILE_V2
+from mimi.extract.glossary_sync import require_workspace_snapshot_profile_readonly
+from mimi.extract.text_utils import sha256_text
+from mimi.workpack.binding import (
+    compute_binding_sha256,
+    compute_prior_en_sha256,
+    compute_v2_glossary_sha256,
+    is_protected_translation,
+    load_latest_generation_meta,
+    load_workpack_binding,
+)
+from mimi.workpack.splitter import build_pack_binding_payload
+
+from .capacity import assign
+from .protocol import (
+    RULES,
+    VERSION,
+    atomic,
+    decode,
+    digest,
+    encode,
+    exact,
+    identifier,
+    packet_name,
+    read,
+    response_name,
+    safe_path,
+)
+
+
+def timestamp():
+    return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def root(cfg):
+    base = safe_path(cfg.workpack_dir)
+    for path in (
+        cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path,
+        cfg.workspace_db_path, cfg.priconne_tl_root, cfg.archive_dir, cfg.staging_dir,
+    ):
+        if path is None:
+            continue
+        protected = path.resolve()
+        if protected.is_relative_to(base) or base.is_relative_to(protected):
+            raise ValueError("Dispatch workspace overlaps protected inputs or outputs")
+    for name in ("dispatch", "inbox", "workpacks", "responses", "worker_dashboard.html"):
+        safe_path(base, name)
+    workpacks = base / "workpacks"
+    if workpacks.exists():
+        for item in workpacks.iterdir():
+            safe_path(workpacks, item.name)
+    return base
+
+
+def pointer(cfg):
+    db = cfg.workspace_db_path.resolve()
+    return safe_path(db.parent, f".{db.name}.ops.json")
+
+
+def operation_lock(cfg):
+    db = cfg.workspace_db_path.resolve()
+    return safe_path(db.parent, f".{db.name}.ops.lock")
+
+
+def get_pointer(cfg):
+    path = pointer(cfg)
+    return decode(read(path)) if path.exists() else {}
+
+
+def current(cfg, glossary):
+    sha = compute_v2_glossary_sha256(glossary) if cfg.glossary_profile == GLOSSARY_PROFILE_V2 else glossary.sha256
+    snap = require_workspace_snapshot_profile_readonly(
+        cfg.workspace_db_path, expected_profile=cfg.glossary_profile, operation="dispatch/collect",
+        expected_glossary_sha256=sha if cfg.glossary_profile != GLOSSARY_PROFILE_V2 else None,
+        require_snapshot=True,
+    )
+    return {
+        "profile": snap.profile, "snapshot_id": snap.snapshot_id, "db_sha256": snap.db_sha256,
+        "glossary_sha256": sha,
+    }
+
+
+def binding(conn, pid, identity, generation):
+    record = load_workpack_binding(conn, pid)
+    if record is None:
+        raise ValueError(f"{pid}: generate fresh bound workpacks")
+    if record.generation_id != generation or record.include_skill_action_regex or any(
+        getattr(record, key) != value for key, value in identity.items()
+    ):
+        raise ValueError(f"{pid}: stale binding or unsupported skill-action scope")
+    return record
+
+
+def target_state(conn, pid, record, *, check_live):
+    items = {}
+    targets = set()
+    for row in conn.execute("SELECT * FROM workpack_items WHERE workpack_id = ?", (pid,)):
+        linked = decode(row["linked_entries_json"].encode("utf-8"))
+        eid = row["entry_id"]
+        if not isinstance(linked, list) or not any(
+            item["entry_id"] == eid and item["source_sha256"] == row["source_sha256"]
+            for item in linked
+        ):
+            raise ValueError(f"{pid}: missing linked representative")
+        items[eid] = linked
+        for item in linked:
+            target = identifier(item["entry_id"])
+            if target in targets:
+                raise ValueError(f"{pid}: duplicate linked target {target}")
+            targets.add(target)
+            if not check_live:
+                continue
+            live = conn.execute(
+                """
+                SELECT e.*, t.en_text, COALESCE(t.status, 'UNTRANSLATED') AS status,
+                       COALESCE(t.origin, '') AS origin
+                FROM entries e LEFT JOIN translations t USING(entry_id) WHERE e.entry_id = ?
+                """,
+                (target,),
+            ).fetchone()
+            if (
+                live is None or live["presence_status"] != "ACTIVE"
+                or live["source_sha256"] != item["source_sha256"]
+                or live["last_snapshot_id"] != item["last_snapshot_id"]
+                or sha256_text(live["context_json"]) != item["context_sha256"]
+                or live["status"] != item["prior_status"] or live["origin"] != item["prior_origin"]
+                or compute_prior_en_sha256(live["en_text"]) != item["prior_en_sha256"]
+                or is_protected_translation(live["status"], live["origin"])
+            ):
+                raise ValueError(f"{pid}: linked target drift for {target}")
+    if set(items) != set(record.representative_entry_ids) or len(targets) != record.linked_entry_count:
+        raise ValueError(f"{pid}: linked membership differs from the binding")
+    return items, targets
+
+
+def project_glossary(terms):
+    result = []
+    for item in terms:
+        projection = {
+            key: item[key] for key in ("jp", "en", "preferred_en", "plural_en")
+            if type(item.get(key)) is str
+        }
+        if type(item.get("avoid")) is list and all(type(word) is str for word in item["avoid"]):
+            projection["avoid"] = item["avoid"]
+        if type(item.get("notes")) is str and item["notes"]:
+            projection["notes"] = item["notes"][:240]
+        if type(item.get("matched_surfaces")) is list:
+            projection["matched_surfaces"] = [
+                surface for surface in item["matched_surfaces"] if type(surface) is str
+            ]
+        if type(item.get("enforce")) is bool:
+            projection["enforce"] = item["enforce"]
+        if "observed_forms" in item:
+            projection["observed_forms"] = [
+                {key: form[key] for key in ("matched_jp", "rendered_en") if type(form.get(key)) is str}
+                for form in item["observed_forms"]
+            ]
+        result.append(projection)
+    return result
+
+
+def project_packet(doc, linked, *, include_speaker):
+    entries = []
+    for item in doc["entries"]:
+        entry = {key: item[key] for key in ("entry_id", "jp", "field_path", "tags", "placeholders")}
+        siblings = [
+            {"field_path": sibling["field_path"], "jp": sibling["jp"][:240]}
+            for sibling in doc["entries"]
+            if item["record_group_key"] and sibling["record_group_key"] == item["record_group_key"]
+            and sibling["entry_id"] != item["entry_id"]
+        ]
+        if siblings:
+            entry["context_only"] = siblings[:3]
+        live = next(row for row in linked[item["entry_id"]] if row["entry_id"] == item["entry_id"])
+        if live["prior_status"] == "FLAGGED":
+            entry["repair"] = {"prior_english_hint": item["prior_en"][:500]} if item["prior_en"] else {}
+        entries.append(entry)
+    packet = {
+        "workpack_id": doc["workpack_id"], "binding_sha256": doc["binding_sha256"],
+        "category": doc["category"], "glossary": project_glossary(doc["relevant_glossary"]),
+        "entries": entries,
+    }
+    if include_speaker and doc["speaker_profile"]:
+        packet["speaker_guidance"] = {
+            key: value[:240] for key, value in doc["speaker_profile"].items()
+            if key in {"name", "jp_name", "calls_yuuki", "tone", "tl_guidance"} and type(value) is str
+        }
+    return packet
+
+
+def verify_generation(conn, cfg, glossary, identity):
+    base = root(cfg)
+    doc = decode(read(base / "workpacks" / "MANIFEST.json"))
+    latest = load_latest_generation_meta(conn)
+    if not latest or any(
+        latest.get(key) != doc.get(key)
+        for key in ("generation_id", "snapshot_id", "glossary_sha256")
+    ) or latest["profile"] != doc["glossary_profile"] or any(
+        latest[key] != identity[key] for key in ("profile", "snapshot_id", "glossary_sha256")
+    ):
+        raise ValueError("Disk workpack manifest differs from the current bound generation")
+    generation = latest["generation_id"]
+    listed = doc["workpacks"]
+    if [row["workpack_id"] for row in listed] != latest["workpack_ids"]:
+        raise ValueError("Workpack manifest membership differs from the database")
+    packs, raw_packets, skipped = [], {}, {}
+    all_targets, all_paths = set(), set()
+    for row in listed:
+        pid = identifier(row["workpack_id"])
+        workpack = conn.execute("SELECT * FROM workpacks WHERE workpack_id = ?", (pid,)).fetchone()
+        if workpack is None:
+            raise ValueError(f"{pid}: no workpack record")
+        relative = row["json_path"]
+        path = safe_path(base, relative)
+        if (
+            Path(relative).is_absolute() or not path.is_relative_to(base / "workpacks")
+            or path.name != f"{pid}.workpack.json"
+            or path.resolve() != Path(workpack["json_path"]).resolve()
+            or relative.casefold() in all_paths
+        ):
+            raise ValueError(f"{pid}: invalid workpack location")
+        all_paths.add(relative.casefold())
+        record = binding(conn, pid, identity, generation)
+        if row["generation_id"] != generation or row["binding_sha256"] != record.binding_sha256:
+            raise ValueError(f"{pid}: manifest binding mismatch")
+        if workpack["status"] != "OPEN":
+            status = workpack["status"]
+            skipped[status] = skipped.get(status, 0) + 1
+            continue
+        pack = decode(read(path))
+        exact(pack, "schema_version", "workpack_id", "generation_id", "binding_sha256",
+              "snapshot_binding", "parent_workpack_ids", "category", "unit_id", "owner_scope",
+              "speaker_profile", "relevant_glossary", "created_at", "entries")
+        if (
+            pack["workpack_id"] != pid or pack["generation_id"] != generation
+            or pack["binding_sha256"] != record.binding_sha256
+            or pack["parent_workpack_ids"] != list(record.parent_workpack_ids)
+            or pack["created_at"] != workpack["created_at"] or pack["category"] != workpack["category"]
+            or pack["unit_id"] != workpack["unit_id"] or len(pack["entries"]) != workpack["entry_count"]
+            or [e["entry_id"] for e in pack["entries"]] != list(record.representative_entry_ids)
+        ):
+            raise ValueError(f"{pid}: workpack file metadata differs from binding")
+        snapshot_binding = pack["snapshot_binding"]
+        exact(snapshot_binding, "binding_schema_version", "profile", "contract_revision",
+              "snapshot_id", "db_sha256", "glossary_sha256", "matcher_version", "include_skill_action_regex")
+        if any(getattr(record, name) != value for name, value in snapshot_binding.items()):
+            raise ValueError(f"{pid}: workpack snapshot differs from binding")
+        linked, targets = target_state(conn, pid, record, check_live=True)
+        if all_targets & targets:
+            raise ValueError(f"{pid}: overlapping linked targets")
+        all_targets.update(targets)
+        for entry in pack["entries"]:
+            exact(entry, "entry_id", "source_table", "record_key", "record_group_key", "field_path",
+                  "jp", "source_sha256", "linked_entry_count", "placeholders", "tags", "context",
+                  "prior_en", "validation_errors", "en")
+            eid = identifier(entry["entry_id"])
+            source = conn.execute(
+                "SELECT record_group_key, decoded_jp FROM entries WHERE entry_id = ?", (eid,)
+            ).fetchone()
+            if (source["record_group_key"] != entry["record_group_key"] or source["decoded_jp"] != entry["jp"]
+                or entry["linked_entry_count"] != len(linked[eid]) or entry["en"] != ""):
+                raise ValueError(f"{pid}: changed representative content")
+        calculated = build_pack_binding_payload(
+            snapshot_binding, category=pack["category"], unit_id=pack["unit_id"],
+            owner_scope=pack["owner_scope"], batch_index=record.batch_index,
+            speaker_profile=pack["speaker_profile"], relevant_glossary=pack["relevant_glossary"],
+            packed_entries=[dict(entry, _linked_entries=linked[entry["entry_id"]]) for entry in pack["entries"]],
+        )
+        if compute_binding_sha256(calculated) != record.binding_sha256:
+            raise ValueError(f"{pid}: altered workpack payload")
+        if cfg.glossary_profile == GLOSSARY_PROFILE_V2:
+            count = len(glossary.match_relevant_terms([e["jp"] for e in pack["entries"]]))
+            if count > 60:
+                raise ValueError(f"{pid}: {count} matched v2 glossary terms exceed the split limit (60)")
+        raw = encode(project_packet(pack, linked, include_speaker=cfg.glossary_profile == GLOSSARY_PROFILE_V2))
+        raw_packets[pid] = raw
+        spec = {
+            "workpack_id": pid, "binding_sha256": record.binding_sha256, "category": record.category,
+            "entry_ids": list(record.representative_entry_ids), "target_ids": sorted(targets),
+            "jp_chars": sum(len(e["jp"]) for e in pack["entries"]),
+            "bytes": len(raw), "packet_sha256": digest(raw),
+            "linked_sha256": compute_binding_sha256(linked),
+        }
+        packs.append(dict(spec, input_path=packet_name(spec), output_path=response_name(spec)))
+    return generation, packs, raw_packets, skipped
+
+
+def freeze(cfg, identity, generation, mode, capacity, packs, packets, *, board=None, synthetic=False):
+    run = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid4().hex[:12]
+    directory = safe_path(root(cfg), "dispatch", run)
+    rules_path = "README_WORKER.md" if mode != "github" else "WORKER_RULES.md"
+    rules = RULES.encode("utf-8")
+    workers = []
+    helper = read(Path(__file__).with_name("protocol.py")) if mode != "github" else None
+    for index, group in enumerate(assign(packs, capacity), 1):
+        worker = f"w{index:02}"
+        envelope = {"version": VERSION, "run_id": run, "worker_id": worker, "assignment_id": uuid4().hex}
+        job = dict(envelope, profile=identity["profile"], rules_path=rules_path,
+                   rules_sha256=digest(rules), return_=envelope)
+        job["return"] = job.pop("return_")
+        job["packs"] = [
+            {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256"}}
+            for pack in group
+        ]
+        raw = encode(job)
+        workers.append({
+            "worker_id": worker, "packs": group, "assignment_sha256": digest(raw),
+            "helper_sha256": digest(helper) if helper is not None else None,
+        })
+        output = directory / "out" / worker
+        if helper is not None:
+            atomic(output / "helper.py", helper)
+        atomic(output / "ASSIGNMENT.json", raw)
+        atomic(output / rules_path, rules)
+        for pack in group:
+            atomic(output / packet_name(pack), packets[pack["workpack_id"]])
+    manifest = dict(identity, version=VERSION, run_id=run, generation=generation, mode=mode,
+                    capacity=asdict(capacity), created_at=timestamp(), workers=workers, board=board,
+                    synthetic=synthetic)
+    raw = encode(manifest)
+    atomic(directory / "manifest.json", raw)
+    atomic(directory / "state.json", encode({"status": "PREPARED"}))
+    atomic(pointer(cfg), encode({
+        "run_id": run, "manifest_sha256": digest(raw), "active": True,
+        "synthetic_workspace": synthetic or get_pointer(cfg).get("synthetic_workspace", False),
+    }))
+    return directory, manifest, digest(raw)
+
+
+def load_run(cfg, requested=None):
+    selected = get_pointer(cfg)
+    run = selected.get("run_id")
+    if not run or requested and requested != run:
+        raise ValueError("No matching current dispatch")
+    directory = safe_path(root(cfg), "dispatch", identifier(run))
+    raw = read(directory / "manifest.json", 64 * 1024 * 1024)
+    sha = digest(raw)
+    doc = decode(raw)
+    if sha != selected["manifest_sha256"] or doc["run_id"] != run or doc["version"] != VERSION:
+        raise ValueError("Frozen dispatch manifest changed")
+    return directory, doc, sha, decode(read(directory / "state.json"))
+
+
+def frozen_worker(directory, worker):
+    from .protocol import load_job
+
+    folder = safe_path(directory, "out", identifier(worker["worker_id"]))
+    if digest(read(folder / "ASSIGNMENT.json")) != worker["assignment_sha256"]:
+        raise ValueError(f"{worker['worker_id']}: frozen assignment changed")
+    helper_sha = worker["helper_sha256"]
+    if helper_sha is not None and digest(read(folder / "helper.py")) != helper_sha:
+        raise ValueError(f"{worker['worker_id']}: frozen helper changed")
+    job, packets = load_job(folder)
+    return folder, job, packets

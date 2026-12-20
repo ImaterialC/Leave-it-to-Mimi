@@ -2,10 +2,12 @@
 setlocal
 set "PYTHONPATH=%~dp0src;%PYTHONPATH%"
 
-if not "%~1"=="" (
-    py -3.12 -m mimi %*
-    exit /b %ERRORLEVEL%
-)
+if not "%~1"=="" goto run_cli
+goto menu
+
+:run_cli
+py -3.12 -m mimi %*
+exit /b %ERRORLEVEL%
 
 :menu
 echo ============================================================
@@ -20,9 +22,12 @@ echo   6. Preview Effective XUAT Map Diff (effective-map --staged)
 echo   7. Undo Latest Export / Retirement Run
 echo   8. Audit PriconneRe-TL
 echo   9. Status Dashboard
+echo   D. Dispatch translation work
+echo   P. Worker progress
+echo   C. Collect completed worker responses
 echo   0. Exit
 echo ============================================================
-set /p choice="Select an option [0-9]: "
+set /p choice="Select an option [0-9/D/P/C]: "
 
 if "%choice%"=="1" (
     py -3.12 -m mimi run --backend prepare
@@ -68,6 +73,21 @@ if "%choice%"=="8" (
 )
 if "%choice%"=="9" (
     py -3.12 -m mimi status
+    pause
+    goto menu
+)
+if /i "%choice%"=="D" (
+    py -3.12 -m mimi dispatch --interactive
+    pause
+    goto menu
+)
+if /i "%choice%"=="P" (
+    py -3.12 -m mimi dispatch --status --open
+    pause
+    goto menu
+)
+if /i "%choice%"=="C" (
+    py -3.12 -m mimi collect
     pause
     goto menu
 )
