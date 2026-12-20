@@ -32,21 +32,23 @@ from mimi.extract.glossary_sync import (
 from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error, load_glossary_v3
 from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher
 from mimi.extract.readonly import DatabaseSafetyError, assert_workspace_not_aliasing_sources
+from mimi.ops.auto_flow import auto_collect_apply, auto_start, auto_sync, run_launcher
 from mimi.ops.manifest import operation_lock
 from mimi.ops.protocol import lock as ops_lock
 from mimi.ops.wizard import execute as execute_ops
 from mimi.ops.wizard import guard_active_dispatch
 from mimi.ops.wizard import register as register_ops
+from mimi.progress import ProgressReporter
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
 from mimi.skill.cli import execute_skill, register_skill
 from mimi.skill.provenance import (
     ExtendedSkillDbExtractGuardError,
     SkillProvenanceError,
-    guard_ordinary_extract_against_extended_skill_db,
 )
 from mimi.workpack.binding import load_latest_generation_meta, parse_json_unique_object
 from mimi.workpack.env_builder import build_translation_environment
 from mimi.workpack.importer import import_responses
+from mimi.workpack.materialize import materialize_v3_reserved_names
 from mimi.workpack.splitter import split_workpacks
 from mimi.workpack.validator import approve_translations, validate_translation
 from mimi.workpack.warning_review import WarningAckError, delete_warning_ack
@@ -94,6 +96,7 @@ _DUAL_PROFILE_SNAPSHOT_COMMANDS = frozenset(
         "finish",
         "dispatch",
         "collect",
+        "materialize-names",
     }
 )
 _V2_GLOSSARY_OPTIONAL_COMMANDS = frozenset({"approve", "index-tl", "seed", "export", "effective-map"})
@@ -373,6 +376,22 @@ def build_parser() -> argparse.ArgumentParser:
         help="Opt in to exporting skill_action_regex rules (disabled by default)",
     )
 
+    sub.add_parser("launcher", help="Streamlined 3-action mimi.bat auto-sync & Click-and-Apply launcher")
+
+    p_async = sub.add_parser("auto-sync", help="Auto-sync MasterDB delta (ordinary + skills) with zero unmanaged reads")
+    p_async.add_argument("--copy-snapshot", action="store_true")
+
+    p_astart = sub.add_parser("auto-start", help="Pack the next lean unified delta slice and open HTML dashboard")
+    p_astart.add_argument("--mode", required=True, choices=["agent", "zip", "github"])
+    p_astart.add_argument("--only", choices=["ordinary", "skill"], default=None)
+    p_astart.add_argument("--category", type=str, default=None)
+    p_astart.add_argument("--unit", type=str, default=None)
+    p_astart.add_argument("--max-packs", type=int, default=None)
+    p_astart.add_argument("--no-open", action="store_true", help="Do not auto-open browser dashboard")
+
+    sub.add_parser("auto-collect-apply", help="Collect worker outputs (with partial recovery), auto-promote, and apply to 0_MasterDB/")
+    sub.add_parser("materialize-names", help="Materialize clean v3 reserved deterministic names as REVIEWED")
+
     register_ops(sub)
     register_skill(sub)
     return parser
@@ -408,6 +427,52 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         cfg = _load_cfg_from_args(args)
         cmd = args.command
+
+        if cmd == "launcher":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+            )
+            return run_launcher(cfg)
+
+        if cmd == "auto-sync":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+            )
+            prog = ProgressReporter(enabled=False) if args.as_json else ProgressReporter()
+            res = auto_sync(cfg, copy_snapshot=args.copy_snapshot, progress=prog)
+            _emit(res, as_json=args.as_json)
+            return 0
+
+        if cmd == "auto-start":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+            )
+            prog = ProgressReporter(enabled=False) if args.as_json else ProgressReporter()
+            res = auto_start(
+                cfg,
+                mode=args.mode,
+                only=args.only,
+                categories=_parse_csv(args.category),
+                unit_ids=_parse_int_csv(args.unit),
+                max_packs=args.max_packs,
+                open_browser=not args.no_open,
+                progress=prog,
+            )
+            _emit(res, as_json=args.as_json)
+            return 0
+
+        if cmd == "auto-collect-apply":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+            )
+            prog = ProgressReporter(enabled=False) if args.as_json else ProgressReporter()
+            res = auto_collect_apply(cfg, progress=prog)
+            _emit(res, as_json=args.as_json)
+            return 0
 
         if cmd == "validate-glossary":
             res = validate_glossary_against_db(
@@ -495,11 +560,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             cfg.workspace_db_path,
             (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
         )
-        if cmd in ("extract", "run"):
-            guard_ordinary_extract_against_extended_skill_db(
-                cfg.derived_db_path,
-                copy_snapshot=bool(getattr(args, "copy_snapshot", False)),
-            )
 
         # Strictly read-only pre-WorkspaceStore snapshot profile check (zero DB creation/byte mutation).
         if cmd == "run" and preloaded_v3_snapshot is not None and cfg.workspace_db_path.is_file():
@@ -687,6 +747,18 @@ def main(argv: Sequence[str] | None = None) -> int:
             if cmd == "seed":
                 res = seed_from_corpus(store, glossary=preloaded_v3_snapshot)
                 _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "materialize-names":
+                if preloaded_v3_snapshot is None:
+                    raise GlossaryProfileError(
+                        "materialize-names requires glossary_profile='v3-safe-external-1'"
+                    )
+                snap = store.latest_snapshot()
+                if snap is None:
+                    raise RuntimeError("No snapshot found in workspace DB (run 'extract' first)")
+                mat_res = materialize_v3_reserved_names(store, snapshot_id=int(snap["snapshot_id"]))
+                _emit(mat_res.to_dict(), as_json=args.as_json)
                 return 0
 
             if cmd == "status":

@@ -11,7 +11,7 @@ from typing import Any
 
 from mimi.config import GLOSSARY_PROFILE_V2, GLOSSARY_PROFILE_V3
 from mimi.db.store import WorkspaceStore, utc_now_iso
-from mimi.skill.provenance import assert_no_extended_skill_columns
+from mimi.progress import ProgressReporter, get_progress
 from mimi.xuat.lookup_forms import compute_four_forms
 
 from .glossary_sync import GlossaryBundle
@@ -144,6 +144,7 @@ def extract_derived_db(
     reports_dir: Path | None = None,
     copy_snapshot: bool = False,
     glossary_path: Path | None = None,
+    progress: ProgressReporter | None = None,
 ) -> ExtractResult:
     """Extract all configured text fields from master_cdb_derived.db and apply delta to mimi.db."""
     if isinstance(glossary, GlossarySnapshot):
@@ -169,8 +170,8 @@ def extract_derived_db(
         else None
     )
 
+    prog = get_progress(progress)
     with open_readonly_sqlite(derived_db_path, copy_snapshot=copy_snapshot) as src_conn:
-        assert_no_extended_skill_columns(src_conn, derived_db_path)
         ref_conn = ref_ctx.__enter__() if ref_ctx is not None else None
         try:
             present_tables = _existing_tables(src_conn)
@@ -180,158 +181,163 @@ def extract_derived_db(
                         raise SchemaDriftError(f"Required table missing in derived DB: {tbl_name}")
                     warnings.append(f"Optional table absent: {tbl_name}")
 
-            graph = build_relation_graph(src_conn, glossary, ref_master_conn=ref_conn)
+            with prog.stage("Building unit relation graph"):
+                graph = build_relation_graph(src_conn, glossary, ref_master_conn=ref_conn)
 
             extracted_rows: list[dict[str, Any]] = []
             extracted_links: list[tuple[str, int, str]] = []
             quarantined: list[dict[str, Any]] = []
             tables_processed = 0
 
-            for tbl_name, spec in table_specs.items():
-                if tbl_name not in present_tables or spec.get("relation_only"):
-                    continue
-                fields_spec: dict[str, Any] = spec.get("fields", {})
-                if not fields_spec:
-                    continue
-                cols = _table_columns(src_conn, tbl_name)
-                pk_cols: list[str] = list(spec["pk_columns"])
-                missing_pks = [c for c in pk_cols if c not in cols]
-                if missing_pks:
-                    raise SchemaDriftError(f"Table {tbl_name} missing PK columns: {missing_pks}")
+            extractable_tables = [
+                (tbl_name, spec)
+                for tbl_name, spec in table_specs.items()
+                if tbl_name in present_tables and not spec.get("relation_only") and spec.get("fields")
+            ]
 
-                active_fields: dict[str, Any] = {}
-                needed_cols: set[str] = set(pk_cols)
-                if spec.get("owner_column") and spec["owner_column"] in cols:
-                    needed_cols.add(spec["owner_column"])
-                rg_col = spec.get("record_group_column")
-                if rg_col and rg_col in cols:
-                    needed_cols.add(str(rg_col))
-                for field_name, fspec in fields_spec.items():
-                    if field_name not in cols:
-                        if spec.get("required"):
-                            raise SchemaDriftError(
-                                f"Required column missing: {tbl_name}.{field_name}"
-                            )
-                        warnings.append(f"Optional column absent: {tbl_name}.{field_name}")
-                        continue
-                    active_fields[field_name] = fspec
-                    needed_cols.add(field_name)
-                    for ctx_col in fspec.get("context_columns", []):
-                        if ctx_col in cols:
-                            needed_cols.add(ctx_col)
+            with prog.bar("Extracting MasterDB", len(extractable_tables), unit="tables") as bar:
+                for tbl_name, spec in extractable_tables:
+                    bar.update(1)
+                    fields_spec: dict[str, Any] = spec.get("fields", {})
+                    cols = _table_columns(src_conn, tbl_name)
+                    pk_cols: list[str] = list(spec["pk_columns"])
+                    missing_pks = [c for c in pk_cols if c not in cols]
+                    if missing_pks:
+                        raise SchemaDriftError(f"Table {tbl_name} missing PK columns: {missing_pks}")
 
-                if not active_fields:
-                    continue
-                tables_processed += 1
-                select_list = ", ".join(f'"{c}"' for c in sorted(needed_cols))
-                order_by = ", ".join(f'"{c}"' for c in pk_cols)
-                cursor = src_conn.execute(f'SELECT {select_list} FROM "{tbl_name}" ORDER BY {order_by}')
-
-                for db_row in cursor:
-                    row_dict = dict(db_row)
-                    pk_vals = [row_dict[c] for c in pk_cols]
-                    record_key = format_record_key(pk_cols, pk_vals)
-                    rg_prefix = str(spec.get("record_group_prefix") or tbl_name)
-                    if rg_col and rg_col in row_dict and row_dict[rg_col] is not None:
-                        record_group_key = f"{rg_prefix}|{row_dict[rg_col]}"
-                    else:
-                        record_group_key = f"{rg_prefix}|{record_key}"
-                    links, owner_scope = graph.resolve_entry_owners(tbl_name, row_dict)
-                    primary_unit_id = links[0][0] if owner_scope == "SINGLE_UNIT" and links else None
-                    table_order = int(spec.get("table_order", 100))
-
-                    for field_name, fspec in active_fields.items():
-                        raw_val = row_dict.get(field_name)
-                        if not is_extractable_text(raw_val):
+                    active_fields: dict[str, Any] = {}
+                    needed_cols: set[str] = set(pk_cols)
+                    if spec.get("owner_column") and spec["owner_column"] in cols:
+                        needed_cols.add(spec["owner_column"])
+                    rg_col = spec.get("record_group_column")
+                    if rg_col and rg_col in cols:
+                        needed_cols.add(str(rg_col))
+                    for field_name, fspec in fields_spec.items():
+                        if field_name not in cols:
+                            if spec.get("required"):
+                                raise SchemaDriftError(
+                                    f"Required column missing: {tbl_name}.{field_name}"
+                                )
+                            warnings.append(f"Optional column absent: {tbl_name}.{field_name}")
                             continue
-                        decoded = decode_db_text(
-                            raw_val,
-                            decode_literal_newline=bool(fspec.get("decode_literal_newline", False)),
-                        )
-                        non_jp_policy = str(fspec.get("non_jp_policy", "require_jp_or_fullwidth"))
-                        keep_val, q_reason = is_translatable_field_value(
-                            decoded,
-                            policy=non_jp_policy,
-                            table=tbl_name,
-                            field=field_name,
-                        )
-                        if not keep_val:
-                            quarantined.append(
+                        active_fields[field_name] = fspec
+                        needed_cols.add(field_name)
+                        for ctx_col in fspec.get("context_columns", []):
+                            if ctx_col in cols:
+                                needed_cols.add(ctx_col)
+
+                    if not active_fields:
+                        continue
+                    tables_processed += 1
+                    select_list = ", ".join(f'"{c}"' for c in sorted(needed_cols))
+                    order_by = ", ".join(f'"{c}"' for c in pk_cols)
+                    cursor = src_conn.execute(f'SELECT {select_list} FROM "{tbl_name}" ORDER BY {order_by}')
+
+                    for db_row in cursor:
+                        row_dict = dict(db_row)
+                        pk_vals = [row_dict[c] for c in pk_cols]
+                        record_key = format_record_key(pk_cols, pk_vals)
+                        rg_prefix = str(spec.get("record_group_prefix") or tbl_name)
+                        if rg_col and rg_col in row_dict and row_dict[rg_col] is not None:
+                            record_group_key = f"{rg_prefix}|{row_dict[rg_col]}"
+                        else:
+                            record_group_key = f"{rg_prefix}|{record_key}"
+                        links, owner_scope = graph.resolve_entry_owners(tbl_name, row_dict)
+                        primary_unit_id = links[0][0] if owner_scope == "SINGLE_UNIT" and links else None
+                        table_order = int(spec.get("table_order", 100))
+
+                        for field_name, fspec in active_fields.items():
+                            raw_val = row_dict.get(field_name)
+                            if not is_extractable_text(raw_val):
+                                continue
+                            decoded = decode_db_text(
+                                raw_val,
+                                decode_literal_newline=bool(fspec.get("decode_literal_newline", False)),
+                            )
+                            non_jp_policy = str(fspec.get("non_jp_policy", "require_jp_or_fullwidth"))
+                            keep_val, q_reason = is_translatable_field_value(
+                                decoded,
+                                policy=non_jp_policy,
+                                table=tbl_name,
+                                field=field_name,
+                            )
+                            if not keep_val:
+                                quarantined.append(
+                                    {
+                                        "table": tbl_name,
+                                        "record_key": record_key,
+                                        "field": field_name,
+                                        "reason": q_reason,
+                                        "value": decoded,
+                                    }
+                                )
+                                continue
+                            entry_id = compute_entry_id(tbl_name, record_key, field_name)
+                            source_sha = sha256_text(decoded)
+                            key_collapsed_sha = compute_four_forms(decoded).trimmed_collapsed_sha
+                            placeholders = extract_placeholders(decoded)
+                            tags = extract_rich_tags(decoded)
+                            field_order = table_order * 1000 + int(fspec.get("field_order", 10))
+
+                            ctx: dict[str, Any] = {}
+                            for ctx_col in fspec.get("context_columns", []):
+                                val = row_dict.get(ctx_col)
+                                if val is not None and val != "":
+                                    ctx[ctx_col] = val
+                            if primary_unit_id is not None and primary_unit_id in graph.units:
+                                u = graph.units[primary_unit_id]
+                                ctx["unit_name_jp"] = u.unit_name_jp
+                                if u.unit_name_en:
+                                    ctx["unit_name_en"] = u.unit_name_en
+                                if not is_v3:
+                                    assert isinstance(glossary, GlossaryBundle)
+                                    voice = glossary.voices_by_jp.get(u.base_name_jp)
+                                    if voice is not None:
+                                        ctx["voice_summary"] = voice.tone
+                            if tbl_name == "skill_data":
+                                sid = int(row_dict["skill_id"])
+                                if sid in graph.skill_slots:
+                                    ctx["skill_slots"] = graph.skill_slots[sid]
+                            elif tbl_name == "skill_action":
+                                aid = int(row_dict["action_id"])
+                                if aid in graph.action_skills:
+                                    ctx["skill_ids"] = sorted(graph.action_skills[aid])
+
+                            export_mode = str(fspec.get("export_mode", "literal"))
+                            if export_mode == "skill_action_regex" and not placeholders:
+                                export_mode = "literal"
+
+                            raw_uid = (
+                                _as_int(row_dict.get("unit_id"))
+                                if tbl_name in ("unit_data", "unit_profile", "unit_background")
+                                else None
+                            )
+                            extracted_rows.append(
                                 {
-                                    "table": tbl_name,
+                                    "entry_id": entry_id,
+                                    "source_table": tbl_name,
                                     "record_key": record_key,
-                                    "field": field_name,
-                                    "reason": q_reason,
-                                    "value": decoded,
+                                    "field_path": field_name,
+                                    "category": str(fspec["category"]),
+                                    "folder_name": str(fspec["folder"]),
+                                    "file_stem_hint": str(fspec.get("file_stem", "")),
+                                    "export_mode": export_mode,
+                                    "owner_scope": owner_scope,
+                                    "primary_unit_id": primary_unit_id,
+                                    "raw_jp": raw_val,
+                                    "decoded_jp": decoded,
+                                    "source_sha256": source_sha,
+                                    "placeholders_json": json.dumps(placeholders, ensure_ascii=False),
+                                    "tags_json": json.dumps(tags, ensure_ascii=False),
+                                    "_ctx": ctx,
+                                    "_raw_unit_id": raw_uid,
+                                    "record_group_key": record_group_key,
+                                    "field_order": field_order,
+                                    "key_collapsed_sha": key_collapsed_sha,
                                 }
                             )
-                            continue
-                        entry_id = compute_entry_id(tbl_name, record_key, field_name)
-                        source_sha = sha256_text(decoded)
-                        key_collapsed_sha = compute_four_forms(decoded).trimmed_collapsed_sha
-                        placeholders = extract_placeholders(decoded)
-                        tags = extract_rich_tags(decoded)
-                        field_order = table_order * 1000 + int(fspec.get("field_order", 10))
-
-                        ctx: dict[str, Any] = {}
-                        for ctx_col in fspec.get("context_columns", []):
-                            val = row_dict.get(ctx_col)
-                            if val is not None and val != "":
-                                ctx[ctx_col] = val
-                        if primary_unit_id is not None and primary_unit_id in graph.units:
-                            u = graph.units[primary_unit_id]
-                            ctx["unit_name_jp"] = u.unit_name_jp
-                            if u.unit_name_en:
-                                ctx["unit_name_en"] = u.unit_name_en
-                            if not is_v3:
-                                assert isinstance(glossary, GlossaryBundle)
-                                voice = glossary.voices_by_jp.get(u.base_name_jp)
-                                if voice is not None:
-                                    ctx["voice_summary"] = voice.tone
-                        if tbl_name == "skill_data":
-                            sid = int(row_dict["skill_id"])
-                            if sid in graph.skill_slots:
-                                ctx["skill_slots"] = graph.skill_slots[sid]
-                        elif tbl_name == "skill_action":
-                            aid = int(row_dict["action_id"])
-                            if aid in graph.action_skills:
-                                ctx["skill_ids"] = sorted(graph.action_skills[aid])
-
-                        export_mode = str(fspec.get("export_mode", "literal"))
-                        if export_mode == "skill_action_regex" and not placeholders:
-                            export_mode = "literal"
-
-                        raw_uid = (
-                            _as_int(row_dict.get("unit_id"))
-                            if tbl_name in ("unit_data", "unit_profile", "unit_background")
-                            else None
-                        )
-                        extracted_rows.append(
-                            {
-                                "entry_id": entry_id,
-                                "source_table": tbl_name,
-                                "record_key": record_key,
-                                "field_path": field_name,
-                                "category": str(fspec["category"]),
-                                "folder_name": str(fspec["folder"]),
-                                "file_stem_hint": str(fspec.get("file_stem", "")),
-                                "export_mode": export_mode,
-                                "owner_scope": owner_scope,
-                                "primary_unit_id": primary_unit_id,
-                                "raw_jp": raw_val,
-                                "decoded_jp": decoded,
-                                "source_sha256": source_sha,
-                                "placeholders_json": json.dumps(placeholders, ensure_ascii=False),
-                                "tags_json": json.dumps(tags, ensure_ascii=False),
-                                "_ctx": ctx,
-                                "_raw_unit_id": raw_uid,
-                                "record_group_key": record_group_key,
-                                "field_order": field_order,
-                                "key_collapsed_sha": key_collapsed_sha,
-                            }
-                        )
-                        for uid, rel in links:
-                            extracted_links.append((entry_id, uid, rel))
+                            for uid, rel in links:
+                                extracted_links.append((entry_id, uid, rel))
         finally:
             if ref_ctx is not None:
                 ref_ctx.__exit__(None, None, None)
@@ -408,7 +414,7 @@ def extract_derived_db(
     changed_stale = 0
     removed_entries = 0
 
-    with store.transaction() as conn:
+    with prog.stage("Committing workspace DB"), store.transaction() as conn:
         cur = conn.execute(
             "INSERT INTO snapshots(provider, game_version, db_path, db_sha256, provenance_json, entry_count, created_at) "
             "VALUES (?, ?, ?, ?, ?, ?, ?)",

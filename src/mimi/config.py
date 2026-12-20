@@ -52,6 +52,7 @@ class OpsConfig:
     board_id: int | None = None
     credential_name: str = "Mimi.PrivateWorkerBoard"
     pilot_verified_modes: tuple[str, ...] = ()
+    auto_batch_packs: dict[str, int] | None = None
 
 
 @dataclass(slots=True)
@@ -165,11 +166,21 @@ def load_config(
     raw_agent_jobs_dir = ops_raw.get("agent_jobs_dir")
     if raw_agent_jobs_dir is not None and not isinstance(raw_agent_jobs_dir, str):
         raise ValueError("ops.agent_jobs_dir must be a string path or null")
+    raw_auto_batch = ops_raw.get("auto_batch_packs")
+    auto_batch: dict[str, int] | None = None
+    if raw_auto_batch is not None:
+        if type(raw_auto_batch) is not dict or any(
+            k not in ("github", "zip", "agent") or type(v) is not int or v < 1
+            for k, v in raw_auto_batch.items()
+        ):
+            raise ValueError("ops.auto_batch_packs must map github/zip/agent to positive integers")
+        auto_batch = {str(k): int(v) for k, v in raw_auto_batch.items()}
     ops = OpsConfig(
         **{
             **ops_raw,
             "agent_jobs_dir": _resolve_path(root, raw_agent_jobs_dir.strip() if raw_agent_jobs_dir else None),
             "pilot_verified_modes": tuple(verified),
+            "auto_batch_packs": auto_batch,
         }
     )
     if any(preset not in ("precision", "standard", "bulk-zip")

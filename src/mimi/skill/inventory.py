@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from mimi.extract.relations import _as_int, collect_playable_evidence
+from mimi.progress import ProgressReporter, get_progress
 
 from .assembly import (
     assemble_skill_popup,
@@ -394,13 +395,16 @@ def build_skill_inventory(
     *,
     ref_master_db_path: Path | None = None,
     glossary_path: Path | None = None,
+    progress: ProgressReporter | None = None,
 ) -> SkillInventoryResult:
     """Validate derived DB provenance and build deterministic playable skill-popup inventory & census."""
-    provenance = validate_skill_derived_db(
-        conn,
-        db_path,
-        ref_master_db_path=ref_master_db_path,
-    )
+    prog = get_progress(progress)
+    with prog.stage("Validating MasterDB skill schema"):
+        provenance = validate_skill_derived_db(
+            conn,
+            db_path,
+            ref_master_db_path=ref_master_db_path,
+        )
 
     # 1. Exact playable gating matching relations.py (PlayableEvidence.is_playable with has_comment)
     evidence = collect_playable_evidence(conn)
@@ -575,7 +579,12 @@ def build_skill_inventory(
     held_popups: list[dict[str, Any]] = []
     popups: list[dict[str, Any]] = []
 
-    for entry in owner_entries:
+    bar = prog.bar("Scanning skill popups", len(owner_entries), unit="popups")
+    bar.__enter__()
+    _bar_exc: tuple[Any, Any, Any] = (None, None, None)
+    try:
+      for entry in owner_entries:
+        bar.update(1)
         uid = int(entry["unit_id"])
         uinfo = playable_units[uid]
         slot_name = str(entry["slot_name"])
@@ -602,6 +611,7 @@ def build_skill_inventory(
                 "rf_paths": entry["rf_paths"],
                 "skill_id": sid,
                 "skill_name_jp": "",
+                "skill_desc_jp": "",
                 "skill_type": None,
                 "skill_cast_time": None,
                 "skill_area_width": None,
@@ -791,6 +801,7 @@ def build_skill_inventory(
             "rf_paths": entry["rf_paths"],
             "skill_id": sid,
             "skill_name_jp": str(sd.get("name") or ""),
+            "skill_desc_jp": str(sd.get("description") or ""),
             "skill_type": sd.get("skill_type"),
             "skill_cast_time": sd.get("skill_cast_time"),
             "skill_area_width": sd.get("skill_area_width"),
@@ -824,6 +835,11 @@ def build_skill_inventory(
                     "hold_reasons": assembled["hold_reasons"],
                 }
             )
+    except BaseException as _exc:
+        _bar_exc = (type(_exc), _exc, _exc.__traceback__)
+        raise
+    finally:
+        bar.__exit__(*_bar_exc)
 
     # 6. Dual-form global collision index (computed across ALL playable popups regardless of preview filter)
     collision_groups_by_form = {

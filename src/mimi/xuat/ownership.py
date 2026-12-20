@@ -88,6 +88,7 @@ class RoutedItem:
     en_text: str
     entry_ids: list[str] = field(default_factory=list)
     pattern_rule: PatternRule | None = None
+    source_categories: frozenset[str] = field(default_factory=frozenset)
 
 
 @dataclass(slots=True)
@@ -166,6 +167,7 @@ def resolve_corpus_ownership(
     verify_dotnet: bool = False,
     include_skill_action_regex: bool = False,
     snapshot_info: WorkspaceSnapshotInfo | None = None,
+    defer_manual_review_names: bool = False,
 ) -> OwnershipPlan:
     """Compute corpus-wide key-level routing over ALL active DB entries + hard-fail conflict gate."""
     active_snap = snapshot_info if snapshot_info is not None else inspect_latest_workspace_snapshot(store)
@@ -422,6 +424,11 @@ def resolve_corpus_ownership(
                     )
                 ]
                 if unresolved_rev_ids:
+                    if defer_manual_review_names:
+                        plan.warnings.append(
+                            f"Deferred manual-review name key {key_preview!r} ({len(unresolved_rev_ids)} entry/entries)"
+                        )
+                        continue
                     sample_ids = ", ".join(unresolved_rev_ids[:5])
                     conflicts.append(
                         ExportConflict(
@@ -450,6 +457,7 @@ def resolve_corpus_ownership(
                 decoded_jp=str(rep["decoded_jp"]),
                 en_text=chosen_en,
                 entry_ids=[str(r["entry_id"]) for r in eligible],
+                source_categories=frozenset(str(r["category"]) for r in eligible),
             )
         )
 
@@ -505,6 +513,7 @@ def resolve_corpus_ownership(
                 decoded_jp=tpl_jp,
                 en_text=distinct_ens[0],
                 entry_ids=[str(r["entry_id"]) for r in eligible],
+                source_categories=frozenset(str(r["category"]) for r in eligible),
             )
         )
 

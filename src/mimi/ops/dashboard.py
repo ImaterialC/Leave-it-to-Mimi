@@ -2,7 +2,7 @@
 
 from . import agent_job, github
 from .manifest import agent_jobs_run_dir, root, timestamp
-from .protocol import atomic, encode
+from .protocol import atomic, encode, packet_type
 
 HTML = """<!doctype html>
 <html lang="en"><meta charset="utf-8">
@@ -15,6 +15,8 @@ body{background:#f4f2ec;color:#1d211c;font:1rem system-ui;margin:3rem auto;paddi
 h1,h2{line-height:1.18}header{border-bottom:2px solid #32634e;padding-bottom:.8rem}
 article,aside{background:white;border:1px solid #ccd2c8;border-radius:.6rem;margin:1rem 0;padding:1rem}
 button{background:#204e3b;color:white;border:0;border-radius:.35rem;padding:.55rem .8rem;margin:.3rem .4rem .3rem 0;cursor:pointer}
+button.primary{background:#186646;font-weight:600;padding:.65rem 1.1rem}
+.badge{display:inline-block;background:#e4ede8;color:#1b4332;border-radius:.3rem;padding:.15rem .5rem;font-size:.82rem;margin-right:.4rem;font-weight:600}
 small,summary{color:#415547}textarea{display:block;width:98%;min-height:12rem;margin-top:.8rem}
 a{color:#204e3b}ul{padding-left:1.4rem}label{display:block}input{margin:.4rem 0}
 </style>
@@ -25,15 +27,15 @@ a{color:#204e3b}ul{padding-left:1.4rem}label{display:block}input{margin:.4rem 0}
 "use strict";
 const view=JSON.parse(document.querySelector("#snapshot").textContent);
 const el=(tag,label,parent)=>{const n=document.createElement(tag); if(label)n.textContent=label; parent.append(n); return n;};
-const button=(label,fn,parent)=>{const b=el("button",label,parent); b.type="button"; b.onclick=fn; return b;};
-const copy=(label,value,parent)=>{
+const button=(label,fn,parent,cls)=>{const b=el("button",label,parent); b.type="button"; if(cls)b.className=cls; b.onclick=fn; return b;};
+const copy=(label,value,parent,cls)=>{
   const status=el("span","",parent);
   status.setAttribute("role","status");
   button(label,async()=>{
     try{await navigator.clipboard.writeText(value); status.textContent="Copied";}
     catch{const field=el("textarea","",parent); field.value=value; field.readOnly=true;
       field.focus(); field.select(); status.textContent="Select and copy manually";}
-  },parent);
+  },parent,cls);
 };
 document.querySelector("#run").textContent=
   [view.run,view.mode,view.profile,view.state,"Last checked "+view.checked].join(" · ");
@@ -47,7 +49,15 @@ const cards={};
 for(const worker of view.workers){
   const card=el("article","",parent);
   el("h2",worker.id,card);
+  const badges=el("p","",card);
+  el("span",worker.scopeLabel||"Ordinary Text",badges).className="badge";
+  el("span","Built-In Self-Audit",badges).className="badge";
   const evidence=el("p",worker.status,card); cards[worker.id]=evidence;
+  if(worker.prompt){
+    copy(view.mode==="agent"?"Copy Agent Prompt":"Copy Prompt",worker.prompt,card,"primary");
+  }
+  if(worker.path){copy(worker.pathLabel,worker.path,card);el("p",worker.path,card);}
+  if(worker.returnLabel)el("p",worker.returnLabel,card);
   el("p",worker.entries+" entries · "+worker.jp+" JP characters · "+worker.bytes+
     " packet bytes · "+worker.targets+" linked targets · "+worker.received+" collected",card);
   const packHost=worker.packs.length>10?el("details","",card):card;
@@ -55,8 +65,6 @@ for(const worker of view.workers){
   const list=el("ul","",packHost);
   for(const pack of worker.packs)el("li",pack.id+" · "+pack.category,list);
   if(worker.held.length)el("p","Held IDs (see local dispatch --review): "+worker.held.join(", "),card);
-  if(worker.path){el("p",worker.path,card);copy(worker.pathLabel,worker.path,card);}
-  if(worker.returnLabel)el("p",worker.returnLabel,card);
   if(view.mode==="github"){
     const b=el("a","Worker branch",card);
     b.href="https://github.com/ImaterialC/Mimi/tree/worker/"+encodeURIComponent(view.run)+"/"+encodeURIComponent(worker.id);
@@ -66,10 +74,10 @@ for(const worker of view.workers){
     }
   }
   if(worker.prompt){
-    copy(view.mode==="agent"?"Copy Agent Prompt":"Copy Prompt",worker.prompt,card);
     const d=el("details","",card);el("summary","View prompt",d);const t=el("textarea","",d);
     t.readOnly=true;t.value=worker.prompt;
   }
+  el("small","Next: when the worker finishes, click Option 2 (Collect & Apply to Game) in mimi.bat.",card);
 }
 if(view.mode==="github"&&view.board&&view.state!=="CLOSED"){
   const panel=el("aside","",parent);
@@ -173,8 +181,16 @@ def render(cfg, directory, manifest, state, progress, receipts, review, *, stale
         observed = progress.get(wid, {})
         held = observed.get("held", {})
         hold_list = [f"{pid}/{eid}" for pid, entries in held.items() for eid in entries]
+        ptypes = sorted({packet_type(pack) for pack in packs})
+        if ptypes == ["skill_effects"]:
+            scope_label = "Skill Effects"
+        elif "skill_effects" in ptypes:
+            scope_label = "Unified: Ordinary Text + Skill Effects"
+        else:
+            scope_label = "Ordinary Text"
         info = {
-            "id": wid, "packs": [{"id": pack["workpack_id"], "category": pack["category"]} for pack in packs],
+            "id": wid, "scopeLabel": scope_label,
+            "packs": [{"id": pack["workpack_id"], "category": pack["category"]} for pack in packs],
             "entries": sum(len(pack["entry_ids"]) for pack in packs),
             "jp": sum(pack["jp_chars"] for pack in packs), "bytes": sum(pack["bytes"] for pack in packs),
             "targets": sum(len(pack["target_ids"]) for pack in packs),
@@ -192,7 +208,7 @@ def render(cfg, directory, manifest, state, progress, receipts, review, *, stale
             if mode == "agent":
                 job_dir = jobs_root / wid
                 if observed.get("pending", 1):
-                    info["prompt"] = agent_job.prompt(run, wid, job_dir=job_dir)
+                    info["prompt"] = agent_job.prompt(run, wid, job_dir=job_dir, pack_types=ptypes)
                 info.update(path=str(job_dir), pathLabel="Copy job path")
             elif mode == "zip":
                 path = directory / "out" / state["artifacts"][wid]
@@ -201,10 +217,11 @@ def render(cfg, directory, manifest, state, progress, receipts, review, *, stale
                     path=str(path), pathLabel="Copy ZIP path",
                     returnLabel=f"Expected return {returned} in {root(cfg) / 'inbox'}",
                     prompt=(
+                        f"MODE: TRANSLATION ONLY. Do NOT write code or scripts to generate translations. "
                         f"Open {path.name}. Read README_WORKER.md and ASSIGNMENT.json. Translate every assigned pack. "
                         "Save responses/<pack>.response.json for each. "
-                        f"Run python check_bundle.py responses --out {returned} if available. "
-                        f"Fix reported errors. Return only {returned}, including RETURN.json and assigned responses. "
+                        f"Run python check_bundle.py responses --out {returned} (runs built-in self-audit). "
+                        f"Fix any reported errors. Return only {returned}, including RETURN.json and assigned responses. "
                         "If you cannot finish, report what is missing."
                     ),
                 )

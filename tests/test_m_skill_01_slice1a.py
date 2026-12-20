@@ -23,8 +23,8 @@ from mimi.skill.assembly import (
 )
 from mimi.skill.inventory import build_skill_inventory
 from mimi.skill.provenance import (
-    ExtendedSkillDbExtractGuardError,
     SkillProvenanceError,
+    detect_extended_skill_columns,
     validate_skill_derived_db,
 )
 from mimi.skill.reconstruct import ConfirmedRefSpec, verify_reference_reconstructions
@@ -349,46 +349,49 @@ def test_provenance_error_taxonomy(
     assert exc_info.value.reason_code == expected_code
 
 
-@pytest.mark.parametrize("cli_cmd", [["extract"], ["run", "--backend", "prepare"]])
-def test_f01_guard_blocks_ordinary_extract_and_run_without_touching_mimi_db(
+def test_ordinary_extract_succeeds_on_extended_20_slot_db(
     synthetic_env,
     tmp_path: Path,
-    cli_cmd: list[str],
-    capsys: pytest.CaptureFixture[str],
 ) -> None:
-    cfg, _five_slot_db, tl_root = synthetic_env
-    twenty_slot_db = _create_skill_db(tmp_path / "kyouka20" / "master_cdb_derived.db")
-    ws_db = tmp_path / "f01_ws" / "mimi.db"
+    """F-01 guard removed: ordinary extract natively supports 20-slot/7-value derived DBs."""
+    cfg, five_slot_db, tl_root = synthetic_env
+    twenty_slot_db = tmp_path / "kyouka20" / "master_cdb_derived.db"
+    twenty_slot_db.parent.mkdir(parents=True, exist_ok=True)
+    twenty_slot_db.write_bytes(five_slot_db.read_bytes())
 
-    rc = cli_main(
-        [
-            "--json",
-            "--derived-db",
-            str(twenty_slot_db),
-            "--tl-root",
-            str(tl_root),
-            "--workspace-db",
-            str(ws_db),
-            *cli_cmd,
-        ]
-    )
-    out = json.loads(capsys.readouterr().out)
-    assert rc == 3
-    assert out["error"] == "EXTENDED_SKILL_DB_EXTRACT_GUARD"
-    assert not ws_db.exists()
-    assert not Path(f"{ws_db}-wal").exists()
-    assert not Path(f"{ws_db}-shm").exists()
+    # Add Kyouka >= v1.0.124 additive columns to the synthetic derived DB copy
+    conn = sqlite3.connect(str(twenty_slot_db))
+    try:
+        for i in range(6, 21):
+            conn.execute(f"ALTER TABLE skill_data ADD COLUMN action_{i} INTEGER DEFAULT 0")
+        for i in range(3, 21):
+            conn.execute(f"ALTER TABLE skill_data ADD COLUMN depend_action_{i} INTEGER DEFAULT 0")
+        for i in range(4, 8):
+            conn.execute(f"ALTER TABLE skill_action ADD COLUMN action_value_{i} REAL DEFAULT 0.0")
+        for i in range(5, 11):
+            conn.execute(f"ALTER TABLE unit_skill_data ADD COLUMN main_skill_{i} INTEGER DEFAULT 0")
+        conn.execute("ALTER TABLE unit_skill_data ADD COLUMN main_skill_evolution_2 INTEGER DEFAULT 0")
+        conn.execute("ALTER TABLE unit_skill_data ADD COLUMN sp_skill_3 INTEGER DEFAULT 0")
+        conn.execute("ALTER TABLE unit_skill_data ADD COLUMN sp_skill_revolution_1 INTEGER DEFAULT 0")
+        conn.commit()
+    finally:
+        conn.close()
 
-    # Direct Python caller of extract_derived_db is also guarded
-    with WorkspaceStore(cfg.workspace_db_path) as store:
+    with open_readonly_sqlite(twenty_slot_db) as ro_conn:
+        detected = detect_extended_skill_columns(ro_conn)
+        assert "skill_data" in detected and "skill_action" in detected and "unit_skill_data" in detected
+
+    ws_db = tmp_path / "ext_ws" / "mimi.db"
+    with WorkspaceStore(ws_db) as store:
         glossary = load_and_sync_glossary(store, priconne_tl_root=tl_root)
-        with pytest.raises(ExtendedSkillDbExtractGuardError):
-            extract_derived_db(
-                store=store,
-                derived_db_path=twenty_slot_db,
-                schema_path=cfg.extraction_schema_path,
-                glossary=glossary,
-            )
+        res = extract_derived_db(
+            store=store,
+            derived_db_path=twenty_slot_db,
+            schema_path=cfg.extraction_schema_path,
+            glossary=glossary,
+        )
+    assert res.total_extracted > 0
+    assert res.tables_processed > 0
 
 
 def test_playable_gating_matches_comment_predicate_and_ignores_ref_master(tmp_path: Path) -> None:

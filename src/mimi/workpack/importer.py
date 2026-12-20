@@ -262,11 +262,12 @@ def import_responses(
     expected_packs: AbstractSet[str] | None = None,
     require_complete_packs: bool = False,
     ops_receipts: dict[str, dict[str, Any]] | None = None,
+    allow_ops_promote: bool = False,
 ) -> ImportResult:
     """Import .json/.md responses with strict pre-write anti-drift & membership preflight."""
     if ops_receipts is not None and (
         expected_packs is None or set(ops_receipts) != expected_packs
-        or not require_complete_packs or promote_clean
+        or not require_complete_packs or (promote_clean and not allow_ops_promote)
     ):
         raise ValueError("Dispatch receipts require exact pack membership and draft-only strict import")
     if isinstance(glossary, GlossarySnapshot):

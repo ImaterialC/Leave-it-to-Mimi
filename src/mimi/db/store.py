@@ -353,3 +353,93 @@ class WorkspaceStore:
             "active_archive_runs": active_runs,
             "workpacks": workpack_counts,
         }
+
+
+def compute_ordinary_mimi_delta(
+    conn: sqlite3.Connection,
+    *,
+    is_v3: bool = False,
+) -> dict[str, Any]:
+    """Compute exact ordinary-text delta counting ONLY Mimi-generated translations as done.
+
+    An ACTIVE ordinary entry (excluding export_mode='skill_action_regex') is counted as done by Mimi
+    ONLY when translations.status IN ('REVIEWED', 'APPROVED'), translations.origin NOT IN ('seed', ''),
+    and translations.source_sha256 == entries.source_sha256.
+    """
+    rows = conn.execute(
+        """
+        SELECT
+            e.entry_id, e.category, e.source_sha256, e.context_json,
+            COALESCE(t.status, 'UNTRANSLATED') AS tl_status,
+            COALESCE(t.origin, '') AS tl_origin,
+            COALESCE(t.source_sha256, '') AS tl_source_sha256,
+            COALESCE(t.en_text, '') AS en_text
+        FROM entries e
+        LEFT JOIN translations t ON t.entry_id = e.entry_id
+        WHERE e.presence_status = 'ACTIVE'
+          AND e.export_mode != 'skill_action_regex'
+        """
+    ).fetchall()
+
+    done_by_mimi = 0
+    pending = 0
+    flagged = 0
+    stale = 0
+    drafts = 0
+    seeded_ignored = 0
+    manual_review_deferred = 0
+    pending_by_category: dict[str, int] = {}
+
+    for r in rows:
+        tl_status = str(r["tl_status"])
+        tl_origin = str(r["tl_origin"])
+        tl_sha = str(r["tl_source_sha256"])
+        src_sha = str(r["source_sha256"])
+        en_text = str(r["en_text"]).strip()
+
+        if is_v3:
+            raw_ctx = str(r["context_json"] or "")
+            if '"requires_manual_review": true' in raw_ctx or '"requires_manual_review":true' in raw_ctx:
+                try:
+                    ctx_obj = json.loads(raw_ctx)
+                    gmeta = ctx_obj.get("glossary_v3_name") if isinstance(ctx_obj, dict) else None
+                    if isinstance(gmeta, dict) and gmeta.get("requires_manual_review") is True:
+                        if not (tl_status == "APPROVED" and tl_sha == src_sha and en_text):
+                            manual_review_deferred += 1
+                            continue
+                except (ValueError, TypeError):
+                    pass
+
+        is_done = (
+            tl_status in ("REVIEWED", "APPROVED")
+            and tl_origin not in ("seed", "")
+            and tl_sha == src_sha
+            and bool(en_text)
+        )
+        if is_done:
+            done_by_mimi += 1
+            continue
+
+        pending += 1
+        cat = str(r["category"])
+        pending_by_category[cat] = pending_by_category.get(cat, 0) + 1
+        if tl_status == "FLAGGED":
+            flagged += 1
+        elif tl_status == "STALE" or (tl_status in ("REVIEWED", "APPROVED") and tl_sha != src_sha):
+            stale += 1
+        elif tl_status == "DRAFT":
+            drafts += 1
+        elif tl_status == "SEEDED" or tl_origin == "seed":
+            seeded_ignored += 1
+
+    return {
+        "total_ordinary": done_by_mimi + pending,
+        "done_by_mimi": done_by_mimi,
+        "pending": pending,
+        "flagged": flagged,
+        "stale": stale,
+        "drafts": drafts,
+        "seeded_ignored": seeded_ignored,
+        "manual_review_deferred": manual_review_deferred,
+        "pending_by_category": dict(sorted(pending_by_category.items())),
+    }

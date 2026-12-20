@@ -222,14 +222,30 @@ If external edits occurred on disk after a crash, `undo --recover` refuses to gu
 
 ---
 
-## 5. Multi-Mode Dispatch & Collection (M-OPS-01)
+## 5. Unified Click-and-Apply Launcher (`mimi.bat`)
 
-Mimi supports three dispatch modes under the same frozen workpacks, strict local importer, and local-only HTML dashboard (`worker_dashboard.html`). **Keep `ops.pilot_verified_modes` empty (`[]`) until each mode passes its isolated live pilot.** Pilot collections always run with `promote_clean=False`, so clean rows land as `DRAFT` awaiting human review.
+Double-clicking `mimi.bat` launches `py -3.12 -m mimi launcher` (with `chcp 65001` and `PYTHONUTF8=1`). All manual subcommands remain available via `mimi.bat <cmd> ...` or `py -3.12 -m mimi <cmd> ...`.
 
-### Launcher shortcuts (`mimi.bat`)
-- `D` — `mimi dispatch --interactive` (menu: `1/2/3` dispatch, `P` progress, `V` review local, `R` resume, `H` reopen hold, `X` close active, `B` set up board, `Q` cancel)
-- `P` — `mimi dispatch --status --open` (refresh local progress & receipts and open `worker_dashboard.html`)
-- `C` — `mimi collect` (validate and incrementally collect complete packs as `DRAFT`)
+### 3-Action Operator Loop
+1. **Automatic Sync on Startup:** Checks `master_cdb_derived.db` version/SHA-256 (with single-threaded stderr progress bars), syncs both ordinary entries and skill-effect popups (`data/skill_effects/state.json`), materializes clean `v3` deterministic names, and computes the exact remaining **Mimi-generated only** delta (never runs `index-tl` or `seed`, never scans/retires unmanaged files outside `0_MasterDB/`, and treats any pre-existing `SEEDED` rows as unprocessed).
+   - If `data/mimi.db` or `data/skill_effects/state.json` was cold-reset while `0_MasterDB/` already exists, Mimi bootstraps unchanged progress strictly from verified Mimi-header files inside `0_MasterDB/` (using `// mimi:sk=<group_id>:<sha16>` stamps to detect balance-patch drift on skill rules).
+2. **Option `1` — Start / Resume Translation:** Choose Worker Mode only (`1. Agent` / `2. ZIP` / `3. GitHub`). Mimi packs the next lean slice of homogeneous typed packs (`ordinary` and/or `skill_effects`), renders and **auto-opens `worker_dashboard.html`** with a prominent **Copy Prompt** button (and copies single-worker Agent prompts to the Windows clipboard).
+   - Workers operate under a strict `MODE: TRANSLATION ONLY` fence. Agent job folders enforce script hygiene (`check_job_hygiene()` blocks stray `.py`/`.ps1`/`.bat`/etc. scripts).
+   - Built-in self-audit runs inside `worker.py save-pack` and `check_bundle.py` (IDs, placeholders, tags, `TL Note:`/`XU003`, glossary hard `avoid`, JP/dummy/collapse leaks, and `.NET` skill regex verification).
+3. **Option `2` — Collect & Apply to Game:** Validates & auto-promotes clean outputs (with zero-drift partial Agent recovery that auto-closes partial runs so unfinished/held items return cleanly to the delta), compiles ordinary `jp=en` literals + `// mimi:sk=...` stamped `r:"^...$"=` skill rules into the same per-character file (`0_MasterDB/Units/<Unit>.txt`) and `0_MasterDB/Z_Shared.txt`, and writes exclusively to `0_MasterDB/` (`retire_duplicates="none"`, `skip_unmanaged_scan=True`).
+4. **Option `3` — Undo Last Apply:** Glossary-independent LIFO rollback using `data/archive/<run_id>/`.
+
+### Scriptable Auto-Flow CLI Commands
+- `mimi auto-sync [--copy-snapshot]` — Sync MasterDB delta & print/emit JSON status.
+- `mimi auto-start --mode <agent|zip|github> [--only ordinary|skill] [--category ...] [--unit ...] [--max-packs N] [--no-open]` — Dispatch next lean batch.
+- `mimi auto-collect-apply` — Collect (with partial recovery), auto-promote, and apply to `0_MasterDB/`.
+- `mimi materialize-names` — Materialize clean `v3` reserved deterministic names as `REVIEWED`.
+
+---
+
+## 6. Manual Multi-Mode Dispatch & Collection (M-OPS-01)
+
+For manual/advanced control, Mimi still supports the draft-only `dispatch` / `collect` subcommands under the same frozen workpacks, strict local importer, and local-only HTML dashboard (`worker_dashboard.html`). **Keep `ops.pilot_verified_modes` empty (`[]`) in `config/default_config.json`.** Raw `mimi collect` defaults to `promote_clean=False` (clean rows land as `DRAFT` awaiting human review; pass `--promote-clean` explicitly to opt in).
 
 ### Mode workflows
 Use `--category`, `--unit`, and `--limit` with `--reuse` (or `--prepare` / `--repair`) to dispatch small batches instead of an entire generation. Use `--allow-unverified` for a draft-only trial on a real workspace without marking it `synthetic_workspace`; reserve `--synthetic` strictly for isolated throwaway synthetic workspaces.
@@ -258,7 +274,7 @@ Use `--category`, `--unit`, and `--limit` with `--reuse` (or `--prepare` / `--re
 
 ---
 
-## 6. Development & Verification Hygiene
+## 7. Development & Verification Hygiene
 
 When running local lint/tests on Windows:
 ```powershell
