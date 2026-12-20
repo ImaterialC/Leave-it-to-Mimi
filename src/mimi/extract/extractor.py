@@ -11,6 +11,7 @@ from typing import Any
 
 from mimi.config import GLOSSARY_PROFILE_V2, GLOSSARY_PROFILE_V3
 from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.skill.provenance import assert_no_extended_skill_columns
 from mimi.xuat.lookup_forms import compute_four_forms
 
 from .glossary_sync import GlossaryBundle
@@ -169,6 +170,7 @@ def extract_derived_db(
     )
 
     with open_readonly_sqlite(derived_db_path, copy_snapshot=copy_snapshot) as src_conn:
+        assert_no_extended_skill_columns(src_conn, derived_db_path)
         ref_conn = ref_ctx.__enter__() if ref_ctx is not None else None
         try:
             present_tables = _existing_tables(src_conn)

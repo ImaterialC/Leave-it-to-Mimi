@@ -38,6 +38,12 @@ from mimi.ops.wizard import execute as execute_ops
 from mimi.ops.wizard import guard_active_dispatch
 from mimi.ops.wizard import register as register_ops
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
+from mimi.skill.cli import execute_skill, register_skill
+from mimi.skill.provenance import (
+    ExtendedSkillDbExtractGuardError,
+    SkillProvenanceError,
+    guard_ordinary_extract_against_extended_skill_db,
+)
 from mimi.workpack.binding import load_latest_generation_meta, parse_json_unique_object
 from mimi.workpack.env_builder import build_translation_environment
 from mimi.workpack.importer import import_responses
@@ -368,6 +374,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     register_ops(sub)
+    register_skill(sub)
     return parser
 
 
@@ -410,6 +417,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             _emit(res, as_json=args.as_json)
             return 0 if res["ok"] else 5
+
+        if cmd == "skill":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+            )
+            code, payload = execute_skill(cfg, args)
+            _emit(payload, as_json=args.as_json)
+            return code
 
         if cmd in ("dispatch", "collect"):
             assert_workspace_not_aliasing_sources(
@@ -479,6 +495,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             cfg.workspace_db_path,
             (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
         )
+        if cmd in ("extract", "run"):
+            guard_ordinary_extract_against_extended_skill_db(
+                cfg.derived_db_path,
+                copy_snapshot=bool(getattr(args, "copy_snapshot", False)),
+            )
 
         # Strictly read-only pre-WorkspaceStore snapshot profile check (zero DB creation/byte mutation).
         if cmd == "run" and preloaded_v3_snapshot is not None and cfg.workspace_db_path.is_file():
@@ -1044,6 +1065,26 @@ def main(argv: Sequence[str] | None = None) -> int:
     except WarningAckError as exc:
         _emit({"error": "WARNING_ACK_ERROR", "message": str(exc)}, as_json=args.as_json)
         return 5
+    except ExtendedSkillDbExtractGuardError as exc:
+        _emit(
+            {
+                "error": "EXTENDED_SKILL_DB_EXTRACT_GUARD",
+                "message": str(exc),
+                "detected_columns": exc.detected_columns,
+            },
+            as_json=args.as_json,
+        )
+        return 3
+    except SkillProvenanceError as exc:
+        _emit(
+            {
+                "error": "SKILL_PROVENANCE_ERROR",
+                "reason_code": exc.reason_code,
+                "message": str(exc),
+            },
+            as_json=args.as_json,
+        )
+        return 3
     except DatabaseSafetyError as exc:
         _emit({"error": "DATABASE_SAFETY_ERROR", "message": str(exc)}, as_json=args.as_json)
         return 3

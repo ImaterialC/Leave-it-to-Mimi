@@ -152,3 +152,36 @@ def load_kyouka_provenance(db_path: Path) -> tuple[str, dict[str, Any]]:
         except (OSError, json.JSONDecodeError):
             pass
     return game_version, provenance
+
+
+def load_full_kyouka_provenance(db_path: Path) -> dict[str, Any]:
+    """Read full adjacent cdb_master_provenance.json and optional .meta.json with parse diagnostics."""
+    prov_path = db_path.parent / "cdb_master_provenance.json"
+    meta_path = Path(f"{db_path}.meta.json")
+    result: dict[str, Any] = {
+        "provenance_path": prov_path,
+        "provenance": None,
+        "provenance_error": "",
+        "meta_path": meta_path,
+        "meta": None,
+        "meta_error": "",
+    }
+    if prov_path.is_file():
+        try:
+            parsed = json.loads(prov_path.read_text(encoding="utf-8"))
+            if isinstance(parsed, dict):
+                result["provenance"] = parsed
+            else:
+                result["provenance_error"] = f"Expected JSON object in {prov_path.name}"
+        except (OSError, json.JSONDecodeError) as exc:
+            result["provenance_error"] = f"Failed to read {prov_path.name}: {exc}"
+    if meta_path.is_file():
+        try:
+            parsed_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            if isinstance(parsed_meta, dict):
+                result["meta"] = parsed_meta
+            else:
+                result["meta_error"] = f"Expected JSON object in {meta_path.name}"
+        except (OSError, json.JSONDecodeError) as exc:
+            result["meta_error"] = f"Failed to read {meta_path.name}: {exc}"
+    return result
