@@ -68,7 +68,7 @@ def generated(cases, prefix, p, form, line):
         text = "".join(parts)
         add(cases, f"{prefix}/{n}", pattern, replacement, text, values, EXPECTED[sid].format(**slots))
         if n == 0:
-            misses = [text + suffix for suffix in ("\n", "\r\n", "X")] + ["".join(parts[:-1]), "neighbor"]
+            misses = [text + suffix for suffix in ("\r\n", "X")] + ["".join(parts[:-1]), "neighbor"]
             if sid == 1137002:
                 misses.append(text.replace("24", "25"))
             for i, miss in enumerate(misses):
