@@ -20,6 +20,7 @@ from mimi.workpack.splitter import build_pack_binding_payload
 
 from .capacity import assign
 from .protocol import (
+    AGENT_RULES,
     MAX_TOTAL,
     RULES,
     VERSION,
@@ -401,7 +402,7 @@ def freeze(cfg, identity, generation, mode, capacity, packs, packets, *, board=N
     directory = safe_path(root(cfg), "dispatch", run)
     external_jobs = agent_jobs_root(cfg) if mode == "agent" else None
     rules_path = "README_WORKER.md" if mode != "github" else "WORKER_RULES.md"
-    rules = RULES.encode("utf-8")
+    rules = (AGENT_RULES if mode == "agent" else RULES).encode("utf-8")
     workers = []
     helper = read(Path(__file__).with_name("protocol.py")) if mode != "github" else None
     for index, group in enumerate(assign(packs, capacity), 1):

@@ -607,7 +607,7 @@ def test_agent_single_folder_many_packs_no_browser_and_explicit_split(
     assert cli.main(["--json", "--config", str(cfg_file), "split"]) == 0
     capsys.readouterr()
 
-    # Interactive D -> 3 (Agent): minimal prompts (3, Enter, Enter, y), no browser, PROMPT.txt + clipboard
+    # Interactive D -> 3 (Agent): default Enter selects DEFAULT_LIMITS["agent"] (2), no browser
     browser_calls: list[str] = []
     clipboard_calls: list[str] = []
     monkeypatch.setattr(wizard.webbrowser, "open", lambda url: browser_calls.append(url) or True)
@@ -624,6 +624,23 @@ def test_agent_single_folder_many_packs_no_browser_and_explicit_split(
     directory, run, _, _ = manifest.load_run(cfg)
     assert run["mode"] == "agent"
     assert len(run["workers"]) == 1
+    assert len(run["workers"][0]["packs"]) == wizard.DEFAULT_LIMITS["agent"]
+    assert cli.main(["--json", "--config", str(cfg_file), "dispatch", "--close", run["run_id"], "--yes"]) == 0
+    capsys.readouterr()
+
+    # Interactive D -> 3 (Agent) with explicit 'all': single folder holds all packs (> precision limit)
+    clipboard_calls.clear()
+    answers_all = iter(["3", "", "all", "y"])
+    monkeypatch.setattr("builtins.input", lambda _prompt="": next(answers_all))
+    rc_all = cli.main(["--config", str(cfg_file), "dispatch", "--interactive"])
+    out = capsys.readouterr().out
+    assert rc_all == 0
+    assert not browser_calls
+    assert len(clipboard_calls) == 1
+
+    directory, run, _, _ = manifest.load_run(cfg)
+    assert run["mode"] == "agent"
+    assert len(run["workers"]) == 1
     assert len(run["workers"][0]["packs"]) > PRESETS["precision"].packs
     job_dir = directory / "jobs" / "w01"
     prompt_file = job_dir / "PROMPT.txt"
@@ -632,6 +649,8 @@ def test_agent_single_folder_many_packs_no_browser_and_explicit_split(
     assert str(job_dir / "README_WORKER.md") in expected_prompt
     assert f'py -3.12 "{job_dir / "worker.py"}" next-pack' in expected_prompt
     assert f'py -3.12 "{job_dir / "worker.py"}" save-pack' in expected_prompt
+    assert "binding_sha256" not in (job_dir / "README_WORKER.md").read_text(encoding="utf-8")
+    assert "NEVER write scripts/loops or save dummy text" in expected_prompt
     assert "require confirmation before advancing" not in expected_prompt.lower()
     assert "NEVER pause to ask the user for confirmation" in expected_prompt
     assert "NEVER print per-entry JP/EN previews" in expected_prompt
@@ -895,6 +914,109 @@ def test_agent_external_jobs_dir_and_protected_overlap_guards(synthetic_env, cap
     rc_c2 = cli.main([*base, "collect", "--dispatch-id", run_id])
     c2 = json.loads(capsys.readouterr().out)
     assert rc_c2 == 0 and c2["committed"] is True and len(c2["new_packs"]) == 1 and not c2["pending"]
+
+
+def test_worker_hardening_lean_cache_antisabotage_and_ngui_gradient(synthetic_env, capsys, tmp_path) -> None:
+    from mimi.extract.text_utils import extract_rich_tags
+    from mimi.workpack.validator import validate_translation
+
+    # 1. Dual-color NGUI gradient tags are recognized consistently in text_utils & protocol
+    gradient_jp = "[FF7C4E,D62146]\u3010\u4e0a\u66f8\u304d\u4e0d\u53ef\u3011[-]\u30c6\u30b9\u30c8"
+    assert extract_rich_tags(gradient_jp) == ["[FF7C4E,D62146]", "[-]"]
+    assert protocol.NGUI.findall(gradient_jp) == ["[FF7C4E,D62146]", "[-]"]
+
+    # 2. Adaptive newlines, JP leak, dummy probes, repetition, and no-false-positive checks
+    multi_entry = {"entry_id": "e1", "jp": "L1\nL2\nL3\nL4", "placeholders": [], "tags": []}
+    protocol.check_answer(multi_entry, "Line A\nLine B", protected=True, adaptive_newlines=True)
+    protocol.check_answer(multi_entry, "Line A\n\nLine B", protected=True, adaptive_newlines=True)
+    with pytest.raises(ValueError, match="Too many line breaks"):
+        protocol.check_answer(multi_entry, "A\nB\nC\nD\nE\nF", protected=True, adaptive_newlines=True)
+    with pytest.raises(ValueError, match="Too many line breaks"):
+        protocol.check_answer(multi_entry, "A\n\n\nB", protected=True, adaptive_newlines=True)
+
+    single_entry = {"entry_id": "e2", "jp": "\u56de\u5fa9\u30a2\u30a4\u30c6\u30e0", "placeholders": [], "tags": []}
+    with pytest.raises(ValueError, match="Line break not allowed"):
+        protocol.check_answer(single_entry, "Healing\nItem", protected=True, adaptive_newlines=True)
+    with pytest.raises(ValueError, match="Japanese characters"):
+        protocol.check_answer(single_entry, "\u56de\u5fa9 item", protected=True, adaptive_newlines=True)
+    for bad in ("Simple English", "Test line", "Translated: foo", "Part\nPart\nPart"):
+        with pytest.raises(ValueError, match="Placeholder|Repeated"):
+            protocol.check_answer(
+                {"entry_id": "e3", "jp": "\u884cA\n\u884cB\n\u884cC", "placeholders": [], "tags": []},
+                bad,
+                protected=True,
+                adaptive_newlines=True,
+            )
+    # No false positive on genuine repeated-line JP source or non-JP symbol entry
+    assert protocol.detect_dummy_translation("\u5f85\u3063\u3066\uff01\n\u5f85\u3063\u3066\uff01", "Wait!\nWait!") is None
+    non_jp_entry = {"entry_id": "e4", "jp": "\uff5e\u266a", "placeholders": [], "tags": []}
+    protocol.check_answer(non_jp_entry, "\uff5e\u266a", protected=True, adaptive_newlines=True)
+
+    # 3. Batch collapse detector catches auto_loop spam while allowing synonyms in large packs
+    spam_pairs = [(f"id{i}", f"\u30c6\u30ad\u30b9\u30c8{i}\u3067\u3059\u3088", "Simple item") for i in range(5)]
+    assert protocol.detect_batch_collapse(spam_pairs) == {f"id{i}" for i in range(5)}
+    small_synonym_pack = [
+        (f"s{i}", f"\u7570\u306a\u308b\u8868\u73fe\u306e\u6587{i}", "Same label") for i in range(3)
+    ] + [(f"u{i}", f"\u5225\u306e\u6587\u7ae0\u30c7\u30fc\u30bf{i}", f"Unique line {i}") for i in range(10)]
+    assert protocol.detect_batch_collapse(small_synonym_pack) == set()
+
+    # 4. Core validator blocks dummy text with SUSPECT_DUMMY_TRANSLATION
+    cfg, cfg_file = _init_v2_workspace(synthetic_env, max_entries=1)
+    with WorkspaceStore(cfg.workspace_db_path) as store:
+        glossary = load_and_sync_glossary(store, priconne_tl_root=cfg.priconne_tl_root)
+        row = dict(store.conn.execute("SELECT * FROM entries WHERE category = 'Items' LIMIT 1").fetchone())
+        vres = validate_translation(entry=row, en_text="Simple English", glossary=glossary, val_config=cfg.validation)
+        assert not vres.ok and any(err.code == "SUSPECT_DUMMY_TRANSLATION" for err in vres.errors)
+
+    # 5. End-to-end worker.py: lean projection, --file save, multi-item stderr, O(1) cache & invalidation
+    base = ["--json", "--config", str(cfg_file)]
+    capsys.readouterr()
+    assert cli.main([*base, "dispatch", "--mode", "agent", "--reuse", "--synthetic"]) == 0
+    dispatch = json.loads(capsys.readouterr().out)
+    job_dir = Path(dispatch["job_dir"])
+    worker = str(job_dir / "worker.py")
+    assert "binding_sha256" not in (job_dir / "README_WORKER.md").read_text(encoding="utf-8")
+
+    p_next = subprocess.run([sys.executable, worker, "next-pack"], capture_output=True, text=True)
+    assert p_next.returncode == 0, p_next.stderr
+    pack = json.loads(p_next.stdout)
+    entry = pack["entries"][0]
+    assert "placeholders" not in entry and "tags" not in entry
+    for term in pack.get("glossary", []):
+        assert term.get("avoid") != []
+
+    bad_file = tmp_path / "bad_save.json"
+    bad_file.write_text(json.dumps([{"entry_id": entry["entry_id"], "en": "Simple English"}]), encoding="utf-8")
+    p_bad = subprocess.run([sys.executable, worker, "save-pack", "--file", str(bad_file)], capture_output=True, text=True)
+    assert p_bad.returncode == 5
+    assert entry["entry_id"][:12] in p_bad.stderr
+    assert "Placeholder" in p_bad.stderr
+
+    # Protected path rejection for --file
+    p_prot = subprocess.run(
+        [sys.executable, worker, "save-pack", "--file", str(job_dir / "ASSIGNMENT.json")],
+        capture_output=True,
+        text=True,
+    )
+    assert p_prot.returncode == 5 and "protected" in p_prot.stderr.lower()
+
+    # Valid --file save from another CWD creates/updates O(1) counts cache
+    good_file = tmp_path / "good_save.json"
+    good_file.write_text(json.dumps([{"entry_id": entry["entry_id"], "en": "Healing item"}]), encoding="utf-8")
+    p_ok = subprocess.run(
+        [sys.executable, worker, "save-pack", "--file", str(good_file)],
+        cwd=str(tmp_path),
+        capture_output=True,
+        text=True,
+    )
+    assert p_ok.returncode == 0, p_ok.stderr
+    assert json.loads(p_ok.stdout)["confirmed"] == 1
+    assert json.loads(subprocess.run([sys.executable, worker, "next-pack"], capture_output=True, text=True).stdout)["saved"] == 1
+    assert (job_dir / ".worker.counts.json").is_file()
+    # Tampering cache triggers safe full rescan
+    (job_dir / ".worker.counts.json").write_text('{"names_sha":"bad","total":99,"held":99}', encoding="utf-8")
+    after_tamper = json.loads(subprocess.run([sys.executable, worker, "next-pack"], capture_output=True, text=True).stdout)
+    assert after_tamper["saved"] == 1 and after_tamper["held"] == 0
 
 
 

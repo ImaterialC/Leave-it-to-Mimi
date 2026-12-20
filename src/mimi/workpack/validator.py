@@ -26,6 +26,7 @@ from mimi.extract.text_utils import (
     extract_rich_tags,
     sha256_text,
 )
+from mimi.ops.protocol import detect_dummy_translation
 from mimi.workpack.warning_review import (
     WarningAck,
     WarningAckError,
@@ -341,7 +342,7 @@ def validate_translation(
             ValidationFinding(3, "TAG_NESTING_ERROR", "ERROR", nest_res.reason)
         )
 
-    # Gate 4: Untranslated / Half-Translated JP Leak
+    # Gate 4: Untranslated / Half-Translated JP Leak & dummy/sabotage guard
     if contains_japanese(cleaned_en):
         errors.append(
             ValidationFinding(
@@ -350,6 +351,11 @@ def validate_translation(
                 "ERROR",
                 "Japanese kana/kanji characters remain in English translation",
             )
+        )
+    dummy_reason = detect_dummy_translation(jp, cleaned_en)
+    if dummy_reason is not None:
+        errors.append(
+            ValidationFinding(4, "SUSPECT_DUMMY_TRANSLATION", "ERROR", dummy_reason)
         )
 
     # Gate 5: Glossary & Guardrail Compliance
@@ -630,6 +636,11 @@ def _validate_glossary_free_row(
         escaped_rhs=escaped_rhs,
         errors=errors,
     )
+    dummy_reason = detect_dummy_translation(jp, cleaned_en)
+    if dummy_reason is not None:
+        errors.append(
+            ValidationFinding(4, "SUSPECT_DUMMY_TRANSLATION", "ERROR", dummy_reason)
+        )
     return errors
 
 

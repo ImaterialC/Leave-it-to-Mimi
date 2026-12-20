@@ -244,9 +244,9 @@ Use `--category`, `--unit`, and `--limit` with `--reuse` (or `--prepare` / `--re
    py -3.12 -m mimi dispatch --mode agent --reuse --allow-unverified --category Character --limit 2
    ```
    Dispatches directly into a streamlined single-folder worker slot (`w01`), optionally isolated under `ops.agent_jobs_dir` (e.g., `D:/Mimi/jobs/<run_id>/w01/`).
-   - **PROMPT.txt & Clipboard:** Automatically writes exact full paths, quoted `py -3.12 "<job_dir>/worker.py" next-pack` / `save-pack` commands, and copies the clean prompt to clipboard with zero ambiguity.
-   - **Autonomous Loop & Batch Submissions:** Workers execute `next-pack` to fetch work items, translate offline, and submit mixed batches via `save-pack` (supporting idempotent retries and 1-hold policy). Complete packs are collected independently while held packs remain pending; reopen holds via `py -3.12 -m mimi dispatch --reopen-hold <id>`.
-   - **Upfront Active-Dispatch Menu:** Interactive `D` launcher presents clean upfront handling for active dispatches and preset adjustment (e.g., switching between `precision` and `standard` if reused packs exceed limits). Untouched `--close` safely preserves non-abandoned work.
+   - **PROMPT.txt & Clipboard:** Automatically writes exact full paths, quoted `py -3.12 "<job_dir>/worker.py" next-pack` / `save-pack` commands, and copies the concise prompt to clipboard with `AGENT_RULES` aligned to the pack-batch protocol.
+   - **Autonomous Loop & Batch Submissions:** Interactive `D -> 3` defaults `Max packs` to `2` (override with a number or `all`). Workers fetch lean packs via `next-pack` and submit UTF-8 JSON arrays via `save-pack --file <tmp.json>` (or stdin), with strict anti-dummy/JP-leak/collapse validation and actionable `entry_id` errors. Complete packs are collected independently while held packs remain pending; reopen holds via `py -3.12 -m mimi dispatch --reopen-hold <id>`.
+   - **Recovering From a Bad Agent Run:** Do **not** run `mimi collect`. Close the dispatch with `py -3.12 -m mimi dispatch --close <run_id> --yes`, then remove the bad job folder and prepare a fresh dispatch.
 3. **Private GitHub worker board (`--mode github`):**
    Enroll the private `ImaterialC/Mimi` board once with `py -3.12 -m mimi dispatch --setup-board`. Workers open PRs to `main` (never push directly); a single correction PR per assignment uses `worker/<run>/<worker>-correction`. The dashboard's optional read-only refresh keeps the token strictly in tab memory.
 

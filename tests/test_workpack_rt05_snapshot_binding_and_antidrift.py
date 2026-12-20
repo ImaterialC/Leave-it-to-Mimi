@@ -941,7 +941,10 @@ def test_v3_snapshot_bound_lifecycle_reservation_batching_env_and_contract_confo
                 {
                     "workpack_id": target_wp,
                     "binding_sha256": "0" * 64,
-                    "translations": [{"entry_id": e["entry_id"], "en": "I left."} for e in target_obj["entries"]],
+                    "translations": [
+                        {"entry_id": e["entry_id"], "en": f"I left item {idx}."}
+                        for idx, e in enumerate(target_obj["entries"], 1)
+                    ],
                 }
             ),
             encoding="utf-8",
@@ -962,7 +965,10 @@ def test_v3_snapshot_bound_lifecycle_reservation_batching_env_and_contract_confo
                 {
                     "workpack_id": target_wp,
                     "binding_sha256": target_obj["binding_sha256"],
-                    "translations": [{"entry_id": e["entry_id"], "en": "I left."} for e in target_obj["entries"]],
+                    "translations": [
+                        {"entry_id": e["entry_id"], "en": f"I left item {idx}."}
+                        for idx, e in enumerate(target_obj["entries"], 1)
+                    ],
                 }
             ),
             encoding="utf-8",

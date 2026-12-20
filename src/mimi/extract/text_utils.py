@@ -33,7 +33,7 @@ UNITY_TAG_RE = re.compile(
     re.IGNORECASE,
 )
 NGUI_TAG_RE = re.compile(
-    r"\[(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8}|-|/?(?:b|i|u|s|sub|sup|c))\]"
+    r"\[(?:[0-9a-fA-F]{6}(?:,[0-9a-fA-F]{6})?|[0-9a-fA-F]{8}(?:,[0-9a-fA-F]{8})?|-|/?(?:b|i|u|s|sub|sup|c))\]"
 )
 
 # Parenthetical variant suffix in JP unit names: e.g. "Name(Variant)" or fullwidth "Name（Variant）"

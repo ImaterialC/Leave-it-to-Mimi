@@ -4,11 +4,54 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
+from mimi import cli as mimi_cli
+from mimi import config as mimi_config
 from mimi.config import MimiConfig, load_config, repo_root
+
+
+@pytest.fixture(autouse=True)
+def _isolate_local_agent_jobs_dir(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path_factory: pytest.TempPathFactory,
+) -> None:
+    """Prevent tests from inheriting machine-local settings from repo local_config.json."""
+    monkeypatch.delenv("MIMI_AGENT_JOBS_DIR", raising=False)
+    real_load = mimi_config.load_config
+    real_repo = mimi_config.repo_root().resolve()
+    local_file = real_repo / "local_config.json"
+    default_file = real_repo / "config" / "default_config.json"
+    cfg_tmp = tmp_path_factory.mktemp("isolated_cfg")
+    merged_counter = [0]
+
+    def _isolated_load_config(
+        *,
+        config_path: Path | None = None,
+        project_root: Path | None = None,
+        overrides: dict[str, Any] | None = None,
+    ) -> MimiConfig:
+        eff_root = (project_root or real_repo).resolve()
+        if eff_root == real_repo and local_file.is_file() and default_file.is_file():
+            merged = json.loads(default_file.read_text(encoding="utf-8"))
+            if config_path is not None and Path(config_path).is_file():
+                merged = mimi_config._deep_merge(merged, json.loads(Path(config_path).read_text(encoding="utf-8")))
+            merged_counter[0] += 1
+            clean_path = cfg_tmp / f"cfg_{merged_counter[0]}.json"
+            clean_path.write_text(json.dumps(merged), encoding="utf-8")
+            return real_load(config_path=clean_path, project_root=project_root, overrides=overrides)
+        return real_load(config_path=config_path, project_root=project_root, overrides=overrides)
+
+    monkeypatch.setattr(mimi_config, "load_config", _isolated_load_config)
+    monkeypatch.setattr(mimi_cli, "load_config", _isolated_load_config)
+    for mod_name, mod in list(sys.modules.items()):
+        if mod is not None and (mod_name == __name__ or mod_name.startswith("tests.") or mod_name.startswith("test_")):
+            if getattr(mod, "load_config", None) is real_load:
+                monkeypatch.setattr(mod, "load_config", _isolated_load_config)
 
 
 def create_synthetic_derived_db(

@@ -21,6 +21,7 @@ from mimi.extract.glossary_sync import (
 from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error
 from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher, resolve_v3_entry_context
 from mimi.extract.text_utils import sha256_text
+from mimi.ops.protocol import detect_batch_collapse
 from mimi.workpack.warning_review import delete_warning_ack
 
 from .binding import (
@@ -37,7 +38,7 @@ from .binding import (
     parse_json_unique_object,
 )
 from .v3_batching import is_entry_reserved_from_v3_llm
-from .validator import validate_translation
+from .validator import ValidationFinding, validate_translation
 
 MAX_RESPONSE_BYTES = 16 * 1024 * 1024  # 16 MiB
 _FENCED_JSON_RE = re.compile(
@@ -809,6 +810,13 @@ def import_responses(
                 partial_packs += 1
             all_clean = True
             outcomes: dict[str, str] = {}
+            collapsed_reps = detect_batch_collapse(
+                [
+                    (tgt.rep_eid, str(tgt.entry_dict["decoded_jp"]), tgt.en_text)
+                    for tgt in pack.targets
+                    if tgt.rep_eid == str(tgt.entry_dict["entry_id"])
+                ]
+            )
             for tgt in pack.targets:
                 # External AI responses may never acknowledge warnings (ack_warnings=False).
                 vres = validate_translation(
@@ -821,6 +829,16 @@ def import_responses(
                     matcher=v3_matcher,
                     ack_warnings=False,
                 )
+                if tgt.rep_eid in collapsed_reps:
+                    vres.errors.append(
+                        ValidationFinding(
+                            4,
+                            "SUSPECT_DUPLICATE_COLLAPSE",
+                            "ERROR",
+                            f"Suspected mass-duplicate translation across {len(collapsed_reps)} distinct entries in pack",
+                        )
+                    )
+                    vres.ok = False
                 target_eid = str(tgt.entry_dict["entry_id"])
                 if not vres.ok:
                     status = "FLAGGED"

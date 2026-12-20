@@ -278,11 +278,16 @@ def _choose_agent(cfg, args):
             args.reuse = True
             if first:
                 args.category = first
-            limit_raw = input("Max packs [Enter for all, or number]: ").strip().lower()
-            if limit_raw and limit_raw != "all":
-                args.limit = positive(limit_raw)
-            else:
+            default_limit = DEFAULT_LIMITS["agent"]
+            limit_raw = input(
+                f"Max packs [Enter for {default_limit}, number, or 'all']: "
+            ).strip().lower()
+            if limit_raw == "all":
                 args.limit = None
+            elif not limit_raw:
+                args.limit = default_limit
+            else:
+                args.limit = positive(limit_raw)
     else:
         print("No open workpacks to reuse. Prepare or repair to generate workpacks.")
         source = input("Input [prepare / repair, Enter for prepare]: ").strip().lower() or "prepare"
@@ -554,6 +559,11 @@ def start(cfg, glossary, args):
             for pack in packs:
                 print(pack["workpack_id"], ", ".join(pack["target_ids"]))
         question = "Publish this draft-only assignment?" if defer_unverified_confirm else "Publish this assignment?"
+        if args.mode == "agent" and len(packs) > 20:
+            question = (
+                f"WARNING: {len(packs)} packs is large for one Agent session. "
+                + question
+            )
         if not confirm(question):
             return 0, dict(preview, status="Cancelled")
         identity_now = manifest.current(cfg, glossary)
