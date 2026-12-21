@@ -9,6 +9,12 @@ from typing import Any
 from mimi.config import GLOSSARY_PROFILE_V3, MimiConfig
 from mimi.db.store import WorkspaceStore, compute_ordinary_mimi_delta
 from mimi.extract.extractor import extract_derived_db
+from mimi.extract.global_masterdb import (
+    compute_global_import_fingerprint,
+    derive_global_source_tag,
+    import_global_masterdb,
+    is_global_import_current,
+)
 from mimi.extract.glossary_sync import (
     GlossaryBundle,
     load_and_sync_glossary,
@@ -252,6 +258,49 @@ def auto_sync(
                 progress=progress,
             )
 
+    # Optional fingerprint-cached Global MasterDB auto-import on sync.
+    global_import_summary: dict[str, Any] | None = None
+    gm_cfg = cfg.global_masterdb
+    if (
+        not has_active
+        and gm_cfg.auto_import_on_sync
+        and gm_cfg.en_db_path is not None
+        and gm_cfg.en_db_path.is_file()
+    ):
+        with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
+            snap_row = store.latest_snapshot()
+            if snap_row is not None:
+                gm_tag = derive_global_source_tag(gm_cfg.en_db_path, gm_cfg.source_tag)
+                fp = compute_global_import_fingerprint(
+                    en_db_path=gm_cfg.en_db_path,
+                    jp_ref_db_path=gm_cfg.jp_ref_db_path,
+                    source_tag=gm_tag,
+                    snapshot_id=int(snap_row["snapshot_id"]),
+                    glossary=glossary,
+                    exclude_fields=gm_cfg.exclude_fields,
+                    propagate_shared_keys=gm_cfg.propagate_shared_keys,
+                    skip_semantic_drift=gm_cfg.skip_semantic_drift,
+                    newline_strip=cfg.newline_strip,
+                )
+                if not is_global_import_current(store.conn, fp):
+                    with prog.stage(f"Auto-importing Global MasterDB ({gm_tag})"):
+                        gm_res = import_global_masterdb(
+                            store=store,
+                            en_db_path=gm_cfg.en_db_path,
+                            schema_path=cfg.extraction_schema_path,
+                            glossary=glossary,
+                            jp_ref_db_path=gm_cfg.jp_ref_db_path,
+                            source_tag=gm_tag,
+                            exclude_fields=gm_cfg.exclude_fields,
+                            propagate_shared_keys=gm_cfg.propagate_shared_keys,
+                            skip_semantic_drift=gm_cfg.skip_semantic_drift,
+                            newline_strip=cfg.newline_strip,
+                            reports_dir=cfg.reports_dir,
+                            dry_run=False,
+                            copy_snapshot=copy_snapshot,
+                        )
+                    global_import_summary = gm_res.to_dict()
+
     with open_workspace_readonly(cfg.workspace_db_path) as ro:
         ordinary_delta = compute_ordinary_mimi_delta(
             ro,
@@ -271,6 +320,7 @@ def auto_sync(
         "extracted_now": extracted_now,
         "materialized_v3_names": materialized_count,
         "bootstrap": bootstrap_counts,
+        "global_import": global_import_summary,
         "pending_interrupted_runs": pending_interrupted,
         "ordinary": ordinary_delta,
         "skills": sk_summary,
@@ -741,6 +791,12 @@ def _print_banner(sync_info: dict[str, Any]) -> None:
                 f"  Bootstrapped  :  {b['ordinary_restored']:,} text, {b['skills_verified']:,} skills verified, "
                 f"{b['skills_stale']:,} stale (from 0_MasterDB/)"
             )
+    if sync_info.get("global_import"):
+        gm = sync_info["global_import"]
+        print(
+            f"  Global Import :  {gm['imported_pk']:,} PK + {gm['propagated_siblings']:,} sibling(s) "
+            f"[{gm['source_tag']}]"
+        )
     if active:
         print(
             f"  Active Job    :  {active['run_id']} ({active['mode']}, "

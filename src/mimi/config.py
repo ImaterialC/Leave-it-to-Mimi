@@ -26,6 +26,18 @@ DEFAULT_RHS_NEWLINE_STRIP_FIELDS: tuple[str, ...] = (
     "unit_data.comment",
     "room_unit_comments.description",
 )
+DEFAULT_GLOBAL_EXCLUDE_FIELDS: tuple[str, ...] = (
+    "unit_data.unit_name",
+    "unit_profile.unit_name",
+    "unit_background.unit_name",
+    "event_navi_comment.character_name",
+    "seven_navi_comment.character_name",
+    "caravan_navi_comment.character_name",
+    "skill_data.description",
+    "skill_action.description",
+    "skill_action.level_up_disp",
+    "event_story_detail.title",
+)
 SKILL_ACTION_LITERAL_FIELDS: frozenset[tuple[str, str]] = frozenset(
     {
         ("skill_action", "description"),
@@ -66,6 +78,17 @@ class NewlineStripConfig:
         if not self.enabled or not self.rhs_fields or not source_table or not field_path:
             return False
         return f"{source_table}.{field_path}" in self.rhs_fields
+
+
+@dataclass(slots=True)
+class GlobalMasterDbConfig:
+    en_db_path: Path | None = None
+    jp_ref_db_path: Path | None = None
+    source_tag: str = ""
+    exclude_fields: tuple[str, ...] = DEFAULT_GLOBAL_EXCLUDE_FIELDS
+    propagate_shared_keys: bool = True
+    skip_semantic_drift: bool = True
+    auto_import_on_sync: bool = False
 
 
 @dataclass(slots=True)
@@ -118,6 +141,7 @@ class MimiConfig:
     glossary_profile: str = GLOSSARY_PROFILE_V2
     include_skill_action_literals: bool = False
     newline_strip: NewlineStripConfig = field(default_factory=NewlineStripConfig)
+    global_masterdb: GlobalMasterDbConfig = field(default_factory=GlobalMasterDbConfig)
     split: SplitConfig = field(default_factory=SplitConfig)
     validation: ValidationConfig = field(default_factory=ValidationConfig)
     runner: RunnerConfig = field(default_factory=RunnerConfig)
@@ -192,6 +216,9 @@ def load_config(
         "MIMI_WORKPACK_DIR": ("workpack_dir",),
         "MIMI_STAGING_DIR": ("staging_dir",),
         "MIMI_REPORTS_DIR": ("reports_dir",),
+        "MIMI_GLOBAL_EN_DB": ("global_masterdb", "en_db_path"),
+        "MIMI_GLOBAL_JP_REF_DB": ("global_masterdb", "jp_ref_db_path"),
+        "MIMI_GLOBAL_SOURCE_TAG": ("global_masterdb", "source_tag"),
         "MIMI_AGENT_JOBS_DIR": ("ops", "agent_jobs_dir"),
         "MIMI_AGENT_CLI_CMD": ("runner", "agent_cli_cmd"),
     }
@@ -274,6 +301,47 @@ def load_config(
             rhs_fields=tuple(item.strip() for item in raw_rhs),
         )
 
+    gm_raw = data.get("global_masterdb")
+    if gm_raw is None:
+        global_masterdb = GlobalMasterDbConfig()
+    else:
+        if type(gm_raw) is not dict:
+            raise ValueError("global_masterdb must be a JSON object")
+        gm_en_raw = gm_raw.get("en_db_path")
+        gm_jp_raw = gm_raw.get("jp_ref_db_path")
+        if gm_en_raw is not None and not isinstance(gm_en_raw, str):
+            raise ValueError("global_masterdb.en_db_path must be a string path or null")
+        if gm_jp_raw is not None and not isinstance(gm_jp_raw, str):
+            raise ValueError("global_masterdb.jp_ref_db_path must be a string path or null")
+        gm_tag = gm_raw.get("source_tag", "")
+        if not isinstance(gm_tag, str):
+            raise ValueError("global_masterdb.source_tag must be a string")
+        raw_gm_excl = gm_raw.get("exclude_fields", list(DEFAULT_GLOBAL_EXCLUDE_FIELDS))
+        if type(raw_gm_excl) is not list or any(
+            type(item) is not str or "." not in item.strip() or not all(item.strip().split(".", 1))
+            for item in raw_gm_excl
+        ):
+            raise ValueError("global_masterdb.exclude_fields must be a list of 'table.field' strings")
+        gm_prop = gm_raw.get("propagate_shared_keys", True)
+        gm_skip_drift = gm_raw.get("skip_semantic_drift", True)
+        gm_auto = gm_raw.get("auto_import_on_sync", False)
+        for flag_name, flag_val in (
+            ("propagate_shared_keys", gm_prop),
+            ("skip_semantic_drift", gm_skip_drift),
+            ("auto_import_on_sync", gm_auto),
+        ):
+            if type(flag_val) is not bool:
+                raise ValueError(f"global_masterdb.{flag_name} must be a boolean")
+        global_masterdb = GlobalMasterDbConfig(
+            en_db_path=_resolve_path(root, gm_en_raw.strip() if gm_en_raw else None),
+            jp_ref_db_path=_resolve_path(root, gm_jp_raw.strip() if gm_jp_raw else None),
+            source_tag=gm_tag.strip(),
+            exclude_fields=tuple(item.strip() for item in raw_gm_excl),
+            propagate_shared_keys=gm_prop,
+            skip_semantic_drift=gm_skip_drift,
+            auto_import_on_sync=gm_auto,
+        )
+
     def _require_int_setting(raw: Any, name: str, *, minimum: int = 1) -> int:
         if type(raw) is bool or not isinstance(raw, int) or raw < minimum:
             raise ValueError(f"{name} must be an integer >= {minimum}")
@@ -308,6 +376,7 @@ def load_config(
         glossary_profile=raw_glossary_profile,
         include_skill_action_literals=raw_inc_sa_literals,
         newline_strip=newline_strip,
+        global_masterdb=global_masterdb,
         split=SplitConfig(
             max_entries_per_batch=_require_int_setting(
                 split_raw.get("max_entries_per_batch", 80), "split.max_entries_per_batch",

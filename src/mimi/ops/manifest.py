@@ -59,6 +59,7 @@ def _assert_no_overlap(base, protected_paths, label):
 def _protected_paths(cfg):
     return (
         cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path,
+        cfg.global_masterdb.en_db_path, cfg.global_masterdb.jp_ref_db_path,
         cfg.workspace_db_path, cfg.priconne_tl_root, cfg.archive_dir, cfg.staging_dir,
     )
 

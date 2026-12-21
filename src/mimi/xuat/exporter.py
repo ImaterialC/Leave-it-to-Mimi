@@ -382,12 +382,58 @@ def build_export_plans(
         seen_rules: set[str] = set()
         seen_literal_shas: set[str] = set()
         current_section = ""
-        prev_group_key = ""
         is_catalog_file = not rel_path.startswith(f"{UNITS_SUBDIR}/") and rel_path != SHARED_REL_PATH
         exported_in_file = 0
+        literal_buf_section = ""
+        literal_buf: list[tuple[Any, str]] = []
+
+        def _flush_literal_section() -> None:
+            nonlocal current_section, literal_buf_section, literal_buf
+            if not literal_buf:
+                literal_buf_section = ""
+                return
+            sec = literal_buf_section
+            if current_section:
+                lines.append("")
+            lines.append(f"// --- {sec} ---")
+            current_section = sec
+
+            non_global: list[tuple[Any, str]] = []
+            global_by_tag: dict[str, list[tuple[Any, str]]] = {}
+            for buf_item, buf_line in literal_buf:
+                gtag = buf_item.global_source_tag
+                if gtag:
+                    global_by_tag.setdefault(gtag, []).append((buf_item, buf_line))
+                else:
+                    non_global.append((buf_item, buf_line))
+
+            emitted_any = False
+            prev_gk = ""
+            for buf_item, buf_line in non_global:
+                if is_catalog_file and prev_gk and buf_item.record_group_key != prev_gk:
+                    lines.append("")
+                lines.append(buf_line)
+                prev_gk = buf_item.record_group_key
+                emitted_any = True
+
+            for tag in sorted(global_by_tag):
+                if emitted_any:
+                    lines.append("")
+                lines.append(f"// ({tag})")
+                prev_gk = ""
+                for buf_item, buf_line in global_by_tag[tag]:
+                    if is_catalog_file and prev_gk and buf_item.record_group_key != prev_gk:
+                        lines.append("")
+                    lines.append(buf_line)
+                    prev_gk = buf_item.record_group_key
+                    emitted_any = True
+
+            literal_buf = []
+            literal_buf_section = ""
 
         for item in items:
             if item.kind == "pattern_rule" and item.pattern_rule is not None:
+                _flush_literal_section()
                 try:
                     rule_line = item.pattern_rule.format_xuat_line()
                 except XuatCodecError as exc:
@@ -414,10 +460,10 @@ def build_export_plans(
                     current_section = section
                 lines.append(rule_line)
                 exported_in_file += 1
-                prev_group_key = ""
                 continue
 
             if item.kind == "skill_action_regex":
+                _flush_literal_section()
                 if not include_skill_action_regex:
                     continue
                 rule_line = build_skill_action_regex(
@@ -449,7 +495,6 @@ def build_export_plans(
                     current_section = section
                 lines.append(rule_line)
                 exported_in_file += 1
-                prev_group_key = ""
                 continue
 
             # Standard literal entry
@@ -486,28 +531,14 @@ def build_export_plans(
                 source_text=export_jp,
             )
 
-            if is_catalog_file:
-                section = item.source_table
-                if section != current_section:
-                    if current_section:
-                        lines.append("")
-                    lines.append(f"// --- {section} ---")
-                    current_section = section
-                    prev_group_key = ""
-                elif prev_group_key and item.record_group_key != prev_group_key:
-                    lines.append("")
-                prev_group_key = item.record_group_key
-            else:
-                section = f"{item.source_table}.{item.field_path}"
-                if section != current_section:
-                    if current_section:
-                        lines.append("")
-                    lines.append(f"// --- {section} ---")
-                    current_section = section
-                prev_group_key = item.record_group_key
-
-            lines.append(literal_line)
+            section = item.source_table if is_catalog_file else f"{item.source_table}.{item.field_path}"
+            if literal_buf and section != literal_buf_section:
+                _flush_literal_section()
+            literal_buf_section = section
+            literal_buf.append((item, literal_line))
             exported_in_file += 1
+
+        _flush_literal_section()
 
         if exported_in_file == 0:
             continue
@@ -645,15 +676,11 @@ def build_export_plans(
 def _extract_projected_key_map(plans: list[ExportFilePlan]) -> dict[str, tuple[str, str]]:
     projected: dict[str, tuple[str, str]] = {}
     for p in plans:
-        for line in p.lines:
-            if not line or line.startswith("//") or line.startswith(('r:"', 'sr:"')):
-                continue
-            if "=" in line:
-                raw_k, raw_v = line.split("=", 1)
-                dec_k = raw_k.replace("\\n", "\n").replace("%3D", "=").replace("\\=", "=")
-                dec_v = raw_v.replace("\\n", "\n").replace("%3D", "=").replace("\\=", "=")
-                forms = compute_four_forms(dec_k)
-                projected[forms.trimmed_collapsed_sha] = (p.rel_path, dec_v)
+        for idx, line in enumerate(p.lines, start=1):
+            parsed = parse_xuat_line(line, idx)
+            if parsed.kind == "entry" and parsed.decoded_key:
+                forms = compute_four_forms(parsed.decoded_key)
+                projected[forms.trimmed_collapsed_sha] = (p.rel_path, parsed.decoded_value)
     return projected
 
 

@@ -13,6 +13,7 @@ from typing import Any
 
 from mimi.config import MimiConfig, strip_lhs_newlines
 from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.extract.global_masterdb import GLOBAL_MASTERDB_ORIGIN, validate_global_translation
 from mimi.extract.glossary_sync import GlossaryBundle
 from mimi.extract.glossary_v3 import GlossarySnapshot
 from mimi.extract.readonly import open_readonly_sqlite, sha256_file
@@ -41,6 +42,8 @@ STATE_SCHEMA_VERSION = 1
 CONSTANT_FOLDING_VERSION = 1
 BOOTSTRAP_ORIGIN = "mimi_managed_bootstrap"
 SKILL_STAMP_RE = re.compile(r"^//\s*mimi:sk=(sk_[0-9a-f]{12}):([0-9a-f]{16})\s*$")
+GLOBAL_ATTR_RE = re.compile(r"^//\s*\((global_master\.db_[A-Za-z0-9._-]+)\)\s*$")
+SECTION_HEADER_RE = re.compile(r"^//\s*---\s+.+\s+---\s*$")
 _NUM_CHAR_RE = re.compile(collisions.NUM)
 
 
@@ -956,7 +959,7 @@ def bootstrap_from_managed_tree(
         v3_matcher = GlossaryV3Matcher(glossary)
 
     now = utc_now_iso()
-    ordinary_writes: list[tuple[dict[str, Any], str, dict[str, Any], str]] = []
+    ordinary_writes: list[tuple[dict[str, Any], str, dict[str, Any], str, str, str]] = []
     managed_meta_rows: list[tuple[str, str, int | None, str, int, str, str, str]] = []
     candidate_skills: dict[str, tuple[dict[str, Any], str, bool]] = {}  # gid -> (group, en_text, stamp_matches)
 
@@ -979,9 +982,19 @@ def bootstrap_from_managed_tree(
             file_sha = hashlib.sha256(raw_bytes).hexdigest()
             active_entries_in_file = 0
             pending_stamp: tuple[str, str] | None = None
+            active_global_tag = ""
 
             for idx, line in enumerate(lines, start=1):
                 stripped = line.strip()
+                if SECTION_HEADER_RE.match(stripped):
+                    active_global_tag = ""
+                    pending_stamp = None
+                    continue
+                m_global = GLOBAL_ATTR_RE.match(stripped)
+                if m_global:
+                    active_global_tag = m_global.group(1)
+                    pending_stamp = None
+                    continue
                 m_stamp = SKILL_STAMP_RE.match(stripped)
                 if m_stamp:
                     pending_stamp = (m_stamp.group(1), m_stamp.group(2))
@@ -1012,21 +1025,50 @@ def bootstrap_from_managed_tree(
                             and str(entry["tl_source_sha256"]) == str(entry["source_sha256"])
                         ):
                             continue
-                        vres = validate_translation(
-                            entry=entry,
-                            en_text=en_val,
-                            glossary=glossary,
-                            val_config=cfg.validation,
-                            newline_strip=cfg.newline_strip,
-                            store=store,
-                            expected_source_sha=str(entry["source_sha256"]),
-                            matcher=v3_matcher,
-                            ack_warnings=False,
-                        )
-                        if vres.ok and not vres.soft_flags:
-                            ordinary_writes.append((entry, en_val, vres.to_dict(), rel))
+                        if active_global_tag:
+                            g_ok, _g_errs = validate_global_translation(
+                                entry,
+                                en_val,
+                                expected_source_sha=str(entry["source_sha256"]),
+                            )
+                            if g_ok:
+                                val_meta: dict[str, Any] = {
+                                    "ok": True,
+                                    "source": GLOBAL_MASTERDB_ORIGIN,
+                                    "source_tag": active_global_tag,
+                                    "gate5_status": "skipped_global",
+                                    "bootstrapped": True,
+                                }
+                                ordinary_writes.append(
+                                    (
+                                        entry,
+                                        en_val,
+                                        val_meta,
+                                        GLOBAL_MASTERDB_ORIGIN,
+                                        f"{active_global_tag}:bootstrap:{rel}",
+                                        rel,
+                                    )
+                                )
+                            else:
+                                counts["ordinary_skipped"] += 1
                         else:
-                            counts["ordinary_skipped"] += 1
+                            vres = validate_translation(
+                                entry=entry,
+                                en_text=en_val,
+                                glossary=glossary,
+                                val_config=cfg.validation,
+                                newline_strip=cfg.newline_strip,
+                                store=store,
+                                expected_source_sha=str(entry["source_sha256"]),
+                                matcher=v3_matcher,
+                                ack_warnings=False,
+                            )
+                            if vres.ok and not vres.soft_flags:
+                                ordinary_writes.append(
+                                    (entry, en_val, vres.to_dict(), BOOTSTRAP_ORIGIN, rel, rel)
+                                )
+                            else:
+                                counts["ordinary_skipped"] += 1
                 elif parsed.kind == "regex":
                     active_entries_in_file += 1
                     stamp_used = pending_stamp
@@ -1061,7 +1103,7 @@ def bootstrap_from_managed_tree(
     if ordinary_writes or managed_meta_rows:
         seen_eids: set[str] = set()
         with store.transaction() as conn:
-            for entry, en_val, val_dict, rel in ordinary_writes:
+            for entry, en_val, val_dict, origin_val, origin_ref_val, _rel in ordinary_writes:
                 eid = str(entry["entry_id"])
                 if eid in seen_eids:
                     continue
@@ -1071,8 +1113,8 @@ def bootstrap_from_managed_tree(
                     source_sha256=str(entry["source_sha256"]),
                     en_text=en_val,
                     status="REVIEWED",
-                    origin=BOOTSTRAP_ORIGIN,
-                    origin_ref=rel,
+                    origin=origin_val,
+                    origin_ref=origin_ref_val,
                     validation=val_dict,
                     now_iso=now,
                     allow_overwrite_protected=False,

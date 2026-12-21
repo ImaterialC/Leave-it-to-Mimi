@@ -16,6 +16,11 @@ from mimi.audit.reporter import emit_audit_fix_workpacks, write_audit_reports
 from mimi.config import GLOSSARY_PROFILE_V2, GLOSSARY_PROFILE_V3, MimiConfig, load_config
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.extractor import SchemaDriftError, extract_derived_db
+from mimi.extract.global_masterdb import (
+    GLOBAL_MASTERDB_ORIGIN,
+    import_global_masterdb,
+    validate_global_translation,
+)
 from mimi.extract.glossary_sync import (
     GlossaryBundle,
     GlossaryProfileError,
@@ -91,6 +96,7 @@ _DUAL_PROFILE_SNAPSHOT_COMMANDS = frozenset(
         "audit",
         "index-tl",
         "seed",
+        "import-global",
         "sync-edits",
         "export",
         "effective-map",
@@ -233,6 +239,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional reason stored with warning acknowledgements",
     )
     sub.add_parser("seed", help="Conservatively seed UNTRANSLATED entries from PriconneRe-TL")
+    p_igl = sub.add_parser(
+        "import-global",
+        help="Import Global MasterDB EN rows as canonical REVIEWED translations (swap + Global fallback)",
+    )
+    p_igl.add_argument("--global-en-db", type=str, default=None, help="Override Global EN master.db path")
+    p_igl.add_argument("--global-jp-ref-db", type=str, default=None, help="Optional same-era JP reference master.db path")
+    p_igl.add_argument("--source-tag", type=str, default=None, help="Override attribution tag (e.g. global_master.db_20230330)")
+    p_igl.add_argument("--include-event-story-titles", action="store_true", help="Include event_story_detail.title")
+    p_igl.add_argument("--no-propagate-shared-keys", action="store_true", help="Do not propagate across key_collapsed_sha siblings")
+    p_igl.add_argument("--allow-semantic-drift", action="store_true", help="Import rows even when JP text semantically drifted")
+    p_igl.add_argument("--force-overwrite-protected", action="store_true", help="Allow overwriting APPROVED/human entries")
+    p_igl.add_argument("--dry-run", action="store_true", help="Preview and write reports without mutating mimi.db")
+    p_igl.add_argument("--copy-snapshot", action="store_true", help="Copy source DB(s) to temp dir before reading")
     sub.add_parser("status", help="Show workspace, migration, archive, and translation status")
 
     p_split = sub.add_parser("split", help="Split target entries into deduplicated JSON workpacks + Web AI .prompt.md files")
@@ -437,6 +456,12 @@ def _load_cfg_from_args(args: argparse.Namespace) -> MimiConfig:
         overrides.setdefault("split", {})["max_entries_per_batch"] = args.max_entries
     if getattr(args, "max_terms", None) is not None:
         overrides.setdefault("split", {})["max_terms_per_batch"] = args.max_terms
+    if getattr(args, "global_en_db", None):
+        overrides.setdefault("global_masterdb", {})["en_db_path"] = args.global_en_db
+    if getattr(args, "global_jp_ref_db", None):
+        overrides.setdefault("global_masterdb", {})["jp_ref_db_path"] = args.global_jp_ref_db
+    if getattr(args, "source_tag", None) is not None:
+        overrides.setdefault("global_masterdb", {})["source_tag"] = args.source_tag
     return load_config(config_path=args.config, overrides=overrides)
 
 
@@ -590,7 +615,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         # Guard before opening WorkspaceStore, which immediately enables WAL and runs migrations.
         assert_workspace_not_aliasing_sources(
             cfg.workspace_db_path,
-            (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+            (
+                cfg.derived_db_path,
+                cfg.ref_master_db_path,
+                cfg.resolved_glossary_path,
+                cfg.global_masterdb.en_db_path,
+                cfg.global_masterdb.jp_ref_db_path,
+            ),
         )
 
         # Strictly read-only pre-WorkspaceStore snapshot profile check (zero DB creation/byte mutation).
@@ -686,7 +717,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         with ExitStack() as stack:
             if cmd in {"extract", "split", "run", "finish", "import"} or (
                 cmd == "export" and (args.apply or args.stage)
-            ):
+            ) or (cmd == "import-global" and not args.dry_run):
                 try:
                     stack.enter_context(ops_lock(operation_lock(cfg)))
                     guard_active_dispatch(cfg, output=cmd in {"export", "run", "finish"})
@@ -778,6 +809,43 @@ def main(argv: Sequence[str] | None = None) -> int:
 
             if cmd == "seed":
                 res = seed_from_corpus(store, glossary=preloaded_v3_snapshot)
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "import-global":
+                en_db_path = cfg.global_masterdb.en_db_path
+                if en_db_path is None:
+                    raise ValueError(
+                        "Global EN MasterDB path not configured (set --global-en-db, MIMI_GLOBAL_EN_DB, or global_masterdb.en_db_path)"
+                    )
+                if preloaded_v3_snapshot is not None:
+                    igl_glossary: GlossaryBundle | GlossarySnapshot = preloaded_v3_snapshot
+                else:
+                    igl_glossary = load_and_sync_glossary(
+                        store,
+                        glossary_path=cfg.resolved_glossary_path,
+                        profile=cfg.glossary_profile,
+                        bundle=preloaded_glossary,
+                    )
+                excl = list(cfg.global_masterdb.exclude_fields)
+                if args.include_event_story_titles:
+                    excl = [f for f in excl if f != "event_story_detail.title"]
+                res = import_global_masterdb(
+                    store=store,
+                    en_db_path=en_db_path,
+                    schema_path=cfg.extraction_schema_path,
+                    glossary=igl_glossary,
+                    jp_ref_db_path=cfg.global_masterdb.jp_ref_db_path,
+                    source_tag=cfg.global_masterdb.source_tag,
+                    exclude_fields=excl,
+                    propagate_shared_keys=cfg.global_masterdb.propagate_shared_keys and not args.no_propagate_shared_keys,
+                    skip_semantic_drift=cfg.global_masterdb.skip_semantic_drift and not args.allow_semantic_drift,
+                    force_overwrite_protected=args.force_overwrite_protected,
+                    newline_strip=cfg.newline_strip,
+                    reports_dir=cfg.reports_dir,
+                    dry_run=args.dry_run,
+                    copy_snapshot=args.copy_snapshot,
+                )
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0
 
@@ -911,6 +979,65 @@ def main(argv: Sequence[str] | None = None) -> int:
                         eid = str(r["entry_id"])
                         tl_sha = str(r["tl_source_sha256"])
                         drifted = tl_sha != str(r["source_sha256"])
+                        tl_status = str(r["tl_status"])
+                        tl_origin = str(r["origin"])
+                        if tl_origin == GLOBAL_MASTERDB_ORIGIN:
+                            g_ok, g_errs = validate_global_translation(
+                                r,
+                                str(r["en_text"]),
+                                expected_source_sha=tl_sha,
+                            )
+                            val_payload: dict[str, Any] = {
+                                "ok": g_ok,
+                                "gate5_status": "skipped_global",
+                                "source": GLOBAL_MASTERDB_ORIGIN,
+                                "errors": [
+                                    {
+                                        "gate": 0,
+                                        "code": e.split(":", 1)[0],
+                                        "severity": "ERROR",
+                                        "message": e.split(":", 1)[1].strip() if ":" in e else e,
+                                    }
+                                    for e in g_errs
+                                ],
+                                "warnings": [],
+                                "soft_flags": [],
+                                "advisories": [],
+                            }
+                            if tl_status == "APPROVED":
+                                if g_ok:
+                                    passed += 1
+                                else:
+                                    flagged += 1
+                                new_status = "APPROVED"
+                                allow_protected = True
+                            elif tl_status == "STALE" and drifted:
+                                flagged += 1
+                                new_status = "STALE"
+                                allow_protected = False
+                            elif not g_ok:
+                                flagged += 1
+                                new_status = "FLAGGED"
+                                allow_protected = False
+                            else:
+                                passed += 1
+                                new_status = "REVIEWED" if tl_status == "FLAGGED" else tl_status
+                                allow_protected = False
+                            if preloaded_v3_snapshot is not None:
+                                delete_warning_ack(conn, eid)
+                            store.upsert_translation(
+                                entry_id=eid,
+                                source_sha256=tl_sha,
+                                en_text=str(r["en_text"]),
+                                status=new_status,
+                                origin=tl_origin,
+                                origin_ref=str(r["origin_ref"]),
+                                validation=val_payload,
+                                now_iso=now,
+                                commit=False,
+                                allow_overwrite_protected=allow_protected,
+                            )
+                            continue
                         vres = validate_translation(
                             entry=r,
                             en_text=str(r["en_text"]),
@@ -922,7 +1049,6 @@ def main(argv: Sequence[str] | None = None) -> int:
                             matcher=v3_matcher,
                         )
                         advisory_count += len(vres.advisories)
-                        tl_status = str(r["tl_status"])
                         allow_protected = False
                         # Preserve human APPROVED work even when newly introduced warnings appear.
                         if tl_status == "APPROVED":

@@ -12,6 +12,7 @@ from mimi.config import (
     strip_lhs_newlines,
 )
 from mimi.db.store import WorkspaceStore
+from mimi.extract.global_masterdb import GLOBAL_MASTERDB_ORIGIN, GLOBAL_SOURCE_TAG_RE
 from mimi.extract.glossary_sync import WorkspaceSnapshotInfo, inspect_latest_workspace_snapshot
 from mimi.extract.glossary_v3_candidates import (
     V3NameEntryMeta,
@@ -96,6 +97,7 @@ class RoutedItem:
     source_categories: frozenset[str] = field(default_factory=frozenset)
     source_fields: frozenset[str] = field(default_factory=frozenset)
     is_deterministic_only: bool = False
+    global_source_tag: str = ""
 
 
 @dataclass(slots=True)
@@ -215,7 +217,7 @@ def resolve_corpus_ownership(
                 e.primary_unit_id, e.decoded_jp, e.record_group_key, e.field_order,
                 e.key_collapsed_sha, e.source_sha256, e.context_json, e.last_snapshot_id,
                 t.en_text, t.status AS tl_status, t.source_sha256 AS tl_source_sha256,
-                t.origin AS tl_origin
+                t.origin AS tl_origin, t.origin_ref AS tl_origin_ref
             FROM entries e
             LEFT JOIN translations t ON t.entry_id = e.entry_id
             WHERE e.presence_status = 'ACTIVE'
@@ -475,6 +477,16 @@ def resolve_corpus_ownership(
                     continue
 
         rep = eligible[0]
+        global_tag = ""
+        if all(str(r.get("tl_origin") or "") == GLOBAL_MASTERDB_ORIGIN for r in eligible):
+            tags = {
+                str(r.get("tl_origin_ref") or "").split(":", 1)[0].strip()
+                for r in eligible
+            }
+            if len(tags) == 1:
+                candidate_tag = next(iter(tags))
+                if GLOBAL_SOURCE_TAG_RE.fullmatch(candidate_tag):
+                    global_tag = candidate_tag
         file_meta[rel_path] = (cat, uid)
         items_by_file[rel_path].append(
             RoutedItem(
@@ -494,6 +506,7 @@ def resolve_corpus_ownership(
                 is_deterministic_only=all(
                     str(r.get("tl_origin") or "") == V3_DETERMINISTIC_ORIGIN for r in eligible
                 ),
+                global_source_tag=global_tag,
             )
         )
 
