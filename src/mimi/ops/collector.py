@@ -218,6 +218,7 @@ def collect(
             with WorkspaceStore(cfg.workspace_db_path) as store:
                 imported = import_responses(
                     store=store, responses_dir=staged, glossary=glossary, val_config=cfg.validation,
+                    newline_strip=cfg.newline_strip,
                     origin=origin, promote_clean=promote_clean, expected_packs=set(ready_ordinary),
                     require_complete_packs=True,
                     ops_receipts={pid: ctx for pid, (_, ctx) in ready_ordinary.items()},
@@ -236,6 +237,7 @@ def collect(
             with WorkspaceStore(cfg.workspace_db_path) as store:
                 imported_p = import_responses(
                     store=store, responses_dir=staged, glossary=glossary, val_config=cfg.validation,
+                    newline_strip=cfg.newline_strip,
                     origin=origin, promote_clean=promote_clean, expected_packs=set(partial_ordinary),
                     require_complete_packs=False, ops_receipts=None,
                 )

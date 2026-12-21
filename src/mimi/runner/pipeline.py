@@ -125,6 +125,7 @@ def run_full_pipeline(
         pattern_rules_path=cfg.pattern_rules_path,
         clean_stale=True,
         include_skill_action_regex=include_skill_action_regex,
+        include_skill_action_literals=cfg.include_skill_action_literals,
     )
     results["split"] = split_res.to_dict()
     results["env"] = build_translation_environment(
@@ -158,6 +159,7 @@ def run_full_pipeline(
             responses_dir=cfg.workpack_dir / "responses",
             glossary=glossary,
             val_config=cfg.validation,
+            newline_strip=cfg.newline_strip,
             origin=origin,
             promote_clean=True,
             expected_packs=expected_ids,
@@ -186,6 +188,7 @@ def run_full_pipeline(
                 pattern_rules_path=cfg.pattern_rules_path,
                 clean_stale=False,
                 include_skill_action_regex=include_skill_action_regex,
+                include_skill_action_literals=cfg.include_skill_action_literals,
                 parent_workpack_ids=prev_wp_ids,
             )
             if rep_split.workpacks_created == 0:
@@ -205,6 +208,7 @@ def run_full_pipeline(
                 responses_dir=cfg.workpack_dir / "responses",
                 glossary=glossary,
                 val_config=cfg.validation,
+                newline_strip=cfg.newline_strip,
                 origin=origin,
                 promote_clean=True,
                 expected_packs=set(rep_split.workpack_ids),
@@ -256,6 +260,8 @@ def run_full_pipeline(
         stage=not apply_to_tl,
         retire_duplicates=retire_duplicates,
         include_skill_action_regex=include_skill_action_regex,
+        include_skill_action_literals=cfg.include_skill_action_literals,
+        newline_strip=cfg.newline_strip,
     )
     results["export"] = exp_res.to_dict()
 
@@ -359,6 +365,7 @@ def run_finish_pipeline(
         responses_dir=resp_dir,
         glossary=glossary,
         val_config=cfg.validation,
+        newline_strip=cfg.newline_strip,
         origin="web_ai",
         promote_clean=True,
         expected_packs=expected,
@@ -390,6 +397,8 @@ def run_finish_pipeline(
         stage=not apply_to_tl,
         retire_duplicates=retire_duplicates,
         include_skill_action_regex=include_skill_action_regex,
+        include_skill_action_literals=cfg.include_skill_action_literals,
+        newline_strip=cfg.newline_strip,
     )
     out: dict[str, Any] = {
         "import": imp_res.to_dict(),

@@ -91,9 +91,10 @@ or stdin) with one object per returned entry in order:
 SKILL_GUIDE = """## Skill Effects formatting (`pack_type: "skill_effects"`)
 
 Translate each skill popup into clean English battle-skill format:
-- If `cast_time` is provided, start with `Cast time: <cast_time>s.` on line 1 (omit if not provided or listed in `omitted_disputed`).
-- Prefix each effect bullet with `►` (one line per effect). Separate conditional blocks with a blank line (`If ...:\\n►...`).
-- Use `{1}`, `{2}`, ... ONLY for dynamic placeholders listed in `placeholders` (keep ALL of them; NEVER write `$1` or `${1}`). Write static numbers from `actions` (durations, radii, ranges) literally (e.g., `12s`, `300 range`).
+- If `cast_time` is provided, start with `Cast time: <cast_time>s.` on line 1 (omit if not provided or listed in `omitted_disputed`). Use a single `\\n` (not `\\n\\n`) directly after `Cast time: <cast_time>s.` before a conditional heading (`Cast time: 1.05s.\\nIf ...:\\n►...`).
+- Prefix each effect bullet with `►` (one line per effect). Separate later conditional blocks from preceding `►` bullets with one blank line (`\\n\\nIf ...:\\n►...`).
+- Prefer standard PriconneRe-TL combat abbreviations: `P.DMG`, `M.DMG`, `P.ATK`, `M.ATK`, `P.DEF`, `M.DEF`, `P.CRIT`, `M.CRIT`.
+- Use `{1}`, `{2}`, ... ONLY for dynamic placeholders listed in `placeholders` (keep ALL of them even when `actions[].const_value` shows a fixed DB value; NEVER write `$1` or `${1}`). Write static numbers from `actions` (durations, radii, ranges) literally (e.g., `12s`, `300 range`).
 - Use `id` (not `entry_id`) in output objects: `{"id":"<ID>","en":"<English>"}` (or `{"id":"<ID>","hold":"<short reason>"}` for Agent).
 """
 SKILL_RULES = """# Skill Effects translation rules (TRANSLATION ONLY)
@@ -358,7 +359,26 @@ def _check_glossary_avoid(answer, glossary_terms):
                 raise ValueError(f"Avoid term {bad_s!r} used (prefer {term.get('en') or term.get('preferred_en')!r})")
 
 
-def check_answer(entry, answer, *, protected=False, adaptive_newlines=False, glossary=None):
+def _is_rhs_newline_strip_entry(entry, rhs_newline_strip_fields=None):
+    if entry.get("strip_rhs_newlines"):
+        return True
+    if rhs_newline_strip_fields:
+        tbl = str(entry.get("source_table") or "")
+        fld = str(entry.get("field_path") or "")
+        if tbl and fld and f"{tbl}.{fld}" in rhs_newline_strip_fields:
+            return True
+    return False
+
+
+def check_answer(
+    entry,
+    answer,
+    *,
+    protected=False,
+    adaptive_newlines=False,
+    glossary=None,
+    rhs_newline_strip_fields=None,
+):
     if type(answer) is not str or not answer.strip() or answer.strip() != answer or len(answer) > 65536:
         raise ValueError("Provide nonblank English without outer whitespace")
     if protected:
@@ -372,15 +392,16 @@ def check_answer(entry, answer, *, protected=False, adaptive_newlines=False, glo
             raise ValueError(
                 f"Preserve ordered tags (expected {entry['tags']}, got {tags})"
             )
-        jp_nl = entry["jp"].count("\n")
-        en_nl = answer.count("\n")
-        if adaptive_newlines:
-            if jp_nl == 0 and en_nl != 0:
-                raise ValueError(f"Line break not allowed in single-line entry (expected 0, got {en_nl})")
-            if jp_nl > 0 and (en_nl > jp_nl + 1 or "\n\n\n" in answer):
-                raise ValueError(f"Too many line breaks (source has {jp_nl}, got {en_nl})")
-        elif en_nl != jp_nl:
-            raise ValueError(f"Preserve explicit line breaks (expected {jp_nl}, got {en_nl})")
+        if not _is_rhs_newline_strip_entry(entry, rhs_newline_strip_fields):
+            jp_nl = entry["jp"].count("\n")
+            en_nl = answer.count("\n")
+            if adaptive_newlines:
+                if jp_nl == 0 and en_nl != 0:
+                    raise ValueError(f"Line break not allowed in single-line entry (expected 0, got {en_nl})")
+                if jp_nl > 0 and (en_nl > jp_nl + 1 or "\n\n\n" in answer):
+                    raise ValueError(f"Too many line breaks (source has {jp_nl}, got {en_nl})")
+            elif en_nl != jp_nl:
+                raise ValueError(f"Preserve explicit line breaks (expected {jp_nl}, got {en_nl})")
         if JP_CHAR.search(entry["jp"]) and JP_CHAR.search(answer):
             raise ValueError("Japanese characters remain in English translation")
         if TL_NOTE_RE.search(answer):
@@ -506,6 +527,7 @@ def check_response(raw, packet, *, protected=False, verify_dotnet=False):
     entries = {item_id_of(entry, ptype): entry for entry in packet["entries"]}
     cmeta = packet.get("compile_meta") or {}
     glossary = packet.get("glossary") or []
+    rhs_strip_fields = packet.get("rhs_newline_strip_fields") or ()
     dotnet_cases = []
     pairs = []
     for item in obj["translations"]:
@@ -520,7 +542,13 @@ def check_response(raw, packet, *, protected=False, verify_dotnet=False):
                 dotnet_cases.extend(cases)
             pairs.append((iid, entry.get("jp_popup", ""), item["en"]))
         else:
-            check_answer(entry, item["en"], protected=protected, glossary=glossary)
+            check_answer(
+                entry,
+                item["en"],
+                protected=protected,
+                glossary=glossary,
+                rhs_newline_strip_fields=rhs_strip_fields,
+            )
             pairs.append((iid, entry["jp"], item["en"]))
     if entries:
         raise ValueError("Missing representative IDs")
@@ -600,13 +628,30 @@ def checkpoint_binding(job, spec, entry):
     return checkpoint_binding_for(job, spec, item_id_of(entry, packet_type(spec)))
 
 
-def check_checkpoint(record, bound, entry, *, adaptive_newlines=False, pack_type="ordinary", compile_meta=None, glossary=None):
+def check_checkpoint(
+    record,
+    bound,
+    entry,
+    *,
+    adaptive_newlines=False,
+    pack_type="ordinary",
+    compile_meta=None,
+    glossary=None,
+    rhs_newline_strip_fields=None,
+):
     if type(record) is not dict or any(record.get(key) != value for key, value in bound.items()):
         raise ValueError("Checkpoint binding changed")
     if set(record) == set(bound) | {"en"}:
         if pack_type == "skill_effects":
             return check_skill_answer(entry, record["en"], compile_meta, protected=True, glossary=glossary)
-        check_answer(entry, record["en"], protected=True, adaptive_newlines=adaptive_newlines, glossary=glossary)
+        check_answer(
+            entry,
+            record["en"],
+            protected=True,
+            adaptive_newlines=adaptive_newlines,
+            glossary=glossary,
+            rhs_newline_strip_fields=rhs_newline_strip_fields,
+        )
         return None
     elif set(record) == set(bound) | {"hold"}:
         reason = record["hold"]
@@ -626,6 +671,7 @@ def scan_job(root, job, packets):
         ptype = packet_type(packet)
         cmeta = packet.get("compile_meta") or {}
         glossary = packet.get("glossary") or []
+        rhs_strip_fields = packet.get("rhs_newline_strip_fields") or ()
         for entry in packet["entries"]:
             iid = item_id_of(entry, ptype)
             name = checkpoint_name_for(packet["workpack_id"], iid)
@@ -638,6 +684,7 @@ def scan_job(root, job, packets):
             check_checkpoint(
                 record, bound, entry, adaptive_newlines=True,
                 pack_type=ptype, compile_meta=cmeta.get(iid), glossary=glossary,
+                rhs_newline_strip_fields=rhs_strip_fields,
             )
             completed[name] = record
     if files:
@@ -760,6 +807,7 @@ def _save_agent(root, job, results, saved_by_eid, saved_items, first_pending, *,
     id_key = id_field_for(ptype)
     cmeta = packet.get("compile_meta") or {}
     glossary = packet.get("glossary") or []
+    rhs_strip_fields = packet.get("rhs_newline_strip_fields") or ()
 
     for idx, item in enumerate(items):
         if type(item) is not dict:
@@ -790,6 +838,7 @@ def _save_agent(root, job, results, saved_by_eid, saved_items, first_pending, *,
             cases = check_checkpoint(
                 record, bound, entry, adaptive_newlines=True,
                 pack_type=ptype, compile_meta=cmeta.get(eid), glossary=glossary,
+                rhs_newline_strip_fields=rhs_strip_fields,
             )
             if cases:
                 dotnet_cases.extend(cases)
@@ -802,6 +851,7 @@ def _save_agent(root, job, results, saved_by_eid, saved_items, first_pending, *,
             check_checkpoint(
                 saved, bound, entry, adaptive_newlines=True,
                 pack_type=ptype, compile_meta=cmeta.get(eid), glossary=glossary,
+                rhs_newline_strip_fields=rhs_strip_fields,
             )
             if saved != record:
                 errors.append(f"item[{idx}] ({short_id}): Conflicting saved result")

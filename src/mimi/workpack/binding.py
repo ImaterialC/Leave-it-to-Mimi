@@ -91,8 +91,26 @@ def compute_v2_glossary_sha256(glossary: GlossaryBundle) -> str:
     return hashlib.sha256(canonical_json_bytes(fallback)).hexdigest()
 
 
-def is_protected_translation(status: str | None, origin: str | None) -> bool:
-    """Return True if a translation must never be overwritten by automated/external imports."""
+def is_protected_translation(
+    status: str | None,
+    origin: str | None,
+    *,
+    source_sha256: str | None = None,
+    entry_source_sha256: str | None = None,
+) -> bool:
+    """Return True if a current (non-drifted) translation must never be overwritten automatically.
+
+    When an active entry's JP source has actually changed (source_sha256 != entry_source_sha256)
+    and the outdated translation was marked STALE, allow it back into the translation queue so
+    Cygames text revamps are never silently stranded.
+    """
+    if (
+        status == "STALE"
+        and source_sha256 is not None
+        and entry_source_sha256 is not None
+        and source_sha256 != entry_source_sha256
+    ):
+        return False
     return (status in PROTECTED_STATUSES) or (origin in PROTECTED_ORIGINS)
 
 

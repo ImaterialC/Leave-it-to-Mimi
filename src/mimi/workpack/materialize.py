@@ -123,7 +123,12 @@ def materialize_v3_reserved_names(
             cur_src_sha = str(row.get("tl_source_sha256") or "")
             live_src_sha = str(row["source_sha256"])
 
-            if is_protected_translation(cur_status, cur_origin):
+            if is_protected_translation(
+                cur_status,
+                cur_origin,
+                source_sha256=cur_src_sha,
+                entry_source_sha256=live_src_sha,
+            ):
                 res.skipped_protected += 1
                 continue
             if (

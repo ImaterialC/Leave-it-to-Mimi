@@ -501,6 +501,7 @@ def start(cfg, glossary, args):
                 categories=categories,
                 unit_ids=unit_ids,
                 pattern_rules_path=cfg.pattern_rules_path, parent_workpack_ids=parents,
+                include_skill_action_literals=cfg.include_skill_action_literals,
                 fail_on_v2_term_overflow=True,
             )
     reuse_categories = None if is_fresh_split else categories

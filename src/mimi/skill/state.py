@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from mimi.config import MimiConfig
+from mimi.config import MimiConfig, strip_lhs_newlines
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.glossary_sync import GlossaryBundle
 from mimi.extract.glossary_v3 import GlossarySnapshot
@@ -282,6 +282,59 @@ def sync_skill_state(
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     truth_ver = str(inv.provenance.truth_version or "")
 
+    fresh_ids = {str(g["group_id"]) for g in fresh_groups}
+
+    # Index removed old groups that carry a prior translation so Cygames skill revamps
+    # (which mint a new group_id while removing the old one) inherit prior_en and mark STALE.
+    removed_by_popup: dict[str, list[tuple[str, dict[str, Any], str]]] = defaultdict(list)
+    removed_by_skill: dict[int, list[tuple[str, dict[str, Any], str]]] = defaultdict(list)
+    for old_gid, prev in old_groups.items():
+        if old_gid in fresh_ids:
+            continue
+        old_en = str(prev.get("en_text") or prev.get("prior_en") or "").strip()
+        if not old_en:
+            continue
+        for pid in prev.get("popup_ids") or ():
+            removed_by_popup[str(pid)].append((old_gid, prev, old_en))
+        for sid in prev.get("skill_ids") or ():
+            try:
+                removed_by_skill[int(sid)].append((old_gid, prev, old_en))
+            except (TypeError, ValueError):
+                continue
+
+    def _find_revamp_prior_en(group: dict[str, Any]) -> str:
+        g_popups = {str(p) for p in (group.get("popup_ids") or ())}
+        g_skills = {int(s) for s in (group.get("skill_ids") or ())}
+
+        def _pick_best(candidates: dict[str, tuple[dict[str, Any], str, int]]) -> str:
+            if not candidates:
+                return ""
+            best_gid = min(
+                candidates,
+                key=lambda ogid: (
+                    1 if candidates[ogid][0].get("removed") else 0,
+                    0 if str(candidates[ogid][0].get("en_text") or "").strip() else 1,
+                    -candidates[ogid][2],
+                    ogid,
+                ),
+            )
+            return candidates[best_gid][1]
+
+        popup_hits: dict[str, tuple[dict[str, Any], str, int]] = {}
+        for pid in g_popups:
+            for ogid, prev_rec, old_en in removed_by_popup.get(pid, ()):
+                cur = popup_hits.get(ogid)
+                popup_hits[ogid] = (prev_rec, old_en, (cur[2] + 1) if cur else 1)
+        if popup_hits:
+            return _pick_best(popup_hits)
+
+        skill_hits: dict[str, tuple[dict[str, Any], str, int]] = {}
+        for sid in g_skills:
+            for ogid, prev_rec, old_en in removed_by_skill.get(sid, ()):
+                cur = skill_hits.get(ogid)
+                skill_hits[ogid] = (prev_rec, old_en, (cur[2] + 1) if cur else 1)
+        return _pick_best(skill_hits)
+
     seen_ids: set[str] = set()
     for g in fresh_groups:
         gid = g["group_id"]
@@ -349,11 +402,16 @@ def sync_skill_state(
                     "removed": False,
                 }
         else:
+            revamp_prior_en = ""
+            if prev is not None and prev.get("removed"):
+                revamp_prior_en = str(prev.get("en_text") or prev.get("prior_en") or "").strip()
+            if not revamp_prior_en:
+                revamp_prior_en = _find_revamp_prior_en(g)
             merged = {
                 **g,
-                "status": "PENDING",
+                "status": "STALE" if revamp_prior_en else "PENDING",
                 "en_text": "",
-                "prior_en": "",
+                "prior_en": revamp_prior_en,
                 "compiled_rules": [],
                 "origin": "",
                 "truth_version": truth_ver,
@@ -364,9 +422,9 @@ def sync_skill_state(
             }
         new_groups[gid] = merged
 
-    # Retain removed VERIFIED entries marked removed=True so history is preserved without exporting
+    # Retain removed entries with prior translations marked removed=True so history is preserved without exporting
     for gid, prev in old_groups.items():
-        if gid not in seen_ids and prev.get("en_text"):
+        if gid not in seen_ids and (prev.get("en_text") or prev.get("prior_en")):
             archived = dict(prev)
             archived["removed"] = True
             new_groups[gid] = archived
@@ -433,22 +491,35 @@ def bootstrap_from_managed_tree(
 
     prog = get_progress(progress)
 
-    # Index active ordinary entries by key_collapsed_sha
+    # Index active ordinary entries by key_collapsed_sha (plus LHS-stripped sha when configured)
     entries_by_ksha: dict[str, list[dict[str, Any]]] = defaultdict(list)
     if bootstrap_ordinary:
+        sa_lit_filter = (
+            ""
+            if cfg.include_skill_action_literals
+            else "AND NOT (e.source_table = 'skill_action' AND e.field_path IN ('description', 'level_up_disp'))"
+        )
         for r in store.conn.execute(
-            """
+            f"""
             SELECT e.*, COALESCE(t.status, 'UNTRANSLATED') AS tl_status,
                    COALESCE(t.origin, '') AS tl_origin,
                    COALESCE(t.source_sha256, '') AS tl_source_sha256
             FROM entries e
             LEFT JOIN translations t ON t.entry_id = e.entry_id
             WHERE e.presence_status = 'ACTIVE' AND e.export_mode != 'skill_action_regex'
+              {sa_lit_filter}
             """
         ).fetchall():
             row = dict(r)
-            ksha = str(row["key_collapsed_sha"]) or compute_four_forms(str(row["decoded_jp"])).trimmed_collapsed_sha
+            raw_jp = str(row["decoded_jp"])
+            ksha = str(row["key_collapsed_sha"]) or compute_four_forms(raw_jp).trimmed_collapsed_sha
             entries_by_ksha[ksha].append(row)
+            if cfg.newline_strip.should_strip_lhs(str(row["source_table"]), str(row["field_path"])):
+                stripped_jp = strip_lhs_newlines(raw_jp)
+                if stripped_jp != raw_jp:
+                    stripped_ksha = compute_four_forms(stripped_jp).trimmed_collapsed_sha
+                    if stripped_ksha != ksha:
+                        entries_by_ksha[stripped_ksha].append(row)
 
     # Index active skill groups by compiled regex pattern
     groups_by_pattern: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -515,7 +586,12 @@ def bootstrap_from_managed_tree(
                     for entry in entries_by_ksha.get(ksha, ()):
                         tl_st = str(entry["tl_status"])
                         tl_or = str(entry["tl_origin"])
-                        if is_protected_translation(tl_st, tl_or):
+                        if is_protected_translation(
+                            tl_st,
+                            tl_or,
+                            source_sha256=str(entry["tl_source_sha256"]),
+                            entry_source_sha256=str(entry["source_sha256"]),
+                        ):
                             continue
                         if (
                             tl_st in ("REVIEWED", "APPROVED")
@@ -528,6 +604,7 @@ def bootstrap_from_managed_tree(
                             en_text=en_val,
                             glossary=glossary,
                             val_config=cfg.validation,
+                            newline_strip=cfg.newline_strip,
                             store=store,
                             expected_source_sha=str(entry["source_sha256"]),
                             matcher=v3_matcher,

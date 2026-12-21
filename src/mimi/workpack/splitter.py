@@ -370,6 +370,7 @@ def split_workpacks(
     pattern_rules_path: Path | None = None,
     clean_stale: bool = False,
     include_skill_action_regex: bool = False,
+    include_skill_action_literals: bool = False,
     parent_workpack_ids: Sequence[str] | None = None,
     fail_on_v2_term_overflow: bool = False,
     exclude_mimi_done: bool = False,
@@ -403,6 +404,10 @@ def split_workpacks(
         raise TypeError(
             f"include_skill_action_regex must be a bool, got {type(include_skill_action_regex).__name__}"
         )
+    if type(include_skill_action_literals) is not bool:
+        raise TypeError(
+            f"include_skill_action_literals must be a bool, got {type(include_skill_action_literals).__name__}"
+        )
 
     if is_v3:
         assert isinstance(glossary, GlossarySnapshot)
@@ -428,6 +433,11 @@ def split_workpacks(
     target_statuses = [s.upper() for s in (statuses or ["UNTRANSLATED", "STALE", "FLAGGED"])]
     st_ph = ",".join("?" for _ in target_statuses)
 
+    sa_lit_filter = (
+        ""
+        if include_skill_action_literals
+        else "AND NOT (e.source_table = 'skill_action' AND e.field_path IN ('description', 'level_up_disp') AND e.export_mode != 'skill_action_regex')"
+    )
     sql = f"""
         SELECT
             e.entry_id, e.source_table, e.record_key, e.field_path, e.category,
@@ -444,6 +454,7 @@ def split_workpacks(
         LEFT JOIN translations t ON t.entry_id = e.entry_id
         WHERE e.presence_status = 'ACTIVE'
           AND COALESCE(t.status, 'UNTRANSLATED') IN ({st_ph})
+          {sa_lit_filter}
     """
     params: list[Any] = list(target_statuses)
     if categories:
@@ -477,14 +488,21 @@ def split_workpacks(
     for r in rows:
         tl_st = str(r.get("tl_status") or "")
         tl_or = str(r.get("prior_origin") or "")
-        if is_protected_translation(tl_st, tl_or):
+        prior_src_sha = str(r.get("prior_source_sha256") or "")
+        live_src_sha = str(r["source_sha256"])
+        if is_protected_translation(
+            tl_st,
+            tl_or,
+            source_sha256=prior_src_sha,
+            entry_source_sha256=live_src_sha,
+        ):
             skipped_protected_entries += 1
             continue
         if (
             exclude_mimi_done
             and tl_st in ("REVIEWED", "APPROVED")
             and tl_or not in ("seed", "")
-            and str(r.get("prior_source_sha256") or "") == str(r["source_sha256"])
+            and prior_src_sha == live_src_sha
             and bool(str(r.get("prior_en") or "").strip())
         ):
             continue

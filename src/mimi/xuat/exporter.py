@@ -11,6 +11,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from mimi.config import NewlineStripConfig, collapse_rhs_newlines, strip_lhs_newlines
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.progress import ProgressReporter, get_progress
 from mimi.workpack.binding import parse_json_unique_object
@@ -164,6 +165,8 @@ def build_export_plans(
     allow_vertical_wrap: bool = False,
     verify_dotnet: bool = False,
     include_skill_action_regex: bool = False,
+    include_skill_action_literals: bool = False,
+    newline_strip: NewlineStripConfig | None = None,
     defer_manual_review_names: bool = False,
     skill_state_path: Path | None = None,
 ) -> tuple[list[ExportFilePlan], int, list[str], OwnershipPlan]:
@@ -196,12 +199,18 @@ def build_export_plans(
                 ):
                     populated_skill_units.add(owners[0])
 
+    nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
+    lhs_strip_fields = set(nl_cfg.lhs_fields) if nl_cfg.enabled else set()
+    rhs_strip_fields = set(nl_cfg.rhs_fields) if nl_cfg.enabled else set()
+
     ownership_plan = resolve_corpus_ownership(
         store=store,
         allowed_statuses=allowed_statuses,
         pattern_rules=pattern_rules,
         verify_dotnet=verify_dotnet,
         include_skill_action_regex=include_skill_action_regex,
+        include_skill_action_literals=include_skill_action_literals,
+        newline_strip=nl_cfg,
         defer_manual_review_names=defer_manual_review_names,
         populated_skill_units=populated_skill_units,
     )
@@ -444,14 +453,25 @@ def build_export_plans(
                 continue
 
             # Standard literal entry
+            item_fields = item.source_fields or frozenset({f"{item.source_table}.{item.field_path}"})
+            export_jp = (
+                strip_lhs_newlines(item.decoded_jp)
+                if lhs_strip_fields and item_fields <= lhs_strip_fields
+                else item.decoded_jp
+            )
+            export_en = (
+                collapse_rhs_newlines(item.en_text)
+                if rhs_strip_fields and item_fields <= rhs_strip_fields
+                else item.en_text
+            )
             try:
-                ek = escape_xuat_field(item.decoded_jp, is_key=True)
-                ev = escape_xuat_field(item.en_text, is_key=False)
+                ek = escape_xuat_field(export_jp, is_key=True)
+                ev = escape_xuat_field(export_en, is_key=False)
             except XuatCodecError as exc:
                 skipped_codec += 1
-                warnings.append(f"Codec skip ({item.decoded_jp[:30]!r}): {exc}")
+                warnings.append(f"Codec skip ({export_jp[:30]!r}): {exc}")
                 continue
-            forms = compute_four_forms(item.decoded_jp)
+            forms = compute_four_forms(export_jp)
             if forms.trimmed_collapsed_sha in seen_literal_shas:
                 continue
             seen_literal_shas.add(forms.trimmed_collapsed_sha)
@@ -461,9 +481,9 @@ def build_export_plans(
             _check_output_guards(
                 rel_path,
                 tuple(item.entry_ids),
-                en_text=item.en_text,
+                en_text=export_en,
                 rule_line=literal_line,
-                source_text=item.decoded_jp,
+                source_text=export_jp,
             )
 
             if is_catalog_file:
@@ -687,6 +707,8 @@ def export_translations(
     allow_vertical_wrap: bool = False,
     verify_dotnet: bool = False,
     include_skill_action_regex: bool = False,
+    include_skill_action_literals: bool = False,
+    newline_strip: NewlineStripConfig | None = None,
     defer_manual_review_names: bool = False,
     skill_state_path: Path | None = None,
     skip_unmanaged_scan: bool = False,
@@ -718,6 +740,8 @@ def export_translations(
         allow_vertical_wrap=allow_vertical_wrap,
         verify_dotnet=verify_dotnet,
         include_skill_action_regex=include_skill_action_regex,
+        include_skill_action_literals=include_skill_action_literals,
+        newline_strip=newline_strip,
         defer_manual_review_names=defer_manual_review_names,
         skill_state_path=skill_state_path,
     )

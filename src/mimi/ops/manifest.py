@@ -167,7 +167,8 @@ def target_state(conn, pid, record, *, check_live):
             live = conn.execute(
                 """
                 SELECT e.*, t.en_text, COALESCE(t.status, 'UNTRANSLATED') AS status,
-                       COALESCE(t.origin, '') AS origin
+                       COALESCE(t.origin, '') AS origin,
+                       COALESCE(t.source_sha256, '') AS tl_source_sha256
                 FROM entries e LEFT JOIN translations t USING(entry_id) WHERE e.entry_id = ?
                 """,
                 (target,),
@@ -179,7 +180,12 @@ def target_state(conn, pid, record, *, check_live):
                 or sha256_text(live["context_json"]) != item["context_sha256"]
                 or live["status"] != item["prior_status"] or live["origin"] != item["prior_origin"]
                 or compute_prior_en_sha256(live["en_text"]) != item["prior_en_sha256"]
-                or is_protected_translation(live["status"], live["origin"])
+                or is_protected_translation(
+                    live["status"],
+                    live["origin"],
+                    source_sha256=live["tl_source_sha256"],
+                    entry_source_sha256=live["source_sha256"],
+                )
             ):
                 raise ValueError(f"{pid}: linked target drift for {target}")
     if set(items) != set(record.representative_entry_ids) or len(targets) != record.linked_entry_count:
@@ -213,10 +219,16 @@ def project_glossary(terms):
     return result
 
 
-def project_packet(doc, linked, *, include_speaker):
+def project_packet(doc, linked, *, include_speaker, rhs_newline_strip_fields=()):
+    rhs_strip_set = set(rhs_newline_strip_fields or ())
     entries = []
     for item in doc["entries"]:
         entry = {key: item[key] for key in ("entry_id", "jp", "field_path", "tags", "placeholders")}
+        src_table = item.get("source_table")
+        if type(src_table) is str and src_table:
+            entry["source_table"] = src_table
+            if rhs_strip_set and f"{src_table}.{item['field_path']}" in rhs_strip_set:
+                entry["strip_rhs_newlines"] = True
         siblings = [
             {"field_path": sibling["field_path"], "jp": sibling["jp"][:240]}
             for sibling in doc["entries"]
@@ -228,12 +240,16 @@ def project_packet(doc, linked, *, include_speaker):
         live = next(row for row in linked[item["entry_id"]] if row["entry_id"] == item["entry_id"])
         if live["prior_status"] == "FLAGGED":
             entry["repair"] = {"prior_english_hint": item["prior_en"][:500]} if item["prior_en"] else {}
+        elif live["prior_status"] == "STALE" and item["prior_en"]:
+            entry["repair"] = {"prior_english_hint": item["prior_en"][:500]}
         entries.append(entry)
     packet = {
         "workpack_id": doc["workpack_id"], "binding_sha256": doc["binding_sha256"],
         "category": doc["category"], "glossary": project_glossary(doc["relevant_glossary"]),
         "entries": entries,
     }
+    if rhs_strip_set and any(e.get("strip_rhs_newlines") for e in entries):
+        packet["rhs_newline_strip_fields"] = sorted(rhs_strip_set)
     if include_speaker and doc["speaker_profile"]:
         packet["speaker_guidance"] = {
             key: value[:240] for key, value in doc["speaker_profile"].items()
@@ -389,7 +405,15 @@ def verify_generation(
             count = len(glossary.match_relevant_terms([e["jp"] for e in pack["entries"]]))
             if count > 60:
                 raise ValueError(f"{pid}: {count} matched v2 glossary terms exceed the split limit (60)")
-        raw = encode(project_packet(pack, linked, include_speaker=cfg.glossary_profile == GLOSSARY_PROFILE_V2))
+        rhs_strip = cfg.newline_strip.rhs_fields if cfg.newline_strip.enabled else ()
+        raw = encode(
+            project_packet(
+                pack,
+                linked,
+                include_speaker=cfg.glossary_profile == GLOSSARY_PROFILE_V2,
+                rhs_newline_strip_fields=rhs_strip,
+            )
+        )
         raw_packets[pid] = raw
         spec = {
             "workpack_id": pid, "binding_sha256": record.binding_sha256, "category": record.category,

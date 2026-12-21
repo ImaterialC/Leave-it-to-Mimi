@@ -11,7 +11,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
-from mimi.config import GLOSSARY_PROFILE_V2, ValidationConfig
+from mimi.config import GLOSSARY_PROFILE_V2, NewlineStripConfig, ValidationConfig
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.glossary_sync import (
     GlossaryBundle,
@@ -257,6 +257,7 @@ def import_responses(
     responses_dir: Path,
     glossary: GlossaryBundle | GlossarySnapshot,
     val_config: ValidationConfig,
+    newline_strip: NewlineStripConfig | None = None,
     origin: str = "web_ai",
     promote_clean: bool = False,
     expected_packs: AbstractSet[str] | None = None,
@@ -628,7 +629,8 @@ def import_responses(
                                 e.*,
                                 COALESCE(t.status, 'UNTRANSLATED') AS tl_status,
                                 t.en_text AS tl_en_text,
-                                COALESCE(t.origin, '') AS tl_origin
+                                COALESCE(t.origin, '') AS tl_origin,
+                                COALESCE(t.source_sha256, '') AS tl_source_sha256
                             FROM entries e
                             LEFT JOIN translations t ON t.entry_id = e.entry_id
                             WHERE e.entry_id = ?
@@ -657,7 +659,12 @@ def import_responses(
                             break
                         live_status = str(live_row["tl_status"])
                         live_origin = str(live_row["tl_origin"])
-                        if is_protected_translation(live_status, live_origin):
+                        if is_protected_translation(
+                            live_status,
+                            live_origin,
+                            source_sha256=str(live_row["tl_source_sha256"]),
+                            entry_source_sha256=str(live_row["source_sha256"]),
+                        ):
                             pack_fail_reason = (
                                 f"{resp_file.name}: Approved or human translation is protected "
                                 f"for entry_id={t_eid!r} (status={live_status!r}, origin={live_origin!r})",
@@ -825,6 +832,7 @@ def import_responses(
                     en_text=tgt.en_text,
                     glossary=glossary,
                     val_config=val_config,
+                    newline_strip=newline_strip,
                     store=store,
                     expected_source_sha=tgt.expected_source_sha,
                     matcher=v3_matcher,

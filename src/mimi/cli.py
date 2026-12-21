@@ -787,6 +787,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     pattern_rules_path=cfg.pattern_rules_path,
                     clean_stale=args.clean_stale,
                     include_skill_action_regex=args.include_skill_action_regex,
+                    include_skill_action_literals=cfg.include_skill_action_literals,
                 )
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0
@@ -827,6 +828,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     responses_dir=args.responses_dir or (cfg.workpack_dir / "responses"),
                     glossary=imp_glossary,
                     val_config=cfg.validation,
+                    newline_strip=cfg.newline_strip,
                     origin=args.origin,
                     promote_clean=args.promote_clean,
                     expected_packs=expected_packs,
@@ -882,6 +884,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                             en_text=str(r["en_text"]),
                             glossary=val_glossary,
                             val_config=cfg.validation,
+                            newline_strip=cfg.newline_strip,
                             store=store,
                             expected_source_sha=tl_sha,
                             matcher=v3_matcher,
@@ -950,6 +953,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     ack_reason=args.ack_reason,
                     glossary=preloaded_v3_snapshot if preloaded_v3_snapshot is not None else None,
                     val_config=cfg.validation,
+                    newline_strip=cfg.newline_strip,
                 )
                 _emit(res, as_json=args.as_json)
                 return 0 if res["blocked"] == 0 else 5
@@ -973,6 +977,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                     allow_vertical_wrap=args.allow_vertical_wrap,
                     verify_dotnet=args.verify_dotnet,
                     include_skill_action_regex=args.include_skill_action_regex,
+                    include_skill_action_literals=cfg.include_skill_action_literals,
+                    newline_strip=cfg.newline_strip,
                 )
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0
@@ -986,6 +992,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                     min_status=args.min_status,
                     pattern_rules=rules,
                     include_skill_action_regex=args.include_skill_action_regex,
+                    include_skill_action_literals=cfg.include_skill_action_literals,
+                    newline_strip=cfg.newline_strip,
                 )
                 for p in plans:
                     overlay[p.rel_path] = p.content

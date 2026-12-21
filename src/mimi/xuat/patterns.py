@@ -20,8 +20,8 @@ from .lookup_forms import compute_four_forms
 _PLACEHOLDER_TOKEN_RE = re.compile(r"\{(\d+)\}")
 _TRAILING_DIGIT_RE = re.compile(r"^\d")
 
-# Standard PriconneRe-TL numeric capture matching upstream Character/*.txt skill regexes
-SKILL_NUMBER_CAPTURE = r"(\d+)"
+# Standard PriconneRe-TL numeric capture matching integer and decimal dynamic skill values
+SKILL_NUMBER_CAPTURE = r"(\d+(?:\.\d+)?)"
 
 
 @dataclass(slots=True)

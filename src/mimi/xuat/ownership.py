@@ -6,7 +6,11 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any
 
-from mimi.config import GLOSSARY_PROFILE_V3
+from mimi.config import (
+    GLOSSARY_PROFILE_V3,
+    NewlineStripConfig,
+    strip_lhs_newlines,
+)
 from mimi.db.store import WorkspaceStore
 from mimi.extract.glossary_sync import WorkspaceSnapshotInfo, inspect_latest_workspace_snapshot
 from mimi.extract.glossary_v3_candidates import (
@@ -90,6 +94,7 @@ class RoutedItem:
     entry_ids: list[str] = field(default_factory=list)
     pattern_rule: PatternRule | None = None
     source_categories: frozenset[str] = field(default_factory=frozenset)
+    source_fields: frozenset[str] = field(default_factory=frozenset)
     is_deterministic_only: bool = False
 
 
@@ -168,11 +173,14 @@ def resolve_corpus_ownership(
     pattern_rules: list[PatternRule] | None = None,
     verify_dotnet: bool = False,
     include_skill_action_regex: bool = False,
+    include_skill_action_literals: bool = False,
+    newline_strip: NewlineStripConfig | None = None,
     snapshot_info: WorkspaceSnapshotInfo | None = None,
     defer_manual_review_names: bool = False,
     populated_skill_units: set[int] | None = None,
 ) -> OwnershipPlan:
     """Compute corpus-wide key-level routing over ALL active DB entries + hard-fail conflict gate."""
+    nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
     active_snap = snapshot_info if snapshot_info is not None else inspect_latest_workspace_snapshot(store)
     is_v3 = active_snap is not None and active_snap.profile == GLOSSARY_PROFILE_V3
 
@@ -192,10 +200,15 @@ def resolve_corpus_ownership(
         entry_links[str(r["entry_id"])].add(int(r["unit_id"]))
 
     # Load ALL active entries (with optional translation) so key sharing is ALWAYS computed corpus-wide
+    sa_lit_filter = (
+        ""
+        if include_skill_action_literals
+        else "AND NOT (e.source_table = 'skill_action' AND e.field_path IN ('description', 'level_up_disp') AND e.export_mode != 'skill_action_regex')"
+    )
     all_rows = [
         dict(r)
         for r in store.conn.execute(
-            """
+            f"""
             SELECT
                 e.entry_id, e.source_table, e.record_key, e.field_path, e.category,
                 e.folder_name, e.file_stem_hint, e.export_mode, e.owner_scope,
@@ -206,6 +219,7 @@ def resolve_corpus_ownership(
             FROM entries e
             LEFT JOIN translations t ON t.entry_id = e.entry_id
             WHERE e.presence_status = 'ACTIVE'
+              {sa_lit_filter}
             ORDER BY e.source_table, e.record_group_key, e.field_order, e.entry_id
             """
         ).fetchall()
@@ -225,6 +239,20 @@ def resolve_corpus_ownership(
     def _is_drifted(row: dict[str, Any]) -> bool:
         return str(row.get("tl_source_sha256") or "") != str(row["source_sha256"])
 
+    def _effective_lhs_jp(row: dict[str, Any]) -> str:
+        jp = str(row["decoded_jp"])
+        if nl_cfg.should_strip_lhs(str(row["source_table"]), str(row["field_path"])):
+            return strip_lhs_newlines(jp)
+        return jp
+
+    def _effective_ksha(row: dict[str, Any]) -> str:
+        jp = str(row["decoded_jp"])
+        if nl_cfg.should_strip_lhs(str(row["source_table"]), str(row["field_path"])):
+            stripped = strip_lhs_newlines(jp)
+            if stripped != jp:
+                return compute_four_forms(stripped).trimmed_collapsed_sha
+        return str(row["key_collapsed_sha"]) or compute_four_forms(jp).trimmed_collapsed_sha
+
     # Known translated literal shas (non-drifted eligible DB translations + indexed unmanaged corpus)
     known_literal_shas: set[str] = set()
     for r in all_rows:
@@ -234,8 +262,9 @@ def resolve_corpus_ownership(
             and str(r["en_text"] or "").strip()
             and not _is_drifted(r)
         ):
-            ksha = str(r["key_collapsed_sha"]) or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
-            known_literal_shas.add(ksha)
+            raw_ksha = str(r["key_collapsed_sha"]) or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+            known_literal_shas.add(raw_ksha)
+            known_literal_shas.add(_effective_ksha(r))
     for r in store.conn.execute(
         """
         SELECT DISTINCT ce.form_trim_collapsed_sha
@@ -275,7 +304,7 @@ def resolve_corpus_ownership(
                 continue
             regex_groups[str(r["decoded_jp"])].append(r)
         else:
-            ksha = str(r["key_collapsed_sha"]) or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+            ksha = _effective_ksha(r)
             all_literal_groups[ksha].append(r)
 
     if not include_skill_action_regex and skipped_sa_total > 0:
@@ -457,10 +486,11 @@ def resolve_corpus_ownership(
                 field_path=str(rep["field_path"]),
                 record_group_key=str(rep["record_group_key"] or f"{rep['source_table']}|{rep['record_key']}"),
                 field_order=int(rep["field_order"] or 0),
-                decoded_jp=str(rep["decoded_jp"]),
+                decoded_jp=_effective_lhs_jp(rep),
                 en_text=chosen_en,
                 entry_ids=[str(r["entry_id"]) for r in eligible],
                 source_categories=frozenset(str(r["category"]) for r in eligible),
+                source_fields=frozenset(f"{r['source_table']}.{r['field_path']}" for r in eligible),
                 is_deterministic_only=all(
                     str(r.get("tl_origin") or "") == V3_DETERMINISTIC_ORIGIN for r in eligible
                 ),

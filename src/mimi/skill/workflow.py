@@ -132,7 +132,7 @@ def project_skill_item(group: dict[str, Any]) -> tuple[dict[str, Any], dict[str,
     if group.get("placeholders"):
         item["placeholders"] = list(group["placeholders"])
     if group.get("actions"):
-        item["actions"] = list(group["actions"])
+        item["actions"] = [dict(a) for a in group["actions"]]
     if len(owner_units) > 1:
         names = [unit_names.get(str(u), f"Unit_{u}") for u in owner_units]
         shown = names[:6]

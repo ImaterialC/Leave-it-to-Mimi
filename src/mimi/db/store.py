@@ -231,12 +231,26 @@ class WorkspaceStore:
     ) -> None:
         ts = now_iso or utc_now_iso()
         existing = self._conn.execute(
-            "SELECT source_sha256, en_text, status, origin, origin_ref FROM translations WHERE entry_id = ?",
+            """
+            SELECT t.source_sha256, t.en_text, t.status, t.origin, t.origin_ref,
+                   e.source_sha256 AS entry_source_sha256
+            FROM translations t
+            LEFT JOIN entries e ON e.entry_id = t.entry_id
+            WHERE t.entry_id = ?
+            """,
             (entry_id,),
         ).fetchone()
+        is_drifted_stale = (
+            existing is not None
+            and existing["status"] == "STALE"
+            and existing["entry_source_sha256"] is not None
+            and existing["source_sha256"] != existing["entry_source_sha256"]
+            and source_sha256 == existing["entry_source_sha256"]
+        )
         if (
             existing is not None
             and (existing["status"] == "APPROVED" or existing["origin"] == "human")
+            and not is_drifted_stale
             and origin != "human"
             and not allow_overwrite_protected
         ):
@@ -359,15 +373,22 @@ def compute_ordinary_mimi_delta(
     conn: sqlite3.Connection,
     *,
     is_v3: bool = False,
+    include_skill_action_literals: bool = False,
 ) -> dict[str, Any]:
     """Compute exact ordinary-text delta counting ONLY Mimi-generated translations as done.
 
-    An ACTIVE ordinary entry (excluding export_mode='skill_action_regex') is counted as done by Mimi
+    An ACTIVE ordinary entry (excluding export_mode='skill_action_regex', and excluding standalone
+    skill_action literal rows unless include_skill_action_literals=True) is counted as done by Mimi
     ONLY when translations.status IN ('REVIEWED', 'APPROVED'), translations.origin NOT IN ('seed', ''),
     and translations.source_sha256 == entries.source_sha256.
     """
+    sa_lit_filter = (
+        ""
+        if include_skill_action_literals
+        else "AND NOT (e.source_table = 'skill_action' AND e.field_path IN ('description', 'level_up_disp'))"
+    )
     rows = conn.execute(
-        """
+        f"""
         SELECT
             e.entry_id, e.category, e.source_sha256, e.context_json,
             COALESCE(t.status, 'UNTRANSLATED') AS tl_status,
@@ -378,6 +399,7 @@ def compute_ordinary_mimi_delta(
         LEFT JOIN translations t ON t.entry_id = e.entry_id
         WHERE e.presence_status = 'ACTIVE'
           AND e.export_mode != 'skill_action_regex'
+          {sa_lit_filter}
         """
     ).fetchall()
 

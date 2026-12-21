@@ -10,6 +10,7 @@ from typing import Any
 from mimi.xuat.codec import parse_xuat_line, split_xuat_lines
 
 from .inventory import SkillInventoryResult
+from .metadata import infer_verified_constant_value as _infer_verified_constant_value
 
 VERIFICATION_ENGINE_LABEL = "python_re_reference_parity_only"
 VERIFICATION_ENGINE_NOTE = (
@@ -173,34 +174,6 @@ class ReferenceVerificationResult:
             "akari_ok": self.akari_ok,
             "akari_checks": self.akari_checks,
         }
-
-
-def _format_const_number(val: float) -> str:
-    if val == int(val):
-        return str(int(val))
-    return f"{val:g}"
-
-
-def _infer_verified_constant_value(occ: dict[str, Any]) -> tuple[str, str] | None:
-    """Strictly isolated reference-parity helper for non-scaling {0} actions.
-
-    Never used by assembly.py or Slice 1B regex emission; exists solely to instantiate
-    hand-authored reference patterns that hardcoded constant TP/buff integers.
-    """
-    if str(occ.get("level_up_disp_raw") or "").strip():
-        return None
-    params = occ.get("action_params")
-    if not isinstance(params, dict):
-        return None
-    at = params.get("action_type")
-    v1 = params.get("action_value_1")
-    v2 = params.get("action_value_2")
-    v3 = params.get("action_value_3")
-    if at == 16 and v2 == 0.0 and v1 is not None:
-        return _format_const_number(float(v1)), "type16_tp_zero_scale_v1"
-    if at == 10 and v3 == 0.0 and v2 is not None:
-        return _format_const_number(float(v2)), "type10_buff_zero_scale_v2"
-    return None
 
 
 def _load_file_regex_rules(path: Path) -> list[dict[str, Any]]:

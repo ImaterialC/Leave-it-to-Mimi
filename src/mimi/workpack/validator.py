@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import Any
 
-from mimi.config import ValidationConfig
+from mimi.config import NewlineStripConfig, ValidationConfig
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.glossary_sync import GlossaryBundle
 from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error
@@ -249,6 +249,7 @@ def validate_translation(
     en_text: str,
     glossary: GlossaryBundle | GlossarySnapshot,
     val_config: ValidationConfig,
+    newline_strip: NewlineStripConfig | None = None,
     store: WorkspaceStore | None = None,
     expected_source_sha: str | None = None,
     matcher: GlossaryV3Matcher | None = None,
@@ -500,32 +501,36 @@ def validate_translation(
                         warnings.append(ValidationFinding(5, "GLOSSARY_FORBIDDEN_SPELLING", "WARNING", msg))
 
     # Gate 6: Dialogue / UI Length & Line Count Warnings
-    lines = cleaned_en.split("\n")
-    if category in _DIALOGUE_CATEGORIES:
-        if len(lines) > val_config.max_dialogue_lines:
-            warnings.append(
-                ValidationFinding(
-                    6,
-                    "TOO_MANY_LINES",
-                    "WARNING",
-                    f"Dialogue has {len(lines)} lines (recommended <= {val_config.max_dialogue_lines})",
-                )
-            )
-        for idx, ln in enumerate(lines, start=1):
-            if len(ln) > val_config.max_dialogue_line_chars:
+    # Skip newline/line-length penalties for fields configured in newline_strip.rhs_fields
+    # (export collapses \n to spaces so in-game word-wrap handles wrapping cleanly).
+    nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
+    if not nl_cfg.should_strip_rhs(source_table, field_path):
+        lines = cleaned_en.split("\n")
+        if category in _DIALOGUE_CATEGORIES:
+            if len(lines) > val_config.max_dialogue_lines:
                 warnings.append(
                     ValidationFinding(
                         6,
-                        "LINE_TOO_LONG",
+                        "TOO_MANY_LINES",
                         "WARNING",
-                        f"Line {idx} is {len(ln)} chars (recommended <= {val_config.max_dialogue_line_chars})",
+                        f"Dialogue has {len(lines)} lines (recommended <= {val_config.max_dialogue_lines})",
                     )
                 )
-    else:
-        if len(lines) == 1 and len(cleaned_en) > val_config.max_ui_label_chars * 4:
-            warnings.append(
-                ValidationFinding(6, "LONG_SINGLE_LINE", "WARNING", f"Long single line ({len(cleaned_en)} chars)")
-            )
+            for idx, ln in enumerate(lines, start=1):
+                if len(ln) > val_config.max_dialogue_line_chars:
+                    warnings.append(
+                        ValidationFinding(
+                            6,
+                            "LINE_TOO_LONG",
+                            "WARNING",
+                            f"Line {idx} is {len(ln)} chars (recommended <= {val_config.max_dialogue_line_chars})",
+                        )
+                    )
+        else:
+            if len(lines) == 1 and len(cleaned_en) > val_config.max_ui_label_chars * 4:
+                warnings.append(
+                    ValidationFinding(6, "LONG_SINGLE_LINE", "WARNING", f"Long single line ({len(cleaned_en)} chars)")
+                )
 
     # Gate 7: Unmanaged Corpus Collision & Regex Shadowing Preflight
     if store is not None:
@@ -654,6 +659,7 @@ def approve_translations(
     ack_reason: str = _DEFAULT_ACK_REASON,
     glossary: GlossaryBundle | GlossarySnapshot | None = None,
     val_config: ValidationConfig | None = None,
+    newline_strip: NewlineStripConfig | None = None,
 ) -> dict[str, Any]:
     """Validate and promote eligible REVIEWED (or DRAFT) translations to APPROVED atomically.
 
@@ -742,6 +748,7 @@ def approve_translations(
                 en_text=en_text,
                 glossary=glossary,
                 val_config=active_val_cfg,
+                newline_strip=newline_strip,
                 store=store,
                 expected_source_sha=tl_sha,
                 matcher=matcher,

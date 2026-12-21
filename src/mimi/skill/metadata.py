@@ -79,6 +79,34 @@ def review(p, sid, columns):
     return clauses, annotations, evidence
 
 
+def format_const_number(val: float) -> str:
+    if val == int(val):
+        return str(int(val))
+    return f"{val:g}"
+
+
+def infer_verified_constant_value(occ) -> tuple[str, str] | None:
+    """Detect verified non-scaling {0} DB constant values (shared by reconstruct.py and metadata.py).
+
+    Returns (formatted_value, basis) or None. Used as an informational hint in action facts and
+    reference verification; never alters regex capture emission so rules remain balance-patch safe.
+    """
+    if str(occ.get("level_up_disp_raw") or "").strip():
+        return None
+    params = occ.get("action_params")
+    if not isinstance(params, dict):
+        return None
+    at = params.get("action_type")
+    v1 = params.get("action_value_1")
+    v2 = params.get("action_value_2")
+    v3 = params.get("action_value_3")
+    if at == 16 and v2 == 0.0 and v1 is not None:
+        return format_const_number(float(v1)), "type16_tp_zero_scale_v1"
+    if at == 10 and v3 == 0.0 and v2 is not None:
+        return format_const_number(float(v2)), "type10_buff_zero_scale_v2"
+    return None
+
+
 def _nonzero_num(value):
     if value is None:
         return None
@@ -155,6 +183,11 @@ def _extract_single_popup_facts(popup):
         if values:
             fact["values"] = values
 
+        if vis == "VISIBLE" and o.get("local_tokens"):
+            const_hit = infer_verified_constant_value(o)
+            if const_hit is not None:
+                fact["const_value"] = const_hit[0]
+
         if vis == "HIDDEN_EMPTY_DESC" and not any(
             k in fact for k in ("depend_slot", "detail", "duration", "radius", "range", "values")
         ):
@@ -204,7 +237,7 @@ def extract_skill_group_metadata(members):
                 base["type"] = entries[0]["type"]
             if all(e.get("hidden") for e in entries):
                 base["hidden"] = True
-            for key in ("depend_slot", "detail", "duration", "radius", "range", "area", "values"):
+            for key in ("depend_slot", "detail", "duration", "radius", "range", "area", "values", "const_value"):
                 vals = [e.get(key) for e in entries]
                 first = vals[0]
                 if first is not None and all(v == first for v in vals[1:]):

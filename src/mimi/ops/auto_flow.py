@@ -206,7 +206,11 @@ def auto_sync(
             )
 
     with open_workspace_readonly(cfg.workspace_db_path) as ro:
-        ordinary_delta = compute_ordinary_mimi_delta(ro, is_v3=is_v3)
+        ordinary_delta = compute_ordinary_mimi_delta(
+            ro,
+            is_v3=is_v3,
+            include_skill_action_literals=cfg.include_skill_action_literals,
+        )
 
     sk_summary = dict(skill_state.get("summary") or {})
     sk_done = int(sk_summary.get("done_by_mimi", 0))
@@ -297,9 +301,14 @@ def auto_start(
             if len(owners) == 1:
                 prog_uids.add(owners[0])
         if cfg.workspace_db_path.is_file():
+            sa_lit_filter = (
+                ""
+                if cfg.include_skill_action_literals
+                else "AND NOT (e.source_table = 'skill_action' AND e.field_path IN ('description', 'level_up_disp'))"
+            )
             with open_workspace_readonly(cfg.workspace_db_path) as ro:
                 for r in ro.execute(
-                    """
+                    f"""
                     SELECT DISTINCT e.primary_unit_id
                     FROM entries e
                     JOIN translations t ON t.entry_id = e.entry_id
@@ -309,6 +318,7 @@ def auto_start(
                       AND COALESCE(t.origin, '') NOT IN ('seed', '', ?)
                       AND t.source_sha256 = e.source_sha256
                       AND COALESCE(t.en_text, '') != ''
+                      {sa_lit_filter}
                     """,
                     (V3_DETERMINISTIC_ORIGIN,),
                 ).fetchall():
@@ -330,6 +340,7 @@ def auto_start(
                 unit_ids=unit_ids,
                 limit=entry_limit,
                 pattern_rules_path=cfg.pattern_rules_path,
+                include_skill_action_literals=cfg.include_skill_action_literals,
                 exclude_mimi_done=True,
                 fail_on_v2_term_overflow=True,
                 unit_first=(categories is None),
@@ -533,6 +544,8 @@ def auto_collect_apply(
             min_status="REVIEWED",
             apply_to_tl=True,
             retire_duplicates="none",
+            include_skill_action_literals=cfg.include_skill_action_literals,
+            newline_strip=cfg.newline_strip,
             defer_manual_review_names=True,
             skill_state_path=sk_path if sk_path.is_file() else None,
             skip_unmanaged_scan=True,

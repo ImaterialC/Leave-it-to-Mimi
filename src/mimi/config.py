@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,51 @@ SUPPORTED_GLOSSARY_PROFILES: tuple[str, ...] = (
     GLOSSARY_PROFILE_V2,
     GLOSSARY_PROFILE_V3,
 )
+
+DEFAULT_RHS_NEWLINE_STRIP_FIELDS: tuple[str, ...] = (
+    "unit_data.comment",
+    "room_unit_comments.description",
+)
+SKILL_ACTION_LITERAL_FIELDS: frozenset[tuple[str, str]] = frozenset(
+    {
+        ("skill_action", "description"),
+        ("skill_action", "level_up_disp"),
+    }
+)
+
+_RHS_NEWLINE_RE = re.compile(r"[ \t]*\r?\n[ \t\r\n]*")
+_LHS_NEWLINE_RE = re.compile(r"\r?\n")
+
+
+def collapse_rhs_newlines(text: str) -> str:
+    """Collapse embedded newlines (and adjacent spaces) in English RHS into single spaces."""
+    if "\n" not in text and "\r" not in text:
+        return text
+    return _RHS_NEWLINE_RE.sub(" ", text).strip()
+
+
+def strip_lhs_newlines(text: str) -> str:
+    """Remove embedded newlines in Japanese LHS with no added space."""
+    if "\n" not in text and "\r" not in text:
+        return text
+    return _LHS_NEWLINE_RE.sub("", text)
+
+
+@dataclass(slots=True)
+class NewlineStripConfig:
+    enabled: bool = True
+    lhs_fields: tuple[str, ...] = ()
+    rhs_fields: tuple[str, ...] = DEFAULT_RHS_NEWLINE_STRIP_FIELDS
+
+    def should_strip_lhs(self, source_table: str, field_path: str) -> bool:
+        if not self.enabled or not self.lhs_fields or not source_table or not field_path:
+            return False
+        return f"{source_table}.{field_path}" in self.lhs_fields
+
+    def should_strip_rhs(self, source_table: str, field_path: str) -> bool:
+        if not self.enabled or not self.rhs_fields or not source_table or not field_path:
+            return False
+        return f"{source_table}.{field_path}" in self.rhs_fields
 
 
 @dataclass(slots=True)
@@ -70,6 +116,8 @@ class MimiConfig:
     pattern_rules_path: Path = field(default_factory=lambda: repo_root() / "config" / "pattern_rules.json")
     glossary_path: Path | None = None
     glossary_profile: str = GLOSSARY_PROFILE_V2
+    include_skill_action_literals: bool = False
+    newline_strip: NewlineStripConfig = field(default_factory=NewlineStripConfig)
     split: SplitConfig = field(default_factory=SplitConfig)
     validation: ValidationConfig = field(default_factory=ValidationConfig)
     runner: RunnerConfig = field(default_factory=RunnerConfig)
@@ -193,6 +241,34 @@ def load_config(
         if "glossary_profile" in data
         else GLOSSARY_PROFILE_V2
     )
+    raw_inc_sa_literals = data.get("include_skill_action_literals", False)
+    if type(raw_inc_sa_literals) is not bool:
+        raise ValueError("include_skill_action_literals must be a boolean")
+
+    nl_raw = data.get("newline_strip")
+    if nl_raw is None:
+        newline_strip = NewlineStripConfig()
+    else:
+        if type(nl_raw) is not dict:
+            raise ValueError("newline_strip must be a JSON object")
+        nl_enabled = nl_raw.get("enabled", True)
+        if type(nl_enabled) is not bool:
+            raise ValueError("newline_strip.enabled must be a boolean")
+        raw_lhs = nl_raw.get("lhs_fields", [])
+        raw_rhs = nl_raw.get("rhs_fields", list(DEFAULT_RHS_NEWLINE_STRIP_FIELDS))
+        for field_key, raw_list in (("lhs_fields", raw_lhs), ("rhs_fields", raw_rhs)):
+            if type(raw_list) is not list or any(
+                type(item) is not str or "." not in item.strip() or not all(item.strip().split(".", 1))
+                for item in raw_list
+            ):
+                raise ValueError(
+                    f"newline_strip.{field_key} must be a list of 'table.field' strings"
+                )
+        newline_strip = NewlineStripConfig(
+            enabled=nl_enabled,
+            lhs_fields=tuple(item.strip() for item in raw_lhs),
+            rhs_fields=tuple(item.strip() for item in raw_rhs),
+        )
 
     return MimiConfig(
         project_root=root,
@@ -221,6 +297,8 @@ def load_config(
         or (root / "config" / "pattern_rules.json"),
         glossary_path=_resolve_path(root, data.get("glossary_path")),
         glossary_profile=raw_glossary_profile,
+        include_skill_action_literals=raw_inc_sa_literals,
+        newline_strip=newline_strip,
         split=SplitConfig(
             max_entries_per_batch=int(split_raw.get("max_entries_per_batch", 80)),
             max_jp_chars_per_batch=int(split_raw.get("max_jp_chars_per_batch", 6000)),
