@@ -942,8 +942,8 @@ def test_explicit_field_contexts_covers_100_percent_of_extraction_schema() -> No
         for field_name, field_spec in table_spec.get("fields", {}).items():
             schema_specs.append((table_name, field_name, str(field_spec["category"])))
 
-    assert len(schema_specs) == 62
-    assert len(m.EXPLICIT_FIELD_CONTEXTS) == 62
+    assert len(schema_specs) == 87
+    assert len(m.EXPLICIT_FIELD_CONTEXTS) == 87
     for table_name, field_name, category in schema_specs:
         assert (table_name, field_name) in m.EXPLICIT_FIELD_CONTEXTS, (
             f"Missing explicit context mapping for {table_name}.{field_name}"

@@ -33,6 +33,7 @@ DEFAULT_GLOBAL_EXCLUDE_FIELDS: tuple[str, ...] = (
     "event_navi_comment.character_name",
     "seven_navi_comment.character_name",
     "caravan_navi_comment.character_name",
+    "caravan_buddy.name",
     "skill_data.description",
     "skill_action.description",
     "skill_action.level_up_disp",

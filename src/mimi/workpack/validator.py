@@ -48,6 +48,16 @@ from mimi.xuat.rhs_scanner import (
 )
 
 _DIALOGUE_CATEGORIES = frozenset({"HomeScreen", "GuildHouse", "Events", "Caravan"})
+_NON_DIALOGUE_CARAVAN_TABLES = frozenset(
+    {
+        "caravan_dish",
+        "caravan_buddy",
+        "caravan_buff_disp",
+        "caravan_treasure",
+        "caravan_event_effect",
+        "caravan_rival_bonus",
+    }
+)
 _DEFAULT_ACK_REASON = "Acknowledged via approve --ack-warnings"
 
 
@@ -506,7 +516,11 @@ def validate_translation(
     nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
     if not nl_cfg.should_strip_rhs(source_table, field_path):
         lines = cleaned_en.split("\n")
-        if category in _DIALOGUE_CATEGORIES:
+        is_dialogue = (
+            category in _DIALOGUE_CATEGORIES
+            and source_table not in _NON_DIALOGUE_CARAVAN_TABLES
+        )
+        if is_dialogue:
             if len(lines) > val_config.max_dialogue_lines:
                 warnings.append(
                     ValidationFinding(

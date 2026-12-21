@@ -347,6 +347,137 @@
         }
       }
     },
+    "caravan_buddy": {
+      "required": false,
+      "pk_columns": ["buddy_id"],
+      "owner_column": "unit_id",
+      "record_group_column": "buddy_id",
+      "table_order": 30,
+      "fields": {
+        "name": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Caravan",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["buddy_id", "unit_id"]
+        },
+        "description": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Caravan",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["buddy_id", "unit_id", "name"]
+        },
+        "effect_description1": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Caravan",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["buddy_id", "unit_id", "name"]
+        },
+        "effect_description2": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Caravan",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 40,
+          "context_columns": ["buddy_id", "unit_id", "name"]
+        }
+      }
+    },
+    "caravan_buff_disp": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 40,
+      "fields": {
+        "description": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Caravan",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "caravan_treasure": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 50,
+      "fields": {
+        "name": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Caravan",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "new_line_name": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Caravan",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "name"]
+        },
+        "description": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Caravan",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["id", "name"]
+        }
+      }
+    },
+    "caravan_event_effect": {
+      "required": false,
+      "pk_columns": ["event_id"],
+      "record_group_column": "event_id",
+      "table_order": 60,
+      "fields": {
+        "description": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Caravan",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["event_id"]
+        }
+      }
+    },
+    "caravan_rival_bonus": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 70,
+      "fields": {
+        "label_text": {
+          "category": "Caravan",
+          "folder": "Caravan",
+          "file_stem": "Caravan",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
     "chara_story_status": {
       "required": false,
       "pk_columns": ["story_id"],
@@ -463,6 +594,40 @@
           "decode_literal_newline": true,
           "export_mode": "literal",
           "field_order": 30,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "talent_quest_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 30,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "abyss_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 40,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
           "context_columns": ["enemy_id"]
         }
       }
@@ -817,6 +982,203 @@
           "export_mode": "literal",
           "field_order": 20,
           "context_columns": ["story_id", "story_group_id", "title"]
+        }
+      }
+    },
+    "talent": {
+      "required": false,
+      "pk_columns": ["talent_id"],
+      "record_group_column": "talent_id",
+      "table_order": 10,
+      "fields": {
+        "talent_name": {
+          "category": "Talent",
+          "folder": "Talent",
+          "file_stem": "Talent",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["talent_id"]
+        }
+      }
+    },
+    "unit_role_type": {
+      "required": false,
+      "pk_columns": ["unit_role_id"],
+      "record_group_column": "unit_role_id",
+      "table_order": 20,
+      "fields": {
+        "unit_role_name": {
+          "category": "Talent",
+          "folder": "Talent",
+          "file_stem": "Talent",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["unit_role_id"]
+        }
+      }
+    },
+    "unit_role_mastery_slot_data": {
+      "required": false,
+      "pk_columns": ["slot_level", "mastery_id"],
+      "record_group_column": "mastery_id",
+      "table_order": 30,
+      "fields": {
+        "name": {
+          "category": "Talent",
+          "folder": "Talent",
+          "file_stem": "Talent",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["slot_level", "mastery_id"]
+        }
+      }
+    },
+    "talent_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 40,
+      "fields": {
+        "quest_name": {
+          "category": "Talent",
+          "folder": "Talent",
+          "file_stem": "Talent",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "talent_quest_battle_effect": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 50,
+      "fields": {
+        "effect_name": {
+          "category": "Talent",
+          "folder": "Talent",
+          "file_stem": "Talent",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "Talent",
+          "folder": "Talent",
+          "file_stem": "Talent",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "effect_name"]
+        }
+      }
+    },
+    "knight_mission_data": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 60,
+      "fields": {
+        "description": {
+          "category": "Talent",
+          "folder": "Talent",
+          "file_stem": "Talent",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "abyss_schedule": {
+      "required": false,
+      "pk_columns": ["abyss_id"],
+      "record_group_column": "abyss_id",
+      "table_order": 10,
+      "fields": {
+        "title": {
+          "category": "Abyss",
+          "folder": "Abyss",
+          "file_stem": "Abyss",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["abyss_id"]
+        }
+      }
+    },
+    "abyss_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 20,
+      "fields": {
+        "quest_name": {
+          "category": "Abyss",
+          "folder": "Abyss",
+          "file_stem": "Abyss",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "abyss_battle_effect": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 30,
+      "fields": {
+        "effect_name": {
+          "category": "Abyss",
+          "folder": "Abyss",
+          "file_stem": "Abyss",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "Abyss",
+          "folder": "Abyss",
+          "file_stem": "Abyss",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "effect_name"]
+        }
+      }
+    },
+    "tdf_battle_effect": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 40,
+      "fields": {
+        "effect_name": {
+          "category": "Abyss",
+          "folder": "Abyss",
+          "file_stem": "Abyss",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "Abyss",
+          "folder": "Abyss",
+          "file_stem": "Abyss",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "effect_name"]
         }
       }
     }

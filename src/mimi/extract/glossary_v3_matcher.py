@@ -80,18 +80,21 @@ _ENFORCE_RANK: Mapping[str, int] = MappingProxyType(
 )
 _TIER_ORDER: tuple[MatchTier, ...] = ("auto", "context_gated", "prompt_only")
 
-# Explicit deterministic map covering 100% of the 62 non-relation_only (source_table, field_path)
-# pairs declared in config/extraction_schema.json (7 unit_name + 13 profile + 5 dialogue + 37 ui).
+# Explicit deterministic map covering 100% of the 87 non-relation_only (source_table, field_path)
+# pairs declared in config/extraction_schema.json (10 unit_name + 13 profile + 5 dialogue + 59 ui).
 EXPLICIT_FIELD_CONTEXTS: Mapping[tuple[str, str], GlossaryContext] = MappingProxyType(
     {
-        # unit_name (7)
+        # unit_name (10)
         ("unit_data", "unit_name"): "unit_name",
         ("unit_profile", "unit_name"): "unit_name",
         ("unit_background", "unit_name"): "unit_name",
         ("unit_enemy_data", "unit_name"): "unit_name",
+        ("talent_quest_enemy_parameter", "name"): "unit_name",
+        ("abyss_enemy_parameter", "name"): "unit_name",
         ("event_navi_comment", "character_name"): "unit_name",
         ("seven_navi_comment", "character_name"): "unit_name",
         ("caravan_navi_comment", "character_name"): "unit_name",
+        ("caravan_buddy", "name"): "unit_name",
         # profile (13)
         ("unit_data", "comment"): "profile",
         ("unit_profile", "catch_copy"): "profile",
@@ -112,7 +115,7 @@ EXPLICIT_FIELD_CONTEXTS: Mapping[tuple[str, str], GlossaryContext] = MappingProx
         ("event_navi_comment", "description"): "dialogue",
         ("seven_navi_comment", "description"): "dialogue",
         ("caravan_navi_comment", "description"): "dialogue",
-        # ui (37)
+        # ui (59)
         ("skill_data", "name"): "ui",
         ("skill_data", "description"): "ui",
         ("skill_action", "description"): "ui",
@@ -138,6 +141,28 @@ EXPLICIT_FIELD_CONTEXTS: Mapping[tuple[str, str], GlossaryContext] = MappingProx
         ("caravan_dish", "description"): "ui",
         ("caravan_dish", "effect_description"): "ui",
         ("caravan_dish", "sub_effect_description"): "ui",
+        ("caravan_buddy", "description"): "ui",
+        ("caravan_buddy", "effect_description1"): "ui",
+        ("caravan_buddy", "effect_description2"): "ui",
+        ("caravan_buff_disp", "description"): "ui",
+        ("caravan_treasure", "name"): "ui",
+        ("caravan_treasure", "new_line_name"): "ui",
+        ("caravan_treasure", "description"): "ui",
+        ("caravan_event_effect", "description"): "ui",
+        ("caravan_rival_bonus", "label_text"): "ui",
+        ("talent", "talent_name"): "ui",
+        ("unit_role_type", "unit_role_name"): "ui",
+        ("unit_role_mastery_slot_data", "name"): "ui",
+        ("talent_quest_data", "quest_name"): "ui",
+        ("talent_quest_battle_effect", "effect_name"): "ui",
+        ("talent_quest_battle_effect", "description"): "ui",
+        ("knight_mission_data", "description"): "ui",
+        ("abyss_schedule", "title"): "ui",
+        ("abyss_quest_data", "quest_name"): "ui",
+        ("abyss_battle_effect", "effect_name"): "ui",
+        ("abyss_battle_effect", "description"): "ui",
+        ("tdf_battle_effect", "effect_name"): "ui",
+        ("tdf_battle_effect", "description"): "ui",
         ("chara_story_status", "unlock_story_name"): "ui",
         ("story_detail", "title"): "ui",
         ("story_detail", "sub_title"): "ui",

@@ -164,6 +164,11 @@ class RelationGraph:
             if uid is not None:
                 links.append((uid, f"navi_{rel}"))
             return links, "GLOBAL"
+        elif table == "caravan_buddy":
+            uid, rel = self.resolve_unit_id(_as_int(row.get("unit_id")), playable_only=True)
+            if uid is not None:
+                links.append((uid, f"buddy_{rel}"))
+            return links, "GLOBAL"
 
         unique_units = sorted({u for u, _ in links})
         if table in UNIT_CONSOLIDATED_TABLES:
