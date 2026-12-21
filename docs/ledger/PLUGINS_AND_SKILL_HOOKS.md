@@ -1,9 +1,12 @@
 # Mimi Technical Ledger: Shipped PriconneRe-TL Plugins & Skill-Text Hooks
 
-- **Status:** Verified from static PE/CLI metadata & CIL disassembly (2026-12-16)
+- **Status:** IL Disassembly Verified (2026-12-16); Section 5 Mimi Implementation Status Refreshed (2026-12-22 @ `8379ff12`)
 - **Target TL Repo Baseline:** `ImaterialC/PriconneRe-TL` (`master` @ `26676184eadaf5b64bf2014bc892a49a4bf9de56`)
-- **Mimi Baseline:** `ImaterialC/Leave-it-to-Mimi` (`main` @ `6c0b129c3f07f633f6b6b31eb71985a5c63cd3cc`)
-- **Companion Reference in TL Repo:** `ImaterialC/PriconneRe-TL/src/BepInEx/plugins/README_PLUGINS_RUNTIME.md`
+- **Mimi Baseline:** `ImaterialC/Leave-it-to-Mimi` (`main` @ `8379ff12a29760dab07aa3df077eabd4dc274dd3`; IL originally captured at `6c0b129c`)
+- **Companion References:**
+  - `ImaterialC/PriconneRe-TL/src/BepInEx/plugins/README_PLUGINS_RUNTIME.md`
+  - [`docs/ledger/SYSTEM_LEDGER.md`](SYSTEM_LEDGER.md)
+  - [`docs/PIPEWORK.md`](../PIPEWORK.md)
 - **Purpose:** Ground-truth reference for future Mimi engineering and AI audits so no agent guesses or re-investigates how `PriconneTLFixup.dll` and `PriconneSkillTLFixup.dll` mutate skill and UI text around Kevga `XUnity.AutoTranslator` (XUAT `5.6.1.0`).
 
 ---
@@ -83,13 +86,20 @@ Neither `PriconneTLFixup.dll` nor `PriconneSkillTLFixup.dll` performs any of the
 
 ---
 
-## 5. Implications & Guardrails for Mimi (`Leave-it-to-Mimi`)
+## 5. Shipped Mimi Implementation & XUAT Load-Order Guardrails (`8379ff1`)
 
-1. **All literal exports + curated `pattern_rules.json` are safe:** `Text/0_MasterDB/` literal tables (unit profiles, homescreen, guildhouse, `skill_data.name`, `skill_data.description`, unique/normal/EX equipment, items, furniture, quests, missions, emblems, tips, story titles, enemies, events, caravan) are unaffected by the multi-action skill popup concatenation.
-2. **Do NOT roll out `build_skill_action_regex()` (`src/mimi/xuat/patterns.py`) broadly yet:**
-   - Current `build_skill_action_regex()` emits one `r:"^...$"` rule per single `skill_action` row and does not strip `\n` or `U+3000`.
-   - Because `PriconneTLFixup.dll` concatenates multiple detail items with no delimiter (`String.Concat`), strips `U+3000`, and `PriconneSkillTLFixup.dll` strips `\n`, single-action anchored regexes will fail to match multi-action unit skills in the skill detail popup.
-   - Keep existing hand-authored multi-action skill regexes in unmanaged `PriconneRe-TL/src/BepInEx/Translation/en/Text/Character/*.txt` untouched (`--retire-duplicates none`).
-3. **Remaining UNVERIFIED gaps before redesigning `skill_action` regex emission:**
-   - **CDB-to-UI assembly (`Assembly-CSharp`):** Exact mapping from `skill_data` / `skill_action` (`description` vs `level_up_disp`, action ordering, conditional lines, and `U+30B9..` header boundaries) into `_detailTextList`.
-   - **Harmony re-entry semantics:** `SkillTranslationPatch.Prefix` is `void` with by-value `text` and calls the patched `TranslateOrQueueWebJobImmediate` recursively without an explicit re-entry guard in IL; runtime trace is required to confirm whether XUAT evaluates only the LF-stripped string or both original and stripped strings.
+Mimi now implements the full **M-SKILL-01 whole-popup pipeline** directly aligned with the verified IL hooks above (replacing the pre-M-SKILL-01 single-action `skill_action_regex` path, which remains disabled by default):
+
+1. **Whole-Popup Assembly & Dual-Form Matching (`src/mimi/skill/assembly.py`, `collisions.py`):**
+   - Reads 20-slot `unit_skill_data` / `skill_data` / `skill_action` / `rf_skill_data` from `master_cdb_derived.db`, concatenates multi-action clauses with zero delimiter, strips `U+3000`, and tracks both initial and LF-stripped retry lookup forms.
+   - Verified 12/12 exact parity against post-revamp `PriconneRe-TL` reference files (`KururuX.txt`, `DaringTact.txt`, `AlmondEye.txt`, `GoldenShip.txt`) + Akari (Angel) via `mimi --json skill verify-refs`.
+2. **Upstream Constant Folding & Standard XUAT Rules (`src/mimi/skill/metadata.py`, `state.py`, `compiler.py`, `xuat/patterns.py`):**
+   - Verified positive-integer non-scaling constants (`action_type` `10, 16, 38, 72, 96`) are folded into literal numbers *before* collision grouping (with a slot-precise overlap guard) so distinct characters keep their own `Units/<Unit>.txt` files and datamined `cast_time`/`duration`/`radius`.
+   - Emits standard `r:"^...$"=` rules with `(\d+)` integer captures and unquoted `$1..$N` RHS, verified offline by `.NET` `Regex.Match` / `Match.Result` (`src/mimi/skill/dotnet.py`).
+   - Standalone `skill_action.description` literal export is disabled so action fragments never leak into literal lines.
+3. **Kevga XUAT Load-Order Caveat (`0_MasterDB/` vs. `Character/`):**
+   - Kevga XUAT loads `.txt` files in **descending case-insensitive ordinal order** (`Z -> A -> 9 -> 0`).
+   - For literal `JP=EN` lines, XUAT uses *last-write-wins* (`0_MasterDB/` overrides `Character/`).
+   - For regex `r:"^...$"=` rules, XUAT uses ***first-seen-wins***: if an older manual regex for the same skill exists in `Character/<Unit>.txt`, it will intercept the lookup before `0_MasterDB/Units/<Unit>.txt` unless the legacy file is manually archived/removed by the owner.
+4. **All Non-Skill MasterDB Exports Are Safe:**
+   - All 51 MasterDB tables (literal exports + curated `pattern_rules.json`) are unaffected by `SkillTextStorePatch` concatenation and ship cleanly inside `0_MasterDB/` (`Units/<Unit>.txt`, `Z_Shared.txt`, `Caravan.txt`, `Talent.txt`, `Abyss.txt`, `Enemies.txt`, `Equipment.txt`, etc.).
