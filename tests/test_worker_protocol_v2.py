@@ -330,6 +330,40 @@ def test_speaker_isolation_and_window_collapse_guard(tmp_path: Path) -> None:
     assert "Suspected duplicate collapse" in proc.stderr
 
 
+@pytest.mark.parametrize("voiced_first", [True, False])
+def test_comment_voice_marker_is_scoped_across_mixed_pack_order(tmp_path: Path, voiced_first: bool) -> None:
+    voice = {"name": "Maho", "calls_yuuki": "Ouji-han", "tone": "Kansai-ben",
+             "tl_guidance": "Keep Kansai dialect."}
+    voiced = _ord_packet("voiced", [_ord_entry("v" * 64, "ほんまやで")])
+    voiced["comment_voice"] = voice
+    voiced["entries"][0]["voice"] = True
+    neutral = _ord_packet("neutral", [_ord_entry("n" * 64, "スキル説明")], category="Skills")
+    packets = [voiced, neutral] if voiced_first else [neutral, voiced]
+    worker = _write_v2_job(tmp_path / str(voiced_first), packets)
+    result = _run_worker(worker, "batch")
+    assert result.returncode == 0, result.stderr
+    rows = [json.loads(line) for line in result.stdout.splitlines()]
+    speakers = [row[1] for row in rows if row[0] == "speaker"]
+    assert speakers == [voice]
+    sections = [row for row in rows if row[0] == "section"]
+    assert sum(bool(row[2].get("voice")) for row in sections) == 1
+    assert len(result.stdout.encode("utf-8")) <= 12_000
+
+
+def test_comment_voice_long_guidance_respects_window_byte_boundary(tmp_path: Path) -> None:
+    guidance = {"name": "Maho", "calls_yuuki": "Ouji-han", "tone": "Kansai-ben",
+                "tl_guidance": "x" * 8000}
+    packet = _ord_packet("long_voice", [_ord_entry("l" * 64, "ほんまやで")])
+    packet["comment_voice"] = guidance
+    packet["entries"][0]["voice"] = True
+    worker = _write_v2_job(tmp_path / "job", [packet])
+    result = _run_worker(worker, "batch")
+    assert result.returncode == 0, result.stderr
+    assert len(result.stdout.encode("utf-8")) <= 12_000
+    assert json.loads(next(line for line in result.stdout.splitlines()
+                           if json.loads(line)[0] == "speaker"))[1] == guidance
+
+
 def test_worker_step_rejects_error_glossary_avoid(tmp_path: Path) -> None:
     glossary = [{"jp": "騎士くん", "en": "Kishi-kun", "avoid": ["Knight-kun"], "enforce": "error"}]
     packet = _ord_packet("glossary", [_ord_entry("e" * 64, "騎士くん")], glossary=glossary)

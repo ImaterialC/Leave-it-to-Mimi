@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
-from mimi.config import GLOSSARY_PROFILE_V2
+from mimi.config import GLOSSARY_PROFILE_V2, GLOSSARY_PROFILE_V3
 from mimi.extract.glossary_sync import require_workspace_snapshot_profile_readonly
 from mimi.extract.text_utils import sha256_text
 from mimi.workpack.binding import (
@@ -146,7 +146,50 @@ def binding(conn, pid, identity, generation):
     return record
 
 
-def target_state(conn, pid, record, *, check_live):
+def _comment_voices(snapshot):
+    voices = {v["voice_id"]: v for v in snapshot.data["character_voices"]}
+    owners = {}
+    for eid, entry in snapshot.entries_by_id.items():
+        if (entry["category"] != "character" or "entity_id" in entry
+                or entry.get("status", "active") != "active"):
+            continue
+        ref = entry.get("db_ref", {})
+        ids = set(ref.get("unit_ids", ()))
+        if "base_unit_id" in ref:
+            ids.add(ref["base_unit_id"])
+        for uid in ids:
+            # Even an unvoiced second claimant makes this unit ambiguous.
+            owners[uid] = eid if uid not in owners else None
+
+    result = {}
+    for uid, eid in owners.items():
+        if eid is None:
+            continue
+        entry = snapshot.entries_by_id[eid]
+        voice = voices.get(entry.get("voice_id"))
+        if voice and voice["entity_id"] == eid and uid not in voice.get("exclude_unit_ids", ()):
+            result[uid] = (entry, voice)
+    return owners, result
+
+
+def _matches_comment(live, uid, owners, entry, voice):
+    if (live["source_table"] not in ("unit_comments", "room_unit_comments")
+            or live["field_path"] != "description" or live["owner_scope"] != "SINGLE_UNIT"
+            or live["primary_unit_id"] != uid):
+        return False
+    try:
+        context = decode(live["context_json"].encode("utf-8"))
+    except ValueError:
+        return False
+    raw = context.get("unit_id") if isinstance(context, dict) else None
+    return (
+        type(raw) is int and raw > 0
+        and raw not in voice.get("exclude_unit_ids", ())
+        and owners.get(raw) == entry["id"]
+    )
+
+
+def target_state(conn, pid, record, *, check_live, comment=None, eligible=None):
     items = {}
     targets = set()
     for row in conn.execute("SELECT * FROM workpack_items WHERE workpack_id = ?", (pid,)):
@@ -158,6 +201,7 @@ def target_state(conn, pid, record, *, check_live):
         ):
             raise ValueError(f"{pid}: missing linked representative")
         items[eid] = linked
+        matches = comment is not None
         for item in linked:
             target = identifier(item["entry_id"], label="entry_id")
             if target in targets:
@@ -189,6 +233,10 @@ def target_state(conn, pid, record, *, check_live):
                 )
             ):
                 raise ValueError(f"{pid}: linked target drift for {target}")
+            if matches:
+                matches = _matches_comment(live, *comment)
+        if matches and check_live:
+            eligible.add(eid)
     if set(items) != set(record.representative_entry_ids) or len(targets) != record.linked_entry_count:
         raise ValueError(f"{pid}: linked membership differs from the binding")
     return items, targets
@@ -223,11 +271,13 @@ def project_glossary(terms):
     return result
 
 
-def project_packet(doc, linked, *, include_speaker, rhs_newline_strip_fields=()):
+def project_packet(doc, linked, *, include_speaker, rhs_newline_strip_fields=(), comment=None, eligible=()):
     rhs_strip_set = set(rhs_newline_strip_fields or ())
     entries = []
     for item in doc["entries"]:
         entry = {key: item[key] for key in ("entry_id", "jp", "field_path", "tags", "placeholders")}
+        if item["entry_id"] in eligible:
+            entry["voice"] = True
         src_table = item.get("source_table")
         if type(src_table) is str and src_table:
             entry["source_table"] = src_table
@@ -254,6 +304,12 @@ def project_packet(doc, linked, *, include_speaker, rhs_newline_strip_fields=())
     }
     if rhs_strip_set and any(e.get("strip_rhs_newlines") for e in entries):
         packet["rhs_newline_strip_fields"] = sorted(rhs_strip_set)
+    if eligible:
+        _, _, owner, voice = comment
+        packet["comment_voice"] = {
+            "name": owner["en"],
+            **{key: voice[key] for key in ("calls_yuuki", "tone", "tl_guidance")},
+        }
     if include_speaker and doc["speaker_profile"]:
         packet["speaker_guidance"] = {
             key: value[:240] for key, value in doc["speaker_profile"].items()
@@ -304,6 +360,7 @@ def verify_generation(
     unit_ids=None,
     limit=None,
     abandoned_packs=None,
+    mode=None,
 ):
     base = root(cfg)
     doc = decode(read(base / "workpacks" / "MANIFEST.json"))
@@ -332,6 +389,11 @@ def verify_generation(
     }
     packs, raw_packets, skipped = [], {}, {}
     all_targets, all_paths = set(), set()
+    owners, voices = {}, {}
+    if mode == "agent" and cfg.glossary_profile == GLOSSARY_PROFILE_V3:
+        canonical = cfg.priconne_tl_root / "docs" / "glossary" / "glossary.json"
+        if cfg.resolved_glossary_path.resolve() == canonical.resolve():
+            owners, voices = _comment_voices(glossary)
     for row in listed:
         pid = identifier(row["workpack_id"], label="workpack_id")
         relative = row["json_path"]
@@ -382,7 +444,14 @@ def verify_generation(
               "snapshot_id", "db_sha256", "glossary_sha256", "matcher_version", "include_skill_action_regex")
         if any(getattr(record, name) != value for name, value in snapshot_binding.items()):
             raise ValueError(f"{pid}: workpack snapshot differs from binding")
-        linked, targets = target_state(conn, pid, record, check_live=True)
+        uid = pack["unit_id"]
+        comment = None
+        eligible = set()
+        if uid in voices and pack["owner_scope"] == "SINGLE_UNIT":
+            comment = (uid, owners, *voices[uid])
+        linked, targets = target_state(
+            conn, pid, record, check_live=True, comment=comment, eligible=eligible,
+        )
         if all_targets & targets:
             raise ValueError(f"{pid}: overlapping linked targets")
         all_targets.update(targets)
@@ -415,6 +484,7 @@ def verify_generation(
                 pack,
                 linked,
                 include_speaker=cfg.glossary_profile == GLOSSARY_PROFILE_V2,
+                comment=comment, eligible=eligible,
                 rhs_newline_strip_fields=rhs_strip,
             )
         )

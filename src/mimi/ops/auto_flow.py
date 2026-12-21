@@ -457,7 +457,7 @@ def auto_start(
                 with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
                     conn.execute("BEGIN")
                     gen, ord_packs, ord_packets, _skipped = manifest.verify_generation(
-                        conn, cfg, glossary, identity,
+                        conn, cfg, glossary, identity, mode=mode,
                     )
                 unit_by_pid: dict[str, int | None] = {
                     p["workpack_id"]: (int(p["unit_id"]) if p.get("unit_id") is not None else None)
@@ -522,7 +522,7 @@ def auto_start(
                 with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
                     conn.execute("BEGIN")
                     gen, ord_packs, ord_packets, _skipped = manifest.verify_generation(
-                        conn, cfg, glossary, identity, limit=ord_quota,
+                        conn, cfg, glossary, identity, limit=ord_quota, mode=mode,
                     )
                 seen_ouids: set[int] = set()
                 for p in ord_packs:

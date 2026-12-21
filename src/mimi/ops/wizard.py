@@ -517,6 +517,7 @@ def start(cfg, glossary, args):
             glossary,
             identity,
             categories=reuse_categories,
+            mode=args.mode,
             unit_ids=reuse_units,
             limit=reuse_limit,
         )
@@ -582,6 +583,7 @@ def start(cfg, glossary, args):
                 glossary,
                 identity,
                 categories=reuse_categories,
+                mode=args.mode,
                 unit_ids=reuse_units,
                 limit=reuse_limit,
             ) != (generation, packs, packets, skipped):

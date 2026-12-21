@@ -129,6 +129,41 @@ def test_privacy_projection_strips_private_fields_and_sibling_english() -> None:
     assert projected["entries"][0]["context_only"] == [{"field_path": "line_2", "jp": "MPを回復"}]
 
 
+def test_comment_voice_requires_canonical_owner_for_both_unit_ids() -> None:
+    owner = {"id": "1108", "category": "character", "status": "active",
+             "db_ref": {"base_unit_id": 101001, "unit_ids": [101002, 101003]},
+             "voice_id": "voice_maho"}
+    snapshot = type("Snapshot", (), {
+        "data": {"character_voices": [{"voice_id": "voice_maho", "entity_id": "1108",
+                 "exclude_unit_ids": [101003]}]},
+        "entries_by_id": {"1108": owner},
+    })()
+    owners, voices = manifest._comment_voices(snapshot)
+    assert set(voices) == {101001, 101002}
+    assert 101003 not in voices
+
+    voice = {"exclude_unit_ids": []}
+    entry = {"id": "1108"}
+    def row(raw: int, primary: int = 101001) -> dict[str, Any]:
+        return {
+            "source_table": "unit_comments", "field_path": "description",
+            "owner_scope": "SINGLE_UNIT", "primary_unit_id": primary,
+            "context_json": json.dumps({"unit_id": raw}),
+        }
+    assert manifest._matches_comment(row(101002), 101001, owners, entry, voice)
+    assert not manifest._matches_comment(row(999999), 101001, owners, entry, voice)
+    assert not manifest._matches_comment(row(101001, 999999), 101001, owners, entry, voice)
+    assert not manifest._matches_comment(row(101003), 101001, owners, entry,
+                                         {"exclude_unit_ids": [101003]})
+
+    conflict = {"id": "other", "category": "character", "status": "active",
+                "db_ref": {"base_unit_id": 101002}, "voice_id": "other_voice"}
+    snapshot.entries_by_id["other"] = conflict
+    owners, voices = manifest._comment_voices(snapshot)
+    assert owners[101002] is None
+    assert 101002 not in voices
+
+
 def test_binding_reconstruction_rejects_tampered_jp(synthetic_env) -> None:
     cfg, _ = _init_v2_workspace(synthetic_env, max_entries=1)
     with WorkspaceStore(cfg.workspace_db_path) as store:
