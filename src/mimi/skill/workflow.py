@@ -24,6 +24,7 @@ from .compiler import (
 from .state import recompute_skill_summary, save_skill_state
 
 SKILL_PACK_DEFAULT_SIZE = 8
+AGENT_SKILL_PACK_SIZE = 12
 SKILL_PACK_MAX_JP_CHARS = 3500
 
 
@@ -175,7 +176,9 @@ def build_skill_workpacks(
     priority_unit_ids: list[int] | None = None,
     exclude_group_ids: set[str] | None = None,
     max_packs: int | None = None,
+    max_entries: int | None = None,
     pack_size: int = SKILL_PACK_DEFAULT_SIZE,
+    absorb_tail: bool = False,
     generation_tag: str = "sk01",
 ) -> tuple[list[dict[str, Any]], dict[str, bytes]]:
     """Build lean, unit-grouped skill_effects packet specs & encoded JSON bytes for ops dispatch."""
@@ -222,6 +225,8 @@ def build_skill_workpacks(
                 str(g["group_id"]),
             )
         )
+        if max_entries is not None and max_entries > 0:
+            pending = pending[:max_entries]
         target_label = f"u{next(iter(unit_filter))}" if len(unit_filter) == 1 else "units"
         for m in pending:
             mlen = len(str(m["jp_popup"]))
@@ -242,6 +247,8 @@ def build_skill_workpacks(
                 str(g["group_id"]),
             )
         )
+        if max_entries is not None and max_entries > 0:
+            pending = pending[:max_entries]
 
         # Bucket by unit (or "Shared") and split cleanly into lean packs
         buckets: dict[tuple[bool, int, int], list[dict[str, Any]]] = defaultdict(list)
@@ -271,6 +278,25 @@ def build_skill_workpacks(
                 cur_chunk.append(m)
                 cur_chars += mlen
         _flush()
+
+    if absorb_tail and len(raw_chunks) >= 2:
+        prev_label, prev_chunk = raw_chunks[-2]
+        last_label, last_chunk = raw_chunks[-1]
+        same_kind = (prev_label == "shared") == (last_label == "shared")
+        prev_chars = sum(len(str(m["jp_popup"])) for m in prev_chunk)
+        last_chars = sum(len(str(m["jp_popup"])) for m in last_chunk)
+        if (
+            len(last_chunk) <= 2
+            and same_kind
+            and len(prev_chunk) + len(last_chunk) <= pack_size + 2
+            and prev_chars + last_chars <= int(SKILL_PACK_MAX_JP_CHARS * 1.25)
+        ):
+            merged_label = (
+                prev_label if prev_label == last_label
+                else ("shared" if prev_label == "shared" else "units")
+            )
+            raw_chunks[-2] = (merged_label, [*prev_chunk, *last_chunk])
+            raw_chunks.pop()
 
     if max_packs is not None and max_packs > 0:
         raw_chunks = raw_chunks[:max_packs]

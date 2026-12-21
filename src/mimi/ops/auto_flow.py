@@ -25,7 +25,11 @@ from mimi.skill.state import (
     skill_state_path,
     sync_skill_state,
 )
-from mimi.skill.workflow import build_skill_workpacks
+from mimi.skill.workflow import (
+    AGENT_SKILL_PACK_SIZE,
+    SKILL_PACK_DEFAULT_SIZE,
+    build_skill_workpacks,
+)
 from mimi.workpack.materialize import V3_DETERMINISTIC_ORIGIN, materialize_v3_reserved_names
 from mimi.workpack.splitter import split_workpacks
 from mimi.xuat.archiver import (
@@ -45,7 +49,50 @@ DEFAULT_AUTO_BATCH_PACKS: dict[str, int] = {
     "zip": 12,
     "github": 5,
 }
+AGENT_AUTO_SOFT_ENTRIES = 250
+AGENT_AUTO_HARD_ENTRIES = 300
+AGENT_AUTO_MIXED_MAX_SKILLS = 24
+AGENT_AUTO_SKILL_ONLY_MAX_SKILLS = 36
 AUTO_ORDINARY_STATUSES: list[str] = ["UNTRANSLATED", "STALE", "FLAGGED", "SEEDED", "DRAFT"]
+
+
+def _select_agent_ordinary_packs(
+    ord_packs: list[dict[str, Any]],
+    unit_by_pid: dict[str, int | None],
+    *,
+    soft: int = AGENT_AUTO_SOFT_ENTRIES,
+    hard: int = AGENT_AUTO_HARD_ENTRIES,
+) -> tuple[list[dict[str, Any]], list[int]]:
+    """Select verified ordinary packs at character boundaries under soft/hard entry targets."""
+    groups: list[tuple[int | None, list[dict[str, Any]], int]] = []
+    for pack in ord_packs:
+        uid = unit_by_pid.get(pack["workpack_id"])
+        n = len(pack["entry_ids"])
+        if uid is not None and groups and groups[-1][0] == uid:
+            prev_uid, prev_packs, prev_n = groups[-1]
+            groups[-1] = (prev_uid, [*prev_packs, pack], prev_n + n)
+        else:
+            groups.append((uid, [pack], n))
+
+    chosen: list[dict[str, Any]] = []
+    chosen_units: list[int] = []
+    seen_units: set[int] = set()
+    picked = 0
+    for uid, grp_packs, grp_n in groups:
+        if picked == 0:
+            chosen.extend(grp_packs)
+            picked += grp_n
+        elif picked >= soft:
+            break
+        elif picked + grp_n <= hard:
+            chosen.extend(grp_packs)
+            picked += grp_n
+        else:
+            break
+        if uid is not None and uid not in seen_units:
+            seen_units.add(uid)
+            chosen_units.append(uid)
+    return chosen, chosen_units
 
 
 def _load_active_glossary(cfg: MimiConfig) -> GlossaryBundle | GlossarySnapshot:
@@ -257,7 +304,14 @@ def auto_start(
 
     glossary = _load_active_glossary(cfg)
     prog = get_progress(progress)
+    use_agent_entry_budget = (
+        mode == "agent"
+        and max_packs is None
+        and not (cfg.ops.auto_batch_packs and "agent" in cfg.ops.auto_batch_packs)
+    )
     pack_budget = _auto_batch_limit(cfg, mode, explicit=max_packs)
+    skill_pack_size = AGENT_SKILL_PACK_SIZE if mode == "agent" else SKILL_PACK_DEFAULT_SIZE
+    skill_absorb_tail = mode == "agent"
 
     preset = getattr(cfg.ops, f"{mode}_preset")
     initial_cap = PRESETS[preset]
@@ -327,92 +381,169 @@ def auto_start(
 
     # 1. Ordinary packs from remaining Mimi-only delta (character-first when no category filter is set)
     ord_unit_ids: list[int] = []
-    if ord_quota > 0:
-        entry_limit = ord_quota * initial_cap.split.max_entries_per_batch
-        with WorkspaceStore(cfg.workspace_db_path) as store:
-            split_res = split_workpacks(
-                store=store,
-                workpack_dir=cfg.workpack_dir,
-                glossary=glossary,
-                split_config=initial_cap.split,
-                statuses=AUTO_ORDINARY_STATUSES,
-                categories=categories,
-                unit_ids=unit_ids,
-                limit=entry_limit,
-                pattern_rules_path=cfg.pattern_rules_path,
-                include_skill_action_literals=cfg.include_skill_action_literals,
-                exclude_mimi_done=True,
-                fail_on_v2_term_overflow=True,
-                unit_first=(categories is None),
-                priority_unit_ids=in_progress_units or None,
-                progress=progress,
-            )
-        if split_res.workpacks_created > 0:
-            with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
-                conn.execute("BEGIN")
-                gen, ord_packs, ord_packets, _skipped = manifest.verify_generation(
-                    conn, cfg, glossary, identity, limit=ord_quota,
+    if use_agent_entry_budget:
+        if want_ordinary:
+            with WorkspaceStore(cfg.workspace_db_path) as store:
+                split_res = split_workpacks(
+                    store=store,
+                    workpack_dir=cfg.workpack_dir,
+                    glossary=glossary,
+                    split_config=initial_cap.split,
+                    statuses=AUTO_ORDINARY_STATUSES,
+                    categories=categories,
+                    unit_ids=unit_ids,
+                    limit=AGENT_AUTO_HARD_ENTRIES,
+                    pattern_rules_path=cfg.pattern_rules_path,
+                    include_skill_action_literals=cfg.include_skill_action_literals,
+                    exclude_mimi_done=True,
+                    fail_on_v2_term_overflow=True,
+                    unit_first=(categories is None),
+                    priority_unit_ids=in_progress_units or None,
+                    progress=progress,
                 )
-                seen_ouids: set[int] = set()
-                for p in ord_packs:
-                    wrow = conn.execute(
-                        "SELECT unit_id FROM workpacks WHERE workpack_id = ?",
-                        (p["workpack_id"],),
-                    ).fetchone()
-                    if wrow is not None and wrow["unit_id"] is not None:
-                        ouid = int(wrow["unit_id"])
-                        if ouid not in seen_ouids:
-                            seen_ouids.add(ouid)
-                            ord_unit_ids.append(ouid)
-            generation_label = gen
-            selected_packs.extend(ord_packs)
-            selected_packets.update(ord_packets)
+            if split_res.workpacks_created > 0:
+                with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
+                    conn.execute("BEGIN")
+                    gen, ord_packs, ord_packets, _skipped = manifest.verify_generation(
+                        conn, cfg, glossary, identity,
+                    )
+                    unit_by_pid: dict[str, int | None] = {}
+                    for p in ord_packs:
+                        wrow = conn.execute(
+                            "SELECT unit_id FROM workpacks WHERE workpack_id = ?",
+                            (p["workpack_id"],),
+                        ).fetchone()
+                        unit_by_pid[p["workpack_id"]] = (
+                            int(wrow["unit_id"]) if wrow is not None and wrow["unit_id"] is not None else None
+                        )
+                chosen_ord, ord_unit_ids = _select_agent_ordinary_packs(ord_packs, unit_by_pid)
+                generation_label = gen
+                selected_packs.extend(chosen_ord)
+                for p in chosen_ord:
+                    selected_packets[p["workpack_id"]] = ord_packets[p["workpack_id"]]
 
-    # If ordinary produced fewer packs than budgeted, give remaining slots to skill effects.
-    # Pair skills with the exact character(s) chosen in ord_packs first (including shared skills they own).
-    remaining_slots = pack_budget - len(selected_packs)
-    if want_skills and remaining_slots > 0:
-        target_sk_packs = max(skill_quota, remaining_slots)
-        if unit_ids is not None:
-            sk_specs, sk_packets = build_skill_workpacks(
-                skill_state,
-                glossary=glossary,
-                unit_ids=unit_ids,
-                max_packs=target_sk_packs,
-                generation_tag=generation_label,
-            )
-        elif ord_unit_ids:
-            sk_specs, sk_packets = build_skill_workpacks(
-                skill_state,
-                glossary=glossary,
-                unit_ids=ord_unit_ids,
-                max_packs=target_sk_packs,
-                generation_tag=generation_label,
-            )
-            if len(sk_specs) < target_sk_packs:
-                picked_gids = {eid for sp in sk_specs for eid in sp["entry_ids"]}
-                extra_specs, extra_packets = build_skill_workpacks(
+        # 2. Skill effects pairing for entry-based Agent scheduling (24 paired / 36 skill-only, no unrelated backfill)
+        if want_skills and sk_pending_count > 0:
+            if want_ordinary and ord_unit_ids:
+                sk_specs, sk_packets = build_skill_workpacks(
+                    skill_state,
+                    glossary=glossary,
+                    unit_ids=ord_unit_ids,
+                    max_entries=AGENT_AUTO_MIXED_MAX_SKILLS,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
+                selected_packs.extend(sk_specs)
+                selected_packets.update(sk_packets)
+            elif not want_ordinary or not selected_packs:
+                sk_specs, sk_packets = build_skill_workpacks(
+                    skill_state,
+                    glossary=glossary,
+                    unit_ids=unit_ids,
+                    priority_unit_ids=in_progress_units or None,
+                    max_entries=AGENT_AUTO_SKILL_ONLY_MAX_SKILLS,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
+                selected_packs.extend(sk_specs)
+                selected_packets.update(sk_packets)
+    else:
+        if ord_quota > 0:
+            entry_limit = ord_quota * initial_cap.split.max_entries_per_batch
+            with WorkspaceStore(cfg.workspace_db_path) as store:
+                split_res = split_workpacks(
+                    store=store,
+                    workpack_dir=cfg.workpack_dir,
+                    glossary=glossary,
+                    split_config=initial_cap.split,
+                    statuses=AUTO_ORDINARY_STATUSES,
+                    categories=categories,
+                    unit_ids=unit_ids,
+                    limit=entry_limit,
+                    pattern_rules_path=cfg.pattern_rules_path,
+                    include_skill_action_literals=cfg.include_skill_action_literals,
+                    exclude_mimi_done=True,
+                    fail_on_v2_term_overflow=True,
+                    unit_first=(categories is None),
+                    priority_unit_ids=in_progress_units or None,
+                    progress=progress,
+                )
+            if split_res.workpacks_created > 0:
+                with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
+                    conn.execute("BEGIN")
+                    gen, ord_packs, ord_packets, _skipped = manifest.verify_generation(
+                        conn, cfg, glossary, identity, limit=ord_quota,
+                    )
+                    seen_ouids: set[int] = set()
+                    for p in ord_packs:
+                        wrow = conn.execute(
+                            "SELECT unit_id FROM workpacks WHERE workpack_id = ?",
+                            (p["workpack_id"],),
+                        ).fetchone()
+                        if wrow is not None and wrow["unit_id"] is not None:
+                            ouid = int(wrow["unit_id"])
+                            if ouid not in seen_ouids:
+                                seen_ouids.add(ouid)
+                                ord_unit_ids.append(ouid)
+                generation_label = gen
+                selected_packs.extend(ord_packs)
+                selected_packets.update(ord_packets)
+
+        # If ordinary produced fewer packs than budgeted, give remaining slots to skill effects.
+        # Pair skills with the exact character(s) chosen in ord_packs first (including shared skills they own).
+        remaining_slots = pack_budget - len(selected_packs)
+        if want_skills and remaining_slots > 0:
+            target_sk_packs = max(skill_quota, remaining_slots)
+            if unit_ids is not None:
+                sk_specs, sk_packets = build_skill_workpacks(
+                    skill_state,
+                    glossary=glossary,
+                    unit_ids=unit_ids,
+                    max_packs=target_sk_packs,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
+            elif ord_unit_ids:
+                sk_specs, sk_packets = build_skill_workpacks(
+                    skill_state,
+                    glossary=glossary,
+                    unit_ids=ord_unit_ids,
+                    max_packs=target_sk_packs,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
+                if len(sk_specs) < target_sk_packs:
+                    picked_gids = {eid for sp in sk_specs for eid in sp["entry_ids"]}
+                    extra_specs, extra_packets = build_skill_workpacks(
+                        skill_state,
+                        glossary=glossary,
+                        unit_ids=None,
+                        priority_unit_ids=in_progress_units or None,
+                        exclude_group_ids=picked_gids,
+                        max_packs=target_sk_packs - len(sk_specs),
+                        pack_size=skill_pack_size,
+                        absorb_tail=skill_absorb_tail,
+                        generation_tag=generation_label,
+                    )
+                    sk_specs.extend(extra_specs)
+                    sk_packets.update(extra_packets)
+            else:
+                sk_specs, sk_packets = build_skill_workpacks(
                     skill_state,
                     glossary=glossary,
                     unit_ids=None,
                     priority_unit_ids=in_progress_units or None,
-                    exclude_group_ids=picked_gids,
-                    max_packs=target_sk_packs - len(sk_specs),
+                    max_packs=target_sk_packs,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
                     generation_tag=generation_label,
                 )
-                sk_specs.extend(extra_specs)
-                sk_packets.update(extra_packets)
-        else:
-            sk_specs, sk_packets = build_skill_workpacks(
-                skill_state,
-                glossary=glossary,
-                unit_ids=None,
-                priority_unit_ids=in_progress_units or None,
-                max_packs=target_sk_packs,
-                generation_tag=generation_label,
-            )
-        selected_packs.extend(sk_specs)
-        selected_packets.update(sk_packets)
+            selected_packs.extend(sk_specs)
+            selected_packets.update(sk_packets)
 
     if not selected_packs:
         return {"status": "Nothing pending — all Mimi translations are up to date!", "packs": 0}
@@ -475,6 +606,7 @@ def auto_start(
 def auto_collect_apply(
     cfg: MimiConfig,
     *,
+    dispatch_id: str | None = None,
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
     """Collect verified worker outputs (with partial recovery), auto-promote, and apply to 0_MasterDB/."""
@@ -486,49 +618,53 @@ def auto_collect_apply(
     collect_summary: dict[str, Any] | None = None
     dispatch_closed = False
 
-    if pointer.get("active"):
+    if dispatch_id is not None or pointer.get("active"):
         with lock(manifest.operation_lock(cfg)):
-            directory, run, sha, state = manifest.load_run(cfg)
-            wizard.record_event(directory, "auto_collect_apply")
-            is_agent = run["mode"] == "agent"
-            with prog.stage(f"Collecting {run['mode']} worker outputs"):
-                code, col_res, receipts = collector.collect(
-                    cfg, glossary, directory, run, sha, state,
-                    dry_run=False, require_all=False,
-                    promote_clean=True,
-                    include_partial=is_agent,
-                    progress=progress,
-                )
-            total_packs = sum(len(w["packs"]) for w in run["workers"])
-            all_done = len(receipts) == total_packs and not col_res["cleanup_pending"]
-            # Zero-drift contract: auto-close finished runs AND any partial Agent run where checkpoints were recovered
-            should_close = all_done or (is_agent and (col_res["committed"] or col_res["partial_ordinary_committed"] or col_res["skill_verified"] or col_res["skill_held"]))
-            if all_done:
-                state = wizard.save_state(directory, state, "RECEIVED")
-                wizard.release(cfg)
-                dispatch_closed = True
-            elif should_close:
-                state = wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp(), partial_recovered=True)
-                wizard.release(cfg)
-                dispatch_closed = True
-            elif receipts:
-                state = wizard.save_state(directory, state, "PARTIAL")
-            dashboard.render(cfg, directory, run, state, col_res["workers"], receipts, col_res)
-            collect_summary = {
-                "dispatch_id": run["run_id"],
-                "exit_code": code,
-                "committed": col_res["committed"],
-                "new_packs": col_res["new_packs"],
-                "partial_ordinary_committed": col_res["partial_ordinary_committed"],
-                "skill_verified": col_res["skill_verified"],
-                "skill_held": col_res["skill_held"],
-                "skill_errors": col_res["skill_errors"],
-                "hard_flags": col_res["hard_flags"],
-                "soft_flags": col_res["soft_flags"],
-                "pending_packs": col_res["pending"],
-                "dispatch_closed": dispatch_closed,
-                "errors": col_res.get("errors", []),
-            }
+            pointer = manifest.get_pointer(cfg)
+            if dispatch_id is not None and not pointer.get("active"):
+                raise ValueError(f"No active dispatch matching --dispatch-id {dispatch_id!r}")
+            if pointer.get("active"):
+                directory, run, sha, state = manifest.load_run(cfg, dispatch_id)
+                wizard.record_event(directory, "auto_collect_apply")
+                is_agent = run["mode"] == "agent"
+                with prog.stage(f"Collecting {run['mode']} worker outputs"):
+                    code, col_res, receipts = collector.collect(
+                        cfg, glossary, directory, run, sha, state,
+                        dry_run=False, require_all=False,
+                        promote_clean=True,
+                        include_partial=is_agent,
+                        progress=progress,
+                    )
+                total_packs = sum(len(w["packs"]) for w in run["workers"])
+                all_done = len(receipts) == total_packs and not col_res["cleanup_pending"]
+                # Zero-drift contract: auto-close finished runs AND any partial Agent run where checkpoints were recovered
+                should_close = all_done or (is_agent and (col_res["committed"] or col_res["partial_ordinary_committed"] or col_res["skill_verified"] or col_res["skill_held"]))
+                if all_done:
+                    state = wizard.save_state(directory, state, "RECEIVED")
+                    wizard.release(cfg)
+                    dispatch_closed = True
+                elif should_close:
+                    state = wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp(), partial_recovered=True)
+                    wizard.release(cfg)
+                    dispatch_closed = True
+                elif receipts:
+                    state = wizard.save_state(directory, state, "PARTIAL")
+                dashboard.render(cfg, directory, run, state, col_res["workers"], receipts, col_res)
+                collect_summary = {
+                    "dispatch_id": run["run_id"],
+                    "exit_code": code,
+                    "committed": col_res["committed"],
+                    "new_packs": col_res["new_packs"],
+                    "partial_ordinary_committed": col_res["partial_ordinary_committed"],
+                    "skill_verified": col_res["skill_verified"],
+                    "skill_held": col_res["skill_held"],
+                    "skill_errors": col_res["skill_errors"],
+                    "hard_flags": col_res["hard_flags"],
+                    "soft_flags": col_res["soft_flags"],
+                    "pending_packs": col_res["pending"],
+                    "dispatch_closed": dispatch_closed,
+                    "errors": col_res.get("errors", []),
+                }
 
     # Apply unified 0_MasterDB/ tree (ordinary literals + pattern rules + compiled skill effects)
     # Zero unmanaged file reads or retirement (retire_duplicates="none", skip_unmanaged_scan=True)

@@ -389,7 +389,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_astart.add_argument("--max-packs", type=int, default=None)
     p_astart.add_argument("--no-open", action="store_true", help="Do not auto-open browser dashboard")
 
-    sub.add_parser("auto-collect-apply", help="Collect worker outputs (with partial recovery), auto-promote, and apply to 0_MasterDB/")
+    p_aca = sub.add_parser(
+        "auto-collect-apply",
+        help="Collect worker outputs (with partial recovery), auto-promote, and apply to 0_MasterDB/",
+    )
+    p_aca.add_argument(
+        "--dispatch-id",
+        type=str,
+        default=None,
+        help="Fail closed if the active dispatch ID does not match",
+    )
     sub.add_parser("materialize-names", help="Materialize clean v3 reserved deterministic names as REVIEWED")
 
     register_ops(sub)
@@ -470,7 +479,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
             )
             prog = ProgressReporter(enabled=False) if args.as_json else ProgressReporter()
-            res = auto_collect_apply(cfg, progress=prog)
+            res = auto_collect_apply(cfg, dispatch_id=args.dispatch_id, progress=prog)
             _emit(res, as_json=args.as_json)
             return 0
 

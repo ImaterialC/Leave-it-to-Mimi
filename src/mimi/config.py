@@ -93,7 +93,7 @@ class RunnerConfig:
 class OpsConfig:
     github_preset: str = "standard"
     zip_preset: str = "bulk-zip"
-    agent_preset: str = "precision"
+    agent_preset: str = "standard"
     agent_jobs_dir: Path | None = None
     board_id: int | None = None
     credential_name: str = "Mimi.PrivateWorkerBoard"

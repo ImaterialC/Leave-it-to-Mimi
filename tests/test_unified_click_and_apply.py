@@ -498,7 +498,8 @@ def test_job_hygiene_and_skill_next_pack_strips_compile_meta(tmp_path: Path) -> 
     # Prompt fence check
     p_text = agent_job.prompt("test_run", "w01", job_dir=job_dir, pack_types=["skill_effects"])
     assert "MODE: TRANSLATION ONLY" in p_text
-    assert '{"id":"<ID>","en":"<English>"}' in p_text
+    assert '{"batch":"<8-hex>","t":{"1":"<English>",...},"hold":{"2":"<short reason>"}}' in p_text
+    assert "--dispatch-id test_run" in p_text
 
 
 def test_commit_skill_answers_and_glossary_avoid_self_audit(tmp_path: Path) -> None:

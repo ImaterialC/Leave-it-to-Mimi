@@ -612,8 +612,13 @@ def start(cfg, glossary, args):
         if not getattr(args, "as_json", False):
             copied = None
             if len(run["workers"]) == 1:
+                ptypes = sorted({str(p.get("pack_type") or "ordinary") for p in run["workers"][0]["packs"]})
                 prompt_text = agent_job.prompt(
-                    run["run_id"], run["workers"][0]["worker_id"], job_dir=job_dirs[0], project_root=cfg.project_root,
+                    run["run_id"],
+                    run["workers"][0]["worker_id"],
+                    job_dir=job_dirs[0],
+                    pack_types=ptypes,
+                    project_root=cfg.project_root,
                 )
                 copied = agent_job.copy_to_clipboard(prompt_text)
                 result["clipboard_copied"] = copied

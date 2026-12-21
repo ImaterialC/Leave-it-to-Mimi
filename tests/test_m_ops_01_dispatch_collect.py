@@ -647,14 +647,15 @@ def test_agent_single_folder_many_packs_no_browser_and_explicit_split(
     expected_prompt = agent_job.prompt(run["run_id"], "w01", job_dir=job_dir)
     assert prompt_file.read_text(encoding="utf-8") == expected_prompt
     assert str(job_dir / "README_WORKER.md") in expected_prompt
-    assert f'py -3.12 "{job_dir / "worker.py"}" next-pack' in expected_prompt
-    assert f'py -3.12 "{job_dir / "worker.py"}" save-pack' in expected_prompt
+    assert "py -3.12 worker.py batch" in expected_prompt
+    assert "py -3.12 worker.py step _out.json" in expected_prompt
     assert "binding_sha256" not in (job_dir / "README_WORKER.md").read_text(encoding="utf-8")
     assert "NEVER write scripts/loops or save dummy text" in expected_prompt
     assert "require confirmation before advancing" not in expected_prompt.lower()
     assert "NEVER pause to ask the user for confirmation" in expected_prompt
     assert "NEVER print per-entry JP/EN previews" in expected_prompt
-    assert "worker.py exits 0 and its JSON on stdout" in expected_prompt
+    assert "`worker.py` exits 0 with `confirmed` == `N`" in expected_prompt
+    assert f"--dispatch-id {run['run_id']}" in expected_prompt
     assert clipboard_calls[0] == expected_prompt
     assert str(job_dir) in out and "=== Agent Job Ready ===" in out
 
@@ -858,12 +859,13 @@ def test_agent_external_jobs_dir_and_protected_overlap_guards(synthetic_env, cap
     assert (dispatch_dir / "out" / "w01" / "ASSIGNMENT.json").is_file()
     assert not (dispatch_dir / "jobs").exists()
 
-    # PROMPT.txt and dashboard embed exact paths and quoted worker.py commands
+    # PROMPT.txt and dashboard embed exact paths and v2 relative worker.py commands
     prompt_text = (job_dir / "PROMPT.txt").read_text(encoding="utf-8")
     assert str(job_dir) in prompt_text
     assert str(job_dir / "README_WORKER.md") in prompt_text
-    assert f'py -3.12 "{job_dir / "worker.py"}" next-pack' in prompt_text
-    assert f'py -3.12 "{job_dir / "worker.py"}" save-pack' in prompt_text
+    assert "py -3.12 worker.py batch" in prompt_text
+    assert "py -3.12 worker.py step _out.json" in prompt_text
+    assert f"--dispatch-id {run_id}" in prompt_text
     dash_html = (ext_cfg.workpack_dir / "worker_dashboard.html").read_text(encoding="utf-8")
     assert json.dumps(str(job_dir))[1:-1] in dash_html
 
