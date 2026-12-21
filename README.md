@@ -4,26 +4,27 @@ Python 3.12, stdlib-only localization tooling for *Princess Connect! Re:Dive*. M
 
 > **Full Step-by-Step Operator Guide:** See [`docs/USAGE_GUIDE.md`](docs/USAGE_GUIDE.md) for complete setup, end-to-end `v3-safe-external-1` and `v2` workflows, command reference, exit codes, and crash-recovery procedures.
 
-## Zero-Budget Workflow
+## Canonical Worker Protocol v2 Workflow
+
+On Windows, use the repository launcher so commands run with UTF-8 enabled and Python's unsafe current-directory import path disabled. Keep project paths in `local_config.json` or pass an explicit `--config` file.
 
 ```powershell
-# 1. Validate glossary & MasterDB coverage (read-only, zero DB writes)
-py -3.12 -m mimi --json --glossary-profile v3-safe-external-1 --glossary-path "C:\[Gacha]\PriconneRe-TL\docs\glossary\glossary.json" validate-glossary
+# Synchronize the local workspace with the current MasterDB and translation corpus.
+.\mimi.bat auto-sync
 
-# 2. Extract MasterDB, index PriconneRe-TL, seed existing translations, and prepare Web AI workpacks
-py -3.12 -m mimi --glossary-profile v3-safe-external-1 --glossary-path "C:\[Gacha]\PriconneRe-TL\docs\glossary\glossary.json" run --backend prepare --category Items --limit 40
+# Build and publish a self-contained Worker Protocol v2 job.
+.\mimi.bat auto-start --mode agent
 
-# 3. After saving Web AI JSON responses into workspace/responses/, import, validate, and stage
-py -3.12 -m mimi --glossary-profile v3-safe-external-1 --glossary-path "C:\[Gacha]\PriconneRe-TL\docs\glossary\glossary.json" finish
+# After workers return their files, collect and apply verified translations.
+.\mimi.bat auto-collect-apply
 
-# 4. Inspect simulated Kevga XUAT 5.2 load precedence (DB-write-free)
-py -3.12 -m mimi --glossary-profile v3-safe-external-1 --glossary-path "C:\[Gacha]\PriconneRe-TL\docs\glossary\glossary.json" effective-map --staged
-
-# 5. Apply full Text/0_MasterDB/ tree once verified (reversible via mimi undo)
-py -3.12 -m mimi --glossary-profile v3-safe-external-1 --glossary-path "C:\[Gacha]\PriconneRe-TL\docs\glossary\glossary.json" export --apply
+# Check skill references and compiled output.
+.\mimi.bat skill verify-refs
 ```
 
-The workflow uses Web AI tabs or a user-configured local agent CLI (`--backend agent-cli`). Mimi has no paid API backend (`$0` external LLM API budget).
+`auto-start` creates self-contained `PROMPT.txt` instructions and `worker.py` jobs. Workers use `py -3.12 worker.py batch` to request one bounded turn window and `py -3.12 worker.py step _out.json` to validate and checkpoint the response. Resume by repeating the current batch token after interruption; identical submissions are idempotent and conflicting submissions are rejected. `auto-collect-apply` reports collection failures and leaves export unapplied when strict parsing fails. Missing managed files can be recreated explicitly with `--reconcile-missing`; modified managed files remain protected.
+
+The older `run` and `finish` commands remain available as secondary orchestration paths. They are useful for legacy Web AI and local `--backend agent-cli` workflows. Mimi has no paid API backend (`$0` external LLM API budget).
 
 ## XUAT Output and Safety
 

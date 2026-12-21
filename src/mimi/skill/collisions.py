@@ -1,29 +1,22 @@
 """Numeric skeleton overlap probe generator for whole-popup skill regexes."""
 import re
 from collections import defaultdict
-from typing import Any
 
 # SKILL_NUMBER_CAPTURE plus braces around a source token.
 NUM = r"[0-9０-９.,，+-]"
 TOKEN = r"\{[0-9]+\}"
 
 
-def index(popups: list[dict[str, Any]]) -> tuple[dict[str, dict[str, tuple[dict[str, Any], list[str]]]], dict[str, set[str]]]:
-    """Index popups by initial and retry lookup templates."""
-    owners: dict[str, dict[str, tuple[dict[str, Any], list[str]]]] = defaultdict(dict)
-    buckets: dict[str, set[str]] = defaultdict(set)
-    for p in popups:
-        pid = str(p["popup_id"])
-        init_key = p["initial_lookup_template"]
-        owners[init_key][pid] = (p, ["initial"])
-        buckets[init_key].add(pid)
-        if not p.get("retry_excluded") and p.get("retry_lookup_template") and p["retry_lookup_template"] != init_key:
-            retry_key = str(p["retry_lookup_template"])
-            if pid in owners[retry_key]:
-                owners[retry_key][pid][1].append("retry")
-            else:
-                owners[retry_key][pid] = (p, ["retry"])
-            buckets[retry_key].add(pid)
+def index(popups):
+    owners = defaultdict(dict)
+    buckets = defaultdict(set)
+    for p in sorted(popups, key=lambda item: item["popup_id"]):
+        for form in ("initial", "retry"):
+            key = p[form + "_lookup_template"]
+            if not key or (form == "retry" and p["retry_excluded"]):
+                continue
+            owners[key].setdefault(p["popup_id"], (p, []))[1].append(form)
+            buckets[re.sub(NUM, "", re.sub(TOKEN, "", key))].add(key)
     return owners, buckets
 
 

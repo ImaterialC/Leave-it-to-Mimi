@@ -157,6 +157,41 @@ def test_apply_rejects_partial_filters_and_archive_inside_target(synthetic_env) 
         store.close()
 
 
+def test_apply_distinguishes_missing_from_modified_managed_files(synthetic_env) -> None:
+    cfg, tl_root, store = _prepare(synthetic_env)
+    try:
+        first = export_translations(
+            store=store, tl_root=tl_root, tl_text_dir=cfg.tl_text_dir,
+            staging_dir=cfg.staging_dir, archive_dir=cfg.archive_dir,
+            min_status="REVIEWED", apply_to_tl=True,
+        )
+        managed_root = cfg.tl_text_dir / "0_MasterDB"
+        managed = next(path for path in managed_root.rglob("*.txt") if path.is_file())
+        managed.unlink()
+        with pytest.raises(RuntimeError, match=r"Missing Mimi-managed file\(s\) on disk"):
+            export_translations(
+                store=store, tl_root=tl_root, tl_text_dir=cfg.tl_text_dir,
+                staging_dir=cfg.staging_dir, archive_dir=cfg.archive_dir,
+                min_status="REVIEWED", apply_to_tl=True,
+            )
+        repaired = export_translations(
+            store=store, tl_root=tl_root, tl_text_dir=cfg.tl_text_dir,
+            staging_dir=cfg.staging_dir, archive_dir=cfg.archive_dir,
+            min_status="REVIEWED", apply_to_tl=True, reconcile_missing=True,
+        )
+        assert first.applied and repaired.applied and managed.is_file()
+
+        managed.write_bytes(managed.read_bytes() + b"// local edit\n")
+        with pytest.raises(RuntimeError, match=r"Manual edits detected in Mimi-managed file\(s\)"):
+            export_translations(
+                store=store, tl_root=tl_root, tl_text_dir=cfg.tl_text_dir,
+                staging_dir=cfg.staging_dir, archive_dir=cfg.archive_dir,
+                min_status="REVIEWED", apply_to_tl=True, reconcile_missing=True,
+            )
+    finally:
+        store.close()
+
+
 def test_min_status_orphan_pruning_and_sync_edits_blocks_regex_and_deletion(synthetic_env) -> None:
     cfg, tl_root, store = _prepare(synthetic_env)
     try:

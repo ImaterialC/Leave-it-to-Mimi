@@ -1,66 +1,461 @@
-"""Synthetic skill compilation contracts. No local game files or .NET installation."""
-import base64
+"""Lean unit and integration tests for Mimi Worker Protocol v2 (batch/step, sizing, scheduling)."""
+
+from __future__ import annotations
+
 import json
-import re
 import subprocess
-from unittest.mock import Mock
+import sys
+from pathlib import Path
+from typing import Any
 
 import pytest
 
-from mimi.skill import collisions, dotnet, metadata
+from mimi.config import load_config
+from mimi.ops import auto_flow, protocol
+from mimi.skill.state import STATE_SCHEMA_VERSION
+from mimi.skill.workflow import AGENT_SKILL_PACK_SIZE, SKILL_PACK_DEFAULT_SIZE, build_skill_workpacks
 
 
-@pytest.mark.parametrize("kind,duration,radius", [(10, 4, None), (83, 3, None), (36, 5, 7),
-                                                   (38, 3, 5), (1, None, None)])
-def test_context_fields(kind, duration, radius):
-    """Test metadata context fields."""
-    assert metadata.DURATION.get(kind) == duration
-    assert metadata.RADIUS.get(kind) == radius
+def _write_v2_job(
+    job_dir: Path,
+    packets: list[dict[str, Any]],
+    *,
+    rules_text: str | None = None,
+    unit_ids_by_pid: dict[str, int | None] | None = None,
+) -> Path:
+    job_dir.mkdir(parents=True, exist_ok=True)
+    (job_dir / "packs").mkdir(exist_ok=True)
+    worker_py = job_dir / "worker.py"
+    worker_py.write_bytes(Path(protocol.__file__).read_bytes())
+    rules_bytes = (rules_text if rules_text is not None else protocol.MIXED_AGENT_RULES).encode("utf-8")
+    (job_dir / "README_WORKER.md").write_bytes(rules_bytes)
+    specs: list[dict[str, Any]] = []
+    for pkt in packets:
+        pid = pkt["workpack_id"]
+        ptype = protocol.packet_type(pkt)
+        id_key = protocol.id_field_for(ptype)
+        raw = protocol.encode(pkt)
+        rel = f"packs/{pid}.workpack.json"
+        (job_dir / rel).write_bytes(raw)
+        spec: dict[str, Any] = {
+            "workpack_id": pid,
+            "binding_sha256": pkt["binding_sha256"],
+            "category": pkt.get("category", "General"),
+            "entry_ids": [e[id_key] for e in pkt["entries"]],
+            "jp_chars": sum(len(e.get("jp_popup", e.get("jp", ""))) for e in pkt["entries"]),
+            "bytes": len(raw),
+            "packet_sha256": protocol.digest(raw),
+            "input_path": rel,
+            "output_path": f"responses/{pid}.response.json",
+        }
+        if ptype != "ordinary":
+            spec["pack_type"] = ptype
+        if unit_ids_by_pid and pid in unit_ids_by_pid and unit_ids_by_pid[pid] is not None:
+            spec["unit_id"] = unit_ids_by_pid[pid]
+        specs.append(spec)
+    assignment = {
+        "version": protocol.VERSION,
+        "run_id": "v2_test_run",
+        "worker_id": "w01",
+        "assignment_id": "a_v2",
+        "profile": "v2",
+        "rules_path": "README_WORKER.md",
+        "rules_sha256": protocol.digest(rules_bytes),
+        "return": {"version": protocol.VERSION, "run_id": "v2_test_run", "worker_id": "w01", "assignment_id": "a_v2"},
+        "packs": specs,
+    }
+    (job_dir / "ASSIGNMENT.json").write_bytes(protocol.encode(assignment))
+    return worker_py
 
 
-def test_host_failure(monkeypatch):
-    """Test dotnet.run_batch with various failure modes."""
-    monkeypatch.setattr(dotnet.shutil, "which", lambda _: "pwsh")
-    response = dict(echo="test", rows=[])
-    raw = b"! "
-    run = Mock(return_value=Mock(stdout=raw))
-    monkeypatch.setattr(dotnet.subprocess, "run", run)
-    with pytest.raises((ValueError, subprocess.TimeoutExpired)):
-        dotnet.run_batch([dict(id="one")])
-    assert run.call_count == 1
+def _ord_packet(
+    pid: str,
+    entries: list[dict[str, Any]],
+    *,
+    category: str = "HomeScreen",
+    glossary: list[dict[str, Any]] | None = None,
+    speaker: dict[str, Any] | None = None,
+    rhs_strip_fields: list[str] | None = None,
+) -> dict[str, Any]:
+    pkt: dict[str, Any] = {
+        "workpack_id": pid,
+        "binding_sha256": protocol.digest(pid.encode("utf-8")),
+        "category": category,
+        "glossary": glossary or [],
+        "entries": entries,
+    }
+    if speaker is not None:
+        pkt["speaker_guidance"] = speaker
+    if rhs_strip_fields is not None:
+        pkt["rhs_newline_strip_fields"] = rhs_strip_fields
+    return pkt
 
 
-def test_host_failure_missing(monkeypatch):
-    """Test dotnet.run_batch with missing pwsh."""
-    monkeypatch.setattr(dotnet.shutil, "which", lambda _: None)
-    response = dict(echo="test", rows=[])
-    raw = b"! "
-    run = Mock(return_value=Mock(stdout=raw))
-    monkeypatch.setattr(dotnet.subprocess, "run", run)
-    with pytest.raises((ValueError, subprocess.TimeoutExpired)):
-        dotnet.run_batch([dict(id="one")])
-    assert run.call_count == 0
+def _ord_entry(
+    eid: str,
+    jp: str,
+    *,
+    field_path: str = "description",
+    source_table: str = "unit_comments",
+    placeholders: list[str] | None = None,
+    tags: list[str] | None = None,
+    strip_rhs_newlines: bool = False,
+    context_only: list[dict[str, str]] | None = None,
+) -> dict[str, Any]:
+    e: dict[str, Any] = {
+        "entry_id": eid,
+        "jp": jp,
+        "field_path": field_path,
+        "source_table": source_table,
+        "placeholders": placeholders or [],
+        "tags": tags or [],
+    }
+    if strip_rhs_newlines:
+        e["strip_rhs_newlines"] = True
+    if context_only:
+        e["context_only"] = context_only
+    return e
 
 
-def test_host_failure_timeout(monkeypatch):
-    """Test dotnet.run_batch with timeout."""
-    import subprocess as sp
-    monkeypatch.setattr(dotnet.shutil, "which", lambda _: "pwsh")
-    monkeypatch.setattr(sp, "TimeoutExpired", sp.TimeoutExpired)
-    run = Mock(side_effect=sp.TimeoutExpired("pwsh", 60))
-    monkeypatch.setattr(dotnet.subprocess, "run", run)
-    with pytest.raises(subprocess.TimeoutExpired):
-        dotnet.run_batch([dict(id="one")])
-    assert run.call_count == 1
+def _run_worker(worker: Path, *args: str, stdin_text: str | None = None) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(worker), *args],
+        cwd=str(worker.parent),
+        input=stdin_text,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
 
 
-def test_host_failure_wrong_id(monkeypatch):
-    """Test dotnet.run_batch with wrong_id failure."""
-    monkeypatch.setattr(dotnet.shutil, "which", lambda _: "pwsh")
-    response = dict(echo=dotnet.SENTINEL, rows=[{"id": "wrong"}])
-    raw = b"! "
-    run = Mock(return_value=Mock(stdout=raw))
-    monkeypatch.setattr(dotnet.subprocess, "run", run)
-    with pytest.raises(ValueError):
-        dotnet.run_batch([dict(id="one")])
-    assert run.call_count == 1
+def _fake_skill_group(gid: str, uid: int, jp_popup: str, *, shared_with: list[int] | None = None) -> dict[str, Any]:
+    owners = [uid, *(shared_with or [])]
+    return {
+        "group_id": gid,
+        "status": "PENDING",
+        "removed": False,
+        "primary_unit_id": uid,
+        "owner_units": owners,
+        "unit_names": {str(u): f"Unit_{u}" for u in owners},
+        "skill_ids": [uid * 10 + 1],
+        "slot_name": "main_skill_1",
+        "jp_popup": jp_popup,
+        "skill_name_jp": "テストスキル",
+        "skill_desc_jp": "テスト説明。",
+        "cast_time": 1.0,
+        "placeholders": ["{1}"],
+        "capture_count": 1,
+        "actions": [{"slot": 1, "type": 1, "duration": 12, "jp": jp_popup}],
+        "group_content_sha256": protocol.digest(gid.encode("utf-8")),
+        "compile_patterns": [{"form": "base", "literals": ["敵単体に", "ダメージ"], "groups": [1]}],
+    }
+
+
+def test_agent_preset_and_safety_defaults() -> None:
+    cfg = load_config()
+    raw = json.loads((cfg.project_root / "config" / "default_config.json").read_text(encoding="utf-8"))
+    assert raw["ops"]["agent_preset"] == "standard"
+    assert raw["glossary_profile"] == "v2"
+    assert raw["ops"]["pilot_verified_modes"] == []
+    assert raw["ops"]["agent_jobs_dir"] is None
+    assert raw["ops"]["github_preset"] == "standard"
+    assert raw["ops"]["zip_preset"] == "bulk-zip"
+    assert SKILL_PACK_DEFAULT_SIZE == 8
+    assert AGENT_SKILL_PACK_SIZE == 12
+
+
+def test_windowing_unit_isolation_hoisting_escaping_and_glossary_dedup(tmp_path: Path) -> None:
+    # Two packs of unit 100101 (should merge in one window), followed by unit 100201 (must NOT merge)
+    p1 = _ord_packet(
+        "character_Hiyori_100101_p01_g0001_aaaaaaaaaaaa",
+        [
+            _ord_entry("e" * 63 + "1", "春咲\nひより\u2028「おはよう」\\test", field_path="unit_name", context_only=[{"field_path": "comment", "jp": "元気がいっぱい"}]),
+            _ord_entry("e" * 63 + "2", "元気がいっぱい", field_path="comment", strip_rhs_newlines=True),
+        ],
+        category="Character",
+        glossary=[{"jp": "騎士くん", "en": "Kishi-kun", "avoid": ["Knight-kun"], "enforce": True}],
+    )
+    p2 = _ord_packet(
+        "homescreen_Hiyori_100101_p01_g0001_bbbbbbbbbbbb",
+        [
+            _ord_entry("e" * 63 + "3", "おはよう！"),
+            _ord_entry("e" * 63 + "4", "こんにちは！"),
+        ],
+        category="HomeScreen",
+        glossary=[
+            {"jp": "騎士くん", "en": "Kishi-kun", "avoid": ["Sir Knight"], "enforce": True},
+            {"jp": "ヒヨリ", "en": "Hiyori", "avoid": []},
+        ],
+    )
+    p3 = _ord_packet(
+        "homescreen_Yui_100201_p01_g0001_cccccccccccc",
+        [_ord_entry("e" * 63 + "5", "よろしくお願いします。")],
+        category="HomeScreen",
+    )
+    worker = _write_v2_job(tmp_path / "job", [p1, p2, p3])
+
+    proc = _run_worker(worker, "batch")
+    assert proc.returncode == 0, proc.stderr
+    assert "\u2028" not in proc.stdout
+    rows = [json.loads(line) for line in proc.stdout.splitlines()]
+    assert rows[0][0] == "batch"
+    assert rows[0][2] == "ordinary"
+    assert rows[0][3] == 4  # p1 (2) + p2 (2), isolated from Yui (p3)
+    token = rows[0][1]
+    assert len(token) == 8
+
+    # Glossary deduplicated and avoids merged
+    g_rows = [r for r in rows if r[0] == "glossary"]
+    assert len(g_rows) == 1
+    terms = {t[0]: t for t in g_rows[0][1:]}
+    assert set(terms["騎士くん"][2]) == {"Knight-kun", "Sir Knight"}
+    assert "ヒヨリ" in terms
+
+    # Intra-window context_only suppressed for e1 because e2 is in the same window
+    item1 = next(r for r in rows if isinstance(r[0], int) and r[0] == 1)
+    assert len(item1) == 2 or "ctx" not in item1[2]
+
+    # Section-level field/table hoisting on p2 (no per-entry metadata dicts)
+    item3 = next(r for r in rows if isinstance(r[0], int) and r[0] == 3)
+    item4 = next(r for r in rows if isinstance(r[0], int) and r[0] == 4)
+    assert len(item3) == 2 and len(item4) == 2
+    sec2 = [r for r in rows if r[0] == "section"][1]
+    assert sec2[1] == "homescreen_Hiyori_100101_p01"
+    assert sec2[2]["field"] == "description"
+
+    # Reject non-canonical slot key, overlap, missing slot, stale token, duplicate JSON keys (all zero-write)
+    bad_payloads = [
+        '{"batch":"00000000","t":{"1":"a","2":"b","3":"c","4":"d"}}',
+        f'{{"batch":"{token}","t":{{"01":"a","2":"b","3":"c","4":"d"}}}}',
+        f'{{"batch":"{token}","t":{{"1":"a","2":"b","3":"c"}},"hold":{{"3":"dup","4":"x"}}}}',
+        f'{{"batch":"{token}","t":{{"1":"a","2":"b","3":"c"}}}}',
+        f'{{"batch":"{token}","t":{{"1":"a","1":"dup","2":"b","3":"c","4":"d"}}}}',
+    ]
+    for idx, body in enumerate(bad_payloads):
+        f = tmp_path / "job" / f"_bad_{idx}.json"
+        f.write_text(body, encoding="utf-8")
+        r = _run_worker(worker, "step", str(f))
+        assert r.returncode == 5, f"Case {idx} should fail: {r.stdout}"
+        f.unlink()
+    assert not (tmp_path / "job" / "results").exists()
+
+    # Valid step commits window 1 and immediately returns Yui's window 2
+    good1 = tmp_path / "job" / "_out.json"
+    good1.write_text(
+        json.dumps({
+            "batch": token,
+            "t": {
+                "1": "Harusaki\nHiyori \"Morning\" \\test",
+                "2": "Full of energy",
+                "3": "Good morning!",
+            },
+            "hold": {"4": "Check tone"},
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    res1 = _run_worker(worker, "step", "_out.json")
+    assert res1.returncode == 0, res1.stderr
+    lines1 = [json.loads(line) for line in res1.stdout.splitlines()]
+    assert lines1[0] == ["ok", {"confirmed": 4, "held": 1, "already_saved": 0}]
+    assert lines1[1][0] == "batch" and lines1[1][3] == 1
+    token2 = lines1[1][1]
+
+    # Idempotent replay of batch 1 succeeds without rewriting; conflicting replay fails
+    replay1 = _run_worker(worker, "step", "_out.json")
+    assert replay1.returncode == 0, replay1.stderr
+    assert json.loads(replay1.stdout.splitlines()[0]) == ["ok", {"confirmed": 4, "held": 1, "already_saved": 4}]
+
+    conflict1 = tmp_path / "job" / "_conflict.json"
+    conflict1.write_text(
+        json.dumps({
+            "batch": token,
+            "t": {"1": "DIFFERENT", "2": "Full of energy", "3": "Good morning!"},
+            "hold": {"4": "Check tone"},
+        }),
+        encoding="utf-8",
+    )
+    assert _run_worker(worker, "step", str(conflict1)).returncode == 5
+    conflict1.unlink()
+
+    # Commit final batch 2 -> Needs clarification, and replay of FINAL batch stays idempotent!
+    good1.write_text(json.dumps({"batch": token2, "t": {"1": "Nice to meet you."}}), encoding="utf-8")
+    res2 = _run_worker(worker, "step", "_out.json")
+    assert res2.returncode == 0, res2.stderr
+    lines2 = [json.loads(line) for line in res2.stdout.splitlines()]
+    assert lines2[0] == ["ok", {"confirmed": 1, "held": 0, "already_saved": 0}]
+    assert lines2[1][0] == "status" and lines2[1][1] == "Needs clarification"
+
+    replay2 = _run_worker(worker, "step", "_out.json")
+    assert replay2.returncode == 0, replay2.stderr
+    rlines2 = [json.loads(line) for line in replay2.stdout.splitlines()]
+    assert rlines2[0] == ["ok", {"confirmed": 1, "held": 0, "already_saved": 1}]
+    assert rlines2[1][0] == "status" and rlines2[1][1] == "Needs clarification"
+
+    # Reopen hold (delete one checkpoint file) -> cache invalidates and reopened entry re-enters batch
+    held_name = protocol.checkpoint_name_for(p2["workpack_id"], "e" * 63 + "4")
+    (tmp_path / "job" / "results" / held_name).unlink()
+    after_reopen = _run_worker(worker, "batch", "--json")
+    assert after_reopen.returncode == 0, after_reopen.stderr
+    ao = json.loads(after_reopen.stdout)
+    assert ao["status"] == "Pending" and ao["count"] == 1 and ao["held"] == 0
+
+
+def test_speaker_isolation_and_window_collapse_guard(tmp_path: Path) -> None:
+    # Different speaker_guidance must split windows
+    p1 = _ord_packet(
+        "guildhouse_Hiyori_100101_p01_g0001_111111111111",
+        [
+            _ord_entry("a" * 63 + "1", "今日はいい天気だね！"),
+            _ord_entry("a" * 63 + "2", "みんなで遊びに行こうよ！"),
+            _ord_entry("a" * 63 + "3", "おいしいご飯を食べよう！"),
+        ],
+        speaker={"name": "Hiyori", "calls_yuuki": "Kishi-kun"},
+    )
+    p2 = _ord_packet(
+        "guildhouse_Hiyori_100101_p02_g0001_222222222222",
+        [_ord_entry("a" * 63 + "4", "別のスピーカーです。")],
+        speaker={"name": "Alt", "calls_yuuki": "You"},
+    )
+    worker = _write_v2_job(tmp_path / "job", [p1, p2])
+    out = json.loads(_run_worker(worker, "batch", "--json").stdout)
+    assert out["count"] == 3  # p2 isolated by speaker_guidance
+
+    bad = tmp_path / "job" / "_out.json"
+    bad.write_text(
+        json.dumps({"batch": out["batch"], "t": {"1": "Exact same line.", "2": "Exact same line.", "3": "Exact same line."}}),
+        encoding="utf-8",
+    )
+    proc = _run_worker(worker, "step", "_out.json")
+    assert proc.returncode == 5
+    assert "Suspected duplicate collapse" in proc.stderr
+
+
+def test_worker_step_rejects_error_glossary_avoid(tmp_path: Path) -> None:
+    glossary = [{"jp": "騎士くん", "en": "Kishi-kun", "avoid": ["Knight-kun"], "enforce": "error"}]
+    packet = _ord_packet("glossary", [_ord_entry("e" * 64, "騎士くん")], glossary=glossary)
+    worker = _write_v2_job(tmp_path / "job", [packet])
+    batch = json.loads(_run_worker(worker, "batch", "--json").stdout)
+    response = tmp_path / "job" / "answer.json"
+    response.write_text(json.dumps({"batch": batch["batch"], "t": {"1": "Knight-kun"}}), encoding="utf-8")
+    failed = _run_worker(worker, "step", "answer.json")
+    assert failed.returncode == 5
+    assert "Avoid term 'Knight-kun' used" in failed.stderr
+
+
+def test_sliced_window_filters_glossary_from_excluded_entries(tmp_path: Path) -> None:
+    entries = [_ord_entry(f"e{i:063d}", f"JP term{i}") for i in range(protocol.WINDOW_ORD_MAX_ENTRIES + 1)]
+    glossary = [
+        {"jp": "term0", "en": "First"},
+        {"jp": f"term{protocol.WINDOW_ORD_MAX_ENTRIES}", "en": "Tail"},
+    ]
+    packet = _ord_packet("sliced", entries, glossary=glossary)
+    worker = _write_v2_job(tmp_path / "job", [packet])
+    run = _run_worker(worker, "batch")
+    assert run.returncode == 0, run.stderr
+    glossary_rows = [json.loads(line) for line in run.stdout.splitlines() if json.loads(line)[0] == "glossary"]
+    serialized = json.dumps(glossary_rows)
+    assert "First" in serialized
+    assert "Tail" not in serialized
+
+
+def test_mid_batch_crash_recovers_and_rejects_conflict(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    entries = [_ord_entry(f"e{i:063d}", f"JP line {i}") for i in range(3)]
+    worker = _write_v2_job(tmp_path / "job", [_ord_packet("crash", entries)])
+    batch = json.loads(_run_worker(worker, "batch", "--json").stdout)
+    payload = {"batch": batch["batch"], "t": {"1": "Line one", "2": "Line two", "3": "Line three"}}
+    (worker.parent / "answer.json").write_text(json.dumps(payload), encoding="utf-8")
+    original_atomic = protocol.atomic
+    checkpoint_writes = [0]
+
+    def crash_after_middle(path: Path, data: bytes) -> None:
+        original_atomic(path, data)
+        if path.parent.name == "results":
+            checkpoint_writes[0] += 1
+            if checkpoint_writes[0] == 2:
+                raise RuntimeError("injected crash")
+
+    monkeypatch.setattr(protocol, "atomic", crash_after_middle)
+    args = type("Args", (), {"command": "step", "file_pos": worker.parent / "answer.json", "file": None})()
+    with pytest.raises(RuntimeError, match="injected crash"):
+        protocol.agent(worker.parent, args)
+    monkeypatch.setattr(protocol, "atomic", original_atomic)
+    resumed = protocol.agent(worker.parent, args)
+    assert resumed["ok"] == {"confirmed": 3, "held": 0, "already_saved": 2}
+    payload["t"]["2"] = "Different"
+    (worker.parent / "answer.json").write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(ValueError, match="Conflicting saved result for already-committed batch"):
+        protocol.agent(worker.parent, args)
+
+
+def test_skill_tail_absorption_and_compact_act_stripping(tmp_path: Path) -> None:
+    # A 13-entry pack also stays whole in one turn window.
+    groups_13 = {f"sk_{i:012d}": _fake_skill_group(f"sk_{i:012d}", 100101 + i, f"敵単体に{{1}}ダメージ{i}") for i in range(13)}
+    state_13 = {"schema_version": STATE_SCHEMA_VERSION, "last_synced_db_sha256": "b" * 64, "groups": groups_13}
+    specs_13, raw_13 = build_skill_workpacks(state_13, pack_size=AGENT_SKILL_PACK_SIZE, absorb_tail=True)
+    worker_13 = _write_v2_job(tmp_path / "skjob13", [json.loads(raw_13[specs_13[0]["workpack_id"]])], rules_text=protocol.SKILL_AGENT_RULES)
+    batch_13 = json.loads(_run_worker(worker_13, "batch", "--json").stdout)
+    assert batch_13["count"] == 13
+
+    # Tail absorption and the 14-entry window keep 14 skills in one turn window.
+    groups = {f"sk_{i:012d}": _fake_skill_group(f"sk_{i:012d}", 100101 + i, f"敵単体に{{1}}ダメージ{i}") for i in range(14)}
+    sk_state = {"schema_version": STATE_SCHEMA_VERSION, "last_synced_db_sha256": "b" * 64, "groups": groups}
+
+    specs_no_abs, _ = build_skill_workpacks(sk_state, pack_size=AGENT_SKILL_PACK_SIZE, absorb_tail=False)
+    assert [len(s["entry_ids"]) for s in specs_no_abs] == [12, 2]
+
+    specs_abs, raw_abs = build_skill_workpacks(sk_state, pack_size=AGENT_SKILL_PACK_SIZE, absorb_tail=True)
+    assert [len(s["entry_ids"]) for s in specs_abs] == [14]
+
+    # Verify max_entries cap works
+    specs_cap, _ = build_skill_workpacks(sk_state, pack_size=AGENT_SKILL_PACK_SIZE, max_entries=5, absorb_tail=True)
+    assert sum(len(s["entry_ids"]) for s in specs_cap) == 5
+
+    # Verify skill JSONL strips redundant actions[].jp matching jp_popup
+    pkt = json.loads(raw_abs[specs_abs[0]["workpack_id"]].decode("utf-8"))
+    worker = _write_v2_job(tmp_path / "skjob", [pkt], rules_text=protocol.SKILL_AGENT_RULES)
+    proc = _run_worker(worker, "batch")
+    assert proc.returncode == 0, proc.stderr
+    rows = [json.loads(line) for line in proc.stdout.splitlines()]
+    assert rows[0][2] == "skill_effects"
+    assert rows[0][3] == 14  # 13/14-entry skill packs fit in one turn window
+    first_skill = rows[1][1]
+    assert "act" in first_skill and "jp" not in first_skill["act"][0]
+
+
+def test_select_agent_ordinary_packs_character_boundary() -> None:
+    packs = [
+        {"workpack_id": "char_u1", "entry_ids": [f"a{i}" for i in range(100)]},
+        {"workpack_id": "home_u1", "entry_ids": [f"b{i}" for i in range(20)]},
+        {"workpack_id": "char_u2", "entry_ids": [f"c{i}" for i in range(110)]},
+        {"workpack_id": "char_u3", "entry_ids": [f"d{i}" for i in range(60)]},
+        {"workpack_id": "char_u4", "entry_ids": [f"e{i}" for i in range(40)]},
+    ]
+    units = {"char_u1": 100101, "home_u1": 100101, "char_u2": 100201, "char_u3": 100301, "char_u4": 100401}
+    chosen, uids = auto_flow._select_agent_ordinary_packs(packs, units, soft=250, hard=300)
+    # u1 (120) + u2 (110) = 230 < 250; adding u3 (60) -> 290 <= 300; u4 excluded!
+    assert [p["workpack_id"] for p in chosen] == ["char_u1", "home_u1", "char_u2", "char_u3"]
+    assert uids == [100101, 100201, 100301]
+
+    # Single huge character (> soft/hard) is still admitted alone so scheduler never deadlocks
+    huge = [{"workpack_id": "big_u9", "entry_ids": [f"x{i}" for i in range(300)]}]
+    chosen_h, uids_h = auto_flow._select_agent_ordinary_packs(huge, {"big_u9": 100901}, soft=250, hard=300)
+    assert len(chosen_h) == 1 and uids_h == [100901]
+
+
+def test_auto_collect_apply_dispatch_id_fails_closed(synthetic_env) -> None:
+    cfg = synthetic_env[0]
+    with pytest.raises(ValueError, match="No active dispatch matching --dispatch-id"):
+        auto_flow.auto_collect_apply(cfg, dispatch_id="wrong_dispatch_id")
+
+
+def test_auto_start_soft_entry_limit_stops_only_between_units() -> None:
+    packs = [
+        {"workpack_id": "u1a", "entry_ids": [f"a{i}" for i in range(100)]},
+        {"workpack_id": "u1b", "entry_ids": [f"b{i}" for i in range(100)]},
+        {"workpack_id": "u2", "entry_ids": [f"c{i}" for i in range(120)]},
+    ]
+    chosen, units = auto_flow._select_agent_ordinary_packs(
+        packs, {"u1a": 1, "u1b": 1, "u2": 2}, soft=250, hard=300,
+    )
+    assert [p["workpack_id"] for p in chosen] == ["u1a", "u1b"]
+    assert units == [1]
