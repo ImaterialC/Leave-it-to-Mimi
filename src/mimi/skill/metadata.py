@@ -85,14 +85,28 @@ def format_const_number(val: float) -> str:
     return f"{val:g}"
 
 
-def infer_verified_constant_value(occ) -> tuple[str, str] | None:
-    """Detect verified non-scaling {0} DB constant values (shared by reconstruct.py and metadata.py).
-
-    Returns (formatted_value, basis) or None. Used as an informational hint in action facts and
-    reference verification; never alters regex capture emission so rules remain balance-patch safe.
-    """
-    if str(occ.get("level_up_disp_raw") or "").strip():
+def _verified_positive_int(val) -> str | None:
+    if val is None or isinstance(val, bool) or not isinstance(val, (int, float)):
         return None
+    fval = float(val)
+    if fval <= 0.0 or not fval.is_integer():
+        return None
+    return format_const_number(fval)
+
+
+def infer_verified_constant_value(occ) -> tuple[str, str] | None:
+    """Detect empirically verified non-scaling integer {0} DB constant values.
+
+    Returns (formatted_value, basis) or None. Shared by reconstruct.py, metadata.py,
+    and state.py upstream constant folding. Only covers action_types whose zero-scaling
+    {0} formula is empirically verified against MasterDB and PriconneRe-TL:
+    - action_type 10 (buff/debuff): v2 + v3 * lv -> v2 when v3 == 0
+    - action_type 16 (TP change): v1 + v2 * lv -> v1 when v2 == 0
+    - action_type 38 (aura field): v1 + v2 * lv -> v1 when v2 == 0
+    - action_type 72 (damage cut %): v1 + v2 * lv -> v1 when v2 == 0
+    - action_type 96 (TP regen field): v1 + v2 * lv -> v1 when v2 == 0
+    Non-integer values (e.g. Miyako's 30.1 evasion) are intentionally excluded.
+    """
     params = occ.get("action_params")
     if not isinstance(params, dict):
         return None
@@ -100,10 +114,26 @@ def infer_verified_constant_value(occ) -> tuple[str, str] | None:
     v1 = params.get("action_value_1")
     v2 = params.get("action_value_2")
     v3 = params.get("action_value_3")
-    if at == 16 and v2 == 0.0 and v1 is not None:
-        return format_const_number(float(v1)), "type16_tp_zero_scale_v1"
-    if at == 10 and v3 == 0.0 and v2 is not None:
-        return format_const_number(float(v2)), "type10_buff_zero_scale_v2"
+    if at == 10 and v3 == 0.0:
+        formatted = _verified_positive_int(v2)
+        if formatted is not None:
+            return formatted, "type10_buff_zero_scale_v2"
+    elif at == 16 and v2 == 0.0:
+        formatted = _verified_positive_int(v1)
+        if formatted is not None:
+            return formatted, "type16_tp_zero_scale_v1"
+    elif at == 38 and v2 == 0.0:
+        formatted = _verified_positive_int(v1)
+        if formatted is not None:
+            return formatted, "type38_aura_field_zero_scale_v1"
+    elif at == 72 and v2 == 0.0:
+        formatted = _verified_positive_int(v1)
+        if formatted is not None:
+            return formatted, "type72_dmg_cut_zero_scale_v1"
+    elif at == 96 and v2 == 0.0:
+        formatted = _verified_positive_int(v1)
+        if formatted is not None:
+            return formatted, "type96_tp_field_zero_scale_v1"
     return None
 
 

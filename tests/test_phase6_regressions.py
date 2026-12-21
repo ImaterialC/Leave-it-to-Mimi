@@ -131,9 +131,9 @@ def test_dotnet_literal_escape_and_skill_number_regex_rules() -> None:
     assert parsed.kind == "regex"
     assert parsed.decoded_value == "Hit $1 and ${1}9"
     assert re.search(r"\\1", parsed.decoded_key)
-    assert SKILL_NUMBER_CAPTURE == r"(\d+(?:\.\d+)?)"
+    assert SKILL_NUMBER_CAPTURE == r"(\d+)"
     assert re.fullmatch(SKILL_NUMBER_CAPTURE, "1234")
-    assert re.fullmatch(SKILL_NUMBER_CAPTURE, "12.5")
+    assert not re.fullmatch(SKILL_NUMBER_CAPTURE, "12.5")
     assert not re.fullmatch(SKILL_NUMBER_CAPTURE, "1,234")
     multiline = build_skill_action_regex("Line 1\nLine {0}", "Line")
     assert multiline is not None

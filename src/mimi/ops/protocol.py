@@ -97,7 +97,7 @@ Translate each skill popup into clean English battle-skill format:
 - If `cast_time` / `cast` is provided, start with `Cast time: <cast_time>s.` on line 1 (omit if not provided or listed in `omitted_disputed`). Use a single `\\n` (not `\\n\\n`) directly after `Cast time: <cast_time>s.` before a conditional heading (`Cast time: 1.05s.\\nIf ...:\\n►...`).
 - Prefix each effect bullet with `►` (one line per effect). Separate later conditional blocks from preceding `►` bullets with one blank line (`\\n\\nIf ...:\\n►...`).
 - Prefer standard PriconneRe-TL combat abbreviations: `P.DMG`, `M.DMG`, `P.ATK`, `M.ATK`, `P.DEF`, `M.DEF`, `P.CRIT`, `M.CRIT`.
-- Use `{1}`, `{2}`, ... ONLY for dynamic placeholders listed in `placeholders` / `ph` (keep ALL of them even when `actions[].const_value` shows a fixed DB value; NEVER write `$1` or `${1}`). Write static numbers from `actions` / `act` (durations, radii, ranges) literally (e.g., `12s`, `300 range`).
+- Use `{1}`, `{2}`, ... ONLY for dynamic placeholders listed in `placeholders` / `ph` (keep ALL listed placeholders even if `actions[].const_value` shows a fixed DB value; NEVER write `$1` or `${1}`). Write folded constant numbers already literal in `jp_popup` and static numbers from `actions` / `act` (durations, radii, ranges) literally (e.g., `12s`, `300 range`).
 """
 SKILL_GUIDE = SKILL_GUIDE_CORE + """- Use `id` (not `entry_id`) in output objects: `{"id":"<ID>","en":"<English>"}`.
 """

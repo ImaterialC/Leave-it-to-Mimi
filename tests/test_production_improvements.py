@@ -409,10 +409,10 @@ def test_drifted_human_stale_requeued_and_history_preserved(synthetic_env) -> No
 
 
 def test_skill_revamp_prior_en_inheritance_and_polish(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    # 1. Decimal capture + SKILL_GUIDE formatting checks
-    assert SKILL_NUMBER_CAPTURE == r"(\d+(?:\.\d+)?)"
+    # 1. Integer capture + SKILL_GUIDE formatting checks
+    assert SKILL_NUMBER_CAPTURE == r"(\d+)"
     assert re.fullmatch(SKILL_NUMBER_CAPTURE, "42")
-    assert re.fullmatch(SKILL_NUMBER_CAPTURE, "12.5")
+    assert not re.fullmatch(SKILL_NUMBER_CAPTURE, "12.5")
     assert "Cast time: 1.05s.\\nIf" in protocol.SKILL_GUIDE
     for abbr in ("P.DMG", "M.DMG", "P.ATK", "M.ATK", "P.DEF", "M.DEF", "P.CRIT", "M.CRIT"):
         assert abbr in protocol.SKILL_GUIDE

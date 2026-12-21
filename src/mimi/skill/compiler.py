@@ -190,6 +190,42 @@ def dotnet_replacement_to_en(replacement: str) -> str:
     return text.replace(sentinel, "$")
 
 
+def rewrite_skill_en_placeholders(
+    en_text: str,
+    old_capture_count: int,
+    folded_constants: dict[int, str],
+) -> str:
+    """Deterministically substitute folded {k} -> constant literal and renumber remaining {j} -> {1..K'}."""
+    if not isinstance(en_text, str) or not en_text.strip():
+        raise ValueError("Empty skill English text")
+    if not folded_constants:
+        return en_text
+    if old_capture_count <= 0:
+        raise ValueError("Invalid unfolded capture count")
+
+    expected_set = set(range(1, old_capture_count + 1))
+    if not set(folded_constants).issubset(expected_set):
+        raise ValueError("Folded capture index out of range")
+
+    found_indices = [int(m.group(1)) for m in _CAPTURE_PLACEHOLDER_RE.finditer(en_text)]
+    if set(found_indices) != expected_set:
+        raise ValueError("Existing EN placeholders do not match expected unfolded capture set")
+
+    mapping: dict[int, str] = {}
+    next_idx = 0
+    for old_idx in range(1, old_capture_count + 1):
+        if old_idx in folded_constants:
+            mapping[old_idx] = str(folded_constants[old_idx])
+        else:
+            next_idx += 1
+            mapping[old_idx] = f"{{{next_idx}}}"
+
+    return _CAPTURE_PLACEHOLDER_RE.sub(
+        lambda m: mapping[int(m.group(1))],
+        en_text,
+    )
+
+
 def build_skill_verification_cases(group_id: str, patterns_and_shapes: list[tuple[str, str, Shape]], en_text: str):
     """Build deterministic positive & negative verification cases for Python re + .NET run_batch."""
     cases = []

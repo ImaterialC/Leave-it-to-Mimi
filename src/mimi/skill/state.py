@@ -24,20 +24,24 @@ from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.ownership import MANAGED_ROOT
 
 from . import collisions, dotnet
+from .assembly import assemble_skill_popup
 from .compiler import (
     Shape,
     build_action_prompt_text,
     build_skill_prompt_text,
     dotnet_replacement_to_en,
+    rewrite_skill_en_placeholders,
     shape,
 )
 from .inventory import SkillInventoryResult, build_skill_inventory
-from .metadata import extract_skill_group_metadata
+from .metadata import extract_skill_group_metadata, infer_verified_constant_value
 from .provenance import resolve_safe_skill_output_dir, write_json_atomic
 
 STATE_SCHEMA_VERSION = 1
+CONSTANT_FOLDING_VERSION = 1
 BOOTSTRAP_ORIGIN = "mimi_managed_bootstrap"
 SKILL_STAMP_RE = re.compile(r"^//\s*mimi:sk=(sk_[0-9a-f]{12}):([0-9a-f]{16})\s*$")
+_NUM_CHAR_RE = re.compile(collisions.NUM)
 
 
 def _canonical_sha256(obj: Any) -> str:
@@ -67,13 +71,9 @@ def save_skill_state(path: Path, state: dict[str, Any]) -> None:
     write_json_atomic(path, state)
 
 
-def _group_ready_popups(inv: SkillInventoryResult) -> list[dict[str, Any]]:
-    """Collapse READY_FOR_1B popups into canonical lookup equivalence groups via union-find."""
-    ready = [p for p in inv.popups if p.get("assembly_status") == "READY_FOR_1B"]
-    if not ready:
-        return []
-
-    by_id = {str(p["popup_id"]): p for p in ready}
+def _cluster_popups(popups: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    """Group popups into canonical lookup equivalence clusters via union-find."""
+    by_id = {str(p["popup_id"]): p for p in popups}
     parent: dict[str, str] = {pid: pid for pid in by_id}
 
     def find(x: str) -> str:
@@ -90,7 +90,7 @@ def _group_ready_popups(inv: SkillInventoryResult) -> list[dict[str, Any]]:
             else:
                 parent[ra] = rb
 
-    owners, _buckets = collisions.index(ready)
+    owners, _buckets = collisions.index(popups)
     for _key, members in owners.items():
         pids = sorted(members.keys())
         for pid in pids[1:]:
@@ -99,6 +99,302 @@ def _group_ready_popups(inv: SkillInventoryResult) -> list[dict[str, Any]]:
     clusters: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for pid in sorted(by_id):
         clusters[find(pid)].append(by_id[pid])
+    return clusters
+
+
+def _tokenize_skeleton_runs(
+    orig_popup: dict[str, Any],
+    form: str,
+    fold_map: dict[tuple[str, str], str],
+) -> tuple[str, list[list[tuple[str, int]]], list[str]] | None:
+    """Split an original popup's lookup text into skeleton-aligned numeric/token runs."""
+    key = orig_popup.get(f"{form}_lookup_template")
+    if not key or (form == "retry" and orig_popup.get("retry_excluded")):
+        return None
+    pid = str(orig_popup["popup_id"])
+    parts: list[str] = []
+    occ_ids: list[str] = []
+    for o in orig_popup.get("occurrences", ()):
+        if o.get("visibility") != "VISIBLE":
+            continue
+        frag = o.get(f"normalized_{form}_fragment")
+        if frag is None:
+            continue
+        frag_s = str(frag)
+        if o.get("local_tokens") and "{0}" in frag_s:
+            oid = str(o["occurrence_id"])
+            oidx = len(occ_ids)
+            occ_ids.append(oid)
+            if (pid, oid) in fold_map:
+                frag_s = frag_s.replace("{0}", f"\x03{oidx}\x04")
+            else:
+                frag_s = frag_s.replace("{0}", f"\x01{oidx}\x02")
+        parts.append(frag_s)
+
+    marked = "".join(parts)
+    skel_chars: list[str] = []
+    runs: list[list[tuple[str, int]]] = []
+    cur_run: list[tuple[str, int]] = []
+    i = 0
+    n = len(marked)
+    while i < n:
+        ch = marked[i]
+        if ch in ("\x01", "\x03"):
+            end_ch = "\x02" if ch == "\x01" else "\x04"
+            j = marked.index(end_ch, i + 1)
+            oidx = int(marked[i + 1 : j])
+            cur_run.append(("FOLD" if ch == "\x03" else "DYN", oidx))
+            i = j + 1
+        elif _NUM_CHAR_RE.match(ch):
+            cur_run.append(("LIT", -1))
+            i += 1
+        else:
+            runs.append(cur_run)
+            cur_run = []
+            skel_chars.append(ch)
+            i += 1
+    runs.append(cur_run)
+    return "".join(skel_chars), runs, occ_ids
+
+
+def _materialize_folded_popup(
+    orig: dict[str, Any],
+    fold_map: dict[tuple[str, str], str],
+) -> dict[str, Any] | None:
+    """Apply active constant folds to one READY_FOR_1B popup and re-assemble lookup/captures."""
+    pid = str(orig["popup_id"])
+    has_fold = any(
+        o.get("visibility") == "VISIBLE" and (pid, str(o["occurrence_id"])) in fold_map
+        for o in orig.get("occurrences", ())
+    )
+    if not has_fold:
+        return dict(orig)
+
+    occs = [dict(o) for o in orig.get("occurrences", ())]
+    for o in occs:
+        if o.get("visibility") != "VISIBLE":
+            continue
+        cval = fold_map.get((pid, str(o["occurrence_id"])))
+        if cval is not None:
+            o["decoded_description"] = str(o["decoded_description"]).replace("{0}", cval)
+
+    assembled = assemble_skill_popup(occs)
+    if assembled["assembly_status"] != "READY_FOR_1B":
+        return None
+    lk = assembled["lookup"]
+    p2 = dict(orig)
+    p2.update(
+        {
+            "assembly_status": assembled["assembly_status"],
+            "hold_reasons": assembled["hold_reasons"],
+            "plate_count_after_fold": assembled["plate_count_after_fold"],
+            "initial_lookup_template": lk["initial_lookup_template"],
+            "initial_lookup_sha256": lk["initial_lookup_sha256"],
+            "retry_excluded": lk["retry_excluded"],
+            "retry_exclusion_reasons": lk["retry_exclusion_reasons"],
+            "retry_lookup_template": lk["retry_lookup_template"],
+            "retry_lookup_sha256": lk["retry_lookup_sha256"],
+            "has_lf_divergence": lk["has_lf_divergence"],
+            "predicted_lookup_form": lk["predicted_lookup_form"],
+            "predicted_lookup_template": lk["predicted_lookup_template"],
+            "predicted_lookup_sha256": lk["predicted_lookup_sha256"],
+            "lookup_hazards": lk["lookup_hazards"],
+            "captures": assembled["captures"],
+            "capture_layout_signature": assembled["capture_layout_signature"],
+            "unsupported_braces": assembled["unsupported_braces"],
+            "occurrences": occs,
+        }
+    )
+    try:
+        shape(p2, "initial")
+        if (
+            not p2["retry_excluded"]
+            and p2["retry_lookup_template"]
+            and p2["retry_lookup_template"] != p2["initial_lookup_template"]
+        ):
+            shape(p2, "retry")
+    except ValueError:
+        return None
+    return p2
+
+
+def fold_verified_constants_for_ready_popups(ready: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Fold verified non-scaling constant {0} values into literal numbers upstream of grouping.
+
+    Operates on shallow copies so SkillInventoryResult / Slice 1A/1B pins remain untouched.
+    Includes a slot-precise overlap guard: if folding a constant {0} creates a regex overlap
+    against a dynamic {0} in another popup on the same non-numeric skeleton (e.g. RF capped TP
+    vs pre-261 scaling TP, or constant buff vs scaling EX+ buff), only the conflicting slot(s)
+    are unfolded back to {0} so corpus-wide regex overlaps stay zero.
+    """
+    if not ready:
+        return []
+
+    orig_by_id: dict[str, dict[str, Any]] = {str(p["popup_id"]): p for p in ready}
+    raw_occ_to_cap: dict[str, dict[str, int]] = {}
+    raw_cap_count: dict[str, int] = {}
+    fold_map: dict[tuple[str, str], str] = {}
+
+    for p in ready:
+        pid = str(p["popup_id"])
+        o2c: dict[str, int] = {}
+        max_c = 0
+        for c in p.get("captures", ()):
+            cidx = int(c["capture_index"])
+            o2c.setdefault(str(c["occurrence_id"]), cidx)
+            if cidx > max_c:
+                max_c = cidx
+        raw_occ_to_cap[pid] = o2c
+        raw_cap_count[pid] = max_c
+
+        for o in p.get("occurrences", ()):
+            if o.get("visibility") != "VISIBLE":
+                continue
+            toks = o.get("local_tokens") or ()
+            if not toks or not all(
+                isinstance(t, dict) and t.get("placeholder_key") == "0" and t.get("supported")
+                for t in toks
+            ):
+                continue
+            hit = infer_verified_constant_value(o)
+            if hit is not None:
+                fold_map[(pid, str(o["occurrence_id"]))] = hit[0]
+
+    folded: list[dict[str, Any]] = [dict(p) for p in ready]
+    for _ in range(8):
+        if not fold_map:
+            folded = [dict(p) for p in ready]
+            break
+
+        invalid_pids: set[str] = set()
+        trial: list[dict[str, Any]] = []
+        for p in ready:
+            mat = _materialize_folded_popup(p, fold_map)
+            if mat is None:
+                invalid_pids.add(str(p["popup_id"]))
+                trial.append(dict(p))
+            else:
+                trial.append(mat)
+        if invalid_pids:
+            for k in [k for k in fold_map if k[0] in invalid_pids]:
+                fold_map.pop(k, None)
+            continue
+
+        folded = trial
+        clusters = _cluster_popups(folded)
+
+        pattern_to_cid: dict[str, str] = {}
+        shape_by_pattern: dict[str, Shape] = {}
+        form_by_pattern: dict[str, str] = {}
+        skel_buckets: dict[str, set[str]] = defaultdict(set)
+        for cid, mems in clusters.items():
+            rep = mems[0]
+            for form in ("initial", "retry"):
+                if form == "retry" and (
+                    rep["retry_excluded"]
+                    or not rep["retry_lookup_template"]
+                    or rep["retry_lookup_template"] == rep["initial_lookup_template"]
+                ):
+                    continue
+                sh = shape(rep, form)
+                pat = sh.pattern()
+                pattern_to_cid[pat] = cid
+                shape_by_pattern[pat] = sh
+                form_by_pattern[pat] = form
+                skel = re.sub(collisions.NUM, "", "".join(sh.literals))
+                skel_buckets[skel].add(pat)
+
+        to_unfold: set[tuple[str, str]] = set()
+        for pats in skel_buckets.values():
+            if len(pats) < 2:
+                continue
+            pat_list = sorted(pats)
+            for i, pa in enumerate(pat_list):
+                ga = pattern_to_cid[pa]
+                for pb in pat_list[i + 1 :]:
+                    gb = pattern_to_cid[pb]
+                    if ga == gb:
+                        continue
+                    samples = collisions.probes(shape_by_pattern[pa], shape_by_pattern[pb])
+                    if samples is None:
+                        continue
+                    ra = re.compile(pa)
+                    rb = re.compile(pb)
+                    if not any(ra.search(s) and rb.search(s) for s in samples):
+                        continue
+
+                    pair_unfolded: set[tuple[str, str]] = set()
+                    form_a = form_by_pattern[pa]
+                    form_b = form_by_pattern[pb]
+                    rm_a = _tokenize_skeleton_runs(orig_by_id[str(clusters[ga][0]["popup_id"])], form_a, fold_map)
+                    rm_b = _tokenize_skeleton_runs(orig_by_id[str(clusters[gb][0]["popup_id"])], form_b, fold_map)
+                    if rm_a is not None and rm_b is not None and len(rm_a[1]) == len(rm_b[1]):
+                        for run_idx, (ra_toks, rb_toks) in enumerate(zip(rm_a[1], rm_b[1], strict=True)):
+                            a_dyn = any(k == "DYN" for k, _ in ra_toks)
+                            b_dyn = any(k == "DYN" for k, _ in rb_toks)
+                            a_fold = any(k == "FOLD" for k, _ in ra_toks)
+                            b_fold = any(k == "FOLD" for k, _ in rb_toks)
+                            if a_dyn and b_fold:
+                                for m in clusters[gb]:
+                                    mpid = str(m["popup_id"])
+                                    rm_m = _tokenize_skeleton_runs(orig_by_id[mpid], form_b, fold_map)
+                                    if rm_m is not None and run_idx < len(rm_m[1]):
+                                        for k, oidx in rm_m[1][run_idx]:
+                                            if k == "FOLD":
+                                                pair_unfolded.add((mpid, rm_m[2][oidx]))
+                            if b_dyn and a_fold:
+                                for m in clusters[ga]:
+                                    mpid = str(m["popup_id"])
+                                    rm_m = _tokenize_skeleton_runs(orig_by_id[mpid], form_a, fold_map)
+                                    if rm_m is not None and run_idx < len(rm_m[1]):
+                                        for k, oidx in rm_m[1][run_idx]:
+                                            if k == "FOLD":
+                                                pair_unfolded.add((mpid, rm_m[2][oidx]))
+
+                    if not pair_unfolded:
+                        for cid in (ga, gb):
+                            for m in clusters[cid]:
+                                mpid = str(m["popup_id"])
+                                for o in orig_by_id[mpid].get("occurrences", ()):
+                                    key = (mpid, str(o["occurrence_id"]))
+                                    if key in fold_map:
+                                        pair_unfolded.add(key)
+                    to_unfold.update(pair_unfolded)
+
+        if not to_unfold:
+            break
+        for k in to_unfold:
+            fold_map.pop(k, None)
+
+    for p2 in folded:
+        pid = str(p2["popup_id"])
+        orig = orig_by_id[pid]
+        p2["_raw_initial_lookup_sha256"] = str(orig["initial_lookup_sha256"])
+        p2["_raw_retry_lookup_sha256"] = (
+            str(orig["retry_lookup_sha256"] or "") if not orig["retry_excluded"] else ""
+        )
+        p2["_raw_retry_lookup_sha256_raw"] = orig["retry_lookup_sha256"]
+        p2["_raw_capture_count"] = raw_cap_count[pid]
+        fmap: dict[int, str] = {}
+        o2c = raw_occ_to_cap[pid]
+        for o in orig.get("occurrences", ()):
+            oid = str(o["occurrence_id"])
+            cval = fold_map.get((pid, oid))
+            if cval is not None and oid in o2c:
+                fmap[o2c[oid]] = cval
+        p2["_folded_capture_map"] = fmap
+
+    return folded
+
+
+def _group_ready_popups(inv: SkillInventoryResult) -> list[dict[str, Any]]:
+    """Fold verified constants, then collapse READY_FOR_1B popups into canonical lookup groups."""
+    ready = [p for p in inv.popups if p.get("assembly_status") == "READY_FOR_1B"]
+    if not ready:
+        return []
+
+    folded_ready = fold_verified_constants_for_ready_popups(ready)
+    clusters = _cluster_popups(folded_ready)
 
     groups: list[dict[str, Any]] = []
     for members in clusters.values():
@@ -157,32 +453,63 @@ def _group_ready_popups(inv: SkillInventoryResult) -> list[dict[str, Any]]:
         skill_ids = sorted({int(m["skill_id"]) for m in members})
         popup_ids = [str(m["popup_id"]) for m in members]
 
-        groups.append(
-            {
-                "group_id": group_id,
-                "initial_lookup_template": init_tpl,
-                "initial_lookup_sha256": init_sha,
-                "retry_lookup_template": retry_tpl,
-                "retry_lookup_sha256": retry_sha,
-                "retry_excluded": bool(rep["retry_excluded"]),
-                "group_content_sha256": group_content_sha,
-                "owner_units": owner_units,
-                "unit_names": unit_names_by_id,
-                "skill_ids": skill_ids,
-                "popup_ids": popup_ids,
-                "primary_unit_id": owner_units[0],
-                "slot_name": str(rep["slot_name"]),
-                "skill_name_jp": str(rep.get("skill_name_jp") or ""),
-                "skill_desc_jp": str(rep.get("skill_desc_jp") or ""),
-                "jp_popup": jp_popup,
-                "placeholders": placeholders,
-                "capture_count": len(placeholders),
-                "cast_time": facts["cast_time"],
-                "actions": lean_actions,
-                "omitted_disputed": facts["omitted_disputed"],
-                "compile_patterns": patterns,
-            }
-        )
+        group_rec: dict[str, Any] = {
+            "group_id": group_id,
+            "initial_lookup_template": init_tpl,
+            "initial_lookup_sha256": init_sha,
+            "retry_lookup_template": retry_tpl,
+            "retry_lookup_sha256": retry_sha,
+            "retry_excluded": bool(rep["retry_excluded"]),
+            "group_content_sha256": group_content_sha,
+            "owner_units": owner_units,
+            "unit_names": unit_names_by_id,
+            "skill_ids": skill_ids,
+            "popup_ids": popup_ids,
+            "primary_unit_id": owner_units[0],
+            "slot_name": str(rep["slot_name"]),
+            "skill_name_jp": str(rep.get("skill_name_jp") or ""),
+            "skill_desc_jp": str(rep.get("skill_desc_jp") or ""),
+            "jp_popup": jp_popup,
+            "placeholders": placeholders,
+            "capture_count": len(placeholders),
+            "cast_time": facts["cast_time"],
+            "actions": lean_actions,
+            "omitted_disputed": facts["omitted_disputed"],
+            "compile_patterns": patterns,
+        }
+
+        # Attach transient upgrade metadata when every member had an identical unfolded template & fold map
+        raw_pairs = {
+            (str(m["_raw_initial_lookup_sha256"]), str(m["_raw_retry_lookup_sha256"]))
+            for m in members
+        }
+        raw_caps = {int(m["_raw_capture_count"]) for m in members}
+        fold_maps = {tuple(sorted(m["_folded_capture_map"].items())) for m in members}
+        if len(raw_pairs) == 1 and len(raw_caps) == 1 and len(fold_maps) == 1:
+            raw_init_sha, raw_retry_sha = next(iter(raw_pairs))
+            raw_fmap = dict(next(iter(fold_maps)))
+            if raw_fmap:
+                raw_key_sha = _canonical_sha256({"initial": raw_init_sha, "retry": raw_retry_sha})
+                raw_content_sha = _canonical_sha256(
+                    [
+                        {
+                            "popup_id": m["popup_id"],
+                            "content_sha256": m["content_sha256"],
+                            "skill_desc_jp": m.get("skill_desc_jp", ""),
+                            "initial_lookup_sha256": m["_raw_initial_lookup_sha256"],
+                            "retry_lookup_sha256": m["_raw_retry_lookup_sha256_raw"],
+                        }
+                        for m in members
+                    ]
+                )
+                group_rec["_fold_upgrade"] = {
+                    "raw_group_id": f"sk_{raw_key_sha[:12]}",
+                    "raw_group_content_sha256": raw_content_sha,
+                    "raw_capture_count": next(iter(raw_caps)),
+                    "folded_capture_map": raw_fmap,
+                }
+
+        groups.append(group_rec)
 
     groups.sort(key=lambda g: (len(g["owner_units"]) > 1, g["primary_unit_id"], g["skill_ids"][0], g["group_id"]))
     return groups
@@ -258,6 +585,7 @@ def sync_skill_state(
         not force
         and existing is not None
         and existing.get("last_synced_db_sha256") == db_sha
+        and existing.get("constant_folding_version") == CONSTANT_FOLDING_VERSION
         and existing.get("groups")
     ):
         refreshed = _refresh_cached_skill_patterns(existing)
@@ -335,8 +663,13 @@ def sync_skill_state(
                 skill_hits[ogid] = (prev_rec, old_en, (cur[2] + 1) if cur else 1)
         return _pick_best(skill_hits)
 
+    from .workflow import _check_global_skill_collisions, compile_group_en_from_state_record
+
     seen_ids: set[str] = set()
-    for g in fresh_groups:
+    upgrade_candidates: dict[str, tuple[str, dict[str, Any], str, dict[str, Any]]] = {}
+    for raw_g in fresh_groups:
+        fold_upgrade = raw_g.get("_fold_upgrade")
+        g = {k: v for k, v in raw_g.items() if not k.startswith("_")}
         gid = g["group_id"]
         seen_ids.add(gid)
         prev = old_groups.get(gid)
@@ -407,6 +740,36 @@ def sync_skill_state(
                 revamp_prior_en = str(prev.get("en_text") or prev.get("prior_en") or "").strip()
             if not revamp_prior_en:
                 revamp_prior_en = _find_revamp_prior_en(g)
+
+            # Safe deterministic 1-to-1 upgrade for VERIFIED groups whose only change is constant folding
+            if isinstance(fold_upgrade, dict):
+                old_gid = str(fold_upgrade.get("raw_group_id") or "")
+                old_prev = old_groups.get(old_gid)
+                if (
+                    old_prev is not None
+                    and old_gid not in fresh_ids
+                    and not old_prev.get("removed")
+                    and str(old_prev.get("status") or "") == "VERIFIED"
+                    and str(old_prev.get("origin") or "").strip()
+                    and str(old_prev.get("en_text") or "").strip()
+                    and list(old_prev.get("popup_ids") or []) == list(g["popup_ids"])
+                    and str(old_prev.get("group_content_sha256") or "") == str(fold_upgrade.get("raw_group_content_sha256") or "")
+                    and old_prev.get("cast_time") == g.get("cast_time")
+                    and list(old_prev.get("omitted_disputed") or []) == list(g.get("omitted_disputed") or [])
+                    and int(old_prev.get("capture_count", -1)) == int(fold_upgrade.get("raw_capture_count", -2))
+                ):
+                    try:
+                        upgraded_en = rewrite_skill_en_placeholders(
+                            str(old_prev["en_text"]),
+                            int(fold_upgrade["raw_capture_count"]),
+                            dict(fold_upgrade["folded_capture_map"]),
+                        )
+                        comp = compile_group_en_from_state_record(g, upgraded_en)
+                        if comp["cases"] and all(c["python_ok"] for c in comp["cases"]):
+                            upgrade_candidates[gid] = (old_gid, old_prev, upgraded_en, comp)
+                    except ValueError:
+                        pass
+
             merged = {
                 **g,
                 "status": "STALE" if revamp_prior_en else "PENDING",
@@ -422,15 +785,64 @@ def sync_skill_state(
             }
         new_groups[gid] = merged
 
+    # Batch-verify safe deterministic VERIFIED upgrades against collision checks and .NET Regex
+    upgraded_old_gids: set[str] = set()
+    if upgrade_candidates:
+        col_errors = _check_global_skill_collisions(
+            {"groups": new_groups},
+            {gid: info[3]["compiled_rules"] for gid, info in upgrade_candidates.items()},
+        )
+        for bad_gid in col_errors:
+            upgrade_candidates.pop(bad_gid, None)
+
+        all_upgrade_cases = [c for info in upgrade_candidates.values() for c in info[3]["cases"]]
+        dotnet_passed_ids: set[str] = set()
+        if all_upgrade_cases:
+            try:
+                batch = dotnet.run_batch(all_upgrade_cases, progress=progress)
+                for c, row in zip(all_upgrade_cases, batch["rows"], strict=True):
+                    ok = bool(c["python_ok"])
+                    if c["groups"] is None:
+                        ok = ok and (not row["success"])
+                    else:
+                        ok = (
+                            ok
+                            and row["success"]
+                            and row["index"] == 0
+                            and row["length"] == len(c["text"].encode("utf-16le")) // 2
+                            and row["groups"] == c["groups"]
+                            and row["value"] == c["expected"]
+                        )
+                    if ok:
+                        dotnet_passed_ids.add(str(c["id"]))
+            except (ValueError, OSError, Exception):
+                dotnet_passed_ids = set()
+
+        for gid, (old_gid, old_prev, upgraded_en, comp) in upgrade_candidates.items():
+            cases = comp["cases"]
+            if cases and all(str(c["id"]) in dotnet_passed_ids for c in cases):
+                target = new_groups[gid]
+                target["status"] = "VERIFIED"
+                target["en_text"] = upgraded_en
+                target["prior_en"] = str(old_prev.get("prior_en") or "")
+                target["compiled_rules"] = comp["compiled_rules"]
+                target["origin"] = str(old_prev.get("origin") or "")
+                target["truth_version"] = truth_ver
+                target["derived_db_sha256"] = db_sha
+                target["hold_reason"] = ""
+                target["updated_at"] = now
+                upgraded_old_gids.add(old_gid)
+
     # Retain removed entries with prior translations marked removed=True so history is preserved without exporting
     for gid, prev in old_groups.items():
-        if gid not in seen_ids and (prev.get("en_text") or prev.get("prior_en")):
+        if gid not in seen_ids and gid not in upgraded_old_gids and (prev.get("en_text") or prev.get("prior_en")):
             archived = dict(prev)
             archived["removed"] = True
             new_groups[gid] = archived
 
     state: dict[str, Any] = {
         "schema_version": STATE_SCHEMA_VERSION,
+        "constant_folding_version": CONSTANT_FOLDING_VERSION,
         "last_synced_db_sha256": db_sha,
         "truth_version": truth_ver,
         "derived_db_path": str(cfg.derived_db_path),
@@ -446,6 +858,7 @@ def sync_skill_state(
         },
         "groups": new_groups,
     }
+    _refresh_cached_skill_patterns(state)
     recompute_skill_summary(state)
     save_skill_state(path, state)
     return state, True
