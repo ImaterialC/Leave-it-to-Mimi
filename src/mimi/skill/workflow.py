@@ -103,7 +103,7 @@ def _match_skill_glossary(
         item = {"jp": term.jp, "en": term.preferred_en}
         if term.avoid:
             item["avoid"] = list(term.avoid)
-        if term.enforce == "hard":
+        if term.enforce == "error":
             item["enforce"] = True
         if term.notes:
             item["notes"] = str(term.notes)[:180]

@@ -174,7 +174,11 @@ def load_config(
     if local_file.is_file():
         data = _deep_merge(data, json.loads(local_file.read_text(encoding="utf-8")))
 
-    if config_path is not None and config_path.is_file():
+    if config_path is not None:
+        if not config_path.is_file():
+            raise FileNotFoundError(
+                f"Explicit --config file not found or not a regular file: {config_path}"
+            )
         data = _deep_merge(data, json.loads(config_path.read_text(encoding="utf-8")))
 
     env_map = {
@@ -270,6 +274,11 @@ def load_config(
             rhs_fields=tuple(item.strip() for item in raw_rhs),
         )
 
+    def _require_int_setting(raw: Any, name: str, *, minimum: int = 1) -> int:
+        if type(raw) is bool or not isinstance(raw, int) or raw < minimum:
+            raise ValueError(f"{name} must be an integer >= {minimum}")
+        return int(raw)
+
     return MimiConfig(
         project_root=root,
         derived_db_path=_resolve_path(root, data.get("derived_db_path", "master_cdb_derived.db"))
@@ -300,19 +309,35 @@ def load_config(
         include_skill_action_literals=raw_inc_sa_literals,
         newline_strip=newline_strip,
         split=SplitConfig(
-            max_entries_per_batch=int(split_raw.get("max_entries_per_batch", 80)),
-            max_jp_chars_per_batch=int(split_raw.get("max_jp_chars_per_batch", 6000)),
-            max_terms_per_batch=int(split_raw.get("max_terms_per_batch", 60)),
+            max_entries_per_batch=_require_int_setting(
+                split_raw.get("max_entries_per_batch", 80), "split.max_entries_per_batch",
+            ),
+            max_jp_chars_per_batch=_require_int_setting(
+                split_raw.get("max_jp_chars_per_batch", 6000), "split.max_jp_chars_per_batch",
+            ),
+            max_terms_per_batch=_require_int_setting(
+                split_raw.get("max_terms_per_batch", 60), "split.max_terms_per_batch",
+            ),
         ),
         validation=ValidationConfig(
-            max_dialogue_line_chars=int(val_raw.get("max_dialogue_line_chars", 65)),
-            max_dialogue_lines=int(val_raw.get("max_dialogue_lines", 3)),
-            max_ui_label_chars=int(val_raw.get("max_ui_label_chars", 80)),
+            max_dialogue_line_chars=_require_int_setting(
+                val_raw.get("max_dialogue_line_chars", 65), "validation.max_dialogue_line_chars",
+            ),
+            max_dialogue_lines=_require_int_setting(
+                val_raw.get("max_dialogue_lines", 3), "validation.max_dialogue_lines",
+            ),
+            max_ui_label_chars=_require_int_setting(
+                val_raw.get("max_ui_label_chars", 80), "validation.max_ui_label_chars",
+            ),
         ),
         ops=ops,
         runner=RunnerConfig(
-            timeout_seconds=int(run_raw.get("timeout_seconds", 120)),
-            max_repair_rounds=int(run_raw.get("max_repair_rounds", 1)),
+            timeout_seconds=_require_int_setting(
+                run_raw.get("timeout_seconds", 120), "runner.timeout_seconds",
+            ),
+            max_repair_rounds=_require_int_setting(
+                run_raw.get("max_repair_rounds", 1), "runner.max_repair_rounds", minimum=0,
+            ),
             agent_cli_cmd=str(run_raw.get("agent_cli_cmd", "")),
         ),
     )

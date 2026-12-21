@@ -134,7 +134,7 @@ _PROTECTED_JOB_FILES = frozenset({
 _COUNTS_CACHE_FILE = ".worker.counts.json"
 WINDOW_ORD_MAX_ENTRIES = 60
 WINDOW_ORD_MAX_JP_CHARS = 3500
-WINDOW_SKILL_MAX_ENTRIES = 12
+WINDOW_SKILL_MAX_ENTRIES = 14
 WINDOW_SKILL_MAX_JP_CHARS = 2500
 WINDOW_MAX_WIRE_BYTES = 12000
 WINDOW_MAX_GLOSSARY = 60
@@ -357,7 +357,7 @@ def _check_glossary_avoid(answer, glossary_terms):
     if not glossary_terms:
         return
     for term in glossary_terms:
-        if term.get("enforce") is not True:
+        if term.get("enforce") not in (True, "error"):
             continue
         preferred = str(term.get("en") or term.get("preferred_en") or "").casefold()
         for bad in term.get("avoid") or ():
@@ -749,42 +749,73 @@ def _results_dir_fingerprint(results):
     return digest(encode(rows))
 
 
-def _read_cache_doc(root, results, total_saved):
+def _read_raw_cache_doc(root):
     path = safe_path(root, _COUNTS_CACHE_FILE)
     if not path.is_file():
         return None
     try:
-        cached = decode(read(path, 64 * 1024))
+        cached = decode(read(path, 256 * 1024))
     except (OSError, ValueError):
+        return None
+    return cached if type(cached) is dict else None
+
+
+def _valid_batch_receipt(rec, *, require_slots=False):
+    if not (
+        type(rec) is dict
+        and type(rec.get("token")) is str
+        and type(rec.get("payload_sha")) is str
+        and type(rec.get("confirmed")) is int
+        and type(rec.get("held")) is int
+        and rec["confirmed"] >= 0
+        and 0 <= rec["held"] <= rec["confirmed"]
+    ):
+        return False
+    if require_slots:
+        slots = rec.get("slots")
+        if (
+            type(slots) is not list
+            or len(slots) != rec["confirmed"]
+            or any(
+                type(pair) is not list
+                or len(pair) != 2
+                or type(pair[0]) is not str
+                or type(pair[1]) is not str
+                for pair in slots
+            )
+        ):
+            return False
+    return True
+
+
+def _read_cache_doc(root, results, total_saved):
+    cached = _read_raw_cache_doc(root)
+    if cached is None:
         return None
     fp = _results_dir_fingerprint(results)
     if not (
-        type(cached) is dict
-        and cached.get("names_sha") == fp
+        cached.get("names_sha") == fp
         and cached.get("total") == total_saved
         and type(cached.get("held")) is int
         and 0 <= cached["held"] <= total_saved
     ):
         return None
     lb = cached.get("last_batch")
-    if lb is not None and not (
-        type(lb) is dict
-        and type(lb.get("token")) is str
-        and type(lb.get("payload_sha")) is str
-        and type(lb.get("confirmed")) is int
-        and type(lb.get("held")) is int
-        and lb["confirmed"] >= 0
-        and 0 <= lb["held"] <= lb["confirmed"]
-    ):
+    if lb is not None and not _valid_batch_receipt(lb):
+        return None
+    pb = cached.get("pending_batch")
+    if pb is not None and not _valid_batch_receipt(pb, require_slots=True):
         return None
     return cached
 
 
-def _write_cache_doc(root, results, total_saved, holds, *, last_batch=None):
+def _write_cache_doc(root, results, total_saved, holds, *, last_batch=None, pending_batch=None):
     fp = _results_dir_fingerprint(results)
     doc = {"names_sha": fp, "total": total_saved, "held": holds}
     if last_batch is not None:
         doc["last_batch"] = last_batch
+    if pending_batch is not None:
+        doc["pending_batch"] = pending_batch
     atomic(safe_path(root, _COUNTS_CACHE_FILE), encode(doc))
 
 
@@ -841,11 +872,55 @@ def _compact_glossary_tuple(term):
     return [jp, en]
 
 
-def _merge_window_glossary(packets):
+def _entry_jp_text(entry, ptype):
+    if ptype == "skill_effects":
+        parts = [str(entry.get("jp_popup") or "")]
+        if entry.get("skill_name_jp"):
+            parts.append(str(entry["skill_name_jp"]))
+        if entry.get("skill_desc_jp"):
+            parts.append(str(entry["skill_desc_jp"]))
+        return "\n".join(parts)
+    return str(entry.get("jp") or "")
+
+
+def _glossary_term_matches_text(term, text):
+    surfaces = [str(s) for s in (term.get("matched_surfaces") or ()) if str(s)]
+    jp = str(term.get("jp") or "")
+    if jp and jp not in surfaces:
+        surfaces.append(jp)
+    return any(s in text for s in surfaces)
+
+
+def _filter_sliced_packet_glossary(packet, included_entries, ptype):
+    terms = packet.get("glossary") or ()
+    if not terms or len(included_entries) >= len(packet.get("entries") or ()):
+        return terms
+    included_ids = {item_id_of(e, ptype) for e in included_entries}
+    included_text = "\n".join(_entry_jp_text(e, ptype) for e in included_entries)
+    excluded_text = "\n".join(
+        _entry_jp_text(e, ptype)
+        for e in (packet.get("entries") or ())
+        if item_id_of(e, ptype) not in included_ids
+    )
+    if not excluded_text:
+        return terms
+    kept = []
+    for term in terms:
+        if _glossary_term_matches_text(term, included_text) or not _glossary_term_matches_text(term, excluded_text):
+            kept.append(term)
+    return kept
+
+
+def _merge_window_glossary(packets, *, sections=None, ptype="ordinary"):
     merged = {}
     order = []
-    for pkt in packets:
-        for item in _lean_glossary(pkt.get("glossary") or ()):
+    sources = (
+        [_filter_sliced_packet_glossary(pkt, entries, ptype) for _, pkt, entries in sections]
+        if sections is not None
+        else [pkt.get("glossary") or () for pkt in packets]
+    )
+    for raw_terms in sources:
+        for item in _lean_glossary(raw_terms):
             jp = str(item.get("jp") or "")
             en = str(item.get("en") or item.get("preferred_en") or "")
             key = (jp, en)
@@ -1022,21 +1097,25 @@ def _build_turn_window(root, job, saved_by_eid, counts):
     first_pending_entries = [
         e for e in first_packet["entries"] if item_id_of(e, ptype) not in saved_by_eid
     ]
-    first_glossary = _merge_window_glossary([first_packet])
     admitted_first = [first_pending_entries[0]]
     cur_chars = _jp_len(first_pending_entries[0])
+    first_glossary = _merge_window_glossary(
+        [first_packet], sections=[(first_spec, first_packet, admitted_first)], ptype=ptype,
+    )
     for entry in first_pending_entries[1:]:
         elen = _jp_len(entry)
         if len(admitted_first) + 1 > max_e or cur_chars + elen > max_c:
             break
         cand_entries = [*admitted_first, entry]
+        cand_sec = [(first_spec, first_packet, cand_entries)]
+        cand_gloss = _merge_window_glossary([first_packet], sections=cand_sec, ptype=ptype)
         _, cand_bytes = _render_window_lines(
-            ptype, "00000000", win_speaker, first_glossary,
-            [(first_spec, first_packet, cand_entries)], counts,
+            ptype, "00000000", win_speaker, cand_gloss, cand_sec, counts,
         )
         if cand_bytes > WINDOW_MAX_WIRE_BYTES:
             break
         admitted_first = cand_entries
+        first_glossary = cand_gloss
         cur_chars += elen
 
     sections = [(first_spec, first_packet, admitted_first)]
@@ -1066,7 +1145,9 @@ def _build_turn_window(root, job, saved_by_eid, counts):
             if cur_entries + len(next_pending) > max_e or cur_chars + next_chars > max_c:
                 break
             cand_sections = [*sections, (next_spec, next_packet, next_pending)]
-            cand_glossary = _merge_window_glossary([pkt for _, pkt, _ in cand_sections])
+            cand_glossary = _merge_window_glossary(
+                [pkt for _, pkt, _ in cand_sections], sections=cand_sections, ptype=ptype,
+            )
             if len(cand_glossary) > WINDOW_MAX_GLOSSARY:
                 break
             _, cand_bytes = _render_window_lines(
@@ -1091,6 +1172,8 @@ def _build_turn_window(root, job, saved_by_eid, counts):
         "batch": token,
         "pack_type": ptype,
         "count": len(slots),
+        "wire_bytes": wire_bytes,
+        "oversized": wire_bytes > WINDOW_MAX_WIRE_BYTES,
         "saved": counts["saved"],
         "held": counts["held"],
         "remaining": counts["remaining"],
@@ -1109,8 +1192,12 @@ def _build_turn_window(root, job, saved_by_eid, counts):
     }
 
 
-def _resolve_counts(root, job, results, saved_items, first_pending, pending_count):
-    holds = _read_counts_cache(root, results, len(saved_items)) if first_pending is not None else None
+def _resolve_counts(root, job, results, saved_items, first_pending, pending_count, *, force_scan=False):
+    holds = (
+        None
+        if (force_scan or first_pending is None)
+        else _read_counts_cache(root, results, len(saved_items))
+    )
     if holds is None:
         holds = 0
         for spec, eid, name in saved_items:
@@ -1132,8 +1219,9 @@ def _resolve_counts(root, job, results, saved_items, first_pending, pending_coun
     return {"saved": len(saved_items) - holds, "held": holds, "remaining": pending_count}
 
 
-def _render_batch_view(root, job, results, saved_by_eid, saved_items, first_pending, pending_count):
-    counts = _resolve_counts(root, job, results, saved_items, first_pending, pending_count)
+def _render_batch_view(root, job, results, saved_by_eid, saved_items, first_pending, pending_count, *, counts=None):
+    if counts is None:
+        counts = _resolve_counts(root, job, results, saved_items, first_pending, pending_count)
     if first_pending is None:
         status = "Needs clarification" if counts["held"] else "Ready for collection"
         line = ["status", status, {"saved": counts["saved"], "held": counts["held"], "rem": 0}]
@@ -1197,15 +1285,52 @@ def _step_agent(root, job, results, saved_by_eid, saved_items, first_pending, pe
         nxt = _render_batch_view(root, job, results, saved_by_eid, saved_items, first_pending, pending_count)
         return {"ok": ok, "next": nxt}
 
-    if first_pending is None:
-        raise ValueError(f"No pending entries remaining (received batch {batch_tok!r})")
+    # Crash-recovery replay for an interrupted batch whose pending_batch intent was recorded
+    # before writing checkpoints (handles crash after checkpoint 0, 1..k, or N before last_batch).
+    raw_cache = _read_raw_cache_doc(root)
+    pending_intent = raw_cache.get("pending_batch") if raw_cache else None
+    resuming_intent = (
+        _valid_batch_receipt(pending_intent, require_slots=True)
+        and pending_intent["token"] == batch_tok
+    )
+    if resuming_intent:
+        if payload_sha != pending_intent["payload_sha"]:
+            raise ValueError(f"Conflicting saved result for in-progress batch {batch_tok}")
+        if digest(encode(pending_intent["slots"]))[:8] != batch_tok:
+            raise ValueError(f"Corrupted pending batch intent for {batch_tok}")
+        specs_by_wp = {spec["workpack_id"]: spec for spec in job["packs"]}
+        loaded_packets = {}
+        slots = []
+        ptype = None
+        for wp_id, eid in pending_intent["slots"]:
+            spec = specs_by_wp.get(wp_id)
+            if spec is None:
+                raise ValueError(f"Unknown workpack in pending batch intent: {wp_id}")
+            pkt = loaded_packets.get(wp_id)
+            if pkt is None:
+                pkt = _load_packet(root, spec)
+                loaded_packets[wp_id] = pkt
+            pkt_type = packet_type(pkt)
+            if ptype is None:
+                ptype = pkt_type
+            elif pkt_type != ptype:
+                raise ValueError("Mixed pack types in pending batch intent")
+            entry = next((e for e in pkt["entries"] if item_id_of(e, ptype) == eid), None)
+            if entry is None:
+                raise ValueError(f"Unknown entry {eid[:12]} in pending batch intent")
+            slots.append((spec, pkt, entry, eid))
+        counts = None
+    else:
+        if first_pending is None:
+            raise ValueError(f"No pending entries remaining (received batch {batch_tok!r})")
 
-    counts = _resolve_counts(root, job, results, saved_items, first_pending, pending_count)
-    window = _build_turn_window(root, job, saved_by_eid, counts)
-    if batch_tok != window["token"]:
-        raise ValueError(f"Stale or mismatched batch token {batch_tok!r} (expected {window['token']!r})")
+        counts = _resolve_counts(root, job, results, saved_items, first_pending, pending_count)
+        window = _build_turn_window(root, job, saved_by_eid, counts)
+        if batch_tok != window["token"]:
+            raise ValueError(f"Stale or mismatched batch token {batch_tok!r} (expected {window['token']!r})")
+        slots = window["slots"]
+        ptype = window["pack_type"]
 
-    slots = window["slots"]
     n_slots = len(slots)
     t_map = _validate_slot_map(raw_t, n_slots, "t")
     hold_map = _validate_slot_map(raw_hold, n_slots, "hold")
@@ -1217,7 +1342,6 @@ def _step_agent(root, job, results, saved_by_eid, saved_items, first_pending, pe
     if missing:
         raise ValueError(f"Missing slot(s): {', '.join(f'#{i}' for i in missing[:5])}")
 
-    ptype = window["pack_type"]
     writes = []
     errors = []
     pairs_by_pack = {}
@@ -1278,14 +1402,44 @@ def _step_agent(root, job, results, saved_by_eid, saved_items, first_pending, pe
             detail += f" (+{len(errors) - 5} more)"
         raise ValueError(detail)
 
+    batch_holds = len(hold_map)
+    if not resuming_intent:
+        _write_cache_doc(
+            root, results, len(saved_items), counts["held"],
+            last_batch=last_batch,
+            pending_batch={
+                "token": batch_tok,
+                "payload_sha": payload_sha,
+                "confirmed": n_slots,
+                "held": batch_holds,
+                "slots": [[spec["workpack_id"], eid] for spec, _, _, eid in slots],
+            },
+        )
+
+    already_written = 0
+    newly_written = 0
     for name, record, spec, eid in writes:
-        atomic(results / name, encode(record))
+        rec_bytes = encode(record)
+        if eid in saved_by_eid:
+            existing_bytes = _read_child(results, name, 512 * 1024)
+            if existing_bytes != rec_bytes:
+                raise ValueError(f"Conflicting saved result for {eid[:12]} during batch recovery")
+            already_written += 1
+            continue
+        atomic(results / name, rec_bytes)
         saved_by_eid[eid] = (spec, name)
         saved_items.append((spec, eid, name))
+        newly_written += 1
 
-    batch_holds = len(hold_map)
-    new_holds = counts["held"] + batch_holds
-    new_pending_count = pending_count - len(writes)
+    new_pending_count = pending_count - newly_written
+    if resuming_intent:
+        recomputed = _resolve_counts(
+            root, job, results, saved_items, first_pending, new_pending_count, force_scan=True,
+        )
+        new_holds = recomputed["held"]
+    else:
+        new_holds = counts["held"] + batch_holds
+
     _write_cache_doc(
         root, results, len(saved_items), new_holds,
         last_batch={
@@ -1305,11 +1459,17 @@ def _step_agent(root, job, results, saved_by_eid, saved_items, first_pending, pe
                     break
             if next_first_pending is not None:
                 break
+    final_counts = {
+        "saved": len(saved_items) - new_holds,
+        "held": new_holds,
+        "remaining": new_pending_count,
+    }
     nxt = _render_batch_view(
         root, job, results, saved_by_eid, saved_items, next_first_pending, new_pending_count,
+        counts=final_counts,
     )
     return {
-        "ok": {"confirmed": n_slots, "held": batch_holds, "already_saved": 0},
+        "ok": {"confirmed": n_slots, "held": batch_holds, "already_saved": already_written},
         "next": nxt,
     }
 

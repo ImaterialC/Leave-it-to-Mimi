@@ -208,8 +208,11 @@ def project_glossary(terms):
             projection["matched_surfaces"] = [
                 surface for surface in item["matched_surfaces"] if type(surface) is str
             ]
-        if type(item.get("enforce")) is bool:
-            projection["enforce"] = item["enforce"]
+        raw_enforce = item.get("enforce")
+        if raw_enforce is True or raw_enforce == "error":
+            projection["enforce"] = True
+        elif raw_enforce is False:
+            projection["enforce"] = False
         if "observed_forms" in item:
             projection["observed_forms"] = [
                 {key: form[key] for key in ("matched_jp", "rendered_en") if type(form.get(key)) is str}
@@ -422,6 +425,8 @@ def verify_generation(
             "bytes": len(raw), "packet_sha256": digest(raw),
             "linked_sha256": compute_binding_sha256(linked),
         }
+        if pack["unit_id"] is not None:
+            spec["unit_id"] = pack["unit_id"]
         packs.append(dict(spec, input_path=packet_name(spec), output_path=response_name(spec)))
     return generation, packs, raw_packets, skipped
 

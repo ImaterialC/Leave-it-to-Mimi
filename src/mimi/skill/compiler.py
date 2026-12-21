@@ -70,38 +70,6 @@ def shape(p, form):
     return Shape(tuple(literals), tuple(groups), tuple(slots))
 
 
-def render(layout, clauses, annotations):
-    lines = []
-    cast = annotations.get("cast")
-    if cast:
-        lines.append(f"Cast time: {cast:g}s.")
-    used = []
-    for slot, clause in clauses:
-        if "|" in clause:
-            title, clause = clause.split("|")
-            if len(lines) > bool(cast):
-                lines.append("")
-            lines.append(title + ":")
-        if not clause:
-            continue
-        text = clause.replace("$", "$$")
-        if "@" in text:
-            g = layout.slots.index(slot) + 1
-            used.append(slot)
-            text = re.sub(
-                r"@",
-                lambda m, grp=g, src=text: format_dotnet_group_ref(grp, src[m.end() : m.end() + 1]),
-                text,
-            )
-        for tag, suffix in (("duration", "s"), ("radius", ""), ("range", "")):
-            if "{" + tag + "}" in text:
-                text = text.replace("{" + tag + "}", f"{annotations[slot, tag]:g}{suffix}")
-        lines.append("►" + text + ".")
-    if tuple(used) != layout.slots:
-        raise ValueError("clause bindings differ")
-    return "\n".join(lines)
-
-
 def serialize(pattern, replacement):
     line = format_xuat_regex_line("r", pattern, replacement)
     parsed = parse_xuat_line(line, 1)

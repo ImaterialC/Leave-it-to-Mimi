@@ -376,6 +376,8 @@ def split_workpacks(
     exclude_mimi_done: bool = False,
     unit_first: bool = False,
     priority_unit_ids: Sequence[int] | None = None,
+    soft_entry_limit: int | None = None,
+    write_prompts: bool = True,
     progress: ProgressReporter | None = None,
 ) -> SplitResult:
     """Split target DB entries into immutable, snapshot-bound JSON + Web AI .prompt.md packs."""
@@ -400,6 +402,10 @@ def split_workpacks(
     _validate_positive_int(split_config.max_terms_per_batch, "split_config.max_terms_per_batch")
     if limit is not None:
         _validate_positive_int(limit, "limit")
+    if soft_entry_limit is not None:
+        _validate_positive_int(soft_entry_limit, "soft_entry_limit")
+    if type(write_prompts) is not bool:
+        raise TypeError(f"write_prompts must be a bool, got {type(write_prompts).__name__}")
     if type(include_skill_action_regex) is not bool:
         raise TypeError(
             f"include_skill_action_regex must be a bool, got {type(include_skill_action_regex).__name__}"
@@ -562,6 +568,107 @@ def split_workpacks(
             )
         return (1, 0, 0, 0, cat, grp_label)
 
+    def _select_bundles(
+        bundles_map: dict[tuple[str, int | None, str], dict[str, list[Any]]],
+        *,
+        item_sort_key: Any,
+    ) -> list[tuple[tuple[str, int | None, str], list[list[Any]]]]:
+        all_groups: list[tuple[tuple[str, int | None, str], list[list[Any]]]] = []
+        for grp_key in sorted(bundles_map.keys(), key=_group_bucket_sort_key):
+            rg_dict = bundles_map[grp_key]
+            sorted_bundles = [
+                sorted(rg_dict[rgk], key=item_sort_key)
+                for rgk in sorted(rg_dict.keys(), key=_group_sort_key)
+            ]
+            if sorted_bundles:
+                all_groups.append((grp_key, sorted_bundles))
+
+        if soft_entry_limit is not None and unit_first:
+            # Group consecutive unit-owned buckets so whole characters stay atomic unless
+            # a single first character exceeds the hard ceiling `limit`.
+            blocks: list[tuple[int | None, list[tuple[tuple[str, int | None, str], list[list[Any]]]], int]] = []
+            for grp_key, sorted_bundles in all_groups:
+                uid = grp_key[1]
+                grp_total = sum(len(b) for b in sorted_bundles)
+                if uid is not None and blocks and blocks[-1][0] == uid:
+                    prev_uid, prev_list, prev_tot = blocks[-1]
+                    blocks[-1] = (prev_uid, [*prev_list, (grp_key, sorted_bundles)], prev_tot + grp_total)
+                else:
+                    blocks.append((uid, [(grp_key, sorted_bundles)], grp_total))
+
+            selected: list[tuple[tuple[str, int | None, str], list[list[Any]]]] = []
+            picked = 0
+            for uid, block_groups, block_total in blocks:
+                if uid is not None:
+                    if picked == 0:
+                        if limit is None or block_total <= limit:
+                            selected.extend(block_groups)
+                            picked += block_total
+                        else:
+                            rem = limit
+                            for grp_key, sorted_bundles in block_groups:
+                                chosen_b: list[list[Any]] = []
+                                for bundle in sorted_bundles:
+                                    if rem <= 0:
+                                        break
+                                    if len(bundle) > rem and (chosen_b or selected):
+                                        rem = 0
+                                        break
+                                    rem -= len(bundle)
+                                    picked += len(bundle)
+                                    chosen_b.append(bundle)
+                                if chosen_b:
+                                    selected.append((grp_key, chosen_b))
+                                if rem <= 0:
+                                    break
+                            break
+                    elif picked >= soft_entry_limit:
+                        break
+                    elif limit is None or picked + block_total <= limit:
+                        selected.extend(block_groups)
+                        picked += block_total
+                    else:
+                        break
+                else:
+                    stopped = False
+                    for grp_key, sorted_bundles in block_groups:
+                        chosen_b = []
+                        for bundle in sorted_bundles:
+                            if picked > 0 and picked >= soft_entry_limit:
+                                stopped = True
+                                break
+                            if limit is not None and picked + len(bundle) > limit and (chosen_b or selected):
+                                stopped = True
+                                break
+                            chosen_b.append(bundle)
+                            picked += len(bundle)
+                        if chosen_b:
+                            selected.append((grp_key, chosen_b))
+                        if stopped:
+                            break
+                    if stopped:
+                        break
+            return selected
+
+        selected = []
+        remaining: int | None = limit
+        for grp_key, sorted_bundles in all_groups:
+            chosen_b = []
+            for bundle in sorted_bundles:
+                if remaining is not None:
+                    if remaining <= 0:
+                        break
+                    if len(bundle) > remaining and (chosen_b or selected):
+                        remaining = 0
+                        break
+                    remaining -= len(bundle)
+                chosen_b.append(bundle)
+            if chosen_b:
+                selected.append((grp_key, chosen_b))
+            if remaining is not None and remaining <= 0:
+                break
+        return selected
+
     if is_v3:
         assert isinstance(glossary, GlossarySnapshot)
         assert snap_info is not None
@@ -597,29 +704,11 @@ def split_workpacks(
             rgk = str(rep.get("record_group_key") or f"{rep['source_table']}|{rep['record_key']}")
             v3_bundles_by_group[(str(rep["category"]), uid, grp_label)][rgk].append(pitem)
 
-        # Apply --limit at atomic bundle boundaries
-        ordered_v3_groups: list[tuple[tuple[str, int | None, str], list[list[PreparedV3Item]]]] = []
-        remaining: int | None = limit
-        for grp_key in sorted(v3_bundles_by_group.keys(), key=_group_bucket_sort_key):
-            rg_dict = v3_bundles_by_group[grp_key]
-            selected_bundles: list[list[PreparedV3Item]] = []
-            for rgk in sorted(rg_dict.keys(), key=_group_sort_key):
-                bundle = sorted(
-                    rg_dict[rgk],
-                    key=lambda x: (int(x.representative_row.get("field_order") or 0), x.entry_id),
-                )
-                if remaining is not None:
-                    if remaining <= 0:
-                        break
-                    if len(bundle) > remaining and (selected_bundles or ordered_v3_groups):
-                        remaining = 0
-                        break
-                    remaining -= len(bundle)
-                selected_bundles.append(bundle)
-            if selected_bundles:
-                ordered_v3_groups.append((grp_key, selected_bundles))
-            if remaining is not None and remaining <= 0:
-                break
+        # Apply --limit (and optional unit-boundary soft/hard limits) at atomic bundle boundaries
+        ordered_v3_groups = _select_bundles(
+            v3_bundles_by_group,
+            item_sort_key=lambda x: (int(x.representative_row.get("field_order") or 0), x.entry_id),
+        )
 
         # Pre-load sibling EN context for all selected representative rows
         rg_keys_v3 = {
@@ -764,28 +853,10 @@ def split_workpacks(
             rgk = str(r.get("record_group_key") or f"{r['source_table']}|{r['record_key']}")
             bundles_by_group[(str(r["category"]), uid, grp_label)][rgk].append(r)
 
-        ordered_group_bundles: list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]] = []
-        remaining = limit
-        for grp_key in sorted(bundles_by_group.keys(), key=_group_bucket_sort_key):
-            rg_dict = bundles_by_group[grp_key]
-            selected_bundles_v2: list[list[dict[str, Any]]] = []
-            for rgk in sorted(rg_dict.keys(), key=_group_sort_key):
-                bundle = sorted(
-                    rg_dict[rgk],
-                    key=lambda x: (int(x.get("field_order") or 0), str(x["entry_id"])),
-                )
-                if remaining is not None:
-                    if remaining <= 0:
-                        break
-                    if len(bundle) > remaining and (selected_bundles_v2 or ordered_group_bundles):
-                        remaining = 0
-                        break
-                    remaining -= len(bundle)
-                selected_bundles_v2.append(bundle)
-            if selected_bundles_v2:
-                ordered_group_bundles.append((grp_key, selected_bundles_v2))
-            if remaining is not None and remaining <= 0:
-                break
+        ordered_group_bundles = _select_bundles(
+            bundles_by_group,
+            item_sort_key=lambda x: (int(x.get("field_order") or 0), str(x["entry_id"])),
+        )
 
         for (cat, uid, grp_label), bundles in ordered_group_bundles:
             chunks: list[list[dict[str, Any]]] = []
@@ -969,15 +1040,19 @@ def split_workpacks(
                 "entries": public_entries,
             }
             json_text = json.dumps(workpack_obj, ensure_ascii=False, indent=2)
-            if is_v3:
-                prompt_text = _render_v3_prompt_md(
-                    workpack=workpack_obj,
-                    glossary_block_lines=batch["glossary_block_lines"],
-                )
+            prompt_text: str | None = None
+            if write_prompts:
+                if is_v3:
+                    prompt_text = _render_v3_prompt_md(
+                        workpack=workpack_obj,
+                        glossary_block_lines=batch["glossary_block_lines"],
+                    )
+                else:
+                    assert isinstance(glossary, GlossaryBundle)
+                    prompt_text = _render_prompt_md(workpack=workpack_obj, glossary=glossary)
+                prompt_sha256 = sha256_text(prompt_text)
             else:
-                assert isinstance(glossary, GlossaryBundle)
-                prompt_text = _render_prompt_md(workpack=workpack_obj, glossary=glossary)
-            prompt_sha256 = sha256_text(prompt_text)
+                prompt_sha256 = sha256_text("")
 
             linked_total = sum(len(e["_linked_entries"]) for e in packed_entries)
             binding_record = WorkpackBindingRecord(
@@ -1029,7 +1104,8 @@ def split_workpacks(
             save_workpack_binding(conn, binding_record)
 
             files_to_write.append((json_path, json_text))
-            files_to_write.append((prompt_path, prompt_text))
+            if prompt_text is not None:
+                files_to_write.append((prompt_path, prompt_text))
             manifest_items.append(
                 {
                     "workpack_id": wp_id,

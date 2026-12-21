@@ -41,6 +41,7 @@ from mimi.ops.wizard import register as register_ops
 from mimi.progress import ProgressReporter
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
 from mimi.skill.cli import execute_skill, register_skill
+from mimi.skill.state import skill_state_path
 from mimi.skill.provenance import (
     ExtendedSkillDbExtractGuardError,
     SkillProvenanceError,
@@ -299,6 +300,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp.add_argument("--dry-run", action="store_true", help="Preview plan without writing any files")
     p_exp.add_argument("--force", action="store_true", help="Overwrite Mimi-managed files even if manually edited")
     p_exp.add_argument(
+        "--reconcile-missing",
+        action="store_true",
+        help="Re-materialize missing Mimi-managed files on disk without bypassing modified-file protection",
+    )
+    p_exp.add_argument(
         "--retire-duplicates",
         type=str,
         default="none",
@@ -399,6 +405,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Fail closed if the active dispatch ID does not match",
     )
+    p_aca.add_argument(
+        "--reconcile-missing",
+        action="store_true",
+        help="Re-materialize missing Mimi-managed files on disk without bypassing modified-file protection",
+    )
     sub.add_parser("materialize-names", help="Materialize clean v3 reserved deterministic names as REVIEWED")
 
     register_ops(sub)
@@ -479,8 +490,20 @@ def main(argv: Sequence[str] | None = None) -> int:
                 (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
             )
             prog = ProgressReporter(enabled=False) if args.as_json else ProgressReporter()
-            res = auto_collect_apply(cfg, dispatch_id=args.dispatch_id, progress=prog)
+            res = auto_collect_apply(
+                cfg,
+                dispatch_id=args.dispatch_id,
+                reconcile_missing=args.reconcile_missing,
+                progress=prog,
+            )
             _emit(res, as_json=args.as_json)
+            col = res.get("collected")
+            if col is not None and (
+                col.get("exit_code", 0) != 0
+                or bool(col.get("errors"))
+                or bool(col.get("skill_errors"))
+            ):
+                return 5
             return 0
 
         if cmd == "validate-glossary":
@@ -968,6 +991,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0 if res["blocked"] == 0 else 5
 
             if cmd == "export":
+                sk_path = skill_state_path(cfg)
                 res = export_translations(
                     store=store,
                     tl_root=cfg.priconne_tl_root,
@@ -982,12 +1006,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                     dry_run=args.dry_run,
                     stage=args.stage,
                     force_overwrite_manual=args.force,
+                    reconcile_missing=args.reconcile_missing,
                     retire_duplicates=args.retire_duplicates,
                     allow_vertical_wrap=args.allow_vertical_wrap,
                     verify_dotnet=args.verify_dotnet,
                     include_skill_action_regex=args.include_skill_action_regex,
                     include_skill_action_literals=cfg.include_skill_action_literals,
                     newline_strip=cfg.newline_strip,
+                    skill_state_path=sk_path if sk_path.is_file() else None,
                 )
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0

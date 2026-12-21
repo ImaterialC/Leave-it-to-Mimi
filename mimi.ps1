@@ -4,10 +4,14 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$env:PYTHONUTF8 = '1'
+try {
+    [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+} catch {}
 $env:PYTHONPATH = "$(Join-Path $PSScriptRoot 'src');$env:PYTHONPATH"
 
 if ($MimiArgs.Count -gt 0) {
-    & py -3.12 -m mimi @MimiArgs
+    & py -3.12 -P -m mimi @MimiArgs
     exit $LASTEXITCODE
 }
 

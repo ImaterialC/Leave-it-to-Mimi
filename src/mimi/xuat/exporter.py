@@ -703,6 +703,7 @@ def export_translations(
     dry_run: bool = False,
     stage: bool = False,
     force_overwrite_manual: bool = False,
+    reconcile_missing: bool = False,
     retire_duplicates: str = "none",  # "none" | "identical" | "all"
     allow_vertical_wrap: bool = False,
     verify_dotnet: bool = False,
@@ -860,7 +861,8 @@ def export_translations(
     # Preflight the full write set (creates, replacements, orphan removals) before any mutation
     tl_text_resolved = tl_text_dir.resolve()
     untracked: list[str] = []
-    dirty: list[str] = []
+    modified: list[str] = []
+    missing: list[str] = []
     for rel in sorted(planned_paths | set(removed_managed_paths)):
         dest = tl_text_dir / rel
         if dest.is_symlink() or not dest.resolve().is_relative_to(tl_text_resolved):
@@ -873,20 +875,26 @@ def export_translations(
             continue
         if not force_overwrite_manual:
             if not dest.is_file():
-                dirty.append(rel)
+                if not reconcile_missing:
+                    missing.append(rel)
             else:
                 cur_sha = hashlib.sha256(dest.read_bytes()).hexdigest()
                 if cur_sha != str(known_managed[rel]["file_sha256"]):
-                    dirty.append(rel)
+                    modified.append(rel)
     if untracked:
         raise RuntimeError(
             f"Untracked destination file(s) would be overwritten: {', '.join(untracked[:5])}. "
             f"Move aside before apply or pass --force."
         )
-    if dirty:
+    if modified:
         raise RuntimeError(
-            f"Manual edits detected in Mimi-managed file(s): {', '.join(dirty[:5])}. "
+            f"Manual edits detected in Mimi-managed file(s): {', '.join(modified[:5])}. "
             f"Run 'mimi sync-edits' first or pass --force."
+        )
+    if missing:
+        raise RuntimeError(
+            f"Missing Mimi-managed file(s) on disk: {', '.join(missing[:5])}. "
+            f"Restore 0_MasterDB/ from backup or pass --reconcile-missing (or --force)."
         )
 
     # Pre-plan opt-in retirement purely in memory BEFORE creating run_dir or IN_PROGRESS manifest

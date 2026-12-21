@@ -5,9 +5,9 @@ set "PYTHONUTF8=1"
 set "PYTHONPATH=%~dp0src;%PYTHONPATH%"
 
 if not "%~1"=="" (
-    py -3.12 -m mimi %*
+    py -3.12 -P -m mimi %*
     exit /b %ERRORLEVEL%
 )
 
-py -3.12 -m mimi launcher
+py -3.12 -P -m mimi launcher
 exit /b %ERRORLEVEL%

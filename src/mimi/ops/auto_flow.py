@@ -393,6 +393,8 @@ def auto_start(
                     categories=categories,
                     unit_ids=unit_ids,
                     limit=AGENT_AUTO_HARD_ENTRIES,
+                    soft_entry_limit=AGENT_AUTO_SOFT_ENTRIES,
+                    write_prompts=False,
                     pattern_rules_path=cfg.pattern_rules_path,
                     include_skill_action_literals=cfg.include_skill_action_literals,
                     exclude_mimi_done=True,
@@ -407,15 +409,10 @@ def auto_start(
                     gen, ord_packs, ord_packets, _skipped = manifest.verify_generation(
                         conn, cfg, glossary, identity,
                     )
-                    unit_by_pid: dict[str, int | None] = {}
-                    for p in ord_packs:
-                        wrow = conn.execute(
-                            "SELECT unit_id FROM workpacks WHERE workpack_id = ?",
-                            (p["workpack_id"],),
-                        ).fetchone()
-                        unit_by_pid[p["workpack_id"]] = (
-                            int(wrow["unit_id"]) if wrow is not None and wrow["unit_id"] is not None else None
-                        )
+                unit_by_pid: dict[str, int | None] = {
+                    p["workpack_id"]: (int(p["unit_id"]) if p.get("unit_id") is not None else None)
+                    for p in ord_packs
+                }
                 chosen_ord, ord_unit_ids = _select_agent_ordinary_packs(ord_packs, unit_by_pid)
                 generation_label = gen
                 selected_packs.extend(chosen_ord)
@@ -462,6 +459,7 @@ def auto_start(
                     categories=categories,
                     unit_ids=unit_ids,
                     limit=entry_limit,
+                    write_prompts=False,
                     pattern_rules_path=cfg.pattern_rules_path,
                     include_skill_action_literals=cfg.include_skill_action_literals,
                     exclude_mimi_done=True,
@@ -476,17 +474,13 @@ def auto_start(
                     gen, ord_packs, ord_packets, _skipped = manifest.verify_generation(
                         conn, cfg, glossary, identity, limit=ord_quota,
                     )
-                    seen_ouids: set[int] = set()
-                    for p in ord_packs:
-                        wrow = conn.execute(
-                            "SELECT unit_id FROM workpacks WHERE workpack_id = ?",
-                            (p["workpack_id"],),
-                        ).fetchone()
-                        if wrow is not None and wrow["unit_id"] is not None:
-                            ouid = int(wrow["unit_id"])
-                            if ouid not in seen_ouids:
-                                seen_ouids.add(ouid)
-                                ord_unit_ids.append(ouid)
+                seen_ouids: set[int] = set()
+                for p in ord_packs:
+                    if p.get("unit_id") is not None:
+                        ouid = int(p["unit_id"])
+                        if ouid not in seen_ouids:
+                            seen_ouids.add(ouid)
+                            ord_unit_ids.append(ouid)
                 generation_label = gen
                 selected_packs.extend(ord_packs)
                 selected_packets.update(ord_packets)
@@ -569,17 +563,8 @@ def auto_start(
             counts = {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0}
             dash_path = dashboard.render(cfg, directory, run, state, {}, {}, counts)
 
-    opened = wizard.open_dashboard(dash_path, open_browser)
-    result: dict[str, Any] = {
-        "status": state["status"],
-        "dispatch_id": run["run_id"],
-        "mode": mode,
-        "packs": len(selected_packs),
-        "pack_types": run.get("pack_types", ["ordinary"]),
-        "entries": sum(len(p["entry_ids"]) for p in selected_packs),
-        "dashboard": str(dash_path),
-        **opened,
-    }
+    clipboard_copied: bool | None = None
+    agent_extra: dict[str, Any] = {}
     if mode == "agent":
         jobs_root = manifest.agent_jobs_run_dir(cfg, directory, run)
         job_dir = jobs_root / run["workers"][0]["worker_id"]
@@ -591,11 +576,26 @@ def auto_start(
             pack_types=ptypes,
             project_root=cfg.project_root,
         )
-        result["job_dir"] = str(job_dir)
-        result["prompt_file"] = str(job_dir / "PROMPT.txt")
+        agent_extra["job_dir"] = str(job_dir)
+        agent_extra["prompt_file"] = str(job_dir / "PROMPT.txt")
         if len(run["workers"]) == 1:
-            result["clipboard_copied"] = agent_job.copy_to_clipboard(prompt_text)
-    elif mode == "zip":
+            clipboard_copied = agent_job.copy_to_clipboard(prompt_text)
+            agent_extra["clipboard_copied"] = clipboard_copied
+
+    should_open_browser = open_browser and not (mode == "agent" and clipboard_copied is True)
+    opened = wizard.open_dashboard(dash_path, should_open_browser)
+    result: dict[str, Any] = {
+        "status": state["status"],
+        "dispatch_id": run["run_id"],
+        "mode": mode,
+        "packs": len(selected_packs),
+        "pack_types": run.get("pack_types", ["ordinary"]),
+        "entries": sum(len(p["entry_ids"]) for p in selected_packs),
+        "dashboard": str(dash_path),
+        **opened,
+        **agent_extra,
+    }
+    if mode == "zip":
         result["zip_files"] = [
             str(directory / "out" / name) for name in (state.get("artifacts") or {}).values()
         ]
@@ -607,6 +607,7 @@ def auto_collect_apply(
     cfg: MimiConfig,
     *,
     dispatch_id: str | None = None,
+    reconcile_missing: bool = False,
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
     """Collect verified worker outputs (with partial recovery), auto-promote, and apply to 0_MasterDB/."""
@@ -635,10 +636,20 @@ def auto_collect_apply(
                         include_partial=is_agent,
                         progress=progress,
                     )
+                has_parse_errors = bool(col_res.get("errors"))
                 total_packs = sum(len(w["packs"]) for w in run["workers"])
-                all_done = len(receipts) == total_packs and not col_res["cleanup_pending"]
-                # Zero-drift contract: auto-close finished runs AND any partial Agent run where checkpoints were recovered
-                should_close = all_done or (is_agent and (col_res["committed"] or col_res["partial_ordinary_committed"] or col_res["skill_verified"] or col_res["skill_held"]))
+                all_done = len(receipts) == total_packs and not col_res["cleanup_pending"] and not has_parse_errors
+                # Zero-drift contract: auto-close finished runs AND partial Agent runs unless strict parse errors occurred
+                should_close = all_done or (
+                    is_agent
+                    and not has_parse_errors
+                    and (
+                        col_res["committed"]
+                        or col_res["partial_ordinary_committed"]
+                        or col_res["skill_verified"]
+                        or col_res["skill_held"]
+                    )
+                )
                 if all_done:
                     state = wizard.save_state(directory, state, "RECEIVED")
                     wizard.release(cfg)
@@ -666,6 +677,13 @@ def auto_collect_apply(
                     "errors": col_res.get("errors", []),
                 }
 
+    # Fail closed before exporting if strict import/parse errors blocked collection.
+    if collect_summary is not None and collect_summary.get("errors"):
+        return {
+            "collected": collect_summary,
+            "applied": None,
+        }
+
     # Apply unified 0_MasterDB/ tree (ordinary literals + pattern rules + compiled skill effects)
     # Zero unmanaged file reads or retirement (retire_duplicates="none", skip_unmanaged_scan=True)
     sk_path = skill_state_path(cfg)
@@ -685,6 +703,7 @@ def auto_collect_apply(
             defer_manual_review_names=True,
             skill_state_path=sk_path if sk_path.is_file() else None,
             skip_unmanaged_scan=True,
+            reconcile_missing=reconcile_missing,
             progress=progress,
         )
 
@@ -779,11 +798,14 @@ def _run_collect_ui(cfg: MimiConfig) -> None:
         if col.get("errors"):
             for err in col["errors"][:5]:
                 print(f"  Import error: {err}")
-    print(
-        f"Applied to {app['output_root']}: "
-        f"{app['files_planned']:,} file(s), {app['entries_exported']:,} entries/rules "
-        f"(Run ID: {app['run_id']}; use Option 3 to Undo)."
-    )
+    if app is not None:
+        print(
+            f"Applied to {app['output_root']}: "
+            f"{app['files_planned']:,} file(s), {app['entries_exported']:,} entries/rules "
+            f"(Run ID: {app['run_id']}; use Option 3 to Undo)."
+        )
+    else:
+        print("Apply skipped due to collection errors. Resolve errors and retry.")
 
 
 def run_launcher(cfg: MimiConfig) -> int:
