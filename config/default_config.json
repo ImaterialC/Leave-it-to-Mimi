@@ -13,7 +13,11 @@
   "include_skill_action_literals": false,
   "newline_strip": {
     "enabled": true,
-    "lhs_fields": [],
+    "lhs_fields": [
+      "equipment_data.description",
+      "unique_equipment_data.description",
+      "ex_equipment_data.description"
+    ],
     "rhs_fields": [
       "unit_data.comment",
       "room_unit_comments.description"
