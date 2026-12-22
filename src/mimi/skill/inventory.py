@@ -88,11 +88,11 @@ def _load_optional_unit_en_names(glossary_path: Path | None) -> dict[str, str]:
         return {}
     try:
         from mimi.glossary.catalog import GlossaryV4Error, domains
-        doms = domains(root=glossary_path)
+        characters = domains("characters", root=glossary_path)["characters"]
     except (OSError, ValueError, GlossaryV4Error):
         return {}
     out: dict[str, str] = {}
-    for item in (doms.get("characters") or {}).get("entries", []):
+    for item in characters:
         if not isinstance(item, dict):
             continue
         jp = str(item.get("jp") or "").strip()

@@ -604,25 +604,30 @@ def main(argv: Sequence[str] | None = None) -> int:
         if cmd == "validate-glossary":
             validate_glossary_profile(cfg.glossary_profile)
             gdir = cfg.resolved_glossary_dir
-            issues = validate_tree(gdir)
+            _data, errors, warnings = validate_tree(gdir)
             tree_sha, _ = compute_tree_sha256(gdir)
+            issues = [*errors, *warnings]
             payload: dict[str, Any] = {
-                "ok": len(issues) == 0,
+                "ok": len(errors) == 0,
                 "profile": GLOSSARY_PROFILE_V4,
                 "glossary_dir": str(gdir),
                 "tree_sha256": tree_sha,
                 "issue_count": len(issues),
                 "issues": issues,
             }
-            if cfg.derived_db_path.is_file() and not issues:
-                snap = resolve_v4_units(gdir, cfg.derived_db_path)
+            if cfg.derived_db_path.is_file() and not errors:
+                snap = resolve_v4_units(cfg.derived_db_path, gdir)
                 payload["resolved_units"] = {
                     "snapshot_sha256": snap.snapshot_sha256,
                     "db_sha256": snap.db_sha256,
                     "total_units": len(snap.units),
                     "comment_sources": len(snap.comment_sources),
                     "comment_members": len(snap.comment_members),
-                    "unresolved_count": len(snap.unresolved),
+                    "unresolved_count": (
+                        len(snap.unresolved_sources)
+                        + len(snap.unresolved_dialogue)
+                        + len(snap.unresolved_targets)
+                    ),
                 }
             _emit(payload, as_json=args.as_json)
             return 0 if payload["ok"] else 5
