@@ -11,15 +11,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from mimi.extract.glossary_sync import GlossaryBundle
 from mimi.extract.text_utils import sanitize_filename, sha256_text
 
-BINDING_SCHEMA_VERSION = 1
+BINDING_SCHEMA_VERSION = 2
 WORKPACK_BINDING_META_PREFIX = "workpack_binding:"
 WORKPACK_GENERATION_SEQ_KEY = "workpack_generation_seq"
 WORKPACK_LATEST_GENERATION_KEY = "workpack_latest_generation"
-MATCHER_VERSION_V2 = "v2-substring-1"
-MATCHER_VERSION_V3 = "v3-rt04-1"
+MATCHER_VERSION_V4 = "v4-assignment-1"
 PROTECTED_STATUSES: frozenset[str] = frozenset({"APPROVED"})
 PROTECTED_ORIGINS: frozenset[str] = frozenset({"human"})
 
@@ -63,32 +61,6 @@ def compute_prior_en_sha256(en_text: str | None) -> str:
     if not en_text:
         return ""
     return sha256_text(en_text)
-
-
-def compute_v2_glossary_sha256(glossary: GlossaryBundle) -> str:
-    """Hash raw canonical v2 glossary bytes when on disk, else canonical bundle contents."""
-    src = Path(glossary.source_path) if glossary.source_path else None
-    if src is not None and src.is_file():
-        return hashlib.sha256(src.read_bytes()).hexdigest()
-    fallback = {
-        "characters": sorted(
-            (e.jp, e.preferred_en, list(e.avoid), e.enforce, list(e.jp_exclude))
-            for e in {entry.jp: entry for entry in glossary.characters.values()}.values()
-        ),
-        "terms": sorted(
-            (e.kind, e.jp, e.preferred_en, list(e.avoid), e.enforce, list(e.jp_exclude))
-            for e in glossary.terms.values()
-        ),
-        "variants": sorted(glossary.variants.items()),
-        "voices": sorted(
-            (v.jp_name, v.name, v.calls_yuuki, v.tone, v.tl_guidance, sorted(v.exclude_unit_ids))
-            for v in glossary.voices_by_jp.values()
-        ),
-        "forbidden_rhs_patterns": sorted(
-            (p.rule_id, p.pattern, p.reason) for p in glossary.forbidden_rhs_patterns
-        ),
-    }
-    return hashlib.sha256(canonical_json_bytes(fallback)).hexdigest()
 
 
 def is_protected_translation(
@@ -176,6 +148,7 @@ class WorkpackBindingRecord:
     snapshot_id: int | None
     db_sha256: str
     glossary_sha256: str
+    resolved_units_sha256: str
     matcher_version: str
     include_skill_action_regex: bool
     category: str
@@ -199,6 +172,7 @@ class WorkpackBindingRecord:
             "snapshot_id": self.snapshot_id,
             "db_sha256": self.db_sha256,
             "glossary_sha256": self.glossary_sha256,
+            "resolved_units_sha256": self.resolved_units_sha256,
             "matcher_version": self.matcher_version,
             "include_skill_action_regex": self.include_skill_action_regex,
             "category": self.category,
@@ -305,6 +279,7 @@ def load_workpack_binding(conn: sqlite3.Connection, workpack_id: str) -> Workpac
         snapshot_id=_require_exact_int(data, "snapshot_id", allow_none=True),
         db_sha256=_require_str(data, "db_sha256", allow_empty=True),
         glossary_sha256=glossary_sha,
+        resolved_units_sha256=_require_str(data, "resolved_units_sha256", allow_empty=True),
         matcher_version=_require_str(data, "matcher_version"),
         include_skill_action_regex=inc_sa,
         category=_require_str(data, "category"),

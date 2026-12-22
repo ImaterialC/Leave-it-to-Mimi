@@ -12,21 +12,16 @@ from typing import Any
 
 from mimi.config import ValidationConfig
 from mimi.db.store import WorkspaceStore, utc_now_iso
-from mimi.extract.glossary_sync import GlossaryBundle, GlossaryEntry
-from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error
-from mimi.extract.glossary_v3_matcher import (
-    GlossaryContext,
-    GlossaryV3Matcher,
-    OccurrenceMatchResult,
-    resolve_v3_entry_context,
-)
 from mimi.extract.text_utils import (
-    compile_term_pattern,
     contains_japanese,
     extract_placeholders,
     extract_rich_tags,
 )
-from mimi.workpack.validator import evaluate_v3_avoid_rules
+from mimi.glossary.catalog import GlossaryV4Error
+from mimi.glossary.contexts import GlossaryContext, resolve_entry_context
+from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+from mimi.glossary.staged import ActiveGlossaryV4
+from mimi.workpack.validator import evaluate_v4_avoid_rules
 from mimi.xuat.codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
 from mimi.xuat.indexer import should_skip_text_file
 from mimi.xuat.lookup_forms import compute_four_forms
@@ -96,20 +91,14 @@ def _preview(text: str, max_len: int = 80) -> str:
 def audit_priconnere_tl(
     *,
     tl_text_dir: Path,
-    glossary: GlossaryBundle | GlossarySnapshot,
+    glossary: ActiveGlossaryV4,
     val_config: ValidationConfig,
     store: WorkspaceStore | None = None,
     ro_conn: sqlite3.Connection | None = None,
 ) -> AuditReport:
-    """Scan PriconneRe-TL Text/ read-only for syntax, collision, quality, glossary, and DB coverage issues."""
-    if isinstance(glossary, GlossarySnapshot):
-        is_v3 = True
-    elif isinstance(glossary, GlossaryBundle):
-        is_v3 = False
-    else:
-        raise TypeError(
-            f"glossary must be GlossaryBundle or GlossarySnapshot, got {type(glossary).__name__}"
-        )
+    """Scan PriconneRe-TL Text/ read-only for syntax, collision, quality, Glossary v4, and DB coverage issues."""
+    if not isinstance(glossary, ActiveGlossaryV4):
+        raise TypeError(f"glossary must be ActiveGlossaryV4, got {type(glossary).__name__}")
     if not tl_text_dir.is_dir():
         raise FileNotFoundError(f"PriconneRe-TL Text directory not found: {tl_text_dir}")
 
@@ -127,54 +116,35 @@ def audit_priconnere_tl(
     compiled_regexes: list[tuple[str, int, str, re.Pattern[str]]] = []
     all_corpus_collapsed_shas: set[str] = set()
 
-    # Pre-compile v2 glossary patterns OR prepare v3 matcher + DB context map + per-call memo
-    glossary_checks: list[tuple[GlossaryEntry, str, re.Pattern[str]]] = []
-    v3_matcher: GlossaryV3Matcher | None = None
-    v3_match_memo: dict[tuple[str, GlossaryContext], OccurrenceMatchResult] = {}
+    # Prepare v4 engine + DB context map
+    v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
     db_contexts_by_ksha: dict[str, tuple[GlossaryContext, ...]] = {}
-
-    if is_v3:
-        assert isinstance(glossary, GlossarySnapshot)
-        v3_matcher = GlossaryV3Matcher(glossary)
-        if db_conn is not None:
-            ctx_sets: dict[str, list[GlossaryContext]] = defaultdict(list)
-            ctx_seen: dict[str, set[GlossaryContext]] = defaultdict(set)
-            has_entries = db_conn.execute(
-                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'entries'"
-            ).fetchone()
-            if has_entries is not None:
-                for erow in db_conn.execute(
-                    """
-                    SELECT source_table, field_path, category, decoded_jp, key_collapsed_sha
-                    FROM entries
-                    WHERE presence_status = 'ACTIVE'
-                    """
-                ).fetchall():
-                    ksha = str(erow["key_collapsed_sha"] or "") or compute_four_forms(
-                        str(erow["decoded_jp"])
-                    ).trimmed_collapsed_sha
-                    ctx = resolve_v3_entry_context(
-                        str(erow["source_table"] or ""),
-                        str(erow["field_path"] or ""),
-                        str(erow["category"] or ""),
-                    )
-                    if ctx not in ctx_seen[ksha]:
-                        ctx_seen[ksha].add(ctx)
-                        ctx_sets[ksha].append(ctx)
-            db_contexts_by_ksha = {k: tuple(v) for k, v in ctx_sets.items()}
-    else:
-        assert isinstance(glossary, GlossaryBundle)
-        seen_entries: set[tuple[str, str]] = set()
-        for g in (*glossary.characters.values(), *glossary.terms.values()):
-            key_id = (g.kind, g.jp)
-            if key_id in seen_entries:
-                continue
-            seen_entries.add(key_id)
-            if not g.avoid or g.enforce == "advisory":
-                continue
-            for bad in g.avoid:
-                if bad:
-                    glossary_checks.append((g, bad, compile_term_pattern(bad)))
+    if db_conn is not None:
+        ctx_sets: dict[str, list[GlossaryContext]] = defaultdict(list)
+        ctx_seen: dict[str, set[GlossaryContext]] = defaultdict(set)
+        has_entries = db_conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'entries'"
+        ).fetchone()
+        if has_entries is not None:
+            for erow in db_conn.execute(
+                """
+                SELECT source_table, field_path, category, decoded_jp, key_collapsed_sha
+                FROM entries
+                WHERE presence_status = 'ACTIVE'
+                """
+            ).fetchall():
+                ksha = str(erow["key_collapsed_sha"] or "") or compute_four_forms(
+                    str(erow["decoded_jp"])
+                ).trimmed_collapsed_sha
+                ctx = resolve_entry_context(
+                    str(erow["source_table"] or ""),
+                    str(erow["field_path"] or ""),
+                    str(erow["category"] or ""),
+                )
+                if ctx not in ctx_seen[ksha]:
+                    ctx_seen[ksha].add(ctx)
+                    ctx_sets[ksha].append(ctx)
+        db_contexts_by_ksha = {k: tuple(v) for k, v in ctx_sets.items()}
 
     for root, dirs, files in os.walk(tl_text_dir):
         dirs[:] = sorted(d for d in dirs if not d.startswith("."))
@@ -406,75 +376,49 @@ def audit_priconnere_tl(
                     line_rhs_emitted.add("TL_NOTE_LEAK")
 
                 forms = compute_four_forms(key)
-                if is_v3:
-                    assert v3_matcher is not None
-                    contexts = db_contexts_by_ksha.get(forms.trimmed_collapsed_sha, ("all",))
-                    # Deduplicate per-line avoid findings across multiple DB contexts (keep highest severity).
-                    dedup_hits: dict[tuple[int, str], tuple[str, str]] = {}
-                    for occ_ctx in contexts:
-                        memo_key = (key, occ_ctx)
-                        match_res = v3_match_memo.get(memo_key)
-                        if match_res is None:
-                            try:
-                                match_res = v3_matcher.match_occurrence(
-                                    key,
-                                    context=occ_ctx,
-                                    authorized_entity_ids=None,
-                                    is_regex_line=False,
-                                )
-                            except GlossaryV3Error as exc:
-                                findings.append(
-                                    AuditFinding(
-                                        "ERROR",
-                                        "GLOSSARY_V3_SOURCE_REJECTED",
-                                        rel,
-                                        idx,
-                                        str(exc),
-                                        _preview(key),
-                                        _preview(val),
-                                    )
-                                )
-                                break
-                            v3_match_memo[memo_key] = match_res
-                        avoid_eval = evaluate_v3_avoid_rules(val, match_res)
-                        for sev_label, flist in (
-                            ("ERROR", avoid_eval.error_findings),
-                            ("WARNING", avoid_eval.warning_findings),
-                            ("INFO", avoid_eval.advisory_findings),
-                        ):
-                            for af in flist:
-                                d = af.details or {}
-                                hkey = (int(d.get("glossary_entry_id", -1)), str(d.get("avoid_literal", "")))
-                                prev = dedup_hits.get(hkey)
-                                if prev is None or _SEVERITY_RANK[sev_label] > _SEVERITY_RANK[prev[0]]:
-                                    dedup_hits[hkey] = (sev_label, af.message)
-                    for (_gid, _lit), (sev_label, msg) in sorted(dedup_hits.items()):
+                contexts = db_contexts_by_ksha.get(forms.trimmed_collapsed_sha, ("all",))
+                dedup_hits: dict[tuple[int, str], tuple[str, str]] = {}
+                for occ_ctx in contexts:
+                    try:
+                        avoid_eval = evaluate_v4_avoid_rules(
+                            key, val, engine=v4_engine, context=occ_ctx
+                        )
+                    except GlossaryV4Error as exc:
                         findings.append(
                             AuditFinding(
-                                sev_label,
-                                "GLOSSARY_VIOLATION",
+                                "ERROR",
+                                "GLOSSARY_V4_SOURCE_REJECTED",
                                 rel,
                                 idx,
-                                msg,
+                                str(exc),
                                 _preview(key),
                                 _preview(val),
                             )
                         )
-                else:
-                    # Glossary forbidden spelling checks (scoped to JP referent with jp_exclude)
-                    for g_entry, g_bad, g_pat in glossary_checks:
-                        if g_entry.matches_jp(key) and g_pat.search(val):
-                            findings.append(
-                                AuditFinding(
-                                    "WARNING",
-                                    "GLOSSARY_VIOLATION",
-                                    rel,
-                                    idx,
-                                    f"Found '{g_bad}' instead of '{g_entry.preferred_en}' for '{g_entry.jp}'",
-                                    _preview(key),
-                                    _preview(val),
-                                )
-                            )
+                        break
+                    for sev_label, flist in (
+                        ("ERROR", avoid_eval.error_findings),
+                        ("WARNING", avoid_eval.warning_findings),
+                        ("INFO", avoid_eval.advisory_findings),
+                    ):
+                        for af in flist:
+                            d = af.details or {}
+                            hkey = (int(d.get("glossary_entry_id", -1)), str(d.get("avoid_literal", "")))
+                            prev = dedup_hits.get(hkey)
+                            if prev is None or _SEVERITY_RANK[sev_label] > _SEVERITY_RANK[prev[0]]:
+                                dedup_hits[hkey] = (sev_label, af.message)
+                for (_gid, _lit), (sev_label, msg) in sorted(dedup_hits.items()):
+                    findings.append(
+                        AuditFinding(
+                            sev_label,
+                            "GLOSSARY_VIOLATION",
+                            rel,
+                            idx,
+                            msg,
+                            _preview(key),
+                            _preview(val),
+                        )
+                    )
 
                 all_corpus_collapsed_shas.add(forms.trimmed_collapsed_sha)
                 if not active_scopes:

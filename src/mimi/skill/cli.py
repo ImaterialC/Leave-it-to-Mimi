@@ -57,7 +57,7 @@ def execute_skill(cfg: MimiConfig, args: argparse.Namespace) -> tuple[int, dict[
     """Execute a 'mimi skill' subcommand strictly read-only on MasterDB/TL and write-free on mimi.db."""
     subcmd = str(args.skill_command)
     copy_snapshot = bool(getattr(args, "copy_snapshot", False))
-    glossary_path = cfg.resolved_glossary_path if cfg.resolved_glossary_path.is_file() else None
+    glossary_path = cfg.resolved_glossary_dir if cfg.resolved_glossary_dir.is_dir() else None
 
     if subcmd == "inventory":
         out_dir = resolve_safe_skill_output_dir(cfg, getattr(args, "out_dir", None))

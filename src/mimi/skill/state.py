@@ -14,8 +14,8 @@ from typing import Any
 from mimi.config import MimiConfig, strip_lhs_newlines
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.global_masterdb import GLOBAL_MASTERDB_ORIGIN, validate_global_translation
-from mimi.extract.glossary_sync import GlossaryBundle
-from mimi.extract.glossary_v3 import GlossarySnapshot
+from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.extract.readonly import open_readonly_sqlite, sha256_file
 from mimi.progress import ProgressReporter, get_progress
 from mimi.workpack.binding import is_protected_translation
@@ -597,7 +597,7 @@ def sync_skill_state(
             save_skill_state(path, existing)
         return existing, refreshed
 
-    glossary_path = cfg.resolved_glossary_path if cfg.resolved_glossary_path.is_file() else None
+    glossary_path = cfg.resolved_glossary_dir if cfg.resolved_glossary_dir.is_dir() else None
     with open_readonly_sqlite(cfg.derived_db_path, copy_snapshot=copy_snapshot) as conn:
         inv = build_skill_inventory(
             conn,
@@ -871,7 +871,7 @@ def bootstrap_from_managed_tree(
     *,
     cfg: MimiConfig,
     store: WorkspaceStore,
-    glossary: GlossaryBundle | GlossarySnapshot,
+    glossary: ActiveGlossaryV4,
     skill_state: dict[str, Any],
     bootstrap_ordinary: bool = True,
     bootstrap_skills: bool = True,
@@ -953,10 +953,7 @@ def bootstrap_from_managed_tree(
                     pat = str(pspec["pattern"])
                 groups_by_pattern[pat].append(g)
 
-    v3_matcher = None
-    if isinstance(glossary, GlossarySnapshot):
-        from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher
-        v3_matcher = GlossaryV3Matcher(glossary)
+    v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
 
     now = utc_now_iso()
     ordinary_writes: list[tuple[dict[str, Any], str, dict[str, Any], str, str, str]] = []
@@ -1060,7 +1057,7 @@ def bootstrap_from_managed_tree(
                                 newline_strip=cfg.newline_strip,
                                 store=store,
                                 expected_source_sha=str(entry["source_sha256"]),
-                                matcher=v3_matcher,
+                                engine=v4_engine,
                                 ack_warnings=False,
                             )
                             if vres.ok and not vres.soft_flags:

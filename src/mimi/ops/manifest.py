@@ -5,18 +5,20 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
-from mimi.config import GLOSSARY_PROFILE_V2, GLOSSARY_PROFILE_V3
-from mimi.extract.glossary_sync import require_workspace_snapshot_profile_readonly
+from mimi.config import GLOSSARY_PROFILE_V4
+from mimi.db.readonly_snapshot import require_workspace_snapshot_profile_readonly
 from mimi.extract.text_utils import sha256_text
+from mimi.glossary.assignment import Assignment
+from mimi.glossary.contexts import resolve_entry_context
 from mimi.workpack.binding import (
     compute_binding_sha256,
     compute_prior_en_sha256,
-    compute_v2_glossary_sha256,
     is_protected_translation,
     load_latest_generation_meta,
     load_workpack_binding,
 )
 from mimi.workpack.splitter import build_pack_binding_payload
+from mimi.xuat.codec import escape_xuat_field, unescape_xuat_field
 
 from .capacity import assign
 from .protocol import (
@@ -58,7 +60,7 @@ def _assert_no_overlap(base, protected_paths, label):
 
 def _protected_paths(cfg):
     return (
-        cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path,
+        cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir,
         cfg.global_masterdb.en_db_path, cfg.global_masterdb.jp_ref_db_path,
         cfg.workspace_db_path, cfg.priconne_tl_root, cfg.archive_dir, cfg.staging_dir,
     )
@@ -123,15 +125,20 @@ def get_pointer(cfg):
 
 
 def current(cfg, glossary):
-    sha = compute_v2_glossary_sha256(glossary) if cfg.glossary_profile == GLOSSARY_PROFILE_V2 else glossary.sha256
+    sha = glossary.tree_sha256
     snap = require_workspace_snapshot_profile_readonly(
-        cfg.workspace_db_path, expected_profile=cfg.glossary_profile, operation="dispatch/collect",
-        expected_glossary_sha256=sha if cfg.glossary_profile != GLOSSARY_PROFILE_V2 else None,
+        cfg.workspace_db_path,
+        expected_profile=GLOSSARY_PROFILE_V4,
+        operation="dispatch/collect",
+        expected_glossary_sha256=sha,
         require_snapshot=True,
     )
     return {
-        "profile": snap.profile, "snapshot_id": snap.snapshot_id, "db_sha256": snap.db_sha256,
+        "profile": snap.profile,
+        "snapshot_id": snap.snapshot_id,
+        "db_sha256": snap.db_sha256,
         "glossary_sha256": sha,
+        "resolved_units_sha256": snap.resolved_units_sha256,
     }
 
 
@@ -146,50 +153,7 @@ def binding(conn, pid, identity, generation):
     return record
 
 
-def _comment_voices(snapshot):
-    voices = {v["voice_id"]: v for v in snapshot.data["character_voices"]}
-    owners = {}
-    for eid, entry in snapshot.entries_by_id.items():
-        if (entry["category"] != "character" or "entity_id" in entry
-                or entry.get("status", "active") != "active"):
-            continue
-        ref = entry.get("db_ref", {})
-        ids = set(ref.get("unit_ids", ()))
-        if "base_unit_id" in ref:
-            ids.add(ref["base_unit_id"])
-        for uid in ids:
-            # Even an unvoiced second claimant makes this unit ambiguous.
-            owners[uid] = eid if uid not in owners else None
-
-    result = {}
-    for uid, eid in owners.items():
-        if eid is None:
-            continue
-        entry = snapshot.entries_by_id[eid]
-        voice = voices.get(entry.get("voice_id"))
-        if voice and voice["entity_id"] == eid and uid not in voice.get("exclude_unit_ids", ()):
-            result[uid] = (entry, voice)
-    return owners, result
-
-
-def _matches_comment(live, uid, owners, entry, voice):
-    if (live["source_table"] not in ("unit_comments", "room_unit_comments")
-            or live["field_path"] != "description" or live["owner_scope"] != "SINGLE_UNIT"
-            or live["primary_unit_id"] != uid):
-        return False
-    try:
-        context = decode(live["context_json"].encode("utf-8"))
-    except ValueError:
-        return False
-    raw = context.get("unit_id") if isinstance(context, dict) else None
-    return (
-        type(raw) is int and raw > 0
-        and raw not in voice.get("exclude_unit_ids", ())
-        and owners.get(raw) == entry["id"]
-    )
-
-
-def target_state(conn, pid, record, *, check_live, comment=None, eligible=None):
+def target_state(conn, pid, record, *, check_live):
     items = {}
     targets = set()
     for row in conn.execute("SELECT * FROM workpack_items WHERE workpack_id = ?", (pid,)):
@@ -201,7 +165,6 @@ def target_state(conn, pid, record, *, check_live, comment=None, eligible=None):
         ):
             raise ValueError(f"{pid}: missing linked representative")
         items[eid] = linked
-        matches = comment is not None
         for item in linked:
             target = identifier(item["entry_id"], label="entry_id")
             if target in targets:
@@ -233,10 +196,6 @@ def target_state(conn, pid, record, *, check_live, comment=None, eligible=None):
                 )
             ):
                 raise ValueError(f"{pid}: linked target drift for {target}")
-            if matches:
-                matches = _matches_comment(live, *comment)
-        if matches and check_live:
-            eligible.add(eid)
     if set(items) != set(record.representative_entry_ids) or len(targets) != record.linked_entry_count:
         raise ValueError(f"{pid}: linked membership differs from the binding")
     return items, targets
@@ -271,50 +230,122 @@ def project_glossary(terms):
     return result
 
 
-def project_packet(doc, linked, *, include_speaker, rhs_newline_strip_fields=(), comment=None, eligible=()):
+_USE_TYPE_LABELS = {1: "home", 2: "profile", 3: "detail", 4: "gacha", 5: "battle"}
+_TRIGGER_LABELS = {1: "idle", 2: "tap", 3: "furniture", 4: "gift", 5: "enter"}
+_TIME_LABELS = {1: "morning", 2: "day", 3: "evening", 4: "night"}
+
+
+def _load_confirmed_mentions(cfg):
+    path = cfg.glossary_v4.cache_dir / "confirmed_mentions.json"
+    if not path.is_file():
+        return {}
+    raw = decode(read(path))
+    if type(raw) is not dict:
+        raise ValueError(f"Invalid confirmed_mentions.json: expected object ({path})")
+    out = {}
+    for k, v in raw.items():
+        if type(k) is str and isinstance(v, list) and all(type(x) is int and x > 0 for x in v):
+            out[k] = list(v)
+    return out
+
+
+def project_packet(doc, linked, *, batch, resolved_units=None, rhs_newline_strip_fields=()):
     rhs_strip_set = set(rhs_newline_strip_fields or ())
+    payload = batch.payload_dict()
+    lines_map = payload.get("lines") or {}
+    decoded_by_eid = {}
+    for eid, info in lines_map.items():
+        decoded_text, _ = unescape_xuat_field(str(info["text"]))
+        decoded_by_eid[str(eid)] = decoded_text
+
     entries = []
+    all_masked_text_parts = []
     for item in doc["entries"]:
-        entry = {key: item[key] for key in ("entry_id", "jp", "field_path", "tags", "placeholders")}
-        if item["entry_id"] in eligible:
-            entry["voice"] = True
+        eid = item["entry_id"]
+        line_info = lines_map.get(eid) or {}
+        masked_jp = decoded_by_eid.get(eid, item["jp"])
+        all_masked_text_parts.append(masked_jp)
+        entry = {
+            "entry_id": eid,
+            "jp": masked_jp,
+            "field_path": item["field_path"],
+            "tags": item["tags"],
+            "placeholders": item["placeholders"],
+            "ctx": resolve_entry_context(item["source_table"], item["field_path"], doc.get("category")),
+        }
+        if "speaker" in line_info:
+            entry["spk"] = int(line_info["speaker"])
+        if line_info.get("unconfirmed"):
+            entry["unc"] = list(line_info["unconfirmed"])
         src_table = item.get("source_table")
         if type(src_table) is str and src_table:
             entry["source_table"] = src_table
             if rhs_strip_set and f"{src_table}.{item['field_path']}" in rhs_strip_set:
                 entry["strip_rhs_newlines"] = True
+        ctx_obj = item.get("context") if isinstance(item.get("context"), dict) else {}
+        if src_table == "unit_comments":
+            ut = ctx_obj.get("use_type")
+            if type(ut) is int and ut > 0:
+                entry["scene"] = _USE_TYPE_LABELS.get(ut, f"use_type={ut}")
+        elif src_table == "room_unit_comments":
+            tr = ctx_obj.get("trigger")
+            if type(tr) is int and tr > 0:
+                entry["scene"] = _TRIGGER_LABELS.get(tr, f"trigger={tr}")
+            tm = ctx_obj.get("time")
+            if type(tm) is int and tm > 0:
+                entry["time"] = _TIME_LABELS.get(tm, f"time={tm}")
         siblings = [
-            {"field_path": sibling["field_path"], "jp": sibling["jp"][:240]}
+            {"field_path": sibling["field_path"], "jp": decoded_by_eid.get(sibling["entry_id"], sibling["jp"])[:240]}
             for sibling in doc["entries"]
             if item["record_group_key"] and sibling["record_group_key"] == item["record_group_key"]
-            and sibling["entry_id"] != item["entry_id"]
+            and sibling["entry_id"] != eid
         ]
         if siblings:
             entry["context_only"] = siblings[:3]
-        live = next(row for row in linked[item["entry_id"]] if row["entry_id"] == item["entry_id"])
+        live = next(row for row in linked[eid] if row["entry_id"] == eid)
         if live["prior_status"] == "FLAGGED":
             entry["repair"] = {"prior_english_hint": item["prior_en"][:500]} if item["prior_en"] else {}
         elif live["prior_status"] == "STALE" and item["prior_en"]:
             entry["repair"] = {"prior_english_hint": item["prior_en"][:500]}
         entries.append(entry)
+
+    combined_masked = "\n".join(all_masked_text_parts)
+    projected_glossary = []
+    seen_jp_en = set()
+    for term in project_glossary(doc["relevant_glossary"]):
+        surfaces = list(term.get("matched_surfaces") or ())
+        if term.get("jp") and term["jp"] not in surfaces:
+            surfaces.append(term["jp"])
+        if surfaces and not any(s in combined_masked for s in surfaces):
+            continue
+        key = (term.get("jp", ""), term.get("en", term.get("preferred_en", "")))
+        if key not in seen_jp_en:
+            seen_jp_en.add(key)
+            projected_glossary.append(term)
+    for pair in (payload.get("terms") or {}).values():
+        if isinstance(pair, (list, tuple)) and len(pair) == 2:
+            key = (str(pair[0]), str(pair[1]))
+            if key not in seen_jp_en:
+                seen_jp_en.add(key)
+                projected_glossary.append({"jp": key[0], "en": key[1]})
+
     packet = {
-        "workpack_id": doc["workpack_id"], "binding_sha256": doc["binding_sha256"],
-        "category": doc["category"], "glossary": project_glossary(doc["relevant_glossary"]),
+        "workpack_id": doc["workpack_id"],
+        "binding_sha256": doc["binding_sha256"],
+        "category": doc["category"],
+        "glossary": projected_glossary,
         "entries": entries,
     }
     if rhs_strip_set and any(e.get("strip_rhs_newlines") for e in entries):
         packet["rhs_newline_strip_fields"] = sorted(rhs_strip_set)
-    if eligible:
-        _, _, owner, voice = comment
-        packet["comment_voice"] = {
-            "name": owner["en"],
-            **{key: voice[key] for key in ("calls_yuuki", "tone", "tl_guidance")},
-        }
-    if include_speaker and doc["speaker_profile"]:
-        packet["speaker_guidance"] = {
-            key: value[:240] for key, value in doc["speaker_profile"].items()
-            if key in {"name", "jp_name", "calls_yuuki", "tone", "tl_guidance"} and type(value) is str
-        }
+    if payload.get("tokens"):
+        packet["tokens"] = dict(payload["tokens"])
+    if payload.get("speakers"):
+        packet["speakers"] = {str(k): dict(v) for k, v in payload["speakers"].items()}
+    if doc.get("unit_id") is not None and resolved_units is not None:
+        uinfo = resolved_units.units.get(str(doc["unit_id"]))
+        if isinstance(uinfo, dict) and uinfo.get("display"):
+            packet["card"] = str(uinfo["display"])
     return packet
 
 
@@ -367,9 +398,10 @@ def verify_generation(
     latest = load_latest_generation_meta(conn)
     if not latest or any(
         latest.get(key) != doc.get(key)
-        for key in ("generation_id", "snapshot_id", "glossary_sha256")
+        for key in ("generation_id", "snapshot_id", "glossary_sha256", "resolved_units_sha256")
     ) or latest["profile"] != doc["glossary_profile"] or any(
-        latest[key] != identity[key] for key in ("profile", "snapshot_id", "glossary_sha256")
+        latest[key] != identity[key]
+        for key in ("profile", "snapshot_id", "glossary_sha256", "resolved_units_sha256")
     ):
         raise ValueError("Disk workpack manifest differs from the current bound generation")
     generation = latest["generation_id"]
@@ -387,13 +419,9 @@ def verify_generation(
         str(row["workpack_id"]): row
         for row in conn.execute("SELECT * FROM workpacks").fetchall()
     }
-    packs, raw_packets, skipped = [], {}, {}
+    confirmed_mentions_map = _load_confirmed_mentions(cfg)
+    packs, raw_packets, skipped, assignments_by_pid = [], {}, {}, {}
     all_targets, all_paths = set(), set()
-    owners, voices = {}, {}
-    if mode == "agent" and cfg.glossary_profile == GLOSSARY_PROFILE_V3:
-        canonical = cfg.priconne_tl_root / "docs" / "glossary" / "glossary.json"
-        if cfg.resolved_glossary_path.resolve() == canonical.resolve():
-            owners, voices = _comment_voices(glossary)
     for row in listed:
         pid = identifier(row["workpack_id"], label="workpack_id")
         relative = row["json_path"]
@@ -440,18 +468,21 @@ def verify_generation(
         ):
             raise ValueError(f"{pid}: workpack file metadata differs from binding")
         snapshot_binding = pack["snapshot_binding"]
-        exact(snapshot_binding, "binding_schema_version", "profile", "contract_revision",
-              "snapshot_id", "db_sha256", "glossary_sha256", "matcher_version", "include_skill_action_regex")
+        exact(
+            snapshot_binding,
+            "binding_schema_version",
+            "profile",
+            "contract_revision",
+            "snapshot_id",
+            "db_sha256",
+            "glossary_sha256",
+            "resolved_units_sha256",
+            "matcher_version",
+            "include_skill_action_regex",
+        )
         if any(getattr(record, name) != value for name, value in snapshot_binding.items()):
             raise ValueError(f"{pid}: workpack snapshot differs from binding")
-        uid = pack["unit_id"]
-        comment = None
-        eligible = set()
-        if uid in voices and pack["owner_scope"] == "SINGLE_UNIT":
-            comment = (uid, owners, *voices[uid])
-        linked, targets = target_state(
-            conn, pid, record, check_live=True, comment=comment, eligible=eligible,
-        )
+        linked, targets = target_state(conn, pid, record, check_live=True)
         if all_targets & targets:
             raise ValueError(f"{pid}: overlapping linked targets")
         all_targets.update(targets)
@@ -474,21 +505,60 @@ def verify_generation(
         )
         if compute_binding_sha256(calculated) != record.binding_sha256:
             raise ValueError(f"{pid}: altered workpack payload")
-        if cfg.glossary_profile == GLOSSARY_PROFILE_V2:
-            count = len(glossary.match_relevant_terms([e["jp"] for e in pack["entries"]]))
-            if count > 60:
-                raise ValueError(f"{pid}: {count} matched v2 glossary terms exceed the split limit (60)")
+
+        batch = Assignment(
+            glossary.active_dir,
+            snapshot=glossary.resolved_units,
+            rule_view_data=glossary.rule_view_data,
+        )
+        for entry in pack["entries"]:
+            eid = entry["entry_id"]
+            src_table = entry["source_table"]
+            fld = entry["field_path"]
+            ctx_obj = entry.get("context") if isinstance(entry.get("context"), dict) else {}
+            ctx_name = resolve_entry_context(src_table, fld, pack["category"])
+            unit_arg = None
+            target_arg = None
+            if (
+                src_table in ("unit_comments", "room_unit_comments")
+                and fld == "description"
+                and not ctx_obj.get("_multi_speaker_shared")
+            ):
+                raw_uid = ctx_obj.get("unit_id")
+                if type(raw_uid) is int and raw_uid > 0:
+                    unit_arg = raw_uid
+                if src_table == "unit_comments":
+                    raw_tgt = ctx_obj.get("target_unit_id")
+                    if type(raw_tgt) is int and raw_tgt > 0:
+                        target_arg = raw_tgt
+            mentions = confirmed_mentions_map.get(f"{eid}:{entry['source_sha256']}", ())
+            xuat_key = escape_xuat_field(entry["jp"], is_key=True)
+            batch.add(
+                eid,
+                xuat_key,
+                unit=unit_arg,
+                comment_target=target_arg,
+                confirmed_mentions=mentions,
+                context=ctx_name,
+            )
+
         rhs_strip = cfg.newline_strip.rhs_fields if cfg.newline_strip.enabled else ()
         raw = encode(
             project_packet(
                 pack,
                 linked,
-                include_speaker=cfg.glossary_profile == GLOSSARY_PROFILE_V2,
-                comment=comment, eligible=eligible,
+                batch=batch,
+                resolved_units=glossary.resolved_units,
                 rhs_newline_strip_fields=rhs_strip,
             )
         )
         raw_packets[pid] = raw
+        assignments_by_pid[pid] = batch.to_local_state(
+            glossary_sha256=identity["glossary_sha256"],
+            db_sha256=identity["db_sha256"],
+            resolved_units_sha256=identity["resolved_units_sha256"],
+            binding_sha256=record.binding_sha256,
+        )
         spec = {
             "workpack_id": pid, "binding_sha256": record.binding_sha256, "category": record.category,
             "entry_ids": list(record.representative_entry_ids), "target_ids": sorted(targets),
@@ -499,7 +569,7 @@ def verify_generation(
         if pack["unit_id"] is not None:
             spec["unit_id"] = pack["unit_id"]
         packs.append(dict(spec, input_path=packet_name(spec), output_path=response_name(spec)))
-    return generation, packs, raw_packets, skipped
+    return generation, packs, raw_packets, skipped, assignments_by_pid
 
 
 def _rules_for(mode, group):
@@ -517,7 +587,19 @@ def _rules_for(mode, group):
     return RULES
 
 
-def freeze(cfg, identity, generation, mode, capacity, packs, packets, *, board=None, synthetic=False):
+def freeze(
+    cfg,
+    identity,
+    generation,
+    mode,
+    capacity,
+    packs,
+    packets,
+    *,
+    board=None,
+    synthetic=False,
+    assignments=None,
+):
     run = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid4().hex[:12]
     directory = safe_path(root(cfg), "dispatch", run)
     external_jobs = agent_jobs_root(cfg) if mode == "agent" else None
@@ -548,6 +630,20 @@ def freeze(cfg, identity, generation, mode, capacity, packs, packets, *, board=N
         atomic(output / rules_path, rules)
         for pack in group:
             atomic(output / packet_name(pack), packets[pack["workpack_id"]])
+    if assignments:
+        gap_records = []
+        for pack in packs:
+            pid = pack["workpack_id"]
+            if pid in assignments:
+                assn_doc = assignments[pid]
+                atomic(safe_path(directory, "assignments", f"{pid}.assignment.json"), encode(assn_doc))
+                if assn_doc.get("gaps"):
+                    gap_records.append({"workpack_id": pid, "gaps": assn_doc["gaps"]})
+        if gap_records:
+            atomic(
+                safe_path(cfg.reports_dir, "glossary_v4", f"assignment_gaps_{run}.json"),
+                encode({"run_id": run, "created_at": timestamp(), "workpacks": gap_records}),
+            )
     manifest = dict(identity, version=VERSION, run_id=run, generation=generation, mode=mode,
                     capacity=asdict(capacity), created_at=timestamp(), workers=workers, board=board,
                     synthetic=synthetic)

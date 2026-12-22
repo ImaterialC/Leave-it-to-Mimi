@@ -9,18 +9,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from mimi.config import GLOSSARY_PROFILE_V2, GLOSSARY_PROFILE_V3
 from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.glossary.catalog import CONTRACT_REVISION_V4, GLOSSARY_PROFILE_V4, SCHEMA_VERSION_V4
+from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.progress import ProgressReporter, get_progress
 from mimi.xuat.lookup_forms import compute_four_forms
 
-from .glossary_sync import GlossaryBundle
-from .glossary_v3 import GlossarySnapshot
-from .glossary_v3_candidates import (
-    NamingCandidateAnalysis,
-    analyze_v3_naming_candidates,
-    write_v3_naming_reports,
-)
 from .readonly import load_kyouka_provenance, open_readonly_sqlite, sha256_file
 from .relations import _as_int, build_relation_graph
 from .text_utils import (
@@ -54,8 +48,9 @@ class ExtractResult:
     quarantined_non_jp: int = 0
     quarantine_report_path: str = ""
     warnings: list[str] = field(default_factory=list)
-    glossary_profile: str = GLOSSARY_PROFILE_V2
+    glossary_profile: str = GLOSSARY_PROFILE_V4
     glossary_sha256: str = ""
+    resolved_units_sha256: str = ""
     naming_report_json_path: str = ""
     naming_report_md_path: str = ""
     naming_summary: dict[str, Any] | None = None
@@ -76,9 +71,10 @@ class ExtractResult:
             "quarantine_report_path": self.quarantine_report_path,
             "warnings": self.warnings,
             "glossary_profile": self.glossary_profile,
+            "glossary_sha256": self.glossary_sha256,
+            "resolved_units_sha256": self.resolved_units_sha256,
         }
-        if self.glossary_profile == GLOSSARY_PROFILE_V3 or self.naming_summary is not None:
-            payload["glossary_sha256"] = self.glossary_sha256
+        if self.naming_summary is not None:
             payload["naming_report_json_path"] = self.naming_report_json_path
             payload["naming_report_md_path"] = self.naming_report_md_path
             payload["naming_summary"] = self.naming_summary
@@ -139,7 +135,7 @@ def extract_derived_db(
     store: WorkspaceStore,
     derived_db_path: Path,
     schema_path: Path,
-    glossary: GlossaryBundle | GlossarySnapshot,
+    glossary: ActiveGlossaryV4,
     ref_master_db_path: Path | None = None,
     reports_dir: Path | None = None,
     copy_snapshot: bool = False,
@@ -147,16 +143,12 @@ def extract_derived_db(
     progress: ProgressReporter | None = None,
 ) -> ExtractResult:
     """Extract all configured text fields from master_cdb_derived.db and apply delta to mimi.db."""
-    if isinstance(glossary, GlossarySnapshot):
-        is_v3 = True
-        active_profile = glossary.profile
-    elif isinstance(glossary, GlossaryBundle):
-        is_v3 = False
-        active_profile = GLOSSARY_PROFILE_V2
-    else:
-        raise TypeError(
-            f"glossary must be GlossaryBundle or GlossarySnapshot, got {type(glossary).__name__}"
-        )
+    if not isinstance(glossary, ActiveGlossaryV4):
+        raise TypeError(f"glossary must be ActiveGlossaryV4, got {type(glossary).__name__}")
+    if glossary.resolved_units is None:
+        raise ValueError("ActiveGlossaryV4.resolved_units is required for extract_derived_db")
+    active_profile = GLOSSARY_PROFILE_V4
+    resolved_snap = glossary.resolved_units
 
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     table_specs: dict[str, Any] = schema.get("tables", {})
@@ -289,11 +281,6 @@ def extract_derived_db(
                                 ctx["unit_name_jp"] = u.unit_name_jp
                                 if u.unit_name_en:
                                     ctx["unit_name_en"] = u.unit_name_en
-                                if not is_v3:
-                                    assert isinstance(glossary, GlossaryBundle)
-                                    voice = glossary.voices_by_jp.get(u.base_name_jp)
-                                    if voice is not None:
-                                        ctx["voice_summary"] = voice.tone
                             if tbl_name == "skill_data":
                                 sid = int(row_dict["skill_id"])
                                 if sid in graph.skill_slots:
@@ -342,71 +329,66 @@ def extract_derived_db(
             if ref_ctx is not None:
                 ref_ctx.__exit__(None, None, None)
 
-    analysis: NamingCandidateAnalysis | None = None
     snapshot_provenance = dict(provenance)
-    if is_v3:
-        assert isinstance(glossary, GlossarySnapshot)
-        existing_translations = {
-            str(r["entry_id"]): {
-                "source_sha256": str(r["source_sha256"]),
-                "en_text": str(r["en_text"]),
-                "status": str(r["status"]),
-                "origin": str(r["origin"]),
-            }
-            for r in store.conn.execute(
-                "SELECT entry_id, source_sha256, en_text, status, origin FROM translations"
-            ).fetchall()
-        }
-        existing_corpus_by_ksha: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        for r in store.conn.execute(
-            """
-            SELECT e.form_trim_collapsed_sha, e.en_value, e.line_no, f.rel_path, f.ownership
-            FROM tl_corpus_entries e
-            JOIN tl_corpus_files f ON f.file_id = e.file_id
-            WHERE e.scope_json IS NULL OR TRIM(e.scope_json) = ''
-            ORDER BY f.rel_path, e.line_no
-            """
-        ).fetchall():
-            existing_corpus_by_ksha[str(r["form_trim_collapsed_sha"])].append(dict(r))
+    resolved_units_map = resolved_snap.units
+    unit_name_tables = frozenset({"unit_data", "unit_profile", "unit_background"})
+    reserved_total = 0
+    manual_review_total = 0
 
-        analysis = analyze_v3_naming_candidates(
-            snapshot=glossary,
-            glossary_path=glossary_path,
-            graph=graph,
-            extracted_rows=extracted_rows,
-            existing_translations=existing_translations,
-            existing_corpus_by_ksha=existing_corpus_by_ksha,
-            source_db_meta={
-                "derived_db_path": str(derived_db_path),
-                "db_sha256": db_sha,
-                "game_version": game_version,
-            },
-        )
-        for row in extracted_rows:
-            ctx = row.pop("_ctx")
-            row.pop("_raw_unit_id", None)
-            eid = str(row["entry_id"])
-            if eid in analysis.entry_context_meta:
-                ctx["glossary_v3_name"] = analysis.entry_context_meta[eid]
-            row["context_json"] = json.dumps(ctx, ensure_ascii=False)
+    for row in extracted_rows:
+        ctx = row.pop("_ctx")
+        raw_uid = row.pop("_raw_unit_id", None)
+        if row["source_table"] in unit_name_tables and row["field_path"] == "unit_name" and raw_uid is not None:
+            uinfo = resolved_units_map.get(str(raw_uid))
+            if uinfo is not None:
+                disp = str(uinfo.get("display") or "").strip()
+                issue = uinfo.get("display_issue")
+                if disp and not issue:
+                    ctx["glossary_v4_name"] = {
+                        "candidate_en": disp,
+                        "reserved_from_llm_workpack": True,
+                        "requires_manual_review": False,
+                        "owner": uinfo.get("owner"),
+                        "reason": str(uinfo.get("reason") or ""),
+                    }
+                    reserved_total += 1
+                else:
+                    ctx["glossary_v4_name"] = {
+                        "candidate_en": "",
+                        "reserved_from_llm_workpack": False,
+                        "requires_manual_review": True,
+                        "owner": uinfo.get("owner"),
+                        "display_issue": str(issue or "unresolved"),
+                    }
+                    manual_review_total += 1
+        row["context_json"] = json.dumps(ctx, ensure_ascii=False)
 
-        snapshot_provenance["glossary"] = {
-            "profile": active_profile,
-            "schema_version": glossary.schema_version,
-            "contract_revision": glossary.contract_revision,
-            "sha256": glossary.sha256,
-            "updated_at": str(glossary.data["meta"]["updated_at"]),
-            "glossary_path": str(glossary_path) if glossary_path is not None else "",
-            "glossary_terms_sync": "skipped",
-            "units_display_source": "v3_composer",
-        }
-        snapshot_provenance["naming_candidates"] = analysis.summary
-    else:
-        for row in extracted_rows:
-            ctx = row.pop("_ctx")
-            row.pop("_raw_unit_id", None)
-            row["context_json"] = json.dumps(ctx, ensure_ascii=False)
-        snapshot_provenance["glossary"] = {"profile": GLOSSARY_PROFILE_V2}
+    naming_summary = {
+        "reserved_from_llm_workpack_total": reserved_total,
+        "requires_manual_review_total": manual_review_total,
+        "unknown_suffixes_count": len(resolved_snap.unknown_suffixes),
+        "unresolved_sources_count": len(resolved_snap.unresolved_sources),
+        "unresolved_dialogue_count": len(resolved_snap.unresolved_dialogue),
+        "unresolved_targets_count": len(resolved_snap.unresolved_targets),
+        "missing_guidance_count": len(resolved_snap.missing_guidance),
+    }
+    snapshot_provenance["glossary_v4"] = {
+        "profile": active_profile,
+        "schema_version": SCHEMA_VERSION_V4,
+        "contract_revision": CONTRACT_REVISION_V4,
+        "tree_sha256": glossary.tree_sha256,
+        "upstream_git_rev": glossary.upstream_git_rev,
+        "resolved_units_sha256": resolved_snap.snapshot_sha256,
+        "glossary_dir": str(glossary_path or glossary.source_dir),
+        "counts": {
+            "units": len(resolved_snap.units),
+            "comment_sources": len(resolved_snap.comment_sources),
+            "comment_members": len(resolved_snap.comment_members),
+            "unknown_suffixes": len(resolved_snap.unknown_suffixes),
+            "unresolved_sources": len(resolved_snap.unresolved_sources),
+        },
+    }
+    snapshot_provenance["naming_candidates"] = naming_summary
 
     now = utc_now_iso()
     new_entries = 0
@@ -556,14 +538,13 @@ def extract_derived_db(
 
     naming_report_json_path = ""
     naming_report_md_path = ""
-    if is_v3 and analysis is not None and reports_dir is not None:
-        analysis.report["run_metadata"]["snapshot_id"] = snapshot_id
-        try:
-            naming_report_json_path, naming_report_md_path = write_v3_naming_reports(
-                reports_dir, analysis.report
-            )
-        except OSError as exc:
-            warnings.append(f"Failed to write v3 naming reports under {reports_dir}: {exc}")
+    if reports_dir is not None:
+        j_p = reports_dir / "glossary_v4" / "units_resolve_report.json"
+        m_p = reports_dir / "glossary_v4" / "units_resolve_report.md"
+        if j_p.is_file():
+            naming_report_json_path = str(j_p)
+        if m_p.is_file():
+            naming_report_md_path = str(m_p)
 
     return ExtractResult(
         snapshot_id=snapshot_id,
@@ -580,8 +561,9 @@ def extract_derived_db(
         quarantine_report_path=quarantine_report_path,
         warnings=warnings,
         glossary_profile=active_profile,
-        glossary_sha256=glossary.sha256 if isinstance(glossary, GlossarySnapshot) else "",
+        glossary_sha256=glossary.tree_sha256,
+        resolved_units_sha256=resolved_snap.snapshot_sha256,
         naming_report_json_path=naming_report_json_path,
         naming_report_md_path=naming_report_md_path,
-        naming_summary=analysis.summary if analysis is not None else None,
+        naming_summary=naming_summary,
     )

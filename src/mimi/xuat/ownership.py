@@ -7,20 +7,20 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from mimi.config import (
-    GLOSSARY_PROFILE_V3,
+    GLOSSARY_PROFILE_V4,
     NewlineStripConfig,
     strip_lhs_newlines,
 )
+from mimi.db.readonly_snapshot import WorkspaceSnapshotInfo, inspect_latest_workspace_snapshot
 from mimi.db.store import WorkspaceStore
 from mimi.extract.global_masterdb import GLOBAL_MASTERDB_ORIGIN, GLOBAL_SOURCE_TAG_RE
-from mimi.extract.glossary_sync import WorkspaceSnapshotInfo, inspect_latest_workspace_snapshot
-from mimi.extract.glossary_v3_candidates import (
-    V3NameEntryMeta,
-    parse_v3_name_entry_meta,
-    summarize_v3_key_name_constraints,
-)
 from mimi.extract.relations import UNIT_CONSOLIDATED_TABLES
-from mimi.workpack.materialize import V3_DETERMINISTIC_ORIGIN
+from mimi.workpack.materialize import (
+    V4_DETERMINISTIC_ORIGIN,
+    V4NameEntryMeta,
+    parse_v4_name_entry_meta,
+    summarize_v4_key_name_constraints,
+)
 
 from .lookup_forms import compute_four_forms
 from .patterns import PatternPreflightResult, PatternRule, preflight_pattern_rules
@@ -184,7 +184,7 @@ def resolve_corpus_ownership(
     """Compute corpus-wide key-level routing over ALL active DB entries + hard-fail conflict gate."""
     nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
     active_snap = snapshot_info if snapshot_info is not None else inspect_latest_workspace_snapshot(store)
-    is_v3 = active_snap is not None and active_snap.profile == GLOSSARY_PROFILE_V3
+    is_v4 = active_snap is not None and active_snap.profile == GLOSSARY_PROFILE_V4
 
     unit_stems: dict[int, str] = {}
     playable_units: set[int] = set()
@@ -227,13 +227,10 @@ def resolve_corpus_ownership(
         ).fetchall()
     ]
 
-    v3_meta_by_eid: dict[str, V3NameEntryMeta | None] = {}
-    if is_v3:
-        assert active_snap is not None
+    v4_meta_by_eid: dict[str, V4NameEntryMeta | None] = {}
+    if is_v4:
         for r in all_rows:
-            v3_meta_by_eid[str(r["entry_id"])] = parse_v3_name_entry_meta(
-                r, active_snapshot_id=active_snap.snapshot_id
-            )
+            v4_meta_by_eid[str(r["entry_id"])] = parse_v4_name_entry_meta(r)
 
     allowed_set = set(allowed_statuses)
     approved_only_mode = allowed_set == {"APPROVED"}
@@ -422,9 +419,9 @@ def resolve_corpus_ownership(
             )
             continue
 
-        # v3 deterministic-name & manual-review constraints across full_grp
-        if is_v3:
-            nc = summarize_v3_key_name_constraints(full_grp, v3_meta_by_eid)
+        # v4 deterministic-name & manual-review constraints across full_grp
+        if is_v4:
+            nc = summarize_v4_key_name_constraints(full_grp, v4_meta_by_eid)
             if nc.reserved_candidates and (
                 len(nc.reserved_candidates) > 1 or nc.reserved_candidates[0] != chosen_en
             ):
@@ -435,7 +432,7 @@ def resolve_corpus_ownership(
                 )
                 conflicts.append(
                     ExportConflict(
-                        kind="v3_reserved_name_conflict",
+                        kind="v4_reserved_name_conflict",
                         key_preview=key_preview,
                         distinct_en=sorted({chosen_en, *nc.reserved_candidates}),
                         entry_ids=sorted({str(r["entry_id"]) for r in eligible} | set(nc.reserved_entry_ids)),
@@ -466,7 +463,7 @@ def resolve_corpus_ownership(
                     sample_ids = ", ".join(unresolved_rev_ids[:5])
                     conflicts.append(
                         ExportConflict(
-                            kind="v3_manual_review_name_conflict",
+                            kind="v4_manual_review_name_conflict",
                             key_preview=key_preview,
                             distinct_en=[chosen_en],
                             entry_ids=sorted({str(r["entry_id"]) for r in eligible} | set(unresolved_rev_ids)),
@@ -504,7 +501,7 @@ def resolve_corpus_ownership(
                 source_categories=frozenset(str(r["category"]) for r in eligible),
                 source_fields=frozenset(f"{r['source_table']}.{r['field_path']}" for r in eligible),
                 is_deterministic_only=all(
-                    str(r.get("tl_origin") or "") == V3_DETERMINISTIC_ORIGIN for r in eligible
+                    str(r.get("tl_origin") or "") == V4_DETERMINISTIC_ORIGIN for r in eligible
                 ),
                 global_source_tag=global_tag,
             )
@@ -564,7 +561,7 @@ def resolve_corpus_ownership(
                 entry_ids=[str(r["entry_id"]) for r in eligible],
                 source_categories=frozenset(str(r["category"]) for r in eligible),
                 is_deterministic_only=all(
-                    str(r.get("tl_origin") or "") == V3_DETERMINISTIC_ORIGIN for r in eligible
+                    str(r.get("tl_origin") or "") == V4_DETERMINISTIC_ORIGIN for r in eligible
                 ),
             )
         )

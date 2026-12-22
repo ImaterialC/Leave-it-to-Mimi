@@ -6,11 +6,10 @@ from .env_builder import build_translation_environment
 from .importer import ImportResult, import_responses
 from .splitter import SplitResult, split_workpacks
 from .validator import (
-    V3AvoidEvaluation,
     ValidationFinding,
     ValidationResult,
     approve_translations,
-    evaluate_v3_avoid_rules,
+    evaluate_v4_avoid_rules,
     validate_translation,
 )
 from .warning_review import (
@@ -31,7 +30,6 @@ from .warning_review import (
 __all__ = [
     "ImportResult",
     "SplitResult",
-    "V3AvoidEvaluation",
     "ValidationFinding",
     "ValidationResult",
     "WARNING_ACK_META_PREFIX",
@@ -45,7 +43,6 @@ __all__ = [
     "compute_warning_digest",
     "compute_warning_fingerprint",
     "delete_warning_ack",
-    "evaluate_v3_avoid_rules",
     "import_responses",
     "load_warning_ack",
     "save_warning_ack",

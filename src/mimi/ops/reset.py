@@ -158,7 +158,7 @@ def _protected_never_delete_paths(cfg: MimiConfig) -> list[tuple[str, Path]]:
         ("docs/", root / "docs"),
         (".git/", root / ".git"),
         ("derived DB", cfg.derived_db_path),
-        ("glossary.json", cfg.resolved_glossary_path),
+        ("glossary dir", cfg.resolved_glossary_dir),
     ]
     if cfg.ref_master_db_path is not None:
         items.append(("ref_master DB", cfg.ref_master_db_path))
@@ -430,7 +430,7 @@ def plan_reset(
         (
             cfg.derived_db_path,
             cfg.ref_master_db_path,
-            cfg.resolved_glossary_path,
+            cfg.resolved_glossary_dir,
             cfg.global_masterdb.en_db_path,
             cfg.global_masterdb.jp_ref_db_path,
         ),
@@ -464,6 +464,10 @@ def plan_reset(
             if sidecar.exists():
                 _add_target("file", f"SQLite sidecar ({sidecar.name})", sidecar)
         _add_target("file", "Ops dispatch pointer", pointer_path)
+        gv4_cache = cfg.glossary_v4.cache_dir.resolve()
+        if gv4_cache.is_dir():
+            for cache_file in sorted(gv4_cache.glob("resolved_units_*.json")):
+                _add_target("file", f"Glossary v4 resolved cache ({cache_file.name})", cache_file)
 
         # Prune 0_MasterDB-only apply archives in Scope 1 so recreating mimi.db does not trigger
         # InterruptedApplyError ("COMMITTED manifest missing archive_runs DB row") on the next apply.
@@ -517,6 +521,10 @@ def plan_reset(
                 _add_target(kind, f"Staging {rel_name}", child)
 
         _add_target("file", "Ops dispatch pointer", pointer_path)
+        gv4_cache = cfg.glossary_v4.cache_dir.resolve()
+        if gv4_cache.is_dir():
+            for cache_file in sorted(gv4_cache.glob("resolved_units_*.json")):
+                _add_target("file", f"Glossary v4 resolved cache ({cache_file.name})", cache_file)
 
         job_targets, job_preserved = _collect_agent_job_targets(cfg, known_run_ids, extra_job_roots)
         for t in job_targets:

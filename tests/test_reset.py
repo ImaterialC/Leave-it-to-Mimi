@@ -40,8 +40,7 @@ def _make_isolated_env(tmp_path: Path, *, with_agent_jobs_dir: bool = True) -> M
 
     glossary_dir = tl_root / "docs" / "glossary"
     glossary_dir.mkdir(parents=True)
-    glossary_path = glossary_dir / "glossary.json"
-    glossary_path.write_text('{"schema_version": 2, "characters": []}', encoding="utf-8")
+    (glossary_dir / "manifest.json").write_text('{"schema_version": 4, "files": {}}', encoding="utf-8")
 
     derived_db = tmp_path / "master_cdb_derived.db"
     sqlite3.connect(derived_db).close()
@@ -248,7 +247,8 @@ def _assert_readonly_assets_intact(cfg: MimiConfig) -> None:
     assert (cfg.project_root / "local_config.json").is_file()
     assert (cfg.project_root / "GlobalMasterData" / "keep.db").is_file()
     assert cfg.derived_db_path.is_file()
-    assert cfg.resolved_glossary_path.is_file()
+    assert cfg.resolved_glossary_path.is_dir()
+    assert (cfg.resolved_glossary_path / "manifest.json").is_file()
     assert (cfg.tl_text_dir / "Manual.txt").is_file()
 
 

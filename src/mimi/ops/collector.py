@@ -5,8 +5,8 @@ from pathlib import Path
 from sqlite3 import Error as SQLiteError
 from tempfile import TemporaryDirectory
 
+from mimi.db.readonly_snapshot import open_workspace_readonly
 from mimi.db.store import WorkspaceStore, utc_now_iso
-from mimi.extract.glossary_sync import open_workspace_readonly
 from mimi.progress import ProgressReporter
 from mimi.skill.state import load_skill_state, skill_state_path
 from mimi.skill.workflow import commit_skill_answers
@@ -223,6 +223,8 @@ def collect(
                     require_complete_packs=True,
                     ops_receipts={pid: ctx for pid, (_, ctx) in ready_ordinary.items()},
                     allow_ops_promote=promote_clean,
+                    assignments_dir=directory / "assignments",
+                    reports_dir=cfg.reports_dir,
                 )
             if imported.parse_errors:
                 return 5, dict(result, errors=imported.parse_errors,
@@ -240,6 +242,8 @@ def collect(
                     newline_strip=cfg.newline_strip,
                     origin=origin, promote_clean=promote_clean, expected_packs=set(partial_ordinary),
                     require_complete_packs=False, ops_receipts=None,
+                    assignments_dir=directory / "assignments",
+                    reports_dir=cfg.reports_dir,
                 )
             if imported_p.entries_imported > 0:
                 result["partial_ordinary_committed"] = True

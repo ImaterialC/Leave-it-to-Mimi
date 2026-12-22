@@ -13,7 +13,14 @@ from typing import Any
 from mimi import __version__
 from mimi.audit.auditor import audit_priconnere_tl
 from mimi.audit.reporter import emit_audit_fix_workpacks, write_audit_reports
-from mimi.config import GLOSSARY_PROFILE_V2, GLOSSARY_PROFILE_V3, MimiConfig, load_config
+from mimi.config import GLOSSARY_PROFILE_V4, MimiConfig, load_config
+from mimi.db.readonly_snapshot import (
+    GlossaryProfileError,
+    open_workspace_readonly,
+    require_workspace_snapshot_profile,
+    require_workspace_snapshot_profile_readonly,
+    validate_glossary_profile,
+)
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.extractor import SchemaDriftError, extract_derived_db
 from mimi.extract.global_masterdb import (
@@ -21,22 +28,12 @@ from mimi.extract.global_masterdb import (
     import_global_masterdb,
     validate_global_translation,
 )
-from mimi.extract.glossary_sync import (
-    GlossaryBundle,
-    GlossaryProfileError,
-    GlossarySchemaError,
-    load_and_sync_glossary,
-    load_glossary_bundle,
-    open_workspace_readonly,
-    require_v2_workspace_snapshot,
-    require_workspace_snapshot_profile,
-    require_workspace_snapshot_profile_readonly,
-    validate_glossary_against_db,
-    validate_glossary_profile,
-)
-from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error, load_glossary_v3
-from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher
 from mimi.extract.readonly import DatabaseSafetyError, assert_workspace_not_aliasing_sources
+from mimi.glossary.catalog import GlossaryV4Error, compute_tree_sha256
+from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+from mimi.glossary.staged import ActiveGlossaryV4, load_active_glossary
+from mimi.glossary.units import resolve as resolve_v4_units
+from mimi.glossary.validator import validate_tree
 from mimi.ops.auto_flow import auto_collect_apply, auto_start, auto_sync, run_launcher
 from mimi.ops.manifest import operation_lock
 from mimi.ops.protocol import lock as ops_lock
@@ -61,7 +58,7 @@ from mimi.skill.state import skill_state_path
 from mimi.workpack.binding import load_latest_generation_meta, parse_json_unique_object
 from mimi.workpack.env_builder import build_translation_environment
 from mimi.workpack.importer import import_responses
-from mimi.workpack.materialize import materialize_v3_reserved_names
+from mimi.workpack.materialize import materialize_v4_unit_names
 from mimi.workpack.splitter import split_workpacks
 from mimi.workpack.validator import approve_translations, validate_translation
 from mimi.workpack.warning_review import WarningAckError, delete_warning_ack
@@ -84,16 +81,7 @@ from mimi.xuat.patterns import load_pattern_rules
 from mimi.xuat.seeder import seed_from_corpus
 from mimi.xuat.simulator import diff_effective_maps, simulate_xuat_load
 
-# Explicit RT-07 dual-profile CLI command classification (evaluated before WorkspaceStore construction):
-# 1. validate-glossary: strictly read-only, never constructs WorkspaceStore, supports v2 & v3-safe-external-1.
-# 2. extract & run: dual-profile commands that may create/refresh the workspace snapshot (on existing DBs,
-#    'run' enforces RO profile match without locking to an older glossary.sha256).
-# 3. _DUAL_PROFILE_SNAPSHOT_COMMANDS: snapshot-bound commands supporting v2 & v3-safe-external-1
-#    with strict pre-WorkspaceStore read-only checks (v3 requires exact glossary.sha256 match).
-#    (v3 env-init, v3 audit, and effective-map --staged are completely DB-write-free.)
-# 4. _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS: workspace inspection; no glossary file required.
-# 5. _RECOVERY_COMMANDS: recovery/undo (incl. --recover); 100% glossary- and profile-independent.
-_DUAL_PROFILE_SNAPSHOT_COMMANDS = frozenset(
+_SNAPSHOT_COMMANDS = frozenset(
     {
         "split",
         "env-init",
@@ -113,9 +101,20 @@ _DUAL_PROFILE_SNAPSHOT_COMMANDS = frozenset(
         "materialize-names",
     }
 )
-_V2_GLOSSARY_OPTIONAL_COMMANDS = frozenset({"approve", "index-tl", "seed", "export", "effective-map"})
 _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS = frozenset({"status"})
 _RECOVERY_COMMANDS = frozenset({"undo"})
+
+
+def _load_v4_glossary(cfg: MimiConfig) -> ActiveGlossaryV4:
+    validate_glossary_profile(cfg.glossary_profile)
+    return load_active_glossary(
+        source_dir=cfg.resolved_glossary_dir,
+        cache_dir=cfg.glossary_v4.cache_dir,
+        db_path=cfg.derived_db_path,
+        pinned_tree_sha256=cfg.glossary_v4.pinned_tree_sha256,
+        pinned_revision=cfg.glossary_v4.pinned_revision,
+        reports_dir=cfg.reports_dir,
+    )
 
 
 def _run_staged_effective_map(cfg: MimiConfig) -> dict[str, Any]:
@@ -218,12 +217,19 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--derived-db", type=str, default=None, help="Override master_cdb_derived.db path")
     parser.add_argument("--ref-master-db", type=str, default=None, help="Optional read-only master.db path")
     parser.add_argument("--tl-root", type=str, default=None, help="Override PriconneRe-TL root directory")
-    parser.add_argument("--glossary-path", type=str, default=None, help="Override canonical glossary.json path")
+    parser.add_argument(
+        "--glossary-dir",
+        "--glossary-path",
+        dest="glossary_dir",
+        type=str,
+        default=None,
+        help="Override canonical v4 glossary directory (docs/glossary/)",
+    )
     parser.add_argument(
         "--glossary-profile",
         type=str,
         default=None,
-        help="Glossary profile to use (default: v2; explicit opt-in: v3-safe-external-1)",
+        help="Glossary profile to use (sole supported profile: v4-safe-external-1)",
     )
     parser.add_argument("--workspace-db", type=str, default=None, help="Override mimi.db path")
 
@@ -369,7 +375,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser(
         "validate-glossary",
-        help="Validate canonical docs/glossary/glossary.json schema and live master_cdb_derived.db coverage",
+        help="Validate canonical v4 docs/glossary/ (manifest + 9 domains) and live master_cdb_derived.db resolution",
     )
 
     p_run = sub.add_parser("run", help="One-click $0-budget pipeline (prepare | agent-cli)")
@@ -462,7 +468,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Re-materialize missing Mimi-managed files on disk without bypassing modified-file protection",
     )
-    sub.add_parser("materialize-names", help="Materialize clean v3 reserved deterministic names as REVIEWED")
+    sub.add_parser("materialize-names", help="Materialize clean v4 resolved deterministic unit names as REVIEWED")
 
     register_ops(sub)
     register_skill(sub)
@@ -477,8 +483,8 @@ def _load_cfg_from_args(args: argparse.Namespace) -> MimiConfig:
         overrides["ref_master_db_path"] = args.ref_master_db
     if args.tl_root:
         overrides["priconne_tl_root"] = args.tl_root
-    if args.glossary_path:
-        overrides["glossary_path"] = args.glossary_path
+    if args.glossary_dir:
+        overrides["glossary_dir"] = args.glossary_dir
     if args.glossary_profile is not None:
         overrides["glossary_profile"] = args.glossary_profile
     if args.workspace_db:
@@ -509,7 +515,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if cmd == "launcher":
             assert_workspace_not_aliasing_sources(
                 cfg.workspace_db_path,
-                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
             )
             return run_launcher(cfg)
 
@@ -547,7 +553,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if cmd == "auto-sync":
             assert_workspace_not_aliasing_sources(
                 cfg.workspace_db_path,
-                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
             )
             prog = ProgressReporter(enabled=False) if args.as_json else ProgressReporter()
             res = auto_sync(cfg, copy_snapshot=args.copy_snapshot, progress=prog)
@@ -557,7 +563,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if cmd == "auto-start":
             assert_workspace_not_aliasing_sources(
                 cfg.workspace_db_path,
-                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
             )
             prog = ProgressReporter(enabled=False) if args.as_json else ProgressReporter()
             res = auto_start(
@@ -576,7 +582,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if cmd == "auto-collect-apply":
             assert_workspace_not_aliasing_sources(
                 cfg.workspace_db_path,
-                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
             )
             prog = ProgressReporter(enabled=False) if args.as_json else ProgressReporter()
             res = auto_collect_apply(
@@ -596,18 +602,35 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
         if cmd == "validate-glossary":
-            res = validate_glossary_against_db(
-                glossary_path=cfg.resolved_glossary_path,
-                derived_db_path=cfg.derived_db_path,
-                profile=cfg.glossary_profile,
-            )
-            _emit(res, as_json=args.as_json)
-            return 0 if res["ok"] else 5
+            validate_glossary_profile(cfg.glossary_profile)
+            gdir = cfg.resolved_glossary_dir
+            issues = validate_tree(gdir)
+            tree_sha, _ = compute_tree_sha256(gdir)
+            payload: dict[str, Any] = {
+                "ok": len(issues) == 0,
+                "profile": GLOSSARY_PROFILE_V4,
+                "glossary_dir": str(gdir),
+                "tree_sha256": tree_sha,
+                "issue_count": len(issues),
+                "issues": issues,
+            }
+            if cfg.derived_db_path.is_file() and not issues:
+                snap = resolve_v4_units(gdir, cfg.derived_db_path)
+                payload["resolved_units"] = {
+                    "snapshot_sha256": snap.snapshot_sha256,
+                    "db_sha256": snap.db_sha256,
+                    "total_units": len(snap.units),
+                    "comment_sources": len(snap.comment_sources),
+                    "comment_members": len(snap.comment_members),
+                    "unresolved_count": len(snap.unresolved),
+                }
+            _emit(payload, as_json=args.as_json)
+            return 0 if payload["ok"] else 5
 
         if cmd == "skill":
             assert_workspace_not_aliasing_sources(
                 cfg.workspace_db_path,
-                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
             )
             code, payload = execute_skill(cfg, args)
             _emit(payload, as_json=args.as_json)
@@ -616,18 +639,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         if cmd in ("dispatch", "collect"):
             assert_workspace_not_aliasing_sources(
                 cfg.workspace_db_path,
-                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
             )
 
-            def load_ops_glossary() -> GlossaryBundle | GlossarySnapshot:
-                profile = validate_glossary_profile(cfg.glossary_profile)
-                if profile == GLOSSARY_PROFILE_V3:
-                    return load_glossary_v3(cfg.resolved_glossary_path)
-                return load_glossary_bundle(glossary_path=cfg.resolved_glossary_path, profile=profile)
+            def load_ops_glossary() -> ActiveGlossaryV4:
+                return _load_v4_glossary(cfg)
 
             try:
                 code, payload = execute_ops(cfg, args, glossary_loader=load_ops_glossary)
-            except (GlossaryProfileError, GlossarySchemaError, GlossaryV3Error, DatabaseSafetyError):
+            except (GlossaryProfileError, GlossaryV4Error, DatabaseSafetyError):
                 raise
             except (ValueError, OSError, KeyError, TypeError, EOFError) as exc:
                 _emit({"error": "OPS_BLOCKED", "message": str(exc)}, as_json=args.as_json)
@@ -635,35 +655,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             _emit(payload, as_json=args.as_json)
             return code
 
-        preloaded_glossary: GlossaryBundle | None = None
-        preloaded_v3_snapshot: GlossarySnapshot | None = None
-        check_v2_workspace = False
-        if cmd in ("extract", "run"):
-            validated_profile = validate_glossary_profile(cfg.glossary_profile)
-            if validated_profile == GLOSSARY_PROFILE_V2:
-                preloaded_glossary = load_glossary_bundle(
-                    glossary_path=cfg.resolved_glossary_path,
-                    profile=validated_profile,
-                )
-                if cmd == "run":
-                    check_v2_workspace = True
-            elif validated_profile == GLOSSARY_PROFILE_V3:
-                preloaded_v3_snapshot = load_glossary_v3(cfg.resolved_glossary_path)
-        elif cmd in _DUAL_PROFILE_SNAPSHOT_COMMANDS:
-            validated_profile = validate_glossary_profile(cfg.glossary_profile)
-            if validated_profile == GLOSSARY_PROFILE_V2:
-                if cmd in ("approve", "sync-edits") and getattr(args, "ack_warnings", False):
-                    raise WarningAckError(
-                        "Warning acknowledgement (--ack-warnings) is only supported under profile 'v3-safe-external-1'"
-                    )
-                if cmd not in _V2_GLOSSARY_OPTIONAL_COMMANDS:
-                    preloaded_glossary = load_glossary_bundle(
-                        glossary_path=cfg.resolved_glossary_path,
-                        profile=validated_profile,
-                    )
-                check_v2_workspace = True
-            elif validated_profile == GLOSSARY_PROFILE_V3:
-                preloaded_v3_snapshot = load_glossary_v3(cfg.resolved_glossary_path)
+        preloaded_v4: ActiveGlossaryV4 | None = None
+        if cmd in ("extract", "run") or cmd in _SNAPSHOT_COMMANDS:
+            preloaded_v4 = _load_v4_glossary(cfg)
         elif cmd in _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS:
             validate_glossary_profile(cfg.glossary_profile)
         elif cmd in _RECOVERY_COMMANDS:
@@ -682,37 +676,37 @@ def main(argv: Sequence[str] | None = None) -> int:
             (
                 cfg.derived_db_path,
                 cfg.ref_master_db_path,
-                cfg.resolved_glossary_path,
+                cfg.resolved_glossary_dir,
                 cfg.global_masterdb.en_db_path,
                 cfg.global_masterdb.jp_ref_db_path,
             ),
         )
 
         # Strictly read-only pre-WorkspaceStore snapshot profile check (zero DB creation/byte mutation).
-        if cmd == "run" and preloaded_v3_snapshot is not None and cfg.workspace_db_path.is_file():
+        if cmd == "run" and preloaded_v4 is not None and cfg.workspace_db_path.is_file():
             require_workspace_snapshot_profile_readonly(
                 cfg.workspace_db_path,
-                expected_profile=GLOSSARY_PROFILE_V3,
+                expected_profile=GLOSSARY_PROFILE_V4,
                 operation=cmd,
                 expected_glossary_sha256=None,
                 require_snapshot=False,
             )
-        elif cmd in _DUAL_PROFILE_SNAPSHOT_COMMANDS and preloaded_v3_snapshot is not None:
-            # v3 audit is completely DB-write-free (works standalone when workspace DB is absent).
+        elif cmd in _SNAPSHOT_COMMANDS and preloaded_v4 is not None:
+            # audit is completely DB-write-free (works standalone when workspace DB is absent).
             if cmd == "audit":
                 out_dir = args.out_dir or cfg.reports_dir
                 if cfg.workspace_db_path.is_file():
                     require_workspace_snapshot_profile_readonly(
                         cfg.workspace_db_path,
-                        expected_profile=GLOSSARY_PROFILE_V3,
+                        expected_profile=GLOSSARY_PROFILE_V4,
                         operation=cmd,
-                        expected_glossary_sha256=preloaded_v3_snapshot.sha256,
+                        expected_glossary_sha256=preloaded_v4.tree_sha256,
                         require_snapshot=True,
                     )
                     with open_workspace_readonly(cfg.workspace_db_path) as ro_conn:
                         rep = audit_priconnere_tl(
                             tl_text_dir=cfg.tl_text_dir,
-                            glossary=preloaded_v3_snapshot,
+                            glossary=preloaded_v4,
                             val_config=cfg.validation,
                             store=None,
                             ro_conn=ro_conn,
@@ -720,13 +714,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 else:
                     rep = audit_priconnere_tl(
                         tl_text_dir=cfg.tl_text_dir,
-                        glossary=preloaded_v3_snapshot,
+                        glossary=preloaded_v4,
                         val_config=cfg.validation,
                         store=None,
                         ro_conn=None,
                     )
                 jpath, mpath = write_audit_reports(rep, out_dir)
-                payload: dict[str, Any] = {
+                payload = {
                     "json_report": str(jpath),
                     "md_report": str(mpath),
                     "files_scanned": rep.files_scanned,
@@ -741,39 +735,28 @@ def main(argv: Sequence[str] | None = None) -> int:
 
             if not cfg.workspace_db_path.is_file():
                 raise GlossaryProfileError(
-                    f"Operation {cmd!r} under profile {GLOSSARY_PROFILE_V3!r} requires an extracted "
-                    f"workspace database at {cfg.workspace_db_path} (run 'extract' under "
-                    f"{GLOSSARY_PROFILE_V3!r} first)"
+                    f"Operation {cmd!r} under profile {GLOSSARY_PROFILE_V4!r} requires an extracted "
+                    f"workspace database at {cfg.workspace_db_path} (run 'extract' or 'auto-sync' first)"
                 )
             require_workspace_snapshot_profile_readonly(
                 cfg.workspace_db_path,
-                expected_profile=GLOSSARY_PROFILE_V3,
+                expected_profile=GLOSSARY_PROFILE_V4,
                 operation=cmd,
-                expected_glossary_sha256=preloaded_v3_snapshot.sha256,
+                expected_glossary_sha256=preloaded_v4.tree_sha256,
                 require_snapshot=True,
             )
-            # v3 env-init is completely DB-write-free: never construct a writable WorkspaceStore.
             if cmd == "env-init":
                 res = build_translation_environment(
                     workpack_dir=cfg.workpack_dir,
                     priconne_tl_root=cfg.priconne_tl_root,
-                    glossary=preloaded_v3_snapshot,
+                    glossary=preloaded_v4,
                 )
                 _emit(res, as_json=args.as_json)
                 return 0
-            # effective-map --staged is completely DB-write-free.
             if cmd == "effective-map" and args.staged:
                 _emit(_run_staged_effective_map(cfg), as_json=args.as_json)
                 return 0
-        elif check_v2_workspace and cfg.workspace_db_path.is_file():
-            require_workspace_snapshot_profile_readonly(
-                cfg.workspace_db_path,
-                expected_profile=GLOSSARY_PROFILE_V2,
-                operation=cmd,
-                require_snapshot=False,
-            )
 
-        # v2 effective-map --staged is also completely DB-write-free.
         if cmd == "effective-map" and args.staged:
             _emit(_run_staged_effective_map(cfg), as_json=args.as_json)
             return 0
@@ -789,54 +772,35 @@ def main(argv: Sequence[str] | None = None) -> int:
                     _emit({"error": "OPS_BLOCKED", "message": str(exc)}, as_json=args.as_json)
                     return 5
             store = stack.enter_context(WorkspaceStore(cfg.workspace_db_path))
-            if check_v2_workspace:
-                require_v2_workspace_snapshot(store, operation=cmd)
-            elif cmd == "run" and preloaded_v3_snapshot is not None:
+            if cmd == "run" and preloaded_v4 is not None:
                 require_workspace_snapshot_profile(
                     store,
-                    expected_profile=GLOSSARY_PROFILE_V3,
+                    expected_profile=GLOSSARY_PROFILE_V4,
                     operation=cmd,
                     expected_glossary_sha256=None,
                     require_snapshot=False,
                 )
-            elif cmd in _DUAL_PROFILE_SNAPSHOT_COMMANDS and preloaded_v3_snapshot is not None:
+            elif cmd in _SNAPSHOT_COMMANDS and preloaded_v4 is not None:
                 require_workspace_snapshot_profile(
                     store,
-                    expected_profile=GLOSSARY_PROFILE_V3,
+                    expected_profile=GLOSSARY_PROFILE_V4,
                     operation=cmd,
-                    expected_glossary_sha256=preloaded_v3_snapshot.sha256,
+                    expected_glossary_sha256=preloaded_v4.tree_sha256,
                     require_snapshot=True,
                 )
 
             if cmd == "extract":
-                if preloaded_v3_snapshot is not None:
-                    res = extract_derived_db(
-                        store=store,
-                        derived_db_path=cfg.derived_db_path,
-                        schema_path=cfg.extraction_schema_path,
-                        glossary=preloaded_v3_snapshot,
-                        ref_master_db_path=cfg.ref_master_db_path,
-                        reports_dir=cfg.reports_dir,
-                        copy_snapshot=args.copy_snapshot,
-                        glossary_path=cfg.resolved_glossary_path,
-                    )
-                else:
-                    glossary = load_and_sync_glossary(
-                        store,
-                        glossary_path=cfg.resolved_glossary_path,
-                        profile=cfg.glossary_profile,
-                        bundle=preloaded_glossary,
-                    )
-                    res = extract_derived_db(
-                        store=store,
-                        derived_db_path=cfg.derived_db_path,
-                        schema_path=cfg.extraction_schema_path,
-                        glossary=glossary,
-                        ref_master_db_path=cfg.ref_master_db_path,
-                        reports_dir=cfg.reports_dir,
-                        copy_snapshot=args.copy_snapshot,
-                        glossary_path=cfg.resolved_glossary_path,
-                    )
+                assert preloaded_v4 is not None
+                res = extract_derived_db(
+                    store=store,
+                    derived_db_path=cfg.derived_db_path,
+                    schema_path=cfg.extraction_schema_path,
+                    glossary=preloaded_v4,
+                    ref_master_db_path=cfg.ref_master_db_path,
+                    reports_dir=cfg.reports_dir,
+                    copy_snapshot=args.copy_snapshot,
+                    glossary_path=cfg.resolved_glossary_dir,
+                )
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0
 
@@ -850,19 +814,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0
 
             if cmd == "sync-edits":
-                if preloaded_v3_snapshot is not None:
-                    sync_glossary: GlossaryBundle | GlossarySnapshot = preloaded_v3_snapshot
-                else:
-                    sync_glossary = load_and_sync_glossary(
-                        store,
-                        glossary_path=cfg.resolved_glossary_path,
-                        profile=cfg.glossary_profile,
-                        bundle=preloaded_glossary,
-                    )
+                assert preloaded_v4 is not None
                 res = sync_manual_edits(
                     store=store,
                     tl_text_dir=cfg.tl_text_dir,
-                    glossary=sync_glossary,
+                    glossary=preloaded_v4,
                     val_config=cfg.validation,
                     ack_warnings=args.ack_warnings,
                     ack_reason=args.ack_reason,
@@ -872,24 +828,17 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0 if res.get("files_blocked", 0) == 0 else 5
 
             if cmd == "seed":
-                res = seed_from_corpus(store, glossary=preloaded_v3_snapshot)
+                assert preloaded_v4 is not None
+                res = seed_from_corpus(store, glossary=preloaded_v4)
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0
 
             if cmd == "import-global":
+                assert preloaded_v4 is not None
                 en_db_path = cfg.global_masterdb.en_db_path
                 if en_db_path is None:
                     raise ValueError(
                         "Global EN MasterDB path not configured (set --global-en-db, MIMI_GLOBAL_EN_DB, or global_masterdb.en_db_path)"
-                    )
-                if preloaded_v3_snapshot is not None:
-                    igl_glossary: GlossaryBundle | GlossarySnapshot = preloaded_v3_snapshot
-                else:
-                    igl_glossary = load_and_sync_glossary(
-                        store,
-                        glossary_path=cfg.resolved_glossary_path,
-                        profile=cfg.glossary_profile,
-                        bundle=preloaded_glossary,
                     )
                 excl = list(cfg.global_masterdb.exclude_fields)
                 if args.include_event_story_titles:
@@ -898,7 +847,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     store=store,
                     en_db_path=en_db_path,
                     schema_path=cfg.extraction_schema_path,
-                    glossary=igl_glossary,
+                    glossary=preloaded_v4,
                     jp_ref_db_path=cfg.global_masterdb.jp_ref_db_path,
                     source_tag=cfg.global_masterdb.source_tag,
                     exclude_fields=excl,
@@ -914,14 +863,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0
 
             if cmd == "materialize-names":
-                if preloaded_v3_snapshot is None:
-                    raise GlossaryProfileError(
-                        "materialize-names requires glossary_profile='v3-safe-external-1'"
-                    )
                 snap = store.latest_snapshot()
                 if snap is None:
                     raise RuntimeError("No snapshot found in workspace DB (run 'extract' first)")
-                mat_res = materialize_v3_reserved_names(store, snapshot_id=int(snap["snapshot_id"]))
+                mat_res = materialize_v4_unit_names(store, snapshot_id=int(snap["snapshot_id"]))
                 _emit(mat_res.to_dict(), as_json=args.as_json)
                 return 0
 
@@ -930,19 +875,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0
 
             if cmd == "split":
-                if preloaded_v3_snapshot is not None:
-                    split_glossary: GlossaryBundle | GlossarySnapshot = preloaded_v3_snapshot
-                else:
-                    split_glossary = load_and_sync_glossary(
-                        store,
-                        glossary_path=cfg.resolved_glossary_path,
-                        profile=cfg.glossary_profile,
-                        bundle=preloaded_glossary,
-                    )
+                assert preloaded_v4 is not None
                 res = split_workpacks(
                     store=store,
                     workpack_dir=cfg.workpack_dir,
-                    glossary=split_glossary,
+                    glossary=preloaded_v4,
                     split_config=cfg.split,
                     statuses=_parse_csv(args.status),
                     categories=_parse_csv(args.category),
@@ -956,31 +893,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0
 
-            if cmd == "env-init":
-                glossary = load_and_sync_glossary(
-                    store,
-                    glossary_path=cfg.resolved_glossary_path,
-                    profile=cfg.glossary_profile,
-                    bundle=preloaded_glossary,
-                )
-                res = build_translation_environment(
-                    workpack_dir=cfg.workpack_dir,
-                    priconne_tl_root=cfg.priconne_tl_root,
-                    glossary=glossary,
-                )
-                _emit(res, as_json=args.as_json)
-                return 0
-
             if cmd == "import":
-                if preloaded_v3_snapshot is not None:
-                    imp_glossary: GlossaryBundle | GlossarySnapshot = preloaded_v3_snapshot
-                else:
-                    imp_glossary = load_and_sync_glossary(
-                        store,
-                        glossary_path=cfg.resolved_glossary_path,
-                        profile=cfg.glossary_profile,
-                        bundle=preloaded_glossary,
-                    )
+                assert preloaded_v4 is not None
                 expected_packs: set[str] | None = None
                 if args.latest_generation:
                     latest_gen = load_latest_generation_meta(store.conn)
@@ -990,29 +904,21 @@ def main(argv: Sequence[str] | None = None) -> int:
                 res = import_responses(
                     store=store,
                     responses_dir=args.responses_dir or (cfg.workpack_dir / "responses"),
-                    glossary=imp_glossary,
+                    glossary=preloaded_v4,
                     val_config=cfg.validation,
                     newline_strip=cfg.newline_strip,
                     origin=args.origin,
                     promote_clean=args.promote_clean,
                     expected_packs=expected_packs,
                     require_complete_packs=args.require_complete,
+                    reports_dir=cfg.reports_dir,
                 )
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0 if not res.parse_errors and not (args.require_complete and res.partial_packs) else 5
 
             if cmd == "validate":
-                if preloaded_v3_snapshot is not None:
-                    val_glossary: GlossaryBundle | GlossarySnapshot = preloaded_v3_snapshot
-                    v3_matcher: GlossaryV3Matcher | None = GlossaryV3Matcher(preloaded_v3_snapshot)
-                else:
-                    val_glossary = load_and_sync_glossary(
-                        store,
-                        glossary_path=cfg.resolved_glossary_path,
-                        profile=cfg.glossary_profile,
-                        bundle=preloaded_glossary,
-                    )
-                    v3_matcher = None
+                assert preloaded_v4 is not None
+                v4_engine = GlossaryPlaceholderEngine(preloaded_v4.rule_view_data)
                 statuses = [s.upper() for s in (_parse_csv(args.status) or ["DRAFT", "REVIEWED", "FLAGGED"])]
                 ph = ",".join("?" for _ in statuses)
                 passed = 0
@@ -1087,8 +993,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                                 passed += 1
                                 new_status = "REVIEWED" if tl_status == "FLAGGED" else tl_status
                                 allow_protected = False
-                            if preloaded_v3_snapshot is not None:
-                                delete_warning_ack(conn, eid)
+                            delete_warning_ack(conn, eid)
                             store.upsert_translation(
                                 entry_id=eid,
                                 source_sha256=tl_sha,
@@ -1105,16 +1010,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                         vres = validate_translation(
                             entry=r,
                             en_text=str(r["en_text"]),
-                            glossary=val_glossary,
+                            glossary=preloaded_v4,
                             val_config=cfg.validation,
                             newline_strip=cfg.newline_strip,
                             store=store,
                             expected_source_sha=tl_sha,
-                            matcher=v3_matcher,
+                            engine=v4_engine,
                         )
                         advisory_count += len(vres.advisories)
                         allow_protected = False
-                        # Preserve human APPROVED work even when newly introduced warnings appear.
                         if tl_status == "APPROVED":
                             if not vres.ok:
                                 flagged += 1
@@ -1136,7 +1040,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         else:
                             passed += 1
                             new_status = "REVIEWED" if tl_status == "FLAGGED" else tl_status
-                        if preloaded_v3_snapshot is not None and vres.warning_review is None:
+                        if vres.warning_review is None:
                             delete_warning_ack(conn, eid)
                         store.upsert_translation(
                             entry_id=eid,
@@ -1163,6 +1067,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0 if flagged == 0 and soft_flagged == 0 else 5
 
             if cmd == "approve":
+                assert preloaded_v4 is not None
                 entry_id_list: list[str] = []
                 for raw in args.entry_ids or ():
                     entry_id_list.extend(_parse_csv(raw) or [])
@@ -1173,7 +1078,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     include_draft=args.include_draft,
                     ack_warnings=args.ack_warnings,
                     ack_reason=args.ack_reason,
-                    glossary=preloaded_v3_snapshot if preloaded_v3_snapshot is not None else None,
+                    glossary=preloaded_v4,
                     val_config=cfg.validation,
                     newline_strip=cfg.newline_strip,
                 )
@@ -1277,34 +1182,6 @@ def main(argv: Sequence[str] | None = None) -> int:
                 _emit(res, as_json=args.as_json)
                 return 0
 
-            if cmd == "audit":
-                glossary = load_and_sync_glossary(
-                    store,
-                    glossary_path=cfg.resolved_glossary_path,
-                    profile=cfg.glossary_profile,
-                    bundle=preloaded_glossary,
-                )
-                rep = audit_priconnere_tl(
-                    tl_text_dir=cfg.tl_text_dir,
-                    glossary=glossary,
-                    val_config=cfg.validation,
-                    store=store,
-                )
-                out_dir = args.out_dir or cfg.reports_dir
-                jpath, mpath = write_audit_reports(rep, out_dir)
-                payload: dict[str, Any] = {
-                    "json_report": str(jpath),
-                    "md_report": str(mpath),
-                    "files_scanned": rep.files_scanned,
-                    "entries_scanned": rep.entries_scanned,
-                    "counts_by_severity": rep.counts_by_severity,
-                    "counts_by_category": rep.counts_by_category,
-                }
-                if args.emit_fix_workpacks:
-                    payload["fix_workpacks"] = emit_audit_fix_workpacks(rep, cfg.workpack_dir)
-                _emit(payload, as_json=args.as_json)
-                return 0
-
             if cmd == "run":
                 res = run_full_pipeline(
                     cfg=cfg,
@@ -1317,7 +1194,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     retire_duplicates=args.retire_duplicates,
                     copy_snapshot=args.copy_snapshot,
                     include_skill_action_regex=args.include_skill_action_regex,
-                    preloaded_v3_snapshot=preloaded_v3_snapshot,
+                    preloaded_glossary=preloaded_v4,
                 )
                 _emit(res, as_json=args.as_json)
                 return 0
@@ -1331,7 +1208,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     apply_to_tl=args.apply,
                     retire_duplicates=args.retire_duplicates,
                     include_skill_action_regex=args.include_skill_action_regex,
-                    preloaded_v3_snapshot=preloaded_v3_snapshot,
+                    preloaded_glossary=preloaded_v4,
                 )
                 _emit(res, as_json=args.as_json)
                 return 0
@@ -1400,19 +1277,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     except GlossaryProfileError as exc:
         _emit({"error": "GLOSSARY_PROFILE_ERROR", "message": str(exc)}, as_json=args.as_json)
         return 4
-    except GlossaryV3Error as exc:
+    except GlossaryV4Error as exc:
         _emit(
             {
-                "error": "GLOSSARY_V3_ERROR",
+                "error": "GLOSSARY_V4_ERROR",
                 "code": exc.code,
-                "location": exc.location,
+                "path": exc.path,
                 "message": str(exc),
             },
             as_json=args.as_json,
         )
-        return 4
-    except GlossarySchemaError as exc:
-        _emit({"error": "GLOSSARY_SCHEMA_ERROR", "message": str(exc)}, as_json=args.as_json)
         return 4
     except SchemaDriftError as exc:
         _emit({"error": "SCHEMA_DRIFT", "message": str(exc)}, as_json=args.as_json)

@@ -28,6 +28,7 @@ def test_prepare_and_finish_web_ai(synthetic_env) -> None:
             json.dumps(
                 {
                     "workpack_id": wp_id,
+                    "binding_sha256": wp_json["binding_sha256"],
                     "translations": [
                         {"entry_id": entry["entry_id"], "en": f"WebAI Item {i}"}
                         for i, entry in enumerate(wp_json["entries"])

@@ -15,12 +15,9 @@ def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
-GLOSSARY_PROFILE_V2 = "v2"
-GLOSSARY_PROFILE_V3 = "v3-safe-external-1"
-SUPPORTED_GLOSSARY_PROFILES: tuple[str, ...] = (
-    GLOSSARY_PROFILE_V2,
-    GLOSSARY_PROFILE_V3,
-)
+from mimi.glossary.catalog import GLOSSARY_PROFILE_V4
+
+SUPPORTED_GLOSSARY_PROFILES: tuple[str, ...] = (GLOSSARY_PROFILE_V4,)
 
 DEFAULT_RHS_NEWLINE_STRIP_FIELDS: tuple[str, ...] = (
     "unit_data.comment",
@@ -126,6 +123,14 @@ class OpsConfig:
 
 
 @dataclass(slots=True)
+class GlossaryV4Config:
+    cache_dir: Path = field(default_factory=lambda: repo_root() / "data" / "glossary_v4")
+    pinned_revision: str = ""
+    pinned_tree_sha256: str = ""
+    require_clean_staged_validation: bool = True
+
+
+@dataclass(slots=True)
 class MimiConfig:
     project_root: Path
     derived_db_path: Path
@@ -138,8 +143,9 @@ class MimiConfig:
     reports_dir: Path
     extraction_schema_path: Path
     pattern_rules_path: Path = field(default_factory=lambda: repo_root() / "config" / "pattern_rules.json")
-    glossary_path: Path | None = None
-    glossary_profile: str = GLOSSARY_PROFILE_V2
+    glossary_dir: Path | None = None
+    glossary_profile: str = GLOSSARY_PROFILE_V4
+    glossary_v4: GlossaryV4Config = field(default_factory=GlossaryV4Config)
     include_skill_action_literals: bool = False
     newline_strip: NewlineStripConfig = field(default_factory=NewlineStripConfig)
     global_masterdb: GlobalMasterDbConfig = field(default_factory=GlobalMasterDbConfig)
@@ -157,10 +163,14 @@ class MimiConfig:
         return self.priconne_tl_root / "src" / "BepInEx" / "config" / "AutoTranslatorConfig.ini"
 
     @property
+    def resolved_glossary_dir(self) -> Path:
+        if self.glossary_dir is not None:
+            return self.glossary_dir
+        return self.priconne_tl_root / "docs" / "glossary"
+
+    @property
     def resolved_glossary_path(self) -> Path:
-        if self.glossary_path is not None:
-            return self.glossary_path
-        return self.priconne_tl_root / "docs" / "glossary" / "glossary.json"
+        return self.resolved_glossary_dir
 
 
 def _resolve_path(root: Path, raw: str | None) -> Path | None:
@@ -210,7 +220,7 @@ def load_config(
         "MIMI_DERIVED_DB": ("derived_db_path",),
         "MIMI_REF_MASTER_DB": ("ref_master_db_path",),
         "MIMI_TL_ROOT": ("priconne_tl_root",),
-        "MIMI_GLOSSARY_PATH": ("glossary_path",),
+        "MIMI_GLOSSARY_DIR": ("glossary_dir",),
         "MIMI_GLOSSARY_PROFILE": ("glossary_profile",),
         "MIMI_WORKSPACE_DB": ("workspace_db_path",),
         "MIMI_ARCHIVE_DIR": ("archive_dir",),
@@ -271,8 +281,24 @@ def load_config(
     raw_glossary_profile = (
         data["glossary_profile"]
         if "glossary_profile" in data
-        else GLOSSARY_PROFILE_V2
+        else GLOSSARY_PROFILE_V4
     )
+    gv4_raw = data.get("glossary_v4")
+    if gv4_raw is None:
+        glossary_v4 = GlossaryV4Config(cache_dir=(root / "data" / "glossary_v4").resolve())
+    else:
+        if type(gv4_raw) is not dict:
+            raise ValueError("glossary_v4 must be a JSON object")
+        req_clean = gv4_raw.get("require_clean_staged_validation", True)
+        if type(req_clean) is not bool:
+            raise ValueError("glossary_v4.require_clean_staged_validation must be a boolean")
+        glossary_v4 = GlossaryV4Config(
+            cache_dir=_resolve_path(root, gv4_raw.get("cache_dir", "data/glossary_v4"))
+            or (root / "data" / "glossary_v4"),
+            pinned_revision=str(gv4_raw.get("pinned_revision", "") or "").strip(),
+            pinned_tree_sha256=str(gv4_raw.get("pinned_tree_sha256", "") or "").strip().lower(),
+            require_clean_staged_validation=req_clean,
+        )
     raw_inc_sa_literals = data.get("include_skill_action_literals", False)
     if type(raw_inc_sa_literals) is not bool:
         raise ValueError("include_skill_action_literals must be a boolean")
@@ -373,8 +399,9 @@ def load_config(
             root, data.get("pattern_rules_path", "config/pattern_rules.json")
         )
         or (root / "config" / "pattern_rules.json"),
-        glossary_path=_resolve_path(root, data.get("glossary_path")),
+        glossary_dir=_resolve_path(root, data.get("glossary_dir")),
         glossary_profile=raw_glossary_profile,
+        glossary_v4=glossary_v4,
         include_skill_action_literals=raw_inc_sa_literals,
         newline_strip=newline_strip,
         global_masterdb=global_masterdb,

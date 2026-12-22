@@ -8,14 +8,9 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any
 
-from .glossary_sync import GlossaryBundle
-from .glossary_v3 import GlossarySnapshot
-from .glossary_v3_display import (
-    DisplayResolution,
-    GlossaryV3DisplayComposer,
-    split_display_name_jp,
-)
-from .text_utils import sanitize_filename, split_unit_variant_jp
+from mimi.glossary.staged import ActiveGlossaryV4
+from mimi.glossary.units import ResolvedUnitsSnapshot, parts as split_v4_unit_parts
+from .text_utils import sanitize_filename
 
 _SKILL_COL_RE = re.compile(
     r"^(?:union_burst|union_burst_evolution|sp_union_burst|"
@@ -49,7 +44,8 @@ class UnitRecord:
     kana: str = ""
     guild_jp: str = ""
     is_playable: bool = True
-    display_resolution: DisplayResolution | None = None
+    owner_entity_id: int | None = None
+    display_issue: str | None = None
 
 
 @dataclass(slots=True)
@@ -258,23 +254,23 @@ def collect_playable_evidence(conn: sqlite3.Connection) -> PlayableEvidence:
 
 def build_relation_graph(
     conn: sqlite3.Connection,
-    glossary: GlossaryBundle | GlossarySnapshot,
+    glossary: ActiveGlossaryV4 | ResolvedUnitsSnapshot,
     *,
     ref_master_conn: sqlite3.Connection | None = None,
 ) -> RelationGraph:
-    """Build deterministic unit, skill, RF, action, and story ownership graph."""
-    if isinstance(glossary, GlossarySnapshot):
-        composer: GlossaryV3DisplayComposer | None = GlossaryV3DisplayComposer(glossary)
-    elif isinstance(glossary, GlossaryBundle):
-        composer = None
+    """Build deterministic unit, skill, RF, action, and story ownership graph from v4 units snapshot."""
+    if isinstance(glossary, ActiveGlossaryV4):
+        if glossary.resolved_units is None:
+            raise ValueError("ActiveGlossaryV4.resolved_units is required to build relation graph")
+        resolved = glossary.resolved_units
+    elif isinstance(glossary, ResolvedUnitsSnapshot):
+        resolved = glossary
     else:
         raise TypeError(
-            f"glossary must be GlossaryBundle or GlossarySnapshot, got {type(glossary).__name__}"
+            f"glossary must be ActiveGlossaryV4 or ResolvedUnitsSnapshot, got {type(glossary).__name__}"
         )
 
     graph = RelationGraph()
-
-    # 1. Gather DB evidence for playable units (gated by profile / skills / dialogue, not ID range alone)
     evidence = collect_playable_evidence(conn)
     guild_by_unit = evidence.guild_by_unit
 
@@ -287,53 +283,44 @@ def build_relation_graph(
             f"SELECT unit_id, unit_name, {kana_expr}, {comment_expr} FROM unit_data ORDER BY unit_id"
         ):
             uid = int(r["unit_id"])
+            if uid <= 0:
+                raise ValueError(f"Non-positive unit_data.unit_id: {uid}")
             raw_jp = str(r["unit_name"] or "").strip()
             has_comment = bool(str(r["comment"] or "").strip())
-            # Playable gating by DB table evidence:
-            # - Has unit_profile (361 units), OR
-            # - Has unit_comments / room_unit_comments / unit_background (captures duo/trio sub-cards), OR
-            # - Has unit_skill_data AND a non-empty unit_data.comment (captures playable collab units like Djeeta
-            #   without promoting summons/dummies such as 407701/193001).
             is_playable = evidence.is_playable(uid, has_comment=has_comment)
-            if composer is not None:
-                if uid <= 0:
-                    raise ValueError(f"Non-positive unit_data.unit_id: {uid}")
-                base_jp, variant_jp, _has_parens = split_display_name_jp(raw_jp)
-                resolution: DisplayResolution | None = composer.resolve_unit(raw_jp, unit_id=uid)
-                en_name = resolution.display_en or ""
-                raw_stem = resolution.file_stem or f"Unit_{uid}"
-                stem = sanitize_filename(raw_stem, fallback=f"Unit_{uid}")
-                stem_key = stem.casefold()
-                if stem_key in used_stems:
-                    base_candidate = stem if stem.endswith(f"_{uid}") else f"{stem}_{uid}"
-                    candidate = base_candidate
-                    dup_idx = 2
-                    while candidate.casefold() in used_stems:
-                        candidate = f"{base_candidate}_{dup_idx}"
-                        dup_idx += 1
-                    stem = candidate
-                used_stems[stem.casefold()] = uid
-            else:
-                resolution = None
-                base_jp, variant_jp = split_unit_variant_jp(raw_jp)
-                en_name, raw_stem = glossary.resolve_unit_name(base_jp, variant_jp, uid)
-                stem = sanitize_filename(raw_stem, fallback=f"Unit_{uid}")
-                stem_key = stem.casefold()
-                if stem_key in used_stems:
-                    stem = f"{stem}_{uid}"
-                else:
-                    used_stems[stem_key] = uid
+            base_jp, variant_jp = split_v4_unit_parts(raw_jp)
+            base_str = base_jp or raw_jp
+            var_str = variant_jp or ""
+
+            uinfo = resolved.units.get(str(uid), {})
+            en_name = str(uinfo.get("display") or "").strip()
+            owner_eid = uinfo.get("owner")
+            display_issue = uinfo.get("display_issue")
+            raw_stem = f"{en_name}_{uid}" if en_name else f"Unit_{uid}"
+            stem = sanitize_filename(raw_stem, fallback=f"Unit_{uid}")
+            stem_key = stem.casefold()
+            if stem_key in used_stems:
+                base_candidate = stem if stem.endswith(f"_{uid}") else f"{stem}_{uid}"
+                candidate = base_candidate
+                dup_idx = 2
+                while candidate.casefold() in used_stems:
+                    candidate = f"{base_candidate}_{dup_idx}"
+                    dup_idx += 1
+                stem = candidate
+            used_stems[stem.casefold()] = uid
+
             graph.units[uid] = UnitRecord(
                 unit_id=uid,
                 unit_name_jp=raw_jp,
-                base_name_jp=base_jp,
-                variant_jp=variant_jp,
+                base_name_jp=base_str,
+                variant_jp=var_str,
                 unit_name_en=en_name,
                 file_stem=stem,
                 kana=str(r["kana"] or ""),
                 guild_jp=guild_by_unit.get(uid, ""),
                 is_playable=is_playable,
-                display_resolution=resolution,
+                owner_entity_id=int(owner_eid) if owner_eid is not None else None,
+                display_issue=str(display_issue) if display_issue else None,
             )
             if is_playable:
                 graph.playable_unit_ids.add(uid)

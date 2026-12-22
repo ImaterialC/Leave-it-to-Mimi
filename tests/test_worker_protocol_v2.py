@@ -155,7 +155,7 @@ def test_agent_preset_and_safety_defaults() -> None:
     cfg = load_config()
     raw = json.loads((cfg.project_root / "config" / "default_config.json").read_text(encoding="utf-8"))
     assert raw["ops"]["agent_preset"] == "standard"
-    assert raw["glossary_profile"] == "v2"
+    assert raw["glossary_profile"] == "v4-safe-external-1"
     assert raw["ops"]["pilot_verified_modes"] == []
     assert raw["ops"]["agent_jobs_dir"] is None
     assert raw["ops"]["github_preset"] == "standard"
@@ -200,7 +200,7 @@ def test_windowing_unit_isolation_hoisting_escaping_and_glossary_dedup(tmp_path:
     rows = [json.loads(line) for line in proc.stdout.splitlines()]
     assert rows[0][0] == "batch"
     assert rows[0][2] == "ordinary"
-    assert rows[0][3] == 4  # p1 (2) + p2 (2), isolated from Yui (p3)
+    assert rows[0][3] == 5  # multi-unit cohesive packing: p1 (2) + p2 (2) + p3 (1) <= 4 speakers
     token = rows[0][1]
     assert len(token) == 8
 
@@ -225,11 +225,11 @@ def test_windowing_unit_isolation_hoisting_escaping_and_glossary_dedup(tmp_path:
 
     # Reject non-canonical slot key, overlap, missing slot, stale token, duplicate JSON keys (all zero-write)
     bad_payloads = [
-        '{"batch":"00000000","t":{"1":"a","2":"b","3":"c","4":"d"}}',
-        f'{{"batch":"{token}","t":{{"01":"a","2":"b","3":"c","4":"d"}}}}',
-        f'{{"batch":"{token}","t":{{"1":"a","2":"b","3":"c"}},"hold":{{"3":"dup","4":"x"}}}}',
+        '{"batch":"00000000","t":{"1":"a","2":"b","3":"c","4":"d","5":"e"}}',
+        f'{{"batch":"{token}","t":{{"01":"a","2":"b","3":"c","4":"d","5":"e"}}}}',
+        f'{{"batch":"{token}","t":{{"1":"a","2":"b","3":"c","5":"e"}},"hold":{{"3":"dup","4":"x"}}}}',
         f'{{"batch":"{token}","t":{{"1":"a","2":"b","3":"c"}}}}',
-        f'{{"batch":"{token}","t":{{"1":"a","1":"dup","2":"b","3":"c","4":"d"}}}}',
+        f'{{"batch":"{token}","t":{{"1":"a","1":"dup","2":"b","3":"c","4":"d","5":"e"}}}}',
     ]
     for idx, body in enumerate(bad_payloads):
         f = tmp_path / "job" / f"_bad_{idx}.json"
@@ -239,7 +239,7 @@ def test_windowing_unit_isolation_hoisting_escaping_and_glossary_dedup(tmp_path:
         f.unlink()
     assert not (tmp_path / "job" / "results").exists()
 
-    # Valid step commits window 1 and immediately returns Yui's window 2
+    # Valid step commits window 1 (all 5 entries packed cohesively) -> Needs clarification
     good1 = tmp_path / "job" / "_out.json"
     good1.write_text(
         json.dumps({
@@ -248,6 +248,7 @@ def test_windowing_unit_isolation_hoisting_escaping_and_glossary_dedup(tmp_path:
                 "1": "Harusaki\nHiyori \"Morning\" \\test",
                 "2": "Full of energy",
                 "3": "Good morning!",
+                "5": "Nice to meet you.",
             },
             "hold": {"4": "Check tone"},
         }, ensure_ascii=False),
@@ -256,40 +257,25 @@ def test_windowing_unit_isolation_hoisting_escaping_and_glossary_dedup(tmp_path:
     res1 = _run_worker(worker, "step", "_out.json")
     assert res1.returncode == 0, res1.stderr
     lines1 = [json.loads(line) for line in res1.stdout.splitlines()]
-    assert lines1[0] == ["ok", {"confirmed": 4, "held": 1, "already_saved": 0}]
-    assert lines1[1][0] == "batch" and lines1[1][3] == 1
-    token2 = lines1[1][1]
+    assert lines1[0] == ["ok", {"confirmed": 5, "held": 1, "already_saved": 0}]
+    assert lines1[1][0] == "status" and lines1[1][1] == "Needs clarification"
 
-    # Idempotent replay of batch 1 succeeds without rewriting; conflicting replay fails
+    # Idempotent replay of FINAL batch succeeds without rewriting; conflicting replay fails
     replay1 = _run_worker(worker, "step", "_out.json")
     assert replay1.returncode == 0, replay1.stderr
-    assert json.loads(replay1.stdout.splitlines()[0]) == ["ok", {"confirmed": 4, "held": 1, "already_saved": 4}]
+    assert json.loads(replay1.stdout.splitlines()[0]) == ["ok", {"confirmed": 5, "held": 1, "already_saved": 5}]
 
     conflict1 = tmp_path / "job" / "_conflict.json"
     conflict1.write_text(
         json.dumps({
             "batch": token,
-            "t": {"1": "DIFFERENT", "2": "Full of energy", "3": "Good morning!"},
+            "t": {"1": "DIFFERENT", "2": "Full of energy", "3": "Good morning!", "5": "Nice to meet you."},
             "hold": {"4": "Check tone"},
         }),
         encoding="utf-8",
     )
     assert _run_worker(worker, "step", str(conflict1)).returncode == 5
     conflict1.unlink()
-
-    # Commit final batch 2 -> Needs clarification, and replay of FINAL batch stays idempotent!
-    good1.write_text(json.dumps({"batch": token2, "t": {"1": "Nice to meet you."}}), encoding="utf-8")
-    res2 = _run_worker(worker, "step", "_out.json")
-    assert res2.returncode == 0, res2.stderr
-    lines2 = [json.loads(line) for line in res2.stdout.splitlines()]
-    assert lines2[0] == ["ok", {"confirmed": 1, "held": 0, "already_saved": 0}]
-    assert lines2[1][0] == "status" and lines2[1][1] == "Needs clarification"
-
-    replay2 = _run_worker(worker, "step", "_out.json")
-    assert replay2.returncode == 0, replay2.stderr
-    rlines2 = [json.loads(line) for line in replay2.stdout.splitlines()]
-    assert rlines2[0] == ["ok", {"confirmed": 1, "held": 0, "already_saved": 1}]
-    assert rlines2[1][0] == "status" and rlines2[1][1] == "Needs clarification"
 
     # Reopen hold (delete one checkpoint file) -> cache invalidates and reopened entry re-enters batch
     held_name = protocol.checkpoint_name_for(p2["workpack_id"], "e" * 63 + "4")
@@ -318,11 +304,11 @@ def test_speaker_isolation_and_window_collapse_guard(tmp_path: Path) -> None:
     )
     worker = _write_v2_job(tmp_path / "job", [p1, p2])
     out = json.loads(_run_worker(worker, "batch", "--json").stdout)
-    assert out["count"] == 3  # p2 isolated by speaker_guidance
+    assert out["count"] == 4  # multi-unit cohesive packing: p1 (3) + p2 (1) <= 4 speakers
 
     bad = tmp_path / "job" / "_out.json"
     bad.write_text(
-        json.dumps({"batch": out["batch"], "t": {"1": "Exact same line.", "2": "Exact same line.", "3": "Exact same line."}}),
+        json.dumps({"batch": out["batch"], "t": {"1": "Exact same line.", "2": "Exact same line.", "3": "Exact same line.", "4": "Another line."}}),
         encoding="utf-8",
     )
     proc = _run_worker(worker, "step", "_out.json")
@@ -335,7 +321,8 @@ def test_comment_voice_marker_is_scoped_across_mixed_pack_order(tmp_path: Path, 
     voice = {"name": "Maho", "calls_yuuki": "Ouji-han", "tone": "Kansai-ben",
              "tl_guidance": "Keep Kansai dialect."}
     voiced = _ord_packet("voiced", [_ord_entry("v" * 64, "ほんまやで")])
-    voiced["comment_voice"] = voice
+    voiced["speakers"] = {"1009": voice}
+    voiced["entries"][0]["spk"] = "1009"
     voiced["entries"][0]["voice"] = True
     neutral = _ord_packet("neutral", [_ord_entry("n" * 64, "スキル説明")], category="Skills")
     packets = [voiced, neutral] if voiced_first else [neutral, voiced]
@@ -343,10 +330,10 @@ def test_comment_voice_marker_is_scoped_across_mixed_pack_order(tmp_path: Path, 
     result = _run_worker(worker, "batch")
     assert result.returncode == 0, result.stderr
     rows = [json.loads(line) for line in result.stdout.splitlines()]
-    speakers = [row[1] for row in rows if row[0] == "speaker"]
-    assert speakers == [voice]
+    speakers_rows = [row[1] for row in rows if row[0] == "speakers"]
+    assert speakers_rows == [{"1009": voice}]
     sections = [row for row in rows if row[0] == "section"]
-    assert sum(bool(row[2].get("voice")) for row in sections) == 1
+    assert sum(row[2].get("spk") == "1009" for row in sections) == 1
     assert len(result.stdout.encode("utf-8")) <= 12_000
 
 
@@ -354,14 +341,15 @@ def test_comment_voice_long_guidance_respects_window_byte_boundary(tmp_path: Pat
     guidance = {"name": "Maho", "calls_yuuki": "Ouji-han", "tone": "Kansai-ben",
                 "tl_guidance": "x" * 8000}
     packet = _ord_packet("long_voice", [_ord_entry("l" * 64, "ほんまやで")])
-    packet["comment_voice"] = guidance
+    packet["speakers"] = {"1009": guidance}
+    packet["entries"][0]["spk"] = "1009"
     packet["entries"][0]["voice"] = True
     worker = _write_v2_job(tmp_path / "job", [packet])
     result = _run_worker(worker, "batch")
     assert result.returncode == 0, result.stderr
     assert len(result.stdout.encode("utf-8")) <= 12_000
     assert json.loads(next(line for line in result.stdout.splitlines()
-                           if json.loads(line)[0] == "speaker"))[1] == guidance
+                           if json.loads(line)[0] == "speakers"))[1] == {"1009": guidance}
 
 
 def test_worker_step_rejects_error_glossary_avoid(tmp_path: Path) -> None:

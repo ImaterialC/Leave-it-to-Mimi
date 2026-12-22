@@ -424,7 +424,7 @@ def compute_ordinary_mimi_delta(
             if '"requires_manual_review": true' in raw_ctx or '"requires_manual_review":true' in raw_ctx:
                 try:
                     ctx_obj = json.loads(raw_ctx)
-                    gmeta = ctx_obj.get("glossary_v3_name") if isinstance(ctx_obj, dict) else None
+                    gmeta = ctx_obj.get("glossary_v4_name") if isinstance(ctx_obj, dict) else None
                     if isinstance(gmeta, dict) and gmeta.get("requires_manual_review") is True:
                         if not (tl_status == "APPROVED" and tl_sha == src_sha and en_text):
                             manual_review_deferred += 1

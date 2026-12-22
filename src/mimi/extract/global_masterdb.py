@@ -14,38 +14,33 @@ from typing import Any, Literal
 
 from mimi.config import (
     DEFAULT_GLOBAL_EXCLUDE_FIELDS,
-    GLOSSARY_PROFILE_V2,
-    GLOSSARY_PROFILE_V3,
+    GLOSSARY_PROFILE_V4,
     NewlineStripConfig,
     collapse_rhs_newlines,
 )
+from mimi.db.readonly_snapshot import require_workspace_snapshot_profile
 from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.glossary.catalog import GlossaryV4Error
+from mimi.glossary.contexts import resolve_entry_context
+from mimi.glossary.placeholder import GlossaryPlaceholderEngine, avoid_pattern_for_entry
+from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.ops.protocol import detect_dummy_translation
 from mimi.workpack.binding import (
-    compute_v2_glossary_sha256,
     is_protected_translation,
     parse_json_unique_object,
+)
+from mimi.workpack.materialize import (
+    V4NameEntryMeta,
+    parse_v4_name_entry_meta,
+    summarize_v4_key_name_constraints,
 )
 from mimi.workpack.warning_review import delete_warning_ack
 from mimi.xuat.codec import XuatCodecError, escape_xuat_field, parse_xuat_line
 from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
 
-from .glossary_sync import GlossaryBundle, require_workspace_snapshot_profile
-from .glossary_v3 import GlossarySnapshot, GlossaryV3Error
-from .glossary_v3_candidates import (
-    V3NameEntryMeta,
-    parse_v3_name_entry_meta,
-    summarize_v3_key_name_constraints,
-)
-from .glossary_v3_matcher import (
-    AvoidRule,
-    GlossaryV3Matcher,
-    resolve_v3_entry_context,
-)
 from .readonly import open_readonly_sqlite, sha256_file
 from .text_utils import (
-    compile_term_pattern,
     contains_japanese,
     decode_db_text,
     extract_placeholders,
@@ -246,57 +241,45 @@ def apply_best_effort_glossary_swap(
     en_text: str,
     *,
     entry: Mapping[str, Any],
-    glossary: GlossaryBundle | GlossarySnapshot,
-    matcher: GlossaryV3Matcher | None = None,
+    glossary: ActiveGlossaryV4,
+    engine: GlossaryPlaceholderEngine | None = None,
 ) -> tuple[str, list[dict[str, str]], bool]:
-    """Run best-effort longest-first glossary avoid swap (enforce='error') with Global fallback.
+    """Run logged longest-first v4 avoid swap (enforce='error') strictly inside Global MasterDB import.
 
-    Returns (final_text, applied_swaps, fell_back_after_failed_swap).
+    Preserves 100% Global 20230330 coverage with Global fallback on technical failure; isolated from
+    Assignment and AI worker pipelines (Owner Decision Q1).
     """
     candidates: list[tuple[str, str, re.Pattern[str], str]] = []
-    if isinstance(glossary, GlossarySnapshot):
-        occ_ctx = resolve_v3_entry_context(
-            str(entry.get("source_table") or ""),
-            str(entry.get("field_path") or ""),
-            str(entry.get("category") or ""),
-        )
-        active_matcher = matcher if matcher is not None else GlossaryV3Matcher(glossary)
-        try:
-            mres = active_matcher.match_occurrence(
-                jp,
-                context=occ_ctx,
-                authorized_entity_ids=None,
-                is_regex_line=False,
-            )
-        except GlossaryV3Error:
-            return en_text, [], False
-        rules_by_id: dict[int, AvoidRule] = {}
-        for mt in mres.matched_terms:
-            for rule in mt.avoid_rules:
-                rules_by_id.setdefault(rule.entry_id, rule)
-        for rule in rules_by_id.values():
-            if rule.enforce != "error" or not rule.avoid or not rule.en:
+    occ_ctx = resolve_entry_context(
+        str(entry.get("source_table") or ""),
+        str(entry.get("field_path") or ""),
+        str(entry.get("category") or ""),
+    )
+    active_engine = engine if engine is not None else GlossaryPlaceholderEngine(glossary.rule_view_data)
+    try:
+        sub = active_engine.substitute(jp, context=occ_ctx, is_regex_line=False)
+    except (ValueError, GlossaryV4Error):
+        return en_text, [], False
+
+    audit_ids: set[int] = set()
+    for item in sub.ledger:
+        audit_ids.add(item.source_entry_id)
+        audit_ids.add(item.token_id)
+    for term in sub.active_unmasked_terms:
+        audit_ids.add(int(term["id"]))
+
+    for eid in sorted(audit_ids):
+        row = active_engine.entries_by_id.get(eid)
+        if not row or row.get("enforce", "advisory") != "error":
+            continue
+        pref_en = str(row.get("en") or "")
+        if not pref_en:
+            continue
+        for bad in row.get("avoid", ()):
+            if not bad:
                 continue
-            for bad in rule.avoid:
-                if not bad:
-                    continue
-                pat = _compile_v3_swap_pattern(bad, en=rule.en, plural_en=rule.plural_en)
-                candidates.append((bad, rule.en, pat, rule.jp))
-    else:
-        seen_keys: set[tuple[str, str]] = set()
-        for g_entry in (*glossary.characters.values(), *glossary.terms.values()):
-            key_id = (g_entry.kind, g_entry.jp)
-            if key_id in seen_keys:
-                continue
-            seen_keys.add(key_id)
-            if g_entry.enforce != "error" or not g_entry.avoid or not g_entry.preferred_en:
-                continue
-            if not g_entry.matches_jp(jp):
-                continue
-            for bad in g_entry.avoid:
-                if not bad:
-                    continue
-                candidates.append((bad, g_entry.preferred_en, compile_term_pattern(bad), g_entry.jp))
+            pat = avoid_pattern_for_entry(bad, row)
+            candidates.append((bad, pref_en, pat, str(row.get("jp") or "")))
 
     if not candidates:
         return en_text, [], False
@@ -377,7 +360,7 @@ def compute_global_import_fingerprint(
     jp_ref_db_path: Path | None,
     source_tag: str,
     snapshot_id: int,
-    glossary: GlossaryBundle | GlossarySnapshot,
+    glossary: ActiveGlossaryV4,
     exclude_fields: Sequence[str],
     propagate_shared_keys: bool,
     skip_semantic_drift: bool,
@@ -386,11 +369,7 @@ def compute_global_import_fingerprint(
     """Compute a deterministic fingerprint used by auto_sync() to skip redundant imports."""
     en_sha = sha256_file(en_db_path)
     jp_sha = sha256_file(jp_ref_db_path) if jp_ref_db_path is not None and jp_ref_db_path.is_file() else ""
-    glossary_sha = (
-        glossary.sha256
-        if isinstance(glossary, GlossarySnapshot)
-        else compute_v2_glossary_sha256(glossary)
-    )
+    glossary_sha = glossary.tree_sha256
     return {
         "en_db_sha256": en_sha,
         "jp_ref_db_sha256": jp_sha,
@@ -528,7 +507,7 @@ def import_global_masterdb(
     store: WorkspaceStore,
     en_db_path: Path,
     schema_path: Path,
-    glossary: GlossaryBundle | GlossarySnapshot,
+    glossary: ActiveGlossaryV4,
     jp_ref_db_path: Path | None = None,
     source_tag: str = "",
     exclude_fields: Sequence[str] = DEFAULT_GLOBAL_EXCLUDE_FIELDS,
@@ -540,19 +519,15 @@ def import_global_masterdb(
     dry_run: bool = False,
     copy_snapshot: bool = False,
 ) -> GlobalImportResult:
-    """Import Global MasterDB EN rows as canonical REVIEWED translations with swap+fallback."""
-    is_v3 = isinstance(glossary, GlossarySnapshot)
-    if not is_v3 and not isinstance(glossary, GlossaryBundle):
-        raise TypeError(
-            f"glossary must be GlossaryBundle or GlossarySnapshot, got {type(glossary).__name__}"
-        )
+    """Import Global MasterDB EN rows as canonical REVIEWED translations with isolated logged swap."""
+    if not isinstance(glossary, ActiveGlossaryV4):
+        raise TypeError(f"glossary must be ActiveGlossaryV4, got {type(glossary).__name__}")
 
-    expected_profile = GLOSSARY_PROFILE_V3 if is_v3 else GLOSSARY_PROFILE_V2
     snap_info = require_workspace_snapshot_profile(
         store,
-        expected_profile=expected_profile,
+        expected_profile=GLOSSARY_PROFILE_V4,
         operation="import_global_masterdb",
-        expected_glossary_sha256=glossary.sha256 if is_v3 else None,
+        expected_glossary_sha256=glossary.tree_sha256,
         require_snapshot=True,
     )
     assert snap_info is not None
@@ -612,7 +587,7 @@ def import_global_masterdb(
     ]
 
     full_ksha_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    meta_by_eid: dict[str, V3NameEntryMeta | None] = {}
+    meta_by_eid: dict[str, V4NameEntryMeta | None] = {}
     for row in all_rows:
         eid = str(row["entry_id"])
         ksha = (
@@ -620,10 +595,9 @@ def import_global_masterdb(
             or compute_four_forms(str(row["decoded_jp"])).trimmed_collapsed_sha
         )
         full_ksha_groups[ksha].append(row)
-        if is_v3:
-            meta_by_eid[eid] = parse_v3_name_entry_meta(row, active_snapshot_id=snap_info.snapshot_id)
+        meta_by_eid[eid] = parse_v4_name_entry_meta(row)
 
-    matcher = GlossaryV3Matcher(glossary) if is_v3 else None
+    engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
     result = GlobalImportResult(
         source_tag=resolved_tag,
         dry_run=dry_run,
@@ -711,7 +685,7 @@ def import_global_masterdb(
             base_en,
             entry=rep_row,
             glossary=glossary,
-            matcher=matcher,
+            engine=engine,
         )
         if applied_swaps:
             result.swapped_entries += 1
@@ -741,29 +715,28 @@ def import_global_masterdb(
         if any(nl_cfg.should_strip_rhs(str(t["source_table"]), str(t["field_path"])) for t in targets):
             chosen_en = collapse_rhs_newlines(chosen_en)
 
-        # v3 character-name constraint safety across FULL ksha group (including excluded name fields).
-        if is_v3:
-            nc = summarize_v3_key_name_constraints(full_grp, meta_by_eid)
-            if nc.manual_review_entry_ids:
-                result.skipped_v3_name_constraint += 1
-                v3_samples.append(
-                    {
-                        "jp": str(rep_row["decoded_jp"]),
-                        "reason": f"manual_review_entry_ids={list(nc.manual_review_entry_ids[:5])}",
-                    }
-                )
-                continue
-            if nc.reserved_candidates and (
-                len(nc.reserved_candidates) > 1 or nc.reserved_candidates[0] != chosen_en
-            ):
-                result.skipped_v3_name_constraint += 1
-                v3_samples.append(
-                    {
-                        "jp": str(rep_row["decoded_jp"]),
-                        "reason": f"reserved={list(nc.reserved_candidates)} vs global={chosen_en!r}",
-                    }
-                )
-                continue
+        # v4 character-name constraint safety across FULL ksha group (including excluded name fields).
+        nc = summarize_v4_key_name_constraints(full_grp, meta_by_eid)
+        if nc.manual_review_entry_ids:
+            result.skipped_v3_name_constraint += 1
+            v3_samples.append(
+                {
+                    "jp": str(rep_row["decoded_jp"]),
+                    "reason": f"manual_review_entry_ids={list(nc.manual_review_entry_ids[:5])}",
+                }
+            )
+            continue
+        if nc.reserved_candidates and (
+            len(nc.reserved_candidates) > 1 or nc.reserved_candidates[0] != chosen_en
+        ):
+            result.skipped_v3_name_constraint += 1
+            v3_samples.append(
+                {
+                    "jp": str(rep_row["decoded_jp"]),
+                    "reason": f"reserved={list(nc.reserved_candidates)} vs global={chosen_en!r}",
+                }
+            )
+            continue
 
         # Protect APPROVED / human-origin siblings across FULL ksha group to prevent ExportConflictError.
         if not force_overwrite_protected:

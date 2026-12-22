@@ -8,7 +8,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from mimi.extract.glossary_v3 import GlossarySnapshot
+from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.extract.text_utils import sha256_text
 from mimi.workpack.binding import (
     compute_binding_sha256,
@@ -324,7 +324,7 @@ def verify_warning_ack(
 
 def materialize_warning_ack_from_validation(
     *,
-    snapshot: GlossarySnapshot,
+    snapshot: ActiveGlossaryV4,
     entry_id: str,
     source_sha256: str,
     cleaned_en: str,

@@ -4,8 +4,8 @@ import webbrowser
 from dataclasses import replace
 from uuid import uuid4
 
+from mimi.db.readonly_snapshot import open_workspace_readonly
 from mimi.db.store import WorkspaceStore
-from mimi.extract.glossary_sync import open_workspace_readonly
 from mimi.workpack.splitter import split_workpacks
 
 from . import agent_job, collector, dashboard, github, manifest, zip_bundle
@@ -502,7 +502,6 @@ def start(cfg, glossary, args):
                 unit_ids=unit_ids,
                 pattern_rules_path=cfg.pattern_rules_path, parent_workpack_ids=parents,
                 include_skill_action_literals=cfg.include_skill_action_literals,
-                fail_on_v2_term_overflow=True,
             )
     reuse_categories = None if is_fresh_split else categories
     reuse_units = None if is_fresh_split else unit_ids
@@ -511,7 +510,7 @@ def start(cfg, glossary, args):
         print("Verifying selected workpacks...")
     with open_workspace_readonly(cfg.workspace_db_path) as conn:
         conn.execute("BEGIN")
-        generation, packs, packets, skipped = manifest.verify_generation(
+        generation, packs, packets, skipped, assignments_by_pid = manifest.verify_generation(
             conn,
             cfg,
             glossary,
@@ -586,10 +585,11 @@ def start(cfg, glossary, args):
                 mode=args.mode,
                 unit_ids=reuse_units,
                 limit=reuse_limit,
-            ) != (generation, packs, packets, skipped):
+            ) != (generation, packs, packets, skipped, assignments_by_pid):
                 raise ValueError("Workspace changed while the preview was open")
     directory, run, _ = manifest.freeze(
-        cfg, identity, generation, args.mode, capacity, packs, packets, board=board, synthetic=args.synthetic,
+        cfg, identity, generation, args.mode, capacity, packs, packets,
+        board=board, synthetic=args.synthetic, assignments=assignments_by_pid,
     )
     state = publish(cfg, directory, run, {"status": "PREPARED"})
     counts = {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0}

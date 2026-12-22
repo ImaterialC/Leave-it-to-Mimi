@@ -6,7 +6,8 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from mimi.config import GLOSSARY_PROFILE_V3, MimiConfig
+from mimi.config import MimiConfig
+from mimi.db.readonly_snapshot import open_workspace_readonly
 from mimi.db.store import WorkspaceStore, compute_ordinary_mimi_delta
 from mimi.extract.extractor import extract_derived_db
 from mimi.extract.global_masterdb import (
@@ -15,15 +16,8 @@ from mimi.extract.global_masterdb import (
     import_global_masterdb,
     is_global_import_current,
 )
-from mimi.extract.glossary_sync import (
-    GlossaryBundle,
-    load_and_sync_glossary,
-    load_glossary_bundle,
-    open_workspace_readonly,
-    validate_glossary_profile,
-)
-from mimi.extract.glossary_v3 import GlossarySnapshot, load_glossary_v3
 from mimi.extract.readonly import load_kyouka_provenance, sha256_file
+from mimi.glossary.staged import ActiveGlossaryV4, load_active_glossary
 from mimi.progress import ProgressReporter, get_progress
 from mimi.skill.state import (
     bootstrap_from_managed_tree,
@@ -36,7 +30,7 @@ from mimi.skill.workflow import (
     SKILL_PACK_DEFAULT_SIZE,
     build_skill_workpacks,
 )
-from mimi.workpack.materialize import V3_DETERMINISTIC_ORIGIN, materialize_v3_reserved_names
+from mimi.workpack.materialize import V4_DETERMINISTIC_ORIGIN, materialize_v4_unit_names
 from mimi.workpack.splitter import split_workpacks
 from mimi.xuat.archiver import (
     list_archive_runs,
@@ -101,11 +95,15 @@ def _select_agent_ordinary_packs(
     return chosen, chosen_units
 
 
-def _load_active_glossary(cfg: MimiConfig) -> GlossaryBundle | GlossarySnapshot:
-    profile = validate_glossary_profile(cfg.glossary_profile)
-    if profile == GLOSSARY_PROFILE_V3:
-        return load_glossary_v3(cfg.resolved_glossary_path)
-    return load_glossary_bundle(glossary_path=cfg.resolved_glossary_path, profile=profile)
+def _load_active_glossary(cfg: MimiConfig) -> ActiveGlossaryV4:
+    return load_active_glossary(
+        source_dir=cfg.resolved_glossary_dir,
+        cache_dir=cfg.glossary_v4.cache_dir,
+        db_path=cfg.derived_db_path,
+        pinned_tree_sha256=cfg.glossary_v4.pinned_tree_sha256,
+        pinned_revision=cfg.glossary_v4.pinned_revision,
+        reports_dir=cfg.reports_dir,
+    )
 
 
 def _auto_batch_limit(cfg: MimiConfig, mode: str, explicit: int | None = None) -> int:
@@ -150,7 +148,6 @@ def auto_sync(
     """
     prog = get_progress(progress)
     glossary = _load_active_glossary(cfg)
-    is_v3 = isinstance(glossary, GlossarySnapshot)
 
     pending_interrupted = scan_pending_apply_manifests(
         archive_dir=cfg.archive_dir,
@@ -169,6 +166,8 @@ def auto_sync(
     needs_extract = not db_existed
     last_db_sha = ""
     last_glossary_sha = ""
+    last_units_sha = ""
+    expected_units_sha = glossary.resolved_units.snapshot_sha256 if glossary.resolved_units else ""
     if db_existed:
         with open_workspace_readonly(cfg.workspace_db_path) as ro:
             snap = ro.execute("SELECT * FROM snapshots ORDER BY snapshot_id DESC LIMIT 1").fetchone()
@@ -178,15 +177,19 @@ def auto_sync(
                 last_db_sha = str(snap["db_sha256"] or "")
                 if last_db_sha != db_sha:
                     needs_extract = True
-                if is_v3:
-                    import json as _json
-                    try:
-                        prov_j = _json.loads(str(snap["provenance_json"] or "{}"))
-                        last_glossary_sha = str((prov_j.get("glossary") or {}).get("sha256") or "")
-                    except ValueError:
-                        last_glossary_sha = ""
-                    if last_glossary_sha != glossary.sha256:
-                        needs_extract = True
+                import json as _json
+                try:
+                    prov_j = _json.loads(str(snap["provenance_json"] or "{}"))
+                    gv4 = prov_j.get("glossary_v4") or {}
+                    last_glossary_sha = str(gv4.get("tree_sha256") or "")
+                    last_units_sha = str(gv4.get("resolved_units_sha256") or "")
+                except ValueError:
+                    last_glossary_sha = ""
+                    last_units_sha = ""
+                if last_glossary_sha != glossary.tree_sha256 or (
+                    expected_units_sha and last_units_sha != expected_units_sha
+                ):
+                    needs_extract = True
 
     warnings: list[str] = []
     extracted_now = False
@@ -200,14 +203,6 @@ def auto_sync(
         )
     elif needs_extract:
         with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
-            if not is_v3:
-                assert isinstance(glossary, GlossaryBundle)
-                glossary = load_and_sync_glossary(
-                    store,
-                    glossary_path=cfg.resolved_glossary_path,
-                    profile=cfg.glossary_profile,
-                    bundle=glossary,
-                )
             ext_res = extract_derived_db(
                 store=store,
                 derived_db_path=cfg.derived_db_path,
@@ -216,20 +211,18 @@ def auto_sync(
                 ref_master_db_path=cfg.ref_master_db_path,
                 reports_dir=cfg.reports_dir,
                 copy_snapshot=copy_snapshot,
-                glossary_path=cfg.resolved_glossary_path,
+                glossary_path=cfg.resolved_glossary_dir,
                 progress=progress,
             )
             extracted_now = True
-            if is_v3:
-                with prog.stage("Materializing canonical v3 names"):
-                    mat = materialize_v3_reserved_names(store, snapshot_id=ext_res.snapshot_id)
-                materialized_count = mat.materialized
-    elif is_v3 and db_existed and not has_active:
-        # Ensure clean v3 reserved names are materialized even on pre-existing DBs
+            with prog.stage("Materializing canonical v4 names"):
+                mat = materialize_v4_unit_names(store, snapshot_id=ext_res.snapshot_id)
+            materialized_count = mat.materialized
+    elif db_existed and not has_active:
         with WorkspaceStore(cfg.workspace_db_path) as store:
             snap = store.latest_snapshot()
             if snap is not None:
-                mat = materialize_v3_reserved_names(store, snapshot_id=int(snap["snapshot_id"]))
+                mat = materialize_v4_unit_names(store, snapshot_id=int(snap["snapshot_id"]))
                 materialized_count = mat.materialized
 
     # Sync skill-effects state.json (skipped if active dispatch + DB changed)
@@ -304,7 +297,7 @@ def auto_sync(
     with open_workspace_readonly(cfg.workspace_db_path) as ro:
         ordinary_delta = compute_ordinary_mimi_delta(
             ro,
-            is_v3=is_v3,
+            is_v3=True,
             include_skill_action_literals=cfg.include_skill_action_literals,
         )
 
@@ -317,8 +310,9 @@ def auto_sync(
         "game_version": game_version,
         "db_sha256": db_sha,
         "db_short_sha": db_sha[:8],
+        "glossary_tree_sha256": glossary.tree_sha256,
         "extracted_now": extracted_now,
-        "materialized_v3_names": materialized_count,
+        "materialized_v4_names": materialized_count,
         "bootstrap": bootstrap_counts,
         "global_import": global_import_summary,
         "pending_interrupted_runs": pending_interrupted,
@@ -372,6 +366,7 @@ def auto_start(
 
     selected_packs: list[dict[str, Any]] = []
     selected_packets: dict[str, bytes] = {}
+    selected_assignments: dict[str, dict[str, Any]] = {}
     generation_label = "auto"
 
     # Decide pack allocation across ordinary & skill_effects (homogeneous typed packs inside one unified dispatch)
@@ -424,7 +419,7 @@ def auto_start(
                       AND COALESCE(t.en_text, '') != ''
                       {sa_lit_filter}
                     """,
-                    (V3_DETERMINISTIC_ORIGIN,),
+                    (V4_DETERMINISTIC_ORIGIN,),
                 ).fetchall():
                     prog_uids.add(int(r["primary_unit_id"]))
         in_progress_units = sorted(prog_uids)
@@ -448,7 +443,6 @@ def auto_start(
                     pattern_rules_path=cfg.pattern_rules_path,
                     include_skill_action_literals=cfg.include_skill_action_literals,
                     exclude_mimi_done=True,
-                    fail_on_v2_term_overflow=True,
                     unit_first=(categories is None),
                     priority_unit_ids=in_progress_units or None,
                     progress=progress,
@@ -456,7 +450,7 @@ def auto_start(
             if split_res.workpacks_created > 0:
                 with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
                     conn.execute("BEGIN")
-                    gen, ord_packs, ord_packets, _skipped = manifest.verify_generation(
+                    gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
                         conn, cfg, glossary, identity, mode=mode,
                     )
                 unit_by_pid: dict[str, int | None] = {
@@ -467,7 +461,10 @@ def auto_start(
                 generation_label = gen
                 selected_packs.extend(chosen_ord)
                 for p in chosen_ord:
-                    selected_packets[p["workpack_id"]] = ord_packets[p["workpack_id"]]
+                    pid = p["workpack_id"]
+                    selected_packets[pid] = ord_packets[pid]
+                    if pid in ord_assignments:
+                        selected_assignments[pid] = ord_assignments[pid]
 
         # 2. Skill effects pairing for entry-based Agent scheduling (24 paired / 36 skill-only, no unrelated backfill)
         if want_skills and sk_pending_count > 0:
@@ -513,7 +510,6 @@ def auto_start(
                     pattern_rules_path=cfg.pattern_rules_path,
                     include_skill_action_literals=cfg.include_skill_action_literals,
                     exclude_mimi_done=True,
-                    fail_on_v2_term_overflow=True,
                     unit_first=(categories is None),
                     priority_unit_ids=in_progress_units or None,
                     progress=progress,
@@ -521,7 +517,7 @@ def auto_start(
             if split_res.workpacks_created > 0:
                 with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
                     conn.execute("BEGIN")
-                    gen, ord_packs, ord_packets, _skipped = manifest.verify_generation(
+                    gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
                         conn, cfg, glossary, identity, limit=ord_quota, mode=mode,
                     )
                 seen_ouids: set[int] = set()
@@ -534,6 +530,7 @@ def auto_start(
                 generation_label = gen
                 selected_packs.extend(ord_packs)
                 selected_packets.update(ord_packets)
+                selected_assignments.update(ord_assignments)
 
         # If ordinary produced fewer packs than budgeted, give remaining slots to skill effects.
         # Pair skills with the exact character(s) chosen in ord_packs first (including shared skills they own).
@@ -607,7 +604,7 @@ def auto_start(
         with prog.stage(f"Publishing {mode} job ({len(selected_packs)} pack(s))"):
             directory, run, _ = manifest.freeze(
                 cfg, identity, generation_label, mode, capacity, selected_packs, selected_packets,
-                board=board, synthetic=False,
+                board=board, synthetic=False, assignments=selected_assignments,
             )
             state = wizard.publish(cfg, directory, run, {"status": "PREPARED"})
             counts = {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0}
@@ -783,7 +780,7 @@ def _print_banner(sync_info: dict[str, Any]) -> None:
     if ord_info.get("flagged") or sk_info.get("held"):
         print(f"  Needs Retry   :  {ord_info.get('flagged', 0):,} flagged text, {int(sk_info.get('held', 0)):,} held skills")
     if ord_info.get("manual_review_deferred"):
-        print(f"  Deferred Info :  {ord_info['manual_review_deferred']:,} v3 names need manual review (won't block export)")
+        print(f"  Deferred Info :  {ord_info['manual_review_deferred']:,} v4 names need manual review (won't block export)")
     if sync_info.get("bootstrap"):
         b = sync_info["bootstrap"]
         if b["ordinary_restored"] or b["skills_verified"] or b["skills_stale"]:

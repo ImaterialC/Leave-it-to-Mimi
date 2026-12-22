@@ -9,9 +9,8 @@ from collections import defaultdict
 from datetime import UTC, datetime
 from typing import Any
 
-from mimi.extract.glossary_sync import GlossaryBundle
-from mimi.extract.glossary_v3 import GlossarySnapshot
-from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher
+from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.progress import ProgressReporter
 
 from . import collisions, dotnet
@@ -70,44 +69,43 @@ def compile_group_en_from_state_record(group: dict[str, Any], en_text: str) -> d
 
 def _match_skill_glossary(
     jp_texts: list[str],
-    glossary: GlossaryBundle | GlossarySnapshot | None,
+    glossary: ActiveGlossaryV4 | None,
 ) -> list[dict[str, Any]]:
+    """Extract active unmasked v4 term guidance & avoid rules for skill_effects packs (never masked)."""
     if glossary is None:
         return []
     combined = "\n".join(t for t in jp_texts if t)
     if not combined:
         return []
+    engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
+    sub = engine.substitute(combined, context="ui")
     out: list[dict[str, Any]] = []
-    if isinstance(glossary, GlossarySnapshot):
-        matcher = GlossaryV3Matcher(glossary)
-        res = matcher.match_occurrence(combined, context="all")
-        seen: set[str] = set()
-        for hit in res.matched_terms:
-            if hit.jp in seen:
-                continue
-            seen.add(hit.jp)
-            item: dict[str, Any] = {"jp": hit.jp, "en": hit.en}
-            if hit.avoid:
-                item["avoid"] = list(hit.avoid)
-            if hit.enforce == "error":
-                item["enforce"] = True
-            if hit.notes:
-                item["notes"] = str(hit.notes)[:180]
-            out.append(item)
-            if len(out) >= 40:
-                break
-        return out
-
-    matched = glossary.match_relevant_terms(jp_texts)
-    for term in matched[:40]:
-        item = {"jp": term.jp, "en": term.preferred_en}
-        if term.avoid:
-            item["avoid"] = list(term.avoid)
-        if term.enforce == "error":
-            item["enforce"] = True
-        if term.notes:
-            item["notes"] = str(term.notes)[:180]
-        out.append(item)
+    seen: set[int] = set()
+    candidate_ids: list[int] = []
+    for item in sub.ledger:
+        for eid in (item.source_entry_id, item.token_id):
+            if eid not in seen:
+                seen.add(eid)
+                candidate_ids.append(eid)
+    for term in sub.active_unmasked_terms:
+        eid = int(term["id"])
+        if eid not in seen:
+            seen.add(eid)
+            candidate_ids.append(eid)
+    for eid in candidate_ids:
+        entry = engine.entries_by_id.get(eid)
+        if not entry:
+            continue
+        item_out: dict[str, Any] = {"jp": entry["jp"], "en": entry["en"]}
+        if entry.get("avoid"):
+            item_out["avoid"] = list(entry["avoid"])
+        if entry.get("enforce") == "error":
+            item_out["enforce"] = True
+        if entry.get("notes"):
+            item_out["notes"] = str(entry["notes"])[:180]
+        out.append(item_out)
+        if len(out) >= 40:
+            break
     return out
 
 
@@ -171,7 +169,7 @@ def project_skill_item(group: dict[str, Any]) -> tuple[dict[str, Any], dict[str,
 def build_skill_workpacks(
     skill_state: dict[str, Any],
     *,
-    glossary: GlossaryBundle | GlossarySnapshot | None = None,
+    glossary: ActiveGlossaryV4 | None = None,
     unit_ids: list[int] | None = None,
     priority_unit_ids: list[int] | None = None,
     exclude_group_ids: set[str] | None = None,

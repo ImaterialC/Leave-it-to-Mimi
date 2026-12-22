@@ -11,33 +11,34 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
-from mimi.config import GLOSSARY_PROFILE_V2, NewlineStripConfig, ValidationConfig
-from mimi.db.store import WorkspaceStore, utc_now_iso
-from mimi.extract.glossary_sync import (
-    GlossaryBundle,
+from mimi.config import GLOSSARY_PROFILE_V4, NewlineStripConfig, ValidationConfig
+from mimi.db.readonly_snapshot import (
     inspect_latest_workspace_snapshot,
     require_workspace_snapshot_profile,
 )
-from mimi.extract.glossary_v3 import GlossarySnapshot, GlossaryV3Error
-from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher, resolve_v3_entry_context
+from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.text_utils import sha256_text
+from mimi.glossary.assignment import Assignment
+from mimi.glossary.catalog import GlossaryV4Error
+from mimi.glossary.contexts import is_literal_name_field, resolve_entry_context
+from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.ops.protocol import detect_batch_collapse
+from mimi.workpack.materialize import parse_v4_name_entry_meta
 from mimi.workpack.warning_review import delete_warning_ack
+from mimi.xuat.codec import escape_xuat_field
 
 from .binding import (
     BINDING_SCHEMA_VERSION,
-    MATCHER_VERSION_V2,
-    MATCHER_VERSION_V3,
+    MATCHER_VERSION_V4,
     canonical_json_bytes,
     compute_binding_sha256,
     compute_prior_en_sha256,
-    compute_v2_glossary_sha256,
     is_protected_translation,
     is_sha256_hex,
     load_workpack_binding,
     parse_json_unique_object,
 )
-from .v3_batching import is_entry_reserved_from_v3_llm
 from .validator import ValidationFinding, validate_translation
 
 MAX_RESPONSE_BYTES = 16 * 1024 * 1024  # 16 MiB
@@ -255,7 +256,7 @@ def import_responses(
     *,
     store: WorkspaceStore,
     responses_dir: Path,
-    glossary: GlossaryBundle | GlossarySnapshot,
+    glossary: ActiveGlossaryV4,
     val_config: ValidationConfig,
     newline_strip: NewlineStripConfig | None = None,
     origin: str = "web_ai",
@@ -264,23 +265,18 @@ def import_responses(
     require_complete_packs: bool = False,
     ops_receipts: dict[str, dict[str, Any]] | None = None,
     allow_ops_promote: bool = False,
+    assignments_dir: Path | None = None,
+    reports_dir: Path | None = None,
 ) -> ImportResult:
-    """Import .json/.md responses with strict pre-write anti-drift & membership preflight."""
+    """Import .json/.md responses with strict pre-write anti-drift, local Assignment.finish(), and fix_name()."""
     if ops_receipts is not None and (
         expected_packs is None or set(ops_receipts) != expected_packs
         or not require_complete_packs or (promote_clean and not allow_ops_promote)
     ):
         raise ValueError("Dispatch receipts require exact pack membership and draft-only strict import")
-    if isinstance(glossary, GlossarySnapshot):
-        is_v3 = True
-        active_profile = glossary.profile
-    elif isinstance(glossary, GlossaryBundle):
-        is_v3 = False
-        active_profile = GLOSSARY_PROFILE_V2
-    else:
-        raise TypeError(
-            f"glossary must be GlossaryBundle or GlossarySnapshot, got {type(glossary).__name__}"
-        )
+    if not isinstance(glossary, ActiveGlossaryV4):
+        raise TypeError(f"glossary must be ActiveGlossaryV4, got {type(glossary).__name__}")
+    active_profile = glossary.profile
 
     if type(origin) is not str or not origin.strip() or origin.strip().lower() == "human":
         raise ValueError(
@@ -288,13 +284,12 @@ def import_responses(
         )
     clean_origin = origin.strip()
 
-    # Verify workspace snapshot matches supplied glossary profile & digest before reading/writing.
     require_workspace_snapshot_profile(
         store,
         expected_profile=active_profile,
         operation="import_responses",
-        expected_glossary_sha256=glossary.sha256 if is_v3 else None,
-        require_snapshot=is_v3,
+        expected_glossary_sha256=glossary.tree_sha256,
+        require_snapshot=True,
     )
 
     if not responses_dir.is_dir():
@@ -355,7 +350,7 @@ def import_responses(
                     raise ValueError("Dispatch response digest changed before import")
             payload = extract_json_payload(raw_text)
             wp_id, resp_binding_sha, pairs = _normalize_response_items(
-                payload, resp_file.stem, is_v3=is_v3
+                payload, resp_file.stem, is_v3=True
             )
         except Exception as exc:
             _reject(f"{resp_file.name}: {exc}")
@@ -374,8 +369,6 @@ def import_responses(
             continue
         resp_file, resp_binding_sha, pairs = entries_list[0]
         candidates.append((resp_file, wp_id, resp_binding_sha, pairs))
-
-    live_v2_glossary_sha = compute_v2_glossary_sha256(glossary) if not is_v3 else ""
 
     # Phase 2 & 3 inside single BEGIN IMMEDIATE transaction.
     with store.transaction() as conn:
@@ -419,97 +412,54 @@ def import_responses(
 
                 binding = load_workpack_binding(conn, wp_id)
 
-                # Validate binding metadata against live snapshot & glossary.
-                if is_v3:
-                    assert isinstance(glossary, GlossarySnapshot)
-                    if binding is None:
-                        _reject(
-                            f"{resp_file.name}: v3 workpack {wp_id!r} is missing immutable binding record",
-                            is_drift=True,
-                        )
-                        continue
-                    if (
-                        binding.binding_schema_version != BINDING_SCHEMA_VERSION
-                        or binding.profile != glossary.profile
-                        or binding.contract_revision != glossary.contract_revision
-                        or binding.matcher_version != MATCHER_VERSION_V3
-                    ):
-                        _reject(
-                            f"{resp_file.name}: Workpack {wp_id!r} binding profile/revision/matcher mismatch",
-                            is_drift=True,
-                        )
-                        continue
-                    if binding.glossary_sha256 != glossary.sha256:
-                        _reject(
-                            f"{resp_file.name}: Workpack {wp_id!r} glossary digest drift "
-                            f"(bound={binding.glossary_sha256}, active={glossary.sha256})",
-                            is_drift=True,
-                        )
-                        continue
-                    if resp_binding_sha != binding.binding_sha256:
-                        _reject(
-                            f"{resp_file.name}: Workpack {wp_id!r} binding_sha256 mismatch "
-                            f"(response={resp_binding_sha!r}, expected={binding.binding_sha256!r})",
-                            is_drift=True,
-                        )
-                        continue
-                    if latest_snap is None or (
-                        latest_snap.profile,
-                        latest_snap.snapshot_id,
-                        latest_snap.db_sha256,
-                        latest_snap.glossary_sha256,
-                    ) != (
-                        binding.profile,
-                        binding.snapshot_id,
-                        binding.db_sha256,
-                        binding.glossary_sha256,
-                    ):
-                        _reject(
-                            f"{resp_file.name}: Workpack {wp_id!r} snapshot drift against active workspace snapshot",
-                            is_drift=True,
-                        )
-                        continue
-                else:
-                    if binding is not None:
-                        if (
-                            binding.binding_schema_version != BINDING_SCHEMA_VERSION
-                            or binding.profile != GLOSSARY_PROFILE_V2
-                            or binding.matcher_version != MATCHER_VERSION_V2
-                        ):
-                            _reject(
-                                f"{resp_file.name}: Workpack {wp_id!r} binding profile/schema/matcher mismatch",
-                                is_drift=True,
-                            )
-                            continue
-                        if resp_binding_sha is not None and resp_binding_sha != binding.binding_sha256:
-                            _reject(
-                                f"{resp_file.name}: Workpack {wp_id!r} binding_sha256 mismatch "
-                                f"(response={resp_binding_sha!r}, expected={binding.binding_sha256!r})",
-                                is_drift=True,
-                            )
-                            continue
-                        if binding.glossary_sha256 != live_v2_glossary_sha:
-                            _reject(
-                                f"{resp_file.name}: Workpack {wp_id!r} v2 glossary digest drift",
-                                is_drift=True,
-                            )
-                            continue
-                        if binding.snapshot_id is not None and (
-                            latest_snap is None
-                            or (latest_snap.profile, latest_snap.snapshot_id, latest_snap.db_sha256)
-                            != (binding.profile, binding.snapshot_id, binding.db_sha256)
-                        ):
-                            _reject(
-                                f"{resp_file.name}: Workpack {wp_id!r} snapshot drift against active workspace snapshot",
-                                is_drift=True,
-                            )
-                            continue
-                    elif resp_binding_sha is not None:
-                        _reject(
-                            f"{resp_file.name}: Legacy pre-RT-05 workpack {wp_id!r} has no stored binding_sha256",
-                            is_drift=True,
-                        )
-                        continue
+                # Validate immutable v4 binding metadata against live snapshot & glossary.
+                if binding is None:
+                    _reject(
+                        f"{resp_file.name}: v4 workpack {wp_id!r} is missing immutable binding record",
+                        is_drift=True,
+                    )
+                    continue
+                if (
+                    binding.binding_schema_version != BINDING_SCHEMA_VERSION
+                    or binding.profile != glossary.profile
+                    or binding.contract_revision != glossary.contract_revision
+                    or binding.matcher_version != MATCHER_VERSION_V4
+                ):
+                    _reject(
+                        f"{resp_file.name}: Workpack {wp_id!r} binding profile/revision/matcher mismatch",
+                        is_drift=True,
+                    )
+                    continue
+                if binding.glossary_sha256 != glossary.tree_sha256:
+                    _reject(
+                        f"{resp_file.name}: Workpack {wp_id!r} glossary digest drift "
+                        f"(bound={binding.glossary_sha256}, active={glossary.tree_sha256})",
+                        is_drift=True,
+                    )
+                    continue
+                if resp_binding_sha != binding.binding_sha256:
+                    _reject(
+                        f"{resp_file.name}: Workpack {wp_id!r} binding_sha256 mismatch "
+                        f"(response={resp_binding_sha!r}, expected={binding.binding_sha256!r})",
+                        is_drift=True,
+                    )
+                    continue
+                if latest_snap is None or (
+                    latest_snap.profile,
+                    latest_snap.snapshot_id,
+                    latest_snap.db_sha256,
+                    latest_snap.glossary_sha256,
+                ) != (
+                    binding.profile,
+                    binding.snapshot_id,
+                    binding.db_sha256,
+                    binding.glossary_sha256,
+                ):
+                    _reject(
+                        f"{resp_file.name}: Workpack {wp_id!r} snapshot drift against active workspace snapshot",
+                        is_drift=True,
+                    )
+                    continue
 
                 # Parse workpack_items and validate linked_entries_json strictly.
                 wp_items_meta: dict[str, tuple[str, list[dict[str, Any]]]] = {}
@@ -717,25 +667,24 @@ def import_responses(
                                 )
                                 break
 
-                        if is_v3:
-                            assert binding is not None
-                            if is_entry_reserved_from_v3_llm(live_row, active_snapshot_id=binding.snapshot_id):
-                                pack_fail_reason = (
-                                    f"{resp_file.name}: Target entry_id={t_eid!r} is reserved from v3 LLM workpacks",
-                                    True,
-                                )
-                                break
-                            live_gctx = resolve_v3_entry_context(
-                                str(live_row["source_table"]),
-                                str(live_row["field_path"]),
-                                str(live_row["category"]),
+                        v4_name_meta = parse_v4_name_entry_meta(live_row)
+                        if v4_name_meta is not None and v4_name_meta.reserved_from_llm_workpack:
+                            pack_fail_reason = (
+                                f"{resp_file.name}: Target entry_id={t_eid!r} is reserved from v4 LLM workpacks",
+                                True,
                             )
-                            if lk.get("glossary_context") != live_gctx:
-                                pack_fail_reason = (
-                                    f"{resp_file.name}: Glossary context drift on entry_id={t_eid!r}",
-                                    True,
-                                )
-                                break
+                            break
+                        live_gctx = resolve_entry_context(
+                            str(live_row["source_table"]),
+                            str(live_row["field_path"]),
+                            str(live_row["category"]),
+                        )
+                        if lk.get("glossary_context") != live_gctx:
+                            pack_fail_reason = (
+                                f"{resp_file.name}: Glossary context drift on entry_id={t_eid!r}",
+                                True,
+                            )
+                            break
 
                         prepared_targets.append(
                             _PreparedTarget(
@@ -762,7 +711,7 @@ def import_responses(
                         target_entry_ids=seen_targets_in_pack,
                     )
                 )
-            except GlossaryV3Error as exc:
+            except GlossaryV4Error as exc:
                 _reject(f"{resp_file.name}: {exc}", is_drift=True)
             except ValueError as exc:
                 _reject(f"{resp_file.name}: {exc}")
@@ -810,14 +759,36 @@ def import_responses(
                 drift_rejections=drift_rejections,
             )
 
-        # Phase 3: Apply ready packs only.
-        v3_matcher = GlossaryV3Matcher(glossary) if is_v3 else None
+        # Phase 3: Apply ready packs using local Assignment.finish() + standalone literal fix_name().
+        v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
+        nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
+        review_queue_items: list[dict[str, Any]] = []
+        fix_name_logs: list[dict[str, Any]] = []
         for pack in ready_packs:
             files_processed += 1
             if not pack.complete:
                 partial_packs += 1
             all_clean = True
             outcomes: dict[str, str] = {}
+
+            # Load immutable private Assignment session if dispatched via ops/manifest.py.
+            local_assignment: Assignment | None = None
+            if assignments_dir is not None:
+                assn_path = assignments_dir / f"{pack.wp_id}.assignment.json"
+                if assn_path.is_file():
+                    assn_state = parse_json_unique_object(
+                        assn_path.read_text(encoding="utf-8"), context=f"assignment[{pack.wp_id}]"
+                    )
+                    if assn_state.get("glossary_sha256") != glossary.tree_sha256:
+                        raise GlossaryV4Error(
+                            f"Local assignment {pack.wp_id} glossary_sha256 drift", code="assignment_drift"
+                        )
+                    local_assignment = Assignment.from_local_state(
+                        assn_state,
+                        root=glossary.active_dir,
+                        rule_view_data=glossary.rule_view_data,
+                    )
+
             collapsed_reps = detect_batch_collapse(
                 [
                     (tgt.rep_eid, str(tgt.entry_dict["decoded_jp"]), tgt.en_text)
@@ -826,17 +797,72 @@ def import_responses(
                 ]
             )
             for tgt in pack.targets:
-                # External AI responses may never acknowledge warnings (ack_warnings=False).
+                target_eid = str(tgt.entry_dict["entry_id"])
+                tbl = str(tgt.entry_dict["source_table"])
+                fld = str(tgt.entry_dict["field_path"])
+                decoded_jp = str(tgt.entry_dict["decoded_jp"])
+                candidate_en = tgt.en_text.strip()
+                v4_finish_flags: list[str] = []
+                fix_name_before: str | None = None
+
+                # 1. Local Assignment.finish() restoration & hold/flag enforcement
+                if local_assignment is not None and tgt.rep_eid in local_assignment.original:
+                    xuat_key = escape_xuat_field(decoded_jp, is_key=True)
+                    xuat_val = escape_xuat_field(candidate_en, is_key=False)
+                    nl_mode = "strip_rhs" if nl_cfg.should_strip_rhs(tbl, fld) else "adaptive"
+                    fres = local_assignment.finish(tgt.rep_eid, xuat_key, xuat_val, newline_mode=nl_mode)
+                    if fres.status == "hold":
+                        # On hold: keep original record unchanged in mimi.db (never overwrite prior good TL).
+                        entries_flagged += 1
+                        all_clean = False
+                        outcomes[target_eid] = "HOLD"
+                        review_queue_items.append(
+                            {
+                                "workpack_id": pack.wp_id,
+                                "entry_id": target_eid,
+                                "kind": "assignment_hold",
+                                "reason": fres.hold_reason,
+                            }
+                        )
+                        continue
+                    assert fres.value is not None
+                    candidate_en = fres.value.replace("\\n", "\n").replace("%3D", "=").strip()
+                    v4_finish_flags = list(fres.flags)
+
+                # 2. Standalone literal character-name fix_name() (NEVER prose; zero AI retries)
+                if is_literal_name_field(tbl, fld):
+                    fixer = local_assignment or Assignment(
+                        glossary.active_dir, rule_view_data=glossary.rule_view_data
+                    )
+                    fn_res = fixer.fix_name(target_eid, decoded_jp, candidate_en)
+                    if fn_res.before is not None:
+                        fix_name_before = fn_res.before
+                        candidate_en = fn_res.value
+                        fix_name_logs.append(
+                            {
+                                "entry_id": target_eid,
+                                "source": decoded_jp,
+                                "before": fn_res.before,
+                                "after": fn_res.value,
+                                "glossary_sha256": glossary.tree_sha256,
+                                "at": now,
+                            }
+                        )
+                    elif fn_res.flag is not None:
+                        v4_finish_flags.append(f"fix_name: {fn_res.flag}")
+
+                # 3. 7-gate validation on restored candidate (external AI may never ack warnings)
                 vres = validate_translation(
                     entry=tgt.entry_dict,
-                    en_text=tgt.en_text,
+                    en_text=candidate_en,
                     glossary=glossary,
                     val_config=val_config,
                     newline_strip=newline_strip,
                     store=store,
                     expected_source_sha=tgt.expected_source_sha,
-                    matcher=v3_matcher,
+                    engine=v4_engine,
                     ack_warnings=False,
+                    v4_flags=v4_finish_flags or None,
                 )
                 if tgt.rep_eid in collapsed_reps:
                     vres.errors.append(
@@ -848,36 +874,60 @@ def import_responses(
                         )
                     )
                     vres.ok = False
-                target_eid = str(tgt.entry_dict["entry_id"])
                 if not vres.ok:
                     status = "FLAGGED"
                     entries_flagged += 1
                     all_clean = False
                 elif vres.soft_flags:
-                    # Unacknowledged warning hits hold at DRAFT (never REVIEWED, even with --promote-clean).
                     status = "DRAFT"
                     entries_soft_flagged += 1
                     all_clean = False
+                    review_queue_items.append(
+                        {
+                            "workpack_id": pack.wp_id,
+                            "entry_id": target_eid,
+                            "kind": "v4_flags",
+                            "flags": [s.message for s in vres.soft_flags],
+                        }
+                    )
                 else:
                     status = "REVIEWED" if promote_clean else "DRAFT"
                     entries_passed += 1
-                    if is_v3 and vres.warning_review is None:
+                    if vres.warning_review is None:
                         delete_warning_ack(conn, target_eid)
+
+                val_doc = vres.to_dict()
+                if v4_finish_flags:
+                    val_doc["v4_flags"] = v4_finish_flags
+                if fix_name_before is not None:
+                    val_doc["fix_name_before"] = fix_name_before
 
                 store.upsert_translation(
                     entry_id=target_eid,
                     source_sha256=str(tgt.entry_dict["source_sha256"]),
-                    en_text=tgt.en_text.strip(),
+                    en_text=candidate_en,
                     status=status,
                     origin=clean_origin,
                     origin_ref=pack.resp_file.name,
-                    validation=vres.to_dict(),
+                    validation=val_doc,
                     now_iso=now,
                     allow_overwrite_protected=False,
                 )
                 entries_imported += 1
                 if ops_receipts is not None:
                     outcomes[target_eid] = "SOFT" if vres.ok and vres.soft_flags else status
+
+        if reports_dir is not None and (review_queue_items or fix_name_logs):
+            gv4_rep = reports_dir / "glossary_v4"
+            gv4_rep.mkdir(parents=True, exist_ok=True)
+            if review_queue_items:
+                (gv4_rep / "review_queue_latest.json").write_text(
+                    json.dumps(review_queue_items, ensure_ascii=False, indent=2), encoding="utf-8"
+                )
+            if fix_name_logs:
+                with (gv4_rep / "fix_name_log.jsonl").open("a", encoding="utf-8") as fh:
+                    for rec in fix_name_logs:
+                        fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
             wp_status = "VALIDATED" if all_clean and pack.complete else "IMPORTED"
             conn.execute(

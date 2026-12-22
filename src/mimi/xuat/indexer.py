@@ -11,21 +11,20 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from mimi.config import GLOSSARY_PROFILE_V3, ValidationConfig
-from mimi.db.store import WorkspaceStore, utc_now_iso
-from mimi.extract.glossary_sync import (
-    GlossaryBundle,
+from mimi.config import GLOSSARY_PROFILE_V4, ValidationConfig
+from mimi.db.readonly_snapshot import (
     GlossaryProfileError,
     inspect_latest_workspace_snapshot,
     require_workspace_snapshot_profile,
 )
-from mimi.extract.glossary_v3 import GlossarySnapshot
-from mimi.extract.glossary_v3_candidates import (
-    V3NameEntryMeta,
-    parse_v3_name_entry_meta,
-    summarize_v3_key_name_constraints,
+from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+from mimi.glossary.staged import ActiveGlossaryV4
+from mimi.workpack.materialize import (
+    V4NameEntryMeta,
+    parse_v4_name_entry_meta,
+    summarize_v4_key_name_constraints,
 )
-from mimi.extract.glossary_v3_matcher import GlossaryV3Matcher
 from mimi.workpack.validator import validate_translation
 from mimi.workpack.warning_review import (
     WarningAck,
@@ -317,30 +316,20 @@ def sync_manual_edits(
     *,
     store: WorkspaceStore,
     tl_text_dir: Path,
-    glossary: GlossaryBundle | GlossarySnapshot | None = None,
+    glossary: ActiveGlossaryV4 | None = None,
     val_config: ValidationConfig | None = None,
     ack_warnings: bool = False,
     ack_reason: str = "Acknowledged via sync-edits --ack-warnings",
     archive_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Import 7-gate validated literal manual edits from modified 0_MasterDB/ files into mimi.db.
-
-    - Runs all pre-sync safety guards (pending-manifest crash check, v3 profile/digest check,
-      ack_warnings check) BEFORE checking whether managed_files is empty.
-    - Blocks empty RHS values, unknown added keys, conflicting duplicate keys, regex edits,
-      and line deletions instead of silently advancing file_sha256.
-    - Under v3-safe-external-1, enforces shared-key reserved-name and manual-review constraints
-      and reuses the shared WarningAck helper for --ack-warnings parity with approve.
-    """
-    is_v3_glossary = isinstance(glossary, GlossarySnapshot)
-    if ack_warnings and not is_v3_glossary:
+    """Import 7-gate validated literal manual edits from modified 0_MasterDB/ files into mimi.db."""
+    is_v4_glossary = isinstance(glossary, ActiveGlossaryV4)
+    if ack_warnings and not is_v4_glossary:
         raise WarningAckError(
-            "Warning acknowledgement (--ack-warnings) is only supported under profile 'v3-safe-external-1'"
+            "Warning acknowledgement (--ack-warnings) requires an ActiveGlossaryV4"
         )
-    if glossary is not None and not is_v3_glossary and not isinstance(glossary, GlossaryBundle):
-        raise TypeError(
-            f"glossary must be GlossaryBundle, GlossarySnapshot, or None, got {type(glossary).__name__}"
-        )
+    if glossary is not None and not is_v4_glossary:
+        raise TypeError(f"glossary must be ActiveGlossaryV4 or None, got {type(glossary).__name__}")
 
     if archive_dir is not None:
         from .archiver import InterruptedApplyError, scan_pending_apply_manifests
@@ -354,21 +343,21 @@ def sync_manual_edits(
             raise InterruptedApplyError(pending)
 
     snap_info = inspect_latest_workspace_snapshot(store)
-    is_v3_workspace = snap_info is not None and snap_info.profile == GLOSSARY_PROFILE_V3
-    v3_matcher: GlossaryV3Matcher | None = None
-    if is_v3_glossary:
-        assert isinstance(glossary, GlossarySnapshot)
+    is_v4_workspace = snap_info is not None and snap_info.profile == GLOSSARY_PROFILE_V4
+    v4_engine: GlossaryPlaceholderEngine | None = None
+    if is_v4_glossary:
+        assert isinstance(glossary, ActiveGlossaryV4)
         snap_info = require_workspace_snapshot_profile(
             store,
-            expected_profile=GLOSSARY_PROFILE_V3,
+            expected_profile=GLOSSARY_PROFILE_V4,
             operation="sync_manual_edits",
-            expected_glossary_sha256=glossary.sha256,
+            expected_glossary_sha256=glossary.tree_sha256,
             require_snapshot=True,
         )
-        v3_matcher = GlossaryV3Matcher(glossary)
-    elif is_v3_workspace:
+        v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
+    elif is_v4_workspace:
         raise GlossaryProfileError(
-            "sync_manual_edits on a v3-safe-external-1 workspace requires a matching GlossarySnapshot"
+            "sync_manual_edits on a v4-safe-external-1 workspace requires a matching ActiveGlossaryV4"
         )
 
     managed_rows = store.conn.execute(
@@ -387,7 +376,7 @@ def sync_manual_edits(
 
     # Build lookup from collapsed_sha -> FULL list of active entries
     entry_lookup: dict[str, list[dict[str, Any]]] = {}
-    v3_meta_by_eid: dict[str, V3NameEntryMeta | None] = {}
+    v4_meta_by_eid: dict[str, V4NameEntryMeta | None] = {}
     for r in store.conn.execute(
         """
         SELECT e.*, t.en_text, t.status AS tl_status, t.source_sha256 AS tl_source_sha256
@@ -397,10 +386,8 @@ def sync_manual_edits(
         """
     ).fetchall():
         rd = dict(r)
-        if is_v3_glossary and snap_info is not None:
-            v3_meta_by_eid[str(rd["entry_id"])] = parse_v3_name_entry_meta(
-                rd, active_snapshot_id=snap_info.snapshot_id
-            )
+        if is_v4_glossary:
+            v4_meta_by_eid[str(rd["entry_id"])] = parse_v4_name_entry_meta(rd)
         ksha = str(rd["key_collapsed_sha"] or "") or compute_four_forms(str(rd["decoded_jp"])).trimmed_collapsed_sha
         entry_lookup.setdefault(ksha, []).append(rd)
 
@@ -540,14 +527,14 @@ def sync_manual_edits(
                 if not candidates:
                     continue
 
-                if is_v3_glossary:
-                    nc = summarize_v3_key_name_constraints(candidates, v3_meta_by_eid)
+                if is_v4_glossary:
+                    nc = summarize_v4_key_name_constraints(candidates, v4_meta_by_eid)
                     if nc.reserved_candidates and (
                         len(nc.reserved_candidates) > 1 or cleaned_val not in nc.reserved_candidates
                     ):
                         file_blocked = True
                         file_errors.append(
-                            f"{rel}:{idx}: V3_RESERVED_NAME_CONFLICT "
+                            f"{rel}:{idx}: V4_RESERVED_NAME_CONFLICT "
                             f"(value {cleaned_val!r} disagrees with reserved candidate_en {list(nc.reserved_candidates)})"
                         )
                         continue
@@ -559,7 +546,7 @@ def sync_manual_edits(
                         if unapproved_ids:
                             file_blocked = True
                             file_errors.append(
-                                f"{rel}:{idx}: V3_MANUAL_REVIEW_NAME_BLOCK "
+                                f"{rel}:{idx}: V4_MANUAL_REVIEW_NAME_BLOCK "
                                 f"(approve manual-review entry_id(s) first: {', '.join(unapproved_ids[:5])})"
                             )
                             continue
@@ -585,23 +572,22 @@ def sync_manual_edits(
                     cand_en = str(candidate.get("en_text") or "").strip()
                     if cand_en == cleaned_val:
                         continue
-                    # Never spuriously promote untouched UNTRANSLATED reserved deterministic name rows
-                    if is_v3_glossary and not cand_en:
-                        meta = v3_meta_by_eid.get(cand_eid)
+                    if is_v4_glossary and not cand_en:
+                        meta = v4_meta_by_eid.get(cand_eid)
                         if meta is not None and meta.reserved_from_llm_workpack and meta.candidate_en == cleaned_val:
                             continue
 
                     val_dict: dict[str, Any] = {}
                     new_ack: WarningAck | None = None
                     clear_stale_ack = False
-                    if glossary is not None and (val_config is not None or is_v3_glossary):
+                    if glossary is not None:
                         vres = validate_translation(
                             entry=candidate,
                             en_text=cleaned_val,
                             glossary=glossary,
                             val_config=active_val_cfg,
                             store=store,
-                            matcher=v3_matcher,
+                            engine=v4_engine,
                             ack_warnings=ack_warnings,
                         )
                         val_dict = vres.to_dict()
@@ -615,27 +601,25 @@ def sync_manual_edits(
                             fp = vres.warning_review.get("fingerprint") if vres.warning_review else None
                             msgs = "; ".join(s.message for s in vres.soft_flags)
                             file_errors.append(
-                                f"{rel}:{idx}: unacknowledged v3 Gate 5 warning ({msgs}) "
+                                f"{rel}:{idx}: unacknowledged v4 Gate 5 warning ({msgs}) "
                                 f"[fingerprint={fp}; re-run with 'sync-edits --ack-warnings']"
                             )
                             continue
-                        if is_v3_glossary:
-                            assert isinstance(glossary, GlossarySnapshot)
-                            wr = vres.warning_review
-                            if wr is None:
-                                clear_stale_ack = True
-                            elif ack_warnings and wr.get("required") is True and "acked_at" not in wr:
-                                new_ack = materialize_warning_ack_from_validation(
-                                    snapshot=glossary,
-                                    entry_id=cand_eid,
-                                    source_sha256=str(candidate["source_sha256"]),
-                                    cleaned_en=cleaned_val,
-                                    warning_review=wr,
-                                    reason=clean_reason,
-                                    acked_at=now,
-                                )
-                                val_dict["warning_review"]["acked_at"] = new_ack.acked_at
-                                val_dict["warning_review"]["reason"] = new_ack.reason
+                        wr = vres.warning_review
+                        if wr is None:
+                            clear_stale_ack = True
+                        elif ack_warnings and wr.get("required") is True and "acked_at" not in wr:
+                            new_ack = materialize_warning_ack_from_validation(
+                                snapshot=glossary,
+                                entry_id=cand_eid,
+                                source_sha256=str(candidate["source_sha256"]),
+                                cleaned_en=cleaned_val,
+                                warning_review=wr,
+                                reason=clean_reason,
+                                acked_at=now,
+                            )
+                            val_dict["warning_review"]["acked_at"] = new_ack.acked_at
+                            val_dict["warning_review"]["reason"] = new_ack.reason
                     else:
                         rhs_res = scan_translation_rhs(cleaned_val)
                         if rhs_res.has_tl_note:

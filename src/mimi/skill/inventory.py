@@ -81,44 +81,24 @@ def _canonical_sha256(obj: Any) -> str:
 
 
 def _load_optional_unit_en_names(glossary_path: Path | None) -> dict[str, str]:
-    """Best-effort, read-only JP->EN unit name lookup without locking to v2/v3 profiles."""
-    if glossary_path is None or not glossary_path.is_file():
+    """Best-effort, read-only JP->EN unit name lookup from native v4 docs/glossary/."""
+    if glossary_path is None or not glossary_path.is_dir():
+        return {}
+    if not (glossary_path / "manifest.json").is_file():
         return {}
     try:
-        data = json.loads(glossary_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
-    if not isinstance(data, dict):
+        from mimi.glossary.catalog import GlossaryV4Error, domains
+        doms = domains(root=glossary_path)
+    except (OSError, ValueError, GlossaryV4Error):
         return {}
     out: dict[str, str] = {}
-    # v3 glossary entries list
-    entries = data.get("entries")
-    if isinstance(entries, list):
-        for item in entries:
-            if not isinstance(item, dict):
-                continue
-            jp = str(item.get("jp") or "").strip()
-            en = str(item.get("en") or item.get("preferred_en") or "").strip()
-            if jp and en and jp not in out:
-                out[jp] = en
-    # v2 glossary characters mapping / list
-    chars = data.get("characters")
-    if isinstance(chars, dict):
-        for jp, val in chars.items():
-            if isinstance(val, str) and val.strip():
-                out.setdefault(str(jp).strip(), val.strip())
-            elif isinstance(val, dict):
-                en = str(val.get("en") or val.get("preferred_en") or "").strip()
-                if en:
-                    out.setdefault(str(jp).strip(), en)
-    elif isinstance(chars, list):
-        for item in chars:
-            if not isinstance(item, dict):
-                continue
-            jp = str(item.get("jp") or "").strip()
-            en = str(item.get("en") or item.get("preferred_en") or "").strip()
-            if jp and en:
-                out.setdefault(jp, en)
+    for item in (doms.get("characters") or {}).get("entries", []):
+        if not isinstance(item, dict):
+            continue
+        jp = str(item.get("jp") or "").strip()
+        en = str(item.get("en") or "").strip()
+        if jp and en and jp not in out:
+            out[jp] = en
     return out
 
 
