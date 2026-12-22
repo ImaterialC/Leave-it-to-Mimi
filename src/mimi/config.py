@@ -19,6 +19,11 @@ from mimi.glossary.catalog import GLOSSARY_PROFILE_V4
 
 SUPPORTED_GLOSSARY_PROFILES: tuple[str, ...] = (GLOSSARY_PROFILE_V4,)
 
+DEFAULT_LHS_NEWLINE_STRIP_FIELDS: tuple[str, ...] = (
+    "equipment_data.description",
+    "unique_equipment_data.description",
+    "ex_equipment_data.description",
+)
 DEFAULT_RHS_NEWLINE_STRIP_FIELDS: tuple[str, ...] = (
     "unit_data.comment",
     "room_unit_comments.description",
@@ -64,7 +69,7 @@ def strip_lhs_newlines(text: str) -> str:
 @dataclass(slots=True)
 class NewlineStripConfig:
     enabled: bool = True
-    lhs_fields: tuple[str, ...] = ()
+    lhs_fields: tuple[str, ...] = DEFAULT_LHS_NEWLINE_STRIP_FIELDS
     rhs_fields: tuple[str, ...] = DEFAULT_RHS_NEWLINE_STRIP_FIELDS
 
     def should_strip_lhs(self, source_table: str, field_path: str) -> bool:
@@ -312,7 +317,7 @@ def load_config(
         nl_enabled = nl_raw.get("enabled", True)
         if type(nl_enabled) is not bool:
             raise ValueError("newline_strip.enabled must be a boolean")
-        raw_lhs = nl_raw.get("lhs_fields", [])
+        raw_lhs = nl_raw.get("lhs_fields", list(DEFAULT_LHS_NEWLINE_STRIP_FIELDS))
         raw_rhs = nl_raw.get("rhs_fields", list(DEFAULT_RHS_NEWLINE_STRIP_FIELDS))
         for field_key, raw_list in (("lhs_fields", raw_lhs), ("rhs_fields", raw_rhs)):
             if type(raw_list) is not list or any(
