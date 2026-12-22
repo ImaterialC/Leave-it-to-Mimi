@@ -40,6 +40,13 @@ from mimi.extract.readonly import DatabaseSafetyError, assert_workspace_not_alia
 from mimi.ops.auto_flow import auto_collect_apply, auto_start, auto_sync, run_launcher
 from mimi.ops.manifest import operation_lock
 from mimi.ops.protocol import lock as ops_lock
+from mimi.ops.reset import (
+    RESET_SCOPES,
+    ResetConfirmationError,
+    ResetSafetyError,
+    execute_reset,
+    run_reset_menu,
+)
 from mimi.ops.wizard import execute as execute_ops
 from mimi.ops.wizard import guard_active_dispatch
 from mimi.ops.wizard import register as register_ops
@@ -401,7 +408,33 @@ def build_parser() -> argparse.ArgumentParser:
         help="Opt in to exporting skill_action_regex rules (disabled by default)",
     )
 
-    sub.add_parser("launcher", help="Streamlined 3-action mimi.bat auto-sync & Click-and-Apply launcher")
+    sub.add_parser("launcher", help="Streamlined mimi.bat auto-sync, Click-and-Apply & Reset launcher")
+
+    p_reset = sub.add_parser(
+        "reset",
+        help="Hard Delete / Reset local workspace DB, worker jobs, 0_MasterDB, or all",
+    )
+    p_reset.add_argument(
+        "--scope",
+        choices=list(RESET_SCOPES),
+        default=None,
+        help="Reset scope: db | jobs | masterdb | all (omit for interactive menu in TTY)",
+    )
+    p_reset.add_argument(
+        "--yes",
+        action="store_true",
+        help="Confirm destructive scopes (masterdb, all) without prompting (required in non-interactive mode)",
+    )
+    p_reset.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Preview resolved paths and DB cleanup actions without deleting anything",
+    )
+    p_reset.add_argument(
+        "--include-skill-state",
+        action="store_true",
+        help="With --scope db, also delete data/skill_effects/state.json",
+    )
 
     p_async = sub.add_parser("auto-sync", help="Auto-sync MasterDB delta (ordinary + skills) with zero unmanaged reads")
     p_async.add_argument("--copy-snapshot", action="store_true")
@@ -479,6 +512,37 @@ def main(argv: Sequence[str] | None = None) -> int:
                 (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_path),
             )
             return run_launcher(cfg)
+
+        if cmd == "reset":
+            if args.scope is None:
+                if args.as_json or not sys.stdin.isatty():
+                    _emit(
+                        {
+                            "error": "RESET_SCOPE_REQUIRED",
+                            "message": (
+                                "Specify --scope {db,jobs,masterdb,all} when running non-interactively "
+                                "or with --json."
+                            ),
+                        },
+                        as_json=args.as_json,
+                    )
+                    return 2
+                menu_res = run_reset_menu(cfg)
+                if menu_res is None or menu_res.cancelled or menu_res.ok:
+                    return 0
+                return 5
+            res = execute_reset(
+                cfg,
+                args.scope,
+                dry_run=args.dry_run,
+                yes=args.yes,
+                include_skill_state=args.include_skill_state,
+                interactive=(not args.as_json and sys.stdin.isatty()),
+            )
+            _emit(res.to_dict(), as_json=args.as_json)
+            if res.errors:
+                return 5
+            return 0
 
         if cmd == "auto-sync":
             assert_workspace_not_aliasing_sources(
@@ -1273,6 +1337,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0
 
             return 2
+    except (ResetSafetyError, ResetConfirmationError) as exc:
+        err_code = "RESET_CONFIRMATION_REQUIRED" if isinstance(exc, ResetConfirmationError) else "RESET_SAFETY_ERROR"
+        _emit({"error": err_code, "message": str(exc)}, as_json=args.as_json)
+        return 5
     except InterruptedApplyError as exc:
         _emit(
             {

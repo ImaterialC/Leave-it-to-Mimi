@@ -46,7 +46,7 @@ from mimi.xuat.archiver import (
 )
 from mimi.xuat.exporter import export_translations
 
-from . import agent_job, collector, dashboard, github, manifest, wizard
+from . import agent_job, collector, dashboard, github, manifest, reset, wizard
 from .capacity import PRESETS, agent_capacity
 from .protocol import lock
 
@@ -810,6 +810,7 @@ def _print_banner(sync_info: dict[str, Any]) -> None:
     print("  1. Start / Resume Translation   (pick worker mode -> opens HTML)")
     print("  2. Collect & Apply to Game      (validate + write to 0_MasterDB/)")
     print("  3. Undo Last Apply              (safe LIFO rollback)")
+    print("  4. Hard Delete / Reset          (reset DB, jobs, 0_MasterDB, or all)")
     print("  0. Exit")
     print("=" * 68)
 
@@ -887,7 +888,7 @@ def run_launcher(cfg: MimiConfig) -> int:
     while True:
         _print_banner(sync_info)
         try:
-            choice = input("Select [0-3]: ").strip()
+            choice = input("Select [0-4]: ").strip()
         except EOFError:
             return 0
 
@@ -945,8 +946,24 @@ def run_launcher(cfg: MimiConfig) -> int:
                                 archive_dir=cfg.archive_dir,
                             )
                             print(f"Undone run {u_res.get('run_id', latest['run_id'])}.")
+            elif choice == "4":
+                reset_res = reset.run_reset_menu(cfg)
+                if (
+                    reset_res is not None
+                    and not reset_res.cancelled
+                    and reset_res.ok
+                    and reset_res.scope in ("db", "all")
+                ):
+                    try:
+                        resync_ans = input(
+                            "\nRe-sync now and return to main menu? [y/N] (Enter exits cleanly): "
+                        ).strip().lower()
+                    except EOFError:
+                        return 0
+                    if resync_ans != "y":
+                        return 0
             else:
-                print("Invalid choice. Enter 0, 1, 2, or 3.")
+                print("Invalid choice. Enter 0, 1, 2, 3, or 4.")
                 continue
         except Exception as exc:
             print(f"\n[ERROR] {exc}")
