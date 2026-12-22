@@ -12,6 +12,7 @@ from typing import Any
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.glossary.catalog import CONTRACT_REVISION_V4, GLOSSARY_PROFILE_V4, SCHEMA_VERSION_V4
 from mimi.glossary.staged import ActiveGlossaryV4
+from mimi.glossary.validator import normalize_jp_key
 from mimi.progress import ProgressReporter, get_progress
 from mimi.xuat.lookup_forms import compute_four_forms
 
@@ -341,26 +342,33 @@ def extract_derived_db(
         if row["source_table"] in unit_name_tables and row["field_path"] == "unit_name" and raw_uid is not None:
             uinfo = resolved_units_map.get(str(raw_uid))
             if uinfo is not None:
-                disp = str(uinfo.get("display") or "").strip()
-                issue = uinfo.get("display_issue")
-                if disp and not issue:
-                    ctx["glossary_v4_name"] = {
-                        "candidate_en": disp,
-                        "reserved_from_llm_workpack": True,
-                        "requires_manual_review": False,
-                        "owner": uinfo.get("owner"),
-                        "reason": str(uinfo.get("reason") or ""),
-                    }
-                    reserved_total += 1
-                else:
-                    ctx["glossary_v4_name"] = {
-                        "candidate_en": "",
-                        "reserved_from_llm_workpack": False,
-                        "requires_manual_review": True,
-                        "owner": uinfo.get("owner"),
-                        "display_issue": str(issue or "unresolved"),
-                    }
-                    manual_review_total += 1
+                avatar_jp = str(uinfo.get("jp") or "").strip()
+                if not avatar_jp and raw_uid in graph.units:
+                    avatar_jp = graph.units[raw_uid].unit_name_jp
+                row_jp_matches_avatar = bool(avatar_jp) and (
+                    normalize_jp_key(str(row["decoded_jp"])) == normalize_jp_key(avatar_jp)
+                )
+                if row_jp_matches_avatar:
+                    disp = str(uinfo.get("display") or "").strip()
+                    issue = uinfo.get("display_issue")
+                    if disp and not issue:
+                        ctx["glossary_v4_name"] = {
+                            "candidate_en": disp,
+                            "reserved_from_llm_workpack": True,
+                            "requires_manual_review": False,
+                            "owner": uinfo.get("owner"),
+                            "reason": str(uinfo.get("reason") or ""),
+                        }
+                        reserved_total += 1
+                    else:
+                        ctx["glossary_v4_name"] = {
+                            "candidate_en": "",
+                            "reserved_from_llm_workpack": False,
+                            "requires_manual_review": True,
+                            "owner": uinfo.get("owner"),
+                            "display_issue": str(issue or "unresolved"),
+                        }
+                        manual_review_total += 1
         row["context_json"] = json.dumps(ctx, ensure_ascii=False)
 
     naming_summary = {
