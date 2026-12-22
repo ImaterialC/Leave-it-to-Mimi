@@ -52,10 +52,54 @@ from .text_utils import (
 
 GLOBAL_MASTERDB_ORIGIN = "global_masterdb"
 GLOBAL_IMPORT_META_KEY = "global_masterdb_last_import"
+GLOBAL_QUALITY_FILTER_VERSION = 1
 GLOBAL_SOURCE_TAG_RE = re.compile(r"^global_master\.db_[A-Za-z0-9._-]+$")
 _YYYYMMDD_RE = re.compile(r"^\d{8}$")
 _WS_RUN_RE = re.compile(r"\s+")
 _ELLIPSIS_RUN_RE = re.compile(r"(?:\u2026+|\.{3,})")
+
+# Confirmed Global MasterDB quality exclusions (never blindly import defective Global rows):
+# 1. American 12-hour clock (a.m./p.m.) or UTC/US timezone-shifted schedules (must use 24h JST).
+_GLOBAL_AMERICAN_TIME_RE = re.compile(
+    r"(?:\b\d{1,2}(?::\d{2})?\s*(?:a\.m\.|p\.m\.|am|pm)\b"
+    r"|\b(?:UTC|GMT|PST|PDT|EST|EDT|CST|CDT|MST|MDT)\b)",
+    re.IGNORECASE,
+)
+# 2. Popup/navi message windows where Global stripped all \n breaks needed by JP popup boxes.
+_GLOBAL_POPUP_NEWLINE_REQUIRED_FIELDS: frozenset[tuple[str, str]] = frozenset(
+    {
+        ("event_navi_comment", "description"),
+        ("seven_navi_comment", "description"),
+        ("caravan_navi_comment", "description"),
+    }
+)
+# 3. Extended dramatic JP ellipses (4+ … chars) crushed by Global down to a single 3-dot ellipsis.
+_JP_EXTENDED_ELLIPSIS_RE = re.compile(r"\u2026{4,}")
+_EN_EXTENDED_ELLIPSIS_RE = re.compile(r"(?:\.{4,}|\u2026{2,})")
+
+
+def check_global_quality_exclusion(
+    source_table: str,
+    field_path: str,
+    live_jp: str,
+    global_en: str,
+    *,
+    newline_strip: NewlineStripConfig | None = None,
+) -> str | None:
+    """Return a confirmed exclusion reason when a Global row must be skipped for AI translation."""
+    if _GLOBAL_AMERICAN_TIME_RE.search(global_en):
+        return "american_time_or_timezone"
+    nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
+    if (
+        (source_table, field_path) in _GLOBAL_POPUP_NEWLINE_REQUIRED_FIELDS
+        and not nl_cfg.should_strip_rhs(source_table, field_path)
+        and "\n" in live_jp
+        and "\n" not in global_en
+    ):
+        return "missing_popup_newlines"
+    if _JP_EXTENDED_ELLIPSIS_RE.search(live_jp) and not _EN_EXTENDED_ELLIPSIS_RE.search(global_en):
+        return "crushed_extended_ellipsis"
+    return None
 
 
 @dataclass(slots=True)
@@ -75,6 +119,8 @@ class GlobalImportResult:
     fallback_kept_global: int = 0
     cosmetic_drift_allowed: int = 0
     skipped_semantic_drift: int = 0
+    skipped_quality_exclusion: int = 0
+    reverted_stale_global: int = 0
     skipped_shared_key_conflict: int = 0
     skipped_protected: int = 0
     skipped_v3_name_constraint: int = 0
@@ -100,6 +146,8 @@ class GlobalImportResult:
             "fallback_kept_global": self.fallback_kept_global,
             "cosmetic_drift_allowed": self.cosmetic_drift_allowed,
             "skipped_semantic_drift": self.skipped_semantic_drift,
+            "skipped_quality_exclusion": self.skipped_quality_exclusion,
+            "reverted_stale_global": self.reverted_stale_global,
             "skipped_shared_key_conflict": self.skipped_shared_key_conflict,
             "skipped_protected": self.skipped_protected,
             "skipped_v3_name_constraint": self.skipped_v3_name_constraint,
@@ -380,6 +428,7 @@ def compute_global_import_fingerprint(
         "propagate_shared_keys": bool(propagate_shared_keys),
         "skip_semantic_drift": bool(skip_semantic_drift),
         "rhs_strip_fields": sorted(newline_strip.rhs_fields) if newline_strip.enabled else [],
+        "global_quality_filter_version": GLOBAL_QUALITY_FILTER_VERSION,
     }
 
 
@@ -407,6 +456,7 @@ def _write_import_reports(
     result: GlobalImportResult,
     *,
     drift_samples: list[dict[str, Any]],
+    quality_exclusion_samples: list[dict[str, Any]],
     conflict_samples: list[dict[str, Any]],
     protected_samples: list[dict[str, Any]],
     v3_samples: list[dict[str, Any]],
@@ -420,6 +470,7 @@ def _write_import_reports(
     payload = {
         "summary": result.to_dict(),
         "semantic_drift_skipped": drift_samples,
+        "quality_exclusions_skipped": quality_exclusion_samples,
         "shared_key_conflicts_skipped": conflict_samples,
         "protected_conflicts_skipped": protected_samples,
         "v3_name_constraints_skipped": v3_samples,
@@ -450,9 +501,11 @@ def _write_import_reports(
         f"| Kept Global wording after failed swap | {result.fallback_kept_global:,} |",
         f"| Cosmetic JP drift allowed | {result.cosmetic_drift_allowed:,} |",
         f"| Skipped: semantic JP-revamp drift | {result.skipped_semantic_drift:,} |",
+        f"| Skipped: confirmed Global quality exclusions | {result.skipped_quality_exclusion:,} |",
+        f"| Reverted prior excluded `global_masterdb` rows | {result.reverted_stale_global:,} |",
         f"| Skipped: internal Global shared-key conflict | {result.skipped_shared_key_conflict:,} |",
         f"| Skipped: protected APPROVED/human conflict | {result.skipped_protected:,} |",
-        f"| Skipped: v3 reserved/manual-review name constraint | {result.skipped_v3_name_constraint:,} |",
+        f"| Skipped: v4 reserved/manual-review name constraint | {result.skipped_v3_name_constraint:,} |",
         f"| Skipped: technical validation error | {result.skipped_technical_error:,} |",
         "",
         "## Written Entries by Field",
@@ -478,6 +531,11 @@ def _write_import_reports(
         lambda x: f"`{x['field']}` `{x['record_key']}`: OLD={x['archive_jp'][:50]!r} vs LIVE={x['live_jp'][:50]!r}",
     )
     _append_section(
+        "Confirmed Global Quality Exclusions Skipped",
+        quality_exclusion_samples,
+        lambda x: f"`{x['field']}` `{x['record_key']}` [{x['reason']}]: EN={x['global_en'][:60]!r}",
+    )
+    _append_section(
         "Shared-Key Conflicts Skipped",
         conflict_samples,
         lambda x: f"JP={x['jp'][:50]!r}: {x['values'][:3]}",
@@ -488,7 +546,7 @@ def _write_import_reports(
         lambda x: f"JP={x['jp'][:50]!r}: protected={x['existing'][:2]} vs global={x['global']!r}",
     )
     _append_section(
-        "v3 Name Constraints Skipped",
+        "v4 Name Constraints Skipped",
         v3_samples,
         lambda x: f"JP={x['jp'][:50]!r}: reason={x['reason']}",
     )
@@ -607,6 +665,7 @@ def import_global_masterdb(
     )
 
     drift_samples: list[dict[str, Any]] = []
+    quality_exclusion_samples: list[dict[str, Any]] = []
     conflict_samples: list[dict[str, Any]] = []
     protected_samples: list[dict[str, Any]] = []
     v3_samples: list[dict[str, Any]] = []
@@ -614,10 +673,12 @@ def import_global_masterdb(
     swap_samples: list[dict[str, Any]] = []
 
     staged_writes: list[tuple[str, str, str, str, dict[str, Any], bool, str]] = []
+    stale_global_eids_to_clear: set[str] = set()
 
     for ksha in sorted(full_ksha_groups):
         full_grp = full_ksha_groups[ksha]
         pk_candidates: list[tuple[dict[str, Any], str]] = []
+        had_quality_exclusion = False
 
         for row in full_grp:
             tname = str(row["source_table"])
@@ -638,6 +699,28 @@ def import_global_masterdb(
                 continue
 
             result.pk_candidates += 1
+
+            # Confirmed Global quality exclusions (American 12h/UTC times, bald navi popups, crushed extended ellipses).
+            q_reason = check_global_quality_exclusion(
+                tname,
+                fname,
+                str(row["decoded_jp"]),
+                raw_en,
+                newline_strip=nl_cfg,
+            )
+            if q_reason is not None:
+                had_quality_exclusion = True
+                result.skipped_quality_exclusion += 1
+                quality_exclusion_samples.append(
+                    {
+                        "field": f"{tname}.{fname}",
+                        "record_key": rk,
+                        "reason": q_reason,
+                        "live_jp": str(row["decoded_jp"]),
+                        "global_en": raw_en,
+                    }
+                )
+                continue
 
             # JP-revamp drift detection using archive JP reference DB when available.
             if use_jp_ref:
@@ -664,6 +747,13 @@ def import_global_masterdb(
             pk_candidates.append((row, norm_en))
 
         if not pk_candidates:
+            if had_quality_exclusion:
+                for grp_row in full_grp:
+                    if (
+                        str(grp_row.get("tl_origin") or "") == GLOBAL_MASTERDB_ORIGIN
+                        and str(grp_row.get("tl_status") or "") != "APPROVED"
+                    ):
+                        stale_global_eids_to_clear.add(str(grp_row["entry_id"]))
             continue
 
         distinct_raw_ens = sorted({en for _r, en in pk_candidates})
@@ -832,6 +922,10 @@ def import_global_masterdb(
             staged_writes.append((eid, live_src_sha, chosen_en, ref, val_meta, is_pk, field_key))
 
     now = utc_now_iso()
+    staged_eids = {item[0] for item in staged_writes}
+    clear_eids = sorted(stale_global_eids_to_clear - staged_eids)
+    result.reverted_stale_global = len(clear_eids)
+
     for _eid, _src_sha, _en, _ref, _val, is_pk, field_key in staged_writes:
         if is_pk:
             result.imported_pk += 1
@@ -841,6 +935,12 @@ def import_global_masterdb(
 
     if not dry_run:
         with store.transaction() as conn:
+            for eid in clear_eids:
+                delete_warning_ack(conn, eid)
+                conn.execute(
+                    "DELETE FROM translations WHERE entry_id = ? AND origin = ? AND status != 'APPROVED'",
+                    (eid, GLOBAL_MASTERDB_ORIGIN),
+                )
             for eid, live_src_sha, chosen_en, ref, val_meta, _is_pk, _fkey in staged_writes:
                 delete_warning_ack(conn, eid)
                 store.upsert_translation(
@@ -871,6 +971,7 @@ def import_global_masterdb(
             reports_dir,
             result,
             drift_samples=drift_samples,
+            quality_exclusion_samples=quality_exclusion_samples,
             conflict_samples=conflict_samples,
             protected_samples=protected_samples,
             v3_samples=v3_samples,
