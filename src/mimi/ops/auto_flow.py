@@ -1,4 +1,4 @@
-"""Unified Click-and-Apply auto-flow and 3-action mimi.bat launcher."""
+"""Unified Click-and-Apply auto-flow and mimi.bat launcher."""
 
 from __future__ import annotations
 
@@ -336,7 +336,12 @@ def auto_start(
     open_browser: bool = True,
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
-    """Pack the next lean slice of the unified Mimi delta and open worker_dashboard.html."""
+    """Pack the unified Mimi delta and open worker_dashboard.html.
+
+    In Agent mode, dispatches ALL remaining pending ordinary and skill_effects
+    entries by default unless explicitly capped via --max-packs or
+    config ops.auto_batch_packs["agent"].
+    """
     if mode not in ("agent", "zip", "github"):
         raise ValueError(f"Unsupported worker mode: {mode!r}")
     if only not in (None, "ordinary", "skill"):
@@ -348,7 +353,7 @@ def auto_start(
 
     glossary = _load_active_glossary(cfg)
     prog = get_progress(progress)
-    use_agent_entry_budget = (
+    use_agent_unlimited = (
         mode == "agent"
         and max_packs is None
         and not (cfg.ops.auto_batch_packs and "agent" in cfg.ops.auto_batch_packs)
@@ -426,7 +431,7 @@ def auto_start(
 
     # 1. Ordinary packs from remaining Mimi-only delta (character-first when no category filter is set)
     ord_unit_ids: list[int] = []
-    if use_agent_entry_budget:
+    if use_agent_unlimited:
         if want_ordinary:
             with WorkspaceStore(cfg.workspace_db_path) as store:
                 split_res = split_workpacks(
@@ -437,8 +442,8 @@ def auto_start(
                     statuses=AUTO_ORDINARY_STATUSES,
                     categories=categories,
                     unit_ids=unit_ids,
-                    limit=AGENT_AUTO_HARD_ENTRIES,
-                    soft_entry_limit=AGENT_AUTO_SOFT_ENTRIES,
+                    limit=None,
+                    soft_entry_limit=None,
                     write_prompts=False,
                     pattern_rules_path=cfg.pattern_rules_path,
                     include_skill_action_literals=cfg.include_skill_action_literals,
@@ -453,46 +458,38 @@ def auto_start(
                     gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
                         conn, cfg, glossary, identity, mode=mode,
                     )
-                unit_by_pid: dict[str, int | None] = {
-                    p["workpack_id"]: (int(p["unit_id"]) if p.get("unit_id") is not None else None)
-                    for p in ord_packs
-                }
-                chosen_ord, ord_unit_ids = _select_agent_ordinary_packs(ord_packs, unit_by_pid)
+                seen_ouids: set[int] = set()
+                for p in ord_packs:
+                    if p.get("unit_id") is not None:
+                        ouid = int(p["unit_id"])
+                        if ouid not in seen_ouids:
+                            seen_ouids.add(ouid)
+                            ord_unit_ids.append(ouid)
                 generation_label = gen
-                selected_packs.extend(chosen_ord)
-                for p in chosen_ord:
-                    pid = p["workpack_id"]
-                    selected_packets[pid] = ord_packets[pid]
-                    if pid in ord_assignments:
-                        selected_assignments[pid] = ord_assignments[pid]
+                selected_packs.extend(ord_packs)
+                selected_packets.update(ord_packets)
+                selected_assignments.update(ord_assignments)
 
-        # 2. Skill effects pairing for entry-based Agent scheduling (24 paired / 36 skill-only, no unrelated backfill)
+        # 2. All pending skill effects (unbounded unless explicitly capped via --max-packs or config)
         if want_skills and sk_pending_count > 0:
-            if want_ordinary and ord_unit_ids:
-                sk_specs, sk_packets = build_skill_workpacks(
-                    skill_state,
-                    glossary=glossary,
-                    unit_ids=ord_unit_ids,
-                    max_entries=AGENT_AUTO_MIXED_MAX_SKILLS,
-                    pack_size=skill_pack_size,
-                    absorb_tail=skill_absorb_tail,
-                    generation_tag=generation_label,
-                )
-                selected_packs.extend(sk_specs)
-                selected_packets.update(sk_packets)
-            elif not want_ordinary or not selected_packs:
-                sk_specs, sk_packets = build_skill_workpacks(
-                    skill_state,
-                    glossary=glossary,
-                    unit_ids=unit_ids,
-                    priority_unit_ids=in_progress_units or None,
-                    max_entries=AGENT_AUTO_SKILL_ONLY_MAX_SKILLS,
-                    pack_size=skill_pack_size,
-                    absorb_tail=skill_absorb_tail,
-                    generation_tag=generation_label,
-                )
-                selected_packs.extend(sk_specs)
-                selected_packets.update(sk_packets)
+            skill_prio_units = (
+                list(dict.fromkeys([*in_progress_units, *ord_unit_ids])) or None
+                if unit_ids is None
+                else None
+            )
+            sk_specs, sk_packets = build_skill_workpacks(
+                skill_state,
+                glossary=glossary,
+                unit_ids=unit_ids,
+                priority_unit_ids=skill_prio_units,
+                max_entries=None,
+                max_packs=None,
+                pack_size=skill_pack_size,
+                absorb_tail=skill_absorb_tail,
+                generation_tag=generation_label,
+            )
+            selected_packs.extend(sk_specs)
+            selected_packets.update(sk_packets)
     else:
         if ord_quota > 0:
             entry_limit = ord_quota * initial_cap.split.max_entries_per_batch
@@ -520,7 +517,7 @@ def auto_start(
                     gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
                         conn, cfg, glossary, identity, limit=ord_quota, mode=mode,
                     )
-                seen_ouids: set[int] = set()
+                seen_ouids = set()
                 for p in ord_packs:
                     if p.get("unit_id") is not None:
                         ouid = int(p["unit_id"])
@@ -863,7 +860,7 @@ def _run_collect_ui(cfg: MimiConfig) -> None:
 
 
 def run_launcher(cfg: MimiConfig) -> int:
-    """Interactive 3-action launcher invoked by double-clicking mimi.bat."""
+    """Interactive launcher invoked by double-clicking mimi.bat."""
     prog = ProgressReporter()
     try:
         sync_info = auto_sync(cfg, progress=prog)
