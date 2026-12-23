@@ -317,6 +317,22 @@ def test_global_quality_and_variant_normalization() -> None:
     for en in ("???????", "？？？？？？？"):
         assert check_global_quality_exclusion("unit_profile", "catch_copy", "ホマレ", en) == "question_mark_placeholder"
     assert check_global_quality_exclusion("unit_profile", "catch_copy", "？？？", "？？？") is None
+    for en in ("Streets of Oedo", "Oedo Examination Room"):
+        assert _normalize_global_en({"decoded_jp": "オーエド"}, en) == en.replace("Oedo", "Ooedo")
+        assert _normalize_global_en({"decoded_jp": "別"}, en) == en
+
+
+def test_assignment_xuat_escape_round_trip(tmp_path: Path) -> None:
+    from mimi.xuat.codec import escape_xuat_field, unescape_xuat_field
+
+    gl = make_minimal_v4_glossary(tmp_path)
+    assignment = Assignment(gl, rule_view_data=rule_view(gl))
+    source = "文%3D\\n二"
+    assignment.add("L1", source, context="ui")
+    value = "Text\\path=one\nEnd"
+    result = assignment.finish("L1", source, escape_xuat_field(value, is_key=False))
+    assert result.status in ("pass", "flag")
+    assert unescape_xuat_field(result.value)[0] == value
 
 
 def test_protocol_check_answer_valid() -> None:

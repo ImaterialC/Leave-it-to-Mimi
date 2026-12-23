@@ -440,7 +440,8 @@ def test_skill_tail_absorption_and_compact_act_stripping(tmp_path: Path) -> None
     rows = [json.loads(line) for line in proc.stdout.splitlines()]
     assert rows[0][2] == "skill_effects"
     assert rows[0][3] == 14  # 13/14-entry skill packs fit in one turn window
-    first_skill = rows[1][1]
+    assert rows[1] == ["rule", protocol.BATCH_RULE]
+    first_skill = rows[2][1]
     assert "act" in first_skill and "jp" not in first_skill["act"][0]
 
 
@@ -501,10 +502,10 @@ def test_interleave_keeps_skill_owners_together() -> None:
     )
     assert [p["workpack_id"] for p in packs if "pack_type" not in p] == ["a1", "a2", "b1"]
     assert [p["entry_ids"] for p in packs if p.get("pack_type") == "skill_effects"] == [
-        ["a"], ["b"], ["d"], ["c"],
+        ["a", "b", "d"], ["c"],
     ]
-    assert packs[2]["entry_ids"] == ["a"]
-    assert packs[3]["workpack_id"] == "b1"
+    assert packs[2]["workpack_id"] == "b1"
+    assert packs[3]["entry_ids"] == ["a", "b", "d"]
 
 
 def test_fresh_worker_rule_and_hold_progress(tmp_path: Path) -> None:
@@ -521,7 +522,9 @@ def test_fresh_worker_rule_and_hold_progress(tmp_path: Path) -> None:
         if index == 0:
             assert rows[0][1]["next_printed"] is True
             assert rows[1][0] == "batch"
-        assert not any(row[0] == "rule" for row in rows)
+            assert rows[2] == ["rule", protocol.BATCH_RULE]
+        else:
+            assert not any(row[0] == "rule" for row in rows)
         rows = rows[1:]
     assert any(row[0] == "status" and row[2]["rem"] == 0 for row in rows)
 
@@ -531,6 +534,38 @@ def test_wire_alias_errors_and_invented_brackets() -> None:
         protocol._expand_aliases("[[2]]", {"[[1]]": "[[G_M_1001]]"}, {"[[G_M_1001]]"})
     assert "[[G_" not in str(exc.value)
     assert protocol.has_unexpected_brackets("文", "[[Landosol]]")
+
+
+def test_packet_context_and_unmasked_avoid_rules() -> None:
+    from types import SimpleNamespace
+
+    from mimi.ops.manifest import project_packet
+
+    entries = [
+        {"entry_id": "a", "jp": "誕生日", "field_path": "description", "source_table": "unit_comments",
+         "tags": [], "placeholders": [], "record_group_key": "a",
+         "context": {"use_type": 2, "sibling_en": {"title": "Birthday"}}},
+        {"entry_id": "b", "jp": "夜", "field_path": "description", "source_table": "room_unit_comments",
+         "tags": [], "placeholders": [], "record_group_key": "b", "context": {"trigger": 2, "time": 3}},
+    ]
+    batch = SimpleNamespace(payload_dict=lambda: {
+        "terms": {7: ["夜", "Night"]}, "term_rules": {7: {"avoid": ["Nighttime"], "enforce": "error"}},
+    })
+    packet = project_packet(
+        {"entries": entries, "relevant_glossary": [], "workpack_id": "p", "binding_sha256": "sha", "category": "Room"},
+        {e["entry_id"]: [{"entry_id": e["entry_id"], "prior_status": "PENDING"}] for e in entries}, batch=batch,
+    )
+    assert packet["entries"][0]["scene"] == "birthday"
+    assert packet["entries"][0]["sib_en"] == {"title": "Birthday"}
+    assert (packet["entries"][1]["scene"], packet["entries"][1]["time"]) == ("guildhouse_tap", "night")
+    with pytest.raises(ValueError, match="Avoid term"):
+        protocol._check_glossary_avoid("Nighttime", packet["glossary"])
+
+
+def test_mechanical_normalize_protected_spans_and_rupies() -> None:
+    result, changed = protocol._mechanical_normalize("ルピ", '“10\u00a0rupees” [[1]] ~ ♪ ★6')
+    assert changed and result == '"10 rupies" [[1]] ~♪ ★6'
+    assert protocol._mechanical_normalize("別", "rupees")[0] == "rupees"
 
 
 def test_skill_name_hints_use_nearest_current_rank() -> None:

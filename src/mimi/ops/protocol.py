@@ -41,7 +41,12 @@ NGUI = re.compile(
     r"\[(?:[0-9a-fA-F]{6}(?:,[0-9a-fA-F]{6})?|[0-9a-fA-F]{8}(?:,[0-9a-fA-F]{8})?|-|/?(?:b|i|u|s|sub|sup|c))\]"
 )
 _STRUCTURED_CONTEXTS = frozenset({"ui", "profile", "unit_name", "skill_name", "item_name"})
-_FULLWIDTH_ASCII_MAP = str.maketrans({
+_RUPEE_RE = re.compile(r"\brupees?\b", re.IGNORECASE)
+_ASCII_MAP = str.maketrans({
+    "\u2018": "'",
+    "\u2019": "'",
+    "\u201c": '"',
+    "\u201d": '"',
     "\u00a0": " ",
     "\u3010": "[",
     "\u3011": "]",
@@ -167,8 +172,14 @@ submit one UTF-8 JSON object via `py -3.12 worker.py step _out.json` (or stdin):
 """
 MIXED_RULES = RULES + "\n" + SKILL_GUIDE
 MIXED_AGENT_RULES = AGENT_RULES + "\n" + SKILL_GUIDE_CORE
+STYLE_RULE = (
+    'Use ASCII double quotes (") for quotations. For skill_data.description use neutral third person '
+    '(own/self, never you/your), numerals (1, 2,000,000), and full stat names (Physical Attack, Magic Defense). '
+    'Reserve P.ATK/M.DEF abbreviations for skill_effects.'
+)
 BATCH_RULE = (
-    "[[1]] verbatim, no [[words]]. 【】→[], rupees→rupies, bg_name _→' - ', "
+    STYLE_RULE + " "
+    "[[1]] verbatim, no [[words]]. 【】→[], ルピ→rupies, bg_name _→' - ', "
     "24h JST, small/medium/large/massive. step prints next, skip batch. "
     "Continue past holds to rem=0 (Ready for collection/Needs clarification)."
 )
@@ -405,17 +416,18 @@ def _check_glossary_avoid(answer, glossary_terms):
     for term in glossary_terms:
         if term.get("enforce") not in (True, "error"):
             continue
-        preferred = str(term.get("en") or term.get("preferred_en") or "").casefold()
+        preferred = term.get("en") or term.get("preferred_en") or ""
         for bad in term.get("avoid") or ():
             bad_s = str(bad).strip()
-            if not bad_s or bad_s.casefold() in preferred:
+            if not bad_s:
                 continue
-            if bad_s.isascii():
-                pat = r"(?<![A-Za-z0-9])" + re.escape(bad_s) + r"(?![A-Za-z0-9])"
-                if re.search(pat, answer, re.IGNORECASE):
-                    raise ValueError(f"Avoid term {bad_s!r} used (prefer {term.get('en') or term.get('preferred_en')!r})")
-            elif bad_s in answer:
-                raise ValueError(f"Avoid term {bad_s!r} used (prefer {term.get('en') or term.get('preferred_en')!r})")
+            # Match v4's boundaries and case-only corrections in the standalone worker.
+            pat = r"(?<![A-Za-z0-9'\u2019])" + re.escape(bad_s) + r"(?![A-Za-z0-9])"
+            flags = re.IGNORECASE
+            if any(re.search(pat, form, flags) for form in (preferred, term.get("plural_en") or "")):
+                flags = 0
+            if re.search(pat, answer, flags):
+                raise ValueError(f"Avoid term {bad_s!r} used (prefer {preferred!r})")
 
 
 def _is_rhs_newline_strip_entry(entry, rhs_newline_strip_fields=None):
@@ -464,6 +476,11 @@ def _check_v4_tokens(entry, answer, *, protected=True):
         )
 
 
+def _rupie_spelling(match):
+    word = match.group()
+    return word[:3] + ("I" if word[3].isupper() else "i") + word[4:]
+
+
 def _mechanical_normalize(jp, answer, *, context="", is_skill=False, expected_aliases=None):
     """Bounded deterministic mechanical normalizer (non-protected segments only)."""
     if type(answer) is not str or not answer:
@@ -488,7 +505,9 @@ def _mechanical_normalize(jp, answer, *, context="", is_skill=False, expected_al
             lambda m: "..." if len(m.group(0)) <= 2 else "..." * ((len(m.group(0)) + 1) // 2),
             seg,
         )
-        seg = seg.translate(_FULLWIDTH_ASCII_MAP)
+        seg = seg.translate(_ASCII_MAP)
+        if type(jp) is str and "ルピ" in jp:
+            seg = _RUPEE_RE.sub(_rupie_spelling, seg)
         if not is_skill:
             seg = _JP_DASH_RUN_RE.sub("\u2014", seg)
         seg = _FLAIR_SPACE_RE.sub(r"\1", seg)
@@ -1225,6 +1244,8 @@ def _compact_ordinary_row(slot_idx, entry, defaults, window_siblings, rhs_strip_
         extra["tags"] = entry["tags"]
     if entry.get("repair"):
         extra["repair"] = entry["repair"]
+    if entry.get("sib_en"):
+        extra["sib_en"] = entry["sib_en"]
     if entry.get("base_en"):
         extra["base_en"] = entry["base_en"]
     if entry.get("context_only"):
@@ -1293,6 +1314,7 @@ def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections,
         "batch", token, ptype, total_items,
         {"saved": counts["saved"], "held": counts["held"], "rem": counts["remaining"]},
     ]]
+    lines.append(["rule", BATCH_RULE])
     if speakers:
         lines.append(["speakers", speakers])
     if tok_legend:
@@ -2014,8 +2036,6 @@ def main():
             if args.as_json:
                 sys.stdout.buffer.write(encode(res["json"]) + b"\n")
             else:
-                if res["json"]["status"] == "Pending":
-                    res["lines"].append(["rule", BATCH_RULE])
                 sys.stdout.buffer.write(b"".join(_jsonl_line_bytes(line) for line in res["lines"]))
         elif args.command == "step":
             res = agent(root, args)

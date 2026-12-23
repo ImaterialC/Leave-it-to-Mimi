@@ -104,7 +104,7 @@ def _interleave_agent_skills(
     priority_units: list[int],
     generation: str,
 ) -> tuple[list[dict[str, Any]], dict[str, bytes]]:
-    """Keep owner boundaries intact even when the skill builder absorbs a small tail."""
+    """Group nearby owners and emit their ordinary work before their skills."""
     ordinary_by_unit: dict[int | None, list[dict[str, Any]]] = {}
     for pack in ordinary:
         ordinary_by_unit.setdefault(pack.get("unit_id"), []).append(pack)
@@ -125,15 +125,17 @@ def _interleave_agent_skills(
     # Match the splitter's priority order, including units with only skills left.
     priority = set(priority_units)
     units = ordinary_by_unit.keys() | skills_by_unit.keys()
-    ordered = sorted(units, key=lambda uid: (uid is None, uid not in priority, uid))
+    ordered = sorted(units - {None}, key=lambda uid: (uid not in priority, uid))
     packs: list[dict[str, Any]] = []
     packets: dict[str, bytes] = {}
-    for uid in ordered:
-        packs.extend(ordinary_by_unit.get(uid, ()))
-        if uid not in skills_by_unit:
-            continue
+    cohort_skills: dict[str, Any] = {}
+
+    def flush_skills() -> None:
+        if not cohort_skills:
+            return
         specs, raw = build_skill_workpacks(
-            {**skill_state, "groups": skills_by_unit[uid]},
+            {**skill_state, "groups": cohort_skills},
+            priority_unit_ids=priority_units,
             glossary=glossary,
             pack_size=AGENT_SKILL_PACK_SIZE,
             absorb_tail=True,
@@ -141,6 +143,31 @@ def _interleave_agent_skills(
         )
         packs.extend(specs)
         packets.update(raw)
+        cohort_skills.clear()
+
+    cohort_size = 0
+    for uid in ordered:
+        owner_skills = skills_by_unit.get(uid, {})
+        # The builder can absorb at most two extra skills. Avoid forcing a
+        # second short pack when the current cohort is already nearly full.
+        if (
+            len(cohort_skills) >= AGENT_SKILL_PACK_SIZE - 2
+            and len(owner_skills) > 2
+            and len(cohort_skills) + len(owner_skills) > AGENT_SKILL_PACK_SIZE
+        ):
+            flush_skills()
+            cohort_size = 0
+        packs.extend(ordinary_by_unit.get(uid, ()))
+        cohort_skills.update(owner_skills)
+        cohort_size += 1
+        if len(cohort_skills) >= AGENT_SKILL_PACK_SIZE or cohort_size >= 6:
+            flush_skills()
+            cohort_size = 0
+    flush_skills()
+
+    packs.extend(ordinary_by_unit.get(None, ()))
+    cohort_skills.update(skills_by_unit.get(None, {}))
+    flush_skills()
     return packs, packets
 
 
@@ -320,6 +347,7 @@ def auto_sync(
                     snapshot_id=int(snap_row["snapshot_id"]),
                     glossary=glossary,
                     exclude_fields=gm_cfg.exclude_fields,
+                    exclude_entries=gm_cfg.exclude_entries,
                     propagate_shared_keys=gm_cfg.propagate_shared_keys,
                     skip_semantic_drift=gm_cfg.skip_semantic_drift,
                     newline_strip=cfg.newline_strip,
@@ -334,6 +362,7 @@ def auto_sync(
                             jp_ref_db_path=gm_cfg.jp_ref_db_path,
                             source_tag=gm_tag,
                             exclude_fields=gm_cfg.exclude_fields,
+                            exclude_entries=gm_cfg.exclude_entries,
                             propagate_shared_keys=gm_cfg.propagate_shared_keys,
                             skip_semantic_drift=gm_cfg.skip_semantic_drift,
                             newline_strip=cfg.newline_strip,

@@ -11,7 +11,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
-from mimi.config import GLOSSARY_PROFILE_V4, NewlineStripConfig, ValidationConfig
+from mimi.config import NewlineStripConfig, ValidationConfig
 from mimi.db.readonly_snapshot import (
     inspect_latest_workspace_snapshot,
     require_workspace_snapshot_profile,
@@ -26,7 +26,7 @@ from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.ops.protocol import detect_batch_collapse
 from mimi.workpack.materialize import parse_v4_name_entry_meta
 from mimi.workpack.warning_review import delete_warning_ack
-from mimi.xuat.codec import escape_xuat_field
+from mimi.xuat.codec import escape_xuat_field, unescape_xuat_field
 
 from .binding import (
     BINDING_SCHEMA_VERSION,
@@ -826,7 +826,7 @@ def import_responses(
                         )
                         continue
                     assert fres.value is not None
-                    candidate_en = fres.value.replace("\\n", "\n").replace("%3D", "=").strip()
+                    candidate_en, _ = unescape_xuat_field(fres.value)
                     v4_finish_flags = list(fres.flags)
 
                 # 2. Standalone literal character-name fix_name() (NEVER prose; zero AI retries)
@@ -917,18 +917,6 @@ def import_responses(
                 if ops_receipts is not None:
                     outcomes[target_eid] = "SOFT" if vres.ok and vres.soft_flags else status
 
-        if reports_dir is not None and (review_queue_items or fix_name_logs):
-            gv4_rep = reports_dir / "glossary_v4"
-            gv4_rep.mkdir(parents=True, exist_ok=True)
-            if review_queue_items:
-                (gv4_rep / "review_queue_latest.json").write_text(
-                    json.dumps(review_queue_items, ensure_ascii=False, indent=2), encoding="utf-8"
-                )
-            if fix_name_logs:
-                with (gv4_rep / "fix_name_log.jsonl").open("a", encoding="utf-8") as fh:
-                    for rec in fix_name_logs:
-                        fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-
             wp_status = "VALIDATED" if all_clean and pack.complete else "IMPORTED"
             conn.execute(
                 "UPDATE workpacks SET status = ?, imported_at = ? WHERE workpack_id = ?",
@@ -946,6 +934,18 @@ def import_responses(
                     "INSERT INTO meta(key, value) VALUES (?, ?)",
                     (context["key"], json.dumps(receipt, ensure_ascii=False, sort_keys=True)),
                 )
+
+        if reports_dir is not None and (review_queue_items or fix_name_logs):
+            gv4_rep = reports_dir / "glossary_v4"
+            gv4_rep.mkdir(parents=True, exist_ok=True)
+            if review_queue_items:
+                (gv4_rep / "review_queue_latest.json").write_text(
+                    json.dumps(review_queue_items, ensure_ascii=False, indent=2), encoding="utf-8"
+                )
+            if fix_name_logs:
+                with (gv4_rep / "fix_name_log.jsonl").open("a", encoding="utf-8") as fh:
+                    for rec in fix_name_logs:
+                        fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
     return ImportResult(
         files_processed=files_processed,
