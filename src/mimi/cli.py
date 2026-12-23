@@ -856,6 +856,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     jp_ref_db_path=cfg.global_masterdb.jp_ref_db_path,
                     source_tag=cfg.global_masterdb.source_tag,
                     exclude_fields=excl,
+                    exclude_entries=cfg.global_masterdb.exclude_entries,
                     propagate_shared_keys=cfg.global_masterdb.propagate_shared_keys and not args.no_propagate_shared_keys,
                     skip_semantic_drift=cfg.global_masterdb.skip_semantic_drift and not args.allow_semantic_drift,
                     force_overwrite_protected=args.force_overwrite_protected,

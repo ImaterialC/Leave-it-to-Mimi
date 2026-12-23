@@ -219,7 +219,7 @@ def project_glossary(terms):
         raw_enforce = item.get("enforce")
         if raw_enforce is True or raw_enforce == "error":
             projection["enforce"] = True
-        elif raw_enforce is False:
+        elif raw_enforce is False or raw_enforce in ("warning", "advisory", "none"):
             projection["enforce"] = False
         if "observed_forms" in item:
             projection["observed_forms"] = [
@@ -230,9 +230,12 @@ def project_glossary(terms):
     return result
 
 
-_USE_TYPE_LABELS = {1: "home", 2: "profile", 3: "detail", 4: "gacha", 5: "battle"}
-_TRIGGER_LABELS = {1: "idle", 2: "tap", 3: "furniture", 4: "gift", 5: "enter"}
-_TIME_LABELS = {1: "morning", 2: "day", 3: "evening", 4: "night"}
+_USE_TYPE_LABELS = {1: "home", 2: "birthday", 3: "detail", 4: "gacha", 5: "battle"}
+_TRIGGER_LABELS = {
+    1: "guildhouse_idle", 2: "guildhouse_tap", 3: "guildhouse_furniture",
+    4: "guildhouse_gift", 5: "guildhouse_enter",
+}
+_TIME_LABELS = {1: "morning", 2: "day", 3: "night"}
 
 
 def _load_confirmed_mentions(cfg):
@@ -283,6 +286,8 @@ def project_packet(doc, linked, *, batch, resolved_units=None, rhs_newline_strip
             if rhs_strip_set and f"{src_table}.{item['field_path']}" in rhs_strip_set:
                 entry["strip_rhs_newlines"] = True
         ctx_obj = item.get("context") if isinstance(item.get("context"), dict) else {}
+        if isinstance(ctx_obj.get("sibling_en"), dict) and ctx_obj["sibling_en"]:
+            entry["sib_en"] = ctx_obj["sibling_en"]
         if src_table == "skill_data" and item["field_path"] == "name" and ctx_obj.get("base_en"):
             entry["base_en"] = ctx_obj["base_en"]
         elif src_table == "unit_comments":
@@ -312,8 +317,7 @@ def project_packet(doc, linked, *, batch, resolved_units=None, rhs_newline_strip
         entries.append(entry)
 
     combined_masked = "\n".join(all_masked_text_parts)
-    projected_glossary = []
-    seen_jp_en = set()
+    by_pair = {}
     for term in project_glossary(doc["relevant_glossary"]):
         surfaces = list(term.get("matched_surfaces") or ())
         if term.get("jp") and term["jp"] not in surfaces:
@@ -321,15 +325,16 @@ def project_packet(doc, linked, *, batch, resolved_units=None, rhs_newline_strip
         if surfaces and not any(s in combined_masked for s in surfaces):
             continue
         key = (term.get("jp", ""), term.get("en", term.get("preferred_en", "")))
-        if key not in seen_jp_en:
-            seen_jp_en.add(key)
-            projected_glossary.append(term)
-    for pair in (payload.get("terms") or {}).values():
+        by_pair.setdefault(key, term)
+    rules = payload.get("term_rules") or {}
+    for term_id, pair in (payload.get("terms") or {}).items():
         if isinstance(pair, (list, tuple)) and len(pair) == 2:
             key = (str(pair[0]), str(pair[1]))
-            if key not in seen_jp_en:
-                seen_jp_en.add(key)
-                projected_glossary.append({"jp": key[0], "en": key[1]})
+            term = by_pair.setdefault(key, {"jp": key[0], "en": key[1]})
+            if term_id in rules:
+                rule = project_glossary([rules[term_id]])[0]
+                term.update(rule)
+    projected_glossary = list(by_pair.values())
 
     packet = {
         "workpack_id": doc["workpack_id"],

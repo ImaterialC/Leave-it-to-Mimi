@@ -16,10 +16,12 @@
     "lhs_fields": [
       "equipment_data.description",
       "unique_equipment_data.description",
+	  "unit_data.comment",
       "ex_equipment_data.description"
     ],
     "rhs_fields": [
       "unit_data.comment",
+      "unit_comments.description",
       "room_unit_comments.description"
     ]
   },
@@ -27,6 +29,7 @@
     "en_db_path": "",
     "jp_ref_db_path": "",
     "source_tag": "",
+    "exclude_entries": [],
     "propagate_shared_keys": true,
     "skip_semantic_drift": true,
     "auto_import_on_sync": false

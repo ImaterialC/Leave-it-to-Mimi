@@ -216,7 +216,13 @@ class Assignment:
         for item in sub.ledger:
             self.prompt["tokens"][item.token] = item.en + (item.slot_en or "")
         for term in sub.active_unmasked_terms:
-            self.prompt["terms"][term["id"]] = [term["jp"], term["en"]]
+            term_id = term["id"]
+            self.prompt["terms"][term_id] = [term["jp"], term["en"]]
+            rule = self.engine.entries_by_id[int(term_id)]
+            if rule.get("avoid"):
+                self.prompt.setdefault("term_rules", {})[term_id] = {
+                    key: rule[key] for key in ("avoid", "enforce", "plural_en") if key in rule
+                }
 
     def finish(
         self,
@@ -247,7 +253,7 @@ class Assignment:
             active_unmasked_terms=sub.active_unmasked_terms,
             stutter_skips=sub.stutter_skips,
         )
-        if context in ("ui", "profile", "unit_name"):
+        if context in ("ui", "profile", "unit_name", "skill_name", "item_name"):
             expected = Counter(item.token for item in sub.ledger)
             if any(value.count(token) != count for token, count in expected.items()):
                 return FinishResult(line_id=line_id, status="hold", hold_reason="structured token count changed")

@@ -52,7 +52,7 @@ from .text_utils import (
 
 GLOBAL_MASTERDB_ORIGIN = "global_masterdb"
 GLOBAL_IMPORT_META_KEY = "global_masterdb_last_import"
-GLOBAL_QUALITY_FILTER_VERSION = 2
+GLOBAL_QUALITY_FILTER_VERSION = 3
 GLOBAL_SOURCE_TAG_RE = re.compile(r"^global_master\.db_[A-Za-z0-9._-]+$")
 _YYYYMMDD_RE = re.compile(r"^\d{8}$")
 _WS_RUN_RE = re.compile(r"\s+")
@@ -60,7 +60,6 @@ _ELLIPSIS_RUN_RE = re.compile(r"(?:\u2026+|\.{3,})")
 _GLOBAL_VARIANTS = (
     ("デレマス", "(IM@S CG)", "(Deremas)"),
     ("クリスマス", "(Holiday)", "(Christmas)"),
-    ("オーエド", "(Oedo)", "(Ooedo)"),
 )
 
 # Confirmed Global MasterDB quality exclusions (never blindly import defective Global rows):
@@ -286,6 +285,8 @@ def validate_global_translation(
 def _normalize_global_en(entry: Mapping[str, Any], en_text: str) -> str:
     en_text = en_text.replace("\u00a0", " ")
     jp = str(entry["decoded_jp"])
+    if "オーエド" in jp:
+        en_text = re.sub(r"\bOedo\b", "Ooedo", en_text)
     for trigger, old, new in _GLOBAL_VARIANTS:
         if trigger in jp:
             en_text = en_text.replace(old, new)
@@ -424,6 +425,7 @@ def compute_global_import_fingerprint(
     snapshot_id: int,
     glossary: ActiveGlossaryV4,
     exclude_fields: Sequence[str],
+    exclude_entries: Sequence[str] = (),
     propagate_shared_keys: bool,
     skip_semantic_drift: bool,
     newline_strip: NewlineStripConfig,
@@ -438,6 +440,7 @@ def compute_global_import_fingerprint(
         "source_tag": source_tag,
         "snapshot_id": snapshot_id,
         "glossary_sha256": glossary_sha,
+        "exclude_entries": sorted({spec.strip() for spec in exclude_entries}),
         "exclude_fields": sorted({f.strip() for f in exclude_fields if f.strip()}),
         "propagate_shared_keys": bool(propagate_shared_keys),
         "skip_semantic_drift": bool(skip_semantic_drift),
@@ -583,6 +586,7 @@ def import_global_masterdb(
     jp_ref_db_path: Path | None = None,
     source_tag: str = "",
     exclude_fields: Sequence[str] = DEFAULT_GLOBAL_EXCLUDE_FIELDS,
+    exclude_entries: Sequence[str] = (),
     propagate_shared_keys: bool = True,
     skip_semantic_drift: bool = True,
     force_overwrite_protected: bool = False,
@@ -605,6 +609,7 @@ def import_global_masterdb(
     assert snap_info is not None
 
     resolved_tag = derive_global_source_tag(en_db_path, source_tag)
+    excluded_entries = {spec.strip() for spec in exclude_entries}
     exclude_set: set[tuple[str, str]] = set()
     for raw_spec in exclude_fields:
         parts = raw_spec.strip().split(".", 1)
@@ -635,6 +640,7 @@ def import_global_masterdb(
         snapshot_id=snap_info.snapshot_id,
         glossary=glossary,
         exclude_fields=exclude_fields,
+        exclude_entries=exclude_entries,
         propagate_shared_keys=propagate_shared_keys,
         skip_semantic_drift=skip_semantic_drift,
         newline_strip=nl_cfg,
@@ -694,12 +700,18 @@ def import_global_masterdb(
         pk_candidates: list[tuple[dict[str, Any], str]] = []
         had_quality_exclusion = False
 
+        eligible = []
         for row in full_grp:
             tname = str(row["source_table"])
             fname = str(row["field_path"])
+            rk = str(row["record_key"])
+            if f"{tname}.{fname}:{rk}" in excluded_entries:
+                if row.get("tl_origin") == GLOBAL_MASTERDB_ORIGIN and row.get("tl_status") != "APPROVED":
+                    stale_global_eids_to_clear.add(str(row["entry_id"]))
+                continue
             if (tname, fname) in exclude_set:
                 continue
-            rk = str(row["record_key"])
+            eligible.append(row)
             erow = en_cache.get(tname, {}).get(rk)
             if erow is None or fname not in erow or not is_extractable_text(erow[fname]):
                 continue
@@ -808,9 +820,7 @@ def import_global_masterdb(
 
         # Target set: PK-matched rows plus non-excluded siblings when propagate_shared_keys=True.
         if propagate_shared_keys:
-            targets = [
-                r for r in full_grp if (str(r["source_table"]), str(r["field_path"])) not in exclude_set
-            ]
+            targets = eligible
         else:
             targets = [r for r, _ in pk_candidates]
 

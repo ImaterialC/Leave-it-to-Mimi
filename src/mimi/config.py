@@ -27,6 +27,7 @@ DEFAULT_LHS_NEWLINE_STRIP_FIELDS: tuple[str, ...] = (
 DEFAULT_RHS_NEWLINE_STRIP_FIELDS: tuple[str, ...] = (
     "unit_data.comment",
     "room_unit_comments.description",
+    "unit_comments.description",
 )
 DEFAULT_GLOBAL_EXCLUDE_FIELDS: tuple[str, ...] = (
     "unit_data.unit_name",
@@ -92,6 +93,7 @@ class GlobalMasterDbConfig:
     propagate_shared_keys: bool = True
     skip_semantic_drift: bool = True
     auto_import_on_sync: bool = False
+    exclude_entries: tuple[str, ...] = ()
 
 
 @dataclass(slots=True)
@@ -354,6 +356,12 @@ def load_config(
             for item in raw_gm_excl
         ):
             raise ValueError("global_masterdb.exclude_fields must be a list of 'table.field' strings")
+        raw_entries = gm_raw.get("exclude_entries", [])
+        if type(raw_entries) is not list or any(
+            type(spec) is not str or not re.fullmatch(r"\w+\.\w+:\S[^\r\n]*", spec.strip())
+            for spec in raw_entries
+        ):
+            raise ValueError("global_masterdb.exclude_entries must be a list of 'table.field:record_key' strings")
         gm_prop = gm_raw.get("propagate_shared_keys", True)
         gm_skip_drift = gm_raw.get("skip_semantic_drift", True)
         gm_auto = gm_raw.get("auto_import_on_sync", False)
@@ -369,6 +377,7 @@ def load_config(
             jp_ref_db_path=_resolve_path(root, gm_jp_raw.strip() if gm_jp_raw else None),
             source_tag=gm_tag.strip(),
             exclude_fields=tuple(item.strip() for item in raw_gm_excl),
+            exclude_entries=tuple(spec.strip() for spec in raw_entries),
             propagate_shared_keys=gm_prop,
             skip_semantic_drift=gm_skip_drift,
             auto_import_on_sync=gm_auto,
