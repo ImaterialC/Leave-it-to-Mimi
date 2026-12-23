@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any
@@ -33,6 +34,7 @@ PROFILES_REL_PATH = f"{MANAGED_ROOT}/Profiles.txt"
 LOCATIONS_REL_PATH = f"{MANAGED_ROOT}/Locations.txt"
 SKILLS_SHARED_REL_PATH = f"{MANAGED_ROOT}/Skills_Shared.txt"
 GUILDHOUSE_SHARED_REL_PATH = f"{MANAGED_ROOT}/GuildHouse_Shared.txt"
+ENEMIES_REL_PATH = f"{MANAGED_ROOT}/Enemies.txt"
 
 _FIELD_SECTIONED_PATHS = frozenset(
     {
@@ -65,6 +67,34 @@ _PROFILE_DEDICATED_FIELDS = frozenset(
     }
 )
 _SKILL_TABLES = frozenset({"skill_data", "skill_action"})
+_ENEMY_TABLES = frozenset(
+    {
+        "unit_enemy_data",
+        "enemy_comment_override",
+        "enemy_parameter",
+        "enemy_m_parts",
+        "enemy_tag_setting",
+        "talent_quest_enemy_parameter",
+        "abyss_enemy_parameter",
+        "tower_enemy_parameter",
+        "seven_enemy_parameter",
+        "labyrinth_enemy_parameter",
+        "invasion_enemy_parameter",
+        "hunt_enemy_parameter",
+        "zodiac_enemy_parameter",
+        "mirage_enemy_parameter",
+        "sre_enemy_parameter",
+        "mre_enemy_parameter",
+        "acn_enemy_parameter",
+        "empress_enemy_parameter",
+        "sekai_enemy_parameter",
+        "secret_dungeon_enemy_info",
+        "hatsune_boss_extra_effect",
+        "seven_boss_extra_effect",
+        "environment_skill_detail",
+        "labyrinth_skill_action_replace",
+    }
+)
 _SECONDARY_REF_TABLES = frozenset({"emblem_data", "tips", "dear_story_detail"})
 _SECONDARY_REF_FIELDS = frozenset(
     {
@@ -115,12 +145,38 @@ _TABLE_AUTHORITY_RANK: dict[str, int] = {
     "skill_action": 52,
     "unit_enemy_data": 60,
     "enemy_comment_override": 62,
-    "talent_quest_enemy_parameter": 64,
-    "abyss_enemy_parameter": 65,
-    "equipment_data": 70,
-    "ex_equipment_category": 71,
-    "ex_equipment_data": 72,
-    "item_data": 75,
+    "enemy_parameter": 64,
+    "talent_quest_enemy_parameter": 65,
+    "abyss_enemy_parameter": 66,
+    "enemy_m_parts": 67,
+    "tower_enemy_parameter": 68,
+    "seven_enemy_parameter": 69,
+    "labyrinth_enemy_parameter": 70,
+    "invasion_enemy_parameter": 71,
+    "hunt_enemy_parameter": 72,
+    "zodiac_enemy_parameter": 73,
+    "mirage_enemy_parameter": 74,
+    "sre_enemy_parameter": 75,
+    "mre_enemy_parameter": 76,
+    "acn_enemy_parameter": 77,
+    "empress_enemy_parameter": 78,
+    "sekai_enemy_parameter": 79,
+    "secret_dungeon_enemy_info": 80,
+    "enemy_tag_setting": 81,
+    "hatsune_boss_extra_effect": 82,
+    "seven_boss_extra_effect": 83,
+    "environment_skill_detail": 84,
+    "labyrinth_skill_action_replace": 85,
+    "equipment_data": 90,
+    "ex_equipment_category": 91,
+    "ex_equipment_data": 92,
+    "item_data": 95,
+    "spskill_label_data": 96,
+    "quest_guide_skill_description": 97,
+    "ailment_data": 98,
+    "param_type": 99,
+    "team_skill_title": 100,
+    "talent_skill_title": 101,
     "quest_area_data": 110,
     "quest_data": 111,
     "daily_mission_data": 120,
@@ -229,6 +285,7 @@ class RoutedItem:
     source_fields: frozenset[str] = field(default_factory=frozenset)
     is_deterministic_only: bool = False
     global_source_tag: str = ""
+    enemy_skill_slots: tuple[str, ...] = ()
 
 
 @dataclass(slots=True)
@@ -311,6 +368,36 @@ def _resolve_canonical_owner(owner_units: set[int]) -> int | None:
     return None
 
 
+def _parse_entry_context(row: dict[str, Any]) -> dict[str, Any]:
+    raw_ctx = row.get("context_json")
+    if not raw_ctx:
+        return {}
+    try:
+        ctx = json.loads(str(raw_ctx)) if isinstance(raw_ctx, str) else raw_ctx
+    except (TypeError, ValueError):
+        return {}
+    return ctx if isinstance(ctx, dict) else {}
+
+
+def _is_enemy_only_skill_row(row: dict[str, Any]) -> bool:
+    if str(row["source_table"]) != "skill_data":
+        return False
+    return bool(_parse_entry_context(row).get("is_enemy_only_skill"))
+
+
+def _collect_enemy_skill_slots(rows: list[dict[str, Any]]) -> tuple[str, ...]:
+    slots: set[str] = set()
+    for r in rows:
+        if str(r["source_table"]) != "skill_data":
+            continue
+        raw_slots = _parse_entry_context(r).get("enemy_skill_slots")
+        if isinstance(raw_slots, list):
+            for s in raw_slots:
+                if isinstance(s, str) and s.strip():
+                    slots.add(s.strip())
+    return tuple(sorted(slots))
+
+
 def _row_matches_destination(row: dict[str, Any], rel_path: str) -> bool:
     tf = (str(row["source_table"]), str(row["field_path"]))
     if rel_path == VOICE_ACTORS_REL_PATH:
@@ -323,6 +410,8 @@ def _row_matches_destination(row: dict[str, Any], rel_path: str) -> bool:
         return tf == _GUILDHOUSE_FIELD
     if rel_path == SKILLS_SHARED_REL_PATH:
         return tf[0] in _SKILL_TABLES
+    if rel_path == ENEMIES_REL_PATH:
+        return tf[0] in _ENEMY_TABLES or (tf[0] == "skill_data" and _is_enemy_only_skill_row(row))
     return True
 
 
@@ -423,8 +512,11 @@ def _determine_key_destination(
                 return _unit_dest(canon_uid, unit_stems)
             if _UNIT_BG_NAME_FIELD in scope_tfs and _UNIT_NAME_FIELD not in scope_tfs:
                 return PROFILES_REL_PATH, "Profiles", None
-        # Shared or unowned playable skills -> Skills_Shared.txt (never Z_Shared.txt).
+        # Enemy-only skill_data rows route to Enemies.txt (for PriconneBossDescFixup Rev 3);
+        # shared playable or mixed playable+enemy skills stay in Skills_Shared.txt.
         if scope_tables <= _SKILL_TABLES:
+            if scope_tables == {"skill_data"} and all(_is_enemy_only_skill_row(r) for r in scope_rows):
+                return ENEMIES_REL_PATH, "Enemies", None
             return SKILLS_SHARED_REL_PATH, "Skills_Shared", None
         return SHARED_REL_PATH, "Shared", None
 
@@ -784,6 +876,12 @@ def resolve_corpus_ownership(
                     str(r.get("tl_origin") or "") == V4_DETERMINISTIC_ORIGIN for r in eligible
                 ),
                 global_source_tag=global_tag,
+                enemy_skill_slots=(
+                    _collect_enemy_skill_slots(uncovered_grp)
+                    if str(rep["source_table"]) == "skill_data"
+                    and all(_is_enemy_only_skill_row(r) for r in uncovered_grp if str(r["source_table"]) == "skill_data")
+                    else ()
+                ),
             )
         )
 

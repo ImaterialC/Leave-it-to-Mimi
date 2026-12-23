@@ -64,6 +64,9 @@ class RelationGraph:
     action_skills: dict[int, set[int]] = field(default_factory=lambda: defaultdict(set))
     story_owners: dict[int, set[int]] = field(default_factory=lambda: defaultdict(set))
     enemy_unit_ids: set[int] = field(default_factory=set)
+    # Strictly separated from playable skill_owners so Units/*.txt consolidation is unaffected.
+    enemy_skill_owners: dict[int, set[int]] = field(default_factory=lambda: defaultdict(set))
+    enemy_skill_slots: dict[int, list[str]] = field(default_factory=lambda: defaultdict(list))
 
     def resolve_unit_id(
         self,
@@ -348,14 +351,22 @@ def build_relation_graph(
         select_sql = ", ".join(f'"{c}"' for c in ["unit_id", *skill_cols])
         for r in src_conn.execute(f"SELECT {select_sql} FROM unit_skill_data"):
             uid = _as_int(r["unit_id"])
-            if uid is None or uid not in graph.playable_unit_ids:
+            if uid is None:
                 continue
-            for col in skill_cols:
-                sid = _as_int(r[col])
-                if sid is not None and sid > 0:
-                    graph.skill_owners[sid].add(uid)
-                    if col not in graph.skill_slots[sid]:
-                        graph.skill_slots[sid].append(col)
+            if uid in graph.playable_unit_ids:
+                for col in skill_cols:
+                    sid = _as_int(r[col])
+                    if sid is not None and sid > 0:
+                        graph.skill_owners[sid].add(uid)
+                        if col not in graph.skill_slots[sid]:
+                            graph.skill_slots[sid].append(col)
+            elif uid in graph.enemy_unit_ids:
+                for col in skill_cols:
+                    sid = _as_int(r[col])
+                    if sid is not None and sid > 0:
+                        graph.enemy_skill_owners[sid].add(uid)
+                        if col not in graph.enemy_skill_slots[sid]:
+                            graph.enemy_skill_slots[sid].append(col)
 
     _ingest_unit_skill_table(conn)
     if ref_master_conn is not None:

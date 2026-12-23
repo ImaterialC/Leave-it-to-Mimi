@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import shutil
 import threading
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -49,6 +51,43 @@ from .patterns import PatternRule, build_skill_action_regex, load_pattern_rules
 from .rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
 
 _SQLITE_IN_CHUNK_SIZE = 500
+_ASCII_TO_FULLWIDTH_DIGITS = str.maketrans("0123456789", "０１２３４５６７８９")
+_ENEMY_SLOT_INDEX_RE = re.compile(r"^(?:main|sp)_skill_(\d+)$")
+
+
+def expand_enemy_skill_slot_placeholders(
+    export_jp: str,
+    export_en: str,
+    enemy_skill_slots: Sequence[str],
+) -> tuple[list[tuple[str, str]], list[str]]:
+    """Expand runtime '【スキル{0}】' enemy skill literals to concrete full-width/ASCII slot literals.
+
+    PriconneBossDescFixup Rev 3 queries XUAT with allowRegex=false, allowToken=false, and
+    TemplateAllNumberAway=False. Expands JP '{0}' -> full-width '１'..'４' and EN '{0}' -> ASCII '1'..'4'.
+    """
+    if "{0}" not in export_jp:
+        return [(export_jp, export_en)], []
+    slot_nums = sorted(
+        {
+            int(m.group(1))
+            for slot in enemy_skill_slots
+            if (m := _ENEMY_SLOT_INDEX_RE.match(slot.strip())) is not None and int(m.group(1)) > 0
+        }
+    )
+    if not slot_nums:
+        return [(export_jp, export_en)], [
+            f"Enemy skill '{{0}}' has no main_skill_N/sp_skill_N slot mapping; kept raw template: {export_jp[:40]!r}"
+        ]
+    if "{0}" not in export_en:
+        return [(export_jp, export_en)], [
+            f"Enemy skill '{{0}}' EN translation is missing '{{0}}' placeholder; kept raw template: {export_jp[:40]!r}"
+        ]
+    expanded: list[tuple[str, str]] = []
+    for num in slot_nums:
+        num_ascii = str(num)
+        num_fw = num_ascii.translate(_ASCII_TO_FULLWIDTH_DIGITS)
+        expanded.append((export_jp.replace("{0}", num_fw), export_en.replace("{0}", num_ascii)))
+    return expanded, []
 
 
 @dataclass(frozen=True, slots=True)
@@ -507,46 +546,60 @@ def build_export_plans(
                 exported_in_file += 1
                 continue
 
-            # Standard literal entry
+            # Standard literal entry (with deterministic {0} slot expansion for enemy skill_data.description)
             item_fields = item.source_fields or frozenset({f"{item.source_table}.{item.field_path}"})
-            export_jp = (
+            base_jp = (
                 strip_lhs_newlines(item.decoded_jp)
                 if lhs_strip_fields and item_fields <= lhs_strip_fields
                 else item.decoded_jp
             )
-            export_en = (
+            base_en = (
                 collapse_rhs_newlines(item.en_text)
                 if rhs_strip_fields and item_fields <= rhs_strip_fields
                 else item.en_text
             )
-            try:
-                ek = escape_xuat_field(export_jp, is_key=True)
-                ev = escape_xuat_field(export_en, is_key=False)
-            except XuatCodecError as exc:
-                skipped_codec += 1
-                warnings.append(f"Codec skip ({export_jp[:30]!r}): {exc}")
-                continue
-            forms = compute_four_forms(export_jp)
-            if forms.trimmed_collapsed_sha in seen_literal_shas:
-                continue
-            seen_literal_shas.add(forms.trimmed_collapsed_sha)
-
-            literal_line = f"{ek}={ev}"
-            _check_item_validation_json(rel_path, item.entry_ids)
-            _check_output_guards(
-                rel_path,
-                tuple(item.entry_ids),
-                en_text=export_en,
-                rule_line=literal_line,
-                source_text=export_jp,
-            )
+            if (
+                item.source_table == "skill_data"
+                and item.field_path == "description"
+                and "{0}" in base_jp
+                and item.enemy_skill_slots
+            ):
+                pairs, exp_warnings = expand_enemy_skill_slot_placeholders(
+                    base_jp, base_en, item.enemy_skill_slots
+                )
+                warnings.extend(exp_warnings)
+            else:
+                pairs = [(base_jp, base_en)]
 
             section = item.source_table if is_catalog_file else f"{item.source_table}.{item.field_path}"
-            if literal_buf and section != literal_buf_section:
-                _flush_literal_section()
-            literal_buf_section = section
-            literal_buf.append((item, literal_line))
-            exported_in_file += 1
+            for export_jp, export_en in pairs:
+                try:
+                    ek = escape_xuat_field(export_jp, is_key=True)
+                    ev = escape_xuat_field(export_en, is_key=False)
+                except XuatCodecError as exc:
+                    skipped_codec += 1
+                    warnings.append(f"Codec skip ({export_jp[:30]!r}): {exc}")
+                    continue
+                forms = compute_four_forms(export_jp)
+                if forms.trimmed_collapsed_sha in seen_literal_shas:
+                    continue
+                seen_literal_shas.add(forms.trimmed_collapsed_sha)
+
+                literal_line = f"{ek}={ev}"
+                _check_item_validation_json(rel_path, item.entry_ids)
+                _check_output_guards(
+                    rel_path,
+                    tuple(item.entry_ids),
+                    en_text=export_en,
+                    rule_line=literal_line,
+                    source_text=export_jp,
+                )
+
+                if literal_buf and section != literal_buf_section:
+                    _flush_literal_section()
+                literal_buf_section = section
+                literal_buf.append((item, literal_line))
+                exported_in_file += 1
 
         _flush_literal_section()
 

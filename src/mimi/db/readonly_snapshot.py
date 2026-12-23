@@ -46,6 +46,7 @@ class WorkspaceSnapshotInfo:
     contract_revision: int
     schema_version: int
     created_at: str
+    preserved_optional_tables: tuple[str, ...] = ()
 
 
 def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -94,6 +95,17 @@ def _parse_snapshot_row(snap: Mapping[str, Any]) -> WorkspaceSnapshotInfo:
         raise GlossaryProfileError(
             f"Workspace latest v4 snapshot (snapshot_id={sid}) has malformed glossary_v4 provenance"
         )
+    opt_guard = prov.get("kyouka_optional_guard")
+    raw_preserved = (
+        opt_guard.get("preserved_optional_tables", ())
+        if isinstance(opt_guard, dict)
+        else ()
+    )
+    preserved_tables = (
+        tuple(sorted({str(t).strip() for t in raw_preserved if isinstance(t, str) and t.strip()}))
+        if isinstance(raw_preserved, (list, tuple))
+        else ()
+    )
     return WorkspaceSnapshotInfo(
         snapshot_id=int(snap_dict["snapshot_id"]),
         db_sha256=str(snap_dict["db_sha256"]),
@@ -104,6 +116,7 @@ def _parse_snapshot_row(snap: Mapping[str, Any]) -> WorkspaceSnapshotInfo:
         contract_revision=crev,
         schema_version=sver,
         created_at=str(snap_dict["created_at"]),
+        preserved_optional_tables=preserved_tables,
     )
 
 

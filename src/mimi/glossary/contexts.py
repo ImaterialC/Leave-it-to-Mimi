@@ -16,17 +16,31 @@ ALLOWED_CONTEXTS: tuple[GlossaryContext, ...] = (
     "profile",
 )
 
-# Explicit deterministic map covering all 87 non-relation_only (source_table, field_path)
-# pairs declared in config/extraction_schema.json (10 unit_name + 13 profile + 5 dialogue + 59 ui).
+# Explicit deterministic map covering all 115 non-relation_only (source_table, field_path)
+# pairs declared in config/extraction_schema.json (24 unit_name + 13 profile + 5 dialogue + 73 ui).
 EXPLICIT_FIELD_CONTEXTS: Mapping[tuple[str, str], GlossaryContext] = MappingProxyType(
     {
-        # unit_name (10)
+        # unit_name (24)
         ("unit_data", "unit_name"): "unit_name",
         ("unit_profile", "unit_name"): "unit_name",
         ("unit_background", "unit_name"): "unit_name",
         ("unit_enemy_data", "unit_name"): "unit_name",
         ("talent_quest_enemy_parameter", "name"): "unit_name",
         ("abyss_enemy_parameter", "name"): "unit_name",
+        ("enemy_parameter", "name_jp"): "unit_name",
+        ("tower_enemy_parameter", "name"): "unit_name",
+        ("seven_enemy_parameter", "name"): "unit_name",
+        ("labyrinth_enemy_parameter", "name"): "unit_name",
+        ("invasion_enemy_parameter", "name"): "unit_name",
+        ("hunt_enemy_parameter", "name"): "unit_name",
+        ("zodiac_enemy_parameter", "name"): "unit_name",
+        ("mirage_enemy_parameter", "name"): "unit_name",
+        ("sre_enemy_parameter", "name"): "unit_name",
+        ("mre_enemy_parameter", "name"): "unit_name",
+        ("acn_enemy_parameter", "name"): "unit_name",
+        ("empress_enemy_parameter", "name"): "unit_name",
+        ("sekai_enemy_parameter", "name"): "unit_name",
+        ("secret_dungeon_enemy_info", "enemy_name"): "unit_name",
         ("event_navi_comment", "character_name"): "unit_name",
         ("seven_navi_comment", "character_name"): "unit_name",
         ("caravan_navi_comment", "character_name"): "unit_name",
@@ -51,11 +65,25 @@ EXPLICIT_FIELD_CONTEXTS: Mapping[tuple[str, str], GlossaryContext] = MappingProx
         ("event_navi_comment", "description"): "dialogue",
         ("seven_navi_comment", "description"): "dialogue",
         ("caravan_navi_comment", "description"): "dialogue",
-        # ui (59)
+        # ui (73)
         ("skill_data", "name"): "ui",
         ("skill_data", "description"): "ui",
         ("skill_action", "description"): "ui",
         ("skill_action", "level_up_disp"): "ui",
+        ("enemy_m_parts", "name"): "ui",
+        ("enemy_tag_setting", "name"): "ui",
+        ("hatsune_boss_extra_effect", "detail"): "ui",
+        ("seven_boss_extra_effect", "detail"): "ui",
+        ("environment_skill_detail", "name"): "ui",
+        ("environment_skill_detail", "description"): "ui",
+        ("labyrinth_skill_action_replace", "description"): "ui",
+        ("spskill_label_data", "normal_label_text"): "ui",
+        ("spskill_label_data", "sp_label_text"): "ui",
+        ("quest_guide_skill_description", "description"): "ui",
+        ("ailment_data", "unknown_3"): "ui",
+        ("param_type", "parameter_name"): "ui",
+        ("team_skill_title", "title_text"): "ui",
+        ("talent_skill_title", "title_text"): "ui",
         ("unique_equipment_data", "equipment_name"): "ui",
         ("unique_equipment_data", "description"): "ui",
         ("equipment_data", "equipment_name"): "ui",
@@ -150,6 +178,27 @@ _FALLBACK_CATEGORY_CONTEXTS: Mapping[str, GlossaryContext] = MappingProxyType(
         "Caravan": "ui",
         "Talent": "ui",
         "Abyss": "ui",
+        "VoiceActors": "profile",
+        "Profiles": "profile",
+        "Locations": "ui",
+        "Skills_Shared": "ui",
+        "GuildHouse_Shared": "dialogue",
+        "DawnLabyrinth": "ui",
+        "Dimension": "ui",
+        "Dome": "ui",
+        "TrialBattle": "ui",
+        "Byway": "ui",
+        "Dungeon": "ui",
+        "ClanBattle": "ui",
+        "Colosseum": "ui",
+        "BattlePass": "ui",
+        "Gacha": "ui",
+        "Guild": "ui",
+        "SystemUI": "ui",
+        "Profile": "profile",
+        "Music": "ui",
+        "Raids": "ui",
+        "Minigames": "ui",
     }
 )
 

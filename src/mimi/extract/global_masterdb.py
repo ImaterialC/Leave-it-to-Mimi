@@ -52,7 +52,7 @@ from .text_utils import (
 
 GLOBAL_MASTERDB_ORIGIN = "global_masterdb"
 GLOBAL_IMPORT_META_KEY = "global_masterdb_last_import"
-GLOBAL_QUALITY_FILTER_VERSION = 3
+GLOBAL_QUALITY_FILTER_VERSION = 4
 GLOBAL_SOURCE_TAG_RE = re.compile(r"^global_master\.db_[A-Za-z0-9._-]+$")
 _YYYYMMDD_RE = re.compile(r"^\d{8}$")
 _WS_RUN_RE = re.compile(r"\s+")
@@ -404,15 +404,29 @@ def _load_source_table_map(
         cols = _table_columns(conn, tname)
         if not all(c in cols for c in pks):
             continue
-        fcols = [f for f in tspec["fields"] if f in cols and (tname, f) not in exclude_set]
-        if not fcols:
+        # Resolve canonical derived field -> source column (supports global_column aliasing).
+        field_to_src: dict[str, str] = {}
+        for fname, fspec in tspec["fields"].items():
+            if (tname, fname) in exclude_set:
+                continue
+            if fname in cols:
+                field_to_src[fname] = fname
+            else:
+                alias = str(fspec.get("global_column") or "").strip() if isinstance(fspec, Mapping) else ""
+                if alias and alias in cols:
+                    field_to_src[fname] = alias
+        if not field_to_src:
             continue
-        select_list = ", ".join(f'"{c}"' for c in sorted(set(pks) | set(fcols)))
+        select_cols = sorted(set(pks) | set(field_to_src.values()))
+        select_list = ", ".join(f'"{c}"' for c in select_cols)
         table_map: dict[str, dict[str, Any]] = {}
         for row in conn.execute(f'SELECT {select_list} FROM "{tname}"'):
-            rd = dict(row)
-            rk = format_record_key(pks, [rd[c] for c in pks])
-            table_map[rk] = rd
+            raw_rd = dict(row)
+            rk = format_record_key(pks, [raw_rd[c] for c in pks])
+            mapped: dict[str, Any] = {c: raw_rd[c] for c in pks}
+            for fname, src_col in field_to_src.items():
+                mapped[fname] = raw_rd[src_col]
+            table_map[rk] = mapped
         cache[tname] = table_map
     return cache
 

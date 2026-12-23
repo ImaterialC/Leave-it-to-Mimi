@@ -401,15 +401,28 @@ def split_workpacks(
     sql += " ORDER BY e.category, e.primary_unit_id, e.record_group_key, e.field_order, e.entry_id"
 
     rows = [dict(r) for r in store.conn.execute(sql, params).fetchall()]
+    preserved_optional = set(snap_info.preserved_optional_tables)
+    skipped_preserved_entries = 0
+    fresh_rows: list[dict[str, Any]] = []
     for r in rows:
+        if str(r["source_table"]) in preserved_optional:
+            skipped_preserved_entries += 1
+            continue
         last_sid = r.get("last_snapshot_id")
         if type(last_sid) is not int or last_sid != snap_info.snapshot_id:
             raise GlossaryV4Error(
                 f"entry[{r['entry_id']}].last_snapshot_id={last_sid!r} != active snapshot_id={snap_info.snapshot_id}",
                 code="snapshot_mismatch",
             )
+        fresh_rows.append(r)
+    rows = fresh_rows
 
     warnings: list[str] = []
+    if skipped_preserved_entries > 0:
+        warnings.append(
+            f"Skipped {skipped_preserved_entries} entry/entries from preserved Kyouka-skipped "
+            f"optional table(s): {', '.join(sorted(preserved_optional))}."
+        )
     eligible_rows: list[dict[str, Any]] = []
     skipped_protected_entries = 0
     skipped_reserved_name_entries = 0

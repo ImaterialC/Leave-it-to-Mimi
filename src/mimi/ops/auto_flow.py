@@ -30,7 +30,11 @@ from mimi.skill.workflow import (
     SKILL_PACK_DEFAULT_SIZE,
     build_skill_workpacks,
 )
-from mimi.workpack.materialize import V4_DETERMINISTIC_ORIGIN, materialize_v4_unit_names
+from mimi.workpack.materialize import (
+    V4_DETERMINISTIC_ORIGIN,
+    materialize_v4_shadow_names,
+    materialize_v4_unit_names,
+)
 from mimi.workpack.splitter import split_workpacks
 from mimi.xuat.archiver import (
     list_archive_runs,
@@ -292,14 +296,26 @@ def auto_sync(
             )
             extracted_now = True
             with prog.stage("Materializing canonical v4 names"):
-                mat = materialize_v4_unit_names(store, snapshot_id=ext_res.snapshot_id)
-            materialized_count = mat.materialized
+                mat = materialize_v4_unit_names(
+                    store,
+                    snapshot_id=ext_res.snapshot_id,
+                    preserved_optional_tables=set(ext_res.preserved_optional_tables),
+                )
+                mat_shadow = materialize_v4_shadow_names(
+                    store,
+                    snapshot_id=ext_res.snapshot_id,
+                    preserved_optional_tables=set(ext_res.preserved_optional_tables),
+                )
+            materialized_count = mat.materialized + mat_shadow.materialized
+            warnings.extend(ext_res.warnings)
     elif db_existed and not has_active:
         with WorkspaceStore(cfg.workspace_db_path) as store:
             snap = store.latest_snapshot()
             if snap is not None:
-                mat = materialize_v4_unit_names(store, snapshot_id=int(snap["snapshot_id"]))
-                materialized_count = mat.materialized
+                sid = int(snap["snapshot_id"])
+                mat = materialize_v4_unit_names(store, snapshot_id=sid)
+                mat_shadow = materialize_v4_shadow_names(store, snapshot_id=sid)
+                materialized_count = mat.materialized + mat_shadow.materialized
 
     # Sync skill-effects state.json (skipped if active dispatch + DB changed)
     sk_path = skill_state_path(cfg)

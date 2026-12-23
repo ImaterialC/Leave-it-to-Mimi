@@ -41,6 +41,16 @@ DEFAULT_GLOBAL_EXCLUDE_FIELDS: tuple[str, ...] = (
     "skill_action.description",
     "skill_action.level_up_disp",
     "event_story_detail.title",
+    "actual_unit_background.unit_name_jp",
+    "unlock_unit_condition.unit_name",
+)
+# Fields whose embedded \n / \n\n breaks must never be stripped (PriconneBossDescFixup Rev 3 invariant).
+BOSS_DESC_NEWLINE_PROTECTED_FIELDS: frozenset[str] = frozenset(
+    {
+        "unit_enemy_data.comment",
+        "enemy_comment_override.comment",
+        "skill_data.description",
+    }
 )
 SKILL_ACTION_LITERAL_FIELDS: frozenset[tuple[str, str]] = frozenset(
     {
@@ -72,6 +82,17 @@ class NewlineStripConfig:
     enabled: bool = True
     lhs_fields: tuple[str, ...] = DEFAULT_LHS_NEWLINE_STRIP_FIELDS
     rhs_fields: tuple[str, ...] = DEFAULT_RHS_NEWLINE_STRIP_FIELDS
+
+    def __post_init__(self) -> None:
+        if not self.enabled:
+            return
+        bad_lhs = sorted(BOSS_DESC_NEWLINE_PROTECTED_FIELDS & set(self.lhs_fields))
+        bad_rhs = sorted(BOSS_DESC_NEWLINE_PROTECTED_FIELDS & set(self.rhs_fields))
+        if bad_lhs or bad_rhs:
+            raise ValueError(
+                "BossDescFixup newline-preservation invariant violated: "
+                f"protected fields cannot be stripped (lhs={bad_lhs}, rhs={bad_rhs})"
+            )
 
     def should_strip_lhs(self, source_table: str, field_path: str) -> bool:
         if not self.enabled or not self.lhs_fields or not source_table or not field_path:

@@ -12,6 +12,7 @@ from typing import Any
 
 from mimi import __version__
 from mimi.audit.auditor import audit_priconnere_tl
+from mimi.audit.boss_coverage import audit_boss_coverage, write_boss_coverage_reports
 from mimi.audit.reporter import emit_audit_fix_workpacks, write_audit_reports
 from mimi.config import GLOSSARY_PROFILE_V4, MimiConfig, load_config
 from mimi.db.readonly_snapshot import (
@@ -50,15 +51,12 @@ from mimi.ops.wizard import register as register_ops
 from mimi.progress import ProgressReporter
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
 from mimi.skill.cli import execute_skill, register_skill
-from mimi.skill.provenance import (
-    ExtendedSkillDbExtractGuardError,
-    SkillProvenanceError,
-)
+from mimi.skill.provenance import SkillProvenanceError
 from mimi.skill.state import skill_state_path
 from mimi.workpack.binding import load_latest_generation_meta, parse_json_unique_object
 from mimi.workpack.env_builder import build_translation_environment
 from mimi.workpack.importer import import_responses
-from mimi.workpack.materialize import materialize_v4_unit_names
+from mimi.workpack.materialize import materialize_v4_shadow_names, materialize_v4_unit_names
 from mimi.workpack.splitter import split_workpacks
 from mimi.workpack.validator import approve_translations, validate_translation
 from mimi.workpack.warning_review import WarningAckError, delete_warning_ack
@@ -373,6 +371,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_aud.add_argument("--out-dir", type=Path, default=None)
     p_aud.add_argument("--emit-fix-workpacks", action="store_true")
 
+    p_bc = sub.add_parser(
+        "audit-boss-coverage",
+        help="Read-only boss description, enemy skill, Shadow name, and legacy regex retirement audit",
+    )
+    p_bc.add_argument("--out-dir", type=Path, default=None)
+
     sub.add_parser(
         "validate-glossary",
         help="Validate canonical v4 docs/glossary/ (manifest + 9 domains) and live master_cdb_derived.db resolution",
@@ -599,6 +603,36 @@ def main(argv: Sequence[str] | None = None) -> int:
                 or bool(col.get("skill_errors"))
             ):
                 return 5
+            return 0
+
+        if cmd == "audit-boss-coverage":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            out_dir = args.out_dir or cfg.reports_dir
+            if cfg.workspace_db_path.is_file():
+                with open_workspace_readonly(cfg.workspace_db_path) as ro_conn:
+                    rep = audit_boss_coverage(
+                        ro_conn=ro_conn,
+                        tl_text_dir=cfg.tl_text_dir,
+                        tl_config_ini=cfg.tl_config_ini,
+                    )
+            else:
+                rep = audit_boss_coverage(
+                    ro_conn=None,
+                    tl_text_dir=cfg.tl_text_dir,
+                    tl_config_ini=cfg.tl_config_ini,
+                )
+            jpath, mpath = write_boss_coverage_reports(rep, out_dir)
+            _emit(
+                {
+                    **rep,
+                    "json_report": str(jpath),
+                    "md_report": str(mpath),
+                },
+                as_json=args.as_json,
+            )
             return 0
 
         if cmd == "validate-glossary":
@@ -872,8 +906,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 snap = store.latest_snapshot()
                 if snap is None:
                     raise RuntimeError("No snapshot found in workspace DB (run 'extract' first)")
-                mat_res = materialize_v4_unit_names(store, snapshot_id=int(snap["snapshot_id"]))
-                _emit(mat_res.to_dict(), as_json=args.as_json)
+                sid = int(snap["snapshot_id"])
+                mat_res = materialize_v4_unit_names(store, snapshot_id=sid)
+                shadow_res = materialize_v4_shadow_names(store, snapshot_id=sid)
+                payload = mat_res.to_dict()
+                payload["shadow_names"] = shadow_res.to_dict()
+                _emit(payload, as_json=args.as_json)
                 return 0
 
             if cmd == "status":
@@ -1257,16 +1295,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     except WarningAckError as exc:
         _emit({"error": "WARNING_ACK_ERROR", "message": str(exc)}, as_json=args.as_json)
         return 5
-    except ExtendedSkillDbExtractGuardError as exc:
-        _emit(
-            {
-                "error": "EXTENDED_SKILL_DB_EXTRACT_GUARD",
-                "message": str(exc),
-                "detected_columns": exc.detected_columns,
-            },
-            as_json=args.as_json,
-        )
-        return 3
     except SkillProvenanceError as exc:
         _emit(
             {
