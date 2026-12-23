@@ -14,7 +14,7 @@ from mimi.config import (
 from mimi.db.readonly_snapshot import WorkspaceSnapshotInfo, inspect_latest_workspace_snapshot
 from mimi.db.store import WorkspaceStore
 from mimi.extract.global_masterdb import GLOBAL_MASTERDB_ORIGIN, GLOBAL_SOURCE_TAG_RE
-from mimi.extract.relations import UNIT_CONSOLIDATED_TABLES
+from mimi.extract.relations import UNIT_OWNED_TABLES
 from mimi.workpack.materialize import (
     V4_DETERMINISTIC_ORIGIN,
     V4NameEntryMeta,
@@ -28,6 +28,137 @@ from .patterns import PatternPreflightResult, PatternRule, preflight_pattern_rul
 MANAGED_ROOT = "0_MasterDB"
 SHARED_REL_PATH = f"{MANAGED_ROOT}/Z_Shared.txt"
 UNITS_SUBDIR = f"{MANAGED_ROOT}/Units"
+VOICE_ACTORS_REL_PATH = f"{MANAGED_ROOT}/VoiceActors.txt"
+PROFILES_REL_PATH = f"{MANAGED_ROOT}/Profiles.txt"
+LOCATIONS_REL_PATH = f"{MANAGED_ROOT}/Locations.txt"
+SKILLS_SHARED_REL_PATH = f"{MANAGED_ROOT}/Skills_Shared.txt"
+GUILDHOUSE_SHARED_REL_PATH = f"{MANAGED_ROOT}/GuildHouse_Shared.txt"
+
+_FIELD_SECTIONED_PATHS = frozenset(
+    {
+        VOICE_ACTORS_REL_PATH,
+        PROFILES_REL_PATH,
+        LOCATIONS_REL_PATH,
+        SKILLS_SHARED_REL_PATH,
+        GUILDHOUSE_SHARED_REL_PATH,
+        SHARED_REL_PATH,
+    }
+)
+
+_UNIT_NAME_FIELD = ("unit_data", "unit_name")
+_UNIT_COMMENT_FIELD = ("unit_data", "comment")
+_UNIT_PROFILE_NAME_FIELD = ("unit_profile", "unit_name")
+_UNIT_BG_NAME_FIELD = ("unit_background", "unit_name")
+_VOICE_FIELD = ("unit_profile", "voice")
+_LOCATION_FIELD = ("unit_background", "bg_name")
+_GUILDHOUSE_FIELD = ("room_unit_comments", "description")
+_PROFILE_DEDICATED_FIELDS = frozenset(
+    {
+        ("unit_profile", "catch_copy"),
+        ("unit_profile", "self_text"),
+        ("unit_profile", "favorite"),
+        ("unit_profile", "guild"),
+        ("unit_profile", "race"),
+        ("unit_profile", "age"),
+        ("unit_profile", "weight"),
+        ("unit_profile", "blood_type"),
+    }
+)
+_SKILL_TABLES = frozenset({"skill_data", "skill_action"})
+_SECONDARY_REF_TABLES = frozenset({"emblem_data", "tips", "dear_story_detail"})
+_SECONDARY_REF_FIELDS = frozenset(
+    {
+        ("event_navi_comment", "character_name"),
+        ("seven_navi_comment", "character_name"),
+        ("caravan_navi_comment", "character_name"),
+        ("caravan_buddy", "name"),
+    }
+)
+
+# Lower rank = higher authority when a single canonical key spans multiple tables/fields.
+_FIELD_AUTHORITY_RANK: dict[tuple[str, str], int] = {
+    ("unit_data", "unit_name"): 10,
+    ("unit_data", "comment"): 12,
+    ("unit_profile", "unit_name"): 14,
+    ("unit_profile", "voice"): 15,
+    ("unit_profile", "catch_copy"): 16,
+    ("unit_profile", "self_text"): 17,
+    ("unit_profile", "favorite"): 18,
+    ("unit_profile", "guild"): 19,
+    ("unit_profile", "race"): 20,
+    ("unit_profile", "age"): 21,
+    ("unit_profile", "weight"): 22,
+    ("unit_profile", "blood_type"): 23,
+    ("unit_background", "bg_name"): 25,
+    ("unit_background", "unit_name"): 26,
+    ("unique_equipment_data", "equipment_name"): 30,
+    ("unique_equipment_data", "description"): 31,
+    ("unit_comments", "description"): 35,
+    ("room_unit_comments", "description"): 40,
+    ("skill_data", "name"): 50,
+    ("skill_data", "description"): 51,
+    ("skill_action", "description"): 52,
+    ("skill_action", "level_up_disp"): 53,
+    ("event_navi_comment", "character_name"): 530,
+    ("seven_navi_comment", "character_name"): 531,
+    ("caravan_navi_comment", "character_name"): 532,
+    ("caravan_buddy", "name"): 535,
+}
+_TABLE_AUTHORITY_RANK: dict[str, int] = {
+    "unit_data": 10,
+    "unit_profile": 16,
+    "unit_background": 25,
+    "unique_equipment_data": 30,
+    "unit_comments": 35,
+    "room_unit_comments": 40,
+    "skill_data": 50,
+    "skill_action": 52,
+    "unit_enemy_data": 60,
+    "enemy_comment_override": 62,
+    "talent_quest_enemy_parameter": 64,
+    "abyss_enemy_parameter": 65,
+    "equipment_data": 70,
+    "ex_equipment_category": 71,
+    "ex_equipment_data": 72,
+    "item_data": 75,
+    "quest_area_data": 110,
+    "quest_data": 111,
+    "daily_mission_data": 120,
+    "knight_mission_data": 121,
+    "room_item": 130,
+    "room_item_detail": 131,
+    "talent": 140,
+    "unit_role_type": 141,
+    "unit_role_mastery_slot_data": 142,
+    "talent_quest_data": 143,
+    "talent_quest_battle_effect": 144,
+    "abyss_schedule": 150,
+    "abyss_quest_data": 151,
+    "abyss_battle_effect": 152,
+    "tdf_battle_effect": 153,
+    "caravan_dish": 160,
+    "caravan_buddy": 161,
+    "caravan_buff_disp": 162,
+    "caravan_treasure": 163,
+    "caravan_event_effect": 164,
+    "caravan_rival_bonus": 165,
+    "caravan_navi_comment": 166,
+    "event_navi_comment": 170,
+    "seven_navi_comment": 171,
+    "story_detail": 180,
+    "event_story_detail": 181,
+    "tower_story_detail": 182,
+    "seven_story_data": 183,
+    "chara_story_status": 184,
+    "emblem_data": 500,
+    "tips": 510,
+    "dear_story_detail": 520,
+}
+
+
+def is_field_sectioned_path(rel_path: str) -> bool:
+    """Return True for files sectioned by table.field (Units, dedicated domain files, Z_Shared)."""
+    return rel_path.startswith(f"{UNITS_SUBDIR}/") or rel_path in _FIELD_SECTIONED_PATHS
 
 
 @dataclass(frozen=True, slots=True)
@@ -121,46 +252,189 @@ def _group_sort_key(record_group_key: str) -> tuple[str, int, str]:
     return ("", 0, record_group_key)
 
 
+def _is_standard_roster_unit(unit_id: int) -> bool:
+    """Canonical playable roster range (excludes 170xxx/190xxx special & 90xxxx guest IDs)."""
+    return 100000 <= unit_id < 170000
+
+
+def _is_secondary_ref_row(row: dict[str, Any]) -> bool:
+    tbl = str(row["source_table"])
+    fld = str(row["field_path"])
+    return tbl in _SECONDARY_REF_TABLES or (tbl, fld) in _SECONDARY_REF_FIELDS
+
+
+def _row_authority_rank(row: dict[str, Any]) -> int:
+    tbl = str(row["source_table"])
+    fld = str(row["field_path"])
+    if (tbl, fld) in _FIELD_AUTHORITY_RANK:
+        return _FIELD_AUTHORITY_RANK[(tbl, fld)]
+    return _TABLE_AUTHORITY_RANK.get(tbl, 200)
+
+
+def _row_playable_owners(
+    row: dict[str, Any],
+    playable_units: set[int],
+    entry_links: dict[str, set[int]],
+) -> set[int]:
+    eid = str(row["entry_id"])
+    owners = {u for u in entry_links.get(eid, set()) if u in playable_units}
+    p_uid = row.get("primary_unit_id")
+    if p_uid is not None and int(p_uid) in playable_units:
+        owners.add(int(p_uid))
+    return owners
+
+
+def _collect_owners(
+    rows: list[dict[str, Any]],
+    playable_units: set[int],
+    entry_links: dict[str, set[int]],
+) -> tuple[set[int], bool]:
+    owner_units: set[int] = set()
+    has_unowned = False
+    for r in rows:
+        linked = _row_playable_owners(r, playable_units, entry_links)
+        if not linked:
+            has_unowned = True
+        else:
+            owner_units.update(linked)
+    return owner_units, has_unowned
+
+
+def _resolve_canonical_owner(owner_units: set[int]) -> int | None:
+    """Return unique playable owner, preferring a unique standard roster unit (100k..169999)."""
+    if len(owner_units) == 1:
+        return next(iter(owner_units))
+    if len(owner_units) > 1:
+        std = [u for u in owner_units if _is_standard_roster_unit(u)]
+        if len(std) == 1:
+            return std[0]
+    return None
+
+
+def _row_matches_destination(row: dict[str, Any], rel_path: str) -> bool:
+    tf = (str(row["source_table"]), str(row["field_path"]))
+    if rel_path == VOICE_ACTORS_REL_PATH:
+        return tf == _VOICE_FIELD
+    if rel_path == PROFILES_REL_PATH:
+        return tf in _PROFILE_DEDICATED_FIELDS or tf == _UNIT_BG_NAME_FIELD
+    if rel_path == LOCATIONS_REL_PATH:
+        return tf == _LOCATION_FIELD
+    if rel_path == GUILDHOUSE_SHARED_REL_PATH:
+        return tf == _GUILDHOUSE_FIELD
+    if rel_path == SKILLS_SHARED_REL_PATH:
+        return tf[0] in _SKILL_TABLES
+    return True
+
+
+def _select_authoritative_rep(
+    rows: list[dict[str, Any]],
+    *,
+    playable_units: set[int],
+    entry_links: dict[str, set[int]],
+    canonical_uid: int | None = None,
+    rel_path: str = "",
+) -> dict[str, Any]:
+    """Select the authoritative representative row deterministically (never alphabetically)."""
+    def _sort_key(r: dict[str, Any]) -> tuple[int, int, int, int, int, tuple[str, int, str], str]:
+        dest_pref = 0 if (not rel_path or _row_matches_destination(r, rel_path)) else 1
+        owners = _row_playable_owners(r, playable_units, entry_links)
+        uid_pref = 0 if (canonical_uid is not None and canonical_uid in owners) else 1
+        owned_pref = 0 if owners else 1
+        rgk = str(r.get("record_group_key") or f"{r['source_table']}|{r['record_key']}")
+        return (
+            dest_pref,
+            _row_authority_rank(r),
+            uid_pref,
+            owned_pref,
+            int(r.get("field_order") or 0),
+            _group_sort_key(rgk),
+            str(r["entry_id"]),
+        )
+
+    return min(rows, key=_sort_key)
+
+
+def _unit_dest(uid: int, unit_stems: dict[int, str]) -> tuple[str, str, int]:
+    return f"{UNITS_SUBDIR}/{unit_stems.get(uid, f'Unit_{uid}')}.txt", "Units", uid
+
+
 def _determine_key_destination(
     rows: list[dict[str, Any]],
     unit_stems: dict[int, str],
     playable_units: set[int],
     entry_links: dict[str, set[int]],
 ) -> tuple[str, str, int | None]:
-    """Return (rel_path, category, unit_id) for all active DB occurrences of one canonical key/template."""
-    all_tables = {str(r["source_table"]) for r in rows}
-    all_unit_consolidated = all_tables <= UNIT_CONSOLIDATED_TABLES
+    """Return (rel_path, category, unit_id) using authoritative precedence and dedicated files."""
+    tfs = {(str(r["source_table"]), str(r["field_path"])) for r in rows}
 
-    if all_unit_consolidated:
-        # True single-unit iff EVERY occurrence belongs to the exact same single playable unit
-        owner_units: set[int] = set()
-        has_unowned = False
-        for r in rows:
-            eid = str(r["entry_id"])
-            linked = {u for u in entry_links.get(eid, set()) if u in playable_units}
-            p_uid = r["primary_unit_id"]
-            if p_uid is not None and int(p_uid) in playable_units:
-                linked.add(int(p_uid))
-            if not linked:
-                has_unowned = True
-            else:
-                owner_units.update(linked)
+    # 1. Canonical playable unit_data.unit_name always lives in Units/<Unit>_<ID>.txt,
+    #    outranking minor secondary references and 90xxxx/170xxx/190xxx duplicates when
+    #    a unique standard roster unit (100000 <= unit_id < 170000) exists.
+    if _UNIT_NAME_FIELD in tfs:
+        ud_rows = [r for r in rows if (str(r["source_table"]), str(r["field_path"])) == _UNIT_NAME_FIELD]
+        ud_owners, _ud_unowned = _collect_owners(ud_rows, playable_units, entry_links)
+        canon_uid = _resolve_canonical_owner(ud_owners)
+        if canon_uid is not None:
+            return _unit_dest(canon_uid, unit_stems)
+
+    # 2. Dedicated field files (higher authority than secondary references & generic catalogs).
+    if _VOICE_FIELD in tfs:
+        return VOICE_ACTORS_REL_PATH, "VoiceActors", None
+    if tfs & _PROFILE_DEDICATED_FIELDS:
+        return PROFILES_REL_PATH, "Profiles", None
+    if _LOCATION_FIELD in tfs:
+        return LOCATIONS_REL_PATH, "Locations", None
+
+    # 3. GuildHouse comments (Option G2): single-unit stays in Units/, shared/unowned -> GuildHouse_Shared.txt.
+    if _GUILDHOUSE_FIELD in tfs:
+        ruc_rows = [r for r in rows if (str(r["source_table"]), str(r["field_path"])) == _GUILDHOUSE_FIELD]
+        other_primary = [
+            r
+            for r in rows
+            if (str(r["source_table"]), str(r["field_path"])) != _GUILDHOUSE_FIELD
+            and not _is_secondary_ref_row(r)
+        ]
+        if not other_primary:
+            ruc_owners, has_unowned_ruc = _collect_owners(ruc_rows, playable_units, entry_links)
+            if len(ruc_owners) == 1 and not has_unowned_ruc:
+                return _unit_dest(next(iter(ruc_owners)), unit_stems)
+            return GUILDHOUSE_SHARED_REL_PATH, "GuildHouse_Shared", None
+        return SHARED_REL_PATH, "Shared", None
+
+    # 4. Remaining tables, ignoring Tier-3 secondary references when deciding domain ownership.
+    primary_rows = [r for r in rows if not _is_secondary_ref_row(r)]
+    scope_rows = primary_rows if primary_rows else rows
+    scope_tables = {str(r["source_table"]) for r in scope_rows}
+    scope_tfs = {(str(r["source_table"]), str(r["field_path"])) for r in scope_rows}
+
+    if scope_tables <= UNIT_OWNED_TABLES:
+        owner_units, has_unowned = _collect_owners(scope_rows, playable_units, entry_links)
         if len(owner_units) == 1 and not has_unowned:
-            uid = next(iter(owner_units))
-            stem = unit_stems.get(uid, f"Unit_{uid}")
-            return f"{UNITS_SUBDIR}/{stem}.txt", "Units", uid
+            return _unit_dest(next(iter(owner_units)), unit_stems)
+        # Disambiguate guest/special duplicates on unit_data.comment via standard roster range.
+        if scope_tfs == {_UNIT_COMMENT_FIELD}:
+            canon_uid = _resolve_canonical_owner(owner_units)
+            if canon_uid is not None:
+                return _unit_dest(canon_uid, unit_stems)
+        # Single-unit fallback for unit_profile.unit_name / unit_background.unit_name (e.g., typo variants).
+        if scope_tfs <= {_UNIT_PROFILE_NAME_FIELD, _UNIT_BG_NAME_FIELD}:
+            canon_uid = _resolve_canonical_owner(owner_units)
+            if canon_uid is not None and not has_unowned:
+                return _unit_dest(canon_uid, unit_stems)
+            if _UNIT_BG_NAME_FIELD in scope_tfs and _UNIT_NAME_FIELD not in scope_tfs:
+                return PROFILES_REL_PATH, "Profiles", None
+        # Shared or unowned playable skills -> Skills_Shared.txt (never Z_Shared.txt).
+        if scope_tables <= _SKILL_TABLES:
+            return SKILLS_SHARED_REL_PATH, "Skills_Shared", None
         return SHARED_REL_PATH, "Shared", None
 
-    # If any occurrence is in a unit-consolidated table AND another is in a catalog table -> Z_Shared.txt
-    if all_tables & UNIT_CONSOLIDATED_TABLES:
+    # Cross-table collision involving a unit-owned primary table and another primary catalog -> Z_Shared.txt.
+    if scope_tables & UNIT_OWNED_TABLES:
         return SHARED_REL_PATH, "Shared", None
 
-    # Non-unit catalog keys: single category -> 0_MasterDB/<Category>.txt, cross-category -> Z_Shared.txt
-    stems = {
-        str(r["file_stem_hint"] or r["category"]).strip()
-        for r in rows
-    }
-    cats = {str(r["category"]) for r in rows}
+    # Non-unit catalog keys: single primary category -> 0_MasterDB/<Category>.txt, cross-category -> Z_Shared.txt.
+    stems = {str(r["file_stem_hint"] or r["category"]).strip() for r in scope_rows}
+    cats = {str(r["category"]) for r in scope_rows}
     if len(stems) == 1 and len(cats) == 1:
         stem = next(iter(stems))
         cat = next(iter(cats))
@@ -473,7 +747,13 @@ def resolve_corpus_ownership(
                     )
                     continue
 
-        rep = eligible[0]
+        rep = _select_authoritative_rep(
+            uncovered_grp,
+            playable_units=playable_units,
+            entry_links=entry_links,
+            canonical_uid=uid,
+            rel_path=rel_path,
+        )
         global_tag = ""
         if all(str(r.get("tl_origin") or "") == GLOBAL_MASTERDB_ORIGIN for r in eligible):
             tags = {
@@ -544,7 +824,13 @@ def resolve_corpus_ownership(
             )
             continue
 
-        rep = eligible[0]
+        rep = _select_authoritative_rep(
+            grp,
+            playable_units=playable_units,
+            entry_links=entry_links,
+            canonical_uid=uid,
+            rel_path=rel_path,
+        )
         file_meta[rel_path] = (cat, uid)
         items_by_file[rel_path].append(
             RoutedItem(
@@ -569,43 +855,27 @@ def resolve_corpus_ownership(
     if conflicts:
         raise ExportConflictError(conflicts)
 
-    # Fold standalone auto-materialized glossary_v3_deterministic unit names into Z_Shared.txt
-    # until the unit has real translated content or verified single-unit skill effects.
-    skill_units = populated_skill_units or set()
-    sparse_unit_paths: list[str] = []
-    for rel_path, items in items_by_file.items():
-        if not rel_path.startswith(f"{UNITS_SUBDIR}/"):
-            continue
-        _cat, uid = file_meta.get(rel_path, ("Units", None))
-        if uid is not None and uid in skill_units:
-            continue
-        if items and all(it.kind == "literal" and it.is_deterministic_only for it in items):
-            sparse_unit_paths.append(rel_path)
+    # Canonical playable units permanently retain their own Units/<Unit>_<ID>.txt file
+    # (sparse-unit folding into Z_Shared.txt is intentionally disabled).
+    _ = populated_skill_units
 
-    if sparse_unit_paths:
-        file_meta[SHARED_REL_PATH] = ("Shared", None)
-        plan.all_active_target_files.add(SHARED_REL_PATH)
-        for rel_path in sparse_unit_paths:
-            moved = items_by_file.pop(rel_path)
-            file_meta.pop(rel_path, None)
-            plan.all_active_target_files.discard(rel_path)
-            for it in moved:
-                it.rel_path = SHARED_REL_PATH
-                it.category = "Shared"
-                it.unit_id = None
-                items_by_file[SHARED_REL_PATH].append(it)
-
-    # Deterministic per-file ordering:
-    # - Non-unit catalogs: pair sibling fields adjacently via (record_group_key numeric, field_order)
-    # - Unit files: group by table/field_order then record_group_key; regexes at bottom sorted general->specific
+    # Deterministic per-file ordering guaranteeing zero repeated '// --- ... ---' headers:
+    # - Field-sectioned files (Units/, VoiceActors, Profiles, Locations, Skills_Shared,
+    #   GuildHouse_Shared, Z_Shared): group strictly by (kind, table_order, field_order,
+    #   source_table, field_path) before record_group_key; regexes general->specific.
+    # - Table-sectioned catalogs: group strictly by (kind, table_order, source_table)
+    #   before record_group_key so each table header appears once while keeping sibling
+    #   fields (e.g. name + description) paired per record.
     for rel_path, items in items_by_file.items():
-        if rel_path.startswith(f"{UNITS_SUBDIR}/") or rel_path == SHARED_REL_PATH:
+        if is_field_sectioned_path(rel_path):
             items.sort(
                 key=lambda x: (
                     0 if x.kind == "literal" else (1 if x.kind == "pattern_rule" else 2),
                     x.field_order // 1000,
-                    _group_sort_key(x.record_group_key),
                     x.field_order,
+                    x.source_table,
+                    x.field_path,
+                    _group_sort_key(x.record_group_key),
                     len(x.decoded_jp),  # shorter/more general regexes first -> specific at bottom
                     x.decoded_jp,
                 )
@@ -615,6 +885,7 @@ def resolve_corpus_ownership(
                 key=lambda x: (
                     0 if x.kind == "literal" else 1,
                     x.field_order // 1000,
+                    x.source_table,
                     _group_sort_key(x.record_group_key),
                     x.field_order,
                     x.decoded_jp,

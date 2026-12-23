@@ -9,7 +9,9 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from mimi.glossary.staged import ActiveGlossaryV4
-from mimi.glossary.units import ResolvedUnitsSnapshot, parts as split_v4_unit_parts
+from mimi.glossary.units import ResolvedUnitsSnapshot
+from mimi.glossary.units import parts as split_v4_unit_parts
+
 from .text_utils import sanitize_filename
 
 _SKILL_COL_RE = re.compile(
@@ -18,8 +20,10 @@ _SKILL_COL_RE = re.compile(
 )
 _ACTION_COL_RE = re.compile(r"^(?:depend_)?action_\d+$")
 
-# Tables whose true single-unit entries consolidate into Text/0_MasterDB/Units/<stem>.txt
-UNIT_CONSOLIDATED_TABLES = frozenset(
+# Tables whose rows are owned by a playable unit at DB-extraction time (sets owner_scope and
+# primary_unit_id for unit-first workpack splitting and speaker voice attribution).
+# Export file destinations are decided independently in mimi.xuat.ownership.
+UNIT_OWNED_TABLES = frozenset(
     {
         "unit_data",
         "unit_profile",
@@ -31,6 +35,8 @@ UNIT_CONSOLIDATED_TABLES = frozenset(
         "skill_action",
     }
 )
+# Backward-compatible alias for callers still importing the legacy name.
+UNIT_CONSOLIDATED_TABLES = UNIT_OWNED_TABLES
 
 
 @dataclass(slots=True)
@@ -167,7 +173,7 @@ class RelationGraph:
             return links, "GLOBAL"
 
         unique_units = sorted({u for u, _ in links})
-        if table in UNIT_CONSOLIDATED_TABLES:
+        if table in UNIT_OWNED_TABLES:
             if len(unique_units) == 1:
                 return links, "SINGLE_UNIT"
             return links, "SHARED"
