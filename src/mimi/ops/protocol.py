@@ -463,7 +463,10 @@ def _mechanical_normalize(jp, answer, *, context="", is_skill=False, expected_al
         seg = parts[idx]
         if not seg:
             continue
-        seg = _JP_ELLIPSIS_RE.sub("...", seg)
+        seg = _JP_ELLIPSIS_RE.sub(
+            lambda m: "..." if len(m.group(0)) <= 2 else "..." * ((len(m.group(0)) + 1) // 2),
+            seg,
+        )
         seg = seg.translate(_FULLWIDTH_ASCII_MAP)
         if not is_skill:
             seg = _JP_DASH_RUN_RE.sub("\u2014", seg)
