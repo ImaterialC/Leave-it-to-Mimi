@@ -15,7 +15,6 @@ from mimi.config import MimiConfig
 from mimi.extract.readonly import (
     DatabaseSafetyError,
     load_full_kyouka_provenance,
-    open_readonly_sqlite,
     sha256_file,
 )
 
@@ -105,14 +104,6 @@ class SkillProvenanceError(DatabaseSafetyError):
         self.reason_code = reason_code
 
 
-class ExtendedSkillDbExtractGuardError(DatabaseSafetyError):
-    """Raised by the interim F-01 guard when ordinary extract/run targets a 20-slot derived DB."""
-
-    def __init__(self, message: str, *, detected_columns: dict[str, list[str]]) -> None:
-        super().__init__(message)
-        self.detected_columns = detected_columns
-
-
 @dataclass(slots=True)
 class SkillDbProvenance:
     derived_db_path: str
@@ -136,6 +127,9 @@ class SkillDbProvenance:
     unmapped_other_counts: dict[str, dict[str, int]] = field(default_factory=dict)
     ref_master_ignored: bool = False
     warnings: list[str] = field(default_factory=list)
+    optional_missing_tables: list[str] = field(default_factory=list)
+    optional_table_issues: dict[str, dict[str, Any]] = field(default_factory=dict)
+    partial_build: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -181,35 +175,6 @@ def detect_extended_skill_columns(conn: sqlite3.Connection) -> dict[str, list[st
     return found
 
 
-def assert_no_extended_skill_columns(conn: sqlite3.Connection, db_path: Path) -> None:
-    """Interim F-01 guard: reject ordinary extraction against a 20-slot/7-value derived DB."""
-    detected = detect_extended_skill_columns(conn)
-    if not detected:
-        return
-    summary = ", ".join(
-        f"{tbl} ({len(cols)} cols, e.g. {', '.join(cols[:3])})"
-        for tbl, cols in sorted(detected.items())
-    )
-    raise ExtendedSkillDbExtractGuardError(
-        f"Blocked ordinary extraction against extended 20-slot/7-value derived DB {db_path.name} "
-        f"(interim M-SKILL-01 F-01 guard): detected additive skill columns in {summary}. "
-        f"Ordinary extract/run is blocked until Slice 3 introduces explicit ordinary vs skill column "
-        f"policy; use 'mimi skill ...' for read-only skill analysis or point --derived-db to the "
-        f"pre-Slice-0 5-slot derived snapshot for ordinary extraction.",
-        detected_columns=detected,
-    )
-
-
-def guard_ordinary_extract_against_extended_skill_db(
-    db_path: Path,
-    *,
-    copy_snapshot: bool = False,
-) -> None:
-    """Pre-WorkspaceStore F-01 check so rejected CLI extract/run leaves mimi.db untouched."""
-    with open_readonly_sqlite(db_path, copy_snapshot=copy_snapshot) as conn:
-        assert_no_extended_skill_columns(conn, db_path)
-
-
 def validate_skill_derived_db(
     conn: sqlite3.Connection,
     db_path: Path,
@@ -252,8 +217,20 @@ def validate_skill_derived_db(
 
     # 2. Check Kyouka sparse unavailable_columns BEFORE classifying missing columns as stale 5-slot DB
     resolved_tables: dict[str, Any] = {}
-    if isinstance(prov, dict) and isinstance(prov.get("resolved_tables"), dict):
-        resolved_tables = prov["resolved_tables"]
+    opt_missing: list[str] = []
+    opt_issues: dict[str, dict[str, Any]] = {}
+    if isinstance(prov, dict):
+        if isinstance(prov.get("resolved_tables"), dict):
+            resolved_tables = prov["resolved_tables"]
+        raw_om = prov.get("optional_missing_tables")
+        if isinstance(raw_om, list):
+            opt_missing = sorted(str(x) for x in raw_om if isinstance(x, str) and x.strip())
+        raw_oi = prov.get("optional_table_issues")
+        if isinstance(raw_oi, dict):
+            opt_issues = {
+                str(k): dict(v) if isinstance(v, dict) else {"stage": "unknown", "reason": str(v)}
+                for k, v in sorted(raw_oi.items())
+            }
 
     unavailable_by_table: dict[str, list[str]] = {}
     for tbl in ("skill_data", "skill_action", "unit_skill_data"):
@@ -279,6 +256,12 @@ def validate_skill_derived_db(
             if "unit_skill_data_rf" in missing_tables
             else f"table 'unit_skill_data_rf' is missing column(s): {', '.join(rf_missing)}"
         )
+        rf_issue = opt_issues.get("unit_skill_data_rf")
+        if rf_issue:
+            detail += (
+                f" (Kyouka optional_table_issues: stage={rf_issue.get('stage', 'unknown')}, "
+                f"reason={rf_issue.get('reason', 'unknown')})"
+            )
         raise SkillProvenanceError(
             f"Derived DB {db_path.name} cannot provide RF-complete skill inventory because {detail}. "
             "Verify unit_skill_data_rf resolution in Kyouka (optional table in Kyouka, required by M-SKILL-01).",
@@ -349,7 +332,35 @@ def validate_skill_derived_db(
     application_version = str(prov.get("application_version") or "").strip()
     provider = str(prov.get("provider") or "").strip()
     raw_adapter_ver = prov.get("adapter_schema_version")
-    adapter_schema_version = int(raw_adapter_ver) if isinstance(raw_adapter_ver, int) else None
+    adapter_schema_version: int | None = None
+    if raw_adapter_ver is not None:
+        if isinstance(raw_adapter_ver, bool) or not isinstance(raw_adapter_ver, int):
+            raise SkillProvenanceError(
+                f"{prov_bundle['provenance_path'].name} has invalid adapter_schema_version: {raw_adapter_ver!r}.",
+                reason_code="UNSUPPORTED_ADAPTER_SCHEMA",
+            )
+        adapter_schema_version = int(raw_adapter_ver)
+        if adapter_schema_version < 2:
+            raise SkillProvenanceError(
+                f"{prov_bundle['provenance_path'].name} has unsupported adapter_schema_version={adapter_schema_version} "
+                "(expected 2 or 3).",
+                reason_code="UNSUPPORTED_ADAPTER_SCHEMA",
+            )
+        if adapter_schema_version > 3:
+            warnings.append(
+                f"Kyouka adapter_schema_version={adapter_schema_version} is newer than tested versions (2, 3)."
+            )
+
+    if opt_issues:
+        warnings.append(
+            f"Kyouka provenance reported {len(opt_issues)} optional_table_issues "
+            f"(non-skill tables do not block M-SKILL-01): {', '.join(sorted(opt_issues)[:10])}."
+        )
+    elif opt_missing:
+        warnings.append(
+            f"Kyouka provenance reported {len(opt_missing)} optional_missing_tables: "
+            f"{', '.join(opt_missing[:10])}."
+        )
 
     # Twin verification on required skill tables (unit_skill_data_rf is optional/non-twin-gated in Kyouka)
     twin_counts: dict[str, int] = {}
@@ -471,6 +482,9 @@ def validate_skill_derived_db(
         unmapped_other_counts=unmapped_other_counts,
         ref_master_ignored=ref_master_db_path is not None,
         warnings=warnings,
+        optional_missing_tables=opt_missing,
+        optional_table_issues=opt_issues,
+        partial_build=bool(opt_missing or opt_issues),
     )
 
 

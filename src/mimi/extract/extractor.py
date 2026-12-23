@@ -15,7 +15,7 @@ from mimi.glossary.validator import normalize_jp_key
 from mimi.progress import ProgressReporter, get_progress
 from mimi.xuat.lookup_forms import compute_four_forms
 
-from .readonly import load_kyouka_provenance, open_readonly_sqlite, sha256_file
+from .readonly import inspect_kyouka_provenance, load_kyouka_provenance, open_readonly_sqlite, sha256_file
 from .relations import _as_int, build_relation_graph
 from .text_utils import (
     compute_entry_id,
@@ -54,6 +54,7 @@ class ExtractResult:
     naming_report_json_path: str = ""
     naming_report_md_path: str = ""
     naming_summary: dict[str, Any] | None = None
+    preserved_optional_tables: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -70,6 +71,7 @@ class ExtractResult:
             "quarantined_non_jp": self.quarantined_non_jp,
             "quarantine_report_path": self.quarantine_report_path,
             "warnings": self.warnings,
+            "preserved_optional_tables": list(self.preserved_optional_tables),
             "glossary_profile": self.glossary_profile,
             "glossary_sha256": self.glossary_sha256,
             "resolved_units_sha256": self.resolved_units_sha256,
@@ -151,10 +153,21 @@ def extract_derived_db(
     resolved_snap = glossary.resolved_units
 
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    schema_ver = schema.get("schema_version")
+    if schema_ver not in (2, 3):
+        raise SchemaDriftError(
+            f"Unsupported extraction_schema.json schema_version={schema_ver!r}; expected 2 or 3."
+        )
     table_specs: dict[str, Any] = schema.get("tables", {})
     db_sha = sha256_file(derived_db_path)
+    prov_report = inspect_kyouka_provenance(derived_db_path, actual_sha256=db_sha)
     game_version, provenance = load_kyouka_provenance(derived_db_path)
-    warnings: list[str] = []
+    if prov_report.present:
+        provenance["cdb_provenance_summary"] = prov_report.to_summary_dict()
+        if not game_version:
+            game_version = prov_report.truth_version
+    warnings: list[str] = list(prov_report.warnings)
+    preserved_optional_tables: set[str] = set()
 
     ref_ctx = (
         open_readonly_sqlite(ref_master_db_path, copy_snapshot=True)
@@ -171,7 +184,17 @@ def extract_derived_db(
                 if tbl_name not in present_tables:
                     if spec.get("required"):
                         raise SchemaDriftError(f"Required table missing in derived DB: {tbl_name}")
-                    warnings.append(f"Optional table absent: {tbl_name}")
+                    preserved_optional_tables.add(tbl_name)
+                    skip_info = prov_report.skipped_optional_tables.get(tbl_name)
+                    if skip_info is not None:
+                        warnings.append(
+                            f"Preserved prior ACTIVE entries for Kyouka-skipped optional table "
+                            f"'{tbl_name}' (stage={skip_info['stage']}, reason={skip_info['reason']})"
+                        )
+                    else:
+                        warnings.append(
+                            f"Optional table absent from derived DB: {tbl_name} (prior entries preserved)"
+                        )
 
             with prog.stage("Building unit relation graph"):
                 graph = build_relation_graph(src_conn, glossary, ref_master_conn=ref_conn)
@@ -219,6 +242,8 @@ def extract_derived_db(
                                 needed_cols.add(ctx_col)
 
                     if not active_fields:
+                        if not spec.get("required"):
+                            preserved_optional_tables.add(tbl_name)
                         continue
                     tables_processed += 1
                     select_list = ", ".join(f'"{c}"' for c in sorted(needed_cols))
@@ -282,12 +307,17 @@ def extract_derived_db(
                                 if u.unit_name_en:
                                     ctx["unit_name_en"] = u.unit_name_en
                             if tbl_name == "skill_data":
-                                sid = int(row_dict["skill_id"])
-                                if sid in graph.skill_slots:
-                                    ctx["skill_slots"] = graph.skill_slots[sid]
+                                sid = _as_int(row_dict.get("skill_id"))
+                                if sid is not None:
+                                    if sid in graph.skill_slots:
+                                        ctx["skill_slots"] = graph.skill_slots[sid]
+                                    if sid in graph.enemy_skill_slots and sid not in graph.skill_owners:
+                                        ctx["enemy_skill_slots"] = sorted(graph.enemy_skill_slots[sid])
+                                        ctx["enemy_unit_ids"] = sorted(graph.enemy_skill_owners[sid])[:20]
+                                        ctx["is_enemy_only_skill"] = True
                             elif tbl_name == "skill_action":
-                                aid = int(row_dict["action_id"])
-                                if aid in graph.action_skills:
+                                aid = _as_int(row_dict.get("action_id"))
+                                if aid is not None and aid in graph.action_skills:
                                     ctx["skill_ids"] = sorted(graph.action_skills[aid])
 
                             export_mode = str(fspec.get("export_mode", "literal"))
@@ -396,6 +426,14 @@ def extract_derived_db(
         },
     }
     snapshot_provenance["naming_candidates"] = naming_summary
+    preserved_sorted = sorted(preserved_optional_tables)
+    snapshot_provenance["kyouka_optional_guard"] = {
+        "adapter_schema_version": prov_report.adapter_schema_version,
+        "provenance_present": prov_report.present,
+        "is_partial": prov_report.is_partial,
+        "skipped_optional_tables": dict(prov_report.skipped_optional_tables),
+        "preserved_optional_tables": preserved_sorted,
+    }
 
     now = utc_now_iso()
     new_entries = 0
@@ -450,10 +488,10 @@ def extract_derived_db(
             ],
         )
 
-        # Load prior entry hashes for delta classification
-        prior_map: dict[str, tuple[str, str]] = {
-            str(r["entry_id"]): (str(r["source_sha256"]), str(r["presence_status"]))
-            for r in conn.execute("SELECT entry_id, source_sha256, presence_status FROM entries").fetchall()
+        # Load prior entry hashes for delta classification (incl. source_table for optional-skip preservation)
+        prior_map: dict[str, tuple[str, str, str]] = {
+            str(r["entry_id"]): (str(r["source_table"]), str(r["source_sha256"]), str(r["presence_status"]))
+            for r in conn.execute("SELECT entry_id, source_table, source_sha256, presence_status FROM entries").fetchall()
         }
         prior_tl_status: dict[str, tuple[str, str]] = {
             str(r["entry_id"]): (str(r["source_sha256"]), str(r["status"]))
@@ -469,7 +507,7 @@ def extract_derived_db(
             prev = prior_map.get(eid)
             if prev is None:
                 new_entries += 1
-            elif prev[0] == row["source_sha256"]:
+            elif prev[1] == row["source_sha256"]:
                 unchanged_entries += 1
             else:
                 tl_info = prior_tl_status.get(eid)
@@ -518,11 +556,14 @@ def extract_derived_db(
                 stale_to_mark,
             )
 
-        # Mark entries absent from this snapshot as REMOVED
+        # Mark entries absent from this snapshot as REMOVED, NEVER mass-removing
+        # entries from optional tables skipped by Kyouka or absent in an older build.
         removed_ids = [
             (eid,)
-            for eid, (_, status) in prior_map.items()
-            if eid not in seen_ids and status == "ACTIVE"
+            for eid, (src_tbl, _sha, status) in prior_map.items()
+            if eid not in seen_ids
+            and status == "ACTIVE"
+            and src_tbl not in preserved_optional_tables
         ]
         if removed_ids:
             conn.executemany(
@@ -531,8 +572,16 @@ def extract_derived_db(
             )
             removed_entries = len(removed_ids)
 
-        # Refresh entry_unit_links for active entries
-        conn.execute("DELETE FROM entry_unit_links")
+        # Refresh entry_unit_links while keeping links for preserved optional tables intact
+        if not preserved_sorted:
+            conn.execute("DELETE FROM entry_unit_links")
+        else:
+            ph = ",".join("?" for _ in preserved_sorted)
+            conn.execute(
+                f"DELETE FROM entry_unit_links WHERE entry_id NOT IN "
+                f"(SELECT entry_id FROM entries WHERE presence_status = 'ACTIVE' AND source_table IN ({ph}))",
+                preserved_sorted,
+            )
         if extracted_links:
             conn.executemany(
                 "INSERT OR IGNORE INTO entry_unit_links(entry_id, unit_id, relation_type) VALUES (?, ?, ?)",
@@ -573,4 +622,5 @@ def extract_derived_db(
         naming_report_json_path=naming_report_json_path,
         naming_report_md_path=naming_report_md_path,
         naming_summary=naming_summary,
+        preserved_optional_tables=preserved_sorted,
     )

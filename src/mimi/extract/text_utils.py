@@ -51,7 +51,22 @@ def sha256_text(text: str) -> str:
 
 
 def format_record_key(pk_columns: list[str], values: list[Any]) -> str:
-    return ", ".join(f"{col}={val}" for col, val in zip(pk_columns, values, strict=True))
+    """Format single, composite, or string PKs deterministically in canonical column order."""
+    if not pk_columns:
+        raise ValueError("pk_columns must be non-empty")
+    parts: list[str] = []
+    for col, val in zip(pk_columns, values, strict=True):
+        if val is None or isinstance(val, bool):
+            raise ValueError(f"Invalid PK value {val!r} for column {col!r}")
+        if isinstance(val, (bytes, bytearray)):
+            raise ValueError(f"Binary PK value is not supported for column {col!r}")
+        text = str(val)
+        if not text or "\r" in text or "\n" in text:
+            raise ValueError(
+                f"Invalid PK value {val!r} for column {col!r}: empty or contains CR/LF"
+            )
+        parts.append(f"{col}={text}")
+    return ", ".join(parts)
 
 
 def decode_db_text(raw: str, *, decode_literal_newline: bool) -> str:

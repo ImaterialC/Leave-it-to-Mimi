@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "provider": "kyouka_derived",
   "tables": {
     "unit_data": {
@@ -1179,6 +1179,495 @@
           "export_mode": "literal",
           "field_order": 20,
           "context_columns": ["id", "effect_name"]
+        }
+      }
+    },
+    "enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 50,
+      "fields": {
+        "name_jp": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "global_column": "name",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "enemy_m_parts": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 60,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "enemy_tag_setting": {
+      "required": false,
+      "pk_columns": ["tag_id"],
+      "record_group_column": "tag_id",
+      "table_order": 70,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["tag_id"]
+        }
+      }
+    },
+    "tower_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 80,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "seven_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 90,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "labyrinth_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 100,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "invasion_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 110,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "hunt_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 120,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "zodiac_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 130,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "mirage_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 140,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "sre_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 150,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "mre_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 160,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "acn_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 170,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "empress_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["enemy_id"],
+      "record_group_column": "enemy_id",
+      "table_order": 180,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["enemy_id"]
+        }
+      }
+    },
+    "sekai_enemy_parameter": {
+      "required": false,
+      "pk_columns": ["sekai_enemy_id"],
+      "record_group_column": "sekai_enemy_id",
+      "table_order": 190,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sekai_enemy_id"]
+        }
+      }
+    },
+    "secret_dungeon_enemy_info": {
+      "required": false,
+      "pk_columns": ["floor_num", "dungeon_area_id"],
+      "table_order": 200,
+      "fields": {
+        "enemy_name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["floor_num", "dungeon_area_id"]
+        }
+      }
+    },
+    "hatsune_boss_extra_effect": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 210,
+      "fields": {
+        "detail": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "seven_boss_extra_effect": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 220,
+      "fields": {
+        "detail": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "environment_skill_detail": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 230,
+      "fields": {
+        "name": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "name"]
+        }
+      }
+    },
+    "labyrinth_skill_action_replace": {
+      "required": false,
+      "pk_columns": ["action_id"],
+      "record_group_column": "action_id",
+      "table_order": 240,
+      "fields": {
+        "description": {
+          "category": "Enemies",
+          "folder": "Enemies",
+          "file_stem": "Enemies",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["action_id"]
+        }
+      }
+    },
+    "spskill_label_data": {
+      "required": false,
+      "pk_columns": ["unit_id"],
+      "record_group_column": "unit_id",
+      "table_order": 90,
+      "fields": {
+        "normal_label_text": {
+          "category": "Skills",
+          "folder": "Skills",
+          "file_stem": "Skills",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["unit_id"]
+        },
+        "sp_label_text": {
+          "category": "Skills",
+          "folder": "Skills",
+          "file_stem": "Skills",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["unit_id", "normal_label_text"]
+        }
+      }
+    },
+    "quest_guide_skill_description": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 100,
+      "fields": {
+        "description": {
+          "category": "Skills",
+          "folder": "Skills",
+          "file_stem": "Skills",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "ailment_data": {
+      "required": false,
+      "pk_columns": ["ailment_id"],
+      "record_group_column": "ailment_id",
+      "table_order": 110,
+      "fields": {
+        "unknown_3": {
+          "category": "Skills",
+          "folder": "Skills",
+          "file_stem": "Skills",
+          "global_column": "ailment_name",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["ailment_id"]
+        }
+      }
+    },
+    "param_type": {
+      "required": false,
+      "pk_columns": ["parameter_type"],
+      "record_group_column": "parameter_type",
+      "table_order": 120,
+      "fields": {
+        "parameter_name": {
+          "category": "Skills",
+          "folder": "Skills",
+          "file_stem": "Skills",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["parameter_type"]
+        }
+      }
+    },
+    "team_skill_title": {
+      "required": false,
+      "pk_columns": ["title_id"],
+      "record_group_column": "title_id",
+      "table_order": 130,
+      "fields": {
+        "title_text": {
+          "category": "Skills",
+          "folder": "Skills",
+          "file_stem": "Skills",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["title_id"]
+        }
+      }
+    },
+    "talent_skill_title": {
+      "required": false,
+      "pk_columns": ["title_id"],
+      "record_group_column": "title_id",
+      "table_order": 140,
+      "fields": {
+        "title_text": {
+          "category": "Skills",
+          "folder": "Skills",
+          "file_stem": "Skills",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["title_id"]
         }
       }
     }
