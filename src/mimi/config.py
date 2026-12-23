@@ -9,13 +9,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from mimi.glossary.catalog import GLOSSARY_PROFILE_V4
+
 
 def repo_root() -> Path:
     """Return the Leave-it-to-Mimi project root directory."""
     return Path(__file__).resolve().parents[2]
 
-
-from mimi.glossary.catalog import GLOSSARY_PROFILE_V4
 
 SUPPORTED_GLOSSARY_PROFILES: tuple[str, ...] = (GLOSSARY_PROFILE_V4,)
 
