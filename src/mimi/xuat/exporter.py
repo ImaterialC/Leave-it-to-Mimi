@@ -39,9 +39,10 @@ from .codec import (
 from .lookup_forms import compute_four_forms
 from .ownership import (
     MANAGED_ROOT,
-    SHARED_REL_PATH,
+    SKILLS_SHARED_REL_PATH,
     UNITS_SUBDIR,
     OwnershipPlan,
+    is_field_sectioned_path,
     resolve_corpus_ownership,
 )
 from .patterns import PatternRule, build_skill_action_regex, load_pattern_rules
@@ -148,6 +149,15 @@ def _make_run_id() -> str:
         seq = _RUN_ID_SEQ
         ts = datetime.now(UTC).strftime("run_%Y%m%d_%H%M%S_%f")
     return f"{ts}_{seq:06d}"
+
+
+def _assert_unique_section_headers(rel_path: str, lines: list[str]) -> None:
+    seen: set[str] = set()
+    for line in lines:
+        if line.startswith("// --- ") and line.endswith(" ---"):
+            if line in seen:
+                raise RuntimeError(f"Duplicate section header {line!r} emitted in {rel_path}")
+            seen.add(line)
 
 
 def _build_skill_action_regex(jp: str, en: str) -> str | None:
@@ -382,12 +392,12 @@ def build_export_plans(
         seen_rules: set[str] = set()
         seen_literal_shas: set[str] = set()
         current_section = ""
-        is_catalog_file = not rel_path.startswith(f"{UNITS_SUBDIR}/") and rel_path != SHARED_REL_PATH
+        is_catalog_file = not is_field_sectioned_path(rel_path)
         exported_in_file = 0
         literal_buf_section = ""
         literal_buf: list[tuple[Any, str]] = []
 
-        def _flush_literal_section() -> None:
+        def _flush_literal_section(lines: list[str] = lines, is_catalog_file: bool = is_catalog_file) -> None:
             nonlocal current_section, literal_buf_section, literal_buf
             if not literal_buf:
                 literal_buf_section = ""
@@ -542,6 +552,7 @@ def build_export_plans(
 
         if exported_in_file == 0:
             continue
+        _assert_unique_section_headers(rel_path, lines)
         content = "\n".join(lines) + "\n"
         plans.append(
             ExportFilePlan(
@@ -556,7 +567,7 @@ def build_export_plans(
             )
         )
 
-    # Merge verified Mimi skill-effect rules into the SAME per-character Units/<Unit>.txt & Z_Shared.txt files
+    # Merge verified Mimi skill-effect rules into Units/<Unit>.txt & Skills_Shared.txt
     if skill_state is not None:
         from mimi.skill.workflow import compile_group_en_from_state_record
 
@@ -596,8 +607,8 @@ def build_export_plans(
                 scat = "Units"
             else:
                 suid = None
-                srel = SHARED_REL_PATH
-                scat = "Shared"
+                srel = SKILLS_SHARED_REL_PATH
+                scat = "Skills_Shared"
             ownership_plan.all_active_target_files.add(srel)
             if cat_filter is not None and scat not in cat_filter and "Skills" not in cat_filter and "SkillEffects" not in cat_filter:
                 continue
@@ -652,6 +663,7 @@ def build_export_plans(
 
             if added == 0:
                 continue
+            _assert_unique_section_headers(srel, lines_buf)
             content = "\n".join(lines_buf) + "\n"
             updated_plan = ExportFilePlan(
                 rel_path=srel,
