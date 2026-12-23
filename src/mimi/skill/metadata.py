@@ -1,7 +1,56 @@
 """Skill-action DB metadata extraction and empirically verified constant detection."""
 
-DURATION = {10: 4, 83: 3, 36: 5, 38: 3}
-RADIUS = {36: 7, 38: 5}
+from __future__ import annotations
+
+# Empirically verified action_type -> action_value_<N> duration (seconds) mapping
+# cross-checked against master_cdb_derived.db and PriconneRe-TL/Text/Character/*.txt.
+DURATION: dict[int, int] = {
+    6: 3,    # barrier (physical/magic nullify/absorb)
+    8: 3,    # speed up/down, stun, bind, freeze, paralyze, sleep, petrify
+    9: 3,    # DoT (poison, burn, curse, venom, hex)
+    10: 4,   # stat buff / debuff
+    11: 1,   # charm / confuse
+    12: 1,   # blind
+    13: 1,   # silence
+    20: 1,   # taunt
+    21: 1,   # invulnerability / physical or magic evasion
+    35: 3,   # mark / seal / stack state
+    36: 5,   # damage field
+    37: 5,   # heal field
+    38: 3,   # aura buff / debuff field
+    48: 5,   # HP / TP over-time regen
+    50: 4,   # channeling aura
+    59: 2,   # heal down
+    61: 1,   # fear / panic
+    71: 6,   # exemption death / revive on KO
+    72: 3,   # damage cut / damage reduction
+    79: 3,   # action-triggered DoT field
+    82: 1,   # debuff / ailment immunity
+    83: 3,   # additive action speed
+    95: 1,   # stealth
+    96: 3,   # TP regen field
+    99: 3,   # action speed field
+    100: 3,  # immobilize immunity
+    106: 3,  # cover / guard status
+    116: 1,  # obsession
+    123: 3,  # damage reduction state
+    124: 3,  # ally barrier cover
+    129: 2,  # delayed-conversion ailment (Phantom Pain / Kegare)
+    130: 1,  # harmony
+    132: 4,  # damage boost
+    134: 3,  # follow-up attack state
+}
+
+# Empirically verified field action_type -> action_value_<N> radius mapping.
+RADIUS: dict[int, int] = {
+    36: 7,   # damage field
+    37: 7,   # heal field
+    38: 5,   # aura buff / debuff field
+    96: 5,   # TP regen field
+    99: 5,   # action speed field
+}
+
+_FULL_BATTLEFIELD_RANGE = 2160
 
 
 def format_const_number(val: float) -> str:
@@ -119,12 +168,19 @@ def _extract_single_popup_facts(popup):
             if rad is not None and rad > 0:
                 fact["radius"] = rad
 
+        # Emit local AoE range only (omit full-screen 2160+, single-target reach, and field placement range).
         trange = _nonzero_num(params.get("target_range"))
-        if trange is not None and trange > 0:
+        tcount = _nonzero_num(params.get("target_count"))
+        if (
+            trange is not None
+            and 0 < trange < _FULL_BATTLEFIELD_RANGE
+            and fact["type"] not in RADIUS
+            and (tcount is None or tcount > 1)
+        ):
             fact["range"] = trange
-        tarea = _nonzero_num(params.get("target_area"))
-        if tarea is not None and tarea > 0:
-            fact["area"] = tarea
+            tarea = _nonzero_num(params.get("target_area"))
+            if tarea is not None and tarea > 0:
+                fact["area"] = tarea
 
         # Non-zero action_value_1..7 excluding already-labeled duration/radius slots
         used_val_idxs = {idx for idx in (dur_idx, rad_idx) if idx is not None}
@@ -155,7 +211,7 @@ def _extract_single_popup_facts(popup):
 def extract_skill_group_metadata(members):
     """Extract agreed non-zero DB metadata across all popups in a canonical lookup group.
 
-    Works across all 1,345 playable groups without hitting pilot_specs.OWNERS.
+    Works across all playable groups without hitting pilot_specs.OWNERS.
     Any field disputed across shared owners (e.g., differing cast times or timers) is omitted
     and recorded in ``omitted_disputed`` so shared rules never hardcode unit-specific numbers.
     """

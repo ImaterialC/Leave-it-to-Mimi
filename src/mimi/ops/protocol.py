@@ -139,10 +139,11 @@ object via `py -3.12 worker.py step _out.json` (or stdin `-`):
 SKILL_GUIDE_CORE = """## Skill Effects formatting (`pack_type: "skill_effects"`)
 
 Translate each skill popup into clean English battle-skill format:
-- If `cast_time` / `cast` is provided, start with `Cast time: <cast_time>s.` on line 1 (omit if not provided or listed in `omitted_disputed`). Use a single `\\n` (not `\\n\\n`) directly after `Cast time: <cast_time>s.` before a conditional heading (`Cast time: 1.05s.\\nIf ...:\\n►...`).
-- Prefix each effect bullet with `►` (one line per effect). Separate later conditional blocks from preceding `►` bullets with one blank line (`\\n\\nIf ...:\\n►...`).
-- Prefer standard PriconneRe-TL combat abbreviations: `P.DMG`, `M.DMG`, `P.ATK`, `M.ATK`, `P.DEF`, `M.DEF`, `P.CRIT`, `M.CRIT`.
-- Use `{1}`, `{2}`, ... ONLY for dynamic placeholders listed in `placeholders` / `ph` (keep ALL listed placeholders even if `actions[].const_value` shows a fixed DB value; NEVER write `$1` or `${1}`). Write folded constant numbers already literal in `jp_popup` and static numbers from `actions` / `act` (durations, radii, ranges) literally (e.g., `12s`, `300 range`).
+- If `cast_time` / `cast` is provided, start with `Cast time: <cast_time>s.` on line 1 (omit if absent or listed in `omitted_disputed`). Use a single newline after it before a conditional heading.
+- Prefix each effect with `► ` (exactly one space, one line per effect). Separate later If/On/While headings from preceding bullets with one blank line. Never prefix headings with ►.
+- Use third-person combat verbs: Deals, Boosts/Increases, Reduces, Restores, Deploys, Inflicts, Grants. Use own/self, never you/your or self's. Separate large numbers with commas (200,000).
+- Use `P.DMG`, `M.DMG`, `P.ATK`, `M.ATK`, `P.DEF`, `M.DEF`, `P.CRIT`, `M.CRIT`. Use canonical statuses: 誘惑 → Charm, 暗闇 → Blind, 呪い → Curse, 呪詛 → Hex, 火傷 → Burn, 毒 → Poison, 猛毒 → Venom, スタン → Stun, 束縛 → Bind.
+- Keep ALL listed `{1}`, `{2}`, ... placeholders; never write `$1` or `${1}`. Write folded constants literally. Whenever `actions` / `act` provides labeled duration, radius or AoE range outside `omitted_disputed`, always emit the exact value (for 18s, 300-radius field, within 600 range). Never say for a time or in range when a value is supplied.
 """
 SKILL_GUIDE = SKILL_GUIDE_CORE + """- Use `id` (not `entry_id`) in output objects: `{"id":"<ID>","en":"<English>"}`.
 """
@@ -182,6 +183,13 @@ BATCH_RULE = (
     "[[1]] verbatim, no [[words]]. 【】→[], ルピ→rupies, bg_name _→' - ', "
     "24h JST, small/medium/large/massive. step prints next, skip batch. "
     "Continue past holds to rem=0 (Ready for collection/Needs clarification)."
+)
+SKILL_BATCH_RULE = (
+    "Cast time: Xs.\\n (single newline), ►  bullets (1 space after ►), \\n\\n before later If/On/While: headings (never ► on headings). "
+    "Third-person verbs (Deals/Boosts/Reduces/Restores), own/self (never your/self's), commas (200,000), "
+    "P.DMG/M.DMG/P.ATK/M.ATK/P.DEF/M.DEF/P.CRIT/M.CRIT, 誘惑→Charm. "
+    "Always emit supplied act duration (for Xs), radius and AoE range (never vague 'for a time'/'in range'); "
+    "omit omitted_disputed. step prints next, skip batch; continue past holds to rem=0."
 )
 _PROTECTED_JOB_FILES = frozenset({
     "ASSIGNMENT.json", "README_WORKER.md", "WORKER_RULES.md",
@@ -514,6 +522,11 @@ def _mechanical_normalize(jp, answer, *, context="", is_skill=False, expected_al
         seg = _MULTI_HSPACE_RE.sub(" ", seg)
         parts[idx] = seg
     text = "".join(parts).strip()
+
+    if is_skill:
+        text = re.sub(r"^►[ \t]*((?:If|On|While)\b[^\n]*:)[ \t]*$", r"\1", text, flags=re.MULTILINE)
+        text = re.sub(r"^►[ \t]*(?=\S)", "► ", text, flags=re.MULTILINE)
+        text = re.sub(r"^(Cast time:[ \t]*[0-9.]+s\.)\n\n+", r"\1\n", text, flags=re.MULTILINE)
 
     # 3. Conservative dialogue-only trailing flair restoration (♪, ☆, ♡, and digit-free ★).
     if not is_skill and context == "dialogue" and type(jp) is str and jp.strip():
@@ -1314,7 +1327,7 @@ def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections,
         "batch", token, ptype, total_items,
         {"saved": counts["saved"], "held": counts["held"], "rem": counts["remaining"]},
     ]]
-    lines.append(["rule", BATCH_RULE])
+    lines.append(["rule", SKILL_BATCH_RULE if ptype == "skill_effects" else BATCH_RULE])
     if speakers:
         lines.append(["speakers", speakers])
     if tok_legend:
