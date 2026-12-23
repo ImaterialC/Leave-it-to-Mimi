@@ -11,21 +11,21 @@ from pathlib import Path
 
 import pytest
 
-from mimi.glossary.assignment import Assignment, FixNameResult, FinishResult
+from mimi.glossary.assignment import Assignment, FixNameResult
 from mimi.glossary.catalog import (
     CONTRACT_REVISION_V4,
     FILES,
     GLOSSARY_PROFILE_V4,
     SCHEMA_VERSION_V4,
+    GlossaryV4Error,
     compute_tree_sha256,
     domains,
-    read_manifest,
     rule_view,
 )
 from mimi.glossary.placeholder import GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4, load_active_glossary, stage_and_activate_glossary
-from mimi.glossary.units import ResolvedUnitsSnapshot, load_or_build_resolved_snapshot, resolve
-from mimi.ops.protocol import check_answer, _mechanical_normalize
+from mimi.glossary.units import ResolvedUnitsSnapshot, resolve
+from mimi.ops.protocol import _mechanical_normalize, check_answer
 
 
 def _write_json(path: Path, data: object) -> None:
@@ -298,6 +298,27 @@ def test_mechanical_normalize_edge_cases() -> None:
     assert "\u2500\u2500" in out and not changed
 
 
+def test_mechanical_normalize_preserves_tags_and_flair() -> None:
+    out, changed = _mechanical_normalize("文", "【Hello】\u00a0world ~♪ ★6 <b>Hi</b> ☆")
+    assert out == "[Hello] world ~♪ ★6 <b>Hi</b> ☆" and changed
+
+
+def test_global_quality_and_variant_normalization() -> None:
+    from mimi.extract.global_masterdb import _normalize_global_en, check_global_quality_exclusion
+
+    for jp, en, expected in [
+        ("デレマス", "(IM@S CG)", "(Deremas)"),
+        ("クリスマス", "(Holiday)", "(Christmas)"),
+        ("オーエド", "(Oedo)", "(Ooedo)"),
+    ]:
+        assert _normalize_global_en({"decoded_jp": jp}, en) == expected
+        assert _normalize_global_en({"decoded_jp": "別"}, en) == en
+    assert _normalize_global_en({"decoded_jp": "キメッ☆"}, "Ka-Pose! ☆\u00a0x") == "Ka-Pose! ☆ x"
+    for en in ("???????", "？？？？？？？"):
+        assert check_global_quality_exclusion("unit_profile", "catch_copy", "ホマレ", en) == "question_mark_placeholder"
+    assert check_global_quality_exclusion("unit_profile", "catch_copy", "？？？", "？？？") is None
+
+
 def test_protocol_check_answer_valid() -> None:
     """Test that valid placeholder tokens pass check_answer."""
     entry = {
@@ -328,7 +349,7 @@ def test_load_active_rejects_legacy_glossary_json(tmp_path: Path) -> None:
     gl = make_minimal_v4_glossary(tmp_path)
     _write_json(gl / "glossary.json", {"schema_version": 2})
     cache = tmp_path / "cache"
-    with pytest.raises(Exception):
+    with pytest.raises(GlossaryV4Error):
         stage_and_activate_glossary(gl, cache_dir=cache)
     (gl / "glossary.json").unlink()
 

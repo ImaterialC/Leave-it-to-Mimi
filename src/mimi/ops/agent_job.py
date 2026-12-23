@@ -309,7 +309,7 @@ conversion. Preserve extended dramatic ellipses (`…………` -> `......` / pr
 crushing long pauses to `...`). Verify actor/recipient/negation/numbers/conditions; never add
 `TL Note:` or dummy text.
 {skill_block}
-1. Run `py -3.12 worker.py batch` (JSON Lines; do NOT pipe to `jq`). Translate every slot `1..N`
+1. Run `py -3.12 worker.py batch` ONCE (JSON Lines; do NOT pipe to `jq`). Translate every slot `1..N`
 genuinely yourself in order. Hold any slot that requires guessing and keep going.
 
 2. Write `_out.json` as one UTF-8 JSON object covering every slot `1..N` exactly once:
@@ -318,13 +318,15 @@ genuinely yourself in order. Hold any slot that requires guessing and keep going
 3. Run `py -3.12 worker.py step _out.json` (or stdin `-`). `step` runs Mimi's built-in self-audit,
 saves checkpoints, and immediately prints `["ok",{{"confirmed":N,...}}]` followed by the next batch.
 Confirmation means ONLY exit 0 with `confirmed` == `N`. On error (exit 5), edit ONLY the failing
-key(s) in `_out.json` and retry once; if still genuinely blocked, move that slot to `"hold"`.
+key(s) in `_out.json` and retry once. If still genuinely blocked, move that slot to `"hold"` and resubmit.
+While `rem > 0`, repeat steps 2–3 using the next batch printed by `step`. NEVER call `batch` after
+`step`. Mid-job holds NEVER stop the loop. Finish only at `rem == 0`.
 
 4. Once `batch`/`step` reports `Ready for collection` (0 pending, 0 holds), run this exact final command
 (prefix with `& ` if running in PowerShell):
 `{apply_cmd}`
 Do NOT manually edit any files in PriconneRe-TL or other folders; only run that command.
 
-Stop without running `auto-collect-apply` on `Needs clarification` (holds), a real blocker/conflict,
+Stop without running `auto-collect-apply` on `Needs clarification` (0 pending, holds), a real blocker/conflict,
 or a session limit. Never edit inputs, overwrite answers, manually edit PriconneRe-TL,
 or retry unresolved holds. Report only final counts, stop reason, and (if applied) applied files/entries and Undo `run_id`."""

@@ -481,3 +481,79 @@ def test_auto_start_soft_entry_limit_stops_only_between_units() -> None:
     )
     assert [p["workpack_id"] for p in chosen] == ["u1a", "u1b"]
     assert units == [1]
+
+
+def test_interleave_keeps_skill_owners_together() -> None:
+    groups = {
+        "a": _fake_skill_group("a", 100101, "敵にダメージ"),
+        "b": _fake_skill_group("b", 100201, "味方を回復"),
+        "c": _fake_skill_group("c", 100301, "共有", shared_with=[100401]),
+        "d": _fake_skill_group("d", 100501, "残り"),
+    }
+    ordinary = [
+        {"workpack_id": "a1", "unit_id": 100101},
+        {"workpack_id": "a2", "unit_id": 100101},
+        {"workpack_id": "b1", "unit_id": 100201},
+    ]
+    packs, _ = auto_flow._interleave_agent_skills(
+        ordinary, {"groups": groups}, glossary=None, unit_ids=None,
+        priority_units=[], generation="test",
+    )
+    assert [p["workpack_id"] for p in packs if "pack_type" not in p] == ["a1", "a2", "b1"]
+    assert [p["entry_ids"] for p in packs if p.get("pack_type") == "skill_effects"] == [
+        ["a"], ["b"], ["d"], ["c"],
+    ]
+    assert packs[2]["entry_ids"] == ["a"]
+    assert packs[3]["workpack_id"] == "b1"
+
+
+def test_fresh_worker_rule_and_hold_progress(tmp_path: Path) -> None:
+    packet = _ord_packet("hold_p01", [_ord_entry(f"entry{i}", "おはよう") for i in range(65)])
+    worker = _write_v2_job(tmp_path / "job", [packet])
+    rows = [json.loads(line) for line in _run_worker(worker, "batch").stdout.splitlines()]
+    assert sum(row[0] == "rule" for row in rows) == 1
+    for index in range(2):
+        token, count = rows[0][1], rows[0][3]
+        payload = {"batch": token, "hold": {str(i): "Review" for i in range(1, count + 1)}}
+        result = _run_worker(worker, "step", "-", stdin_text=json.dumps(payload))
+        assert result.returncode == 0, result.stderr
+        rows = [json.loads(line) for line in result.stdout.splitlines()]
+        if index == 0:
+            assert rows[0][1]["next_printed"] is True
+            assert rows[1][0] == "batch"
+        assert not any(row[0] == "rule" for row in rows)
+        rows = rows[1:]
+    assert any(row[0] == "status" and row[2]["rem"] == 0 for row in rows)
+
+
+def test_wire_alias_errors_and_invented_brackets() -> None:
+    with pytest.raises(ValueError, match=r"Unknown token alias '\[\[2\]\]'") as exc:
+        protocol._expand_aliases("[[2]]", {"[[1]]": "[[G_M_1001]]"}, {"[[G_M_1001]]"})
+    assert "[[G_" not in str(exc.value)
+    assert protocol.has_unexpected_brackets("文", "[[Landosol]]")
+
+
+def test_skill_name_hints_use_nearest_current_rank() -> None:
+    import sqlite3
+    from contextlib import closing
+    from types import SimpleNamespace
+
+    from mimi.workpack.splitter import _skill_name_hints
+
+    with closing(sqlite3.connect(":memory:")) as conn:
+        conn.row_factory = sqlite3.Row
+        conn.executescript("""
+            CREATE TABLE entries (entry_id, decoded_jp, presence_status, source_table, field_path, source_sha256);
+            CREATE TABLE translations (entry_id, en_text, source_sha256, status);
+        """)
+        conn.executemany(
+            "INSERT INTO entries VALUES (?, ?, 'ACTIVE', 'skill_data', 'name', 'current')",
+            [("1", "技"), ("2", "技+"), ("3", "別")],
+        )
+        conn.executemany(
+            "INSERT INTO translations VALUES (?, ?, ?, 'REVIEWED')",
+            [("1", "Base", "current"), ("2", "Upgrade", "current"), ("3", "Stale", "old")],
+        )
+        rows = [{"source_table": "skill_data", "field_path": "name", "decoded_jp": jp}
+                for jp in ("技+", "技++", "別+")]
+        assert _skill_name_hints(SimpleNamespace(conn=conn), rows) == {"技+": "Base", "技++": "Upgrade"}

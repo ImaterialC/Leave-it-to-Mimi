@@ -52,11 +52,16 @@ from .text_utils import (
 
 GLOBAL_MASTERDB_ORIGIN = "global_masterdb"
 GLOBAL_IMPORT_META_KEY = "global_masterdb_last_import"
-GLOBAL_QUALITY_FILTER_VERSION = 1
+GLOBAL_QUALITY_FILTER_VERSION = 2
 GLOBAL_SOURCE_TAG_RE = re.compile(r"^global_master\.db_[A-Za-z0-9._-]+$")
 _YYYYMMDD_RE = re.compile(r"^\d{8}$")
 _WS_RUN_RE = re.compile(r"\s+")
 _ELLIPSIS_RUN_RE = re.compile(r"(?:\u2026+|\.{3,})")
+_GLOBAL_VARIANTS = (
+    ("デレマス", "(IM@S CG)", "(Deremas)"),
+    ("クリスマス", "(Holiday)", "(Christmas)"),
+    ("オーエド", "(Oedo)", "(Ooedo)"),
+)
 
 # Confirmed Global MasterDB quality exclusions (never blindly import defective Global rows):
 # 1. American 12-hour clock (a.m./p.m.) or UTC/US timezone-shifted schedules (must use 24h JST).
@@ -76,6 +81,8 @@ _GLOBAL_POPUP_NEWLINE_REQUIRED_FIELDS: frozenset[tuple[str, str]] = frozenset(
 # 3. Extended dramatic JP ellipses (4+ … chars) crushed by Global down to a single 3-dot ellipsis.
 _JP_EXTENDED_ELLIPSIS_RE = re.compile(r"\u2026{4,}")
 _EN_EXTENDED_ELLIPSIS_RE = re.compile(r"(?:\.{4,}|\u2026{2,})")
+# 4. Missing Global copy represented only by question marks.
+_QUESTION_MARKS_RE = re.compile(r"[?？][?？\s]*")
 
 
 def check_global_quality_exclusion(
@@ -87,6 +94,8 @@ def check_global_quality_exclusion(
     newline_strip: NewlineStripConfig | None = None,
 ) -> str | None:
     """Return a confirmed exclusion reason when a Global row must be skipped for AI translation."""
+    if _QUESTION_MARKS_RE.fullmatch(global_en.strip()) and not _QUESTION_MARKS_RE.fullmatch(live_jp.strip()):
+        return "question_mark_placeholder"
     if _GLOBAL_AMERICAN_TIME_RE.search(global_en):
         return "american_time_or_timezone"
     nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
@@ -274,7 +283,12 @@ def validate_global_translation(
     return len(errors) == 0, errors
 
 
-def _normalize_global_voice(entry: Mapping[str, Any], en_text: str) -> str:
+def _normalize_global_en(entry: Mapping[str, Any], en_text: str) -> str:
+    en_text = en_text.replace("\u00a0", " ")
+    jp = str(entry["decoded_jp"])
+    for trigger, old, new in _GLOBAL_VARIANTS:
+        if trigger in jp:
+            en_text = en_text.replace(old, new)
     if (
         str(entry.get("source_table") or "") == "unit_profile"
         and str(entry.get("field_path") or "") == "voice"
@@ -700,7 +714,7 @@ def import_global_masterdb(
 
             result.pk_candidates += 1
 
-            # Confirmed Global quality exclusions (American 12h/UTC times, bald navi popups, crushed extended ellipses).
+            # Exclude defective Global copy before shared-key propagation.
             q_reason = check_global_quality_exclusion(
                 tname,
                 fname,
@@ -743,7 +757,7 @@ def import_global_masterdb(
                         )
                         continue
 
-            norm_en = _normalize_global_voice(row, raw_en)
+            norm_en = _normalize_global_en(row, raw_en)
             pk_candidates.append((row, norm_en))
 
         if not pk_candidates:

@@ -95,6 +95,55 @@ def _select_agent_ordinary_packs(
     return chosen, chosen_units
 
 
+def _interleave_agent_skills(
+    ordinary: list[dict[str, Any]],
+    skill_state: dict[str, Any],
+    *,
+    glossary: ActiveGlossaryV4,
+    unit_ids: list[int] | None,
+    priority_units: list[int],
+    generation: str,
+) -> tuple[list[dict[str, Any]], dict[str, bytes]]:
+    """Keep owner boundaries intact even when the skill builder absorbs a small tail."""
+    ordinary_by_unit: dict[int | None, list[dict[str, Any]]] = {}
+    for pack in ordinary:
+        ordinary_by_unit.setdefault(pack.get("unit_id"), []).append(pack)
+
+    # Partition before packing. A finished skill packet can span several owners
+    # and its binding covers every group in it.
+    allowed = set(unit_ids or ())
+    skills_by_unit: dict[int | None, dict[str, Any]] = {}
+    for gid, group in skill_state["groups"].items():
+        if group.get("removed") or group.get("status") not in ("PENDING", "STALE"):
+            continue
+        owners = group.get("owner_units") or ()
+        if allowed and allowed.isdisjoint(owners):
+            continue
+        uid = int(owners[0]) if len(owners) == 1 else None
+        skills_by_unit.setdefault(uid, {})[gid] = group
+
+    # Match the splitter's priority order, including units with only skills left.
+    priority = set(priority_units)
+    units = ordinary_by_unit.keys() | skills_by_unit.keys()
+    ordered = sorted(units, key=lambda uid: (uid is None, uid not in priority, uid))
+    packs: list[dict[str, Any]] = []
+    packets: dict[str, bytes] = {}
+    for uid in ordered:
+        packs.extend(ordinary_by_unit.get(uid, ()))
+        if uid not in skills_by_unit:
+            continue
+        specs, raw = build_skill_workpacks(
+            {**skill_state, "groups": skills_by_unit[uid]},
+            glossary=glossary,
+            pack_size=AGENT_SKILL_PACK_SIZE,
+            absorb_tail=True,
+            generation_tag=generation,
+        )
+        packs.extend(specs)
+        packets.update(raw)
+    return packs, packets
+
+
 def _load_active_glossary(cfg: MimiConfig) -> ActiveGlossaryV4:
     return load_active_glossary(
         source_dir=cfg.resolved_glossary_dir,
@@ -430,7 +479,6 @@ def auto_start(
         in_progress_units = sorted(prog_uids)
 
     # 1. Ordinary packs from remaining Mimi-only delta (character-first when no category filter is set)
-    ord_unit_ids: list[int] = []
     if use_agent_unlimited:
         if want_ordinary:
             with WorkspaceStore(cfg.workspace_db_path) as store:
@@ -458,13 +506,6 @@ def auto_start(
                     gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
                         conn, cfg, glossary, identity, mode=mode,
                     )
-                seen_ouids: set[int] = set()
-                for p in ord_packs:
-                    if p.get("unit_id") is not None:
-                        ouid = int(p["unit_id"])
-                        if ouid not in seen_ouids:
-                            seen_ouids.add(ouid)
-                            ord_unit_ids.append(ouid)
                 generation_label = gen
                 selected_packs.extend(ord_packs)
                 selected_packets.update(ord_packets)
@@ -472,25 +513,21 @@ def auto_start(
 
         # 2. All pending skill effects (unbounded unless explicitly capped via --max-packs or config)
         if want_skills and sk_pending_count > 0:
-            skill_prio_units = (
-                list(dict.fromkeys([*in_progress_units, *ord_unit_ids])) or None
-                if unit_ids is None
-                else None
-            )
-            sk_specs, sk_packets = build_skill_workpacks(
-                skill_state,
-                glossary=glossary,
-                unit_ids=unit_ids,
-                priority_unit_ids=skill_prio_units,
-                max_entries=None,
-                max_packs=None,
-                pack_size=skill_pack_size,
-                absorb_tail=skill_absorb_tail,
-                generation_tag=generation_label,
-            )
-            selected_packs.extend(sk_specs)
+            if selected_packs:
+                selected_packs, sk_packets = _interleave_agent_skills(
+                    selected_packs, skill_state, glossary=glossary, unit_ids=unit_ids,
+                    priority_units=in_progress_units, generation=generation_label,
+                )
+            else:
+                selected_packs, sk_packets = build_skill_workpacks(
+                    skill_state, glossary=glossary, unit_ids=unit_ids,
+                    priority_unit_ids=in_progress_units or None,
+                    pack_size=skill_pack_size, absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
             selected_packets.update(sk_packets)
     else:
+        ord_unit_ids: list[int] = []
         if ord_quota > 0:
             entry_limit = ord_quota * initial_cap.split.max_entries_per_batch
             with WorkspaceStore(cfg.workspace_db_path) as store:
@@ -517,7 +554,7 @@ def auto_start(
                     gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
                         conn, cfg, glossary, identity, limit=ord_quota, mode=mode,
                     )
-                seen_ouids = set()
+                seen_ouids: set[int] = set()
                 for p in ord_packs:
                     if p.get("unit_id") is not None:
                         ouid = int(p["unit_id"])
