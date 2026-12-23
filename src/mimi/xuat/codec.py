@@ -305,7 +305,7 @@ def escape_xuat_field(text: str, *, is_key: bool) -> str:
         text = strip_dotnet_whitespace(text)
         if not text:
             raise XuatCodecError("XUAT key cannot be empty")
-        if text.startswith("//") or text.startswith("#") or _REGEX_PREFIX_RE.match(text):
+        if text.startswith("//") or _DIRECTIVE_RE.match(text) or _REGEX_PREFIX_RE.match(text):
             raise XuatCodecError(f"XUAT key starts with reserved prefix: {text[:16]!r}")
     if "//" in text:
         raise XuatCodecError("XUAT field contains '//' which TextHelper treats as an inline comment")
@@ -504,7 +504,7 @@ def parse_xuat_line(raw_line: str, line_no: int) -> XuatLine:
             directive_name=dm.group(1).lower(),
             directive_arg=dm.group(2).strip(),
         )
-    if stripped.startswith("#"):
+    if stripped.startswith("#") and find_unescaped_equals(line) <= 0:
         # Legacy section headers in PriconneRe-TL like ##Profile## or ##UB##
         return XuatLine(line_no=line_no, kind="comment", raw_line=line)
     if stripped.startswith("---") and stripped.endswith("---"):
