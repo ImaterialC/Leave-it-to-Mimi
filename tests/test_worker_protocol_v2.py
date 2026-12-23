@@ -440,7 +440,7 @@ def test_skill_tail_absorption_and_compact_act_stripping(tmp_path: Path) -> None
     rows = [json.loads(line) for line in proc.stdout.splitlines()]
     assert rows[0][2] == "skill_effects"
     assert rows[0][3] == 14  # 13/14-entry skill packs fit in one turn window
-    assert rows[1] == ["rule", protocol.BATCH_RULE]
+    assert rows[1] == ["rule", protocol.SKILL_BATCH_RULE]
     first_skill = rows[2][1]
     assert "act" in first_skill and "jp" not in first_skill["act"][0]
 
@@ -592,3 +592,69 @@ def test_skill_name_hints_use_nearest_current_rank() -> None:
         rows = [{"source_table": "skill_data", "field_path": "name", "decoded_jp": jp}
                 for jp in ("技+", "技++", "別+")]
         assert _skill_name_hints(SimpleNamespace(conn=conn), rows) == {"技+": "Base", "技++": "Upgrade"}
+
+def test_skill_format_normalization_and_metadata() -> None:
+    from mimi.skill.metadata import extract_skill_group_metadata
+    from mimi.skill.state import SKILL_METADATA_VERSION
+
+    answer = "Cast time: 1.05s.\n\n► If 30s remain:\n►Deals {1} damage.\n►   Restores TP."
+    normalized, changed = protocol._mechanical_normalize("", answer, is_skill=True)
+    assert changed
+    assert normalized == "Cast time: 1.05s.\nIf 30s remain:\n► Deals {1} damage.\n► Restores TP."
+    assert SKILL_METADATA_VERSION == 2
+    assert "for Xs" in protocol.SKILL_BATCH_RULE
+    assert protocol.SKILL_BATCH_RULE != protocol.BATCH_RULE
+
+    popup = {
+        "skill_cast_time": 1.05,
+        "occurrences": [
+            {"slot_index": 1, "visibility": "VISIBLE", "action_params": {
+                "action_type": 37, "action_value_5": 18, "action_value_7": 300,
+                "target_range": 600, "target_count": 3}},
+            {"slot_index": 2, "visibility": "VISIBLE", "action_params": {
+                "action_type": 8, "action_value_3": 2.5, "target_range": 600, "target_count": 3}},
+            {"slot_index": 3, "visibility": "VISIBLE", "action_params": {
+                "action_type": 1, "target_range": 2160, "target_count": 3}},
+        ],
+    }
+    actions = extract_skill_group_metadata([popup])["actions"]
+    assert actions[0]["duration"] == 18 and actions[0]["radius"] == 300
+    assert "range" not in actions[0]
+    assert actions[1]["duration"] == 2.5 and actions[1]["range"] == 600
+    assert "range" not in actions[2]
+
+def test_skill_metadata_version_refresh_preserves_verified(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+
+    from mimi.skill import state as skill_state
+
+    db = tmp_path / "source.db"
+    db.write_bytes(b"source")
+    state_file = tmp_path / "state.json"
+    gid = "sk_000000000001"
+    old_group = {
+        "group_id": gid, "group_content_sha256": "same", "status": "VERIFIED",
+        "origin": "test", "en_text": "Deals damage.", "actions": [],
+    }
+    state_file.write_text(json.dumps({
+        "schema_version": skill_state.STATE_SCHEMA_VERSION,
+        "constant_folding_version": skill_state.CONSTANT_FOLDING_VERSION,
+        "last_synced_db_sha256": skill_state.sha256_file(db),
+        "groups": {gid: old_group},
+    }), encoding="utf-8")
+    cfg = SimpleNamespace(derived_db_path=db, ref_master_db_path=None, resolved_glossary_dir=tmp_path / "missing")
+    inventory = SimpleNamespace(provenance=SimpleNamespace(truth_version=""), census={
+        "playable": {"playable_unit_count": 1, "assembly_status_counts": {}},
+    })
+    fresh = {"group_id": gid, "group_content_sha256": "same", "actions": [{"duration": 18}]}
+    monkeypatch.setattr(skill_state, "skill_state_path", lambda _: state_file)
+    monkeypatch.setattr(skill_state, "open_readonly_sqlite", lambda *_a, **_k: nullcontext(None))
+    monkeypatch.setattr(skill_state, "build_skill_inventory", lambda *_a, **_k: inventory)
+    monkeypatch.setattr(skill_state, "_group_ready_popups", lambda _: [fresh])
+    monkeypatch.setattr(skill_state, "_refresh_cached_skill_patterns", lambda _: False)
+    monkeypatch.setattr(skill_state, "recompute_skill_summary", lambda _: None)
+    result, changed = skill_state.sync_skill_state(cfg)
+    assert changed and result["metadata_version"] == skill_state.SKILL_METADATA_VERSION
+    assert result["groups"][gid]["status"] == "VERIFIED"
+    assert result["groups"][gid]["actions"] == [{"duration": 18}]

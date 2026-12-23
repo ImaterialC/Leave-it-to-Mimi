@@ -14,9 +14,9 @@ from typing import Any
 from mimi.config import MimiConfig, strip_lhs_newlines
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.global_masterdb import GLOBAL_MASTERDB_ORIGIN, validate_global_translation
+from mimi.extract.readonly import open_readonly_sqlite, sha256_file
 from mimi.glossary.placeholder import GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4
-from mimi.extract.readonly import open_readonly_sqlite, sha256_file
 from mimi.progress import ProgressReporter, get_progress
 from mimi.workpack.binding import is_protected_translation
 from mimi.workpack.validator import validate_translation
@@ -40,6 +40,7 @@ from .provenance import resolve_safe_skill_output_dir, write_json_atomic
 
 STATE_SCHEMA_VERSION = 1
 CONSTANT_FOLDING_VERSION = 1
+SKILL_METADATA_VERSION = 2
 BOOTSTRAP_ORIGIN = "mimi_managed_bootstrap"
 SKILL_STAMP_RE = re.compile(r"^//\s*mimi:sk=(sk_[0-9a-f]{12}):([0-9a-f]{16})\s*$")
 GLOBAL_ATTR_RE = re.compile(r"^//\s*\((global_master\.db_[A-Za-z0-9._-]+)\)\s*$")
@@ -589,6 +590,7 @@ def sync_skill_state(
         and existing is not None
         and existing.get("last_synced_db_sha256") == db_sha
         and existing.get("constant_folding_version") == CONSTANT_FOLDING_VERSION
+        and existing.get("metadata_version") == SKILL_METADATA_VERSION
         and existing.get("groups")
     ):
         refreshed = _refresh_cached_skill_patterns(existing)
@@ -846,6 +848,7 @@ def sync_skill_state(
     state: dict[str, Any] = {
         "schema_version": STATE_SCHEMA_VERSION,
         "constant_folding_version": CONSTANT_FOLDING_VERSION,
+        "metadata_version": SKILL_METADATA_VERSION,
         "last_synced_db_sha256": db_sha,
         "truth_version": truth_ver,
         "derived_db_path": str(cfg.derived_db_path),

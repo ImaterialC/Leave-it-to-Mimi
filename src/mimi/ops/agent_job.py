@@ -284,7 +284,8 @@ def prompt(run, worker, job_dir=None, *, pack_types=None, project_root=None):
         skill_block = (
             "\nSkill Effects rules (`skill_effects` batches):\n"
             "- If `cast` is provided, start with `Cast time: <cast>s.` on line 1 (omit if absent or in `omitted_disputed`); use single `\\n` after it before a conditional heading.\n"
-            "- Prefix each effect with `►` (one per line); separate later conditional blocks from prior `►` lines with one blank line (`\\n\\nIf ...:\\n►...`).\n"
+            "- Prefix each effect with `► ` (one space, one per line); separate later conditional blocks from prior `►` lines with one blank line (`\\n\\nIf ...:\\n► ...`).\n"
+            "- Use third-person combat verbs and own/self, never you/your or self’s. Always emit supplied `act` duration, radius and AoE range exactly; omit disputed values.\n"
             "- Use `P.DMG`, `M.DMG`, `P.ATK`, `M.ATK`, `P.DEF`, `M.DEF`, `P.CRIT`, `M.CRIT`.\n"
             "- Keep ALL listed `{1}`, `{2}`, ... placeholders (never `$1`/`${1}`); write folded constants and static `act` durations/radii/ranges literally.\n"
         )
