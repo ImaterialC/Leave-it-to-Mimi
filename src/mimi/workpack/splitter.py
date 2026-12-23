@@ -179,6 +179,40 @@ def _sanitize_v4_entry_context(ctx: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _skill_name_hints(store: WorkspaceStore, rows: list[dict[str, Any]]) -> dict[str, str]:
+    """Find the closest translated lower rank once per split, across skill records."""
+    upgrades = {
+        row["decoded_jp"]
+        for row in rows
+        if row["source_table"] == "skill_data" and row["field_path"] == "name"
+        and re.search(r"[^+]\+{1,2}\Z", row["decoded_jp"])
+    }
+    if not upgrades:
+        return {}
+
+    names = {
+        row["decoded_jp"]: row["en"]
+        for row in store.conn.execute(
+            """
+            SELECT e.decoded_jp, MIN(TRIM(t.en_text)) AS en
+            FROM entries e JOIN translations t ON t.entry_id = e.entry_id
+            WHERE e.presence_status = 'ACTIVE' AND e.source_table = 'skill_data' AND e.field_path = 'name'
+              AND t.source_sha256 = e.source_sha256
+              AND t.status IN ('SEEDED', 'DRAFT', 'REVIEWED', 'APPROVED')
+              AND TRIM(t.en_text) != ''
+            GROUP BY e.decoded_jp
+            HAVING COUNT(DISTINCT TRIM(t.en_text)) = 1
+            """
+        )
+    }
+    hints = {}
+    for jp in upgrades:
+        hint = names.get(jp[:-1]) or names.get(jp.rstrip("+"))
+        if hint:
+            hints[jp] = hint
+    return hints
+
+
 def _build_linked_binding(
     raw_row: dict[str, Any],
     *,
@@ -471,6 +505,7 @@ def split_workpacks(
             f"Skipped {skipped_skill_action_regex} skill_action_regex entry/entries (disabled by default)."
         )
 
+    skill_hints = _skill_name_hints(store, dedup_rows)
     rg_keys = {str(r["record_group_key"]) for r in dedup_rows if r.get("record_group_key")}
     sibling_en_by_group: dict[str, dict[str, str]] = defaultdict(dict)
     if rg_keys:
@@ -634,6 +669,10 @@ def split_workpacks(
                 ctx = _sanitize_v4_entry_context(raw_ctx if isinstance(raw_ctx, dict) else {})
                 if item.get("_multi_speaker_shared"):
                     ctx["_multi_speaker_shared"] = True
+                if item["source_table"] == "skill_data" and item["field_path"] == "name":
+                    hint = skill_hints.get(item["decoded_jp"])
+                    if hint:
+                        ctx["base_en"] = hint
                 rgk = str(item.get("record_group_key") or "")
                 sib_map = sibling_en_by_group.get(rgk)
                 if sib_map:

@@ -283,7 +283,9 @@ def project_packet(doc, linked, *, batch, resolved_units=None, rhs_newline_strip
             if rhs_strip_set and f"{src_table}.{item['field_path']}" in rhs_strip_set:
                 entry["strip_rhs_newlines"] = True
         ctx_obj = item.get("context") if isinstance(item.get("context"), dict) else {}
-        if src_table == "unit_comments":
+        if src_table == "skill_data" and item["field_path"] == "name" and ctx_obj.get("base_en"):
+            entry["base_en"] = ctx_obj["base_en"]
+        elif src_table == "unit_comments":
             ut = ctx_obj.get("use_type")
             if type(ut) is int and ut > 0:
                 entry["scene"] = _USE_TYPE_LABELS.get(ut, f"use_type={ut}")

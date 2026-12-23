@@ -42,6 +42,9 @@ NGUI = re.compile(
 )
 _STRUCTURED_CONTEXTS = frozenset({"ui", "profile", "unit_name", "skill_name", "item_name"})
 _FULLWIDTH_ASCII_MAP = str.maketrans({
+    "\u00a0": " ",
+    "\u3010": "[",
+    "\u3011": "]",
     "\u3000": " ",
     "\uff01": "!",
     "\uff1f": "?",
@@ -54,12 +57,12 @@ _FULLWIDTH_ASCII_MAP = str.maketrans({
 _JP_ELLIPSIS_RE = re.compile(r"\u2026+")
 _JP_DASH_RUN_RE = re.compile(r"[\u2500\u2014\u2015]{2,}")
 _MULTI_HSPACE_RE = re.compile(r"[ \t]{2,}")
+_FLAIR_SPACE_RE = re.compile(r"(?<=\S)[ \t]+([☆♪♡])")
 _CLOSING_TAG_END_RE = re.compile(r"(?:</[a-zA-Z]+>|\[-\]|\[/[bius]\])\s*$")
 _STAR_DIGIT_RE = re.compile(r"(?:[\d０-９]\s*★|★\s*[\d０-９])")
 _PROTECTED_NORM_SPLIT_RE = re.compile(
     r"("
-    r"\[\[G_(?:F|M|PL|IT|U)_\d{4,}(?::[a-z0-9_]+)?\]\]"
-    r"|\[\[\d+\]\]"
+    r"\[\[(?:[^\[\]]|\[(?!\[)|\](?!\]))*\]\]"
     r"|</?(?:color|b|i|size|material|quad)(?:(?:=|%3D)[^<>]+)?>"
     r"|\[(?:[0-9a-fA-F]{6}(?:,[0-9a-fA-F]{6})?|[0-9a-fA-F]{8}(?:,[0-9a-fA-F]{8})?|-|/?(?:b|i|u|s|sub|sup|c))\]"
     r"|\{(?:\d+|playername)\}"
@@ -164,6 +167,11 @@ submit one UTF-8 JSON object via `py -3.12 worker.py step _out.json` (or stdin):
 """
 MIXED_RULES = RULES + "\n" + SKILL_GUIDE
 MIXED_AGENT_RULES = AGENT_RULES + "\n" + SKILL_GUIDE_CORE
+BATCH_RULE = (
+    "[[1]] verbatim, no [[words]]. 【】→[], rupees→rupies, bg_name _→' - ', "
+    "24h JST, small/medium/large/massive. step prints next, skip batch. "
+    "Continue past holds to rem=0 (Ready for collection/Needs clarification)."
+)
 _PROTECTED_JOB_FILES = frozenset({
     "ASSIGNMENT.json", "README_WORKER.md", "WORKER_RULES.md",
     "PROMPT.txt", "worker.py", "check_bundle.py", ".worker.lock", ".worker.counts.json",
@@ -421,7 +429,24 @@ def _is_rhs_newline_strip_entry(entry, rhs_newline_strip_fields=None):
     return False
 
 
-def _check_v4_tokens(entry, answer):
+def has_unexpected_brackets(jp, answer):
+    """Expected glossary tokens and source literals both occur verbatim in JP."""
+    start = answer.find("[[")
+    while start >= 0:
+        end = answer.find("]]", start + 2)
+        if end < 0:
+            break
+        if answer[start:end + 2] not in jp:
+            return True
+        start = answer.find("[[", end + 2)
+    return False
+
+
+def _check_v4_tokens(entry, answer, *, protected=True):
+    if has_unexpected_brackets(entry["jp"], answer):
+        raise ValueError("Unexpected double brackets. Copy only source tokens and leave ordinary words unwrapped.")
+    if not protected:
+        return
     if LEGACY_TOKEN_LEAK_RE.search(answer):
         raise ValueError("Forbidden legacy/template token leak detected")
     expected_tokens = [m.group(0) for m in CANONICAL_TOKEN_RE.finditer(entry["jp"])]
@@ -429,7 +454,7 @@ def _check_v4_tokens(entry, answer):
     for m in ANY_GLOSSARY_BRACKET_RE.finditer(answer):
         tok = m.group(0)
         if not CANONICAL_TOKEN_RE.fullmatch(tok) or tok not in expected_set:
-            raise ValueError(f"Corrupted or unexpected glossary token {tok!r}")
+            raise ValueError("Corrupted or unexpected glossary token. Copy the source token verbatim.")
     found_tokens = [m.group(0) for m in CANONICAL_TOKEN_RE.finditer(answer)]
     ctx = str(entry.get("ctx") or "")
     if ctx in _STRUCTURED_CONTEXTS and Counter(found_tokens) != Counter(expected_tokens):
@@ -437,10 +462,6 @@ def _check_v4_tokens(entry, answer):
             f"Preserve exact glossary tokens in {ctx} entry "
             f"(expected {sorted(expected_tokens)}, got {sorted(found_tokens)})"
         )
-    raw_aliases = {m.group(0) for m in ALIAS_TOKEN_RE.finditer(entry["jp"])}
-    for m in ALIAS_TOKEN_RE.finditer(answer):
-        if m.group(0) not in raw_aliases:
-            raise ValueError(f"Unexpanded or stray alias token {m.group(0)!r}")
 
 
 def _mechanical_normalize(jp, answer, *, context="", is_skill=False, expected_aliases=None):
@@ -470,6 +491,7 @@ def _mechanical_normalize(jp, answer, *, context="", is_skill=False, expected_al
         seg = seg.translate(_FULLWIDTH_ASCII_MAP)
         if not is_skill:
             seg = _JP_DASH_RUN_RE.sub("\u2014", seg)
+        seg = _FLAIR_SPACE_RE.sub(r"\1", seg)
         seg = _MULTI_HSPACE_RE.sub(" ", seg)
         parts[idx] = seg
     text = "".join(parts).strip()
@@ -502,6 +524,7 @@ def check_answer(
 ):
     if type(answer) is not str or not answer.strip() or answer.strip() != answer or len(answer) > 65536:
         raise ValueError("Provide nonblank English without outer whitespace")
+    _check_v4_tokens(entry, answer, protected=protected)
     if protected:
         placeholders = [item for item in PLACEHOLDER.findall(answer) if item != "%%"]
         tags = [item.replace("%3D", "=") for item in UNITY.findall(answer)] + NGUI.findall(answer)
@@ -527,7 +550,6 @@ def check_answer(
             raise ValueError("Japanese characters remain in English translation")
         if TL_NOTE_RE.search(answer):
             raise ValueError("Translator note ('TL Note:') is forbidden")
-        _check_v4_tokens(entry, answer)
         dummy_reason = detect_dummy_translation(entry["jp"], answer)
         if dummy_reason is not None:
             raise ValueError(dummy_reason)
@@ -538,6 +560,8 @@ def check_answer(
 def check_skill_answer(entry, answer, meta, *, protected=False, glossary=None):
     if type(answer) is not str or not answer.strip() or answer.strip() != answer or len(answer) > 65536:
         raise ValueError("Provide nonblank English without outer whitespace")
+    if has_unexpected_brackets(entry.get("jp_popup", ""), answer):
+        raise ValueError("Unexpected double brackets in skill translation")
     if not protected:
         return None
     if JP_CHAR.search(answer):
@@ -1123,12 +1147,14 @@ def _apply_aliases(text, canon_to_alias):
     return CANONICAL_TOKEN_RE.sub(lambda m: canon_to_alias.get(m.group(0), m.group(0)), text)
 
 
-def _expand_aliases(answer, alias_to_canon, expected_canon_set):
+def _expand_aliases(answer, alias_to_canon, expected_canon_set, jp=""):
     if not alias_to_canon:
         return answer
     def _rep(m):
         alias = m.group(0)
         if alias not in alias_to_canon:
+            if alias in jp:
+                return alias
             raise ValueError(f"Unknown token alias {alias!r}")
         canon = alias_to_canon[alias]
         if canon not in expected_canon_set:
@@ -1199,6 +1225,8 @@ def _compact_ordinary_row(slot_idx, entry, defaults, window_siblings, rhs_strip_
         extra["tags"] = entry["tags"]
     if entry.get("repair"):
         extra["repair"] = entry["repair"]
+    if entry.get("base_en"):
+        extra["base_en"] = entry["base_en"]
     if entry.get("context_only"):
         kept_ctx = [
             sib for sib in entry["context_only"]
@@ -1613,7 +1641,7 @@ def _step_agent(root, job, results, saved_by_eid, saved_items, first_pending, pe
                 norm_count += 1
             try:
                 final_en = (
-                    _expand_aliases(norm_en, alias_to_canon, expected_canon_set)
+                    _expand_aliases(norm_en, alias_to_canon, expected_canon_set, jp_src)
                     if ptype == "ordinary" and alias_to_canon
                     else norm_en
                 )
@@ -1661,7 +1689,8 @@ def _step_agent(root, job, results, saved_by_eid, saved_items, first_pending, pe
         detail = "; ".join(errors[:5])
         if len(errors) > 5:
             detail += f" (+{len(errors) - 5} more)"
-        raise ValueError(detail)
+        # Validate canonical checkpoint text, but report errors in the worker's wire vocabulary.
+        raise ValueError(_apply_aliases(detail, canon_to_alias))
 
     batch_holds = len(hold_map)
     if not resuming_intent:
@@ -1985,12 +2014,16 @@ def main():
             if args.as_json:
                 sys.stdout.buffer.write(encode(res["json"]) + b"\n")
             else:
+                if res["json"]["status"] == "Pending":
+                    res["lines"].append(["rule", BATCH_RULE])
                 sys.stdout.buffer.write(b"".join(_jsonl_line_bytes(line) for line in res["lines"]))
         elif args.command == "step":
             res = agent(root, args)
             if args.as_json:
                 sys.stdout.buffer.write(encode({"ok": res["ok"], "next": res["next"]["json"]}) + b"\n")
             else:
+                if res["next"]["json"]["status"] == "Pending":
+                    res["ok"]["next_printed"] = True
                 out = _jsonl_line_bytes(["ok", res["ok"]]) + b"".join(
                     _jsonl_line_bytes(line) for line in res["next"]["lines"]
                 )
@@ -1998,7 +2031,11 @@ def main():
         else:
             sys.stdout.buffer.write(encode(agent(root, args)) + b"\n")
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        print(str(exc), file=sys.stderr)
+        message = str(exc)
+        if args.command == "step":
+            # Malformed payload fields can be echoed before a window's aliases are known.
+            message = ANY_GLOSSARY_BRACKET_RE.sub("<glossary token>", message)
+        print(message, file=sys.stderr)
         return 5
     return 0
 

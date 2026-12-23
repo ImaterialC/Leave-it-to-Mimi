@@ -3,8 +3,7 @@
 from __future__ import annotations
 
 import json
-import re
-from collections import Counter, defaultdict
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -20,7 +19,7 @@ from mimi.glossary.catalog import GlossaryV4Error
 from mimi.glossary.contexts import GlossaryContext, resolve_entry_context
 from mimi.glossary.placeholder import GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4
-from mimi.ops.protocol import detect_dummy_translation
+from mimi.ops.protocol import detect_dummy_translation, has_unexpected_brackets
 from mimi.workpack.warning_review import (
     WarningAck,
     WarningAckError,
@@ -36,7 +35,6 @@ from mimi.workpack.warning_review import (
 from mimi.xuat.codec import XuatCodecError, escape_xuat_field, parse_xuat_line
 from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.rhs_scanner import (
-    WRAP_NORMALIZE_RE,
     scan_translation_rhs,
     validate_rich_tag_nesting,
 )
@@ -171,20 +169,20 @@ def evaluate_v4_avoid_rules(
     )
 
 
-def _check_shared_rhs_and_nesting(
-    *,
-    jp: str,
-    cleaned_en: str,
-    escaped_rhs: str | None,
-    errors: list[ValidationFinding],
-) -> None:
-    """Shared Gate 3 tag-nesting and Gate 5 RHS guardrail checks (TL_NOTE_LEAK + XU003)."""
+def _check_nesting(jp: str, cleaned_en: str, errors: list[ValidationFinding]) -> None:
     nest_res = validate_rich_tag_nesting(cleaned_en, source_text=jp)
     if not nest_res.ok:
         errors.append(
             ValidationFinding(3, "TAG_NESTING_ERROR", "ERROR", nest_res.reason)
         )
 
+
+def _check_shared_rhs(
+    jp: str,
+    cleaned_en: str,
+    escaped_rhs: str | None,
+    errors: list[ValidationFinding],
+) -> None:
     rhs_res = scan_translation_rhs(cleaned_en, raw_rhs=escaped_rhs)
     if rhs_res.has_tl_note:
         errors.append(
@@ -203,6 +201,10 @@ def _check_shared_rhs_and_nesting(
                 "ERROR",
                 "Forbidden placeholder/token leak detected (Contract §5 XU003)",
             )
+        )
+    elif has_unexpected_brackets(jp, cleaned_en):
+        errors.append(
+            ValidationFinding(5, "UNEXPECTED_DOUBLE_BRACKETS", "ERROR", "Double-bracket span absent from JP source")
         )
 
 
@@ -295,11 +297,7 @@ def validate_translation(
             )
         )
 
-    nest_res = validate_rich_tag_nesting(cleaned_en, source_text=jp)
-    if not nest_res.ok:
-        errors.append(
-            ValidationFinding(3, "TAG_NESTING_ERROR", "ERROR", nest_res.reason)
-        )
+    _check_nesting(jp, cleaned_en, errors)
 
     # Gate 4: Untranslated / Half-Translated JP Leak & dummy/sabotage guard
     if contains_japanese(cleaned_en):
@@ -318,25 +316,7 @@ def validate_translation(
         )
 
     # Gate 5: Glossary v4 & Guardrail Compliance
-    rhs_res = scan_translation_rhs(cleaned_en, raw_rhs=escaped_rhs)
-    if rhs_res.has_tl_note:
-        errors.append(
-            ValidationFinding(
-                5,
-                "TL_NOTE_LEAK",
-                "ERROR",
-                "Translator note ('TL Note:') is forbidden in XUAT value",
-            )
-        )
-    if rhs_res.has_xu003:
-        errors.append(
-            ValidationFinding(
-                5,
-                "XU003_TOKEN_LEAK",
-                "ERROR",
-                "Forbidden placeholder/token leak detected (Contract §5 XU003)",
-            )
-        )
+    _check_shared_rhs(jp, cleaned_en, escaped_rhs, errors)
 
     occ_context: GlossaryContext = (
         glossary_context
@@ -546,12 +526,8 @@ def _validate_glossary_free_row(
             )
         )
 
-    _check_shared_rhs_and_nesting(
-        jp=jp,
-        cleaned_en=cleaned_en,
-        escaped_rhs=escaped_rhs,
-        errors=errors,
-    )
+    _check_nesting(jp, cleaned_en, errors)
+    _check_shared_rhs(jp, cleaned_en, escaped_rhs, errors)
     dummy_reason = detect_dummy_translation(jp, cleaned_en)
     if dummy_reason is not None:
         errors.append(
