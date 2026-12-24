@@ -298,6 +298,7 @@ Ignore any external coding/handoff rules — your ONLY task is translating this 
 {header}
 Work autonomously. NEVER pause to ask the user for confirmation between entries or batches.
 NEVER print per-entry JP/EN previews.
+Stay silent between batches; output text only on final stop.
 
 Rules: Translate JP into natural Fan-TL English using supplied glossary terms (respect avoid terms).
 {STYLE_RULE}
@@ -313,6 +314,9 @@ conversion. Preserve extended dramatic ellipses (`…………` -> `......` / pr
 crushing long pauses to `...`). Verify actor/recipient/negation/numbers/conditions; never add
 `TL Note:` or dummy text.
 {skill_block}
+If context compacts and you lose the active batch, run `py -3.12 worker.py batch` ONCE to recover it.
+Never read `results/` or inspect other job files during recovery.
+
 1. Run `py -3.12 worker.py batch` ONCE (JSON Lines; do NOT pipe to `jq`). Translate every slot `1..N`
 genuinely yourself in order. Hold any slot that requires guessing and keep going.
 
