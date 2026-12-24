@@ -52,7 +52,13 @@ _UNIT_COMMENT_FIELD = ("unit_data", "comment")
 _UNIT_PROFILE_NAME_FIELD = ("unit_profile", "unit_name")
 _UNIT_BG_NAME_FIELD = ("unit_background", "unit_name")
 _VOICE_FIELD = ("unit_profile", "voice")
-_LOCATION_FIELD = ("unit_background", "bg_name")
+_LOCATION_FIELDS = frozenset(
+    {
+        ("unit_background", "bg_name"),
+        ("worldmap", "name"),
+        ("content_map_data", "name"),
+    }
+)
 _GUILDHOUSE_FIELD = ("room_unit_comments", "description")
 _PROFILE_DEDICATED_FIELDS = frozenset(
     {
@@ -60,6 +66,8 @@ _PROFILE_DEDICATED_FIELDS = frozenset(
         ("unit_profile", "self_text"),
         ("unit_profile", "favorite"),
         ("unit_profile", "guild"),
+        ("guild", "guild_name"),
+        ("actual_unit_background", "unit_name_jp"),
         ("unit_profile", "race"),
         ("unit_profile", "age"),
         ("unit_profile", "weight"),
@@ -95,15 +103,6 @@ _ENEMY_TABLES = frozenset(
         "labyrinth_skill_action_replace",
     }
 )
-_SECONDARY_REF_TABLES = frozenset({"emblem_data", "tips", "dear_story_detail"})
-_SECONDARY_REF_FIELDS = frozenset(
-    {
-        ("event_navi_comment", "character_name"),
-        ("seven_navi_comment", "character_name"),
-        ("caravan_navi_comment", "character_name"),
-        ("caravan_buddy", "name"),
-    }
-)
 
 # Lower rank = higher authority when a single canonical key spans multiple tables/fields.
 _FIELD_AUTHORITY_RANK: dict[tuple[str, str], int] = {
@@ -133,8 +132,149 @@ _FIELD_AUTHORITY_RANK: dict[tuple[str, str], int] = {
     ("seven_navi_comment", "character_name"): 531,
     ("caravan_navi_comment", "character_name"): 532,
     ("caravan_buddy", "name"): 535,
+    ("navi_comment", "character_name"): 536,
+    ("login_bonus_detail", "character_name"): 537,
+    ("login_bonus_message_data", "character_name"): 538,
+    ("gacha_data", "pick_up_chara_text"): 539,
+    ("labyrinth_enter_guild", "guild_name"): 540,
+}
+# Gameplay catalogs can repeat core definitions (e.g. items in gacha odds) and
+# each other's text (e.g. Labyrinth and Invasion relics). Keep their priorities
+# distinct so a catalog-only collision has a single authoritative destination.
+_GAMEPLAY_TABLE_AUTHORITY_RANK: dict[str, int] = {
+    # Locations
+    "worldmap": 185,
+    "content_map_data": 186,
+    # Profiles
+    "guild": 187,
+    "actual_unit_background": 188,
+    "unit_profile_display_override": 189,
+    "character_love_rankup_text": 190,
+    "clanprofile_content": 191,
+    "myprofile_content": 192,
+    "profile_frame": 193,
+    "custom_mypage_group": 194,
+    "custom_mypage": 195,
+    "mypage_frame": 196,
+    "album_production_list": 197,
+    "album_voice_list": 198,
+    # Quests
+    "training_quest_data": 199,
+    "rarity_6_quest_data": 200,
+    "cooperation_quest_data": 201,
+    "story_quest_data": 202,
+    "travel_area_data": 203,
+    "travel_quest_data": 204,
+    "travel_ex_event_data": 205,
+    # Dungeon
+    "dungeon_area_data": 206,
+    "dungeon_area": 207,
+    "secret_dungeon_emblem_mission": 208,
+    # ClanBattle
+    "clan_battle_period": 209,
+    # Colosseum
+    "colosseum_mission_data": 210,
+    # DawnLabyrinth
+    "labyrinth_quest_data_display": 211,
+    "labyrinth_ex_quest_data_display": 212,
+    "labyrinth_difficulty_effect": 213,
+    "labyrinth_enhance_information": 214,
+    "labyrinth_enter_guild": 215,
+    "labyrinth_event": 216,
+    "labyrinth_event_choice": 217,
+    "labyrinth_event_effect_reward_empty": 218,
+    "labyrinth_relic": 219,
+    "labyrinth_relic_mark_effect": 220,
+    "labyrinth_summon_unit": 221,
+    "labyrinth_mission": 222,
+    # Dimension
+    "invasion_quest_data": 223,
+    "invasion_difficulty_effect": 224,
+    "invasion_relic": 225,
+    "invasion_relic_mark_effect": 226,
+    "invasion_mission_data": 227,
+    "mirage_floor_quest_display": 228,
+    "mirage_nemesis_area": 229,
+    "mirage_nemesis_quest_display": 230,
+    "mirage_battle_effect": 231,
+    "hunt_schedule": 232,
+    "hunt_quest_data": 233,
+    "hunt_battle_effect": 234,
+    "hunt_mission_data": 235,
+    "zodiac_area_setting": 236,
+    "zodiac_quest": 237,
+    "zodiac_quest_battle_effect": 238,
+    "zodiac_mission": 239,
+    # Dome
+    "dome_battle_effect": 240,
+    "dome_quest_challenge_data": 241,
+    "dome_mission_data": 242,
+    # TrialBattle
+    "trial_battle_category": 243,
+    "trial_battle_mission_data": 244,
+    # Byway
+    "byway_quest_data": 245,
+    "byway_story_detail": 246,
+    # Missions
+    "stationary_mission_data": 247,
+    "campaign_mission_data": 248,
+    "emblem_mission_data": 249,
+    "emblem_condition_description": 250,
+    "limited_mission_category": 251,
+    "limited_mission_group": 252,
+    "limited_mission_step": 253,
+    "limited_mission_detail": 254,
+    "limited_mission_label_setting": 255,
+    # BattlePass
+    "battlepass_season": 256,
+    "battlepass_mission": 257,
+    "battlepass_limited_mission": 258,
+    "season_pack": 259,
+    "season_pack_overwrite": 260,
+    # Music
+    "music_list": 261,
+    "music_content": 262,
+    # Gacha
+    "gacha_data": 263,
+    "ticket_gacha_data": 264,
+    "event_gacha_data": 265,
+    "prizegacha_sp_detail": 266,
+    "odds_name_data": 267,
+    # SystemUI
+    "content_release_data": 268,
+    "item_source_system_data": 269,
+    "preset_party_inactive_reason": 270,
+    "glossary_detail": 271,
+    "stamp": 272,
+    "vote_info": 273,
+    "shop_item_description": 274,
+    "gift_message": 275,
+    "serial_group_data": 276,
+    "serial_code_data": 277,
+    "room_exclusive_condition": 278,
+    "login_bonus_data": 279,
+    "birthday_login_bonus_data": 280,
+    "chara_fortune_schedule": 281,
+    "login_bonus_detail": 282,
+    "login_bonus_message_data": 283,
+    "navi_comment": 284,
+    "broadcast_schedule": 285,
+    # Caravan
+    "caravan_rival": 286,
+    "caravan_rival_minigame_list": 287,
+    # Secondary references and notifications
+    "unlock_unit_condition": 541,
+    "gacha_pickup": 542,
+    "zodiac_banner": 543,
+    "limited_mission_move_view": 544,
+    "limited_mission_reminder_unit": 545,
+    "room_item_announcement": 546,
+    "room_item_get_announcement": 547,
+    "event_reminder": 548,
+    "notif_data": 549,
 }
 _TABLE_AUTHORITY_RANK: dict[str, int] = {
+    **_GAMEPLAY_TABLE_AUTHORITY_RANK,
     "unit_data": 10,
     "unit_profile": 16,
     "unit_background": 25,
@@ -315,9 +455,8 @@ def _is_standard_roster_unit(unit_id: int) -> bool:
 
 
 def _is_secondary_ref_row(row: dict[str, Any]) -> bool:
-    tbl = str(row["source_table"])
-    fld = str(row["field_path"])
-    return tbl in _SECONDARY_REF_TABLES or (tbl, fld) in _SECONDARY_REF_FIELDS
+    # Tier 3 is shared by whole reference tables and mentions in primary tables.
+    return _row_authority_rank(row) >= 500
 
 
 def _row_authority_rank(row: dict[str, Any]) -> int:
@@ -403,9 +542,13 @@ def _row_matches_destination(row: dict[str, Any], rel_path: str) -> bool:
     if rel_path == VOICE_ACTORS_REL_PATH:
         return tf == _VOICE_FIELD
     if rel_path == PROFILES_REL_PATH:
-        return tf in _PROFILE_DEDICATED_FIELDS or tf == _UNIT_BG_NAME_FIELD
+        return (
+            tf in _PROFILE_DEDICATED_FIELDS
+            or tf == _UNIT_BG_NAME_FIELD
+            or row.get("category") == "Profiles"
+        )
     if rel_path == LOCATIONS_REL_PATH:
-        return tf == _LOCATION_FIELD
+        return tf in _LOCATION_FIELDS
     if rel_path == GUILDHOUSE_SHARED_REL_PATH:
         return tf == _GUILDHOUSE_FIELD
     if rel_path == SKILLS_SHARED_REL_PATH:
@@ -471,8 +614,18 @@ def _determine_key_destination(
         return VOICE_ACTORS_REL_PATH, "VoiceActors", None
     if tfs & _PROFILE_DEDICATED_FIELDS:
         return PROFILES_REL_PATH, "Profiles", None
-    if _LOCATION_FIELD in tfs:
+    if tfs & _LOCATION_FIELDS:
         return LOCATIONS_REL_PATH, "Locations", None
+
+    # Reuse an existing primary destination, including genuinely shared core
+    # keys. Otherwise the strongest catalog definition wins. Only narrow the
+    # routing scope here. Conflict checks still see every member of the key.
+    if len(rows) > 1 and any(table in _GAMEPLAY_TABLE_AUTHORITY_RANK for table, _ in tfs):
+        core_rows = [r for r in rows if r["source_table"] not in _GAMEPLAY_TABLE_AUTHORITY_RANK]
+        if any(not _is_secondary_ref_row(r) for r in core_rows):
+            rows = core_rows
+        else:
+            rows = [min(rows, key=_row_authority_rank)]
 
     # 3. GuildHouse comments (Option G2): single-unit stays in Units/, shared/unowned -> GuildHouse_Shared.txt.
     if _GUILDHOUSE_FIELD in tfs:
