@@ -514,6 +514,72 @@
       "requires_group1_dict": false,
       "enabled": true,
       "notes": "Covers 10 Seven Crowns Event Part 2 Quest N-N clear missions."
+    },
+    {
+      "rule_id": "bsm_parts_bonus_hp",
+      "kind": "sr",
+      "pattern": "^(.+)に<1>HP\\+([0-9]+)%$",
+      "replacement": "$1: <1>HP +${2}%",
+      "target_tables": ["bsm_parts_bonus"],
+      "target_fields": ["bsm_parts_bonus.description"],
+      "requires_group1_dict": true,
+      "enabled": true,
+      "notes": "Covers 1,092 BSM parts HP bonus rows (100% group-1 match against bsm_parts.name); preserves <1> stat icon token."
+    },
+    {
+      "rule_id": "bsm_parts_bonus_atk",
+      "kind": "sr",
+      "pattern": "^(.+)に<0>攻撃力\\+([0-9]+)%$",
+      "replacement": "$1: <0>ATK +${2}%",
+      "target_tables": ["bsm_parts_bonus"],
+      "target_fields": ["bsm_parts_bonus.description"],
+      "requires_group1_dict": true,
+      "enabled": true,
+      "notes": "Covers 455 BSM parts ATK bonus rows (100% group-1 match against bsm_parts.name); preserves <0> stat icon token."
+    },
+    {
+      "rule_id": "minigame_total_score_pt",
+      "kind": "r",
+      "pattern": "^累計スコアを([0-9]+)pt 獲得しよう$",
+      "replacement": "Earn a total score of ${1} pt",
+      "target_tables": ["asm_memory_gauge", "nbb_score_reward", "taq_rewards"],
+      "target_fields": ["asm_memory_gauge.completion_detail", "nbb_score_reward.detail", "taq_rewards.mission_detail"],
+      "requires_group1_dict": false,
+      "enabled": true,
+      "notes": "Covers cumulative point-score reward milestones across asm_memory_gauge, nbb_score_reward, and taq_rewards."
+    },
+    {
+      "rule_id": "minigame_total_score_plain",
+      "kind": "r",
+      "pattern": "^スコアを累計で([0-9]+)獲得しよう$",
+      "replacement": "Achieve a total score of ${1}",
+      "target_tables": ["sjr_reward", "ttk_reward", "srt_reward", "pkb_reward", "kmk_reward"],
+      "target_fields": ["sjr_reward.mission_detail", "ttk_reward.mission_detail", "srt_reward.mission_detail", "pkb_reward.mission_detail", "kmk_reward.mission_detail"],
+      "requires_group1_dict": false,
+      "enabled": true,
+      "notes": "Covers cumulative numeric-score reward milestones across SJR, TTK, SRT, PKB, and KMK minigames."
+    },
+    {
+      "rule_id": "minigame_archive_unlock",
+      "kind": "r",
+      "pattern": "^アーカイブを([0-9]+)%（([2-9]|[1-9][0-9]+)問）解放しよう$",
+      "replacement": "Unlock ${1}% of the Archive (${2} questions)",
+      "target_tables": ["asm_archive_completion_reward", "taq_completion_rewards"],
+      "target_fields": ["asm_archive_completion_reward.completion_detail", "taq_completion_rewards.mission_detail"],
+      "requires_group1_dict": false,
+      "enabled": true,
+      "notes": "Covers Archive completion milestones across ASM and TAQ quiz minigames; plural-safe (>= 2 questions)."
+    },
+    {
+      "rule_id": "bsm_mission_bp_total",
+      "kind": "r",
+      "pattern": "^バトルポイントを累計([2-9]|[1-9][0-9]+)pt獲得しよう$",
+      "replacement": "Earn a total of ${1} Battle Points",
+      "target_tables": ["bsm_mission"],
+      "target_fields": ["bsm_mission.description"],
+      "requires_group1_dict": false,
+      "enabled": true,
+      "notes": "Covers cumulative Battle Point missions in bsm_mission; plural-safe (>= 2)."
     }
   ]
 }

@@ -53,6 +53,15 @@ DEFAULT_GLOBAL_EXCLUDE_FIELDS: tuple[str, ...] = (
     "mre_navi_comment.character_name",
     "empress_sfc_navi_comment.character_name",
     "sfc_navi_comment.character_name",
+    "bsm_chara.name",
+    "bsm_navi_comment.character_name",
+    "kmk_navi_comment.character_name",
+    "nbb_navi_comment.character_name",
+    "obtent_navi_comment.character_name",
+    "pkb_batter_condition.name",
+    "pkb_navi_comment.character_name",
+    "ttk_navi_comment.character_name",
+    "srt_panel.detail_text",
 )
 # Fields whose embedded \n / \n\n breaks must never be stripped (PriconneBossDescFixup Rev 3 invariant).
 BOSS_DESC_NEWLINE_PROTECTED_FIELDS: frozenset[str] = frozenset(

@@ -49,6 +49,7 @@ _UNIT_CATEGORY_PRIORITY: dict[str, int] = {
     "HomeScreen": 3,
     "GuildHouse": 4,
 }
+_LOW_PRIORITY_CATEGORIES: frozenset[str] = frozenset({"Minigames", "Minigames_Quiz"})
 
 
 @dataclass(slots=True)
@@ -543,8 +544,9 @@ def split_workpacks(
 
     def _group_bucket_sort_key(grp_key: tuple[str, int | None, str]) -> tuple[Any, ...]:
         cat, uid, grp_label = grp_key
+        low_prio = 1 if cat in _LOW_PRIORITY_CATEGORIES else 0
         if not unit_first:
-            return (cat, grp_label)
+            return (low_prio, cat, grp_label)
         if uid is not None:
             return (
                 0,
@@ -554,7 +556,7 @@ def split_workpacks(
                 cat,
                 grp_label,
             )
-        return (1, 0, 0, 0, cat, grp_label)
+        return (2 if low_prio else 1, 0, 0, 0, cat, grp_label)
 
     all_groups: list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]] = []
     for grp_key in sorted(bundles_by_group.keys(), key=_group_bucket_sort_key):
