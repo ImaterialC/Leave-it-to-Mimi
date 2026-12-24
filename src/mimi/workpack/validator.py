@@ -48,6 +48,8 @@ _NON_DIALOGUE_CARAVAN_TABLES = frozenset(
         "caravan_treasure",
         "caravan_event_effect",
         "caravan_rival_bonus",
+        "caravan_rival",
+        "caravan_rival_minigame_list",
     }
 )
 _DEFAULT_ACK_REASON = "Acknowledged via approve --ack-warnings"
@@ -393,7 +395,8 @@ def validate_translation(
     nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
     if not nl_cfg.should_strip_rhs(source_table, field_path):
         lines = cleaned_en.split("\n")
-        is_dialogue = (
+        # Mixed catalogs such as DawnLabyrinth also contain individual spoken lines.
+        is_dialogue = occ_context == "dialogue" or (
             category in _DIALOGUE_CATEGORIES
             and source_table not in _NON_DIALOGUE_CARAVAN_TABLES
         )

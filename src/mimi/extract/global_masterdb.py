@@ -52,7 +52,7 @@ from .text_utils import (
 
 GLOBAL_MASTERDB_ORIGIN = "global_masterdb"
 GLOBAL_IMPORT_META_KEY = "global_masterdb_last_import"
-GLOBAL_QUALITY_FILTER_VERSION = 4
+GLOBAL_QUALITY_FILTER_VERSION = 5
 GLOBAL_SOURCE_TAG_RE = re.compile(r"^global_master\.db_[A-Za-z0-9._-]+$")
 _YYYYMMDD_RE = re.compile(r"^\d{8}$")
 _WS_RUN_RE = re.compile(r"\s+")
@@ -75,6 +75,9 @@ _GLOBAL_POPUP_NEWLINE_REQUIRED_FIELDS: frozenset[tuple[str, str]] = frozenset(
         ("event_navi_comment", "description"),
         ("seven_navi_comment", "description"),
         ("caravan_navi_comment", "description"),
+        ("navi_comment", "description"),
+        ("login_bonus_detail", "description"),
+        ("login_bonus_message_data", "message"),
     }
 )
 # 3. Extended dramatic JP ellipses (4+ … chars) crushed by Global down to a single 3-dot ellipsis.
