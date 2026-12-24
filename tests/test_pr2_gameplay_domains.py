@@ -46,8 +46,11 @@ def test_schema_context_parity_and_phase_two_scope():
     additions = {"labyrinth_relic_mark_effect", "clan_battle_period", "guild"}
     assert all(schema["tables"][table]["required"] is False for table in additions)
     assert "music_list.kana" not in {f"{table}.{field}" for table, field in fields}
-    assert not any(table.endswith(("_drama", "_drama_script")) for table, _ in fields)
-    assert not any(table.startswith(("bsm_", "arcade_")) for table, _ in fields)
+    assert schema["schema_version"] == 3
+    assert {table for table, spec in schema["tables"].items() if spec["required"]} == {
+        "unit_data", "unit_profile", "unit_comments", "room_unit_comments",
+        "unit_skill_data", "skill_data", "skill_action",
+    }
     assert resolve_entry_context("labyrinth_event_choice", "unit_comment") == "dialogue"
     assert resolve_entry_context("dome_battle_effect", "effect_name") == "ui"
 

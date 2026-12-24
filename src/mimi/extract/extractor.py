@@ -290,6 +290,17 @@ def extract_derived_db(
                                     }
                                 )
                                 continue
+                            if bool(fspec.get("exclude_single_char_jp", False)) and len(decoded.strip()) <= 1:
+                                quarantined.append(
+                                    {
+                                        "table": tbl_name,
+                                        "record_key": record_key,
+                                        "field": field_name,
+                                        "reason": "single_char_quiz_choice",
+                                        "value": decoded,
+                                    }
+                                )
+                                continue
                             entry_id = compute_entry_id(tbl_name, record_key, field_name)
                             source_sha = sha256_text(decoded)
                             key_collapsed_sha = compute_four_forms(decoded).trimmed_collapsed_sha

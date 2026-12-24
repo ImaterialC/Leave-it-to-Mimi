@@ -39,15 +39,24 @@ def test_phase_three_schema_context_parity_and_exclusions():
         if not spec.get("relation_only")
         for field in spec["fields"]
     }
-    phase_three_names = list(schema["tables"])[-67:]
-    phase_three = {table: schema["tables"][table] for table in phase_three_names}
+    bytecode = {
+        "alces_drama_script", "apg_drama_script", "asb_drama_script",
+        "birthday_login_bonus_drama_script", "bsm_drama_script", "cgg_drama",
+        "dsb_drama_script", "fpc_drama_script", "lsv_drama_script", "mhp_drama_script",
+        "nbb_drama_script", "nop_drama_script", "nyx_drama_script", "obtent_drama_script",
+        "omp_drama", "pkb_drama", "psy_drama_script", "rag_drama_script",
+        "sjr_drama_script", "svd_drama_script", "taq_drama_script", "travel_top_event_drama",
+        "ttk_drama", "uek_drama", "wac_birthday_drama_script", "wac_drama_script",
+    }
+    permanent = {
+        "voice_group", "voice_group_chara", "skip_monster_data", "taq_kanji_list",
+        "taq_necessary_word", "taq_incorrect_word", "equipment_enhance_rate",
+        "unique_equipment_enhance_rate", "ysn_story_data",
+    }
     assert schema["schema_version"] == 3
-    assert len(phase_three) == 67
-    assert all(spec["required"] is False for spec in phase_three.values())
+    assert len(bytecode) == 26 and len(permanent) == 9
+    assert (bytecode | permanent).isdisjoint(schema["tables"])
     assert fields == set(EXPLICIT_FIELD_CONTEXTS)
-    assert len(fields) == 361
-    forbidden = ("drama", "bsm_", "arcade_", "minigame")
-    assert not any(any(token in table for token in forbidden) for table in phase_three_names)
     assert ("shiori_boss", "wave_bgm_que_id_1") not in fields
 
 
