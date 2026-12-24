@@ -14,6 +14,7 @@ from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.glossary.validator import normalize_jp_key
 from mimi.progress import ProgressReporter, get_progress
 from mimi.xuat.lookup_forms import compute_four_forms
+from mimi.xuat.patterns import TEMPLATE_REGEX_BLOCKED_TABLES
 
 from .readonly import inspect_kyouka_provenance, load_kyouka_provenance, open_readonly_sqlite, sha256_file
 from .relations import _as_int, build_relation_graph
@@ -323,6 +324,16 @@ def extract_derived_db(
                             export_mode = str(fspec.get("export_mode", "literal"))
                             if export_mode == "skill_action_regex" and not placeholders:
                                 export_mode = "literal"
+                            elif export_mode == "template_regex":
+                                if tbl_name in TEMPLATE_REGEX_BLOCKED_TABLES:
+                                    raise SchemaDriftError(
+                                        f"Forbidden export_mode='template_regex' on protected table {tbl_name}.{field_name}"
+                                    )
+                                if not any(
+                                    len(p) >= 3 and p[0] == "{" and p[-1] == "}" and p[1:-1].isdigit()
+                                    for p in placeholders
+                                ):
+                                    export_mode = "literal"
 
                             raw_uid = (
                                 _as_int(row_dict.get("unit_id"))
@@ -425,6 +436,7 @@ def extract_derived_db(
             "unresolved_sources": len(resolved_snap.unresolved_sources),
         },
     }
+    snapshot_provenance["extraction_schema_sha256"] = sha256_file(schema_path)
     snapshot_provenance["naming_candidates"] = naming_summary
     preserved_sorted = sorted(preserved_optional_tables)
     snapshot_provenance["kyouka_optional_guard"] = {

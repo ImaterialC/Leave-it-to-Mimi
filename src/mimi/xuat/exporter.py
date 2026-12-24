@@ -47,7 +47,13 @@ from .ownership import (
     is_field_sectioned_path,
     resolve_corpus_ownership,
 )
-from .patterns import PatternRule, build_skill_action_regex, load_pattern_rules
+from .patterns import (
+    PatternRule,
+    build_skill_action_regex,
+    build_template_regex,
+    load_pattern_rules,
+    load_template_regex_field_specs,
+)
 from .rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
 
 _SQLITE_IN_CHUNK_SIZE = 500
@@ -218,6 +224,7 @@ def build_export_plans(
     newline_strip: NewlineStripConfig | None = None,
     defer_manual_review_names: bool = False,
     skill_state_path: Path | None = None,
+    extraction_schema_path: Path | None = None,
 ) -> tuple[list[ExportFilePlan], int, list[str], OwnershipPlan]:
     """Compile eligible translations from mimi.db into deterministic Text/0_MasterDB/ plans.
 
@@ -251,6 +258,7 @@ def build_export_plans(
     nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
     lhs_strip_fields = set(nl_cfg.lhs_fields) if nl_cfg.enabled else set()
     rhs_strip_fields = set(nl_cfg.rhs_fields) if nl_cfg.enabled else set()
+    template_regex_specs = load_template_regex_field_specs(extraction_schema_path)
 
     ownership_plan = resolve_corpus_ownership(
         store=store,
@@ -299,7 +307,7 @@ def build_export_plans(
         if uid_filter is not None and uid not in uid_filter:
             continue
         for item in items:
-            if item.kind in ("literal", "skill_action_regex"):
+            if item.kind in ("literal", "skill_action_regex", "template_regex"):
                 selected_entry_ids.update(item.entry_ids)
 
     # Chunk IN (...) queries to stay safely below SQLite's bind-parameter limit on full exports.
@@ -507,6 +515,47 @@ def build_export_plans(
                         lines.append("")
                     lines.append(f"// --- {section} ---")
                     current_section = section
+                lines.append(rule_line)
+                exported_in_file += 1
+                continue
+
+            if item.kind == "template_regex":
+                _flush_literal_section()
+                tr_kind, tr_cap = template_regex_specs.get(
+                    (item.source_table, item.field_path), ("r", "auto")
+                )
+                rule_line = build_template_regex(
+                    item.decoded_jp,
+                    item.en_text,
+                    kind=tr_kind,
+                    capture_mode=tr_cap,
+                    verify_dotnet=verify_dotnet,
+                )
+                if not rule_line:
+                    skipped_codec += 1
+                    warnings.append(f"Template regex skip: {item.decoded_jp[:40]!r}")
+                    continue
+                if rule_line in seen_rules:
+                    continue
+                seen_rules.add(rule_line)
+                _check_item_validation_json(rel_path, item.entry_ids)
+                _check_output_guards(
+                    rel_path,
+                    tuple(item.entry_ids),
+                    en_text=item.en_text,
+                    rule_line=rule_line,
+                    source_text=item.decoded_jp,
+                )
+                section = f"{item.source_table}.{item.field_path} (template regex)"
+                if section != current_section:
+                    if current_section:
+                        lines.append("")
+                    lines.append(f"// --- {section} ---")
+                    current_section = section
+                if item.global_source_tag:
+                    lines.append(f"// ({item.global_source_tag})")
+                if item.entry_ids and item.source_sha256:
+                    lines.append(f"// mimi:tr={item.entry_ids[0][:16]}:{item.source_sha256[:16]}")
                 lines.append(rule_line)
                 exported_in_file += 1
                 continue
@@ -804,6 +853,7 @@ def export_translations(
     newline_strip: NewlineStripConfig | None = None,
     defer_manual_review_names: bool = False,
     skill_state_path: Path | None = None,
+    extraction_schema_path: Path | None = None,
     skip_unmanaged_scan: bool = False,
     progress: ProgressReporter | None = None,
 ) -> ExportResult:
@@ -837,6 +887,7 @@ def export_translations(
         newline_strip=newline_strip,
         defer_manual_review_names=defer_manual_review_names,
         skill_state_path=skill_state_path,
+        extraction_schema_path=extraction_schema_path,
     )
     run_id = _make_run_id()
     total_entries = sum(p.entry_count for p in plans)

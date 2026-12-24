@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -151,6 +152,7 @@ def diff_effective_maps(
     """Compute effective-translation delta between before and after XUAT load states."""
     newly_translated = 0
     removed_keys = 0
+    covered_by_regex_keys = 0
     value_changed = 0
     winner_moved_to_managed = 0
     winner_moved_from_managed = 0
@@ -158,10 +160,38 @@ def diff_effective_maps(
     still_shadowed_conflicting = 0
     changed_samples: list[dict[str, Any]] = []
     removed_key_samples: list[dict[str, Any]] = []
+    covered_by_regex_samples: list[dict[str, Any]] = []
     shadowed_samples: list[dict[str, Any]] = []
+
+    compiled_after_regexes: list[tuple[str, str, str, re.Pattern[str]]] = []
+    for reg_key, (rkind, _rep, win_rel, _win_ln) in after.registered_regexes.items():
+        pat = reg_key.split(":", 1)[1] if ":" in reg_key else reg_key
+        try:
+            compiled_after_regexes.append((rkind, pat, win_rel, re.compile(pat)))
+        except re.error:
+            continue
 
     for sha, (before_val, before_rel, _before_ln, jp_key) in before.collapsed_map.items():
         if sha not in after.collapsed_map:
+            matched_rx = None
+            for rkind, pat, win_rel, rx in compiled_after_regexes:
+                if rx.search(jp_key):
+                    matched_rx = (rkind, pat, win_rel)
+                    break
+            if matched_rx is not None:
+                covered_by_regex_keys += 1
+                if len(covered_by_regex_samples) < 25:
+                    covered_by_regex_samples.append(
+                        {
+                            "jp": jp_key[:60],
+                            "before_en": before_val[:60],
+                            "before_file": before_rel,
+                            "regex_kind": matched_rx[0],
+                            "regex_pattern": matched_rx[1][:60],
+                            "regex_file": matched_rx[2],
+                        }
+                    )
+                continue
             removed_keys += 1
             if len(removed_key_samples) < 25:
                 removed_key_samples.append(
@@ -236,6 +266,7 @@ def diff_effective_maps(
         "effective_keys_after": len(after.collapsed_map),
         "newly_translated_keys": newly_translated,
         "removed_keys": removed_keys,
+        "covered_by_regex_keys": covered_by_regex_keys,
         "effective_value_changes": value_changed,
         "winner_moved_to_managed": winner_moved_to_managed,
         "winner_moved_from_managed": winner_moved_from_managed,
@@ -245,6 +276,7 @@ def diff_effective_maps(
         "managed_regexes_blocked": managed_regexes_blocked[:25],
         "value_change_samples": changed_samples,
         "removed_key_samples": removed_key_samples,
+        "covered_by_regex_samples": covered_by_regex_samples,
         "shadowed_samples": shadowed_samples,
         "unsupported_coverage": {
             "scoped_entries_skipped": after.skipped_scoped_entries,

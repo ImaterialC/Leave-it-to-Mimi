@@ -23,6 +23,11 @@ from mimi.workpack.validator import validate_translation
 from mimi.xuat.codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
 from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.ownership import MANAGED_ROOT
+from mimi.xuat.patterns import (
+    compile_template_regex_pattern,
+    load_template_regex_field_specs,
+    template_regex_replacement_to_en,
+)
 
 from . import collisions, dotnet
 from .assembly import assemble_skill_popup
@@ -43,6 +48,7 @@ CONSTANT_FOLDING_VERSION = 1
 SKILL_METADATA_VERSION = 2
 BOOTSTRAP_ORIGIN = "mimi_managed_bootstrap"
 SKILL_STAMP_RE = re.compile(r"^//\s*mimi:sk=(sk_[0-9a-f]{12}):([0-9a-f]{16})\s*$")
+TEMPLATE_STAMP_RE = re.compile(r"^//\s*mimi:tr=([0-9a-f]{16}):([0-9a-f]{16})\s*$")
 GLOBAL_ATTR_RE = re.compile(r"^//\s*\((global_master\.db_[A-Za-z0-9._-]+)\)\s*$")
 SECTION_HEADER_RE = re.compile(r"^//\s*---\s+.+\s+---\s*$")
 _NUM_CHAR_RE = re.compile(collisions.NUM)
@@ -910,9 +916,13 @@ def bootstrap_from_managed_tree(
 
     prog = get_progress(progress)
 
-    # Index active ordinary entries by key_collapsed_sha (plus LHS-stripped sha when configured)
+    # Index active ordinary entries by key_collapsed_sha (plus LHS-stripped sha when configured),
+    # and template_regex entries by // mimi:tr= stamp and compiled (kind, pattern).
     entries_by_ksha: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    tr_by_stamp: dict[tuple[str, str], list[tuple[dict[str, Any], list[str]]]] = defaultdict(list)
+    tr_by_pattern: dict[tuple[str, str], list[tuple[dict[str, Any], list[str]]]] = defaultdict(list)
     if bootstrap_ordinary:
+        tr_field_specs = load_template_regex_field_specs(cfg.extraction_schema_path)
         sa_lit_filter = (
             ""
             if cfg.include_skill_action_literals
@@ -931,6 +941,17 @@ def bootstrap_from_managed_tree(
         ).fetchall():
             row = dict(r)
             raw_jp = str(row["decoded_jp"])
+            if str(row.get("export_mode") or "literal") == "template_regex":
+                tr_kind, tr_cap = tr_field_specs.get(
+                    (str(row["source_table"]), str(row["field_path"])), ("r", "auto")
+                )
+                compiled_tr = compile_template_regex_pattern(raw_jp, capture_mode=tr_cap)
+                if compiled_tr is not None:
+                    tr_pat, tr_slots, _ = compiled_tr
+                    tr_by_pattern[(tr_kind, tr_pat)].append((row, tr_slots))
+                    stamp_key = (str(row["entry_id"])[:16], str(row["source_sha256"])[:16])
+                    tr_by_stamp[stamp_key].append((row, tr_slots))
+                continue
             ksha = str(row["key_collapsed_sha"]) or compute_four_forms(raw_jp).trimmed_collapsed_sha
             entries_by_ksha[ksha].append(row)
             if cfg.newline_strip.should_strip_lhs(str(row["source_table"]), str(row["field_path"])):
@@ -982,6 +1003,8 @@ def bootstrap_from_managed_tree(
             file_sha = hashlib.sha256(raw_bytes).hexdigest()
             active_entries_in_file = 0
             pending_stamp: tuple[str, str] | None = None
+            pending_tr_stamp: tuple[str, str] | None = None
+            pending_tr_global_tag = ""
             active_global_tag = ""
 
             for idx, line in enumerate(lines, start=1):
@@ -989,19 +1012,31 @@ def bootstrap_from_managed_tree(
                 if SECTION_HEADER_RE.match(stripped):
                     active_global_tag = ""
                     pending_stamp = None
+                    pending_tr_stamp = None
+                    pending_tr_global_tag = ""
                     continue
                 m_global = GLOBAL_ATTR_RE.match(stripped)
                 if m_global:
                     active_global_tag = m_global.group(1)
+                    pending_tr_global_tag = active_global_tag
                     pending_stamp = None
                     continue
                 m_stamp = SKILL_STAMP_RE.match(stripped)
                 if m_stamp:
                     pending_stamp = (m_stamp.group(1), m_stamp.group(2))
+                    pending_tr_stamp = None
+                    pending_tr_global_tag = ""
+                    continue
+                m_tr_stamp = TEMPLATE_STAMP_RE.match(stripped)
+                if m_tr_stamp:
+                    pending_tr_stamp = (m_tr_stamp.group(1), m_tr_stamp.group(2))
+                    pending_stamp = None
                     continue
                 parsed = parse_xuat_line(line, idx)
                 if parsed.kind == "entry":
                     pending_stamp = None
+                    pending_tr_stamp = None
+                    pending_tr_global_tag = ""
                     active_entries_in_file += 1
                     if not bootstrap_ordinary:
                         continue
@@ -1072,7 +1107,84 @@ def bootstrap_from_managed_tree(
                 elif parsed.kind == "regex":
                     active_entries_in_file += 1
                     stamp_used = pending_stamp
+                    tr_stamp_used = pending_tr_stamp
+                    tr_global_used = pending_tr_global_tag
                     pending_stamp = None
+                    pending_tr_stamp = None
+                    pending_tr_global_tag = ""
+
+                    matched_tr: list[tuple[dict[str, Any], list[str]]] = []
+                    if bootstrap_ordinary:
+                        if tr_stamp_used is not None and tr_stamp_used in tr_by_stamp:
+                            matched_tr = tr_by_stamp[tr_stamp_used]
+                        elif (parsed.regex_kind, parsed.decoded_key) in tr_by_pattern:
+                            matched_tr = tr_by_pattern[(parsed.regex_kind, parsed.decoded_key)]
+                    if matched_tr:
+                        for entry, slot_order in matched_tr:
+                            en_val = template_regex_replacement_to_en(parsed.decoded_value, slot_order).strip()
+                            if not en_val:
+                                continue
+                            tl_st = str(entry["tl_status"])
+                            tl_or = str(entry["tl_origin"])
+                            if is_protected_translation(
+                                tl_st,
+                                tl_or,
+                                source_sha256=str(entry["tl_source_sha256"]),
+                                entry_source_sha256=str(entry["source_sha256"]),
+                            ):
+                                continue
+                            if (
+                                tl_st in ("REVIEWED", "APPROVED")
+                                and tl_or not in ("seed", "")
+                                and str(entry["tl_source_sha256"]) == str(entry["source_sha256"])
+                            ):
+                                continue
+                            if tr_global_used:
+                                g_ok, _g_errs = validate_global_translation(
+                                    entry,
+                                    en_val,
+                                    expected_source_sha=str(entry["source_sha256"]),
+                                )
+                                if g_ok:
+                                    val_meta = {
+                                        "ok": True,
+                                        "source": GLOBAL_MASTERDB_ORIGIN,
+                                        "source_tag": tr_global_used,
+                                        "gate5_status": "skipped_global",
+                                        "bootstrapped": True,
+                                    }
+                                    ordinary_writes.append(
+                                        (
+                                            entry,
+                                            en_val,
+                                            val_meta,
+                                            GLOBAL_MASTERDB_ORIGIN,
+                                            f"{tr_global_used}:bootstrap:{rel}",
+                                            rel,
+                                        )
+                                    )
+                                else:
+                                    counts["ordinary_skipped"] += 1
+                            else:
+                                vres = validate_translation(
+                                    entry=entry,
+                                    en_text=en_val,
+                                    glossary=glossary,
+                                    val_config=cfg.validation,
+                                    newline_strip=cfg.newline_strip,
+                                    store=store,
+                                    expected_source_sha=str(entry["source_sha256"]),
+                                    engine=v4_engine,
+                                    ack_warnings=False,
+                                )
+                                if vres.ok and not vres.soft_flags:
+                                    ordinary_writes.append(
+                                        (entry, en_val, vres.to_dict(), BOOTSTRAP_ORIGIN, rel, rel)
+                                    )
+                                else:
+                                    counts["ordinary_skipped"] += 1
+                        continue
+
                     if not bootstrap_skills or parsed.regex_kind != "r":
                         continue
                     matched_groups = groups_by_pattern.get(parsed.decoded_key, [])
@@ -1090,6 +1202,8 @@ def bootstrap_from_managed_tree(
                             candidate_skills[gid] = (g, en_candidate, stamp_ok)
                 elif stripped and not stripped.startswith("//"):
                     pending_stamp = None
+                    pending_tr_stamp = None
+                    pending_tr_global_tag = ""
 
             # Register verified Mimi-header file in managed_files if table currently lacks it
             cat = str(header.get("category") or "Managed")

@@ -294,7 +294,7 @@ class WorkspaceStore:
         if commit:
             self._conn.commit()
 
-    def get_status_summary(self) -> dict[str, Any]:
+    def get_status_summary(self, *, covered_entry_ids: set[str] | None = None) -> dict[str, Any]:
         snap = self.latest_snapshot()
         entry_totals = {
             r["presence_status"]: r["cnt"]
@@ -366,6 +366,7 @@ class WorkspaceStore:
             "archived_lines": archived_counts,
             "active_archive_runs": active_runs,
             "workpacks": workpack_counts,
+            "pattern_covered": len(covered_entry_ids) if covered_entry_ids else 0,
         }
 
 
@@ -374,6 +375,7 @@ def compute_ordinary_mimi_delta(
     *,
     is_v3: bool = False,
     include_skill_action_literals: bool = False,
+    covered_entry_ids: set[str] | None = None,
 ) -> dict[str, Any]:
     """Compute exact ordinary-text delta counting ONLY Mimi-generated translations as done.
 
@@ -403,7 +405,9 @@ def compute_ordinary_mimi_delta(
         """
     ).fetchall()
 
+    covered_set = covered_entry_ids or set()
     done_by_mimi = 0
+    pattern_covered = 0
     pending = 0
     flagged = 0
     stale = 0
@@ -413,6 +417,9 @@ def compute_ordinary_mimi_delta(
     pending_by_category: dict[str, int] = {}
 
     for r in rows:
+        if str(r["entry_id"]) in covered_set:
+            pattern_covered += 1
+            continue
         tl_status = str(r["tl_status"])
         tl_origin = str(r["tl_origin"])
         tl_sha = str(r["tl_source_sha256"])
@@ -455,8 +462,9 @@ def compute_ordinary_mimi_delta(
             seeded_ignored += 1
 
     return {
-        "total_ordinary": done_by_mimi + pending,
+        "total_ordinary": done_by_mimi + pending + pattern_covered,
         "done_by_mimi": done_by_mimi,
+        "pattern_covered": pattern_covered,
         "pending": pending,
         "flagged": flagged,
         "stale": stale,
