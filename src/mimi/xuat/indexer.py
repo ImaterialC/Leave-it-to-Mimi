@@ -34,6 +34,7 @@ from mimi.workpack.warning_review import (
     save_warning_ack,
 )
 
+from .boss_desc import format_boss_description_en, is_boss_description_group
 from .codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
 from .lookup_forms import compute_four_forms
 from .ownership import MANAGED_ROOT
@@ -551,16 +552,29 @@ def sync_manual_edits(
                             )
                             continue
 
+                is_boss_grp = is_boss_description_group(candidates)
+                effective_val = format_boss_description_en(cleaned_val) if is_boss_grp else cleaned_val
+
                 # Determine whether this key was actually edited on disk relative to existing translations.
                 translated_candidates = [
                     c for c in candidates if str(c.get("en_text") or "").strip()
                 ]
                 has_matching_existing = any(
-                    str(c.get("en_text") or "").strip() == cleaned_val
+                    (
+                        format_boss_description_en(str(c.get("en_text") or "").strip())
+                        if is_boss_grp
+                        else str(c.get("en_text") or "").strip()
+                    )
+                    == effective_val
                     for c in translated_candidates
                 )
                 has_divergent_existing = any(
-                    str(c.get("en_text") or "").strip() != cleaned_val
+                    (
+                        format_boss_description_en(str(c.get("en_text") or "").strip())
+                        if is_boss_grp
+                        else str(c.get("en_text") or "").strip()
+                    )
+                    != effective_val
                     for c in translated_candidates
                 )
                 if translated_candidates and has_matching_existing and not has_divergent_existing:
@@ -570,11 +584,14 @@ def sync_manual_edits(
                 for candidate in candidates:
                     cand_eid = str(candidate["entry_id"])
                     cand_en = str(candidate.get("en_text") or "").strip()
-                    if cand_en == cleaned_val:
+                    cand_cmp = (
+                        format_boss_description_en(cand_en) if (is_boss_grp and cand_en) else cand_en
+                    )
+                    if cand_cmp == effective_val:
                         continue
                     if is_v4_glossary and not cand_en:
                         meta = v4_meta_by_eid.get(cand_eid)
-                        if meta is not None and meta.reserved_from_llm_workpack and meta.candidate_en == cleaned_val:
+                        if meta is not None and meta.reserved_from_llm_workpack and meta.candidate_en == effective_val:
                             continue
 
                     val_dict: dict[str, Any] = {}
@@ -583,7 +600,7 @@ def sync_manual_edits(
                     if glossary is not None:
                         vres = validate_translation(
                             entry=candidate,
-                            en_text=cleaned_val,
+                            en_text=effective_val,
                             glossary=glossary,
                             val_config=active_val_cfg,
                             store=store,
@@ -613,7 +630,7 @@ def sync_manual_edits(
                                 snapshot=glossary,
                                 entry_id=cand_eid,
                                 source_sha256=str(candidate["source_sha256"]),
-                                cleaned_en=cleaned_val,
+                                cleaned_en=effective_val,
                                 warning_review=wr,
                                 reason=clean_reason,
                                 acked_at=now,
@@ -621,7 +638,7 @@ def sync_manual_edits(
                             val_dict["warning_review"]["acked_at"] = new_ack.acked_at
                             val_dict["warning_review"]["reason"] = new_ack.reason
                     else:
-                        rhs_res = scan_translation_rhs(cleaned_val)
+                        rhs_res = scan_translation_rhs(effective_val)
                         if rhs_res.has_tl_note:
                             file_blocked = True
                             file_errors.append(f"{rel}:{idx}: TL_NOTE_LEAK detected in translation value")
@@ -630,12 +647,12 @@ def sync_manual_edits(
                             file_blocked = True
                             file_errors.append(f"{rel}:{idx}: XU003_TOKEN_LEAK detected in translation value")
                             continue
-                        nest_res = validate_rich_tag_nesting(cleaned_val, source_text=str(candidate["decoded_jp"]))
+                        nest_res = validate_rich_tag_nesting(effective_val, source_text=str(candidate["decoded_jp"]))
                         if not nest_res.ok:
                             file_blocked = True
                             file_errors.append(f"{rel}:{idx}: TAG_NESTING_ERROR ({nest_res.reason})")
                             continue
-                    staged_updates.append((candidate, cleaned_val, idx, val_dict, new_ack, clear_stale_ack))
+                    staged_updates.append((candidate, effective_val, idx, val_dict, new_ack, clear_stale_ack))
 
             if file_errors:
                 validation_errors.extend(file_errors)

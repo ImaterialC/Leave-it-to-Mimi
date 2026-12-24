@@ -63,7 +63,7 @@ DEFAULT_GLOBAL_EXCLUDE_FIELDS: tuple[str, ...] = (
     "ttk_navi_comment.character_name",
     "srt_panel.detail_text",
 )
-# Fields whose embedded \n / \n\n breaks must never be stripped (PriconneBossDescFixup Rev 3 invariant).
+# Fields whose embedded \n / \n\n breaks must never be stripped (PriconneBossDescFixup Rev 4 invariant).
 BOSS_DESC_NEWLINE_PROTECTED_FIELDS: frozenset[str] = frozenset(
     {
         "unit_enemy_data.comment",

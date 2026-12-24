@@ -35,6 +35,7 @@ from mimi.workpack.materialize import (
     summarize_v4_key_name_constraints,
 )
 from mimi.workpack.warning_review import delete_warning_ack
+from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_group
 from mimi.xuat.codec import XuatCodecError, escape_xuat_field, parse_xuat_line
 from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
@@ -52,7 +53,7 @@ from .text_utils import (
 
 GLOBAL_MASTERDB_ORIGIN = "global_masterdb"
 GLOBAL_IMPORT_META_KEY = "global_masterdb_last_import"
-GLOBAL_QUALITY_FILTER_VERSION = 7
+GLOBAL_QUALITY_FILTER_VERSION = 8
 GLOBAL_SOURCE_TAG_RE = re.compile(r"^global_master\.db_[A-Za-z0-9._-]+$")
 _YYYYMMDD_RE = re.compile(r"^\d{8}$")
 _WS_RUN_RE = re.compile(r"\s+")
@@ -727,6 +728,7 @@ def import_global_masterdb(
 
     for ksha in sorted(full_ksha_groups):
         full_grp = full_ksha_groups[ksha]
+        is_boss_grp = is_boss_description_group(full_grp, newline_strip=nl_cfg)
         pk_candidates: list[tuple[dict[str, Any], str]] = []
         had_quality_exclusion = False
 
@@ -800,6 +802,8 @@ def import_global_masterdb(
                         continue
 
             norm_en = _normalize_global_en(row, raw_en)
+            if is_boss_grp:
+                norm_en = format_boss_description_en(norm_en)
             pk_candidates.append((row, norm_en))
 
         if not pk_candidates:
@@ -858,6 +862,8 @@ def import_global_masterdb(
         # If any target requires RHS newline stripping, collapse once so export stays conflict-free.
         if any(nl_cfg.should_strip_rhs(str(t["source_table"]), str(t["field_path"])) for t in targets):
             chosen_en = collapse_rhs_newlines(chosen_en)
+        elif is_boss_grp:
+            chosen_en = format_boss_description_en(chosen_en)
 
         # v4 character-name constraint safety across FULL ksha group (including excluded name fields).
         nc = summarize_v4_key_name_constraints(full_grp, meta_by_eid)
@@ -894,7 +900,12 @@ def import_global_masterdb(
                     entry_source_sha256=str(r["source_sha256"]),
                 )
                 and str(r.get("en_text") or "").strip()
-                and str(r.get("en_text") or "").strip() != chosen_en
+                and (
+                    format_boss_description_en(str(r.get("en_text") or "").strip())
+                    if is_boss_grp
+                    else str(r.get("en_text") or "").strip()
+                )
+                != chosen_en
             ]
             if divergent_prot:
                 result.skipped_protected += 1

@@ -23,6 +23,7 @@ from mimi.workpack.materialize import (
     summarize_v4_key_name_constraints,
 )
 
+from .boss_desc import format_boss_description_en, is_boss_description_group
 from .lookup_forms import compute_four_forms
 from .patterns import (
     ENEMY_LITERAL_ONLY_TABLES,
@@ -821,7 +822,7 @@ def _determine_key_destination(
                 return _unit_dest(canon_uid, unit_stems)
             if _UNIT_BG_NAME_FIELD in scope_tfs and _UNIT_NAME_FIELD not in scope_tfs:
                 return PROFILES_REL_PATH, "Profiles", None
-        # Enemy-only skill_data rows route to Enemies.txt (for PriconneBossDescFixup Rev 3);
+        # Enemy-only skill_data rows route to Enemies.txt (PriconneBossDescFixup Rev 4 contract);
         # shared playable or mixed playable+enemy skills stay in Skills_Shared.txt.
         if scope_tables <= _SKILL_TABLES:
             if scope_tables == {"skill_data"} and all(_is_enemy_only_skill_row(r) for r in scope_rows):
@@ -1046,7 +1047,13 @@ def resolve_corpus_ownership(
         if not eligible:
             continue
 
-        distinct_ens = sorted({str(r["en_text"]).strip() for r in eligible})
+        is_boss_grp = is_boss_description_group(full_grp, newline_strip=nl_cfg)
+        if is_boss_grp:
+            distinct_ens = sorted(
+                {format_boss_description_en(str(r["en_text"]).strip()) for r in eligible}
+            )
+        else:
+            distinct_ens = sorted({str(r["en_text"]).strip() for r in eligible})
         if len(distinct_ens) > 1:
             conflicts.append(
                 ExportConflict(
@@ -1066,7 +1073,15 @@ def resolve_corpus_ownership(
 
         # Protected human divergence check across full_grp (incl. pattern-covered rows)
         divergent_protected = [
-            r for r in full_grp if _is_protected_human(r) and str(r["en_text"]).strip() != chosen_en
+            r
+            for r in full_grp
+            if _is_protected_human(r)
+            and (
+                format_boss_description_en(str(r["en_text"]).strip())
+                if is_boss_grp
+                else str(r["en_text"]).strip()
+            )
+            != chosen_en
         ]
         if divergent_protected:
             prot_vals = sorted({str(r["en_text"]).strip() for r in divergent_protected})

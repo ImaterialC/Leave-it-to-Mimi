@@ -32,6 +32,7 @@ from .archiver import (
     scan_pending_apply_manifests,
     write_retirement_backups,
 )
+from .boss_desc import BOSS_DESC_FIELD_SPECS, format_boss_description_en
 from .codec import (
     XuatCodecError,
     escape_xuat_field,
@@ -40,6 +41,7 @@ from .codec import (
 )
 from .lookup_forms import compute_four_forms
 from .ownership import (
+    ENEMIES_REL_PATH,
     MANAGED_ROOT,
     SKILLS_SHARED_REL_PATH,
     UNITS_SUBDIR,
@@ -68,8 +70,9 @@ def expand_enemy_skill_slot_placeholders(
 ) -> tuple[list[tuple[str, str]], list[str]]:
     """Expand runtime '【スキル{0}】' enemy skill literals to concrete full-width/ASCII slot literals.
 
-    PriconneBossDescFixup Rev 3 queries XUAT with allowRegex=false, allowToken=false, and
-    TemplateAllNumberAway=False. Expands JP '{0}' -> full-width '１'..'４' and EN '{0}' -> ASCII '1'..'4'.
+    PriconneBossDescFixup Rev 4 (ImaterialC/A@8c77a117) captures MasterDB entries 1:1 via native
+    UILabel.set_text while keeping 0_MasterDB/Enemies.txt strictly literal-only. Expands JP '{0}'
+    -> full-width '１'..'４' and EN '{0}' -> ASCII '1'..'4'.
     """
     if "{0}" not in export_jp:
         return [(export_jp, export_en)], []
@@ -607,6 +610,12 @@ def build_export_plans(
                 if rhs_strip_fields and item_fields <= rhs_strip_fields
                 else item.en_text
             )
+            if (
+                rel_path == ENEMIES_REL_PATH
+                and item_fields <= BOSS_DESC_FIELD_SPECS
+                and not (rhs_strip_fields and item_fields & rhs_strip_fields)
+            ):
+                base_en = format_boss_description_en(base_en)
             if (
                 item.source_table == "skill_data"
                 and item.field_path == "description"
