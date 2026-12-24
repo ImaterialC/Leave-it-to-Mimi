@@ -43,6 +43,11 @@ from mimi.xuat.archiver import (
     undo_run,
 )
 from mimi.xuat.exporter import export_translations
+from mimi.xuat.patterns import (
+    compute_pattern_known_literal_shas,
+    load_pattern_rules,
+    preflight_pattern_rules,
+)
 
 from . import agent_job, collector, dashboard, github, manifest, reset, wizard
 from .capacity import PRESETS, agent_capacity
@@ -247,6 +252,12 @@ def auto_sync(
     last_db_sha = ""
     last_glossary_sha = ""
     last_units_sha = ""
+    last_schema_sha = ""
+    current_schema_sha = (
+        sha256_file(cfg.extraction_schema_path)
+        if cfg.extraction_schema_path.is_file()
+        else ""
+    )
     expected_units_sha = glossary.resolved_units.snapshot_sha256 if glossary.resolved_units else ""
     if db_existed:
         with open_workspace_readonly(cfg.workspace_db_path) as ro:
@@ -263,11 +274,15 @@ def auto_sync(
                     gv4 = prov_j.get("glossary_v4") or {}
                     last_glossary_sha = str(gv4.get("tree_sha256") or "")
                     last_units_sha = str(gv4.get("resolved_units_sha256") or "")
+                    last_schema_sha = str(prov_j.get("extraction_schema_sha256") or "")
                 except ValueError:
                     last_glossary_sha = ""
                     last_units_sha = ""
-                if last_glossary_sha != glossary.tree_sha256 or (
-                    expected_units_sha and last_units_sha != expected_units_sha
+                    last_schema_sha = ""
+                if (
+                    last_glossary_sha != glossary.tree_sha256
+                    or (expected_units_sha and last_units_sha != expected_units_sha)
+                    or (current_schema_sha and last_schema_sha != current_schema_sha)
                 ):
                     needs_extract = True
 
@@ -278,7 +293,7 @@ def auto_sync(
 
     if needs_extract and has_active:
         warnings.append(
-            "MasterDB or glossary changed while an active job is open. "
+            "MasterDB, extraction schema, or glossary changed while an active job is open. "
             "Collect/apply or close the active job before syncing the new database."
         )
     elif needs_extract:
@@ -388,11 +403,22 @@ def auto_sync(
                         )
                     global_import_summary = gm_res.to_dict()
 
+    rules = load_pattern_rules(cfg.pattern_rules_path)
     with open_workspace_readonly(cfg.workspace_db_path) as ro:
+        covered_ids: set[str] = set()
+        if rules:
+            known_shas = compute_pattern_known_literal_shas(
+                ro,
+                allowed_statuses=("REVIEWED", "APPROVED"),
+                newline_strip=cfg.newline_strip,
+            )
+            pf = preflight_pattern_rules(conn=ro, rules=rules, known_literal_shas=known_shas)
+            covered_ids = set(pf.covered_entry_ids.keys())
         ordinary_delta = compute_ordinary_mimi_delta(
             ro,
             is_v3=True,
             include_skill_action_literals=cfg.include_skill_action_literals,
+            covered_entry_ids=covered_ids,
         )
 
     sk_summary = dict(skill_state.get("summary") or {})
@@ -828,6 +854,7 @@ def auto_collect_apply(
             newline_strip=cfg.newline_strip,
             defer_manual_review_names=True,
             skill_state_path=sk_path if sk_path.is_file() else None,
+            extraction_schema_path=cfg.extraction_schema_path,
             skip_unmanaged_scan=True,
             reconcile_missing=reconcile_missing,
             progress=progress,
@@ -852,8 +879,10 @@ def _print_banner(sync_info: dict[str, Any]) -> None:
     print("=" * 68)
     print(f"  Leave-it-to-Mimi  |  MasterDB v{ver} ({sha})  [SYNCED]")
     print("=" * 68)
+    pat_cov = int(ord_info.get("pattern_covered") or 0)
+    pat_suffix = f" (+{pat_cov:,} via pattern rules)" if pat_cov else ""
     print(
-        f"  Mimi Progress :  {total_done:,} done  |  {total_pending:,} pending  "
+        f"  Mimi Progress :  {total_done:,} done{pat_suffix}  |  {total_pending:,} pending  "
         f"({ord_info['pending']:,} text + {int(sk_info.get('pending', 0)):,} skills)"
     )
     if ord_info.get("flagged") or sk_info.get("held"):

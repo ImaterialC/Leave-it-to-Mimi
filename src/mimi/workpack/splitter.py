@@ -20,7 +20,11 @@ from mimi.glossary.contexts import resolve_entry_context
 from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.progress import ProgressReporter, get_progress
 from mimi.xuat.lookup_forms import compute_four_forms
-from mimi.xuat.patterns import load_pattern_rules, preflight_pattern_rules
+from mimi.xuat.patterns import (
+    compute_pattern_known_literal_shas,
+    load_pattern_rules,
+    preflight_pattern_rules,
+)
 
 from .binding import (
     BINDING_SCHEMA_VERSION,
@@ -459,20 +463,10 @@ def split_workpacks(
     covered_ids: set[str] = set()
     rules = load_pattern_rules(pattern_rules_path)
     if rules:
-        known_shas = {
-            str(r[0])
-            for r in store.conn.execute(
-                "SELECT DISTINCT ce.form_trim_collapsed_sha FROM tl_corpus_entries ce "
-                "JOIN tl_corpus_files cf ON cf.file_id = ce.file_id "
-                "WHERE cf.ownership = 'UNMANAGED' AND ce.scope_json IS NULL"
-            ).fetchall()
-        }
-        for r in store.conn.execute(
-            "SELECT e.key_collapsed_sha FROM entries e JOIN translations t ON t.entry_id = e.entry_id "
-            "WHERE e.presence_status = 'ACTIVE' AND t.status IN ('SEEDED','DRAFT','REVIEWED','APPROVED')"
-        ).fetchall():
-            if r[0]:
-                known_shas.add(str(r[0]))
+        known_shas = compute_pattern_known_literal_shas(
+            store.conn,
+            allowed_statuses=("REVIEWED", "APPROVED"),
+        )
         pf = preflight_pattern_rules(store=store, rules=rules, known_literal_shas=known_shas)
         covered_ids = set(pf.covered_entry_ids.keys())
 

@@ -75,7 +75,11 @@ from mimi.xuat.exporter import (
 )
 from mimi.xuat.indexer import index_priconnere_tl, sync_manual_edits
 from mimi.xuat.ownership import MANAGED_ROOT, ExportConflictError
-from mimi.xuat.patterns import load_pattern_rules
+from mimi.xuat.patterns import (
+    compute_pattern_known_literal_shas,
+    load_pattern_rules,
+    preflight_pattern_rules,
+)
 from mimi.xuat.seeder import seed_from_corpus
 from mimi.xuat.simulator import diff_effective_maps, simulate_xuat_load
 
@@ -915,7 +919,17 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0
 
             if cmd == "status":
-                _emit(store.get_status_summary(), as_json=args.as_json)
+                rules = load_pattern_rules(cfg.pattern_rules_path)
+                covered_ids: set[str] = set()
+                if rules:
+                    known_shas = compute_pattern_known_literal_shas(
+                        store.conn,
+                        allowed_statuses=("REVIEWED", "APPROVED"),
+                        newline_strip=cfg.newline_strip,
+                    )
+                    pf = preflight_pattern_rules(store=store, rules=rules, known_literal_shas=known_shas)
+                    covered_ids = set(pf.covered_entry_ids.keys())
+                _emit(store.get_status_summary(covered_entry_ids=covered_ids), as_json=args.as_json)
                 return 0
 
             if cmd == "split":

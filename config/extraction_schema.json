@@ -368,7 +368,9 @@
           "folder": "Caravan",
           "file_stem": "Caravan",
           "decode_literal_newline": true,
-          "export_mode": "literal",
+          "export_mode": "template_regex",
+          "template_regex_kind": "r",
+          "template_regex_capture": "number",
           "field_order": 20,
           "context_columns": ["buddy_id", "unit_id", "name"]
         },
@@ -377,7 +379,9 @@
           "folder": "Caravan",
           "file_stem": "Caravan",
           "decode_literal_newline": true,
-          "export_mode": "literal",
+          "export_mode": "template_regex",
+          "template_regex_kind": "r",
+          "template_regex_capture": "number",
           "field_order": 30,
           "context_columns": ["buddy_id", "unit_id", "name"]
         },
@@ -386,7 +390,9 @@
           "folder": "Caravan",
           "file_stem": "Caravan",
           "decode_literal_newline": true,
-          "export_mode": "literal",
+          "export_mode": "template_regex",
+          "template_regex_kind": "r",
+          "template_regex_capture": "number",
           "field_order": 40,
           "context_columns": ["buddy_id", "unit_id", "name"]
         }
@@ -3053,7 +3059,9 @@
           "file_stem": "BattlePass",
           "context": "ui",
           "decode_literal_newline": false,
-          "export_mode": "literal",
+          "export_mode": "template_regex",
+          "template_regex_kind": "r",
+          "template_regex_capture": "number",
           "field_order": 10,
           "context_columns": ["id"]
         },
@@ -3779,7 +3787,9 @@
           "file_stem": "SystemUI",
           "context": "ui",
           "decode_literal_newline": true,
-          "export_mode": "literal",
+          "export_mode": "template_regex",
+          "template_regex_kind": "r",
+          "template_regex_capture": "number",
           "field_order": 20,
           "context_columns": ["id", "title"]
         }
@@ -3797,7 +3807,9 @@
           "file_stem": "SystemUI",
           "context": "ui",
           "decode_literal_newline": false,
-          "export_mode": "literal",
+          "export_mode": "template_regex",
+          "template_regex_kind": "sr",
+          "template_regex_capture": "auto",
           "field_order": 10,
           "context_columns": ["id"]
         }
@@ -4370,7 +4382,9 @@
           "file_stem": "Events",
           "context": "ui",
           "decode_literal_newline": true,
-          "export_mode": "literal",
+          "export_mode": "template_regex",
+          "template_regex_kind": "r",
+          "template_regex_capture": "number",
           "field_order": 10,
           "context_columns": ["id"]
         },
@@ -4390,7 +4404,9 @@
           "file_stem": "Events",
           "context": "ui",
           "decode_literal_newline": true,
-          "export_mode": "literal",
+          "export_mode": "template_regex",
+          "template_regex_kind": "r",
+          "template_regex_capture": "number",
           "field_order": 30,
           "context_columns": ["id", "top_description"]
         }
@@ -4945,7 +4961,9 @@
           "file_stem": "Events",
           "context": "dialogue",
           "decode_literal_newline": true,
-          "export_mode": "literal",
+          "export_mode": "template_regex",
+          "template_regex_kind": "r",
+          "template_regex_capture": "number",
           "field_order": 10,
           "context_columns": ["comment_id"]
         }

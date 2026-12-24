@@ -24,7 +24,14 @@ from mimi.workpack.materialize import (
 )
 
 from .lookup_forms import compute_four_forms
-from .patterns import PatternPreflightResult, PatternRule, preflight_pattern_rules
+from .patterns import (
+    ENEMY_LITERAL_ONLY_TABLES,
+    PatternPreflightResult,
+    PatternRule,
+    compute_pattern_known_literal_shas,
+    pattern_specificity_key,
+    preflight_pattern_rules,
+)
 
 MANAGED_ROOT = "0_MasterDB"
 SHARED_REL_PATH = f"{MANAGED_ROOT}/Z_Shared.txt"
@@ -75,34 +82,7 @@ _PROFILE_DEDICATED_FIELDS = frozenset(
     }
 )
 _SKILL_TABLES = frozenset({"skill_data", "skill_action"})
-_ENEMY_TABLES = frozenset(
-    {
-        "unit_enemy_data",
-        "enemy_comment_override",
-        "enemy_parameter",
-        "enemy_m_parts",
-        "enemy_tag_setting",
-        "talent_quest_enemy_parameter",
-        "abyss_enemy_parameter",
-        "tower_enemy_parameter",
-        "seven_enemy_parameter",
-        "labyrinth_enemy_parameter",
-        "invasion_enemy_parameter",
-        "hunt_enemy_parameter",
-        "zodiac_enemy_parameter",
-        "mirage_enemy_parameter",
-        "sre_enemy_parameter",
-        "mre_enemy_parameter",
-        "acn_enemy_parameter",
-        "empress_enemy_parameter",
-        "sekai_enemy_parameter",
-        "secret_dungeon_enemy_info",
-        "hatsune_boss_extra_effect",
-        "seven_boss_extra_effect",
-        "environment_skill_detail",
-        "labyrinth_skill_action_replace",
-    }
-)
+_ENEMY_TABLES = ENEMY_LITERAL_ONLY_TABLES
 
 # Lower rank = higher authority when a single canonical key spans multiple tables/fields.
 _FIELD_AUTHORITY_RANK: dict[tuple[str, str], int] = {
@@ -488,7 +468,7 @@ class RoutedItem:
     rel_path: str
     category: str
     unit_id: int | None
-    kind: str  # literal | skill_action_regex | pattern_rule
+    kind: str  # literal | skill_action_regex | pattern_rule | template_regex
     source_table: str
     field_path: str
     record_group_key: str
@@ -502,6 +482,7 @@ class RoutedItem:
     is_deterministic_only: bool = False
     global_source_tag: str = ""
     enemy_skill_slots: tuple[str, ...] = ()
+    source_sha256: str = ""
 
 
 @dataclass(slots=True)
@@ -848,26 +829,11 @@ def resolve_corpus_ownership(
         return str(row["key_collapsed_sha"]) or compute_four_forms(jp).trimmed_collapsed_sha
 
     # Known translated literal shas (non-drifted eligible DB translations + indexed unmanaged corpus)
-    known_literal_shas: set[str] = set()
-    for r in all_rows:
-        if (
-            r["export_mode"] != "skill_action_regex"
-            and r["tl_status"] in allowed_set
-            and str(r["en_text"] or "").strip()
-            and not _is_drifted(r)
-        ):
-            raw_ksha = str(r["key_collapsed_sha"]) or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
-            known_literal_shas.add(raw_ksha)
-            known_literal_shas.add(_effective_ksha(r))
-    for r in store.conn.execute(
-        """
-        SELECT DISTINCT ce.form_trim_collapsed_sha
-        FROM tl_corpus_entries ce
-        JOIN tl_corpus_files cf ON cf.file_id = ce.file_id
-        WHERE cf.ownership = 'UNMANAGED' AND ce.scope_json IS NULL
-        """
-    ).fetchall():
-        known_literal_shas.add(str(r["form_trim_collapsed_sha"]))
+    known_literal_shas = compute_pattern_known_literal_shas(
+        store.conn,
+        allowed_statuses=allowed_statuses,
+        newline_strip=nl_cfg,
+    )
 
     pf: PatternPreflightResult = preflight_pattern_rules(
         store=store,
@@ -883,6 +849,7 @@ def resolve_corpus_ownership(
 
     # Build FULL active literal groups BEFORE pattern-rule or status filtering so siblings remain visible
     all_literal_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    template_regex_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     regex_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     skipped_sa_total = 0
     skipped_sa_eligible = 0
@@ -897,6 +864,8 @@ def resolve_corpus_ownership(
                     skipped_sa_eligible += 1
                 continue
             regex_groups[str(r["decoded_jp"])].append(r)
+        elif r["export_mode"] == "template_regex":
+            template_regex_groups[str(r["decoded_jp"])].append(r)
         else:
             ksha = _effective_ksha(r)
             all_literal_groups[ksha].append(r)
@@ -1114,6 +1083,110 @@ def resolve_corpus_ownership(
             )
         )
 
+    # Resolve non-skill template_regex groups (runtime {0}/{1}/... templates)
+    for tpl_jp, full_grp in template_regex_groups.items():
+        uncovered_grp = [r for r in full_grp if str(r["entry_id"]) not in pf.covered_entry_ids]
+        if not uncovered_grp:
+            continue
+        rel_path, cat, uid = _determine_key_destination(uncovered_grp, unit_stems, playable_units, entry_links)
+        if rel_path == ENEMIES_REL_PATH:
+            raise ValueError(
+                f"template_regex is forbidden on literal-only {ENEMIES_REL_PATH}: {tpl_jp[:60]!r}"
+            )
+        plan.all_active_target_files.add(rel_path)
+
+        eligible = []
+        for r in uncovered_grp:
+            if r["tl_status"] not in allowed_set or not str(r["en_text"] or "").strip():
+                continue
+            if _is_drifted(r):
+                plan.drifted_entries.append(
+                    DriftedEntry(
+                        entry_id=str(r["entry_id"]),
+                        rel_path=rel_path,
+                        category=cat,
+                        unit_id=uid,
+                        reason="Translation source_sha256 differs from active entry source_sha256",
+                    )
+                )
+                continue
+            eligible.append(r)
+
+        if not eligible:
+            continue
+        distinct_ens = sorted({str(r["en_text"]).strip() for r in eligible})
+        if len(distinct_ens) > 1:
+            conflicts.append(
+                ExportConflict(
+                    kind="template_regex",
+                    key_preview=tpl_jp[:80],
+                    distinct_en=distinct_ens,
+                    entry_ids=[str(r["entry_id"]) for r in eligible],
+                    tables=sorted({f"{r['source_table']}.{r['field_path']}" for r in eligible}),
+                    resolution_hint="Align all eligible translations for this shared template_regex key to a single EN value.",
+                )
+            )
+            continue
+
+        chosen_en = distinct_ens[0]
+        divergent_protected = [
+            r for r in full_grp if _is_protected_human(r) and str(r["en_text"]).strip() != chosen_en
+        ]
+        if divergent_protected:
+            prot_vals = sorted({str(r["en_text"]).strip() for r in divergent_protected})
+            conflicts.append(
+                ExportConflict(
+                    kind="protected_human_conflict",
+                    key_preview=tpl_jp[:80],
+                    distinct_en=sorted({chosen_en, *prot_vals}),
+                    entry_ids=sorted({str(r["entry_id"]) for r in (*eligible, *divergent_protected)}),
+                    tables=sorted({f"{r['source_table']}.{r['field_path']}" for r in full_grp}),
+                    resolution_hint="Reconcile sibling translation with protected APPROVED/human row(s).",
+                )
+            )
+            continue
+
+        rep = _select_authoritative_rep(
+            uncovered_grp,
+            playable_units=playable_units,
+            entry_links=entry_links,
+            canonical_uid=uid,
+            rel_path=rel_path,
+        )
+        global_tag = ""
+        if all(str(r.get("tl_origin") or "") == GLOBAL_MASTERDB_ORIGIN for r in eligible):
+            tags = {
+                str(r.get("tl_origin_ref") or "").split(":", 1)[0].strip()
+                for r in eligible
+            }
+            if len(tags) == 1:
+                candidate_tag = next(iter(tags))
+                if GLOBAL_SOURCE_TAG_RE.fullmatch(candidate_tag):
+                    global_tag = candidate_tag
+        file_meta[rel_path] = (cat, uid)
+        items_by_file[rel_path].append(
+            RoutedItem(
+                rel_path=rel_path,
+                category=cat,
+                unit_id=uid,
+                kind="template_regex",
+                source_table=str(rep["source_table"]),
+                field_path=str(rep["field_path"]),
+                record_group_key=str(rep["record_group_key"] or f"{rep['source_table']}|{rep['record_key']}"),
+                field_order=int(rep["field_order"] or 0),
+                decoded_jp=tpl_jp,
+                en_text=chosen_en,
+                entry_ids=[str(r["entry_id"]) for r in eligible],
+                source_categories=frozenset(str(r["category"]) for r in eligible),
+                source_fields=frozenset(f"{r['source_table']}.{r['field_path']}" for r in eligible),
+                is_deterministic_only=all(
+                    str(r.get("tl_origin") or "") == V4_DETERMINISTIC_ORIGIN for r in eligible
+                ),
+                global_source_tag=global_tag,
+                source_sha256=str(rep["source_sha256"]),
+            )
+        )
+
     # Resolve skill_action regex template groups
     for tpl_jp, grp in regex_groups.items():
         rel_path, cat, uid = _determine_key_destination(grp, unit_stems, playable_units, entry_links)
@@ -1189,30 +1262,44 @@ def resolve_corpus_ownership(
     # Deterministic per-file ordering guaranteeing zero repeated '// --- ... ---' headers:
     # - Field-sectioned files (Units/, VoiceActors, Profiles, Locations, Skills_Shared,
     #   GuildHouse_Shared, Z_Shared): group strictly by (kind, table_order, field_order,
-    #   source_table, field_path) before record_group_key; regexes general->specific.
-    # - Table-sectioned catalogs: group strictly by (kind, table_order, source_table)
+    #   source_table, field_path) before record_group_key; regexes specific->general
+    #   (first-match-wins XUAT order).
+    # - Table-sectioned catalogs: group literals strictly by (table_order, source_table)
     #   before record_group_key so each table header appears once while keeping sibling
-    #   fields (e.g. name + description) paired per record.
+    #   fields paired per record; template_regex items group by (source_table, field_path)
+    #   ordered specific->general.
+    _kind_rank = {
+        "literal": 0,
+        "pattern_rule": 1,
+        "template_regex": 2,
+        "skill_action_regex": 3,
+    }
     for rel_path, items in items_by_file.items():
         if is_field_sectioned_path(rel_path):
             items.sort(
                 key=lambda x: (
-                    0 if x.kind == "literal" else (1 if x.kind == "pattern_rule" else 2),
-                    x.field_order // 1000,
-                    x.field_order,
-                    x.source_table,
-                    x.field_path,
+                    _kind_rank.get(x.kind, 9),
+                    0 if x.kind == "pattern_rule" else (x.field_order // 1000),
+                    0 if x.kind == "pattern_rule" else x.field_order,
+                    "" if x.kind == "pattern_rule" else x.source_table,
+                    "" if x.kind == "pattern_rule" else x.field_path,
+                    pattern_specificity_key(x.decoded_jp)
+                    if x.kind != "literal"
+                    else (0, 0, ""),
                     _group_sort_key(x.record_group_key),
-                    len(x.decoded_jp),  # shorter/more general regexes first -> specific at bottom
                     x.decoded_jp,
                 )
             )
         else:
             items.sort(
                 key=lambda x: (
-                    0 if x.kind == "literal" else 1,
-                    x.field_order // 1000,
-                    x.source_table,
+                    _kind_rank.get(x.kind, 9),
+                    0 if x.kind == "pattern_rule" else (x.field_order // 1000),
+                    "" if x.kind == "pattern_rule" else x.source_table,
+                    x.field_path if x.kind in ("template_regex", "skill_action_regex") else "",
+                    pattern_specificity_key(x.decoded_jp)
+                    if x.kind != "literal"
+                    else (0, 0, ""),
                     _group_sort_key(x.record_group_key),
                     x.field_order,
                     x.decoded_jp,
