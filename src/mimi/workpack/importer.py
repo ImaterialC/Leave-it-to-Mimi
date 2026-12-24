@@ -26,7 +26,9 @@ from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.ops.protocol import detect_batch_collapse
 from mimi.workpack.materialize import parse_v4_name_entry_meta
 from mimi.workpack.warning_review import delete_warning_ack
+from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_group
 from mimi.xuat.codec import escape_xuat_field, unescape_xuat_field
+from mimi.xuat.lookup_forms import compute_four_forms
 
 from .binding import (
     BINDING_SCHEMA_VERSION,
@@ -764,6 +766,31 @@ def import_responses(
         nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
         review_queue_items: list[dict[str, Any]] = []
         fix_name_logs: list[dict[str, Any]] = []
+
+        # Precompute group-atomic boss-description eligibility across ALL active DB siblings
+        # sharing each touched key_collapsed_sha so mixed boss+non-boss keys never diverge.
+        touched_kshas = sorted(
+            {
+                str(tgt.entry_dict.get("key_collapsed_sha") or "")
+                or compute_four_forms(str(tgt.entry_dict["decoded_jp"])).trimmed_collapsed_sha
+                for pack in ready_packs
+                for tgt in pack.targets
+            }
+        )
+        active_siblings_by_ksha: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for start in range(0, len(touched_kshas), 500):
+            chunk = touched_kshas[start : start + 500]
+            ph = ",".join("?" for _ in chunk)
+            for srow in conn.execute(
+                f"SELECT source_table, field_path, context_json, key_collapsed_sha "
+                f"FROM entries WHERE presence_status = 'ACTIVE' AND key_collapsed_sha IN ({ph})",
+                chunk,
+            ).fetchall():
+                active_siblings_by_ksha[str(srow["key_collapsed_sha"])].append(dict(srow))
+        boss_group_by_ksha: dict[str, bool] = {
+            ksha: is_boss_description_group(rows_for_k, newline_strip=nl_cfg)
+            for ksha, rows_for_k in active_siblings_by_ksha.items()
+        }
         for pack in ready_packs:
             files_processed += 1
             if not pack.complete:
@@ -850,6 +877,14 @@ def import_responses(
                         )
                     elif fn_res.flag is not None:
                         v4_finish_flags.append(f"fix_name: {fn_res.flag}")
+
+                # 2b. Group-atomic host-side Boss Description formatting (Rev 4 alignment)
+                tgt_ksha = (
+                    str(tgt.entry_dict.get("key_collapsed_sha") or "")
+                    or compute_four_forms(decoded_jp).trimmed_collapsed_sha
+                )
+                if boss_group_by_ksha.get(tgt_ksha, False):
+                    candidate_en = format_boss_description_en(candidate_en)
 
                 # 3. 7-gate validation on restored candidate (external AI may never ack warnings)
                 vres = validate_translation(

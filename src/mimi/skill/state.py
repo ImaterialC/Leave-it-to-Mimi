@@ -20,6 +20,7 @@ from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.progress import ProgressReporter, get_progress
 from mimi.workpack.binding import is_protected_translation
 from mimi.workpack.validator import validate_translation
+from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_group
 from mimi.xuat.codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
 from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.ownership import MANAGED_ROOT
@@ -1044,7 +1045,12 @@ def bootstrap_from_managed_tree(
                     if not en_val:
                         continue
                     ksha = compute_four_forms(parsed.decoded_key).trimmed_collapsed_sha
-                    for entry in entries_by_ksha.get(ksha, ()):
+                    matched_entries = entries_by_ksha.get(ksha, ())
+                    if matched_entries and is_boss_description_group(
+                        matched_entries, newline_strip=cfg.newline_strip
+                    ):
+                        en_val = format_boss_description_en(en_val)
+                    for entry in matched_entries:
                         tl_st = str(entry["tl_status"])
                         tl_or = str(entry["tl_origin"])
                         if is_protected_translation(

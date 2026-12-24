@@ -1,4 +1,4 @@
-"""Read-only boss description & enemy literal coverage audit (PriconneBossDescFixup Rev 3 gate)."""
+"""Read-only boss description & enemy literal coverage audit (PriconneBossDescFixup Rev 4 gate)."""
 
 from __future__ import annotations
 

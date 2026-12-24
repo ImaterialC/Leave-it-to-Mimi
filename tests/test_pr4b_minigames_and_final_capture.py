@@ -142,7 +142,7 @@ def test_template_extract_import_split_export(tmp_path):
 
 
 def test_global_quality_and_rules():
-    assert GLOBAL_QUALITY_FILTER_VERSION == 7
+    assert GLOBAL_QUALITY_FILTER_VERSION == 8
     assert {f"{t}.{f}" for t, f in NAMES} | {"srt_panel.detail_text"} <= set(DEFAULT_GLOBAL_EXCLUDE_FIELDS)
     for table, field in (("arcade_list", "description"), ("bsm_navi_comment", "description"),
                          ("kmk_navi_comment", "description"), ("nbb_navi_comment", "description"),

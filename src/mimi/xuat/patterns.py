@@ -47,8 +47,9 @@ _AUTO_NUMERIC_SUFFIX_PREFIXES: tuple[str, ...] = (
     "月",
 )
 
-# PriconneBossDescFixup.dll Rev 3 queries XUAT with allowRegex=false, allowToken=false.
-# Curated pattern rules and non-skill template_regex MUST NEVER target or match these tables.
+# PriconneBossDescFixup.dll Rev 4 (ImaterialC/A@8c77a117) captures MasterDB entries 1:1 via native
+# UILabel.set_text while keeping 0_MasterDB/Enemies.txt strictly literal-only for O(1) lookup and
+# newline safety. Curated pattern rules and non-skill template_regex MUST NEVER target or match these tables.
 ENEMY_LITERAL_ONLY_TABLES: frozenset[str] = frozenset(
     {
         "unit_enemy_data",
@@ -273,7 +274,7 @@ def preflight_pattern_rules(
     ]
 
     for rule in rules:
-        # Hard-enforce PriconneBossDescFixup.dll Rev 3 literal-only Enemies.txt boundary
+        # Hard-enforce PriconneBossDescFixup.dll Rev 4 literal-only Enemies.txt boundary
         forbidden_targets = sorted(set(rule.target_tables) & ENEMY_LITERAL_ONLY_TABLES)
         if forbidden_targets:
             reason = f"forbidden enemy literal-only target_tables: {', '.join(forbidden_targets)}"
