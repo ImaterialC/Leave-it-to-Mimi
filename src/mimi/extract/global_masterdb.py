@@ -6,7 +6,7 @@ import json
 import re
 import sqlite3
 import unicodedata
-from collections import Counter, defaultdict
+from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -26,18 +26,15 @@ from mimi.glossary.placeholder import GlossaryPlaceholderEngine, avoid_pattern_f
 from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.ops.protocol import detect_dummy_translation
 from mimi.workpack.binding import (
-    is_protected_translation,
     parse_json_unique_object,
 )
 from mimi.workpack.materialize import (
-    V4NameEntryMeta,
-    parse_v4_name_entry_meta,
+    MaterializationContext,
     summarize_v4_key_name_constraints,
 )
 from mimi.workpack.warning_review import delete_warning_ack
 from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_group
 from mimi.xuat.codec import XuatCodecError, escape_xuat_field, parse_xuat_line
-from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
 
 from .readonly import open_readonly_sqlite, sha256_file
@@ -621,6 +618,7 @@ def import_global_masterdb(
     propagate_shared_keys: bool = True,
     skip_semantic_drift: bool = True,
     force_overwrite_protected: bool = False,
+    ctx: MaterializationContext | None = None,
     newline_strip: NewlineStripConfig | None = None,
     reports_dir: Path | None = None,
     dry_run: bool = False,
@@ -677,34 +675,10 @@ def import_global_masterdb(
         newline_strip=nl_cfg,
     )
 
-    all_rows = [
-        dict(r)
-        for r in store.conn.execute(
-            """
-            SELECT
-                e.entry_id, e.source_table, e.record_key, e.field_path, e.category,
-                e.decoded_jp, e.source_sha256, e.key_collapsed_sha, e.context_json,
-                e.last_snapshot_id, e.placeholders_json, e.tags_json,
-                t.en_text, t.status AS tl_status, t.origin AS tl_origin,
-                t.origin_ref AS tl_origin_ref, t.source_sha256 AS tl_source_sha256
-            FROM entries e
-            LEFT JOIN translations t ON t.entry_id = e.entry_id
-            WHERE e.presence_status = 'ACTIVE'
-            ORDER BY e.source_table, e.field_path, e.record_key, e.entry_id
-            """
-        ).fetchall()
-    ]
-
-    full_ksha_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    meta_by_eid: dict[str, V4NameEntryMeta | None] = {}
-    for row in all_rows:
-        eid = str(row["entry_id"])
-        ksha = (
-            str(row["key_collapsed_sha"] or "")
-            or compute_four_forms(str(row["decoded_jp"])).trimmed_collapsed_sha
-        )
-        full_ksha_groups[ksha].append(row)
-        meta_by_eid[eid] = parse_v4_name_entry_meta(row)
+    ctx = ctx or MaterializationContext(store, snap_info.preserved_optional_tables, nl_cfg)
+    full_ksha_groups = ctx.by_ksha
+    meta_by_eid = ctx.meta
+    staged_export_values: dict[str, str] = {}
 
     engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
     result = GlobalImportResult(
@@ -889,16 +863,20 @@ def import_global_masterdb(
             continue
 
         # Protect APPROVED / human-origin siblings across FULL ksha group to prevent ExportConflictError.
-        if not force_overwrite_protected:
+        # The legacy force flag cannot bypass authoritative ownership.
+        target_ids = {t["entry_id"] for t in targets}
+        if targets:
+            export_keys = {t["export_key"] for t in targets}
+            siblings = {r["entry_id"]: r for r in full_grp}
+            for export_key in export_keys:
+                siblings.update((r["entry_id"], r) for r in ctx.by_export[export_key])
             divergent_prot = [
                 r
-                for r in full_grp
-                if is_protected_translation(
-                    r.get("tl_status"),
-                    r.get("tl_origin"),
-                    source_sha256=str(r.get("tl_source_sha256") or ""),
-                    entry_source_sha256=str(r["source_sha256"]),
-                )
+                for r in siblings.values()
+                if (ctx.protected(r) or (
+                    r["entry_id"] not in target_ids and r["tl_status"] == "REVIEWED"
+                    and r["tl_source_sha256"] == r["source_sha256"]
+                ))
                 and str(r.get("en_text") or "").strip()
                 and (
                     format_boss_description_en(str(r.get("en_text") or "").strip())
@@ -907,6 +885,9 @@ def import_global_masterdb(
                 )
                 != chosen_en
             ]
+            if any(staged_export_values.get(t["export_key"], chosen_en) != chosen_en for t in targets):
+                result.skipped_protected += 1
+                continue
             if divergent_prot:
                 result.skipped_protected += 1
                 protected_samples.append(
@@ -958,15 +939,7 @@ def import_global_masterdb(
             cur_src_sha = str(t.get("tl_source_sha256") or "")
             live_src_sha = str(t["source_sha256"])
 
-            if (
-                not force_overwrite_protected
-                and is_protected_translation(
-                    cur_status,
-                    cur_origin,
-                    source_sha256=cur_src_sha,
-                    entry_source_sha256=live_src_sha,
-                )
-            ):
+            if ctx.protected(t):
                 result.skipped_protected += 1
                 continue
 
@@ -984,11 +957,12 @@ def import_global_masterdb(
                 result.overridden_existing += 1
 
             field_key = f"{t['source_table']}.{t['field_path']}"
+            staged_export_values[t["export_key"]] = chosen_en
             staged_writes.append((eid, live_src_sha, chosen_en, ref, val_meta, is_pk, field_key))
 
     now = utc_now_iso()
     staged_eids = {item[0] for item in staged_writes}
-    clear_eids = sorted(stale_global_eids_to_clear - staged_eids)
+    clear_eids = sorted(eid for eid in stale_global_eids_to_clear - staged_eids if not ctx.protected(ctx.by_id[eid]))
     result.reverted_stale_global = len(clear_eids)
 
     for _eid, _src_sha, _en, _ref, _val, is_pk, field_key in staged_writes:
@@ -1006,6 +980,7 @@ def import_global_masterdb(
                     "DELETE FROM translations WHERE entry_id = ? AND origin = ? AND status != 'APPROVED'",
                     (eid, GLOBAL_MASTERDB_ORIGIN),
                 )
+                ctx.by_id[eid].update(tl_status=None, tl_origin=None, tl_origin_ref=None, tl_source_sha256=None, en_text=None)
             for eid, live_src_sha, chosen_en, ref, val_meta, _is_pk, _fkey in staged_writes:
                 delete_warning_ack(conn, eid)
                 store.upsert_translation(
@@ -1018,8 +993,10 @@ def import_global_masterdb(
                     validation=val_meta,
                     now_iso=now,
                     commit=False,
-                    allow_overwrite_protected=force_overwrite_protected,
+                    allow_overwrite_protected=False,
                 )
+                ctx.by_id[eid].update(tl_status="REVIEWED", tl_origin=GLOBAL_MASTERDB_ORIGIN,
+                                      tl_origin_ref=ref, tl_source_sha256=live_src_sha, en_text=chosen_en)
             meta_payload = {
                 "fingerprint": fingerprint,
                 "imported_at": now,

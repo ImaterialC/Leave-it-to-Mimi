@@ -66,6 +66,7 @@ class SplitResult:
     glossary_sha256: str = ""
     skipped_reserved_name_entries: int = 0
     skipped_protected_entries: int = 0
+    deferred: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -81,6 +82,7 @@ class SplitResult:
             "glossary_sha256": self.glossary_sha256,
             "skipped_reserved_name_entries": self.skipped_reserved_name_entries,
             "skipped_protected_entries": self.skipped_protected_entries,
+            "deferred": self.deferred,
         }
 
 
@@ -317,6 +319,50 @@ def _render_v4_prompt_md(workpack: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _defer_derivatives(batches: list[dict[str, Any]], eligible_rows: list[dict[str, Any]]) -> int:
+    from .deterministic_rules import match_literal
+
+    # Only selected, direct bases can unlock a derivative. A deduplicated
+    # representative may carry the required field in a linked binding.
+    by_id = {str(row["entry_id"]): row for row in eligible_rows}
+    direct = defaultdict(set)
+    dependencies = {}
+    for batch in batches:
+        for item in batch["packed_entries"]:
+            eid = item["entry_id"]
+            jp = item["jp"].strip()
+            field = f"{item['source_table']}.{item['field_path']}"
+            rule = match_literal(field, jp)
+            if rule is None:
+                direct[jp, None].add(eid)
+                direct[jp, field].add(eid)
+                if field == "quest_area_data.area_name":
+                    direct[jp, item["record_key"]].add(eid)
+                for link in item["_linked_entries"]:
+                    row = by_id[link["entry_id"]]
+                    if row["decoded_jp"].strip() != jp:
+                        continue
+                    source = f"{row['source_table']}.{row['field_path']}"
+                    if source == "bsm_parts.name":
+                        direct[jp, source].add(eid)
+                    elif source == "quest_area_data.area_name":
+                        direct[jp, row["record_key"]].add(eid)
+            elif rule.base and not rule.unit:
+                if item["source_table"] == "quest_data":
+                    key = re.fullmatch(r"quest_id=([0-9]+)", item["record_key"])
+                    stage = re.fullmatch(r"(.+) ([0-9]+)-[0-9]+", jp)
+                    if key and stage:
+                        dependencies[eid] = (f"{stage[2]}.{rule.base}", f"area_id={int(key[1]) // 1000}")
+                else:
+                    scope = "bsm_parts.name" if item["source_table"] == "bsm_parts_bonus" else None
+                    dependencies[eid] = (rule.base, scope)
+    deferred = {eid for eid, key in dependencies.items() if len(direct[key]) == 1}
+    for batch in batches:
+        batch["packed_entries"] = [e for e in batch["packed_entries"] if e["entry_id"] not in deferred]
+    batches[:] = [b for b in batches if b["packed_entries"]]
+    return len(deferred)
+
+
 def split_workpacks(
     *,
     store: WorkspaceStore,
@@ -337,6 +383,7 @@ def split_workpacks(
     unit_first: bool = False,
     priority_unit_ids: Sequence[int] | None = None,
     soft_entry_limit: int | None = None,
+    dispatch_limit: int | None = None,
     write_prompts: bool = True,
     progress: ProgressReporter | None = None,
 ) -> SplitResult:
@@ -720,6 +767,12 @@ def split_workpacks(
                 }
             )
 
+    deferred = 0
+    if dispatch_limit is not None:
+        if dispatch_limit > 0:
+            planned_batches = planned_batches[:dispatch_limit]
+        deferred = _defer_derivatives(planned_batches, eligible_rows)
+
     wp_root = workpack_dir / "workpacks"
     generations_dir = wp_root / "generations"
     now = utc_now_iso()
@@ -937,4 +990,5 @@ def split_workpacks(
         glossary_sha256=active_glossary_sha256,
         skipped_reserved_name_entries=skipped_reserved_name_entries,
         skipped_protected_entries=skipped_protected_entries,
+        deferred=deferred,
     )

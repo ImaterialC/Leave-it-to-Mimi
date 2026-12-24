@@ -56,7 +56,13 @@ from mimi.skill.state import skill_state_path
 from mimi.workpack.binding import load_latest_generation_meta, parse_json_unique_object
 from mimi.workpack.env_builder import build_translation_environment
 from mimi.workpack.importer import import_responses
-from mimi.workpack.materialize import materialize_v4_shadow_names, materialize_v4_unit_names
+from mimi.workpack.materialize import (
+    ALL_DETERMINISTIC_ORIGINS,
+    MaterializationContext,
+    materialize_literals,
+    materialize_v4_shadow_names,
+    materialize_v4_unit_names,
+)
 from mimi.workpack.splitter import split_workpacks
 from mimi.workpack.validator import approve_translations, validate_translation
 from mimi.workpack.warning_review import WarningAckError, delete_warning_ack
@@ -264,7 +270,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_igl.add_argument("--include-event-story-titles", action="store_true", help="Include event_story_detail.title")
     p_igl.add_argument("--no-propagate-shared-keys", action="store_true", help="Do not propagate across key_collapsed_sha siblings")
     p_igl.add_argument("--allow-semantic-drift", action="store_true", help="Import rows even when JP text semantically drifted")
-    p_igl.add_argument("--force-overwrite-protected", action="store_true", help="Allow overwriting APPROVED/human entries")
+    p_igl.add_argument("--force-overwrite-protected", action="store_true", help="Legacy compatibility flag; authoritative translations remain protected")
     p_igl.add_argument("--dry-run", action="store_true", help="Preview and write reports without mutating mimi.db")
     p_igl.add_argument("--copy-snapshot", action="store_true", help="Copy source DB(s) to temp dir before reading")
     sub.add_parser("status", help="Show workspace, migration, archive, and translation status")
@@ -911,10 +917,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if snap is None:
                     raise RuntimeError("No snapshot found in workspace DB (run 'extract' first)")
                 sid = int(snap["snapshot_id"])
-                mat_res = materialize_v4_unit_names(store, snapshot_id=sid)
-                shadow_res = materialize_v4_shadow_names(store, snapshot_id=sid)
+                ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
+                mat_res = materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
+                shadow_res = materialize_v4_shadow_names(store, snapshot_id=sid, ctx=ctx)
                 payload = mat_res.to_dict()
                 payload["shadow_names"] = shadow_res.to_dict()
+                payload["literals"] = materialize_literals(store, snapshot_id=sid, ctx=ctx).to_dict()
                 _emit(payload, as_json=args.as_json)
                 return 0
 
@@ -1009,7 +1017,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         drifted = tl_sha != str(r["source_sha256"])
                         tl_status = str(r["tl_status"])
                         tl_origin = str(r["origin"])
-                        if tl_origin == GLOBAL_MASTERDB_ORIGIN:
+                        if tl_origin == GLOBAL_MASTERDB_ORIGIN or tl_origin in ALL_DETERMINISTIC_ORIGINS:
                             g_ok, g_errs = validate_global_translation(
                                 r,
                                 str(r["en_text"]),
@@ -1017,8 +1025,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                             )
                             val_payload: dict[str, Any] = {
                                 "ok": g_ok,
-                                "gate5_status": "skipped_global",
-                                "source": GLOBAL_MASTERDB_ORIGIN,
+                                "gate5_status": "skipped_global" if tl_origin == GLOBAL_MASTERDB_ORIGIN else "deterministic",
+                                "source": tl_origin,
                                 "errors": [
                                     {
                                         "gate": 0,

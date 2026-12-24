@@ -8,12 +8,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from mimi.config import load_config, repo_root
+from mimi.config import load_config
 from mimi.db.store import WorkspaceStore, compute_ordinary_mimi_delta
 from mimi.glossary.catalog import CONTRACT_REVISION_V4, GLOSSARY_PROFILE_V4, SCHEMA_VERSION_V4
 from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.ops import auto_flow
 from mimi.skill.state import bootstrap_from_managed_tree
+from mimi.workpack.deterministic_rules import match_literal
 from mimi.xuat.codec import parse_xuat_line, verify_dotnet_regex
 from mimi.xuat.exporter import _assert_unique_section_headers, build_export_plans, export_translations
 from mimi.xuat.patterns import (
@@ -21,7 +22,6 @@ from mimi.xuat.patterns import (
     build_template_regex,
     compile_template_regex_pattern,
     compute_pattern_known_literal_shas,
-    load_pattern_rules,
     pattern_specificity_key,
     preflight_pattern_rules,
     template_regex_replacement_to_en,
@@ -249,27 +249,25 @@ def test_template_bootstrap_and_effective_diff(store, tmp_path):
 
 
 def test_plural_one_stays_literal():
-    import re
-
-    rules = {r.rule_id: r for r in load_pattern_rules(repo_root() / "config/pattern_rules.json")}
-    samples = {
-        "mission_clear_rank_stars": "クリアランクの☆を{}個集めよう",
-        "mission_pk_nodes": "ノードを{}個強化完了しよう",
-        "mission_chara_rank": "{}キャラをRANK2にしよう",
-        "mission_chara_recruit": "{}キャラ獲得しよう",
-        "mission_stars_total": "★を累計{}個獲得しよう",
-        "mission_coop_players": "{}人のプレイヤーと共闘をクリアしよう",
-    }
-    for name, sample in samples.items():
-        assert not re.fullmatch(rules[name].pattern, sample.format(1))
-        assert re.fullmatch(rules[name].pattern, sample.format(2))
-        assert re.fullmatch(rules[name].pattern, sample.format(10))
+    samples = [
+        ("stationary_mission_data.description", "クリアランクの☆を{}個集めよう"),
+        ("knight_mission_data.description", "ノードを{}個強化完了しよう"),
+        ("stationary_mission_data.description", "{}キャラをRANK2にしよう"),
+        ("stationary_mission_data.description", "{}キャラ獲得しよう"),
+        ("dome_mission_data.description", "★を累計{}個獲得しよう"),
+        ("stationary_mission_data.description", "{}人のプレイヤーと共闘をクリアしよう"),
+    ]
+    for field, sample in samples:
+        assert match_literal(field, sample.format(1)) is None
+        assert match_literal(field, sample.format(2)) is not None
+        assert match_literal(field, sample.format(10)) is not None
+    assert match_literal("item_data.item_name", "プリン（欠片）").base == "プリン"
+    assert match_literal("equipment_data.equipment_name", "プリン（欠片）").base == "プリン"
+    assert match_literal("unit_data.unit_name", "プリン（欠片）") is None
 
 
 @pytest.mark.skipif(shutil.which("powershell") is None, reason="PowerShell unavailable")
 def test_dotnet_regex_utf8_stdin():
-    rules = load_pattern_rules(repo_root() / "config/pattern_rules.json")
-    pattern = next(rule.pattern for rule in rules if rule.rule_id == "mission_main_quest_clear")
-    assert verify_dotnet_regex(pattern, use_powershell=True) == (True, "")
+    assert verify_dotnet_regex(r"お知らせ([0-9]+)個", use_powershell=True) == (True, "")
     ok, error = verify_dotnet_regex("(?P<name>a)", use_powershell=True)
     assert not ok and ".NET regex error" in error
