@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import re
 import shutil
 import subprocess
@@ -443,9 +444,9 @@ def verify_dotnet_regex(pattern: str, *, use_powershell: bool = False) -> tuple[
                 "-NoProfile",
                 "-NonInteractive",
                 "-Command",
-                "$p = [Console]::In.ReadToEnd(); [void][System.Text.RegularExpressions.Regex]::new($p)",
+                "$p = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String([Console]::In.ReadToEnd().Trim())); [void][regex]::new($p)",
             ],
-            input=pattern,
+            input=base64.b64encode(pattern.encode("utf-8")).decode("ascii"),
             capture_output=True,
             text=True,
             encoding="utf-8",

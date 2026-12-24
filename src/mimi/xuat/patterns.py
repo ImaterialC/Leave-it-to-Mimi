@@ -296,7 +296,9 @@ def preflight_pattern_rules(
         target_set = set(rule.target_tables)
         target_field_set = set(rule.target_fields)
 
-        def _is_in_target(entry: dict[str, Any]) -> bool:
+        def _is_in_target(
+            entry: dict[str, Any], target_field_set: set[str] = target_field_set, target_set: set[str] = target_set
+        ) -> bool:
             if target_field_set:
                 return f"{entry['source_table']}.{entry['field_path']}" in target_field_set
             return str(entry["source_table"]) in target_set
