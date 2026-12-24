@@ -4159,6 +4159,1398 @@
           "context_columns": ["rival_minigame_id"]
         }
       }
+    },
+    "story_data": {
+      "required": false,
+      "pk_columns": ["story_group_id"],
+      "record_group_column": "story_group_id",
+      "table_order": 70,
+      "fields": {
+        "title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "StoryTitles",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["story_group_id"]
+        }
+      }
+    },
+    "event_story_data": {
+      "required": false,
+      "pk_columns": ["story_group_id"],
+      "record_group_column": "story_group_id",
+      "table_order": 80,
+      "fields": {
+        "title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "StoryTitles",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["story_group_id"]
+        }
+      }
+    },
+    "dear_story_data": {
+      "required": false,
+      "pk_columns": ["story_group_id"],
+      "record_group_column": "story_group_id",
+      "table_order": 90,
+      "fields": {
+        "title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "StoryTitles",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["story_group_id"]
+        }
+      }
+    },
+    "tower_story_data": {
+      "required": false,
+      "pk_columns": ["story_group_id"],
+      "record_group_column": "story_group_id",
+      "table_order": 100,
+      "fields": {
+        "title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "StoryTitles",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["story_group_id"]
+        }
+      }
+    },
+    "story_fbs_top": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 110,
+      "fields": {
+        "title": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "StoryTitles",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "story_psa_adv_setting": {
+      "required": false,
+      "pk_columns": ["chara_type"],
+      "record_group_column": "chara_type",
+      "table_order": 120,
+      "fields": {
+        "choice_text": {
+          "category": "StoryTitles",
+          "folder": "StoryTitles",
+          "file_stem": "StoryTitles",
+          "context": "dialogue",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["chara_type"]
+        }
+      }
+    },
+    "hatsune_quest_area": {
+      "required": false,
+      "pk_columns": ["area_id"],
+      "record_group_column": "area_id",
+      "table_order": 30,
+      "fields": {
+        "area_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["area_id"]
+        }
+      }
+    },
+    "hatsune_map": {
+      "required": false,
+      "pk_columns": ["course_id"],
+      "record_group_column": "course_id",
+      "table_order": 40,
+      "fields": {
+        "name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["course_id"]
+        }
+      }
+    },
+    "hatsune_quest": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 50,
+      "fields": {
+        "quest_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "hatsune_boss": {
+      "required": false,
+      "pk_columns": ["boss_id"],
+      "record_group_column": "boss_id",
+      "table_order": 60,
+      "fields": {
+        "quest_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["boss_id"]
+        }
+      }
+    },
+    "hatsune_description": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 70,
+      "fields": {
+        "description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "hatsune_unlock_unit_condition": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 80,
+      "fields": {
+        "top_description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description_1": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "top_description"]
+        },
+        "description_2": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["id", "top_description"]
+        }
+      }
+    },
+    "hatsune_daily_mission_data": {
+      "required": false,
+      "pk_columns": ["daily_mission_id"],
+      "record_group_column": "daily_mission_id",
+      "table_order": 90,
+      "fields": {
+        "description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["daily_mission_id"]
+        }
+      }
+    },
+    "hatsune_stationary_mission_data": {
+      "required": false,
+      "pk_columns": ["stationary_mission_id"],
+      "record_group_column": "stationary_mission_id",
+      "table_order": 100,
+      "fields": {
+        "description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["stationary_mission_id"]
+        }
+      }
+    },
+    "hatsune_special_mission_data": {
+      "required": false,
+      "pk_columns": ["special_mission_id"],
+      "record_group_column": "special_mission_id",
+      "table_order": 110,
+      "fields": {
+        "description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["special_mission_id"]
+        }
+      }
+    },
+    "hatsune_emblem_mission": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 120,
+      "fields": {
+        "description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "hatsune_present": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 130,
+      "fields": {
+        "dialog_title": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "dialog_text": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "dialog_title"]
+        }
+      }
+    },
+    "hatsune_diary_data": {
+      "required": false,
+      "pk_columns": ["diary_id"],
+      "record_group_column": "diary_id",
+      "table_order": 140,
+      "fields": {
+        "sub_title": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["diary_id"]
+        }
+      }
+    },
+    "hatsune_diary_script": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 150,
+      "fields": {
+        "diary_text": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "hatsune_relay_data": {
+      "required": false,
+      "pk_columns": ["relay_story_id"],
+      "record_group_column": "relay_story_id",
+      "table_order": 160,
+      "fields": {
+        "sub_title": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["relay_story_id"]
+        }
+      }
+    },
+    "hatsune_quiz": {
+      "required": false,
+      "pk_columns": ["quiz_id"],
+      "record_group_column": "quiz_id",
+      "table_order": 170,
+      "fields": {
+        "quiz_point_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quiz_id"]
+        },
+        "question_title": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["quiz_id", "quiz_point_name"]
+        },
+        "choice_1": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["quiz_id", "quiz_point_name", "question_title"]
+        },
+        "choice_2": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 40,
+          "context_columns": ["quiz_id", "quiz_point_name", "question_title"]
+        },
+        "choice_3": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 50,
+          "context_columns": ["quiz_id", "quiz_point_name", "question_title"]
+        },
+        "choice_4": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 60,
+          "context_columns": ["quiz_id", "quiz_point_name", "question_title"]
+        },
+        "hint": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 70,
+          "context_columns": ["quiz_id", "quiz_point_name", "question_title"]
+        }
+      }
+    },
+    "shiori_quest_area": {
+      "required": false,
+      "pk_columns": ["area_id"],
+      "record_group_column": "area_id",
+      "table_order": 180,
+      "fields": {
+        "area_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["area_id"]
+        }
+      }
+    },
+    "shiori_quest": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 190,
+      "fields": {
+        "quest_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "shiori_boss": {
+      "required": false,
+      "pk_columns": ["boss_id"],
+      "record_group_column": "boss_id",
+      "table_order": 200,
+      "fields": {
+        "quest_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["boss_id"]
+        }
+      }
+    },
+    "shiori_description": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 210,
+      "fields": {
+        "description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "shiori_unlock_unit_condition": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 220,
+      "fields": {
+        "top_description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description_1": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "top_description"]
+        },
+        "description_2": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["id", "top_description"]
+        }
+      }
+    },
+    "shiori_stationary_mission_data": {
+      "required": false,
+      "pk_columns": ["stationary_mission_id"],
+      "record_group_column": "stationary_mission_id",
+      "table_order": 230,
+      "fields": {
+        "description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["stationary_mission_id"]
+        }
+      }
+    },
+    "seven_event_setting": {
+      "required": false,
+      "pk_columns": ["event_id"],
+      "record_group_column": "event_id",
+      "table_order": 240,
+      "fields": {
+        "title": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["event_id"]
+        }
+      }
+    },
+    "seven_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 250,
+      "fields": {
+        "quest_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "seven_boss_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 260,
+      "fields": {
+        "quest_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "seven_contents_condition": {
+      "required": false,
+      "pk_columns": ["contents_type", "event_id"],
+      "table_order": 270,
+      "fields": {
+        "contents_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["contents_type", "event_id"]
+        }
+      }
+    },
+    "seven_tutorial_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 280,
+      "fields": {
+        "tutorial_text": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "seven_common_mission_data": {
+      "required": false,
+      "pk_columns": ["mission_group_id", "mission_id"],
+      "table_order": 290,
+      "fields": {
+        "description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_group_id", "mission_id"]
+        }
+      }
+    },
+    "seven_unique_mission_data": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 300,
+      "fields": {
+        "description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "dear_setting": {
+      "required": false,
+      "pk_columns": ["event_id"],
+      "record_group_column": "event_id",
+      "table_order": 310,
+      "fields": {
+        "system_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["event_id"]
+        }
+      }
+    },
+    "dear_chara": {
+      "required": false,
+      "pk_columns": ["chara_index", "event_id"],
+      "table_order": 320,
+      "fields": {
+        "chara_name": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["chara_index", "event_id"]
+        }
+      }
+    },
+    "dear_reward": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 330,
+      "fields": {
+        "mission_detail": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "sd_navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "record_group_column": "comment_id",
+      "table_order": 340,
+      "fields": {
+        "description": {
+          "category": "Events",
+          "folder": "Events",
+          "file_stem": "Events",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["comment_id"]
+        }
+      }
+    },
+    "legion_quest_data": {
+      "required": false,
+      "pk_columns": ["legion_boss_id"],
+      "record_group_column": "legion_boss_id",
+      "table_order": 10,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["legion_boss_id"]
+        }
+      }
+    },
+    "legion_battle_bonus": {
+      "required": false,
+      "pk_columns": ["legion_battle_bonus_id"],
+      "record_group_column": "legion_battle_bonus_id",
+      "table_order": 20,
+      "fields": {
+        "title": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["legion_battle_bonus_id"]
+        },
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["legion_battle_bonus_id", "title"]
+        }
+      }
+    },
+    "legion_mission_category_data": {
+      "required": false,
+      "pk_columns": ["category_id"],
+      "record_group_column": "category_id",
+      "table_order": 30,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["category_id"]
+        }
+      }
+    },
+    "legion_mission_data": {
+      "required": false,
+      "pk_columns": ["legion_mission_id"],
+      "record_group_column": "legion_mission_id",
+      "table_order": 40,
+      "fields": {
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["legion_mission_id"]
+        }
+      }
+    },
+    "sre_schedule": {
+      "required": false,
+      "pk_columns": ["sre_id"],
+      "record_group_column": "sre_id",
+      "table_order": 50,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sre_id"]
+        }
+      }
+    },
+    "sre_boss_data": {
+      "required": false,
+      "pk_columns": ["sre_boss_id", "sre_id"],
+      "table_order": 60,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sre_boss_id", "sre_id"]
+        }
+      }
+    },
+    "sre_battle_bonus": {
+      "required": false,
+      "pk_columns": ["sre_battle_bonus_id"],
+      "record_group_column": "sre_battle_bonus_id",
+      "table_order": 70,
+      "fields": {
+        "title": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sre_battle_bonus_id"]
+        },
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["sre_battle_bonus_id", "title"]
+        }
+      }
+    },
+    "sre_mission_category_data": {
+      "required": false,
+      "pk_columns": ["category_id"],
+      "record_group_column": "category_id",
+      "table_order": 80,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["category_id"]
+        }
+      }
+    },
+    "sre_mission_data": {
+      "required": false,
+      "pk_columns": ["sre_mission_id"],
+      "record_group_column": "sre_mission_id",
+      "table_order": 90,
+      "fields": {
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sre_mission_id"]
+        }
+      }
+    },
+    "sre_tutorial_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 100,
+      "fields": {
+        "tutorial_text": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "sre_announce_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 110,
+      "fields": {
+        "character_name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "comment": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "character_name"]
+        }
+      }
+    },
+    "mre_setting": {
+      "required": false,
+      "pk_columns": ["mre_id"],
+      "record_group_column": "mre_id",
+      "table_order": 120,
+      "fields": {
+        "title": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mre_id"]
+        }
+      }
+    },
+    "mre_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 130,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "mre_story_data": {
+      "required": false,
+      "pk_columns": ["story_id"],
+      "record_group_column": "story_id",
+      "table_order": 140,
+      "fields": {
+        "title": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["story_id"]
+        },
+        "sub_title": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["story_id", "title"]
+        }
+      }
+    },
+    "mre_mission_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 150,
+      "fields": {
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "mre_tutorial_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 160,
+      "fields": {
+        "tutorial_text": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "mre_navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "record_group_column": "comment_id",
+      "table_order": 170,
+      "fields": {
+        "character_name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["comment_id"]
+        },
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["comment_id", "character_name"]
+        }
+      }
+    },
+    "kaiser_quest_data": {
+      "required": false,
+      "pk_columns": ["kaiser_boss_id"],
+      "record_group_column": "kaiser_boss_id",
+      "table_order": 180,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["kaiser_boss_id"]
+        }
+      }
+    },
+    "space_top_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 190,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "space_battle_data": {
+      "required": false,
+      "pk_columns": ["space_battle_id"],
+      "record_group_column": "space_battle_id",
+      "table_order": 200,
+      "fields": {
+        "quest_name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["space_battle_id"]
+        }
+      }
+    },
+    "sekai_top_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 210,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "name"]
+        }
+      }
+    },
+    "acn_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 220,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "acn_mission_data": {
+      "required": false,
+      "pk_columns": ["acn_mission_id"],
+      "record_group_column": "acn_mission_id",
+      "table_order": 230,
+      "fields": {
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["acn_mission_id"]
+        }
+      }
+    },
+    "empress_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 240,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "empress_sfc_navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "record_group_column": "comment_id",
+      "table_order": 250,
+      "fields": {
+        "character_name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["comment_id"]
+        },
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["comment_id", "character_name"]
+        }
+      }
+    },
+    "miroku_boss_data": {
+      "required": false,
+      "pk_columns": ["sre_boss_id"],
+      "record_group_column": "sre_boss_id",
+      "table_order": 260,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sre_boss_id"]
+        }
+      }
+    },
+    "sfc_schedule": {
+      "required": false,
+      "pk_columns": ["schedule_id"],
+      "record_group_column": "schedule_id",
+      "table_order": 270,
+      "fields": {
+        "title": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["schedule_id"]
+        }
+      }
+    },
+    "sfc_group_name": {
+      "required": false,
+      "pk_columns": ["group_id"],
+      "record_group_column": "group_id",
+      "table_order": 280,
+      "fields": {
+        "group_name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["group_id"]
+        }
+      }
+    },
+    "sfc_navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "record_group_column": "comment_id",
+      "table_order": 290,
+      "fields": {
+        "character_name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["comment_id"]
+        },
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["comment_id", "character_name"]
+        }
+      }
     }
   }
 }

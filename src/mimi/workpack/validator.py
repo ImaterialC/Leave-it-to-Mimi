@@ -39,19 +39,6 @@ from mimi.xuat.rhs_scanner import (
     validate_rich_tag_nesting,
 )
 
-_DIALOGUE_CATEGORIES = frozenset({"HomeScreen", "GuildHouse", "Events", "Caravan"})
-_NON_DIALOGUE_CARAVAN_TABLES = frozenset(
-    {
-        "caravan_dish",
-        "caravan_buddy",
-        "caravan_buff_disp",
-        "caravan_treasure",
-        "caravan_event_effect",
-        "caravan_rival_bonus",
-        "caravan_rival",
-        "caravan_rival_minigame_list",
-    }
-)
 _DEFAULT_ACK_REASON = "Acknowledged via approve --ack-warnings"
 
 
@@ -395,11 +382,9 @@ def validate_translation(
     nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
     if not nl_cfg.should_strip_rhs(source_table, field_path):
         lines = cleaned_en.split("\n")
-        # Mixed catalogs such as DawnLabyrinth also contain individual spoken lines.
-        is_dialogue = occ_context == "dialogue" or (
-            category in _DIALOGUE_CATEGORIES
-            and source_table not in _NON_DIALOGUE_CARAVAN_TABLES
-        )
+        # Drive dialogue line-length checks from the resolved field context so mixed
+        # catalogs (Events, Raids, Caravan, DawnLabyrinth, SystemUI) only check spoken lines.
+        is_dialogue = occ_context == "dialogue"
         if is_dialogue:
             if len(lines) > val_config.max_dialogue_lines:
                 warnings.append(
