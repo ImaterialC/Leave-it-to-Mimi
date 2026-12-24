@@ -12,7 +12,7 @@ import pytest
 
 from mimi import cli as mimi_cli
 from mimi import config as mimi_config
-from mimi.config import MimiConfig, load_config, repo_root
+from mimi.config import BOSS_DESC_NEWLINE_PROTECTED_FIELDS, MimiConfig, load_config, repo_root
 
 
 @pytest.fixture(autouse=True)
@@ -40,6 +40,13 @@ def _isolate_local_agent_jobs_dir(
             merged = json.loads(default_file.read_text(encoding="utf-8"))
             if config_path is not None and Path(config_path).is_file():
                 merged = mimi_config._deep_merge(merged, json.loads(Path(config_path).read_text(encoding="utf-8")))
+            newline_strip = merged.get("newline_strip", {})
+            for side in ("lhs_fields", "rhs_fields"):
+                if side in newline_strip:
+                    newline_strip[side] = [
+                        field for field in newline_strip[side]
+                        if field not in BOSS_DESC_NEWLINE_PROTECTED_FIELDS
+                    ]
             merged_counter[0] += 1
             clean_path = cfg_tmp / f"cfg_{merged_counter[0]}.json"
             clean_path.write_text(json.dumps(merged), encoding="utf-8")

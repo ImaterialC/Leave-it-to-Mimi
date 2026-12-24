@@ -31,7 +31,9 @@ from mimi.skill.workflow import (
     build_skill_workpacks,
 )
 from mimi.workpack.materialize import (
-    V4_DETERMINISTIC_ORIGIN,
+    ALL_DETERMINISTIC_ORIGINS,
+    MaterializationContext,
+    materialize_literals,
     materialize_v4_shadow_names,
     materialize_v4_unit_names,
 )
@@ -310,27 +312,7 @@ def auto_sync(
                 progress=progress,
             )
             extracted_now = True
-            with prog.stage("Materializing canonical v4 names"):
-                mat = materialize_v4_unit_names(
-                    store,
-                    snapshot_id=ext_res.snapshot_id,
-                    preserved_optional_tables=set(ext_res.preserved_optional_tables),
-                )
-                mat_shadow = materialize_v4_shadow_names(
-                    store,
-                    snapshot_id=ext_res.snapshot_id,
-                    preserved_optional_tables=set(ext_res.preserved_optional_tables),
-                )
-            materialized_count = mat.materialized + mat_shadow.materialized
             warnings.extend(ext_res.warnings)
-    elif db_existed and not has_active:
-        with WorkspaceStore(cfg.workspace_db_path) as store:
-            snap = store.latest_snapshot()
-            if snap is not None:
-                sid = int(snap["snapshot_id"])
-                mat = materialize_v4_unit_names(store, snapshot_id=sid)
-                mat_shadow = materialize_v4_shadow_names(store, snapshot_id=sid)
-                materialized_count = mat.materialized + mat_shadow.materialized
 
     # Sync skill-effects state.json (skipped if active dispatch + DB changed)
     sk_path = skill_state_path(cfg)
@@ -361,15 +343,19 @@ def auto_sync(
     # Optional fingerprint-cached Global MasterDB auto-import on sync.
     global_import_summary: dict[str, Any] | None = None
     gm_cfg = cfg.global_masterdb
-    if (
-        not has_active
-        and gm_cfg.auto_import_on_sync
-        and gm_cfg.en_db_path is not None
-        and gm_cfg.en_db_path.is_file()
-    ):
+    materialization = {}
+    if not has_active:
         with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
             snap_row = store.latest_snapshot()
-            if snap_row is not None:
+            if snap_row is None:
+                raise RuntimeError("No workspace snapshot after extraction")
+            sid = int(snap_row["snapshot_id"])
+            ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
+            with prog.stage("Materializing canonical v4 names"):
+                mat = materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
+                shadow = materialize_v4_shadow_names(store, snapshot_id=sid, ctx=ctx)
+                materialized_count = mat.materialized + shadow.materialized
+            if gm_cfg.auto_import_on_sync and gm_cfg.en_db_path and gm_cfg.en_db_path.is_file():
                 gm_tag = derive_global_source_tag(gm_cfg.en_db_path, gm_cfg.source_tag)
                 fp = compute_global_import_fingerprint(
                     en_db_path=gm_cfg.en_db_path,
@@ -387,6 +373,7 @@ def auto_sync(
                     with prog.stage(f"Auto-importing Global MasterDB ({gm_tag})"):
                         gm_res = import_global_masterdb(
                             store=store,
+                            ctx=ctx,
                             en_db_path=gm_cfg.en_db_path,
                             schema_path=cfg.extraction_schema_path,
                             glossary=glossary,
@@ -402,6 +389,9 @@ def auto_sync(
                             copy_snapshot=copy_snapshot,
                         )
                     global_import_summary = gm_res.to_dict()
+            literals = materialize_literals(store, snapshot_id=sid, ctx=ctx)
+            materialization = {"names": mat.to_dict(), "shadows": shadow.to_dict(), "literals": literals.to_dict()}
+            del ctx
 
     rules = load_pattern_rules(cfg.pattern_rules_path)
     with open_workspace_readonly(cfg.workspace_db_path) as ro:
@@ -433,6 +423,7 @@ def auto_sync(
         "glossary_tree_sha256": glossary.tree_sha256,
         "extracted_now": extracted_now,
         "materialized_v4_names": materialized_count,
+        "materialization": materialization,
         "bootstrap": bootstrap_counts,
         "global_import": global_import_summary,
         "pending_interrupted_runs": pending_interrupted,
@@ -489,6 +480,7 @@ def auto_start(
     if board is not None:
         github.Board(cfg.ops.credential_name).verify(board)
 
+    deferred = 0
     selected_packs: list[dict[str, Any]] = []
     selected_packets: dict[str, bytes] = {}
     selected_assignments: dict[str, dict[str, Any]] = {}
@@ -539,12 +531,12 @@ def auto_start(
                     WHERE e.presence_status = 'ACTIVE'
                       AND e.primary_unit_id IS NOT NULL
                       AND t.status IN ('REVIEWED', 'APPROVED')
-                      AND COALESCE(t.origin, '') NOT IN ('seed', '', ?)
+                      AND COALESCE(t.origin, '') NOT IN ('seed', '', ?, ?, ?)
                       AND t.source_sha256 = e.source_sha256
                       AND COALESCE(t.en_text, '') != ''
                       {sa_lit_filter}
                     """,
-                    (V4_DETERMINISTIC_ORIGIN,),
+                    tuple(ALL_DETERMINISTIC_ORIGINS),
                 ).fetchall():
                     prog_uids.add(int(r["primary_unit_id"]))
         in_progress_units = sorted(prog_uids)
@@ -563,6 +555,7 @@ def auto_start(
                     unit_ids=unit_ids,
                     limit=None,
                     soft_entry_limit=None,
+                    dispatch_limit=0,
                     write_prompts=False,
                     pattern_rules_path=cfg.pattern_rules_path,
                     include_skill_action_literals=cfg.include_skill_action_literals,
@@ -571,6 +564,7 @@ def auto_start(
                     priority_unit_ids=in_progress_units or None,
                     progress=progress,
                 )
+            deferred = split_res.deferred
             if split_res.workpacks_created > 0:
                 with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
                     conn.execute("BEGIN")
@@ -611,6 +605,7 @@ def auto_start(
                     categories=categories,
                     unit_ids=unit_ids,
                     limit=entry_limit,
+                    dispatch_limit=ord_quota,
                     write_prompts=False,
                     pattern_rules_path=cfg.pattern_rules_path,
                     include_skill_action_literals=cfg.include_skill_action_literals,
@@ -619,6 +614,7 @@ def auto_start(
                     priority_unit_ids=in_progress_units or None,
                     progress=progress,
                 )
+            deferred = split_res.deferred
             if split_res.workpacks_created > 0:
                 with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
                     conn.execute("BEGIN")
@@ -741,6 +737,7 @@ def auto_start(
         "dispatch_id": run["run_id"],
         "mode": mode,
         "packs": len(selected_packs),
+        "deferred": deferred,
         "pack_types": run.get("pack_types", ["ordinary"]),
         "entries": sum(len(p["entry_ids"]) for p in selected_packs),
         "dashboard": str(dash_path),
@@ -840,6 +837,13 @@ def auto_collect_apply(
     # Zero unmanaged file reads or retirement (retire_duplicates="none", skip_unmanaged_scan=True)
     sk_path = skill_state_path(cfg)
     with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
+        literal_summary = None
+        if dispatch_closed and not manifest.get_pointer(cfg).get("active"):
+            ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
+            literal_summary = materialize_literals(
+                store, snapshot_id=int(store.latest_snapshot()["snapshot_id"]), ctx=ctx,
+            ).to_dict()
+            del ctx
         exp_res = export_translations(
             store=store,
             tl_root=cfg.priconne_tl_root,
@@ -863,6 +867,7 @@ def auto_collect_apply(
     return {
         "collected": collect_summary,
         "applied": exp_res.to_dict(),
+        "literals": literal_summary,
     }
 
 
@@ -885,6 +890,9 @@ def _print_banner(sync_info: dict[str, Any]) -> None:
         f"  Mimi Progress :  {total_done:,} done{pat_suffix}  |  {total_pending:,} pending  "
         f"({ord_info['pending']:,} text + {int(sk_info.get('pending', 0)):,} skills)"
     )
+    literals = sync_info.get("materialization", {}).get("literals")
+    if literals:
+        print(f"  Literals      :  {literals['materialized']:,} written, {literals['waiting_for_base']:,} waiting for a base")
     if ord_info.get("flagged") or sk_info.get("held"):
         print(f"  Needs Retry   :  {ord_info.get('flagged', 0):,} flagged text, {int(sk_info.get('held', 0)):,} held skills")
     if ord_info.get("manual_review_deferred"):

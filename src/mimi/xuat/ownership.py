@@ -17,7 +17,7 @@ from mimi.db.store import WorkspaceStore
 from mimi.extract.global_masterdb import GLOBAL_MASTERDB_ORIGIN, GLOBAL_SOURCE_TAG_RE
 from mimi.extract.relations import UNIT_OWNED_TABLES
 from mimi.workpack.materialize import (
-    V4_DETERMINISTIC_ORIGIN,
+    ALL_DETERMINISTIC_ORIGINS,
     V4NameEntryMeta,
     parse_v4_name_entry_meta,
     summarize_v4_key_name_constraints,
@@ -1185,7 +1185,7 @@ def resolve_corpus_ownership(
                 source_categories=frozenset(str(r["category"]) for r in eligible),
                 source_fields=frozenset(f"{r['source_table']}.{r['field_path']}" for r in eligible),
                 is_deterministic_only=all(
-                    str(r.get("tl_origin") or "") == V4_DETERMINISTIC_ORIGIN for r in eligible
+                    str(r.get("tl_origin") or "") in ALL_DETERMINISTIC_ORIGINS for r in eligible
                 ),
                 global_source_tag=global_tag,
                 enemy_skill_slots=(
@@ -1294,7 +1294,7 @@ def resolve_corpus_ownership(
                 source_categories=frozenset(str(r["category"]) for r in eligible),
                 source_fields=frozenset(f"{r['source_table']}.{r['field_path']}" for r in eligible),
                 is_deterministic_only=all(
-                    str(r.get("tl_origin") or "") == V4_DETERMINISTIC_ORIGIN for r in eligible
+                    str(r.get("tl_origin") or "") in ALL_DETERMINISTIC_ORIGINS for r in eligible
                 ),
                 global_source_tag=global_tag,
                 source_sha256=str(rep["source_sha256"]),
@@ -1361,7 +1361,7 @@ def resolve_corpus_ownership(
                 entry_ids=[str(r["entry_id"]) for r in eligible],
                 source_categories=frozenset(str(r["category"]) for r in eligible),
                 is_deterministic_only=all(
-                    str(r.get("tl_origin") or "") == V4_DETERMINISTIC_ORIGIN for r in eligible
+                    str(r.get("tl_origin") or "") in ALL_DETERMINISTIC_ORIGINS for r in eligible
                 ),
             )
         )

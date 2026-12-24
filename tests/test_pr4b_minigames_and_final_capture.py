@@ -18,12 +18,11 @@ from mimi.extract.global_masterdb import (
 )
 from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.glossary.units import ResolvedUnitsSnapshot
+from mimi.workpack.deterministic_rules import match_literal
 from mimi.workpack.splitter import split_workpacks
 from mimi.xuat.codec import parse_xuat_line
 from mimi.xuat.exporter import build_export_plans
-from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.ownership import _determine_key_destination
-from mimi.xuat.patterns import load_pattern_rules, preflight_pattern_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "config/extraction_schema.json").read_text(encoding="utf-8"))
@@ -149,17 +148,13 @@ def test_global_quality_and_rules():
                          ("pkb_navi_comment", "description"), ("ttk_navi_comment", "description"),
                          ("srt_action", "talk_text"), ("asm_reaction_data", "message")):
         assert check_global_quality_exclusion(table, field, "一\n二", "one two") == "missing_popup_newlines"
-    raw = json.loads((ROOT / "config/pattern_rules.json").read_text(encoding="utf-8"))["rules"]
-    rules = {r.rule_id: r for r in load_pattern_rules(ROOT / "config/pattern_rules.json")}
-    assert len(raw) == len(rules) == 53 and all(r.get("enabled", True) for r in raw)
-    for name, token in (("bsm_parts_bonus_hp", "<1>"), ("bsm_parts_bonus_atk", "<0>")):
-        rule = rules[name]
-        assert rule.kind == "sr" and rule.requires_group1_dict and token in rule.replacement
-    for name, sample in (("minigame_archive_unlock", "アーカイブを20%（{}問）解放しよう"),
-                         ("bsm_mission_bp_total", "バトルポイントを累計{}pt獲得しよう")):
-        assert not rules[name].compiled.fullmatch(sample.format(1))
-        assert rules[name].compiled.fullmatch(sample.format(2))
-        assert rules[name].compiled.fullmatch(sample.format(10))
+    registry = json.loads((ROOT / "config/pattern_rules.json").read_text(encoding="utf-8"))
+    assert registry == {"schema_version": 1, "rules": []}
+    hp = match_literal("bsm_parts_bonus.description", "オムレツに<1>HP+10%")
+    assert hp and hp.base == "オムレツ" and hp.text == "@: <1>HP +10%"
+    assert match_literal("item_data.description", "オムレツに<1>HP+10%") is None
+    assert match_literal("asm_archive_completion_reward.completion_detail", "アーカイブを20%（2問）解放しよう")
+    assert match_literal("bsm_mission.description", "バトルポイントを累計2pt獲得しよう")
 
 
 def test_bsm_bonus_rules_require_literal_name_dictionary(tmp_path):
@@ -175,16 +170,7 @@ def test_bsm_bonus_rules_require_literal_name_dictionary(tmp_path):
     source, schema = tmp_path / "source.db", tmp_path / "schema.json"
     fixture_db(source, rows)
     fixture_schema(schema, {"bsm_parts_bonus": ["description"]})
-    rules = [r for r in load_pattern_rules(ROOT / "config/pattern_rules.json")
-             if r.rule_id in {"bsm_parts_bonus_hp", "bsm_parts_bonus_atk"}]
-    known = {compute_four_forms(name).trimmed_collapsed_sha for name in ("オムレツ", "プリン")}
-    with WorkspaceStore(tmp_path / "workspace.db") as store:
-        extract_derived_db(store=store, derived_db_path=source, schema_path=schema, glossary=glossary(tmp_path))
-        missing = preflight_pattern_rules(store=store, rules=rules, known_literal_shas=set())
-        assert not missing.active_rules and not missing.disabled_rules
-        result = preflight_pattern_rules(store=store, rules=rules, known_literal_shas=known)
-        assert len(result.active_rules) == 2 and not result.disabled_rules
-        assert len(result.covered_entry_ids) == 8
+    assert match_literal("bsm_parts_bonus.description", "オムレツに<1>HP+10%").base == "オムレツ"
 
 
 def test_ownership_precedence():
