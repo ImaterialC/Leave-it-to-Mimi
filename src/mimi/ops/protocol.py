@@ -182,14 +182,18 @@ BATCH_RULE = (
     STYLE_RULE + " "
     "[[1]] verbatim, no [[words]]. 【】→[], ルピ→rupies, bg_name _→' - ', "
     "24h JST, small/medium/large/massive. step prints next, skip batch. "
-    "Continue past holds to rem=0 (Ready for collection/Needs clarification)."
+    "Continue past holds to rem=0 (Ready for collection/Needs clarification). "
+    "If context compacts and you lose the active batch, run `py -3.12 worker.py batch` ONCE; never read results/ or inspect other job files. "
+    "Stay silent between batches; output text only on final stop."
 )
 SKILL_BATCH_RULE = (
     "Cast time: Xs.\\n (single newline), ►  bullets (1 space after ►), \\n\\n before later If/On/While: headings (never ► on headings). "
     "Third-person verbs (Deals/Boosts/Reduces/Restores), own/self (never your/self's), commas (200,000), "
     "P.DMG/M.DMG/P.ATK/M.ATK/P.DEF/M.DEF/P.CRIT/M.CRIT, 誘惑→Charm. "
     "Always emit supplied act duration (for Xs), radius and AoE range (never vague 'for a time'/'in range'); "
-    "omit omitted_disputed. step prints next, skip batch; continue past holds to rem=0."
+    "omit omitted_disputed. step prints next, skip batch; continue past holds to rem=0. "
+    "If context compacts and you lose the active batch, run `py -3.12 worker.py batch` ONCE; never read results/ or inspect other job files. "
+    "Stay silent between batches; output text only on final stop."
 )
 _PROTECTED_JOB_FILES = frozenset({
     "ASSIGNMENT.json", "README_WORKER.md", "WORKER_RULES.md",
@@ -524,6 +528,18 @@ def _mechanical_normalize(jp, answer, *, context="", is_skill=False, expected_al
     text = "".join(parts).strip()
 
     if is_skill:
+        if isinstance(jp, str):
+            expected = {int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(jp)}
+            source_raw = {int(m.group(1) or m.group(2)) for m in re.finditer(r"\$\{(\d+)\}|\$(\d+)", jp)}
+            if expected:
+                text = re.sub(
+                    r"\$\{(\d+)\}|\$(\d+)",
+                    lambda m: "{" + (m.group(1) or m.group(2)) + "}"
+                    if int(m.group(1) or m.group(2)) in expected
+                    and int(m.group(1) or m.group(2)) not in source_raw
+                    else m.group(0),
+                    text,
+                )
         text = re.sub(r"^►[ \t]*((?:If|On|While)\b[^\n]*:)[ \t]*$", r"\1", text, flags=re.MULTILINE)
         text = re.sub(r"^►[ \t]*(?=\S)", "► ", text, flags=re.MULTILINE)
         text = re.sub(r"^(Cast time:[ \t]*[0-9.]+s\.)\n\n+", r"\1\n", text, flags=re.MULTILINE)
@@ -614,11 +630,14 @@ def check_skill_answer(entry, answer, meta, *, protected=False, glossary=None):
     found = [int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(answer)]
     expected = set(range(1, cap_count + 1))
     invalid = sorted({i for i in found if i not in expected})
-    if invalid:
-        raise ValueError(f"Unexpected placeholder(s): {', '.join(f'{{{i}}}' for i in invalid)}")
     missing = sorted(expected - set(found))
-    if missing:
-        raise ValueError(f"Missing dynamic placeholder(s): {', '.join(f'{{{i}}}' for i in missing)}")
+    if missing or invalid:
+        details = []
+        if missing:
+            details.append(f"missing: {', '.join(f'{{{i}}}' for i in missing)}")
+        if invalid:
+            details.append(f"unexpected: {', '.join(f'{{{i}}}' for i in invalid)}")
+        raise ValueError("Skill placeholders mismatch (" + "; ".join(details) + ")")
 
     # Build .NET replacement & check Python re + generate .NET cases
     escaped_answer = answer.replace("$", "$$")
@@ -1303,18 +1322,12 @@ def _compact_skill_row(slot_idx, entry):
         compact_acts = []
         for a in entry["actions"]:
             ca = {}
-            for k in (
-                "slot", "type", "hidden", "depend_slot", "duration",
-                "radius", "range", "area", "const_value", "detail", "values",
-            ):
+            for k in ("slot", "duration", "radius", "range", "const_value"):
                 v = a.get(k)
                 if v is None or v is False or v == [] or v == {}:
                     continue
                 ca[k] = v
-            ajp = a.get("jp")
-            if isinstance(ajp, str) and ajp and ajp not in jp_popup:
-                ca["jp"] = ajp
-            if ca:
+            if any(ca.get(k) is not None for k in ("duration", "radius", "range", "const_value")):
                 compact_acts.append(ca)
         if compact_acts:
             obj["act"] = compact_acts
@@ -1545,7 +1558,14 @@ def _validate_slot_map(mapping, n_slots, label):
 def _step_agent(root, job, results, saved_by_eid, saved_items, first_pending, pending_count, *, file_arg=None):
     check_job_hygiene(root)
     raw = _read_save_payload(root, file_arg, MAX_RESPONSE)
-    payload = decode(raw)
+    try:
+        payload = decode(raw)
+    except json.JSONDecodeError as exc:
+        decoded = raw.decode("utf-8", errors="replace")
+        start = max(0, exc.pos - 40)
+        end = min(len(decoded), exc.pos + 40)
+        snippet = decoded[start:end]
+        raise ValueError(f"Malformed JSON at {exc.lineno}:{exc.colno}: {snippet!r}") from exc
     if type(payload) is not dict:
         raise ValueError("Expected a JSON object: {\"batch\":\"<8-hex>\",\"t\":{\"1\":\"...\"}}")
     keys = set(payload)
@@ -1620,7 +1640,10 @@ def _step_agent(root, job, results, saved_by_eid, saved_items, first_pending, pe
         counts = _resolve_counts(root, job, results, saved_items, first_pending, pending_count)
         window = _build_turn_window(root, job, saved_by_eid, counts)
         if batch_tok != window["token"]:
-            raise ValueError(f"Stale or mismatched batch token {batch_tok!r} (expected {window['token']!r})")
+            raise ValueError(
+                f"Stale batch token {batch_tok}; active batch is {window['token']}. "
+                "Run 'py -3.12 worker.py batch' once to fetch the active batch."
+            )
         slots = window["slots"]
         ptype = window["pack_type"]
         alias_to_canon = dict(window.get("aliases") or {})
@@ -1968,10 +1991,30 @@ def agent(root, args):
             chosen = opt_file if opt_file is not None else pos_file
             if chosen is not None and str(chosen) == "-":
                 chosen = None
-            return _step_agent(
+            result = _step_agent(
                 root, job, results, saved_by_eid, saved_items, first_pending, pending_count,
                 file_arg=chosen,
             )
+            if chosen is not None:
+                root_abs = Path(os.path.abspath(root))
+                target = Path(os.path.abspath(chosen))
+                try:
+                    info = target.lstat()
+                    relative = target.relative_to(root_abs)
+                    allowed = (
+                        bool(relative.parts)
+                        and (len(relative.parts) == 1 or relative.parts[0].casefold() not in {"in", "results"})
+                        and target.name.casefold() not in {name.casefold() for name in _PROTECTED_JOB_FILES}
+                        and stat.S_ISREG(info.st_mode)
+                    )
+                except (OSError, ValueError):
+                    allowed = False
+                if allowed:
+                    try:
+                        target.unlink(missing_ok=True)
+                    except OSError:
+                        pass
+            return result
         if args.command in {"save", "save-pack"}:
             return _save_agent(
                 root, job, results, saved_by_eid, saved_items, first_pending,

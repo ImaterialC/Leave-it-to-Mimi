@@ -11,7 +11,7 @@ from typing import Any
 import pytest
 
 from mimi.config import load_config
-from mimi.ops import auto_flow, protocol
+from mimi.ops import agent_job, auto_flow, protocol
 from mimi.skill.state import STATE_SCHEMA_VERSION
 from mimi.skill.workflow import AGENT_SKILL_PACK_SIZE, SKILL_PACK_DEFAULT_SIZE, build_skill_workpacks
 
@@ -261,6 +261,15 @@ def test_windowing_unit_isolation_hoisting_escaping_and_glossary_dedup(tmp_path:
     assert lines1[1][0] == "status" and lines1[1][1] == "Needs clarification"
 
     # Idempotent replay of FINAL batch succeeds without rewriting; conflicting replay fails
+    good1.write_text(
+        json.dumps({
+            "batch": token,
+            "t": {"1": "Harusaki\nHiyori \"Morning\" \\test", "2": "Full of energy",
+                  "3": "Good morning!", "5": "Nice to meet you."},
+            "hold": {"4": "Check tone"},
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
     replay1 = _run_worker(worker, "step", "_out.json")
     assert replay1.returncode == 0, replay1.stderr
     assert json.loads(replay1.stdout.splitlines()[0]) == ["ok", {"confirmed": 5, "held": 1, "already_saved": 5}]
@@ -566,6 +575,92 @@ def test_mechanical_normalize_protected_spans_and_rupies() -> None:
     result, changed = protocol._mechanical_normalize("ルピ", '“10\u00a0rupees” [[1]] ~ ♪ ★6')
     assert changed and result == '"10 rupies" [[1]] ~♪ ★6'
     assert protocol._mechanical_normalize("別", "rupees")[0] == "rupees"
+
+
+def test_worker_step_unlinks_only_safe_successful_answer_file(tmp_path: Path) -> None:
+    worker = _write_v2_job(tmp_path / "job", [_ord_packet("cleanup", [_ord_entry("c" * 64, "おはよう")])])
+    job = worker.parent
+    batch = json.loads(_run_worker(worker, "batch", "--json").stdout)
+    payload = json.dumps({"batch": batch["batch"], "t": {"1": "Good morning."}})
+    answer = job / "_out.json"
+    answer.write_text(payload, encoding="utf-8")
+    done = _run_worker(worker, "step", "_out.json")
+    assert done.returncode == 0, done.stderr
+    assert not answer.exists()
+
+    protected = job / "PROMPT.txt"
+    protected.write_text(payload, encoding="utf-8")
+    refused = _run_worker(worker, "step", "PROMPT.txt")
+    assert refused.returncode == 5
+    assert protected.exists()
+
+    outside = tmp_path / "outside-answer.json"
+    outside.write_text(payload, encoding="utf-8")
+    replay = _run_worker(worker, "step", str(outside))
+    assert replay.returncode == 0, replay.stderr
+    assert outside.exists()
+
+
+def test_worker_stale_batch_error_and_json_snippet_are_actionable(tmp_path: Path) -> None:
+    token = "[[G_M_1234]]"
+    packet = _ord_packet("diagnostics", [_ord_entry("d" * 64, f"{token} おはよう")])
+    worker = _write_v2_job(tmp_path / "job", [packet])
+    active = json.loads(_run_worker(worker, "batch", "--json").stdout)["batch"]
+    stale = worker.parent / "stale.json"
+    stale.write_text(json.dumps({"batch": "00000000", "t": {"1": "Good morning."}}), encoding="utf-8")
+    mismatch = _run_worker(worker, "step", "stale.json")
+    assert mismatch.returncode == 5
+    assert "00000000" in mismatch.stderr and active in mismatch.stderr
+    assert "py -3.12 worker.py batch" in mismatch.stderr
+
+    malformed = worker.parent / "bad.json"
+    malformed.write_text('{"batch":"00000000","t":{"1":"' + token + '",oops}}', encoding="utf-8")
+    bad_json = _run_worker(worker, "step", "bad.json")
+    assert bad_json.returncode == 5
+    assert "Malformed JSON at 1:" in bad_json.stderr and "snippet" not in bad_json.stderr
+    assert token not in bad_json.stderr and "<glossary token>" in bad_json.stderr
+
+
+def test_skill_wire_act_filter_and_prompt_recovery_guidance(tmp_path: Path) -> None:
+    entries = []
+    for i in range(14):
+        group = _fake_skill_group(f"sk_{i:012d}", 100101 + i, f"敵に{{1}}ダメージ{i}")
+        entry = {"id": group["group_id"], "jp_popup": group["jp_popup"],
+                 "skill_name_jp": group["skill_name_jp"], "skill_desc_jp": group["skill_desc_jp"],
+                 "placeholders": group["placeholders"]}
+        entry["actions"] = [
+            {"slot": 1, "type": 9, "hidden": True, "detail": "raw", "values": [1, 2]},
+            {"slot": 2, "duration": 18, "radius": 300, "range": 600, "const_value": 50,
+             "detail": "noise", "values": [3], "hidden": False},
+            {"values": [4], "detail": "noise", "hidden": True},
+        ]
+        entries.append(entry)
+    packet = {"workpack_id": "skill_wire", "binding_sha256": "b" * 64,
+              "pack_type": "skill_effects", "glossary": [], "entries": entries}
+    worker = _write_v2_job(tmp_path / "skill-job", [packet], rules_text=protocol.SKILL_AGENT_RULES)
+    result = _run_worker(worker, "batch")
+    assert result.returncode == 0, result.stderr
+    rows = [json.loads(line) for line in result.stdout.splitlines()]
+    assert rows[0][3] == 14
+    for row in rows:
+        if isinstance(row[0], int):
+            assert row[1]["act"] == [{"slot": 2, "duration": 18, "radius": 300, "range": 600, "const_value": 50}]
+
+    prompt = agent_job.prompt("run", "worker", tmp_path / "job", pack_types=["skill_effects"])
+    for text in (prompt, protocol.BATCH_RULE, protocol.SKILL_BATCH_RULE):
+        folded = text.casefold()
+        assert "py -3.12 worker.py batch` once" in folded
+        assert "never read" in folded and "results/" in folded
+        assert "silent between batches" in folded
+
+
+def test_skill_placeholder_normalizer_fixes_only_expected_braces() -> None:
+    assert protocol._mechanical_normalize("敵に{1}ダメージ", "Deals $1 damage.", is_skill=True)[0] == "Deals {1} damage."
+    assert protocol._mechanical_normalize("敵に{1}ダメージ", "Deals ${1} damage.", is_skill=True)[0] == "Deals {1} damage."
+    assert protocol._mechanical_normalize("敵に$1ダメージ", "Deals $1 damage.", is_skill=True)[0] == "Deals $1 damage."
+    with pytest.raises(ValueError, match=r"missing: \{1\}; unexpected: \{2\}"):
+        protocol.check_skill_answer({"jp_popup": "敵に{1}ダメージ", "placeholders": ["{1}"]},
+                                    "Deals {2} damage.", None, protected=True)
 
 
 def test_skill_name_hints_use_nearest_current_rank() -> None:
