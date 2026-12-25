@@ -421,7 +421,11 @@ def split_workpacks(
     sa_lit_filter = (
         ""
         if include_skill_action_literals
-        else "AND NOT (e.source_table = 'skill_action' AND e.field_path IN ('description', 'level_up_disp') AND e.export_mode != 'skill_action_regex')"
+        else (
+            "AND NOT (e.source_table = 'skill_action' "
+            "AND e.field_path IN ('description', 'level_up_disp') "
+            "AND e.export_mode != 'skill_action_regex')"
+        )
     )
     sql = f"""
         SELECT
@@ -466,7 +470,8 @@ def split_workpacks(
         last_sid = r.get("last_snapshot_id")
         if type(last_sid) is not int or last_sid != snap_info.snapshot_id:
             raise GlossaryV4Error(
-                f"entry[{r['entry_id']}].last_snapshot_id={last_sid!r} != active snapshot_id={snap_info.snapshot_id}",
+                f"entry[{r['entry_id']}].last_snapshot_id={last_sid!r} "
+                f"!= active snapshot_id={snap_info.snapshot_id}",
                 code="snapshot_mismatch",
             )
         fresh_rows.append(r)
@@ -492,7 +497,8 @@ def split_workpacks(
         else:
             preserved_desc = f"optional table(s): {', '.join(sorted(preserved_optional))}"
         warnings.append(
-            f"Skipped {skipped_preserved_entries} entry/entries from preserved Kyouka-skipped {preserved_desc}."
+            f"Skipped {skipped_preserved_entries} entry/entries from preserved Kyouka-skipped "
+            f"{preserved_desc}."
         )
     eligible_rows: list[dict[str, Any]] = []
     skipped_protected_entries = 0
@@ -527,6 +533,27 @@ def split_workpacks(
     if skipped_protected_entries > 0:
         warnings.append(f"Skipped {skipped_protected_entries} protected (APPROVED/human) entry/entries.")
 
+    already_translated_kshas: set[str] = set()
+    if exclude_mimi_done:
+        for r in store.conn.execute(
+            """
+            SELECT e.key_collapsed_sha, e.decoded_jp
+            FROM entries e
+            JOIN translations t ON t.entry_id = e.entry_id
+            WHERE e.presence_status = 'ACTIVE'
+              AND e.export_mode = 'literal'
+              AND t.status IN ('REVIEWED', 'APPROVED')
+              AND COALESCE(t.origin, '') NOT IN ('seed', '')
+              AND t.source_sha256 = e.source_sha256
+              AND TRIM(COALESCE(t.en_text, '')) != ''
+            """
+        ).fetchall():
+            ksha = (
+                str(r["key_collapsed_sha"] or "")
+                or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+            )
+            already_translated_kshas.add(ksha)
+
     covered_ids: set[str] = set()
     rules = load_pattern_rules(pattern_rules_path)
     if rules:
@@ -544,7 +571,10 @@ def split_workpacks(
     for r in eligible_rows:
         if str(r["entry_id"]) in covered_ids:
             continue
-        ksha = str(r.get("key_collapsed_sha") or "") or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+        ksha = (
+            str(r.get("key_collapsed_sha") or "")
+            or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+        )
         spk = _resolved_dialogue_speaker(r, resolved_raw)
         if spk is not None:
             speakers_by_ksha[ksha].add(spk)
@@ -555,14 +585,20 @@ def split_workpacks(
     for r in eligible_rows:
         if str(r["entry_id"]) in covered_ids:
             continue
-        is_sa_rx = str(r.get("export_mode", "literal")) == "skill_action_regex"
+        exp_mode = str(r.get("export_mode", "literal"))
+        is_sa_rx = exp_mode == "skill_action_regex"
         if is_sa_rx:
             if not include_skill_action_regex:
                 skipped_skill_action_regex += 1
                 continue
             canon = ("skill_action_regex", str(r["decoded_jp"]))
         else:
-            ksha = str(r.get("key_collapsed_sha") or "") or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+            ksha = (
+                str(r.get("key_collapsed_sha") or "")
+                or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+            )
+            if exclude_mimi_done and exp_mode == "literal" and ksha in already_translated_kshas:
+                continue
             canon = ("literal", ksha)
         gctx = resolve_entry_context(str(r["source_table"]), str(r["field_path"]), str(r["category"]))
         link_obj = _build_linked_binding(r, glossary_context=gctx, reserved_from_llm_workpack=False)
@@ -639,7 +675,13 @@ def split_workpacks(
 
     ordered_groups: list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]] = []
     if soft_entry_limit is not None and unit_first:
-        blocks: list[tuple[int | None, list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]], int]] = []
+        blocks: list[
+            tuple[
+                int | None,
+                list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]],
+                int,
+            ]
+        ] = []
         for grp_key, sorted_bundles in all_groups:
             uid = grp_key[1]
             grp_total = sum(len(b) for b in sorted_bundles)

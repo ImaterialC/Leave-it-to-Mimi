@@ -698,11 +698,18 @@ def run_rescue(
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m mimi.ops.rescue",
-        description="Rescue export conflicts, sweep wire-echo leaks, materialize literals, and census pending patterns.",
+        description=(
+            "Rescue export conflicts, sweep wire-echo leaks, "
+            "materialize literals, and census pending patterns."
+        ),
     )
     parser.add_argument("--config", type=Path, default=None, help="Optional config JSON path")
     parser.add_argument("--dry-run", action="store_true", help="Inspect only without mutating DB or files")
-    parser.add_argument("--apply", action="store_true", help="Also export directly to 0_MasterDB/ after rescue")
+    parser.add_argument(
+        "--apply",
+        action="store_true",
+        help="Also export directly to 0_MasterDB/ after rescue",
+    )
     parser.add_argument(
         "--keep-active",
         action="store_true",
