@@ -395,7 +395,8 @@ def _inspect_db_readonly(
                     or rec.get("manifest_sha256") != manifest_sha
                     or rec.get("binding_sha256") != spec["binding_sha256"]
                     or rec.get("worker_id") != wid
-                    or sorted(rec.get("targets") or ()) != spec["target_ids"]
+                    or not isinstance(rec.get("targets"), (dict, list))
+                    or sorted(rec["targets"]) != sorted(spec["target_ids"])
                 ):
                     out["receipt_errors"][pid] = "Committed receipt disagrees with frozen manifest."
                     out["ok"] = False
@@ -546,7 +547,7 @@ def _inspect_db_readonly(
                                 targets_seen.add(tid)
                             if dup_target:
                                 break
-                        if dup_target or sorted(targets_seen) != spec["target_ids"]:
+                        if dup_target or sorted(targets_seen) != sorted(spec["target_ids"]):
                             out["pack_drift_reasons"][pid] = "Linked target IDs changed in DB."
                             continue
                         valid_linked[pid] = linked_map

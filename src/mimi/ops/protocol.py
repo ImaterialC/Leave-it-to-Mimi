@@ -1135,8 +1135,11 @@ def check_response(raw, packet, *, protected=False, verify_dotnet=False):
                 if not item_meta or not item_meta.get("clauses"):
                     raise ValueError("Skill clause_en requires clauses metadata")
                 assembled = assemble_popup_v2(item_meta.get("cast_time"), item_meta["clauses"], clause_en)
-                if "en" in item and assembled != item["en"]:
-                    raise ValueError("Skill clause_en assembly mismatch with 'en'")
+                if "en" in item:
+                    if assembled != item["en"]:
+                        raise ValueError("Skill clause_en assembly mismatch with 'en'")
+                else:
+                    item["en"] = assembled
                 en_text = assembled
             else:
                 en_text = item["en"]
@@ -3160,17 +3163,8 @@ def build_return(root, directory, output):
         raw = read(directory / file)
         obj = check_response(raw, packet, protected=True, verify_dotnet=True)
         if packet_type(packet) == "skill_effects":
-            cmeta = packet.get("compile_meta") or {}
-            normalized = False
-            for item in obj["translations"]:
-                if "clause_en" in item and "en" not in item:
-                    meta = cmeta.get(item["id"])
-                    if meta and meta.get("clauses"):
-                        item["en"] = assemble_popup_v2(
-                            meta.get("cast_time"), meta["clauses"], item["clause_en"],
-                        )
-                        normalized = True
-            if normalized:
+            raw_obj = decode(raw)
+            if any("clause_en" in item and "en" not in item for item in raw_obj["translations"]):
                 raw = encode(obj)
         contents[response_name(packet)] = raw
     if len(contents) > MAX_MEMBERS or sum(map(len, contents.values())) > MAX_TOTAL:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from pathlib import Path
+from sqlite3 import Error as SQLiteError
 from typing import Any
 
 from mimi.config import MimiConfig
@@ -283,18 +284,42 @@ def _active_dispatch_summary(cfg: MimiConfig) -> dict[str, Any] | None:
     pointer = manifest.get_pointer(cfg)
     if not pointer.get("active"):
         return None
-    directory, run, sha, state = manifest.load_run(cfg)
-    with open_workspace_readonly(cfg.workspace_db_path) as conn:
-        packs, receipts, _ = collector.inventory(conn, run, sha, {})
-    return {
+    dashboard_path = str(manifest.root(cfg) / "worker_dashboard.html")
+    try:
+        directory, run, sha, state = manifest.load_run(cfg)
+    except (OSError, ValueError, KeyError) as exc:
+        return {
+            "run_id": str(pointer.get("run_id") or "unknown"),
+            "mode": "unknown",
+            "status": "ERROR",
+            "collected_packs": 0,
+            "total_packs": 0,
+            "pack_types": [],
+            "dashboard": dashboard_path,
+            "error": str(exc),
+        }
+    total_packs = sum(len(worker["packs"]) for worker in run["workers"])
+    collected_packs = 0
+    error_msg: str | None = None
+    try:
+        with open_workspace_readonly(cfg.workspace_db_path) as conn:
+            packs, receipts, _ = collector.inventory(conn, run, sha, {})
+        total_packs = len(packs)
+        collected_packs = len(receipts)
+    except (OSError, SQLiteError, ValueError, KeyError) as exc:
+        error_msg = str(exc)
+    out: dict[str, Any] = {
         "run_id": run["run_id"],
         "mode": run["mode"],
         "status": state["status"],
-        "collected_packs": len(receipts),
-        "total_packs": len(packs),
+        "collected_packs": collected_packs,
+        "total_packs": total_packs,
         "pack_types": run.get("pack_types", ["ordinary"]),
-        "dashboard": str(manifest.root(cfg) / "worker_dashboard.html"),
+        "dashboard": dashboard_path,
     }
+    if error_msg is not None:
+        out["error"] = error_msg
+    return out
 
 
 def auto_sync(
@@ -1033,8 +1058,14 @@ def auto_status(
     report = health.inspect_dispatch_health(cfg, check_github=check_github)
     directory, run, sha, state = manifest.load_run(cfg)
     diagnostics: list[str] = list(report.get("global_issues") or ())
-    with open_workspace_readonly(cfg.workspace_db_path) as conn:
-        _, receipts, _ = collector.inventory(conn, run, sha, {})
+    inventory_failed = False
+    try:
+        with open_workspace_readonly(cfg.workspace_db_path) as conn:
+            _, receipts, _ = collector.inventory(conn, run, sha, {})
+    except (OSError, SQLiteError, ValueError, KeyError) as exc:
+        receipts = {}
+        inventory_failed = True
+        diagnostics.append(f"Receipt inventory error: {exc}")
     dash_path = dashboard.render(
         cfg,
         directory,
@@ -1043,7 +1074,7 @@ def auto_status(
         {},
         receipts,
         report["review"],
-        stale=bool(report["db"].get("snapshot_drift")),
+        stale=bool(report["db"].get("snapshot_drift")) or inventory_failed,
         health_report=report,
     )
     opened = wizard.open_dashboard(dash_path, open_browser, url=dashboard_url)
@@ -1242,10 +1273,16 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
             f"[{gm['source_tag']}]"
         )
     if active:
-        print(
-            f"  Active Job    :  {active['run_id']} ({active['mode']}, "
-            f"{active['collected_packs']}/{active['total_packs']} packs collected)"
-        )
+        if active.get("error"):
+            print(
+                f"  Active Job    :  {active['run_id']} ({active['mode']}, "
+                f"status degraded: {active['error']})"
+            )
+        else:
+            print(
+                f"  Active Job    :  {active['run_id']} ({active['mode']}, "
+                f"{active['collected_packs']}/{active['total_packs']} packs collected)"
+            )
     else:
         print("  Active Job    :  None")
     if dashboard_url:
@@ -1271,6 +1308,8 @@ def _handle_active_resume(
     if dashboard_url or dash.is_file():
         wizard.open_dashboard(dash, True, url=dashboard_url)
     print(f"\nActive job: {active['run_id']} ({active['mode']})")
+    if active.get("error"):
+        print(f"  [!] Active job issue: {active['error']}")
     if dashboard_url:
         print(f"Live Dashboard: {dashboard_url}")
     print(f"Static Fallback: {dash}")
@@ -1282,8 +1321,11 @@ def _handle_active_resume(
         confirm = input(f"Close active job {active['run_id']}? [y/N]: ").strip().lower()
         if confirm == "y":
             with lock(manifest.operation_lock(cfg)):
-                directory, _run, _sha, state = manifest.load_run(cfg)
-                wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp())
+                try:
+                    directory, _run, _sha, state = manifest.load_run(cfg)
+                    wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp())
+                except (OSError, ValueError, KeyError) as exc:
+                    print(f"  [!] Could not update run state ({exc}); releasing active pointer.")
                 wizard.release(cfg)
             print("Active job closed.")
 

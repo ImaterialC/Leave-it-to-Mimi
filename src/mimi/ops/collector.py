@@ -282,11 +282,22 @@ def inventory(conn, manifest, manifest_sha, candidates):
         if len(canonical) > 1:
             raise ValueError(f"{pid}: conflicting versions were delivered")
         if saved is not None:
-            receipt = decode(saved["value"].encode("utf-8"))
+            try:
+                receipt = decode(saved["value"].encode("utf-8"))
+            except (ValueError, TypeError) as exc:
+                raise ValueError(f"{pid}: committed receipt is corrupt ({exc})") from exc
             if (
-                receipt["manifest_sha256"] != manifest_sha or receipt["binding_sha256"] != pack["binding_sha256"]
-                or receipt["worker_id"] != worker or sorted(receipt["targets"]) != pack["target_ids"]
-                or canonical and canonical != {receipt["canonical_sha256"]}
+                not isinstance(receipt, dict)
+                or receipt.get("manifest_sha256") != manifest_sha
+                or receipt.get("binding_sha256") != pack["binding_sha256"]
+                or receipt.get("worker_id") != worker
+                or not isinstance(receipt.get("targets"), (dict, list))
+                or sorted(receipt["targets"]) != sorted(pack["target_ids"])
+                or not isinstance(receipt.get("canonical_sha256"), str)
+            ):
+                raise ValueError(f"{pid}: committed receipt disagrees with frozen manifest")
+            if (
+                canonical and canonical != {receipt["canonical_sha256"]}
                 or any(
                     origin.get("correction") and origin["pr"] != receipt.get("pr")
                     for _, _, origin in replies
@@ -363,7 +374,7 @@ def verify_pending(conn, manifest, identity, packs, receipts, *, worker_ids=None
         row = conn.execute("SELECT status FROM workpacks WHERE workpack_id = ?", (pid,)).fetchone()
         if (
             not row or row["status"] != "OPEN" or record.binding_sha256 != spec["binding_sha256"]
-            or list(record.representative_entry_ids) != spec["entry_ids"] or sorted(targets) != spec["target_ids"]
+            or list(record.representative_entry_ids) != spec["entry_ids"] or sorted(targets) != sorted(spec["target_ids"])
             or compute_binding_sha256(linked) != spec["linked_sha256"]
         ):
             raise ValueError(f"{pid}: local binding changed or workpack was imported externally")
