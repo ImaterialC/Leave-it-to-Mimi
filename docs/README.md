@@ -1,10 +1,11 @@
 # Leave-it-to-Mimi — Documentation Hub & Complete System Guide
 
 > **Repository:** `ImaterialC/Leave-it-to-Mimi`  
-> **Documented Codebase Baseline:** `main` @ `8379ff12a29760dab07aa3df077eabd4dc274dd3`  
-> **Runtime:** Python 3.12 · Standard Library Only (`0` third-party runtime dependencies)
+> **Codebase Baseline:** `main` (PR 0.5–PR 6B complete @ `233ee382` + repo hygiene/CI/docs sync)  
+> **Runtime:** Python 3.12 · Standard Library Only (`0` third-party runtime dependencies)  
+> **Glossary Profile:** Native Glossary v4 only (`v4-safe-external-1`)
 
-**Leave-it-to-Mimi** is an automated, delta-aware localization pipeline for *Princess Connect! Re:Dive* (JP) non-story MasterDB text and whole-popup Skill Effects. It reads Kyouka's derived SQLite MasterDB (`master_cdb_derived.db`), optionally imports verified pre-EoS English translations from the Global MasterDB (`20230330`), applies canonical Glossary v3 constraints and character voices, dispatches compact token-efficient translation batches to AI workers, compiles `.NET`-verified `XUnity.AutoTranslator` (XUAT) rules, and writes a clean, reversible `0_MasterDB/` tree directly into `PriconneRe-TL`.
+**Leave-it-to-Mimi** is an automated, delta-aware localization pipeline for *Princess Connect! Re:Dive* (JP) non-story MasterDB text (345/380 curated Kyouka tables / 490 fields) and whole-popup Skill Effects. It reads Kyouka's derived SQLite MasterDB (`master_cdb_derived.db`), applies native Glossary v4 staged validation and masking, eliminates repetitive work at `0` AI tokens via deterministic literal materialization and optional Global MasterDB import (`20230330` + `20230220` drift guard), dispatches bounded AI worker jobs using lean `_out.txt` block replies and `clauses_v2` script-assembled Skill Effects, verifies compiled regex rules offline against `.NET`, and writes a clean, reversible `0_MasterDB/` tree into `PriconneRe-TL`.
 
 ---
 
@@ -12,57 +13,49 @@
 
 | Document | Purpose | Audience |
 | :--- | :--- | :--- |
-| **[`docs/PIPEWORK.md`](PIPEWORK.md)** | End-to-end architecture & visual dataflow diagrams (Auto-Delta, Global Import, Skill Constant Folding, Worker Protocol v2, XUAT Apply/Undo). | Engineers, AI Agents, Contributors |
-| **[`docs/ledger/SYSTEM_LEDGER.md`](ledger/SYSTEM_LEDGER.md)** | Ground-truth technical ledger: exact module inventory (all 9 packages), pinned invariants, 51-table coverage, verified constants, wire protocol limits, and fail-closed contracts. | Lead AI, Reviewers, Maintainers |
-| **[`docs/ledger/PLUGINS_AND_SKILL_HOOKS.md`](ledger/PLUGINS_AND_SKILL_HOOKS.md)** | Verified CIL disassembly of `PriconneTLFixup.dll` (`1.7.0.0`) & `PriconneSkillTLFixup.dll` (`1.3.0.0`) plus how Mimi's shipped M-SKILL-01 compiler matches them. | Skill/XUAT Engineers, Auditors |
-| **[`docs/USAGE_GUIDE.md`](USAGE_GUIDE.md)** | Detailed operator walkthroughs, CLI reference, exit codes, and recovery procedures. | Daily Operators |
+| **[`README.md`](../README.md)** | Repository overview, quickstart, Glossary v4 rules, and clone/dev recipes. | All Users, Contributors |
+| **[`docs/USAGE_GUIDE.md`](USAGE_GUIDE.md)** | Step-by-step operator walkthroughs, `local_config.json` setup, complete CLI reference (27 commands + `skill`), exit codes, and recovery procedures. | Daily Operators |
+| **[`docs/PIPEWORK.md`](PIPEWORK.md)** | End-to-end architecture & dataflow diagrams (345-table Auto-Delta, Deterministic Materializer, Global Import v8, `clauses_v2` Skill Assembly, Lean Worker Protocol, XUAT Apply/Undo). | Engineers, AI Agents, Auditors |
+| **[`docs/ledger/SYSTEM_LEDGER.md`](ledger/SYSTEM_LEDGER.md)** | Ground-truth technical ledger: exact module inventory (all 10 packages), pinned invariants, 345-table coverage, BossDesc Rev 4 & `clauses_v2` specs, and fail-closed contracts. | Maintainers, Reviewers, Lead AI |
+| **[`docs/ledger/PLUGINS_AND_SKILL_HOOKS.md`](ledger/PLUGINS_AND_SKILL_HOOKS.md)** | Verified CIL disassembly of `PriconneTLFixup.dll` (`1.7.0.0`) & `PriconneSkillTLFixup.dll` (`1.3.0.0`), `PriconneBossDescFixup.dll` Rev 4 alignment, and Mimi's shipped `clauses_v2` compiler. | Skill/XUAT Engineers, Auditors |
 
 ---
 
 ## 2. Core Design Philosophy
 
-1. **Zero-Token Elimination Before LLM Calls:** The cheapest AI token is the one never sent. Before dispatching a single line to an LLM, Mimi eliminates redundant work through:
-   - **Canonical Global MasterDB import (`20230330`)** paired with same-era archive JP (`20230220`) to skip Cygames balance/revamp drift deterministically (`18,076+` entries filled at `0` AI tokens).
-   - **Glossary v3 name materialization** (`1,108+` canonical entity names filled deterministically).
-   - **Per-PK delta hashing & deduplication** (`source_sha256` for ordinary text, `group_id` + `group_content_sha256` for Skill Effects) so patch updates (`6★`, new Unique Equipment, skill revamps) re-translate *only* changed or newly added rows.
-   - **Upstream verified constant folding** (`action_type` `10, 16, 38, 72, 96`) so fixed DB values stay literal instead of creating false regex collisions.
-2. **Strict Separation of Responsibilities (Hard Scope Boundary):**
-   - **Kyouka (`ImaterialC/Kyouka-Asset-Explorer-Beta`)** owns decrypting/extracting game CDB tables into read-only `master_cdb_derived.db` (51 tables across 12 CDB categories).
-   - **PriconneRe-TL (`ImaterialC/PriconneRe-TL`)** owns canonical `docs/glossary/glossary.json` (v3) and the game translation tree. Mimi **never** modifies `master_cdb_derived.db`, `GlobalMasterData/`, or manual/unmanaged files outside `0_MasterDB/`.
-   - **Mimi (`ImaterialC/Leave-it-to-Mimi`)** owns only the `0_MasterDB/` managed output tree and its local workspace state (`data/mimi.db`, `data/skill_effects/state.json`, `workspace/`).
-   - **Misora (`ImaterialC/Misora-Editor`)** owns story script translation separately; Mimi never mixes story-file tooling into MasterDB ops.
-3. **Unified Click-and-Apply UX (No Manual Ceremony):**
-   - Ordinary text and whole-popup Skill Effects are unified in both UX (`mimi.bat`) and output (`0_MasterDB/Units/<Unit>.txt` + `0_MasterDB/Z_Shared.txt`).
-   - Manual/legacy translations in `PriconneRe-TL` outside `0_MasterDB/` are intentionally ignored by the auto-flow (`retire_duplicates="none"`); the owner retains full manual control over comparing or archiving legacy files.
+1. **Zero-Token Elimination Before LLM Calls:** Before dispatching a single line to an AI worker, Mimi eliminates redundant work deterministically:
+   - **Glossary v4 unit & Shadow name materialization** (`materialize_v4_unit_names`, `materialize_v4_shadow_names`).
+   - **Deterministic whole-string literal materialization** (`src/mimi/workpack/deterministic_rules.py` — 20,700+ repetitive entries across Memory Shards, Equipment Fragments/Blueprints, Story/Event titles, Missions, Role Mastery, Shadow battle effects, Raid damage, and Minigame rewards written as `O(1)` literals instead of runtime regex bloat).
+   - **Canonical Global MasterDB import (`20230330`)** paired with same-era archive JP (`20230220`) to skip post-2023 Cygames balance/revamp drift and confirmed Global defects (`GLOBAL_QUALITY_FILTER_VERSION = 8`).
+   - **Per-PK delta hashing & split skill fingerprints** (`source_sha256` for ordinary text; `jp_text_sha256` + `facts_sha256` for `clause_v1` Skill Effects) so metadata-only balance patches refresh `Cast time:` / durations / radii / ranges with **`0` AI tokens**.
+2. **Script Owns Mechanics, Translator Owns Prose & Voice:**
+   - Python owns `[[1]]`/`[[2]]` Glossary v4 masking & honorific restoration, conflict-free `auto_swap.py` post-swaps, `bg_name` / punctuation / skill-field mechanical normalizations, Boss Description Rev 4 formatting (`boss_desc.py`), and 100% of `skill_effects` metadata injection (`Cast time:`, `► `, headings, `(duration, radius, range)`).
+   - Translators focus strictly on natural Fan-TL English and character voice (`["speakers", ...]`, `["tok", ...]` gender/number tags, `card`/`scene`/`time`, `sib_en`).
+3. **Strict Scope Boundaries:**
+   - **Kyouka (`ImaterialC/Kyouka-Asset-Explorer-Beta`)** decrypts/extracts game CDB tables into read-only `master_cdb_derived.db` (up to 380 tables, `ADAPTER_SCHEMA_VERSION = 3`).
+   - **PriconneRe-TL (`ImaterialC/PriconneRe-TL`)** owns canonical `docs/glossary/` (Glossary v4 multi-file catalog) and the translation tree. Mimi never modifies `master_cdb_derived.db`, `GlobalMasterData/`, `docs/glossary/`, or manual files outside `0_MasterDB/`.
+   - **Mimi (`ImaterialC/Leave-it-to-Mimi`)** owns only `0_MasterDB/` and local workspace state (`data/`, `workspace/`, `out/xuat/`, `reports/`).
+   - **Misora (`ImaterialC/Misora-Editor`)** owns story script translation separately.
 4. **Fail-Closed Safety & Deterministic Recovery:**
-   - Every export apply uses a write-ahead 2-hash manifest with glossary-independent LIFO `undo` and `undo --recover`.
-   - Every Skill Effect translation is compiled into standard `r:"^...$"=` rules (integer `(\d+)` captures, `$1..$N` backreferences) and verified offline against real `.NET` `Regex.Match` / `Match.Result`.
-   - Every Agent comment voice injection is fail-closed against canonical v3 `db_ref` ownership (`base_unit_id` / `unit_ids`), reciprocal `voice_id`/`entity_id`, and `exclude_unit_ids` so homonyms (e.g., Priconne Maho `101001` vs. GuP Maho `139301`) never leak across identities.
+   - Every apply uses a write-ahead 2-hash manifest with glossary-independent LIFO `undo` and `undo --recover`.
+   - Every compiled `skill_effects` and `template_regex` rule is verified offline against real `.NET` `Regex.Match` / `Match.Result`.
+   - Protected Agent job inputs (including job-local `w01/AGENTS.md`) are SHA-256 verified on `observe()`.
 
 ---
 
 ## 3. Daily Operator Workflow (`mimi.bat`)
 
-### Interactive Launcher (3 Actions)
 Double-click `mimi.bat` (or run `.\mimi.bat` in PowerShell):
-1. **Startup Auto-Delta (`auto-sync`):** Checks `master_cdb_derived.db` SHA-256. On change, automatically extracts all 51 tables, materializes v3 canonical names, imports unchanged Global MasterDB rows (when `global_masterdb.auto_import_on_sync: true`), and syncs Skill Effects state with verified constant folding.
-2. **Option 1 — Start / Resume Dispatch (`auto-start`):** Choose Worker Mode (`Agent`, `ZIP`, or `GitHub`). Packs the next unified delta slice (ordinary + Skill Effects grouped by unit), generates a self-contained Turn-0 `PROMPT.txt`, and opens `worker_dashboard.html`.
-3. **Option 2 — Collect & Apply (`auto-collect-apply`):** Collects validated worker checkpoints (with partial-pack recovery), compiles Skill Effects via `.NET`, and writes `0_MasterDB/` atomically with backup. *(In Agent mode, the worker runs `auto-collect-apply` automatically when finishing cleanly with 0 holds.)*
+1. **Startup Auto-Delta (`auto-sync`):** Checks `master_cdb_derived.db` provenance and SHA-256, extracts all configured tables present in the DB, materializes v4 names/shadows/literals, runs optional fingerprint-cached Global MasterDB import, and syncs Skill Effects state (`clauses_v2` + `legacy_whole` passthrough).
+2. **Option 1 — Start / Resume Dispatch (`auto-start`):** Choose Worker Mode (`Agent`, `ZIP`, or `GitHub`). In Agent mode, packs a bounded per-type job budget (default 1,000–1,200 ordinary entries, 180–200 skill groups, 120k JP chars / 2.5 MB; pass `--unlimited` to override), writes `PROMPT.txt` + protected `w01/AGENTS.md` + standalone `worker.py`, and copies the prompt to clipboard.
+3. **Option 2 — Collect & Apply (`auto-collect-apply`):** Collects verified worker checkpoints (with partial-pack recovery), re-runs deterministic literal materialization for newly unlocked base names, compiles `0_MasterDB/` atomically with backup, and writes directly to `PriconneRe-TL`.
 4. **Option 3 — Undo (`undo --latest`):** Cleanly reverts the last managed apply in LIFO order.
 
-### Direct CLI Examples (Targeted Character Run)
 ```powershell
-# 1. Refresh workspace delta (51 tables + v3 names + Global MasterDB + Skill Effects)
+# Targeted character dispatch by numeric 6-digit unit_id
 .\mimi.bat auto-sync
-
-# 2. Dispatch specific characters by numeric 6-digit unit_id
-.\mimi.bat auto-start --mode agent --unit 106601,101001,131001,139301,135901 --max-packs 30
-
-# 3. Collect completed checkpoints and apply to 0_MasterDB/
+.\mimi.bat auto-start --mode agent --unit 106601,101001,131001,139301,135901
 .\mimi.bat auto-collect-apply
-
-# 4. Reconcile if managed 0_MasterDB/ files were deleted on disk
-.\mimi.bat auto-collect-apply --reconcile-missing
 ```
 
 ---
@@ -72,26 +65,31 @@ Double-click `mimi.bat` (or run `.\mimi.bat` in PowerShell):
 ```text
 Leave-it-to-Mimi/
 ├── mimi.bat / mimi.ps1          # UTF-8 + Python -P isolated Windows entrypoints
+├── pyproject.toml               # Python >=3.12 metadata, pytest (auto-ignores tests/archive) & ruff config
+├── .github/workflows/
+│   ├── ci.yml                   # Windows Python 3.12 CI (compileall, default_config check, pytest, ruff)
+│   └── riri-ai-slices.yml       # AI code-slices mirror publisher (ignores docs, backups, tests/archive)
 ├── config/
-│   ├── default_config.json      # Safe repo defaults (v2 profile, pilot_verified_modes=[], agent_jobs_dir=null)
-│   ├── extraction_schema.json   # Declarative 51-table / 87-field MasterDB extraction schema
-│   └── pattern_rules.json       # Curated non-skill XUAT pattern templates
+│   ├── default_config.json      # Portable repo defaults (v4-safe-external-1, empty machine paths)
+│   ├── extraction_schema.json   # Declarative 345-table / 490-field MasterDB schema (schema_version=3)
+│   └── pattern_rules.json       # Curated non-skill pattern rules (ships empty; literals materialized in Python)
 ├── docs/
 │   ├── README.md                # This hub
 │   ├── PIPEWORK.md              # End-to-end pipeline diagrams & dataflow specification
-│   ├── USAGE_GUIDE.md           # Operator manual & CLI reference
+│   ├── USAGE_GUIDE.md           # Operator manual, local_config.json setup & complete CLI reference
 │   └── ledger/
 │       ├── SYSTEM_LEDGER.md     # Complete pinned technical ledger & module inventory
-│       └── PLUGINS_AND_SKILL_HOOKS.md  # Verified CIL plugin disassembly + M-SKILL-01 mapping
+│       └── PLUGINS_AND_SKILL_HOOKS.md  # Verified CIL plugin disassembly + BossDesc Rev 4 + clauses_v2 mapping
 ├── src/mimi/
 │   ├── cli.py, config.py, progress.py  # CLI router, strict config loader, stderr progress bars
-│   ├── db/                      # SQLite workspace schema (SCHEMA_VERSION="2") & delta queries
-│   ├── extract/                 # Read-only MasterDB extractor, Global MasterDB importer, Glossary v3 engine
-│   ├── skill/                   # Whole-popup inventory, assembly, constant folding, collisions, .NET verifier
-│   ├── workpack/                # Immutable snapshot-bound packs, splitter, 7-gate validator, importer
-│   ├── ops/                     # Unified auto-flow, Worker Protocol v2 (batch/step), Agent/ZIP/GitHub ops
-│   ├── xuat/                    # Ownership routing, XUAT codec, newline_strip, exporter, write-ahead undo
-│   ├── audit/                   # Read-only corpus & RHS guardrail auditor
-│   └── runner/                  # Legacy secondary pipeline (run / finish)
-└── tests/                       # Automated pytest suite (367 passed at baseline 8379ff1)
+│   ├── audit/                   # Read-only corpus auditor, BossDesc coverage auditor & reporter
+│   ├── db/                      # SQLite workspace schema (SCHEMA_VERSION="2"), store & read-only snapshot checks
+│   ├── extract/                 # Read-only Kyouka v3 extractor, Global MasterDB v8 importer & unit relations
+│   ├── glossary/                # Native Glossary v4 catalog, staged LKG cache, placeholder masking & auto_swap
+│   ├── ops/                     # Unified auto-flow, lean Worker Protocol (_out.txt / @1.k), Agent/ZIP/GitHub ops, reset
+│   ├── runner/                  # Secondary legacy pipeline (run / finish)
+│   ├── skill/                   # Whole-popup inventory, clauses_v2 assembly, constant folding, metadata, .NET verifier & audit
+│   ├── workpack/                # Snapshot-bound packs, deterministic_rules materializer, splitter, 7-gate validator & importer
+│   └── xuat/                    # XUAT codec, BossDesc Rev 4 formatter, ownership routing, template_regex, exporter & write-ahead undo
+└── tests/                       # Active v4 pytest suite (199 passed at 233ee382); tests/archive/ excluded by default
 ```
