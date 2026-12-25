@@ -454,10 +454,13 @@ def split_workpacks(
 
     rows = [dict(r) for r in store.conn.execute(sql, params).fetchall()]
     preserved_optional = set(snap_info.preserved_optional_tables)
+    preserved_optional_fields = set(snap_info.preserved_optional_fields)
     skipped_preserved_entries = 0
     fresh_rows: list[dict[str, Any]] = []
     for r in rows:
-        if str(r["source_table"]) in preserved_optional:
+        src_tbl = str(r["source_table"])
+        fld_path = str(r["field_path"])
+        if src_tbl in preserved_optional or (src_tbl, fld_path) in preserved_optional_fields:
             skipped_preserved_entries += 1
             continue
         last_sid = r.get("last_snapshot_id")
@@ -471,9 +474,25 @@ def split_workpacks(
 
     warnings: list[str] = []
     if skipped_preserved_entries > 0:
+        if preserved_optional and preserved_optional_fields:
+            preserved_desc = (
+                "optional table(s)/column(s): "
+                + ", ".join(
+                    [
+                        *sorted(preserved_optional),
+                        *(f"{tbl}.{fld}" for tbl, fld in sorted(preserved_optional_fields)),
+                    ]
+                )
+            )
+        elif preserved_optional_fields:
+            preserved_desc = (
+                "optional column(s): "
+                + ", ".join(f"{tbl}.{fld}" for tbl, fld in sorted(preserved_optional_fields))
+            )
+        else:
+            preserved_desc = f"optional table(s): {', '.join(sorted(preserved_optional))}"
         warnings.append(
-            f"Skipped {skipped_preserved_entries} entry/entries from preserved Kyouka-skipped "
-            f"optional table(s): {', '.join(sorted(preserved_optional))}."
+            f"Skipped {skipped_preserved_entries} entry/entries from preserved Kyouka-skipped {preserved_desc}."
         )
     eligible_rows: list[dict[str, Any]] = []
     skipped_protected_entries = 0

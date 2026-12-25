@@ -133,17 +133,28 @@ class MaterializeResult:
         }
 
 
-def _resolve_preserved_tables(
+def _resolve_preserved_guards(
     store: WorkspaceStore,
     preserved_optional_tables: set[str] | frozenset[str] | None,
-) -> set[str]:
-    if preserved_optional_tables is not None:
-        return set(preserved_optional_tables)
+    preserved_optional_fields: set[tuple[str, str]] | frozenset[tuple[str, str]] | None,
+) -> tuple[set[str], set[tuple[str, str]]]:
+    if preserved_optional_tables is not None and preserved_optional_fields is not None:
+        return set(preserved_optional_tables), set(preserved_optional_fields)
     try:
         snap = inspect_latest_workspace_snapshot(store)
     except Exception:
-        return set()
-    return set(snap.preserved_optional_tables) if snap is not None else set()
+        snap = None
+    tables = (
+        set(preserved_optional_tables)
+        if preserved_optional_tables is not None
+        else (set(snap.preserved_optional_tables) if snap is not None else set())
+    )
+    fields = (
+        set(preserved_optional_fields)
+        if preserved_optional_fields is not None
+        else (set(snap.preserved_optional_fields) if snap is not None else set())
+    )
+    return tables, fields
 
 
 def _match_shadow_enemy_en(decoded_jp: str, avatar_jp_to_en: dict[str, str]) -> str | None:
@@ -181,8 +192,16 @@ def _accepted(row: Row) -> bool:
 class MaterializationContext:
     """One active-row scan. All passes share row objects, including Global clears."""
 
-    def __init__(self, store: WorkspaceStore, preserved_optional_tables=None, newline_strip=None):
-        self.preserved = _resolve_preserved_tables(store, preserved_optional_tables)
+    def __init__(
+        self,
+        store: WorkspaceStore,
+        preserved_optional_tables=None,
+        newline_strip=None,
+        preserved_optional_fields=None,
+    ):
+        self.preserved, self.preserved_fields = _resolve_preserved_guards(
+            store, preserved_optional_tables, preserved_optional_fields
+        )
         self.nl = newline_strip or NewlineStripConfig()
         self.by_id: dict[str, Row] = {}
         self.by_ksha = defaultdict(list)
@@ -215,7 +234,7 @@ class MaterializationContext:
             self.by_export[row["export_key"]].append(row)
             meta = parse_v4_name_entry_meta(row)
             self.meta[eid] = meta
-            if row["export_mode"] != "literal" or table in self.preserved:
+            if row["export_mode"] != "literal" or self.is_preserved(table, field):
                 continue
             self.by_field[f"{table}.{field}"].append(row)
             self.by_jp[jp.strip()].append(row)
@@ -227,10 +246,14 @@ class MaterializationContext:
                 candidates[jp.strip()].add(meta.candidate_en)
         self.avatars = {jp: next(iter(values)) for jp, values in candidates.items() if len(values) == 1}
 
+    def is_preserved(self, table: str, field_name: str) -> bool:
+        return table in self.preserved or (table, field_name) in self.preserved_fields
+
     def protected(self, row: Row) -> bool:
         origin = row["tl_origin"] or ""
         return (
-            row["source_table"] in self.preserved or row["tl_status"] == "APPROVED" or origin == "human"
+            self.is_preserved(row["source_table"], row["field_path"])
+            or row["tl_status"] == "APPROVED" or origin == "human"
             or (_current(row) and (origin.startswith("worker_") or origin in V4_AUTHORITATIVE_ORIGINS))
         )
 
@@ -369,13 +392,18 @@ def _apply(store, snapshot_id, ctx, origin, candidates):
     return result
 
 
-def materialize_v4_unit_names(store, *, snapshot_id, preserved_optional_tables=None, ctx=None):
-    ctx = ctx or MaterializationContext(store, preserved_optional_tables)
+def materialize_v4_unit_names(
+    store, *, snapshot_id, preserved_optional_tables=None, preserved_optional_fields=None, ctx=None
+):
+    ctx = ctx or MaterializationContext(
+        store, preserved_optional_tables, preserved_optional_fields=preserved_optional_fields
+    )
     candidates = (
         (ctx.by_id[eid], "unit_name", meta.candidate_en if not meta.requires_manual_review else None)
         for eid, meta in ctx.meta.items()
         if meta and (meta.reserved_from_llm_workpack or meta.requires_manual_review)
-        and ctx.by_id[eid]["source_table"] not in ctx.preserved and ctx.by_id[eid]["export_mode"] == "literal"
+        and not ctx.is_preserved(ctx.by_id[eid]["source_table"], ctx.by_id[eid]["field_path"])
+        and ctx.by_id[eid]["export_mode"] == "literal"
     )
     return _apply(store, snapshot_id, ctx, V4_DETERMINISTIC_ORIGIN, candidates)
 
@@ -404,8 +432,12 @@ def _shadow_candidates(ctx):
             yield row, family, en
 
 
-def materialize_v4_shadow_names(store, *, snapshot_id, preserved_optional_tables=None, ctx=None):
-    ctx = ctx or MaterializationContext(store, preserved_optional_tables)
+def materialize_v4_shadow_names(
+    store, *, snapshot_id, preserved_optional_tables=None, preserved_optional_fields=None, ctx=None
+):
+    ctx = ctx or MaterializationContext(
+        store, preserved_optional_tables, preserved_optional_fields=preserved_optional_fields
+    )
     return _apply(store, snapshot_id, ctx, V4_SHADOW_DETERMINISTIC_ORIGIN, _shadow_candidates(ctx))
 
 
@@ -422,7 +454,11 @@ def _finite_candidates(ctx):
                 yield row, rule.family, rule.resolve(ctx.avatars, bases)
 
 
-def materialize_literals(store, *, snapshot_id, ctx=None, preserved_optional_tables=None):
-    ctx = ctx or MaterializationContext(store, preserved_optional_tables)
+def materialize_literals(
+    store, *, snapshot_id, ctx=None, preserved_optional_tables=None, preserved_optional_fields=None
+):
+    ctx = ctx or MaterializationContext(
+        store, preserved_optional_tables, preserved_optional_fields=preserved_optional_fields
+    )
     ctx._trusted.clear()
     return _apply(store, snapshot_id, ctx, MIMI_DETERMINISTIC_LITERAL_ORIGIN, _finite_candidates(ctx))

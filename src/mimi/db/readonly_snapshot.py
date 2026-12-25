@@ -47,6 +47,7 @@ class WorkspaceSnapshotInfo:
     schema_version: int
     created_at: str
     preserved_optional_tables: tuple[str, ...] = ()
+    preserved_optional_fields: tuple[tuple[str, str], ...] = ()
 
 
 def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -106,6 +107,21 @@ def _parse_snapshot_row(snap: Mapping[str, Any]) -> WorkspaceSnapshotInfo:
         if isinstance(raw_preserved, (list, tuple))
         else ()
     )
+    raw_preserved_fields = (
+        opt_guard.get("preserved_optional_fields", {})
+        if isinstance(opt_guard, dict)
+        else {}
+    )
+    preserved_field_pairs: set[tuple[str, str]] = set()
+    if isinstance(raw_preserved_fields, dict):
+        for tbl, flds in raw_preserved_fields.items():
+            if not isinstance(tbl, str) or not tbl.strip() or not isinstance(flds, (list, tuple)):
+                continue
+            tbl_clean = tbl.strip()
+            for fld in flds:
+                if isinstance(fld, str) and fld.strip():
+                    preserved_field_pairs.add((tbl_clean, fld.strip()))
+    preserved_fields = tuple(sorted(preserved_field_pairs))
     return WorkspaceSnapshotInfo(
         snapshot_id=int(snap_dict["snapshot_id"]),
         db_sha256=str(snap_dict["db_sha256"]),
@@ -117,6 +133,7 @@ def _parse_snapshot_row(snap: Mapping[str, Any]) -> WorkspaceSnapshotInfo:
         schema_version=sver,
         created_at=str(snap_dict["created_at"]),
         preserved_optional_tables=preserved_tables,
+        preserved_optional_fields=preserved_fields,
     )
 
 
