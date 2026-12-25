@@ -9,6 +9,7 @@ from mimi.config import GLOSSARY_PROFILE_V4
 from mimi.db.readonly_snapshot import require_workspace_snapshot_profile_readonly
 from mimi.extract.text_utils import sha256_text
 from mimi.glossary.assignment import Assignment
+from mimi.glossary.auto_swap import AutoSwapIndex, compute_safe_swap_avoids
 from mimi.glossary.contexts import resolve_entry_context
 from mimi.workpack.binding import (
     compute_binding_sha256,
@@ -205,11 +206,20 @@ def project_glossary(terms):
     result = []
     for item in terms:
         projection = {
-            key: item[key] for key in ("jp", "en", "preferred_en", "plural_en")
-            if type(item.get(key)) is str
+            key: item[key] for key in ("jp", "en", "preferred_en", "plural_en", "category", "subtype")
+            if type(item.get(key)) is str and item[key]
         }
+        if type(item.get("id")) is int:
+            projection["id"] = item["id"]
         if type(item.get("avoid")) is list and all(type(word) is str for word in item["avoid"]):
             projection["avoid"] = item["avoid"]
+        if type(item.get("swap_avoids")) is list and all(
+            isinstance(spec, dict) and type(spec.get("bad")) is str for spec in item["swap_avoids"]
+        ):
+            projection["swap_avoids"] = [
+                {"bad": spec["bad"], "case_sensitive": bool(spec.get("case_sensitive", False))}
+                for spec in item["swap_avoids"]
+            ]
         if type(item.get("notes")) is str and item["notes"]:
             projection["notes"] = item["notes"][:240]
         if type(item.get("matched_surfaces")) is list:
@@ -219,7 +229,9 @@ def project_glossary(terms):
         raw_enforce = item.get("enforce")
         if raw_enforce is True or raw_enforce == "error":
             projection["enforce"] = True
-        elif raw_enforce is False or raw_enforce in ("warning", "advisory", "none"):
+        elif raw_enforce == "warning":
+            projection["enforce"] = "warning"
+        elif raw_enforce is False or raw_enforce in ("advisory", "none"):
             projection["enforce"] = False
         if "observed_forms" in item:
             projection["observed_forms"] = [
@@ -252,7 +264,7 @@ def _load_confirmed_mentions(cfg):
     return out
 
 
-def project_packet(doc, linked, *, batch, resolved_units=None, rhs_newline_strip_fields=()):
+def project_packet(doc, linked, *, batch, resolved_units=None, rhs_newline_strip_fields=(), swap_index=None):
     rhs_strip_set = set(rhs_newline_strip_fields or ())
     payload = batch.payload_dict()
     lines_map = payload.get("lines") or {}
@@ -335,6 +347,13 @@ def project_packet(doc, linked, *, batch, resolved_units=None, rhs_newline_strip
                 rule = project_glossary([rules[term_id]])[0]
                 term.update(rule)
     projected_glossary = list(by_pair.values())
+    if swap_index is not None:
+        for term in projected_glossary:
+            if term.get("avoid") and not term.get("swap_avoids"):
+                swap_avoids = compute_safe_swap_avoids(term, swap_index)
+                if swap_avoids:
+                    term["swap_avoids"] = swap_avoids
+            term.pop("id", None)
 
     packet = {
         "workpack_id": doc["workpack_id"],
@@ -427,6 +446,7 @@ def verify_generation(
         for row in conn.execute("SELECT * FROM workpacks").fetchall()
     }
     confirmed_mentions_map = _load_confirmed_mentions(cfg)
+    swap_index = AutoSwapIndex.from_entries(glossary.rule_view_data.get("entries", ()))
     packs, raw_packets, skipped, assignments_by_pid = [], {}, {}, {}
     all_targets, all_paths = set(), set()
     for row in listed:
@@ -557,6 +577,7 @@ def verify_generation(
                 batch=batch,
                 resolved_units=glossary.resolved_units,
                 rhs_newline_strip_fields=rhs_strip,
+                swap_index=swap_index,
             )
         )
         raw_packets[pid] = raw
@@ -614,6 +635,8 @@ def freeze(
     workers = []
     helper = read(Path(__file__).with_name("protocol.py")) if mode != "github" else None
     all_pack_types = sorted({packet_type(pack) for pack in packs})
+    from . import agent_job
+
     for index, group in enumerate(assign(packs, capacity), 1):
         worker = f"w{index:02}"
         rules = _rules_for(mode, group).encode("utf-8")
@@ -626,13 +649,29 @@ def freeze(
             for pack in group
         ]
         raw = encode(job)
-        workers.append({
+        agents_raw = None
+        if mode == "agent":
+            ptypes = sorted({packet_type(pack) for pack in group})
+            job_dir = (
+                safe_path(external_jobs, run, worker)
+                if external_jobs is not None
+                else safe_path(directory, "jobs", worker)
+            )
+            agents_raw = agent_job.agents_md(
+                run, worker, job_dir=job_dir, pack_types=ptypes, project_root=cfg.project_root,
+            ).encode("utf-8")
+        worker_rec = {
             "worker_id": worker, "packs": group, "assignment_sha256": digest(raw),
             "helper_sha256": digest(helper) if helper is not None else None,
-        })
+        }
+        if agents_raw is not None:
+            worker_rec["agents_md_sha256"] = digest(agents_raw)
+        workers.append(worker_rec)
         output = directory / "out" / worker
         if helper is not None:
             atomic(output / "helper.py", helper)
+        if agents_raw is not None:
+            atomic(output / "AGENTS.md", agents_raw)
         atomic(output / "ASSIGNMENT.json", raw)
         atomic(output / rules_path, rules)
         for pack in group:
@@ -697,5 +736,8 @@ def frozen_worker(directory, worker):
     helper_sha = worker["helper_sha256"]
     if helper_sha is not None and digest(read(folder / "helper.py")) != helper_sha:
         raise ValueError(f"{worker['worker_id']}: frozen helper changed")
+    agents_sha = worker.get("agents_md_sha256")
+    if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
+        raise ValueError(f"{worker['worker_id']}: frozen AGENTS.md changed")
     job, packets = load_job(folder)
     return folder, job, packets

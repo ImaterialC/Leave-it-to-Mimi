@@ -64,7 +64,77 @@ AGENT_AUTO_SOFT_ENTRIES = 250
 AGENT_AUTO_HARD_ENTRIES = 300
 AGENT_AUTO_MIXED_MAX_SKILLS = 24
 AGENT_AUTO_SKILL_ONLY_MAX_SKILLS = 36
+AGENT_JOB_SOFT_ORDINARY_ENTRIES = 1000
+AGENT_JOB_HARD_ORDINARY_ENTRIES = 1200
+AGENT_JOB_MAX_SKILL_GROUPS = 180
+AGENT_JOB_SKILL_ONLY_MAX_GROUPS = 200
+AGENT_JOB_MAX_JP_CHARS = 120_000
+AGENT_JOB_MAX_PACKET_BYTES = 2_500_000
 AUTO_ORDINARY_STATUSES: list[str] = ["UNTRANSLATED", "STALE", "FLAGGED", "SEEDED", "DRAFT"]
+
+
+def _trim_packs_to_budget(
+    packs: list[dict[str, Any]],
+    *,
+    max_jp_chars: int = AGENT_JOB_MAX_JP_CHARS,
+    max_packet_bytes: int = AGENT_JOB_MAX_PACKET_BYTES,
+    always_admit_one: bool = True,
+) -> list[dict[str, Any]]:
+    """Trim packs to JP-char and packet-byte ceilings, keeping character cohorts intact when possible."""
+    chosen: list[dict[str, Any]] = []
+    cur_chars = 0
+    cur_bytes = 0
+    groups: list[tuple[int | None, list[dict[str, Any]], int, int]] = []
+    for pack in packs:
+        uid = pack.get("unit_id")
+        c = int(pack.get("jp_chars") or 0)
+        b = int(pack.get("bytes") or 0)
+        if uid is not None and groups and groups[-1][0] == uid:
+            p_uid, p_packs, p_c, p_b = groups[-1]
+            groups[-1] = (p_uid, [*p_packs, pack], p_c + c, p_b + b)
+        else:
+            groups.append((uid, [pack], c, b))
+
+    for _uid, grp_packs, grp_c, grp_b in groups:
+        if chosen and (cur_chars + grp_c > max_jp_chars or cur_bytes + grp_b > max_packet_bytes):
+            break
+        if not chosen and not always_admit_one and (grp_c > max_jp_chars or grp_b > max_packet_bytes):
+            break
+        chosen.extend(grp_packs)
+        cur_chars += grp_c
+        cur_bytes += grp_b
+    return chosen
+
+
+def _select_bounded_skill_state(
+    skill_state: dict[str, Any],
+    *,
+    unit_ids: list[int] | None,
+    chosen_ord_units: list[int],
+    priority_units: list[int],
+    max_groups: int,
+) -> dict[str, Any]:
+    """Select up to max_groups pending skill groups, pairing chosen ordinary units first."""
+    groups = skill_state.get("groups") or {}
+    allowed = set(unit_ids or ())
+    chosen_set = set(chosen_ord_units)
+    prio_set = set(priority_units)
+    candidates: list[tuple[tuple[Any, ...], str, dict[str, Any]]] = []
+    for gid, g in groups.items():
+        if g.get("removed") or g.get("status") not in ("PENDING", "STALE"):
+            continue
+        owners = [int(u) for u in (g.get("owner_units") or ())]
+        if allowed and allowed.isdisjoint(owners):
+            continue
+        is_shared = len(owners) > 1
+        p_uid = int(g.get("primary_unit_id") or 0)
+        in_chosen = 0 if (chosen_set and any(u in chosen_set for u in owners)) else 1
+        in_prio = 0 if (not is_shared and p_uid in prio_set) else 1
+        sort_key = (in_chosen, is_shared, in_prio, p_uid, int((g.get("skill_ids") or [0])[0]), str(gid))
+        candidates.append((sort_key, str(gid), g))
+    candidates.sort(key=lambda item: item[0])
+    selected = {gid: g for _, gid, g in candidates[:max_groups]}
+    return {**skill_state, "groups": selected}
 
 
 def _select_agent_ordinary_packs(
@@ -444,19 +514,23 @@ def auto_start(
     categories: list[str] | None = None,
     unit_ids: list[int] | None = None,
     max_packs: int | None = None,
+    unlimited: bool = False,
     open_browser: bool = True,
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
     """Pack the unified Mimi delta and open worker_dashboard.html.
 
-    In Agent mode, dispatches ALL remaining pending ordinary and skill_effects
-    entries by default unless explicitly capped via --max-packs or
+    In Agent mode, dispatches bounded per-type job budgets by default
+    (1,000/1,200 ordinary entries, 180/200 skill groups, 120k JP chars / 2.5 MB
+    packet bytes) unless explicitly overridden via --unlimited, --max-packs, or
     config ops.auto_batch_packs["agent"].
     """
     if mode not in ("agent", "zip", "github"):
         raise ValueError(f"Unsupported worker mode: {mode!r}")
     if only not in (None, "ordinary", "skill"):
         raise ValueError(f"Unsupported --only filter: {only!r}")
+    if unlimited and max_packs is not None:
+        raise ValueError("--unlimited cannot be combined with --max-packs")
 
     manifest.root(cfg)
     if manifest.get_pointer(cfg).get("active"):
@@ -464,8 +538,15 @@ def auto_start(
 
     glossary = _load_active_glossary(cfg)
     prog = get_progress(progress)
+    use_agent_default_budget = (
+        mode == "agent"
+        and not unlimited
+        and max_packs is None
+        and not (cfg.ops.auto_batch_packs and "agent" in cfg.ops.auto_batch_packs)
+    )
     use_agent_unlimited = (
         mode == "agent"
+        and unlimited
         and max_packs is None
         and not (cfg.ops.auto_batch_packs and "agent" in cfg.ops.auto_batch_packs)
     )
@@ -542,7 +623,9 @@ def auto_start(
         in_progress_units = sorted(prog_uids)
 
     # 1. Ordinary packs from remaining Mimi-only delta (character-first when no category filter is set)
-    if use_agent_unlimited:
+    if use_agent_default_budget or use_agent_unlimited:
+        ord_limit = None if use_agent_unlimited else AGENT_JOB_HARD_ORDINARY_ENTRIES
+        ord_soft = None if use_agent_unlimited else AGENT_JOB_SOFT_ORDINARY_ENTRIES
         if want_ordinary:
             with WorkspaceStore(cfg.workspace_db_path) as store:
                 split_res = split_workpacks(
@@ -553,8 +636,8 @@ def auto_start(
                     statuses=AUTO_ORDINARY_STATUSES,
                     categories=categories,
                     unit_ids=unit_ids,
-                    limit=None,
-                    soft_entry_limit=None,
+                    limit=ord_limit,
+                    soft_entry_limit=ord_soft,
                     dispatch_limit=0,
                     write_prompts=False,
                     pattern_rules_path=cfg.pattern_rules_path,
@@ -571,25 +654,76 @@ def auto_start(
                     gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
                         conn, cfg, glossary, identity, mode=mode,
                     )
+                if use_agent_default_budget:
+                    ord_packs = _trim_packs_to_budget(
+                        ord_packs,
+                        max_jp_chars=AGENT_JOB_MAX_JP_CHARS,
+                        max_packet_bytes=AGENT_JOB_MAX_PACKET_BYTES,
+                        always_admit_one=True,
+                    )
+                    kept_pids = {p["workpack_id"] for p in ord_packs}
+                    ord_packets = {k: v for k, v in ord_packets.items() if k in kept_pids}
+                    ord_assignments = {k: v for k, v in ord_assignments.items() if k in kept_pids}
                 generation_label = gen
                 selected_packs.extend(ord_packs)
                 selected_packets.update(ord_packets)
                 selected_assignments.update(ord_assignments)
 
-        # 2. All pending skill effects (unbounded unless explicitly capped via --max-packs or config)
+        # 2. Pending skill effects (bounded by per-type & byte budgets unless --unlimited)
         if want_skills and sk_pending_count > 0:
+            used_chars = sum(int(p.get("jp_chars") or 0) for p in selected_packs)
+            used_bytes = sum(int(p.get("bytes") or 0) for p in selected_packs)
+            rem_chars = max(0, AGENT_JOB_MAX_JP_CHARS - used_chars)
+            rem_bytes = max(0, AGENT_JOB_MAX_PACKET_BYTES - used_bytes)
+            active_skill_state = skill_state
+            if use_agent_default_budget:
+                chosen_ord_units = sorted({int(p["unit_id"]) for p in selected_packs if p.get("unit_id") is not None})
+                skill_cap = AGENT_JOB_MAX_SKILL_GROUPS if selected_packs else AGENT_JOB_SKILL_ONLY_MAX_GROUPS
+                active_skill_state = _select_bounded_skill_state(
+                    skill_state,
+                    unit_ids=unit_ids,
+                    chosen_ord_units=chosen_ord_units,
+                    priority_units=in_progress_units,
+                    max_groups=skill_cap,
+                )
             if selected_packs:
-                selected_packs, sk_packets = _interleave_agent_skills(
-                    selected_packs, skill_state, glossary=glossary, unit_ids=unit_ids,
+                interleaved_packs, sk_packets = _interleave_agent_skills(
+                    selected_packs, active_skill_state, glossary=glossary, unit_ids=unit_ids,
                     priority_units=in_progress_units, generation=generation_label,
                 )
+                if use_agent_default_budget:
+                    sk_only = [p for p in interleaved_packs if p.get("pack_type") == "skill_effects"]
+                    kept_sk = _trim_packs_to_budget(
+                        sk_only,
+                        max_jp_chars=rem_chars,
+                        max_packet_bytes=rem_bytes,
+                        always_admit_one=False,
+                    )
+                    kept_sk_ids = {p["workpack_id"] for p in kept_sk}
+                    selected_packs = [
+                        p for p in interleaved_packs
+                        if p.get("pack_type") != "skill_effects" or p["workpack_id"] in kept_sk_ids
+                    ]
+                    sk_packets = {k: v for k, v in sk_packets.items() if k in kept_sk_ids}
+                else:
+                    selected_packs = interleaved_packs
             else:
-                selected_packs, sk_packets = build_skill_workpacks(
-                    skill_state, glossary=glossary, unit_ids=unit_ids,
+                sk_specs, sk_packets = build_skill_workpacks(
+                    active_skill_state, glossary=glossary, unit_ids=unit_ids,
                     priority_unit_ids=in_progress_units or None,
                     pack_size=skill_pack_size, absorb_tail=skill_absorb_tail,
                     generation_tag=generation_label,
                 )
+                if use_agent_default_budget:
+                    sk_specs = _trim_packs_to_budget(
+                        sk_specs,
+                        max_jp_chars=AGENT_JOB_MAX_JP_CHARS,
+                        max_packet_bytes=AGENT_JOB_MAX_PACKET_BYTES,
+                        always_admit_one=True,
+                    )
+                    kept_sk_ids = {p["workpack_id"] for p in sk_specs}
+                    sk_packets = {k: v for k, v in sk_packets.items() if k in kept_sk_ids}
+                selected_packs.extend(sk_specs)
             selected_packets.update(sk_packets)
     else:
         ord_unit_ids: list[int] = []
@@ -783,6 +917,7 @@ def auto_collect_apply(
                         dry_run=False, require_all=False,
                         promote_clean=True,
                         include_partial=is_agent,
+                        reconcile_missing=reconcile_missing,
                         progress=progress,
                     )
                 has_parse_errors = bool(col_res.get("errors"))

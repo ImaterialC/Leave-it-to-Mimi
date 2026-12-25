@@ -9,6 +9,7 @@ from collections import defaultdict
 from datetime import UTC, datetime
 from typing import Any
 
+from mimi.glossary.auto_swap import AutoSwapIndex, compute_safe_swap_avoids
 from mimi.glossary.placeholder import GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.progress import ProgressReporter
@@ -92,15 +93,28 @@ def _match_skill_glossary(
         if eid not in seen:
             seen.add(eid)
             candidate_ids.append(eid)
+    swap_index = AutoSwapIndex.from_entries(glossary.rule_view_data.get("entries", ()))
     for eid in candidate_ids:
         entry = engine.entries_by_id.get(eid)
         if not entry:
             continue
         item_out: dict[str, Any] = {"jp": entry["jp"], "en": entry["en"]}
+        surfaces = [
+            s for s in (entry.get("jp"), *(entry.get("aliases_jp") or ())) if s and s in combined
+        ]
+        if surfaces and surfaces != [entry["jp"]]:
+            item_out["matched_surfaces"] = surfaces
         if entry.get("avoid"):
             item_out["avoid"] = list(entry["avoid"])
         if entry.get("enforce") == "error":
             item_out["enforce"] = True
+        if entry.get("category"):
+            item_out["category"] = str(entry["category"])
+        if entry.get("subtype"):
+            item_out["subtype"] = str(entry["subtype"])
+        swap_avoids = compute_safe_swap_avoids(entry, swap_index)
+        if swap_avoids:
+            item_out["swap_avoids"] = swap_avoids
         if entry.get("notes"):
             item_out["notes"] = str(entry["notes"])[:180]
         out.append(item_out)

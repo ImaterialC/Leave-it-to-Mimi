@@ -219,10 +219,20 @@ class Assignment:
             term_id = term["id"]
             self.prompt["terms"][term_id] = [term["jp"], term["en"]]
             rule = self.engine.entries_by_id[int(term_id)]
+            surfaces = [s for s in (rule.get("jp"), *(rule.get("aliases_jp") or ())) if s and s in source]
+            if not surfaces and rule.get("jp"):
+                surfaces = [str(rule["jp"])]
+            term_rule = self.prompt.setdefault("term_rules", {}).setdefault(term_id, {})
             if rule.get("avoid"):
-                self.prompt.setdefault("term_rules", {})[term_id] = {
-                    key: rule[key] for key in ("avoid", "enforce", "plural_en") if key in rule
-                }
+                for key in ("avoid", "enforce", "plural_en", "category", "subtype"):
+                    if key in rule:
+                        term_rule[key] = rule[key]
+                term_rule["id"] = int(term_id)
+            if surfaces:
+                prev_s = term_rule.setdefault("matched_surfaces", [])
+                for s in surfaces:
+                    if s not in prev_s:
+                        prev_s.append(s)
 
     def finish(
         self,

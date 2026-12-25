@@ -22,7 +22,17 @@ def assignments(directory, manifest):
     return [frozen_worker(directory, worker) for worker in manifest["workers"]]
 
 
-def observe(cfg, directory, manifest, state, workers, *, details=False, include_partial=False):
+def observe(
+    cfg,
+    directory,
+    manifest,
+    state,
+    workers,
+    *,
+    details=False,
+    include_partial=False,
+    reconcile_missing=False,
+):
     mode = manifest["mode"]
     if state["status"] in {"PREPARED", "CLOSED"} or not state.get("published"):
         if include_partial:
@@ -32,10 +42,21 @@ def observe(cfg, directory, manifest, state, workers, *, details=False, include_
         jobs_dir = agent_jobs_run_dir(cfg, directory, manifest)
         if include_partial:
             candidates, progress, partials = agent_job.observe(
-                directory, workers, details=details, jobs_dir=jobs_dir, include_partial=True,
+                directory,
+                workers,
+                details=details,
+                jobs_dir=jobs_dir,
+                include_partial=True,
+                reconcile_missing=reconcile_missing,
             )
             return candidates, progress, [], 0, [], partials
-        candidates, progress = agent_job.observe(directory, workers, details=details, jobs_dir=jobs_dir)
+        candidates, progress = agent_job.observe(
+            directory,
+            workers,
+            details=details,
+            jobs_dir=jobs_dir,
+            reconcile_missing=reconcile_missing,
+        )
         return candidates, progress, [], 0, []
     if mode == "zip":
         candidates, archives, ignored, diagnostics = zip_bundle.observe(root(cfg), manifest["run_id"], workers)
@@ -162,6 +183,7 @@ def collect(
     require_all,
     promote_clean=False,
     include_partial=False,
+    reconcile_missing=False,
     progress: ProgressReporter | None = None,
 ):
     if not state.get("published") or state["status"] == "CLOSED":
@@ -172,11 +194,23 @@ def collect(
     workers = assignments(directory, manifest)
     if include_partial:
         candidates, progress_map, archives, ignored, diagnostics, partials = observe(
-            cfg, directory, manifest, state, workers, details=True, include_partial=True,
+            cfg,
+            directory,
+            manifest,
+            state,
+            workers,
+            details=True,
+            include_partial=True,
+            reconcile_missing=reconcile_missing,
         )
     else:
         candidates, progress_map, archives, ignored, diagnostics = observe(
-            cfg, directory, manifest, state, workers,
+            cfg,
+            directory,
+            manifest,
+            state,
+            workers,
+            reconcile_missing=reconcile_missing,
         )
         partials = {}
     with open_workspace_readonly(cfg.workspace_db_path) as conn:

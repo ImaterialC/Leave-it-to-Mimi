@@ -12,6 +12,12 @@ from mimi.extract.readonly import open_readonly_sqlite
 from .inventory import build_skill_inventory
 from .provenance import resolve_safe_skill_output_dir, write_json_atomic
 from .reconstruct import verify_reference_reconstructions
+from .state import (
+    audit_skill_state,
+    load_skill_state,
+    reset_bad_skill_groups,
+    skill_state_path,
+)
 
 
 def _parse_int_csv(raw: str | None) -> list[int] | None:
@@ -51,6 +57,22 @@ def register_skill(subparsers: argparse._SubParsersAction[argparse.ArgumentParse
     )
     p_ver.add_argument("--copy-snapshot", action="store_true", help="Copy derived DB to temp dir before reading")
     p_ver.add_argument("--out-dir", type=Path, default=None, help="Override private manifest directory (refuses PriconneRe-TL / DB dirs)")
+
+    p_aud = skill_sub.add_parser(
+        "audit",
+        help="Read-only corruption audit of VERIFIED skill_effects in state.json (with opt-in --reset-bad)",
+    )
+    p_aud.add_argument(
+        "--reset-bad",
+        action="store_true",
+        help="Back up state.json and reset ONLY CONFIRMED_BAD groups to STALE (preserving prior_en)",
+    )
+    p_aud.add_argument(
+        "--state-path",
+        type=Path,
+        default=None,
+        help="Optional override path to skill_effects state.json",
+    )
 
 
 def execute_skill(cfg: MimiConfig, args: argparse.Namespace) -> tuple[int, dict[str, Any]]:
@@ -157,5 +179,28 @@ def execute_skill(cfg: MimiConfig, args: argparse.Namespace) -> tuple[int, dict[
             ],
         }
         return (0 if res.ok else 5), payload
+
+    if subcmd == "audit":
+        target_path = Path(args.state_path) if getattr(args, "state_path", None) else skill_state_path(cfg)
+        state = load_skill_state(target_path)
+        if state is None:
+            return 5, {
+                "error": "SKILL_STATE_NOT_FOUND",
+                "state_path": str(target_path),
+                "message": f"Valid skill_effects state.json not found at {target_path}",
+            }
+        if bool(getattr(args, "reset_bad", False)):
+            from mimi.ops import manifest as ops_manifest
+
+            if ops_manifest.get_pointer(cfg).get("active"):
+                return 5, {
+                    "error": "ACTIVE_DISPATCH_OPEN",
+                    "state_path": str(target_path),
+                    "message": "Cannot run --reset-bad while an active dispatch is open. Collect or close it first.",
+                }
+            res = reset_bad_skill_groups(target_path, state)
+            return 0, {"state_path": str(target_path), "mode": "reset_bad", **res}
+        res = audit_skill_state(state)
+        return 0, {"state_path": str(target_path), "mode": "read_only", **res}
 
     return 2, {"error": "UNKNOWN_SKILL_SUBCOMMAND", "message": f"Unsupported subcommand: {subcmd}"}

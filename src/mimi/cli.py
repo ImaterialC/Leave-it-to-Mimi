@@ -465,6 +465,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_astart.add_argument("--category", type=str, default=None)
     p_astart.add_argument("--unit", type=str, default=None)
     p_astart.add_argument("--max-packs", type=int, default=None)
+    p_astart.add_argument(
+        "--unlimited",
+        action="store_true",
+        help="Disable default per-type Agent job budgets and pack the entire pending queue",
+    )
     p_astart.add_argument("--no-open", action="store_true", help="Do not auto-open browser dashboard")
 
     p_aca = sub.add_parser(
@@ -587,6 +592,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 categories=_parse_csv(args.category),
                 unit_ids=_parse_int_csv(args.unit),
                 max_packs=args.max_packs,
+                unlimited=bool(args.unlimited),
                 open_browser=not args.no_open,
                 progress=prog,
             )
