@@ -191,14 +191,18 @@ def publish(cfg, directory, run, state):
     return save_state(directory, state, "PUBLISHED", published=True, **changes)
 
 
-def open_dashboard(path, requested):
+def open_dashboard(path, requested, *, url=None):
     if not requested:
         return {}
+    target = url if url else path.resolve().as_uri()
     try:
-        opened = webbrowser.open(path.resolve().as_uri())
+        opened = webbrowser.open(target)
     except (OSError, webbrowser.Error):
         opened = False
-    return {"browser_opened": bool(opened)}
+    out = {"browser_opened": bool(opened)}
+    if url:
+        out["dashboard_url"] = url
+    return out
 
 
 def snapshot(cfg, directory, run, sha, state, args):

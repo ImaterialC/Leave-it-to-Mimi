@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from collections.abc import Sequence
 from contextlib import ExitStack
 from pathlib import Path
@@ -42,7 +43,9 @@ from mimi.ops.auto_flow import (
     auto_sync,
     run_launcher,
 )
+from mimi.ops.health import DashboardHealthServer, inspect_dispatch_health
 from mimi.ops.manifest import operation_lock
+from mimi.ops.manifest import root as ops_root
 from mimi.ops.protocol import lock as ops_lock
 from mimi.ops.reset import (
     RESET_SCOPES,
@@ -52,7 +55,7 @@ from mimi.ops.reset import (
     run_reset_menu,
 )
 from mimi.ops.wizard import execute as execute_ops
-from mimi.ops.wizard import guard_active_dispatch
+from mimi.ops.wizard import guard_active_dispatch, open_dashboard
 from mimi.ops.wizard import register as register_ops
 from mimi.progress import ProgressReporter
 from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
@@ -484,6 +487,20 @@ def build_parser() -> argparse.ArgumentParser:
     p_astat = sub.add_parser("auto-status", help="Refresh static worker_dashboard.html health snapshot")
     p_astat.add_argument("--open", action="store_true", help="Open worker_dashboard.html in browser")
 
+    p_dash = sub.add_parser(
+        "dashboard",
+        help="Inspect dispatch health, refresh static dashboard, or serve live loopback health UI",
+    )
+    p_dash.add_argument("--serve", action="store_true", help="Run read-only 127.0.0.1 live health server")
+    p_dash.add_argument("--open", action="store_true", help="Open dashboard in browser")
+    p_dash.add_argument(
+        "--port",
+        type=int,
+        default=0,
+        help="Loopback port for --serve (default: 0 ephemeral)",
+    )
+    p_dash.add_argument("--github", action="store_true", help="Include opt-in GitHub PR check")
+
     p_aca = sub.add_parser(
         "auto-collect-apply",
         help="Collect worker outputs incrementally, auto-promote, and apply to 0_MasterDB/",
@@ -638,6 +655,43 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             res = auto_status(cfg, open_browser=bool(args.open))
             _emit(res, as_json=args.as_json)
+            return 0
+
+        if cmd == "dashboard":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            if not (0 <= int(args.port) <= 65535):
+                raise ValueError(f"Port must be in 0..65535, got {args.port!r}")
+            if args.serve:
+                with DashboardHealthServer(cfg, port=int(args.port)) as server:
+                    if args.open:
+                        open_dashboard(
+                            ops_root(cfg) / "worker_dashboard.html",
+                            True,
+                            url=server.url,
+                        )
+                    print(
+                        f"Live dashboard server: {server.url} (read-only). Press Ctrl+C to stop.",
+                        flush=True,
+                    )
+                    try:
+                        while server.is_running:
+                            time.sleep(0.25)
+                    except KeyboardInterrupt:
+                        print("\nDashboard server stopped.", flush=True)
+                return 0
+            if args.open or not args.as_json:
+                stat_res = auto_status(
+                    cfg,
+                    open_browser=bool(args.open),
+                    check_github=bool(args.github),
+                )
+                payload = stat_res.get("health") or stat_res
+            else:
+                payload = inspect_dispatch_health(cfg, check_github=bool(args.github))
+            _emit(payload, as_json=args.as_json)
             return 0
 
         if cmd == "auto-collect-apply":

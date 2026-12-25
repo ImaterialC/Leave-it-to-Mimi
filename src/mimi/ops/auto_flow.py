@@ -51,7 +51,7 @@ from mimi.xuat.patterns import (
     preflight_pattern_rules,
 )
 
-from . import agent_job, collector, dashboard, github, manifest, reset, wizard
+from . import agent_job, collector, dashboard, github, health, manifest, reset, wizard
 from .capacity import (
     PRESETS,
     agent_capacity,
@@ -557,6 +557,7 @@ def auto_start(
     lanes: list[str] | None = None,
     unlimited: bool = False,
     open_browser: bool = True,
+    dashboard_url: str | None = None,
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
     """Pack the unified Mimi delta and open worker_dashboard.html.
@@ -995,7 +996,7 @@ def auto_start(
         should_open_browser = open_browser and not (len(run["workers"]) == 1 and clipboard_copied is True)
     else:
         should_open_browser = open_browser
-    opened = wizard.open_dashboard(dash_path, should_open_browser)
+    opened = wizard.open_dashboard(dash_path, should_open_browser, url=dashboard_url)
     result: dict[str, Any] = {
         "status": state["status"],
         "dispatch_id": run["run_id"],
@@ -1018,31 +1019,36 @@ def auto_start(
     return result
 
 
-def auto_status(cfg: MimiConfig, *, open_browser: bool = False) -> dict[str, Any]:
-    """Refresh static worker_dashboard.html from current local state without mutating DB."""
+def auto_status(
+    cfg: MimiConfig,
+    *,
+    open_browser: bool = False,
+    check_github: bool = False,
+    dashboard_url: str | None = None,
+) -> dict[str, Any]:
+    """Refresh static worker_dashboard.html with full read-only health snapshot."""
     pointer = manifest.get_pointer(cfg)
-    if not pointer.get("active"):
+    if not pointer.get("active") and not pointer.get("run_id"):
         return {"active": False, "status": "No active dispatch"}
+    report = health.inspect_dispatch_health(cfg, check_github=check_github)
     directory, run, sha, state = manifest.load_run(cfg)
-    diagnostics: list[str] = []
-    candidates: dict[str, Any] = {}
-    progress_map: dict[str, Any] = {}
-    try:
-        workers = collector.assignments(directory, run)
-        candidates, progress_map, _archives, _ignored, diagnostics = collector.observe(
-            cfg, directory, run, state, workers, tolerate_live_writes=True,
-        )
-    except (OSError, ValueError, KeyError) as exc:
-        diagnostics.append(str(exc))
+    diagnostics: list[str] = list(report.get("global_issues") or ())
     with open_workspace_readonly(cfg.workspace_db_path) as conn:
-        _, receipts, _ = collector.inventory(conn, run, sha, candidates)
-        counts, _ = collector.review(conn, receipts)
+        _, receipts, _ = collector.inventory(conn, run, sha, {})
     dash_path = dashboard.render(
-        cfg, directory, run, state, progress_map, receipts, counts, stale=bool(diagnostics) and not progress_map,
+        cfg,
+        directory,
+        run,
+        state,
+        {},
+        receipts,
+        report["review"],
+        stale=bool(report["db"].get("snapshot_drift")),
+        health_report=report,
     )
-    opened = wizard.open_dashboard(dash_path, open_browser)
+    opened = wizard.open_dashboard(dash_path, open_browser, url=dashboard_url)
     return {
-        "active": True,
+        "active": bool(report["active"]),
         "dispatch_id": run["run_id"],
         "mode": run["mode"],
         "status": state["status"],
@@ -1050,6 +1056,7 @@ def auto_status(cfg: MimiConfig, *, open_browser: bool = False) -> dict[str, Any
         "total_packs": sum(len(w["packs"]) for w in run["workers"]),
         "dashboard": str(dash_path),
         "diagnostics": diagnostics,
+        "health": report,
         **opened,
     }
 
@@ -1195,7 +1202,7 @@ def auto_collect_apply(
     }
 
 
-def _print_banner(sync_info: dict[str, Any]) -> None:
+def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None) -> None:
     ver = sync_info["game_version"] or "unknown"
     sha = sync_info["db_short_sha"]
     ord_info = sync_info["ordinary"]
@@ -1241,6 +1248,8 @@ def _print_banner(sync_info: dict[str, Any]) -> None:
         )
     else:
         print("  Active Job    :  None")
+    if dashboard_url:
+        print(f"  Live Dashboard:  {dashboard_url}")
     for w in sync_info.get("warnings", ()):
         print(f"  [!] {w}")
     print("-" * 68)
@@ -1252,12 +1261,19 @@ def _print_banner(sync_info: dict[str, Any]) -> None:
     print("=" * 68)
 
 
-def _handle_active_resume(cfg: MimiConfig, active: dict[str, Any]) -> None:
+def _handle_active_resume(
+    cfg: MimiConfig,
+    active: dict[str, Any],
+    *,
+    dashboard_url: str | None = None,
+) -> None:
     dash = Path(active["dashboard"])
-    if dash.is_file():
-        wizard.open_dashboard(dash, True)
+    if dashboard_url or dash.is_file():
+        wizard.open_dashboard(dash, True, url=dashboard_url)
     print(f"\nActive job: {active['run_id']} ({active['mode']})")
-    print(f"Dashboard opened: {dash}")
+    if dashboard_url:
+        print(f"Live Dashboard: {dashboard_url}")
+    print(f"Static Fallback: {dash}")
     print("  [Enter] Back   [C] Collect & Apply now   [X] Close/Discard job")
     choice = input("Select action: ").strip().lower()
     if choice == "c":
@@ -1319,111 +1335,136 @@ def run_launcher(cfg: MimiConfig) -> int:
         print(f"\n[ERROR] Startup sync failed: {exc}")
         return 1
 
-    if sync_info["pending_interrupted_runs"]:
-        pending = sync_info["pending_interrupted_runs"]
-        print(f"\n[!] Detected {len(pending)} interrupted apply manifest(s) (latest: {pending[0].get('run_id')}).")
-        ans = input("Recover interrupted apply now (`mimi undo --recover`)? [Y/n]: ").strip().lower()
-        if ans in ("", "y"):
-            with WorkspaceStore(cfg.workspace_db_path) as store:
-                rec = recover_interrupted_apply(
-                    store=store, archive_dir=cfg.archive_dir, tl_text_dir=cfg.tl_text_dir,
-                )
-            print(f"Recovered run {rec.get('run_id', '?')}.")
+    server: health.DashboardHealthServer | None = None
+    dashboard_url: str | None = None
+    try:
+        server = health.DashboardHealthServer(cfg)
+        dashboard_url = server.start()
+    except OSError as exc:
+        print(f"\n[WARN] Live dashboard server unavailable (offline fallback active): {exc}")
+        server = None
+        dashboard_url = None
 
-    while True:
-        _print_banner(sync_info)
-        try:
-            choice = input("Select [0-4]: ").strip()
-        except EOFError:
-            return 0
-
-        if choice == "0":
-            return 0
-
-        try:
-            if choice == "1":
-                active = _active_dispatch_summary(cfg)
-                if active is not None:
-                    _handle_active_resume(cfg, active)
-                else:
-                    print("\nSelect worker mode:")
-                    print("  1. Agent   (multi-worker isolated local jobs + auto-audit)")
-                    print("  2. GitHub  (Web AI via private board PR / GitHub MCP)")
-                    print("  3. ZIP     (Web AI upload/download bundle)")
-                    print("  4. Hybrid  (nested Agent batches + Web AI segments, 3 prompts)")
-                    print("  0. Cancel")
-                    m_choice = input("Worker mode [1-4]: ").strip()
-                    mode_map = {"1": "agent", "2": "github", "3": "zip", "4": "hybrid"}
-                    if m_choice not in mode_map:
-                        continue
-                    mode = mode_map[m_choice]
-                    start_res = auto_start(cfg, mode=mode, open_browser=True, progress=prog)
-                    if start_res.get("packs", 0) == 0:
-                        print(f"\n{start_res['status']}")
-                    else:
-                        print(
-                            f"\nJob ready: {start_res['dispatch_id']} "
-                            f"({start_res['packs']} pack(s), {start_res['entries']} items, "
-                            f"{start_res.get('worker_count', 1)} worker/segment(s))"
-                        )
-                        print(f"HTML Dashboard: {start_res['dashboard']}")
-                        if start_res.get("job_dir"):
-                            print(f"Agent Job Dir : {start_res['job_dir']}")
-                        if start_res.get("job_dirs"):
-                            print(f"Agent Folders : {', '.join(start_res['job_dirs'][:4])}")
-                        if start_res.get("clipboard_copied"):
-                            print("Clipboard     : Prompt copied! Paste Ctrl+V directly into your Agent.")
-                        if start_res.get("zip_files"):
-                            print(f"ZIP Bundle(s) : {len(start_res['zip_files'])} archive(s)")
-                            print(f"Return Inbox  : {start_res['inbox_dir']}")
-                        for w in start_res.get("warnings", ()):
-                            print(f"  [!] {w}")
-            elif choice == "2":
-                _run_collect_ui(cfg)
-            elif choice == "3":
+    try:
+        if sync_info["pending_interrupted_runs"]:
+            pending = sync_info["pending_interrupted_runs"]
+            print(f"\n[!] Detected {len(pending)} interrupted apply manifest(s) (latest: {pending[0].get('run_id')}).")
+            ans = input("Recover interrupted apply now (`mimi undo --recover`)? [Y/n]: ").strip().lower()
+            if ans in ("", "y"):
                 with WorkspaceStore(cfg.workspace_db_path) as store:
-                    runs = [r for r in list_archive_runs(store) if r.get("status") == "ACTIVE"]
-                    if not runs:
-                        print("\nNo active apply runs to undo.")
-                    else:
-                        latest = runs[0]
-                        print(
-                            f"\nLatest active run: {latest['run_id']} "
-                            f"({latest['files_written']} files written, {latest['created_at']})"
-                        )
-                        ans = input("Undo this apply run? [y/N]: ").strip().lower()
-                        if ans == "y":
-                            u_res = undo_run(
-                                store=store,
-                                tl_text_dir=cfg.tl_text_dir,
-                                run_id=None,
-                                archive_dir=cfg.archive_dir,
-                            )
-                            print(f"Undone run {u_res.get('run_id', latest['run_id'])}.")
-            elif choice == "4":
-                reset_res = reset.run_reset_menu(cfg)
-                if (
-                    reset_res is not None
-                    and not reset_res.cancelled
-                    and reset_res.ok
-                    and reset_res.scope in ("db", "all")
-                ):
-                    try:
-                        resync_ans = input(
-                            "\nRe-sync now and return to main menu? [y/N] (Enter exits cleanly): "
-                        ).strip().lower()
-                    except EOFError:
-                        return 0
-                    if resync_ans != "y":
-                        return 0
-            else:
-                print("Invalid choice. Enter 0, 1, 2, 3, or 4.")
-                continue
-        except Exception as exc:
-            print(f"\n[ERROR] {exc}")
+                    rec = recover_interrupted_apply(
+                        store=store, archive_dir=cfg.archive_dir, tl_text_dir=cfg.tl_text_dir,
+                    )
+                print(f"Recovered run {rec.get('run_id', '?')}.")
 
-        # Refresh fast cached summary before redrawing menu
-        try:
-            sync_info = auto_sync(cfg, progress=prog)
-        except Exception as exc:
-            print(f"\n[WARN] Status refresh failed: {exc}")
+        while True:
+            _print_banner(sync_info, dashboard_url=dashboard_url)
+            try:
+                choice = input("Select [0-4]: ").strip()
+            except EOFError:
+                return 0
+
+            if choice == "0":
+                return 0
+
+            try:
+                if choice == "1":
+                    active = _active_dispatch_summary(cfg)
+                    if active is not None:
+                        _handle_active_resume(cfg, active, dashboard_url=dashboard_url)
+                    else:
+                        print("\nSelect worker mode:")
+                        print("  1. Agent   (multi-worker isolated local jobs + auto-audit)")
+                        print("  2. GitHub  (Web AI via private board PR / GitHub MCP)")
+                        print("  3. ZIP     (Web AI upload/download bundle)")
+                        print("  4. Hybrid  (nested Agent batches + Web AI segments, 3 prompts)")
+                        print("  0. Cancel")
+                        m_choice = input("Worker mode [1-4]: ").strip()
+                        mode_map = {"1": "agent", "2": "github", "3": "zip", "4": "hybrid"}
+                        if m_choice not in mode_map:
+                            continue
+                        mode = mode_map[m_choice]
+                        start_res = auto_start(
+                            cfg,
+                            mode=mode,
+                            open_browser=True,
+                            dashboard_url=dashboard_url,
+                            progress=prog,
+                        )
+                        if start_res.get("packs", 0) == 0:
+                            print(f"\n{start_res['status']}")
+                        else:
+                            print(
+                                f"\nJob ready: {start_res['dispatch_id']} "
+                                f"({start_res['packs']} pack(s), {start_res['entries']} items, "
+                                f"{start_res.get('worker_count', 1)} worker/segment(s))"
+                            )
+                            if dashboard_url:
+                                print(f"Live Dashboard: {dashboard_url}")
+                            print(f"HTML Dashboard: {start_res['dashboard']}")
+                            if start_res.get("job_dir"):
+                                print(f"Agent Job Dir : {start_res['job_dir']}")
+                            if start_res.get("job_dirs"):
+                                print(f"Agent Folders : {', '.join(start_res['job_dirs'][:4])}")
+                            if start_res.get("clipboard_copied"):
+                                print("Clipboard     : Prompt copied! Paste Ctrl+V directly into your Agent.")
+                            if start_res.get("zip_files"):
+                                print(f"ZIP Bundle(s) : {len(start_res['zip_files'])} archive(s)")
+                                print(f"Return Inbox  : {start_res['inbox_dir']}")
+                            for w in start_res.get("warnings", ()):
+                                print(f"  [!] {w}")
+                elif choice == "2":
+                    _run_collect_ui(cfg)
+                elif choice == "3":
+                    with WorkspaceStore(cfg.workspace_db_path) as store:
+                        runs = [r for r in list_archive_runs(store) if r.get("status") == "ACTIVE"]
+                        if not runs:
+                            print("\nNo active apply runs to undo.")
+                        else:
+                            latest = runs[0]
+                            print(
+                                f"\nLatest active run: {latest['run_id']} "
+                                f"({latest['files_written']} files written, {latest['created_at']})"
+                            )
+                            ans = input("Undo this apply run? [y/N]: ").strip().lower()
+                            if ans == "y":
+                                u_res = undo_run(
+                                    store=store,
+                                    tl_text_dir=cfg.tl_text_dir,
+                                    run_id=None,
+                                    archive_dir=cfg.archive_dir,
+                                )
+                                print(f"Undone run {u_res.get('run_id', latest['run_id'])}.")
+                elif choice == "4":
+                    reset_res = reset.run_reset_menu(cfg)
+                    if (
+                        reset_res is not None
+                        and not reset_res.cancelled
+                        and reset_res.ok
+                        and reset_res.scope in ("db", "all")
+                    ):
+                        try:
+                            resync_ans = input(
+                                "\nRe-sync now and return to main menu? [y/N] (Enter exits cleanly): "
+                            ).strip().lower()
+                        except EOFError:
+                            return 0
+                        if resync_ans != "y":
+                            return 0
+                else:
+                    print("Invalid choice. Enter 0, 1, 2, 3, or 4.")
+                    continue
+            except Exception as exc:
+                print(f"\n[ERROR] {exc}")
+
+            # Refresh fast cached summary before redrawing menu
+            try:
+                sync_info = auto_sync(cfg, progress=prog)
+            except Exception as exc:
+                print(f"\n[WARN] Status refresh failed: {exc}")
+    except KeyboardInterrupt:
+        print("\nExiting Mimi launcher.")
+        return 0
+    finally:
+        if server is not None:
+            server.stop()
