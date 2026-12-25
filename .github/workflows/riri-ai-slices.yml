@@ -1,0 +1,34 @@
+name: Publish AI Code Slices Mirror
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Publish or remove an owned Riri mirror branch
+        type: choice
+        options: [publish, teardown]
+        default: publish
+      pr_number:
+        description: Optional PR number for manual teardown of pr<N>-ai-slices (empty targets ai-slices)
+        type: string
+        required: false
+        default: ""
+
+permissions: {}
+
+jobs:
+  publish:
+    permissions:
+      contents: write
+    uses: ImaterialC/Riri-the-splitter/.github/workflows/publish-ai-slices.yml@0e9d5ddae0be3a6f3593662541012903f1f507dc # v4.0.74
+    with:
+      mode: ${{ inputs.mode || 'publish' }}
+      pr_number: ${{ inputs.pr_number || '' }}
+      inject_doc_banner: both
+      ignore_patterns: |-
+        docs
+        backups
