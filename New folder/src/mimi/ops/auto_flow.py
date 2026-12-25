@@ -1,0 +1,1512 @@
+"""Unified Click-and-Apply auto-flow and mimi.bat launcher."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from pathlib import Path
+from sqlite3 import Error as SQLiteError
+from typing import Any
+
+from mimi.config import MimiConfig
+from mimi.db.readonly_snapshot import open_workspace_readonly
+from mimi.db.store import WorkspaceStore, compute_ordinary_mimi_delta
+from mimi.extract.extractor import extract_derived_db
+from mimi.extract.global_masterdb import (
+    compute_global_import_fingerprint,
+    derive_global_source_tag,
+    import_global_masterdb,
+    is_global_import_current,
+)
+from mimi.extract.readonly import load_kyouka_provenance, sha256_file
+from mimi.glossary.staged import ActiveGlossaryV4, load_active_glossary
+from mimi.progress import ProgressReporter, get_progress
+from mimi.skill.state import (
+    bootstrap_from_managed_tree,
+    load_skill_state,
+    skill_state_path,
+    sync_skill_state,
+)
+from mimi.skill.workflow import (
+    AGENT_SKILL_PACK_SIZE,
+    SKILL_PACK_DEFAULT_SIZE,
+    build_skill_workpacks,
+)
+from mimi.workpack.materialize import (
+    ALL_DETERMINISTIC_ORIGINS,
+    MaterializationContext,
+    materialize_literals,
+    materialize_v4_shadow_names,
+    materialize_v4_unit_names,
+)
+from mimi.workpack.splitter import split_workpacks
+from mimi.xuat.archiver import (
+    list_archive_runs,
+    recover_interrupted_apply,
+    scan_pending_apply_manifests,
+    undo_run,
+)
+from mimi.xuat.exporter import export_translations
+from mimi.xuat.patterns import (
+    compute_pattern_known_literal_shas,
+    load_pattern_rules,
+    preflight_pattern_rules,
+)
+
+from . import agent_job, collector, dashboard, github, health, manifest, reset, wizard
+from .capacity import (
+    PRESETS,
+    agent_capacity,
+    partition_bounded_workers,
+    partition_nested_hybrid,
+)
+from .protocol import lock
+
+DEFAULT_AUTO_BATCH_PACKS: dict[str, int] = {
+    "agent": 4,
+    "zip": 12,
+    "github": 5,
+    "hybrid": 4,
+}
+GITHUB_SAFE_MAX_PACKS = 1800
+AGENT_AUTO_SOFT_ENTRIES = 250
+AGENT_AUTO_HARD_ENTRIES = 300
+AGENT_AUTO_MIXED_MAX_SKILLS = 24
+AGENT_AUTO_SKILL_ONLY_MAX_SKILLS = 36
+AGENT_JOB_SOFT_ORDINARY_ENTRIES = 1000
+AGENT_JOB_HARD_ORDINARY_ENTRIES = 1200
+AGENT_JOB_MAX_SKILL_GROUPS = 180
+AGENT_JOB_SKILL_ONLY_MAX_GROUPS = 200
+AGENT_JOB_MAX_JP_CHARS = 120_000
+AGENT_JOB_MAX_PACKET_BYTES = 2_500_000
+AUTO_ORDINARY_STATUSES: list[str] = ["UNTRANSLATED", "STALE", "FLAGGED", "SEEDED", "DRAFT"]
+
+
+def _trim_packs_to_budget(
+    packs: list[dict[str, Any]],
+    *,
+    max_jp_chars: int = AGENT_JOB_MAX_JP_CHARS,
+    max_packet_bytes: int = AGENT_JOB_MAX_PACKET_BYTES,
+    always_admit_one: bool = True,
+) -> list[dict[str, Any]]:
+    """Trim packs to JP-char and packet-byte ceilings, keeping character cohorts intact when possible."""
+    chosen: list[dict[str, Any]] = []
+    cur_chars = 0
+    cur_bytes = 0
+    groups: list[tuple[int | None, list[dict[str, Any]], int, int]] = []
+    for pack in packs:
+        uid = pack.get("unit_id")
+        c = int(pack.get("jp_chars") or 0)
+        b = int(pack.get("bytes") or 0)
+        if uid is not None and groups and groups[-1][0] == uid:
+            p_uid, p_packs, p_c, p_b = groups[-1]
+            groups[-1] = (p_uid, [*p_packs, pack], p_c + c, p_b + b)
+        else:
+            groups.append((uid, [pack], c, b))
+
+    for _uid, grp_packs, grp_c, grp_b in groups:
+        if chosen and (cur_chars + grp_c > max_jp_chars or cur_bytes + grp_b > max_packet_bytes):
+            break
+        if not chosen and not always_admit_one and (grp_c > max_jp_chars or grp_b > max_packet_bytes):
+            break
+        chosen.extend(grp_packs)
+        cur_chars += grp_c
+        cur_bytes += grp_b
+    return chosen
+
+
+def _select_bounded_skill_state(
+    skill_state: dict[str, Any],
+    *,
+    unit_ids: list[int] | None,
+    chosen_ord_units: list[int],
+    priority_units: list[int],
+    max_groups: int,
+) -> dict[str, Any]:
+    """Select up to max_groups pending skill groups, pairing chosen ordinary units first."""
+    groups = skill_state.get("groups") or {}
+    allowed = set(unit_ids or ())
+    chosen_set = set(chosen_ord_units)
+    prio_set = set(priority_units)
+    candidates: list[tuple[tuple[Any, ...], str, dict[str, Any]]] = []
+    for gid, g in groups.items():
+        if g.get("removed") or g.get("status") not in ("PENDING", "STALE"):
+            continue
+        owners = [int(u) for u in (g.get("owner_units") or ())]
+        if allowed and allowed.isdisjoint(owners):
+            continue
+        is_shared = len(owners) > 1
+        p_uid = int(g.get("primary_unit_id") or 0)
+        in_chosen = 0 if (chosen_set and any(u in chosen_set for u in owners)) else 1
+        in_prio = 0 if (not is_shared and p_uid in prio_set) else 1
+        sort_key = (in_chosen, is_shared, in_prio, p_uid, int((g.get("skill_ids") or [0])[0]), str(gid))
+        candidates.append((sort_key, str(gid), g))
+    candidates.sort(key=lambda item: item[0])
+    selected = {gid: g for _, gid, g in candidates[:max_groups]}
+    return {**skill_state, "groups": selected}
+
+
+def _select_agent_ordinary_packs(
+    ord_packs: list[dict[str, Any]],
+    unit_by_pid: dict[str, int | None],
+    *,
+    soft: int = AGENT_AUTO_SOFT_ENTRIES,
+    hard: int = AGENT_AUTO_HARD_ENTRIES,
+) -> tuple[list[dict[str, Any]], list[int]]:
+    """Select verified ordinary packs at character boundaries under soft/hard entry targets."""
+    groups: list[tuple[int | None, list[dict[str, Any]], int]] = []
+    for pack in ord_packs:
+        uid = unit_by_pid.get(pack["workpack_id"])
+        n = len(pack["entry_ids"])
+        if uid is not None and groups and groups[-1][0] == uid:
+            prev_uid, prev_packs, prev_n = groups[-1]
+            groups[-1] = (prev_uid, [*prev_packs, pack], prev_n + n)
+        else:
+            groups.append((uid, [pack], n))
+
+    chosen: list[dict[str, Any]] = []
+    chosen_units: list[int] = []
+    seen_units: set[int] = set()
+    picked = 0
+    for uid, grp_packs, grp_n in groups:
+        if picked == 0:
+            chosen.extend(grp_packs)
+            picked += grp_n
+        elif picked >= soft:
+            break
+        elif picked + grp_n <= hard:
+            chosen.extend(grp_packs)
+            picked += grp_n
+        else:
+            break
+        if uid is not None and uid not in seen_units:
+            seen_units.add(uid)
+            chosen_units.append(uid)
+    return chosen, chosen_units
+
+
+def _interleave_agent_skills(
+    ordinary: list[dict[str, Any]],
+    skill_state: dict[str, Any],
+    *,
+    glossary: ActiveGlossaryV4,
+    unit_ids: list[int] | None,
+    priority_units: list[int],
+    generation: str,
+) -> tuple[list[dict[str, Any]], dict[str, bytes]]:
+    """Group nearby owners and emit their ordinary work before their skills."""
+    ordinary_by_unit: dict[int | None, list[dict[str, Any]]] = {}
+    for pack in ordinary:
+        ordinary_by_unit.setdefault(pack.get("unit_id"), []).append(pack)
+
+    # Partition before packing. A finished skill packet can span several owners
+    # and its binding covers every group in it.
+    allowed = set(unit_ids or ())
+    skills_by_unit: dict[int | None, dict[str, Any]] = {}
+    for gid, group in skill_state["groups"].items():
+        if group.get("removed") or group.get("status") not in ("PENDING", "STALE"):
+            continue
+        owners = group.get("owner_units") or ()
+        if allowed and allowed.isdisjoint(owners):
+            continue
+        uid = int(owners[0]) if len(owners) == 1 else None
+        skills_by_unit.setdefault(uid, {})[gid] = group
+
+    # Match the splitter's priority order, including units with only skills left.
+    priority = set(priority_units)
+    units = ordinary_by_unit.keys() | skills_by_unit.keys()
+    ordered = sorted(units - {None}, key=lambda uid: (uid not in priority, uid))
+    packs: list[dict[str, Any]] = []
+    packets: dict[str, bytes] = {}
+    cohort_skills: dict[str, Any] = {}
+
+    def flush_skills() -> None:
+        if not cohort_skills:
+            return
+        specs, raw = build_skill_workpacks(
+            {**skill_state, "groups": cohort_skills},
+            priority_unit_ids=priority_units,
+            glossary=glossary,
+            pack_size=AGENT_SKILL_PACK_SIZE,
+            absorb_tail=True,
+            generation_tag=generation,
+        )
+        packs.extend(specs)
+        packets.update(raw)
+        cohort_skills.clear()
+
+    cohort_size = 0
+    for uid in ordered:
+        owner_skills = skills_by_unit.get(uid, {})
+        # The builder can absorb at most two extra skills. Avoid forcing a
+        # second short pack when the current cohort is already nearly full.
+        if (
+            len(cohort_skills) >= AGENT_SKILL_PACK_SIZE - 2
+            and len(owner_skills) > 2
+            and len(cohort_skills) + len(owner_skills) > AGENT_SKILL_PACK_SIZE
+        ):
+            flush_skills()
+            cohort_size = 0
+        packs.extend(ordinary_by_unit.get(uid, ()))
+        cohort_skills.update(owner_skills)
+        cohort_size += 1
+        if len(cohort_skills) >= AGENT_SKILL_PACK_SIZE or cohort_size >= 6:
+            flush_skills()
+            cohort_size = 0
+    flush_skills()
+
+    packs.extend(ordinary_by_unit.get(None, ()))
+    cohort_skills.update(skills_by_unit.get(None, {}))
+    flush_skills()
+    return packs, packets
+
+
+def _load_active_glossary(cfg: MimiConfig) -> ActiveGlossaryV4:
+    return load_active_glossary(
+        source_dir=cfg.resolved_glossary_dir,
+        cache_dir=cfg.glossary_v4.cache_dir,
+        db_path=cfg.derived_db_path,
+        pinned_tree_sha256=cfg.glossary_v4.pinned_tree_sha256,
+        pinned_revision=cfg.glossary_v4.pinned_revision,
+        reports_dir=cfg.reports_dir,
+    )
+
+
+def _auto_batch_limit(cfg: MimiConfig, mode: str, explicit: int | None = None) -> int:
+    if explicit is not None and explicit > 0:
+        return explicit
+    configured = cfg.ops.auto_batch_packs or {}
+    if mode in configured and configured[mode] > 0:
+        return int(configured[mode])
+    return DEFAULT_AUTO_BATCH_PACKS.get(mode, 4)
+
+
+def _active_dispatch_summary(cfg: MimiConfig) -> dict[str, Any] | None:
+    pointer = manifest.get_pointer(cfg)
+    if not pointer.get("active"):
+        return None
+    dashboard_path = str(manifest.root(cfg) / "worker_dashboard.html")
+    try:
+        directory, run, sha, state = manifest.load_run(cfg)
+    except (OSError, ValueError, KeyError) as exc:
+        return {
+            "run_id": str(pointer.get("run_id") or "unknown"),
+            "mode": "unknown",
+            "status": "ERROR",
+            "collected_packs": 0,
+            "total_packs": 0,
+            "pack_types": [],
+            "dashboard": dashboard_path,
+            "error": str(exc),
+        }
+    total_packs = sum(len(worker["packs"]) for worker in run["workers"])
+    collected_packs = 0
+    error_msg: str | None = None
+    try:
+        with open_workspace_readonly(cfg.workspace_db_path) as conn:
+            packs, receipts, _ = collector.inventory(conn, run, sha, {})
+        total_packs = len(packs)
+        collected_packs = len(receipts)
+    except (OSError, SQLiteError, ValueError, KeyError) as exc:
+        error_msg = str(exc)
+    out: dict[str, Any] = {
+        "run_id": run["run_id"],
+        "mode": run["mode"],
+        "status": state["status"],
+        "collected_packs": collected_packs,
+        "total_packs": total_packs,
+        "pack_types": run.get("pack_types", ["ordinary"]),
+        "dashboard": dashboard_path,
+    }
+    if error_msg is not None:
+        out["error"] = error_msg
+    return out
+
+
+def auto_sync(
+    cfg: MimiConfig,
+    *,
+    copy_snapshot: bool = False,
+    progress: ProgressReporter | None = None,
+) -> dict[str, Any]:
+    """Automatically sync MasterDB delta (ordinary + skill effects) with zero unmanaged file reads.
+
+    - Never runs index_priconnere_tl() or seed.
+    - Protects in-flight active dispatches from snapshot mutation if MasterDB changed mid-job.
+    - On cold reset (empty mimi.db or newly created skill state.json), bootstraps strictly
+      from verified Mimi-header files inside 0_MasterDB/ only.
+    """
+    prog = get_progress(progress)
+    glossary = _load_active_glossary(cfg)
+
+    pending_interrupted = scan_pending_apply_manifests(
+        archive_dir=cfg.archive_dir,
+        tl_root=cfg.priconne_tl_root,
+        tl_text_dir=cfg.tl_text_dir,
+    )
+
+    with prog.stage("Checking MasterDB version"):
+        db_sha = sha256_file(cfg.derived_db_path)
+        game_version, _prov = load_kyouka_provenance(cfg.derived_db_path)
+
+    pointer = manifest.get_pointer(cfg)
+    has_active = bool(pointer.get("active"))
+
+    db_existed = cfg.workspace_db_path.is_file()
+    needs_extract = not db_existed
+    last_db_sha = ""
+    last_glossary_sha = ""
+    last_units_sha = ""
+    last_schema_sha = ""
+    current_schema_sha = (
+        sha256_file(cfg.extraction_schema_path)
+        if cfg.extraction_schema_path.is_file()
+        else ""
+    )
+    expected_units_sha = glossary.resolved_units.snapshot_sha256 if glossary.resolved_units else ""
+    if db_existed:
+        with open_workspace_readonly(cfg.workspace_db_path) as ro:
+            snap = ro.execute("SELECT * FROM snapshots ORDER BY snapshot_id DESC LIMIT 1").fetchone()
+            if snap is None:
+                needs_extract = True
+            else:
+                last_db_sha = str(snap["db_sha256"] or "")
+                if last_db_sha != db_sha:
+                    needs_extract = True
+                import json as _json
+                try:
+                    prov_j = _json.loads(str(snap["provenance_json"] or "{}"))
+                    gv4 = prov_j.get("glossary_v4") or {}
+                    last_glossary_sha = str(gv4.get("tree_sha256") or "")
+                    last_units_sha = str(gv4.get("resolved_units_sha256") or "")
+                    last_schema_sha = str(prov_j.get("extraction_schema_sha256") or "")
+                except ValueError:
+                    last_glossary_sha = ""
+                    last_units_sha = ""
+                    last_schema_sha = ""
+                if (
+                    last_glossary_sha != glossary.tree_sha256
+                    or (expected_units_sha and last_units_sha != expected_units_sha)
+                    or (current_schema_sha and last_schema_sha != current_schema_sha)
+                ):
+                    needs_extract = True
+
+    warnings: list[str] = []
+    extracted_now = False
+    materialized_count = 0
+    bootstrap_counts: dict[str, int] | None = None
+
+    if needs_extract and has_active:
+        warnings.append(
+            "MasterDB, extraction schema, or glossary changed while an active job is open. "
+            "Collect/apply or close the active job before syncing the new database."
+        )
+    elif needs_extract:
+        with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
+            ext_res = extract_derived_db(
+                store=store,
+                derived_db_path=cfg.derived_db_path,
+                schema_path=cfg.extraction_schema_path,
+                glossary=glossary,
+                ref_master_db_path=cfg.ref_master_db_path,
+                reports_dir=cfg.reports_dir,
+                copy_snapshot=copy_snapshot,
+                glossary_path=cfg.resolved_glossary_dir,
+                progress=progress,
+            )
+            extracted_now = True
+            warnings.extend(ext_res.warnings)
+
+    # Sync skill-effects state.json (skipped if active dispatch + DB changed)
+    sk_path = skill_state_path(cfg)
+    sk_existed = sk_path.is_file()
+    if has_active and needs_extract and sk_existed:
+        skill_state = load_skill_state(sk_path) or {"groups": {}, "summary": {}}
+    else:
+        skill_state, _sk_updated = sync_skill_state(
+            cfg,
+            copy_snapshot=copy_snapshot,
+            progress=progress,
+        )
+
+    # Cold-reset continuity: if mimi.db or state.json was freshly created while 0_MasterDB/ exists,
+    # bootstrap strictly from verified Mimi-header files inside 0_MasterDB/ only.
+    if not has_active and (not db_existed or not sk_existed) and (cfg.tl_text_dir / "0_MasterDB").is_dir():
+        with WorkspaceStore(cfg.workspace_db_path) as store:
+            bootstrap_counts = bootstrap_from_managed_tree(
+                cfg=cfg,
+                store=store,
+                glossary=glossary,
+                skill_state=skill_state,
+                bootstrap_ordinary=not db_existed,
+                bootstrap_skills=not sk_existed,
+                progress=progress,
+            )
+
+    # Optional fingerprint-cached Global MasterDB auto-import on sync.
+    global_import_summary: dict[str, Any] | None = None
+    gm_cfg = cfg.global_masterdb
+    materialization = {}
+    if not has_active:
+        with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
+            snap_row = store.latest_snapshot()
+            if snap_row is None:
+                raise RuntimeError("No workspace snapshot after extraction")
+            sid = int(snap_row["snapshot_id"])
+            ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
+            with prog.stage("Materializing canonical v4 names"):
+                mat = materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
+                shadow = materialize_v4_shadow_names(store, snapshot_id=sid, ctx=ctx)
+                materialized_count = mat.materialized + shadow.materialized
+            if gm_cfg.auto_import_on_sync and gm_cfg.en_db_path and gm_cfg.en_db_path.is_file():
+                gm_tag = derive_global_source_tag(gm_cfg.en_db_path, gm_cfg.source_tag)
+                fp = compute_global_import_fingerprint(
+                    en_db_path=gm_cfg.en_db_path,
+                    jp_ref_db_path=gm_cfg.jp_ref_db_path,
+                    source_tag=gm_tag,
+                    snapshot_id=int(snap_row["snapshot_id"]),
+                    glossary=glossary,
+                    exclude_fields=gm_cfg.exclude_fields,
+                    exclude_entries=gm_cfg.exclude_entries,
+                    propagate_shared_keys=gm_cfg.propagate_shared_keys,
+                    skip_semantic_drift=gm_cfg.skip_semantic_drift,
+                    newline_strip=cfg.newline_strip,
+                )
+                if not is_global_import_current(store.conn, fp):
+                    with prog.stage(f"Auto-importing Global MasterDB ({gm_tag})"):
+                        gm_res = import_global_masterdb(
+                            store=store,
+                            ctx=ctx,
+                            en_db_path=gm_cfg.en_db_path,
+                            schema_path=cfg.extraction_schema_path,
+                            glossary=glossary,
+                            jp_ref_db_path=gm_cfg.jp_ref_db_path,
+                            source_tag=gm_tag,
+                            exclude_fields=gm_cfg.exclude_fields,
+                            exclude_entries=gm_cfg.exclude_entries,
+                            propagate_shared_keys=gm_cfg.propagate_shared_keys,
+                            skip_semantic_drift=gm_cfg.skip_semantic_drift,
+                            newline_strip=cfg.newline_strip,
+                            reports_dir=cfg.reports_dir,
+                            dry_run=False,
+                            copy_snapshot=copy_snapshot,
+                        )
+                    global_import_summary = gm_res.to_dict()
+            literals = materialize_literals(store, snapshot_id=sid, ctx=ctx)
+            materialization = {"names": mat.to_dict(), "shadows": shadow.to_dict(), "literals": literals.to_dict()}
+            del ctx
+
+    rules = load_pattern_rules(cfg.pattern_rules_path)
+    with open_workspace_readonly(cfg.workspace_db_path) as ro:
+        covered_ids: set[str] = set()
+        if rules:
+            known_shas = compute_pattern_known_literal_shas(
+                ro,
+                allowed_statuses=("REVIEWED", "APPROVED"),
+                newline_strip=cfg.newline_strip,
+            )
+            pf = preflight_pattern_rules(conn=ro, rules=rules, known_literal_shas=known_shas)
+            covered_ids = set(pf.covered_entry_ids.keys())
+        ordinary_delta = compute_ordinary_mimi_delta(
+            ro,
+            is_v3=True,
+            include_skill_action_literals=cfg.include_skill_action_literals,
+            covered_entry_ids=covered_ids,
+        )
+
+    sk_summary = dict(skill_state.get("summary") or {})
+    sk_done = int(sk_summary.get("done_by_mimi", 0))
+    sk_pending = int(sk_summary.get("pending", 0))
+    active = _active_dispatch_summary(cfg)
+
+    return {
+        "game_version": game_version,
+        "db_sha256": db_sha,
+        "db_short_sha": db_sha[:8],
+        "glossary_tree_sha256": glossary.tree_sha256,
+        "extracted_now": extracted_now,
+        "materialized_v4_names": materialized_count,
+        "materialization": materialization,
+        "bootstrap": bootstrap_counts,
+        "global_import": global_import_summary,
+        "pending_interrupted_runs": pending_interrupted,
+        "ordinary": ordinary_delta,
+        "skills": sk_summary,
+        "total_done_by_mimi": int(ordinary_delta["done_by_mimi"]) + sk_done,
+        "total_pending": int(ordinary_delta["pending"]) + sk_pending,
+        "active_dispatch": active,
+        "warnings": warnings,
+    }
+
+
+def _resolve_hybrid_lanes(cfg: MimiConfig, explicit_lanes: list[str] | None) -> tuple[list[str], Any, list[str]]:
+    """Resolve active Hybrid lanes and verify GitHub board enrollment when requested."""
+    warnings: list[str] = []
+    if explicit_lanes:
+        dedup = list(dict.fromkeys(str(item).strip().lower() for item in explicit_lanes if str(item).strip()))
+        invalid = [item for item in dedup if item not in ("agent", "zip", "github")]
+        if not dedup or invalid:
+            raise ValueError(f"Unsupported hybrid lane(s): {invalid or dedup}. Use agent, zip, github.")
+        lanes = dedup
+    else:
+        lanes = list(cfg.ops.hybrid.lanes)
+
+    board = None
+    if "github" in lanes:
+        try:
+            board = wizard.selected_board(cfg)
+            github.Board(cfg.ops.credential_name).verify(board)
+        except (ValueError, OSError) as exc:
+            if cfg.ops.hybrid.require_github_board:
+                raise
+            warnings.append(
+                f"GitHub lane disabled for this run (board unavailable: {exc}). "
+                "Continuing with remaining lanes."
+            )
+            lanes = [item for item in lanes if item != "github"]
+            board = None
+            if not lanes:
+                raise ValueError("No usable Hybrid lanes remain after skipping GitHub.") from exc
+    return lanes, board, warnings
+
+
+def auto_start(
+    cfg: MimiConfig,
+    *,
+    mode: str,
+    only: str | None = None,  # None (unified) | "ordinary" | "skill"
+    categories: list[str] | None = None,
+    unit_ids: list[int] | None = None,
+    max_packs: int | None = None,
+    workers: int | None = None,
+    batches: int | None = None,
+    lanes: list[str] | None = None,
+    unlimited: bool = False,
+    open_browser: bool = True,
+    dashboard_url: str | None = None,
+    progress: ProgressReporter | None = None,
+) -> dict[str, Any]:
+    """Pack the unified Mimi delta and open worker_dashboard.html.
+
+    Supports 4 modes:
+      - agent:  multi-worker bounded wave (ops.agent_wave, default 5 workers/wave)
+      - github: private board PR lane
+      - zip:    Web AI ZIP round-trip lane
+      - hybrid: nested parent Agent batches (b01..bM) each subdivided into Web AI segments (w01..wN)
+    """
+    if mode not in ("agent", "zip", "github", "hybrid"):
+        raise ValueError(f"Unsupported worker mode: {mode!r}")
+    if only not in (None, "ordinary", "skill"):
+        raise ValueError(f"Unsupported --only filter: {only!r}")
+    if unlimited and max_packs is not None:
+        raise ValueError("--unlimited cannot be combined with --max-packs")
+    if workers is not None and workers < 1:
+        raise ValueError("--workers must be >= 1")
+    if batches is not None and batches < 1:
+        raise ValueError("--batches must be >= 1")
+
+    manifest.root(cfg)
+    if manifest.get_pointer(cfg).get("active"):
+        raise ValueError("An active job already exists. Collect & Apply (Option 2) or close it first.")
+
+    glossary = _load_active_glossary(cfg)
+    prog = get_progress(progress)
+    is_hybrid = mode == "hybrid"
+    is_wave_mode = mode in ("agent", "hybrid")
+    wave_cfg = cfg.ops.agent_wave
+    hybrid_cfg = cfg.ops.hybrid
+
+    use_wave_budget = (
+        is_wave_mode
+        and not unlimited
+        and max_packs is None
+        and not (cfg.ops.auto_batch_packs and mode in cfg.ops.auto_batch_packs)
+    )
+    use_wave_unlimited = (
+        is_wave_mode
+        and unlimited
+        and max_packs is None
+        and not (cfg.ops.auto_batch_packs and mode in cfg.ops.auto_batch_packs)
+    )
+    target_workers = (
+        (batches if batches is not None else hybrid_cfg.batches_per_wave)
+        if is_hybrid
+        else (workers if workers is not None else wave_cfg.workers_per_wave)
+    )
+    pack_budget = _auto_batch_limit(cfg, mode, explicit=max_packs)
+    skill_pack_size = AGENT_SKILL_PACK_SIZE if is_wave_mode else SKILL_PACK_DEFAULT_SIZE
+    skill_absorb_tail = is_wave_mode
+
+    preset = getattr(cfg.ops, "agent_preset" if is_hybrid else f"{mode}_preset")
+    initial_cap = PRESETS[preset]
+
+    warnings: list[str] = []
+    active_lanes: list[str] | None = None
+    board = None
+    if is_hybrid:
+        active_lanes, board, warnings = _resolve_hybrid_lanes(cfg, lanes)
+    elif mode == "github":
+        board = wizard.selected_board(cfg)
+        github.Board(cfg.ops.credential_name).verify(board)
+
+    deferred = 0
+    selected_packs: list[dict[str, Any]] = []
+    selected_packets: dict[str, bytes] = {}
+    selected_assignments: dict[str, dict[str, Any]] = {}
+    generation_label = "auto"
+
+    # Decide pack allocation across ordinary & skill_effects (homogeneous typed packs inside one unified dispatch)
+    want_ordinary = only in (None, "ordinary")
+    want_skills = only in (None, "skill") and categories is None
+
+    skill_state = load_skill_state(skill_state_path(cfg)) or {"groups": {}, "summary": {}}
+    sk_pending_count = int((skill_state.get("summary") or {}).get("pending", 0))
+
+    if want_ordinary and want_skills and sk_pending_count > 0:
+        # Reserve ~1/4 of packs (at least 1 when budget >= 2) for skill effects so both progress together
+        skill_quota = max(1, pack_budget // 4) if pack_budget >= 2 else 0
+        ord_quota = max(1, pack_budget - skill_quota)
+    elif want_skills and not want_ordinary:
+        skill_quota = pack_budget
+        ord_quota = 0
+    else:
+        ord_quota = pack_budget
+        skill_quota = 0
+
+    identity = manifest.current(cfg, glossary)
+
+    # Identify characters that already have partial Mimi progress so cohesive auto_start finishes them first
+    in_progress_units: list[int] = []
+    if categories is None and unit_ids is None:
+        prog_uids: set[int] = set()
+        for g in (skill_state.get("groups") or {}).values():
+            if g.get("removed") or g.get("status") != "VERIFIED":
+                continue
+            owners = [int(u) for u in (g.get("owner_units") or ())]
+            if len(owners) == 1:
+                prog_uids.add(owners[0])
+        if cfg.workspace_db_path.is_file():
+            sa_lit_filter = (
+                ""
+                if cfg.include_skill_action_literals
+                else "AND NOT (e.source_table = 'skill_action' AND e.field_path IN ('description', 'level_up_disp'))"
+            )
+            with open_workspace_readonly(cfg.workspace_db_path) as ro:
+                for r in ro.execute(
+                    f"""
+                    SELECT DISTINCT e.primary_unit_id
+                    FROM entries e
+                    JOIN translations t ON t.entry_id = e.entry_id
+                    WHERE e.presence_status = 'ACTIVE'
+                      AND e.primary_unit_id IS NOT NULL
+                      AND t.status IN ('REVIEWED', 'APPROVED')
+                      AND COALESCE(t.origin, '') NOT IN ('seed', '', ?, ?, ?)
+                      AND t.source_sha256 = e.source_sha256
+                      AND COALESCE(t.en_text, '') != ''
+                      {sa_lit_filter}
+                    """,
+                    tuple(ALL_DETERMINISTIC_ORIGINS),
+                ).fetchall():
+                    prog_uids.add(int(r["primary_unit_id"]))
+        in_progress_units = sorted(prog_uids)
+
+    # 1. Ordinary packs from remaining Mimi-only delta (character-first when no category filter is set)
+    if use_wave_budget or use_wave_unlimited:
+        wave_ord_soft = None if use_wave_unlimited else target_workers * wave_cfg.soft_ordinary_entries
+        wave_ord_hard = None if use_wave_unlimited else target_workers * wave_cfg.hard_ordinary_entries
+        wave_max_chars = wave_cfg.max_jp_chars * target_workers
+        wave_max_bytes = wave_cfg.max_packet_bytes * target_workers
+        if want_ordinary:
+            with WorkspaceStore(cfg.workspace_db_path) as store:
+                split_res = split_workpacks(
+                    store=store,
+                    workpack_dir=cfg.workpack_dir,
+                    glossary=glossary,
+                    split_config=initial_cap.split,
+                    statuses=AUTO_ORDINARY_STATUSES,
+                    categories=categories,
+                    unit_ids=unit_ids,
+                    limit=wave_ord_hard,
+                    soft_entry_limit=wave_ord_soft,
+                    dispatch_limit=0,
+                    write_prompts=False,
+                    pattern_rules_path=cfg.pattern_rules_path,
+                    include_skill_action_literals=cfg.include_skill_action_literals,
+                    exclude_mimi_done=True,
+                    unit_first=(categories is None),
+                    priority_unit_ids=in_progress_units or None,
+                    progress=progress,
+                )
+            deferred = split_res.deferred
+            if split_res.workpacks_created > 0:
+                with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
+                    conn.execute("BEGIN")
+                    gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
+                        conn, cfg, glossary, identity, mode=mode,
+                    )
+                if use_wave_budget:
+                    ord_packs = _trim_packs_to_budget(
+                        ord_packs,
+                        max_jp_chars=wave_max_chars,
+                        max_packet_bytes=wave_max_bytes,
+                        always_admit_one=True,
+                    )
+                    kept_pids = {p["workpack_id"] for p in ord_packs}
+                    ord_packets = {k: v for k, v in ord_packets.items() if k in kept_pids}
+                    ord_assignments = {k: v for k, v in ord_assignments.items() if k in kept_pids}
+                generation_label = gen
+                selected_packs.extend(ord_packs)
+                selected_packets.update(ord_packets)
+                selected_assignments.update(ord_assignments)
+
+        # 2. Pending skill effects (bounded by wave per-type & byte budgets unless --unlimited)
+        if want_skills and sk_pending_count > 0:
+            used_chars = sum(int(p.get("jp_chars") or 0) for p in selected_packs)
+            used_bytes = sum(int(p.get("bytes") or 0) for p in selected_packs)
+            rem_chars = max(0, wave_max_chars - used_chars)
+            rem_bytes = max(0, wave_max_bytes - used_bytes)
+            active_skill_state = skill_state
+            if use_wave_budget:
+                chosen_ord_units = sorted({int(p["unit_id"]) for p in selected_packs if p.get("unit_id") is not None})
+                skill_cap = (
+                    target_workers * wave_cfg.max_skill_groups
+                    if selected_packs
+                    else target_workers * wave_cfg.skill_only_max_groups
+                )
+                active_skill_state = _select_bounded_skill_state(
+                    skill_state,
+                    unit_ids=unit_ids,
+                    chosen_ord_units=chosen_ord_units,
+                    priority_units=in_progress_units,
+                    max_groups=skill_cap,
+                )
+            if selected_packs:
+                interleaved_packs, sk_packets = _interleave_agent_skills(
+                    selected_packs, active_skill_state, glossary=glossary, unit_ids=unit_ids,
+                    priority_units=in_progress_units, generation=generation_label,
+                )
+                if use_wave_budget:
+                    sk_only = [p for p in interleaved_packs if p.get("pack_type") == "skill_effects"]
+                    kept_sk = _trim_packs_to_budget(
+                        sk_only,
+                        max_jp_chars=rem_chars,
+                        max_packet_bytes=rem_bytes,
+                        always_admit_one=False,
+                    )
+                    kept_sk_ids = {p["workpack_id"] for p in kept_sk}
+                    selected_packs = [
+                        p for p in interleaved_packs
+                        if p.get("pack_type") != "skill_effects" or p["workpack_id"] in kept_sk_ids
+                    ]
+                    sk_packets = {k: v for k, v in sk_packets.items() if k in kept_sk_ids}
+                else:
+                    selected_packs = interleaved_packs
+            else:
+                sk_specs, sk_packets = build_skill_workpacks(
+                    active_skill_state, glossary=glossary, unit_ids=unit_ids,
+                    priority_unit_ids=in_progress_units or None,
+                    pack_size=skill_pack_size, absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
+                if use_wave_budget:
+                    sk_specs = _trim_packs_to_budget(
+                        sk_specs,
+                        max_jp_chars=wave_max_chars,
+                        max_packet_bytes=wave_max_bytes,
+                        always_admit_one=True,
+                    )
+                    kept_sk_ids = {p["workpack_id"] for p in sk_specs}
+                    sk_packets = {k: v for k, v in sk_packets.items() if k in kept_sk_ids}
+                selected_packs.extend(sk_specs)
+            selected_packets.update(sk_packets)
+    else:
+        ord_unit_ids: list[int] = []
+        if ord_quota > 0:
+            entry_limit = ord_quota * initial_cap.split.max_entries_per_batch
+            with WorkspaceStore(cfg.workspace_db_path) as store:
+                split_res = split_workpacks(
+                    store=store,
+                    workpack_dir=cfg.workpack_dir,
+                    glossary=glossary,
+                    split_config=initial_cap.split,
+                    statuses=AUTO_ORDINARY_STATUSES,
+                    categories=categories,
+                    unit_ids=unit_ids,
+                    limit=entry_limit,
+                    dispatch_limit=ord_quota,
+                    write_prompts=False,
+                    pattern_rules_path=cfg.pattern_rules_path,
+                    include_skill_action_literals=cfg.include_skill_action_literals,
+                    exclude_mimi_done=True,
+                    unit_first=(categories is None),
+                    priority_unit_ids=in_progress_units or None,
+                    progress=progress,
+                )
+            deferred = split_res.deferred
+            if split_res.workpacks_created > 0:
+                with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
+                    conn.execute("BEGIN")
+                    gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
+                        conn, cfg, glossary, identity, limit=ord_quota, mode=mode,
+                    )
+                seen_ouids: set[int] = set()
+                for p in ord_packs:
+                    if p.get("unit_id") is not None:
+                        ouid = int(p["unit_id"])
+                        if ouid not in seen_ouids:
+                            seen_ouids.add(ouid)
+                            ord_unit_ids.append(ouid)
+                generation_label = gen
+                selected_packs.extend(ord_packs)
+                selected_packets.update(ord_packets)
+                selected_assignments.update(ord_assignments)
+
+        # If ordinary produced fewer packs than budgeted, give remaining slots to skill effects.
+        # Pair skills with the exact character(s) chosen in ord_packs first (including shared skills they own).
+        remaining_slots = pack_budget - len(selected_packs)
+        if want_skills and remaining_slots > 0:
+            target_sk_packs = max(skill_quota, remaining_slots)
+            if unit_ids is not None:
+                sk_specs, sk_packets = build_skill_workpacks(
+                    skill_state,
+                    glossary=glossary,
+                    unit_ids=unit_ids,
+                    max_packs=target_sk_packs,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
+            elif ord_unit_ids:
+                sk_specs, sk_packets = build_skill_workpacks(
+                    skill_state,
+                    glossary=glossary,
+                    unit_ids=ord_unit_ids,
+                    max_packs=target_sk_packs,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
+                if len(sk_specs) < target_sk_packs:
+                    picked_gids = {eid for sp in sk_specs for eid in sp["entry_ids"]}
+                    extra_specs, extra_packets = build_skill_workpacks(
+                        skill_state,
+                        glossary=glossary,
+                        unit_ids=None,
+                        priority_unit_ids=in_progress_units or None,
+                        exclude_group_ids=picked_gids,
+                        max_packs=target_sk_packs - len(sk_specs),
+                        pack_size=skill_pack_size,
+                        absorb_tail=skill_absorb_tail,
+                        generation_tag=generation_label,
+                    )
+                    sk_specs.extend(extra_specs)
+                    sk_packets.update(extra_packets)
+            else:
+                sk_specs, sk_packets = build_skill_workpacks(
+                    skill_state,
+                    glossary=glossary,
+                    unit_ids=None,
+                    priority_unit_ids=in_progress_units or None,
+                    max_packs=target_sk_packs,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
+            selected_packs.extend(sk_specs)
+            selected_packets.update(sk_packets)
+
+    if not selected_packs:
+        return {"status": "Nothing pending — all Mimi translations are up to date!", "packs": 0}
+
+    worker_groups = None
+    nested_batches = None
+    if is_hybrid:
+        assert active_lanes is not None
+        nested_batches = partition_nested_hybrid(
+            selected_packs,
+            agent_cfg=wave_cfg,
+            hybrid_cfg=hybrid_cfg,
+            max_batches=None if use_wave_unlimited else target_workers,
+            max_packs_per_batch=495 if "zip" in active_lanes else None,
+        )
+        selected_packs = [pack for batch in nested_batches for pack in batch["packs"]]
+        kept_pids = {pack["workpack_id"] for pack in selected_packs}
+        selected_packets = {k: v for k, v in selected_packets.items() if k in kept_pids}
+        selected_assignments = {k: v for k, v in selected_assignments.items() if k in kept_pids}
+        if "github" in active_lanes and len(selected_packs) > GITHUB_SAFE_MAX_PACKS:
+            raise ValueError(
+                f"Hybrid wave has {len(selected_packs)} packs, exceeding the safe GitHub board "
+                f"ceiling ({GITHUB_SAFE_MAX_PACKS} packs). Lower ops.hybrid.batches_per_wave / --batches "
+                "or omit 'github' from --lanes."
+            )
+        capacity = agent_capacity(initial_cap, selected_packs)
+    elif mode == "agent":
+        if use_wave_budget or use_wave_unlimited:
+            worker_groups = partition_bounded_workers(
+                selected_packs,
+                max_workers=None if use_wave_unlimited else target_workers,
+                soft_ordinary_entries=wave_cfg.soft_ordinary_entries,
+                hard_ordinary_entries=wave_cfg.hard_ordinary_entries,
+                max_skill_groups=wave_cfg.max_skill_groups,
+                skill_only_max_groups=wave_cfg.skill_only_max_groups,
+                max_jp_chars=wave_cfg.max_jp_chars,
+                max_packet_bytes=wave_cfg.max_packet_bytes,
+            )
+            selected_packs = [pack for grp in worker_groups for pack in grp]
+            kept_pids = {pack["workpack_id"] for pack in selected_packs}
+            selected_packets = {k: v for k, v in selected_packets.items() if k in kept_pids}
+            selected_assignments = {k: v for k, v in selected_assignments.items() if k in kept_pids}
+        capacity = agent_capacity(initial_cap, selected_packs)
+    else:
+        max_n = max(len(p["entry_ids"]) for p in selected_packs)
+        max_c = max(p["jp_chars"] for p in selected_packs)
+        capacity = replace(
+            initial_cap,
+            entries=max(initial_cap.entries, max_n),
+            jp_chars=max(initial_cap.jp_chars, max_c),
+        )
+
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        with prog.stage(f"Publishing {mode} job ({len(selected_packs)} pack(s))"):
+            directory, run, _ = manifest.freeze(
+                cfg, identity, generation_label, mode, capacity, selected_packs, selected_packets,
+                board=board, synthetic=False, assignments=selected_assignments,
+                worker_groups=worker_groups,
+                nested_batches=nested_batches,
+                lanes=active_lanes,
+            )
+            state = wizard.publish(cfg, directory, run, {"status": "PREPARED"})
+            counts = {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0}
+            dash_path = dashboard.render(cfg, directory, run, state, {}, {}, counts)
+
+    clipboard_copied: bool | None = None
+    agent_extra: dict[str, Any] = {}
+    if is_hybrid:
+        agent_extra["lanes"] = list(state.get("published_lanes") or active_lanes or ())
+        agent_extra["batches"] = [b["batch_id"] for b in (run.get("batches") or ())]
+        agent_extra["segments"] = [w["worker_id"] for w in run["workers"]]
+        if "agent" in agent_extra["lanes"]:
+            jobs_root = manifest.agent_jobs_run_dir(cfg, directory, run)
+            agent_extra["job_dirs"] = [str(jobs_root / b["batch_id"]) for b in (run.get("batches") or ())]
+        if "zip" in agent_extra["lanes"]:
+            agent_extra["zip_files"] = [
+                str(directory / "out" / name) for name in (state.get("artifacts") or {}).values()
+            ]
+            agent_extra["inbox_dir"] = str(manifest.root(cfg) / "inbox")
+        if state.get("publication_sha"):
+            agent_extra["publication_sha"] = state["publication_sha"]
+    elif mode == "agent":
+        jobs_root = manifest.agent_jobs_run_dir(cfg, directory, run)
+        job_dir = jobs_root / run["workers"][0]["worker_id"]
+        ptypes = sorted({str(p.get("pack_type") or "ordinary") for p in run["workers"][0]["packs"]})
+        if len(run["workers"]) == 1:
+            prompt_text = agent_job.prompt(
+                run["run_id"],
+                run["workers"][0]["worker_id"],
+                job_dir=job_dir,
+                pack_types=ptypes,
+                project_root=cfg.project_root,
+                total_workers=1,
+            )
+            agent_extra["job_dir"] = str(job_dir)
+            agent_extra["prompt_file"] = str(job_dir / "PROMPT.txt")
+            clipboard_copied = agent_job.copy_to_clipboard(prompt_text)
+            agent_extra["clipboard_copied"] = clipboard_copied
+        else:
+            agent_extra["job_dirs"] = [str(jobs_root / w["worker_id"]) for w in run["workers"]]
+            agent_extra["workers"] = [w["worker_id"] for w in run["workers"]]
+
+    if is_hybrid:
+        should_open_browser = open_browser and hybrid_cfg.auto_open_dashboard
+    elif mode == "agent":
+        should_open_browser = open_browser and not (len(run["workers"]) == 1 and clipboard_copied is True)
+    else:
+        should_open_browser = open_browser
+    opened = wizard.open_dashboard(dash_path, should_open_browser, url=dashboard_url)
+    result: dict[str, Any] = {
+        "status": state["status"],
+        "dispatch_id": run["run_id"],
+        "mode": mode,
+        "packs": len(selected_packs),
+        "worker_count": len(run["workers"]),
+        "deferred": deferred,
+        "pack_types": run.get("pack_types", ["ordinary"]),
+        "entries": sum(len(p["entry_ids"]) for p in selected_packs),
+        "dashboard": str(dash_path),
+        "warnings": warnings,
+        **opened,
+        **agent_extra,
+    }
+    if mode == "zip":
+        result["zip_files"] = [
+            str(directory / "out" / name) for name in (state.get("artifacts") or {}).values()
+        ]
+        result["inbox_dir"] = str(manifest.root(cfg) / "inbox")
+    return result
+
+
+def auto_status(
+    cfg: MimiConfig,
+    *,
+    open_browser: bool = False,
+    check_github: bool = False,
+    dashboard_url: str | None = None,
+) -> dict[str, Any]:
+    """Refresh static worker_dashboard.html with full read-only health snapshot."""
+    pointer = manifest.get_pointer(cfg)
+    if not pointer.get("active") and not pointer.get("run_id"):
+        return {"active": False, "status": "No active dispatch"}
+    report = health.inspect_dispatch_health(cfg, check_github=check_github)
+    directory, run, sha, state = manifest.load_run(cfg)
+    diagnostics: list[str] = list(report.get("global_issues") or ())
+    inventory_failed = False
+    try:
+        with open_workspace_readonly(cfg.workspace_db_path) as conn:
+            _, receipts, _ = collector.inventory(conn, run, sha, {})
+    except (OSError, SQLiteError, ValueError, KeyError) as exc:
+        receipts = {}
+        inventory_failed = True
+        diagnostics.append(f"Receipt inventory error: {exc}")
+    dash_path = dashboard.render(
+        cfg,
+        directory,
+        run,
+        state,
+        {},
+        receipts,
+        report["review"],
+        stale=bool(report["db"].get("snapshot_drift")) or inventory_failed,
+        health_report=report,
+    )
+    opened = wizard.open_dashboard(dash_path, open_browser, url=dashboard_url)
+    return {
+        "active": bool(report["active"]),
+        "dispatch_id": run["run_id"],
+        "mode": run["mode"],
+        "status": state["status"],
+        "collected_packs": len(receipts),
+        "total_packs": sum(len(w["packs"]) for w in run["workers"]),
+        "dashboard": str(dash_path),
+        "diagnostics": diagnostics,
+        "health": report,
+        **opened,
+    }
+
+
+def auto_collect_apply(
+    cfg: MimiConfig,
+    *,
+    dispatch_id: str | None = None,
+    worker_id: str | None = None,
+    lane: str | None = None,
+    finalize_partial: bool = False,
+    reconcile_missing: bool = False,
+    progress: ProgressReporter | None = None,
+) -> dict[str, Any]:
+    """Collect verified worker outputs incrementally, auto-promote, and apply to 0_MasterDB/."""
+    prog = get_progress(progress)
+    manifest.root(cfg)
+    glossary = _load_active_glossary(cfg)
+    pointer = manifest.get_pointer(cfg)
+
+    collect_summary: dict[str, Any] | None = None
+    dispatch_closed = False
+
+    if dispatch_id is not None or pointer.get("active"):
+        with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+            pointer = manifest.get_pointer(cfg)
+            if dispatch_id is not None and not pointer.get("active"):
+                raise ValueError(f"No active dispatch matching --dispatch-id {dispatch_id!r}")
+            if pointer.get("active"):
+                directory, run, sha, state = manifest.load_run(cfg, dispatch_id)
+                wizard.record_event(directory, "auto_collect_apply", worker=worker_id, lane=lane)
+                is_hybrid = run["mode"] == "hybrid"
+                is_agent = run["mode"] == "agent"
+                multi_worker = len(run["workers"]) > 1 or is_hybrid
+                want_partial = finalize_partial or (is_agent and not multi_worker)
+                with prog.stage(f"Collecting {run['mode']} worker outputs"):
+                    code, col_res, receipts = collector.collect(
+                        cfg, glossary, directory, run, sha, state,
+                        dry_run=False, require_all=False,
+                        promote_clean=True,
+                        include_partial=want_partial,
+                        reconcile_missing=reconcile_missing,
+                        worker_ids=[worker_id] if worker_id else None,
+                        lanes=[lane] if lane else None,
+                        tolerate_live_writes=(multi_worker and worker_id is None and not finalize_partial),
+                        progress=progress,
+                    )
+                has_parse_errors = bool(col_res.get("errors"))
+                total_packs = sum(len(w["packs"]) for w in run["workers"])
+                all_done = len(receipts) == total_packs and not col_res["cleanup_pending"] and not has_parse_errors
+                # Multi-worker/Hybrid dispatches stay PARTIAL until all packs collect (or --finalize-partial).
+                should_close = all_done or (
+                    want_partial
+                    and not has_parse_errors
+                    and (
+                        col_res["committed"]
+                        or col_res["partial_ordinary_committed"]
+                        or col_res["skill_verified"]
+                        or col_res["skill_held"]
+                    )
+                )
+                if all_done:
+                    state = wizard.save_state(directory, state, "RECEIVED")
+                    wizard.release(cfg)
+                    dispatch_closed = True
+                elif should_close:
+                    state = wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp(), partial_recovered=True)
+                    wizard.release(cfg)
+                    dispatch_closed = True
+                elif receipts:
+                    state = wizard.save_state(directory, state, "PARTIAL")
+                # Refresh full-wave progress for dashboard rendering when a scoped collect ran.
+                dash_progress = col_res["workers"]
+                if worker_id is not None or lane is not None:
+                    try:
+                        all_w = collector.assignments(directory, run)
+                        _, dash_progress, _, _, _ = collector.observe(
+                            cfg, directory, run, state, all_w, tolerate_live_writes=True,
+                        )
+                    except (OSError, ValueError, KeyError):
+                        pass
+                dashboard.render(cfg, directory, run, state, dash_progress, receipts, col_res)
+                collect_summary = {
+                    "dispatch_id": run["run_id"],
+                    "mode": run["mode"],
+                    "exit_code": code,
+                    "committed": col_res["committed"],
+                    "new_packs": col_res["new_packs"],
+                    "partial_ordinary_committed": col_res["partial_ordinary_committed"],
+                    "skill_verified": col_res["skill_verified"],
+                    "skill_held": col_res["skill_held"],
+                    "skill_errors": col_res["skill_errors"],
+                    "hard_flags": col_res["hard_flags"],
+                    "soft_flags": col_res["soft_flags"],
+                    "pending_packs": col_res["pending"],
+                    "diagnostics": col_res.get("diagnostics", []),
+                    "dispatch_closed": dispatch_closed,
+                    "errors": col_res.get("errors", []),
+                }
+
+    # Fail closed before exporting if strict import/parse errors blocked collection.
+    if collect_summary is not None and collect_summary.get("errors"):
+        return {
+            "collected": collect_summary,
+            "applied": None,
+        }
+
+    # Apply unified 0_MasterDB/ tree (ordinary literals + pattern rules + compiled skill effects)
+    # Zero unmanaged file reads or retirement (retire_duplicates="none", skip_unmanaged_scan=True)
+    sk_path = skill_state_path(cfg)
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0), WorkspaceStore(cfg.workspace_db_path) as store:
+        literal_summary = None
+        if dispatch_closed and not manifest.get_pointer(cfg).get("active"):
+            ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
+            literal_summary = materialize_literals(
+                store, snapshot_id=int(store.latest_snapshot()["snapshot_id"]), ctx=ctx,
+            ).to_dict()
+            del ctx
+        exp_res = export_translations(
+            store=store,
+            tl_root=cfg.priconne_tl_root,
+            tl_text_dir=cfg.tl_text_dir,
+            staging_dir=cfg.staging_dir,
+            archive_dir=cfg.archive_dir,
+            pattern_rules_path=cfg.pattern_rules_path,
+            min_status="REVIEWED",
+            apply_to_tl=True,
+            retire_duplicates="none",
+            include_skill_action_literals=cfg.include_skill_action_literals,
+            newline_strip=cfg.newline_strip,
+            defer_manual_review_names=True,
+            skill_state_path=sk_path if sk_path.is_file() else None,
+            extraction_schema_path=cfg.extraction_schema_path,
+            skip_unmanaged_scan=True,
+            reconcile_missing=reconcile_missing,
+            progress=progress,
+        )
+
+    return {
+        "collected": collect_summary,
+        "applied": exp_res.to_dict(),
+        "literals": literal_summary,
+    }
+
+
+def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None) -> None:
+    ver = sync_info["game_version"] or "unknown"
+    sha = sync_info["db_short_sha"]
+    ord_info = sync_info["ordinary"]
+    sk_info = sync_info["skills"]
+    total_done = sync_info["total_done_by_mimi"]
+    total_pending = sync_info["total_pending"]
+    active = sync_info["active_dispatch"]
+
+    print("")
+    print("=" * 68)
+    print(f"  Leave-it-to-Mimi  |  MasterDB v{ver} ({sha})  [SYNCED]")
+    print("=" * 68)
+    pat_cov = int(ord_info.get("pattern_covered") or 0)
+    pat_suffix = f" (+{pat_cov:,} via pattern rules)" if pat_cov else ""
+    print(
+        f"  Mimi Progress :  {total_done:,} done{pat_suffix}  |  {total_pending:,} pending  "
+        f"({ord_info['pending']:,} text + {int(sk_info.get('pending', 0)):,} skills)"
+    )
+    literals = sync_info.get("materialization", {}).get("literals")
+    if literals:
+        print(f"  Literals      :  {literals['materialized']:,} written, {literals['waiting_for_base']:,} waiting for a base")
+    if ord_info.get("flagged") or sk_info.get("held"):
+        print(f"  Needs Retry   :  {ord_info.get('flagged', 0):,} flagged text, {int(sk_info.get('held', 0)):,} held skills")
+    if ord_info.get("manual_review_deferred"):
+        print(f"  Deferred Info :  {ord_info['manual_review_deferred']:,} v4 names need manual review (won't block export)")
+    if sync_info.get("bootstrap"):
+        b = sync_info["bootstrap"]
+        if b["ordinary_restored"] or b["skills_verified"] or b["skills_stale"]:
+            print(
+                f"  Bootstrapped  :  {b['ordinary_restored']:,} text, {b['skills_verified']:,} skills verified, "
+                f"{b['skills_stale']:,} stale (from 0_MasterDB/)"
+            )
+    if sync_info.get("global_import"):
+        gm = sync_info["global_import"]
+        print(
+            f"  Global Import :  {gm['imported_pk']:,} PK + {gm['propagated_siblings']:,} sibling(s) "
+            f"[{gm['source_tag']}]"
+        )
+    if active:
+        if active.get("error"):
+            print(
+                f"  Active Job    :  {active['run_id']} ({active['mode']}, "
+                f"status degraded: {active['error']})"
+            )
+        else:
+            print(
+                f"  Active Job    :  {active['run_id']} ({active['mode']}, "
+                f"{active['collected_packs']}/{active['total_packs']} packs collected)"
+            )
+    else:
+        print("  Active Job    :  None")
+    if dashboard_url:
+        print(f"  Live Dashboard:  {dashboard_url}")
+    for w in sync_info.get("warnings", ()):
+        print(f"  [!] {w}")
+    print("-" * 68)
+    print("  1. Start / Resume Translation   (pick worker mode -> opens HTML)")
+    print("  2. Collect & Apply to Game      (validate + write to 0_MasterDB/)")
+    print("  3. Undo Last Apply              (safe LIFO rollback)")
+    print("  4. Hard Delete / Reset          (reset DB, jobs, 0_MasterDB, or all)")
+    print("  0. Exit")
+    print("=" * 68)
+
+
+def _handle_active_resume(
+    cfg: MimiConfig,
+    active: dict[str, Any],
+    *,
+    dashboard_url: str | None = None,
+) -> None:
+    dash = Path(active["dashboard"])
+    if dashboard_url or dash.is_file():
+        wizard.open_dashboard(dash, True, url=dashboard_url)
+    print(f"\nActive job: {active['run_id']} ({active['mode']})")
+    if active.get("error"):
+        print(f"  [!] Active job issue: {active['error']}")
+    if dashboard_url:
+        print(f"Live Dashboard: {dashboard_url}")
+    print(f"Static Fallback: {dash}")
+    print("  [Enter] Back   [C] Collect & Apply now   [X] Close/Discard job")
+    choice = input("Select action: ").strip().lower()
+    if choice == "c":
+        _run_collect_ui(cfg)
+    elif choice == "x":
+        confirm = input(f"Close active job {active['run_id']}? [y/N]: ").strip().lower()
+        if confirm == "y":
+            with lock(manifest.operation_lock(cfg)):
+                try:
+                    directory, _run, _sha, state = manifest.load_run(cfg)
+                    wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp())
+                except (OSError, ValueError, KeyError) as exc:
+                    print(f"  [!] Could not update run state ({exc}); releasing active pointer.")
+                wizard.release(cfg)
+            print("Active job closed.")
+
+
+def _run_collect_ui(cfg: MimiConfig) -> None:
+    prog = ProgressReporter()
+    res = auto_collect_apply(cfg, progress=prog)
+    col = res.get("collected")
+    app = res["applied"]
+    print("")
+    if col:
+        print(
+            f"Collected job {col['dispatch_id']}: "
+            f"{len(col['new_packs'])} complete pack(s), "
+            f"{col['skill_verified']} verified skill(s), "
+            f"{col['hard_flags']} flagged, {col['soft_flags']} soft-warning, "
+            f"{col['skill_held']} held."
+        )
+        if col.get("skill_errors"):
+            for gid, msg in list(col["skill_errors"].items())[:5]:
+                print(f"  Skill rejected ({gid}): {msg}")
+        if col.get("errors"):
+            for err in col["errors"][:5]:
+                print(f"  Import error: {err}")
+        if col.get("diagnostics"):
+            for diag in col["diagnostics"][:5]:
+                print(f"  [!] {diag}")
+        if not col.get("dispatch_closed") and col.get("pending_packs"):
+            print(
+                f"  Active wave stays open ({len(col['pending_packs'])} pack(s) remaining). "
+                "Use 'mimi auto-collect-apply --finalize-partial' or Option 1 -> X to close early."
+            )
+    if app is not None:
+        print(
+            f"Applied to {app['output_root']}: "
+            f"{app['files_planned']:,} file(s), {app['entries_exported']:,} entries/rules "
+            f"(Run ID: {app['run_id']}; use Option 3 to Undo)."
+        )
+    else:
+        print("Apply skipped due to collection errors. Resolve errors and retry.")
+
+
+def run_launcher(cfg: MimiConfig) -> int:
+    """Interactive launcher invoked by double-clicking mimi.bat."""
+    prog = ProgressReporter()
+    try:
+        sync_info = auto_sync(cfg, progress=prog)
+    except Exception as exc:
+        print(f"\n[ERROR] Startup sync failed: {exc}")
+        return 1
+
+    server: health.DashboardHealthServer | None = None
+    dashboard_url: str | None = None
+    try:
+        server = health.DashboardHealthServer(cfg)
+        dashboard_url = server.start()
+    except OSError as exc:
+        print(f"\n[WARN] Live dashboard server unavailable (offline fallback active): {exc}")
+        server = None
+        dashboard_url = None
+
+    try:
+        if sync_info["pending_interrupted_runs"]:
+            pending = sync_info["pending_interrupted_runs"]
+            print(f"\n[!] Detected {len(pending)} interrupted apply manifest(s) (latest: {pending[0].get('run_id')}).")
+            ans = input("Recover interrupted apply now (`mimi undo --recover`)? [Y/n]: ").strip().lower()
+            if ans in ("", "y"):
+                with WorkspaceStore(cfg.workspace_db_path) as store:
+                    rec = recover_interrupted_apply(
+                        store=store, archive_dir=cfg.archive_dir, tl_text_dir=cfg.tl_text_dir,
+                    )
+                print(f"Recovered run {rec.get('run_id', '?')}.")
+
+        while True:
+            _print_banner(sync_info, dashboard_url=dashboard_url)
+            try:
+                choice = input("Select [0-4]: ").strip()
+            except EOFError:
+                return 0
+
+            if choice == "0":
+                return 0
+
+            try:
+                if choice == "1":
+                    active = _active_dispatch_summary(cfg)
+                    if active is not None:
+                        _handle_active_resume(cfg, active, dashboard_url=dashboard_url)
+                    else:
+                        print("\nSelect worker mode:")
+                        print("  1. Agent   (multi-worker isolated local jobs + auto-audit)")
+                        print("  2. GitHub  (Web AI via private board PR / GitHub MCP)")
+                        print("  3. ZIP     (Web AI upload/download bundle)")
+                        print("  4. Hybrid  (nested Agent batches + Web AI segments, 3 prompts)")
+                        print("  0. Cancel")
+                        m_choice = input("Worker mode [1-4]: ").strip()
+                        mode_map = {"1": "agent", "2": "github", "3": "zip", "4": "hybrid"}
+                        if m_choice not in mode_map:
+                            continue
+                        mode = mode_map[m_choice]
+                        start_res = auto_start(
+                            cfg,
+                            mode=mode,
+                            open_browser=True,
+                            dashboard_url=dashboard_url,
+                            progress=prog,
+                        )
+                        if start_res.get("packs", 0) == 0:
+                            print(f"\n{start_res['status']}")
+                        else:
+                            print(
+                                f"\nJob ready: {start_res['dispatch_id']} "
+                                f"({start_res['packs']} pack(s), {start_res['entries']} items, "
+                                f"{start_res.get('worker_count', 1)} worker/segment(s))"
+                            )
+                            if dashboard_url:
+                                print(f"Live Dashboard: {dashboard_url}")
+                            print(f"HTML Dashboard: {start_res['dashboard']}")
+                            if start_res.get("job_dir"):
+                                print(f"Agent Job Dir : {start_res['job_dir']}")
+                            if start_res.get("job_dirs"):
+                                print(f"Agent Folders : {', '.join(start_res['job_dirs'][:4])}")
+                            if start_res.get("clipboard_copied"):
+                                print("Clipboard     : Prompt copied! Paste Ctrl+V directly into your Agent.")
+                            if start_res.get("zip_files"):
+                                print(f"ZIP Bundle(s) : {len(start_res['zip_files'])} archive(s)")
+                                print(f"Return Inbox  : {start_res['inbox_dir']}")
+                            for w in start_res.get("warnings", ()):
+                                print(f"  [!] {w}")
+                elif choice == "2":
+                    _run_collect_ui(cfg)
+                elif choice == "3":
+                    with WorkspaceStore(cfg.workspace_db_path) as store:
+                        runs = [r for r in list_archive_runs(store) if r.get("status") == "ACTIVE"]
+                        if not runs:
+                            print("\nNo active apply runs to undo.")
+                        else:
+                            latest = runs[0]
+                            print(
+                                f"\nLatest active run: {latest['run_id']} "
+                                f"({latest['files_written']} files written, {latest['created_at']})"
+                            )
+                            ans = input("Undo this apply run? [y/N]: ").strip().lower()
+                            if ans == "y":
+                                u_res = undo_run(
+                                    store=store,
+                                    tl_text_dir=cfg.tl_text_dir,
+                                    run_id=None,
+                                    archive_dir=cfg.archive_dir,
+                                )
+                                print(f"Undone run {u_res.get('run_id', latest['run_id'])}.")
+                elif choice == "4":
+                    reset_res = reset.run_reset_menu(cfg)
+                    if (
+                        reset_res is not None
+                        and not reset_res.cancelled
+                        and reset_res.ok
+                        and reset_res.scope in ("db", "all")
+                    ):
+                        try:
+                            resync_ans = input(
+                                "\nRe-sync now and return to main menu? [y/N] (Enter exits cleanly): "
+                            ).strip().lower()
+                        except EOFError:
+                            return 0
+                        if resync_ans != "y":
+                            return 0
+                else:
+                    print("Invalid choice. Enter 0, 1, 2, 3, or 4.")
+                    continue
+            except Exception as exc:
+                print(f"\n[ERROR] {exc}")
+
+            # Refresh fast cached summary before redrawing menu
+            try:
+                sync_info = auto_sync(cfg, progress=prog)
+            except Exception as exc:
+                print(f"\n[WARN] Status refresh failed: {exc}")
+    except KeyboardInterrupt:
+        print("\nExiting Mimi launcher.")
+        return 0
+    finally:
+        if server is not None:
+            server.stop()

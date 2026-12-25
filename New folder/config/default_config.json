@@ -1,0 +1,91 @@
+{
+  "derived_db_path": "",
+  "ref_master_db_path": "",
+  "priconne_tl_root": "",
+  "glossary_dir": "",
+  "glossary_profile": "v4-safe-external-1",
+  "glossary_v4": {
+    "cache_dir": "data/glossary_v4",
+    "pinned_revision": "",
+    "pinned_tree_sha256": "",
+    "require_clean_staged_validation": true
+  },
+  "include_skill_action_literals": false,
+  "newline_strip": {
+    "enabled": true,
+    "lhs_fields": [
+      "equipment_data.description",
+      "unique_equipment_data.description",
+      "unit_data.comment",
+      "ex_equipment_data.description"
+    ],
+    "rhs_fields": [
+      "unit_data.comment",
+      "unit_comments.description",
+      "room_unit_comments.description"
+    ]
+  },
+  "global_masterdb": {
+    "en_db_path": "",
+    "jp_ref_db_path": "",
+    "source_tag": "",
+    "exclude_entries": [],
+    "propagate_shared_keys": true,
+    "skip_semantic_drift": true,
+    "auto_import_on_sync": false
+  },
+  "workspace_db_path": "data/mimi.db",
+  "archive_dir": "data/archive",
+  "workpack_dir": "workspace",
+  "staging_dir": "out/xuat",
+  "reports_dir": "reports",
+  "extraction_schema_path": "config/extraction_schema.json",
+  "pattern_rules_path": "config/pattern_rules.json",
+  "split": {
+    "max_entries_per_batch": 80,
+    "max_jp_chars_per_batch": 6000,
+    "max_terms_per_batch": 60
+  },
+  "validation": {
+    "max_dialogue_line_chars": 65,
+    "max_dialogue_lines": 3,
+    "max_ui_label_chars": 80
+  },
+  "ops": {
+    "github_preset": "standard",
+    "zip_preset": "bulk-zip",
+    "agent_preset": "standard",
+    "agent_jobs_dir": null,
+    "board_id": null,
+    "credential_name": "Mimi.PrivateWorkerBoard",
+    "pilot_verified_modes": [],
+    "agent_wave": {
+      "workers_per_wave": 5,
+      "soft_ordinary_entries": 1000,
+      "hard_ordinary_entries": 1200,
+      "max_skill_groups": 180,
+      "skill_only_max_groups": 200,
+      "max_jp_chars": 120000,
+      "max_packet_bytes": 2500000
+    },
+    "hybrid": {
+      "lanes": ["agent", "zip", "github"],
+      "batches_per_wave": 4,
+      "web_segment": {
+        "soft_ordinary_entries": 250,
+        "hard_ordinary_entries": 320,
+        "max_skill_groups": 45,
+        "max_jp_chars": 30000,
+        "max_packet_bytes": 750000,
+        "max_packs": 40
+      },
+      "require_github_board": false,
+      "auto_open_dashboard": true
+    }
+  },
+  "runner": {
+    "timeout_seconds": 120,
+    "max_repair_rounds": 1,
+    "agent_cli_cmd": ""
+  }
+}
