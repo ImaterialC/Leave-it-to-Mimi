@@ -223,18 +223,65 @@ class ResolvedUnitsSnapshot:
 
     @classmethod
     def from_cache_dict(cls, data: Mapping[str, Any]) -> ResolvedUnitsSnapshot:
+        if not isinstance(data, Mapping):
+            raise TypeError("Cache payload must be a mapping")
+        units_raw = data["units"]
+        comment_sources_raw = data["comment_sources"]
+        comment_members_raw = data["comment_members"]
+        unknown_suffixes_raw = data["unknown_suffixes"]
+        unresolved_sources_raw = data["unresolved_sources"]
+        unresolved_dialogue_raw = data["unresolved_dialogue"]
+        unresolved_targets_raw = data["unresolved_targets"]
+        missing_guidance_raw = data["missing_guidance"]
+
+        if not isinstance(units_raw, Mapping) or not all(
+            isinstance(k, str) and isinstance(v, Mapping) for k, v in units_raw.items()
+        ):
+            raise TypeError("Invalid 'units' in cache payload")
+        if not isinstance(comment_sources_raw, Mapping) or any(
+            isinstance(v, bool) for v in comment_sources_raw.values()
+        ):
+            raise TypeError("Invalid 'comment_sources' in cache payload")
+        if not isinstance(comment_members_raw, Mapping) or not all(
+            isinstance(m, Mapping) and not any(isinstance(e, bool) for e in m.values())
+            for m in comment_members_raw.values()
+        ):
+            raise TypeError("Invalid 'comment_members' in cache payload")
+        if not isinstance(unknown_suffixes_raw, Mapping) or not all(
+            isinstance(v, list) and all(isinstance(uid, str) for uid in v)
+            for v in unknown_suffixes_raw.values()
+        ):
+            raise TypeError("Invalid 'unknown_suffixes' in cache payload")
+        if not isinstance(unresolved_sources_raw, list) or not all(
+            isinstance(x, str) for x in unresolved_sources_raw
+        ):
+            raise TypeError("Invalid 'unresolved_sources' in cache payload")
+        if not isinstance(unresolved_dialogue_raw, list) or not all(
+            isinstance(x, str) for x in unresolved_dialogue_raw
+        ):
+            raise TypeError("Invalid 'unresolved_dialogue' in cache payload")
+        if not isinstance(unresolved_targets_raw, list) or not all(
+            isinstance(pair, list) and all(isinstance(x, str) for x in pair)
+            for pair in unresolved_targets_raw
+        ):
+            raise TypeError("Invalid 'unresolved_targets' in cache payload")
+        if not isinstance(missing_guidance_raw, list) or any(
+            isinstance(x, bool) for x in missing_guidance_raw
+        ):
+            raise TypeError("Invalid 'missing_guidance' in cache payload")
+
         return cls(
-            units=dict(data["units"]),
-            comment_sources={str(k): int(v) for k, v in data["comment_sources"].items()},
+            units={str(k): dict(v) for k, v in units_raw.items()},
+            comment_sources={str(k): int(v) for k, v in comment_sources_raw.items()},
             comment_members={
                 str(g): {str(t): int(e) for t, e in m.items()}
-                for g, m in data["comment_members"].items()
+                for g, m in comment_members_raw.items()
             },
-            unknown_suffixes={str(k): list(v) for k, v in data["unknown_suffixes"].items()},
-            unresolved_sources=list(data["unresolved_sources"]),
-            unresolved_dialogue=list(data["unresolved_dialogue"]),
-            unresolved_targets=[list(pair) for pair in data["unresolved_targets"]],
-            missing_guidance=[int(x) for x in data["missing_guidance"]],
+            unknown_suffixes={str(k): list(v) for k, v in unknown_suffixes_raw.items()},
+            unresolved_sources=list(unresolved_sources_raw),
+            unresolved_dialogue=list(unresolved_dialogue_raw),
+            unresolved_targets=[list(pair) for pair in unresolved_targets_raw],
+            missing_guidance=[int(x) for x in missing_guidance_raw],
             glossary_sha256=str(data.get("glossary_sha256", "")),
             db_sha256=str(data.get("db_sha256", "")),
             snapshot_sha256=str(data.get("snapshot_sha256", "")),
@@ -544,13 +591,14 @@ def load_or_build_resolved_snapshot(
         ):
             try:
                 candidate = ResolvedUnitsSnapshot.from_cache_dict(cached)
-            except (KeyError, TypeError, ValueError):
+                valid_candidate = bool(
+                    candidate.snapshot_sha256
+                    and _compute_snapshot_sha256(candidate.to_raw_dict()) == candidate.snapshot_sha256
+                )
+            except (AttributeError, KeyError, TypeError, ValueError):
                 candidate = None
-            if (
-                candidate is not None
-                and candidate.snapshot_sha256
-                and _compute_snapshot_sha256(candidate.to_raw_dict()) == candidate.snapshot_sha256
-            ):
+                valid_candidate = False
+            if candidate is not None and valid_candidate:
                 return candidate
 
     # Find most recent valid prior snapshot (excluding any tampered/invalid target cache_file) for diff reporting
@@ -566,7 +614,7 @@ def load_or_build_resolved_snapshot(
                 if prev_snap.snapshot_sha256 and _compute_snapshot_sha256(prev_snap.to_raw_dict()) == prev_snap.snapshot_sha256:
                     previous_raw = prev_snap.to_raw_dict()
                     break
-        except (GlossaryV4Error, KeyError, TypeError, ValueError):
+        except (GlossaryV4Error, AttributeError, KeyError, TypeError, ValueError):
             continue
 
     snap = resolve(db_path, glossary_root, glossary_sha256=glossary_sha256, db_sha256=db_sha256)
