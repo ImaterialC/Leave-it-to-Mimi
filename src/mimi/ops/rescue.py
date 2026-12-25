@@ -35,6 +35,7 @@ from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_
 from mimi.xuat.exporter import build_export_plans, export_translations
 from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.ownership import _row_authority_rank
+from mimi.xuat.patterns import load_pattern_rules
 
 RESCUE_SHARED_SYNC_ORIGIN = "mimi_shared_key_sync"
 _DIGITS_RE = re.compile(r"[0-9０-９]+")
@@ -103,7 +104,9 @@ def _backup_sqlite(db_path: Path) -> Path:
     return backup_path
 
 
-def _load_active_rows(store: WorkspaceStore, *, include_skill_action_literals: bool) -> list[dict[str, Any]]:
+def _load_active_rows(
+    store: WorkspaceStore, *, include_skill_action_literals: bool
+) -> list[dict[str, Any]]:
     sa_filter = (
         ""
         if include_skill_action_literals
@@ -229,7 +232,9 @@ def build_pending_repetitive_census(
     top_fields = []
     for field, frows in sorted(by_field.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:35]:
         uniq_keys = {str(r["key_collapsed_sha"]) for r in frows}
-        samples = list(dict.fromkeys(str(r["decoded_jp"]).replace("\n", "\\n")[:70] for r in frows))[:2]
+        samples = list(
+            dict.fromkeys(str(r["decoded_jp"]).replace("\n", "\\n")[:70] for r in frows)
+        )[:2]
         top_fields.append(
             {
                 "field": field,
@@ -249,7 +254,9 @@ def build_pending_repetitive_census(
             continue
         covered_eids.update(str(r["entry_id"]) for r in prows)
         if len(rep_patterns) < 80:
-            samples = list(dict.fromkeys(str(r["decoded_jp"]).replace("\n", "\\n")[:70] for r in prows))[:2]
+            samples = list(
+                dict.fromkeys(str(r["decoded_jp"]).replace("\n", "\\n")[:70] for r in prows)
+            )[:2]
             rep_patterns.append(
                 {
                     "field": field,
@@ -452,7 +459,9 @@ def run_rescue(
                 ]
                 if not eligible:
                     continue
-                is_boss = kind == "literal" and is_boss_description_group(full_grp, newline_strip=nl_cfg)
+                is_boss = kind == "literal" and is_boss_description_group(
+                    full_grp, newline_strip=nl_cfg
+                )
                 if is_boss:
                     distinct = sorted(
                         {format_boss_description_en(str(r["en_text"]).strip()) for r in eligible}
@@ -460,7 +469,11 @@ def run_rescue(
                 else:
                     distinct = sorted({str(r["en_text"]).strip() for r in eligible})
 
-                nc = summarize_v4_key_name_constraints(full_grp, meta_by_eid) if kind == "literal" else None
+                nc = (
+                    summarize_v4_key_name_constraints(full_grp, meta_by_eid)
+                    if kind == "literal"
+                    else None
+                )
                 v4_mismatch = bool(
                     nc is not None
                     and len(nc.reserved_candidates) == 1
@@ -474,7 +487,9 @@ def run_rescue(
                 )
                 key_preview = str(eligible[0]["decoded_jp"])[:80]
                 if winner is None:
-                    unresolvable_conflicts.append({"key_preview": key_preview, "error": err or reason})
+                    unresolvable_conflicts.append(
+                        {"key_preview": key_preview, "error": err or reason}
+                    )
                     continue
 
                 aligned = 0
@@ -534,7 +549,9 @@ def run_rescue(
             if not dry_run and materialize:
                 ctx = MaterializationContext(store, newline_strip=nl_cfg)
                 mat_names = materialize_v4_unit_names(store, snapshot_id=snap.snapshot_id, ctx=ctx)
-                mat_shadows = materialize_v4_shadow_names(store, snapshot_id=snap.snapshot_id, ctx=ctx)
+                mat_shadows = materialize_v4_shadow_names(
+                    store, snapshot_id=snap.snapshot_id, ctx=ctx
+                )
                 mat_lits = materialize_literals(store, snapshot_id=snap.snapshot_id, ctx=ctx)
                 materialization_summary = {
                     "names": mat_names.to_dict(),
@@ -606,6 +623,8 @@ def run_rescue(
             # Pass 4: Verify export plans (dry-run) or apply directly to 0_MasterDB/.
             sk_path = skill_state_path(cfg)
             active_sk = sk_path if sk_path.is_file() else None
+            schema_path = cfg.extraction_schema_path if cfg.extraction_schema_path.is_file() else None
+            pr_path = cfg.pattern_rules_path if cfg.pattern_rules_path.is_file() else None
             if apply_export and not dry_run and not unresolvable_conflicts:
                 exp_res = export_translations(
                     store=store,
@@ -613,7 +632,7 @@ def run_rescue(
                     tl_text_dir=cfg.tl_text_dir,
                     staging_dir=cfg.staging_dir,
                     archive_dir=cfg.archive_dir,
-                    pattern_rules_path=cfg.pattern_rules_path,
+                    pattern_rules_path=pr_path,
                     min_status="REVIEWED",
                     apply_to_tl=True,
                     retire_duplicates="none",
@@ -621,24 +640,24 @@ def run_rescue(
                     newline_strip=nl_cfg,
                     defer_manual_review_names=True,
                     skill_state_path=active_sk,
-                    extraction_schema_path=cfg.extraction_schema_path,
+                    extraction_schema_path=schema_path,
                     skip_unmanaged_scan=True,
                 )
                 export_summary = exp_res.to_dict()
             elif not dry_run and not unresolvable_conflicts:
-                plan, _rendered, _skipped = build_export_plans(
+                plans, _skipped, _warnings, _ownership = build_export_plans(
                     store=store,
-                    pattern_rules_path=cfg.pattern_rules_path,
+                    pattern_rules=load_pattern_rules(pr_path) if pr_path else [],
                     min_status="REVIEWED",
                     include_skill_action_literals=cfg.include_skill_action_literals,
                     newline_strip=nl_cfg,
                     defer_manual_review_names=True,
                     skill_state_path=active_sk,
-                    extraction_schema_path=cfg.extraction_schema_path,
+                    extraction_schema_path=schema_path,
                 )
                 export_summary = {
                     "dry_run_ok": True,
-                    "files_planned": len(plan.items_by_file),
+                    "files_planned": len(plans),
                 }
 
             # Pass 5: Census remaining pending repetitive patterns.
@@ -754,7 +773,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         pc = res["pending_census"]
         print(
             f"  Remaining Pending   : {pc['pending_entries']:,} entries "
-            f"({pc['pending_unique_keys']:,} unique; {pc['repetitive_entries_ge5']:,} in repetitive patterns)"
+            f"({pc['pending_unique_keys']:,} unique; {pc['repetitive_entries_ge5']:,} repetitive)"
         )
         print(f"  Conflict Report     : {res['conflict_report_md']}")
         print(f"  Pattern Census      : {pc['report_md']}")

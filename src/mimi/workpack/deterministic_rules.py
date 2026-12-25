@@ -44,7 +44,8 @@ _rule("tower_story_opening", "tower_story_detail.title",
 _rule("quest_stage_area_num", "hatsune_quest.quest_name shiori_quest.quest_name quest_data.quest_name",
       r"(.+) ([0-9]+)-([0-9]+)", "@ {1}-{2}", "base")
 _rule("mission_main_quest_clear", "stationary_mission_data.description limited_mission_detail.description",
-      r"メインクエスト([0-9]+)-([0-9]+) \((NORMAL|HARD|VERY HARD)\)をクリアしよう", "Clear Main Quest {0}-{1} ({2})")
+      r"メインクエスト([0-9]+)-([0-9]+) \((NORMAL|HARD|VERY HARD)\)をクリアしよう",
+      "Clear Main Quest {0}-{1} ({2})")
 _rule("mission_clear_rank_stars", "stationary_mission_data.description",
       r"クリアランクの☆を([2-9]|[1-9][0-9]+)個集めよう", "Gather {0} clear rank stars")
 _rule("talent_deep_fire", "talent_quest_data.quest_name",
@@ -101,12 +102,14 @@ _rule("mission_chara_rank", "stationary_mission_data.description",
       r"([2-9]|[1-9][0-9]+)キャラをRANK([0-9]+)にしよう", "Raise {0} characters to Rank {1}")
 _rule("mission_chara_recruit", "stationary_mission_data.description",
       r"([2-9]|[1-9][0-9]+)キャラ獲得しよう", "Recruit a total of {0} characters")
-_rule("mission_player_lv", "campaign_mission_data.description emblem_mission_data.description stationary_mission_data.description",
+_rule("mission_player_lv",
+      "campaign_mission_data.description emblem_mission_data.description stationary_mission_data.description",
       r"プレイヤーLvを([0-9]+)にしよう", "Reach Player Level {0}")
 _rule("content_release_main_normal", "content_release_data.dialog limited_mission_move_view.notification",
       r"メインクエスト([0-9]+)-([0-9]+)（NORMAL）クリアで解放", "To unlock, clear Main Quest {0}-{1} (NORMAL)")
 _rule("mission_main_story_part_ch", "limited_mission_detail.description",
-      r"メインストーリー第([0-9]+)部第([0-9]+)章をすべて閲覧しよう", "Read all of Main Story Part {0} Chapter {1}")
+      r"メインストーリー第([0-9]+)部第([0-9]+)章をすべて閲覧しよう",
+      "Read all of Main Story Part {0} Chapter {1}")
 _rule("mission_main_story_ch", "limited_mission_detail.description",
       r"メインストーリー第([0-9]+)章をすべて閲覧しよう", "Read all of Main Story Chapter {0}")
 _rule("mission_stars_total", "dome_mission_data.description hunt_mission_data.description",
@@ -117,12 +120,18 @@ _rule("training_mana_lv", "training_quest_data.quest_name",
       r"マナクエストLv([0-9]+)", "Mana Quest Lv. {0}")
 _rule("training_exp_lv", "training_quest_data.quest_name",
       r"経験値クエストLv([0-9]+)", "EXP Quest Lv. {0}")
-_rule("mission_event_quest_normal", "hatsune_stationary_mission_data.description shiori_stationary_mission_data.description",
-      r"イベントクエスト([0-9]+)-([0-9]+) (?:\(NORMAL\)|（NORMAL）)をクリアしよう", "Clear Event Quest {0}-{1} (NORMAL)")
-_rule("mission_event_quest_normal_part1", "hatsune_stationary_mission_data.description shiori_stationary_mission_data.description",
-      r"イベントクエスト([0-9]+)-([0-9]+) (?:\(NORMAL\)|（NORMAL）)前編をクリアしよう", "Clear Event Quest {0}-{1} (NORMAL) Part 1")
-_rule("mission_event_quest_normal_part2", "hatsune_stationary_mission_data.description shiori_stationary_mission_data.description",
-      r"イベントクエスト([0-9]+)-([0-9]+) (?:\(NORMAL\)|（NORMAL）)後編をクリアしよう", "Clear Event Quest {0}-{1} (NORMAL) Part 2")
+_rule("mission_event_quest_normal",
+      "hatsune_stationary_mission_data.description shiori_stationary_mission_data.description",
+      r"イベントクエスト([0-9]+)-([0-9]+) (?:\(NORMAL\)|（NORMAL）)をクリアしよう",
+      "Clear Event Quest {0}-{1} (NORMAL)")
+_rule("mission_event_quest_normal_part1",
+      "hatsune_stationary_mission_data.description shiori_stationary_mission_data.description",
+      r"イベントクエスト([0-9]+)-([0-9]+) (?:\(NORMAL\)|（NORMAL）)前編をクリアしよう",
+      "Clear Event Quest {0}-{1} (NORMAL) Part 1")
+_rule("mission_event_quest_normal_part2",
+      "hatsune_stationary_mission_data.description shiori_stationary_mission_data.description",
+      r"イベントクエスト([0-9]+)-([0-9]+) (?:\(NORMAL\)|（NORMAL）)後編をクリアしよう",
+      "Clear Event Quest {0}-{1} (NORMAL) Part 2")
 _rule("mission_seven_quest_normal", "seven_common_mission_data.description",
       r"イベントクエスト N-([0-9]+)をクリアしよう", "Clear Event Quest N-{0}")
 _rule("mission_seven_quest_normal_part1", "seven_common_mission_data.description",
@@ -133,12 +142,17 @@ _rule("bsm_parts_bonus_hp", "bsm_parts_bonus.description",
       r"(.+)に<1>HP\+([0-9]+)%", "@: <1>HP +{1}%", "base")
 _rule("bsm_parts_bonus_atk", "bsm_parts_bonus.description",
       r"(.+)に<0>攻撃力\+([0-9]+)%", "@: <0>ATK +{1}%", "base")
-_rule("minigame_total_score_pt", "asm_memory_gauge.completion_detail nbb_score_reward.detail taq_rewards.mission_detail",
+_rule("minigame_total_score_pt",
+      "asm_memory_gauge.completion_detail nbb_score_reward.detail taq_rewards.mission_detail",
       r"累計スコアを([0-9]+)pt 獲得しよう", "Earn a total score of {0} pt")
-_rule("minigame_total_score_plain", "sjr_reward.mission_detail ttk_reward.mission_detail srt_reward.mission_detail pkb_reward.mission_detail kmk_reward.mission_detail",
+_rule("minigame_total_score_plain",
+      "sjr_reward.mission_detail ttk_reward.mission_detail srt_reward.mission_detail "
+      "pkb_reward.mission_detail kmk_reward.mission_detail",
       r"スコアを累計で([0-9]+)獲得しよう", "Achieve a total score of {0}")
-_rule("minigame_archive_unlock", "asm_archive_completion_reward.completion_detail taq_completion_rewards.mission_detail",
-      r"アーカイブを([0-9]+)%（([2-9]|[1-9][0-9]+)問）解放しよう", "Unlock {0}% of the Archive ({1} questions)")
+_rule("minigame_archive_unlock",
+      "asm_archive_completion_reward.completion_detail taq_completion_rewards.mission_detail",
+      r"アーカイブを([0-9]+)%（([2-9]|[1-9][0-9]+)問）解放しよう",
+      "Unlock {0}% of the Archive ({1} questions)")
 _rule("bsm_mission_bp_total", "bsm_mission.description",
       r"バトルポイントを累計([2-9]|[1-9][0-9]+)pt獲得しよう", "Earn a total of {0} Battle Points")
 
@@ -158,11 +172,16 @@ _rule("ring", _item, r"(.+)専用リング", "@'s Ring", "unit")
 _rule("sphere", _item, r"(.+)専用スフィア / Lv([0-9]+)", "@ Growsphere / Lv. {1}", "unit")
 _rule("memory_desc", _desc, r"(.+)の記憶の欠片が封印されたアイテム。一定数集めると、キャラの秘められた力を解き放つ。",
       "Contains a fragment of @'s memories. Collect enough to unlock the character's hidden power.", "unit")
-_rule("pure_memory_desc", _desc, r"(.+)の純真なる記憶の断片が封印されたアイテム。一定数集めると、キャラの最奥に秘められた真の力を解き放つ。",
-      "Contains a fragment of @'s pure memories. Collect enough to unlock the character's true power.", "unit")
-_rule("ring_desc", _desc, r"(.+)の力の極限を超えて引き上げるとされる指輪。装備するとプレイヤーLvを超えてキャラLv限界突破が可能。",
-      "A ring that lets @ surpass their limits. Equip it to raise the character level cap above your player level.", "unit")
-_rule("sphere_desc", _desc, r"(.+)専用のグロウスフィア。キャラのステータスをLv([0-9]+)/RANK([0-9]+)まで強化できる。",
+_rule("pure_memory_desc", _desc,
+      r"(.+)の純真なる記憶の断片が封印されたアイテム。一定数集めると、キャラの最奥に秘められた真の力を解き放つ。",
+      "Contains a fragment of @'s pure memories. Collect enough to unlock the character's true power.",
+      "unit")
+_rule("ring_desc", _desc,
+      r"(.+)の力の極限を超えて引き上げるとされる指輪。装備するとプレイヤーLvを超えてキャラLv限界突破が可能。",
+      "A ring that lets @ surpass their limits. Equip it to raise the character level cap above your "
+      "player level.", "unit")
+_rule("sphere_desc", _desc,
+      r"(.+)専用のグロウスフィア。キャラのステータスをLv([0-9]+)/RANK([0-9]+)まで強化できる。",
       "A Growsphere exclusively for @. Enhances stats up to Lv. {1} and Rank {2}.", "unit")
 _rule("birthday", "birthday_login_bonus_data.name", r"(.+)「バースデーストーリー」", "@'s Birthday Story", "unit")
 _rule("plush", "room_item.name", r"プリぐるみ（(.+)）", "Pri-gurumi (@)", "unit")
@@ -219,6 +238,12 @@ for _jp, _en in (("以上", " or higher"), ("", "")):
     _rule("labyrinth_guild", "labyrinth_mission.description", r"【([^】]+)】難易度(\d+)" + _jp + r"で(\d+)回クリアしよう",
           "[@] Clear Difficulty {1}" + _en + " {2} times", "base")
 
+_tdf_name = "tdf_battle_effect.effect_name"
+_rule("tdf_add_shadow", _tdf_name, r"シャドウ([0-9０-９]+)体追加", "Add {0} Shadows")
+_rule("tdf_add_monster", _tdf_name, r"モンスター([0-9０-９]+)体追加", "Add {0} Monsters")
+_rule("tdf_shadow_star", _tdf_name, r"シャドウ★([0-9０-９]+)化", "Shadow {0}★")
+_rule("tdf_shadow_boost", _tdf_name, r"シャドウ強化", "Shadow Strengthening")
+
 _ROLES = dict(zip("アタッカー ブレイカー バッファー デバッファー ブースター ヒーラー タンク ジャマー".split(),
                   "Attacker Breaker Buffer Debuffer Booster Healer Tank Jammer".split(), strict=True))
 _STATS = {
@@ -254,21 +279,33 @@ _DIGITS = str.maketrans("０１２３４５６７８９", "0123456789")
 def _shadow_effect(jp: str) -> Literal | None:
     sentences = []
     units = []
-    if not jp.endswith("。"):
+    cleaned = jp.replace("\n", "").strip()
+    if not cleaned:
         return None
-    for sentence in jp.replace("\n", "")[:-1].split("。"):
-        match = re.fullmatch(r"([^。]+)のシャドウ(が追加される|が★6になる|に専用装備が追加される)", sentence)
+    parts = [p for p in cleaned.rstrip("。").split("。") if p]
+    if not parts:
+        return None
+    for sentence in parts:
+        match = re.fullmatch(
+            r"([^。]+)のシャドウ(が追加される|が★[6６]になる|に専用装備が追加される)",
+            sentence,
+        )
         if not match:
             return None
-        names = re.split("[、と]", match[1])
-        if not 1 <= len(names) <= 4:
+        names = [n.strip() for n in re.split("[、と]", match[1]) if n.strip()]
+        if not 1 <= len(names) <= 6:
             return None
         slots = ["{" + str(len(units) + i) + "}" for i in range(len(names))]
         units.extend(names)
         who = ", ".join(slots[:-1]) + " and " + slots[-1] if len(slots) > 1 else slots[0]
-        action = {"が追加される": "Add", "が★6になる": "Raise", "に専用装備が追加される": "Give Unique Equipment to"}[match[2]]
+        act_key = match[2].translate(_DIGITS)
+        action = {
+            "が追加される": "Add",
+            "が★6になる": "Raise",
+            "に専用装備が追加される": "Give Unique Equipment to",
+        }[act_key]
         noun = "Shadow" if len(names) == 1 else "Shadows"
-        suffix = " to 6★" if match[2] == "が★6になる" else ""
+        suffix = " to 6★" if act_key == "が★6になる" else ""
         sentences.append(f"{action} the {noun} of {who}{suffix}.")
     return Literal("shadow_effect", " ".join(sentences), units=tuple(units))
 
@@ -299,6 +336,10 @@ def match_literal(field: str, jp: str) -> Literal | None:
                     return None
                 args[1] = _STATS[args[1]]
         text = template.format(*(s.translate(_DIGITS) for s in args))
-        text = re.sub(r"\b1 (star|node|character|player|question|Battle Point|time|battle|slot)s\b", r"1 \1", text)
+        text = re.sub(
+            r"\b1 (star|node|character|player|question|Battle Point|time|battle|slot|Shadow|Monster)s\b",
+            r"1 \1",
+            text,
+        )
         return Literal(family, text, base, source in ("unit", "banner"))
     return None
