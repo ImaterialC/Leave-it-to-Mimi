@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from decimal import Decimal
-import math
 
 from .assembly import classify_skill_clause_kind, inspect_jp_duration
 

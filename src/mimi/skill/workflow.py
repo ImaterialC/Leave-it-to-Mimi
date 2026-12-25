@@ -417,7 +417,7 @@ def _check_global_skill_collisions(
 
     failed_gids: dict[str, str] = {}
     # Fail closed on identical compiled regex patterns owned by two distinct group IDs.
-    for pat, owners in sorted(pattern_owners.items()):
+    for _pat, owners in sorted(pattern_owners.items()):
         if len(owners) < 2:
             continue
         sorted_owners = sorted(owners)

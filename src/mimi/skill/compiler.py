@@ -1,7 +1,7 @@
 """Compile only Slice 1A's ordered, visible numeric spans."""
+import re
 from collections import Counter
 from collections.abc import Mapping
-import re
 from dataclasses import dataclass
 
 from mimi.xuat.codec import dotnet_regex_escape, format_xuat_regex_line, parse_xuat_line, verify_dotnet_regex

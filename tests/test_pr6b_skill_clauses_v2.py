@@ -323,7 +323,7 @@ def test_clause_balance_patch_refresh_reassembles_and_fails_closed(tmp_path, mon
     monkeypatch.setattr(state, "_group_ready_popups", lambda _: [fresh])
     monkeypatch.setattr(state, "_refresh_cached_skill_patterns", lambda _: False)
     monkeypatch.setattr(state, "recompute_skill_summary", lambda _: None)
-    monkeypatch.setattr(workflow, "_check_global_skill_collisions", lambda *_a, **_k: [])
+    monkeypatch.setattr(workflow, "_check_global_skill_collisions", lambda *_a, **_k: {})
     def _compile(_group, en):
         text = "sample"
         return {"compiled_rules": [en], "cases": [{
