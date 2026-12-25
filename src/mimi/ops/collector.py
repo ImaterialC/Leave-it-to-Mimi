@@ -22,10 +22,12 @@ from .manifest import (
     current,
     frozen_batch,
     frozen_worker,
+    partial_receipt_key,
     root,
     target_state,
+    validate_partial_receipt,
 )
-from .protocol import VERSION, decode, digest, packet_type, response_digest
+from .protocol import COLLECTED_PACKS_FILE, VERSION, decode, digest, packet_type, response_digest
 
 
 def assignments(directory, manifest):
@@ -141,7 +143,11 @@ def observe(
         if "agent" in active_lanes:
             jobs_dir = agent_jobs_run_dir(cfg, directory, manifest)
             b_assigns = batch_assignments(directory, manifest)
-            agent_filter = target_batches | target_segs if (target_batches or target_segs) else None
+            agent_filter = (
+                (target_batches or set()) | (target_segs or set())
+                if (target_batches or target_segs)
+                else None
+            )
             try:
                 if include_partial:
                     a_cands, agent_prog, a_partials = agent_job.observe(
@@ -360,8 +366,33 @@ def review(conn, receipts, *, details=False):
     return counts, rows
 
 
-def verify_pending(conn, manifest, identity, packs, receipts, *, worker_ids=None):
+def load_partial_receipts(conn, manifest, manifest_sha, packs, receipts):
+    """Load and strictly validate committed partial ops receipts for unreceipted ordinary packs."""
+    partial_receipts = {}
+    run_id = manifest["run_id"]
+    for pid, (wid, spec) in packs.items():
+        if pid in receipts or packet_type(spec) == "skill_effects":
+            continue
+        p_key = partial_receipt_key(run_id, pid)
+        saved = conn.execute("SELECT value FROM meta WHERE key = ?", (p_key,)).fetchone()
+        if saved is None:
+            continue
+        try:
+            partial_receipts[pid] = validate_partial_receipt(
+                saved["value"], manifest_sha=manifest_sha, spec=spec, worker_id=wid,
+            )
+        except ValueError as exc:
+            raise ValueError(f"{pid}: {exc}") from exc
+    return partial_receipts
+
+
+def verify_pending(conn, manifest, identity, packs, receipts, *, worker_ids=None, partial_receipts=None):
     target_set = set(worker_ids) if worker_ids is not None else None
+    partials = (
+        partial_receipts
+        if partial_receipts is not None
+        else load_partial_receipts(conn, manifest, None, packs, receipts)
+    )
     for pid, (wid, spec) in packs.items():
         if pid in receipts:
             continue
@@ -370,10 +401,18 @@ def verify_pending(conn, manifest, identity, packs, receipts, *, worker_ids=None
         if packet_type(spec) == "skill_effects":
             continue
         record = binding(conn, pid, identity, manifest["generation"])
-        linked, targets = target_state(conn, pid, record, check_live=True)
+        partial_rec = partials.get(pid)
+        linked, targets = target_state(
+            conn,
+            pid,
+            record,
+            check_live=True,
+            partial_target_states=(partial_rec["target_states"] if partial_rec is not None else None),
+        )
         row = conn.execute("SELECT status FROM workpacks WHERE workpack_id = ?", (pid,)).fetchone()
+        allowed_statuses = {"OPEN", "IMPORTED"} if partial_rec is not None else {"OPEN"}
         if (
-            not row or row["status"] != "OPEN" or record.binding_sha256 != spec["binding_sha256"]
+            not row or row["status"] not in allowed_statuses or record.binding_sha256 != spec["binding_sha256"]
             or list(record.representative_entry_ids) != spec["entry_ids"] or sorted(targets) != sorted(spec["target_ids"])
             or compute_binding_sha256(linked) != spec["linked_sha256"]
         ):
@@ -453,7 +492,11 @@ def collect(
     with open_workspace_readonly(cfg.workspace_db_path) as conn:
         conn.execute("BEGIN")
         packs, receipts, ready = inventory(conn, manifest, manifest_sha, candidates)
-        verify_pending(conn, manifest, identity, packs, receipts, worker_ids=target_segs)
+        partial_receipts = load_partial_receipts(conn, manifest, manifest_sha, packs, receipts)
+        verify_pending(
+            conn, manifest, identity, packs, receipts,
+            worker_ids=target_segs, partial_receipts=partial_receipts,
+        )
         counts, _ = review(conn, receipts)
     missing = sorted(packs.keys() - receipts.keys() - ready.keys())
     result = {
@@ -497,7 +540,10 @@ def collect(
                         newline_strip=cfg.newline_strip,
                         origin=lane_origin, promote_clean=promote_clean, expected_packs=set(lane_ready),
                         require_complete_packs=True,
-                        ops_receipts={pid: ctx for pid, (_, ctx) in lane_ready.items()},
+                        ops_receipts={
+                            pid: {**ctx, "partial_key": partial_receipt_key(manifest["run_id"], pid)}
+                            for pid, (_, ctx) in lane_ready.items()
+                        },
                         allow_ops_promote=promote_clean,
                         assignments_dir=directory / "assignments",
                         reports_dir=cfg.reports_dir,
@@ -508,23 +554,59 @@ def collect(
             committed_packs.extend(sorted(lane_ready))
 
     if partial_ordinary:
-        partial_origin = f"worker_{'agent' if manifest['mode'] == 'hybrid' else manifest['mode']}"
-        with TemporaryDirectory(prefix="stage-partial-", dir=directory) as stage:
-            staged = Path(stage)
-            for pid, info in partial_ordinary.items():
-                (staged / f"{pid}.response.json").write_bytes(info["raw"])
-            with WorkspaceStore(cfg.workspace_db_path) as store:
-                imported_p = import_responses(
-                    store=store, responses_dir=staged, glossary=glossary, val_config=cfg.validation,
-                    newline_strip=cfg.newline_strip,
-                    origin=partial_origin, promote_clean=promote_clean, expected_packs=set(partial_ordinary),
-                    require_complete_packs=False, ops_receipts=None,
-                    assignments_dir=directory / "assignments",
-                    reports_dir=cfg.reports_dir,
-                )
-            if imported_p.entries_imported > 0:
-                result["partial_ordinary_committed"] = True
-                result["committed"] = True
+        partial_lane = "agent" if manifest["mode"] == "hybrid" else manifest["mode"]
+        partial_origin = f"worker_{partial_lane}"
+        to_import_partial = {}
+        already_committed_partial = []
+        for pid, info in partial_ordinary.items():
+            p_canonical = response_digest(info["reply"])
+            existing_p = partial_receipts.get(pid)
+            if existing_p is not None and existing_p.get("canonical_sha256") == p_canonical:
+                already_committed_partial.append(pid)
+            else:
+                to_import_partial[pid] = (info, p_canonical)
+        if already_committed_partial:
+            result["partial_ordinary_committed"] = True
+            result["committed"] = True
+        if to_import_partial:
+            partial_contexts = {}
+            for pid, (info, p_canonical) in to_import_partial.items():
+                wid, spec = packs[pid]
+                partial_contexts[pid] = {
+                    "key": partial_receipt_key(manifest["run_id"], pid),
+                    "full_key": f"ops_receipt:v1:{manifest['run_id']}:{pid}",
+                    "version": VERSION,
+                    "manifest_sha256": manifest_sha,
+                    "binding_sha256": spec["binding_sha256"],
+                    "linked_sha256": spec["linked_sha256"],
+                    "worker_id": wid,
+                    "raw_sha256": digest(info["raw"]),
+                    "canonical_sha256": p_canonical,
+                    "mode": partial_lane,
+                }
+            with TemporaryDirectory(prefix="stage-partial-", dir=directory) as stage:
+                staged = Path(stage)
+                for pid, (info, _p_canonical) in to_import_partial.items():
+                    (staged / f"{pid}.response.json").write_bytes(info["raw"])
+                with WorkspaceStore(cfg.workspace_db_path) as store:
+                    imported_p = import_responses(
+                        store=store, responses_dir=staged, glossary=glossary, val_config=cfg.validation,
+                        newline_strip=cfg.newline_strip,
+                        origin=partial_origin, promote_clean=promote_clean,
+                        expected_packs=set(to_import_partial),
+                        require_complete_packs=False,
+                        ops_receipts=None,
+                        ops_partial_receipts=partial_contexts,
+                        allow_ops_promote=promote_clean,
+                        assignments_dir=directory / "assignments",
+                        reports_dir=cfg.reports_dir,
+                    )
+                if imported_p.parse_errors:
+                    return 5, dict(result, errors=imported_p.parse_errors,
+                                   next_action="Resolve strict partial import errors"), receipts
+                if imported_p.entries_imported > 0:
+                    result["partial_ordinary_committed"] = True
+                    result["committed"] = True
 
     if ready_skill or partial_skill:
         s_path = skill_state_path(cfg)
@@ -632,6 +714,7 @@ def collect(
             counts, _ = review(conn, receipts)
 
     # Sync .collected_packs.json into affected Hybrid Agent batch folders so live Agents auto-skip them.
+    sync_cleanup = []
     if (
         manifest["mode"] == "hybrid"
         and "agent" in (state.get("published_lanes") or manifest.get("lanes") or ())
@@ -643,6 +726,10 @@ def collect(
             for batch in (manifest.get("batches") or ())
             for pack in batch["packs"]
         }
+        valid_by_batch = {
+            batch["batch_id"]: {pack["workpack_id"] for pack in batch["packs"]}
+            for batch in (manifest.get("batches") or ())
+        }
         collected_by_batch: dict[str, set[str]] = {}
         for pid in receipts:
             bid = batch_by_pid.get(pid)
@@ -650,14 +737,21 @@ def collect(
                 collected_by_batch.setdefault(bid, set()).add(pid)
         for bid, pids in sorted(collected_by_batch.items()):
             try:
-                agent_job.sync_collected_packs(jobs_dir, [bid], pids)
+                agent_job.sync_collected_packs(
+                    jobs_dir,
+                    [bid],
+                    pids,
+                    valid_pack_ids_by_target={bid: valid_by_batch.get(bid, set())},
+                )
             except (OSError, ValueError) as exc:
-                diagnostics.append(f"Could not sync {bid}/.collected_packs.json: {exc}")
+                msg = f"Could not sync {bid}/{COLLECTED_PACKS_FILE}: {exc}"
+                diagnostics.append(msg)
+                sync_cleanup.append(msg)
 
-    cleanup = zip_bundle.archive_consumed(root(cfg), manifest["run_id"], archives, receipts)
+    cleanup = [*sync_cleanup, *zip_bundle.archive_consumed(root(cfg), manifest["run_id"], archives, receipts)]
     result.update(counts, cleanup_pending=cleanup)
     if cleanup:
-        return 5, dict(result, next_action="Retry processed archive bookkeeping"), receipts
+        return 5, dict(result, next_action="Retry collection bookkeeping"), receipts
     unresolved = counts["hard_flags"] or counts["soft_flags"] or bool(result["skill_errors"]) or any(
         details.get("held") for details in progress_map.values()
     )

@@ -20,6 +20,7 @@ from .protocol import (
     lock,
     packet_type,
     read,
+    read_collected_pack_ids,
     safe_path,
     scan_job,
 )
@@ -39,23 +40,11 @@ def _apply_cmd(run, worker, *, project_root=None, total_workers=1, hybrid_mode=F
     return cmd
 
 
-def _read_collected_pack_ids(folder):
-    path = safe_path(folder, COLLECTED_PACKS_FILE)
-    if not path.is_file():
-        return set()
-    try:
-        doc = decode(read(path, MAX_TOTAL))
-    except (OSError, ValueError):
-        return set()
-    if type(doc) is not dict:
-        return set()
-    raw = doc.get("collected_pack_ids", [])
-    if type(raw) is not list:
-        return set()
-    return {item for item in raw if type(item) is str and item}
+def _read_collected_pack_ids(folder, *, valid_pack_ids=None):
+    return read_collected_pack_ids(folder, valid_pack_ids=valid_pack_ids)
 
 
-def sync_collected_packs(jobs_dir, target_ids, collected_pack_ids):
+def sync_collected_packs(jobs_dir, target_ids, collected_pack_ids, *, valid_pack_ids_by_target=None):
     """Atomically record already-collected pack IDs in affected Agent job folders."""
     if not jobs_dir or not target_ids or not collected_pack_ids:
         return []
@@ -68,8 +57,19 @@ def sync_collected_packs(jobs_dir, target_ids, collected_pack_ids):
         folder = safe_path(base, tid)
         if not folder.is_dir():
             continue
+        valid_ids = (
+            set(valid_pack_ids_by_target[tid])
+            if valid_pack_ids_by_target is not None and tid in valid_pack_ids_by_target
+            else None
+        )
+        if valid_ids is not None:
+            invalid_new = sorted(new_ids - valid_ids)
+            if invalid_new:
+                raise ValueError(
+                    f"{tid}: refusing to sync unknown pack ID(s) into {COLLECTED_PACKS_FILE}: {', '.join(invalid_new[:5])}"
+                )
         with lock(folder / ".worker.lock", wait_seconds=10.0):
-            existing = _read_collected_pack_ids(folder)
+            existing = _read_collected_pack_ids(folder, valid_pack_ids=valid_ids)
             merged = sorted(existing | new_ids)
             if merged != sorted(existing):
                 atomic(
@@ -337,7 +337,13 @@ def observe(
 
         running = _probe_worker_running(folder)
         last_mtime = _latest_checkpoint_mtime(folder)
-        collected_elsewhere = _read_collected_pack_ids(folder) if is_hybrid_batches else set()
+        if is_hybrid_batches:
+            try:
+                collected_elsewhere = _read_collected_pack_ids(folder, valid_pack_ids=set(spec_by_pid))
+            except (OSError, ValueError) as exc:
+                raise ValueError(f"{worker}: {exc}") from exc
+        else:
+            collected_elsewhere = set()
 
         holds = {}
         answers_by_pack = {}

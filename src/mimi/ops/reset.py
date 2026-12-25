@@ -679,7 +679,9 @@ def _clear_jobs_in_db(db_path: Path) -> dict[str, int]:
                     cleared["workpack_bindings"] += bcur.rowcount
             lcur = conn.execute("DELETE FROM meta WHERE key = 'workpack_latest_generation'")
             cleared["latest_generation_cleared"] = lcur.rowcount
-            rcur = conn.execute("DELETE FROM meta WHERE key LIKE 'ops_receipt:v1:%'")
+            rcur = conn.execute(
+                "DELETE FROM meta WHERE key LIKE 'ops_receipt:v1:%' OR key LIKE 'ops_partial_receipt:v1:%'"
+            )
             cleared["ops_receipts"] = rcur.rowcount
     return cleared
 
