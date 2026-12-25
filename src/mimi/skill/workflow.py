@@ -375,7 +375,7 @@ def build_skill_workpacks(
                 "binding_sha256": binding_sha,
                 "category": "SkillEffects",
                 "entry_ids": entry_ids,
-                "target_ids": list(entry_ids),
+                "target_ids": sorted(entry_ids),
                 "jp_chars": sum(len(it["jp_popup"]) for it in items),
                 "bytes": len(raw),
                 "packet_sha256": hashlib.sha256(raw).hexdigest(),

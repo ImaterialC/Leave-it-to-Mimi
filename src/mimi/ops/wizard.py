@@ -2,6 +2,7 @@
 
 import webbrowser
 from dataclasses import replace
+from sqlite3 import Error as SQLiteError
 from typing import Any
 from uuid import uuid4
 
@@ -220,9 +221,14 @@ def snapshot(cfg, directory, run, sha, state, args):
     with open_workspace_readonly(cfg.workspace_db_path) as conn:
         try:
             _, receipts, _ = collector.inventory(conn, run, sha, candidates)
-        except ValueError as exc:
+        except (OSError, SQLiteError, ValueError, KeyError) as exc:
             diagnostics.append(str(exc))
-            _, receipts, _ = collector.inventory(conn, run, sha, {})
+            try:
+                _, receipts, _ = collector.inventory(conn, run, sha, {})
+            except (OSError, SQLiteError, ValueError, KeyError) as fallback_exc:
+                if str(fallback_exc) != str(exc):
+                    diagnostics.append(str(fallback_exc))
+                receipts = {}
         counts, rows = collector.review(conn, receipts, details=details)
     if details:
         return 0, {"review": counts, "translations": rows, "workers": progress, "diagnostics": diagnostics}
@@ -365,14 +371,24 @@ def _inspect_active(cfg):
     if not manifest.get_pointer(cfg).get("active"):
         return None
     directory, run, sha, state = manifest.load_run(cfg)
-    with open_workspace_readonly(cfg.workspace_db_path) as conn:
-        packs, receipts, _ = collector.inventory(conn, run, sha, {})
-    return {
-        "run": run,
-        "collected": len(receipts),
-        "total": len(packs),
-        "has_work": _has_delivered_work(cfg, directory, run, state, receipts),
-    }
+    total = sum(len(worker["packs"]) for worker in run["workers"])
+    try:
+        with open_workspace_readonly(cfg.workspace_db_path) as conn:
+            packs, receipts, _ = collector.inventory(conn, run, sha, {})
+        return {
+            "run": run,
+            "collected": len(receipts),
+            "total": len(packs),
+            "has_work": _has_delivered_work(cfg, directory, run, state, receipts),
+        }
+    except (OSError, SQLiteError, ValueError, KeyError) as exc:
+        return {
+            "run": run,
+            "collected": 0,
+            "total": total,
+            "has_work": True,
+            "error": str(exc),
+        }
 
 
 def _close_untouched(cfg, expected_run_id):
@@ -405,6 +421,8 @@ def _choose_active(cfg, args, active):
     else:
         note = ""
     print(f"Active dispatch: {run_id} ({mode}, {collected}/{total} packs collected{note})")
+    if active.get("error"):
+        print(f"  [!] Receipt check failed: {active['error']}")
     if not has_work:
         print("N. Close & start new   P. Progress   R. Resume   X. Close   Q. Cancel")
     elif mode == "agent":
@@ -686,10 +704,20 @@ def dispatch(cfg, glossary, args):
     if args.close:
         if state["status"] == "CLOSED":
             return 0, {"status": "CLOSED", "dispatch_id": run["run_id"]}
-        with open_workspace_readonly(cfg.workspace_db_path) as conn:
-            packs, receipts, _ = collector.inventory(conn, run, sha, {})
+        packs = {
+            spec["workpack_id"]: (worker["worker_id"], spec)
+            for worker in run["workers"] for spec in worker["packs"]
+        }
+        close_diagnostics = []
+        try:
+            with open_workspace_readonly(cfg.workspace_db_path) as conn:
+                packs, receipts, _ = collector.inventory(conn, run, sha, {})
+            has_work = _has_delivered_work(cfg, directory, run, state, receipts)
+        except (OSError, SQLiteError, ValueError, KeyError) as exc:
+            receipts = {}
+            has_work = True
+            close_diagnostics.append(f"Receipt inventory error during close: {exc}")
         pending = sorted(packs.keys() - receipts.keys())
-        has_work = _has_delivered_work(cfg, directory, run, state, receipts)
         untouched = not has_work
         if pending and not args.yes:
             if untouched:
@@ -713,8 +741,14 @@ def dispatch(cfg, glossary, args):
         release(cfg)
         if args.open:
             _, details = snapshot(cfg, directory, run, sha, state, args)
-            return 0, dict(details, unreceived=pending, abandoned=abandoned_now, untouched=untouched)
-        return 0, {"status": "CLOSED", "unreceived": pending, "abandoned": abandoned_now, "untouched": untouched}
+            out = dict(details, unreceived=pending, abandoned=abandoned_now, untouched=untouched)
+            if close_diagnostics:
+                out["diagnostics"] = [*close_diagnostics, *out.get("diagnostics", [])]
+            return 0, out
+        out = {"status": "CLOSED", "unreceived": pending, "abandoned": abandoned_now, "untouched": untouched}
+        if close_diagnostics:
+            out["diagnostics"] = close_diagnostics
+        return 0, out
     if args.resume or args.reopen_hold:
         if state["status"] == "CLOSED":
             raise ValueError("Closed dispatches cannot be resumed")
