@@ -103,13 +103,19 @@ def test_receipt_errors_are_distinct(legacy_receipt, case, delivered):
 def test_skill_clause_digest_parity(legacy_receipt, tmp_path, monkeypatch):
     cfg, _, run, sha, _, pid, key, receipt = legacy_receipt
     packet = {
-        "workpack_id": pid, "binding_sha256": "b" * 64, "pack_type": "skill_effects",
+        "workpack_id": pid,
+        "binding_sha256": "b" * 64,
+        "pack_type": "skill_effects",
         "glossary": [],
         "entries": [{"id": "sk_z", "jp_popup": "敵に{1}ダメージ。", "placeholders": ["{1}"]}],
-        "compile_meta": {"sk_z": {
-            "assembly_mode": "clause_v1", "cast_time": None, "capture_count": 1,
-            "clauses": [{"kind": "effect", "jp": "敵に{1}ダメージ", "placeholders": ["{1}"]}],
-        }},
+        "compile_meta": {
+            "sk_z": {
+                "assembly_mode": "clause_v1",
+                "cast_time": None,
+                "capture_count": 1,
+                "clauses": [{"kind": "effect", "jp": "敵に{1}ダメージ", "placeholders": ["{1}"]}],
+            }
+        },
     }
     clauses = ["Deal {1} damage to an enemy."]
     en = assemble_popup_v2(None, packet["compile_meta"]["sk_z"]["clauses"], clauses)
@@ -149,8 +155,16 @@ def test_corrupt_receipt_does_not_lock_menu_or_close(legacy_receipt):
     assert "error" in auto_flow._active_dispatch_summary(cfg)
     assert auto_flow.auto_status(cfg)["diagnostics"]
     assert wizard._inspect_active(cfg)["error"]
-    args = SimpleNamespace(review=False, open=False, close=run["run_id"], yes=True, setup_board=False,
-                           status=False, resume=None, reopen_hold=False)
+    args = SimpleNamespace(
+        review=False,
+        open=False,
+        close=run["run_id"],
+        yes=True,
+        setup_board=False,
+        status=False,
+        resume=None,
+        reopen_hold=False,
+    )
     code, snapshot = wizard.snapshot(cfg, directory, run, sha, state, args)
     assert code == 0 and snapshot["diagnostics"]
     code, result = wizard.dispatch(cfg, None, args)
