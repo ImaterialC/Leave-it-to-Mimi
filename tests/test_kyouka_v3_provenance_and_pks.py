@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from mimi.config import BOSS_DESC_NEWLINE_PROTECTED_FIELDS, NewlineStripConfig, SplitConfig
+from mimi.db.readonly_snapshot import inspect_latest_workspace_snapshot
 from mimi.db.store import WorkspaceStore
 from mimi.extract.extractor import extract_derived_db
 from mimi.extract.global_masterdb import _load_source_table_map
@@ -16,7 +17,7 @@ from mimi.glossary.catalog import GlossaryV4Error
 from mimi.glossary.contexts import EXPLICIT_FIELD_CONTEXTS
 from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.glossary.units import ResolvedUnitsSnapshot
-from mimi.workpack.materialize import materialize_v4_unit_names
+from mimi.workpack.materialize import MaterializationContext, materialize_v4_unit_names
 from mimi.workpack.splitter import split_workpacks
 
 
@@ -127,3 +128,183 @@ def test_optional_preservation_and_real_deletion(tmp_path):
         store.conn.commit()
         with pytest.raises(GlossaryV4Error, match="last_snapshot_id"):
             split_workpacks(**options)
+
+
+@pytest.fixture
+def optional_case(tmp_path):
+    db = tmp_path / "master.db"
+    schema = tmp_path / "schema.json"
+    field = {"category": "Catalog", "folder": ""}
+    schema.write_text(json.dumps({"schema_version": 3, "tables": {
+        "optional": {"required": False, "pk_columns": ["id"], "fields": {
+            "name": field | {"context_columns": ["subtitle"]}, "subtitle": field,
+        }},
+    }}), encoding="utf-8")
+    with closing(sqlite3.connect(db)) as conn:
+        conn.executescript(
+            "CREATE TABLE optional (id INTEGER PRIMARY KEY, name TEXT, subtitle TEXT);"
+            "INSERT INTO optional VALUES (1, '名前一', '副題一'), (2, '名前二', '副題二');"
+        )
+    with WorkspaceStore(tmp_path / "workspace.db") as store:
+        kwargs = dict(store=store, derived_db_path=db, schema_path=schema, glossary=glossary(tmp_path))
+        first = extract_derived_db(**kwargs)
+        store.conn.execute(
+            "INSERT INTO entry_unit_links SELECT entry_id, 42, 'test' FROM entries WHERE source_table='optional'"
+        )
+        store.conn.commit()
+        yield db, store, kwargs, first
+
+
+def _optional_entry(store, field, record_id):
+    return store.conn.execute(
+        "SELECT entry_id, presence_status, last_snapshot_id FROM entries "
+        "WHERE source_table='optional' AND field_path=? AND record_key=?",
+        (field, f"id={record_id}"),
+    ).fetchone()
+
+
+def _has_test_link(store, entry_id):
+    return store.conn.execute(
+        "SELECT 1 FROM entry_unit_links WHERE entry_id=? AND unit_id=42 AND relation_type='test'", (entry_id,)
+    ).fetchone() is not None
+
+
+def _drop_optional_subtitle(db):
+    with closing(sqlite3.connect(db)) as conn:
+        conn.execute("ALTER TABLE optional DROP COLUMN subtitle")
+        conn.commit()
+
+
+def test_optional_column_preserves_entries_and_links(optional_case):
+    db, store, kwargs, first = optional_case
+    _drop_optional_subtitle(db)
+    second = extract_derived_db(**kwargs)
+    assert second.preserved_optional_fields == {"optional": ["subtitle"]}
+    assert second.preserved_optional_tables == []
+    assert inspect_latest_workspace_snapshot(store).preserved_optional_fields == (("optional", "subtitle"),)
+    for record_id in (1, 2):
+        name = _optional_entry(store, "name", record_id)
+        subtitle = _optional_entry(store, "subtitle", record_id)
+        assert tuple(name)[1:] == ("ACTIVE", second.snapshot_id)
+        assert tuple(subtitle)[1:] == ("ACTIVE", first.snapshot_id)
+        assert _has_test_link(store, subtitle["entry_id"])
+
+
+def test_split_skips_preserved_column_but_rejects_stale_survivor(optional_case, tmp_path):
+    db, store, kwargs, first = optional_case
+    _drop_optional_subtitle(db)
+    extract_derived_db(**kwargs)
+    options = dict(store=store, workpack_dir=tmp_path / "packs", glossary=kwargs["glossary"],
+                   split_config=SplitConfig(), write_prompts=False)
+    result = split_workpacks(**options)
+    assert any("optional.subtitle" in warning for warning in result.warnings)
+    packed = store.conn.execute(
+        "SELECT e.field_path FROM workpack_items w JOIN entries e USING(entry_id) WHERE e.source_table='optional'"
+    ).fetchall()
+    assert [row[0] for row in packed] == ["name", "name"]
+    store.conn.execute(
+        "UPDATE entries SET last_snapshot_id=? WHERE source_table='optional' AND field_path='name'",
+        (first.snapshot_id,),
+    )
+    store.conn.commit()
+    with pytest.raises(GlossaryV4Error) as exc:
+        split_workpacks(**options)
+    assert exc.value.code == "snapshot_mismatch"
+
+
+def test_materialization_respects_field_guards_and_positional_context(optional_case):
+    db, store, kwargs, _ = optional_case
+    schema = kwargs["schema_path"]
+    spec = json.loads(schema.read_text(encoding="utf-8"))
+    field = {"category": "Catalog", "folder": ""}
+    for table, column in (("unit_data", "unit_name"), ("unit_profile", "unit_name"),
+                          ("quest_area_data", "area_name")):
+        pk = "unit_id" if table in ("unit_data", "unit_profile") else "id"
+        spec["tables"][table] = {"required": False, "pk_columns": [pk], "fields": {column: field}}
+    schema.write_text(json.dumps(spec), encoding="utf-8")
+    with closing(sqlite3.connect(db)) as conn:
+        conn.executescript(
+            "CREATE TABLE unit_data (unit_id INTEGER PRIMARY KEY, unit_name TEXT);"
+            "CREATE TABLE unit_profile (unit_id INTEGER PRIMARY KEY, unit_name TEXT, guild TEXT);"
+            "CREATE TABLE quest_area_data (id INTEGER PRIMARY KEY, area_name TEXT);"
+            "INSERT INTO unit_data VALUES (1, '保護名前');"
+            "INSERT INTO unit_profile VALUES (2, '有効名前', '');"
+            "INSERT INTO quest_area_data VALUES (3, '保護地域');"
+        )
+    second = extract_derived_db(**kwargs)
+    meta = json.dumps({"glossary_v4_name": {"candidate_en": "Alice", "reserved_from_llm_workpack": True}})
+    store.conn.execute(
+        "UPDATE entries SET context_json=? WHERE source_table IN ('unit_data', 'unit_profile')", (meta,)
+    )
+    store.conn.commit()
+    fields = {("unit_data", "unit_name"), ("quest_area_data", "area_name")}
+    ctx = MaterializationContext(store, set(), NewlineStripConfig(), fields)
+    assert "unit_data.unit_name" not in ctx.by_field
+    assert "unit_profile.unit_name" in ctx.by_field
+    assert "保護名前" not in ctx.by_jp and "有効名前" in ctx.by_jp
+    assert "保護名前" not in ctx.avatars and ctx.avatars["有効名前"] == "Alice"
+    assert not ctx.areas
+    guarded = next(row for row in ctx.by_id.values() if row["source_table"] == "unit_data")
+    assert ctx.protected(guarded)
+    materialize_v4_unit_names(store, snapshot_id=second.snapshot_id, preserved_optional_fields=fields)
+    statuses = dict(store.conn.execute(
+        "SELECT e.source_table, t.status FROM entries e LEFT JOIN translations t USING(entry_id) "
+        "WHERE e.source_table IN ('unit_data', 'unit_profile')"
+    ))
+    assert statuses == {"unit_data": None, "unit_profile": "REVIEWED"}
+
+
+def test_optional_column_real_deletion_and_restoration(optional_case):
+    db, store, kwargs, first = optional_case
+    _drop_optional_subtitle(db)
+    with closing(sqlite3.connect(db)) as conn:
+        conn.execute("DELETE FROM optional WHERE id=2")
+        conn.commit()
+    second = extract_derived_db(**kwargs)
+    name = _optional_entry(store, "name", 2)
+    subtitle = _optional_entry(store, "subtitle", 2)
+    assert tuple(name)[1] == "REMOVED"
+    assert not _has_test_link(store, name["entry_id"])
+    assert tuple(subtitle)[1:] == ("ACTIVE", first.snapshot_id)
+    assert _has_test_link(store, subtitle["entry_id"])
+    assert second.preserved_optional_fields == {"optional": ["subtitle"]}
+    with closing(sqlite3.connect(db)) as conn:
+        conn.execute("ALTER TABLE optional ADD COLUMN subtitle TEXT")
+        conn.execute("UPDATE optional SET subtitle='副題一'")
+        conn.commit()
+    third = extract_derived_db(**kwargs)
+    assert third.preserved_optional_fields == {}
+    assert tuple(_optional_entry(store, "subtitle", 2))[1] == "REMOVED"
+    assert not _has_test_link(store, subtitle["entry_id"])
+
+
+def test_zero_surviving_fields_and_legacy_snapshot(optional_case):
+    db, store, kwargs, _ = optional_case
+    _drop_optional_subtitle(db)
+    with closing(sqlite3.connect(db)) as conn:
+        conn.execute("ALTER TABLE optional DROP COLUMN name")
+        conn.commit()
+    second = extract_derived_db(**kwargs)
+    assert second.preserved_optional_tables == ["optional"]
+    assert second.preserved_optional_fields == {}
+    snap = store.latest_snapshot()
+    provenance = json.loads(snap["provenance_json"])
+    del provenance["kyouka_optional_guard"]["preserved_optional_fields"]
+    store.conn.execute("UPDATE snapshots SET provenance_json=? WHERE snapshot_id=?",
+                       (json.dumps(provenance), second.snapshot_id))
+    store.conn.commit()
+    info = inspect_latest_workspace_snapshot(store)
+    assert info.preserved_optional_tables == ("optional",)
+    assert info.preserved_optional_fields == ()
+
+
+def test_missing_optional_context_column_does_not_block_survivor(optional_case):
+    db, store, kwargs, _ = optional_case
+    _drop_optional_subtitle(db)
+    second = extract_derived_db(**kwargs)
+    name = _optional_entry(store, "name", 1)
+    assert tuple(name)[1:] == ("ACTIVE", second.snapshot_id)
+    context = json.loads(store.conn.execute(
+        "SELECT context_json FROM entries WHERE entry_id=?", (name["entry_id"],)
+    ).fetchone()[0])
+    assert "subtitle" not in context
