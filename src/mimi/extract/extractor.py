@@ -56,6 +56,7 @@ class ExtractResult:
     naming_report_md_path: str = ""
     naming_summary: dict[str, Any] | None = None
     preserved_optional_tables: list[str] = field(default_factory=list)
+    preserved_optional_fields: dict[str, list[str]] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -73,6 +74,9 @@ class ExtractResult:
             "quarantine_report_path": self.quarantine_report_path,
             "warnings": self.warnings,
             "preserved_optional_tables": list(self.preserved_optional_tables),
+            "preserved_optional_fields": {
+                tbl: list(flds) for tbl, flds in self.preserved_optional_fields.items()
+            },
             "glossary_profile": self.glossary_profile,
             "glossary_sha256": self.glossary_sha256,
             "resolved_units_sha256": self.resolved_units_sha256,
@@ -169,6 +173,7 @@ def extract_derived_db(
             game_version = prov_report.truth_version
     warnings: list[str] = list(prov_report.warnings)
     preserved_optional_tables: set[str] = set()
+    preserved_optional_fields: set[tuple[str, str]] = set()
 
     ref_ctx = (
         open_readonly_sqlite(ref_master_db_path, copy_snapshot=True)
@@ -222,6 +227,7 @@ def extract_derived_db(
                         raise SchemaDriftError(f"Table {tbl_name} missing PK columns: {missing_pks}")
 
                     active_fields: dict[str, Any] = {}
+                    missing_optional_fields: list[str] = []
                     needed_cols: set[str] = set(pk_cols)
                     if spec.get("owner_column") and spec["owner_column"] in cols:
                         needed_cols.add(spec["owner_column"])
@@ -234,7 +240,10 @@ def extract_derived_db(
                                 raise SchemaDriftError(
                                     f"Required column missing: {tbl_name}.{field_name}"
                                 )
-                            warnings.append(f"Optional column absent: {tbl_name}.{field_name}")
+                            missing_optional_fields.append(field_name)
+                            warnings.append(
+                                f"Optional column absent: {tbl_name}.{field_name} (prior entries preserved)"
+                            )
                             continue
                         active_fields[field_name] = fspec
                         needed_cols.add(field_name)
@@ -246,6 +255,8 @@ def extract_derived_db(
                         if not spec.get("required"):
                             preserved_optional_tables.add(tbl_name)
                         continue
+                    for field_name in missing_optional_fields:
+                        preserved_optional_fields.add((tbl_name, field_name))
                     tables_processed += 1
                     select_list = ", ".join(f'"{c}"' for c in sorted(needed_cols))
                     order_by = ", ".join(f'"{c}"' for c in pk_cols)
@@ -450,12 +461,16 @@ def extract_derived_db(
     snapshot_provenance["extraction_schema_sha256"] = sha256_file(schema_path)
     snapshot_provenance["naming_candidates"] = naming_summary
     preserved_sorted = sorted(preserved_optional_tables)
+    preserved_fields_grouped: dict[str, list[str]] = {}
+    for tbl_name, field_name in sorted(preserved_optional_fields):
+        preserved_fields_grouped.setdefault(tbl_name, []).append(field_name)
     snapshot_provenance["kyouka_optional_guard"] = {
         "adapter_schema_version": prov_report.adapter_schema_version,
         "provenance_present": prov_report.present,
         "is_partial": prov_report.is_partial,
         "skipped_optional_tables": dict(prov_report.skipped_optional_tables),
         "preserved_optional_tables": preserved_sorted,
+        "preserved_optional_fields": preserved_fields_grouped,
     }
 
     now = utc_now_iso()
@@ -511,10 +526,17 @@ def extract_derived_db(
             ],
         )
 
-        # Load prior entry hashes for delta classification (incl. source_table for optional-skip preservation)
-        prior_map: dict[str, tuple[str, str, str]] = {
-            str(r["entry_id"]): (str(r["source_table"]), str(r["source_sha256"]), str(r["presence_status"]))
-            for r in conn.execute("SELECT entry_id, source_table, source_sha256, presence_status FROM entries").fetchall()
+        # Load prior entry hashes for delta classification (incl. source_table/field_path for optional-skip preservation)
+        prior_map: dict[str, tuple[str, str, str, str]] = {
+            str(r["entry_id"]): (
+                str(r["source_table"]),
+                str(r["field_path"]),
+                str(r["source_sha256"]),
+                str(r["presence_status"]),
+            )
+            for r in conn.execute(
+                "SELECT entry_id, source_table, field_path, source_sha256, presence_status FROM entries"
+            ).fetchall()
         }
         prior_tl_status: dict[str, tuple[str, str]] = {
             str(r["entry_id"]): (str(r["source_sha256"]), str(r["status"]))
@@ -530,7 +552,7 @@ def extract_derived_db(
             prev = prior_map.get(eid)
             if prev is None:
                 new_entries += 1
-            elif prev[1] == row["source_sha256"]:
+            elif prev[2] == row["source_sha256"]:
                 unchanged_entries += 1
             else:
                 tl_info = prior_tl_status.get(eid)
@@ -580,13 +602,14 @@ def extract_derived_db(
             )
 
         # Mark entries absent from this snapshot as REMOVED, NEVER mass-removing
-        # entries from optional tables skipped by Kyouka or absent in an older build.
+        # entries from optional tables/columns skipped by Kyouka or absent in an older build.
         removed_ids = [
             (eid,)
-            for eid, (src_tbl, _sha, status) in prior_map.items()
+            for eid, (src_tbl, fld_path, _sha, status) in prior_map.items()
             if eid not in seen_ids
             and status == "ACTIVE"
             and src_tbl not in preserved_optional_tables
+            and (src_tbl, fld_path) not in preserved_optional_fields
         ]
         if removed_ids:
             conn.executemany(
@@ -595,15 +618,26 @@ def extract_derived_db(
             )
             removed_entries = len(removed_ids)
 
-        # Refresh entry_unit_links while keeping links for preserved optional tables intact
-        if not preserved_sorted:
+        # Refresh entry_unit_links while keeping links for preserved optional tables/columns intact
+        if not preserved_sorted and not preserved_fields_grouped:
             conn.execute("DELETE FROM entry_unit_links")
         else:
-            ph = ",".join("?" for _ in preserved_sorted)
+            clauses: list[str] = []
+            sql_params: list[Any] = []
+            if preserved_sorted:
+                ph = ",".join("?" for _ in preserved_sorted)
+                clauses.append(f"source_table IN ({ph})")
+                sql_params.extend(preserved_sorted)
+            for tbl_name, field_names in preserved_fields_grouped.items():
+                fph = ",".join("?" for _ in field_names)
+                clauses.append(f"(source_table = ? AND field_path IN ({fph}))")
+                sql_params.append(tbl_name)
+                sql_params.extend(field_names)
+            where_preserved = " OR ".join(clauses)
             conn.execute(
                 f"DELETE FROM entry_unit_links WHERE entry_id NOT IN "
-                f"(SELECT entry_id FROM entries WHERE presence_status = 'ACTIVE' AND source_table IN ({ph}))",
-                preserved_sorted,
+                f"(SELECT entry_id FROM entries WHERE presence_status = 'ACTIVE' AND ({where_preserved}))",
+                sql_params,
             )
         if extracted_links:
             conn.executemany(
@@ -646,4 +680,5 @@ def extract_derived_db(
         naming_report_md_path=naming_report_md_path,
         naming_summary=naming_summary,
         preserved_optional_tables=preserved_sorted,
+        preserved_optional_fields=preserved_fields_grouped,
     )
