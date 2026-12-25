@@ -14,6 +14,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+from mimi.extract.readonly import SQLITE_HEADER, detect_sidecars
+
 from .catalog import GlossaryV4Error, domains, read_json, unit_links
 from .validator import normalize_jp_key as norm
 
@@ -36,12 +38,41 @@ def _labels(row: Mapping[str, Any]) -> set[str]:
     return {norm(s) for s in (row["jp"], *row.get("aliases_jp", []))}
 
 
+def _validate_readonly_db(db_path: Path) -> Path:
+    raw_path = Path(db_path)
+    if not raw_path.exists():
+        raise GlossaryV4Error(f"Derived DB not found: {raw_path}", code="missing_db", path=str(raw_path))
+    if raw_path.is_symlink() or not raw_path.is_file():
+        raise GlossaryV4Error(
+            f"Derived DB must be a regular file: {raw_path}",
+            code="invalid_db",
+            path=str(raw_path),
+        )
+    resolved = raw_path.resolve()
+    with resolved.open("rb") as handle:
+        header = handle.read(16)
+    if header != SQLITE_HEADER:
+        raise GlossaryV4Error(
+            f"Invalid SQLite header in derived DB: {resolved}",
+            code="invalid_db",
+            path=str(resolved),
+        )
+    sidecars = detect_sidecars(resolved)
+    if sidecars:
+        names = ", ".join(p.name for p in sidecars)
+        raise GlossaryV4Error(
+            f"Active SQLite sidecars detected next to {resolved.name} ({names}). "
+            f"Use a clean, checkpointed snapshot.",
+            code="active_sidecars",
+            path=str(resolved),
+        )
+    return resolved
+
+
 def _open_readonly_db(db_path: Path) -> sqlite3.Connection:
-    resolved = Path(db_path).resolve()
-    if not resolved.is_file():
-        raise GlossaryV4Error(f"Derived DB not found: {resolved}", code="missing_db", path=str(resolved))
+    resolved = _validate_readonly_db(db_path)
     encoded = quote(resolved.as_posix(), safe="/:")
-    conn = sqlite3.connect(f"file:{encoded}?mode=ro", uri=True)
+    conn = sqlite3.connect(f"file:{encoded}?mode=ro&immutable=1", uri=True)
     conn.execute("PRAGMA query_only = ON;")
     conn.execute("PRAGMA trusted_schema = OFF;")
     return conn
@@ -486,28 +517,49 @@ def load_or_build_resolved_snapshot(
     reports_dir: Path | None = None,
 ) -> ResolvedUnitsSnapshot:
     """Load cached ResolvedUnitsSnapshot for exact (glossary_sha256, db_sha256), else rebuild & cache."""
+    # Enforce immutable/no-sidecar DB contract even on cache-hit path so uncheckpointed WAL frames
+    # cannot alias an unchanged main-file db_sha256 cache key.
+    _validate_readonly_db(db_path)
+
     cdir = Path(cache_dir)
     cdir.mkdir(parents=True, exist_ok=True)
     cache_file = cdir / f"resolved_units_{glossary_sha256[:12]}_{db_sha256[:12]}.json"
     if cache_file.is_file():
-        cached = read_json(cache_file, max_bytes=32 * 1024 * 1024)
+        try:
+            cached = read_json(cache_file, max_bytes=32 * 1024 * 1024)
+        except GlossaryV4Error:
+            cached = None
         if (
             isinstance(cached, dict)
             and cached.get("glossary_sha256") == glossary_sha256
             and cached.get("db_sha256") == db_sha256
         ):
-            return ResolvedUnitsSnapshot.from_cache_dict(cached)
+            try:
+                candidate = ResolvedUnitsSnapshot.from_cache_dict(cached)
+            except (KeyError, TypeError, ValueError):
+                candidate = None
+            if (
+                candidate is not None
+                and candidate.snapshot_sha256
+                and _compute_snapshot_sha256(candidate.to_raw_dict()) == candidate.snapshot_sha256
+            ):
+                return candidate
 
-    # Find most recent prior snapshot for diff reporting
+    # Find most recent valid prior snapshot (excluding any tampered/invalid target cache_file) for diff reporting
     previous_raw: dict[str, Any] | None = None
     existing_caches = sorted(cdir.glob("resolved_units_*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
-    if existing_caches:
+    for prev_file in existing_caches:
+        if prev_file == cache_file:
+            continue
         try:
-            prev_obj = read_json(existing_caches[0], max_bytes=32 * 1024 * 1024)
+            prev_obj = read_json(prev_file, max_bytes=32 * 1024 * 1024)
             if isinstance(prev_obj, dict) and "units" in prev_obj:
-                previous_raw = prev_obj
-        except GlossaryV4Error:
-            previous_raw = None
+                prev_snap = ResolvedUnitsSnapshot.from_cache_dict(prev_obj)
+                if prev_snap.snapshot_sha256 and _compute_snapshot_sha256(prev_snap.to_raw_dict()) == prev_snap.snapshot_sha256:
+                    previous_raw = prev_snap.to_raw_dict()
+                    break
+        except (GlossaryV4Error, KeyError, TypeError, ValueError):
+            continue
 
     snap = resolve(db_path, glossary_root, glossary_sha256=glossary_sha256, db_sha256=db_sha256)
     tmp_path = cdir / f".tmp_{cache_file.name}"

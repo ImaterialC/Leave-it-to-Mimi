@@ -1,4 +1,6 @@
 """Compile only Slice 1A's ordered, visible numeric spans."""
+from collections import Counter
+from collections.abc import Mapping
 import re
 from dataclasses import dataclass
 
@@ -7,7 +9,7 @@ from mimi.xuat.patterns import SKILL_NUMBER_CAPTURE
 from mimi.xuat.rhs_scanner import scan_translation_rhs, validate_rich_tag_nesting
 
 _CAPTURE_PLACEHOLDER_RE = re.compile(r"\{(\d+)\}")
-_RAW_DOTNET_CAPTURE_RE = re.compile(r"\$(?:\{\d+\}|\d+)")
+_RAW_DOTNET_CAPTURE_RE = re.compile(r"(?<!\$)(?:\$\$)*\$(?!\$)(?:\{\d+\}|\d+)")
 _JP_CHAR_RE = re.compile(
     r"[\u3040-\u309f\u30a0-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9d]"
 )
@@ -106,7 +108,12 @@ def build_action_prompt_text(occurrence, captures):
     return text.replace("{0}", f"{{{idx}}}")
 
 
-def en_to_dotnet_replacement(en_text: str, capture_count: int) -> str:
+def en_to_dotnet_replacement(
+    en_text: str,
+    capture_count: int,
+    *,
+    expected_counts: Mapping[int, int] | None = None,
+) -> str:
     """Validate flat skill EN text and convert {1}..{K} placeholders to .NET ${1}..${K}."""
     if not isinstance(en_text, str) or not en_text.strip() or en_text.strip() != en_text:
         raise ValueError("Provide nonblank English without outer whitespace")
@@ -126,19 +133,28 @@ def en_to_dotnet_replacement(en_text: str, capture_count: int) -> str:
     if not nest.ok:
         raise ValueError(f"Tag nesting error: {nest.reason}")
 
-    found_indices = [int(m.group(1)) for m in _CAPTURE_PLACEHOLDER_RE.finditer(en_text)]
-    expected_set = set(range(1, capture_count + 1))
-    invalid = sorted({i for i in found_indices if i not in expected_set})
+    found_counts = Counter(int(m.group(1)) for m in _CAPTURE_PLACEHOLDER_RE.finditer(en_text))
+    if expected_counts is not None:
+        exp_counts = Counter({int(k): int(v) for k, v in expected_counts.items() if int(v) > 0})
+    else:
+        exp_counts = Counter({i: 1 for i in range(1, capture_count + 1)})
+    invalid = sorted(i for i in found_counts if i not in exp_counts)
     if invalid:
         raise ValueError(
             f"Unexpected placeholder(s): {', '.join(f'{{{i}}}' for i in invalid)} "
             f"(expected {{1}}..{{{capture_count}}})" if capture_count else
             f"Unexpected placeholder(s): {', '.join(f'{{{i}}}' for i in invalid)} (none expected)"
         )
-    missing = sorted(expected_set - set(found_indices))
+    missing = sorted(i for i, need in exp_counts.items() if found_counts.get(i, 0) < need)
     if missing:
         raise ValueError(
             f"Missing dynamic placeholder(s): {', '.join(f'{{{i}}}' for i in missing)}"
+        )
+    extra = sorted(i for i, got in found_counts.items() if i in exp_counts and got > exp_counts[i])
+    if extra:
+        raise ValueError(
+            "Duplicate dynamic placeholder(s): "
+            + ", ".join(f"{{{i}}} (expected {exp_counts[i]}, got {found_counts[i]})" for i in extra)
         )
 
     escaped = en_text.replace("$", "$$")
@@ -251,7 +267,7 @@ def compile_skill_en_to_rules(popup, en_text: str, *, group_id: str = "skill"):
     """Compile flat skill EN ({1}..{K}) into standard r:\"^...$\"= lines (initial + distinct retry)."""
     init_shape = shape(popup, "initial")
     k = max(init_shape.groups, default=0)
-    replacement = en_to_dotnet_replacement(en_text, k)
+    replacement = en_to_dotnet_replacement(en_text, k, expected_counts=Counter(init_shape.groups))
 
     forms_compiled = []
     rules = []

@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from typing import Any
 
@@ -50,7 +50,13 @@ def compile_group_en_from_state_record(group: dict[str, Any], en_text: str) -> d
     if not shapes:
         raise ValueError("Missing compiled pattern shapes in skill state")
     capture_count = int(group.get("capture_count", 0))
-    replacement = en_to_dotnet_replacement(en_text, capture_count)
+    primary_groups = shapes[0][1].groups
+    expected_counts = (
+        Counter(primary_groups)
+        if primary_groups or capture_count == 0
+        else Counter({i: 1 for i in range(1, capture_count + 1)})
+    )
+    replacement = en_to_dotnet_replacement(en_text, capture_count, expected_counts=expected_counts)
 
     compiled_rules: list[str] = []
     forms_compiled: list[tuple[str, str, Shape]] = []
@@ -391,40 +397,50 @@ def _check_global_skill_collisions(
     skill_state: dict[str, Any],
     candidate_rules_by_gid: dict[str, list[str]],
 ) -> dict[str, str]:
-    """Detect non-numeric skeleton overlaps across new + existing verified skill rules."""
-    # Map each compiled pattern to its owning group_id and shape
-    pattern_to_gid: dict[str, str] = {}
+    """Detect exact duplicate and non-numeric skeleton overlaps across new + existing verified skill rules."""
+    pattern_owners: dict[str, set[str]] = defaultdict(set)
     shape_by_pattern: dict[str, Shape] = {}
     buckets: dict[str, set[str]] = defaultdict(set)
 
     all_gids = set(candidate_rules_by_gid.keys())
-    for gid, g in skill_state.get("groups", {}).items():
+    for gid, g in sorted((skill_state.get("groups") or {}).items()):
         if g.get("removed"):
             continue
         if gid in candidate_rules_by_gid or g.get("status") == "VERIFIED":
             for _form, layout in _shapes_from_state_record(g):
                 pat = layout.pattern()
-                if pat in pattern_to_gid and pattern_to_gid[pat] != gid:
-                    # Identical pattern across distinct groups — should never occur after union-find
-                    continue
-                pattern_to_gid[pat] = gid
-                shape_by_pattern[pat] = layout
+                pattern_owners[pat].add(gid)
+                shape_by_pattern.setdefault(pat, layout)
                 tpl = "".join(layout.literals)
                 skel = re.sub(collisions.NUM, "", tpl)
                 buckets[skel].add(pat)
 
     failed_gids: dict[str, str] = {}
+    # Fail closed on identical compiled regex patterns owned by two distinct group IDs.
+    for pat, owners in sorted(pattern_owners.items()):
+        if len(owners) < 2:
+            continue
+        sorted_owners = sorted(owners)
+        for cand_gid in sorted_owners:
+            if cand_gid in all_gids:
+                others = [o for o in sorted_owners if o != cand_gid]
+                failed_gids[cand_gid] = f"Duplicate compiled regex collision with {', '.join(others)}"
+
     for _skel, pats in buckets.items():
         if len(pats) < 2:
             continue
         pat_list = sorted(pats)
         for i, pa in enumerate(pat_list):
-            ga = pattern_to_gid[pa]
+            owners_a = sorted(pattern_owners[pa])
             for pb in pat_list[i + 1 :]:
-                gb = pattern_to_gid[pb]
-                if ga == gb:
-                    continue
-                if ga not in all_gids and gb not in all_gids:
+                owners_b = sorted(pattern_owners[pb])
+                cross_pairs = [
+                    (ga, gb)
+                    for ga in owners_a
+                    for gb in owners_b
+                    if ga != gb and (ga in all_gids or gb in all_gids)
+                ]
+                if not cross_pairs:
                     continue
                 samples = collisions.probes(shape_by_pattern[pa], shape_by_pattern[pb])
                 if samples is None:
@@ -433,10 +449,11 @@ def _check_global_skill_collisions(
                 ra = re.compile(pa)
                 rb = re.compile(pb)
                 if any(ra.search(s) and rb.search(s) for s in samples):
-                    if ga in all_gids:
-                        failed_gids[ga] = f"Regex overlap collision with {gb}"
-                    if gb in all_gids:
-                        failed_gids[gb] = f"Regex overlap collision with {ga}"
+                    for ga, gb in cross_pairs:
+                        if ga in all_gids and ga not in failed_gids:
+                            failed_gids[ga] = f"Regex overlap collision with {gb}"
+                        if gb in all_gids and gb not in failed_gids:
+                            failed_gids[gb] = f"Regex overlap collision with {ga}"
     return failed_gids
 
 
@@ -545,6 +562,8 @@ def commit_skill_answers(
         g["compiled_rules"] = info["compiled_rules"]
         g["origin"] = origin
         g["hold_reason"] = ""
+        g.pop("reassembly_pending", None)
+        g.pop("reassembly_error", None)
         g["updated_at"] = now
         verified_ids.append(gid)
         changed = True

@@ -31,7 +31,7 @@ from mimi.xuat.patterns import (
 )
 
 from . import collisions, dotnet
-from .assembly import SKILL_ASSEMBLY_VERSION, assemble_popup_v2, assemble_skill_popup
+from .assembly import SKILL_ASSEMBLY_VERSION, assemble_popup_v2, assemble_skill_popup, format_skill_number
 from .compiler import (
     Shape,
     build_action_prompt_text,
@@ -298,23 +298,29 @@ def fold_verified_constants_for_ready_popups(ready: list[dict[str, Any]]) -> lis
         pattern_to_cid: dict[str, str] = {}
         shape_by_pattern: dict[str, Shape] = {}
         form_by_pattern: dict[str, str] = {}
+        popup_by_pattern: dict[str, str] = {}
         skel_buckets: dict[str, set[str]] = defaultdict(set)
         for cid, mems in clusters.items():
-            rep = mems[0]
-            for form in ("initial", "retry"):
-                if form == "retry" and (
-                    rep["retry_excluded"]
-                    or not rep["retry_lookup_template"]
-                    or rep["retry_lookup_template"] == rep["initial_lookup_template"]
-                ):
-                    continue
-                sh = shape(rep, form)
-                pat = sh.pattern()
-                pattern_to_cid[pat] = cid
-                shape_by_pattern[pat] = sh
-                form_by_pattern[pat] = form
-                skel = re.sub(collisions.NUM, "", "".join(sh.literals))
-                skel_buckets[skel].add(pat)
+            seen_cluster_pats: set[str] = set()
+            for mem in mems:
+                for form in ("initial", "retry"):
+                    if form == "retry" and (
+                        mem["retry_excluded"]
+                        or not mem["retry_lookup_template"]
+                        or mem["retry_lookup_template"] == mem["initial_lookup_template"]
+                    ):
+                        continue
+                    sh = shape(mem, form)
+                    pat = sh.pattern()
+                    if pat in seen_cluster_pats:
+                        continue
+                    seen_cluster_pats.add(pat)
+                    pattern_to_cid[pat] = cid
+                    shape_by_pattern[pat] = sh
+                    form_by_pattern[pat] = form
+                    popup_by_pattern[pat] = str(mem["popup_id"])
+                    skel = re.sub(collisions.NUM, "", "".join(sh.literals))
+                    skel_buckets[skel].add(pat)
 
         to_unfold: set[tuple[str, str]] = set()
         for pats in skel_buckets.values():
@@ -338,8 +344,8 @@ def fold_verified_constants_for_ready_popups(ready: list[dict[str, Any]]) -> lis
                     pair_unfolded: set[tuple[str, str]] = set()
                     form_a = form_by_pattern[pa]
                     form_b = form_by_pattern[pb]
-                    rm_a = _tokenize_skeleton_runs(orig_by_id[str(clusters[ga][0]["popup_id"])], form_a, fold_map)
-                    rm_b = _tokenize_skeleton_runs(orig_by_id[str(clusters[gb][0]["popup_id"])], form_b, fold_map)
+                    rm_a = _tokenize_skeleton_runs(orig_by_id[popup_by_pattern[pa]], form_a, fold_map)
+                    rm_b = _tokenize_skeleton_runs(orig_by_id[popup_by_pattern[pb]], form_b, fold_map)
                     if rm_a is not None and rm_b is not None and len(rm_a[1]) == len(rm_b[1]):
                         for run_idx, (ra_toks, rb_toks) in enumerate(zip(rm_a[1], rm_b[1], strict=True)):
                             a_dyn = any(k == "DYN" for k, _ in ra_toks)
@@ -434,13 +440,50 @@ def _group_ready_popups(inv: SkillInventoryResult) -> list[dict[str, Any]]:
             ]
         )
 
-        # Build lean prompt data & regex compile metadata once from canonical representative + group facts
+        # Build lean prompt data & regex compile metadata once from canonical representative + group facts.
+        # Also include any distinct initial/retry lookup patterns from LF-divergent cluster members
+        # so non-representative members never lose initial lookup coverage.
         jp_popup, placeholders = build_skill_prompt_text(rep, "initial")
         init_shape = shape(rep, "initial")
+        init_cap_count = max(init_shape.groups, default=0)
+        seen_patterns: set[str] = {init_shape.pattern()}
         patterns = [{"form": "initial", "pattern": init_shape.pattern(), "literals": list(init_shape.literals), "groups": list(init_shape.groups)}]
         if retry_tpl and retry_tpl != init_tpl:
             retry_shape = shape(rep, "retry")
-            patterns.append({"form": "retry", "pattern": retry_shape.pattern(), "literals": list(retry_shape.literals), "groups": list(retry_shape.groups)})
+            rpat = retry_shape.pattern()
+            if rpat not in seen_patterns:
+                seen_patterns.add(rpat)
+                patterns.append({"form": "retry", "pattern": rpat, "literals": list(retry_shape.literals), "groups": list(retry_shape.groups)})
+        extra_member_shas: set[str] = set()
+        extra_idx = 0
+        for m in members[1:]:
+            for m_form in ("initial", "retry"):
+                if m_form == "retry" and m.get("retry_excluded"):
+                    continue
+                m_tpl = str(m.get(f"{m_form}_lookup_template") or "")
+                if not m_tpl:
+                    continue
+                try:
+                    m_shape = shape(m, m_form)
+                except ValueError:
+                    continue
+                if max(m_shape.groups, default=0) != init_cap_count:
+                    continue
+                mpat = m_shape.pattern()
+                if mpat not in seen_patterns:
+                    seen_patterns.add(mpat)
+                    extra_idx += 1
+                    patterns.append(
+                        {
+                            "form": f"member_{m_form}_{extra_idx}",
+                            "pattern": mpat,
+                            "literals": list(m_shape.literals),
+                            "groups": list(m_shape.groups),
+                        }
+                    )
+                    m_sha = str(m.get(f"{m_form}_lookup_sha256") or "")
+                    if m_sha:
+                        extra_member_shas.add(m_sha)
 
         facts = extract_skill_group_metadata(members)
         # Attach numbered JP text onto visible action facts
@@ -477,21 +520,22 @@ def _group_ready_popups(inv: SkillInventoryResult) -> list[dict[str, Any]]:
             c_item["placeholders"] = c_phs
             lean_clauses.append(c_item)
 
-        jp_text_sha = _canonical_sha256(
-            {
-                "initial_lookup_sha256": init_sha,
-                "retry_lookup_sha256": retry_sha,
-                "capture_layout_signature": list(rep.get("capture_layout_signature") or ()),
-                "clauses": [
-                    {
-                        "jp": c["jp"],
-                        "kind": c["kind"],
-                        "placeholders": c["placeholders"],
-                    }
-                    for c in lean_clauses
-                ],
-            }
-        )
+        jp_text_payload: dict[str, Any] = {
+            "initial_lookup_sha256": init_sha,
+            "retry_lookup_sha256": retry_sha,
+            "capture_layout_signature": list(rep.get("capture_layout_signature") or ()),
+            "clauses": [
+                {
+                    "jp": c["jp"],
+                    "kind": c["kind"],
+                    "placeholders": c["placeholders"],
+                }
+                for c in lean_clauses
+            ],
+        }
+        if extra_member_shas:
+            jp_text_payload["extra_lookup_sha256s"] = sorted(extra_member_shas)
+        jp_text_sha = _canonical_sha256(jp_text_payload)
         facts_sha = _canonical_sha256(
             {
                 "cast_time": facts["cast_time"],
@@ -660,6 +704,10 @@ def sync_skill_state(
         and existing.get("metadata_version") == SKILL_METADATA_VERSION
         and existing.get("assembly_version") == SKILL_ASSEMBLY_VERSION
         and existing.get("groups")
+        and not any(
+            not g.get("removed") and g.get("reassembly_pending")
+            for g in existing.get("groups", {}).values()
+        )
     ):
         refreshed = _refresh_cached_skill_patterns(existing)
         recompute_skill_summary(existing)
@@ -760,14 +808,19 @@ def sync_skill_state(
                 and bool(prev_clause_en)
                 and all(isinstance(x, str) for x in prev_clause_en)
             )
-            if (
-                prev_status == "VERIFIED"
-                and prev_origin
+            can_clause_reassemble = (
+                (
+                    prev_status == "VERIFIED"
+                    or (prev_status == "STALE" and bool(prev.get("reassembly_pending")))
+                )
+                and bool(prev_origin)
                 and has_valid_clause_en
                 and str(prev.get("jp_text_sha256") or "") == str(g.get("jp_text_sha256") or "")
-            ):
+            )
+            if can_clause_reassemble:
                 if (
-                    str(prev.get("facts_sha256") or "") == str(g.get("facts_sha256") or "")
+                    prev_status == "VERIFIED"
+                    and str(prev.get("facts_sha256") or "") == str(g.get("facts_sha256") or "")
                     and int(prev.get("assembly_version") or 0) == SKILL_ASSEMBLY_VERSION
                     and prev_en
                 ):
@@ -788,8 +841,12 @@ def sync_skill_state(
                         "removed": False,
                     }
                 else:
-                    # Balance patch or assembly bump with identical JP text:
-                    # deterministically re-assemble, recompile, and batch .NET re-verify with 0 LLM calls.
+                    # Balance patch, assembly bump, or retry after transient verifier outage with
+                    # identical JP text: deterministically re-assemble, recompile, and batch .NET
+                    # re-verify with 0 LLM calls. Preserve clause_v1 + clause_en across transient
+                    # verifier failures so subsequent syncs recover cleanly without downgrading.
+                    prior_en_val = prev_en or str(prev.get("prior_en") or "")
+                    reasm_err = ""
                     try:
                         reassembled_en = assemble_popup_v2(
                             g.get("cast_time"),
@@ -799,22 +856,47 @@ def sync_skill_state(
                         comp = compile_group_en_from_state_record(g, reassembled_en)
                         if comp["cases"] and all(c["python_ok"] for c in comp["cases"]):
                             reassembly_candidates[gid] = (prev, list(prev_clause_en), reassembled_en, comp)
-                    except ValueError:
-                        pass
-                    merged = {
-                        **g,
-                        "status": "STALE",
-                        "assembly_mode": "legacy_whole",
-                        "en_text": "",
-                        "prior_en": prev_en,
-                        "compiled_rules": [],
-                        "origin": prev_origin,
-                        "truth_version": truth_ver,
-                        "derived_db_sha256": db_sha,
-                        "hold_reason": "",
-                        "updated_at": now,
-                        "removed": False,
-                    }
+                        else:
+                            reasm_err = "python_regex_verification_failed"
+                    except ValueError as exc:
+                        reasm_err = str(exc)
+
+                    if gid in reassembly_candidates:
+                        merged = {
+                            **g,
+                            "status": "STALE",
+                            "assembly_mode": "clause_v1",
+                            "assembly_version": SKILL_ASSEMBLY_VERSION,
+                            "en_text": "",
+                            "clause_en": list(prev_clause_en),
+                            "prior_en": prior_en_val,
+                            "compiled_rules": [],
+                            "origin": prev_origin,
+                            "truth_version": truth_ver,
+                            "derived_db_sha256": db_sha,
+                            "hold_reason": "",
+                            "reassembly_pending": True,
+                            "reassembly_error": "",
+                            "updated_at": now,
+                            "removed": False,
+                        }
+                    else:
+                        merged = {
+                            **g,
+                            "status": "STALE",
+                            "assembly_mode": "legacy_whole",
+                            "assembly_version": 0,
+                            "en_text": "",
+                            "prior_en": prior_en_val,
+                            "compiled_rules": [],
+                            "origin": prev_origin,
+                            "truth_version": truth_ver,
+                            "derived_db_sha256": db_sha,
+                            "hold_reason": "",
+                            "reassembly_error": reasm_err,
+                            "updated_at": now,
+                            "removed": False,
+                        }
             elif (
                 prev_status == "VERIFIED"
                 and prev_mode != "clause_v1"
@@ -842,6 +924,7 @@ def sync_skill_state(
                     **g,
                     "status": "STALE",
                     "assembly_mode": "legacy_whole",
+                    "assembly_version": 0,
                     "en_text": "",
                     "prior_en": prev_en,
                     "compiled_rules": [],
@@ -940,11 +1023,15 @@ def sync_skill_state(
             {"groups": new_groups},
             {gid: info[3]["compiled_rules"] for gid, info in reassembly_candidates.items()},
         )
-        for bad_gid in col_errors_r:
+        for bad_gid, col_reason in col_errors_r.items():
             reassembly_candidates.pop(bad_gid, None)
+            if bad_gid in new_groups:
+                new_groups[bad_gid]["reassembly_pending"] = False
+                new_groups[bad_gid]["reassembly_error"] = col_reason
 
         all_reasm_cases = [c for info in reassembly_candidates.values() for c in info[3]["cases"]]
         dotnet_reasm_passed: set[str] = set()
+        dotnet_reasm_exc: str = ""
         if all_reasm_cases:
             try:
                 batch_r = dotnet.run_batch(all_reasm_cases, progress=progress)
@@ -963,13 +1050,14 @@ def sync_skill_state(
                         )
                     if ok:
                         dotnet_reasm_passed.add(str(c["id"]))
-            except (ValueError, OSError, Exception):
+            except (ValueError, OSError, Exception) as exc:
                 dotnet_reasm_passed = set()
+                dotnet_reasm_exc = str(exc) or type(exc).__name__
 
         for gid, (prev_rec, prev_clauses, reassembled_en, comp) in reassembly_candidates.items():
             cases = comp["cases"]
+            target = new_groups[gid]
             if cases and all(str(c["id"]) in dotnet_reasm_passed for c in cases):
-                target = new_groups[gid]
                 target["status"] = "VERIFIED"
                 target["assembly_mode"] = "clause_v1"
                 target["assembly_version"] = SKILL_ASSEMBLY_VERSION
@@ -981,7 +1069,18 @@ def sync_skill_state(
                 target["truth_version"] = truth_ver
                 target["derived_db_sha256"] = db_sha
                 target["hold_reason"] = ""
+                target.pop("reassembly_pending", None)
+                target.pop("reassembly_error", None)
                 target["updated_at"] = now
+            elif dotnet_reasm_exc:
+                # Transient verifier outage: preserve retryable clause_v1 + clause_en state.
+                target["reassembly_pending"] = True
+                target["reassembly_error"] = f"dotnet_unavailable: {dotnet_reasm_exc}"
+            else:
+                # Verifier ran and rejected this candidate: keep clause_en intact for inspection,
+                # but clear pending flag so non-forced syncs do not spin on deterministic failures.
+                target["reassembly_pending"] = False
+                target["reassembly_error"] = "dotnet_verification_failed"
 
     # Batch-verify safe deterministic VERIFIED upgrades against collision checks and .NET Regex
     upgraded_old_gids: set[str] = set()
@@ -1502,8 +1601,11 @@ def bootstrap_from_managed_tree(
             else:
                 target["status"] = "STALE"
                 target["assembly_mode"] = "legacy_whole"
+                target["assembly_version"] = 0
                 target["en_text"] = ""
                 target.pop("clause_en", None)
+                target.pop("reassembly_pending", None)
+                target.pop("reassembly_error", None)
                 target["prior_en"] = en_text
                 target["compiled_rules"] = []
                 target["origin"] = BOOTSTRAP_ORIGIN
@@ -1519,24 +1621,34 @@ def bootstrap_from_managed_tree(
 
 
 _SKILL_ENUM_LEAK_RE = re.compile(
-    r"(?:radius\s+of|AoE\s+range\s*:?|area\s*:?)\s*[123]\b|\(\s*AoE\s+[123]\s*\)",
+    r"(?:(?:AoE\s+)?(?:radius|range)(?:\s+of)?\s*:?|(?:target[_\s]+)?area\s*:?|AoE\s*:?)\s*[123]\b"
+    r"(?!\.\d)(?!\s*(?:enemies|enemy|allies|ally|targets?|hits?|times?|stacks?|s\b|sec|secs|second|seconds|%|％))"
+    r"|\(\s*(?:AoE\s+[123]|[123]\s*(?:range|radius))\s*\)",
     re.IGNORECASE,
 )
 _SKILL_EN_SEC_RE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:s|sec|secs|second|seconds)\b", re.IGNORECASE)
+_SKILL_NON_DUR_SEC_PREFIX_RE = re.compile(
+    r"(?:\bevery|\bper|\bafter|\bdelay(?:ed)?(?:\s+(?:of|by))?|\bcooldown(?:\s+of)?)\s+$",
+    re.IGNORECASE,
+)
 _SKILL_CAST_LINE_RE = re.compile(r"^Cast time:\s*[0-9.]+s\.?", re.IGNORECASE | re.MULTILINE)
 _SKILL_VAGUE_TIME_RE = re.compile(
     r"\bfor\s+a\s+(?:set\s+|short\s+|certain\s+)?(?:time|duration|period)\b",
     re.IGNORECASE,
 )
-_SKILL_VAGUE_RANGE_RE = re.compile(r"\b(?:with)?in\s+(?:a\s+)?range\b", re.IGNORECASE)
+_SKILL_VAGUE_RANGE_RE = re.compile(
+    r"\b(?:(?:with)?in\s+(?:(?:a|an|the)\s+)?(?:(?:certain|set|short|wide|front|local)\s+)?(?:range|area)|nearby)\b",
+    re.IGNORECASE,
+)
 
 
 def audit_skill_state(state: dict[str, Any]) -> dict[str, Any]:
     """Read-only audit of active VERIFIED skill groups for historical corruption.
 
     Classifies every active VERIFIED group into:
-    - CONFIRMED_BAD: enum leak (radius of / AoE range: / area / (AoE [123])) or
-      visible-action duration divided by 10 (excluding cast time and cross-action exact durations).
+    - CONFIRMED_BAD: enum leak (radius of / AoE range: / area / (AoE [123]) / (1-3 range|radius)) or
+      visible-action duration divided by 10 (excluding cast time, interval/delay wording, and
+      cross-action exact durations).
     - SUSPECTED: vague timing/range phrasing when agreed DB metrics are absent from EN,
       or ambiguous dual-duration overlap (reported only; never auto-reset).
     - UNVERIFIABLE: no visible duration/radius/range in DB and no enum leak.
@@ -1556,7 +1668,11 @@ def audit_skill_state(state: dict[str, Any]) -> dict[str, Any]:
             continue
         en = str(g.get("en_text") or "")
         en_no_cast = _SKILL_CAST_LINE_RE.sub("", en)
-        en_secs = [float(m.group(1)) for m in _SKILL_EN_SEC_RE.finditer(en_no_cast)]
+        en_secs = [
+            float(m.group(1))
+            for m in _SKILL_EN_SEC_RE.finditer(en_no_cast)
+            if not _SKILL_NON_DUR_SEC_PREFIX_RE.search(en_no_cast[: m.start()])
+        ]
         acts = g.get("actions") or []
 
         all_durs = [
@@ -1570,11 +1686,11 @@ def audit_skill_state(state: dict[str, Any]) -> dict[str, Any]:
             if not a.get("hidden") and isinstance(a.get("duration"), (int, float)) and a["duration"] > 0
         ]
         vis_spatial = [
-            int(v)
+            format_skill_number(v)
             for a in acts
             if not a.get("hidden")
             for v in (a.get("radius"), a.get("range"))
-            if isinstance(v, (int, float)) and v > 0
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0
         ]
 
         reasons: list[str] = []
@@ -1604,7 +1720,11 @@ def audit_skill_state(state: dict[str, Any]) -> dict[str, Any]:
                     div10_hits.append(d)
         if div10_hits:
             reasons.append(
-                "div10_duration:" + ",".join(f"{d:g}->{round(d / 10.0, 4):g}s" for d in div10_hits)
+                "div10_duration:"
+                + ",".join(
+                    f"{format_skill_number(d)}->{format_skill_number(round(d / 10.0, 4))}s"
+                    for d in div10_hits
+                )
             )
             div10_count += 1
 
@@ -1631,7 +1751,10 @@ def audit_skill_state(state: dict[str, Any]) -> dict[str, Any]:
                 susp_reasons.append("vague_duration")
         if vis_spatial and _SKILL_VAGUE_RANGE_RE.search(en):
             en_plain_nums = en.replace(",", "")
-            if not any(re.search(rf"(?<!\d){val}(?!\d)", en_plain_nums) for val in set(vis_spatial)):
+            if any(
+                not re.search(rf"(?<![\d.]){re.escape(val)}(?![\d.])", en_plain_nums)
+                for val in set(vis_spatial)
+            ):
                 susp_reasons.append("vague_range")
 
         if susp_reasons:
@@ -1686,7 +1809,10 @@ def reset_bad_skill_groups(state_path: Path, state: dict[str, Any]) -> dict[str,
         prior = str(g.get("en_text") or "").strip()
         g["status"] = "STALE"
         g["assembly_mode"] = "legacy_whole"
+        g["assembly_version"] = 0
         g.pop("clause_en", None)
+        g.pop("reassembly_pending", None)
+        g.pop("reassembly_error", None)
         if prior:
             g["prior_en"] = prior
         g["en_text"] = ""

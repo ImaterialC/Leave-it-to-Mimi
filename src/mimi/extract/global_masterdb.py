@@ -700,34 +700,44 @@ def import_global_masterdb(
     staged_writes: list[tuple[str, str, str, str, dict[str, Any], bool, str]] = []
     stale_global_eids_to_clear: set[str] = set()
 
+    def _mark_stale_if_global(entry_row: Mapping[str, Any]) -> None:
+        if (
+            str(entry_row.get("tl_origin") or "") == GLOBAL_MASTERDB_ORIGIN
+            and str(entry_row.get("tl_status") or "") != "APPROVED"
+        ):
+            stale_global_eids_to_clear.add(str(entry_row["entry_id"]))
+
     for ksha in sorted(full_ksha_groups):
         full_grp = full_ksha_groups[ksha]
         is_boss_grp = is_boss_description_group(full_grp, newline_strip=nl_cfg)
         pk_candidates: list[tuple[dict[str, Any], str]] = []
         had_quality_exclusion = False
+        had_semantic_drift = False
 
-        eligible = []
+        propagation_pool: list[dict[str, Any]] = []
         for row in full_grp:
             tname = str(row["source_table"])
             fname = str(row["field_path"])
             rk = str(row["record_key"])
             if f"{tname}.{fname}:{rk}" in excluded_entries:
-                if row.get("tl_origin") == GLOBAL_MASTERDB_ORIGIN and row.get("tl_status") != "APPROVED":
-                    stale_global_eids_to_clear.add(str(row["entry_id"]))
+                _mark_stale_if_global(row)
                 continue
             if (tname, fname) in exclude_set:
+                _mark_stale_if_global(row)
                 continue
-            eligible.append(row)
             erow = en_cache.get(tname, {}).get(rk)
             if erow is None or fname not in erow or not is_extractable_text(erow[fname]):
+                propagation_pool.append(row)
                 continue
             dec_nl = bool(table_specs[tname]["fields"][fname].get("decode_literal_newline", False))
             raw_en = decode_db_text(str(erow[fname]), decode_literal_newline=dec_nl).strip()
             if not raw_en:
+                propagation_pool.append(row)
                 continue
             if nl_cfg.should_strip_rhs(tname, fname):
                 raw_en = collapse_rhs_newlines(raw_en)
             if not raw_en:
+                propagation_pool.append(row)
                 continue
 
             result.pk_candidates += 1
@@ -752,6 +762,7 @@ def import_global_masterdb(
                         "global_en": raw_en,
                     }
                 )
+                _mark_stale_if_global(row)
                 continue
 
             # JP-revamp drift detection using archive JP reference DB when available.
@@ -763,6 +774,7 @@ def import_global_masterdb(
                     if drift_kind == "COSMETIC":
                         result.cosmetic_drift_allowed += 1
                     elif drift_kind == "SEMANTIC" and skip_semantic_drift:
+                        had_semantic_drift = True
                         result.skipped_semantic_drift += 1
                         drift_samples.append(
                             {
@@ -773,21 +785,19 @@ def import_global_masterdb(
                                 "global_en": raw_en,
                             }
                         )
+                        _mark_stale_if_global(row)
                         continue
 
             norm_en = _normalize_global_en(row, raw_en)
             if is_boss_grp:
                 norm_en = format_boss_description_en(norm_en)
+            propagation_pool.append(row)
             pk_candidates.append((row, norm_en))
 
         if not pk_candidates:
-            if had_quality_exclusion:
+            if had_quality_exclusion or had_semantic_drift:
                 for grp_row in full_grp:
-                    if (
-                        str(grp_row.get("tl_origin") or "") == GLOBAL_MASTERDB_ORIGIN
-                        and str(grp_row.get("tl_status") or "") != "APPROVED"
-                    ):
-                        stale_global_eids_to_clear.add(str(grp_row["entry_id"]))
+                    _mark_stale_if_global(grp_row)
             continue
 
         distinct_raw_ens = sorted({en for _r, en in pk_candidates})
@@ -826,18 +836,49 @@ def import_global_masterdb(
 
         chosen_en = swapped_en
 
-        # Target set: PK-matched rows plus non-excluded siblings when propagate_shared_keys=True.
+        # Target set: PK-matched rows plus non-excluded, non-vetoed siblings when propagate_shared_keys=True.
         if propagate_shared_keys:
-            targets = eligible
+            raw_targets = propagation_pool
         else:
-            targets = [r for r, _ in pk_candidates]
+            raw_targets = [r for r, _ in pk_candidates]
 
         # Ensure every target satisfies newline policy consistently across the shared key group.
         # If any target requires RHS newline stripping, collapse once so export stays conflict-free.
-        if any(nl_cfg.should_strip_rhs(str(t["source_table"]), str(t["field_path"])) for t in targets):
+        if any(nl_cfg.should_strip_rhs(str(t["source_table"]), str(t["field_path"])) for t in raw_targets):
             chosen_en = collapse_rhs_newlines(chosen_en)
         elif is_boss_grp:
             chosen_en = format_boss_description_en(chosen_en)
+
+        # Verify target-specific quality exclusions (e.g. missing_popup_newlines, crushed_extended_ellipsis)
+        # against every propagation target so shared-key propagation cannot bypass per-target rules.
+        targets: list[dict[str, Any]] = []
+        for t in raw_targets:
+            t_table = str(t["source_table"])
+            t_field = str(t["field_path"])
+            tq_reason = check_global_quality_exclusion(
+                t_table,
+                t_field,
+                str(t["decoded_jp"]),
+                chosen_en,
+                newline_strip=nl_cfg,
+            )
+            if tq_reason is not None:
+                result.skipped_quality_exclusion += 1
+                quality_exclusion_samples.append(
+                    {
+                        "field": f"{t_table}.{t_field}",
+                        "record_key": str(t["record_key"]),
+                        "reason": tq_reason,
+                        "live_jp": str(t["decoded_jp"]),
+                        "global_en": chosen_en,
+                    }
+                )
+                _mark_stale_if_global(t)
+                continue
+            targets.append(t)
+
+        if not targets:
+            continue
 
         # v4 character-name constraint safety across FULL ksha group (including excluded name fields).
         nc = summarize_v4_key_name_constraints(full_grp, meta_by_eid)
@@ -874,7 +915,9 @@ def import_global_masterdb(
                 r
                 for r in siblings.values()
                 if (ctx.protected(r) or (
-                    r["entry_id"] not in target_ids and r["tl_status"] == "REVIEWED"
+                    r["entry_id"] not in target_ids
+                    and str(r["entry_id"]) not in stale_global_eids_to_clear
+                    and r["tl_status"] == "REVIEWED"
                     and r["tl_source_sha256"] == r["source_sha256"]
                 ))
                 and str(r.get("en_text") or "").strip()

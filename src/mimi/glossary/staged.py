@@ -64,6 +64,41 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _check_glossary_pins(
+    *,
+    tree_sha: str,
+    upstream_rev: str,
+    pinned_tree_sha256: str,
+    pinned_revision: str,
+    path: str,
+) -> None:
+    if pinned_tree_sha256 and tree_sha != pinned_tree_sha256.strip().lower():
+        raise GlossaryV4Error(
+            f"Glossary v4 tree SHA mismatch: expected {pinned_tree_sha256}, got {tree_sha}",
+            code="pinned_tree_mismatch",
+            path=path,
+        )
+    if pinned_revision and upstream_rev and not upstream_rev.startswith(pinned_revision.strip().lower()):
+        raise GlossaryV4Error(
+            f"Glossary v4 git revision mismatch: expected {pinned_revision}, got {upstream_rev}",
+            code="pinned_revision_mismatch",
+            path=path,
+        )
+
+
+def _is_valid_revision_dir(rev_dir: Path, expected_tree_sha: str) -> bool:
+    if not rev_dir.is_dir():
+        return False
+    try:
+        cur_sha, _ = compute_tree_sha256(rev_dir)
+        if cur_sha != expected_tree_sha:
+            return False
+        require_valid_tree(rev_dir)
+        return True
+    except GlossaryV4Error:
+        return False
+
+
 def stage_and_activate_glossary(
     source_dir: Path,
     *,
@@ -86,18 +121,13 @@ def stage_and_activate_glossary(
     tree_sha, file_hashes = compute_tree_sha256(src)
     upstream_rev = detect_git_revision(src)
 
-    if pinned_tree_sha256 and tree_sha != pinned_tree_sha256.strip().lower():
-        raise GlossaryV4Error(
-            f"Glossary v4 tree SHA mismatch: expected {pinned_tree_sha256}, got {tree_sha}",
-            code="pinned_tree_mismatch",
-            path=str(src),
-        )
-    if pinned_revision and upstream_rev and not upstream_rev.startswith(pinned_revision.strip().lower()):
-        raise GlossaryV4Error(
-            f"Glossary v4 git revision mismatch: expected {pinned_revision}, got {upstream_rev}",
-            code="pinned_revision_mismatch",
-            path=str(src),
-        )
+    _check_glossary_pins(
+        tree_sha=tree_sha,
+        upstream_rev=upstream_rev,
+        pinned_tree_sha256=pinned_tree_sha256,
+        pinned_revision=pinned_revision,
+        path=str(src),
+    )
 
     revisions_dir = cdir / "revisions"
     revisions_dir.mkdir(parents=True, exist_ok=True)
@@ -126,7 +156,9 @@ def stage_and_activate_glossary(
             # Dry-run resolve against staged directory before activating
             resolve(Path(db_path), staging_dir, glossary_sha256=tree_sha, db_sha256=db_sha)
 
-        if not target_rev_dir.is_dir():
+        if _is_valid_revision_dir(target_rev_dir, tree_sha):
+            shutil.rmtree(staging_dir, ignore_errors=True)
+        else:
             pin_meta = {
                 "profile": GLOSSARY_PROFILE_V4,
                 "contract_revision": CONTRACT_REVISION_V4,
@@ -139,14 +171,33 @@ def stage_and_activate_glossary(
                 "validated_db_sha256": db_sha,
             }
             _atomic_write_json(staging_dir / "pin_meta.json", pin_meta)
+            quarantine_dir: Path | None = None
+            if target_rev_dir.exists() or target_rev_dir.is_symlink():
+                quarantine_dir = revisions_dir / f".corrupt_{tree_sha[:12]}_{uuid4().hex[:8]}"
+                try:
+                    os.replace(target_rev_dir, quarantine_dir)
+                except OSError:
+                    if target_rev_dir.is_dir() and not target_rev_dir.is_symlink():
+                        shutil.rmtree(target_rev_dir)
+                    else:
+                        target_rev_dir.unlink(missing_ok=True)
+                    quarantine_dir = None
             try:
-                os.replace(staging_dir, target_rev_dir)
-            except OSError:
-                if not target_rev_dir.is_dir():
-                    shutil.copytree(staging_dir, target_rev_dir)
-                shutil.rmtree(staging_dir, ignore_errors=True)
-        else:
-            shutil.rmtree(staging_dir, ignore_errors=True)
+                try:
+                    os.replace(staging_dir, target_rev_dir)
+                except OSError:
+                    if not target_rev_dir.is_dir():
+                        shutil.copytree(staging_dir, target_rev_dir)
+                    shutil.rmtree(staging_dir, ignore_errors=True)
+                if not _is_valid_revision_dir(target_rev_dir, tree_sha):
+                    raise GlossaryV4Error(
+                        "Target Glossary v4 revision directory failed post-install verification",
+                        code="revision_corrupt",
+                        path=str(target_rev_dir),
+                    )
+            finally:
+                if quarantine_dir is not None and quarantine_dir.exists():
+                    shutil.rmtree(quarantine_dir, ignore_errors=True)
     except Exception:
         shutil.rmtree(staging_dir, ignore_errors=True)
         raise
@@ -209,12 +260,24 @@ def load_active_glossary(
         if active_pointer.is_file() and src_sha:
             ptr = read_json(active_pointer)
             rev_dir = Path(ptr.get("revision_dir", ""))
+            live_rev = detect_git_revision(src) if pinned_revision else ""
+            eff_rev = live_rev or str(ptr.get("upstream_git_rev") or "")
+            _check_glossary_pins(
+                tree_sha=src_sha,
+                upstream_rev=eff_rev,
+                pinned_tree_sha256=pinned_tree_sha256,
+                pinned_revision=pinned_revision,
+                path=str(src),
+            )
             if (
                 ptr.get("tree_sha256") == src_sha
                 and rev_dir.is_dir()
-                and (not pinned_tree_sha256 or src_sha == pinned_tree_sha256.strip().lower())
+                and (not pinned_revision or not live_rev or str(ptr.get("upstream_git_rev") or "") == live_rev)
             ):
-                cur_sha, file_hashes = compute_tree_sha256(rev_dir)
+                try:
+                    cur_sha, file_hashes = compute_tree_sha256(rev_dir)
+                except GlossaryV4Error:
+                    cur_sha, file_hashes = "", {}
                 if cur_sha == src_sha:
                     rule_data = require_valid_tree(rev_dir)
                     resolved_snap: ResolvedUnitsSnapshot | None = None
@@ -233,7 +296,7 @@ def load_active_glossary(
                         source_dir=src,
                         tree_sha256=cur_sha,
                         file_sha256s=file_hashes,
-                        upstream_git_rev=str(ptr.get("upstream_git_rev") or ""),
+                        upstream_git_rev=eff_rev or str(ptr.get("upstream_git_rev") or ""),
                         rule_view_data=rule_data,
                         resolved_units=resolved_snap,
                     )
@@ -256,6 +319,13 @@ def load_active_glossary(
     cur_sha, file_hashes = compute_tree_sha256(rev_dir)
     if cur_sha != ptr.get("tree_sha256"):
         raise GlossaryV4Error("Active Glossary v4 revision directory failed integrity check", code="active_corrupt")
+    _check_glossary_pins(
+        tree_sha=cur_sha,
+        upstream_rev=str(ptr.get("upstream_git_rev") or ""),
+        pinned_tree_sha256=pinned_tree_sha256,
+        pinned_revision=pinned_revision,
+        path=str(rev_dir),
+    )
     rule_data = require_valid_tree(rev_dir)
     resolved_snap = None
     if db_path is not None and Path(db_path).is_file():
