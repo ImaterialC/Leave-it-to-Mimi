@@ -1,9 +1,9 @@
 # Leave-it-to-Mimi — End-to-End Pipework & Dataflow Architecture
 
-> **Baseline:** `ImaterialC/Leave-it-to-Mimi` `main` @ `8379ff12a29760dab07aa3df077eabd4dc274dd3`  
+> **Baseline:** `ImaterialC/Leave-it-to-Mimi` `main` (PR 0.5–PR 6B complete @ `233ee382` + hygiene/CI/docs sync)  
 > **Companion Reference:** [`docs/ledger/SYSTEM_LEDGER.md`](ledger/SYSTEM_LEDGER.md) · [`docs/ledger/PLUGINS_AND_SKILL_HOOKS.md`](ledger/PLUGINS_AND_SKILL_HOOKS.md)
 
-This document traces the exact end-to-end **pipework** (data inputs, state stores, transformation stages, verification gates, wire protocols, and output sinks) of Mimi from read-only game databases to live Kevga `XUnity.AutoTranslator` (XUAT `5.6.1.0`) files.
+This document traces the exact end-to-end **pipework** (read-only inputs, workspace state stores, zero-token elimination stages, script-owned Skill Effects assembly, lean worker protocol, verification gates, and crash-safe output sinks) from Kyouka's MasterDB to live Kevga `XUnity.AutoTranslator` (XUAT `5.6.1.0`) files.
 
 ---
 
@@ -12,49 +12,50 @@ This document traces the exact end-to-end **pipework** (data inputs, state store
 ```mermaid
 flowchart TB
     subgraph RO["Read-Only External Inputs (Never Modified by Mimi)"]
-        KDB[("Kyouka master_cdb_derived.db<br/>51 tables · 87 fields · 12 CDB categories")]
+        KDB[("Kyouka master_cdb_derived.db<br/>Up to 380 tables · 345 curated · 490 fields")]
         GDB[("Global MasterDB 20230330<br/>redive_en_mask.db")]
         AJDB[("Archive JP DB 20230220<br/>redive_jp_mask10025900_CB36.db")]
-        GLOSS[("PriconneRe-TL<br/>docs/glossary/glossary.json (v3)")]
+        GLOSS[("PriconneRe-TL<br/>docs/glossary/ (Glossary v4 · 9 domains)")]
     end
 
     subgraph SYNC["Stage 1: Auto-Sync & Zero-Token Elimination (mimi auto-sync)"]
-        EXT["extract/extractor.py<br/>51-table SQLite extraction + SHA-256 delta"]
-        MAT["workpack/materialize.py<br/>Canonical v3 reserved name materialization"]
-        GIMP["extract/global_masterdb.py<br/>PK + sibling propagation + JP revamp drift skip"]
-        SSYNC["skill/state.py + metadata.py<br/>20-slot popup assembly + verified constant folding"]
+        EXT["extract/extractor.py<br/>345-table SQLite extraction + Kyouka v3 provenance"]
+        MAT["workpack/materialize.py + deterministic_rules.py<br/>v4 unit/Shadow names + 20,700+ O(1) deterministic literals"]
+        GIMP["extract/global_masterdb.py<br/>PK + sibling propagation + revamp drift & quality v8 filter"]
+        SSYNC["skill/state.py + metadata.py<br/>20-slot popup assembly + constant folding + 0-LLM balance refresh"]
     end
 
     subgraph STATE["Local Workspace State (Disposable / Reconstructible)"]
         MDB[("data/mimi.db<br/>SQLite SCHEMA_VERSION=2<br/>entries · translations · workpacks · runs")]
-        SJSON[("data/skill_effects/state.json<br/>Whole-popup skill groups · content_sha256 · status")]
+        SJSON[("data/skill_effects/state.json<br/>legacy_whole & clause_v1 · jp_text_sha256 / facts_sha256")]
+        GV4[("data/glossary_v4/<br/>Staged LKG cache + resolved units")]
     end
 
-    subgraph DISPATCH["Stage 2: Unified Scheduling & Packing (mimi auto-start)"]
-        SPL["workpack/splitter.py + skill/workflow.py<br/>Unit-cohesive delta packs (250–300 entries)"]
-        MAN["ops/manifest.py<br/>Snapshot binding + privacy projection + v3 comment voices"]
-        JOB["ops/agent_job.py / zip_bundle.py / github.py<br/>Isolated job dir + Turn-0 PROMPT.txt + dashboard HTML"]
+    subgraph DISPATCH["Stage 2: Bounded Scheduling & Projection (mimi auto-start)"]
+        SPL["workpack/splitter.py + skill/workflow.py<br/>Per-type Agent budgets (1,000-1,200 ord / 180-200 skill)"]
+        MAN["ops/manifest.py + glossary/auto_swap.py<br/>Snapshot binding + [[1]] masking + conflict-free swap_avoids"]
+        JOB["ops/agent_job.py / zip_bundle.py / github.py<br/>Isolated job dir + PROMPT.txt + protected w01/AGENTS.md"]
     end
 
-    subgraph WORKER["Stage 3: Worker Protocol v2 Loop (External AI / Agent)"]
-        BATCH["worker.py batch<br/>Compact JSONL (60 ord / 14 skill · <=12KB · voice-scoped)"]
-        LLM["AI Translator<br/>Translates slots 1..N into _out.json"]
-        STEP["worker.py step<br/>Fused save + self-audit (glossary avoid / tags / .NET) + next"]
+    subgraph WORKER["Stage 3: Lean Worker Protocol Loop (External AI / Agent)"]
+        BATCH["worker.py batch<br/>Compact JSONL (<=9 KB · tok gender tags · clauses_v2 JP only)"]
+        LLM["AI Translator<br/>Translates prose & skill clauses into _out.txt (@batch/@1/@2.1/@end)"]
+        STEP["worker.py step _out.txt<br/>auto_swap + scoped normalizer + assemble_popup_v2 + .NET check + auto-unlink"]
     end
 
-    subgraph APPLY["Stage 4: Collect, Compile & Crash-Safe Apply (mimi auto-collect-apply)"]
-        COL["ops/collector.py + workpack/importer.py<br/>7-gate validation + partial-pack recovery"]
-        COMP["skill/compiler.py + dotnet.py<br/>r:'^...$'= compilation + single-process .NET Regex check"]
-        EXP["xuat/ownership.py + exporter.py + archiver.py<br/>newline_strip + Global-only comments + write-ahead 2-hash apply"]
+    subgraph APPLY["Stage 4: Collect, Format, Compile & Crash-Safe Apply (mimi auto-collect-apply)"]
+        COL["ops/collector.py + workpack/importer.py<br/>7-gate validation + BossDesc Rev 4 format + clause_en persistence"]
+        COMP["skill/compiler.py + xuat/patterns.py + skill/dotnet.py<br/>r:'^...$'= skills + non-skill template_regex + offline .NET check"]
+        EXP["xuat/ownership.py + exporter.py + archiver.py<br/>【スキル{0}】 expansion + newline_strip + write-ahead 2-hash apply"]
     end
 
     subgraph OUT["Managed Game Output (Exclusive Mimi Write Scope)"]
-        XOUT["PriconneRe-TL/.../Text/0_MasterDB/<br/>Units/<Unit>.txt · Z_Shared.txt · Caravan/Talent/Abyss/etc."]
+        XOUT["PriconneRe-TL/.../Text/0_MasterDB/<br/>Units/<Unit>.txt · Z_Shared.txt · Enemies/Equipment/DawnLabyrinth/etc."]
         UNDO["data/archive/<run_id>/<br/>Glossary-independent LIFO undo & crash recovery"]
     end
 
     KDB --> EXT & SSYNC
-    GLOSS --> MAT & GIMP & MAN & COL
+    GLOSS --> GV4 --> MAT & GIMP & MAN & COL
     GDB --> GIMP
     AJDB --> GIMP
 
@@ -67,7 +68,7 @@ flowchart TB
     SJSON --> SPL
     SPL --> MAN --> JOB
     JOB --> BATCH --> LLM --> STEP
-    STEP -- "Next window / retry on audit fail" --> BATCH
+    STEP -- "Next window / exact-slot retry" --> BATCH
     STEP -- "Ready for collection" --> COL
 
     COL --> MDB & SJSON
@@ -81,205 +82,138 @@ flowchart TB
 ## 2. Stage-by-Stage Pipework Detail
 
 ### Stage 1 — Auto-Sync, Delta Detection & Zero-Token Elimination
-Triggered automatically when launching `mimi.bat` or running `mimi auto-sync` (`src/mimi/ops/auto_flow.py`):
+Triggered automatically via `mimi.bat` or `mimi auto-sync` (`src/mimi/ops/auto_flow.py`):
 
 ```text
 master_cdb_derived.db (RO)
   │
-  ├─► [1A] SHA-256 fingerprint check (warm cache skips unchanged DB in <1s)
+  ├─► [1A] Kyouka v3 Provenance & SHA-256 Check (skill/provenance.py, extract/readonly.py)
+  │         • Validates adapter_schema_version (2 or 3) and optional-table preservation status
+  │         • Warm cache skips unchanged DB + unchanged schema + unchanged glossary in <1s
   │
-  ├─► [1B] Ordinary Text Extraction (src/mimi/extract/extractor.py)
-  │         • Reads all 51 tables / 87 fields defined in config/extraction_schema.json
-  │         • Links primary_unit_id & entry_unit_links (src/mimi/extract/relations.py)
-  │         • Computes source_sha256 per Primary Key:
+  ├─► [1B] Ordinary Text Extraction (extract/extractor.py, extract/relations.py)
+  │         • Reads up to 345 tables / 490 fields declared in config/extraction_schema.json (schema_version=3)
+  │         • Supports composite and string PKs; quarantines single-char quiz choices (exclude_single_char_jp)
+  │         • Table-scoped PRESERVE_LAST_KNOWN protects optional tables omitted on partial DB builds
+  │         • Computes source_sha256 per PK:
   │             - New PK            ──► status = UNTRANSLATED
   │             - Unchanged PK      ──► keep existing REVIEWED / APPROVED / GLOBAL
   │             - Changed JP text   ──► downgrade to STALE (preserves prior_en)
   │             - Disappeared PK    ──► presence_status = REMOVED (never hard-deleted)
-  │         • Ignores unmanaged manual PriconneRe-TL files (zero seed / zero legacy scan)
+  │         • Never reads or seeds unmanaged manual PriconneRe-TL files
   │
-  ├─► [1C] Canonical v3 Name Materialization (src/mimi/workpack/materialize.py)
-  │         • Fills unambiguous canonical character/entity names directly from glossary.json v3
-  │         • Defers manual-review names cleanly without blocking export
+  ├─► [1C] Canonical v4 Name, Shadow & Deterministic Literal Materialization (workpack/materialize.py, deterministic_rules.py)
+  │         • Materializes Glossary v4 unit names + Shadow names (<Unit> Shadow)
+  │         • Materializes 20,700+ repetitive whole-string patterns as O(1) REVIEWED literals (0 AI tokens)
   │
-  ├─► [1D] Global MasterDB Import (src/mimi/extract/global_masterdb.py) [optional auto_import_on_sync]
-  │         • Matches Live JP rows against Global 20230330 (redive_en_mask.db) by PK + sibling key_collapsed_sha
-  │         • Semantic Revamp Drift Gate: compares Live JP vs Archive JP 20230220
-  │             - Live JP != Archive JP ──► SKIP Global (row stays STALE/UNTRANSLATED for AI)
-  │             - Live JP == Archive JP ──► ACCEPT Global (origin = global_masterdb)
-  │         • Hard exclusions: character names (unit_data/unit_profile/unit_background/*_navi_comment/caravan_buddy.name),
-  │           skill_data.description, skill_action.*, event_story_detail.title (default)
-  │         • Lean import-then-swap for Crunchyroll spellings (e.g. Karyl -> Kyaru) with Global fallback
-  │         • Applies newline_strip.rhs_fields normalization at import time
+  ├─► [1D] Global MasterDB Import (extract/global_masterdb.py) [optional auto_import_on_sync]
+  │         • Matches Live JP rows against Global 20230330 by PK + global_column aliases + key_collapsed_sha siblings
+  │         • Semantic Revamp Drift Gate compares Live JP vs Archive JP 20230220
+  │         • Quality Filter v8 skips confirmed Global defects (12h/UTC times, bald navi popups, crushed ellipses,
+  │           question-mark placeholders, exclude_entries) and normalizes JP-gated variants ((Deremas)/(Christmas)/(Ooedo))
+  │         • Applies BossDesc Rev 4 formatting (boss_desc.py) and rhs_fields newline_strip atomically by key group
   │
-  └─► [1E] Skill Effects State Sync (src/mimi/skill/state.py)
-            • Validates 20-slot Kyouka MasterDB provenance (skill/provenance.py)
-            • Rebuilds all playable unit skill popups & folds verified constants upstream (Stage 3 below)
-            • Upgrades existing VERIFIED groups deterministically when safe (1-to-1 + .NET verified),
-              otherwise downgrades changed skills to STALE with prior_en and marks vanished groups removed=True
+  └─► [1E] Skill Effects State Sync (skill/state.py, skill/metadata.py)
+            • Validates 20-slot Kyouka MasterDB provenance + folds verified constant integers upstream
+            • Preserves VERIFIED legacy_whole entries untouched (0 double-injection)
+            • Auto-refreshes VERIFIED clause_v1 entries when jp_text_sha256 is unchanged and only facts_sha256
+              changed (balance patches): re-assembles via assemble_popup_v2 -> recompiles -> .NET verifies -> 0 LLM tokens!
 ```
 
-**Cold-Reset Continuity:** If `data/mimi.db` or `data/skill_effects/state.json` is deleted while `0_MasterDB/` already exists on disk, Mimi can bootstrap unchanged progress strictly from `0_MasterDB/` (`// mimi:sk` stamps and managed headers)—never from unmanaged manual files outside `0_MasterDB/`.
+**Cold-Reset Continuity:** If `data/mimi.db` or `data/skill_effects/state.json` is deleted while `0_MasterDB/` exists on disk, Mimi bootstraps unchanged progress strictly from verified Mimi-header files inside `0_MasterDB/` (`// mimi:sk=` and `// mimi:tr=` stamps).
 
 ---
 
-### Stage 2 — Whole-Popup Skill Effects & Upstream Constant-Folding Pipework
-Mimi never asks an LLM to write regexes. All regex synthesis, constant folding, collision separation, and `.NET` matching happen deterministically in Python + PowerShell/.NET:
+### Stage 2 — Script-Owned Skill Effects (`clauses_v2`) & Constant-Folding Pipework
+Mimi never asks an LLM to write regexes **or** to transcribe datamined cast times, durations, radii, ranges, or bullets:
 
 ```text
 master_cdb_derived.db (unit_skill_data, skill_data, skill_action, rf_skill_data)
   │
-  ├─► [2A] Provenance & Playable Inventory (skill/provenance.py, skill/inventory.py)
-  │         • Verifies 20 action slots (action_1..20) + optional RF chains (cycle-checked)
-  │         • Builds playable skill popups (2,452 READY_FOR_1B popups)
+  ├─► [2A] Playable Inventory & Dual-Form Assembly (skill/inventory.py, skill/assembly.py)
+  │         • Reads 20 action slots + cycle-checked RF chains (~2,467 READY_FOR_1B popups / 1,385 groups)
+  │         • Mirrors PriconneTLFixup.dll & PriconneSkillTLFixup.dll (zero-delimiter concat, U+3000 strip, retry form)
   │
-  ├─► [2B] Dual-Form Popup Assembly (skill/assembly.py)
-  │         • Mirrors verified CIL behavior of PriconneTLFixup.dll & PriconneSkillTLFixup.dll:
-  │             - Joins multi-action clauses with zero delimiter (String.Concat)
-  │             - Strips U+3000 fullwidth spaces
-  │             - Tracks both initial lookup form and LF-stripped retry form
+  ├─► [2B] Verified Metadata Extraction & Upstream Constant Folding (skill/metadata.py, skill/state.py)
+  │         • Folds verified zero-scale positive integer constants (action_type 10, 16, 38, 72, 96) with slot-precise overlap guard
+  │         • Extracts 34 action_type DURATIONs, 5 field RADIUSes, strict AoE target_range (0 < range < 2160, tcount > 1)
+  │         • Suppresses at=35 consume actions & >=180s mark sentinels while keeping timed marks & non-35 180s buffs
+  │         • Aligns shared-owner visible clauses by ordinal index (0..M-1), fixing shifted hidden slots; fails closed on
+  │           missing slots or action_type disagreements into structured disputes
+  │         • Computes split fingerprints: jp_text_sha256 (translation identity) vs facts_sha256 (metadata identity)
   │
-  ├─► [2C] Metadata Extraction & Upstream Constant Folding (skill/metadata.py, skill/state.py)
-  │         • Extracts cast_time, duration, radius, range, target, and action parameters
-  │         • Folds empirically verified non-scaling {0} constants into literal integers BEFORE grouping:
-  │             - action_type 10 (v3 == 0 -> v2)
-  │             - action_type 16, 38, 72, 96 (v2 == 0 -> v1)
-  │             - Guard: positive integers only (_verified_positive_int); excludes decimals (e.g. Miyako 30.1)
-  │         • Slot-Precise Overlap Guard:
-  │             - Unfolds a constant slot back to dynamic {0} ONLY if another popup shares the same
-  │               skeleton with a dynamic value at that exact slot
-  │         • Result: splits false shared collisions back into individual Units/<Unit>.txt so each
-  │           character preserves its own datamined cast_time / duration / radius
+  ├─► [2C] Pure-Stdlib Deterministic Assembly (ops/protocol.py, re-exported by skill/assembly.py)
+  │         • Translator receives clean ordered JP clauses only (ZERO cast/act/desc/omitted_disputed JSON on wire; -49.9% bytes)
+  │         • Translator replies per clause (@1.1, @1.2, ...) in neutral third-person English preserving {1}..{K}
+  │         • assemble_popup_v2() deterministically prepends Cast time: Xs., formats structural conditional headers (no ►,
+  │           no datamine tags), prefixes effect lines with ► , and appends (duration, radius, range) before trailing period
+  │           (honoring inspect_jp_duration() to distinguish X秒間 from 毎秒/X秒後/battle-clock conditions)
   │
-  ├─► [2D] Global Collision Indexing & Union-Find Grouping (skill/collisions.py, skill/state.py)
-  │         • Groups identical normalized templates into single-unit (Units/<Unit>.txt) vs
-  │           multi-unit shared (Z_Shared.txt) groups (1,372 active groups, 0 corpus-wide overlaps)
-  │         • Computes group_content_sha256 covering JP template + datamined metadata
-  │
-  └─► [2E] Compilation & Offline .NET Verification (skill/compiler.py, skill/dotnet.py)
-            • Translators work on flat placeholders {1}, {2}, ... with full DB metadata provided
-            • Compiler emits standard XUAT rules:
-                r:"^<escaped JP with (\d+) captures>$"=<unquoted EN with $1..$N>
-            • Single-process PowerShell/.NET runner (Base64 UTF-8, sentinel かな►％, 250ms timeout)
-              verifies Regex.Match + Match.Result parity on synthetic concrete inputs before acceptance
+  └─► [2D] Compilation & Offline .NET Verification (skill/compiler.py, skill/dotnet.py)
+            • Emits standard r:"^<escaped JP with (\d+) captures>$"=<unquoted EN with $1..$N>
+            • Single-process PowerShell/.NET runner (Base64 UTF-8, sentinel かな►％, 250 ms timeout) verifies exact parity
 ```
 
 ---
 
-### Stage 3 — Unified Scheduling, Privacy Projection & Worker Protocol v2 Pipework
-Designed to minimize both **wire tokens** (JSONL + flat map) and **multi-turn overhead** (Turn-0 self-contained prompt + fused `step`):
+### Stage 3 — Bounded Dispatch, Glossary v4 Offload & Lean Worker Protocol
+Designed to keep translator cognitive load minimal, avoid 18x context-compaction drift, and eliminate JSON escaping failures:
 
 ```text
 Delta Queue (mimi.db ordinary pending + skill_effects/state.json PENDING/STALE)
   │
-  ├─► [3A] Unit-Cohesive Scheduling (ops/auto_flow.py, workpack/splitter.py, skill/workflow.py)
-  │         • Automatic session target: ~250–300 entries (~3–5 characters) with unit-boundary soft_entry_limit
-  │         • Combines a character's ordinary packs AND skill_effects packs inside the same unified dispatch
-  │         • Explicit --unit <id1,id2,...> overrides default scheduling cleanly
-  │         • Pack-level bindings: 64-hex binding_sha256 + immutable generation (g0001, g0002, ...)
+  ├─► [3A] Bounded Per-Type Agent Budgets (ops/auto_flow.py, workpack/splitter.py)
+  │         • Default Agent job ceilings: 1,000 soft / 1,200 hard ordinary entries, 180 mixed / 200 skill-only groups,
+  │           120,000 JP chars / 2.5 MB packet bytes (override with --unlimited or --max-packs)
+  │         • Interleaves unit skill cohorts after each character cohort; explicit --unit dispatches requested units
   │
-  ├─► [3B] Manifest Verification & Canonical v3 Comment Voices (ops/manifest.py)
-  │         • Re-verifies snapshot binding, DB SHA-256, glossary SHA-256, and zero target drift
-  │         • Privacy projection strips private DB internals & sibling English from worker packets
-  │         • Agent-mode canonical v3 character_voices resolution (fail-closed):
-  │             - Active only when mode == "agent", profile == "v3-safe-external-1",
-  │               and resolved_glossary_path == <priconne_tl_root>/docs/glossary/glossary.json
-  │             - Unique owner check across db_ref.base_unit_id + db_ref.unit_ids (dual claims -> disabled)
-  │             - Reciprocal voice_id <-> entity_id + exclude_unit_ids checked on BOTH
-  │               primary_unit_id AND raw context_json.unit_id (owners.get(raw) == entry["id"])
-  │             - Marks ONLY unit_comments.description & room_unit_comments.description as voice=true
+  ├─► [3B] Glossary v4 Masking, Auto-Swap Projection & Speakers (glossary/, ops/manifest.py)
+  │         • Masks unambiguous character/nickname/honorific spans to [[1]], [[2]] with (M)/(F)/(PL)/(IT) legend tags
+  │         • Computes host-verified conflict-free swap_avoids (glossary/auto_swap.py) and prunes swapped avoids from wire
+  │         • Emits full active speaker profiles (["speakers", ...]) + card/scene/time/sib_en context
   │
-  └─► [3C] Isolated Job Directory & Worker Protocol v2 Loop (ops/agent_job.py, ops/protocol.py)
-            │
+  └─► [3C] Isolated Job Dir & Lean Block Protocol (ops/agent_job.py, ops/protocol.py)
             │  Job Dir (e.g. D:\Mimi\jobs\<run_id>\w01\):
-            │    ├── PROMPT.txt           (Self-contained Turn-0 instructions; zero README read needed)
-            │    ├── worker.py            (Standalone stdlib worker CLI; --dispatch-id guarded)
-            │    ├── packets/             (Frozen projected packets)
-            │    ├── results/             (Per-pack/entry checkpoints + .worker.counts.json)
-            │    └── _out.json            (Worker writes numbered answers here)
-            │
+            │    ├── AGENTS.md            (Protected, hashed job-local rules; launch via `codex --cd "<job_dir>"`)
+            │    ├── PROMPT.txt           (Lean Turn-0 prompt)
+            │    ├── worker.py            (Standalone stdlib CLI; zero mimi.* imports)
+            │    ├── packs/               (Frozen projected packets + disk-only compile_meta)
+            │    ├── results/             (Atomic per-entry checkpoints + clause_en + .worker.counts.json)
+            │    └── _out.txt             (Auto-unlinked on successful step; kept on exit 5 for 1-slot edit)
             ▼
-       ┌─► Turn 1: `py -3.12 worker.py batch`
-       │     Emits Compact JSON Lines (<= 12,000 UTF-8 bytes):
-       │       ["batch", "<token>", "<type>", <count>, <counts_summary>]
-       │       ["speaker", {"name":..., "calls_yuuki":..., "tone":..., "tl_guidance":...}]  (only if voice=true rows exist)
-       │       ["glossary", [...]]  (sliced to active entries in this window)
-       │       ["section", "<unit/cat>", {"table":..., "field":..., "strip_nl":..., "voice":...}]
-       │       [1, "<JP text>", {<only non-default overrides>}]
-       │       ...
-       │     Window caps:
-       │       • Ordinary:      <= 60 entries, <= 3,500 JP chars, <= 12 KB wire bytes
-       │       • Skill Effects: <= 14 entries (absorbs tail <= 2 in 1 window), <= 12 KB wire bytes
-       │
-       │   Worker writes `_out.json`:
-       │       {"batch": "<token>", "t": {"1": "<EN>", "2": "<EN>"}, "hold": {"3": "<reason>"}}
-       │
-       │   Turn 2+: `py -3.12 worker.py step _out.json` (Fused Save + Audit + Next Window)
-       │     1. Job hygiene check: rejects stray .py/.ps1/.bat scripts in job root
-       │     2. Crash-idempotent pending_batch tracking in .worker.counts.json
-       │     3. Built-in self-audit:
-       │          • Slot completeness, placeholder parity, tag nesting, JP/dummy/TL-note leaks
-       │          • Glossary v3 enforce="error" avoid rules (active on both ordinary & skill turns)
-       │          • Duplicate collapse guard & newline_strip alignment
-       │          • Live .NET Regex.Match / Match.Result check for skill_effects turns
-       │     4. On audit failure ──► rejects with exact slot errors (no partial corruption; worker fixes `_out.json`)
-       │     5. On audit pass    ──► saves checkpoints atomically and immediately streams the NEXT batch JSONL
-       └───── (loops until "Ready for collection", then Agent runs `mimi.bat auto-collect-apply`)
+       ┌─► Turn 1: `py -3.12 worker.py batch` (Compact JSONL <= 9,000 wire bytes + compaction-proof ["rule", ...])
+       │   Worker writes `_out.txt` (`@batch <hex>` / `@1` / `@2.1` / `@hold 3` / `@end`; JSON also supported)
+       │   Turn 2+: `py -3.12 worker.py step _out.txt`
+       │     • Decodes utf-8-sig, normalizes CRLF/CR -> LF, merges @N.K via assemble_popup_v2 before slot validation
+       │     • Applies single-pass JP-gated glossary auto_swap + scoped mechanical normalizer (bg_name, self's, seconds)
+       │     • Self-audits slots, exact per-slot token errors, placeholders, tags, JP/dummy/TL-note leaks, .NET skills
+       │     • On failure: preserves _out.txt with up to 15 exact-slot diagnostics (zero partial writes)
+       │     • On pass: commits atomic checkpoints, auto-unlinks _out.txt, streams NEXT batch + wire_kb advisory
+       └───── (continues past mid-job holds until rem=0, then runs `mimi.bat auto-collect-apply --dispatch-id <run>`)
 ```
 
 ---
 
 ### Stage 4 — Collection, Combined XUAT Export & Crash-Safe Undo Pipework
-Triggered via `mimi.bat` Option 2 or `mimi auto-collect-apply` (`src/mimi/ops/collector.py`, `src/mimi/xuat/exporter.py`, `src/mimi/xuat/archiver.py`):
+Triggered via `mimi.bat` Option 2 or `mimi auto-collect-apply`:
 
-```text
-Worker results/ checkpoints
-  │
-  ├─► [4A] Collect & Import (ops/collector.py, workpack/importer.py, skill/workflow.py)
-  │         • Re-verifies binding digests & 7-gate quality rules (validator.py, rhs_scanner.py)
-  │         • Supports partial-pack recovery (valid packs committed; failed/held items remain pending)
-  │         • Commits ordinary translations into data/mimi.db & skill answers into data/skill_effects/state.json
-  │         • Hard collection failure exits non-zero (exit 5) without proceeding to export
-  │
-  ├─► [4B] Ownership Routing & Deduplication (xuat/ownership.py, xuat/exporter.py)
-  │         • Single-unit ordinary + single-unit Skill Effects ──► 0_MasterDB/Units/<Unit>_<unit_id>.txt
-  │         • Multi-unit / cross-table shared text + shared Skill Effects ──► 0_MasterDB/Z_Shared.txt
-  │         • System / catalog tables ──► 0_MasterDB/<Category>.txt
-  │           (Caravan.txt incl. caravan_buddy, Talent.txt, Abyss.txt, Enemies.txt, Equipment.txt,
-  │            Items.txt, Furniture.txt, Quests.txt, Missions.txt, Emblems.txt, Tips.txt, Stories.txt, etc.)
-  │         • Suppresses sparse name-only unit files (units with only materialized names do not spawn empty files)
-  │
-  ├─► [4C] Formatting, newline_strip & Global-Only Attribution (xuat/codec.py, xuat/exporter.py)
-  │         • Escapes raw tabs (\t) and control characters safely (zero stray left indentation)
-  │         • Applies config newline_strip independently:
-  │             - lhs_fields (default []): strips \n from JP key
-  │             - rhs_fields (default [unit_data.comment, room_unit_comments.description]):
-  │               collapses \n to spaces for clean game word-wrap
-  │         • Global-only attribution comments:
-  │             - Orders non-Global entries first in each section, followed by one full-line
-  │               `// (global_master.db_20230330)` header before Global entries
-  │             - Zero `// (mimi)`, `// (human)`, or `// (glossary_v3)` tags; zero inline `//`
-  │         • Emits `// mimi:sk=<group_id>:<digest>` stamps above compiled skill regexes for cold bootstrap
-  │
-  └─► [4D] Write-Ahead Apply, Drift Guard & LIFO Undo (xuat/archiver.py)
-            • Pre-apply drift guard distinguishes missing vs. manually modified files in 0_MasterDB/
-              (use `--reconcile-missing` when managed files were deleted on disk)
-            • Writes 2-hash write-ahead manifest to data/archive/<run_id>/ BEFORE mutating 0_MasterDB/
-            • Never touches files outside 0_MasterDB/ (retire_duplicates="none" in auto-flow)
-            • Crash recovery: `mimi undo --recover` (deterministic 2-hash rollback, exit 5 recovery)
-            • Rollback: `mimi undo --latest` (100% glossary-independent LIFO restore)
-```
+1. **Collect & Persist (`ops/collector.py`, `workpack/importer.py`, `skill/workflow.py`):** Verifies frozen input digests (including `AGENTS.md`), runs 7-Gate validation + group-atomic BossDesc Rev 4 formatting (`format_boss_description_en()`), persists ordinary rows into `mimi.db` and verified `(en_text, clause_en, assembly_mode="clause_v1")` into `state.json`, then runs a post-collect `materialize_literals()` sweep.
+2. **Ownership & Compilation (`xuat/ownership.py`, `xuat/patterns.py`, `xuat/exporter.py`):**
+   - Routes unit-owned literals + skill rules into `0_MasterDB/Units/<Unit>_<id>.txt`, shared items into `0_MasterDB/Z_Shared.txt`, and domain tables into dedicated `<Category>.txt` files (including enemy-only `skill_data` -> `Enemies.txt`).
+   - Expands enemy `【スキル{0}】` -> `１..４` as `O(1)` literals (`BOSS_DESC_NEWLINE_PROTECTED_FIELDS` protected from `newline_strip`).
+   - Compiles non-skill `{0}`/`{1}` runtime templates into specificity-ordered `r:`/`sr:` rules stamped with `// mimi:tr=`.
+   - Emits full-line `// (global_master.db_20230330)` headers ONLY for Global entries (ordered after non-Global entries).
+3. **Write-Ahead Apply & LIFO Undo (`xuat/archiver.py`):** Pre-apply drift guard distinguishes missing vs. manually edited managed files (`--reconcile-missing` recreates missing files while still blocking overwrite of manual edits), writes 2-hash manifest to `data/archive/<run_id>/`, and supports glossary-independent `mimi undo --latest` / `mimi undo --recover`.
 
 ---
 
-## 3. Live-Service Patch Delta Pipework (Future-Proofing)
-
-When Cygames ships a game update (`6★` ascension, new Unique Equipment, new unit, or skill balance revamp):
+## 3. Live-Service Patch Delta Pipework
 
 | Game Update Event | Ordinary DB (`data/mimi.db`) | Global Importer (`20230330` + `20230220`) | Skill Effects (`state.json`) | AI Token Cost |
 | :--- | :--- | :--- | :--- | :--- |
-| **Unchanged old character** | `source_sha256` matches -> skipped | Preserved as `global_masterdb` | `group_id` + `group_content_sha256` match -> skipped | **0 tokens** |
-| **Brand new character / table row** | Inserted as `UNTRANSLATED` | Not in `20230330` -> skipped | New `group_id` inserted as `PENDING` | **Only new rows** |
-| **Revamped old text (e.g., `unit_data.comment` or boss mechanic)** | `source_sha256` changed -> `STALE` (+ `prior_en`) | Live JP != Archive JP `20230220` -> **drift-skipped** (never overwritten with stale 2023 EN) | — | **Only changed rows** |
-| **Skill balance patch (metadata only, e.g., duration/cast time)** | — | Excluded from Global | Same `group_id`, new `group_content_sha256` -> `STALE` (+ `prior_en`) | **Only changed skill** |
-| **Skill revamp (JP wording or folded constant changed)** | — | Excluded from Global | Old `group_id` marked `removed=True` (pruned from `.txt`); new `group_id` enters as `STALE` (+ `prior_en`) | **Only revamped skill** |
+| **Unchanged row/character** | `source_sha256` matches -> skipped | Preserved as `global_masterdb` | `group_id` + hash match -> skipped | **0 tokens** |
+| **New repetitive row (Shard/Blueprint/Mission/Shadow/etc.)** | Materialized deterministically by `deterministic_rules.py` | Skipped where materialized/excluded | — | **0 tokens** |
+| **Brand new character / unique text** | Inserted as `UNTRANSLATED` | Not in `20230330` -> skipped | New `group_id` enters as `PENDING` (`clauses_v2`) | **Only new rows** |
+| **Revamped old ordinary text** | `source_sha256` changed -> `STALE` (+ `prior_en`) | Live JP != Archive JP `20230220` -> **drift-skipped** | — | **Only changed rows** |
+| **Skill balance patch (cast time / duration / radius / range only)** | — | Excluded from Global | `clause_v1`: `jp_text_sha256` unchanged -> auto re-assembled & `.NET` verified (`VERIFIED`)! *(Legacy `legacy_whole` -> `STALE`.)* | **0 tokens** (`clause_v1`) |
+| **Skill revamp (JP wording or folded constant changed)** | — | Excluded from Global | Old `group_id` marked `removed=True`; new `group_id` enters as `STALE` (+ sanitized `prior_en`) | **Only revamped skill** |
