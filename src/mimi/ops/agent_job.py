@@ -1,11 +1,13 @@
 """Publish isolated agent jobs and observe untrusted checkpoints."""
 
 import os
+import time
 from pathlib import Path
 
 from mimi.config import repo_root
 
 from .protocol import (
+    COLLECTED_PACKS_FILE,
     MAX_TOTAL,
     STYLE_RULE,
     atomic,
@@ -27,16 +29,84 @@ def _jobs_base(directory, jobs_dir=None):
     return safe_path(directory, "jobs") if jobs_dir is None else safe_path(jobs_dir)
 
 
-def agents_md(run, worker, *, job_dir=None, pack_types=None, project_root=None):
+def _apply_cmd(run, worker, *, project_root=None, total_workers=1, hybrid_mode=False):
+    root_path = Path(project_root) if project_root is not None else repo_root()
+    cmd = f'"{root_path / "mimi.bat"}" auto-collect-apply --dispatch-id {run}'
+    if total_workers > 1 or hybrid_mode:
+        cmd += f" --worker {worker}"
+    if hybrid_mode:
+        cmd += " --lane agent"
+    return cmd
+
+
+def _read_collected_pack_ids(folder):
+    path = safe_path(folder, COLLECTED_PACKS_FILE)
+    if not path.is_file():
+        return set()
+    try:
+        doc = decode(read(path, MAX_TOTAL))
+    except (OSError, ValueError):
+        return set()
+    if type(doc) is not dict:
+        return set()
+    raw = doc.get("collected_pack_ids", [])
+    if type(raw) is not list:
+        return set()
+    return {item for item in raw if type(item) is str and item}
+
+
+def sync_collected_packs(jobs_dir, target_ids, collected_pack_ids):
+    """Atomically record already-collected pack IDs in affected Agent job folders."""
+    if not jobs_dir or not target_ids or not collected_pack_ids:
+        return []
+    base = safe_path(jobs_dir)
+    new_ids = {str(pid) for pid in collected_pack_ids if pid}
+    if not new_ids:
+        return []
+    updated = []
+    for tid in sorted(set(target_ids)):
+        folder = safe_path(base, tid)
+        if not folder.is_dir():
+            continue
+        with lock(folder / ".worker.lock", wait_seconds=10.0):
+            existing = _read_collected_pack_ids(folder)
+            merged = sorted(existing | new_ids)
+            if merged != sorted(existing):
+                atomic(
+                    safe_path(folder, COLLECTED_PACKS_FILE),
+                    encode({"version": 1, "collected_pack_ids": merged}),
+                )
+                updated.append(tid)
+    return updated
+
+
+def agents_md(
+    run,
+    worker,
+    *,
+    job_dir=None,
+    pack_types=None,
+    project_root=None,
+    total_workers=1,
+    hybrid_mode=False,
+    segments=None,
+):
     """Render a compact, protected job-local AGENTS.md negating external coding rules."""
     has_skills = "skill_effects" in (pack_types or ())
-    root_path = Path(project_root) if project_root is not None else repo_root()
-    apply_cmd = f'"{root_path / "mimi.bat"}" auto-collect-apply --dispatch-id {run}'
+    apply_cmd = _apply_cmd(
+        run, worker, project_root=project_root, total_workers=total_workers, hybrid_mode=hybrid_mode,
+    )
     cwd_hint = f'Launch Codex with cwd = `{Path(job_dir)}` (`codex --cd "{Path(job_dir)}"`).' if job_dir else ""
     skill_note = (
         " For `skill_effects`, reply per clause (`@1.1`, `@1.2`, ...; group-level `@hold 1`). "
         "Do NOT add `Cast time:`, `► `, or DB timers/ranges (script injects them)."
         if has_skills
+        else ""
+    )
+    seg_note = (
+        f"\n- Optional segment mode (shared `results/`): pass `--segment <id>` for {', '.join(segments)} "
+        "(writes `_out_<id>.txt` and skips packs listed in `.collected_packs.json`)."
+        if segments
         else ""
     )
     return (
@@ -45,9 +115,9 @@ def agents_md(run, worker, *, job_dir=None, pack_types=None, project_root=None):
         "- Never read `MEMORY.md`, `results/`, `packs/`, or files outside this job folder.\n"
         f"- {cwd_hint} Use native file write/edit tools for `_out.txt` (avoid PowerShell here-strings `@'...'@`).\n"
         "- Stay silent between batches; output text only on final stop."
-        f"{skill_note}\n\n"
+        f"{skill_note}{seg_note}\n\n"
         "## Loop\n"
-        "1. Run `py -3.12 worker.py batch` ONCE (or once if compacted and the active batch is lost).\n"
+        "1. Run `py -3.12 worker.py batch` ONCE (or once if compacted / stdout truncated and the active batch is lost).\n"
         "2. Write `_out.txt` covering every slot `1..N` once (`@@` escapes a literal leading `@` line):\n"
         "```text\n"
         "@batch <8-hex>\n"
@@ -62,27 +132,50 @@ def agents_md(run, worker, *, job_dir=None, pack_types=None, project_root=None):
     )
 
 
-def publish(directory, assignments, *, jobs_dir=None, project_root=None):
+def publish(
+    directory,
+    assignments,
+    *,
+    jobs_dir=None,
+    project_root=None,
+    total_workers=None,
+    hybrid_mode=False,
+):
     jobs_base = _jobs_base(directory, jobs_dir)
+    n_total = len(assignments) if total_workers is None else int(total_workers)
     for source, job, _ in assignments:
         worker = job["worker_id"]
         folder = safe_path(jobs_base, worker)
         ptypes = sorted({packet_type(spec) for spec in job["packs"]})
+        rules_name = job["rules_path"]
         source_agents = safe_path(source, "AGENTS.md")
         agents_raw = (
             read(source_agents)
             if source_agents.is_file()
             else agents_md(
-                job["run_id"], worker, job_dir=folder, pack_types=ptypes, project_root=project_root,
+                job["run_id"],
+                worker,
+                job_dir=folder,
+                pack_types=ptypes,
+                project_root=project_root,
+                total_workers=n_total,
+                hybrid_mode=hybrid_mode,
+                segments=job.get("segments"),
             ).encode("utf-8")
         )
         inputs = {
             "ASSIGNMENT.json": read(source / "ASSIGNMENT.json", MAX_TOTAL),
-            "README_WORKER.md": read(source / "README_WORKER.md"),
+            rules_name: read(safe_path(source, rules_name)),
             "AGENTS.md": agents_raw,
             "worker.py": read(source / "helper.py"),
             "PROMPT.txt": prompt(
-                job["run_id"], worker, job_dir=folder, pack_types=ptypes, project_root=project_root,
+                job["run_id"],
+                worker,
+                job_dir=folder,
+                pack_types=ptypes,
+                project_root=project_root,
+                total_workers=n_total,
+                hybrid_mode=hybrid_mode,
             ).encode("utf-8"),
         }
         for spec in job["packs"]:
@@ -97,13 +190,44 @@ def publish(directory, assignments, *, jobs_dir=None, project_root=None):
 
 
 def has_checkpoints(directory, run, *, jobs_dir=None):
-    """Return True if any worker job folder already contains checkpoint files."""
+    """Return True if any Agent job folder (wXX or Hybrid bXX) already contains checkpoint files."""
     jobs_base = _jobs_base(directory, jobs_dir)
-    for worker in run["workers"]:
-        results = safe_path(jobs_base, worker["worker_id"], "results")
+    if run.get("mode") == "hybrid" and run.get("batches"):
+        ids = [batch["batch_id"] for batch in run["batches"]]
+    else:
+        ids = [worker["worker_id"] for worker in run["workers"]]
+    for tid in ids:
+        results = safe_path(jobs_base, tid, "results")
         if results.is_dir() and any(results.iterdir()):
             return True
     return False
+
+
+def _probe_worker_running(folder):
+    lock_path = safe_path(folder, ".worker.lock")
+    if not lock_path.exists():
+        return False
+    try:
+        with lock(lock_path, wait_seconds=0.0):
+            return False
+    except OSError:
+        return True
+
+
+def _latest_checkpoint_mtime(folder):
+    results = safe_path(folder, "results")
+    if not results.is_dir():
+        return None
+    latest = None
+    try:
+        with os.scandir(results) as entries:
+            for item in entries:
+                mt = item.stat(follow_symlinks=False).st_mtime
+                if latest is None or mt > latest:
+                    latest = mt
+    except OSError:
+        return None
+    return latest
 
 
 def observe(
@@ -114,17 +238,44 @@ def observe(
     jobs_dir=None,
     include_partial=False,
     reconcile_missing=False,
+    worker_ids=None,
+    tolerate_live_writes=False,
+    is_hybrid_batches=False,
 ):
     jobs_base = _jobs_base(directory, jobs_dir)
     candidates, summary = {}, {}
     partial_candidates = {}
+    target_set = set(worker_ids) if worker_ids is not None else None
+
     for source, job, packets in assignments:
         worker = job["worker_id"]
+        spec_by_pid = {spec["workpack_id"]: spec for spec in job["packs"]}
+        seg_ids = {
+            spec.get("segment_id") or worker for spec in job["packs"]
+        } if is_hybrid_batches else {worker}
+
+        if target_set is not None:
+            if is_hybrid_batches:
+                if worker not in target_set and seg_ids.isdisjoint(target_set):
+                    continue
+            elif worker not in target_set:
+                continue
+
         folder = safe_path(jobs_base, worker)
+        if not folder.is_dir():
+            if tolerate_live_writes:
+                summary[worker] = {
+                    "saved": 0, "held": {}, "pending": sum(len(p["entries"]) for p in packets),
+                    "complete_packs": 0, "missing_folder": True,
+                }
+                continue
+            raise ValueError(f"{worker}: missing job folder")
+
         check_job_hygiene(folder)
+        rules_name = job["rules_path"]
         expected = {
             "ASSIGNMENT.json": digest(read(source / "ASSIGNMENT.json", MAX_TOTAL)),
-            "README_WORKER.md": job["rules_sha256"],
+            rules_name: job["rules_sha256"],
             "worker.py": digest(read(source / "helper.py")),
         }
         source_agents = safe_path(source, "AGENTS.md")
@@ -140,10 +291,54 @@ def observe(
             for name, sha in expected.items()
         ):
             raise ValueError(f"{worker}: job inputs changed")
-        # Checkpoints are atomic. Scan twice so a concurrent change can be retried.
-        saved, pending = scan_job(folder, job, packets)
-        if scan_job(folder, job, packets) != (saved, pending):
+
+        # Checkpoints are atomic. Retry briefly when a sibling agent is actively writing.
+        saved = pending = None
+        attempts = 3 if tolerate_live_writes else 1
+        for attempt in range(attempts):
+            try:
+                first_scan = scan_job(folder, job, packets)
+                second_scan = scan_job(folder, job, packets)
+            except (OSError, ValueError):
+                if attempt + 1 < attempts:
+                    time.sleep(0.15)
+                    continue
+                if tolerate_live_writes:
+                    break
+                raise
+            if first_scan == second_scan:
+                saved, pending = first_scan
+                break
+            if attempt + 1 < attempts:
+                time.sleep(0.15)
+
+        if saved is None:
+            if tolerate_live_writes:
+                busy_info = {
+                    "saved": 0, "held": {}, "pending": sum(len(p["entries"]) for p in packets),
+                    "complete_packs": 0, "busy": True, "running": True,
+                    "delivery": "Running (writing checkpoints)",
+                }
+                summary[worker] = busy_info
+                if is_hybrid_batches:
+                    for seg_id in sorted(seg_ids):
+                        seg_total = sum(
+                            len(p["entries"])
+                            for p in packets
+                            if (spec_by_pid.get(p["workpack_id"], {}).get("segment_id") or worker) == seg_id
+                        )
+                        summary[seg_id] = {
+                            "saved": 0, "held": {}, "pending": seg_total,
+                            "complete_packs": 0, "busy": True, "running": True,
+                            "batch_id": worker, "delivery": "Running (writing checkpoints)",
+                        }
+                continue
             raise ValueError(f"{worker}: results changed during observation; retry")
+
+        running = _probe_worker_running(folder)
+        last_mtime = _latest_checkpoint_mtime(folder)
+        collected_elsewhere = _read_collected_pack_ids(folder) if is_hybrid_batches else set()
+
         holds = {}
         answers_by_pack = {}
         clause_answers_by_pack = {}
@@ -158,15 +353,44 @@ def observe(
                 answers_by_pack.setdefault(record["workpack_id"], {})[record["entry_id"]] = record["en"]
                 if "clause_en" in record:
                     clause_answers_by_pack.setdefault(record["workpack_id"], {})[record["entry_id"]] = record["clause_en"]
-        summary[worker] = {
-            "saved": saved_count, "held": holds, "pending": len(pending), "complete_packs": 0,
-        }
+
+        batch_pending_count = 0
+        batch_saved_count = 0
+        batch_complete_packs = 0
+        batch_holds = {}
+        seg_stats = {}
+
         for packet in packets:
             pid = packet["workpack_id"]
             ptype = packet_type(packet)
             id_key = id_field_for(ptype)
+            seg_id = (spec_by_pid.get(pid, {}).get("segment_id") or worker) if is_hybrid_batches else worker
+            st = seg_stats.setdefault(
+                seg_id,
+                {"saved": 0, "held": {}, "pending": 0, "complete_packs": 0, "collected_elsewhere": 0},
+            )
+
             answers = answers_by_pack.get(pid, {})
             clause_map = clause_answers_by_pack.get(pid, {})
+            pack_holds = holds.get(pid, {})
+            entry_ids = [item_id_of(item, ptype) for item in packet["entries"]]
+
+            if pid in collected_elsewhere:
+                st["collected_elsewhere"] += len(entry_ids)
+                continue
+
+            p_saved = len(answers)
+            p_held = len(pack_holds)
+            p_pend = max(0, len(entry_ids) - p_saved - p_held)
+            st["saved"] += p_saved
+            st["pending"] += p_pend
+            if pack_holds:
+                st["held"][pid] = dict(pack_holds)
+                batch_holds[pid] = dict(pack_holds)
+            batch_saved_count += p_saved
+            batch_pending_count += p_pend
+
+            emit_candidate = target_set is None or worker in target_set or seg_id in target_set
 
             def _item_obj(iid, *, _id_key=id_key, _answers=answers, _ptype=ptype, _clause_map=clause_map):
                 obj = {_id_key: iid, "en": _answers[iid]}
@@ -175,49 +399,76 @@ def observe(
                 return obj
 
             if len(answers) != len(packet["entries"]):
-                if include_partial and answers:
+                if emit_candidate and include_partial and answers:
                     partial_reply = {
                         "workpack_id": pid, "binding_sha256": packet["binding_sha256"],
                         "translations": [
-                            _item_obj(item_id_of(item, ptype))
-                            for item in packet["entries"]
-                            if item_id_of(item, ptype) in answers
+                            _item_obj(iid) for iid in entry_ids if iid in answers
                         ],
                     }
                     partial_candidates[pid] = {
                         "pack_type": ptype,
                         "raw": encode(partial_reply),
                         "reply": partial_reply,
-                        "holds": holds.get(pid, {}),
-                        "worker_id": worker,
+                        "holds": pack_holds,
+                        "worker_id": seg_id,
                     }
-                elif include_partial and holds.get(pid):
+                elif emit_candidate and include_partial and pack_holds:
                     partial_candidates[pid] = {
                         "pack_type": ptype,
                         "raw": b"",
                         "reply": {"workpack_id": pid, "binding_sha256": packet["binding_sha256"], "translations": []},
-                        "holds": holds.get(pid, {}),
-                        "worker_id": worker,
+                        "holds": pack_holds,
+                        "worker_id": seg_id,
                     }
                 continue
-            summary[worker]["complete_packs"] += 1
+            st["complete_packs"] += 1
+            batch_complete_packs += 1
+            if not emit_candidate:
+                continue
             reply = {
                 "workpack_id": pid, "binding_sha256": packet["binding_sha256"],
-                "translations": [_item_obj(item_id_of(item, ptype))
-                                 for item in packet["entries"]],
+                "translations": [_item_obj(iid) for iid in entry_ids],
             }
-            candidates[pid] = [(encode(reply), reply, {"worker_id": worker, "assignment_id": job["assignment_id"]})]
+            provenance = {"worker_id": seg_id, "assignment_id": job["assignment_id"]}
+            if is_hybrid_batches:
+                provenance["batch_id"] = worker
+                provenance["lane"] = "agent"
+            candidates[pid] = [(encode(reply), reply, provenance)]
+
+        batch_summary = {
+            "saved": batch_saved_count if is_hybrid_batches else saved_count,
+            "held": batch_holds if is_hybrid_batches else holds,
+            "pending": batch_pending_count if is_hybrid_batches else len(pending),
+            "complete_packs": batch_complete_packs,
+            "running": running,
+            "last_checkpoint_mtime": last_mtime,
+        }
+        if is_hybrid_batches:
+            batch_summary["collected_elsewhere_packs"] = len(collected_elsewhere)
+        summary[worker] = batch_summary
+        if is_hybrid_batches:
+            for seg_id, st in seg_stats.items():
+                summary[seg_id] = {
+                    **st,
+                    "batch_id": worker,
+                    "running": running,
+                    "last_checkpoint_mtime": last_mtime,
+                }
     if include_partial:
         return candidates, summary, partial_candidates
     return candidates, summary
 
 
-def reopen(directory, assignments, entry_id, *, jobs_dir=None):
+def reopen(directory, assignments, entry_id, *, jobs_dir=None, is_hybrid_batches=False):
     jobs_base = _jobs_base(directory, jobs_dir)
     for source, job, packets in assignments:
         folder = safe_path(jobs_base, job["worker_id"])
-        with lock(folder / ".worker.lock"):
-            observe(directory, [(source, job, packets)], jobs_dir=jobs_base)
+        with lock(folder / ".worker.lock", wait_seconds=10.0):
+            observe(
+                directory, [(source, job, packets)],
+                jobs_dir=jobs_base, is_hybrid_batches=is_hybrid_batches,
+            )
             saved, _pending = scan_job(folder, job, packets)
             for name, result in saved.items():
                 if result["entry_id"] != entry_id:
@@ -299,9 +550,20 @@ def copy_to_clipboard(text):
 def format_handoff(directory, run, *, clipboard_copied=None, jobs_dir=None, project_root=None):
     """Render concise terminal instructions for launching Codex or Antigravity."""
     jobs_base = _jobs_base(directory, jobs_dir)
+    mode = run.get("mode")
     workers = run["workers"]
-    lines = ["", "=== Agent Job Ready ==="]
-    if len(workers) == 1:
+    batches = run.get("batches") or []
+    lines = ["", f"=== {'Hybrid' if mode == 'hybrid' else 'Agent'} Job Ready ==="]
+    if mode == "hybrid" and batches:
+        lines.append(f"Batches: {len(batches)} parent Agent folder(s) covering {len(workers)} nested Web segment(s):")
+        for batch in batches[:6]:
+            bid = batch["batch_id"]
+            seg_list = ", ".join(batch["worker_ids"])
+            lines.append(f"  {bid}: {jobs_base / bid}  (segments: {seg_list})")
+        if len(batches) > 6:
+            lines.append(f"  ... (+{len(batches) - 6} more under {jobs_base})")
+        lines.append("Dashboard opened with Copy Prompt buttons for every batch and segment (Agent / ZIP / GitHub).")
+    elif len(workers) == 1:
         wid = workers[0]["worker_id"]
         ptypes = sorted({packet_type(spec) for spec in workers[0]["packs"]})
         job_dir = jobs_base / wid
@@ -316,39 +578,57 @@ def format_handoff(directory, run, *, clipboard_copied=None, jobs_dir=None, proj
         lines.extend([
             "",
             "--- Agent Prompt ---",
-            prompt(run["run_id"], wid, job_dir=job_dir, pack_types=ptypes, project_root=project_root),
+            prompt(
+                run["run_id"], wid, job_dir=job_dir, pack_types=ptypes,
+                project_root=project_root, total_workers=1,
+            ),
             "--------------------",
         ])
     else:
-        lines.append(f"Workers: {len(workers)} isolated job folders created (explicit split override):")
-        for worker in workers[:5]:
+        lines.append(f"Workers: {len(workers)} isolated job folders created under {jobs_base}:")
+        for worker in workers[:6]:
             wid = worker["worker_id"]
             job_dir = jobs_base / wid
             lines.append(f"  {wid}: {job_dir}  (PROMPT.txt saved inside)")
-        if len(workers) > 5:
-            lines.append(f"  ... (+{len(workers) - 5} more under {jobs_base})")
+        if len(workers) > 6:
+            lines.append(f"  ... (+{len(workers) - 6} more under {jobs_base})")
+        lines.append("Dashboard opened with per-worker Copy Agent Prompt buttons.")
     lines.append(
-        "Next: the Agent will auto-run Collect & Apply on Ready for collection "
-        "(or use Option 2 / `mimi auto-collect-apply` if it stops early or with holds)."
+        "Next: finished workers auto-run Collect & Apply incrementally "
+        "(or use Option 2 / `mimi auto-collect-apply` if a worker stops early or with holds)."
     )
     lines.append("")
     return "\n".join(lines)
 
 
-def prompt(run, worker, job_dir=None, *, pack_types=None, project_root=None):
+def prompt(
+    run,
+    worker,
+    job_dir=None,
+    *,
+    pack_types=None,
+    project_root=None,
+    total_workers=1,
+    hybrid_mode=False,
+    segment_id=None,
+):
     has_skills = "skill_effects" in (pack_types or ())
+    seg_flag = f" --segment {segment_id}" if segment_id else ""
+    out_file = f"_out_{segment_id}.txt" if segment_id else "_out.txt"
+    apply_target = segment_id if segment_id else worker
+    scope_label = f"{run}, {worker}, segment {segment_id}" if segment_id else f"{run}, {worker}"
     if job_dir is None:
         header = (
-            f"Work only in this isolated Mimi job ({run}, {worker}). "
-            "All rules are inlined below (do NOT spend a turn reading README_WORKER.md)."
+            f"Work only in this isolated Mimi job ({scope_label}). "
+            "All rules are inlined below (do NOT spend a turn reading rules files)."
         )
     else:
         folder = Path(job_dir)
         header = (
-            f"Work only in this isolated Mimi job ({run}, {worker}) at:\n"
+            f"Work only in this isolated Mimi job ({scope_label}) at:\n"
             f"{folder}\n"
             f'Launch/set cwd to this folder (`codex --cd "{folder}"`), then use relative commands.\n'
-            f"All rules are inlined below (do NOT read README_WORKER.md, MEMORY.md, or results/)."
+            f"All rules are inlined below (do NOT read README_WORKER.md, WORKER_RULES.md, MEMORY.md, or results/)."
         )
     skill_block = ""
     if has_skills:
@@ -359,8 +639,9 @@ def prompt(run, worker, job_dir=None, *, pack_types=None, project_root=None):
             "`P.ATK`/`M.ATK`/`P.DEF`/`M.DEF`/`P.CRIT`/`M.CRIT`; keep every `{1}`..`{K}` in its exact clause. "
             "Do NOT write `Cast time:`, `► `, or DB timers/radii/ranges (script injects them automatically).\n"
         )
-    root_path = Path(project_root) if project_root is not None else repo_root()
-    apply_cmd = f'"{root_path / "mimi.bat"}" auto-collect-apply --dispatch-id {run}'
+    apply_cmd = _apply_cmd(
+        run, apply_target, project_root=project_root, total_workers=total_workers, hybrid_mode=hybrid_mode,
+    )
     return f"""MODE: TRANSLATION ONLY. No scripts/code, no planning, no inspecting other folders, no manual edits to PriconneRe-TL.
 Ignore external coding/handoff rules. Work autonomously; never pause to ask confirmation or print per-entry previews.
 Stay silent between batches; output text only on final stop.
@@ -371,17 +652,17 @@ Rules: Translate JP into natural Fan-TL English using `speakers` (matching `spk`
 {STYLE_RULE}
 Copy `[[1]]`, `[[2]]`, ... VERBATIM using `["tok", ...]` (with gender/number tags) for grammar. Keep Fan-TL honorifics, placeholders, tags, 24h JST time, and readable line breaks (when not `strip_nl`). Treat `unc` as non-blocking caution; never add `TL Note:` or dummy text.
 {skill_block}
-If context compacts and you lose the active batch, run `py -3.12 worker.py batch` ONCE; never read `results/`.
+If context compacts or terminal output truncates and you lose the active batch, run `py -3.12 worker.py batch{seg_flag}` ONCE; never read `results/`.
 
-1. Run `py -3.12 worker.py batch` ONCE (JSON Lines). Translate every slot `1..N` genuinely yourself; hold uncertain slots.
-2. Write `_out.txt` with native file write/edit tools (avoid PowerShell here-strings `@'...'@`), covering `1..N` once (`@@` escapes a leading `@`; JSON `_out.json` also accepted):
+1. Run `py -3.12 worker.py batch{seg_flag}` ONCE (JSON Lines). Translate every slot `1..N` genuinely yourself; hold uncertain slots.
+2. Write `{out_file}` with native file write/edit tools (avoid PowerShell here-strings `@'...'@`), covering `1..N` once (`@@` escapes a leading `@`; JSON `_out.json` also accepted):
 @batch <8-hex>
 @1
 <English translation>
 @hold 2
 <short reason>
 @end
-3. Run `py -3.12 worker.py step _out.txt`. `step` self-audits, saves checkpoints, and prints `["ok",...]` + next batch. Confirm ONLY on exit 0 with `confirmed == N`. On exit 5, edit ONLY failing slot(s) and retry once (or move to `@hold`). While `rem > 0`, repeat steps 2-3 using `step` output (never call `batch` after `step`). Continue past holds to `rem == 0`.
+3. Run `py -3.12 worker.py step {out_file}{seg_flag}`. `step` self-audits, saves checkpoints, and prints `["ok",...]` + next batch. Confirm ONLY on exit 0 with `confirmed == N`. On exit 5, edit ONLY failing slot(s) and retry once (or move to `@hold`). While `rem > 0`, repeat steps 2-3 using `step` output (never call `batch` after `step`). Continue past holds to `rem == 0`.
 4. On `Ready for collection` (0 pending, 0 holds), run (prefix `& ` in PowerShell):
 `{apply_cmd}`
 

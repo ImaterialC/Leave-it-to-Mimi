@@ -4,22 +4,102 @@ import json
 from pathlib import Path
 from sqlite3 import Error as SQLiteError
 from tempfile import TemporaryDirectory
+from typing import Any
 
 from mimi.db.readonly_snapshot import open_workspace_readonly
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.progress import ProgressReporter
+from mimi.skill.assembly import assemble_popup_v2
 from mimi.skill.state import load_skill_state, skill_state_path
 from mimi.skill.workflow import commit_skill_answers
 from mimi.workpack.binding import compute_binding_sha256
 from mimi.workpack.importer import import_responses
 
 from . import agent_job, github, zip_bundle
-from .manifest import agent_jobs_run_dir, binding, current, frozen_worker, root, target_state
+from .manifest import (
+    agent_jobs_run_dir,
+    binding,
+    current,
+    frozen_batch,
+    frozen_worker,
+    root,
+    target_state,
+)
 from .protocol import VERSION, decode, digest, packet_type, response_digest
 
 
 def assignments(directory, manifest):
     return [frozen_worker(directory, worker) for worker in manifest["workers"]]
+
+
+def batch_assignments(directory, manifest):
+    return [frozen_batch(directory, batch) for batch in (manifest.get("batches") or ())]
+
+
+def expand_worker_filter(manifest, requested_ids):
+    """Expand parent batch IDs (b01) to their child segment IDs (w01..w04)."""
+    if not requested_ids:
+        return None, None
+    batches = {b["batch_id"]: list(b["worker_ids"]) for b in (manifest.get("batches") or ())}
+    known_workers = {w["worker_id"] for w in manifest["workers"]}
+    seg_ids = set()
+    batch_ids = set()
+    for raw in requested_ids:
+        tid = str(raw).strip()
+        if tid in batches:
+            batch_ids.add(tid)
+            seg_ids.update(batches[tid])
+        elif tid in known_workers:
+            seg_ids.add(tid)
+            for bid, wids in batches.items():
+                if tid in wids:
+                    batch_ids.add(bid)
+        else:
+            raise ValueError(f"Unknown worker or batch ID: {tid!r}")
+    return seg_ids, (batch_ids or None)
+
+
+def _merge_hybrid_progress(manifest, target_segs, agent_prog, zip_prog, gh_prog, busy_batches):
+    merged = {}
+    batch_by_seg = {w["worker_id"]: w.get("batch_id") for w in manifest["workers"]}
+    for bid, info in agent_prog.items():
+        if bid.startswith("b"):
+            merged[bid] = dict(info)
+    for worker in manifest["workers"]:
+        wid = worker["worker_id"]
+        if target_segs is not None and wid not in target_segs:
+            continue
+        lanes_status = {}
+        ap = agent_prog.get(wid)
+        zp = zip_prog.get(wid)
+        gp = gh_prog.get(wid)
+        if ap:
+            lanes_status["agent"] = ap
+        if zp:
+            lanes_status["zip"] = zp
+        if gp:
+            lanes_status["github"] = gp
+        info = dict(ap) if ap else {}
+        info["batch_id"] = batch_by_seg.get(wid)
+        info["lanes_status"] = lanes_status
+        info["complete_packs"] = max(
+            int(ap.get("complete_packs", 0)) if ap else 0,
+            int(zp.get("complete_packs", 0)) if zp else 0,
+            int(gp.get("complete_packs", 0)) if gp else 0,
+        )
+        if gp and gp.get("pr"):
+            info["pr"] = gp["pr"]
+        if gp and gp.get("delivery"):
+            info["github_delivery"] = gp["delivery"]
+        if zp and zp.get("delivery"):
+            info["zip_delivery"] = zp["delivery"]
+        if ap and (ap.get("running") or ap.get("busy")):
+            info["active_in_agent"] = True
+        if batch_by_seg.get(wid) in busy_batches:
+            info["busy"] = True
+            info["active_in_agent"] = True
+        merged[wid] = info
+    return merged
 
 
 def observe(
@@ -32,14 +112,114 @@ def observe(
     details=False,
     include_partial=False,
     reconcile_missing=False,
+    worker_ids=None,
+    lanes=None,
+    tolerate_live_writes=False,
 ):
     mode = manifest["mode"]
     if state["status"] in {"PREPARED", "CLOSED"} or not state.get("published"):
         if include_partial:
             return {}, {}, [], 0, [], {}
         return {}, {}, [], 0, []
+
+    if mode == "hybrid":
+        target_segs, target_batches = expand_worker_filter(manifest, worker_ids)
+        pub_lanes = set(state.get("published_lanes") or manifest.get("lanes") or ())
+        requested_lanes = set(lanes) if lanes else pub_lanes
+        active_lanes = pub_lanes & requested_lanes
+        if not active_lanes:
+            raise ValueError(f"Requested lane(s) {sorted(requested_lanes)} not published in this run")
+
+        candidates = {}
+        partials = {}
+        archives = []
+        ignored = 0
+        diagnostics = []
+        agent_prog, zip_prog, gh_prog = {}, {}, {}
+        busy_batches = set()
+
+        if "agent" in active_lanes:
+            jobs_dir = agent_jobs_run_dir(cfg, directory, manifest)
+            b_assigns = batch_assignments(directory, manifest)
+            agent_filter = target_batches | target_segs if (target_batches or target_segs) else None
+            try:
+                if include_partial:
+                    a_cands, agent_prog, a_partials = agent_job.observe(
+                        directory,
+                        b_assigns,
+                        details=details,
+                        jobs_dir=jobs_dir,
+                        include_partial=True,
+                        reconcile_missing=reconcile_missing,
+                        worker_ids=agent_filter,
+                        tolerate_live_writes=tolerate_live_writes,
+                        is_hybrid_batches=True,
+                    )
+                    partials.update(a_partials)
+                else:
+                    a_cands, agent_prog = agent_job.observe(
+                        directory,
+                        b_assigns,
+                        details=details,
+                        jobs_dir=jobs_dir,
+                        reconcile_missing=reconcile_missing,
+                        worker_ids=agent_filter,
+                        tolerate_live_writes=tolerate_live_writes,
+                        is_hybrid_batches=True,
+                    )
+                for bid, binfo in agent_prog.items():
+                    if binfo.get("busy"):
+                        busy_batches.add(bid)
+                for pid, items in a_cands.items():
+                    candidates.setdefault(pid, []).extend(items)
+            except (OSError, ValueError) as exc:
+                if active_lanes == {"agent"}:
+                    raise
+                diagnostics.append(f"Agent observation skipped: {exc}")
+
+        filtered_workers = [
+            w for w in workers if target_segs is None or w[1]["worker_id"] in target_segs
+        ]
+
+        if "zip" in active_lanes:
+            z_cands, archives, ignored, z_diags = zip_bundle.observe(
+                root(cfg), manifest["run_id"], filtered_workers,
+            )
+            diagnostics.extend(z_diags)
+            for pid, items in z_cands.items():
+                tagged = [(raw, reply, {**prov, "lane": "zip"}) for raw, reply, prov in items]
+                candidates.setdefault(pid, []).extend(tagged)
+            for _, job, _ in filtered_workers:
+                wid = job["worker_id"]
+                count = sum(spec["workpack_id"] in z_cands for spec in job["packs"])
+                zip_prog[wid] = {
+                    "complete_packs": count,
+                    "delivery": "ZIP ready in inbox" if count else "Awaiting ZIP",
+                }
+
+        if "github" in active_lanes and state.get("publication_sha"):
+            try:
+                g_cands, gh_prog = github.Board(cfg.ops.credential_name).observe(
+                    manifest, state, workers, target_worker_ids=target_segs,
+                )
+                for pid, items in g_cands.items():
+                    tagged = [(raw, reply, {**prov, "lane": "github"}) for raw, reply, prov in items]
+                    candidates.setdefault(pid, []).extend(tagged)
+            except (OSError, ValueError) as exc:
+                if active_lanes == {"github"}:
+                    raise
+                diagnostics.append(f"GitHub observation unavailable: {exc}")
+
+        progress = _merge_hybrid_progress(
+            manifest, target_segs, agent_prog, zip_prog, gh_prog, busy_batches,
+        )
+        if include_partial:
+            return candidates, progress, archives, ignored, diagnostics, partials
+        return candidates, progress, archives, ignored, diagnostics
+
     if mode == "agent":
         jobs_dir = agent_jobs_run_dir(cfg, directory, manifest)
+        target_segs = set(worker_ids) if worker_ids else None
         if include_partial:
             candidates, progress, partials = agent_job.observe(
                 directory,
@@ -48,6 +228,8 @@ def observe(
                 jobs_dir=jobs_dir,
                 include_partial=True,
                 reconcile_missing=reconcile_missing,
+                worker_ids=target_segs,
+                tolerate_live_writes=tolerate_live_writes,
             )
             return candidates, progress, [], 0, [], partials
         candidates, progress = agent_job.observe(
@@ -56,12 +238,20 @@ def observe(
             details=details,
             jobs_dir=jobs_dir,
             reconcile_missing=reconcile_missing,
+            worker_ids=target_segs,
+            tolerate_live_writes=tolerate_live_writes,
         )
         return candidates, progress, [], 0, []
     if mode == "zip":
-        candidates, archives, ignored, diagnostics = zip_bundle.observe(root(cfg), manifest["run_id"], workers)
+        target_segs = set(worker_ids) if worker_ids else None
+        filtered_workers = [
+            w for w in workers if target_segs is None or w[1]["worker_id"] in target_segs
+        ]
+        candidates, archives, ignored, diagnostics = zip_bundle.observe(
+            root(cfg), manifest["run_id"], filtered_workers,
+        )
         progress = {}
-        for _, job, _ in workers:
+        for _, job, _ in filtered_workers:
             count = sum(spec["workpack_id"] in candidates for spec in job["packs"])
             progress[job["worker_id"]] = {
                 "complete_packs": count, "delivery": "Returned and checked" if count else "Awaiting ZIP",
@@ -69,7 +259,10 @@ def observe(
         if include_partial:
             return candidates, progress, archives, ignored, diagnostics, {}
         return candidates, progress, archives, ignored, diagnostics
-    candidates, progress = github.Board(cfg.ops.credential_name).observe(manifest, state, workers)
+    target_segs = set(worker_ids) if worker_ids else None
+    candidates, progress = github.Board(cfg.ops.credential_name).observe(
+        manifest, state, workers, target_worker_ids=target_segs,
+    )
     if include_partial:
         return candidates, progress, [], 0, [], {}
     return candidates, progress, [], 0, []
@@ -106,11 +299,13 @@ def inventory(conn, manifest, manifest_sha, candidates):
             raw, reply, provenance = replies[0]
             if provenance["worker_id"] != worker:
                 raise ValueError(f"{pid}: wrong worker")
+            lane = provenance.get("lane") or manifest["mode"]
             ready[pid] = (raw, {
                 "key": key, "version": VERSION, "manifest_sha256": manifest_sha,
                 "binding_sha256": pack["binding_sha256"], "linked_sha256": pack["linked_sha256"],
                 "raw_sha256": digest(raw),
-                "canonical_sha256": response_digest(reply), "mode": manifest["mode"], **provenance,
+                "canonical_sha256": response_digest(reply),
+                "mode": lane, **provenance,
             })
     return packs, receipts, ready
 
@@ -154,9 +349,12 @@ def review(conn, receipts, *, details=False):
     return counts, rows
 
 
-def verify_pending(conn, manifest, identity, packs, receipts):
-    for pid, (_, spec) in packs.items():
+def verify_pending(conn, manifest, identity, packs, receipts, *, worker_ids=None):
+    target_set = set(worker_ids) if worker_ids is not None else None
+    for pid, (wid, spec) in packs.items():
         if pid in receipts:
+            continue
+        if target_set is not None and wid not in target_set:
             continue
         if packet_type(spec) == "skill_effects":
             continue
@@ -169,6 +367,20 @@ def verify_pending(conn, manifest, identity, packs, receipts):
             or compute_binding_sha256(linked) != spec["linked_sha256"]
         ):
             raise ValueError(f"{pid}: local binding changed or workpack was imported externally")
+
+
+def _resolve_skill_item_en(item, skill_state):
+    """Resolve 'en' from a skill_effects reply item, assembling clause_en-only payloads."""
+    if "en" in item:
+        return item["en"], item.get("clause_en")
+    clause_en = item.get("clause_en")
+    if clause_en is None:
+        raise ValueError(f"Skill item {item.get('id')!r} missing both 'en' and 'clause_en'")
+    group = (skill_state.get("groups") or {}).get(str(item["id"]))
+    if not group or not group.get("clauses"):
+        raise ValueError(f"Skill group {item['id']!r} lacks clauses metadata for clause_en assembly")
+    assembled = assemble_popup_v2(group.get("cast_time"), list(group["clauses"]), list(clause_en))
+    return assembled, list(clause_en)
 
 
 def collect(
@@ -184,6 +396,9 @@ def collect(
     promote_clean=False,
     include_partial=False,
     reconcile_missing=False,
+    worker_ids=None,
+    lanes=None,
+    tolerate_live_writes=False,
     progress: ProgressReporter | None = None,
 ):
     if not state.get("published") or state["status"] == "CLOSED":
@@ -191,6 +406,11 @@ def collect(
     identity = current(cfg, glossary)
     if any(manifest[key] != value for key, value in identity.items()):
         raise ValueError("Dispatch snapshot, profile or glossary changed. Close and dispatch again.")
+    target_segs, target_batches = (
+        expand_worker_filter(manifest, worker_ids)
+        if manifest["mode"] == "hybrid" and worker_ids
+        else (set(worker_ids) if worker_ids else None, None)
+    )
     workers = assignments(directory, manifest)
     if include_partial:
         candidates, progress_map, archives, ignored, diagnostics, partials = observe(
@@ -202,6 +422,9 @@ def collect(
             details=True,
             include_partial=True,
             reconcile_missing=reconcile_missing,
+            worker_ids=worker_ids,
+            lanes=lanes,
+            tolerate_live_writes=tolerate_live_writes,
         )
     else:
         candidates, progress_map, archives, ignored, diagnostics = observe(
@@ -211,12 +434,15 @@ def collect(
             state,
             workers,
             reconcile_missing=reconcile_missing,
+            worker_ids=worker_ids,
+            lanes=lanes,
+            tolerate_live_writes=tolerate_live_writes,
         )
         partials = {}
     with open_workspace_readonly(cfg.workspace_db_path) as conn:
         conn.execute("BEGIN")
         packs, receipts, ready = inventory(conn, manifest, manifest_sha, candidates)
-        verify_pending(conn, manifest, identity, packs, receipts)
+        verify_pending(conn, manifest, identity, packs, receipts, worker_ids=target_segs)
         counts, _ = review(conn, receipts)
     missing = sorted(packs.keys() - receipts.keys() - ready.keys())
     result = {
@@ -242,30 +468,36 @@ def collect(
     }
 
     committed_packs = []
-    origin = f"worker_{manifest['mode']}"
 
     if ready_ordinary:
-        with TemporaryDirectory(prefix="stage-", dir=directory) as stage:
-            staged = Path(stage)
-            for pid, (raw, _) in ready_ordinary.items():
-                (staged / f"{pid}.response.json").write_bytes(raw)
-            with WorkspaceStore(cfg.workspace_db_path) as store:
-                imported = import_responses(
-                    store=store, responses_dir=staged, glossary=glossary, val_config=cfg.validation,
-                    newline_strip=cfg.newline_strip,
-                    origin=origin, promote_clean=promote_clean, expected_packs=set(ready_ordinary),
-                    require_complete_packs=True,
-                    ops_receipts={pid: ctx for pid, (_, ctx) in ready_ordinary.items()},
-                    allow_ops_promote=promote_clean,
-                    assignments_dir=directory / "assignments",
-                    reports_dir=cfg.reports_dir,
-                )
-            if imported.parse_errors:
-                return 5, dict(result, errors=imported.parse_errors,
-                               next_action="Resolve strict import errors"), receipts
-        committed_packs.extend(sorted(ready_ordinary))
+        by_lane: dict[str, dict[str, Any]] = {}
+        for pid, val in ready_ordinary.items():
+            lane = val[1].get("lane") or manifest["mode"]
+            by_lane.setdefault(str(lane), {})[pid] = val
+        for lane, lane_ready in sorted(by_lane.items()):
+            lane_origin = f"worker_{lane}"
+            with TemporaryDirectory(prefix="stage-", dir=directory) as stage:
+                staged = Path(stage)
+                for pid, (raw, _) in lane_ready.items():
+                    (staged / f"{pid}.response.json").write_bytes(raw)
+                with WorkspaceStore(cfg.workspace_db_path) as store:
+                    imported = import_responses(
+                        store=store, responses_dir=staged, glossary=glossary, val_config=cfg.validation,
+                        newline_strip=cfg.newline_strip,
+                        origin=lane_origin, promote_clean=promote_clean, expected_packs=set(lane_ready),
+                        require_complete_packs=True,
+                        ops_receipts={pid: ctx for pid, (_, ctx) in lane_ready.items()},
+                        allow_ops_promote=promote_clean,
+                        assignments_dir=directory / "assignments",
+                        reports_dir=cfg.reports_dir,
+                    )
+                if imported.parse_errors:
+                    return 5, dict(result, errors=imported.parse_errors,
+                                   next_action="Resolve strict import errors"), receipts
+            committed_packs.extend(sorted(lane_ready))
 
     if partial_ordinary:
+        partial_origin = f"worker_{'agent' if manifest['mode'] == 'hybrid' else manifest['mode']}"
         with TemporaryDirectory(prefix="stage-partial-", dir=directory) as stage:
             staged = Path(stage)
             for pid, info in partial_ordinary.items():
@@ -274,7 +506,7 @@ def collect(
                 imported_p = import_responses(
                     store=store, responses_dir=staged, glossary=glossary, val_config=cfg.validation,
                     newline_strip=cfg.newline_strip,
-                    origin=origin, promote_clean=promote_clean, expected_packs=set(partial_ordinary),
+                    origin=partial_origin, promote_clean=promote_clean, expected_packs=set(partial_ordinary),
                     require_complete_packs=False, ops_receipts=None,
                     assignments_dir=directory / "assignments",
                     reports_dir=cfg.reports_dir,
@@ -289,58 +521,84 @@ def collect(
         if s_state is None:
             return 5, dict(result, errors=["Missing data/skill_effects/state.json"],
                            next_action="Run auto-sync before collecting skill effects"), receipts
-        skill_answers = {}
-        skill_clause_answers = {}
-        skill_holds = {}
-        pack_item_ids = {}
-        for pid, (raw, _) in ready_skill.items():
-            obj = decode(raw)
-            ids = []
-            for item in obj["translations"]:
-                skill_answers[item["id"]] = item["en"]
-                if "clause_en" in item:
-                    skill_clause_answers[item["id"]] = item["clause_en"]
-                ids.append(item["id"])
-            pack_item_ids[pid] = ids
-        for _pid, info in partial_skill.items():
-            for item in info["reply"]["translations"]:
-                skill_answers[item["id"]] = item["en"]
-                if "clause_en" in item:
-                    skill_clause_answers[item["id"]] = item["clause_en"]
-            for gid, reason in info["holds"].items():
-                skill_holds[gid] = reason or "Held by worker"
 
-        sk_res = commit_skill_answers(
-            state_path=s_path,
-            skill_state=s_state,
-            answers=skill_answers,
-            clause_answers=skill_clause_answers or None,
-            holds=skill_holds,
-            origin=origin,
-            progress=progress,
-        )
-        verified_set = set(sk_res["verified"])
-        result["skill_verified"] = len(verified_set)
-        result["skill_held"] = len(sk_res["held"])
-        result["skill_errors"] = sk_res["errors"]
-        if verified_set or sk_res["held"]:
+        def _commit_skill_batch(batch_ready, batch_partial, lane_origin):
+            skill_answers = {}
+            skill_clause_answers = {}
+            skill_holds = {}
+            pack_item_ids = {}
+            for pid, (raw, _) in batch_ready.items():
+                obj = decode(raw)
+                ids = []
+                for item in obj["translations"]:
+                    en_val, c_val = _resolve_skill_item_en(item, s_state)
+                    skill_answers[item["id"]] = en_val
+                    if c_val is not None:
+                        skill_clause_answers[item["id"]] = c_val
+                    ids.append(item["id"])
+                pack_item_ids[pid] = ids
+            for _pid, info in batch_partial.items():
+                for item in info["reply"]["translations"]:
+                    en_val, c_val = _resolve_skill_item_en(item, s_state)
+                    skill_answers[item["id"]] = en_val
+                    if c_val is not None:
+                        skill_clause_answers[item["id"]] = c_val
+                for gid, reason in info["holds"].items():
+                    skill_holds[gid] = reason or "Held by worker"
+            sk_res = commit_skill_answers(
+                state_path=s_path,
+                skill_state=s_state,
+                answers=skill_answers,
+                clause_answers=skill_clause_answers or None,
+                holds=skill_holds,
+                origin=lane_origin,
+                progress=progress,
+            )
+            return sk_res, pack_item_ids
+
+        skill_errors = {}
+        total_verified = 0
+        total_held = 0
+        skill_receipts_to_write = []
+        now = utc_now_iso()
+
+        skill_by_lane: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+        for pid, val in ready_skill.items():
+            lane = str(val[1].get("lane") or manifest["mode"])
+            r_map, p_map = skill_by_lane.setdefault(lane, ({}, {}))
+            r_map[pid] = val
+        if partial_skill:
+            p_lane = "agent" if manifest["mode"] == "hybrid" else manifest["mode"]
+            r_map, p_map = skill_by_lane.setdefault(p_lane, ({}, {}))
+            p_map.update(partial_skill)
+
+        for lane, (r_map, p_map) in sorted(skill_by_lane.items()):
+            sk_res, pack_item_ids = _commit_skill_batch(r_map, p_map, f"worker_{lane}")
+            verified_set = set(sk_res["verified"])
+            total_verified += len(verified_set)
+            total_held += len(sk_res["held"])
+            skill_errors.update(sk_res["errors"])
+            for pid, (_, ctx) in r_map.items():
+                ids = pack_item_ids.get(pid, [])
+                if ids and all(iid in verified_set for iid in ids):
+                    rec = {k: v for k, v in ctx.items() if k != "key"}
+                    rec.update(
+                        collected_at=now,
+                        pack_status="VALIDATED",
+                        pack_type="skill_effects",
+                        targets={iid: "VERIFIED" for iid in ids},
+                    )
+                    skill_receipts_to_write.append(
+                        (ctx["key"], json.dumps(rec, ensure_ascii=False, sort_keys=True))
+                    )
+                    committed_packs.append(pid)
+
+        result["skill_verified"] = total_verified
+        result["skill_held"] = total_held
+        result["skill_errors"] = skill_errors
+        if total_verified or total_held:
             result["committed"] = True
 
-        # Persist ops_receipt in meta for complete skill packs whose items all verified cleanly
-        now = utc_now_iso()
-        skill_receipts_to_write = []
-        for pid, (_, ctx) in ready_skill.items():
-            ids = pack_item_ids.get(pid, [])
-            if ids and all(iid in verified_set for iid in ids):
-                rec = {k: v for k, v in ctx.items() if k != "key"}
-                rec.update(
-                    collected_at=now,
-                    pack_status="VALIDATED",
-                    pack_type="skill_effects",
-                    targets={iid: "VERIFIED" for iid in ids},
-                )
-                skill_receipts_to_write.append((ctx["key"], json.dumps(rec, ensure_ascii=False, sort_keys=True)))
-                committed_packs.append(pid)
         if skill_receipts_to_write:
             with WorkspaceStore(cfg.workspace_db_path) as store:
                 with store.transaction() as conn:
@@ -361,6 +619,29 @@ def collect(
     elif result["partial_ordinary_committed"]:
         with open_workspace_readonly(cfg.workspace_db_path) as conn:
             counts, _ = review(conn, receipts)
+
+    # Sync .collected_packs.json into affected Hybrid Agent batch folders so live Agents auto-skip them.
+    if (
+        manifest["mode"] == "hybrid"
+        and "agent" in (state.get("published_lanes") or manifest.get("lanes") or ())
+        and receipts
+    ):
+        jobs_dir = agent_jobs_run_dir(cfg, directory, manifest)
+        batch_by_pid = {
+            pack["workpack_id"]: batch["batch_id"]
+            for batch in (manifest.get("batches") or ())
+            for pack in batch["packs"]
+        }
+        collected_by_batch: dict[str, set[str]] = {}
+        for pid in receipts:
+            bid = batch_by_pid.get(pid)
+            if bid:
+                collected_by_batch.setdefault(bid, set()).add(pid)
+        for bid, pids in sorted(collected_by_batch.items()):
+            try:
+                agent_job.sync_collected_packs(jobs_dir, [bid], pids)
+            except (OSError, ValueError) as exc:
+                diagnostics.append(f"Could not sync {bid}/.collected_packs.json: {exc}")
 
     cleanup = zip_bundle.archive_consumed(root(cfg), manifest["run_id"], archives, receipts)
     result.update(counts, cleanup_pending=cleanup)

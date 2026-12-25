@@ -310,7 +310,7 @@ class Board:
             blobs[name.removeprefix(root + "/")] = merged_blob
         return merge, blobs
 
-    def observe(self, manifest, state, workers):
+    def observe(self, manifest, state, workers, *, target_worker_ids=None):
         run = identifier(manifest["run_id"], label="run_id")
         _, head, _, tree = self.verify(manifest["board"])
         published = git_id(state["publication_sha"])
@@ -320,9 +320,15 @@ class Board:
         if row is None:
             raise BoardError("Published run is missing")
         landed = verify_inputs(self, row, public_inputs(workers), allow_responses=True)
+        known_workers = {job["worker_id"] for _, job, _ in workers}
+        if any(path.startswith("responses/") and path.split("/")[1] not in known_workers for path in landed):
+            raise BoardError("Unexpected worker response directory")
+        target_set = set(target_worker_ids) if target_worker_ids is not None else known_workers
         candidates, statuses = {}, {}
         for _, job, packets in workers:
             worker = job["worker_id"]
+            if worker not in target_set:
+                continue
             branch = f"worker/{run}/{worker}"
             prefix = f"responses/{worker}/"
             actual = {rel: blob for rel, blob in landed.items() if rel.startswith(prefix)}
@@ -367,8 +373,6 @@ class Board:
                 "delivery": "Correction PR open" if correction_open else "Landed and verified",
                 "pr": correction_open or (correction or pr)["number"], "complete_packs": len(expected),
             }
-        if any(path.startswith("responses/") and path.split("/")[1] not in statuses for path in landed):
-            raise BoardError("Unexpected worker response directory")
         return candidates, statuses
 
 
@@ -392,12 +396,23 @@ def verify_inputs(board, row, files, *, allow_responses):
     return paths
 
 
-def prompt(run, worker, publication, count):
+def prompt(run, worker, publication, count, *, has_skills=False, zip_name=None):
+    skill_note = (
+        ' For skill_effects packs, return {"id":"<ID>","clause_en":["..."]} '
+        "(ordered clauses — Mimi assembles Cast time, bullets, and DB metrics on collection)."
+        if has_skills
+        else ""
+    )
+    zip_note = (
+        f" (You may read the attached {zip_name} locally if uploaded instead of fetching input files via API.)"
+        if zip_name
+        else ""
+    )
     return (
         f"MODE: TRANSLATION ONLY. Do NOT write code, helper scripts, plans, or external reports. "
         f"Use GitHub MCP in {REPO} at {publication}. Read runs/{run}/WORKER_RULES.md "
-        f"and runs/{run}/assignments/{worker}.json. Create or resume worker/{run}/{worker} "
-        f"at the pinned commit. Translate exactly {count} assigned packs. Commit only "
+        f"and runs/{run}/assignments/{worker}.json.{zip_note} Create or resume worker/{run}/{worker} "
+        f"at the pinned commit. Translate exactly {count} assigned packs.{skill_note} Commit only "
         f"runs/{run}/responses/{worker}/<pack>.response.json. Check all bindings, IDs and "
         "the full branch diff. Open or reuse one PR to main for this assignment. "
         "Leave it open for the maintainer to review and merge. Report the PR link and any blocker. "

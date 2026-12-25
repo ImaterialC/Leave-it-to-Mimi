@@ -157,6 +157,7 @@ def test_protected_agents_and_bounded_jobs(tmp_path: Path) -> None:
     packed = _packet("p1", [_entry("e1", "こんにちは")])
     raw_packet = (source / "packs/p1.workpack.json").read_bytes()
     job = {"run_id": "r1", "worker_id": "w01", "assignment_id": "a1",
+           "rules_path": "README_WORKER.md",
            "rules_sha256": protocol.digest((source / "README_WORKER.md").read_bytes()),
            "packs": [{"workpack_id": "p1", "binding_sha256": packed["binding_sha256"],
                       "entry_ids": ["e1"], "input_path": "packs/p1.workpack.json",

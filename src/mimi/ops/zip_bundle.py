@@ -30,8 +30,9 @@ def publish(directory, workers):
     for folder, job, _ in workers:
         if len(job["packs"]) + 3 > MAX_MEMBERS:
             raise ValueError("ZIP assignment exceeds the member ceiling")
+        rules_name = job["rules_path"]
         contents = {
-            "README_WORKER.md": read(folder / "README_WORKER.md"),
+            rules_name: read(safe_path(folder, rules_name)),
             "ASSIGNMENT.json": read(folder / "ASSIGNMENT.json"),
             "check_bundle.py": read(folder / "helper.py"),
         }
@@ -169,6 +170,46 @@ def observe(base, run, assignments):
                     "worker_id": worker, "archive_sha256": sha,
                 }))
     return candidates, archives, ignored, diagnostics
+
+
+def prompt(
+    run,
+    worker,
+    zip_name,
+    inbox_dir=None,
+    *,
+    rules_name="README_WORKER.md",
+    has_github_lane=False,
+    publication_sha=None,
+    pack_count=0,
+    has_skills=False,
+):
+    returned = f"{run}_{worker}_responses.zip"
+    skill_note = (
+        ' For skill_effects packs, return {"id":"<ID>","clause_en":["..."]} '
+        "(ordered clauses — check_bundle.py / Mimi assembles Cast time, bullets, and DB metrics)."
+        if has_skills
+        else ""
+    )
+    remote_note = (
+        f" If you also have GitHub write access to ImaterialC/Mimi, you may alternatively commit only "
+        f"runs/{run}/responses/{worker}/<pack>.response.json to branch worker/{run}/{worker}"
+        + (f" at {publication_sha}" if publication_sha else "")
+        + " and open one PR to main instead of returning a ZIP."
+        if has_github_lane
+        else ""
+    )
+    inbox_hint = f" (drop into {inbox_dir})" if inbox_dir else ""
+    count_hint = f"{pack_count} assigned pack(s)" if pack_count else "every assigned pack"
+    return (
+        f"MODE: TRANSLATION ONLY. Do NOT write code or scripts to generate translations. "
+        f"Open {zip_name}. Read {rules_name} and ASSIGNMENT.json. Translate {count_hint}. "
+        f"Save responses/<pack>.response.json for each.{skill_note} "
+        f"Run python check_bundle.py responses --out {returned} (runs built-in self-audit). "
+        f"Fix any reported errors. Return only {returned}{inbox_hint}, including RETURN.json and assigned responses."
+        f"{remote_note} "
+        "If you cannot finish, report what is missing."
+    )
 
 
 def archive_consumed(base, run, archives, receipts):

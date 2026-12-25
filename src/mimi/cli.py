@@ -35,7 +35,13 @@ from mimi.glossary.placeholder import GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4, load_active_glossary
 from mimi.glossary.units import resolve as resolve_v4_units
 from mimi.glossary.validator import validate_tree
-from mimi.ops.auto_flow import auto_collect_apply, auto_start, auto_sync, run_launcher
+from mimi.ops.auto_flow import (
+    auto_collect_apply,
+    auto_start,
+    auto_status,
+    auto_sync,
+    run_launcher,
+)
 from mimi.ops.manifest import operation_lock
 from mimi.ops.protocol import lock as ops_lock
 from mimi.ops.reset import (
@@ -460,27 +466,50 @@ def build_parser() -> argparse.ArgumentParser:
     p_async.add_argument("--copy-snapshot", action="store_true")
 
     p_astart = sub.add_parser("auto-start", help="Pack the next lean unified delta slice and open HTML dashboard")
-    p_astart.add_argument("--mode", required=True, choices=["agent", "zip", "github"])
+    p_astart.add_argument("--mode", required=True, choices=["agent", "zip", "github", "hybrid"])
     p_astart.add_argument("--only", choices=["ordinary", "skill"], default=None)
     p_astart.add_argument("--category", type=str, default=None)
     p_astart.add_argument("--unit", type=str, default=None)
     p_astart.add_argument("--max-packs", type=int, default=None)
+    p_astart.add_argument("--workers", type=int, default=None, help="Agent workers per wave (agent mode)")
+    p_astart.add_argument("--batches", type=int, default=None, help="Parent Agent batches per wave (hybrid mode)")
+    p_astart.add_argument("--lanes", type=str, default=None, help="Comma-separated hybrid lanes (agent,zip,github)")
     p_astart.add_argument(
         "--unlimited",
         action="store_true",
-        help="Disable default per-type Agent job budgets and pack the entire pending queue",
+        help="Disable default per-type wave budgets and pack the entire pending queue",
     )
     p_astart.add_argument("--no-open", action="store_true", help="Do not auto-open browser dashboard")
 
+    p_astat = sub.add_parser("auto-status", help="Refresh static worker_dashboard.html health snapshot")
+    p_astat.add_argument("--open", action="store_true", help="Open worker_dashboard.html in browser")
+
     p_aca = sub.add_parser(
         "auto-collect-apply",
-        help="Collect worker outputs (with partial recovery), auto-promote, and apply to 0_MasterDB/",
+        help="Collect worker outputs incrementally, auto-promote, and apply to 0_MasterDB/",
     )
     p_aca.add_argument(
         "--dispatch-id",
         type=str,
         default=None,
         help="Fail closed if the active dispatch ID does not match",
+    )
+    p_aca.add_argument(
+        "--worker",
+        type=str,
+        default=None,
+        help="Scope collection to a single worker segment (wXX) or parent batch (bXX)",
+    )
+    p_aca.add_argument(
+        "--lane",
+        choices=["agent", "zip", "github"],
+        default=None,
+        help="Optional lane filter for hybrid collection",
+    )
+    p_aca.add_argument(
+        "--finalize-partial",
+        action="store_true",
+        help="Recover partial/held entries and close an open multi-worker or hybrid wave",
     )
     p_aca.add_argument(
         "--reconcile-missing",
@@ -592,10 +621,22 @@ def main(argv: Sequence[str] | None = None) -> int:
                 categories=_parse_csv(args.category),
                 unit_ids=_parse_int_csv(args.unit),
                 max_packs=args.max_packs,
+                workers=args.workers,
+                batches=args.batches,
+                lanes=_parse_csv(args.lanes),
                 unlimited=bool(args.unlimited),
                 open_browser=not args.no_open,
                 progress=prog,
             )
+            _emit(res, as_json=args.as_json)
+            return 0
+
+        if cmd == "auto-status":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            res = auto_status(cfg, open_browser=bool(args.open))
             _emit(res, as_json=args.as_json)
             return 0
 
@@ -608,6 +649,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             res = auto_collect_apply(
                 cfg,
                 dispatch_id=args.dispatch_id,
+                worker_id=args.worker,
+                lane=args.lane,
+                finalize_partial=bool(args.finalize_partial),
                 reconcile_missing=args.reconcile_missing,
                 progress=prog,
             )

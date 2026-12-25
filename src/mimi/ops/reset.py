@@ -26,7 +26,7 @@ RESET_SCOPES: tuple[str, ...] = ("db", "jobs", "masterdb", "all")
 DESTRUCTIVE_CONFIRM_SCOPES: frozenset[str] = frozenset({"masterdb", "all"})
 
 _RUN_ID_DIR_RE = re.compile(r"^\d{8}T\d{6}Z_[0-9a-f]{12}$")
-_WORKER_DIR_RE = re.compile(r"^w\d{2,}$")
+_WORKER_DIR_RE = re.compile(r"^[wb]\d{2,}$")
 _WORKER_MARKER_FILES: tuple[str, ...] = ("ASSIGNMENT.json", "worker.py", "PROMPT.txt", "README_WORKER.md")
 _SQLITE_SIDECAR_SUFFIXES: tuple[str, ...] = ("-wal", "-shm", "-journal")
 _WORKPACK_ARTIFACT_CHILDREN: tuple[tuple[str, str], ...] = (

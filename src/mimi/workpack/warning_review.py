@@ -8,8 +8,8 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.extract.text_utils import sha256_text
+from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.workpack.binding import (
     compute_binding_sha256,
     is_sha256_hex,
