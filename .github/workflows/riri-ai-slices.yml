@@ -1,4 +1,4 @@
-name: Publish AI Code Slices Mirror
+﻿name: Publish AI Code Slices Mirror
 
 on:
   push:
@@ -20,8 +20,13 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: riri-ai-slices-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   publish:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: write
     uses: ImaterialC/Riri-the-splitter/.github/workflows/publish-ai-slices.yml@0e9d5ddae0be3a6f3593662541012903f1f507dc # v4.0.74
@@ -32,3 +37,5 @@ jobs:
       ignore_patterns: |-
         docs
         backups
+        tests/archive
+        GlobalMasterData

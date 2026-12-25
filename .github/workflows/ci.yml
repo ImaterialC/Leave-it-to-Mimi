@@ -1,0 +1,50 @@
+﻿name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTEST_ADDOPTS: "-p no:cacheprovider"
+    steps:
+      - name: Checkout repository (excluding large GlobalMasterData archives)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !GlobalMasterData/
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package and dev dependencies
+        run: python -m pip install --no-cache-dir -e ".[dev]"
+
+      - name: Compile check
+        run: python -m compileall -q src
+
+      - name: Verify default_config.json loads cleanly
+        run: python -c "from mimi.config import load_config; cfg = load_config(); assert cfg.glossary_profile == 'v4-safe-external-1'"
+
+      - name: Run active pytest suite
+        run: python -m pytest -q --tb=short
+
+      - name: Run Ruff lint on active suite and core modules
+        run: python -m ruff check --no-cache tests src/mimi/cli.py src/mimi/config.py src/mimi/glossary src/mimi/ops src/mimi/skill src/mimi/workpack
