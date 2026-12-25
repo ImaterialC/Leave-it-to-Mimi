@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
+
+from .assembly import classify_skill_clause_kind, inspect_jp_duration
+
 # Empirically verified action_type -> action_value_<N> duration (seconds) mapping
 # cross-checked against master_cdb_derived.db and PriconneRe-TL/Text/Character/*.txt.
 DURATION: dict[int, int] = {
@@ -124,30 +128,51 @@ def _nonzero_num(value):
 
 
 def _extract_single_popup_facts(popup):
-    """Extract compact, non-zero DB action facts for any playable skill popup (non-pilot general path)."""
+    """Extract compact, verified non-zero DB action facts for any playable skill popup."""
     cast_raw = popup.get("skill_cast_time")
     cast_time = _nonzero_num(cast_raw) if cast_raw is not None and cast_raw > 0 else None
 
-    slot_by_action_id = {
-        int(o["action_id"]): int(o["slot_index"])
-        for o in popup.get("occurrences", ())
-        if int(o.get("action_id") or 0) > 0
+    occurrences = list(popup.get("occurrences") or ())
+    aid_to_slots: dict[int, list[int]] = defaultdict(list)
+    for o in occurrences:
+        aid = int(o.get("action_id") or 0)
+        if aid > 0:
+            aid_to_slots[aid].append(int(o["slot_index"]))
+
+    diagnostics = {
+        "external_dep_dropped": 0,
+        "duplicate_action_id_dep_dropped": 0,
+        "hidden_routed": 0,
+        "hidden_cycle_guard": 0,
+        "hidden_type_mismatch_dropped": 0,
+        "hidden_unattributable_dropped": 0,
     }
-    actions = []
-    for o in popup.get("occurrences", ()):
+
+    actions_by_slot: dict[int, dict] = {}
+    actions: list[dict] = []
+    visible_clauses: list[dict] = []
+
+    for o in occurrences:
         vis = str(o.get("visibility") or "")
         params = o.get("action_params") or {}
         if vis not in ("VISIBLE", "HIDDEN_EMPTY_DESC"):
             continue
         atype = params.get("action_type")
         slot = int(o["slot_index"])
-        fact = {"slot": slot, "type": int(atype) if atype is not None else 0}
+        decoded_jp = str(o.get("decoded_description") or "")
+        fact: dict = {"slot": slot, "type": int(atype) if atype is not None else 0}
         if vis == "HIDDEN_EMPTY_DESC":
             fact["hidden"] = True
 
         dep_id = int(o.get("depend_action_id") or 0)
         if dep_id > 0:
-            fact["depend_slot"] = slot_by_action_id.get(dep_id, dep_id)
+            dep_slots = aid_to_slots.get(dep_id)
+            if not dep_slots:
+                diagnostics["external_dep_dropped"] += 1
+            elif len(dep_slots) > 1:
+                diagnostics["duplicate_action_id_dep_dropped"] += 1
+            else:
+                fact["depend_slot"] = dep_slots[0]
 
         details = [
             _nonzero_num(params.get(f"action_detail_{i}"))
@@ -161,26 +186,35 @@ def _extract_single_popup_facts(popup):
         if dur_idx is not None:
             dur = _nonzero_num(params.get(f"action_value_{dur_idx}"))
             if dur is not None and dur > 0:
-                fact["duration"] = dur
+                suppress_at35 = False
+                if fact["type"] == 35:
+                    v4 = params.get("action_value_4")
+                    is_consume = (
+                        isinstance(v4, (int, float)) and not isinstance(v4, bool) and float(v4) < 0
+                    ) or ("消費" in decoded_jp)
+                    if is_consume or float(dur) >= 180.0:
+                        suppress_at35 = True
+                if not suppress_at35:
+                    fact["duration"] = dur
+
         rad_idx = RADIUS.get(fact["type"])
         if rad_idx is not None:
             rad = _nonzero_num(params.get(f"action_value_{rad_idx}"))
             if rad is not None and rad > 0:
                 fact["radius"] = rad
 
-        # Emit local AoE range only (omit full-screen 2160+, single-target reach, and field placement range).
+        # Emit local AoE range strictly for verified multi-target AoE (tcount > 1).
+        # Never emit target_area enum as a spatial metric.
         trange = _nonzero_num(params.get("target_range"))
         tcount = _nonzero_num(params.get("target_count"))
         if (
             trange is not None
             and 0 < trange < _FULL_BATTLEFIELD_RANGE
             and fact["type"] not in RADIUS
-            and (tcount is None or tcount > 1)
+            and tcount is not None
+            and tcount > 1
         ):
             fact["range"] = trange
-            tarea = _nonzero_num(params.get("target_area"))
-            if tarea is not None and tarea > 0:
-                fact["area"] = tarea
 
         # Non-zero action_value_1..7 excluding already-labeled duration/radius slots
         used_val_idxs = {idx for idx in (dur_idx, rad_idx) if idx is not None}
@@ -199,27 +233,110 @@ def _extract_single_popup_facts(popup):
             if const_hit is not None:
                 fact["const_value"] = const_hit[0]
 
-        if vis == "HIDDEN_EMPTY_DESC" and not any(
-            k in fact for k in ("depend_slot", "detail", "duration", "radius", "range", "values")
-        ):
-            continue
-        actions.append(fact)
+        actions_by_slot[slot] = fact
+        if vis == "VISIBLE":
+            kind = classify_skill_clause_kind(decoded_jp, fact["type"])
+            fact["_kind"] = kind
+            fact["_decoded_jp"] = decoded_jp
+            actions.append(fact)
+            visible_clauses.append(fact)
+        else:
+            if any(k in fact for k in ("depend_slot", "detail", "duration", "radius", "range", "values")):
+                actions.append(fact)
 
-    return {"cast_time": cast_time, "actions": actions}
+    # Route HIDDEN_EMPTY_DESC metrics ONLY via verified unique, cycle-free depend_slot chains
+    # to a VISIBLE non-header slot with identical metric-compatible action_type lacking that metric.
+    for fact in actions:
+        if not fact.get("hidden"):
+            continue
+        metrics = [k for k in ("duration", "radius", "range") if k in fact]
+        if not metrics:
+            continue
+        cur_slot = fact.get("depend_slot")
+        if cur_slot is None:
+            diagnostics["hidden_unattributable_dropped"] += 1
+            continue
+        visited = {fact["slot"]}
+        target = None
+        while cur_slot is not None:
+            if cur_slot in visited:
+                diagnostics["hidden_cycle_guard"] += 1
+                target = None
+                break
+            visited.add(cur_slot)
+            cand = actions_by_slot.get(cur_slot)
+            if cand is None:
+                target = None
+                break
+            if not cand.get("hidden"):
+                target = cand
+                break
+            cur_slot = cand.get("depend_slot")
+
+        if target is None:
+            diagnostics["hidden_unattributable_dropped"] += 1
+            continue
+        if target.get("_kind") == "header" or target["type"] != fact["type"]:
+            diagnostics["hidden_type_mismatch_dropped"] += 1
+            continue
+        routed_any = False
+        for k in metrics:
+            if k not in target:
+                target[k] = fact[k]
+                routed_any = True
+        if routed_any:
+            diagnostics["hidden_routed"] += 1
+
+    # Strip internal scratch keys from action records while keeping clean visible_clauses copies
+    clean_visible: list[dict] = []
+    for idx, vc in enumerate(visible_clauses):
+        jp_text = str(vc.pop("_decoded_jp", ""))
+        kind = str(vc.pop("_kind", "effect"))
+        c_rec: dict = {
+            "idx": idx,
+            "slot": vc["slot"],
+            "type": vc["type"],
+            "kind": kind,
+            "decoded_jp": jp_text,
+        }
+        for k in ("duration", "radius", "range", "const_value"):
+            if k in vc:
+                c_rec[k] = vc[k]
+        clean_visible.append(c_rec)
+
+    return {
+        "cast_time": cast_time,
+        "actions": actions,
+        "visible_clauses": clean_visible,
+        "diagnostics": diagnostics,
+    }
 
 
 def extract_skill_group_metadata(members):
     """Extract agreed non-zero DB metadata across all popups in a canonical lookup group.
 
-    Works across all playable groups without hitting pilot_specs.OWNERS.
-    Any field disputed across shared owners (e.g., differing cast times or timers) is omitted
-    and recorded in ``omitted_disputed`` so shared rules never hardcode unit-specific numbers.
+    Returns both slot-aligned ``actions`` (with silent-loss & action_type dispute fixes)
+    and ordinal visible-aligned ``clauses`` (canonical source for clauses_v2 assembly),
+    plus ``omitted_disputed``, structured ``disputes``, and ``diagnostics``.
     """
     if not members:
-        return {"cast_time": None, "actions": [], "omitted_disputed": []}
+        return {
+            "cast_time": None,
+            "actions": [],
+            "clauses": [],
+            "omitted_disputed": [],
+            "disputes": [],
+            "diagnostics": {},
+        }
 
     per_member = [_extract_single_popup_facts(p) for p in members]
-    omitted_disputed = set()
+    omitted_disputed: set[str] = set()
+    disputes: list[dict] = []
+
+    agg_diag: dict[str, int] = defaultdict(int)
+    for m in per_member:
+        for dk, dv in (m.get("diagnostics") or {}).items():
+            agg_diag[dk] += int(dv)
 
     # Cast time: emit only if every owner agrees on the same positive cast time
     cast_vals = [m["cast_time"] for m in per_member]
@@ -230,35 +347,137 @@ def extract_skill_group_metadata(members):
         agreed_cast = None
         if any(c is not None for c in cast_vals):
             omitted_disputed.add("cast_time")
+            disputes.append({"scope": "group", "field": "cast_time", "values": sorted({c for c in cast_vals if c is not None})})
 
-    # Align actions by slot index; intersect values when shared across >1 popup
+    # 1. Slot-aligned actions (backward-compatible, with silent-loss & action_type-mismatch fixes)
     if len(per_member) == 1:
         agreed_actions = per_member[0]["actions"]
     else:
-        by_slot_all = [
-            {a["slot"]: a for a in m["actions"]}
-            for m in per_member
-        ]
-        common_slots = sorted(set(by_slot_all[0]).intersection(*by_slot_all[1:]))
+        by_slot_all = [{a["slot"]: a for a in m["actions"]} for m in per_member]
+        all_slots = sorted(set().union(*by_slot_all))
         agreed_actions = []
-        for slot in common_slots:
-            entries = [m_map[slot] for m_map in by_slot_all]
-            base = {"slot": slot}
-            if len({e["type"] for e in entries}) == 1:
+        for slot in all_slots:
+            entries = [m_map.get(slot) for m_map in by_slot_all]
+            if any(e is None for e in entries):
+                omitted_disputed.add(f"slot{slot}.missing")
+                disputes.append({"scope": "slot", "slot": slot, "field": "missing"})
+                continue
+            base: dict = {"slot": slot}
+            types = {e["type"] for e in entries}
+            type_agreed = len(types) == 1
+            if type_agreed:
                 base["type"] = entries[0]["type"]
+            else:
+                omitted_disputed.add(f"slot{slot}.type")
+                disputes.append({"scope": "slot", "slot": slot, "field": "type", "values": sorted(types)})
             if all(e.get("hidden") for e in entries):
                 base["hidden"] = True
-            for key in ("depend_slot", "detail", "duration", "radius", "range", "area", "values", "const_value"):
+
+            # Suppress metric agreement when action_type disagrees across shared owners
+            keys_to_check = (
+                ("depend_slot", "detail", "duration", "radius", "range", "values", "const_value")
+                if type_agreed
+                else ("depend_slot",)
+            )
+            for key in keys_to_check:
                 vals = [e.get(key) for e in entries]
                 first = vals[0]
                 if first is not None and all(v == first for v in vals[1:]):
                     base[key] = first
                 elif any(v is not None for v in vals):
                     omitted_disputed.add(f"slot{slot}.{key}")
+                    disputes.append({"scope": "slot", "slot": slot, "field": key})
+            if not type_agreed:
+                for key in ("duration", "radius", "range", "const_value"):
+                    if any(e.get(key) is not None for e in entries):
+                        omitted_disputed.add(f"slot{slot}.{key}")
+                        disputes.append({"scope": "slot", "slot": slot, "field": key, "reason": "action_type_mismatch"})
             agreed_actions.append(base)
+
+    # 2. Ordinal visible-aligned clauses (0..M-1) — eliminates raw slot-shift breakage across shared groups
+    vis_lists = [m["visible_clauses"] for m in per_member]
+    vis_counts = {len(v) for v in vis_lists}
+    agreed_clauses: list[dict] = []
+    if len(vis_counts) == 1:
+        m_len = next(iter(vis_counts))
+        for idx in range(m_len):
+            entries = [v[idx] for v in vis_lists]
+            rep_c = entries[0]
+            rep_jp = str(rep_c.get("decoded_jp") or "")
+            types = {e["type"] for e in entries}
+            type_agreed = len(types) == 1
+            agreed_type = rep_c["type"] if type_agreed else None
+            kind = classify_skill_clause_kind(rep_jp, agreed_type)
+            c_disputed: list[str] = []
+
+            c_out: dict = {
+                "idx": idx,
+                "slot": rep_c["slot"],
+                "kind": kind,
+            }
+            if type_agreed:
+                c_out["type"] = agreed_type
+            else:
+                c_disputed.append("type")
+                omitted_disputed.add(f"clause{idx + 1}.type")
+                disputes.append({"scope": "clause", "clause": idx + 1, "field": "type", "values": sorted(types)})
+
+            for key in ("duration", "radius", "range", "const_value"):
+                vals = [e.get(key) for e in entries]
+                if not type_agreed:
+                    if any(v is not None for v in vals):
+                        c_disputed.append(key)
+                        omitted_disputed.add(f"clause{idx + 1}.{key}")
+                        disputes.append(
+                            {"scope": "clause", "clause": idx + 1, "field": key, "reason": "action_type_mismatch"}
+                        )
+                    continue
+                first = vals[0]
+                if first is not None and all(v == first for v in vals[1:]):
+                    c_out[key] = first
+                elif any(v is not None for v in vals):
+                    c_disputed.append(key)
+                    omitted_disputed.add(f"clause{idx + 1}.{key}")
+                    disputes.append({"scope": "clause", "clause": idx + 1, "field": key})
+
+            dur_check = inspect_jp_duration(rep_jp, c_out.get("duration"))
+            c_out["jp_dur_status"] = dur_check["status"]
+            if dur_check["status"] == "contradiction":
+                c_disputed.append("jp_duration_contradiction")
+                omitted_disputed.add(f"clause{idx + 1}.jp_duration_contradiction")
+                disputes.append(
+                    {
+                        "scope": "clause",
+                        "clause": idx + 1,
+                        "field": "duration",
+                        "reason": "jp_duration_contradiction",
+                        "jp_seconds": dur_check["jp_seconds"],
+                        "db_seconds": dur_check["db_seconds"],
+                    }
+                )
+            if c_disputed:
+                c_out["disputed"] = sorted(set(c_disputed))
+            agreed_clauses.append(c_out)
+    else:
+        omitted_disputed.add("clauses.count_mismatch")
+        disputes.append({"scope": "group", "field": "clauses.count_mismatch", "counts": sorted(vis_counts)})
+        for idx, rep_c in enumerate(vis_lists[0]):
+            rep_jp = str(rep_c.get("decoded_jp") or "")
+            agreed_clauses.append(
+                {
+                    "idx": idx,
+                    "slot": rep_c["slot"],
+                    "kind": classify_skill_clause_kind(rep_jp, None),
+                    "jp_dur_status": "none",
+                    "disputed": ["count_mismatch"],
+                }
+            )
 
     return {
         "cast_time": agreed_cast,
         "actions": agreed_actions,
+        "clauses": agreed_clauses,
         "omitted_disputed": sorted(omitted_disputed),
+        "disputes": disputes,
+        "diagnostics": dict(agg_diag),
     }

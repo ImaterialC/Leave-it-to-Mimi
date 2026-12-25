@@ -8,6 +8,33 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from mimi.extract.text_utils import extract_rich_tags, sha256_text
+from mimi.ops.protocol import (
+    SKILL_ASSEMBLY_VERSION,
+    assemble_popup_v2,
+    classify_skill_clause_kind,
+    format_clause_metric_tags,
+    format_skill_number,
+    inspect_jp_duration,
+    sanitize_prior_en,
+)
+
+__all__ = [
+    "SKILL_ASSEMBLY_VERSION",
+    "SKILL_EFFECT_HEADER_JP",
+    "NormalizedPopupLookup",
+    "apply_skill_text_store_plate_rule",
+    "assemble_popup_v2",
+    "assemble_skill_popup",
+    "classify_skill_clause_kind",
+    "decode_skill_action_text",
+    "detect_text_hazards",
+    "format_clause_metric_tags",
+    "format_skill_number",
+    "inspect_jp_duration",
+    "normalize_popup_lookup",
+    "sanitize_prior_en",
+    "scan_braced_tokens",
+]
 
 # Exact skill-effect header matched by PriconneTLFixup.dll SkillTextStorePatch.Prefix
 SKILL_EFFECT_HEADER_JP = "\u30b9\u30ad\u30eb\u52b9\u679c"

@@ -34,7 +34,8 @@ def agents_md(run, worker, *, job_dir=None, pack_types=None, project_root=None):
     apply_cmd = f'"{root_path / "mimi.bat"}" auto-collect-apply --dispatch-id {run}'
     cwd_hint = f'Launch Codex with cwd = `{Path(job_dir)}` (`codex --cd "{Path(job_dir)}"`).' if job_dir else ""
     skill_note = (
-        " For `skill_effects`, emit supplied `act` duration (`for Xs`), radius, and AoE range; omit `omitted_disputed`."
+        " For `skill_effects`, reply per clause (`@1.1`, `@1.2`, ...; group-level `@hold 1`). "
+        "Do NOT add `Cast time:`, `► `, or DB timers/ranges (script injects them)."
         if has_skills
         else ""
     )
@@ -145,6 +146,7 @@ def observe(
             raise ValueError(f"{worker}: results changed during observation; retry")
         holds = {}
         answers_by_pack = {}
+        clause_answers_by_pack = {}
         saved_count = 0
         for record in saved.values():
             if "hold" in record:
@@ -154,6 +156,8 @@ def observe(
             else:
                 saved_count += 1
                 answers_by_pack.setdefault(record["workpack_id"], {})[record["entry_id"]] = record["en"]
+                if "clause_en" in record:
+                    clause_answers_by_pack.setdefault(record["workpack_id"], {})[record["entry_id"]] = record["clause_en"]
         summary[worker] = {
             "saved": saved_count, "held": holds, "pending": len(pending), "complete_packs": 0,
         }
@@ -162,12 +166,20 @@ def observe(
             ptype = packet_type(packet)
             id_key = id_field_for(ptype)
             answers = answers_by_pack.get(pid, {})
+            clause_map = clause_answers_by_pack.get(pid, {})
+
+            def _item_obj(iid, *, _id_key=id_key, _answers=answers, _ptype=ptype, _clause_map=clause_map):
+                obj = {_id_key: iid, "en": _answers[iid]}
+                if _ptype == "skill_effects" and iid in _clause_map:
+                    obj["clause_en"] = _clause_map[iid]
+                return obj
+
             if len(answers) != len(packet["entries"]):
                 if include_partial and answers:
                     partial_reply = {
                         "workpack_id": pid, "binding_sha256": packet["binding_sha256"],
                         "translations": [
-                            {id_key: item_id_of(item, ptype), "en": answers[item_id_of(item, ptype)]}
+                            _item_obj(item_id_of(item, ptype))
                             for item in packet["entries"]
                             if item_id_of(item, ptype) in answers
                         ],
@@ -191,7 +203,7 @@ def observe(
             summary[worker]["complete_packs"] += 1
             reply = {
                 "workpack_id": pid, "binding_sha256": packet["binding_sha256"],
-                "translations": [{id_key: item_id_of(item, ptype), "en": answers[item_id_of(item, ptype)]}
+                "translations": [_item_obj(item_id_of(item, ptype))
                                  for item in packet["entries"]],
             }
             candidates[pid] = [(encode(reply), reply, {"worker_id": worker, "assignment_id": job["assignment_id"]})]
@@ -341,11 +353,11 @@ def prompt(run, worker, job_dir=None, *, pack_types=None, project_root=None):
     skill_block = ""
     if has_skills:
         skill_block = (
-            "\nSkill Effects (`skill_effects` batches): start with `Cast time: <cast>s.` if supplied (omit if in "
-            "`omitted_disputed`); prefix effects with `► `, separate later If/On/While: headings with one blank line "
-            "(never `►` on headings); third-person verbs + own/self; commas (`200,000`); `P.DMG`/`M.DMG`/`P.ATK`/"
-            "`M.ATK`/`P.DEF`/`M.DEF`/`P.CRIT`/`M.CRIT`; keep all `{1}`..`{K}`; emit exact `act` duration (`for Xs`), "
-            "radius, and AoE range.\n"
+            "\nSkill Effects (`skill_effects` batches): translate each ordered JP clause in `clauses` using `@1.1`, "
+            "`@1.2`, ... (use group-level `@hold 1` if needed). Write `hdr` indices as `If ...:` / `On ...:` / "
+            "`While ...:` headings. Third-person combat verbs + own/self; commas (`200,000`); `P.DMG`/`M.DMG`/"
+            "`P.ATK`/`M.ATK`/`P.DEF`/`M.DEF`/`P.CRIT`/`M.CRIT`; keep every `{1}`..`{K}` in its exact clause. "
+            "Do NOT write `Cast time:`, `► `, or DB timers/radii/ranges (script injects them automatically).\n"
         )
     root_path = Path(project_root) if project_root is not None else repo_root()
     apply_cmd = f'"{root_path / "mimi.bat"}" auto-collect-apply --dispatch-id {run}'

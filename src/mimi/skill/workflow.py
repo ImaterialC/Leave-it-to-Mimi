@@ -15,6 +15,7 @@ from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.progress import ProgressReporter
 
 from . import collisions, dotnet
+from .assembly import SKILL_ASSEMBLY_VERSION, assemble_popup_v2, sanitize_prior_en
 from .compiler import (
     Shape,
     build_skill_verification_cases,
@@ -130,6 +131,9 @@ def project_skill_item(group: dict[str, Any]) -> tuple[dict[str, Any], dict[str,
     primary_uid = str(owner_units[0]) if owner_units else ""
     primary_unit = unit_names.get(primary_uid, f"Unit_{primary_uid}")
 
+    clauses_meta = list(group.get("clauses") or ())
+    use_clauses_v2 = bool(clauses_meta)
+
     item: dict[str, Any] = {
         "id": str(group["group_id"]),
         "unit": primary_unit,
@@ -138,26 +142,35 @@ def project_skill_item(group: dict[str, Any]) -> tuple[dict[str, Any], dict[str,
     }
     if group.get("skill_name_jp"):
         item["skill_name_jp"] = str(group["skill_name_jp"])
-    if group.get("skill_desc_jp"):
-        item["skill_desc_jp"] = str(group["skill_desc_jp"])
-    if group.get("cast_time") is not None and float(group["cast_time"]) > 0:
-        item["cast_time"] = group["cast_time"]
+    if use_clauses_v2:
+        item["clauses"] = [str(c.get("jp") or "") for c in clauses_meta]
+        hdr_indices = [i + 1 for i, c in enumerate(clauses_meta) if c.get("kind") == "header"]
+        if hdr_indices:
+            item["hdr"] = hdr_indices
+    else:
+        if group.get("skill_desc_jp"):
+            item["skill_desc_jp"] = str(group["skill_desc_jp"])
+        if group.get("cast_time") is not None and float(group["cast_time"]) > 0:
+            item["cast_time"] = group["cast_time"]
+        if group.get("actions"):
+            item["actions"] = [dict(a) for a in group["actions"]]
+        if group.get("omitted_disputed"):
+            item["omitted_disputed"] = list(group["omitted_disputed"])
     if group.get("placeholders"):
         item["placeholders"] = list(group["placeholders"])
-    if group.get("actions"):
-        item["actions"] = [dict(a) for a in group["actions"]]
     if len(owner_units) > 1:
         names = [unit_names.get(str(u), f"Unit_{u}") for u in owner_units]
         shown = names[:6]
         if len(names) > 6:
             shown.append(f"+{len(names) - 6} more")
         item["shared_units"] = shown
-    if group.get("omitted_disputed"):
-        item["omitted_disputed"] = list(group["omitted_disputed"])
     if group.get("status") == "STALE" and group.get("prior_en"):
-        item["prior_en"] = str(group["prior_en"])[:500]
+        raw_prior = str(group["prior_en"])
+        clean_prior = sanitize_prior_en(raw_prior) if use_clauses_v2 else raw_prior
+        if clean_prior:
+            item["prior_en"] = clean_prior[:500]
 
-    # Build lightweight compile metadata stored in pack file on disk (stripped on worker next-pack stdout)
+    # Build lightweight compile metadata stored in pack file on disk (stripped on worker stdout)
     shapes = _shapes_from_state_record(group)
     patterns_meta = []
     for form_name, layout in shapes:
@@ -171,12 +184,16 @@ def project_skill_item(group: dict[str, Any]) -> tuple[dict[str, Any], dict[str,
                 "sample_groups": vals,
             }
         )
-    compile_meta = {
+    compile_meta: dict[str, Any] = {
         "id": str(group["group_id"]),
         "capture_count": int(group.get("capture_count", 0)),
         "group_content_sha256": str(group["group_content_sha256"]),
         "patterns": patterns_meta,
     }
+    if use_clauses_v2:
+        compile_meta["assembly_mode"] = "clause_v1"
+        compile_meta["cast_time"] = group.get("cast_time")
+        compile_meta["clauses"] = [dict(c) for c in clauses_meta]
     return item, compile_meta
 
 
@@ -323,11 +340,12 @@ def build_skill_workpacks(
             it, cm = project_skill_item(g)
             items.append(it)
             compile_meta[it["id"]] = cm
-            jp_texts.append(it["jp_popup"])
+            if it.get("clauses"):
+                jp_texts.extend(str(c) for c in it["clauses"] if c)
+            else:
+                jp_texts.append(it["jp_popup"])
             if it.get("skill_name_jp"):
                 jp_texts.append(it["skill_name_jp"])
-            if it.get("skill_desc_jp"):
-                jp_texts.append(it["skill_desc_jp"])
 
         glossary_hits = _match_skill_glossary(jp_texts, glossary)
         binding_sha = _digest(
@@ -427,12 +445,14 @@ def commit_skill_answers(
     state_path: Any,
     skill_state: dict[str, Any],
     answers: dict[str, str],
+    clause_answers: dict[str, list[str]] | None = None,
     holds: dict[str, str] | None = None,
     origin: str = "worker_agent",
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
     """Compile, .NET-verify, collision-check, and commit valid skill answers with partial recovery."""
     groups = skill_state.get("groups", {})
+    clause_map = clause_answers or {}
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     compiled: dict[str, dict[str, Any]] = {}
@@ -444,6 +464,20 @@ def commit_skill_answers(
         if g is None or g.get("removed"):
             errors[gid] = "Unknown or removed skill group ID"
             continue
+        clause_en = clause_map.get(gid)
+        if clause_en is not None:
+            clauses_meta = list(g.get("clauses") or ())
+            if not clauses_meta:
+                errors[gid] = "Skill group lacks clauses metadata for clause_v1 commit"
+                continue
+            try:
+                expected_en = assemble_popup_v2(g.get("cast_time"), clauses_meta, list(clause_en))
+            except ValueError as exc:
+                errors[gid] = f"clause_v1 assembly error: {exc}"
+                continue
+            if expected_en != en_text:
+                errors[gid] = "clause_en re-assembly mismatch with submitted en_text"
+                continue
         try:
             res = compile_group_en_from_state_record(g, en_text)
         except ValueError as exc:
@@ -453,7 +487,11 @@ def commit_skill_answers(
         if not all(c["python_ok"] for c in res["cases"]):
             errors[gid] = "Python regex match verification failed"
             continue
-        compiled[gid] = {**res, "en_text": en_text}
+        compiled[gid] = {
+            **res,
+            "en_text": en_text,
+            "clause_en": list(clause_en) if clause_en is not None else None,
+        }
         all_cases.extend(res["cases"])
 
     # Global collision check against existing VERIFIED + new candidate rules
@@ -496,6 +534,14 @@ def commit_skill_answers(
         g = groups[gid]
         g["status"] = "VERIFIED"
         g["en_text"] = info["en_text"]
+        if info.get("clause_en") is not None:
+            g["assembly_mode"] = "clause_v1"
+            g["assembly_version"] = SKILL_ASSEMBLY_VERSION
+            g["clause_en"] = list(info["clause_en"])
+        else:
+            g["assembly_mode"] = "legacy_whole"
+            g["assembly_version"] = 0
+            g.pop("clause_en", None)
         g["compiled_rules"] = info["compiled_rules"]
         g["origin"] = origin
         g["hold_reason"] = ""

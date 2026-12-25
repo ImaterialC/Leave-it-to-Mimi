@@ -290,6 +290,7 @@ def collect(
             return 5, dict(result, errors=["Missing data/skill_effects/state.json"],
                            next_action="Run auto-sync before collecting skill effects"), receipts
         skill_answers = {}
+        skill_clause_answers = {}
         skill_holds = {}
         pack_item_ids = {}
         for pid, (raw, _) in ready_skill.items():
@@ -297,11 +298,15 @@ def collect(
             ids = []
             for item in obj["translations"]:
                 skill_answers[item["id"]] = item["en"]
+                if "clause_en" in item:
+                    skill_clause_answers[item["id"]] = item["clause_en"]
                 ids.append(item["id"])
             pack_item_ids[pid] = ids
         for _pid, info in partial_skill.items():
             for item in info["reply"]["translations"]:
                 skill_answers[item["id"]] = item["en"]
+                if "clause_en" in item:
+                    skill_clause_answers[item["id"]] = item["clause_en"]
             for gid, reason in info["holds"].items():
                 skill_holds[gid] = reason or "Held by worker"
 
@@ -309,6 +314,7 @@ def collect(
             state_path=s_path,
             skill_state=s_state,
             answers=skill_answers,
+            clause_answers=skill_clause_answers or None,
             holds=skill_holds,
             origin=origin,
             progress=progress,

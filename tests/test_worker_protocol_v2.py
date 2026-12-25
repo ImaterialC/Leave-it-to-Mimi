@@ -696,8 +696,8 @@ def test_skill_format_normalization_and_metadata() -> None:
     normalized, changed = protocol._mechanical_normalize("", answer, is_skill=True)
     assert changed
     assert normalized == "Cast time: 1.05s.\nIf 30s remain:\n► Deals {1} damage.\n► Restores TP."
-    assert SKILL_METADATA_VERSION == 2
-    assert "for Xs" in protocol.SKILL_BATCH_RULE
+    assert SKILL_METADATA_VERSION == 3
+    assert "each JP clause in `clauses`" in protocol.SKILL_BATCH_RULE
     assert protocol.SKILL_BATCH_RULE != protocol.BATCH_RULE
 
     popup = {
