@@ -13,7 +13,11 @@ from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.glossary.units import ResolvedUnitsSnapshot
 from mimi.ops import rescue
 from mimi.workpack.splitter import split_workpacks
-from mimi.workpack.validator import _detect_wire_echo_leak, _validate_glossary_free_row, validate_translation
+from mimi.workpack.validator import (
+    _detect_wire_echo_leak,
+    _validate_glossary_free_row,
+    validate_translation,
+)
 from mimi.xuat.lookup_forms import compute_four_forms
 from test_pr5a_bossdesc_formatter import _insert_entry, _make_glossary, _seed_snapshot, _sha
 
@@ -82,7 +86,14 @@ def test_splitter_skips_shared_key_already_translated_elsewhere(tmp_path: Path) 
     with WorkspaceStore(tmp_path / "data" / "mimi.db") as store:
         _seed_snapshot(store, tree_sha=gl.tree_sha256)
         _insert_entry(store, "e_unit", "unit_data", "unit_name", "キャル", category="Units")
-        _insert_entry(store, "e_quiz", "asm_4_choice_data", "choice_1", "キャル", category="Minigames_Quiz")
+        _insert_entry(
+            store,
+            "e_quiz",
+            "asm_4_choice_data",
+            "choice_1",
+            "キャル",
+            category="Minigames_Quiz",
+        )
         _insert_entry(store, "e_new", "item_data", "item_name", "新しいアイテム", category="Items")
         store.upsert_translation(
             entry_id="e_unit",
@@ -111,7 +122,9 @@ def test_splitter_skips_shared_key_already_translated_elsewhere(tmp_path: Path) 
         assert packed_ids == ["e_new"]
 
 
-def test_run_rescue_cleans_wire_echo_aligns_conflicts_materializes_and_censuses(tmp_path: Path) -> None:
+def test_run_rescue_cleans_wire_echo_aligns_conflicts_materializes_and_censuses(
+    tmp_path: Path,
+) -> None:
     gl = _make_v4_glossary(tmp_path)
     cfg = load_config(project_root=tmp_path)
     cfg = replace(
@@ -137,15 +150,39 @@ def test_run_rescue_cleans_wire_echo_aligns_conflicts_materializes_and_censuses(
             }
         )
         _insert_entry(store, "e_kyaru_v4", "unit_data", "unit_name", "キャル", category="Units")
-        store.conn.execute("UPDATE entries SET context_json = ? WHERE entry_id = 'e_kyaru_v4'", (v4_ctx,))
-        _insert_entry(store, "e_kyaru_bad", "asm_4_choice_data", "choice_1", "キャル", category="Minigames_Quiz")
+        store.conn.execute(
+            "UPDATE entries SET context_json = ? WHERE entry_id = 'e_kyaru_v4'",
+            (v4_ctx,),
+        )
+        _insert_entry(
+            store,
+            "e_kyaru_bad",
+            "asm_4_choice_data",
+            "choice_1",
+            "キャル",
+            category="Minigames_Quiz",
+        )
         _insert_entry(store, "e_guild_gl", "guild", "guild_name", "王宮騎士団", category="Profiles")
-        _insert_entry(store, "e_guild_wk", "asm_many_answers_data", "choice_4", "王宮騎士団", category="Minigames_Quiz")
+        _insert_entry(
+            store,
+            "e_guild_wk",
+            "asm_many_answers_data",
+            "choice_4",
+            "王宮騎士団",
+            category="Minigames_Quiz",
+        )
         _insert_entry(store, "e_base", "item_data", "item_name", "プリン", category="Items")
         _insert_entry(store, "e_frag", "item_data", "item_name", "プリン（欠片）", category="Items")
         for idx in range(1, 7):
             jp = f"テスト回数{idx}回達成"
-            _insert_entry(store, f"e_rep_{idx}", "stationary_mission_data", "description", jp, category="Missions")
+            _insert_entry(
+                store,
+                f"e_rep_{idx}",
+                "stationary_mission_data",
+                "description",
+                jp,
+                category="Missions",
+            )
             store.conn.execute(
                 "UPDATE entries SET key_collapsed_sha = ? WHERE entry_id = ?",
                 (compute_four_forms(jp).trimmed_collapsed_sha, f"e_rep_{idx}"),
