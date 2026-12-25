@@ -24,6 +24,9 @@ from mimi.xuat.codec import escape_xuat_field, unescape_xuat_field
 from .capacity import assign
 from .protocol import (
     AGENT_RULES,
+    HYBRID_MIXED_RULES,
+    HYBRID_RULES,
+    HYBRID_SKILL_RULES,
     MAX_TOTAL,
     MIXED_AGENT_RULES,
     MIXED_RULES,
@@ -602,6 +605,12 @@ def verify_generation(
 
 def _rules_for(mode, group):
     ptypes = {packet_type(pack) for pack in group}
+    if mode == "hybrid":
+        if ptypes == {"skill_effects"}:
+            return HYBRID_SKILL_RULES
+        if "skill_effects" in ptypes:
+            return HYBRID_MIXED_RULES
+        return HYBRID_RULES
     if mode == "agent":
         if ptypes == {"skill_effects"}:
             return SKILL_AGENT_RULES
@@ -627,55 +636,177 @@ def freeze(
     board=None,
     synthetic=False,
     assignments=None,
+    worker_groups=None,
+    nested_batches=None,
+    lanes=None,
+    github_scope=None,
 ):
     run = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid4().hex[:12]
     directory = safe_path(root(cfg), "dispatch", run)
-    external_jobs = agent_jobs_root(cfg) if mode == "agent" else None
-    rules_path = "README_WORKER.md" if mode != "github" else "WORKER_RULES.md"
+    is_hybrid = mode == "hybrid"
+    active_lanes = list(lanes or (("agent", "zip", "github") if is_hybrid else (mode,)))
+    has_agent_lane = mode == "agent" or (is_hybrid and "agent" in active_lanes)
+    external_jobs = agent_jobs_root(cfg) if has_agent_lane else None
+    rules_path = "WORKER_RULES.md" if (mode == "github" or is_hybrid) else "README_WORKER.md"
     workers = []
-    helper = read(Path(__file__).with_name("protocol.py")) if mode != "github" else None
+    batches = []
+    helper = read(Path(__file__).with_name("protocol.py")) if (mode != "github") else None
     all_pack_types = sorted({packet_type(pack) for pack in packs})
     from . import agent_job
 
-    for index, group in enumerate(assign(packs, capacity), 1):
-        worker = f"w{index:02}"
-        rules = _rules_for(mode, group).encode("utf-8")
-        envelope = {"version": VERSION, "run_id": run, "worker_id": worker, "assignment_id": uuid4().hex}
-        job = dict(envelope, profile=identity["profile"], rules_path=rules_path,
-                   rules_sha256=digest(rules), return_=envelope)
-        job["return"] = job.pop("return_")
-        job["packs"] = [
-            {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256"}}
-            for pack in group
-        ]
-        raw = encode(job)
-        agents_raw = None
-        if mode == "agent":
-            ptypes = sorted({packet_type(pack) for pack in group})
-            job_dir = (
-                safe_path(external_jobs, run, worker)
-                if external_jobs is not None
-                else safe_path(directory, "jobs", worker)
+    if is_hybrid:
+        if not nested_batches:
+            raise ValueError("Hybrid dispatch requires non-empty nested_batches")
+        # Single run-wide WORKER_RULES.md so Agent, ZIP, and GitHub board share one rules_sha256.
+        hybrid_rules = _rules_for("hybrid", packs).encode("utf-8")
+        hybrid_rules_sha = digest(hybrid_rules)
+        for batch in nested_batches:
+            batch_id = identifier(batch["batch_id"], label="batch_id")
+            segments = batch["segments"]
+            seg_by_pid = {}
+            seg_worker_ids = []
+            for seg in segments:
+                worker = identifier(seg["worker_id"], label="worker_id")
+                seg_worker_ids.append(worker)
+                group = seg["packs"]
+                for pack in group:
+                    seg_by_pid[pack["workpack_id"]] = worker
+                envelope = {"version": VERSION, "run_id": run, "worker_id": worker, "assignment_id": uuid4().hex}
+                job = dict(
+                    envelope,
+                    profile=identity["profile"],
+                    batch_id=batch_id,
+                    segment_index=seg["segment_index"],
+                    segment_total=seg["segment_total"],
+                    rules_path=rules_path,
+                    rules_sha256=hybrid_rules_sha,
+                    return_=envelope,
+                )
+                job["return"] = job.pop("return_")
+                job["packs"] = [
+                    {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256"}}
+                    for pack in group
+                ]
+                raw = encode(job)
+                worker_rec = {
+                    "worker_id": worker,
+                    "batch_id": batch_id,
+                    "segment_index": seg["segment_index"],
+                    "segment_total": seg["segment_total"],
+                    "lanes": list(active_lanes),
+                    "packs": group,
+                    "assignment_sha256": digest(raw),
+                    "helper_sha256": digest(helper) if helper is not None else None,
+                }
+                workers.append(worker_rec)
+                output = directory / "out" / worker
+                if helper is not None:
+                    atomic(output / "helper.py", helper)
+                atomic(output / "ASSIGNMENT.json", raw)
+                atomic(output / rules_path, hybrid_rules)
+                for pack in group:
+                    atomic(output / packet_name(pack), packets[pack["workpack_id"]])
+
+            b_packs = batch["packs"]
+            b_packs_with_seg = [dict(pack, segment_id=seg_by_pid[pack["workpack_id"]]) for pack in b_packs]
+            b_env = {"version": VERSION, "run_id": run, "worker_id": batch_id, "assignment_id": uuid4().hex}
+            b_job = dict(
+                b_env,
+                profile=identity["profile"],
+                segments=seg_worker_ids,
+                rules_path=rules_path,
+                rules_sha256=hybrid_rules_sha,
+                return_=b_env,
             )
-            agents_raw = agent_job.agents_md(
-                run, worker, job_dir=job_dir, pack_types=ptypes, project_root=cfg.project_root,
-            ).encode("utf-8")
-        worker_rec = {
-            "worker_id": worker, "packs": group, "assignment_sha256": digest(raw),
-            "helper_sha256": digest(helper) if helper is not None else None,
-        }
-        if agents_raw is not None:
-            worker_rec["agents_md_sha256"] = digest(agents_raw)
-        workers.append(worker_rec)
-        output = directory / "out" / worker
-        if helper is not None:
-            atomic(output / "helper.py", helper)
-        if agents_raw is not None:
-            atomic(output / "AGENTS.md", agents_raw)
-        atomic(output / "ASSIGNMENT.json", raw)
-        atomic(output / rules_path, rules)
-        for pack in group:
-            atomic(output / packet_name(pack), packets[pack["workpack_id"]])
+            b_job["return"] = b_job.pop("return_")
+            b_job["packs"] = [
+                {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256"}}
+                for pack in b_packs_with_seg
+            ]
+            b_raw = encode(b_job)
+            agents_raw = None
+            if has_agent_lane:
+                b_ptypes = sorted({packet_type(pack) for pack in b_packs})
+                job_dir = (
+                    safe_path(external_jobs, run, batch_id)
+                    if external_jobs is not None
+                    else safe_path(directory, "jobs", batch_id)
+                )
+                agents_raw = agent_job.agents_md(
+                    run,
+                    batch_id,
+                    job_dir=job_dir,
+                    pack_types=b_ptypes,
+                    project_root=cfg.project_root,
+                    total_workers=len(nested_batches),
+                    hybrid_mode=True,
+                    segments=seg_worker_ids,
+                ).encode("utf-8")
+            batch_rec = {
+                "batch_id": batch_id,
+                "worker_ids": seg_worker_ids,
+                "packs": b_packs_with_seg,
+                "assignment_sha256": digest(b_raw),
+                "helper_sha256": digest(helper) if helper is not None else None,
+            }
+            if agents_raw is not None:
+                batch_rec["agents_md_sha256"] = digest(agents_raw)
+            batches.append(batch_rec)
+            b_out = directory / "out" / batch_id
+            if helper is not None:
+                atomic(b_out / "helper.py", helper)
+            if agents_raw is not None:
+                atomic(b_out / "AGENTS.md", agents_raw)
+            atomic(b_out / "ASSIGNMENT.json", b_raw)
+            atomic(b_out / rules_path, hybrid_rules)
+            for pack in b_packs:
+                atomic(b_out / packet_name(pack), packets[pack["workpack_id"]])
+    else:
+        groups = assign(packs, capacity) if worker_groups is None else list(worker_groups)
+        for index, group in enumerate(groups, 1):
+            worker = f"w{index:02}"
+            rules = _rules_for(mode, group).encode("utf-8")
+            envelope = {"version": VERSION, "run_id": run, "worker_id": worker, "assignment_id": uuid4().hex}
+            job = dict(envelope, profile=identity["profile"], rules_path=rules_path,
+                       rules_sha256=digest(rules), return_=envelope)
+            job["return"] = job.pop("return_")
+            job["packs"] = [
+                {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256"}}
+                for pack in group
+            ]
+            raw = encode(job)
+            agents_raw = None
+            if mode == "agent":
+                ptypes = sorted({packet_type(pack) for pack in group})
+                job_dir = (
+                    safe_path(external_jobs, run, worker)
+                    if external_jobs is not None
+                    else safe_path(directory, "jobs", worker)
+                )
+                agents_raw = agent_job.agents_md(
+                    run,
+                    worker,
+                    job_dir=job_dir,
+                    pack_types=ptypes,
+                    project_root=cfg.project_root,
+                    total_workers=len(groups),
+                ).encode("utf-8")
+            worker_rec = {
+                "worker_id": worker, "packs": group, "assignment_sha256": digest(raw),
+                "helper_sha256": digest(helper) if helper is not None else None,
+            }
+            if agents_raw is not None:
+                worker_rec["agents_md_sha256"] = digest(agents_raw)
+            workers.append(worker_rec)
+            output = directory / "out" / worker
+            if helper is not None:
+                atomic(output / "helper.py", helper)
+            if agents_raw is not None:
+                atomic(output / "AGENTS.md", agents_raw)
+            atomic(output / "ASSIGNMENT.json", raw)
+            atomic(output / rules_path, rules)
+            for pack in group:
+                atomic(output / packet_name(pack), packets[pack["workpack_id"]])
     if assignments:
         gap_records = []
         for pack in packs:
@@ -693,6 +824,11 @@ def freeze(
     manifest = dict(identity, version=VERSION, run_id=run, generation=generation, mode=mode,
                     capacity=asdict(capacity), created_at=timestamp(), workers=workers, board=board,
                     synthetic=synthetic)
+    if is_hybrid:
+        manifest["lanes"] = active_lanes
+        manifest["batches"] = batches
+        if github_scope is not None:
+            manifest["github_scope"] = github_scope
     if all_pack_types != ["ordinary"]:
         manifest["pack_types"] = all_pack_types
     if external_jobs is not None:
@@ -739,5 +875,22 @@ def frozen_worker(directory, worker):
     agents_sha = worker.get("agents_md_sha256")
     if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
         raise ValueError(f"{worker['worker_id']}: frozen AGENTS.md changed")
+    job, packets = load_job(folder)
+    return folder, job, packets
+
+
+def frozen_batch(directory, batch):
+    from .protocol import load_job
+
+    bid = identifier(batch["batch_id"], label="batch_id")
+    folder = safe_path(directory, "out", bid)
+    if digest(read(folder / "ASSIGNMENT.json", MAX_TOTAL)) != batch["assignment_sha256"]:
+        raise ValueError(f"{bid}: frozen batch assignment changed")
+    helper_sha = batch.get("helper_sha256")
+    if helper_sha is not None and digest(read(folder / "helper.py")) != helper_sha:
+        raise ValueError(f"{bid}: frozen batch helper changed")
+    agents_sha = batch.get("agents_md_sha256")
+    if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
+        raise ValueError(f"{bid}: frozen batch AGENTS.md changed")
     job, packets = load_job(folder)
     return folder, job, packets

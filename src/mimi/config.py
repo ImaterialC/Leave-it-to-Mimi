@@ -157,6 +157,40 @@ class RunnerConfig:
     agent_cli_cmd: str = ""
 
 
+SUPPORTED_OPS_MODES: tuple[str, ...] = ("github", "zip", "agent", "hybrid")
+SUPPORTED_HYBRID_LANES: tuple[str, ...] = ("agent", "zip", "github")
+
+
+@dataclass(slots=True)
+class AgentWaveConfig:
+    workers_per_wave: int = 5
+    soft_ordinary_entries: int = 1000
+    hard_ordinary_entries: int = 1200
+    max_skill_groups: int = 180
+    skill_only_max_groups: int = 200
+    max_jp_chars: int = 120_000
+    max_packet_bytes: int = 2_500_000
+
+
+@dataclass(slots=True)
+class WebSegmentConfig:
+    soft_ordinary_entries: int = 250
+    hard_ordinary_entries: int = 320
+    max_skill_groups: int = 45
+    max_jp_chars: int = 30_000
+    max_packet_bytes: int = 750_000
+    max_packs: int = 40
+
+
+@dataclass(slots=True)
+class HybridConfig:
+    lanes: tuple[str, ...] = ("agent", "zip", "github")
+    batches_per_wave: int = 4
+    web_segment: WebSegmentConfig = field(default_factory=WebSegmentConfig)
+    require_github_board: bool = False
+    auto_open_dashboard: bool = True
+
+
 @dataclass(slots=True)
 class OpsConfig:
     github_preset: str = "standard"
@@ -167,6 +201,8 @@ class OpsConfig:
     credential_name: str = "Mimi.PrivateWorkerBoard"
     pilot_verified_modes: tuple[str, ...] = ()
     auto_batch_packs: dict[str, int] | None = None
+    agent_wave: AgentWaveConfig = field(default_factory=AgentWaveConfig)
+    hybrid: HybridConfig = field(default_factory=HybridConfig)
 
 
 @dataclass(slots=True)
@@ -296,10 +332,20 @@ def load_config(
     split_raw = data.get("split", {})
     val_raw = data.get("validation", {})
     run_raw = data.get("runner", {})
+    def _require_int_setting(raw: Any, name: str, *, minimum: int = 1) -> int:
+        if type(raw) is bool or not isinstance(raw, int) or raw < minimum:
+            raise ValueError(f"{name} must be an integer >= {minimum}")
+        return int(raw)
+
+    def _require_bool_setting(raw: Any, name: str) -> bool:
+        if type(raw) is not bool:
+            raise ValueError(f"{name} must be a boolean")
+        return raw
+
     ops_raw = data.get("ops", {})
     verified = ops_raw.get("pilot_verified_modes", [])
-    if type(verified) is not list or any(mode not in ("github", "zip", "agent") for mode in verified):
-        raise ValueError("ops.pilot_verified_modes must list github, zip or agent")
+    if type(verified) is not list or any(mode not in SUPPORTED_OPS_MODES for mode in verified):
+        raise ValueError("ops.pilot_verified_modes must list github, zip, agent or hybrid")
     raw_agent_jobs_dir = ops_raw.get("agent_jobs_dir")
     if raw_agent_jobs_dir is not None and not isinstance(raw_agent_jobs_dir, str):
         raise ValueError("ops.agent_jobs_dir must be a string path or null")
@@ -307,17 +353,115 @@ def load_config(
     auto_batch: dict[str, int] | None = None
     if raw_auto_batch is not None:
         if type(raw_auto_batch) is not dict or any(
-            k not in ("github", "zip", "agent") or type(v) is not int or v < 1
+            k not in SUPPORTED_OPS_MODES or type(v) is bool or type(v) is not int or v < 1
             for k, v in raw_auto_batch.items()
         ):
-            raise ValueError("ops.auto_batch_packs must map github/zip/agent to positive integers")
+            raise ValueError("ops.auto_batch_packs must map github/zip/agent/hybrid to positive integers")
         auto_batch = {str(k): int(v) for k, v in raw_auto_batch.items()}
+
+    wave_raw = ops_raw.get("agent_wave")
+    if wave_raw is None:
+        agent_wave = AgentWaveConfig()
+    else:
+        if type(wave_raw) is not dict:
+            raise ValueError("ops.agent_wave must be a JSON object")
+        agent_wave = AgentWaveConfig(
+            workers_per_wave=_require_int_setting(
+                wave_raw.get("workers_per_wave", 5), "ops.agent_wave.workers_per_wave",
+            ),
+            soft_ordinary_entries=_require_int_setting(
+                wave_raw.get("soft_ordinary_entries", 1000), "ops.agent_wave.soft_ordinary_entries",
+            ),
+            hard_ordinary_entries=_require_int_setting(
+                wave_raw.get("hard_ordinary_entries", 1200), "ops.agent_wave.hard_ordinary_entries",
+            ),
+            max_skill_groups=_require_int_setting(
+                wave_raw.get("max_skill_groups", 180), "ops.agent_wave.max_skill_groups",
+            ),
+            skill_only_max_groups=_require_int_setting(
+                wave_raw.get("skill_only_max_groups", 200), "ops.agent_wave.skill_only_max_groups",
+            ),
+            max_jp_chars=_require_int_setting(
+                wave_raw.get("max_jp_chars", 120_000), "ops.agent_wave.max_jp_chars",
+            ),
+            max_packet_bytes=_require_int_setting(
+                wave_raw.get("max_packet_bytes", 2_500_000), "ops.agent_wave.max_packet_bytes",
+            ),
+        )
+        if agent_wave.hard_ordinary_entries < agent_wave.soft_ordinary_entries:
+            raise ValueError(
+                "ops.agent_wave.hard_ordinary_entries must be >= ops.agent_wave.soft_ordinary_entries"
+            )
+
+    hybrid_raw = ops_raw.get("hybrid")
+    if hybrid_raw is None:
+        hybrid_cfg = HybridConfig()
+    else:
+        if type(hybrid_raw) is not dict:
+            raise ValueError("ops.hybrid must be a JSON object")
+        raw_lanes = hybrid_raw.get("lanes", list(SUPPORTED_HYBRID_LANES))
+        if (
+            type(raw_lanes) is not list
+            or not raw_lanes
+            or any(type(item) is not str or item not in SUPPORTED_HYBRID_LANES for item in raw_lanes)
+        ):
+            raise ValueError("ops.hybrid.lanes must be a non-empty list of agent/zip/github")
+        dedup_lanes = tuple(dict.fromkeys(raw_lanes))
+        ws_raw = hybrid_raw.get("web_segment")
+        if ws_raw is None:
+            web_seg = WebSegmentConfig()
+        else:
+            if type(ws_raw) is not dict:
+                raise ValueError("ops.hybrid.web_segment must be a JSON object")
+            web_seg = WebSegmentConfig(
+                soft_ordinary_entries=_require_int_setting(
+                    ws_raw.get("soft_ordinary_entries", 250), "ops.hybrid.web_segment.soft_ordinary_entries",
+                ),
+                hard_ordinary_entries=_require_int_setting(
+                    ws_raw.get("hard_ordinary_entries", 320), "ops.hybrid.web_segment.hard_ordinary_entries",
+                ),
+                max_skill_groups=_require_int_setting(
+                    ws_raw.get("max_skill_groups", 45), "ops.hybrid.web_segment.max_skill_groups",
+                ),
+                max_jp_chars=_require_int_setting(
+                    ws_raw.get("max_jp_chars", 30_000), "ops.hybrid.web_segment.max_jp_chars",
+                ),
+                max_packet_bytes=_require_int_setting(
+                    ws_raw.get("max_packet_bytes", 750_000), "ops.hybrid.web_segment.max_packet_bytes",
+                ),
+                max_packs=_require_int_setting(
+                    ws_raw.get("max_packs", 40), "ops.hybrid.web_segment.max_packs",
+                ),
+            )
+            if web_seg.hard_ordinary_entries < web_seg.soft_ordinary_entries:
+                raise ValueError(
+                    "ops.hybrid.web_segment.hard_ordinary_entries must be >= soft_ordinary_entries"
+                )
+            if web_seg.max_packs > 495:
+                raise ValueError("ops.hybrid.web_segment.max_packs must be <= 495 (ZIP member limit)")
+        hybrid_cfg = HybridConfig(
+            lanes=dedup_lanes,
+            batches_per_wave=_require_int_setting(
+                hybrid_raw.get("batches_per_wave", 4), "ops.hybrid.batches_per_wave",
+            ),
+            web_segment=web_seg,
+            require_github_board=_require_bool_setting(
+                hybrid_raw.get("require_github_board", False), "ops.hybrid.require_github_board",
+            ),
+            auto_open_dashboard=_require_bool_setting(
+                hybrid_raw.get("auto_open_dashboard", True), "ops.hybrid.auto_open_dashboard",
+            ),
+        )
+
+    ops_kwargs = {k: v for k, v in ops_raw.items() if k not in ("agent_wave", "hybrid")}
     ops = OpsConfig(
         **{
-            **ops_raw,
+            **ops_kwargs,
             "agent_jobs_dir": _resolve_path(root, raw_agent_jobs_dir.strip() if raw_agent_jobs_dir else None),
             "pilot_verified_modes": tuple(verified),
             "auto_batch_packs": auto_batch,
+            "agent_wave": agent_wave,
+            "hybrid": hybrid_cfg,
         }
     )
     if any(preset not in ("precision", "standard", "bulk-zip")
@@ -422,11 +566,6 @@ def load_config(
             skip_semantic_drift=gm_skip_drift,
             auto_import_on_sync=gm_auto,
         )
-
-    def _require_int_setting(raw: Any, name: str, *, minimum: int = 1) -> int:
-        if type(raw) is bool or not isinstance(raw, int) or raw < minimum:
-            raise ValueError(f"{name} must be an integer >= {minimum}")
-        return int(raw)
 
     return MimiConfig(
         project_root=root,

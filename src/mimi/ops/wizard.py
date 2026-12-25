@@ -2,6 +2,7 @@
 
 import webbrowser
 from dataclasses import replace
+from typing import Any
 from uuid import uuid4
 
 from mimi.db.readonly_snapshot import open_workspace_readonly
@@ -12,8 +13,8 @@ from . import agent_job, collector, dashboard, github, manifest, zip_bundle
 from .capacity import PRESETS, agent_capacity, assign, required_ceiling
 from .protocol import atomic, decode, encode, lock, read, safe_path
 
-MODES = ("github", "zip", "agent")
-DEFAULT_LIMITS = {"agent": 2, "github": 5, "zip": 12}
+MODES = ("github", "zip", "agent", "hybrid")
+DEFAULT_LIMITS = {"agent": 2, "github": 5, "zip": 12, "hybrid": 4}
 
 
 def positive(text):
@@ -125,12 +126,49 @@ def publish(cfg, directory, run, state):
         return state
     workers = collector.assignments(directory, run)
     try:
-        if run["mode"] == "agent":
+        if run["mode"] == "hybrid":
+            active_lanes = list(run.get("lanes") or ("agent", "zip", "github"))
+            published_lanes = list(state.get("published_lanes") or ())
+            changes: dict[str, Any] = {}
+            if "agent" in active_lanes and "agent" not in published_lanes:
+                b_assigns = collector.batch_assignments(directory, run)
+                agent_job.publish(
+                    directory,
+                    b_assigns,
+                    jobs_dir=manifest.agent_jobs_run_dir(cfg, directory, run),
+                    project_root=cfg.project_root,
+                    total_workers=len(b_assigns),
+                    hybrid_mode=True,
+                )
+                published_lanes.append("agent")
+                state = save_state(directory, state, published_lanes=published_lanes)
+            if "zip" in active_lanes and "zip" not in published_lanes:
+                artifacts = zip_bundle.publish(directory, workers)
+                safe_path(manifest.root(cfg), "inbox").mkdir(parents=True, exist_ok=True)
+                published_lanes.append("zip")
+                changes["artifacts"] = artifacts
+                state = save_state(directory, state, published_lanes=published_lanes, artifacts=artifacts)
+            if "github" in active_lanes and "github" not in published_lanes:
+                if selected_board(cfg) != run["board"]:
+                    raise ValueError("Local board enrollment changed")
+                def remember_hybrid(commit):
+                    nonlocal state
+                    previous = state.get("publication_attempts", [])
+                    state = save_state(directory, state, publication_attempts=[*previous, commit])
+                pub_sha = github.Board(cfg.ops.credential_name).publish(
+                    run, workers, state.get("publication_attempts", []), remember_hybrid,
+                )
+                published_lanes.append("github")
+                changes["publication_sha"] = pub_sha
+                state = save_state(directory, state, published_lanes=published_lanes, publication_sha=pub_sha)
+            changes["published_lanes"] = published_lanes
+        elif run["mode"] == "agent":
             agent_job.publish(
                 directory,
                 workers,
                 jobs_dir=manifest.agent_jobs_run_dir(cfg, directory, run),
                 project_root=cfg.project_root,
+                total_workers=len(workers),
             )
             changes = {}
         elif run["mode"] == "zip":
@@ -239,14 +277,17 @@ def _has_delivered_work(cfg, directory, run, state, receipts):
         return True
     if not state.get("published"):
         return False
-    if run["mode"] == "agent":
+    mode = run["mode"]
+    active_lanes = set(state.get("published_lanes") or run.get("lanes") or (mode,))
+    if mode == "agent" or (mode == "hybrid" and "agent" in active_lanes):
         try:
-            return agent_job.has_checkpoints(
+            if agent_job.has_checkpoints(
                 directory, run, jobs_dir=manifest.agent_jobs_run_dir(cfg, directory, run),
-            )
+            ):
+                return True
         except (OSError, ValueError):
             return True
-    if run["mode"] == "zip":
+    if mode == "zip" or (mode == "hybrid" and "zip" in active_lanes):
         inbox = safe_path(manifest.root(cfg), "inbox")
         if inbox.is_dir():
             try:
@@ -681,13 +722,18 @@ def dispatch(cfg, glossary, args):
             packs, receipts, _ = collector.inventory(conn, run, sha, {})
             collector.verify_pending(conn, run, identity, packs, receipts)
     if args.reopen_hold:
-        if run["mode"] != "agent" or not state.get("published"):
-            raise ValueError("Only a published Agent dispatch supports reopening holds")
+        if run["mode"] not in {"agent", "hybrid"} or not state.get("published"):
+            raise ValueError("Only a published Agent or Hybrid dispatch supports reopening holds")
+        is_hybrid = run["mode"] == "hybrid"
+        if is_hybrid and "agent" not in (state.get("published_lanes") or run.get("lanes") or ()):
+            raise ValueError("Hybrid dispatch does not have an active Agent lane")
+        reopen_assigns = collector.batch_assignments(directory, run) if is_hybrid else collector.assignments(directory, run)
         agent_job.reopen(
             directory,
-            collector.assignments(directory, run),
+            reopen_assigns,
             args.reopen_hold,
             jobs_dir=manifest.agent_jobs_run_dir(cfg, directory, run),
+            is_hybrid_batches=is_hybrid,
         )
     if args.resume:
         state = publish(cfg, directory, run, state)

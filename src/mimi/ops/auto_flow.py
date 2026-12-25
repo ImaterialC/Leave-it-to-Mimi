@@ -52,14 +52,21 @@ from mimi.xuat.patterns import (
 )
 
 from . import agent_job, collector, dashboard, github, manifest, reset, wizard
-from .capacity import PRESETS, agent_capacity
+from .capacity import (
+    PRESETS,
+    agent_capacity,
+    partition_bounded_workers,
+    partition_nested_hybrid,
+)
 from .protocol import lock
 
 DEFAULT_AUTO_BATCH_PACKS: dict[str, int] = {
     "agent": 4,
     "zip": 12,
     "github": 5,
+    "hybrid": 4,
 }
+GITHUB_SAFE_MAX_PACKS = 1800
 AGENT_AUTO_SOFT_ENTRIES = 250
 AGENT_AUTO_HARD_ENTRIES = 300
 AGENT_AUTO_MIXED_MAX_SKILLS = 24
@@ -506,6 +513,37 @@ def auto_sync(
     }
 
 
+def _resolve_hybrid_lanes(cfg: MimiConfig, explicit_lanes: list[str] | None) -> tuple[list[str], Any, list[str]]:
+    """Resolve active Hybrid lanes and verify GitHub board enrollment when requested."""
+    warnings: list[str] = []
+    if explicit_lanes:
+        dedup = list(dict.fromkeys(str(item).strip().lower() for item in explicit_lanes if str(item).strip()))
+        invalid = [item for item in dedup if item not in ("agent", "zip", "github")]
+        if not dedup or invalid:
+            raise ValueError(f"Unsupported hybrid lane(s): {invalid or dedup}. Use agent, zip, github.")
+        lanes = dedup
+    else:
+        lanes = list(cfg.ops.hybrid.lanes)
+
+    board = None
+    if "github" in lanes:
+        try:
+            board = wizard.selected_board(cfg)
+            github.Board(cfg.ops.credential_name).verify(board)
+        except (ValueError, OSError) as exc:
+            if cfg.ops.hybrid.require_github_board:
+                raise
+            warnings.append(
+                f"GitHub lane disabled for this run (board unavailable: {exc}). "
+                "Continuing with remaining lanes."
+            )
+            lanes = [item for item in lanes if item != "github"]
+            board = None
+            if not lanes:
+                raise ValueError("No usable Hybrid lanes remain after skipping GitHub.") from exc
+    return lanes, board, warnings
+
+
 def auto_start(
     cfg: MimiConfig,
     *,
@@ -514,23 +552,31 @@ def auto_start(
     categories: list[str] | None = None,
     unit_ids: list[int] | None = None,
     max_packs: int | None = None,
+    workers: int | None = None,
+    batches: int | None = None,
+    lanes: list[str] | None = None,
     unlimited: bool = False,
     open_browser: bool = True,
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
     """Pack the unified Mimi delta and open worker_dashboard.html.
 
-    In Agent mode, dispatches bounded per-type job budgets by default
-    (1,000/1,200 ordinary entries, 180/200 skill groups, 120k JP chars / 2.5 MB
-    packet bytes) unless explicitly overridden via --unlimited, --max-packs, or
-    config ops.auto_batch_packs["agent"].
+    Supports 4 modes:
+      - agent:  multi-worker bounded wave (ops.agent_wave, default 5 workers/wave)
+      - github: private board PR lane
+      - zip:    Web AI ZIP round-trip lane
+      - hybrid: nested parent Agent batches (b01..bM) each subdivided into Web AI segments (w01..wN)
     """
-    if mode not in ("agent", "zip", "github"):
+    if mode not in ("agent", "zip", "github", "hybrid"):
         raise ValueError(f"Unsupported worker mode: {mode!r}")
     if only not in (None, "ordinary", "skill"):
         raise ValueError(f"Unsupported --only filter: {only!r}")
     if unlimited and max_packs is not None:
         raise ValueError("--unlimited cannot be combined with --max-packs")
+    if workers is not None and workers < 1:
+        raise ValueError("--workers must be >= 1")
+    if batches is not None and batches < 1:
+        raise ValueError("--batches must be >= 1")
 
     manifest.root(cfg)
     if manifest.get_pointer(cfg).get("active"):
@@ -538,27 +584,42 @@ def auto_start(
 
     glossary = _load_active_glossary(cfg)
     prog = get_progress(progress)
-    use_agent_default_budget = (
-        mode == "agent"
+    is_hybrid = mode == "hybrid"
+    is_wave_mode = mode in ("agent", "hybrid")
+    wave_cfg = cfg.ops.agent_wave
+    hybrid_cfg = cfg.ops.hybrid
+
+    use_wave_budget = (
+        is_wave_mode
         and not unlimited
         and max_packs is None
-        and not (cfg.ops.auto_batch_packs and "agent" in cfg.ops.auto_batch_packs)
+        and not (cfg.ops.auto_batch_packs and mode in cfg.ops.auto_batch_packs)
     )
-    use_agent_unlimited = (
-        mode == "agent"
+    use_wave_unlimited = (
+        is_wave_mode
         and unlimited
         and max_packs is None
-        and not (cfg.ops.auto_batch_packs and "agent" in cfg.ops.auto_batch_packs)
+        and not (cfg.ops.auto_batch_packs and mode in cfg.ops.auto_batch_packs)
+    )
+    target_workers = (
+        (batches if batches is not None else hybrid_cfg.batches_per_wave)
+        if is_hybrid
+        else (workers if workers is not None else wave_cfg.workers_per_wave)
     )
     pack_budget = _auto_batch_limit(cfg, mode, explicit=max_packs)
-    skill_pack_size = AGENT_SKILL_PACK_SIZE if mode == "agent" else SKILL_PACK_DEFAULT_SIZE
-    skill_absorb_tail = mode == "agent"
+    skill_pack_size = AGENT_SKILL_PACK_SIZE if is_wave_mode else SKILL_PACK_DEFAULT_SIZE
+    skill_absorb_tail = is_wave_mode
 
-    preset = getattr(cfg.ops, f"{mode}_preset")
+    preset = getattr(cfg.ops, "agent_preset" if is_hybrid else f"{mode}_preset")
     initial_cap = PRESETS[preset]
 
-    board = wizard.selected_board(cfg) if mode == "github" else None
-    if board is not None:
+    warnings: list[str] = []
+    active_lanes: list[str] | None = None
+    board = None
+    if is_hybrid:
+        active_lanes, board, warnings = _resolve_hybrid_lanes(cfg, lanes)
+    elif mode == "github":
+        board = wizard.selected_board(cfg)
         github.Board(cfg.ops.credential_name).verify(board)
 
     deferred = 0
@@ -623,9 +684,11 @@ def auto_start(
         in_progress_units = sorted(prog_uids)
 
     # 1. Ordinary packs from remaining Mimi-only delta (character-first when no category filter is set)
-    if use_agent_default_budget or use_agent_unlimited:
-        ord_limit = None if use_agent_unlimited else AGENT_JOB_HARD_ORDINARY_ENTRIES
-        ord_soft = None if use_agent_unlimited else AGENT_JOB_SOFT_ORDINARY_ENTRIES
+    if use_wave_budget or use_wave_unlimited:
+        wave_ord_soft = None if use_wave_unlimited else target_workers * wave_cfg.soft_ordinary_entries
+        wave_ord_hard = None if use_wave_unlimited else target_workers * wave_cfg.hard_ordinary_entries
+        wave_max_chars = wave_cfg.max_jp_chars * target_workers
+        wave_max_bytes = wave_cfg.max_packet_bytes * target_workers
         if want_ordinary:
             with WorkspaceStore(cfg.workspace_db_path) as store:
                 split_res = split_workpacks(
@@ -636,8 +699,8 @@ def auto_start(
                     statuses=AUTO_ORDINARY_STATUSES,
                     categories=categories,
                     unit_ids=unit_ids,
-                    limit=ord_limit,
-                    soft_entry_limit=ord_soft,
+                    limit=wave_ord_hard,
+                    soft_entry_limit=wave_ord_soft,
                     dispatch_limit=0,
                     write_prompts=False,
                     pattern_rules_path=cfg.pattern_rules_path,
@@ -654,11 +717,11 @@ def auto_start(
                     gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
                         conn, cfg, glossary, identity, mode=mode,
                     )
-                if use_agent_default_budget:
+                if use_wave_budget:
                     ord_packs = _trim_packs_to_budget(
                         ord_packs,
-                        max_jp_chars=AGENT_JOB_MAX_JP_CHARS,
-                        max_packet_bytes=AGENT_JOB_MAX_PACKET_BYTES,
+                        max_jp_chars=wave_max_chars,
+                        max_packet_bytes=wave_max_bytes,
                         always_admit_one=True,
                     )
                     kept_pids = {p["workpack_id"] for p in ord_packs}
@@ -669,16 +732,20 @@ def auto_start(
                 selected_packets.update(ord_packets)
                 selected_assignments.update(ord_assignments)
 
-        # 2. Pending skill effects (bounded by per-type & byte budgets unless --unlimited)
+        # 2. Pending skill effects (bounded by wave per-type & byte budgets unless --unlimited)
         if want_skills and sk_pending_count > 0:
             used_chars = sum(int(p.get("jp_chars") or 0) for p in selected_packs)
             used_bytes = sum(int(p.get("bytes") or 0) for p in selected_packs)
-            rem_chars = max(0, AGENT_JOB_MAX_JP_CHARS - used_chars)
-            rem_bytes = max(0, AGENT_JOB_MAX_PACKET_BYTES - used_bytes)
+            rem_chars = max(0, wave_max_chars - used_chars)
+            rem_bytes = max(0, wave_max_bytes - used_bytes)
             active_skill_state = skill_state
-            if use_agent_default_budget:
+            if use_wave_budget:
                 chosen_ord_units = sorted({int(p["unit_id"]) for p in selected_packs if p.get("unit_id") is not None})
-                skill_cap = AGENT_JOB_MAX_SKILL_GROUPS if selected_packs else AGENT_JOB_SKILL_ONLY_MAX_GROUPS
+                skill_cap = (
+                    target_workers * wave_cfg.max_skill_groups
+                    if selected_packs
+                    else target_workers * wave_cfg.skill_only_max_groups
+                )
                 active_skill_state = _select_bounded_skill_state(
                     skill_state,
                     unit_ids=unit_ids,
@@ -691,7 +758,7 @@ def auto_start(
                     selected_packs, active_skill_state, glossary=glossary, unit_ids=unit_ids,
                     priority_units=in_progress_units, generation=generation_label,
                 )
-                if use_agent_default_budget:
+                if use_wave_budget:
                     sk_only = [p for p in interleaved_packs if p.get("pack_type") == "skill_effects"]
                     kept_sk = _trim_packs_to_budget(
                         sk_only,
@@ -714,11 +781,11 @@ def auto_start(
                     pack_size=skill_pack_size, absorb_tail=skill_absorb_tail,
                     generation_tag=generation_label,
                 )
-                if use_agent_default_budget:
+                if use_wave_budget:
                     sk_specs = _trim_packs_to_budget(
                         sk_specs,
-                        max_jp_chars=AGENT_JOB_MAX_JP_CHARS,
-                        max_packet_bytes=AGENT_JOB_MAX_PACKET_BYTES,
+                        max_jp_chars=wave_max_chars,
+                        max_packet_bytes=wave_max_bytes,
                         always_admit_one=True,
                     )
                     kept_sk_ids = {p["workpack_id"] for p in sk_specs}
@@ -824,7 +891,44 @@ def auto_start(
     if not selected_packs:
         return {"status": "Nothing pending — all Mimi translations are up to date!", "packs": 0}
 
-    if mode == "agent":
+    worker_groups = None
+    nested_batches = None
+    if is_hybrid:
+        assert active_lanes is not None
+        nested_batches = partition_nested_hybrid(
+            selected_packs,
+            agent_cfg=wave_cfg,
+            hybrid_cfg=hybrid_cfg,
+            max_batches=None if use_wave_unlimited else target_workers,
+            max_packs_per_batch=495 if "zip" in active_lanes else None,
+        )
+        selected_packs = [pack for batch in nested_batches for pack in batch["packs"]]
+        kept_pids = {pack["workpack_id"] for pack in selected_packs}
+        selected_packets = {k: v for k, v in selected_packets.items() if k in kept_pids}
+        selected_assignments = {k: v for k, v in selected_assignments.items() if k in kept_pids}
+        if "github" in active_lanes and len(selected_packs) > GITHUB_SAFE_MAX_PACKS:
+            raise ValueError(
+                f"Hybrid wave has {len(selected_packs)} packs, exceeding the safe GitHub board "
+                f"ceiling ({GITHUB_SAFE_MAX_PACKS} packs). Lower ops.hybrid.batches_per_wave / --batches "
+                "or omit 'github' from --lanes."
+            )
+        capacity = agent_capacity(initial_cap, selected_packs)
+    elif mode == "agent":
+        if use_wave_budget or use_wave_unlimited:
+            worker_groups = partition_bounded_workers(
+                selected_packs,
+                max_workers=None if use_wave_unlimited else target_workers,
+                soft_ordinary_entries=wave_cfg.soft_ordinary_entries,
+                hard_ordinary_entries=wave_cfg.hard_ordinary_entries,
+                max_skill_groups=wave_cfg.max_skill_groups,
+                skill_only_max_groups=wave_cfg.skill_only_max_groups,
+                max_jp_chars=wave_cfg.max_jp_chars,
+                max_packet_bytes=wave_cfg.max_packet_bytes,
+            )
+            selected_packs = [pack for grp in worker_groups for pack in grp]
+            kept_pids = {pack["workpack_id"] for pack in selected_packs}
+            selected_packets = {k: v for k, v in selected_packets.items() if k in kept_pids}
+            selected_assignments = {k: v for k, v in selected_assignments.items() if k in kept_pids}
         capacity = agent_capacity(initial_cap, selected_packs)
     else:
         max_n = max(len(p["entry_ids"]) for p in selected_packs)
@@ -835,11 +939,14 @@ def auto_start(
             jp_chars=max(initial_cap.jp_chars, max_c),
         )
 
-    with lock(manifest.operation_lock(cfg)):
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
         with prog.stage(f"Publishing {mode} job ({len(selected_packs)} pack(s))"):
             directory, run, _ = manifest.freeze(
                 cfg, identity, generation_label, mode, capacity, selected_packs, selected_packets,
                 board=board, synthetic=False, assignments=selected_assignments,
+                worker_groups=worker_groups,
+                nested_batches=nested_batches,
+                lanes=active_lanes,
             )
             state = wizard.publish(cfg, directory, run, {"status": "PREPARED"})
             counts = {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0}
@@ -847,34 +954,59 @@ def auto_start(
 
     clipboard_copied: bool | None = None
     agent_extra: dict[str, Any] = {}
-    if mode == "agent":
+    if is_hybrid:
+        agent_extra["lanes"] = list(state.get("published_lanes") or active_lanes or ())
+        agent_extra["batches"] = [b["batch_id"] for b in (run.get("batches") or ())]
+        agent_extra["segments"] = [w["worker_id"] for w in run["workers"]]
+        if "agent" in agent_extra["lanes"]:
+            jobs_root = manifest.agent_jobs_run_dir(cfg, directory, run)
+            agent_extra["job_dirs"] = [str(jobs_root / b["batch_id"]) for b in (run.get("batches") or ())]
+        if "zip" in agent_extra["lanes"]:
+            agent_extra["zip_files"] = [
+                str(directory / "out" / name) for name in (state.get("artifacts") or {}).values()
+            ]
+            agent_extra["inbox_dir"] = str(manifest.root(cfg) / "inbox")
+        if state.get("publication_sha"):
+            agent_extra["publication_sha"] = state["publication_sha"]
+    elif mode == "agent":
         jobs_root = manifest.agent_jobs_run_dir(cfg, directory, run)
         job_dir = jobs_root / run["workers"][0]["worker_id"]
         ptypes = sorted({str(p.get("pack_type") or "ordinary") for p in run["workers"][0]["packs"]})
-        prompt_text = agent_job.prompt(
-            run["run_id"],
-            run["workers"][0]["worker_id"],
-            job_dir=job_dir,
-            pack_types=ptypes,
-            project_root=cfg.project_root,
-        )
-        agent_extra["job_dir"] = str(job_dir)
-        agent_extra["prompt_file"] = str(job_dir / "PROMPT.txt")
         if len(run["workers"]) == 1:
+            prompt_text = agent_job.prompt(
+                run["run_id"],
+                run["workers"][0]["worker_id"],
+                job_dir=job_dir,
+                pack_types=ptypes,
+                project_root=cfg.project_root,
+                total_workers=1,
+            )
+            agent_extra["job_dir"] = str(job_dir)
+            agent_extra["prompt_file"] = str(job_dir / "PROMPT.txt")
             clipboard_copied = agent_job.copy_to_clipboard(prompt_text)
             agent_extra["clipboard_copied"] = clipboard_copied
+        else:
+            agent_extra["job_dirs"] = [str(jobs_root / w["worker_id"]) for w in run["workers"]]
+            agent_extra["workers"] = [w["worker_id"] for w in run["workers"]]
 
-    should_open_browser = open_browser and not (mode == "agent" and clipboard_copied is True)
+    if is_hybrid:
+        should_open_browser = open_browser and hybrid_cfg.auto_open_dashboard
+    elif mode == "agent":
+        should_open_browser = open_browser and not (len(run["workers"]) == 1 and clipboard_copied is True)
+    else:
+        should_open_browser = open_browser
     opened = wizard.open_dashboard(dash_path, should_open_browser)
     result: dict[str, Any] = {
         "status": state["status"],
         "dispatch_id": run["run_id"],
         "mode": mode,
         "packs": len(selected_packs),
+        "worker_count": len(run["workers"]),
         "deferred": deferred,
         "pack_types": run.get("pack_types", ["ordinary"]),
         "entries": sum(len(p["entry_ids"]) for p in selected_packs),
         "dashboard": str(dash_path),
+        "warnings": warnings,
         **opened,
         **agent_extra,
     }
@@ -886,14 +1018,53 @@ def auto_start(
     return result
 
 
+def auto_status(cfg: MimiConfig, *, open_browser: bool = False) -> dict[str, Any]:
+    """Refresh static worker_dashboard.html from current local state without mutating DB."""
+    pointer = manifest.get_pointer(cfg)
+    if not pointer.get("active"):
+        return {"active": False, "status": "No active dispatch"}
+    directory, run, sha, state = manifest.load_run(cfg)
+    diagnostics: list[str] = []
+    candidates: dict[str, Any] = {}
+    progress_map: dict[str, Any] = {}
+    try:
+        workers = collector.assignments(directory, run)
+        candidates, progress_map, _archives, _ignored, diagnostics = collector.observe(
+            cfg, directory, run, state, workers, tolerate_live_writes=True,
+        )
+    except (OSError, ValueError, KeyError) as exc:
+        diagnostics.append(str(exc))
+    with open_workspace_readonly(cfg.workspace_db_path) as conn:
+        _, receipts, _ = collector.inventory(conn, run, sha, candidates)
+        counts, _ = collector.review(conn, receipts)
+    dash_path = dashboard.render(
+        cfg, directory, run, state, progress_map, receipts, counts, stale=bool(diagnostics) and not progress_map,
+    )
+    opened = wizard.open_dashboard(dash_path, open_browser)
+    return {
+        "active": True,
+        "dispatch_id": run["run_id"],
+        "mode": run["mode"],
+        "status": state["status"],
+        "collected_packs": len(receipts),
+        "total_packs": sum(len(w["packs"]) for w in run["workers"]),
+        "dashboard": str(dash_path),
+        "diagnostics": diagnostics,
+        **opened,
+    }
+
+
 def auto_collect_apply(
     cfg: MimiConfig,
     *,
     dispatch_id: str | None = None,
+    worker_id: str | None = None,
+    lane: str | None = None,
+    finalize_partial: bool = False,
     reconcile_missing: bool = False,
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
-    """Collect verified worker outputs (with partial recovery), auto-promote, and apply to 0_MasterDB/."""
+    """Collect verified worker outputs incrementally, auto-promote, and apply to 0_MasterDB/."""
     prog = get_progress(progress)
     manifest.root(cfg)
     glossary = _load_active_glossary(cfg)
@@ -903,29 +1074,35 @@ def auto_collect_apply(
     dispatch_closed = False
 
     if dispatch_id is not None or pointer.get("active"):
-        with lock(manifest.operation_lock(cfg)):
+        with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
             pointer = manifest.get_pointer(cfg)
             if dispatch_id is not None and not pointer.get("active"):
                 raise ValueError(f"No active dispatch matching --dispatch-id {dispatch_id!r}")
             if pointer.get("active"):
                 directory, run, sha, state = manifest.load_run(cfg, dispatch_id)
-                wizard.record_event(directory, "auto_collect_apply")
+                wizard.record_event(directory, "auto_collect_apply", worker=worker_id, lane=lane)
+                is_hybrid = run["mode"] == "hybrid"
                 is_agent = run["mode"] == "agent"
+                multi_worker = len(run["workers"]) > 1 or is_hybrid
+                want_partial = finalize_partial or (is_agent and not multi_worker)
                 with prog.stage(f"Collecting {run['mode']} worker outputs"):
                     code, col_res, receipts = collector.collect(
                         cfg, glossary, directory, run, sha, state,
                         dry_run=False, require_all=False,
                         promote_clean=True,
-                        include_partial=is_agent,
+                        include_partial=want_partial,
                         reconcile_missing=reconcile_missing,
+                        worker_ids=[worker_id] if worker_id else None,
+                        lanes=[lane] if lane else None,
+                        tolerate_live_writes=(multi_worker and worker_id is None and not finalize_partial),
                         progress=progress,
                     )
                 has_parse_errors = bool(col_res.get("errors"))
                 total_packs = sum(len(w["packs"]) for w in run["workers"])
                 all_done = len(receipts) == total_packs and not col_res["cleanup_pending"] and not has_parse_errors
-                # Zero-drift contract: auto-close finished runs AND partial Agent runs unless strict parse errors occurred
+                # Multi-worker/Hybrid dispatches stay PARTIAL until all packs collect (or --finalize-partial).
                 should_close = all_done or (
-                    is_agent
+                    want_partial
                     and not has_parse_errors
                     and (
                         col_res["committed"]
@@ -944,9 +1121,20 @@ def auto_collect_apply(
                     dispatch_closed = True
                 elif receipts:
                     state = wizard.save_state(directory, state, "PARTIAL")
-                dashboard.render(cfg, directory, run, state, col_res["workers"], receipts, col_res)
+                # Refresh full-wave progress for dashboard rendering when a scoped collect ran.
+                dash_progress = col_res["workers"]
+                if worker_id is not None or lane is not None:
+                    try:
+                        all_w = collector.assignments(directory, run)
+                        _, dash_progress, _, _, _ = collector.observe(
+                            cfg, directory, run, state, all_w, tolerate_live_writes=True,
+                        )
+                    except (OSError, ValueError, KeyError):
+                        pass
+                dashboard.render(cfg, directory, run, state, dash_progress, receipts, col_res)
                 collect_summary = {
                     "dispatch_id": run["run_id"],
+                    "mode": run["mode"],
                     "exit_code": code,
                     "committed": col_res["committed"],
                     "new_packs": col_res["new_packs"],
@@ -957,6 +1145,7 @@ def auto_collect_apply(
                     "hard_flags": col_res["hard_flags"],
                     "soft_flags": col_res["soft_flags"],
                     "pending_packs": col_res["pending"],
+                    "diagnostics": col_res.get("diagnostics", []),
                     "dispatch_closed": dispatch_closed,
                     "errors": col_res.get("errors", []),
                 }
@@ -971,7 +1160,7 @@ def auto_collect_apply(
     # Apply unified 0_MasterDB/ tree (ordinary literals + pattern rules + compiled skill effects)
     # Zero unmanaged file reads or retirement (retire_duplicates="none", skip_unmanaged_scan=True)
     sk_path = skill_state_path(cfg)
-    with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0), WorkspaceStore(cfg.workspace_db_path) as store:
         literal_summary = None
         if dispatch_closed and not manifest.get_pointer(cfg).get("active"):
             ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
@@ -1103,6 +1292,14 @@ def _run_collect_ui(cfg: MimiConfig) -> None:
         if col.get("errors"):
             for err in col["errors"][:5]:
                 print(f"  Import error: {err}")
+        if col.get("diagnostics"):
+            for diag in col["diagnostics"][:5]:
+                print(f"  [!] {diag}")
+        if not col.get("dispatch_closed") and col.get("pending_packs"):
+            print(
+                f"  Active wave stays open ({len(col['pending_packs'])} pack(s) remaining). "
+                "Use 'mimi auto-collect-apply --finalize-partial' or Option 1 -> X to close early."
+            )
     if app is not None:
         print(
             f"Applied to {app['output_root']}: "
@@ -1150,12 +1347,13 @@ def run_launcher(cfg: MimiConfig) -> int:
                     _handle_active_resume(cfg, active)
                 else:
                     print("\nSelect worker mode:")
-                    print("  1. Agent   (isolated local job + auto-audit)")
-                    print("  2. ZIP     (Web AI upload/download bundle)")
-                    print("  3. GitHub  (private board PR)")
+                    print("  1. Agent   (multi-worker isolated local jobs + auto-audit)")
+                    print("  2. GitHub  (Web AI via private board PR / GitHub MCP)")
+                    print("  3. ZIP     (Web AI upload/download bundle)")
+                    print("  4. Hybrid  (nested Agent batches + Web AI segments, 3 prompts)")
                     print("  0. Cancel")
-                    m_choice = input("Worker mode [1-3]: ").strip()
-                    mode_map = {"1": "agent", "2": "zip", "3": "github"}
+                    m_choice = input("Worker mode [1-4]: ").strip()
+                    mode_map = {"1": "agent", "2": "github", "3": "zip", "4": "hybrid"}
                     if m_choice not in mode_map:
                         continue
                     mode = mode_map[m_choice]
@@ -1163,15 +1361,23 @@ def run_launcher(cfg: MimiConfig) -> int:
                     if start_res.get("packs", 0) == 0:
                         print(f"\n{start_res['status']}")
                     else:
-                        print(f"\nJob ready: {start_res['dispatch_id']} ({start_res['packs']} pack(s), {start_res['entries']} items)")
+                        print(
+                            f"\nJob ready: {start_res['dispatch_id']} "
+                            f"({start_res['packs']} pack(s), {start_res['entries']} items, "
+                            f"{start_res.get('worker_count', 1)} worker/segment(s))"
+                        )
                         print(f"HTML Dashboard: {start_res['dashboard']}")
                         if start_res.get("job_dir"):
                             print(f"Agent Job Dir : {start_res['job_dir']}")
+                        if start_res.get("job_dirs"):
+                            print(f"Agent Folders : {', '.join(start_res['job_dirs'][:4])}")
                         if start_res.get("clipboard_copied"):
                             print("Clipboard     : Prompt copied! Paste Ctrl+V directly into your Agent.")
                         if start_res.get("zip_files"):
-                            print(f"ZIP Bundle(s) : {', '.join(start_res['zip_files'])}")
+                            print(f"ZIP Bundle(s) : {len(start_res['zip_files'])} archive(s)")
                             print(f"Return Inbox  : {start_res['inbox_dir']}")
+                        for w in start_res.get("warnings", ()):
+                            print(f"  [!] {w}")
             elif choice == "2":
                 _run_collect_ui(cfg)
             elif choice == "3":

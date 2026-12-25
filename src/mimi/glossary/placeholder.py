@@ -434,7 +434,7 @@ class GlossaryPlaceholderEngine:
         ledger: list[LedgerItem] = []
         cursor = 0
 
-        for idx_i, (start, end, surface, entry, elong) in enumerate(accepted):
+        for idx_i, (start, end, _surface, entry, elong) in enumerate(accepted):
             next_start = accepted[idx_i + 1][0] if idx_i + 1 < len(accepted) else len(jp_text)
             out_parts.append(jp_text[cursor:start])
 

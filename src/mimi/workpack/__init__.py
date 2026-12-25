@@ -43,6 +43,7 @@ __all__ = [
     "compute_warning_digest",
     "compute_warning_fingerprint",
     "delete_warning_ack",
+    "evaluate_v4_avoid_rules",
     "import_responses",
     "load_warning_ack",
     "save_warning_ack",

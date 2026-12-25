@@ -58,7 +58,30 @@
     "agent_jobs_dir": null,
     "board_id": null,
     "credential_name": "Mimi.PrivateWorkerBoard",
-    "pilot_verified_modes": []
+    "pilot_verified_modes": [],
+    "agent_wave": {
+      "workers_per_wave": 5,
+      "soft_ordinary_entries": 1000,
+      "hard_ordinary_entries": 1200,
+      "max_skill_groups": 180,
+      "skill_only_max_groups": 200,
+      "max_jp_chars": 120000,
+      "max_packet_bytes": 2500000
+    },
+    "hybrid": {
+      "lanes": ["agent", "zip", "github"],
+      "batches_per_wave": 4,
+      "web_segment": {
+        "soft_ordinary_entries": 250,
+        "hard_ordinary_entries": 320,
+        "max_skill_groups": 45,
+        "max_jp_chars": 30000,
+        "max_packet_bytes": 750000,
+        "max_packs": 40
+      },
+      "require_github_board": false,
+      "auto_open_dashboard": true
+    }
   },
   "runner": {
     "timeout_seconds": 120,
