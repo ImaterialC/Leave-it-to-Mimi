@@ -17,13 +17,13 @@ This guide explains how to configure, run, verify, and recover **Leave-it-to-Mim
   - `data/skill_effects/state.json` — Whole-popup Skill Effects state (`legacy_whole` & `clause_v1`).
   - `data/glossary_v4/` — Staged Glossary v4 Last-Known-Good (LKG) cache.
   - `data/archive/` — Write-ahead 2-hash manifests & LIFO undo backups (must live strictly outside `priconne_tl_root`).
-  - `workspace/` — Frozen workpacks, dispatches, and `worker_dashboard.html`.
+  - `workspace/` — Frozen workpacks, dispatches, inbox returns, and `worker_dashboard.html`.
   - `out/xuat/` — Staged `0_MasterDB/` output and `stage_manifest.json`.
   - `reports/` — Audit reports, BossDesc coverage reports, Global import reports, and Glossary v4 review queues.
 
 ### Recommended `local_config.json`
 
-`config/default_config.json` ships portable defaults with empty machine paths. Create a gitignored `local_config.json` in the repository root with your local paths:
+`config/default_config.json` ships portable defaults with empty machine paths. Create a gitignored `local_config.json` in the repository root with your local paths and optional wave sizing overrides:
 
 ```json
 {
@@ -37,7 +37,25 @@ This guide explains how to configure, run, verify, and recover **Leave-it-to-Mim
     "auto_import_on_sync": true
   },
   "ops": {
-    "agent_jobs_dir": "D:/Mimi/jobs"
+    "agent_jobs_dir": "D:/Mimi/jobs",
+    "agent_wave": {
+      "workers_per_wave": 5,
+      "soft_ordinary_entries": 1000,
+      "hard_ordinary_entries": 1200,
+      "max_skill_groups": 180
+    },
+    "hybrid": {
+      "lanes": ["agent", "zip", "github"],
+      "batches_per_wave": 4,
+      "web_segment": {
+        "soft_ordinary_entries": 250,
+        "hard_ordinary_entries": 320,
+        "max_skill_groups": 45,
+        "max_packs": 40
+      },
+      "require_github_board": false,
+      "auto_open_dashboard": true
+    }
   }
 }
 ```
@@ -64,7 +82,7 @@ This guide explains how to configure, run, verify, and recover **Leave-it-to-Mim
 
 ## 3. Daily Click-and-Apply Workflow (`mimi.bat`)
 
-Double-clicking `mimi.bat` runs `py -3.12 -P -m mimi launcher` with UTF-8 enabled (`chcp 65001`, `PYTHONUTF8=1`).
+Double-clicking `mimi.bat` runs `py -3.12 -P -m mimi launcher` with UTF-8 enabled (`chcp 65001`, `PYTHONUTF8=1`) and automatically starts the strictly read-only loopback dashboard server (`http://127.0.0.1:<port>/`) for live **Check Batch Health** diagnostics.
 
 ### Step 1 — Automatic Startup Sync (`auto-sync`)
 ```powershell
@@ -77,25 +95,34 @@ Double-clicking `mimi.bat` runs `py -3.12 -P -m mimi launcher` with UTF-8 enable
 - Never runs `index-tl` or `seed` and never scans/retires manual files outside `0_MasterDB/`.
 
 ### Step 2 — Start / Resume Dispatch (`auto-start`)
+In `mimi.bat` Option `1`, choose from 4 worker modes:
+1. **Agent** — multi-worker bounded wave (`w01..wN`, default `5` workers/wave via `ops.agent_wave`).
+2. **GitHub** — private board PR lane (`ImaterialC/Mimi`).
+3. **ZIP** — Web AI upload/download bundle lane.
+4. **Hybrid** — nested parent Agent batches (`b01..bM`, default `4` batches/wave) each subdivided into Web AI segments (`w01..wN`), with single-folder Agent storage (`--segment wXX` + `.collected_packs.json` convergence) and a 3-prompt dashboard.
+
 ```powershell
-# Default bounded Agent job (1,000-1,200 ordinary entries, 180-200 skill groups, <= 120k JP chars / 2.5 MB)
-.\mimi.bat auto-start --mode agent
+# Default nested Hybrid wave (Agent batches b01..b04 + Web segments w01..wN, auto-opens dashboard)
+.\mimi.bat auto-start --mode hybrid
+
+# Multi-worker Agent wave (default 5 workers, override with --workers)
+.\mimi.bat auto-start --mode agent --workers 3
 
 # Targeted characters or category
 .\mimi.bat auto-start --mode agent --unit 106601,101001,131001
 .\mimi.bat auto-start --mode agent --category Enemies --max-packs 10
 
-# Opt-in full-queue Agent dispatch (disables default per-type job budgets)
+# Opt-in full-queue dispatch (disables default wave budgets)
 .\mimi.bat auto-start --mode agent --unlimited
 ```
-- Publishes an isolated job folder (e.g. `D:\Mimi\jobs\<run_id>\w01\`) containing `PROMPT.txt`, a hashed protected `AGENTS.md`, standalone `worker.py`, `ASSIGNMENT.json`, `README_WORKER.md`, and `packs/`.
-- Launch Codex directly inside the job folder (`codex --cd "<job_dir>"`) so Codex discovers `w01/AGENTS.md` at session start, and paste `PROMPT.txt`.
+- Publishes isolated job folders (e.g. `D:\Mimi\jobs\<run_id>\b01\` in Hybrid mode or `w01\` in Agent mode) containing `PROMPT.txt`, a hashed protected `AGENTS.md`, standalone `worker.py`, `ASSIGNMENT.json`, `WORKER_RULES.md`/`README_WORKER.md`, and `packs/`.
+- Launch Codex directly inside the job folder (`codex --cd "<job_dir>"`) so Codex discovers `AGENTS.md` at session start, and paste the prompt copied from the dashboard.
 
 ### Step 3 — Autonomous Worker Loop (`worker.py` + `_out.txt`)
-1. Worker runs `py -3.12 worker.py batch` **once** (compact JSON Lines, `<= 9,000` wire bytes per turn).
+1. Worker runs `py -3.12 worker.py batch` **once** (or `py -3.12 worker.py batch --segment wXX` for a single Hybrid segment; compact JSON Lines, `<= 7,500` wire bytes per turn).
    - Ordinary rows carry `[[1]]`/`[[2]]` masked glossary aliases (with `(M)`/`(F)`/`(PL)`/`(IT)` gender/number hints in `["tok", ...]`), speaker voice profiles (`["speakers", ...]`), and `card`/`scene`/`time`/`sib_en` context.
    - `skill_effects` rows (`clauses_v2`) send clean ordered visible JP clauses (`clauses` + optional `hdr`) with **zero** `cast`/`act`/`desc`/`omitted_disputed` JSON on the wire.
-2. Worker writes `_out.txt` (native file-write/edit tool recommended over PowerShell here-strings) using block format:
+2. Worker writes `_out.txt` (or `_out_wXX.txt` for `--segment wXX`; native file-write/edit tool recommended over PowerShell here-strings) using block format:
    ```text
    @batch <8-hex>
    @1
@@ -109,20 +136,32 @@ Double-clicking `mimi.bat` runs `py -3.12 -P -m mimi launcher` with UTF-8 enable
    @end
    ```
    *(Escape any translation line starting with `@` as `@@`. JSON `_out.json` also remains accepted.)*
-3. Worker runs `py -3.12 worker.py step _out.txt`:
+3. Worker runs `py -3.12 worker.py step _out.txt` (or `step _out_wXX.txt --segment wXX`):
    - Runs built-in self-audit, conflict-free `auto_swap` glossary post-swaps, scoped mechanical normalization, `clauses_v2` popup assembly (`Cast time:`, `► `, headings, `(duration, radius, range)`), and offline `.NET` regex verification.
+   - Automatically skips packs already listed in `.collected_packs.json` (including mid-window completions via ZIP/GitHub).
    - On exit `0`: saves checkpoints atomically (including `clause_en` for skills), auto-unlinks `_out.txt`, and immediately prints the next batch.
    - On exit `5`: preserves `_out.txt` with exact per-slot diagnostics (including exact expected token aliases for that slot) so the worker edits only the failing block and retries.
 
-### Step 4 — Collect & Apply to Game (`auto-collect-apply`)
+### Step 4 — Live Health Inspection & Incremental Collect (`dashboard`, `auto-status`, `auto-collect-apply`)
 ```powershell
+# Standalone live loopback health server (127.0.0.1, read-only, opens browser)
+.\mimi.bat dashboard --serve --open
+
+# Read-only JSON health inspection (zero DB writes)
+.\mimi.bat --json dashboard
+
+# Refresh static offline worker_dashboard.html health snapshot
+.\mimi.bat auto-status --open
+
+# Incremental collect & apply (keeps multi-worker/Hybrid waves PARTIAL until all packs collect)
 .\mimi.bat auto-collect-apply
 
-# Optional: fail closed unless active dispatch ID matches, or recreate deleted managed files
-.\mimi.bat auto-collect-apply --dispatch-id <run_id> --reconcile-missing
+# Optional: scope collection to one batch/segment/lane, finalize partials, or recreate deleted files
+.\mimi.bat auto-collect-apply --dispatch-id <run_id> --worker b01 --lane agent
+.\mimi.bat auto-collect-apply --finalize-partial --reconcile-missing
 ```
-- Verifies all immutable job input digests (including `w01/AGENTS.md`), collects completed and partial Agent checkpoints, commits ordinary translations into `data/mimi.db` and `clause_en` + `en_text` into `data/skill_effects/state.json`.
-- Runs a post-collect deterministic literal pass so newly translated base names immediately materialize dependent literals.
+- Verifies all immutable job input digests (including `AGENTS.md`), collects complete packs incrementally across Agent/ZIP/GitHub lanes, syncs `.collected_packs.json` into Hybrid `bXX/` folders, and persists ordinary rows into `data/mimi.db` and `(en_text, clause_en, assembly_mode="clause_v1")` into `data/skill_effects/state.json`.
+- When all packs across the wave are collected (or `--finalize-partial` is passed), closes the dispatch cleanly and runs a post-collect deterministic literal pass so newly translated base names immediately materialize dependent literals.
 - Exports ordinary literals, BossDesc Rev 4 formatted enemy/boss blocks, non-skill `template_regex` rules, and compiled `r:"^...$"=` skill rules exclusively into `PriconneRe-TL/src/BepInEx/Translation/en/Text/0_MasterDB/` with a write-ahead 2-hash backup manifest.
 
 ### Step 5 — Skill Corruption Audit & Undo Recovery
@@ -166,27 +205,29 @@ Double-clicking `mimi.bat` runs `py -3.12 -P -m mimi launcher` with UTF-8 enable
   .\mimi.bat --json audit-boss-coverage
   ```
 - **Manual draft-only multi-mode dispatch (`dispatch` / `collect`):**
-  - Supports `--mode agent`, `--mode zip`, and `--mode github` with frozen workpacks and `worker_dashboard.html`.
+  - Supports `--mode agent`, `--mode zip`, `--mode github`, and `--mode hybrid` with frozen workpacks and `worker_dashboard.html`.
   - Raw `mimi collect` defaults to `promote_clean=False` (clean rows land as `DRAFT` for review; pass `--promote-clean` explicitly to promote).
   - Reopen a held Agent entry with `.\mimi.bat dispatch --reopen-hold <entry_id>`.
 - **Workspace reset (`reset`):**
   ```powershell
   .\mimi.bat reset --scope db          # Wipe mimi.db only (safe cold-reset before v4 auto-sync)
-  .\mimi.bat reset --scope workspace   # Wipe generated workpacks/dispatches
+  .\mimi.bat reset --scope jobs        # Wipe generated workpacks, dispatches & wXX/bXX Agent jobs
   ```
 
 ---
 
 ## 5. Complete CLI Reference & Exit Codes
 
-### 27 Top-Level Subcommands + `skill` Group
+### 29 Top-Level Subcommands + `skill` Group
 
 | Command | Purpose | Writes `mimi.db`? | Writes `PriconneRe-TL`? |
 | --- | --- | --- | --- |
-| `launcher` | Interactive 3-action `mimi.bat` auto-sync & Click-and-Apply menu | Yes | Via Option 2/3 |
+| `launcher` | Interactive 4-action `mimi.bat` auto-sync, live loopback dashboard & Click-and-Apply menu | Yes | Via Option 2/3 |
 | `auto-sync` | Sync MasterDB delta (ordinary + skills + v4 names/literals + optional Global) | Yes | No |
-| `auto-start` | Pack bounded unified delta slice and publish Agent/ZIP/GitHub job | Yes | No |
-| `auto-collect-apply` | Collect verified worker outputs (with partial recovery) & apply `0_MasterDB/` | Yes | Yes |
+| `auto-start` | Pack bounded unified wave (`agent`, `github`, `zip`, `hybrid`) and open HTML dashboard | Yes | No |
+| `auto-status` | Refresh static `worker_dashboard.html` with full read-only health snapshot (`--open`) | No | No |
+| `dashboard` | Inspect dispatch health (`--json`), refresh static HTML, or serve live `127.0.0.1` UI (`--serve --open [--port] [--github]`) | No | No |
+| `auto-collect-apply` | Collect verified worker outputs incrementally (`--worker`, `--lane`, `--finalize-partial`) & apply `0_MasterDB/` | Yes | Yes |
 | `materialize-names` | Materialize v4 unit names, Shadow names & deterministic literals as `REVIEWED` | Yes | No |
 | `validate-glossary` | Read-only Glossary v4 tree validation & MasterDB unit resolution check | No | No |
 | `extract` | Extract `master_cdb_derived.db` (up to 345 tables) into `data/mimi.db` | Yes | No |
