@@ -14,11 +14,10 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from mimi.extract.readonly import SQLITE_HEADER, detect_sidecars
-
 from .catalog import GlossaryV4Error, domains, read_json, unit_links
 from .validator import normalize_jp_key as norm
 
+_SQLITE_HEADER = b"SQLite format 3\x00"
 _PARTS_RE = re.compile(r"([^()（）]+)(?:（([^()（）]+)）|\(([^()（）]+)\))?")
 _UNKNOWN_ACTOR_RE = re.compile(r"[-?？ー…\s]+|不明|未定|unknown|n/a", re.I)
 
@@ -38,6 +37,15 @@ def _labels(row: Mapping[str, Any]) -> set[str]:
     return {norm(s) for s in (row["jp"], *row.get("aliases_jp", []))}
 
 
+def _detect_sidecars(db_path: Path) -> list[Path]:
+    found: list[Path] = []
+    for suffix in ("-wal", "-shm", "-journal"):
+        candidate = Path(f"{db_path}{suffix}")
+        if candidate.exists() or candidate.is_symlink():
+            found.append(candidate)
+    return found
+
+
 def _validate_readonly_db(db_path: Path) -> Path:
     raw_path = Path(db_path)
     if not raw_path.exists():
@@ -51,13 +59,13 @@ def _validate_readonly_db(db_path: Path) -> Path:
     resolved = raw_path.resolve()
     with resolved.open("rb") as handle:
         header = handle.read(16)
-    if header != SQLITE_HEADER:
+    if header != _SQLITE_HEADER:
         raise GlossaryV4Error(
             f"Invalid SQLite header in derived DB: {resolved}",
             code="invalid_db",
             path=str(resolved),
         )
-    sidecars = detect_sidecars(resolved)
+    sidecars = _detect_sidecars(resolved)
     if sidecars:
         names = ", ".join(p.name for p in sidecars)
         raise GlossaryV4Error(
