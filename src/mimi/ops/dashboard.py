@@ -3,7 +3,7 @@
 import re
 
 from . import agent_job, github, zip_bundle
-from .manifest import agent_jobs_run_dir, get_pointer, load_run, root, timestamp
+from .manifest import agent_jobs_run_dir, root, timestamp
 from .protocol import atomic, encode, packet_type
 
 HTML = """<!doctype html>
@@ -44,7 +44,8 @@ button:disabled{background:#9aa5a0;cursor:not-allowed}
 .global-issues{background:#fef2f2;border:1px solid #fca5a5;border-radius:.45rem;padding:.6rem .85rem;margin:.5rem 0;color:#7f1d1d}
 .global-issues.warn{background:#fffbf2;border-color:#fcd34d;color:#78350f}
 .prompt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem;margin:.4rem 0}
-.filters{margin:.8rem 0}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.8rem 0}
+.search-input{padding:.4rem .65rem;border:1px solid #b7c4bc;border-radius:.35rem;font-size:.9rem;min-width:14rem;margin:0}
 .seg-list{margin-top:.6rem;padding-left:.6rem;border-left:3px solid #cbd5ce}
 .issues{color:#991b1b;font-size:.9rem;margin:.3rem 0}
 .meta{color:#415547;font-size:.9rem;margin:.25rem 0}
@@ -167,17 +168,21 @@ const cards={};
 const batchRefs={};
 const workerRefs={};
 const filterable=[];
+const segWraps=[];
 let activeFilter="all";
+let searchQuery="";
 
 const setFilter=mode=>{
   activeFilter=mode;
   for(const btn of document.querySelectorAll(".filter-btn"))btn.classList.toggle("active",btn.dataset.f===mode);
+  const q=searchQuery.trim().toLowerCase();
   for(const item of filterable){
     let show=true;
     if(mode==="remaining")show=item.status!=="collected";
     else if(mode==="active")show=item.status==="running";
     else if(mode==="attention")show=item.status==="attention"||item.status==="error";
     else if(mode==="collected")show=item.status==="collected";
+    if(show&&q)show=item.searchText.includes(q);
     item.node.classList.toggle("hidden",!show);
   }
 };
@@ -186,15 +191,22 @@ for(const [key,label] of [["all","All"],["remaining","Remaining"],["active","Run
   const b=button(label,()=>setFilter(key),filterBar,"filter-btn"+(key==="all"?" active":""));
   b.dataset.f=key;
 }
+const searchInput=el("input","",filterBar,"search-input");
+searchInput.id="search-filter";
+searchInput.type="search";
+searchInput.placeholder="Filter b01, w12, Enemies, unit...";
+searchInput.setAttribute("aria-label","Filter batches or segments");
+searchInput.oninput=()=>{searchQuery=searchInput.value||""; setFilter(activeFilter);};
 const renderPromptDetails=(items,host)=>{
   const valid=items.filter(x=>x.text);
-  if(!valid.length)return;
+  if(!valid.length)return null;
   const d=el("details","",host);
   el("summary","View prompts ("+valid.length+")",d);
   for(const item of valid){
     el("small",item.label,d);
     const t=el("textarea","",d); t.readOnly=true; t.value=item.text;
   }
+  return d;
 };
 const renderIssuesList=(host,items)=>{
   const list=(items||[]).filter(Boolean);
@@ -210,6 +222,16 @@ if(!view.run){
   el("p","No active or previous dispatch is recorded in this workspace yet.",empty,"meta");
 }else if(view.mode==="hybrid"&&Array.isArray(view.batches)&&view.batches.length){
   const byId=Object.fromEntries(view.workers.map(w=>[w.id,w]));
+  const collapseByDefault=view.batches.length>6;
+  if(collapseByDefault){
+    let allExpanded=false;
+    const toggleAllBtn=button("Expand All Segments",()=>{
+      allExpanded=!allExpanded;
+      for(const sw of segWraps)sw.open=allExpanded;
+      toggleAllBtn.textContent=allExpanded?"Collapse All Segments":"Expand All Segments";
+    },filterBar,"secondary");
+    toggleAllBtn.id="btn-toggle-segments";
+  }
   for(const batch of view.batches){
     const bCard=el("article","",parent,cardCls(batch.health));
     el("h2",batch.id+" (Agent Batch · "+batch.workerIds.length+" segments)",bCard);
@@ -221,20 +243,27 @@ if(!view.run){
     const bStatusEl=el("p",batch.status,bCard,"meta");
     const bIssuesEl=el("ul","",bCard,"issues"+(batch.issues&&batch.issues.length?"":" hidden"));
     renderIssuesList(bIssuesEl,batch.issues);
+    const bPromptNodes=[];
     if(batch.prompt||batch.path){
       const bar=el("div","",bCard,"prompt-bar");
       if(batch.prompt)copy("Copy Full Batch Agent Prompt ("+batch.id+")",batch.prompt,bar,"primary");
       if(batch.path){copy("Copy batch path",batch.path,bar,"secondary");el("span",'codex --cd "'+batch.path+'"',bar,"meta");}
+      bPromptNodes.push(bar);
     }
     const bCountsEl=el("p",batch.entries+" entries · "+batch.jp+" JP chars · "+batch.bytes+" bytes · "+batch.received+"/"+batch.packCount+" packs collected",bCard,"meta");
-    renderPromptDetails([{label:"Full Batch Agent Prompt ("+batch.id+")",text:batch.prompt}],bCard);
+    const bDet=renderPromptDetails([{label:"Full Batch Agent Prompt ("+batch.id+")",text:batch.prompt}],bCard);
+    if(bDet)bPromptNodes.push(bDet);
+    if(batch.health==="collected"){for(const pn of bPromptNodes)pn.classList.add("hidden");}
     const segWrap=el("details","",bCard);
-    if(batch.health!=="collected")segWrap.open=true;
+    if(!collapseByDefault&&batch.health!=="collected")segWrap.open=true;
+    segWraps.push(segWrap);
     el("summary","Nested Web AI Segments ("+batch.workerIds.length+")",segWrap);
     const segHost=el("div","",segWrap,"seg-list");
+    const searchParts=[batch.id,batch.scopeLabel||"",...batch.workerIds];
     for(const sid of batch.workerIds){
       const seg=byId[sid];
       if(!seg)continue;
+      for(const pk of seg.packs||[]){searchParts.push(pk.id,pk.category);}
       const sCard=el("div","",segHost,"seg-card "+cardCls(seg.health));
       el("h3",seg.id+" (Segment "+seg.segmentIndex+"/"+seg.segmentTotal+")",sCard);
       const sb=el("p","",sCard);
@@ -245,7 +274,8 @@ if(!view.run){
       const ev=el("p",seg.status,sCard,"meta"); cards[seg.id]=ev;
       const sIssuesEl=el("ul","",sCard,"issues"+(seg.issues&&seg.issues.length?"":" hidden"));
       renderIssuesList(sIssuesEl,seg.issues);
-      if(seg.health!=="collected"){
+      const sPromptNodes=[];
+      if(seg.agentPrompt||seg.zipPrompt||seg.githubPrompt||seg.githubDisabledLabel){
         const bar=el("div","",sCard,"prompt-bar");
         if(seg.agentPrompt)copy("Copy Agent Prompt",seg.agentPrompt,bar,"primary");
         else button("Copy Agent Prompt (N/A)",()=>{},bar,"primary",true);
@@ -253,6 +283,7 @@ if(!view.run){
         else button("Copy ZIP Prompt (N/A)",()=>{},bar,"secondary",true);
         if(seg.githubPrompt)copy("Copy GitHub Prompt",seg.githubPrompt,bar,"github-btn");
         else button(seg.githubDisabledLabel||"GitHub (Not enrolled)",()=>{},bar,"github-btn",true);
+        sPromptNodes.push(bar);
       }
       if(seg.zipPath)el("p","ZIP: "+seg.zipPath,sCard,"meta");
       if(seg.returnLabel)el("p",seg.returnLabel,sCard,"meta");
@@ -266,18 +297,18 @@ if(!view.run){
           a.href="https://github.com/ImaterialC/Mimi/pull/"+seg.pr;
         }
       }
-      if(seg.health!=="collected"){
-        renderPromptDetails([
-          {label:"Agent Prompt (--segment "+seg.id+" inside "+batch.id+")",text:seg.agentPrompt},
-          {label:"ZIP Prompt ("+seg.id+")",text:seg.zipPrompt},
-          {label:"GitHub MCP Prompt ("+seg.id+")",text:seg.githubPrompt},
-        ],sCard);
-      }
-      workerRefs[seg.id]={card:sCard,baseCls:"seg-card",healthBadge:sHealthBadge,activeBadge:sActiveBadge,overlapBadge:sOverlapBadge,statusEl:ev,issuesEl:sIssuesEl,countsEl:sCountsEl,meta:seg};
+      const sDet=renderPromptDetails([
+        {label:"Agent Prompt (--segment "+seg.id+" inside "+batch.id+")",text:seg.agentPrompt},
+        {label:"ZIP Prompt ("+seg.id+")",text:seg.zipPrompt},
+        {label:"GitHub MCP Prompt ("+seg.id+")",text:seg.githubPrompt},
+      ],sCard);
+      if(sDet)sPromptNodes.push(sDet);
+      if(seg.health==="collected"){for(const pn of sPromptNodes)pn.classList.add("hidden");}
+      workerRefs[seg.id]={card:sCard,baseCls:"seg-card",healthBadge:sHealthBadge,activeBadge:sActiveBadge,overlapBadge:sOverlapBadge,statusEl:ev,issuesEl:sIssuesEl,countsEl:sCountsEl,promptNodes:sPromptNodes,meta:seg};
     }
-    const fItem={node:bCard,status:batch.health||"healthy"};
+    const fItem={node:bCard,status:batch.health||"healthy",searchText:searchParts.join(" ").toLowerCase()};
     filterable.push(fItem);
-    batchRefs[batch.id]={card:bCard,baseCls:"",healthBadge:bHealthBadge,overlapBadge:bOverlapBadge,statusEl:bStatusEl,issuesEl:bIssuesEl,countsEl:bCountsEl,meta:batch,filterItem:fItem};
+    batchRefs[batch.id]={card:bCard,baseCls:"",healthBadge:bHealthBadge,overlapBadge:bOverlapBadge,statusEl:bStatusEl,issuesEl:bIssuesEl,countsEl:bCountsEl,promptNodes:bPromptNodes,meta:batch,filterItem:fItem};
   }
 }else{
   for(const worker of view.workers){
@@ -291,17 +322,22 @@ if(!view.run){
     const evidence=el("p",worker.status,card,"meta"); cards[worker.id]=evidence;
     const wIssuesEl=el("ul","",card,"issues"+(worker.issues&&worker.issues.length?"":" hidden"));
     renderIssuesList(wIssuesEl,worker.issues);
-    if(worker.prompt){
-      copy(view.mode==="agent"?"Copy Agent Prompt":"Copy Prompt",worker.prompt,card,"primary");
+    const wPromptNodes=[];
+    if(worker.prompt||worker.path){
+      const bar=el("div","",card,"prompt-bar");
+      if(worker.prompt)copy(view.mode==="agent"?"Copy Agent Prompt":"Copy Prompt",worker.prompt,bar,"primary");
+      if(worker.path)copy(worker.pathLabel,worker.path,bar,"secondary");
+      wPromptNodes.push(bar);
     }
-    if(worker.path){copy(worker.pathLabel,worker.path,card,"secondary");el("p",worker.path,card,"meta");}
+    if(worker.path)el("p",worker.path,card,"meta");
     if(worker.returnLabel)el("p",worker.returnLabel,card,"meta");
     const wCountsEl=el("p",worker.entries+" entries · "+worker.jp+" JP characters · "+worker.bytes+
       " packet bytes · "+worker.targets+" linked targets · "+worker.received+" collected",card,"meta");
     const packHost=worker.packs.length>10?el("details","",card):card;
     if(worker.packs.length>10)el("summary","Packs ("+worker.packs.length+")",packHost);
     const list=el("ul","",packHost);
-    for(const pack of worker.packs)el("li",pack.id+" · "+pack.category,list);
+    const searchParts=[worker.id,worker.scopeLabel||""];
+    for(const pack of worker.packs){el("li",pack.id+" · "+pack.category,list); searchParts.push(pack.id,pack.category);}
     if(worker.held.length)el("p","Held IDs (see local dispatch --review): "+worker.held.join(", "),card,"issues");
     if(view.mode==="github"){
       const b=el("a","Worker branch",card);
@@ -311,11 +347,13 @@ if(!view.run){
         a.href="https://github.com/ImaterialC/Mimi/pull/"+worker.pr;
       }
     }
-    renderPromptDetails([{label:"Prompt",text:worker.prompt}],card);
-    el("small",view.mode==="agent"?"Next: finished workers auto-run Collect & Apply incrementally (or click Option 2 in mimi.bat if stopped early/with holds).":"Next: when the worker finishes, click Option 2 (Collect & Apply to Game) in mimi.bat.",card);
-    const fItem={node:card,status:worker.health||"healthy"};
+    const wDet=renderPromptDetails([{label:"Prompt",text:worker.prompt}],card);
+    if(wDet)wPromptNodes.push(wDet);
+    if(worker.health==="collected"){for(const pn of wPromptNodes)pn.classList.add("hidden");}
+    el("small",view.mode==="agent"?"Next: finished workers auto-run Collect & Apply incrementally (or click Option 2 in mimi.bat anytime to apply completed packs while keeping w01 open).":"Next: when the worker finishes, click Option 2 (Collect & Apply to Game) in mimi.bat.",card);
+    const fItem={node:card,status:worker.health||"healthy",searchText:searchParts.join(" ").toLowerCase()};
     filterable.push(fItem);
-    workerRefs[worker.id]={card,baseCls:"",healthBadge:wHealthBadge,overlapBadge:wOverlapBadge,statusEl:evidence,issuesEl:wIssuesEl,countsEl:wCountsEl,meta:worker,filterItem:fItem};
+    workerRefs[worker.id]={card,baseCls:"",healthBadge:wHealthBadge,overlapBadge:wOverlapBadge,statusEl:evidence,issuesEl:wIssuesEl,countsEl:wCountsEl,promptNodes:wPromptNodes,meta:worker,filterItem:fItem};
   }
 }
 
@@ -382,6 +420,10 @@ const applyHealth=report=>{
       ref.statusEl.textContent=bdata.status;
       renderIssuesList(ref.issuesEl,bdata.issues);
       ref.countsEl.textContent=ref.meta.entries+" entries · "+ref.meta.jp+" JP chars · "+ref.meta.bytes+" bytes · "+bdata.received+"/"+bdata.pack_count+" packs collected";
+      if(Array.isArray(ref.promptNodes)){
+        const hide=bdata.health==="collected";
+        for(const pn of ref.promptNodes)pn.classList.toggle("hidden",hide);
+      }
       if(ref.filterItem)ref.filterItem.status=bdata.health||"healthy";
     }
   }
@@ -402,22 +444,29 @@ const applyHealth=report=>{
       }else{
         ref.countsEl.textContent=ref.meta.entries+" entries · "+ref.meta.jp+" JP characters · "+ref.meta.bytes+" packet bytes · "+ref.meta.targets+" linked targets · "+wdata.received+" collected";
       }
+      if(Array.isArray(ref.promptNodes)){
+        const hide=wdata.health==="collected";
+        for(const pn of ref.promptNodes)pn.classList.toggle("hidden",hide);
+      }
       if(ref.filterItem)ref.filterItem.status=wdata.health||"healthy";
     }
   }
   setFilter(activeFilter);
 };
 
-const runHealthCheck=async()=>{
+const runHealthCheck=async(deep=false)=>{
   if(!isLive)return;
   if(activeCtrl)activeCtrl.abort();
   const ctrl=new AbortController();
   activeCtrl=ctrl;
   checkBtn.disabled=true;
   const origLabel=checkBtn.textContent;
-  checkBtn.textContent="Checking...";
+  checkBtn.textContent=deep?"Deep Checking...":"Checking...";
   try{
-    const qs=ghToggle.checked?"?github=1":"";
+    const params=[];
+    if(ghToggle.checked)params.push("github=1");
+    if(deep)params.push("deep=1");
+    const qs=params.length?"?"+params.join("&"):"";
     const signal=typeof AbortSignal.any==="function"&&typeof AbortSignal.timeout==="function"
       ?AbortSignal.any([ctrl.signal,AbortSignal.timeout(15000)])
       :ctrl.signal;
@@ -455,7 +504,8 @@ if(isLive){
   if((view.mode==="github"||view.mode==="hybrid")&&view.board&&view.state!=="CLOSED"){
     ghWrap.classList.remove("hidden");
   }
-  checkBtn.onclick=()=>runHealthCheck();
+  checkBtn.title="Click for fast health check; Shift+Click for full cold SHA-256 and DB re-scan.";
+  checkBtn.onclick=ev=>runHealthCheck(Boolean(ev&&ev.shiftKey));
   autoToggle.onchange=()=>{
     if(pollTimer!==null){clearInterval(pollTimer); pollTimer=null;}
     if(autoToggle.checked&&isLive){
@@ -889,48 +939,17 @@ def render_live_html(cfg, *, live_config=None):
     """Render live dashboard HTML strictly in memory (zero disk writes)."""
     from . import health
 
-    report = health.inspect_dispatch_health(cfg, check_github=False)
-    if not report.get("run_id"):
+    report, ctx = health.inspect_dispatch_health_with_context(cfg, check_github=False)
+    if not report.get("run_id") or ctx is None:
         return render_html(_minimal_view(report), live_config=live_config)
-    try:
-        pointer = get_pointer(cfg)
-        if not pointer.get("run_id"):
-            return render_html(_minimal_view(report), live_config=live_config)
-        directory, run, _sha, state = load_run(cfg)
-    except (OSError, ValueError, KeyError):
-        return render_html(_minimal_view(report), live_config=live_config)
-
-    # Reconstruct receipt map keyed by workpack_id for prompt suppression & collected counts.
-    receipts = {}
-    if cfg.workspace_db_path.is_file():
-        try:
-            from mimi.db.readonly_snapshot import open_workspace_readonly
-
-            with open_workspace_readonly(cfg.workspace_db_path) as conn:
-                prefix = f"ops_receipt:v1:{run['run_id']}:"
-                like = prefix.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-                for row in conn.execute(
-                    "SELECT key, value FROM meta WHERE key LIKE ? ESCAPE '\\'",
-                    (like,),
-                ).fetchall():
-                    key = str(row["key"])
-                    if key.startswith(prefix):
-                        from .protocol import decode
-
-                        try:
-                            receipts[key[len(prefix) :]] = decode(str(row["value"]).encode("utf-8"))
-                        except (OSError, ValueError):
-                            pass
-        except (OSError, ValueError):
-            pass
 
     view = build_view(
         cfg,
-        directory,
-        run,
-        state,
+        ctx["directory"],
+        ctx["run"],
+        ctx["state"],
         {},
-        receipts,
+        ctx["receipts"],
         report.get("review") or {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0},
         stale=False,
         health_report=report,

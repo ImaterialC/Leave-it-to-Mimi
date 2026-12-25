@@ -39,18 +39,23 @@ This guide explains how to configure, run, verify, and recover **Leave-it-to-Mim
   "ops": {
     "agent_jobs_dir": "D:/Mimi/jobs",
     "agent_wave": {
-      "workers_per_wave": 5,
-      "soft_ordinary_entries": 1000,
-      "hard_ordinary_entries": 1200,
-      "max_skill_groups": 180
+      "workers_per_wave": null,
+      "soft_ordinary_entries": 2000,
+      "hard_ordinary_entries": 2400,
+      "max_skill_groups": 300,
+      "skill_only_max_groups": 320,
+      "max_jp_chars": null,
+      "max_packet_bytes": null
     },
     "hybrid": {
       "lanes": ["agent", "zip", "github"],
-      "batches_per_wave": 4,
+      "batches_per_wave": null,
       "web_segment": {
         "soft_ordinary_entries": 250,
         "hard_ordinary_entries": 320,
         "max_skill_groups": 45,
+        "max_jp_chars": 60000,
+        "max_packet_bytes": null,
         "max_packs": 40
       },
       "require_github_board": false,
@@ -95,25 +100,29 @@ Double-clicking `mimi.bat` runs `py -3.12 -P -m mimi launcher` with UTF-8 enable
 - Never runs `index-tl` or `seed` and never scans/retires manual files outside `0_MasterDB/`.
 
 ### Step 2 — Start / Resume Dispatch (`auto-start`)
-In `mimi.bat` Option `1`, choose from 4 worker modes:
-1. **Agent** — multi-worker bounded wave (`w01..wN`, default `5` workers/wave via `ops.agent_wave`).
-2. **GitHub** — private board PR lane (`ImaterialC/Mimi`).
-3. **ZIP** — Web AI upload/download bundle lane.
-4. **Hybrid** — nested parent Agent batches (`b01..bM`, default `4` batches/wave) each subdivided into Web AI segments (`w01..wN`), with single-folder Agent storage (`--segment wXX` + `.collected_packs.json` convergence) and a 3-prompt dashboard.
+In `mimi.bat` Option `1`, choose from 4 distinct worker modes (**100% of remaining pending backlog by default** in `agent`, `zip`, and `hybrid`, all visible in one HTML dashboard):
+1. **Agent** — `1` unbounded autonomous job (`w01`) covering 100% of remaining pending work from start to finish (mid-run Option 2 collects completed packs without closing `w01`; pass `--workers N` only if you want to split across `N` workers).
+2. **GitHub** — private board PR lane (`ImaterialC/Mimi`, bounded cleanly by GitHub's `1,800`-pack / `4,000`-file board ceiling).
+3. **ZIP** — Web AI upload/download bundles (`w01..wN` for 100% of remaining backlog).
+4. **Hybrid** — parallel Agent batches (`b01..bM`, `batches_per_wave: null` = full backlog) each subdivided into nested Web AI segments (`w01..wN`), with single-folder Agent storage (`--segment wXX` + `.collected_packs.json` convergence) and a 3-prompt dashboard. If the full backlog exceeds GitHub's `1,800`-pack / `4,000`-file ceiling and `require_github_board` is `false`, ONLY the `github` lane is auto-skipped with a warning while Agent and ZIP publish 100% of the backlog.
 
 ```powershell
-# Default nested Hybrid wave (Agent batches b01..b04 + Web segments w01..wN, auto-opens dashboard)
+# Default full-backlog Hybrid dispatch (all batches b01..bM + Web segments w01..wN in one dashboard)
 .\mimi.bat auto-start --mode hybrid
 
-# Multi-worker Agent wave (default 5 workers, override with --workers)
+# Default unbounded single-agent dispatch (1 job w01 = 100% backlog)
+.\mimi.bat auto-start --mode agent
+
+# Opt-in wave slicing or multi-worker split
+.\mimi.bat auto-start --mode hybrid --batches 4
 .\mimi.bat auto-start --mode agent --workers 3
 
 # Targeted characters or category
 .\mimi.bat auto-start --mode agent --unit 106601,101001,131001
 .\mimi.bat auto-start --mode agent --category Enemies --max-packs 10
 
-# Opt-in full-queue dispatch (disables default wave budgets)
-.\mimi.bat auto-start --mode agent --unlimited
+# Override any local_config.json wave cap explicitly
+.\mimi.bat auto-start --mode hybrid --unlimited
 ```
 - Publishes isolated job folders (e.g. `D:\Mimi\jobs\<run_id>\b01\` in Hybrid mode or `w01\` in Agent mode) containing `PROMPT.txt`, a hashed protected `AGENTS.md`, standalone `worker.py`, `ASSIGNMENT.json`, `WORKER_RULES.md`/`README_WORKER.md`, and `packs/`.
 - Launch Codex directly inside the job folder (`codex --cd "<job_dir>"`) so Codex discovers `AGENTS.md` at session start, and paste the prompt copied from the dashboard.

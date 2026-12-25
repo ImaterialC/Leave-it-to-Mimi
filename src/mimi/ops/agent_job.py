@@ -186,7 +186,7 @@ def publish(
             if path.exists() and (read(path, limit) if limit else read(path)) != raw:
                 raise ValueError(f"{worker}: agent input changed: {path.name}")
             if not path.exists():
-                atomic(path, raw)
+                atomic(path, raw, sync=(relative == "ASSIGNMENT.json"))
 
 
 def has_checkpoints(directory, run, *, jobs_dir=None):
@@ -561,13 +561,17 @@ def format_handoff(directory, run, *, clipboard_copied=None, jobs_dir=None, proj
     batches = run.get("batches") or []
     lines = ["", f"=== {'Hybrid' if mode == 'hybrid' else 'Agent'} Job Ready ==="]
     if mode == "hybrid" and batches:
-        lines.append(f"Batches: {len(batches)} parent Agent folder(s) covering {len(workers)} nested Web segment(s):")
+        first_b, last_b = batches[0]["batch_id"], batches[-1]["batch_id"]
+        lines.append(
+            f"Batches: {first_b}..{last_b} ({len(batches)} parent Agent folder(s) covering "
+            f"{len(workers)} nested Web segment(s) under {jobs_base}):"
+        )
         for batch in batches[:6]:
             bid = batch["batch_id"]
             seg_list = ", ".join(batch["worker_ids"])
             lines.append(f"  {bid}: {jobs_base / bid}  (segments: {seg_list})")
         if len(batches) > 6:
-            lines.append(f"  ... (+{len(batches) - 6} more under {jobs_base})")
+            lines.append(f"  ... ({len(batches) - 6} more: {batches[6]['batch_id']}..{last_b} under {jobs_base})")
         lines.append("Dashboard opened with Copy Prompt buttons for every batch and segment (Agent / ZIP / GitHub).")
     elif len(workers) == 1:
         wid = workers[0]["worker_id"]

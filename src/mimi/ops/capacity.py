@@ -62,12 +62,12 @@ def partition_bounded_workers(
     packs,
     *,
     max_workers=None,
-    soft_ordinary_entries=1000,
-    hard_ordinary_entries=1200,
-    max_skill_groups=180,
+    soft_ordinary_entries=2000,
+    hard_ordinary_entries=2400,
+    max_skill_groups=300,
     skill_only_max_groups=None,
-    max_jp_chars=120_000,
-    max_packet_bytes=2_500_000,
+    max_jp_chars=None,
+    max_packet_bytes=None,
     max_packs=None,
 ):
     """Partition packs into bounded character-cohort-cohesive groups up to max_workers."""
@@ -93,8 +93,8 @@ def partition_bounded_workers(
         exceeds = (
             c_ord > hard_ordinary_entries
             or c_sk > eff_sk_cap
-            or c_c > max_jp_chars
-            or c_b > max_packet_bytes
+            or (max_jp_chars is not None and c_c > max_jp_chars)
+            or (max_packet_bytes is not None and c_b > max_packet_bytes)
             or (max_packs is not None and len(c_packs) > max_packs)
         )
         if not exceeds or len(c_packs) == 1:
@@ -107,8 +107,8 @@ def partition_bounded_workers(
             if sub_packs and (
                 s_ord + po > hard_ordinary_entries
                 or s_sk + ps > sub_eff_sk
-                or s_c + pc > max_jp_chars
-                or s_b + pb > max_packet_bytes
+                or (max_jp_chars is not None and s_c + pc > max_jp_chars)
+                or (max_packet_bytes is not None and s_b + pb > max_packet_bytes)
                 or (max_packs is not None and len(sub_packs) + 1 > max_packs)
             ):
                 atomic_chunks.append((sub_packs, s_ord, s_sk, s_c, s_b))
@@ -129,8 +129,8 @@ def partition_bounded_workers(
         would_exceed = (
             cur_ord + c_ord > hard_ordinary_entries
             or cur_sk + c_sk > eff_sk_cap
-            or cur_c + c_c > max_jp_chars
-            or cur_b + c_b > max_packet_bytes
+            or (max_jp_chars is not None and cur_c + c_c > max_jp_chars)
+            or (max_packet_bytes is not None and cur_b + c_b > max_packet_bytes)
             or (max_packs is not None and len(cur_packs) + len(c_packs) > max_packs)
         )
         if cur_packs and (soft_reached or would_exceed):
@@ -148,6 +148,55 @@ def partition_bounded_workers(
     return groups
 
 
+def partition_even_workers(packs, worker_count: int):
+    """Distribute 100% of packs across up to worker_count contiguous cohort-cohesive workers."""
+    if not packs:
+        return []
+    n = max(1, int(worker_count))
+    if n == 1 or len(packs) == 1:
+        return [list(packs)]
+
+    cohorts = []
+    for pack in packs:
+        key = _pack_cohort_key(pack)
+        weight = max(1, len(pack["entry_ids"]))
+        if key is not None and cohorts and cohorts[-1][0] == key:
+            p_key, p_packs, p_w = cohorts[-1]
+            cohorts[-1] = (p_key, [*p_packs, pack], p_w + weight)
+        else:
+            cohorts.append((key, [pack], weight))
+
+    # Fall back to pack-level units if fewer cohorts than requested workers.
+    units = (
+        [(c_packs, c_w) for _k, c_packs, c_w in cohorts]
+        if len(cohorts) >= n
+        else [([p], max(1, len(p["entry_ids"]))) for p in packs]
+    )
+    target_workers = min(n, len(units))
+    remaining_weight = sum(w for _, w in units)
+    groups = []
+    cur_packs = []
+    cur_weight = 0
+    for idx, (u_packs, u_w) in enumerate(units):
+        workers_left = target_workers - len(groups)
+        units_left = len(units) - idx
+        if workers_left <= 1:
+            cur_packs.extend(u_packs)
+            cur_weight += u_w
+            continue
+        ideal = remaining_weight / workers_left
+        if cur_packs and (cur_weight >= ideal or units_left == workers_left):
+            groups.append(cur_packs)
+            remaining_weight -= cur_weight
+            cur_packs = []
+            cur_weight = 0
+        cur_packs.extend(u_packs)
+        cur_weight += u_w
+    if cur_packs:
+        groups.append(cur_packs)
+    return groups
+
+
 def partition_nested_hybrid(
     packs,
     *,
@@ -158,14 +207,14 @@ def partition_nested_hybrid(
 ):
     """Partition packs into parent Agent batches (b01..bM), each subdivided into Web segments (w01..wN).
 
+    max_batches=None partitions 100% of packs with no wave cap.
     Guarantees flatten(bK['segments']) == bK['packs'] and globally unique w01..wN segment IDs.
     """
     if not packs:
         return []
-    n_batches = hybrid_cfg.batches_per_wave if max_batches is None else max_batches
     parent_groups = partition_bounded_workers(
         packs,
-        max_workers=n_batches,
+        max_workers=max_batches,
         soft_ordinary_entries=agent_cfg.soft_ordinary_entries,
         hard_ordinary_entries=agent_cfg.hard_ordinary_entries,
         max_skill_groups=agent_cfg.max_skill_groups,

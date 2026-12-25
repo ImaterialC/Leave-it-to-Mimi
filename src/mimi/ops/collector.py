@@ -30,12 +30,22 @@ from .manifest import (
 from .protocol import COLLECTED_PACKS_FILE, VERSION, decode, digest, packet_type, response_digest
 
 
-def assignments(directory, manifest):
-    return [frozen_worker(directory, worker) for worker in manifest["workers"]]
+def assignments(directory, manifest, *, worker_ids=None):
+    target = set(worker_ids) if worker_ids is not None else None
+    return [
+        frozen_worker(directory, worker)
+        for worker in manifest["workers"]
+        if target is None or worker["worker_id"] in target
+    ]
 
 
-def batch_assignments(directory, manifest):
-    return [frozen_batch(directory, batch) for batch in (manifest.get("batches") or ())]
+def batch_assignments(directory, manifest, *, batch_ids=None):
+    target = set(batch_ids) if batch_ids is not None else None
+    return [
+        frozen_batch(directory, batch)
+        for batch in (manifest.get("batches") or ())
+        if target is None or batch["batch_id"] in target
+    ]
 
 
 def expand_worker_filter(manifest, requested_ids):
@@ -142,7 +152,7 @@ def observe(
 
         if "agent" in active_lanes:
             jobs_dir = agent_jobs_run_dir(cfg, directory, manifest)
-            b_assigns = batch_assignments(directory, manifest)
+            b_assigns = batch_assignments(directory, manifest, batch_ids=target_batches)
             agent_filter = (
                 (target_batches or set()) | (target_segs or set())
                 if (target_batches or target_segs)
@@ -461,7 +471,21 @@ def collect(
         if manifest["mode"] == "hybrid" and worker_ids
         else (set(worker_ids) if worker_ids else None, None)
     )
-    workers = assignments(directory, manifest)
+    if manifest["mode"] == "hybrid":
+        pub_lanes = set(state.get("published_lanes") or manifest.get("lanes") or ())
+        eff_lanes = pub_lanes & (set(lanes) if lanes else pub_lanes)
+        need_workers = bool(eff_lanes & {"zip", "github"})
+        workers = (
+            assignments(directory, manifest, worker_ids=target_segs if "github" not in eff_lanes else None)
+            if need_workers
+            else []
+        )
+    else:
+        workers = assignments(
+            directory,
+            manifest,
+            worker_ids=target_segs if manifest["mode"] != "github" else None,
+        )
     if include_partial:
         candidates, progress_map, archives, ignored, diagnostics, partials = observe(
             cfg,

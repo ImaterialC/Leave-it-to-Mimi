@@ -51,7 +51,7 @@ def publish(directory, workers):
         if path.exists() and read(path, MAX_TOTAL + 1024 * 1024) != raw:
             raise ValueError(f"Frozen ZIP changed: {path.name}")
         if not path.exists():
-            atomic(path, raw)
+            atomic(path, raw, sync=False)
         artifacts[job["worker_id"]] = path.name
     return artifacts
 
@@ -111,7 +111,7 @@ def read_member(archive, info, ceiling):
     ):
         raise ValueError("Unsafe ZIP member encoding, type or size")
     with archive.open(info) as source:
-        raw = source.read(ceiling + 1)
+        raw = source.read(info.file_size + 1)
     if len(raw) != info.file_size or len(raw) > ceiling:
         raise ValueError("ZIP member size differs from the declaration")
     return raw

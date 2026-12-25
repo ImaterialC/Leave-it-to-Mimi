@@ -175,8 +175,12 @@ def test_protected_agents_and_bounded_jobs(tmp_path: Path) -> None:
     target.write_text("tampered", encoding="utf-8")
     with pytest.raises(ValueError):
         agent_job.observe(tmp_path, assignment, jobs_dir=jobs, reconcile_missing=True)
-    packs = [{"unit_id": 1, "jp_chars": 6, "bytes": 10}, {"unit_id": 2, "jp_chars": 2, "bytes": 2}]
-    assert len(auto_flow._trim_packs_to_budget(packs, max_jp_chars=3)) == 1
+    packs = [
+        {"workpack_id": "p1", "unit_id": 1, "entry_ids": ["e1"], "jp_chars": 6, "bytes": 10},
+        {"workpack_id": "p2", "unit_id": 2, "entry_ids": ["e2"], "jp_chars": 2, "bytes": 2},
+    ]
+    from mimi.ops import capacity
+    assert len(capacity.partition_bounded_workers(packs, max_workers=1, max_jp_chars=3)[0]) == 1
     state = {"groups": {str(i): {"status": "PENDING", "owner_units": [i], "primary_unit_id": i, "skill_ids": [i]} for i in range(4)}}
     assert len(auto_flow._select_bounded_skill_state(state, unit_ids=None, chosen_ord_units=[], priority_units=[], max_groups=2)["groups"]) == 2
 

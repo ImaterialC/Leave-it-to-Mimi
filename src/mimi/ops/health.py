@@ -59,6 +59,14 @@ _HASH_WORKERS = 8
 _HASH_PARALLEL_THRESHOLD = 16
 _SKILL_CACHE_LOCK = threading.Lock()
 _SKILL_STATE_CACHE: dict[str, tuple[tuple[int, int, int], dict[str, tuple[bool, str]]]] = {}
+_INPUT_HASH_LOCK = threading.Lock()
+_INPUT_HASH_CACHE: dict[str, tuple[tuple[int, int, int], str]] = {}
+_CHECKPOINT_CACHE_LOCK = threading.Lock()
+_CHECKPOINT_CACHE: dict[str, tuple[tuple[Any, ...], tuple[str, Any, Any]]] = {}
+_MANIFEST_CACHE_LOCK = threading.Lock()
+_MANIFEST_CACHE: dict[str, tuple[tuple[Any, ...], tuple[Path, dict[str, Any], str, dict[str, Any]]]] = {}
+_DB_HEALTH_CACHE_LOCK = threading.Lock()
+_DB_HEALTH_CACHE: dict[tuple[Any, ...], dict[str, Any]] = {}
 _CSP_HEADER = (
     "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
     "connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; "
@@ -101,7 +109,7 @@ def _is_reparse_or_symlink(info: os.stat_result) -> bool:
     )
 
 
-def _sha256_file_readonly(path: Path, limit: int = MAX_RESPONSE) -> str:
+def _sha256_file_readonly(path: Path, limit: int = MAX_RESPONSE, *, deep: bool = False) -> str:
     info = path.lstat()
     if _is_reparse_or_symlink(info):
         raise ValueError(f"Linked path is forbidden: {path.name}")
@@ -109,11 +117,122 @@ def _sha256_file_readonly(path: Path, limit: int = MAX_RESPONSE) -> str:
         raise ValueError(f"Unsafe file type or link count: {path.name}")
     if info.st_size > limit:
         raise ValueError(f"Oversized file: {path.name}")
+    sig = (info.st_size, info.st_mtime_ns, info.st_ino)
+    cache_key = os.path.abspath(path)
+    if not deep:
+        with _INPUT_HASH_LOCK:
+            cached = _INPUT_HASH_CACHE.get(cache_key)
+            if cached is not None and cached[0] == sig:
+                return cached[1]
     with path.open("rb") as handle:
         raw = handle.read(info.st_size + 1)
     if len(raw) > limit:
         raise ValueError(f"Oversized file: {path.name}")
-    return sha256(raw).hexdigest()
+    digest_hex = sha256(raw).hexdigest()
+    with _INPUT_HASH_LOCK:
+        if len(_INPUT_HASH_CACHE) >= 16384:
+            _INPUT_HASH_CACHE.clear()
+        _INPUT_HASH_CACHE[cache_key] = (sig, digest_hex)
+    return digest_hex
+
+
+def _file_header_sig(path: Path, header_slice: slice | None = None) -> tuple[Any, ...] | None:
+    """Return a fast (size, mtime_ns, ino, header_bytes) signature without opening SQLite."""
+    try:
+        info = path.lstat()
+    except OSError:
+        return None
+    if _is_reparse_or_symlink(info) or not stat.S_ISREG(info.st_mode):
+        return None
+    hdr = b""
+    if header_slice is not None and info.st_size >= (header_slice.stop or 0):
+        try:
+            with path.open("rb") as handle:
+                hdr = handle.read(header_slice.stop)[header_slice]
+        except OSError:
+            return None
+    return (info.st_size, info.st_mtime_ns, info.st_ino, hdr)
+
+
+def _load_run_cached(
+    cfg: MimiConfig,
+    pointer: dict[str, Any],
+    *,
+    deep: bool = False,
+) -> tuple[Path, dict[str, Any], str, dict[str, Any]]:
+    """Load frozen dispatch manifest/state using a stat-keyed cache unless deep=True."""
+    run_id = str(pointer.get("run_id") or "")
+    expected_sha = str(pointer.get("manifest_sha256") or "")
+    if not deep and run_id:
+        try:
+            directory = safe_path(manifest.root(cfg), "dispatch", run_id)
+            m_st = (directory / "manifest.json").lstat()
+            s_st = (directory / "state.json").lstat()
+            if (
+                not _is_reparse_or_symlink(m_st)
+                and not _is_reparse_or_symlink(s_st)
+                and stat.S_ISREG(m_st.st_mode)
+                and stat.S_ISREG(s_st.st_mode)
+            ):
+                cache_key = os.path.abspath(directory)
+                sig = (
+                    expected_sha,
+                    m_st.st_size,
+                    m_st.st_mtime_ns,
+                    m_st.st_ino,
+                    s_st.st_size,
+                    s_st.st_mtime_ns,
+                    s_st.st_ino,
+                )
+                with _MANIFEST_CACHE_LOCK:
+                    cached = _MANIFEST_CACHE.get(cache_key)
+                    if cached is not None and cached[0] == sig:
+                        return cached[1]
+                loaded = manifest.load_run(cfg)
+                with _MANIFEST_CACHE_LOCK:
+                    if len(_MANIFEST_CACHE) >= 8:
+                        _MANIFEST_CACHE.clear()
+                    _MANIFEST_CACHE[cache_key] = (sig, loaded)
+                return loaded
+        except (OSError, ValueError):
+            pass
+    return manifest.load_run(cfg)
+
+
+def _inspect_db_readonly_cached(
+    cfg: MimiConfig,
+    run: dict[str, Any],
+    manifest_sha: str,
+    state: dict[str, Any],
+    *,
+    is_active: bool = True,
+    deep: bool = False,
+) -> dict[str, Any]:
+    """Stat + SQLite-header-keyed wrapper around _inspect_db_readonly (bypassed when deep=True)."""
+    if deep:
+        return _inspect_db_readonly(cfg, run, manifest_sha, state, is_active=is_active)
+    db_path = cfg.workspace_db_path
+    wal_path = Path(str(db_path) + "-wal")
+    sk_path = skill_state_path(cfg)
+    cache_key = (
+        os.path.abspath(db_path),
+        _file_header_sig(db_path, slice(24, 28)),  # SQLite file change counter
+        _file_header_sig(wal_path, slice(8, 16)),  # SQLite WAL salt1/salt2
+        _file_header_sig(sk_path),
+        manifest_sha,
+        str(state.get("status") or ""),
+        bool(is_active),
+    )
+    with _DB_HEALTH_CACHE_LOCK:
+        cached = _DB_HEALTH_CACHE.get(cache_key)
+        if cached is not None:
+            return cached
+    result = _inspect_db_readonly(cfg, run, manifest_sha, state, is_active=is_active)
+    with _DB_HEALTH_CACHE_LOCK:
+        if len(_DB_HEALTH_CACHE) >= 8:
+            _DB_HEALTH_CACHE.clear()
+        _DB_HEALTH_CACHE[cache_key] = result
+    return result
 
 
 def _load_skill_status_index_cached(sk_path: Path) -> dict[str, tuple[bool, str]] | None:
@@ -759,6 +878,7 @@ def _inspect_agent_unit(
     is_hybrid_batch: bool,
     receipts: dict[str, dict[str, Any]],
     now_epoch: float,
+    deep: bool = False,
 ) -> dict[str, Any]:
     unit_id = str(unit_rec["batch_id"] if is_hybrid_batch else unit_rec["worker_id"])
     packs: list[dict[str, Any]] = list(unit_rec["packs"])
@@ -836,19 +956,19 @@ def _inspect_agent_unit(
                 h_path = safe_path(out_dir, "helper.py")
                 if not h_path.exists():
                     info["integrity_errors"].append(f"Frozen out/{unit_id}/helper.py is missing.")
-                elif _sha256_file_readonly(h_path) != unit_rec["helper_sha256"]:
+                elif _sha256_file_readonly(h_path, deep=deep) != unit_rec["helper_sha256"]:
                     info["integrity_errors"].append(f"Frozen out/{unit_id}/helper.py hash mismatch.")
             if unit_rec.get("agents_md_sha256") is not None:
                 a_path = safe_path(out_dir, "AGENTS.md")
                 if not a_path.exists():
                     info["integrity_errors"].append(f"Frozen out/{unit_id}/AGENTS.md is missing.")
-                elif _sha256_file_readonly(a_path) != unit_rec["agents_md_sha256"]:
+                elif _sha256_file_readonly(a_path, deep=deep) != unit_rec["agents_md_sha256"]:
                     info["integrity_errors"].append(f"Frozen out/{unit_id}/AGENTS.md hash mismatch.")
             if rules_name and rules_sha:
                 r_path = safe_path(out_dir, rules_name)
                 if not r_path.exists():
                     info["integrity_errors"].append(f"Frozen out/{unit_id}/{rules_name} is missing.")
-                elif _sha256_file_readonly(r_path) != rules_sha:
+                elif _sha256_file_readonly(r_path, deep=deep) != rules_sha:
                     info["integrity_errors"].append(f"Frozen out/{unit_id}/{rules_name} hash mismatch.")
     except (OSError, ValueError) as exc:
         info["integrity_errors"].append(f"Frozen out/{unit_id}/ check failed: {exc}")
@@ -920,7 +1040,7 @@ def _inspect_agent_unit(
     def _verify_one(item: tuple[str, Path, str, int]) -> str | None:
         rel, ipath, expected_sha, limit = item
         try:
-            if _sha256_file_readonly(ipath, limit) != expected_sha:
+            if _sha256_file_readonly(ipath, limit, deep=deep) != expected_sha:
                 return f"Modified input file: {rel}"
         except (OSError, ValueError) as exc:
             return f"Unreadable input {rel}: {exc}"
@@ -1023,9 +1143,37 @@ def _inspect_agent_unit(
         ptype = packet_type(spec)
         last_exc: Exception | None = None
         parsed: tuple[str, Any, Any] | None = None
+        ckpt_key = os.path.abspath(cpath)
         for attempt in range(2):
             try:
-                raw = _read_bytes_readonly(cpath, 512 * 1024)
+                st = cpath.lstat()
+                if _is_reparse_or_symlink(st):
+                    raise ValueError(f"Linked path is forbidden: {cpath.name}")
+                if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+                    raise ValueError(f"Unsafe file type or link count: {cpath.name}")
+                if st.st_size > 512 * 1024:
+                    raise ValueError(f"Oversized file: {cpath.name}")
+                ckpt_sig = (
+                    st.st_size,
+                    st.st_mtime_ns,
+                    st.st_ino,
+                    assignment_id,
+                    pid,
+                    eid,
+                    spec["binding_sha256"],
+                    spec["packet_sha256"],
+                )
+                if not deep:
+                    with _CHECKPOINT_CACHE_LOCK:
+                        hit = _CHECKPOINT_CACHE.get(ckpt_key)
+                        if hit is not None and hit[0] == ckpt_sig:
+                            parsed = hit[1]
+                            last_exc = None
+                            break
+                with cpath.open("rb") as handle:
+                    raw = handle.read(st.st_size + 1)
+                if len(raw) > 512 * 1024:
+                    raise ValueError(f"Oversized file: {cpath.name}")
                 parsed = _validate_checkpoint_light(
                     raw,
                     assignment_id=assignment_id,
@@ -1034,6 +1182,10 @@ def _inspect_agent_unit(
                     entry_id=eid,
                     ptype=ptype,
                 )
+                with _CHECKPOINT_CACHE_LOCK:
+                    if len(_CHECKPOINT_CACHE) >= 65536:
+                        _CHECKPOINT_CACHE.clear()
+                    _CHECKPOINT_CACHE[ckpt_key] = (ckpt_sig, parsed)
                 last_exc = None
                 break
             except (OSError, ValueError, TypeError) as exc:
@@ -1296,8 +1448,13 @@ def _classify_health(
     return "healthy", issues
 
 
-def inspect_dispatch_health(cfg: MimiConfig, *, check_github: bool = False) -> dict[str, Any]:
-    """Inspect current (or latest) dispatch health strictly read-only."""
+def inspect_dispatch_health_with_context(
+    cfg: MimiConfig,
+    *,
+    check_github: bool = False,
+    deep: bool = False,
+) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """Inspect current (or latest) dispatch health strictly read-only, returning (report, context)."""
     t0 = time.perf_counter()
 
     try:
@@ -1306,19 +1463,19 @@ def inspect_dispatch_health(cfg: MimiConfig, *, check_github: bool = False) -> d
         rep = _build_idle_report(int((time.perf_counter() - t0) * 1000))
         rep["overall"] = "error"
         rep["global_issues"] = [f"Unreadable dispatch pointer: {exc}"]
-        return rep
+        return rep, None
 
     if not pointer.get("run_id"):
-        return _build_idle_report(int((time.perf_counter() - t0) * 1000))
+        return _build_idle_report(int((time.perf_counter() - t0) * 1000)), None
 
     try:
-        directory, run, manifest_sha, state = manifest.load_run(cfg)
+        directory, run, manifest_sha, state = _load_run_cached(cfg, pointer, deep=deep)
     except (OSError, ValueError, KeyError) as exc:
         rep = _build_idle_report(int((time.perf_counter() - t0) * 1000))
         rep["run_id"] = str(pointer.get("run_id"))
         rep["overall"] = "error"
         rep["global_issues"] = [f"Frozen dispatch manifest or state unreadable: {exc}"]
-        return rep
+        return rep, None
 
     run_id = str(run["run_id"])
     mode = str(run["mode"])
@@ -1333,7 +1490,9 @@ def inspect_dispatch_health(cfg: MimiConfig, *, check_github: bool = False) -> d
     is_published = bool(state.get("published")) and state.get("status") != "CLOSED"
 
     global_issues: list[str] = []
-    db_info = _inspect_db_readonly(cfg, run, manifest_sha, state, is_active=is_active)
+    db_info = _inspect_db_readonly_cached(
+        cfg, run, manifest_sha, state, is_active=is_active, deep=deep,
+    )
     global_issues.extend(db_info["global_issues"])
     receipts: dict[str, dict[str, Any]] = db_info["receipts"]
 
@@ -1361,6 +1520,7 @@ def inspect_dispatch_health(cfg: MimiConfig, *, check_github: bool = False) -> d
                                 is_hybrid_batch=is_hybrid,
                                 receipts=receipts,
                                 now_epoch=now_epoch,
+                                deep=deep,
                             ),
                             source_units,
                         )
@@ -1374,6 +1534,7 @@ def inspect_dispatch_health(cfg: MimiConfig, *, check_github: bool = False) -> d
                         is_hybrid_batch=is_hybrid,
                         receipts=receipts,
                         now_epoch=now_epoch,
+                        deep=deep,
                     )
                     for urec in source_units
                 ]
@@ -1776,7 +1937,7 @@ def inspect_dispatch_health(cfg: MimiConfig, *, check_github: bool = False) -> d
         overall = "healthy"
 
     elapsed_ms = int((time.perf_counter() - t0) * 1000)
-    return {
+    report = {
         "schema_version": HEALTH_SCHEMA_VERSION,
         "active": is_active,
         "run_id": run_id,
@@ -1808,6 +1969,24 @@ def inspect_dispatch_health(cfg: MimiConfig, *, check_github: bool = False) -> d
         "batches": batches_out,
         "workers": workers_out,
     }
+    ctx = {
+        "directory": directory,
+        "run": run,
+        "state": state,
+        "receipts": receipts,
+    }
+    return report, ctx
+
+
+def inspect_dispatch_health(
+    cfg: MimiConfig,
+    *,
+    check_github: bool = False,
+    deep: bool = False,
+) -> dict[str, Any]:
+    """Inspect current (or latest) dispatch health strictly read-only."""
+    report, _ctx = inspect_dispatch_health_with_context(cfg, check_github=check_github, deep=deep)
+    return report
 
 
 class _LoopbackHTTPServer(ThreadingHTTPServer):
@@ -1951,8 +2130,10 @@ class _HealthRequestHandler(BaseHTTPRequestHandler):
             qs = parse_qs(parsed.query)
             gh_vals = qs.get("github") or []
             check_github = any(v.lower() in ("1", "true", "yes") for v in gh_vals)
+            deep_vals = qs.get("deep") or []
+            deep = any(v.lower() in ("1", "true", "yes") for v in deep_vals)
             with self.server.inspect_lock:
-                report = inspect_dispatch_health(self.server.cfg, check_github=check_github)
+                report = inspect_dispatch_health(self.server.cfg, check_github=check_github, deep=deep)
             self._send_json(200, report)
             return
 

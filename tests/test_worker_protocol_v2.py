@@ -455,23 +455,28 @@ def test_skill_tail_absorption_and_compact_act_stripping(tmp_path: Path) -> None
 
 
 def test_select_agent_ordinary_packs_character_boundary() -> None:
+    from mimi.ops import capacity
+
     packs = [
-        {"workpack_id": "char_u1", "entry_ids": [f"a{i}" for i in range(100)]},
-        {"workpack_id": "home_u1", "entry_ids": [f"b{i}" for i in range(20)]},
-        {"workpack_id": "char_u2", "entry_ids": [f"c{i}" for i in range(110)]},
-        {"workpack_id": "char_u3", "entry_ids": [f"d{i}" for i in range(60)]},
-        {"workpack_id": "char_u4", "entry_ids": [f"e{i}" for i in range(40)]},
+        {"workpack_id": "char_u1", "unit_id": 100101, "entry_ids": [f"a{i}" for i in range(100)], "jp_chars": 100, "bytes": 200},
+        {"workpack_id": "home_u1", "unit_id": 100101, "entry_ids": [f"b{i}" for i in range(20)], "jp_chars": 20, "bytes": 40},
+        {"workpack_id": "char_u2", "unit_id": 100201, "entry_ids": [f"c{i}" for i in range(110)], "jp_chars": 110, "bytes": 220},
+        {"workpack_id": "char_u3", "unit_id": 100301, "entry_ids": [f"d{i}" for i in range(60)], "jp_chars": 60, "bytes": 120},
+        {"workpack_id": "char_u4", "unit_id": 100401, "entry_ids": [f"e{i}" for i in range(40)], "jp_chars": 40, "bytes": 80},
     ]
-    units = {"char_u1": 100101, "home_u1": 100101, "char_u2": 100201, "char_u3": 100301, "char_u4": 100401}
-    chosen, uids = auto_flow._select_agent_ordinary_packs(packs, units, soft=250, hard=300)
-    # u1 (120) + u2 (110) = 230 < 250; adding u3 (60) -> 290 <= 300; u4 excluded!
+    groups = capacity.partition_bounded_workers(
+        packs, max_workers=1, soft_ordinary_entries=250, hard_ordinary_entries=300,
+    )
+    chosen = groups[0]
+    # u1 (120) + u2 (110) = 230 < 250; adding u3 (60) -> 290 <= 300; u4 excluded from first group!
     assert [p["workpack_id"] for p in chosen] == ["char_u1", "home_u1", "char_u2", "char_u3"]
-    assert uids == [100101, 100201, 100301]
 
     # Single huge character (> soft/hard) is still admitted alone so scheduler never deadlocks
-    huge = [{"workpack_id": "big_u9", "entry_ids": [f"x{i}" for i in range(300)]}]
-    chosen_h, uids_h = auto_flow._select_agent_ordinary_packs(huge, {"big_u9": 100901}, soft=250, hard=300)
-    assert len(chosen_h) == 1 and uids_h == [100901]
+    huge = [{"workpack_id": "big_u9", "unit_id": 100901, "entry_ids": [f"x{i}" for i in range(300)], "jp_chars": 300, "bytes": 600}]
+    groups_h = capacity.partition_bounded_workers(
+        huge, max_workers=1, soft_ordinary_entries=250, hard_ordinary_entries=300,
+    )
+    assert len(groups_h) == 1 and len(groups_h[0]) == 1
 
 
 def test_auto_collect_apply_dispatch_id_fails_closed(synthetic_env) -> None:
@@ -481,16 +486,17 @@ def test_auto_collect_apply_dispatch_id_fails_closed(synthetic_env) -> None:
 
 
 def test_auto_start_soft_entry_limit_stops_only_between_units() -> None:
+    from mimi.ops import capacity
+
     packs = [
-        {"workpack_id": "u1a", "entry_ids": [f"a{i}" for i in range(100)]},
-        {"workpack_id": "u1b", "entry_ids": [f"b{i}" for i in range(100)]},
-        {"workpack_id": "u2", "entry_ids": [f"c{i}" for i in range(120)]},
+        {"workpack_id": "u1a", "unit_id": 1, "entry_ids": [f"a{i}" for i in range(100)], "jp_chars": 100, "bytes": 200},
+        {"workpack_id": "u1b", "unit_id": 1, "entry_ids": [f"b{i}" for i in range(100)], "jp_chars": 100, "bytes": 200},
+        {"workpack_id": "u2", "unit_id": 2, "entry_ids": [f"c{i}" for i in range(120)], "jp_chars": 120, "bytes": 240},
     ]
-    chosen, units = auto_flow._select_agent_ordinary_packs(
-        packs, {"u1a": 1, "u1b": 1, "u2": 2}, soft=250, hard=300,
+    groups = capacity.partition_bounded_workers(
+        packs, max_workers=1, soft_ordinary_entries=250, hard_ordinary_entries=300,
     )
-    assert [p["workpack_id"] for p in chosen] == ["u1a", "u1b"]
-    assert units == [1]
+    assert [p["workpack_id"] for p in groups[0]] == ["u1a", "u1b"]
 
 
 def test_interleave_keeps_skill_owners_together() -> None:

@@ -125,14 +125,14 @@ def setup_board(cfg, args):
 def publish(cfg, directory, run, state):
     if state.get("published"):
         return state
-    workers = collector.assignments(directory, run)
+    workers = [manifest.frozen_worker_header(directory, worker) for worker in run["workers"]]
     try:
         if run["mode"] == "hybrid":
             active_lanes = list(run.get("lanes") or ("agent", "zip", "github"))
             published_lanes = list(state.get("published_lanes") or ())
             changes: dict[str, Any] = {}
             if "agent" in active_lanes and "agent" not in published_lanes:
-                b_assigns = collector.batch_assignments(directory, run)
+                b_assigns = [manifest.frozen_batch_header(directory, batch) for batch in (run.get("batches") or ())]
                 agent_job.publish(
                     directory,
                     b_assigns,

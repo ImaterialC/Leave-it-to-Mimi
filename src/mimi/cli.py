@@ -468,19 +468,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_async = sub.add_parser("auto-sync", help="Auto-sync MasterDB delta (ordinary + skills) with zero unmanaged reads")
     p_async.add_argument("--copy-snapshot", action="store_true")
 
-    p_astart = sub.add_parser("auto-start", help="Pack the next lean unified delta slice and open HTML dashboard")
+    p_astart = sub.add_parser("auto-start", help="Pack remaining unified delta (full backlog by default) and open HTML dashboard")
     p_astart.add_argument("--mode", required=True, choices=["agent", "zip", "github", "hybrid"])
     p_astart.add_argument("--only", choices=["ordinary", "skill"], default=None)
     p_astart.add_argument("--category", type=str, default=None)
     p_astart.add_argument("--unit", type=str, default=None)
-    p_astart.add_argument("--max-packs", type=int, default=None)
-    p_astart.add_argument("--workers", type=int, default=None, help="Agent workers per wave (agent mode)")
-    p_astart.add_argument("--batches", type=int, default=None, help="Parent Agent batches per wave (hybrid mode)")
+    p_astart.add_argument("--max-packs", type=int, default=None, help="Opt-in pack count cap")
+    p_astart.add_argument("--workers", type=int, default=None, help="Opt-in worker split count (agent mode; default: 1 unbounded job)")
+    p_astart.add_argument("--batches", type=int, default=None, help="Opt-in parent Agent batch cap (hybrid mode; default: full backlog)")
     p_astart.add_argument("--lanes", type=str, default=None, help="Comma-separated hybrid lanes (agent,zip,github)")
     p_astart.add_argument(
         "--unlimited",
         action="store_true",
-        help="Disable default per-type wave budgets and pack the entire pending queue",
+        help="Override any configured workers_per_wave/batches_per_wave/auto_batch_packs cap and pack 100% of pending work",
     )
     p_astart.add_argument("--no-open", action="store_true", help="Do not auto-open browser dashboard")
 

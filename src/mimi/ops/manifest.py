@@ -711,7 +711,7 @@ def freeze(
             if pid in assignments:
                 assn_doc = assignments[pid]
                 raw_assn = encode(assn_doc)
-                atomic(safe_path(directory, "assignments", f"{pid}.assignment.json"), raw_assn)
+                atomic(safe_path(directory, "assignments", f"{pid}.assignment.json"), raw_assn, sync=False)
                 pack["assignment_sha256"] = digest(raw_assn)
                 if assn_doc.get("gaps"):
                     gap_records.append({"workpack_id": pid, "gaps": assn_doc["gaps"]})
@@ -768,11 +768,11 @@ def freeze(
                 workers.append(worker_rec)
                 output = directory / "out" / worker
                 if helper is not None:
-                    atomic(output / "helper.py", helper)
+                    atomic(output / "helper.py", helper, sync=False)
                 atomic(output / "ASSIGNMENT.json", raw)
-                atomic(output / rules_path, hybrid_rules)
+                atomic(output / rules_path, hybrid_rules, sync=False)
                 for pack in group:
-                    atomic(output / packet_name(pack), packets[pack["workpack_id"]])
+                    atomic(output / packet_name(pack), packets[pack["workpack_id"]], sync=False)
 
             b_packs = batch["packs"]
             b_packs_with_seg = [dict(pack, segment_id=seg_by_pid[pack["workpack_id"]]) for pack in b_packs]
@@ -821,13 +821,13 @@ def freeze(
             batches.append(batch_rec)
             b_out = directory / "out" / batch_id
             if helper is not None:
-                atomic(b_out / "helper.py", helper)
+                atomic(b_out / "helper.py", helper, sync=False)
             if agents_raw is not None:
-                atomic(b_out / "AGENTS.md", agents_raw)
+                atomic(b_out / "AGENTS.md", agents_raw, sync=False)
             atomic(b_out / "ASSIGNMENT.json", b_raw)
-            atomic(b_out / rules_path, hybrid_rules)
+            atomic(b_out / rules_path, hybrid_rules, sync=False)
             for pack in b_packs:
-                atomic(b_out / packet_name(pack), packets[pack["workpack_id"]])
+                atomic(b_out / packet_name(pack), packets[pack["workpack_id"]], sync=False)
     else:
         groups = assign(packs, capacity) if worker_groups is None else list(worker_groups)
         for index, group in enumerate(groups, 1):
@@ -867,13 +867,13 @@ def freeze(
             workers.append(worker_rec)
             output = directory / "out" / worker
             if helper is not None:
-                atomic(output / "helper.py", helper)
+                atomic(output / "helper.py", helper, sync=False)
             if agents_raw is not None:
-                atomic(output / "AGENTS.md", agents_raw)
+                atomic(output / "AGENTS.md", agents_raw, sync=False)
             atomic(output / "ASSIGNMENT.json", raw)
-            atomic(output / rules_path, rules)
+            atomic(output / rules_path, rules, sync=False)
             for pack in group:
-                atomic(output / packet_name(pack), packets[pack["workpack_id"]])
+                atomic(output / packet_name(pack), packets[pack["workpack_id"]], sync=False)
     manifest = dict(identity, version=VERSION, run_id=run, generation=generation, mode=mode,
                     capacity=asdict(capacity), created_at=timestamp(), workers=workers, board=board,
                     synthetic=synthetic)
@@ -916,6 +916,23 @@ def load_run(cfg, requested=None):
     return directory, doc, sha, decode(read(directory / "state.json"))
 
 
+def frozen_worker_header(directory, worker):
+    """Verify frozen worker header/rules SHA-256 without JSON-decoding every pack file."""
+    from .protocol import _load_assignment
+
+    folder = safe_path(directory, "out", identifier(worker["worker_id"], label="worker_id"))
+    if digest(read(folder / "ASSIGNMENT.json", MAX_TOTAL)) != worker["assignment_sha256"]:
+        raise ValueError(f"{worker['worker_id']}: frozen assignment changed")
+    helper_sha = worker["helper_sha256"]
+    if helper_sha is not None and digest(read(folder / "helper.py")) != helper_sha:
+        raise ValueError(f"{worker['worker_id']}: frozen helper changed")
+    agents_sha = worker.get("agents_md_sha256")
+    if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
+        raise ValueError(f"{worker['worker_id']}: frozen AGENTS.md changed")
+    job = _load_assignment(folder)
+    return folder, job, ()
+
+
 def frozen_worker(directory, worker):
     from .protocol import load_job
 
@@ -930,6 +947,24 @@ def frozen_worker(directory, worker):
         raise ValueError(f"{worker['worker_id']}: frozen AGENTS.md changed")
     job, packets = load_job(folder)
     return folder, job, packets
+
+
+def frozen_batch_header(directory, batch):
+    """Verify frozen batch header/rules SHA-256 without JSON-decoding every pack file."""
+    from .protocol import _load_assignment
+
+    bid = identifier(batch["batch_id"], label="batch_id")
+    folder = safe_path(directory, "out", bid)
+    if digest(read(folder / "ASSIGNMENT.json", MAX_TOTAL)) != batch["assignment_sha256"]:
+        raise ValueError(f"{bid}: frozen batch assignment changed")
+    helper_sha = batch.get("helper_sha256")
+    if helper_sha is not None and digest(read(folder / "helper.py")) != helper_sha:
+        raise ValueError(f"{bid}: frozen batch helper changed")
+    agents_sha = batch.get("agents_md_sha256")
+    if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
+        raise ValueError(f"{bid}: frozen batch AGENTS.md changed")
+    job = _load_assignment(folder)
+    return folder, job, ()
 
 
 def frozen_batch(directory, batch):

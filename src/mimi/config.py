@@ -163,13 +163,13 @@ SUPPORTED_HYBRID_LANES: tuple[str, ...] = ("agent", "zip", "github")
 
 @dataclass(slots=True)
 class AgentWaveConfig:
-    workers_per_wave: int = 5
-    soft_ordinary_entries: int = 1000
-    hard_ordinary_entries: int = 1200
-    max_skill_groups: int = 180
-    skill_only_max_groups: int = 200
-    max_jp_chars: int = 120_000
-    max_packet_bytes: int = 2_500_000
+    workers_per_wave: int | None = None
+    soft_ordinary_entries: int = 2000
+    hard_ordinary_entries: int = 2400
+    max_skill_groups: int = 300
+    skill_only_max_groups: int = 320
+    max_jp_chars: int | None = None
+    max_packet_bytes: int | None = None
 
 
 @dataclass(slots=True)
@@ -177,15 +177,15 @@ class WebSegmentConfig:
     soft_ordinary_entries: int = 250
     hard_ordinary_entries: int = 320
     max_skill_groups: int = 45
-    max_jp_chars: int = 30_000
-    max_packet_bytes: int = 750_000
+    max_jp_chars: int | None = 60_000
+    max_packet_bytes: int | None = None
     max_packs: int = 40
 
 
 @dataclass(slots=True)
 class HybridConfig:
     lanes: tuple[str, ...] = ("agent", "zip", "github")
-    batches_per_wave: int = 4
+    batches_per_wave: int | None = None
     web_segment: WebSegmentConfig = field(default_factory=WebSegmentConfig)
     require_github_board: bool = False
     auto_open_dashboard: bool = True
@@ -337,6 +337,11 @@ def load_config(
             raise ValueError(f"{name} must be an integer >= {minimum}")
         return int(raw)
 
+    def _require_optional_int_setting(raw: Any, name: str, *, minimum: int = 1) -> int | None:
+        if raw is None:
+            return None
+        return _require_int_setting(raw, name, minimum=minimum)
+
     def _require_bool_setting(raw: Any, name: str) -> bool:
         if type(raw) is not bool:
             raise ValueError(f"{name} must be a boolean")
@@ -366,26 +371,26 @@ def load_config(
         if type(wave_raw) is not dict:
             raise ValueError("ops.agent_wave must be a JSON object")
         agent_wave = AgentWaveConfig(
-            workers_per_wave=_require_int_setting(
-                wave_raw.get("workers_per_wave", 5), "ops.agent_wave.workers_per_wave",
+            workers_per_wave=_require_optional_int_setting(
+                wave_raw.get("workers_per_wave", None), "ops.agent_wave.workers_per_wave",
             ),
             soft_ordinary_entries=_require_int_setting(
-                wave_raw.get("soft_ordinary_entries", 1000), "ops.agent_wave.soft_ordinary_entries",
+                wave_raw.get("soft_ordinary_entries", 2000), "ops.agent_wave.soft_ordinary_entries",
             ),
             hard_ordinary_entries=_require_int_setting(
-                wave_raw.get("hard_ordinary_entries", 1200), "ops.agent_wave.hard_ordinary_entries",
+                wave_raw.get("hard_ordinary_entries", 2400), "ops.agent_wave.hard_ordinary_entries",
             ),
             max_skill_groups=_require_int_setting(
-                wave_raw.get("max_skill_groups", 180), "ops.agent_wave.max_skill_groups",
+                wave_raw.get("max_skill_groups", 300), "ops.agent_wave.max_skill_groups",
             ),
             skill_only_max_groups=_require_int_setting(
-                wave_raw.get("skill_only_max_groups", 200), "ops.agent_wave.skill_only_max_groups",
+                wave_raw.get("skill_only_max_groups", 320), "ops.agent_wave.skill_only_max_groups",
             ),
-            max_jp_chars=_require_int_setting(
-                wave_raw.get("max_jp_chars", 120_000), "ops.agent_wave.max_jp_chars",
+            max_jp_chars=_require_optional_int_setting(
+                wave_raw.get("max_jp_chars", None), "ops.agent_wave.max_jp_chars",
             ),
-            max_packet_bytes=_require_int_setting(
-                wave_raw.get("max_packet_bytes", 2_500_000), "ops.agent_wave.max_packet_bytes",
+            max_packet_bytes=_require_optional_int_setting(
+                wave_raw.get("max_packet_bytes", None), "ops.agent_wave.max_packet_bytes",
             ),
         )
         if agent_wave.hard_ordinary_entries < agent_wave.soft_ordinary_entries:
@@ -423,11 +428,11 @@ def load_config(
                 max_skill_groups=_require_int_setting(
                     ws_raw.get("max_skill_groups", 45), "ops.hybrid.web_segment.max_skill_groups",
                 ),
-                max_jp_chars=_require_int_setting(
-                    ws_raw.get("max_jp_chars", 30_000), "ops.hybrid.web_segment.max_jp_chars",
+                max_jp_chars=_require_optional_int_setting(
+                    ws_raw.get("max_jp_chars", 60_000), "ops.hybrid.web_segment.max_jp_chars",
                 ),
-                max_packet_bytes=_require_int_setting(
-                    ws_raw.get("max_packet_bytes", 750_000), "ops.hybrid.web_segment.max_packet_bytes",
+                max_packet_bytes=_require_optional_int_setting(
+                    ws_raw.get("max_packet_bytes", None), "ops.hybrid.web_segment.max_packet_bytes",
                 ),
                 max_packs=_require_int_setting(
                     ws_raw.get("max_packs", 40), "ops.hybrid.web_segment.max_packs",
@@ -441,8 +446,8 @@ def load_config(
                 raise ValueError("ops.hybrid.web_segment.max_packs must be <= 495 (ZIP member limit)")
         hybrid_cfg = HybridConfig(
             lanes=dedup_lanes,
-            batches_per_wave=_require_int_setting(
-                hybrid_raw.get("batches_per_wave", 4), "ops.hybrid.batches_per_wave",
+            batches_per_wave=_require_optional_int_setting(
+                hybrid_raw.get("batches_per_wave", None), "ops.hybrid.batches_per_wave",
             ),
             web_segment=web_seg,
             require_github_board=_require_bool_setting(

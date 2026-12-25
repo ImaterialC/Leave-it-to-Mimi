@@ -331,7 +331,8 @@ def decode(raw):
         raise ValueError("Non-finite JSON value")
 
     parsed = json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid)
-    encode(parsed)  # Reject unpaired surrogates even if escaped in the input.
+    if b"\\u" in raw or b"\\U" in raw:
+        encode(parsed)  # Reject unpaired surrogates even if escaped in the input.
     return parsed
 
 
@@ -375,7 +376,7 @@ def read(path, limit=MAX_RESPONSE):
     if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > limit:
         raise ValueError(f"Unsafe or oversized file: {path.name}")
     with path.open("rb") as source:
-        raw = source.read(limit + 1)
+        raw = source.read(min(before.st_size + 1, limit + 1))
     after = path.stat()
     if len(raw) > limit or (before.st_size, before.st_mtime_ns, before.st_ino) != (
         after.st_size, after.st_mtime_ns, after.st_ino
@@ -384,15 +385,16 @@ def read(path, limit=MAX_RESPONSE):
     return raw
 
 
-def atomic(path, raw):
+def atomic(path, raw, *, sync=True):
     path = safe_path(path.parent, path.name)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent)
     try:
         with os.fdopen(fd, "wb") as output:
             output.write(raw)
-            output.flush()
-            os.fsync(output.fileno())
+            if sync:
+                output.flush()
+                os.fsync(output.fileno())
         os.replace(tmp, path)
     finally:
         Path(tmp).unlink(missing_ok=True)
@@ -1225,7 +1227,7 @@ def _read_child(parent, name, limit=MAX_RESPONSE):
     if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > limit:
         raise ValueError(f"Unsafe or oversized file: {path.name}")
     with path.open("rb") as source:
-        raw = source.read(limit + 1)
+        raw = source.read(min(before.st_size + 1, limit + 1))
     after = path.lstat()
     if len(raw) > limit or (before.st_size, before.st_mtime_ns, before.st_ino) != (
         after.st_size, after.st_mtime_ns, after.st_ino
@@ -1405,6 +1407,7 @@ def _scan_agent_index(root, job, *, segment=None, collected_pack_ids=None):
     results = safe_path(root, "results")
     files = {item.name for item in results.iterdir()} if results.exists() else set()
     all_expected = set()
+    name_by_key = {}
     for spec in job["packs"]:
         pid = spec["workpack_id"]
         for eid in spec["entry_ids"]:
@@ -1412,6 +1415,7 @@ def _scan_agent_index(root, job, *, segment=None, collected_pack_ids=None):
             if name in all_expected:
                 raise ValueError("Duplicate representative ID in assignment")
             all_expected.add(name)
+            name_by_key[(pid, eid)] = name
     unknown = files - all_expected
     if unknown:
         raise ValueError("Unknown result files")
@@ -1427,7 +1431,7 @@ def _scan_agent_index(root, job, *, segment=None, collected_pack_ids=None):
             collected_count += len(spec["entry_ids"])
             continue
         for eid in spec["entry_ids"]:
-            name = checkpoint_name_for(pid, eid)
+            name = name_by_key[(pid, eid)]
             if name not in files:
                 if first_pending is None:
                     first_pending = (spec, eid, name)

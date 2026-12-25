@@ -47,7 +47,7 @@
 
 Double-click `mimi.bat` (or run `.\mimi.bat` in PowerShell):
 1. **Startup Auto-Delta (`auto-sync`):** Checks `master_cdb_derived.db` provenance and SHA-256, extracts all configured tables present in the DB, materializes v4 names/shadows/literals, runs optional fingerprint-cached Global MasterDB import, and syncs Skill Effects state (`clauses_v2` + `legacy_whole` passthrough).
-2. **Option 1 — Start / Resume Dispatch (`auto-start`):** Choose Worker Mode (`Agent`, `ZIP`, or `GitHub`). In Agent mode, packs a bounded per-type job budget (default 1,000–1,200 ordinary entries, 180–200 skill groups, 120k JP chars / 2.5 MB; pass `--unlimited` to override), writes `PROMPT.txt` + protected `w01/AGENTS.md` + standalone `worker.py`, and copies the prompt to clipboard.
+2. **Option 1 — Start / Resume Dispatch (`auto-start`):** Choose Worker Mode (`Agent`, `GitHub`, `ZIP`, or `Hybrid`). `agent` mode creates one unbounded autonomous job (`w01` = 100% of remaining backlog), writes `PROMPT.txt` + protected `w01/AGENTS.md` + standalone `worker.py`, copies the prompt to clipboard, and opens the live dashboard. `hybrid` and `zip` partition 100% of remaining backlog into parallel batches (`b01..bM`) and Web segments (`w01..wN`) in one dashboard (opt-in `--batches N` / `--workers N` / `--max-packs N` for smaller slices).
 3. **Option 2 — Collect & Apply (`auto-collect-apply`):** Collects verified worker checkpoints (with partial-pack recovery), re-runs deterministic literal materialization for newly unlocked base names, compiles `0_MasterDB/` atomically with backup, and writes directly to `PriconneRe-TL`.
 4. **Option 3 — Undo (`undo --latest`):** Cleanly reverts the last managed apply in LIFO order.
 
