@@ -1,60 +1,102 @@
 # Leave-it-to-Mimi
 
-Python 3.12, stdlib-only localization tooling for *Princess Connect! Re:Dive*. Mimi reads Kyouka's `master_cdb_derived.db` strictly read-only and treats `PriconneRe-TL` as a read-only corpus unless a full-tree export is explicitly applied.
+Python 3.12, stdlib-only localization pipeline for *Princess Connect! Re:Dive* targeting `ImaterialC/PriconneRe-TL`. Mimi reads Kyouka's derived SQLite MasterDB (`master_cdb_derived.db`, up to 345/380 curated tables) strictly read-only, uses native **Glossary v4** (`v4-safe-external-1`), eliminates repetitive work at `0` AI tokens via deterministic literal materialization and optional Global MasterDB import, dispatches lean AI worker jobs, assembles `clauses_v2` whole-popup Skill Effects in Python with offline `.NET` verification, and writes a reversible `Text/0_MasterDB/` tree.
 
-> **Full Step-by-Step Operator Guide:** See [`docs/USAGE_GUIDE.md`](docs/USAGE_GUIDE.md) for complete setup, end-to-end `v3-safe-external-1` and `v2` workflows, command reference, exit codes, and crash-recovery procedures.
+> **Documentation Hub:** See [`docs/README.md`](docs/README.md) for the full documentation map, [`docs/USAGE_GUIDE.md`](docs/USAGE_GUIDE.md) for step-by-step operator instructions, [`docs/PIPEWORK.md`](docs/PIPEWORK.md) for end-to-end architecture diagrams, and [`docs/ledger/SYSTEM_LEDGER.md`](docs/ledger/SYSTEM_LEDGER.md) for pinned technical invariants.
 
-## Canonical Worker Protocol v2 Workflow
+## Quickstart (Windows Click-and-Apply Workflow)
 
-On Windows, use the repository launcher so commands run with UTF-8 enabled and Python's unsafe current-directory import path disabled. Keep project paths in `local_config.json` or pass an explicit `--config` file.
+1. Create a gitignored `local_config.json` in the repository root pointing to your local `master_cdb_derived.db`, `PriconneRe-TL` checkout (which provides `docs/glossary/`), and optional `ops.agent_jobs_dir` / `global_masterdb` paths (see [`docs/USAGE_GUIDE.md`](docs/USAGE_GUIDE.md#1-prerequisites--local-configuration)).
+2. Double-click `mimi.bat` for the interactive 3-action launcher, or run the scriptable auto-flow commands directly:
 
 ```powershell
-# Synchronize the local workspace with the current MasterDB and translation corpus.
+# 1. Sync MasterDB delta (345 tables + v4 names/shadows/literals + optional Global + Skill Effects)
 .\mimi.bat auto-sync
 
-# Build and publish a self-contained Worker Protocol v2 job.
+# 2. Dispatch a bounded Agent job (generates PROMPT.txt, protected w01/AGENTS.md, standalone worker.py)
 .\mimi.bat auto-start --mode agent
 
-# After workers return their files, collect and apply verified translations.
+# 3. Collect verified worker checkpoints, run deterministic literal pass, and apply to 0_MasterDB/
 .\mimi.bat auto-collect-apply
 
-# Check skill references and compiled output.
+# 4. Inspect or clean historically corrupted VERIFIED skill entries / verify skill references
+.\mimi.bat skill audit
 .\mimi.bat skill verify-refs
 ```
 
-`auto-start` creates self-contained `PROMPT.txt` instructions and `worker.py` jobs. Workers use `py -3.12 worker.py batch` to request one bounded turn window and `py -3.12 worker.py step _out.json` to validate and checkpoint the response. Resume by repeating the current batch token after interruption; identical submissions are idempotent and conflicting submissions are rejected. `auto-collect-apply` reports collection failures and leaves export unapplied when strict parsing fails. Missing managed files can be recreated explicitly with `--reconcile-missing`; modified managed files remain protected.
+`mimi.bat` and `mimi.ps1` enforce `PYTHONUTF8=1` and Python `-P` (isolated path mode). Mimi has no paid API backend (`$0` external LLM API budget).
 
-The older `run` and `finish` commands remain available as secondary orchestration paths. They are useful for legacy Web AI and local `--backend agent-cli` workflows. Mimi has no paid API backend (`$0` external LLM API budget).
+### Worker Loop (`worker.py` + `_out.txt` Block Format)
+
+`auto-start --mode agent` publishes an isolated job folder containing `PROMPT.txt`, a hashed read-only `AGENTS.md`, `worker.py` (standalone stdlib script), and frozen packets. Workers fetch one bounded turn window (`<= 9,000` wire bytes) via `py -3.12 worker.py batch` and submit replies via `py -3.12 worker.py step _out.txt` using the non-JSON block format (JSON `_out.json` remains supported for compatibility):
+
+```text
+@batch <8-hex>
+@1
+Natural English translation with "quotes" and real newlines.
+@2.1
+First visible clause of a skill_effects popup.
+@2.2
+Second visible clause of the same skill_effects popup.
+@hold 3
+Short reason for ambiguous entry
+@end
+```
+
+- For `skill_effects` (`clauses_v2`), Python owns `Cast time: Xs.`, `► ` bullets, conditional headings, and datamined `(duration, radius, range)` tags — workers translate clean JP clauses only, and metadata-only balance patches refresh with `0` AI calls.
+- `worker.py step` runs built-in self-audit, deterministic glossary `auto_swap`, scoped mechanical normalization, and offline `.NET` skill regex verification, saves checkpoints atomically, auto-unlinks `_out.txt` on success, and immediately prints the next batch.
+
+## Glossary v4 (`v4-safe-external-1` Only)
+
+Mimi supports **only** native Glossary v4 (`v4-safe-external-1`) from the multi-file catalog directory (`docs/glossary/` containing `manifest.json` + 9 domain JSON files in `PriconneRe-TL`). Legacy v2 and monolithic v3 (`glossary.json`) profiles are retired and rejected fail-closed with exit code `4`.
+
+Configuration precedence (lowest to highest):
+
+1. `config/default_config.json` (portable defaults; `"glossary_profile": "v4-safe-external-1"`, `"glossary_dir": ""`)
+2. `local_config.json` (gitignored machine-specific paths) and `--config <path>`
+3. Environment variables: `MIMI_GLOSSARY_PROFILE`, `MIMI_GLOSSARY_DIR`, `MIMI_DERIVED_DB`, `MIMI_TL_ROOT`, `MIMI_WORKSPACE_DB`, etc.
+4. Global CLI flags (placed **before** the subcommand): `--glossary-profile`, `--glossary-dir` (alias `--glossary-path`), `--derived-db`, `--tl-root`, `--workspace-db`
+
+```powershell
+# Read-only Glossary v4 + MasterDB unit resolution check (zero DB writes)
+.\mimi.bat --json validate-glossary
+```
 
 ## XUAT Output and Safety
 
-Exports use `Text/0_MasterDB/` as the managed root:
+- **Managed root:** Exports write exclusively to `PriconneRe-TL/src/BepInEx/Translation/en/Text/0_MasterDB/`:
+  - `0_MasterDB/Units/<Unit>_<unit_id>.txt` — unit-owned ordinary literals + compiled `r:"^...$"=` skill rules
+  - `0_MasterDB/Z_Shared.txt` — shared multi-unit literals and shared skill rules
+  - `0_MasterDB/<Category>.txt` — domain catalogs (`Enemies.txt`, `Equipment.txt`, `Items.txt`, `Caravan.txt`, `Talent.txt`, `Abyss.txt`, `DawnLabyrinth.txt`, `Dimension.txt`, `Events.txt`, `Raids.txt`, `Minigames.txt`, etc.)
+- **Boss Description Rev 4 alignment:** `unit_enemy_data.comment`, `enemy_comment_override.comment`, and `skill_data.description` are protected from `newline_strip`, exported as `O(1)` literals with `【スキル{0}】` slot expansion and `format_boss_description_en()` formatting.
+- **Deterministic zero-token materialization:** Repetitive MasterDB families (Memory Shards, Equipment Fragments/Blueprints, Shadow names/effects, Story/Event titles, Missions, Role Mastery, Raid damage, etc.) are materialized as `O(1)` literal entries in `src/mimi/workpack/deterministic_rules.py` instead of runtime `r:`/`sr:` pattern bloat (`config/pattern_rules.json` ships with `"rules": []`). Only true runtime `{0}`/`{1}` placeholder templates compile to `template_regex`.
+- **Crash-safe apply & glossary-independent undo:** Every `export --apply` and `auto-collect-apply` writes a 2-hash write-ahead manifest under `data/archive/<run_id>/`. `mimi undo --latest` and `mimi undo --recover` restore state without requiring a glossary or active profile. Use `--reconcile-missing` to recreate deleted managed files while still refusing to overwrite manually edited files.
 
-- `Text/0_MasterDB/Z_Shared.txt` contains shared keys.
-- `Text/0_MasterDB/Units/` contains playable unit-owned keys.
-- `Text/0_MasterDB/<Category>.txt` contains category catalog keys.
+## Command Surface Overview
 
-Use `mimi export --dry-run` for a zero-write preview. `mimi export --stage` writes only to `out/xuat/0_MasterDB/` (plus `out/xuat/stage_manifest.json`). `mimi export --apply` writes the complete managed tree into `PriconneRe-TL` and rejects partial `--category` or `--unit` filters. Duplicate retirement is strictly opt-in: `--retire-duplicates identical` retires identical translations, while `--retire-duplicates all` also retires conflicting translations. The default is `none`.
+Run `.\mimi.bat --help` for full options. Global flags (`--json`, `--config`, `--glossary-dir`, `--derived-db`, `--tl-root`, `--workspace-db`) must appear **before** the subcommand.
 
-`skill_action` regex splitting and export are disabled by default because shipped plugins concatenate multiple actions before translation; single-row templates may not match that runtime behavior. After reviewing [`docs/ledger/PLUGINS_AND_SKILL_HOOKS.md`](docs/ledger/PLUGINS_AND_SKILL_HOOKS.md), opt in with `--include-skill-action-regex` on `split`, `export`, `effective-map`, `run`, or `finish`.
+- **Daily Click-and-Apply:** `launcher`, `auto-sync`, `auto-start`, `auto-collect-apply`, `materialize-names`
+- **Skill Effects (`mimi skill ...`):** `skill inventory`, `skill preview`, `skill verify-refs`, `skill audit [--reset-bad]`
+- **Manual Workspace & Workpacks:** `validate-glossary`, `extract`, `index-tl`, `sync-edits`, `seed`, `import-global`, `status`, `split`, `env-init`, `import`, `validate`, `approve`, `dispatch`, `collect`, `reset`
+- **Export, Simulation, Audit & Recovery:** `export`, `effective-map`, `undo`, `audit`, `audit-boss-coverage`
+- **Secondary Legacy Orchestration:** `run`, `finish`
 
-`mimi effective-map --staged` simulates Kevga XUAT 5.2 file precedence (including staged managed deletions) and reports effective translation changes, shadowing, blocked duplicate regexes, and unsimulated coverage (`.zip` archives and `#set`-scoped lines).
+## Development & Bounded Clones
 
-## Glossary Profiles (`v2` Default vs. `v3-safe-external-1`)
+Because `GlobalMasterData/` stores large archival binaries, contributors and CI environments can clone the code tree cleanly (~1.2 MB) with sparse checkout:
 
-The default glossary profile remains `v2` (schema v2). To use canonical schema v3 (`docs/glossary/glossary.json`, `schema_version: 3`), opt in explicitly via `--glossary-profile v3-safe-external-1` (or `MIMI_GLOSSARY_PROFILE=v3-safe-external-1` / `"glossary_profile": "v3-safe-external-1"` in `local_config.json`). Mimi never auto-switches schemas.
+```bash
+git clone --filter=blob:none --sparse <repo-url>
+cd Leave-it-to-Mimi
+git sparse-checkout set --no-cone '/*' '!GlobalMasterData/'
+```
 
-- **All 17 commands support `v3-safe-external-1`:** `validate-glossary`, `extract`, `index-tl`, `seed`, `sync-edits`, `split`, `env-init`, `import`, `validate`, `approve`, `export`, `effective-map`, `undo` (incl. `--recover`), `audit`, `status`, `run`, and `finish`.
-- **Snapshot & digest binding:** Snapshot-bound `v3` commands verify workspace profile and exact `glossary.sha256` read-only before opening `mimi.db`. `run` can initialize or refresh a `v3` workspace.
-- **Shared-key & naming safety:** Shared XUAT keys must agree across active entries. Export checks reserved deterministic names, manual-review naming constraints, protected `APPROVED`/human translations, and source drift before routing a key.
-- **Owner-only warning acknowledgement:** External AI response files can never auto-acknowledge `enforce="warning"` soft flags. Owners acknowledge warnings explicitly via `approve --ack-warnings` or `sync-edits --ack-warnings` (bound to a drift-detecting fingerprint).
-- **Crash-recoverable apply & glossary-independent undo:** `export --apply` writes a unified write-ahead manifest before mutating `Text/`. Interrupted applies are rolled back deterministically via `mimi undo --recover [--dry-run] [--force]`. Ordinary `undo --list` / `undo --latest` / `undo --run-id` / `undo --file` and `undo --recover` work independently of current glossary state or profile.
+Run the active test suite and linter (archived v2/v3 legacy tests under `tests/archive/` are excluded automatically via `pyproject.toml`):
 
-## Commands
-
-- `extract`, `index-tl`, `sync-edits`, and `seed` maintain the local workspace database (`data/mimi.db`).
-- `split`, `env-init`, `import`, `validate`, and `approve` manage snapshot-bound translation workpacks and 7-gate quality checks.
-- `export`, `effective-map`, and `undo` preview, stage, simulate, apply, recover, or reverse managed exports.
-- `audit` performs a read-only corpus audit; `validate-glossary` checks glossary schema and MasterDB coverage; `status` shows workspace summary; `run` and `finish` orchestrate end-to-end flows.
-
-Use `py -3.12 -m mimi --help` for options. Global flags such as `--json`, `--config`, `--glossary-profile`, `--glossary-path`, `--derived-db`, `--tl-root`, and `--workspace-db` must appear **before** the subcommand.
+```powershell
+$env:PYTHONUTF8 = "1"
+$env:PYTHONDONTWRITEBYTECODE = "1"
+py -3.12 -m pytest -q
+py -3.12 -m ruff check --no-cache tests src/mimi/cli.py src/mimi/config.py src/mimi/glossary src/mimi/ops src/mimi/skill src/mimi/workpack
+```
