@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict
+from decimal import Decimal
 
 from .assembly import classify_skill_clause_kind, inspect_jp_duration
 
@@ -55,12 +57,18 @@ RADIUS: dict[int, int] = {
 }
 
 _FULL_BATTLEFIELD_RANGE = 2160
+_AOE_UNLIMITED_TARGET_COUNT = 99
+_LOCAL_AOE_TARGET_AREAS = frozenset({1, 2})  # 1=front AoE, 2=omnidirectional AoE; 3=full battlefield
 
 
 def format_const_number(val: float) -> str:
-    if val == int(val):
-        return str(int(val))
-    return f"{val:g}"
+    fval = float(val)
+    if not math.isfinite(fval):
+        raise ValueError(f"Invalid non-finite constant value: {val!r}")
+    if fval.is_integer():
+        return str(int(fval))
+    text = format(Decimal(str(fval)), "f")
+    return text.rstrip("0").rstrip(".") if "." in text else text
 
 
 def _verified_positive_int(val) -> str | None:
@@ -203,16 +211,44 @@ def _extract_single_popup_facts(popup):
             if rad is not None and rad > 0:
                 fact["radius"] = rad
 
-        # Emit local AoE range strictly for verified multi-target AoE (tcount > 1).
-        # Never emit target_area enum as a spatial metric.
+        # Emit local AoE range strictly for verified multi-target AoE.
+        # In Priconne MasterDB, target_count=99 means "all targets in range" (unlimited AoE),
+        # target_area 1=front AoE, 2=around/both-sides AoE, 3=entire battlefield (not local AoE).
+        # Never emit target_area enum as a spatial metric, and never tag explicit single-target
+        # ("単体"), full-field ("全体"), or non-AoE reactive mark (type 35) actions as local range.
         trange = _nonzero_num(params.get("target_range"))
         tcount = _nonzero_num(params.get("target_count"))
+        tarea_raw = params.get("target_area")
+        tarea = (
+            int(tarea_raw)
+            if isinstance(tarea_raw, (int, float))
+            and not isinstance(tarea_raw, bool)
+            and float(tarea_raw).is_integer()
+            else None
+        )
+        has_explicit_aoe_jp = "範囲" in decoded_jp
+        is_explicit_non_aoe_jp = (
+            vis == "VISIBLE"
+            and not has_explicit_aoe_jp
+            and (
+                "単体" in decoded_jp
+                or "全体" in decoded_jp
+                or fact["type"] == 35
+            )
+        )
+        area_ok = (
+            tarea is None
+            or tcount != _AOE_UNLIMITED_TARGET_COUNT
+            or tarea in _LOCAL_AOE_TARGET_AREAS
+        )
         if (
             trange is not None
             and 0 < trange < _FULL_BATTLEFIELD_RANGE
             and fact["type"] not in RADIUS
             and tcount is not None
             and tcount > 1
+            and area_ok
+            and not is_explicit_non_aoe_jp
         ):
             fact["range"] = trange
 
@@ -233,6 +269,7 @@ def _extract_single_popup_facts(popup):
             if const_hit is not None:
                 fact["const_value"] = const_hit[0]
 
+        fact["_target_count"] = tcount
         actions_by_slot[slot] = fact
         if vis == "VISIBLE":
             kind = classify_skill_clause_kind(decoded_jp, fact["type"])
@@ -243,6 +280,27 @@ def _extract_single_popup_facts(popup):
         else:
             if any(k in fact for k in ("depend_slot", "detail", "duration", "radius", "range", "values")):
                 actions.append(fact)
+
+    # Suppress inherited boilerplate AoE range on visible follow-up actions whose depend_slot
+    # targets a visible non-header single-target parent (e.g. u107901 UB debuff slots 2/4/6/8
+    # and u140101 slot 9), while keeping genuine AoE skills whose parent is a hidden center-picker
+    # or a conditional header.
+    for vc in visible_clauses:
+        if "range" not in vc:
+            continue
+        dep_slot = vc.get("depend_slot")
+        if dep_slot is None:
+            continue
+        parent = actions_by_slot.get(dep_slot)
+        if (
+            parent is not None
+            and not parent.get("hidden")
+            and parent.get("_kind") != "header"
+            and parent.get("_target_count") is not None
+            and parent["_target_count"] <= 1
+            and "範囲" not in str(vc.get("_decoded_jp") or "")
+        ):
+            vc.pop("range", None)
 
     # Route HIDDEN_EMPTY_DESC metrics ONLY via verified unique, cycle-free depend_slot chains
     # to a VISIBLE non-header slot with identical metric-compatible action_type lacking that metric.
@@ -279,15 +337,22 @@ def _extract_single_popup_facts(popup):
         if target.get("_kind") == "header" or target["type"] != fact["type"]:
             diagnostics["hidden_type_mismatch_dropped"] += 1
             continue
+        target_jp = str(target.get("_decoded_jp") or "")
         routed_any = False
         for k in metrics:
+            if k == "range" and "範囲" not in target_jp and (
+                "単体" in target_jp or "全体" in target_jp or target["type"] == 35
+            ):
+                continue
             if k not in target:
                 target[k] = fact[k]
                 routed_any = True
         if routed_any:
             diagnostics["hidden_routed"] += 1
 
-    # Strip internal scratch keys from action records while keeping clean visible_clauses copies
+    # Strip internal scratch keys from all action records while keeping clean visible_clauses copies
+    for fact in actions_by_slot.values():
+        fact.pop("_target_count", None)
     clean_visible: list[dict] = []
     for idx, vc in enumerate(visible_clauses):
         jp_text = str(vc.pop("_decoded_jp", ""))

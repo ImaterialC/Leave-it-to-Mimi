@@ -4,6 +4,7 @@ import argparse
 import base64
 import errno
 import json
+import math
 import os
 import re
 import shutil
@@ -30,7 +31,7 @@ JP_CHAR = re.compile(
 )
 PLACEHOLDER = re.compile(r"\{(?:\d+|playername)\}|%%|(?<![0-9%])%(?:[+-0#]?\d*(?:\.\d+)?)?[sdifuxX]", re.ASCII)
 SKILL_CAPTURE_RE = re.compile(r"\{(\d+)\}")
-RAW_DOTNET_CAPTURE_RE = re.compile(r"\$(?:\{\d+\}|\d+)")
+RAW_DOTNET_CAPTURE_RE = re.compile(r"(?<!\$)(?:\$\$)*\$(?!\$)(?:\{\d+\}|\d+)")
 TL_NOTE_RE = re.compile(r"\bTL\s*Note\s*:", re.IGNORECASE)
 CANONICAL_TOKEN_RE = re.compile(r"\[\[G_(F|M|PL|IT|U)_(\d{4,})(?::([a-z0-9_]+))?\]\]")
 ALIAS_TOKEN_RE = re.compile(r"\[\[(\d+)\]\]")
@@ -101,6 +102,11 @@ _PRIOR_BULLET_PREFIX_RE = re.compile(r"^[ \t]*►[ \t]*", re.MULTILINE)
 _PRIOR_METRIC_PAREN_RE = re.compile(
     r"[ \t]*\((?:[0-9.]+s|\d+(?:\.\d+)?\s*(?:radius|range)|AoE\s*[123])"
     r"(?:,\s*(?:[0-9.]+s|\d+(?:\.\d+)?\s*(?:radius|range)|AoE\s*[123]))*\)",
+    re.IGNORECASE,
+)
+_TRAILING_METRIC_PAREN_RE = re.compile(
+    r"[ \t]*\((?:[0-9.]+s|\d+(?:\.\d+)?\s*(?:radius|range)|AoE\s*[123])"
+    r"(?:,\s*(?:[0-9.]+s|\d+(?:\.\d+)?\s*(?:radius|range)|AoE\s*[123]))*\)[ \t]*$",
     re.IGNORECASE,
 )
 _PRIOR_FOR_TIME_RE = re.compile(r"[ \t]+\bfor\s+[0-9.]+\s*(?:s|sec|secs|seconds?)\b", re.IGNORECASE)
@@ -774,11 +780,15 @@ def _mechanical_normalize(
             source_raw = {int(m.group(1) or m.group(2)) for m in re.finditer(r"\$\{(\d+)\}|\$(\d+)", jp)}
             if expected:
                 text = re.sub(
-                    r"\$\{(\d+)\}|\$(\d+)",
-                    lambda m: "{" + (m.group(1) or m.group(2)) + "}"
-                    if int(m.group(1) or m.group(2)) in expected
-                    and int(m.group(1) or m.group(2)) not in source_raw
-                    else m.group(0),
+                    r"\$\$|\$\{(\d+)\}|\$(\d+)",
+                    lambda m: m.group(0)
+                    if m.group(0) == "$$"
+                    else (
+                        "{" + (m.group(1) or m.group(2)) + "}"
+                        if int(m.group(1) or m.group(2)) in expected
+                        and int(m.group(1) or m.group(2)) not in source_raw
+                        else m.group(0)
+                    ),
                     text,
                 )
         text = re.sub(r"^►[ \t]*((?:If|On|While)\b[^\n]*:)[ \t]*$", r"\1", text, flags=re.MULTILINE)
@@ -851,9 +861,12 @@ def format_skill_number(val):
     if val is None or isinstance(val, bool) or not isinstance(val, (int, float)):
         raise ValueError(f"Invalid numeric skill metadata value: {val!r}")
     fval = float(val)
-    if fval.is_integer():
-        return str(int(fval))
-    return f"{round(fval, 4):g}"
+    if not math.isfinite(fval):
+        raise ValueError(f"Invalid non-finite skill metadata value: {val!r}")
+    rounded = round(fval, 4)
+    if rounded.is_integer():
+        return str(int(rounded))
+    return f"{rounded:.4f}".rstrip("0").rstrip(".")
 
 
 def classify_skill_clause_kind(jp, action_type=None):
@@ -886,14 +899,23 @@ def inspect_jp_duration(jp, db_duration):
     if not matches:
         return {"status": "none", "jp_seconds": None, "db_seconds": db_f}
     raw_tokens = [m.group(1) for m in matches]
-    if any(tok.startswith("{") for tok in raw_tokens):
+    has_dyn = any(tok.startswith("{") for tok in raw_tokens)
+    lit_vals = [float(tok) for tok in raw_tokens if not tok.startswith("{")]
+    if has_dyn and not lit_vals:
         return {"status": "dynamic", "jp_seconds": None, "db_seconds": db_f}
-    jp_vals = [float(tok) for tok in raw_tokens]
     if db_f is None:
-        return {"status": "matched", "jp_seconds": jp_vals[0], "db_seconds": None}
-    if any(abs(v - db_f) <= 1e-3 for v in jp_vals):
-        return {"status": "matched", "jp_seconds": db_f, "db_seconds": db_f}
-    return {"status": "contradiction", "jp_seconds": jp_vals[0], "db_seconds": db_f}
+        return {
+            "status": "dynamic" if has_dyn else "matched",
+            "jp_seconds": lit_vals[0],
+            "db_seconds": None,
+        }
+    if any(abs(v - db_f) <= 1e-3 for v in lit_vals):
+        return {
+            "status": "dynamic" if has_dyn else "matched",
+            "jp_seconds": db_f,
+            "db_seconds": db_f,
+        }
+    return {"status": "contradiction", "jp_seconds": lit_vals[0], "db_seconds": db_f}
 
 
 def format_clause_metric_tags(clause_meta):
@@ -918,14 +940,20 @@ def format_clause_metric_tags(clause_meta):
 
 
 def _insert_metric_tags(en_clause, tag_str):
-    """Insert '(18s)' etc. cleanly before trailing sentence punctuation with idempotency guard."""
+    """Insert '(18s)' etc. cleanly before trailing sentence punctuation with suffix-aware idempotency."""
     if not tag_str:
         return en_clause
-    if tag_str in en_clause:
-        return en_clause
     if len(en_clause) >= 1 and en_clause[-1] in ".!?" and not en_clause.endswith("..."):
-        return f"{en_clause[:-1]} {tag_str}{en_clause[-1]}"
-    return f"{en_clause} {tag_str}"
+        body, punct = en_clause[:-1], en_clause[-1]
+    else:
+        body, punct = en_clause, ""
+    trimmed = body.rstrip()
+    if trimmed.endswith(tag_str):
+        return en_clause
+    cleaned_body = _TRAILING_METRIC_PAREN_RE.sub("", trimmed).rstrip()
+    if not cleaned_body:
+        return f"{tag_str}{punct}"
+    return f"{cleaned_body} {tag_str}{punct}"
 
 
 def assemble_popup_v2(cast_time, clauses_meta, clause_en_list):
@@ -957,7 +985,10 @@ def assemble_popup_v2(cast_time, clauses_meta, clause_en_list):
         kind = str(meta.get("kind") or "effect")
         if kind == "header":
             if not en.endswith(":"):
-                en = en.rstrip(".") + ":"
+                if en.endswith("..."):
+                    en = en + ":"
+                else:
+                    en = en.rstrip(".!?").rstrip() + ":"
             if prev_was_bullet:
                 lines.append("")
             lines.append(en)
@@ -1010,16 +1041,26 @@ def check_skill_answer(entry, answer, meta, *, protected=False, glossary=None):
         _check_glossary_avoid(answer, glossary, jp=entry.get("jp_popup", ""))
 
     cap_count = int(meta["capture_count"]) if meta else len(entry.get("placeholders") or ())
-    found = [int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(answer)]
-    expected = set(range(1, cap_count + 1))
-    invalid = sorted({i for i in found if i not in expected})
-    missing = sorted(expected - set(found))
-    if missing or invalid:
+    jp_popup_ph = [int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(str(entry.get("jp_popup") or ""))]
+    if cap_count > 0 and set(jp_popup_ph) == set(range(1, cap_count + 1)):
+        exp_counts = Counter(jp_popup_ph)
+    else:
+        exp_counts = Counter({i: 1 for i in range(1, cap_count + 1)})
+    found_counts = Counter(int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(answer))
+    invalid = sorted(i for i in found_counts if i not in exp_counts)
+    missing = sorted(i for i, need in exp_counts.items() if found_counts.get(i, 0) < need)
+    extra = sorted(i for i, got in found_counts.items() if i in exp_counts and got > exp_counts[i])
+    if missing or invalid or extra:
         details = []
         if missing:
             details.append(f"missing: {', '.join(f'{{{i}}}' for i in missing)}")
         if invalid:
             details.append(f"unexpected: {', '.join(f'{{{i}}}' for i in invalid)}")
+        if extra:
+            details.append(
+                "duplicate: "
+                + ", ".join(f"{{{i}}} (expected {exp_counts[i]}, got {found_counts[i]})" for i in extra)
+            )
         exp_list = ", ".join(f"{{{i}}}" for i in range(1, cap_count + 1)) if cap_count > 0 else "none"
         details.append(f"expected: {exp_list}")
         raise ValueError("Skill placeholders mismatch (" + "; ".join(details) + ")")
@@ -2453,21 +2494,32 @@ def _merge_skill_clause_replies(raw_t, raw_c, raw_hold, slots, ptype, *, is_bloc
                 errors.append(f"item #{slot_idx}.{c_idx} ({short_id}): {dummy_reason}")
                 slot_failed = True
                 continue
-            exp_ph = {
+            meta_ph = [
                 int(m.group(1))
                 for tok in (cm.get("placeholders") or ())
                 for m in SKILL_CAPTURE_RE.finditer(str(tok))
-            }
-            found_ph = {int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(norm_c)}
-            if found_ph != exp_ph:
-                missing_p = sorted(exp_ph - found_ph)
-                extra_p = sorted(found_ph - exp_ph)
+            ]
+            jp_clause_ph = [int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(c_jp)]
+            if jp_clause_ph and (not meta_ph or set(jp_clause_ph) == set(meta_ph)):
+                exp_counts = Counter(jp_clause_ph)
+            else:
+                exp_counts = Counter(meta_ph)
+            found_counts = Counter(int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(norm_c))
+            if found_counts != exp_counts:
+                missing_p = sorted(i for i, need in exp_counts.items() if found_counts.get(i, 0) < need)
+                extra_p = sorted(i for i in found_counts if i not in exp_counts)
+                dup_p = sorted(i for i, got in found_counts.items() if i in exp_counts and got > exp_counts[i])
                 parts = []
                 if missing_p:
                     parts.append("missing: " + ", ".join(f"{{{i}}}" for i in missing_p))
                 if extra_p:
                     parts.append("unexpected: " + ", ".join(f"{{{i}}}" for i in extra_p))
-                exp_s = ", ".join(f"{{{i}}}" for i in sorted(exp_ph)) if exp_ph else "none"
+                if dup_p:
+                    parts.append(
+                        "duplicate: "
+                        + ", ".join(f"{{{i}}} (expected {exp_counts[i]}, got {found_counts[i]})" for i in dup_p)
+                    )
+                exp_s = ", ".join(f"{{{i}}}" for i in sorted(exp_counts)) if exp_counts else "none"
                 parts.append(f"expected: {exp_s}")
                 errors.append(
                     f"item #{slot_idx}.{c_idx} ({short_id}): Clause placeholders mismatch ({'; '.join(parts)})"

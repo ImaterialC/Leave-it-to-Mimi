@@ -17,6 +17,7 @@ from urllib.parse import quote
 from .catalog import GlossaryV4Error, domains, read_json, unit_links
 from .validator import normalize_jp_key as norm
 
+_SQLITE_HEADER = b"SQLite format 3\x00"
 _PARTS_RE = re.compile(r"([^()（）]+)(?:（([^()（）]+)）|\(([^()（）]+)\))?")
 _UNKNOWN_ACTOR_RE = re.compile(r"[-?？ー…\s]+|不明|未定|unknown|n/a", re.I)
 
@@ -36,12 +37,50 @@ def _labels(row: Mapping[str, Any]) -> set[str]:
     return {norm(s) for s in (row["jp"], *row.get("aliases_jp", []))}
 
 
+def _detect_sidecars(db_path: Path) -> list[Path]:
+    found: list[Path] = []
+    for suffix in ("-wal", "-shm", "-journal"):
+        candidate = Path(f"{db_path}{suffix}")
+        if candidate.exists() or candidate.is_symlink():
+            found.append(candidate)
+    return found
+
+
+def _validate_readonly_db(db_path: Path) -> Path:
+    raw_path = Path(db_path)
+    if not raw_path.exists():
+        raise GlossaryV4Error(f"Derived DB not found: {raw_path}", code="missing_db", path=str(raw_path))
+    if raw_path.is_symlink() or not raw_path.is_file():
+        raise GlossaryV4Error(
+            f"Derived DB must be a regular file: {raw_path}",
+            code="invalid_db",
+            path=str(raw_path),
+        )
+    resolved = raw_path.resolve()
+    with resolved.open("rb") as handle:
+        header = handle.read(16)
+    if header != _SQLITE_HEADER:
+        raise GlossaryV4Error(
+            f"Invalid SQLite header in derived DB: {resolved}",
+            code="invalid_db",
+            path=str(resolved),
+        )
+    sidecars = _detect_sidecars(resolved)
+    if sidecars:
+        names = ", ".join(p.name for p in sidecars)
+        raise GlossaryV4Error(
+            f"Active SQLite sidecars detected next to {resolved.name} ({names}). "
+            f"Use a clean, checkpointed snapshot.",
+            code="active_sidecars",
+            path=str(resolved),
+        )
+    return resolved
+
+
 def _open_readonly_db(db_path: Path) -> sqlite3.Connection:
-    resolved = Path(db_path).resolve()
-    if not resolved.is_file():
-        raise GlossaryV4Error(f"Derived DB not found: {resolved}", code="missing_db", path=str(resolved))
+    resolved = _validate_readonly_db(db_path)
     encoded = quote(resolved.as_posix(), safe="/:")
-    conn = sqlite3.connect(f"file:{encoded}?mode=ro", uri=True)
+    conn = sqlite3.connect(f"file:{encoded}?mode=ro&immutable=1", uri=True)
     conn.execute("PRAGMA query_only = ON;")
     conn.execute("PRAGMA trusted_schema = OFF;")
     return conn
@@ -184,18 +223,65 @@ class ResolvedUnitsSnapshot:
 
     @classmethod
     def from_cache_dict(cls, data: Mapping[str, Any]) -> ResolvedUnitsSnapshot:
+        if not isinstance(data, Mapping):
+            raise TypeError("Cache payload must be a mapping")
+        units_raw = data["units"]
+        comment_sources_raw = data["comment_sources"]
+        comment_members_raw = data["comment_members"]
+        unknown_suffixes_raw = data["unknown_suffixes"]
+        unresolved_sources_raw = data["unresolved_sources"]
+        unresolved_dialogue_raw = data["unresolved_dialogue"]
+        unresolved_targets_raw = data["unresolved_targets"]
+        missing_guidance_raw = data["missing_guidance"]
+
+        if not isinstance(units_raw, Mapping) or not all(
+            isinstance(k, str) and isinstance(v, Mapping) for k, v in units_raw.items()
+        ):
+            raise TypeError("Invalid 'units' in cache payload")
+        if not isinstance(comment_sources_raw, Mapping) or any(
+            isinstance(v, bool) for v in comment_sources_raw.values()
+        ):
+            raise TypeError("Invalid 'comment_sources' in cache payload")
+        if not isinstance(comment_members_raw, Mapping) or not all(
+            isinstance(m, Mapping) and not any(isinstance(e, bool) for e in m.values())
+            for m in comment_members_raw.values()
+        ):
+            raise TypeError("Invalid 'comment_members' in cache payload")
+        if not isinstance(unknown_suffixes_raw, Mapping) or not all(
+            isinstance(v, list) and all(isinstance(uid, str) for uid in v)
+            for v in unknown_suffixes_raw.values()
+        ):
+            raise TypeError("Invalid 'unknown_suffixes' in cache payload")
+        if not isinstance(unresolved_sources_raw, list) or not all(
+            isinstance(x, str) for x in unresolved_sources_raw
+        ):
+            raise TypeError("Invalid 'unresolved_sources' in cache payload")
+        if not isinstance(unresolved_dialogue_raw, list) or not all(
+            isinstance(x, str) for x in unresolved_dialogue_raw
+        ):
+            raise TypeError("Invalid 'unresolved_dialogue' in cache payload")
+        if not isinstance(unresolved_targets_raw, list) or not all(
+            isinstance(pair, list) and all(isinstance(x, str) for x in pair)
+            for pair in unresolved_targets_raw
+        ):
+            raise TypeError("Invalid 'unresolved_targets' in cache payload")
+        if not isinstance(missing_guidance_raw, list) or any(
+            isinstance(x, bool) for x in missing_guidance_raw
+        ):
+            raise TypeError("Invalid 'missing_guidance' in cache payload")
+
         return cls(
-            units=dict(data["units"]),
-            comment_sources={str(k): int(v) for k, v in data["comment_sources"].items()},
+            units={str(k): dict(v) for k, v in units_raw.items()},
+            comment_sources={str(k): int(v) for k, v in comment_sources_raw.items()},
             comment_members={
                 str(g): {str(t): int(e) for t, e in m.items()}
-                for g, m in data["comment_members"].items()
+                for g, m in comment_members_raw.items()
             },
-            unknown_suffixes={str(k): list(v) for k, v in data["unknown_suffixes"].items()},
-            unresolved_sources=list(data["unresolved_sources"]),
-            unresolved_dialogue=list(data["unresolved_dialogue"]),
-            unresolved_targets=[list(pair) for pair in data["unresolved_targets"]],
-            missing_guidance=[int(x) for x in data["missing_guidance"]],
+            unknown_suffixes={str(k): list(v) for k, v in unknown_suffixes_raw.items()},
+            unresolved_sources=list(unresolved_sources_raw),
+            unresolved_dialogue=list(unresolved_dialogue_raw),
+            unresolved_targets=[list(pair) for pair in unresolved_targets_raw],
+            missing_guidance=[int(x) for x in missing_guidance_raw],
             glossary_sha256=str(data.get("glossary_sha256", "")),
             db_sha256=str(data.get("db_sha256", "")),
             snapshot_sha256=str(data.get("snapshot_sha256", "")),
@@ -486,28 +572,50 @@ def load_or_build_resolved_snapshot(
     reports_dir: Path | None = None,
 ) -> ResolvedUnitsSnapshot:
     """Load cached ResolvedUnitsSnapshot for exact (glossary_sha256, db_sha256), else rebuild & cache."""
+    # Enforce immutable/no-sidecar DB contract even on cache-hit path so uncheckpointed WAL frames
+    # cannot alias an unchanged main-file db_sha256 cache key.
+    _validate_readonly_db(db_path)
+
     cdir = Path(cache_dir)
     cdir.mkdir(parents=True, exist_ok=True)
     cache_file = cdir / f"resolved_units_{glossary_sha256[:12]}_{db_sha256[:12]}.json"
     if cache_file.is_file():
-        cached = read_json(cache_file, max_bytes=32 * 1024 * 1024)
+        try:
+            cached = read_json(cache_file, max_bytes=32 * 1024 * 1024)
+        except GlossaryV4Error:
+            cached = None
         if (
             isinstance(cached, dict)
             and cached.get("glossary_sha256") == glossary_sha256
             and cached.get("db_sha256") == db_sha256
         ):
-            return ResolvedUnitsSnapshot.from_cache_dict(cached)
+            try:
+                candidate = ResolvedUnitsSnapshot.from_cache_dict(cached)
+                valid_candidate = bool(
+                    candidate.snapshot_sha256
+                    and _compute_snapshot_sha256(candidate.to_raw_dict()) == candidate.snapshot_sha256
+                )
+            except (AttributeError, KeyError, TypeError, ValueError):
+                candidate = None
+                valid_candidate = False
+            if candidate is not None and valid_candidate:
+                return candidate
 
-    # Find most recent prior snapshot for diff reporting
+    # Find most recent valid prior snapshot (excluding any tampered/invalid target cache_file) for diff reporting
     previous_raw: dict[str, Any] | None = None
     existing_caches = sorted(cdir.glob("resolved_units_*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
-    if existing_caches:
+    for prev_file in existing_caches:
+        if prev_file == cache_file:
+            continue
         try:
-            prev_obj = read_json(existing_caches[0], max_bytes=32 * 1024 * 1024)
+            prev_obj = read_json(prev_file, max_bytes=32 * 1024 * 1024)
             if isinstance(prev_obj, dict) and "units" in prev_obj:
-                previous_raw = prev_obj
-        except GlossaryV4Error:
-            previous_raw = None
+                prev_snap = ResolvedUnitsSnapshot.from_cache_dict(prev_obj)
+                if prev_snap.snapshot_sha256 and _compute_snapshot_sha256(prev_snap.to_raw_dict()) == prev_snap.snapshot_sha256:
+                    previous_raw = prev_snap.to_raw_dict()
+                    break
+        except (GlossaryV4Error, AttributeError, KeyError, TypeError, ValueError):
+            continue
 
     snap = resolve(db_path, glossary_root, glossary_sha256=glossary_sha256, db_sha256=db_sha256)
     tmp_path = cdir / f".tmp_{cache_file.name}"
