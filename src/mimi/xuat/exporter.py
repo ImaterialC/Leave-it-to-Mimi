@@ -39,7 +39,7 @@ from .codec import (
     format_mimi_header,
     parse_xuat_line,
 )
-from .lookup_forms import compute_four_forms
+from .lookup_forms import compute_four_forms, strip_dotnet_whitespace
 from .ownership import (
     ENEMIES_REL_PATH,
     MANAGED_ROOT,
@@ -644,6 +644,18 @@ def build_export_plans(
                 seen_literal_shas.add(forms.trimmed_collapsed_sha)
 
                 literal_line = f"{ek}={ev}"
+                rt = parse_xuat_line(literal_line, 1)
+                expected_key = strip_dotnet_whitespace(export_jp)
+                if rt.kind != "entry" or rt.decoded_key != expected_key or rt.decoded_value != export_en:
+                    violations.append(
+                        ExportValidationViolation(
+                            code="CODEC_ROUNDTRIP_FAIL",
+                            rel_path=rel_path,
+                            entry_ids=tuple(item.entry_ids),
+                            message="Emitted literal XUAT line failed exact round-trip verification",
+                        )
+                    )
+                    continue
                 _check_item_validation_json(rel_path, item.entry_ids)
                 _check_output_guards(
                     rel_path,
@@ -1115,6 +1127,7 @@ def export_translations(
         "retire_mode": retire_mode,
         "created_at": utc_now_iso(),
         "created_managed_files": [],
+        "recreated_managed_files": [],
         "updated_managed_files": [],
         "removed_managed_files": [],
         "archived_files": [],
@@ -1138,6 +1151,21 @@ def export_translations(
                     "prev_entry_count": mrow.get("entry_count"),
                     "prev_min_status": mrow.get("min_status"),
                     "prev_last_run_id": mrow.get("last_run_id"),
+                }
+            )
+        elif p.rel_path in known_managed:
+            mrow = known_managed[p.rel_path]
+            manifest["recreated_managed_files"].append(
+                {
+                    "rel_path": p.rel_path,
+                    "post_sha256": p.content_sha256,
+                    "prev_sha256": str(mrow["file_sha256"]),
+                    "category": str(mrow["category"]),
+                    "unit_id": mrow["unit_id"],
+                    "prev_entry_count": int(mrow["entry_count"]),
+                    "prev_min_status": str(mrow["min_status"]),
+                    "prev_last_run_id": str(mrow["last_run_id"]),
+                    "prev_updated_at": str(mrow["updated_at"]),
                 }
             )
         else:

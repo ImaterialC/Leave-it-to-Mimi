@@ -310,6 +310,10 @@ def escape_xuat_field(text: str, *, is_key: bool) -> str:
             raise XuatCodecError(f"XUAT key starts with reserved prefix: {text[:16]!r}")
     if "//" in text:
         raise XuatCodecError("XUAT field contains '//' which TextHelper treats as an inline comment")
+    if "%3D" in text:
+        raise XuatCodecError(
+            "XUAT field contains literal uppercase '%3D', which cannot round-trip losslessly (decoded as '=')"
+        )
     out: list[str] = []
     for ch in text:
         if ch == "\\":
@@ -357,6 +361,10 @@ def _encode_for_texthelper_regex(text: str) -> str:
     _check_no_lone_surrogates(text)
     if "//" in text:
         raise XuatCodecError("XUAT regex contains '//' which TextHelper strips as an inline comment")
+    if "%3D" in text:
+        raise XuatCodecError(
+            "XUAT regex contains literal uppercase '%3D', which TextHelper decodes as '=' before regex parsing"
+        )
     out: list[str] = []
     i = 0
     n = len(text)
@@ -570,7 +578,7 @@ def parse_xuat_line(raw_line: str, line_no: int) -> XuatLine:
             raw_value=rep,
             decoded_value=rep,
             has_percent3d_escape=had_p3d,
-            has_percent3d_hazard=False,
+            has_percent3d_hazard=had_p3d,
         )
 
     return XuatLine(
@@ -582,5 +590,5 @@ def parse_xuat_line(raw_line: str, line_no: int) -> XuatLine:
         raw_value=raw_val,
         decoded_value=dec_val,
         has_percent3d_escape=had_p3d,
-        has_percent3d_hazard=False,
+        has_percent3d_hazard=("%253D" in raw_key or "%253D" in raw_val),
     )

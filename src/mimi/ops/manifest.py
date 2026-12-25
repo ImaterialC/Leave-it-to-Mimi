@@ -702,6 +702,25 @@ def freeze(
     all_pack_types = sorted({packet_type(pack) for pack in packs})
     from . import agent_job
 
+    if assignments is not None:
+        gap_records = []
+        for pack in packs:
+            pid = pack["workpack_id"]
+            if packet_type(pack) == "ordinary" and pid not in assignments:
+                raise ValueError(f"{pid}: missing local Assignment state for ordinary pack")
+            if pid in assignments:
+                assn_doc = assignments[pid]
+                raw_assn = encode(assn_doc)
+                atomic(safe_path(directory, "assignments", f"{pid}.assignment.json"), raw_assn)
+                pack["assignment_sha256"] = digest(raw_assn)
+                if assn_doc.get("gaps"):
+                    gap_records.append({"workpack_id": pid, "gaps": assn_doc["gaps"]})
+        if gap_records:
+            atomic(
+                safe_path(cfg.reports_dir, "glossary_v4", f"assignment_gaps_{run}.json"),
+                encode({"run_id": run, "created_at": timestamp(), "workpacks": gap_records}),
+            )
+
     if is_hybrid:
         if not nested_batches:
             raise ValueError("Hybrid dispatch requires non-empty nested_batches")
@@ -732,7 +751,7 @@ def freeze(
                 )
                 job["return"] = job.pop("return_")
                 job["packs"] = [
-                    {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256"}}
+                    {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256", "assignment_sha256"}}
                     for pack in group
                 ]
                 raw = encode(job)
@@ -768,7 +787,7 @@ def freeze(
             )
             b_job["return"] = b_job.pop("return_")
             b_job["packs"] = [
-                {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256"}}
+                {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256", "assignment_sha256"}}
                 for pack in b_packs_with_seg
             ]
             b_raw = encode(b_job)
@@ -819,7 +838,7 @@ def freeze(
                        rules_sha256=digest(rules), return_=envelope)
             job["return"] = job.pop("return_")
             job["packs"] = [
-                {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256"}}
+                {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256", "assignment_sha256"}}
                 for pack in group
             ]
             raw = encode(job)
@@ -855,20 +874,6 @@ def freeze(
             atomic(output / rules_path, rules)
             for pack in group:
                 atomic(output / packet_name(pack), packets[pack["workpack_id"]])
-    if assignments:
-        gap_records = []
-        for pack in packs:
-            pid = pack["workpack_id"]
-            if pid in assignments:
-                assn_doc = assignments[pid]
-                atomic(safe_path(directory, "assignments", f"{pid}.assignment.json"), encode(assn_doc))
-                if assn_doc.get("gaps"):
-                    gap_records.append({"workpack_id": pid, "gaps": assn_doc["gaps"]})
-        if gap_records:
-            atomic(
-                safe_path(cfg.reports_dir, "glossary_v4", f"assignment_gaps_{run}.json"),
-                encode({"run_id": run, "created_at": timestamp(), "workpacks": gap_records}),
-            )
     manifest = dict(identity, version=VERSION, run_id=run, generation=generation, mode=mode,
                     capacity=asdict(capacity), created_at=timestamp(), workers=workers, board=board,
                     synthetic=synthetic)

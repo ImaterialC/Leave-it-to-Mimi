@@ -20,6 +20,8 @@ from .placeholder import (
 from .units import ResolvedUnitsSnapshot
 from .validator import validate_candidate_conflicts, validate_display_conflicts
 
+LOCAL_STATE_SCHEMA_VERSION = 1
+
 
 @dataclass(frozen=True, slots=True)
 class FinishResult:
@@ -108,6 +110,7 @@ class Assignment:
 
         self.gaps: dict[tuple[Any, ...], str] = {}
         self.original: dict[str | int, tuple[str, int | None, str, SubstituteOutput, list[str]]] = {}
+        self.line_mentions: dict[str | int, tuple[int, ...]] = {}
         self.line_keys: set[str] = set()
         self.prompt: dict[str, dict[Any, Any]] = {"lines": {}, "speakers": {}, "terms": {}, "tokens": {}}
 
@@ -206,6 +209,8 @@ class Assignment:
         cautions = sub.unconfirmed
         self.line_keys.add(str(line_id))
         self.original[line_id] = (source, speaker, context, sub, cautions)
+        if mentions:
+            self.line_mentions[line_id] = tuple(sorted(mentions))
 
         line: dict[str, Any] = {"text": sub.masked_jp}
         if speaker and context == "dialogue":
@@ -339,7 +344,7 @@ class Assignment:
         """Serialize private local Assignment state (never sent to worker)."""
         lines_out: dict[str, dict[str, Any]] = {}
         for lid, (source, speaker, context, sub, cautions) in self.original.items():
-            lines_out[str(lid)] = {
+            line_rec: dict[str, Any] = {
                 "source": source,
                 "speaker": speaker,
                 "context": context,
@@ -349,9 +354,13 @@ class Assignment:
                 "stutter_skips": [list(pair) for pair in sub.stutter_skips],
                 "unconfirmed": list(cautions),
             }
+            mentions = self.line_mentions.get(lid)
+            if mentions:
+                line_rec["confirmed_mentions"] = list(mentions)
+            lines_out[str(lid)] = line_rec
         gaps_out = [{"key": list(k), "reason": v} for k, v in self.gaps.items()]
         return {
-            "schema_version": 1,
+            "schema_version": LOCAL_STATE_SCHEMA_VERSION,
             "glossary_sha256": glossary_sha256,
             "db_sha256": db_sha256,
             "resolved_units_sha256": resolved_units_sha256,
@@ -368,25 +377,112 @@ class Assignment:
         root: Path,
         rule_view_data: dict[str, Any] | None = None,
         safe_external: bool = True,
+        expected_glossary_sha256: str | None = None,
+        expected_db_sha256: str | None = None,
+        expected_resolved_units_sha256: str | None = None,
+        expected_binding_sha256: str | None = None,
+        verify_canonical: bool = True,
     ) -> Assignment:
-        """Reconstruct a local Assignment strictly for finish()/fix_name() verification."""
+        """Reconstruct and integrity-verify a local Assignment strictly for finish()/fix_name()."""
+        if not isinstance(state, Mapping):
+            raise ValueError("Local Assignment state must be a JSON object")
+        sv = state.get("schema_version")
+        if type(sv) is not int or sv != LOCAL_STATE_SCHEMA_VERSION:
+            raise ValueError(
+                f"Invalid local Assignment schema_version={sv!r} (expected {LOCAL_STATE_SCHEMA_VERSION})"
+            )
+        for field_name, expected_val in (
+            ("glossary_sha256", expected_glossary_sha256),
+            ("db_sha256", expected_db_sha256),
+            ("resolved_units_sha256", expected_resolved_units_sha256),
+            ("binding_sha256", expected_binding_sha256),
+        ):
+            if expected_val is not None:
+                actual_val = state.get(field_name)
+                if type(actual_val) is not str or actual_val != expected_val:
+                    raise ValueError(
+                        f"Local Assignment {field_name} mismatch: expected {expected_val!r}, got {actual_val!r}"
+                    )
+
+        raw_gaps = state.get("gaps", [])
+        if not isinstance(raw_gaps, list):
+            raise ValueError("Local Assignment 'gaps' must be a list")
+        raw_lines = state.get("lines")
+        if not isinstance(raw_lines, Mapping):
+            raise ValueError("Local Assignment 'lines' must be an object")
+
         inst = cls(root, snapshot=None, rule_view_data=rule_view_data, safe_external=safe_external)
-        for item in state.get("gaps", []):
-            inst.gaps[tuple(item["key"])] = str(item["reason"])
-        for lid, rec in state.get("lines", {}).items():
-            sub = SubstituteOutput(
-                masked_jp=str(rec["masked_jp"]),
-                ledger=[LedgerItem.from_dict(x) for x in rec.get("ledger", [])],
-                active_unmasked_terms=[dict(x) for x in rec.get("active_unmasked_terms", [])],
-                stutter_skips=[(str(p[0]), str(p[1])) for p in rec.get("stutter_skips", [])],
-                unconfirmed=[str(u) for u in rec.get("unconfirmed", [])],
-            )
-            inst.line_keys.add(str(lid))
-            inst.original[str(lid)] = (
-                str(rec["source"]),
-                int(rec["speaker"]) if rec.get("speaker") is not None else None,
-                str(rec["context"]),
-                sub,
-                list(sub.unconfirmed),
-            )
+        for item in raw_gaps:
+            if not isinstance(item, Mapping) or not isinstance(item.get("key"), list):
+                raise ValueError("Malformed entry in local Assignment 'gaps'")
+            inst.gaps[tuple(item["key"])] = str(item.get("reason", ""))
+
+        fresh = (
+            cls(root, snapshot=None, rule_view_data=inst.engine.data, safe_external=safe_external)
+            if verify_canonical
+            else None
+        )
+
+        for lid, rec in raw_lines.items():
+            lid_str = str(lid)
+            if not isinstance(rec, Mapping):
+                raise ValueError(f"Local Assignment line {lid_str!r} must be an object")
+            source = rec.get("source")
+            context = rec.get("context")
+            speaker = rec.get("speaker")
+            masked_jp = rec.get("masked_jp")
+            raw_ledger = rec.get("ledger")
+            raw_unmasked = rec.get("active_unmasked_terms", [])
+            raw_stutter = rec.get("stutter_skips", [])
+            raw_unconfirmed = rec.get("unconfirmed", [])
+            raw_mentions = rec.get("confirmed_mentions", [])
+
+            if type(source) is not str or type(context) is not str or type(masked_jp) is not str:
+                raise ValueError(f"Local Assignment line {lid_str!r} missing valid source/context/masked_jp")
+            if speaker is not None and (type(speaker) is not int or isinstance(speaker, bool)):
+                raise ValueError(f"Local Assignment line {lid_str!r} has invalid speaker={speaker!r}")
+            if (
+                not isinstance(raw_ledger, list)
+                or not isinstance(raw_unmasked, list)
+                or not isinstance(raw_stutter, list)
+                or not isinstance(raw_unconfirmed, list)
+                or not isinstance(raw_mentions, list)
+                or not all(type(m) is int and not isinstance(m, bool) and m > 0 for m in raw_mentions)
+            ):
+                raise ValueError(f"Local Assignment line {lid_str!r} has malformed list fields")
+
+            if fresh is not None:
+                if source.startswith(("r:", "sr:")):
+                    raise ValueError(f"Local Assignment line {lid_str!r} unexpectedly contains a regex key")
+                fresh.add(
+                    lid_str,
+                    source,
+                    speaker=speaker,
+                    confirmed_mentions=raw_mentions,
+                    context=context,
+                )
+                canon_sub = fresh.original[lid_str][3]
+                canon_ledger = [item.to_dict() for item in canon_sub.ledger]
+                canon_stutter = [list(pair) for pair in canon_sub.stutter_skips]
+                if (
+                    masked_jp != canon_sub.masked_jp
+                    or raw_ledger != canon_ledger
+                    or raw_unmasked != list(canon_sub.active_unmasked_terms)
+                    or raw_stutter != canon_stutter
+                    or raw_unconfirmed != list(canon_sub.unconfirmed)
+                ):
+                    raise ValueError(f"Tampered or stale local Assignment ledger for line {lid_str!r}")
+                sub = canon_sub
+            else:
+                sub = SubstituteOutput(
+                    masked_jp=masked_jp,
+                    ledger=[LedgerItem.from_dict(x) for x in raw_ledger],
+                    active_unmasked_terms=[dict(x) for x in raw_unmasked],
+                    stutter_skips=[(str(p[0]), str(p[1])) for p in raw_stutter],
+                    unconfirmed=[str(u) for u in raw_unconfirmed],
+                )
+            inst.line_keys.add(lid_str)
+            inst.original[lid_str] = (source, speaker, context, sub, list(sub.unconfirmed))
+            if raw_mentions:
+                inst.line_mentions[lid_str] = tuple(sorted(raw_mentions))
         return inst

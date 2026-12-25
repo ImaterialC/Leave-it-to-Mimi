@@ -214,6 +214,55 @@ def _validate_ack_dict(data: Any, *, expected_entry_id: str) -> WarningAck:
         raise WarningAckError(
             f"Stored warning ack for entry_id={expected_entry_id!r} has invalid warnings list"
         )
+    expected_warn_keys = {
+        "glossary_entry_id",
+        "avoid_literal",
+        "enforce",
+        "recommended_en",
+        "matched_text",
+        "en_span",
+    }
+    stored_hits: list[WarningAvoidHit] = []
+    for idx, w in enumerate(warnings):
+        if set(w.keys()) != expected_warn_keys:
+            raise WarningAckError(
+                f"Stored warning ack for entry_id={expected_entry_id!r} has unexpected keys in warnings[{idx}]"
+            )
+        gid = w.get("glossary_entry_id")
+        avoid_lit = w.get("avoid_literal")
+        enforce = w.get("enforce")
+        rec_en = w.get("recommended_en")
+        matched = w.get("matched_text")
+        en_span = w.get("en_span")
+        if (
+            type(gid) is not int
+            or type(avoid_lit) is not str
+            or enforce != "warning"
+            or type(rec_en) is not str
+            or type(matched) is not str
+            or not isinstance(en_span, list)
+            or len(en_span) != 2
+            or type(en_span[0]) is not int
+            or type(en_span[1]) is not int
+            or en_span[0] < 0
+            or en_span[0] > en_span[1]
+        ):
+            raise WarningAckError(
+                f"Stored warning ack for entry_id={expected_entry_id!r} has malformed warnings[{idx}]"
+            )
+        stored_hits.append(
+            WarningAvoidHit(
+                glossary_entry_id=gid,
+                avoid_literal=avoid_lit,
+                recommended_en=rec_en,
+                matched_text=matched,
+                en_span=(en_span[0], en_span[1]),
+            )
+        )
+    if compute_warning_digest(stored_hits) != data["warning_digest"]:
+        raise WarningAckError(
+            f"Stored warning ack for entry_id={expected_entry_id!r} display warnings do not match warning_digest"
+        )
     reason = data.get("reason")
     acked_at = data.get("acked_at")
     if type(reason) is not str or type(acked_at) is not str:

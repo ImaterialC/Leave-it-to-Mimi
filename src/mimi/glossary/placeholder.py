@@ -732,10 +732,7 @@ class GlossaryPlaceholderEngine:
         context: str = "ui",
     ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
         """Audit an unmasked translation (skills/corpus/Global) against active v4 avoid rules."""
-        try:
-            sub = self.substitute(jp_text, context=context)
-        except (ValueError, GlossaryV4Error):
-            return [], [], []
+        sub = self.substitute(jp_text, context=context)
         norm_en = re.sub(r"\\n|\r\n|\r|\n", " ", en_text)
         audit_ids: list[int] = []
         seen: set[int] = set()

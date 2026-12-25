@@ -541,7 +541,15 @@ def collect(
                         origin=lane_origin, promote_clean=promote_clean, expected_packs=set(lane_ready),
                         require_complete_packs=True,
                         ops_receipts={
-                            pid: {**ctx, "partial_key": partial_receipt_key(manifest["run_id"], pid)}
+                            pid: {
+                                **ctx,
+                                "partial_key": partial_receipt_key(manifest["run_id"], pid),
+                                **(
+                                    {"assignment_sha256": packs[pid][1]["assignment_sha256"]}
+                                    if packs[pid][1].get("assignment_sha256")
+                                    else {}
+                                ),
+                            }
                             for pid, (_, ctx) in lane_ready.items()
                         },
                         allow_ops_promote=promote_clean,
@@ -583,6 +591,11 @@ def collect(
                     "raw_sha256": digest(info["raw"]),
                     "canonical_sha256": p_canonical,
                     "mode": partial_lane,
+                    **(
+                        {"assignment_sha256": spec["assignment_sha256"]}
+                        if spec.get("assignment_sha256")
+                        else {}
+                    ),
                 }
             with TemporaryDirectory(prefix="stage-partial-", dir=directory) as stage:
                 staged = Path(stage)

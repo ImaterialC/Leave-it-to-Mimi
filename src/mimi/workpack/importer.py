@@ -98,6 +98,7 @@ class _ReadyPack:
     targets: list[_PreparedTarget]
     target_entry_ids: set[str]
     prior_partial_receipt: dict[str, Any] | None = None
+    local_assignment: Assignment | None = None
 
 
 def _validate_prior_partial_receipt(raw_value: str, *, context: dict[str, Any]) -> dict[str, Any]:
@@ -797,6 +798,72 @@ def import_responses(
                     _reject(pack_fail_reason[0], is_drift=pack_fail_reason[1])
                     continue
 
+                # Fail-closed local Assignment verification when dispatched with assignments_dir.
+                local_assignment: Assignment | None = None
+                if assignments_dir is not None:
+                    assn_root = assignments_dir.resolve()
+                    assn_path = assignments_dir / f"{wp_id}.assignment.json"
+                    if (
+                        assn_path.is_symlink()
+                        or not assn_path.resolve().is_relative_to(assn_root)
+                        or not assn_path.is_file()
+                    ):
+                        _reject(
+                            f"{resp_file.name}: Missing or unsafe local Assignment ledger for workpack {wp_id!r}",
+                            is_drift=True,
+                        )
+                        continue
+                    assn_bytes = assn_path.read_bytes()
+                    expected_assn_sha = (
+                        active_ops_receipts[wp_id].get("assignment_sha256")
+                        if active_ops_receipts is not None
+                        else None
+                    )
+                    if expected_assn_sha and sha256(assn_bytes).hexdigest() != expected_assn_sha:
+                        _reject(
+                            f"{resp_file.name}: Local Assignment digest mismatch for workpack {wp_id!r}",
+                            is_drift=True,
+                        )
+                        continue
+                    try:
+                        assn_state = parse_json_unique_object(
+                            assn_bytes.decode("utf-8"), context=f"assignment[{wp_id}]"
+                        )
+                        local_assignment = Assignment.from_local_state(
+                            assn_state,
+                            root=glossary.active_dir,
+                            rule_view_data=glossary.rule_view_data,
+                            expected_glossary_sha256=glossary.tree_sha256,
+                            expected_db_sha256=binding.db_sha256,
+                            expected_resolved_units_sha256=binding.resolved_units_sha256,
+                            expected_binding_sha256=binding.binding_sha256,
+                            verify_canonical=True,
+                        )
+                    except (UnicodeDecodeError, ValueError, GlossaryV4Error) as exc:
+                        _reject(
+                            f"{resp_file.name}: Invalid or tampered local Assignment for {wp_id!r}: {exc}",
+                            is_drift=True,
+                        )
+                        continue
+
+                    assn_mismatch: str | None = None
+                    for tgt in prepared_targets:
+                        if tgt.rep_eid != str(tgt.entry_dict["entry_id"]):
+                            continue
+                        expected_xuat_key = escape_xuat_field(str(tgt.entry_dict["decoded_jp"]), is_key=True)
+                        if expected_xuat_key.startswith(("r:", "sr:")):
+                            continue
+                        orig = local_assignment.original.get(tgt.rep_eid)
+                        if orig is None or orig[0] != expected_xuat_key:
+                            assn_mismatch = (
+                                f"{resp_file.name}: Local Assignment missing or mismatched source for "
+                                f"entry_id={tgt.rep_eid!r} in workpack {wp_id!r}"
+                            )
+                            break
+                    if assn_mismatch is not None:
+                        _reject(assn_mismatch, is_drift=True)
+                        continue
+
                 ready_packs.append(
                     _ReadyPack(
                         resp_file=resp_file,
@@ -805,6 +872,7 @@ def import_responses(
                         targets=prepared_targets,
                         target_entry_ids=seen_targets_in_pack,
                         prior_partial_receipt=prior_partial_receipt,
+                        local_assignment=local_assignment,
                     )
                 )
             except GlossaryV4Error as exc:
@@ -893,23 +961,8 @@ def import_responses(
             outcomes: dict[str, str] = {}
             target_states: dict[str, dict[str, str]] = {}
 
-            # Load immutable private Assignment session if dispatched via ops/manifest.py.
-            local_assignment: Assignment | None = None
-            if assignments_dir is not None:
-                assn_path = assignments_dir / f"{pack.wp_id}.assignment.json"
-                if assn_path.is_file():
-                    assn_state = parse_json_unique_object(
-                        assn_path.read_text(encoding="utf-8"), context=f"assignment[{pack.wp_id}]"
-                    )
-                    if assn_state.get("glossary_sha256") != glossary.tree_sha256:
-                        raise GlossaryV4Error(
-                            f"Local assignment {pack.wp_id} glossary_sha256 drift", code="assignment_drift"
-                        )
-                    local_assignment = Assignment.from_local_state(
-                        assn_state,
-                        root=glossary.active_dir,
-                        rule_view_data=glossary.rule_view_data,
-                    )
+            # Local Assignment was verified fail-closed in Phase 2 when assignments_dir is provided.
+            local_assignment = pack.local_assignment
 
             collapsed_reps = detect_batch_collapse(
                 [

@@ -187,13 +187,12 @@ def test_engine_audit_avoid(tmp_path: Path) -> None:
     gl = make_minimal_v4_glossary(tmp_path)
     data = rule_view(gl)
     engine = GlossaryPlaceholderEngine(data, safe_external=True)
-    context = {"contexts": ["dialogue", "profile", "unit_name"], "category": "character"}
 
     errs, warns, advs = engine.audit_unmasked_avoid(
-        "\u30ad\u30e7\u30a6\u30ab\u3055\u3093\u3067\u3059", "Kyoka-san here", context=context
+        "\u30ad\u30e7\u30a6\u30ab\u3055\u3093\u3067\u3059", "Kyoka-san here", context="dialogue"
     )
-    # Engine should produce some audit output
-    assert isinstance(errs, tuple) or len(errs) >= 0 or len(warns) >= 0 or len(advs) >= 0
+    assert len(errs) >= 1 and errs[0]["avoid_literal"] == "Kyoka"
+    assert isinstance(warns, list) and isinstance(advs, list)
 
 
 def test_synthetic_units_resolve(tmp_path: Path) -> None:

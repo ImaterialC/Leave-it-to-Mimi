@@ -1399,7 +1399,7 @@ def resolve_corpus_ownership(
                     "" if x.kind == "pattern_rule" else x.field_path,
                     pattern_specificity_key(x.decoded_jp)
                     if x.kind != "literal"
-                    else (0, 0, ""),
+                    else (0, 0, 0, ""),
                     _group_sort_key(x.record_group_key),
                     x.decoded_jp,
                 )
@@ -1413,7 +1413,7 @@ def resolve_corpus_ownership(
                     x.field_path if x.kind in ("template_regex", "skill_action_regex") else "",
                     pattern_specificity_key(x.decoded_jp)
                     if x.kind != "literal"
-                    else (0, 0, ""),
+                    else (0, 0, 0, ""),
                     _group_sort_key(x.record_group_key),
                     x.field_order,
                     x.decoded_jp,

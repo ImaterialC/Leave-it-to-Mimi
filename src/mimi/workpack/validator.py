@@ -323,6 +323,8 @@ def validate_translation(
     except GlossaryV4Error as exc:
         err_code = f"GLOSSARY_V4_{exc.code.upper()}"
         errors.append(ValidationFinding(5, err_code, "ERROR", str(exc)))
+    except ValueError as exc:
+        errors.append(ValidationFinding(5, "GLOSSARY_V4_INVALID_INPUT", "ERROR", str(exc)))
     else:
         errors.extend(avoid_eval.error_findings)
         warnings.extend(avoid_eval.warning_findings)
@@ -516,6 +518,15 @@ def _validate_glossary_free_row(
 
     _check_nesting(jp, cleaned_en, errors)
     _check_shared_rhs(jp, cleaned_en, escaped_rhs, errors)
+    if contains_japanese(cleaned_en):
+        errors.append(
+            ValidationFinding(
+                4,
+                "JP_LEAK",
+                "ERROR",
+                "Japanese kana/kanji characters remain in English translation",
+            )
+        )
     dummy_reason = detect_dummy_translation(jp, cleaned_en)
     if dummy_reason is not None:
         errors.append(

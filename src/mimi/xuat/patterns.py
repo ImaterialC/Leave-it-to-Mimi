@@ -24,8 +24,15 @@ from .lookup_forms import compute_four_forms
 _PLACEHOLDER_TOKEN_RE = re.compile(r"\{(\d+)\}")
 _TRAILING_DIGIT_RE = re.compile(r"^\d")
 _DOTNET_GROUP_REF_RE = re.compile(r"\$\$|\$\{(\d+)\}|\$(\d+)")
-_REGEX_META_STRIP_RE = re.compile(
-    r"\\.|\[[^\]]*\]|\(\?:|\([^)]*\)|[?*+^$|{}()]"
+_SPECIFICITY_TOKEN_RE = re.compile(
+    r"(\\[dDwWsSbB0-9])"
+    r"|(\\.)"
+    r"|(\[(?:\\.|[^\]])*\])"
+    r"|(\(\?(?:<[=!]|[=!:]|[imsx-]+:?))"
+    r"|(\{[0-9,]+\})"
+    r"|([?*+^$|()])"
+    r"|(\.)"
+    r"|([^\\\[\]{}?*+^$|().])"
 )
 
 # Standard PriconneRe-TL numeric capture matching integer dynamic skill values
@@ -83,10 +90,16 @@ TEMPLATE_REGEX_BLOCKED_TABLES: frozenset[str] = ENEMY_LITERAL_ONLY_TABLES | froz
 )
 
 
-def pattern_specificity_key(pattern: str) -> tuple[int, int, str]:
+def pattern_specificity_key(pattern: str) -> tuple[int, int, int, str]:
     """Sort key putting more specific regex patterns FIRST (first-match-wins XUAT order)."""
-    fixed_literals = _REGEX_META_STRIP_RE.sub("", pattern)
-    return (-len(fixed_literals), -len(pattern), pattern)
+    fixed_literals = 0
+    wildcard_dots = 0
+    for m in _SPECIFICITY_TOKEN_RE.finditer(pattern):
+        if m.group(2) or m.group(8):
+            fixed_literals += 1
+        elif m.group(7):
+            wildcard_dots += 1
+    return (-fixed_literals, wildcard_dots, -len(pattern), pattern)
 
 
 @dataclass(slots=True)
