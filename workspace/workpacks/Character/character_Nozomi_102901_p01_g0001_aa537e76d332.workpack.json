@@ -1,0 +1,81 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Nozomi_102901_p01_g0001_aa537e76d332",
+  "generation_id": "g0001",
+  "binding_sha256": "aa537e76d3321472998751963c13cda076d255d6642b3667d342cb2451af2710",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 102901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "93046cd89b65d2f071b3124aa8ae329be279d4357b52457d2f773c504da040c4",
+      "source_table": "unit_background",
+      "record_key": "unit_id=102901",
+      "record_group_key": "unit_background|unit_id=102901",
+      "field_path": "unit_name",
+      "jp": "桜井 望",
+      "source_sha256": "583c54744508df4ba333a2300e48e0b71bf101cf97b02e845896b8b41b4b0ec8",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102901,
+        "bg_id": 500010,
+        "unit_name_jp": "ノゾミ",
+        "unit_name_en": "Nozomi",
+        "sibling_en": {
+          "bg_name": "Landosol - Residential District"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e785317eea63bc3c422f997cb703b36cb6af668c1a27d1ba104e01c85eec4289",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=102901",
+      "record_group_key": "unit_profile|unit_id=102901",
+      "field_path": "self_text",
+      "jp": "いつか世界中の人達をファンにしてみせる！\nトップアイドルになるその日まで、\n応援よろしくね♪",
+      "source_sha256": "2841fd9be97c3b02c3634d30496d4859067a2b675f40296297267bddaa03bc73",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102901,
+        "unit_name": "ノゾミ",
+        "guild": "カルミナ",
+        "catch_copy": "歌って踊れる大人気アイドル",
+        "unit_name_jp": "ノゾミ",
+        "unit_name_en": "Nozomi",
+        "sibling_en": {
+          "unit_name": "Nozomi",
+          "catch_copy": "A popular idol known for her singing and dancing",
+          "race": "humanfolk",
+          "voice": "Yoko Hikasa",
+          "favorite": "watching stage performances, dancing",
+          "guild": "Carmina"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

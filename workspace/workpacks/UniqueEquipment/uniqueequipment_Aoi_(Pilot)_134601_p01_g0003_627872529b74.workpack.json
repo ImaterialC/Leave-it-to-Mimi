@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Aoi_(Pilot)_134601_p01_g0003_627872529b74",
+  "generation_id": "g0003",
+  "binding_sha256": "627872529b74fe6f378a8922a562de0f18eb1c54c1022fdefec585a6b92072cf",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 134601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "c483547cae913712c863b0315118a7addb602558cda7b80fb007f349b295899c",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133461",
+      "record_group_key": "unique_equipment_data|equipment_id=133461",
+      "field_path": "equipment_name",
+      "jp": "鋼の友情ヘルメット",
+      "source_sha256": "27a067df481f715a4ef875aaedf09b495bb36607ec3efd117d642712b272408b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133461,
+        "unit_name_jp": "アオイ（パイロット）",
+        "unit_name_en": "Aoi (Pilot)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3033aba3a453ec10396334054cd62186f721a7f25eee39c62a5ae8f39a6bf3ba",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133461",
+      "record_group_key": "unique_equipment_data|equipment_id=133461",
+      "field_path": "description",
+      "jp": "ギガンティックローチェ制御用のヘ\nルメット。ポポじいの改造で音声認\n識による武装使用が可能に。アオイ\nよ、恥を捨てて叫べ、必殺技を！",
+      "source_sha256": "df566747ff0159e611984b187abc9e793e82a03f2acd4affa9c4f134adb0b948",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133461,
+        "equipment_name": "鋼の友情ヘルメット",
+        "unit_name_jp": "アオイ（パイロット）",
+        "unit_name_en": "Aoi (Pilot)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

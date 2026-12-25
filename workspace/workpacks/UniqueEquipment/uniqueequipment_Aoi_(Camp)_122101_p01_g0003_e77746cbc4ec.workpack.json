@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Aoi_(Camp)_122101_p01_g0003_e77746cbc4ec",
+  "generation_id": "g0003",
+  "binding_sha256": "e77746cbc4ec4777d649d72ef6c14f444cf9d30d3c5ae4efdc1fb92ea6f89d50",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 122101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "51ac2958ffc77d48d9de0fb42c1833dbd90a3930b6150ff41e2ee01cef1b394d",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132211",
+      "record_group_key": "unique_equipment_data|equipment_id=132211",
+      "field_path": "equipment_name",
+      "jp": "ソロキャンパーボウガン",
+      "source_sha256": "0160001968c5a1a739eb28a4c6cf601cc316c4e5334ac5dc5441a7fa24958804",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132211,
+        "unit_name_jp": "アオイ（キャンプ）",
+        "unit_name_en": "Aoi (Camp)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af27144ecf79f92315ea33fd86fc393df0eafbb6fbca6ae1ebe62c3a21c9805c",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132211",
+      "record_group_key": "unique_equipment_data|equipment_id=132211",
+      "field_path": "description",
+      "jp": "アオイがキャンプに持ち込んだ特製\nのボウガン。都会派のグリップと\n自然派の弦が両方そなわりリア充に\n見えることを期待したらしい。",
+      "source_sha256": "359a923e3ea7c0f0cb7b7a80da21149f60dd04ebdf4ced0f761fbff115dbe982",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132211,
+        "equipment_name": "ソロキャンパーボウガン",
+        "unit_name_jp": "アオイ（キャンプ）",
+        "unit_name_en": "Aoi (Camp)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

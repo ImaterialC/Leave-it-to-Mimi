@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Daring_Tact_141301_p01_g0003_cb6c5d668efc",
+  "generation_id": "g0003",
+  "binding_sha256": "cb6c5d668efcd94acfc76731834c8520812a1e06deefa9d53a7cca78bf10adc8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 141301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "c5f78562a1f59bd464f3c83155b70bc1872f33cc1ead8aa1808ff0814c169e59",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1413001",
+      "record_group_key": "skill_data|skill_id=1413001",
+      "field_path": "name",
+      "jp": "イノセント・チェイサー",
+      "source_sha256": "46f5077f9c06812197f45d23ccd060e2a635b9da51c5652202bc35927647ea94",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1413001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "デアリングタクト",
+        "unit_name_en": "Daring Tact",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94d6bd0a52d6f62d483d60a9fa7f11a09f70ee14d747c6ddb034485790cb9817",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1413001",
+      "record_group_key": "skill_data|skill_id=1413001",
+      "field_path": "description",
+      "jp": "前方の敵に物理大ダメージを２回与え、物理防御力を小ダウン、受けるクリティカルダメージを小アップさせる。前方の最も物理防御力が低い敵に物理特大ダメージを与える。バトルの残り時間が30秒未満の場合、さらに行動パターンが変化する。",
+      "source_sha256": "72ca9df4859540e7a89afc5e9fc3624c065a4d8f1e117e87636e33fe7a9ca60b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1413001,
+        "name": "イノセント・チェイサー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "デアリングタクト",
+        "unit_name_en": "Daring Tact",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2cc9055f223c7a4eb5329595a2ed887297d50d91613733c69ab9f25a2bd6756f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1413002",
+      "record_group_key": "skill_data|skill_id=1413002",
+      "field_path": "name",
+      "jp": "狙うは大物！",
+      "source_sha256": "3aa700c2923ad96ca3f716d29975c4dd2df2cc43285b5159b747d26036ec2918",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1413002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "デアリングタクト",
+        "unit_name_en": "Daring Tact",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "089f6285a931b83e95d740263402dd382cadef993a3728799eb13e3872d6f91a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1413002",
+      "record_group_key": "skill_data|skill_id=1413002",
+      "field_path": "description",
+      "jp": "前方の敵に物理大ダメージを与え、物理防御力を小ダウンさせる。自分の物理攻撃力を中アップ、ＴＰを小回復する。自分の【スタミナ】を最大９消費し、消費した【スタミナ】の量に応じて物理攻撃力のアップ量とＴＰの回復量が増加する。",
+      "source_sha256": "4fedbd1c59a182843d627c70bc82f7478bb083488bf3d9bc2dde152b6e38c764",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1413002,
+        "name": "狙うは大物！",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "デアリングタクト",
+        "unit_name_en": "Daring Tact",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a5e00a19a2c9f2478c2713b60ddc84465a10105319dfd70c484ab69b6eb6273",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1413003",
+      "record_group_key": "skill_data|skill_id=1413003",
+      "field_path": "name",
+      "jp": "清流の恵み",
+      "source_sha256": "63d50ad7324dd413b8cacd233453c3aeebef17d2b7b24669fc7656f2d74a9428",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1413003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "デアリングタクト",
+        "unit_name_en": "Daring Tact",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c841ad8aebba803375825a7f8d07af16c0fd48b4cbb6e83ad0852edf586189bc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1413003",
+      "record_group_key": "skill_data|skill_id=1413003",
+      "field_path": "description",
+      "jp": "自分が次の状態の場合、効果が発動する。【物理攻撃力アップ状態】自分の物理攻撃力を大アップし、【スタミナ】（上限99）を３回復する。【魔法攻撃力アップ状態】自分の物理攻撃力を大アップし、【スタミナ】を３回復する。【物理・魔法攻撃力アップ状態】自分の【スタミナ】を９回復し、味方全体のＨＰを小回復させる。初回発動時、さらに自分の【スタミナ】を99回復し、物理・魔法防御力を中アップ、加算行動速度を大アップする。",
+      "source_sha256": "3876979b61fcfa98cb2d26298d1ed331901ce814d318add31b31295a58704a6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1413003,
+        "name": "清流の恵み",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "デアリングタクト",
+        "unit_name_en": "Daring Tact",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cff8fab8ef94c1c50f6ebcf70c5b3ac6afc6d3760c4ec3a9d6680accd04cb0c6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1413501",
+      "record_group_key": "skill_data|skill_id=1413501",
+      "field_path": "name",
+      "jp": "故郷を胸に",
+      "source_sha256": "eedf99da76868e5738f114ea77474f27d5b798c498c3bd0f6ce9a47116aaa573",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1413501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "デアリングタクト",
+        "unit_name_en": "Daring Tact",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "451b38b38017106da3ef5e24a87554177e8a9a1253b819f6d7008f0e9f5f72a7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1413511",
+      "record_group_key": "skill_data|skill_id=1413511",
+      "field_path": "name",
+      "jp": "故郷を胸に+",
+      "source_sha256": "a28622b8f887d2f34321ba6131436c57be01d280399b1cb6df60383c6c99fb25",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1413511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "デアリングタクト",
+        "unit_name_en": "Daring Tact",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

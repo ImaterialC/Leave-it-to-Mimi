@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Vikala_125601_p01_g0003_28a4fb25402f",
+  "generation_id": "g0003",
+  "binding_sha256": "28a4fb25402ffb262ccf4f4aab7c769d0087889790af1debed9747debbea71d6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 125601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "7402b0fcb5b3558a69e4d1b745a5768353ba269027a1268a944b96a7bc9a96c5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1256001",
+      "record_group_key": "skill_data|skill_id=1256001",
+      "field_path": "name",
+      "jp": "金牙神然",
+      "source_sha256": "76bca40589726da84e23a1002fe8c568d3495fa86f39d93565258254ce8e4165",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1256001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ビカラ",
+        "unit_name_en": "Vikala",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a38e2b21347e00ff8d21756279867148e926911935b0cbc3670043981104ca87",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1256001",
+      "record_group_key": "skill_data|skill_id=1256001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、一定時間無敵状態になる。【フィールド展開中】自分を中心とした範囲内の味方の物理攻撃力を特大アップさせる。",
+      "source_sha256": "87c17daadab1792470a83e304cc1c76ceb5f16ae2a0261c0eb5a4c38f648c109",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1256001,
+        "name": "金牙神然",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ビカラ",
+        "unit_name_en": "Vikala",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb8280cf2cc978d82e3ccbe1cd79dbf5092b45e60ced34fd5e08cc656ea44b51",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1256002",
+      "record_group_key": "skill_data|skill_id=1256002",
+      "field_path": "name",
+      "jp": "一子之夢",
+      "source_sha256": "70fd3773118e8909e436f1ada9d18618c98d416f423259ad131dbd0308ce72a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1256002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ビカラ",
+        "unit_name_en": "Vikala",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19c224d5f4e57cd227b4b0ccdc5b1a422673a3a561aa529451899b013547d549",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1256002",
+      "record_group_key": "skill_data|skill_id=1256002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルダメージを小アップ、ＴＰを小回復させる。【フィールド展開中】ＴＰの回復量が増加し、自分を中心とした範囲内の味方のＴＰ上昇を小アップさせる。",
+      "source_sha256": "2afb2813edb81b20e4bca00c6e61a42ffc0159e4060afb56113f502556d557c9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1256002,
+        "name": "一子之夢",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ビカラ",
+        "unit_name_en": "Vikala",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70d2a5a8a30ab9aeccf033a715871aac5155d72bf80b2b71884b550c758d2518",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1256003",
+      "record_group_key": "skill_data|skill_id=1256003",
+      "field_path": "name",
+      "jp": "パレードの時間だよ♪",
+      "source_sha256": "9f6f9e9cec6fc85b7be9d53fb180bc69189f56317eee4353bca1f88e4dc849a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1256003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ビカラ",
+        "unit_name_en": "Vikala",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b12a614c374736fc81c85a0f5e3b31c71028008e737847e3e4ae6586e5db15e7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1256003",
+      "record_group_key": "skill_data|skill_id=1256003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開し、自分を中心とした範囲内の味方の物理攻撃力と物理クリティカルを大アップさせる。",
+      "source_sha256": "d4a40a34af00595d2596d182afe69c704f8561571a0ea5538b383c64563a7f77",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1256003,
+        "name": "パレードの時間だよ♪",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ビカラ",
+        "unit_name_en": "Vikala",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bad4dd4eed533c39c11fbd453286e864bf778a6746c33578810fd93e079660d9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1256012",
+      "record_group_key": "skill_data|skill_id=1256012",
+      "field_path": "name",
+      "jp": "一子之夢+",
+      "source_sha256": "e28ce437954b9ec334856a28937b0bc5b30415dd016f33780cd8459e9cec6431",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1256012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ビカラ",
+        "unit_name_en": "Vikala",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "575ff85f87af25d49ac1554331c97da9bd5a748cc7c3d88926e09c07f02c5b96",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1256012",
+      "record_group_key": "skill_data|skill_id=1256012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルダメージを小アップ、ＴＰを小回復させる。【フィールド展開中】効果量が増加し、自分を中心とした範囲内の味方のＴＰ上昇を小アップさせる。",
+      "source_sha256": "2613ffa497f5c7f5fc2a7856ef0624d51c81068479cc60601021aa9da447209c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1256012,
+        "name": "一子之夢+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ビカラ",
+        "unit_name_en": "Vikala",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d425599014838ea8ccd1add0b5c7d925617cbe1ce821860bad44fbebb5986df",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1256501",
+      "record_group_key": "skill_data|skill_id=1256501",
+      "field_path": "name",
+      "jp": "ビート･ザ･マウス",
+      "source_sha256": "faea80b3977508da81ed7ad781577463d977e01008886b987a0948fff7e4e137",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1256501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ビカラ",
+        "unit_name_en": "Vikala",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d1907a552da6e59177c0b275f554b4b9f27b1917135b42298254cf0d0a20b66d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1256511",
+      "record_group_key": "skill_data|skill_id=1256511",
+      "field_path": "name",
+      "jp": "ビート･ザ･マウス+",
+      "source_sha256": "17522b7a87d06669d84d87d35877261f134a31970e820ac0eaa6685b4d38ab5c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1256511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ビカラ",
+        "unit_name_en": "Vikala",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

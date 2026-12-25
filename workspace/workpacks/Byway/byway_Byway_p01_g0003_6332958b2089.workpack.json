@@ -1,0 +1,951 @@
+{
+  "schema_version": 4,
+  "workpack_id": "byway_Byway_p01_g0003_6332958b2089",
+  "generation_id": "g0003",
+  "binding_sha256": "6332958b2089e8ceb0c283e1e18c8c644365e1fff26d18a60a016bb276f791ab",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Byway",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "3e1b39eb4c8c5c2a154c3c1f1345d669e870de00a0d0d873b3e5e25caa4c7661",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2201101",
+      "record_group_key": "byway_story_detail|2201101",
+      "field_path": "title",
+      "jp": "サブストーリーⅠ",
+      "source_sha256": "21714fdf4054a3ee5c41caf96d752d99da65a9f9cb9115eade3aa1847d1cd928",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2201101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6cf0040579882962a80b646f79b895b9dd3a692e548fd2b0d41cd6f713153233",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2201101",
+      "record_group_key": "byway_story_detail|2201101",
+      "field_path": "sub_title",
+      "jp": "裏社会ギルド、裏世界へ",
+      "source_sha256": "1e4f5a66df3482954f892d32f856cec6742abf5fb4bbc53ce3767a95214b8940",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2201101,
+        "title": "サブストーリーⅠ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "52b84142a364c2a8d2ca3c68f2521f916fb7f54d055dba6dad02b225715f2c0f",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2201102",
+      "record_group_key": "byway_story_detail|2201102",
+      "field_path": "title",
+      "jp": "サブストーリーⅡ",
+      "source_sha256": "dd1653128f144d25c4ed781580d3ca356479d48197627e1f5702b1ca39bdbd66",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2201102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df410a5200d10579c9cdb0e51c0fb2ae9459e0e3fb45dc96cea9a4dcbc0e0c6e",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2201102",
+      "record_group_key": "byway_story_detail|2201102",
+      "field_path": "sub_title",
+      "jp": "鍛えろ！　アルターメイデン",
+      "source_sha256": "8655454467e495a184242f87364b0835392483087e30e7ae8a5ab441da65cc59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2201102,
+        "title": "サブストーリーⅡ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e62deac676b5a469659d398ad391fdb380cdc23d3b215dce8073fb2eb4d8d54c",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2201103",
+      "record_group_key": "byway_story_detail|2201103",
+      "field_path": "title",
+      "jp": "サブストーリーⅢ",
+      "source_sha256": "2167fad6d78ac878c5aa9e6a1582c42c5ee1dafdf5532058fcb23467bbb6f9ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2201103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ec1d86403d0078532952ab7ebf8a196395bb77eda3fca173f576447f64fac0a",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2201103",
+      "record_group_key": "byway_story_detail|2201103",
+      "field_path": "sub_title",
+      "jp": "おかしな国の社会科見学",
+      "source_sha256": "f54edd283934ee12d53b5e513ce9791c3c6ba914ec73efcb9d395b2ded5ab4a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2201103,
+        "title": "サブストーリーⅢ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a31319fe990f5318bdb60ae08b16cbea5c68c8e664ba28c6896c0095bdd4a0b9",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2202101",
+      "record_group_key": "byway_story_detail|2202101",
+      "field_path": "title",
+      "jp": "サブストーリーⅣ",
+      "source_sha256": "7a5ff5c01072068b9774e0a84c96d692eaa198998fb650ea360fed542f01c462",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2202101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "355a93bc7f0eef456d8091bd31182eaa2a89a86837444e8c100677e23a864432",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2202101",
+      "record_group_key": "byway_story_detail|2202101",
+      "field_path": "sub_title",
+      "jp": "おしくらプリンセス！",
+      "source_sha256": "977e44c9031ddb55fcc727d5bcd3cee4b53759dabbf3ec49869db1ae39242285",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2202101,
+        "title": "サブストーリーⅣ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3d68beb6b1cd9dc746b6c7e89a535248050f383ef05e06ee2a731f127ccb203",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2202102",
+      "record_group_key": "byway_story_detail|2202102",
+      "field_path": "title",
+      "jp": "サブストーリーⅤ",
+      "source_sha256": "0bda601fb618c42c9ef0bdb12149e3dbb43d72161007b2c9ed92fe215388a44e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2202102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b918c18886c7296c7b0ff7ebea09cbf3fa9f0bb0c794286314c78274436a400d",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2202102",
+      "record_group_key": "byway_story_detail|2202102",
+      "field_path": "sub_title",
+      "jp": "プリンおばけとお菓子の城",
+      "source_sha256": "bf703e21baac4f685c356fb0eeddd9aa56b2f6c34bb7ec96e879ccbb1894f8b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2202102,
+        "title": "サブストーリーⅤ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e6cac5152b449dd8f5d93c86c59c5a5ddd634d567304830903441bfedc4a134b",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2202103",
+      "record_group_key": "byway_story_detail|2202103",
+      "field_path": "title",
+      "jp": "サブストーリーⅥ",
+      "source_sha256": "85fb0b33270221ab75d5720106308024293d6786e63d2b377391737b59340013",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2202103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f1c48f1a2c5b9dd7e9d6e5ba77cfa3813a59f54455536fc1821aa4afca09cc5",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2202103",
+      "record_group_key": "byway_story_detail|2202103",
+      "field_path": "sub_title",
+      "jp": "メイド・イン・ドラゴン",
+      "source_sha256": "86fdfdba97fc216d6812a858b24119573767b7f10acb68776a5cb5b7a6a97811",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2202103,
+        "title": "サブストーリーⅥ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec02169b7a138befa4737af56e1f3f70cd0c006d8740cd6208dc9bf8162689f8",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2202104",
+      "record_group_key": "byway_story_detail|2202104",
+      "field_path": "title",
+      "jp": "サブストーリーⅦ",
+      "source_sha256": "0f6daf6b886a02053af32d34761cd2468294a9f6001029185fd13b273609575c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2202104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "883c2da183404c0d0512dbcf545f0eef5c449ef0422745ac3768a0ded7ac26b2",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2202104",
+      "record_group_key": "byway_story_detail|2202104",
+      "field_path": "sub_title",
+      "jp": "くらえ！　たい焼きくん",
+      "source_sha256": "348c839f5618136eb84f4ac17bed90c3a819b04e1b7f9bfec57e72ca448c5fa2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2202104,
+        "title": "サブストーリーⅦ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3482a77fe36e083ebdff0efb93751c33be8f33717af9d6e142f1d05d44cfb9bd",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2203101",
+      "record_group_key": "byway_story_detail|2203101",
+      "field_path": "title",
+      "jp": "サブストーリーⅧ",
+      "source_sha256": "f56c4140795dfef95f07c13333f76143af11461c9819d6f380e3cdf3bc0ad667",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2203101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7df015358de9a5b61d4771514dca1565e7f240355ca447fdfb76790bc3e0eaf",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2203101",
+      "record_group_key": "byway_story_detail|2203101",
+      "field_path": "sub_title",
+      "jp": "機械人族とナイトさん",
+      "source_sha256": "099c3485e8c0e1a883031069b0275e9a2d5f32d60a66d7d69f12e1baa74e653d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2203101,
+        "title": "サブストーリーⅧ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef1d904199f91fcddd90a92e187e29a9af8dfc5b9575a2182f81d444bc01dde0",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2203102",
+      "record_group_key": "byway_story_detail|2203102",
+      "field_path": "title",
+      "jp": "サブストーリーⅨ",
+      "source_sha256": "8f336c0311509bc6223c995a804ff98e18c54654d31e64841faa94f20f9f35e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2203102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df4e264925b2c4d9e3533d553e8d37ed88e65b8e587ff83bc142b3f97609e332",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2203102",
+      "record_group_key": "byway_story_detail|2203102",
+      "field_path": "sub_title",
+      "jp": "ふぁんふぁんピクニック♪",
+      "source_sha256": "f3118dc73ff04ff301354cc108eae926dd3486c8fe3c5a27146d1557880b160a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2203102,
+        "title": "サブストーリーⅨ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f069b62ada6c8e8f7cb9ba97dac758fcf88ed297b39293a5b2fc5ba6d643f2a3",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2203103",
+      "record_group_key": "byway_story_detail|2203103",
+      "field_path": "title",
+      "jp": "サブストーリーⅩ",
+      "source_sha256": "0288fbd71b85592c74c3203b60d8e3844a43f75ac2227a5ee42c01753da7bda1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2203103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4508b9562793224b5117961277b92869c9057a874e16940fe6a36741267b145",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2203103",
+      "record_group_key": "byway_story_detail|2203103",
+      "field_path": "sub_title",
+      "jp": "勃発！？いもうと大戦",
+      "source_sha256": "6b8e899a62647b09c8972a82e51ce709dc06c069f9684469c47da6ff499d78c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2203103,
+        "title": "サブストーリーⅩ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "196349f8e643304cbea6e0b6f3389a921bc33a9c8021aa0eb88eefc9a7f75f50",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2203104",
+      "record_group_key": "byway_story_detail|2203104",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅠ",
+      "source_sha256": "a22740c0e89940c953ed04aa4fdcf283d7e716a81c88e4b69c03a6fdcc4142db",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2203104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bcd952a4a4adc75de94c2ac92913b0e1d264419d1d410f2069c9c68bfd93d359",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2203104",
+      "record_group_key": "byway_story_detail|2203104",
+      "field_path": "sub_title",
+      "jp": "モフモフの恋路はいちご味",
+      "source_sha256": "3910a828d6df00f0fc6c22cc53171e69be13a1b92396d778db30f3d78b349bba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2203104,
+        "title": "サブストーリーⅩⅠ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f840a5685b44ea66f05032e834ff8ccaa5d7a9c8ea218d64eaad93b2717ffcc2",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204101",
+      "record_group_key": "byway_story_detail|2204101",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅡ",
+      "source_sha256": "02e04585d22b9e3252e4788f5a99f35505b75897bec2f3da1b012a27b959d1c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e8c263b99ae1df31f63b905652316214c68750cdf7fa82d033248291c3341c29",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204101",
+      "record_group_key": "byway_story_detail|2204101",
+      "field_path": "sub_title",
+      "jp": "魔法少女とキノコの乱",
+      "source_sha256": "22064387342b9f91da0d8e42bfaded28f2532c93eb8c8e18ee8fa78190bb2ddd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204101,
+        "title": "サブストーリーⅩⅡ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5242b392d91ce0f287a02f63ed711de078b21b7d665ab807ec243b4977faa1e4",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204102",
+      "record_group_key": "byway_story_detail|2204102",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅢ",
+      "source_sha256": "ff8f774007fccf7175dca362301eb7ba674834fb6b0746e805c711ae9fdccbad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b865aa66096e34127295162669d6a6607579c86686f96a735ba5befb9792987e",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204102",
+      "record_group_key": "byway_story_detail|2204102",
+      "field_path": "sub_title",
+      "jp": "『裏』のトゥンヌス漁",
+      "source_sha256": "15aa50907a3b8421074a1a351d72ec2e60d8bf55514ee43eb80801bb772c56ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204102,
+        "title": "サブストーリーⅩⅢ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c45ab19af9ec43b5a2a45d6b1b2b408c568e36acc3daf4f809081d4d5a116459",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204103",
+      "record_group_key": "byway_story_detail|2204103",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅣ",
+      "source_sha256": "51b78cf0caec9d47f505624ceac513c565931364a790e2ebfb6a9c20548596bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2727c4bb4f3964285c5f0f308721964de209aabf5019e20add6fd3bced6c87a1",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204103",
+      "record_group_key": "byway_story_detail|2204103",
+      "field_path": "sub_title",
+      "jp": "きらめく石と商人魂",
+      "source_sha256": "216bd7e4480ddd3d67ede739d4b27e9e27cc75a7a58ae6fddf1bdf02c754e7cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204103,
+        "title": "サブストーリーⅩⅣ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd7cb3344fe6cce71105b85e37c8ecf213200bbeb6c90386f4fe24f8deb7b6a2",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204104",
+      "record_group_key": "byway_story_detail|2204104",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅤ",
+      "source_sha256": "36dae9b14e77303e10e57e1b0995f82d1dc6e8f5bfcc09a84a2374d5ed39c173",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "079c50087f3f9b7474de983153c3646ac546ec421a597d18e63c39d0233e03f8",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204104",
+      "record_group_key": "byway_story_detail|2204104",
+      "field_path": "sub_title",
+      "jp": "プリンセス・バスタイム",
+      "source_sha256": "74b58f035fb4522acf4aca9af9ee11a44baf3ccd6d39468c6b4f6af7cdb5b787",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204104,
+        "title": "サブストーリーⅩⅤ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0dab56d8f36edecb054d86c8401c2b3432e817ed98e48dee008794103f2e2366",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204105",
+      "record_group_key": "byway_story_detail|2204105",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅥ",
+      "source_sha256": "d6f0ba84901c43aa67c3c6d909ada3ed0eaceda3d3d2b5c0ea2ad9caf64c5715",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db19e9b9d9aaaa2582b0e6c328958232ecaaca2604f896b47b4b834ac115daf3",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204105",
+      "record_group_key": "byway_story_detail|2204105",
+      "field_path": "sub_title",
+      "jp": "魔改造！　魔物対策講習会",
+      "source_sha256": "282f77fecba71d340638f164ebc678a7c3d5691e6dfb67fb4ab95a71ce7748b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204105,
+        "title": "サブストーリーⅩⅥ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3c4c33bcdbd2ff9615e52216036779fa55e3548afad50639c1f620ac3d51022",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204106",
+      "record_group_key": "byway_story_detail|2204106",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅦ",
+      "source_sha256": "cc7db8b7e56c0642ee11556dd1e5555ce499b9a2a1f1c61ed1b5680d3d0bd7dc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d1053ab3beba8df126d93e9a2f9f7be8c051f89c51dbc8ce96086a29372b6141",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204106",
+      "record_group_key": "byway_story_detail|2204106",
+      "field_path": "sub_title",
+      "jp": "裏世界に幻の楽譜を求めて",
+      "source_sha256": "b3f23abb1266711ad23b49e9b6e22971ef1ca9ee8c2d233aa75f1d4e532ff5fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204106,
+        "title": "サブストーリーⅩⅦ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5239818177018e04f424b5bb299cf56a8041ac6f9d98893157214fd2d6c70c45",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204107",
+      "record_group_key": "byway_story_detail|2204107",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅧ",
+      "source_sha256": "3145f0a587a3a3297964d8c6d8bb11023918e21fec5940b9b60bec7fb727e7d7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "656090008e3151d8719a2ef292865ac2845423760901e5845ce5571880d42f61",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2204107",
+      "record_group_key": "byway_story_detail|2204107",
+      "field_path": "sub_title",
+      "jp": "双子ドラゴンご奉仕デート",
+      "source_sha256": "962da3046b42f719883be12c33cee088f0dffc891c57c74646717833f41f4a2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2204107,
+        "title": "サブストーリーⅩⅧ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "702f9edb1ee138a5eef10e443aae9ea6d09588ecac0503db30930774a288175b",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2205101",
+      "record_group_key": "byway_story_detail|2205101",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅨ",
+      "source_sha256": "e2213d7d52f85fe8c66c4418744d24d5d0dfed540cecdcd599b4883da98f466d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2205101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4884ab82d5ec4e489d0578faf520828e298124405d3790e93f245f7be6ce246",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2205101",
+      "record_group_key": "byway_story_detail|2205101",
+      "field_path": "sub_title",
+      "jp": "ジオ・テオゴニアの美容法",
+      "source_sha256": "3f70be1c5c7dc6963c27f4659b8d9ff5bfd754dd676a98a6010a64ea539e4bb3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2205101,
+        "title": "サブストーリーⅩⅨ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "578835f8074e2fd9f93eae8e2836bcddc37857ffd449b68f3d36cd775b6397ba",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2205102",
+      "record_group_key": "byway_story_detail|2205102",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅩ",
+      "source_sha256": "c3682c6120c523d34a0daf74d42da3a8e9246c91bec24c4b92d90f8485082e32",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2205102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4cae9217e9476b28a212a07062c5b58da32f5e006f6322a3629a62a081a81908",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2205102",
+      "record_group_key": "byway_story_detail|2205102",
+      "field_path": "sub_title",
+      "jp": "ドМとクソガキ",
+      "source_sha256": "40d6ae477b6aff72bddea4732cc1536fef0e0ce5926689a40e3c8b3a8ba8a983",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2205102,
+        "title": "サブストーリーⅩⅩ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ac9dff72a20f491ee7b79efb49e1de69c3634f04cfe62a69bdd7cb5cf613f7e",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2205103",
+      "record_group_key": "byway_story_detail|2205103",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅩⅠ",
+      "source_sha256": "d3c5085265662f914478ec305ec265617276133d72abc9e5962744c52f5d66a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2205103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54a93722f17b5a258667cff665ddf04c861bb3b731c5c3223dc27126724ac303",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2205103",
+      "record_group_key": "byway_story_detail|2205103",
+      "field_path": "sub_title",
+      "jp": "ジオ・ゲヘナでのママ対決",
+      "source_sha256": "5f35e14945e7c0785a2c80a983af9cbb0e5b6e9bfd8e3e0cf989ec56c9bc77cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2205103,
+        "title": "サブストーリーⅩⅩⅠ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65b0c9edb86365c6d36beee1597061be075b42b1d10a17ead913b79d342f9ae1",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2205104",
+      "record_group_key": "byway_story_detail|2205104",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅩⅡ",
+      "source_sha256": "bfceb8abb73a84dcb406c2681235dd5508dd7173967b15b2c771d27bbdc6a5d7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2205104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "39da1240f3582bea375f57c15fb5e2a75785021d9a3386aa5f514915af263680",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2205104",
+      "record_group_key": "byway_story_detail|2205104",
+      "field_path": "sub_title",
+      "jp": "プリンセス・コンチェルト",
+      "source_sha256": "8f24d3471040d77c346886eb440ea38892721b335f7b83b2e4d43117e2c68337",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2205104,
+        "title": "サブストーリーⅩⅩⅡ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ad0c035269dfe0cc71efe05eb896488f0c3f76977c6eeda848d00cb033b9aff",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2206101",
+      "record_group_key": "byway_story_detail|2206101",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅩⅢ",
+      "source_sha256": "9fe8aabd8cdc1582ed0d5c3cfba9045ea08eb293d8cfc6c5d4bf4999e97aeafa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2206101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc176af09d6f5f37b4120a275ad2e3f1795fccb186c0ab72eebda560d0790dba",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2206101",
+      "record_group_key": "byway_story_detail|2206101",
+      "field_path": "sub_title",
+      "jp": "ひらめけ！　おたんこ探偵",
+      "source_sha256": "306d54571a5eb7e60abbc324acfc178fdacae9cb2baa7fe53040b5e358defb39",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2206101,
+        "title": "サブストーリーⅩⅩⅢ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fbb959e3a19e3f66cba27e2253de834b67d2bc521f2ff06df40005de19df80df",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2206102",
+      "record_group_key": "byway_story_detail|2206102",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅩⅣ",
+      "source_sha256": "ee37294fcd72c51b8e74b47c9ab5301631cc38575a001ca674eafe6174e3e5c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2206102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef73342aa93a22b1a2c6b3aea4bbe12717c12106fca4ae58fd056d80655fde0c",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2206102",
+      "record_group_key": "byway_story_detail|2206102",
+      "field_path": "sub_title",
+      "jp": "アネモネ観察実験",
+      "source_sha256": "b4c28ce4b5368c4db3b2b4e934eab3e40839cf3e0e1e7d9e50129a421baf355a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2206102,
+        "title": "サブストーリーⅩⅩⅣ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "833e7a98a8a339bc35c3b48b118383b6c73790516e6da3887d70f88710164897",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2206103",
+      "record_group_key": "byway_story_detail|2206103",
+      "field_path": "title",
+      "jp": "サブストーリーⅩⅩⅤ",
+      "source_sha256": "c7424e85a9cef0f2e163ec6b8d2c7839baf4bf6ceeb994d95f727c62a249baf9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2206103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "430a883da2e83c8f2bc5e4b37fba9d792dfbe715be484504bd97adb4d4d69676",
+      "source_table": "byway_story_detail",
+      "record_key": "story_id=2206103",
+      "record_group_key": "byway_story_detail|2206103",
+      "field_path": "sub_title",
+      "jp": "一緒に温泉に入る権利！",
+      "source_sha256": "fa65cccc4a9c143791ba472f0271ca867bcf3a18429b94f286f03dcfd60e0ae5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "story_id": 2206103,
+        "title": "サブストーリーⅩⅩⅤ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

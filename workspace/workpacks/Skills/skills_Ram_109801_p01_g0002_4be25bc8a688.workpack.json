@@ -1,0 +1,221 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ram_109801_p01_g0002_4be25bc8a688",
+  "generation_id": "g0002",
+  "binding_sha256": "4be25bc8a688cb2d9bd3ed7299130a1932612b6f78f7ed24cd9f14fe38c29635",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 109801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "46c1928378e643bd02884e7429ea50f0616e1884ad2319baf847f638877b871e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1098001",
+      "record_group_key": "skill_data|skill_id=1098001",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与え、束縛する。",
+      "source_sha256": "f5827ed6ab55043167b19e5ef320f1b3349afbc0957e4393d4ba9764bcb4ba2d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1098001,
+        "name": "ラムの邪魔をしないで",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラム",
+        "unit_name_en": "Ram",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Out of My Way"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6325b28790d3ea19e3202e5d0321104efe4faf596cf6f3f2797b46dee50bfed",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1098002",
+      "record_group_key": "skill_data|skill_id=1098002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラが行動不能状態の場合、魔法大ダメージを与え、大きく吹き飛ばし、そうでない場合、魔法中ダメージを与え、小さく吹き飛ばす。",
+      "source_sha256": "335eca1aaf48ef4c0e1b5d23292aa0ab0397505ee5e56c2d7480c55bf4577a04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1098002,
+        "name": "フーラ",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラム",
+        "unit_name_en": "Ram",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Fura"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "58f1fe444a35293d921751974269ec60c653b63b50648e13c8725a517cb71d4d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1098003",
+      "record_group_key": "skill_data|skill_id=1098003",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い敵を、次に使う物理攻撃が必ず回避される状態にする。",
+      "source_sha256": "4820e23aeb4cafaab120f67e1abf51f5a581c1b0bda847aafe8b6935b8f3ff6e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1098003,
+        "name": "千里眼",
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラム",
+        "unit_name_en": "Ram",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Clairvoyance"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91a917c2084d7a6a9e616ce674d7d84ff847f8cc8b69a1b5fe7c2461b715eb86",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1098011",
+      "record_group_key": "skill_data|skill_id=1098011",
+      "field_path": "name",
+      "jp": "死にたくなりなさい",
+      "source_sha256": "f78134d25fc910643a1cf6611c0f1424e8dbade429c21794671cafff71ce8347",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1098011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラム",
+        "unit_name_en": "Ram",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "623a76e4aee8cc2e02d388c8553a083c203133cae2fb1f72ae22da3ab03d7b6f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1098011",
+      "record_group_key": "skill_data|skill_id=1098011",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与え、大きく吹き飛ばし、長時間束縛する。",
+      "source_sha256": "9678bb35a020da2928202a533938ed5ca2e93189054b1965b3cfcdc713b35773",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1098011,
+        "name": "死にたくなりなさい",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラム",
+        "unit_name_en": "Ram",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "445513e42fb1895be0afa48df963d904ff23d8b70bda0d778941d29a546c8504",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1098012",
+      "record_group_key": "skill_data|skill_id=1098012",
+      "field_path": "name",
+      "jp": "フーラ+",
+      "source_sha256": "6541a3ef7fa80929bb4828de4e7d5b97dd3087d6b11c541b843bff575ab514d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1098012,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "ラム",
+        "unit_name_en": "Ram",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Fura"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "795fb70019b39d7ac68eca075764fc04319d280f3c883e6ba0829da3c0699e47",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1098012",
+      "record_group_key": "skill_data|skill_id=1098012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラが行動不能状態の場合、魔法特大ダメージを与え、大きく吹き飛ばし、そうでない場合、魔法大ダメージを与え、小さく吹き飛ばす。",
+      "source_sha256": "b2c55d25ce85a643d1cfb3b50bf2a99d51708ac64d3b9c917f31b86a404526be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1098012,
+        "name": "フーラ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラム",
+        "unit_name_en": "Ram",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

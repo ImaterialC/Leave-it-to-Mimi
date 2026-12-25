@@ -1,0 +1,199 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rino_101101_p01_g0001_9893d3836257",
+  "generation_id": "g0001",
+  "binding_sha256": "9893d3836257ee2caac469a91b23e98351ab6433d033802752931b53e50116a3",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 101101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "d7e02d92f19d2e21f2a9b7fd873c1a37544836cdf4048583e56f968d4f60c048",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1011001",
+      "record_group_key": "skill_data|skill_id=1011001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与える。",
+      "source_sha256": "24f7a13fdd41dfb999fc06d9a5ee2dcde5c6277d21d5cc452612d64c6820e81f",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1011001,
+        "name": "アローレイン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ",
+        "unit_name_en": "Rino",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Arrow Rain"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70289b49b13401a11eac52ce82b38f6dfa4f45462a91a9b497c709d0e0e58020",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1011002",
+      "record_group_key": "skill_data|skill_id=1011002",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを中アップする。",
+      "source_sha256": "9b3dc70fe033589015d2e3eaf0517e2b5829a922489982d54889d6f244648f6e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1011002,
+        "name": "コンセントレーション",
+        "skill_type": 0,
+        "skill_cast_time": 1.07,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ",
+        "unit_name_en": "Rino",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Concentration"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f296b981197ce160d3c069afbaaf41c2535b399b792d21f041d9899a0ba98ef8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1011011",
+      "record_group_key": "skill_data|skill_id=1011011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与える。このスキルのクリティカルダメージは3.5倍になる。",
+      "source_sha256": "68c677c1be84e3aac27bab09451fbdfb2d15cff6949024dc1c93d0caf237353b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1011011,
+        "name": "コロナレイン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ",
+        "unit_name_en": "Rino",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "name": "Solar Rain"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a9e591132a41940b1a13504fde80ad35dabd8c5594210901cc82c46abb16130",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1011012",
+      "record_group_key": "skill_data|skill_id=1011012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップ、物理クリティカルを中アップ、行動速度を大アップする。",
+      "source_sha256": "8ab4d158c4b0005f1b91cedd4d9f0ee49a7f124a32f08f50417b843c13ed1c77",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1011012,
+        "name": "コンセントレーション+",
+        "skill_type": 0,
+        "skill_cast_time": 1.07,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ",
+        "unit_name_en": "Rino",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Concentration+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c73bfce7bc29e73d9cb0110b5afaef1d122a90ba122e050def4120b2131de4f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1011013",
+      "record_group_key": "skill_data|skill_id=1011013",
+      "field_path": "name",
+      "jp": "ブレイクアロー+",
+      "source_sha256": "28c0decf315468ecd17a5cc5a94131d0d959cce78ec976b0f81869d769602e1b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1011013,
+        "skill_type": 0,
+        "skill_cast_time": 1.5,
+        "unit_name_jp": "リノ",
+        "unit_name_en": "Rino",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Crushing Shot"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e036a967924a39b21ccb8393468e23c0f59caaf53f9be9bba0f0a1c70d6d465",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1011013",
+      "record_group_key": "skill_data|skill_id=1011013",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップし、前方範囲内の敵に物理大ダメージを与える。自分のＴＰを特大回復する。",
+      "source_sha256": "c164246a2f5424d2d2f24753e0b282ab3ea7325ce53705ea1b3230c5bf4ac4d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1011013,
+        "name": "ブレイクアロー+",
+        "skill_type": 0,
+        "skill_cast_time": 1.5,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ",
+        "unit_name_en": "Rino",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

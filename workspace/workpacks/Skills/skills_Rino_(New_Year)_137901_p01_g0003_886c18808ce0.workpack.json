@@ -1,0 +1,232 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rino_(New_Year)_137901_p01_g0003_886c18808ce0",
+  "generation_id": "g0003",
+  "binding_sha256": "886c18808ce0aa4f66c603828b0b018dace236bcc99f1235e1ab5b2b07e11d02",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 137901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1d06123fa651160d637b0cb9a16c2b7685ed64f0609a7f92e7bb546ed0ec306b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1379001",
+      "record_group_key": "skill_data|skill_id=1379001",
+      "field_path": "name",
+      "jp": "ハッピーニューアロー",
+      "source_sha256": "bf3a5e85521540226dc228264ece5d82baaa5779b404dcd62381518129862d0d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1379001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リノ（ニューイヤー）",
+        "unit_name_en": "Rino (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7bd59b45f989be0b0709c32704e1425a74c934e68e9a7e7bdfcb11269d3fb5d3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1379001",
+      "record_group_key": "skill_data|skill_id=1379001",
+      "field_path": "description",
+      "jp": "前方の敵に魔法中ダメージを２回与える。このスキルのクリティカルダメージは４倍になる。味方全体の魔法攻撃力と魔法クリティカルを特大アップ、魔法クリティカルダメージを小アップさせる。発動時既に自分が魔法クリティカルアップ状態だった場合、さらに味方全体の与える魔法ダメージを小アップさせる。",
+      "source_sha256": "e8e04022fdedb668884ee3740c972a0fe34556f2754c47bf1cf97cd5cfa72ec9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1379001,
+        "name": "ハッピーニューアロー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ（ニューイヤー）",
+        "unit_name_en": "Rino (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00a0b243ed0162d70b54398532e30eaf921d2669d8e511fe2e0c7b1224ebd09e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1379002",
+      "record_group_key": "skill_data|skill_id=1379002",
+      "field_path": "name",
+      "jp": "ハピネスシャトル",
+      "source_sha256": "50bd427de1bb0f0e056c5859da098aae65947c1d27b418eeb79bbb56ac617b49",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1379002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "リノ（ニューイヤー）",
+        "unit_name_en": "Rino (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e070fbd09e83e96dbabafe97385f4b936261b99392abe145be6217dd2773182c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1379002",
+      "record_group_key": "skill_data|skill_id=1379002",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップさせる。自分が魔法クリティカルアップ状態の場合、さらに追加で味方全体の魔法攻撃力を特大アップ、ＨＰを小回復、継続ＴＰ回復状態を付与する。",
+      "source_sha256": "3c6cf95f88652548da5bab389aa64fb90dceb68d16b9300d5ac20738fe3799a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1379002,
+        "name": "ハピネスシャトル",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ（ニューイヤー）",
+        "unit_name_en": "Rino (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11da25424690adc537ae3aafe2c57e286ad3882fef9f14e638b46a98cd620c97",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1379003",
+      "record_group_key": "skill_data|skill_id=1379003",
+      "field_path": "name",
+      "jp": "スピニングトップシュート",
+      "source_sha256": "67f002232843f6419c63f7ce11c0a51da775b449af6b225ca8babb1ce3799fcd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1379003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "リノ（ニューイヤー）",
+        "unit_name_en": "Rino (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "20b344cd21b650ced05220f895580b8a3a9f7e7948eb2164aed13258049c1abf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1379003",
+      "record_group_key": "skill_data|skill_id=1379003",
+      "field_path": "description",
+      "jp": "前方の敵に魔法中ダメージを与え、物理・魔法攻撃力を大ダウンさせ、スタンさせる。自分が魔法クリティカルアップ状態の場合、さらに追加で前方の敵に魔法中ダメージを与える。このスキルのクリティカルダメージは４倍になる。",
+      "source_sha256": "9e5dfd4a5c20e891229fdfd2be7cad1310363c954e30c031f8206c7f25380c5b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1379003,
+        "name": "スピニングトップシュート",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ（ニューイヤー）",
+        "unit_name_en": "Rino (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68c4b0d66dc2139c4a600f56b6a91eaf67b2bcf4e5d925b91eb98345f375cf74",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1379501",
+      "record_group_key": "skill_data|skill_id=1379501",
+      "field_path": "name",
+      "jp": "フォーチュンシスター",
+      "source_sha256": "122d93737123d6e7ae704a24ae8bfea0cd290af92e6f932e4cfafcb3dd970a1c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1379501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リノ（ニューイヤー）",
+        "unit_name_en": "Rino (New Year)",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd90546ce664eabe05d001346397810682114fccb0bd2da275430feeb8be6146",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1379511",
+      "record_group_key": "skill_data|skill_id=1379511",
+      "field_path": "name",
+      "jp": "フォーチュンシスター+",
+      "source_sha256": "dc70002bd575ecf04a3bbd77a64c7c8c4ee530574b042f0f9709e0550ad9df70",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1379511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リノ（ニューイヤー）",
+        "unit_name_en": "Rino (New Year)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

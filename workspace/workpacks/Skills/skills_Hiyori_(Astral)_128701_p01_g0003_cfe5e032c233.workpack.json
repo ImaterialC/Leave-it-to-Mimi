@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Hiyori_(Astral)_128701_p01_g0003_cfe5e032c233",
+  "generation_id": "g0003",
+  "binding_sha256": "cfe5e032c233e1af29eeca06e5a059d04b4bf4a05383dd580e8e4247cfac5e24",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 128701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "661ffdeb78d1142640b3006f3498dd1cf2dcb87080a9d3c918e5b1e47bfec282",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1287001",
+      "record_group_key": "skill_data|skill_id=1287001",
+      "field_path": "name",
+      "jp": "ヒヨリアストラルフレア",
+      "source_sha256": "2a7be82b7c61f71236585a2d6665c2c689f5b15841659c812f6b374cf1b5f12a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1287001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヒヨリ（アストラル）",
+        "unit_name_en": "Hiyori (Astral)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "087cb075445062e487079e8b33033d7ed634a10fbc638b27e1d7041b228b1f40",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1287001",
+      "record_group_key": "skill_data|skill_id=1287001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、物理攻撃力を大ダウン、物理防御力を小ダウンさせる。",
+      "source_sha256": "a1ac226d898b3adcab4a113831bcdf66fb6a3a6068d7e1c1adf7cedf6f8bc5bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1287001,
+        "name": "ヒヨリアストラルフレア",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（アストラル）",
+        "unit_name_en": "Hiyori (Astral)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5c56b2f87b5671458b128e89eaca606dd89522f03b9a6a8d098f671aaa4b2277",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1287002",
+      "record_group_key": "skill_data|skill_id=1287002",
+      "field_path": "name",
+      "jp": "レゾナンスファイア",
+      "source_sha256": "f069b5176285b2419256901bb632dfe553693a13a3a23ad628ab70edc4bc3f1b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1287002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヒヨリ（アストラル）",
+        "unit_name_en": "Hiyori (Astral)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5368411842e87f1e55bce630202cfa8575742813f84e2ec4f4533850c798b8ec",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1287002",
+      "record_group_key": "skill_data|skill_id=1287002",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を大アップ、物理クリティカルダメージを小アップさせる。敵全体の物理攻撃力を大ダウン、物理クリティカルダメージを小ダウンさせる。",
+      "source_sha256": "783032b644d1ebe07429c7122b2d5cfc0d3eb05e31fb3744e56afe0c7032ee5a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1287002,
+        "name": "レゾナンスファイア",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（アストラル）",
+        "unit_name_en": "Hiyori (Astral)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "afe6c3415a752dd8e7c0ae72cacf84c4fc6da5c94dc9aeed0d2ea46301074db0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1287003",
+      "record_group_key": "skill_data|skill_id=1287003",
+      "field_path": "name",
+      "jp": "ブレイズエール",
+      "source_sha256": "7a2cb58f7f29b00c748217ece808c98c000fa37a9b316946af17b66e0d30fe25",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1287003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヒヨリ（アストラル）",
+        "unit_name_en": "Hiyori (Astral)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1bf7b880d1f6d107f50f54d00c9b7b9387431551525f1b513bd05ce3697e8a08",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1287003",
+      "record_group_key": "skill_data|skill_id=1287003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を大アップ、ＴＰを小回復させ、継続ＴＰ回復状態を付与する。",
+      "source_sha256": "7a5d4653a51e08975645f3d424c38ed84f89656faf2436ed200909cf374ac6f4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1287003,
+        "name": "ブレイズエール",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（アストラル）",
+        "unit_name_en": "Hiyori (Astral)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6df92aeac04b2e7abfd08ce627fa9f91e40e8d2da7ac4666299d7f4336a7bb17",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1287012",
+      "record_group_key": "skill_data|skill_id=1287012",
+      "field_path": "name",
+      "jp": "レゾナンスファイア+",
+      "source_sha256": "62ca95bbb04e8d627540cd04e72189e09375f6acb658a99898046ce9be4eefb0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1287012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヒヨリ（アストラル）",
+        "unit_name_en": "Hiyori (Astral)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ddf55cbfadf76dd825a4dbf2f65772c593d7def842473b0fa00cb09d3300978",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1287012",
+      "record_group_key": "skill_data|skill_id=1287012",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルダメージ、ＴＰ上昇を小アップさせる。敵全体の物理攻撃力を特大ダウン、物理クリティカルダメージ、ＴＰ上昇を小ダウンさせる。",
+      "source_sha256": "231bac1c11b6a7342d7a4183bc4d3d64cecbbbead4a9940e65289284d8094cb5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1287012,
+        "name": "レゾナンスファイア+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（アストラル）",
+        "unit_name_en": "Hiyori (Astral)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d8f668f894b46725aa85b5f530cedfbc4dc5a94c546a40758ed9b5d95088f7a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1287501",
+      "record_group_key": "skill_data|skill_id=1287501",
+      "field_path": "name",
+      "jp": "アストラルブレイズ",
+      "source_sha256": "96c81d12288f896cc13460e0f741572fab9f2bb71165bd0047ab228e5d45a6e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1287501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヒヨリ（アストラル）",
+        "unit_name_en": "Hiyori (Astral)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98dfd1b11776a866b36561ef0c65e61ca3bc0cd886f53616143197b3faf203d1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1287511",
+      "record_group_key": "skill_data|skill_id=1287511",
+      "field_path": "name",
+      "jp": "アストラルブレイズ+",
+      "source_sha256": "d9fa028c1d571c27a88a03ba5f205938dd927c13ac595908c81e8b34869c5243",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1287511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヒヨリ（アストラル）",
+        "unit_name_en": "Hiyori (Astral)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

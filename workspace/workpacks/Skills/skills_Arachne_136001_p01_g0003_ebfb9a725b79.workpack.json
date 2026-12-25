@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Arachne_136001_p01_g0003_ebfb9a725b79",
+  "generation_id": "g0003",
+  "binding_sha256": "ebfb9a725b79101df2f0a8bcefa9a28bb030f2950c4559cbfb86c004e305b890",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 136001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "0b0bd9b25a93fc4f2b9d7c14fb1e89eb734d11fe700d5de99e4fd859f916ead2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1360001",
+      "record_group_key": "skill_data|skill_id=1360001",
+      "field_path": "name",
+      "jp": "ウィドウ・ウェヴ・ウィーヴ",
+      "source_sha256": "73ee02bc65890d2e3572767bc07ae20678cb3b3d13aa228c3cddde0be1441a4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1360001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アラクネ",
+        "unit_name_en": "Arachne",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e292b82451102fa0bfc8bd8b1d028e87c72bc5b89951fcc0d562c53396ebdd5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1360001",
+      "record_group_key": "skill_data|skill_id=1360001",
+      "field_path": "description",
+      "jp": "味方全体に物理/魔法無効バリアを展開し、継続ＨＰ回復状態を付与する。自分以外の物理攻撃を行う味方のうち最も物理攻撃力が高い味方の物理攻撃力を特大アップさせ、【賦活の糸】（上限１）を１個付与する。【賦活の糸】付与中の味方がＵＢを発動した場合、その味方の【賦活の糸】を１個消費し、さらにＴＰを特大回復させる。",
+      "source_sha256": "563967a011a6dcd78a9f541a848163521948794d8245903494b8f583a0e5dd2a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1360001,
+        "name": "ウィドウ・ウェヴ・ウィーヴ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アラクネ",
+        "unit_name_en": "Arachne",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd886b3f96598f37397fe00a69f7664e4a746fa91fcce59b4f251c2af98a9ce0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1360002",
+      "record_group_key": "skill_data|skill_id=1360002",
+      "field_path": "name",
+      "jp": "忘却の財禍",
+      "source_sha256": "684cd49c2b503b2b620a28404448aedf552e025123affc549e046eff7ac11e01",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1360002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アラクネ",
+        "unit_name_en": "Arachne",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e2d9de40c1e60f9efaeb2a9251ebde55043e399dd8c3ff56fe33cb4471af20f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1360002",
+      "record_group_key": "skill_data|skill_id=1360002",
+      "field_path": "description",
+      "jp": "味方全体のＴＰ上昇を小アップし、自分以外の味方のＴＰを小回復させる。味方全体の物理攻撃力を特大アップ、物理・魔法防御力を中アップさせる。",
+      "source_sha256": "b3ad61fa1ce75c832b3787cf1f170e0909d79d67b106c12f4c59ca38b3662849",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1360002,
+        "name": "忘却の財禍",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アラクネ",
+        "unit_name_en": "Arachne",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8764c7651079a0a79be525a58c588da75ba7f062e9f7d44f5bf53cc8c7009d8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1360003",
+      "record_group_key": "skill_data|skill_id=1360003",
+      "field_path": "name",
+      "jp": "粘つく白糸",
+      "source_sha256": "6548af86200358026424f011b48f38e36c3ea1beedf261d159b2d566f810a062",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1360003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アラクネ",
+        "unit_name_en": "Arachne",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8599d473bbcedab50121dc45ecc33b8776ed29e925800379fcabfa13dd5a4b5a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1360003",
+      "record_group_key": "skill_data|skill_id=1360003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの物理・魔法攻撃力を大ダウン、物理防御力を小ダウンさせ、受ける物理ダメージを小アップさせる。",
+      "source_sha256": "4e6d5c4f70e9db159d8343b50ee574c586690fe1760e2704d88fb5ad63717955",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1360003,
+        "name": "粘つく白糸",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アラクネ",
+        "unit_name_en": "Arachne",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a8412bf59754e6910647f53e2f3dcc1f580a4c62675e17e64d2fb2a97ee460bc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1360101",
+      "record_group_key": "skill_data|skill_id=1360101",
+      "field_path": "name",
+      "jp": "逃れ得ぬカルマ",
+      "source_sha256": "f490769b2dbbd1d76b3add66b9ec9c6285a567cb1f7fe77762cad25a591ba1e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1360101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アラクネ",
+        "unit_name_en": "Arachne",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30a1f54cd227d619e496288dbb2367ad585ea05210a4b8b79105e22bc4cf69dd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1360101",
+      "record_group_key": "skill_data|skill_id=1360101",
+      "field_path": "description",
+      "jp": "最も攻撃力が高い敵を遮絶の操糸状態にする。遮絶の操糸状態中はＴＰが増加しない。",
+      "source_sha256": "6040d4a081a2f308565a5e314d4671527cbd8a3314ea309911449d5e13a01cf7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1360101,
+        "name": "逃れ得ぬカルマ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アラクネ",
+        "unit_name_en": "Arachne",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d96f70b1a7ebb76148d00a6acccb2eef70bee18b5efaec41738883a81b325337",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1360501",
+      "record_group_key": "skill_data|skill_id=1360501",
+      "field_path": "name",
+      "jp": "光射す方へ",
+      "source_sha256": "3bbdd3821ac5b4d532901d5d31ae07dca658845d2648e76f82e9e2552635556b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1360501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アラクネ",
+        "unit_name_en": "Arachne",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da91fa6fe2b24a22a34d2ce278af10435661515d639d5217f78c90b993925e91",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1360511",
+      "record_group_key": "skill_data|skill_id=1360511",
+      "field_path": "name",
+      "jp": "光射す方へ+",
+      "source_sha256": "c67e459f9f2c5ac7800b5cdff4532b7a6670d2bb6026740fe20d9d66b93a4268",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1360511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アラクネ",
+        "unit_name_en": "Arachne",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

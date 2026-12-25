@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Akino_(Summer)_126701_p01_g0003_8ea6187ff675",
+  "generation_id": "g0003",
+  "binding_sha256": "8ea6187ff675a6ca4b0ad96c2649f80dc4d5f2ee205645fbf042aecb95cc909b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 126701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "21befffe1219e767b62861ab90c7779e61916737445cb1b8321cd2cd39819e90",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1267001",
+      "record_group_key": "skill_data|skill_id=1267001",
+      "field_path": "name",
+      "jp": "ウィスタリアンスプラッシュ",
+      "source_sha256": "a7924d9695f22075a5fcaf404afa3443f8b7d8666275ab01f48609a997c13d02",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1267001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アキノ（サマー）",
+        "unit_name_en": "Akino (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "18e23401138ce30282c0b8debc0e7831c3d1168671c61ed6e87bcc516cd456b3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1267001",
+      "record_group_key": "skill_data|skill_id=1267001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、自分の物理攻撃力を大アップする。対象が魔法攻撃を行う敵の場合、ダメージが増加する。魔法攻撃を行う敵がいる場合、物理攻撃力のアップ量が増加する。",
+      "source_sha256": "91badbfa6291c34a6e10311433c804d7e0ecc02a58c39f0f377f5b05fb49e885",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1267001,
+        "name": "ウィスタリアンスプラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ（サマー）",
+        "unit_name_en": "Akino (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab991bafb22d22d893e65891736c234607fddba11ad3229b71106ac152a95b76",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1267002",
+      "record_group_key": "skill_data|skill_id=1267002",
+      "field_path": "name",
+      "jp": "ミッドサマーエッジ",
+      "source_sha256": "0aa49b89c078712814377b17112c60bed57c9f971c38ab5d41b3056c8e2776db",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1267002,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "アキノ（サマー）",
+        "unit_name_en": "Akino (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2573d9e86a9fd65ef9b79391c410bbdee22d6b1b02491a13bb48d25928b0108c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1267002",
+      "record_group_key": "skill_data|skill_id=1267002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理小ダメージを与える。対象が魔法攻撃を行う敵の場合、ダメージが増加する。魔法攻撃を行う敵がいる場合、さらに自分のＴＰ上昇を小アップする。",
+      "source_sha256": "0e0feb8f80aaa50dfc3dae03fbf957fec4b25e91a356e078559c762e0a1ff3aa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1267002,
+        "name": "ミッドサマーエッジ",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ（サマー）",
+        "unit_name_en": "Akino (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf527b88a97c14db017584c49c7e49a61f5e4f4a4a4f07bbe82f77fed24600e3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1267003",
+      "record_group_key": "skill_data|skill_id=1267003",
+      "field_path": "name",
+      "jp": "ヒートアップソウル",
+      "source_sha256": "88fc7295e830340276775c2e3a9512f4e778d128de75adca594f18363288c170",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1267003,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "アキノ（サマー）",
+        "unit_name_en": "Akino (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12349c9ddda80358fb05c95e03868362739f9a3fd0d3aed1af7eff049746db1f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1267003",
+      "record_group_key": "skill_data|skill_id=1267003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を大アップさせる。魔法攻撃を行う敵がいる場合、物理攻撃力のアップ量が増加し、さらに魔法防御力を大アップさせる。",
+      "source_sha256": "cf5629d5b83d452a163d1b7504e5c8fdb439597f9fe0e7593bc46ec29fe56c4b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1267003,
+        "name": "ヒートアップソウル",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ（サマー）",
+        "unit_name_en": "Akino (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c61e4dfcaba8c6d42685570f830b82a6550bc39092c23d9ec961d6e306f5c71",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1267012",
+      "record_group_key": "skill_data|skill_id=1267012",
+      "field_path": "name",
+      "jp": "ミッドサマーエッジ+",
+      "source_sha256": "fe00d3a4a49fc70d6b56e387a594d513ec60fd2286a44fe2255bae203e0fd566",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1267012,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "アキノ（サマー）",
+        "unit_name_en": "Akino (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "abfc6a12565dd64c853e65926e28d30081b27e6d548d8aa4c2a37792f290f6a0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1267012",
+      "record_group_key": "skill_data|skill_id=1267012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与える。対象が魔法攻撃を行う敵の場合、ダメージが増加する。魔法攻撃を行う敵がいる場合、さらに自分の物理攻撃力を特大アップ、ＴＰ上昇を小アップする。",
+      "source_sha256": "aafd265a8803a1afa778899d5e110febf4d074a3b24661802f1dc8b94cb5a802",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1267012,
+        "name": "ミッドサマーエッジ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ（サマー）",
+        "unit_name_en": "Akino (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51678998455301bcfb83aa05bd77674388912b294e057c6ab7a41ee730ac3bea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1267501",
+      "record_group_key": "skill_data|skill_id=1267501",
+      "field_path": "name",
+      "jp": "ノーブルサマースタイル",
+      "source_sha256": "b9d2d63d7414d931d8d1aefbfa0d8dcc4c4a14c1a0ec16a54a98d8229806f981",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1267501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アキノ（サマー）",
+        "unit_name_en": "Akino (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ceb4a835f9d2560a5763bddee5a1a7762d1cc6c858d84270a1192875f2f06d6e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1267511",
+      "record_group_key": "skill_data|skill_id=1267511",
+      "field_path": "name",
+      "jp": "ノーブルサマースタイル+",
+      "source_sha256": "8da68cc809bdccc99386d83fa4cea81773c279ec9e13407c3f0e2607f5a14ab2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1267511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アキノ（サマー）",
+        "unit_name_en": "Akino (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Vampy_(Summer)_140201_p01_g0003_c64e546c6e00",
+  "generation_id": "g0003",
+  "binding_sha256": "c64e546c6e003a50eb509af630ab786fed57840bb2230664cd551b3f5f384639",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 140201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "6168d0e140df8039b741826ccd4e8dfc0038d9dad381065fc88c9e049acffc08",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1402001",
+      "record_group_key": "skill_data|skill_id=1402001",
+      "field_path": "name",
+      "jp": "サマーナイト・スプラッシュ",
+      "source_sha256": "f0bc04457094d148ab91525a859c9f1708ab2ee4fee4e37a49685a3b6a88bf19",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1402001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァンピィ（サマー）",
+        "unit_name_en": "Vampy (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28ad13945fee08aed641625392fb442314dfacd0c41910f3fa7b6751c196e2b0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1402001",
+      "record_group_key": "skill_data|skill_id=1402001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを２回与え、魔法防御力を小ダウンさせる。対象の【チャームスローブ】が７個以上の場合、さらに受けるクリティカルダメージを小アップさせ、与えたダメージに応じて味方全体のＨＰを最大20％回復させる。対象の【チャームスローブ】が最大の場合、さらに与える物理・魔法ダメージを短時間極大ダウンさせ、【チャームスローブ】を３個消費する。",
+      "source_sha256": "1025d43570a6cbfbd09f248e78379845793a415e7bf0fea66c717a7bfb86291e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1402001,
+        "name": "サマーナイト・スプラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァンピィ（サマー）",
+        "unit_name_en": "Vampy (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6fd50ccc8175962ebff7e9d5ac1115bc7fcaf8147f92bd9e3417986521e85205",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1402002",
+      "record_group_key": "skill_data|skill_id=1402002",
+      "field_path": "name",
+      "jp": "ネオンバットフィズ",
+      "source_sha256": "a70b49d1f2109cd1dc97442ef79fdcf59e82b61862de588910c977004dff8dc3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1402002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ヴァンピィ（サマー）",
+        "unit_name_en": "Vampy (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b39a5cd686659a5f6e335c64526f30ce3347496962b87c0ecf8e4daad4214496",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1402002",
+      "record_group_key": "skill_data|skill_id=1402002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに【チャームスローブ】（上限12）を１個付与し、魔法大ダメージを２回与え、魔法防御力とＴＰを小ダウンさせる。発動時既に対象の【チャームスローブ】が７個以上だった場合、さらに追加でＴＰを小ダウンさせ、自分のＴＰを中回復する。",
+      "source_sha256": "81c9a6b10d7d0c29d6cc450f045601e0f88bd1d1bb3b15d6960451adb71e13ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1402002,
+        "name": "ネオンバットフィズ",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァンピィ（サマー）",
+        "unit_name_en": "Vampy (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f2251b903a7f71b1985fd8c8fc38c8d7b9e0c54dff94ba76f929ee619baf24d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1402003",
+      "record_group_key": "skill_data|skill_id=1402003",
+      "field_path": "name",
+      "jp": "ラヴリーインプレッション",
+      "source_sha256": "b2dbe461af320c5c911e575f100a85678dd5304b92e229b2978ae0d4077940f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1402003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ヴァンピィ（サマー）",
+        "unit_name_en": "Vampy (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c2ffa9c25d2a89c83a21984c393e2a17fccc534d9613b4d09a856f6c81977ea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1402003",
+      "record_group_key": "skill_data|skill_id=1402003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの魔法攻撃力を大ダウン、ＴＰを小ダウンさせ、【チャームスローブ】（上限12）を１個付与する。発動時既に対象の【チャームスローブ】が７個以上だった場合、さらに追加でＴＰを小ダウンさせ、自分の魔法攻撃力を大アップし、味方全体のＴＰを小回復させる。",
+      "source_sha256": "94092c2429cc154236c4b939d49773df1f8862b3c7474b22e0880cba90ccdcf4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1402003,
+        "name": "ラヴリーインプレッション",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァンピィ（サマー）",
+        "unit_name_en": "Vampy (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa45b8726f2c34b745eebd3fb9d0fde1400b3f5d65c0aaa058805c9b20dbb50d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1402501",
+      "record_group_key": "skill_data|skill_id=1402501",
+      "field_path": "name",
+      "jp": "#ラヴよろしくぅ♪",
+      "source_sha256": "28518b79347683dbcb331809bf1cc1be49839b74c80a95634f23df9248e00e23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1402501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァンピィ（サマー）",
+        "unit_name_en": "Vampy (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0f6087ea5977d674f778a3df6dce4cb63314a554ab0068c61b00624faa02d4d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1402511",
+      "record_group_key": "skill_data|skill_id=1402511",
+      "field_path": "name",
+      "jp": "#ラヴよろしくぅ♪+",
+      "source_sha256": "3ec0bfedd0ed5b92672e0338930da5b283ee5599772bce7f3015e2ad3fa4a121",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1402511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァンピィ（サマー）",
+        "unit_name_en": "Vampy (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

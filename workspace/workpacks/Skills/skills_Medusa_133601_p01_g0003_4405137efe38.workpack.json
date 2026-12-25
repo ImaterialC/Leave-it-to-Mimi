@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Medusa_133601_p01_g0003_4405137efe38",
+  "generation_id": "g0003",
+  "binding_sha256": "4405137efe38046ca2f86066871fe530ac2fefc7f86f21f3fa76f49fff3d4250",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 133601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "86308e61ac6d90ea5d7f0cf0bc4f4b3a72eb88a312ba1ab1a0300eecc0d50eef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1336001",
+      "record_group_key": "skill_data|skill_id=1336001",
+      "field_path": "name",
+      "jp": "リーサル・メドゥシアナ",
+      "source_sha256": "bdb63875d0adf128e595727a7fe88d0a95efd2057e0728d6e9781058549fe0fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1336001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "メドゥーサ",
+        "unit_name_en": "Medusa",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf1262c866e1f3f68ccfb0d3ead4494870a21b12abc085f9eb30847d3c5fa2f7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1336001",
+      "record_group_key": "skill_data|skill_id=1336001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理特大ダメージを与え、物理防御力を中ダウンさせ、猛毒状態と石化状態にする。自分に【魔眼】（上限３）を１個付与する。",
+      "source_sha256": "ff6416688cf9a6f84474f810ff1cb9adb86df6f3e70a4f113850e766cac7663a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1336001,
+        "name": "リーサル・メドゥシアナ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "メドゥーサ",
+        "unit_name_en": "Medusa",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6eec71ca4011ac20698066bd7f422ec9cec71fa74c2a5882e8d2de759adc91fb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1336002",
+      "record_group_key": "skill_data|skill_id=1336002",
+      "field_path": "name",
+      "jp": "イリュージョンウィップ",
+      "source_sha256": "cb3e6e1a34c50676df89118c8b9ceae933c4edce63692d4d58ff1249ebb30d0e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1336002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "メドゥーサ",
+        "unit_name_en": "Medusa",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "01b73fe95a068e037de542590745f9a80eb5863b607d8c063eae780df9a9d3ec",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1336002",
+      "record_group_key": "skill_data|skill_id=1336002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理大ダメージを与え、物理・魔法攻撃力を大ダウン、物理防御力を小ダウンさせる。【魔眼】の数に応じて、効果量が増加する。",
+      "source_sha256": "cc3cb51eb5e64f7e433806cb5874a6ae305107d30eaf3f2a048c67d34fd7a0a5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1336002,
+        "name": "イリュージョンウィップ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "メドゥーサ",
+        "unit_name_en": "Medusa",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de2ec145c464c0af075e2379b4ae6d957d916760ebe85a28b5655d6d97ef56c5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1336003",
+      "record_group_key": "skill_data|skill_id=1336003",
+      "field_path": "name",
+      "jp": "マイティー・アイ",
+      "source_sha256": "4e342eec408c4f8ceb048075719a8fb1e235d02530681df28149899b813cf4c8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1336003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "メドゥーサ",
+        "unit_name_en": "Medusa",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a7c983e986ad1e65f9c4beea652a35dbee29e8d1daca10dbd34ed7d9b5188499",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1336003",
+      "record_group_key": "skill_data|skill_id=1336003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。自分のＴＰを小回復する。【魔眼】の数に応じて、効果量が増加する。",
+      "source_sha256": "7908a42f836a28690fc68c223e4f4b1fbf9f659a533d520e3ccb9016bcff1920",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1336003,
+        "name": "マイティー・アイ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "メドゥーサ",
+        "unit_name_en": "Medusa",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8eb8f8fa58f8cbe0bb43ff7426caf9d05923ba756418d688d84df542a14a459a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1336012",
+      "record_group_key": "skill_data|skill_id=1336012",
+      "field_path": "name",
+      "jp": "イリュージョンウィップ+",
+      "source_sha256": "7dfef9754f8c5e3c32cbd1ae780e37e2a6f99cafbd52887a0909adf3227da365",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1336012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "メドゥーサ",
+        "unit_name_en": "Medusa",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f2f20396ba07d14e78bde2f6d46bea8f5fbfb478ca7aef70959538424d3fff5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1336012",
+      "record_group_key": "skill_data|skill_id=1336012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理大ダメージを与え、物理・魔法攻撃力を特大ダウン、物理防御力を小ダウン、受けるクリティカルダメージを小アップさせる。【魔眼】の数に応じて、ダメージと攻撃力・防御力のダウン量が増加する。",
+      "source_sha256": "601c4946b877909dc3ce6f2f38ab1eec9ba4d03645e2947b00542c844ccbcaf8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1336012,
+        "name": "イリュージョンウィップ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "メドゥーサ",
+        "unit_name_en": "Medusa",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b52c1954bf28b7a0db7d4dfefe275a0be2ee4cf688c83c0b5ef27589328a8532",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1336501",
+      "record_group_key": "skill_data|skill_id=1336501",
+      "field_path": "name",
+      "jp": "ゴルゴーンの威光",
+      "source_sha256": "95c803e579b0c48cd02d2632b76e5958ed753b29ff8a212e6e8fe8c8835a6a6e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1336501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "メドゥーサ",
+        "unit_name_en": "Medusa",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a582651b272a9ec581f7db69aca0a4f20ca677a3666f5fc1df6843a6135f378",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1336511",
+      "record_group_key": "skill_data|skill_id=1336511",
+      "field_path": "name",
+      "jp": "ゴルゴーンの威光+",
+      "source_sha256": "105a9116af8665d8eaf1085ffa1e0618eb78a00cbb405786fa99a4b6d3f786b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1336511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "メドゥーサ",
+        "unit_name_en": "Medusa",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

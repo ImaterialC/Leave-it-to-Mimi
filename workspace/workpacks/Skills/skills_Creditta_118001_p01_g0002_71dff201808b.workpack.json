@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Creditta_118001_p01_g0002_71dff201808b",
+  "generation_id": "g0002",
+  "binding_sha256": "71dff201808b69a6280e904032e3b16b56c59841078f792da384b8b99ce6ccf9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 118001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "52903394b32ccf8d7c47fa415bf3ce6ba9caf9a685560d3de8e8e949d9f0ae77",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1180001",
+      "record_group_key": "skill_data|skill_id=1180001",
+      "field_path": "name",
+      "jp": "ミリオンフリッピング",
+      "source_sha256": "12487126b327b07dfcb35763a2ef58c8ee8f18a816bdcc7d058422085d0d12cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1180001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a070d634f18d58d5e0c76ffd689608376799b1e898d4fb91a5caaf5ff4645c68",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1180001",
+      "record_group_key": "skill_data|skill_id=1180001",
+      "field_path": "description",
+      "jp": "前方の敵に物理中ダメージを与え、物理防御力を小ダウンさせる。範囲内の敵の数に応じて、効果量が増加する。",
+      "source_sha256": "cacf170d831f26c91a00e6ce5699842657628ad3713f92d0a230d954b31ca610",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1180001,
+        "name": "ミリオンフリッピング",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "37710f15890df4167177070d973b6dc3c7c2ba64aef116e2472837ff2a635a43",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1180002",
+      "record_group_key": "skill_data|skill_id=1180002",
+      "field_path": "name",
+      "jp": "トラップウォレット",
+      "source_sha256": "41ab4f638c2f289561ab3dafb61aa9c64abe67d7ee98a988fcfe61da9088e958",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1180002,
+        "skill_type": 0,
+        "skill_cast_time": 0.235,
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "88d8b27ab69170373b9e6097436653254e2d16d14d8378278ec08a50136774ab",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1180002",
+      "record_group_key": "skill_data|skill_id=1180002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理中ダメージを与える。初回発動時、敵の物理防御力を小ダウンさせる。",
+      "source_sha256": "221155cfed5e7edb7b9e714cd0136aaa124581480f5fdd84ee60550f6e95ec4a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1180002,
+        "name": "トラップウォレット",
+        "skill_type": 0,
+        "skill_cast_time": 0.235,
+        "skill_area_width": 0,
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "913d1285351e8274e22c18ca06cd49d42aa1c70dc80f227294dbf35a998d10f9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1180003",
+      "record_group_key": "skill_data|skill_id=1180003",
+      "field_path": "name",
+      "jp": "ロイヤリティライト",
+      "source_sha256": "61c8c6df13ee826f85e200710aa650f17aa99786c257de89061915fab630cbcc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1180003,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "428624e674c6683b2972afa1afede6333d3b9380973d640c0dca164a5954eb5f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1180003",
+      "record_group_key": "skill_data|skill_id=1180003",
+      "field_path": "description",
+      "jp": "味方全体に継続ＨＰ回復状態と継続ＴＰ回復状態を付与し、物理無効バリアを展開する。",
+      "source_sha256": "e21283995308a40d50d913a8111649cc009e55c8b7d3e2f9a0c94201c9d0ae56",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1180003,
+        "name": "ロイヤリティライト",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f72deba7d154b881890bb78bb22deca5493f04405ad6cead41307846ee46c380",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1180012",
+      "record_group_key": "skill_data|skill_id=1180012",
+      "field_path": "name",
+      "jp": "トラップウォレット+",
+      "source_sha256": "1852bb6f1cf2bd1e5932141431cc8deac09cd398b98acbf24c199cf306617d24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1180012,
+        "skill_type": 0,
+        "skill_cast_time": 0.235,
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ea6fb8b4d6e75b3a1ed3870a384067d32c30336972376403cf7c7a044ac25011",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1180012",
+      "record_group_key": "skill_data|skill_id=1180012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理中ダメージを与える。初回発動時、敵の物理防御力を小ダウンさせ、受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "8b3ccbfbc36438f533d1e5ad399a569549f99d433546f013746844ef2617f227",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1180012,
+        "name": "トラップウォレット+",
+        "skill_type": 0,
+        "skill_cast_time": 0.235,
+        "skill_area_width": 0,
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9300008fadd104e41a3d65a4b371bc88a77460838e2000e92136eeee4d6b6a8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1180501",
+      "record_group_key": "skill_data|skill_id=1180501",
+      "field_path": "name",
+      "jp": "へそくりブースト",
+      "source_sha256": "6806ff286f42611ce3356a06b60e38015f83d4e6097e4fb0d3fb6092bb357a93",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1180501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "121f201fadf1afae76f3617aaf62e2645b160d1349f4e0a5827a07f1759d135b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1180511",
+      "record_group_key": "skill_data|skill_id=1180511",
+      "field_path": "name",
+      "jp": "へそくりブースト+",
+      "source_sha256": "c613725f9ab34b2f81322bed42501e178dd4664704b0217e1b6da293b4e0d965",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1180511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

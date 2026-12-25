@@ -1,0 +1,153 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Kanon_134901_p01_g0003_ea128c95be2b",
+  "generation_id": "g0003",
+  "binding_sha256": "ea128c95be2b611d23e6d6d195191d1b82f5a4a4dcd38d54b4191db62bceeb54",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 134901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "91240e7c88884f0c092bfde9ea27c5265f0548c86a82b93734907d26b4c5d366",
+      "source_table": "unit_background",
+      "record_key": "unit_id=134901",
+      "record_group_key": "unit_background|unit_id=134901",
+      "field_path": "bg_name",
+      "jp": "ジオ・ゲヘナ_鬼岩要塞_居住区_昼",
+      "source_sha256": "b20bce97cc847dde5f59e41bf075da5252649a9052d73bbf18acbea5516fcc57",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 134901,
+        "bg_id": 502110,
+        "unit_name": "カノン",
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "sibling_en": {
+          "unit_name": "Kanon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "abb9d9036d720e7eaadac92a8d2608fd1ab1c64d8c215bcf68366c01796cb7ea",
+      "source_table": "unit_data",
+      "record_key": "unit_id=134901",
+      "record_group_key": "unit_data|unit_id=134901",
+      "field_path": "comment",
+      "jp": "【物理】前衛で、おエレガントな高笑いを轟かすド令嬢。\nＵＢや敵からの攻撃で【お堪忍袋】が尽きると逆上し、強\n化されたスキルと行動パターンで華麗におリベンジする。",
+      "source_sha256": "31a70f9f51108d46f08e30fc80eb51b626cf3700124f94677faadffa8cf0f0f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 134901,
+        "unit_name": "カノン",
+        "atk_type": 1,
+        "rarity": 3,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "sibling_en": {
+          "unit_name": "Kanon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66d7388b89e08203832b60daf96edc2468d197f13dad1979ea1b886cd084bd3c",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=134901",
+      "record_group_key": "unit_profile|unit_id=134901",
+      "field_path": "catch_copy",
+      "jp": "奴隷ながらもお高貴なド令嬢",
+      "source_sha256": "1658cbd116af95b2257c1ae202f19dd96abf454ade11ceadde45e3ca7063ee34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 134901,
+        "unit_name": "カノン",
+        "guild": "？？？",
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "sibling_en": {
+          "unit_name": "Kanon",
+          "guild": "???"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ddd3da5d8b0c10bb40fd0a058b4ea6d142269cdb236520f94c17dc96a3c7c86",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=134901",
+      "record_group_key": "unit_profile|unit_id=134901",
+      "field_path": "favorite",
+      "jp": "狩り、おジュエリー集め",
+      "source_sha256": "86e08e82ae5073f9e35675fd2ae6849594eb4d31c5f74dad8e7012462ae703b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 134901,
+        "unit_name": "カノン",
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "sibling_en": {
+          "unit_name": "Kanon",
+          "guild": "???"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e1a481ba168230a0e579c41d1653aee22e6f8a5f2f6601b981db1acc9bca2a7",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=134901",
+      "record_group_key": "unit_profile|unit_id=134901",
+      "field_path": "voice",
+      "jp": "幸村恵理",
+      "source_sha256": "7829af56aa1ff512e62183729bc342a417466fe412cbac1be1374a2e798ff8e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 134901,
+        "unit_name": "カノン",
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "sibling_en": {
+          "unit_name": "Kanon",
+          "guild": "???"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,1036 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p03_g0003_79f8b8ff7c7e",
+  "generation_id": "g0003",
+  "binding_sha256": "79f8b8ff7c7ee4b12a3de87351d110815d866da8f9475e1a2298017cbc18cb90",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "e5b106e186dd7c3c6b74b92a820d48fcd79bd5764ac574268c1b39c44a701bc6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=205802",
+      "record_group_key": "unit_enemy_data|205802",
+      "field_path": "unit_name",
+      "jp": "分身体（赤）",
+      "source_sha256": "092f4577ccd12940b6f59aa4de1ae876dd5664eea1d7a6e404b0e09a38569daf",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 205802,
+        "atk_type": 1,
+        "sibling_en": {
+          "comment": "Foggy summon monster (weak)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a24db76f8b0dd86407c6d95601f8061f452e276ae193f169f9cc278b7803cd6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=206803",
+      "record_group_key": "unit_enemy_data|206803",
+      "field_path": "unit_name",
+      "jp": "爆弾モチ",
+      "source_sha256": "483891687b41bc0705ae165518c7809688874d92fa00b229c93af493182c1f06",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 206803,
+        "atk_type": 0,
+        "sibling_en": {
+          "comment": "-"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "337f31cd13a390dd23239c82c0723a498c179b3affb0ef7f9de970625873e02d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=207500",
+      "record_group_key": "unit_enemy_data|207500",
+      "field_path": "unit_name",
+      "jp": "ミニロボリマ",
+      "source_sha256": "82783fe5bc286a7e588221aa77c6bb2facb7c3c39b4b77a4650cf1f9757c431c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 207500,
+        "atk_type": 1,
+        "sibling_en": {
+          "comment": "Robo-Lima minion"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "643f47a04ace176596728bb42fa2c4950feac9b78d0a0dd49f7a9e19f9a0e822",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=207700",
+      "record_group_key": "unit_enemy_data|207700",
+      "field_path": "unit_name",
+      "jp": "ケライ",
+      "source_sha256": "cf1b733df89ec2fba16dfec6db27fe163318e64c42f8121874c1a23ae0bd56fa",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 207700,
+        "atk_type": 1,
+        "sibling_en": {
+          "comment": "April event summon unit"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f54763b8e101313d4bdb26b15ab3daa7769078d6452b7be39508dffe414cff57",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=207800",
+      "record_group_key": "unit_enemy_data|207800",
+      "field_path": "unit_name",
+      "jp": "爆弾",
+      "source_sha256": "74d638667b966a0af95ce152205bd8292f4efea004ba408cc20ae835bf168631",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 207800,
+        "atk_type": 1,
+        "sibling_en": {
+          "comment": "May Tower - Bomb summoned by Mad Clown"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9bc9307112597ace152ffacd40b6eee20cddb09dc7fa7dc00c3dabd3b814f9d8",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=208106",
+      "record_group_key": "unit_enemy_data|208106",
+      "field_path": "comment",
+      "jp": "【物理】防御力ダウン\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。",
+      "source_sha256": "cebf0b23c70ff2ce664ae39de56677c09c117403fd8c8b2b11807bebd1d15b89",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 208106,
+        "unit_name": "ブレイク・レリック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f0023b1936adb84e3c525ec0dd4cd893ed1f1b5f781517a93aa00137f05fae5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=208203",
+      "record_group_key": "unit_enemy_data|208203",
+      "field_path": "comment",
+      "jp": "【魔法】攻撃力ダウン\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。",
+      "source_sha256": "a03eef2659804860cedb5c4ddf85b76f654d3f21ef7b12e86a4b85d2dd563b91",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 208203,
+        "unit_name": "カーズ・レリック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fab334346434421725ffbbfd447efa1e7d7f8af80715a6823037b516e0c4a3f2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=208206",
+      "record_group_key": "unit_enemy_data|208206",
+      "field_path": "comment",
+      "jp": "【魔法】範囲攻撃\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。\n\n【スキル１】\n・敵全体に毒\n・敵全体にＨＰ吸収ダウン\n・敵全体にＨＰ回復量ダウン",
+      "source_sha256": "1727a41ef2210e11eeb0f4ba1b8dbaebda8c043ac0548c41649a06ef5532ebaf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 208206,
+        "unit_name": "カーズ・レリック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7538ee3907297ab48466496a7c0affe35ae8ccc4d1fb4d6271b93e1927f8c6e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=208307",
+      "record_group_key": "unit_enemy_data|208307",
+      "field_path": "unit_name",
+      "jp": "トリート・レリック",
+      "source_sha256": "1c4b051f107ba5d7c911dd7be0c7136067a16d8c2a6c742217b426e0baac217a",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 208307,
+        "atk_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "839bb10f68230cb5b68d18b79b8a2bed370ee1266dde331642546793bc929075",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=208307",
+      "record_group_key": "unit_enemy_data|208307",
+      "field_path": "comment",
+      "jp": "【物理】全体継続回復\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。",
+      "source_sha256": "57172b821ff633566cb270927dd95ac21ac4d649bae92fc7e87f072a314cb1c0",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 208307,
+        "unit_name": "トリート・レリック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "368b4948eb5f3b0a7bcf61c71365638a142939bbabf6ace18e685cff99da4331",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=208310",
+      "record_group_key": "unit_enemy_data|208310",
+      "field_path": "comment",
+      "jp": "【回復】全体継続回復\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。\n\n【スキル１】\n・自身以外の味方全体にＨＰ継続回復\n・自身以外の味方全体にＴＰ継続回復\n・自身以外の味方全体に物理／魔法防御力アップ",
+      "source_sha256": "15df0526e44d4eed027e18430372596621ffe149d3eb232bf8a03953a8210501",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 208310,
+        "unit_name": "ヒール・レリック",
+        "sibling_en": {
+          "unit_name": "Heal Relic"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05ad57245ff025de6659edb07de255bdb8d06eaf04887a7acae16a9409c3b4e5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=208600",
+      "record_group_key": "unit_enemy_data|208600",
+      "field_path": "unit_name",
+      "jp": "レサトガード",
+      "source_sha256": "ec5a2daa95f03371a610ead22381f8a0409fc7e0a614cfb6f8cddfec21c2f08a",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 208600,
+        "atk_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47db2ab010fc9b646f7a455a721029bd2e0b66500d35822ee1853eca1a227b2d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=209200",
+      "record_group_key": "unit_enemy_data|209200",
+      "field_path": "unit_name",
+      "jp": "旗持ち子分",
+      "source_sha256": "8481950a574a50746b294ee4b65948ddf0c2f63f3fba4fd54f60cc7c2fa47bc5",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 209200,
+        "atk_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "263ad936b890090fc69b51d78db3753e78abd0330ae38632f4794950ffa0501b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=209800",
+      "record_group_key": "unit_enemy_data|209800",
+      "field_path": "comment",
+      "jp": "マヒル（レンジャー）の姿をした特殊な魔物\n\n・目の前の敵１キャラに物理特大ダメージを与\n　え、さらにスタンさせる。\n・目の前の敵１キャラに物理小ダメージを与え、\n　さらに小さく吹き飛ばす。\n・目の前の敵１キャラに物理中ダメージを与え、\n　さらに自分の物理攻撃力を小アップさせる。",
+      "source_sha256": "20ddc335d5cbf1f905273aa5958eeacbd0afd2155b2e0c9bef9bdff1619de45d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 209800,
+        "unit_name": "マヒル（レンジャー）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Mahiru (Ranger)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98c0e3d704e81dc972a2d51a93199487058d49fa20147b6b3153e36ec0db6c6e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=209900",
+      "record_group_key": "unit_enemy_data|209900",
+      "field_path": "comment",
+      "jp": "【物理】中距離攻撃\n砂地の地中で獲物を待ち、一気に\n大顎で仕留めるムカデの魔物",
+      "source_sha256": "206c9b8607b83fcf46baf6dd55373f74180031f170972564e36b43502d480d93",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 209900,
+        "unit_name": "サンドワーム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "99b35d671ed26a42236e0b98a8f949f3d79751cbf581608a12a5b6ab755d8745",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=210000",
+      "record_group_key": "unit_enemy_data|210000",
+      "field_path": "comment",
+      "jp": "【物理】近接攻撃\n美しい歌声を響かせる妖鳥。\n獲物の守りを緩め、鋭い爪で狩る。",
+      "source_sha256": "f4e7bc4946a8cc397b3f480f49b26ad7982832965c1c92f6d5ee8ec1e605f4a5",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 210000,
+        "unit_name": "アルトハーピィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c75bdf638098cfb7fd42c918d6d95f457e64a76c7cbcba9c194f743dd10c77ab",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=210100",
+      "record_group_key": "unit_enemy_data|210100",
+      "field_path": "unit_name",
+      "jp": "キューピッド",
+      "source_sha256": "f62c6a147e988dc267e0e0a290b33b563c492889527fb439c082fe42a4ab30bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 210100,
+        "atk_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ccaa60c94afdd8f51a0374d415a0962482798abfaafd2dbf425742f8489f83f7",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=210500",
+      "record_group_key": "unit_enemy_data|210500",
+      "field_path": "comment",
+      "jp": "【物理】物理・魔法範囲攻撃\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。",
+      "source_sha256": "c84e20beec83e05f103332deafcb902d271968fa32d018a45d07fa204fe4ab35",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 210500,
+        "unit_name": "ボム・レリック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3cfb1263031eacdd16c3aa2c1ac5a08b8e4e5488d5f766c84a51a7603145267",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=211001",
+      "record_group_key": "unit_enemy_data|211001",
+      "field_path": "comment",
+      "jp": "エリコの姿をした特殊な魔物\n\n・目の前の敵１キャラに物理特大ダメージを\n　与え、さらにこのスキルで敵を倒した場合、\n　自分の物理攻撃力を大アップさせる。\n・自分の物理攻撃力を小アップさせる。\n・目の前の敵１キャラに物理中ダメージ\n　を与え、さらに毒状態にする。",
+      "source_sha256": "907f1704f0d764bca1b4485dcb27ec54c264f2ef5c0c5ed9ee47f8f1780b5c06",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 211001,
+        "unit_name": "エリコのシャドウ",
+        "sibling_en": {
+          "unit_name": "Eriko's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35a553341bee9da83f562c2e51c620de0b681704e3d63aa93a50a9102a8f4d83",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=211101",
+      "record_group_key": "unit_enemy_data|211101",
+      "field_path": "comment",
+      "jp": "シズルの姿をした特殊な魔物\n\n・目の前の敵１キャラに物理大ダメージを与え、\n　さらに自分に物理吸収バリアを展開する。\n・最もＨＰが低い味方１キャラのＨＰを中回復\n　させる。\n・自分の周りの味方に物理無効バリアを\n　展開する。",
+      "source_sha256": "7d5ed9f0b1ad1651c5f4b49c0913c43631daaab313ab3afd5260491f2641aa86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 211101,
+        "unit_name": "シズルのシャドウ",
+        "sibling_en": {
+          "unit_name": "Shizuru's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "458e58744c65f5c1a3679d52f874b94591f4eec7e6035a9d76ebd36a3400a105",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=211700",
+      "record_group_key": "unit_enemy_data|211700",
+      "field_path": "unit_name",
+      "jp": "分身体",
+      "source_sha256": "fc83643b87c8218b8f224e38ec9b102aa9d281bb1e746d5eccb07342bf9d8518",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 211700,
+        "atk_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30bb96969aaf3353375d83f84f2edc1981dc20001f278d815a08d9445ecf5586",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=214801",
+      "record_group_key": "unit_enemy_data|214801",
+      "field_path": "comment",
+      "jp": "ノゾミの姿をした特殊な魔物\n\n・【挑発】味方全体の物理攻撃力を小アップさせ、\n　自分の物理防御力と魔法防御力を大アップさせ\n　る。さらに敵全体を挑発する。\n・前方範囲内の敵すべてに物理小ダメージを与え、\n　さらにスタンさせる。\n・自分の周囲の味方すべてのＨＰを中回復させる。",
+      "source_sha256": "5e9cb02b0caa7e3567064dade515caa4ebd35a5a33ce01f9738bb36fdc1a99c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 214801,
+        "unit_name": "ノゾミのシャドウ",
+        "sibling_en": {
+          "unit_name": "Nozomi's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4880baf57324b8b71ec88d097d29f22afc55336eeda358dba83f01e8703dffa",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=214901",
+      "record_group_key": "unit_enemy_data|214901",
+      "field_path": "comment",
+      "jp": "ムイミの姿をした特殊な魔物\n\n・目の前の敵１キャラに物理特大ダメージを与え\n　る。さらにＴＰが無くなるまでの間天楼覇断剣\n　を装備する。\n・前方範囲内の敵すべてに物理小ダメージを与え、\n　さらにスタンさせて小さく吹き飛ばす。\n・前方範囲内の敵すべての物理防御力を小ダウン\n　させる。",
+      "source_sha256": "b7bcbe9a4cfdaf26deeaa56e7099725ed0a87dbabd5a067fd06146b54454478c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 214901,
+        "unit_name": "ムイミのシャドウ",
+        "sibling_en": {
+          "unit_name": "Muimi's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c6bf2342bf4afc1a014b427954c4ad860574b151bed49eea923246fe36bcbcf",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=215001",
+      "record_group_key": "unit_enemy_data|215001",
+      "field_path": "comment",
+      "jp": "カヤの姿をした特殊な魔物\n\n・目の前の敵１キャラに物理特大ダメージを与え\n　る。バトル開始後、初弾のユニオンバーストは\n　ダメージ量が大幅アップ。\n・目の前の敵１キャラに物理中ダメージを与える。\n・自分の物理攻撃力と物理クリティカルを大アッ\n　プさせる。",
+      "source_sha256": "6cabb8fec68118f5ada40b01096ca06415859ad50eea1ce6e39835e7dce39a17",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 215001,
+        "unit_name": "カヤのシャドウ",
+        "sibling_en": {
+          "unit_name": "Kaya's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3d51e3ba6d06a947a3497d75610958900cd7319de674b9f016cb377d74651bd",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=215900",
+      "record_group_key": "unit_enemy_data|215900",
+      "field_path": "unit_name",
+      "jp": "式神",
+      "source_sha256": "fc246298db41ee077b72f25519233790fc0d67c654605734e9178358d131da50",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 215900,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "052a492b2d418b6691dd241699d347f9dc88701da2ed1ddebc7ed62900c9e16c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=216501",
+      "record_group_key": "unit_enemy_data|216501",
+      "field_path": "comment",
+      "jp": "リリ（フォールン）の姿をした特殊な魔物\n\n・【召喚】目の前の敵１キャラに物理大ダメージ\n　を与える。このスキルのダメージは自分のシャ\n　ドウの数に応じて増加する。さらにユニオン\n　バーストを使用しない、自分のシャドウを２体\n　生成する。\n　生成されたシャドウは自分を飛行状態にする。\n・自分を中心とした範囲内の味方すべての物理攻\n　撃力を特大アップさせる。\n・目の前の敵１キャラに物理大ダメージを与え、\n　物理防御力を小ダウンさせる。",
+      "source_sha256": "5715958bf2155a1b3156bfebeeac2292839727162cd71f716ee4d64d600c0d3a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 216501,
+        "unit_name": "リリ（フォールン）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Lily (Fallen)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b482bc5048916de0f74c576c50bb74577e5d51a453baa6bd7757a39048bb217",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=216601",
+      "record_group_key": "unit_enemy_data|216601",
+      "field_path": "comment",
+      "jp": "クリア（フォールン）の姿をした特殊な魔物\n\n・目の前の敵１キャラに物理中ダメージを与え、\n　自分のＨＰを中回復させる。自分を除く味方の\n　残りＨＰに応じて、このスキルのダメージが\n　アップする。\n・目の前の敵１キャラに物理中ダメージを与え、\n　物理防御力を中ダウンさせる。自分を除く味方\n　の残りＨＰに応じて、このスキルのダメージが\n　アップする。\n・自分以外の最もＨＰの低い味方１キャラに継続\n　ＨＰ回復状態と【堕天使の加護】を付与する。\n　【堕天使の加護】が付与されている間、その\n　キャラへの敵の攻撃をすべて代わりに受け、自\n　分への物理ダメージと魔法ダメージをカットし、\n　自分が敵から受ける行動不能を無効化する。",
+      "source_sha256": "a62685395fcb3741009a94d80792166bd7b96ab4b401b39dde043755719d721c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 216601,
+        "unit_name": "クリア（フォールン）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Quria (Fallen)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab86f3b9fd6b9e3e248d8c7e74f2ee6f61354849d68491e040e150679adacc8d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=216700",
+      "record_group_key": "unit_enemy_data|216700",
+      "field_path": "comment",
+      "jp": "【物理】ダメージカット\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。\n\n・味方全体に物理魔法ダメージカット効果を付与\n　する。さらに、自身以外のダメージを受けてい\n　る味方に無敵状態を付与し、物理攻撃力と魔法\n　攻撃力をアップさせる。",
+      "source_sha256": "270775ca6da92b8a3c1f46929a33c56e27dd23da891a9d08ad2fef36fbbc5e0a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 216700,
+        "unit_name": "シールド・レリック",
+        "sibling_en": {
+          "unit_name": "Shield Relic"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cbf44373717bbf4a93cea6d8a1b3e62b684cb9db181d16b5559722a38b0a3f33",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=216800",
+      "record_group_key": "unit_enemy_data|216800",
+      "field_path": "comment",
+      "jp": "【魔法】遠距離攻撃\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。\n\n・敵の挑発を無視して、最も遠い敵１キャラに\n　５万の魔法固定ダメージを与える。このスキ\n　ルを使用するたび、次のスキルを使用するま\n　での時間が短くなる。",
+      "source_sha256": "0044e2d5d0eb931f1ac6e7dc9a133affa18aaa44eb1ddcaf59089ccbbc5b550a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 216800,
+        "unit_name": "アタック・レリック",
+        "sibling_en": {
+          "unit_name": "Attack Relic"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe1d2ff19c8bcdbd0cbfd4d577caaf12a93f9c96473dc23af46feaa8368542b1",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=216801",
+      "record_group_key": "unit_enemy_data|216801",
+      "field_path": "comment",
+      "jp": "【魔法】遠距離攻撃\nシャドウと共に聖域を守護する、記憶の番人。\n真なる力を欲するものに、相応の試練を与える。\n\n・敵の挑発を無視して、最も遠い敵１キャラに\n　１００万の魔法固定ダメージを与える。この\n　スキルを使用するたび、次のスキルを使用す\n　るまでの時間が短くなる。",
+      "source_sha256": "240baaf5c309c2d3925a295881988a6979ec0a074bfa16dad3820a60c17565a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 216801,
+        "unit_name": "アタック・レリック",
+        "sibling_en": {
+          "unit_name": "Attack Relic"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "06165a3c78818ba9fb59073b39f1533180e90d0d0949beff4e196fe1eddac57a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=217601",
+      "record_group_key": "unit_enemy_data|217601",
+      "field_path": "unit_name",
+      "jp": "宝石蜘蛛",
+      "source_sha256": "77a80d79de6dd683f8831f279c0e0aa79df2da748d5106a3529af0d52babfa4d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 217601,
+        "atk_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f02bbfbf0a0d5b2ee31c4e2b31471feb9e6d6a52bc4231b8e73a6f0d1184e5b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=217601",
+      "record_group_key": "unit_enemy_data|217601",
+      "field_path": "comment",
+      "jp": "【物理】群れなすレディ・アラクネの手先。\n際限なく地の底から湧き、糸で獲物を束縛する。\n\n・最も近い敵１キャラに物理大ダメージを与える。\n・ランダムな敵１キャラに束縛状態を付与する。\n・宝石蜘蛛を１体倒すたびに、魔蜘の金糸獲得ま\n　でのカウントが１減少する。その後、倒された\n　宝石蜘蛛は再度出現する。さらに、先頭の宝石\n　蜘蛛は敵全体をノックバックさせる。",
+      "source_sha256": "d3e41a77ac754e756c93fe5e65cfbf11f11dd1d1157744e4e1f6543f4b142e59",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 217601,
+        "unit_name": "宝石蜘蛛"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69dc52d1f0c05b76e12fec78d313796aedc835332e4a20b9129057617aed4471",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=217604",
+      "record_group_key": "unit_enemy_data|217604",
+      "field_path": "comment",
+      "jp": "【物理】生気を吸われ光彩を奪われ、果ては挺身\nの徒として使役される、悲壮なる宝石蜘蛛。\n\n・前から１番目の敵に物理ダメージ\n・ランダムな敵１体に束縛（召喚体無視）",
+      "source_sha256": "347e92adf6e627945a446a153195b636f478b1109b7cdd95a7bd8166c8b0d76a",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 217604,
+        "unit_name": "無彩の宝石蜘蛛"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c9662c392ae51efebe838317df43317e2327bf20966fc76f25485b16be52483a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=217800",
+      "record_group_key": "unit_enemy_data|217800",
+      "field_path": "unit_name",
+      "jp": "バズナイト",
+      "source_sha256": "9dc15a36a9b7a7b426cf3697aaefa514c3c4f7e517d1737daa27a1240bbfc111",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 217800,
+        "atk_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6328f12bf64cfdc3940145d4964bc32c0cca806b11182be4c5dc1c4a5dc72ec5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218001",
+      "record_group_key": "unit_enemy_data|218001",
+      "field_path": "comment",
+      "jp": "クリア（フォールン）の姿をした特殊な魔物\n\n・【飛行】自分を飛行状態にする。\n\n・目の前の敵１キャラに物理中ダメージを与え、\n　自分のＨＰを中回復させる。自分を除く味方の\n　残りＨＰに応じて、このスキルのダメージが\n　アップする。\n・自分の物理攻撃力を大アップさせ、目の前の敵\n　１キャラに物理大ダメージを与え、物理防御力\n　を中ダウンさせる。自分を除く味方の残りＨＰ\n　に応じて、このスキルのダメージがアップする。\n・自分以外の最もＨＰの低い味方１キャラに継続\n　ＨＰ回復状態と【堕天使の加護】を付与する。\n　【堕天使の加護】が付与されている間、その\n　キャラへの敵の攻撃を代わりに受け、自分への\n　物理ダメージと魔法ダメージをカットし、自分\n　が敵から受ける行動不能を無効化する。",
+      "source_sha256": "6dc8f43419289d403766d7d2beac1d4050324741f3f195dbf552c19d00af3fdb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218001,
+        "unit_name": "クリア（フォールン）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Quria (Fallen)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70272828c581119e1baba4308db33875396448c5cc5f2df9253e117d7386b75d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218200",
+      "record_group_key": "unit_enemy_data|218200",
+      "field_path": "comment",
+      "jp": "【物理】シャドウと共に聖域を守護する、記憶の\n番人。真なる力を欲するものに、相応の試練を与\nえる。\n\n【スキル１】\n・自身への継続ダメージアップ\n・先頭に物理ダメージ\n・味方全体に物理ダメージカット\n・味方全体に魔法ダメージカット",
+      "source_sha256": "a0807dab68530f33b60f7749b7657f255664f743efd560efb935958124cea1fb",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218200,
+        "unit_name": "シールド・レリック",
+        "sibling_en": {
+          "unit_name": "Shield Relic"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c4f3698fa8ac50769336f98bf405865eef98f5b79a2818f177d9beb6a4c1a91",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218300",
+      "record_group_key": "unit_enemy_data|218300",
+      "field_path": "comment",
+      "jp": "【物理】シャドウと共に聖域を守護する、記憶の\n番人。真なる力を欲するものに、相応の試練を与\nえる。\n\n【特殊効果】\n・飛行効果無視\n【スキル１】\n・敵全体に物理防御力ダウン\n・敵全体に魔法防御力ダウン",
+      "source_sha256": "b00aced1e5ccc79524ab641ab03cbde3512e06844f04510b2d1f042433c666f4",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218300,
+        "unit_name": "ブレイク・レリック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24d5b051838342839274f55cc7f55e68c53a8aa9b0c13affb7960cbd33b31037",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218400",
+      "record_group_key": "unit_enemy_data|218400",
+      "field_path": "comment",
+      "jp": "【魔法】シャドウと共に聖域を守護する、記憶の\n番人。真なる力を欲するものに、相応の試練を与\nえる。\n\n【特殊効果】\n・飛行効果無視\n【スキル１】\n・ランダム1キャラに魔法ダメージ\n・ランダム1キャラに魔法ダメージ\n・ランダム1キャラに魔法ダメージ",
+      "source_sha256": "b448c65d73686b859d22c442b164f7d98b3e25e69acfbaa49ac85e9aea3e4cba",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218400,
+        "unit_name": "アタック・レリック",
+        "sibling_en": {
+          "unit_name": "Attack Relic"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fb82aba9feb7f3da784063c36af26dd910a063457b700a1a3f290fef8b0785d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218600",
+      "record_group_key": "unit_enemy_data|218600",
+      "field_path": "unit_name",
+      "jp": "バースト１",
+      "source_sha256": "c82451acf43a1f241fcb45bd1e0d5580c07c8d59229a18c1cd0e963f51bab630",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218600,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e8480bbbf51b26459da745b1cd092513f1f45d5578b654a50b25d8dc5a10e7f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218601",
+      "record_group_key": "unit_enemy_data|218601",
+      "field_path": "unit_name",
+      "jp": "バースト２",
+      "source_sha256": "d771d780e650cf6230933c8912c7d718e71fe6acce92fcad93168a6b6787948f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218601,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24ecfb96a62c173ae52e079ea213ce86c0335ef6a575414133eec01dd958a1e2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218602",
+      "record_group_key": "unit_enemy_data|218602",
+      "field_path": "unit_name",
+      "jp": "バースト３",
+      "source_sha256": "939dff11c348877c18a4efcca83fc592d195ba1e40e21ced2c2b72dfe87f0f48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218602,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee27a40c01fa80f829a6d60fe30622659651ebcfb92fa623ad583f038512fb03",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218603",
+      "record_group_key": "unit_enemy_data|218603",
+      "field_path": "unit_name",
+      "jp": "バースト４",
+      "source_sha256": "5a89df69c8f25eb1dce6efa4814231378ff6daf7c6554e8f866136518b51817a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218603,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4f69ad9c7de5db56f1124b8ea2fb2f5463bff14fd08623852065ae416e13832",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218604",
+      "record_group_key": "unit_enemy_data|218604",
+      "field_path": "unit_name",
+      "jp": "バースト５",
+      "source_sha256": "aed34d78ad3194bb1e3cc0fab22de3b147d6a338f142d20785fea750682f4176",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218604,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "891424f29809d5e5916809c714c1f6a3b867a4bc36bdb26588b422ce567cac9c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218605",
+      "record_group_key": "unit_enemy_data|218605",
+      "field_path": "unit_name",
+      "jp": "バースト６",
+      "source_sha256": "61fd8d92a76248933c53b75f7ab5c01a8a74b80629c5f54500b282c26b929d71",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218605,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64c01dacfb75923a1eff1db425b65e8ec7c103666ccdcfe8b60134c0c5050844",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218606",
+      "record_group_key": "unit_enemy_data|218606",
+      "field_path": "unit_name",
+      "jp": "バースト７",
+      "source_sha256": "f5d64c7d9044d13b826a984614104f06c83f884f2461803d72964d018b5950f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218606,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6dde3f626d8a307429c56a73cde7f6d0a9cc0f462405724a90ba83752ccc7f2d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218607",
+      "record_group_key": "unit_enemy_data|218607",
+      "field_path": "unit_name",
+      "jp": "バースト８",
+      "source_sha256": "3a7e3a2ef0e05843b7436504011df5ad68d79b8749d52393aa903884aaf0d700",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218607,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3c4c091e33b02a6162c60a78f1724d91a1fc777badc1ab2f64a80bc250eaeb3",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218608",
+      "record_group_key": "unit_enemy_data|218608",
+      "field_path": "unit_name",
+      "jp": "バースト９",
+      "source_sha256": "6c81e78a15320114d0e41e5f1ed73feb734040b04c6dcc93580fb59c951d3373",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218608,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "173c36700544d0d9115461b4692aebe031b866ef80227a541b5a53c2089bd680",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218609",
+      "record_group_key": "unit_enemy_data|218609",
+      "field_path": "unit_name",
+      "jp": "バースト１０",
+      "source_sha256": "5a4323cdc431503f07a1ef376ae401faae0af57793cade15dd89006b71eb77d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218609,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5de102e035835bfea9b7aa0f4b65d29bda342a3cec4450a6a03e44de37118709",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218700",
+      "record_group_key": "unit_enemy_data|218700",
+      "field_path": "unit_name",
+      "jp": "バースト１１",
+      "source_sha256": "ff7cda59878a42083fa4e739b7f371ca78491811dbc8b149a5d0c027c1a9013a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218700,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a75eeeeeb2305beb11ddbcdf67ecf38ec87bedbc00e0f416293665e2eb0cca4d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=218701",
+      "record_group_key": "unit_enemy_data|218701",
+      "field_path": "unit_name",
+      "jp": "バースト１２",
+      "source_sha256": "39cec8380ac0f05cda2aed55c4101ef797821e28f17e85c321934d612c9aab87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 218701,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

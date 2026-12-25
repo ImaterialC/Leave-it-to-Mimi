@@ -1,0 +1,1046 @@
+{
+  "schema_version": 4,
+  "workpack_id": "gacha_Gacha_p05_g0003_13d937e221e9",
+  "generation_id": "g0003",
+  "binding_sha256": "13d937e221e9eb10f91f4171359b5cf267011afe17b526190784dbf9c599454c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Gacha",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8995da61d39893f74f546163307cab333056c87510ed09926e48fd493d4ec718",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=30481",
+      "record_group_key": "gacha_data|30481",
+      "field_path": "pick_up_chara_text",
+      "jp": "ミソラ（クリスマス）\nユイ（クリスマス）",
+      "source_sha256": "3860b0979ce89a6adf718841d858e5457c5080b115838e1d9a8bd989374b2b54",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 30481,
+        "gacha_name": "選べるプライズガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "395cb28912a804250a6a2eb5362439f5b761ac11455efc1cbefc65697de69f0c",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=30482",
+      "record_group_key": "gacha_data|30482",
+      "field_path": "description_2",
+      "jp": "[3C404E]対象キャラが加入する度に[FFBB00,CE4F00]メモピ200個[-]GET！[-]",
+      "source_sha256": "ed70279bde8584593d51c2033f069493d4f07598c41d53b4630c9dcc52d32a7f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[-]"
+      ],
+      "context": {
+        "gacha_id": 30482,
+        "gacha_name": "ピックアップガチャ",
+        "sibling_en": {
+          "gacha_name": "Focus Gacha",
+          "description": "Limited character Kururu (Christmas) is here!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4175944c3e72bbdeb66924bc91e5b05ba8163bab1b9afdc68431ee0ba79c2dc6",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=30483",
+      "record_group_key": "gacha_data|30483",
+      "field_path": "pick_up_chara_text",
+      "jp": "イロハ（クリスマス）\nミミ（クリスマス）",
+      "source_sha256": "b04f6efd8226ff4d1cd00614e96662a24c8c3aedb6f787da302125e2b9b2630c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 30483,
+        "gacha_name": "ピックアップガチャ",
+        "sibling_en": {
+          "gacha_name": "Focus Gacha"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ddbbd9365e4fbc6fcb167dd054ace3b4ae007804f8c09d92f0b133c2275c2956",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=30483",
+      "record_group_key": "gacha_data|30483",
+      "field_path": "description",
+      "jp": "限定「イロハ（クリスマス）」&新キャラ「ミミ（クリスマス）」登場！",
+      "source_sha256": "552776599dc1336e39364525dfba77d9f585224fbae8b5896342e16b1f20dc4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 30483,
+        "gacha_name": "ピックアップガチャ",
+        "sibling_en": {
+          "gacha_name": "Focus Gacha"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce5dfe7b6c7f885bc68fc84706952a77b8e813c09d968bc8519b999106fe1ae4",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=30484",
+      "record_group_key": "gacha_data|30484",
+      "field_path": "pick_up_chara_text",
+      "jp": "チエル（ウィンター）\nライラエル（クリスマス）\nペコリーヌ（クリスマス）\nアカリ（クリスマス）\nリノ（クリスマス）\nミヤコ（クリスマス）\nアキノ（クリスマス）\nクリスティーナ（クリスマス）\nヒヨリ（ニューイヤー）\nユイ（ニューイヤー）\nアヤネ（クリスマス）\nチカ（クリスマス）",
+      "source_sha256": "b992b0234a9b95a5009d12b652de57fd473d31501938d7cfdf345bd34353cf6e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 30484,
+        "gacha_name": "選べるプライズガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "38246803c63373bef489199acb0d502b7b1640c3b36824149fcd4be88517b275",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40003",
+      "record_group_key": "gacha_data|40003",
+      "field_path": "gacha_name",
+      "jp": "2.5Year Anniversaryガチャ",
+      "source_sha256": "9fc58deba16aec9aba600302d75abfba5963a60421b4750933176a53220abc53",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c931c0fed0be09d9dca9320094d3ddbdb5db2b35e214f7ebe22a58005a63170b",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40003",
+      "record_group_key": "gacha_data|40003",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍\n新キャラ「ジュン（サマー）」登場！期間中出現率UP！",
+      "source_sha256": "0a11052212c302f74d59566f81abee043a5ef4c988999eb9a4668a91dde20184",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40003,
+        "gacha_name": "2.5Year Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e686e7da7b3ca42025f0b54bc72c0c399da03b4eb0f44971bb472ea8de425ad",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40004",
+      "record_group_key": "gacha_data|40004",
+      "field_path": "gacha_name",
+      "jp": "3rd Anniversaryガチャ",
+      "source_sha256": "bc606877e019231a9dafad827f29c2202262f29a2107f4d00aa2644a0bfeaad0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "890ab50a416aa4274c707c3213fa8dc2c4c4c4f491b4266ca9e60be5d4f45424",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40004",
+      "record_group_key": "gacha_data|40004",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍\n新キャラ「シェフィ」登場！期間中出現率UP！",
+      "source_sha256": "ff335d4730411470e371f73411ca9573284686d301d2aa74474f9a8fca99e549",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40004,
+        "gacha_name": "3rd Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7cd7119af11bf66d4d796ae68b4b63ec80f1ffcf1f891b5433914a13ac7e3fd6",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40005",
+      "record_group_key": "gacha_data|40005",
+      "field_path": "gacha_name",
+      "jp": "3.5Year Anniversaryガチャ",
+      "source_sha256": "aabcdf209ecee38a433393b3f16cc6af409e0ce4bf824ac1a437a8b185e1fc84",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ec44c5df12886d268005934cf088cce2bacc2399d00613ed903c9ed1fbf1d1f",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40005",
+      "record_group_key": "gacha_data|40005",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍\n新キャラ「チカ（サマー）」登場！期間中出現率UP！",
+      "source_sha256": "1e7e737a29309aca1c8ea0cff8165611b92f089bded226d298ede0f8bf6405a9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40005,
+        "gacha_name": "3.5Year Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aabe750f830557107b9b78d24709608ed9629ae0737bc6ab779ced4a0e20cee6",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40006",
+      "record_group_key": "gacha_data|40006",
+      "field_path": "gacha_name",
+      "jp": "限定ピックアップガチャ",
+      "source_sha256": "2f0e8cf1464e8abcaa081eb2bb691a856ea9723e1592aabb8345fce89bc0b0ff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40006,
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nGet a bonus [FFBB00,CE4F00]100 Memory Shards[-] for each eligible character drawn![-]",
+          "description": "Limited character Creditta is here! Increased draw rates for a limited time!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "989ca9a36d3a63cdf2cf8f1756a5f020098461391f51e3262770805a9937b149",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40007",
+      "record_group_key": "gacha_data|40007",
+      "field_path": "gacha_name",
+      "jp": "4th Anniversaryガチャ",
+      "source_sha256": "4ba54e20fff7aafc65e685acab81c33778d4d87b274e430e6d7f4f527c24017f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40007,
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nGet a bonus [FFBB00,CE4F00]100 Memory Shards[-] for each eligible character drawn![-]"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a1feafa978af926f623e31196f15b5e89b3127faf19f4bb6a596bdfed0a55ad1",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40007",
+      "record_group_key": "gacha_data|40007",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍\n限定「キャル（オーバーロード）」登場！期間中出現率UP！",
+      "source_sha256": "b6e26992893b22d4ffabcf7514f9c718cf69202f943782824c4daad9065eecb0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40007,
+        "gacha_name": "4th Anniversaryガチャ",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nGet a bonus [FFBB00,CE4F00]100 Memory Shards[-] for each eligible character drawn![-]"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca5d4470ebb08a063ca268b26d468c400556f92412a1f4d775656989b5ac03fb",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40008",
+      "record_group_key": "gacha_data|40008",
+      "field_path": "gacha_name",
+      "jp": "4.5Year Anniversaryガチャ",
+      "source_sha256": "9480f7a9b3af9f9e76f96e9fb8babdeb5270be45d0734d8a77c010bcc4332dab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "078259332416513b02df15f969ca7b8f33f720e8adc43143ad4e252712e61438",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40008",
+      "record_group_key": "gacha_data|40008",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍\n新キャラ「キョウカ（サマー）」登場！期間中出現率UP！",
+      "source_sha256": "bf28533f5c2933da1557b5594c884ef59570f2956dbbd1215e27d288457a88bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40008,
+        "gacha_name": "4.5Year Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12ed7bc7905f734ca44c896546e01d6e6f00ef896b5b0e25f37e76ba523643c7",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40009",
+      "record_group_key": "gacha_data|40009",
+      "field_path": "gacha_name",
+      "jp": "5th Anniversaryガチャ",
+      "source_sha256": "0debbd582906773bb1e9414e2abbf357c34401f9456b0742b719beb52574f033",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b1157f45280a41685add7eb742f0b1742ca1a14cf5e85440af2eeac69981258",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40009",
+      "record_group_key": "gacha_data|40009",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍\n限定キャラ「ムイミ（リベレイター）」登場！期間中出現率UP！",
+      "source_sha256": "eacbbe7b6299a3ce1950cdb5df6ad75b9b556446381d7b133fdf42a13368c154",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40009,
+        "gacha_name": "5th Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1aa889722ff4da38fcfa871d513dafc061c5262b8c96a68a65fd02ececeafb27",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40009",
+      "record_group_key": "gacha_data|40009",
+      "field_path": "description_2",
+      "jp": "[3C404E]『10回引く』は[FFBB00,CE4F00]★2以上[-]1キャラ確定！\n対象キャラを仲間にする度に[FFBB00,CE4F00]対象メモピ270個[-]GET！[-]",
+      "source_sha256": "ff9b21a48b9fcfcaf0acfd44b228841f539452559bc52462f6804082c5fa439e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[-]"
+      ],
+      "context": {
+        "gacha_id": 40009,
+        "gacha_name": "5th Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca123bbf82202cd4ea0db462b01f496484853e63188f03f5280630c3f792661e",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40010",
+      "record_group_key": "gacha_data|40010",
+      "field_path": "gacha_name",
+      "jp": "5.5Year Anniversaryガチャ",
+      "source_sha256": "71505ee5fdc6a34de20fa2e6edbf13baa715e553a0589605150fed2a4300a7a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1fbf08a38169f49a6ace1c2e027ce307e8df463e3b1d9125929330d13ea0429a",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40010",
+      "record_group_key": "gacha_data|40010",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍\n限定「シノブ（サマー）」登場！期間中出現率UP！",
+      "source_sha256": "b46b1447d66254729428ab19d3db2d68b13e78863eddb1d381ba9e85893fb8bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40010,
+        "gacha_name": "5.5Year Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bdf4e7cbb850cc91c7087785e755dbe6324f844c42682adecc9c6fa564cd891c",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40011",
+      "record_group_key": "gacha_data|40011",
+      "field_path": "gacha_name",
+      "jp": "6th Anniversaryガチャ",
+      "source_sha256": "5a4a6add130dec8b8fd2500a1852fd8de0945cb6a0c386162252f6b9535c7ab3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c094265e84f6df819413f5ac05e1f2c704d03433406753f7b0161727fcdb523d",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40011",
+      "record_group_key": "gacha_data|40011",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍\n限定「ヒヨリ（アストラル）」登場！期間中出現率UP！",
+      "source_sha256": "d56fd8b423b27357e47ac0931ed6e5f6a3f4fbdfcc3c67b14eafebae43eb9549",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40011,
+        "gacha_name": "6th Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f6b3c2223c2731bf2f96fa986af0bcc32d25dc93c71dfc1d70e38946c9b306a",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40012",
+      "record_group_key": "gacha_data|40012",
+      "field_path": "gacha_name",
+      "jp": "6.5Year Anniversaryガチャ",
+      "source_sha256": "0f02e67564a779f466f399c159891d0ad07c5a4e0d4aed40234ae4a530874258",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "52e650c57d5fb7c32a84719c26f619dbe83eb50cb2c7bf0d1a82149b82525451",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40012",
+      "record_group_key": "gacha_data|40012",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍\n新キャラ「ホマレ（サマー）」登場！期間中出現率UP！",
+      "source_sha256": "863dd92ff736fb8d28efb507367ce985fecc2456339018c4c65a716bdca0a990",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40012,
+        "gacha_name": "6.5Year Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b61d4819ba75a42bf4502ed53d8213fc333b4a5aa335191fa11509685aaf72c2",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40012",
+      "record_group_key": "gacha_data|40012",
+      "field_path": "description_2",
+      "jp": "[3C404E]対象キャラが加入にする度に[FFBB00,CE4F00]対象メモピ200個[-]GET！[-]",
+      "source_sha256": "410c976e626827374be07d542cdd7cceda94dd5a7f6f8416f756db67e29ea796",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[-]"
+      ],
+      "context": {
+        "gacha_id": 40012,
+        "gacha_name": "6.5Year Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ffe73ad36ecf867f95706ff638989a6e18abf2db63542b70b630584585b05ff",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40013",
+      "record_group_key": "gacha_data|40013",
+      "field_path": "gacha_name",
+      "jp": "7th Anniversaryガチャ",
+      "source_sha256": "ce28e4336c788ccfc2812e27dc8c43f35d210bfd009a60fa82021684da6b49a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c855f56a98f44d856ddc8696e462cfc006631d9f9259d05566e116dfb1797b4",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40013",
+      "record_group_key": "gacha_data|40013",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍\n限定「クリスティーナ（アルファ）」登場！期間中出現率UP！",
+      "source_sha256": "d380456d1d1159408cfbfd4a0dbabe4033da78f6a78bd230cd9270950014a98d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40013,
+        "gacha_name": "7th Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4897dc80b6c2d8971a2f7a34df582ec163a9532042bacf4d7d175fef669ae72d",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40014",
+      "record_group_key": "gacha_data|40014",
+      "field_path": "gacha_name",
+      "jp": "7.5Year Anniversaryガチャ",
+      "source_sha256": "7b7ee3ec6de811721c355d5c3f0088030625748910d7163454ccbbc1a4d7b57c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f79626f39cbd6a64ed999f58d0895c6a7e4943bd8292fac43bb486e877c101e",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40014",
+      "record_group_key": "gacha_data|40014",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍\n新キャラ「ニノン（サマー）」登場！期間中出現率UP！",
+      "source_sha256": "7e41add29ac797e7e9afbffb9dcd2a13c638104509308349be3c25793c30e7f9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40014,
+        "gacha_name": "7.5Year Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73c5e4949236d8f2835a332038a04a1beb67065bc1a0c069c86240ce1a4141a4",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40015",
+      "record_group_key": "gacha_data|40015",
+      "field_path": "gacha_name",
+      "jp": "8th Anniversaryガチャ",
+      "source_sha256": "60e4336e4f823ec72f92fd7badf4a674dc43b84dd1baab4ca43d7ba39a482178",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40015
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95b71ccbdd1be79a7d3bf92552da6d2dd87e2ec9e4d517f9911e41f5f47892fc",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40015",
+      "record_group_key": "gacha_data|40015",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍\n限定「ネフィ＝ネラ（鬼面仏心）」登場！期間中出現率UP！",
+      "source_sha256": "7f57eee56511d3047bbbb703b492caccd0b35f7062e02c9aba328891cff3ad04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40015,
+        "gacha_name": "8th Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e1f5ecd7680427c35ffb0dd023610aeac81d84d5682e27c7ff61eba01eef9006",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40463",
+      "record_group_key": "gacha_data|40463",
+      "field_path": "gacha_name",
+      "jp": "8.5Year Anniversaryガチャ",
+      "source_sha256": "1e0daf344a847108ddb6835f7619b4fbcf4e382a407813641bc22df89af37c85",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40463
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "373e61c7cd4154885868dcfa6a140c35b82692c356f09102a930ace375de29ac",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=40463",
+      "record_group_key": "gacha_data|40463",
+      "field_path": "description",
+      "jp": "★3出現率2倍！新キャラ｢ヴァンピィ（サマー）｣登場！",
+      "source_sha256": "0e1bf20146e7125e83a312ff45d9f1fbd759390539c91fa9bb0dd3d7a4a0846e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 40463,
+        "gacha_name": "8.5Year Anniversaryガチャ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0490805ae18cee914df8cde251ecf660eae5059cf48d741ce898b61467c9c292",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50047",
+      "record_group_key": "gacha_data|50047",
+      "field_path": "description_sp",
+      "jp": "★3キャラ出現率2倍\n限定「ネネカ」出現！",
+      "source_sha256": "4d1f0d8332c4509fe28b059495cf4c33e88fc0a26706d7044f74be1c20a56b6b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50047,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description": "Double rates for 3★ characters!\nFeaturing the limited character Neneka!",
+          "gacha_name": "Princess Gala"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40004fa1d47534d87b85b22f8dd7a3f7ac34faaeba389d18162cd2b35ebf1165",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50079",
+      "record_group_key": "gacha_data|50079",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍！限定「コッコロ」登場！\n対象キャラを仲間にする度に対象メモピ100個GET！",
+      "source_sha256": "d1c5b35ed0405ca0658f02b8e56dff29adec68a5e978580b6a6471afc60c850e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50079,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cedbf07d3b1ebd80ee6ebafd5b8a23ff5ab9f7fbd0f4405a333ac5c6c91d8b01",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50079",
+      "record_group_key": "gacha_data|50079",
+      "field_path": "description_sp",
+      "jp": "★3キャラ出現率2倍\n限定「コッコロ」登場！",
+      "source_sha256": "552a7305298bb6d60da4354c44554bff57d164d170c2a54b690f5fb820f9bf3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50079,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "876c425aacc6ae41d48c1b5005b37675db22026273a3edd0ebdf8a8dd8cfde9c",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50084",
+      "record_group_key": "gacha_data|50084",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍！限定「ユイ」登場！\n対象キャラを仲間にする度に対象メモピ100個GET！",
+      "source_sha256": "6d5dc07846a84dd09ef17c5c4770822ca265b4c601fd0111562a7ef6ab76fd5b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50084,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4252b875cb5a2639d074ccc675ed76699c5a432221f31e9197ebb85bb244b9ee",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50084",
+      "record_group_key": "gacha_data|50084",
+      "field_path": "description_sp",
+      "jp": "★3キャラ出現率2倍\n限定「ユイ」登場！",
+      "source_sha256": "936f5d6735efc192dbcadbd0da78b4a55c9c3c263a6d1c568db4f1f54028764f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50084,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6e504f8a444c35ad1fa55f38256ebbddce7f1ba48927d56596b844b40f0ab0e",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50094",
+      "record_group_key": "gacha_data|50094",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍！限定「ラビリスタ」登場！\n対象キャラを仲間にする度に対象メモピ100個GET！",
+      "source_sha256": "b67fd63f861252a75029b24f47d667288aa8fa21b7a45214b46e1faf4aa43a59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50094,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e61307fc7f41034b8686c958137ec75c07b2c9966abfdb332739ca8c073f590",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50094",
+      "record_group_key": "gacha_data|50094",
+      "field_path": "description_sp",
+      "jp": "★3キャラ出現率2倍\n限定「ラビリスタ」登場！",
+      "source_sha256": "5a766799bdd83357fef7c1b8e9cb923b470b584ada8b9e01420d898180041591",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50094,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "39ac5a383e5315cb02f2f25eddc0394fd12ed76fb4950b0a999b3bf6e86241d7",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50108",
+      "record_group_key": "gacha_data|50108",
+      "field_path": "pick_up_chara_text",
+      "jp": "ヒヨリ（プリンセス）\nラビリスタ\nユイ（プリンセス）\nコッコロ（プリンセス）\nペコリーヌ（プリンセス）\nネネカ\nムイミ\nクリスティーナ",
+      "source_sha256": "233c976e440385560a693cbcb921467fa846df46570ddd59899874b99ac15eeb",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50108,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b40d855f379b3b3966bc863e00f3c00f6f31249cf19590ef9ddc5c6ca9af3b3f",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50108",
+      "record_group_key": "gacha_data|50108",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍！限定「ヒヨリ」登場！\n対象キャラを仲間にする度に対象メモピ100個GET！",
+      "source_sha256": "b76397a46cdeaedefc1a979585ab98e1fe168d9b6c219b7fa2633a2ad77dde4a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50108,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e57d51ecf89801dc1a75249f88e109b5bb8ab7db81131b7ebc1144aa9504de9",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50108",
+      "record_group_key": "gacha_data|50108",
+      "field_path": "description_sp",
+      "jp": "★3キャラ出現率2倍\n限定「ヒヨリ」登場！",
+      "source_sha256": "50b3bd2790de1ae703c19ea7b682f383e9485a7ec758596f825a2c3564a3579c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50108,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1f37ddd8d72bfd366103294106f20245e23f76af5d1d6bd0459f2ec79a90282",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50119",
+      "record_group_key": "gacha_data|50119",
+      "field_path": "pick_up_chara_text",
+      "jp": "キャル（プリンセス）\nヒヨリ（プリンセス）\nラビリスタ\nユイ（プリンセス）\nコッコロ（プリンセス）\nペコリーヌ（プリンセス）\nネネカ\nムイミ\nクリスティーナ",
+      "source_sha256": "3ca3abd8284065c580ba7a32d8e4a61a9ce57f11c4c8ebdf886913c5f42ef83b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50119,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "description": "Double rates for 3★ characters! Featuring the limited character Kyaru!\nGet a bonus 100 Memory Shards for each eligible character drawn!",
+          "gacha_name": "Princess Gala",
+          "description_sp": "Double rates for 3★ characters!\nFeaturing the limited character Kyaru!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7157bb20a87f62f941b88582114153728664967cf36a4329011bec79adaed5d7",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50129",
+      "record_group_key": "gacha_data|50129",
+      "field_path": "pick_up_chara_text",
+      "jp": "クリスティーナ\nキャル（プリンセス）\nヒヨリ（プリンセス）\nラビリスタ\nユイ（プリンセス）\nコッコロ（プリンセス）\nペコリーヌ（プリンセス）\nネネカ\nムイミ",
+      "source_sha256": "bb0895267c57b7baebc31037a8656dbe1ab623c2cbcb509e7f94050e073a9857",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50129,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala",
+          "description_sp": "2x draw rate for 3★ characters!\nIncreased rates for limited character Christina!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5527fab7458535f61256046d9708ea6b8548563423f9dc9cf2025a5fd1067750",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50129",
+      "record_group_key": "gacha_data|50129",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍！限定「クリスティーナ」出現率UP！\n対象キャラを仲間にする度に対象メモピ100個GET！",
+      "source_sha256": "37fed19bfd5128bcf9fbb98c9e9df9594541b69922cfa2d7f582e5536039dacd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50129,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala",
+          "description_sp": "2x draw rate for 3★ characters!\nIncreased rates for limited character Christina!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc536f55098dca7012623bb75c13be9df8fab16947f71c954c04840b8004a7ab",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50140",
+      "record_group_key": "gacha_data|50140",
+      "field_path": "pick_up_chara_text",
+      "jp": "レイ（プリンセス）\nキャル（プリンセス）\nヒヨリ（プリンセス）\nラビリスタ\nユイ（プリンセス）\nコッコロ（プリンセス）\nペコリーヌ（プリンセス）\nネネカ\nムイミ\nクリスティーナ",
+      "source_sha256": "2ef7d28cfb0e12735bf4de1991a14cf761579e156e9680b220093652f85ade9f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50140,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala",
+          "description_sp": "2x draw rate for 3★ characters!\nIncreased rates for limited character Rei!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "88d3ce4253722cb1a065b72696b8b4b7a39336ac78551edb69cdcc568a35b954",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=50140",
+      "record_group_key": "gacha_data|50140",
+      "field_path": "description",
+      "jp": "★3キャラ出現率2倍！限定「レイ」登場！\n対象キャラを仲間にする度に対象メモピ100個GET！",
+      "source_sha256": "731e677213e85cf7ce3d2e157f78c84b96fabcbfff486901be5928401c74a0f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_id": 50140,
+        "gacha_name": "プリンセスフェス",
+        "sibling_en": {
+          "description_2": "[3C404E]A [FFBB00,CE4F00]2★ or higher[-] character is guaranteed with each 10x draw!\nAlready recruited characters will be converted to Divine Amulets.[-]",
+          "gacha_name": "Princess Gala",
+          "description_sp": "2x draw rate for 3★ characters!\nIncreased rates for limited character Rei!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

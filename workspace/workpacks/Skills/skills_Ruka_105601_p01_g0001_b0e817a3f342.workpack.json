@@ -1,0 +1,198 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ruka_105601_p01_g0001_b0e817a3f342",
+  "generation_id": "g0001",
+  "binding_sha256": "b0e817a3f342abd35e26c4c2ccce242fe93c3e9259c323a8655d7e26266a2cf4",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 105601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "1ee4d9d30e8669e417a3863ddf69e71d9306286c6b6404bb4a5acf6abf086d4f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1056001",
+      "record_group_key": "skill_data|skill_id=1056001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を大ダウンさせる。",
+      "source_sha256": "581f70620e4fb585cb8d412c554e7754870d66fddd17198c1fef1e0c742d36a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1056001,
+        "name": "零の太刀・水月鏡花",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルカ",
+        "unit_name_en": "Ruka",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Origin Strike: Severing Moon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "040330cec22d86d6d9cd35e01904264df78482c3f80764563de29f4f0fffec80",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1056002",
+      "record_group_key": "skill_data|skill_id=1056002",
+      "field_path": "description",
+      "jp": "【挑発】敵全体を挑発する。挑発後のモーション中に攻撃を受けた場合、前方範囲内の敵に物理中ダメージを与え、小さく吹き飛ばす。",
+      "source_sha256": "f7302740a415a7822855024193e0ada618d759cf0f90e1a17ba4894bf1cdfcaa",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1056002,
+        "name": "一の太刀・雫薙ぎ",
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルカ",
+        "unit_name_en": "Ruka",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "First Strike: Reticence"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71a98e87ecf5ff9fe6123cd46cb95af70ab7e1f844f7dbb57391e833bf38f624",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1056003",
+      "record_group_key": "skill_data|skill_id=1056003",
+      "field_path": "description",
+      "jp": "自分のＨＰを中回復、物理防御力を中アップする。",
+      "source_sha256": "a0388a4831e2d994cda87a440929d44a38c4005d6180333525873a979c1c84b3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1056003,
+        "name": "海内無双の型",
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルカ",
+        "unit_name_en": "Ruka",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Peerless Stance"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9385199cf8c4d49aad153f12ec6003d3a7416e0eee699894fa237d711e694a8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1056011",
+      "record_group_key": "skill_data|skill_id=1056011",
+      "field_path": "name",
+      "jp": "極の太刀・止水龍吟の哮り",
+      "source_sha256": "2b93b1ba319da7dc2c8ea5dc344cd2253d1eb1b7bb20405e26a083d5a51e5d3c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1056011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ルカ",
+        "unit_name_en": "Ruka",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "959f2b5c83d2c9fb501e4faef3ccce36934887c1192d6fba5d711b423f06b3ad",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1056011",
+      "record_group_key": "skill_data|skill_id=1056011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、物理防御力を特大ダウンさせる。自分に【絶海の型】（上限１）を付与する。【絶海の型】付与中に１回ダメージを受けると【絶海の型】を消費してダメージを無効化し、同時に敵に物理特大ダメージを与える。このスキルによるダメージは必ずクリティカルする。",
+      "source_sha256": "090a01b002ccf7176009f67410cb1a52e25946eff5f8be64d788bc7483e4f3d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1056011,
+        "name": "極の太刀・止水龍吟の哮り",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルカ",
+        "unit_name_en": "Ruka",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b54a3d644c2c48f20c12b79e84203e1909520f7efa41e666ab6c43e05f8ac93",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1056012",
+      "record_group_key": "skill_data|skill_id=1056012",
+      "field_path": "description",
+      "jp": "【挑発】敵全体を挑発する。挑発後のモーション中に攻撃を受けた場合、前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせ、小さく吹き飛ばす。",
+      "source_sha256": "1f852ad4bda1aa63c36034d3127ff2cfd4607d6a4744be766d90053b34dd20e2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1056012,
+        "name": "一の太刀・雫薙ぎ+",
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルカ",
+        "unit_name_en": "Ruka",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "First Strike: Reticence+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

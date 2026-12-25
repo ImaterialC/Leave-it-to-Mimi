@@ -1,0 +1,928 @@
+{
+  "schema_version": 4,
+  "workpack_id": "battlepass_BattlePass_p01_g0003_657ae17df3ef",
+  "generation_id": "g0003",
+  "binding_sha256": "657ae17df3ef165fc9fad8cacef875252b3900c664e8045bc7a505919b8ea2c4",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "BattlePass",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "49b5d974e959196f020d61851c47d34de80d750b1d3ba7fee7fd12c6ec3fa789",
+      "source_table": "season_pack",
+      "record_key": "id=208",
+      "record_group_key": "season_pack|208",
+      "field_path": "receive_text",
+      "jp": "30日間 キャンペーンパック",
+      "source_sha256": "71c2137f58e674839fbf3c30fe54c6f72e6128ebbdf06a428f37b18a7597f9ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 208
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5987ae3cfaef69b265550988cb68393bd1f9c85754849f2440fa29d85c558d3f",
+      "source_table": "season_pack_overwrite",
+      "record_key": "season_pack_id=212",
+      "record_group_key": "season_pack_overwrite|212",
+      "field_path": "name",
+      "jp": "マンスリーテーマパック「深域クエスト」",
+      "source_sha256": "2b1ca97dc40f35f6139f025be1de71eb48198f077f11004e01b944d4cf6f336e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "season_pack_id": 212
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a6bf392344194196a045a2e8a9d0b8874ba94e589ecd68a32e715747f35ed81",
+      "source_table": "season_pack",
+      "record_key": "id=213",
+      "record_group_key": "season_pack|213",
+      "field_path": "receive_text",
+      "jp": "マンスリーテーマパック「究極錬成」",
+      "source_sha256": "f6c87d539d7ae08371334bbaca4f4e8fb85baa570362b7bf111f471964aee968",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 213
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46837222d8326b55b4e201b3b135892b9e604a5a5a618ede1f191bc10516de80",
+      "source_table": "season_pack",
+      "record_key": "id=218",
+      "record_group_key": "season_pack|218",
+      "field_path": "receive_text",
+      "jp": "マンスリーテーマパック「黎明界ラビリンス」",
+      "source_sha256": "928d307323f24e9cbf78780f4437e146d446fa179372901e4ced80187b6ec8fc",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 218
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e21282fbf6885f601d8ee0a870fc94a863731a25a24ddf7edaee37a2c2409c51",
+      "source_table": "season_pack",
+      "record_key": "id=237",
+      "record_group_key": "season_pack|237",
+      "field_path": "receive_text",
+      "jp": "マンスリーテーマパック「専用装備１」",
+      "source_sha256": "f36d8f8d8ebb97b5cbdb25d9d656b1eace2f83c0a3d5cd2d1e3341c367c5ad99",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 237
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4921a51d79d80173527552ad55a1e062581ea757db1d6643351a9643c72060bb",
+      "source_table": "season_pack",
+      "record_key": "id=254",
+      "record_group_key": "season_pack|254",
+      "field_path": "receive_text",
+      "jp": "マンスリーテーマパック「コネクトRANK」",
+      "source_sha256": "6c6985b0e6238ebc25f52bee45afa57418f36fbcb66b11454ee82e78eb9eeb7e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 254
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bbfd6df7f581772d474d03aeff65284fadde3ddeec8719bd18205fb3d8f2b4fb",
+      "source_table": "season_pack",
+      "record_key": "id=255",
+      "record_group_key": "season_pack|255",
+      "field_path": "receive_text",
+      "jp": "マンスリーテーマパック「追憶の戦域」アクセサリー交換セット",
+      "source_sha256": "1679b0df7043b23d247dbdfe464a4af152255b247ebf37b90515060e1628e296",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 255
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c0c516f7e77cc82da303662decf01da0031a795081e838b9a02e85a7ef87137e",
+      "source_table": "season_pack",
+      "record_key": "id=256",
+      "record_group_key": "season_pack|256",
+      "field_path": "receive_text",
+      "jp": "コネクトRANK強化応援スタミナパックA",
+      "source_sha256": "6676682d8b6f978dace449fe4944cadff86eb342863b1dda1d9bd51c1ee44cd2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 256
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b0f2440f05cf7d93b863cdb6b1b25027ae2099d63a453418350ba705fce537e",
+      "source_table": "season_pack",
+      "record_key": "id=257",
+      "record_group_key": "season_pack|257",
+      "field_path": "receive_text",
+      "jp": "コネクトRANK強化応援スタミナパックB",
+      "source_sha256": "c791b7b6a7477e8158584e19d0e4ae674b949071e13a2ef31fac3120f45b0156",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 257
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6dbd9e95f05692a52cfc71f64e09aa340f9477e0f838c2f59308319f5cc5bef2",
+      "source_table": "season_pack",
+      "record_key": "id=258",
+      "record_group_key": "season_pack|258",
+      "field_path": "receive_text",
+      "jp": "コネクトRANK強化応援スタミナパックC",
+      "source_sha256": "3e1b5e74159666b2d6b316e726db9964a88ec11296f34959ab4a4a3ca040df52",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 258
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7f65f292a3b89efc27ae99c5f757ee1005a3dfa9afa21805afbeb0ac88f3362",
+      "source_table": "season_pack",
+      "record_key": "id=290",
+      "record_group_key": "season_pack|290",
+      "field_path": "receive_text",
+      "jp": "第4部開幕記念 30日間スタミナ応援パック{1}日目のアイテムセット",
+      "source_sha256": "6db8339557bc8bbf29cac18ab0ee0e58d44ecefa4ae88206ff8257f9034379da",
+      "linked_entry_count": 1,
+      "placeholders": [
+        "{1}"
+      ],
+      "tags": [],
+      "context": {
+        "id": 290
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c05339b9dba4455f841b60d8ba64f76dd19e8e1dae606cb7d7cdfc882f88ac58",
+      "source_table": "battlepass_season",
+      "record_key": "season_id=26031",
+      "record_group_key": "battlepass_season|26031",
+      "field_path": "name",
+      "jp": "シーズンパス",
+      "source_sha256": "4c3a2612dd92fe9e6986066d47bb0fd851f63f85754178aa87d26e07b978513e",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "season_id": 26031
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54340fb31e3298796e525e5e7217dba39eef6dbfefcf2e9f8b625c4ff7efeacf",
+      "source_table": "battlepass_mission",
+      "record_key": "mission_id=260311020",
+      "record_group_key": "battlepass_mission|260311020",
+      "field_path": "description",
+      "jp": "究極錬成を5回行おう",
+      "source_sha256": "e80b2424bfcb1ba4ae368c659315102bfbe25d280fb101d845c661ab309336eb",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260311020
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef48ffbbe001575713320744bf244da5e107bda7587eec8db819921a98e2ce28",
+      "source_table": "battlepass_mission",
+      "record_key": "mission_id=260311021",
+      "record_group_key": "battlepass_mission|260311021",
+      "field_path": "description",
+      "jp": "究極錬成を10回行おう",
+      "source_sha256": "f077807b15831bdff3c69826db5e7b864a3126f4128304930745c265b6957c28",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260311021
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6d844c8114961c8f06d40a3ec159c6de4798440121656a574b06a88672d91865",
+      "source_table": "battlepass_mission",
+      "record_key": "mission_id=260311022",
+      "record_group_key": "battlepass_mission|260311022",
+      "field_path": "description",
+      "jp": "究極錬成を30回行おう",
+      "source_sha256": "82df19d1f2e70b3c62a74171ee65bb8c4211409683e86b8624e78727b37b415b",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260311022
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36cd2b1db40db27375df2cb91ad97e689b9c8711e032725e1e62d4a378c903e8",
+      "source_table": "battlepass_mission",
+      "record_key": "mission_id=260311023",
+      "record_group_key": "battlepass_mission|260311023",
+      "field_path": "description",
+      "jp": "究極錬成を50回行おう",
+      "source_sha256": "b7ed9f0e4cbf587578babe56d2316f421c070be6e0ae618a32c087bf54738f39",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260311023
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "246428d0272b29231d35fed2d6ccd4b10fce3aa9c4e1b193daf472ded525b1b9",
+      "source_table": "battlepass_mission",
+      "record_key": "mission_id=260311024",
+      "record_group_key": "battlepass_mission|260311024",
+      "field_path": "description",
+      "jp": "究極錬成を70回行おう",
+      "source_sha256": "88f7fa43f774f055a9c2f1eb30eef8f50ba56ca789366ec34fdcd4a822b4edf7",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260311024
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c62faf28093139ef4d429d84e543a59eda6b5e8a5ed5d9c60f0329c71ea2bfd7",
+      "source_table": "battlepass_mission",
+      "record_key": "mission_id=260311025",
+      "record_group_key": "battlepass_mission|260311025",
+      "field_path": "description",
+      "jp": "究極錬成を100回行おう",
+      "source_sha256": "16245ffeeb3d73f0bf48fa663e96eb47a16aa989b12266dc7c88b1101d9e3410",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260311025
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c787fa5053a835b9e260ddad89cb5b4adff0e9fe4d798754697b93ade04f7ba9",
+      "source_table": "battlepass_mission",
+      "record_key": "mission_id=260311026",
+      "record_group_key": "battlepass_mission|260311026",
+      "field_path": "description",
+      "jp": "コネクトRANKを合計10上げよう",
+      "source_sha256": "8a41653777d3bd1ec6165e77dae998464e59439d848c5fb6c6c9c08caebd6b05",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260311026
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8bee146ff321be4d1e036d5a853543bd64fa4e23ba50dbd6738a4fa47eb7dbb5",
+      "source_table": "battlepass_mission",
+      "record_key": "mission_id=260311027",
+      "record_group_key": "battlepass_mission|260311027",
+      "field_path": "description",
+      "jp": "キャラのレベルを合計で100上げよう",
+      "source_sha256": "d52fda05254a9df6fe65ff4a1e983202dd3d68529e302ff8275bde159a309a27",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260311027
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "921026b0412fbb826243edd7790f62417b34e59512d341d87e17ed3b5c313845",
+      "source_table": "battlepass_mission",
+      "record_key": "mission_id=260311028",
+      "record_group_key": "battlepass_mission|260311028",
+      "field_path": "description",
+      "jp": "キャラのレベルを合計で200上げよう",
+      "source_sha256": "802e6964fbc1b4ce72c94449ee198ad145e9206ad314b6b96d1dca52cf850b78",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260311028
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e068dcd0dfc1fc3c3d0e8c7b3eb7947b9c50839ff066616217f013aac0647344",
+      "source_table": "battlepass_mission",
+      "record_key": "mission_id=260311029",
+      "record_group_key": "battlepass_mission|260311029",
+      "field_path": "description",
+      "jp": "黎明界ラビリンスをスキップせずに5回クリアしよう",
+      "source_sha256": "485261872d8967b1b5a037f117ff904235ca44cd834e5bc5d0dc929904377456",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260311029
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "989fe3b692e9b8270fb8bd6435ecd18f6de59a126255da98c7368ff7ac2c8e6e",
+      "source_table": "battlepass_mission",
+      "record_key": "mission_id=260311030",
+      "record_group_key": "battlepass_mission|260311030",
+      "field_path": "description",
+      "jp": "黎明界ラビリンスをスキップせずに10回クリアしよう",
+      "source_sha256": "5f07192a5e8de4819ece7463758db62bfcddc93b6b899bea464f392f63921663",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260311030
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "345f334ab6ca0eb9d31dceb9f535a64802e6260a03f72a6c8e48955a467f1782",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312001",
+      "record_group_key": "battlepass_limited_mission|260312001",
+      "field_path": "description",
+      "jp": "ゲームに1回ログインしよう",
+      "source_sha256": "5532f7e55582ccd2b76b75903683d9f08f66fd4f6107808224ac0fa1d22acffe",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef8800a7cd0f3208614fc85bbb66b0dfdbbc4d4598932cd728e02f73f2f11c16",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312002",
+      "record_group_key": "battlepass_limited_mission|260312002",
+      "field_path": "description",
+      "jp": "スタミナを500消費しよう",
+      "source_sha256": "924903233c4ccfc8e2b83c98d058c051d3c59cd41ff3d974433bf0c1d0a83d16",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4ef679b4f4aea3f8846fc42e8c631d166b423d0a5d4a68e5542e1a7787b413d",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312003",
+      "record_group_key": "battlepass_limited_mission|260312003",
+      "field_path": "description",
+      "jp": "経験値クエストかマナクエストを合計4回クリアしよう",
+      "source_sha256": "f8c95a074fab781739362b53218da758bfa490a3ed3f355e66b58b6165a19887",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98f726b4646abf646bd7c663abbd7d9d03aab56acde11304dfc876ff4ba8868e",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312004",
+      "record_group_key": "battlepass_limited_mission|260312004",
+      "field_path": "description",
+      "jp": "メイン・イベント・サイドいずれかのクエストを10回クリアしよう",
+      "source_sha256": "857f173e595d75a3de39520b8a4a801168f303b228953d619607bd665281b2c8",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb4d090c6bad4b65a75fc1744a4bd0d99382f64ae671d2ca40fc2245963b311a",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312005",
+      "record_group_key": "battlepass_limited_mission|260312005",
+      "field_path": "description",
+      "jp": "深域クエストを10回クリアしよう",
+      "source_sha256": "1fa07a9dc1104dbe5bbe6c85bc99df5bee33f4d69c99bea3621d0346191c4157",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a387be66687f0a85728dc1575b08341ff42b6703d54930beebf6922512628528",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312006",
+      "record_group_key": "battlepass_limited_mission|260312006",
+      "field_path": "description",
+      "jp": "ゲームに合計5回ログインしよう",
+      "source_sha256": "777bf86c43d8a06ac92077dc5826d940a51b751d9615856cca39988ada5d6d13",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ea3d7bc45cd5703d87d4a1c42e07aa8053a657968006d87f5830da2778addf8",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312007",
+      "record_group_key": "battlepass_limited_mission|260312007",
+      "field_path": "description",
+      "jp": "スタミナを合計1000消費しよう",
+      "source_sha256": "9dc3a2913c030335c6f4f0b0f9e72c5809c7bcc15369da0674d141398ae97f97",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff9558392405208ca932434b27610a6dded16d200f6e5b84d123ebc7d1d563b3",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312008",
+      "record_group_key": "battlepass_limited_mission|260312008",
+      "field_path": "description",
+      "jp": "スタミナを合計3000消費しよう",
+      "source_sha256": "e0c982c6fa9ab61b7934f289a1b407b7db89d121072ffd90667cedde81aeebe4",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80613742edcb1be38f00cda74061fa9765ce0790e6a1dedbfb7d3c31edcb4440",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312009",
+      "record_group_key": "battlepass_limited_mission|260312009",
+      "field_path": "description",
+      "jp": "スタミナを合計5000消費しよう",
+      "source_sha256": "548b0bf24f08c9d7517d840a59bca12ac97592bb080d15f28f2f798c0f74204a",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e02098f1a30d527d4f28590e29e162dc538de352e9f9c7fb5995d8c1becd46d",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312010",
+      "record_group_key": "battlepass_limited_mission|260312010",
+      "field_path": "description",
+      "jp": "バトルアリーナかプリンセスアリーナで合計5回戦おう",
+      "source_sha256": "6b027398b0d176c5c86874d69b3c35e2a992cf1b03451786ebc06be5a309cea1",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3d52908480d3a265e7263a94f562bb08c807b252bfc02e03d3143a4aa44bb34",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312011",
+      "record_group_key": "battlepass_limited_mission|260312011",
+      "field_path": "description",
+      "jp": "バトルアリーナかプリンセスアリーナで合計10回戦おう",
+      "source_sha256": "facb42c6f66029f20672b9b39c76c29f49e33016a6f9460032c9d5296ca069e9",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27569d4da3f9cfa151b6f2eb42ff349dc8404e9caef2571686bc47c64ea360c1",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312012",
+      "record_group_key": "battlepass_limited_mission|260312012",
+      "field_path": "description",
+      "jp": "バトルアリーナかプリンセスアリーナで合計20回戦おう",
+      "source_sha256": "2d1f85b84026f2c8e5f0206cf882d2de7b60fa43f9ba4fd0e76b49763ef3e54f",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "284807d78275b313949cc730ca64f05fed41c93b4204486be2eca896c170987c",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312013",
+      "record_group_key": "battlepass_limited_mission|260312013",
+      "field_path": "description",
+      "jp": "深域クエストを50回クリアしよう",
+      "source_sha256": "934891322d517d82214f63fa596d75bf67d9f01d29cfe14bda53cbb18d6cfe2f",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3f834fa9af7bd5349d7db8129fae9807f7c2bb88820fb4c9073272aa23a57d0",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312014",
+      "record_group_key": "battlepass_limited_mission|260312014",
+      "field_path": "description",
+      "jp": "深域クエストを100回クリアしよう",
+      "source_sha256": "39a720e71bcb21eb829f7ae1d7c176d3f6870454756dc944e021a4f612efb922",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "097f8b81f26f85476a0b7974131e354bc379e91392d53307992f381a707509be",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312015",
+      "record_group_key": "battlepass_limited_mission|260312015",
+      "field_path": "description",
+      "jp": "深域クエストを250回クリアしよう",
+      "source_sha256": "aac6776bf55dd8ee3b55c92dda473bfe4d0e6d7df148508b260af1a40d47b68d",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312015
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e3834268d3869b86e3b5de62f91aa1661cd8c15d745ad8e1125017b41313e97",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312016",
+      "record_group_key": "battlepass_limited_mission|260312016",
+      "field_path": "description",
+      "jp": "黎明界ラビリンスをスキップせずに1回クリアしよう",
+      "source_sha256": "67e0fa9937b8849fa5cb796de7bad82e928aac9aa71f47d193aba4f79f143d65",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312016
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f1af37721a8ff03a3b353b7d56a33c36dcff4bb421d6f453008fef0be286dbd",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312017",
+      "record_group_key": "battlepass_limited_mission|260312017",
+      "field_path": "description",
+      "jp": "次元断層で1回勝利しよう（トレジャークエストは除く）",
+      "source_sha256": "43e1979a34282ffc2c46b22a4eca797ad7027ee9f2fed46947e9c81f8cda7b91",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312017
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "851493f948a555b696a8f19e8a84083541dfa914222050d807477d521797218c",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312018",
+      "record_group_key": "battlepass_limited_mission|260312018",
+      "field_path": "description",
+      "jp": "次元断層で5回勝利しよう（トレジャークエストは除く）",
+      "source_sha256": "0723ce8e09b0b8ccfdc7d3f4c430f759b8c1e4ffc605200728b5fe4f91b6231b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312018
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1737c3c87e5958cd4671163887cb4e30a403c662d9220572e3545d26f0b5a30",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312019",
+      "record_group_key": "battlepass_limited_mission|260312019",
+      "field_path": "description",
+      "jp": "次元断層で10回勝利しよう（トレジャークエストは除く）",
+      "source_sha256": "03a8f3b4f8ad79d6d1bf2bcb76a66134a50146800081006d957ec81ce8ca95aa",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312019
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5e50e17887c0878725e99d07a1d470e1e43965790f8f8262b50da18b1d705e6",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312020",
+      "record_group_key": "battlepass_limited_mission|260312020",
+      "field_path": "description",
+      "jp": "次元断層で15回勝利しよう（トレジャークエストは除く）",
+      "source_sha256": "23356495d17b3d61a3117d753c117372e8de3d45b893a1e0985bd89c68e23999",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312020
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8896edade8ee23fad2a1c610a60ccb46226298817b610b24e1963cc532cf1e5a",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312021",
+      "record_group_key": "battlepass_limited_mission|260312021",
+      "field_path": "description",
+      "jp": "次元断層で20回勝利しよう（トレジャークエストは除く）",
+      "source_sha256": "4e55946a2d995b3cbdef0d3df4d21cb153882b7a4fd1e39d500e0af8bed5fa6f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312021
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ec75ffbb36e12624c9b77296d274941cda4adfdb853681b36d51dc59f2e9687",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312022",
+      "record_group_key": "battlepass_limited_mission|260312022",
+      "field_path": "description",
+      "jp": "次元断層で25回勝利しよう（トレジャークエストは除く）",
+      "source_sha256": "c24a1ac9700cf86ddde6f08cd263ff5ede5a4a263cab26ade48e89f43a885c2e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312022
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "74d766b49274a1d3d85f489951d95e0ed79a7bf9c93a926cff0b66fdc1903c16",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312023",
+      "record_group_key": "battlepass_limited_mission|260312023",
+      "field_path": "description",
+      "jp": "クランバトルに合計3回挑戦しよう",
+      "source_sha256": "dcb67b5d6d0018a01428a7da31760945b8bfaf63043919a2af49436bfaccf7a2",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312023
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "440201cafad51751d5a69d4205de6a742ee42337f8cc4417718fbef0dd39e7f2",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312024",
+      "record_group_key": "battlepass_limited_mission|260312024",
+      "field_path": "description",
+      "jp": "クランバトルに合計6回挑戦しよう",
+      "source_sha256": "d6a1456094755f81fea64a0c369246075f569217065cfc3cc8a2b68e08d50f8e",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312024
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce0d76138bc2c0f2383fea15e5ab4f275e7564fe93c0901c793b1dd4673b0621",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312025",
+      "record_group_key": "battlepass_limited_mission|260312025",
+      "field_path": "description",
+      "jp": "クランバトルに合計9回挑戦しよう",
+      "source_sha256": "5a1a87182742bcc3ed834d46e22ce8bdf1e8cc33850d766e79e386a53045df4a",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312025
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a624019c821c52cdd47f98b272bb1fe5410a49ac6b83486a481704429296f0c2",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312026",
+      "record_group_key": "battlepass_limited_mission|260312026",
+      "field_path": "description",
+      "jp": "クランバトルに合計12回挑戦しよう",
+      "source_sha256": "2513039fcc966aa9f2720fd2fae2966130405a062b15d215ae2d632843f48872",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312026
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb761d2242a6cf0788e135e18e34b26de5c3e42028a5d8e49b566824e94ea507",
+      "source_table": "battlepass_limited_mission",
+      "record_key": "mission_id=260312027",
+      "record_group_key": "battlepass_limited_mission|260312027",
+      "field_path": "description",
+      "jp": "クランバトルに合計15回挑戦しよう",
+      "source_sha256": "007e055f949580dfe621a6f9cdf4eb41f6feb7b235640b444bb451157c86aa6c",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 260312027
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

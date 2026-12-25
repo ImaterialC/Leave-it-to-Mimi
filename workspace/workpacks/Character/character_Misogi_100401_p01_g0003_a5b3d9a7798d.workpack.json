@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Misogi_100401_p01_g0003_a5b3d9a7798d",
+  "generation_id": "g0003",
+  "binding_sha256": "a5b3d9a7798d084025cb42b96f1c2deca3485ed01b7f4af71b074da85a758434",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 100401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "2e08ce2f7b27f27d95460246f566869cc27303b6b5c44f68df1f1345a9fc30b7",
+      "source_table": "unit_background",
+      "record_key": "unit_id=100401",
+      "record_group_key": "unit_background|unit_id=100401",
+      "field_path": "unit_name",
+      "jp": "穂高 みそぎ",
+      "source_sha256": "37dede3797e48c0e93f98cf7e280f6855bd6919d4debbc42214ac882398df165",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100401,
+        "bg_id": 500140,
+        "unit_name_jp": "ミソギ",
+        "unit_name_en": "Misogi",
+        "sibling_en": {
+          "bg_name": "Prano Plains"
+        }
+      },
+      "prior_en": "Misogi Hodaka",
+      "validation_errors": [
+        "fix_name: ambiguous or unknown name"
+      ],
+      "en": ""
+    }
+  ]
+}

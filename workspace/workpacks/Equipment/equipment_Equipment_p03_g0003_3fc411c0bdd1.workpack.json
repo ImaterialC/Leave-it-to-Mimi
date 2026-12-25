@@ -1,0 +1,951 @@
+{
+  "schema_version": 4,
+  "workpack_id": "equipment_Equipment_p03_g0003_3fc411c0bdd1",
+  "generation_id": "g0003",
+  "binding_sha256": "3fc411c0bdd142836fa94c82e747b05530861d1dfd45a817ef50cf41f231a176",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Equipment",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "966be049fba2c602d00542cc03bc54405a0a3c01bf9cc263c250ac26e0f73c96",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106313",
+      "record_group_key": "equipment_data|106313",
+      "field_path": "equipment_name",
+      "jp": "桜花の八重鎧",
+      "source_sha256": "d5c009cb407e071d6277f1e640888dc5ea0ef51e6d6e6da5b59ae8d99d0cd5ef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106313
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ec2a6f6a1fc1e5bad93e9c87fc50013a81e58ba89f936090ac3b1579271e5be",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106313",
+      "record_group_key": "equipment_data|106313",
+      "field_path": "description",
+      "jp": "春の息吹を封じた特殊な板金で作ら\nれた大鎧。刻まれた桜の文様が身代\nわりとなり散ることで与えられた傷\nを無効化するという。",
+      "source_sha256": "f004fcf2fd4df39bfd155b25a5459438a0bd3e44ec50487920a925bd77bb53b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106313,
+        "equipment_name": "桜花の八重鎧"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "425ad5f4c90186651c53df02406c3def943442c94ee246ec82a58a6beb9e5987",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106341",
+      "record_group_key": "equipment_data|106341",
+      "field_path": "equipment_name",
+      "jp": "ピンクコーラルドレス",
+      "source_sha256": "f567a74fa2fa56a495f88992bc6524c54b5481bebb22a7453c888ec700039a1d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106341
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "75b0b3e0de1537f2548d6bb3d3a624fe3ede621cd88686932234bd348e425beb",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106341",
+      "record_group_key": "equipment_data|106341",
+      "field_path": "description",
+      "jp": "果てなる海より稀に漂着する僅かな\n珊瑚片を丹念に集め織り込んだドレ\nス。海神の愛したその鮮やかな色は\n纏う者を万難から遠ざけるという。",
+      "source_sha256": "8f73723decffcebd543194aaa10fcacfa0d8d487b8512a46bdf50015eea444b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106341,
+        "equipment_name": "ピンクコーラルドレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "957d1e009d6b4449487bd73639ff6ec229fc45d09d68942873da739cc1a53de0",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106342",
+      "record_group_key": "equipment_data|106342",
+      "field_path": "equipment_name",
+      "jp": "ファンシーマカロンドレス",
+      "source_sha256": "eaecb5748d05d53e3c6f3c4df76e0294dd7e5d22a7e0b47dc934649db10f6020",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106342
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6aa5c9d6b301f33a498fd68ca404f990ebb8612efc1caea0d4eea802b63a8c0a",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106342",
+      "record_group_key": "equipment_data|106342",
+      "field_path": "description",
+      "jp": "お菓子の国秘伝の守護魔法を込めた\nマカロンで作られたドレス。一粒ず\nつ異なる魔力が込められており、あ\nらゆる攻撃を防ぐことができる。",
+      "source_sha256": "92ea664cc50b1732d3593881f7c35445cf9b5d2b0fb484ab5656deade1d9e4d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106342,
+        "equipment_name": "ファンシーマカロンドレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f8294154c69c82a02991cf2b99365df76a3926103ca067968cd359f0dbe5eab",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106343",
+      "record_group_key": "equipment_data|106343",
+      "field_path": "equipment_name",
+      "jp": "薄紅桜花の聖衣",
+      "source_sha256": "fac7a63cc4b5a59889eb1dcc3e1cd03b08a9cb78bb49b831205abe531909f981",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106343
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "073673129445314800f6893acc3629d46b0aad0e67df333d908cde395d189993",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106343",
+      "record_group_key": "equipment_data|106343",
+      "field_path": "description",
+      "jp": "春の神々に感謝の踊りを奉納する際\nに踊り子たちが着ていた神聖な衣。\n散りばめられた桜の花弁の装飾が、\n装備者の身体能力を引き上げる。",
+      "source_sha256": "bf7d21e52a64345efa2e653a7444898d745a152c045115f54d320f6be2683567",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106343,
+        "equipment_name": "薄紅桜花の聖衣"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83491532b15a6f055e86fb4251204d158c22c1a00fc9d871102d9eb31a1ba8f3",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106371",
+      "record_group_key": "equipment_data|106371",
+      "field_path": "equipment_name",
+      "jp": "黒瑪瑙の祈装衣",
+      "source_sha256": "f48bb5650f73b6c84a13cda105750acb7c3eaf389b621ce335749fbb8467ec19",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106371
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "32d2ff5b38320882866a2bba98a48bea73f74b8855bfd426d8d3b46b2414bf37",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106371",
+      "record_group_key": "equipment_data|106371",
+      "field_path": "description",
+      "jp": "月明かりすら届かぬ地の奥から掘り\n出された黒瑪瑙をちりばめた黒衣。\n煌きの代わりに振りまかれる漆黒は\nあらゆる危難から纏う者を隠す。",
+      "source_sha256": "7ec75dbf5b0ec2d3c4a635aa0302a4ce194e696d3d81deb2421c991f8fa28a33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106371,
+        "equipment_name": "黒瑪瑙の祈装衣"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2da14dac0b6c046f8947cce6eebe5bb1a0d4355c65109413fa1bc8984f3dce89",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106372",
+      "record_group_key": "equipment_data|106372",
+      "field_path": "equipment_name",
+      "jp": "マジックパンケーキローブ",
+      "source_sha256": "53b2cce7745aca1c065f44b48cdcf57ce5fb527b5d87ea4a65fe605c035286e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106372
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53e4de9a8050f43ef0e58306d60ee2dcb370614947b906669de03377f1837ed9",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106372",
+      "record_group_key": "equipment_data|106372",
+      "field_path": "description",
+      "jp": "お菓子の国で神事に用いられる、巨\n大なパンケーキの法衣。魔法のバタ\nーが発する優しい香りは魔除けの効\n果があり、装備者を厄災から護る。",
+      "source_sha256": "3438ed31bebad6ce6a81c53a66a83d106af6db7572890b821193b013f6780a8f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106372,
+        "equipment_name": "マジックパンケーキローブ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4d493d56845a8771df88fd860b450dcc2692436e57956055a5715e69aff9cc7",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106373",
+      "record_group_key": "equipment_data|106373",
+      "field_path": "equipment_name",
+      "jp": "白雪桜の魔装",
+      "source_sha256": "3037ef0cb530eb185b60b2aae7484a361e77e39cc8c6f6f26cc9ff11c4552df0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106373
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1971354bcc65df21a4a66dcca0343303f8e914c1ce53002ea195ff71aae7454c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106373",
+      "record_group_key": "equipment_data|106373",
+      "field_path": "description",
+      "jp": "冬に咲く伝説の桜の花弁を刺繍した\n特別なローブ。ローブ全体に花弁で\nできた魔法陣が配され、装備者に尽\nきぬ魔力を与えるという。",
+      "source_sha256": "197e17800320955cd504d02486650b6c2340e4cd7949e413b300d2f14b56bdc7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106373,
+        "equipment_name": "白雪桜の魔装"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95cd64fa2b170cd82fa0d2bb1659b5302593308d2301541c739a6aa3432e92bc",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106401",
+      "record_group_key": "equipment_data|106401",
+      "field_path": "equipment_name",
+      "jp": "アイオライトシールド",
+      "source_sha256": "b57a2b6ca8d4f7a37bfb435652eeb2cf19c7ae96b2937229127b2b6f47f0cfff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b97b2c04655b185fb94f65df003b4534c863cfb266d5fff1f8e8fb739845413d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106401",
+      "record_group_key": "equipment_data|106401",
+      "field_path": "description",
+      "jp": "巨大なアイオライトの結晶から作ら\nれた円盾。その硬度は物理的なもの\nから魔法的なものまであらゆる苦境\nから装備者を護る。",
+      "source_sha256": "ec8b9a223b0a12fefc5479123f32fe710bf655f15f12b61f19ef82b9c1a1d0fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106401,
+        "equipment_name": "アイオライトシールド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e9c7dd7e0b72311a96a65de139211055470f086ba5a98ec381dcf276ea06a8f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106431",
+      "record_group_key": "equipment_data|106431",
+      "field_path": "equipment_name",
+      "jp": "チョコミントアイスヒール",
+      "source_sha256": "ac2df6b826edb11bc3728a12edf9b31a067db958940f1fba5b488897ca7a2384",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106431
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62b549c35ef9ab9bd92527b61913f44e322352ae22e6a53558c2947379cdc268",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106431",
+      "record_group_key": "equipment_data|106431",
+      "field_path": "description",
+      "jp": "お菓子の国に伝わる永遠に溶けない\n氷を素材に作られた靴。青みを帯び\nた特有の色合いは見る者を惑わせ、\n神すら魅了する力があるという。",
+      "source_sha256": "51ebbd2db7066312e0037fa1baba3b9fefa0eb41799908de3462bb639e7f7cd8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106431,
+        "equipment_name": "チョコミントアイスヒール"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8590e571ecd7d61326c35826ae9dd346866b35d566344dfea1ccd745bffcde79",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106461",
+      "record_group_key": "equipment_data|106461",
+      "field_path": "equipment_name",
+      "jp": "ムーンクリスタルヒール",
+      "source_sha256": "a4391175a978eb07cb05d6047cfafae353a2930c49f5342ca97387dac5b39d13",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106461
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3737c63364ef7733692a16a5ac45d64d312d802019864626013b208f930e1203",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106461",
+      "record_group_key": "equipment_data|106461",
+      "field_path": "description",
+      "jp": "妖精が女神のためにあつらえたとい\nわれる靴。月の光を浴び続け自ら光\nを放つようになった水晶を素材とし\n光と共に踊るように災厄をかわす。",
+      "source_sha256": "22b07033b99fdf03c46956b7cb28b1e5bc869d4fe7dad558bd3fe640b73bdcb7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106461,
+        "equipment_name": "ムーンクリスタルヒール"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ffc27d31ae1dc502b7c8024bbf2d2058d3892ff6096254bfb37cc5ffb3c7819d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106462",
+      "record_group_key": "equipment_data|106462",
+      "field_path": "equipment_name",
+      "jp": "桜吹雪の編上靴",
+      "source_sha256": "3de6216056772bf2c9f65fd964ec1d8461d04d88752cd412f9d00c723f0f3b66",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106462
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "777697ce6bb78cf021cd033449282a88aef4664ee56d64f61e29ccf53c81583c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106462",
+      "record_group_key": "equipment_data|106462",
+      "field_path": "description",
+      "jp": "悠久の時を超えてもなお枯れぬ桜の\n木より作られたサンダル。大地と装\n備者を魔法的に繋ぐことでその生命\n力を飛躍的に高める。",
+      "source_sha256": "bbeb516702cd7419ee2df1fd4b01e43d9eff5a461833abec6fd2f8afa9a1bb89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106462,
+        "equipment_name": "桜吹雪の編上靴"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7361efae05f4b71369a850762d5cc95b5affe307c4fc006e3f580aace5972ff3",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106491",
+      "record_group_key": "equipment_data|106491",
+      "field_path": "equipment_name",
+      "jp": "不散桜の鍔広帽",
+      "source_sha256": "5fddd9bb2428e2510da078305942fe6ce933ce636320c16bbdcbfc74b2f149ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106491
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb0e77037c40328e5255f2ea66b392881fdf65574f4ba8784957cee3c09dbea5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106491",
+      "record_group_key": "equipment_data|106491",
+      "field_path": "description",
+      "jp": "常春の妖精郷に咲くという散らぬ桜\nの花弁を編み込んだ、鍔広帽。装備\n者に妖精王の加護を与え目にも留ま\nらぬ一撃を見舞う。",
+      "source_sha256": "a572b132dd97b8d8a880ce5d3c2f5bbfab597aaaef4afc03e61c7b1c78ad009f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106491,
+        "equipment_name": "不散桜の鍔広帽"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3efa9046586920159ecc36b1129a393d6f4bcd3a402b0e73edb2f826b1a81149",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106521",
+      "record_group_key": "equipment_data|106521",
+      "field_path": "equipment_name",
+      "jp": "シーツタルトベレー",
+      "source_sha256": "c9fe1ae412a2d3ab76099bc4b3213be94feb6633157a04c87cd6e4aefbfef882",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106521
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a70e49cff6c674a526b35f449d49260a3f17c1cc5b5b7ffe10552988a9f10bf",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106521",
+      "record_group_key": "equipment_data|106521",
+      "field_path": "description",
+      "jp": "お菓子の国で祭事に用いられる魔法\nのタルトで作られた帽子。周囲に漂\nう焼きたての香りが創造力を向上さ\nせ、魔力を劇的に高める力を持つ。",
+      "source_sha256": "8039c48a70e26ec4f28342992f5b45c44a7b5fd22db1040229c1828c9bef7c7e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106521,
+        "equipment_name": "シーツタルトベレー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5e5f1fb589bc0e499468eb38ee9549dcc91509c278704f5189e8e5ca6688d54",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106551",
+      "record_group_key": "equipment_data|106551",
+      "field_path": "equipment_name",
+      "jp": "神紅輪ルビーローズ",
+      "source_sha256": "c5cbad7867174a4145bdb84437673d42075eba4f2ac7e7f97f4760dcf7a6ec83",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106551
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a38a79b70829e0dc58e5d559763fdcce596ced44d516939de1f9f4cbac3ecdc0",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106551",
+      "record_group_key": "equipment_data|106551",
+      "field_path": "description",
+      "jp": "情熱を司るルビーの薔薇が施された\n指輪。戦神の力を宿しており、万の\n軍勢を薙ぎ払う絶対的な力と、邪神\nの恐怖すら振り払う勇気を授ける。",
+      "source_sha256": "d2e68696812a42a816604955fc5d73ced70fcc2dc8fb9ff9a197f10bab1f6df9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106551,
+        "equipment_name": "神紅輪ルビーローズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "866ed7187904918062092129a981c3a51dca1becb04cae8f90c70294c9889de4",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106552",
+      "record_group_key": "equipment_data|106552",
+      "field_path": "equipment_name",
+      "jp": "ポップコーンネックレス",
+      "source_sha256": "0ddaab8fc42d3125f582047dbd3f0d8111fb0514a30b831d386728de035bc98b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106552
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40dd60f747973c2152449ed6dd20629b42019773b808c425578c308b5d5055b4",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106552",
+      "record_group_key": "equipment_data|106552",
+      "field_path": "description",
+      "jp": "お菓子の国王家に伝わる宝石の如く\n輝きを放つポップコーンの首飾り。\n一粒一粒から放たれる香りが装備者\nの食欲と闘争本能に火をつける。",
+      "source_sha256": "b7e1c9de20ecc321f264e177d219fd27c97535b53d75a77b46e83ef1f24e6411",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106552,
+        "equipment_name": "ポップコーンネックレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d2bf50f5c0818e6bb3c5888c24955ad8769503c069f9ae874aa4276a9b67f8db",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106553",
+      "record_group_key": "equipment_data|106553",
+      "field_path": "equipment_name",
+      "jp": "獄天の耳飾り",
+      "source_sha256": "577d19fb4d1148b345828195b9a63ff29630f5e727c909d8114036597e42e68d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106553
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3abeae50a7907a9f665cf4c9ac8343c8421f98a5af1374e46ae0cd1030203a8",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106553",
+      "record_group_key": "equipment_data|106553",
+      "field_path": "description",
+      "jp": "万物を枯死させんばかりの炎天を封\nじ込めた耳飾り。永遠に続く勝利へ\nの渇望とひきかえに、全てを打ち滅\nぼす力を装備者に与える。",
+      "source_sha256": "2d28d6ee99c5f124f5ba01cbb22d67590fcaeaa68cfaad25e2a673c818478017",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106553,
+        "equipment_name": "獄天の耳飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6d991bff4885dc35450cefd4d983764dffc83e13c78bedeacf80e022ab399fc8",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106581",
+      "record_group_key": "equipment_data|106581",
+      "field_path": "equipment_name",
+      "jp": "常盤の緑環",
+      "source_sha256": "e8371134a3a77bc96518b567481151cb37f9d276a763078e4333be9cd5248920",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106581
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "537fa7115bd9fa8dabd239848312b9d0e13f85cc72efd768b53e583d59c3f553",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106581",
+      "record_group_key": "equipment_data|106581",
+      "field_path": "description",
+      "jp": "古き神樹の園の緑葉を象った指輪。\n常盤の緑葉が如きエメラルドの輝き\nは身に着けた者へ無窮の旅路を支え\nる幸運と強健の加護を授ける。",
+      "source_sha256": "ba0aab5b95820d6f4b3eddd3412042190f304640419f58992881f49aa7e11e04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106581,
+        "equipment_name": "常盤の緑環"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9bfdafc302d4c5081a601e1272800ee0e820db225a9fd305a0d12af9a434ed9",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106582",
+      "record_group_key": "equipment_data|106582",
+      "field_path": "equipment_name",
+      "jp": "マカロンペンダント",
+      "source_sha256": "0ba6caaa2c331157424546053b2b64ea17d940cc0041493b9caaaa846e624ac8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106582
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f75cbcad0c650e19d1cb5a573aadf7432b616f78d1e1981501a2e1e09d736e5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106582",
+      "record_group_key": "equipment_data|106582",
+      "field_path": "description",
+      "jp": "お菓子の国でも既に製法が失われた\nというマカロンをあしらったチュロ\nスの首飾り。いかなる衝撃からも装\n着者を包みこむように守りぬく。",
+      "source_sha256": "bd7bcc9029ba97df642dcb81abf3f0302ff260d809ef31f952ca05519adbf263",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106582,
+        "equipment_name": "マカロンペンダント"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7683e8bf4c9850dba978690576a003adbcf3c03af1d12326e26301dde020339d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106583",
+      "record_group_key": "equipment_data|106583",
+      "field_path": "equipment_name",
+      "jp": "旋風の耳飾り",
+      "source_sha256": "43523f2fbb035d641e08172a2cd073828831c766cf712a442171fc5efcafe291",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106583
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0334398558b864c9f97dfb2b617c69c35ddaa794c6816cbe011f4cc9e7649031",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106583",
+      "record_group_key": "equipment_data|106583",
+      "field_path": "description",
+      "jp": "舞い踊る旋風をその回転のまま封じ\n込めた耳飾り。常に装備者の周囲に\n風の防壁を張り巡らせ、剣も魔法も\nその身には寄せ付けない。",
+      "source_sha256": "316d894d8a1f07d0dfa45042040931e0d0b1b95c70e34a01e2f4d9d9766fe254",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106583,
+        "equipment_name": "旋風の耳飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7236fb546272b9f46ffac544ab86e5be1b48640f9e522c3731388a522af618f6",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106611",
+      "record_group_key": "equipment_data|106611",
+      "field_path": "equipment_name",
+      "jp": "白聖石ダイヤモンドスター",
+      "source_sha256": "e9b3a075646e01af370dfb6e83b7abb355038aad681d54e6a8b359f955a04488",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106611
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca6acdfd22c050f3a7f76630a4b0b36abe6686bf35cd5f55d1e3a0f564c9c088",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106611",
+      "record_group_key": "equipment_data|106611",
+      "field_path": "description",
+      "jp": "光の精霊が盟約の証として授けた金\n剛石の指輪。尽きぬ輝きは無尽蔵の\n魔力に由来し、新たな星を作れる程\nの力を秘めているという。",
+      "source_sha256": "dd8981ec64930a59b8ba1026c98470ba2edff43ad9ea9ebabb863d846734869a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106611,
+        "equipment_name": "白聖石ダイヤモンドスター"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6ee8161625c6faeee6231f732426aadb7e4c42dc4c4c1dbb5d39695de279665",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106612",
+      "record_group_key": "equipment_data|106612",
+      "field_path": "equipment_name",
+      "jp": "ドーナツチョーカー",
+      "source_sha256": "f6ff49db1d5d5b46029f9abf155a319ac1c45227deb5ea32cb0a99953bc09bb9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106612
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "607064a5989455b048c8227445dae5dcbf08edf6d8fef1355545db6951f4b196",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106612",
+      "record_group_key": "equipment_data|106612",
+      "field_path": "description",
+      "jp": "お菓子の国の伝説の職人が作ったと\nされるドーナツの首飾り。甘い香り\nが装備者の集中力を高め、飛躍的に\n魔法の威力が増すという。",
+      "source_sha256": "fc6d829f9d95ac21f9ae251ee6094336710711c28296210774ea4d28e5ff0c33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106612,
+        "equipment_name": "ドーナツチョーカー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a82d078903e9e0d30c93fb73531e157650d4eae711c5f0c205bd1b942e855ef3",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106613",
+      "record_group_key": "equipment_data|106613",
+      "field_path": "equipment_name",
+      "jp": "恵雨の耳飾り",
+      "source_sha256": "5bd7e5fa6c84b18b005a397a1d6a7730c04e95b9adaacffc552960ec00388fb7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106613
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6030f371ff7a9cc7a744e7e2c7e27f6264e832c7ba243cef9a08dc79d7981f9",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=106613",
+      "record_group_key": "equipment_data|106613",
+      "field_path": "description",
+      "jp": "万物を潤す優しき糸雨を封じ込めた\n耳飾り。優しく降り注ぐその雨は、\n戦いで傷ついた装備者を絶え間なく\n癒し続ける。",
+      "source_sha256": "b3fd00501e5377a2188cd222c581682505a2433b8e98dc0d3c55f3f1bf3c8c09",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 106613,
+        "equipment_name": "恵雨の耳飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "830248598d8d799abea280f6e5180ec0f9a3997379b7a73b1323f34ebbd34fae",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107011",
+      "record_group_key": "equipment_data|107011",
+      "field_path": "equipment_name",
+      "jp": "チェリーブロッサム",
+      "source_sha256": "de377da14f93328a618af2ce9d5ac580c7a4d020a4e3a32c0501d1207fdecba0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6d3b8be228fd78f82ddadbf64eab0f24c2379fcd8dcc0b3fdcff0c234bf1532c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107011",
+      "record_group_key": "equipment_data|107011",
+      "field_path": "description",
+      "jp": "春の息吹が込められた特殊な鉱石で\n錬成された大剣。桜の文様が装備者\nの生命力を活性化させ、あらゆる物\nを両断する力を与える。",
+      "source_sha256": "80fa73eab7fdb1f58f82ca83d10087666e0a422db9716a33361af564d2a60449",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107011,
+        "equipment_name": "チェリーブロッサム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd0a7484f194a4eeebfb38fe57db67b4e7aa24012ab6e2347e457940c4af908b",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107012",
+      "record_group_key": "equipment_data|107012",
+      "field_path": "equipment_name",
+      "jp": "クリオネブレード",
+      "source_sha256": "18e40afc2e6ca9d8940c2b889746afefee33e367823a7c533489ff93e15ca57a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25d9429f8efb795446ec89cc8ab47298f7c2edafd1c3a154fbfde8c4e31a1e0a",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107012",
+      "record_group_key": "equipment_data|107012",
+      "field_path": "description",
+      "jp": "氷海の天使と呼ばれるクリオネを鍔\nに象った大剣。氷冷の海原を舞う翼\nの加護が、装備者に過酷な環境にも\n負けぬ生命力を与える。",
+      "source_sha256": "acf817cff0a809cdbfc023ad305ff33ef802007d89735d7c8e676a820399643a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107012,
+        "equipment_name": "クリオネブレード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d7d06f5d1d138ff794436ff294246df5fea5359cb91058d1ee579f93ede06fc1",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107013",
+      "record_group_key": "equipment_data|107013",
+      "field_path": "equipment_name",
+      "jp": "ライオットスパイク",
+      "source_sha256": "1bba20493b4eaca38b708728f7e562152a44d615a902e0801f11ab584990ab2f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "899e932625b68be9416b678aff6d9c1d00299c8609fa89f6ae4fb25cf57e21c1",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107013",
+      "record_group_key": "equipment_data|107013",
+      "field_path": "description",
+      "jp": "古の戦場で連戦戦勝を誇った戦士が\n携えていた剣。乱戦を戦い抜くため\n切れ味よりも打撃力に特化した暴虐\nの剛剣はいかなる敵も吹き飛ばす。",
+      "source_sha256": "8b8bb01bb002746bdb946302369856f1593495c108011bd8191d0c4cb07531d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107013,
+        "equipment_name": "ライオットスパイク"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

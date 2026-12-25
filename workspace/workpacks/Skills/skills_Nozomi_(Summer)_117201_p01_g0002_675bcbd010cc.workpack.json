@@ -1,0 +1,315 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Nozomi_(Summer)_117201_p01_g0002_675bcbd010cc",
+  "generation_id": "g0002",
+  "binding_sha256": "675bcbd010cc72a7e4e30de22caa096ffaf59ebb8c08b6ec676be989e565576e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 117201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "641ac094738f7bf0edcf1f8a1d83d7c558f3f68ff71be5d1a0d1c127876904ce",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1172001",
+      "record_group_key": "skill_data|skill_id=1172001",
+      "field_path": "name",
+      "jp": "メモリーズ・オブ・サマー",
+      "source_sha256": "9d33d193aea22f8d7e37b9d3922d7e4c54872fde4a0027d8fdda6bbbb722d27c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1172001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ノゾミ（サマー）",
+        "unit_name_en": "Nozomi (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3bc15cdb40a0f633daff2eed4875651a7542676b3a9b09dd0f80a98fb6a2cce",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1172001",
+      "record_group_key": "skill_data|skill_id=1172001",
+      "field_path": "description",
+      "jp": "味方全体の物理クリティカルダメージを小アップさせ、目の前の敵１キャラに物理特大ダメージを与える。",
+      "source_sha256": "a6e01494034713aa253417375f013e23aabd45d289fe08213b5dda04599ebc60",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1172001,
+        "name": "メモリーズ・オブ・サマー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（サマー）",
+        "unit_name_en": "Nozomi (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dcb780f6f239a1a8973e1033febcd705189b8c48975019fcc0f17afa5f191abe",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1172002",
+      "record_group_key": "skill_data|skill_id=1172002",
+      "field_path": "name",
+      "jp": "サマーアイドルエール",
+      "source_sha256": "1f8989e4225d0d01212644a9c03ddc756c92933ba39a6f1e9d79c1fb652ba56a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1172002,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "ノゾミ（サマー）",
+        "unit_name_en": "Nozomi (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90931f519fa7ca90b25bab437343cd5a42d80e57f8327c6f57cafb3fe20b3fda",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1172002",
+      "record_group_key": "skill_data|skill_id=1172002",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を大アップ、物理・魔法防御力を中アップさせる。",
+      "source_sha256": "0e88383d07ad431b564527c4508f3f7f7c185373100921dbee3a641177590260",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1172002,
+        "name": "サマーアイドルエール",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（サマー）",
+        "unit_name_en": "Nozomi (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e96f1dd7617afddf9040ecbb541805ea83eab4e4677119a9da900fa53830ddb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1172003",
+      "record_group_key": "skill_data|skill_id=1172003",
+      "field_path": "name",
+      "jp": "サマーブリーズ",
+      "source_sha256": "948c37e3ceee9b409b23ac556112b9cebb3865510db1e2d80b06f9c293dbf948",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1172003,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "ノゾミ（サマー）",
+        "unit_name_en": "Nozomi (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3012e944d30c44c6f47a0ecc270756494445a8909710ce9986a6e1dd0fd2ef51",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1172012",
+      "record_group_key": "skill_data|skill_id=1172012",
+      "field_path": "name",
+      "jp": "サマーアイドルエール+",
+      "source_sha256": "5e994618477119d626c1785fee24c112fbe7cb78833d1a69e20cb3ae9c1a0a9a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1172012,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "ノゾミ（サマー）",
+        "unit_name_en": "Nozomi (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94f495f60f5a3ab3c68d23ca69854843e99f0d93c206e75599654fdb73c7336f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1172012",
+      "record_group_key": "skill_data|skill_id=1172012",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理・魔法防御力を中アップ、ＴＰ上昇を小アップさせる。",
+      "source_sha256": "1d6ae5b11aaaaf507270c621137b1ee9e576419ca29a2579b28b5a9504f75f62",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1172012,
+        "name": "サマーアイドルエール+",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（サマー）",
+        "unit_name_en": "Nozomi (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e5c0c76e67c1db3359d1ae7ff10ba76115e493d90c063fa7f7d6b2bbfe321337",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1172013",
+      "record_group_key": "skill_data|skill_id=1172013",
+      "field_path": "name",
+      "jp": "サマーブリーズ+",
+      "source_sha256": "1817834a420073ecbec5cbfce73768b0e66a6d2c1dabf35a645098f1ce6a4ed3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1172013,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "ノゾミ（サマー）",
+        "unit_name_en": "Nozomi (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "acd21545862fcf3030fc3385576464a0a023238fc3f1ac428a19f1730cf2c15e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1172013",
+      "record_group_key": "skill_data|skill_id=1172013",
+      "field_path": "description",
+      "jp": "自分以外の最も物理攻撃力が高い味方に【ペンライト（ノゾミカラー）】を付与し、ＴＰを中回復させる。自分に物理・魔法ダメージカット効果を付与し、敵から受ける行動不能を無効化する。【ペンライト（ノゾミカラー）】付与中、その味方への敵の攻撃を代わりに受ける。味方全体の物理攻撃力を大アップ、ＴＰを中回復させる。",
+      "source_sha256": "f155f105528dc5d8e6d99ab423da4baebe3ccebd16d2249f3f56a742dd7bf7c7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1172013,
+        "name": "サマーブリーズ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（サマー）",
+        "unit_name_en": "Nozomi (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e868cf7cd26ce522a84ee60c715c829f363013af30d3713f5af7382e20c92a85",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1172501",
+      "record_group_key": "skill_data|skill_id=1172501",
+      "field_path": "name",
+      "jp": "サンシャインスマイル",
+      "source_sha256": "c3ac04863c6f8478f4d1a08f10ba0aaf4d7d403544ebc245f7b93f932e3daa72",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1172501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ノゾミ（サマー）",
+        "unit_name_en": "Nozomi (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d172662c4af48d84b0a3d56b5c8682a605f0f06758206e22e0149899709e952c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1172511",
+      "record_group_key": "skill_data|skill_id=1172511",
+      "field_path": "name",
+      "jp": "サンシャインスマイル+",
+      "source_sha256": "58538691a014c2fc01a0d87a166d7baf1481b3ca670aaf298fe14ff2e748228f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1172511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ノゾミ（サマー）",
+        "unit_name_en": "Nozomi (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

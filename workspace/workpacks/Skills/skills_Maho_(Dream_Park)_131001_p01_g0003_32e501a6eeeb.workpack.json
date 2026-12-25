@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Maho_(Dream_Park)_131001_p01_g0003_32e501a6eeeb",
+  "generation_id": "g0003",
+  "binding_sha256": "32e501a6eeeb856d266c4be9a9fc2bc1af24dab82a480975e99e58b9c7b868ef",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 131001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "2ea2a503602b82316558ba3a175e5a5f6c73c1c43cec18245e1a51c4e2adc6e3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1310001",
+      "record_group_key": "skill_data|skill_id=1310001",
+      "field_path": "name",
+      "jp": "メルヘンカーテンコール",
+      "source_sha256": "d8bb5d3c62db41013a0d27f492aed8ead43add61e1e58ebded868981e38fe5b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1310001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マホ（ドリームパーク）",
+        "unit_name_en": "Maho (Dream Park)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "972c2560d59816ff7486d42e60bad8335f8caa478470c99f1313ad0185728651",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1310001",
+      "record_group_key": "skill_data|skill_id=1310001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵の魔法防御力を小ダウンさせる。味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップさせ、自分の魔法クリティカルダメージを小アップし、【カーテンコール】を付与する。",
+      "source_sha256": "4846d7c3b07cdb0de33bd1c5d66020faa5f181ebfa4058a81105557736e87479",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1310001,
+        "name": "メルヘンカーテンコール",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（ドリームパーク）",
+        "unit_name_en": "Maho (Dream Park)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f5022750aa990259cba31fa4e86c4afbc2471dcc1f5aa0556d2668656bb239e3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1310002",
+      "record_group_key": "skill_data|skill_id=1310002",
+      "field_path": "name",
+      "jp": "マホマホファンシーボール",
+      "source_sha256": "4bf29932835f16b0bdae11d9c1ac25eebf7b7951db9bd69c48a886c27edf9813",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1310002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "マホ（ドリームパーク）",
+        "unit_name_en": "Maho (Dream Park)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dfeb130282dd11acd438e060c39bbe04dc0939206fd6b0cd41acdced668d5fb9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1310002",
+      "record_group_key": "skill_data|skill_id=1310002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法中ダメージを与え、魔法防御力を小ダウンさせる。味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、物理・魔法防御力を小アップさせる。【カーテンコール】付与中、さらに追加で前方範囲内の敵に魔法大ダメージを与える。",
+      "source_sha256": "05c42a665a372dba06c296512987471a4f064bbe8d34d1278488474c36246998",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1310002,
+        "name": "マホマホファンシーボール",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（ドリームパーク）",
+        "unit_name_en": "Maho (Dream Park)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae28c5726a79c2dd160efd07e0a14b84de926a153d38276d9acddb6b72b9ecef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1310003",
+      "record_group_key": "skill_data|skill_id=1310003",
+      "field_path": "name",
+      "jp": "マホマホワンダーフープ",
+      "source_sha256": "df41fb55495070783643b1ca61ef76b197c751a7dbbcaea3d850ca959722dcc9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1310003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "マホ（ドリームパーク）",
+        "unit_name_en": "Maho (Dream Park)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a9f2102c903e22a00acb6ef85f2af278a216c715b0d20e78ca799fd8e8cc8f0d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1310003",
+      "record_group_key": "skill_data|skill_id=1310003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法中ダメージを与え、物理・魔法攻撃力を大ダウンさせる。味方全体のＴＰ上昇を小アップ、ＴＰを小回復させる。【カーテンコール】付与中、さらに追加で前方範囲内の敵に魔法大ダメージを与える。",
+      "source_sha256": "00145302d906452837e9a9f1a3073a3ead0fb2c91bce150c24f72feab7b55ac8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1310003,
+        "name": "マホマホワンダーフープ",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（ドリームパーク）",
+        "unit_name_en": "Maho (Dream Park)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86214fa0bdefe7e15c4948ba1085944656d4fe01255b345c92fd25a134d40ee4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1310012",
+      "record_group_key": "skill_data|skill_id=1310012",
+      "field_path": "name",
+      "jp": "マホマホファンシーボール+",
+      "source_sha256": "43f496d608509d126cddeb0d7f757cd7c84d4153dbdb505850b44ea6c2a719d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1310012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "マホ（ドリームパーク）",
+        "unit_name_en": "Maho (Dream Park)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8609a74ce90170d9170506fd731e55f73fac8f51c2056b1e2af7a7ad06068ee9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1310012",
+      "record_group_key": "skill_data|skill_id=1310012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせる。味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージと物理・魔法防御力を小アップさせる。【カーテンコール】付与中、さらに追加で前方範囲内の敵に魔法大ダメージを与える。",
+      "source_sha256": "a8c226c4438438518d211e0d3b37948feaa862ac5a60fd8996d0889ccbbf3ea5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1310012,
+        "name": "マホマホファンシーボール+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（ドリームパーク）",
+        "unit_name_en": "Maho (Dream Park)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "72b89f3af22a23b9253b0a3a4153b16c757c4aca075db9961bd72c32858f5142",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1310501",
+      "record_group_key": "skill_data|skill_id=1310501",
+      "field_path": "name",
+      "jp": "メルヘンサーカス",
+      "source_sha256": "ea632f7d62e1b23256f3499562f4d95654ccd1d6a4e4db076c490e2c2ca5aee8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1310501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マホ（ドリームパーク）",
+        "unit_name_en": "Maho (Dream Park)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "765d99029967a3061a92742c660064dd092bd8416eb3850a5d13b6872a7e7bf5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1310511",
+      "record_group_key": "skill_data|skill_id=1310511",
+      "field_path": "name",
+      "jp": "メルヘンサーカス+",
+      "source_sha256": "db52066ac12c20d1c547ffb83b7d42dcbadadb6c1ccec3da30a4edc21bc31326",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1310511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マホ（ドリームパーク）",
+        "unit_name_en": "Maho (Dream Park)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

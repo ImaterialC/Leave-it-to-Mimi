@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p128_g0003_6f06d1fb2d2c",
+  "generation_id": "g0003",
+  "binding_sha256": "6f06d1fb2d2c24fcc5f999037f27f5d9f860ead2f321f63b5262c5d786f49a14",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Minigames_Quiz",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "b83013a37a14d1fe2de36cc934a050162af1da2584a1f104182e5f5dd77ea976",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530013",
+      "record_group_key": "asm_many_answers_data|3530013",
+      "field_path": "choice_1",
+      "jp": "ポーカー",
+      "source_sha256": "352b852ffaaf1f291b666a186e05f8e140062cf361ebbd5fd1f8b7fee7f98da8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3dfa1b9e3a0c6d7eea997a2a4d3b990102d60309458ede26b5041a3d26a301a6",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530013",
+      "record_group_key": "asm_many_answers_data|3530013",
+      "field_path": "choice_2",
+      "jp": "ダウト",
+      "source_sha256": "a98530583d0544b42db1fcfb379d04a911567307da30cbacef5bfd1fef3d8390",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25323b228d66db0d3f067d195dc7086f37fe7bdb96b9d9efe82ea1e2b1990214",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530013",
+      "record_group_key": "asm_many_answers_data|3530013",
+      "field_path": "choice_4",
+      "jp": "ヨット",
+      "source_sha256": "d2119152750ea1272d84db17b4895f7a8cd76a6a30e94c4238e6a8aadea3293c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e504101c7a3bd413c9183a0acfe092d6f7cbbddd222918f335afb6205b86ec2",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3530016",
+      "record_group_key": "asm_data|3530016",
+      "field_path": "detail",
+      "jp": "次のうち、花札に関係する生き物をすべて選べ",
+      "source_sha256": "5e9891f63eeba4eb0f73298411c893302dabbaf158acc13cf43ed938cd608a3a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530016
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73921ab663cc7a5c2fc3e87560432c69bf3de62516fb8c0d53f613ddb3178203",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530016",
+      "record_group_key": "asm_many_answers_data|3530016",
+      "field_path": "choice_4",
+      "jp": "銀杏",
+      "source_sha256": "d7a816193a0cc51ff28242c1fd87efcd00ce59ecd0f9472297824bdfef5bc942",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530016
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "705eb9c407f0507ff83164111357399ce034abccf2931e063ab19cb9b591b17c",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3531001",
+      "record_group_key": "asm_data|3531001",
+      "field_path": "detail",
+      "jp": "コッコロが歌う子守唄の歌詞に含まれているものをすべて選べ",
+      "source_sha256": "446b0d8c0be6e3ddd987347296566b8d0e9aea26328838e08450161b8913150f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3531001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ec3c7145083688a76c4fa632b6355f2a7358e112c7091b97f2c54d5a23e244e",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3531001",
+      "record_group_key": "asm_many_answers_data|3531001",
+      "field_path": "choice_1",
+      "jp": "うつっわに乗せて、ふーふーふー",
+      "source_sha256": "9e4fd5a756de718e3ec471d1a34b502e5f46f22b2ccc4f879398ed5b61595b86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3531001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11beff791fa545bfb4dc2c7205630234365e46e6a4510b21522bdc825d77e80c",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3531001",
+      "record_group_key": "asm_many_answers_data|3531001",
+      "field_path": "choice_2",
+      "jp": "はじっめ、ちょろちょろ",
+      "source_sha256": "f83e247578a822986c9f6c53e043e7918aeb97278e5eeed65fd88a5b35bc1ce2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3531001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b169ec38e19de119348369a772195de93cff46f43a814a8432bb0e44cd0c6bd4",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3531001",
+      "record_group_key": "asm_many_answers_data|3531001",
+      "field_path": "choice_3",
+      "jp": "あかっご泣いても、蓋とるな",
+      "source_sha256": "36508393d351b68163077ded72556e5696cd151ce0646a30b3d1e962b89b32e2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3531001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2817dc3453bfc772dd2a41e3771d931acc971090049b017f4e6f5e9a9204b7eb",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3531001",
+      "record_group_key": "asm_many_answers_data|3531001",
+      "field_path": "choice_4",
+      "jp": "な～か、ぱっぱ",
+      "source_sha256": "8cdb0f67910d6129f0f0f50a72255479b3d2855ee6888b9be74d10bc0e565259",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3531001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd9c67449617a79a61a7e87b85e5489a5b584eeb078f6a206aa13ab7676c0fb6",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3531002",
+      "record_group_key": "asm_data|3531002",
+      "field_path": "detail",
+      "jp": "次のうち、カフェ『ナッシュカッツェ』にてタマキがリノのクレープから着想を得て作成したたい焼きは？",
+      "source_sha256": "872bf73abfdb1473dde6ef73d15211c1d2c1216fd584816f4ba575f580bac0de",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3531002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a59cb87eae34c9ff8bd4d12b9a6c2d2e9d235a3e3c7d5d58608ef3a279f6bdf1",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3531002",
+      "record_group_key": "asm_many_answers_data|3531002",
+      "field_path": "choice_1",
+      "jp": "ゼリー入りあんこたい焼き",
+      "source_sha256": "3f08070bf1625ff0000df9764973d11ed05ffdb751b20540a33705775901da6e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3531002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0cf7bd7b1fb6c947c7c38aaaad1301a9528bc339ef01ae6964b9d85bc011ff87",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3531002",
+      "record_group_key": "asm_many_answers_data|3531002",
+      "field_path": "choice_2",
+      "jp": "贅沢たい焼き",
+      "source_sha256": "f9d636102c5acb5f7d0ea87b056dbb122dab18af000f2b5aafc86ecbdda6b29a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3531002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2deb562fb2edbc0f9f80be5c3fada9a2ef145b917a866934c20527d2659f43bc",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3531002",
+      "record_group_key": "asm_many_answers_data|3531002",
+      "field_path": "choice_3",
+      "jp": "レインボーたい焼き",
+      "source_sha256": "6b4c89d3a2845b260ad9853936adf293236e41ac37ef7dea94a3499f887c873f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3531002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1807a275f4bd0dbe09327a2426d04897e97fb38e0f5576c9b57095311f9639e0",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3531002",
+      "record_group_key": "asm_many_answers_data|3531002",
+      "field_path": "choice_4",
+      "jp": "プラチナたい焼き",
+      "source_sha256": "2194e37f8865731ad90918d83fba6e0d3dba19f7727dd9a429e35c8702bc801e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3531002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef85ef21dfaeb6b3c0fbf436b18fe27a772ac7e951f1cde3f8e769d43b0df680",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3610003",
+      "record_group_key": "asm_data|3610003",
+      "field_path": "detail",
+      "jp": "次のうち、体操競技の種目にあるものをすべて選べ",
+      "source_sha256": "a80ab6d3e39ee732d0a9acf604e1adeee71555ae1e2eae2d08a34fa79f139581",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e4714d854c901e39d65d45fa2479f7cee168b90bde4885433205c2d82f96d6c",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610003",
+      "record_group_key": "asm_many_answers_data|3610003",
+      "field_path": "choice_4",
+      "jp": "吊り輪",
+      "source_sha256": "094e60694d1b6201c2d8cfb92998f3924fe423968d3bfa14c7a856c4dc6358d1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a641fd5a43fb2f52a40a50e66bf02ceaba336e7eda7e32815e0ac4e9f497075",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3610004",
+      "record_group_key": "asm_data|3610004",
+      "field_path": "detail",
+      "jp": "次のうち、野球で使わないものをすべて選べ",
+      "source_sha256": "0876a792c14b1c009ed546aae299890f3efab688f74ed922a473369a854c3d62",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04bf086e8aa47bf1959d71376131eb9950c7bc68b1b4f0fab3745099d180bfb1",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610004",
+      "record_group_key": "asm_many_answers_data|3610004",
+      "field_path": "choice_1",
+      "jp": "ミトン",
+      "source_sha256": "efcd337e0e08b8547efddab69e000fe5b289a697d3e020910d26aa9aa106fc85",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3404f7cebbd93c98982d52711a527509c7df478bb09f1c119b9a2521eef442f8",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610004",
+      "record_group_key": "asm_many_answers_data|3610004",
+      "field_path": "choice_2",
+      "jp": "ラケット",
+      "source_sha256": "5dccd0366c89d34ae3f417d829fe32330ccc744c5b4e7d84e5718ccf01e0b247",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9794e4d719d76e7e734a86e1e0db935863f665fb35bdb20113a9d417c0746e38",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610004",
+      "record_group_key": "asm_many_answers_data|3610004",
+      "field_path": "choice_3",
+      "jp": "バット",
+      "source_sha256": "5e8b3c40289d56d69d91b784d24ba67fe42ebf58153cbc0cbe7f040f4009a495",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "295c4b37300f81ee2704ec8720ebf5e182bef6c2c6dd2d275173db28b700a080",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610004",
+      "record_group_key": "asm_many_answers_data|3610004",
+      "field_path": "choice_4",
+      "jp": "ミット",
+      "source_sha256": "99bd0dda3d314e9f6881614110ca397521c3c588ab8d62a430e7d81aedded9a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd86b408c5531ebcbea3befc91f047b4e4e8fcd997725c88a0be17282d83903b",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3610005",
+      "record_group_key": "asm_data|3610005",
+      "field_path": "detail",
+      "jp": "次のうち、硬式と軟式があるものをすべて選べ",
+      "source_sha256": "973857bc7ce26147290fb2667b597330ecc8734c0163349377c7d5f0b406ef13",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86c7f633260457a7960e2eb3d5292c80ed779334bdd1d088a13ee94580c02c94",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3610006",
+      "record_group_key": "asm_data|3610006",
+      "field_path": "detail",
+      "jp": "次のうち、弓を射る競技をすべて選べ",
+      "source_sha256": "df25e1035aa728c4052bf8d739c4e3437b3c35bcde77cfe81fc778a1b96a1294",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "230a8ba11be1b5d533d7eb61378f5cfba7cb0c510c29ef4f7b25ad93ef20698d",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610006",
+      "record_group_key": "asm_many_answers_data|3610006",
+      "field_path": "choice_1",
+      "jp": "アーチェリー",
+      "source_sha256": "5932048d754658d693e0205baa8a4fdf47621fc3cd0074d18bb3588916c05f70",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4d2ffc917e617022617cf631274ddb1d7b29f834d85fbc213ba4e6b8311cf14",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610006",
+      "record_group_key": "asm_many_answers_data|3610006",
+      "field_path": "choice_2",
+      "jp": "弓道",
+      "source_sha256": "d330a358565ce7ab36ce6ef37432747c7bc58632394d9b6d2dfd0f1857566634",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd7e949b73a57964043c31f953d5dd14e3e266ed8ed8f900a5adcc0d0af62b7d",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3610007",
+      "record_group_key": "asm_data|3610007",
+      "field_path": "detail",
+      "jp": "次のうち、ゴーグルを着けるスポーツをすべて選べ",
+      "source_sha256": "3e04d1d174c2b08f210aabe755ebf8f19b216f0f81d7191ce8d70064ee210822",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "988422937780c7aefb981f546632db7724745c5718066e7c4b4fd50853a0fb78",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610007",
+      "record_group_key": "asm_many_answers_data|3610007",
+      "field_path": "choice_1",
+      "jp": "水泳",
+      "source_sha256": "9e75921955f65aea344c24be5b9026673bb62ee7479bf8f9fbd5c00fc56f164c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3a586cd72fdf7881b1d6d29724f355dbb45e44f1bc3eff7aafa9bd0d2d25397",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610007",
+      "record_group_key": "asm_many_answers_data|3610007",
+      "field_path": "choice_2",
+      "jp": "スキー",
+      "source_sha256": "698e136f2c8886b6d763cecc38428387b2377d79502f0d9e462f391f693f1392",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a2649025ce9194a0f5724236c6f842a6cf4a2d02e49998784e914c3a0b7c4f15",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610007",
+      "record_group_key": "asm_many_answers_data|3610007",
+      "field_path": "choice_3",
+      "jp": "レスリング",
+      "source_sha256": "4d8dfb46fc8bba2c72e20cf339ed3732db8e39556df85e1845b629a7b35a5fdb",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6073850659b364f9efcdadf1f34e2a2a842732b80434b869d13795268d9bb6fc",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3610008",
+      "record_group_key": "asm_data|3610008",
+      "field_path": "detail",
+      "jp": "次のスポーツで、相手チームとの間に「ネット」があるものをすべて選べ",
+      "source_sha256": "237b6c727c31a729335ea5d66c3ca6d9805f14dac5c2b97723a8857d8fa7027d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "02ccbf6b7f6c69b3d7fc59ed3f559df17625daf027196ceef5e5160b48448d52",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610008",
+      "record_group_key": "asm_many_answers_data|3610008",
+      "field_path": "choice_2",
+      "jp": "バドミントン",
+      "source_sha256": "b190292405284ad61eff470835a0b39235a995910098a2b7f81ca282a40a7b75",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "261a5300fbfb220a4185f9f56b56bedcd3725c415b997ef39364f69775f3f5df",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3610010",
+      "record_group_key": "asm_data|3610010",
+      "field_path": "detail",
+      "jp": "次のうち「ウインタースポーツ」に含まれるものをすべて選べ",
+      "source_sha256": "0a385ecc5ea1c10907a72ce7ce3740b9df4a371c5e65bf7dcfd9ea38e1097902",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29ef85e1ae97bb52548ff16eb333ef14c30d7196ef2b7bc054744a15094b64d3",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610010",
+      "record_group_key": "asm_many_answers_data|3610010",
+      "field_path": "choice_2",
+      "jp": "スケート",
+      "source_sha256": "507f0969b69dee8e34a0bc7ea0bace61010b2a89d4ca3b4e77fff24205b041fb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b153fb4779779844faf086c2e215358462deeb45d526d58a4151a7ceff249e9",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3610011",
+      "record_group_key": "asm_data|3610011",
+      "field_path": "detail",
+      "jp": "サッカーで、1チームから2人以上同時に出場することがあるポジションをすべて選べ",
+      "source_sha256": "9395101e5b4a7af4960b2a609276b723623658fdf2d922bbdf37b25998498365",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e5af9ceb0a9360775b661bd1f4f01fa485a0d017b7357b1fd058842bcd449e68",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610011",
+      "record_group_key": "asm_many_answers_data|3610011",
+      "field_path": "choice_1",
+      "jp": "ゴールキーパー",
+      "source_sha256": "c77e6c89d8e9b4b9cf1fe4cb29e2ed72daedf36394966e8b78271f923aa0eafc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9cec9d27c15557aedb04b6c5f2d218bcf119d53f17f9f76e36ad276eca477152",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610011",
+      "record_group_key": "asm_many_answers_data|3610011",
+      "field_path": "choice_2",
+      "jp": "フォワード",
+      "source_sha256": "1eafb2b3bc4ac563ff9f019fb64a7d75b9c00b65a9cd18b2189feee71c50d402",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e2afc7c4565aa490e99d6dd558256f83daaba9aa73ff3e3062c8eed64a3dc0cd",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610011",
+      "record_group_key": "asm_many_answers_data|3610011",
+      "field_path": "choice_3",
+      "jp": "ミッドフィルダー",
+      "source_sha256": "34ebeacf5b87049e0131b1e779672ac8a701e3a599b19843f37ff5f70ddedba3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87f793a89f511b5c47130c1551299398875da5e9e466018511e8f2b9bd8db759",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610011",
+      "record_group_key": "asm_many_answers_data|3610011",
+      "field_path": "choice_4",
+      "jp": "ディフェンダー",
+      "source_sha256": "1ca4cc9ecb49554a070164d3d51b2f4fdda96b011a8f3a8c9e769683f7aed630",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40a77bb9352b7bd09d6b8196563ad67305b45d631e235fcbe557011704cc7b02",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3610012",
+      "record_group_key": "asm_data|3610012",
+      "field_path": "detail",
+      "jp": "次のうち、ゴールを狙うスポーツをすべて選べ",
+      "source_sha256": "e55db139b8148222a806dc33889c9c95ba17c1fbfee0e851de510c1604d7e5fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0cba34e69c2efda372ac02f053ef3df76038fafa3b6b0072a7127a8f29f1b1aa",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3610013",
+      "record_group_key": "asm_data|3610013",
+      "field_path": "detail",
+      "jp": "次のうち、剣を使うスポーツをすべて選べ",
+      "source_sha256": "8b02dccdfd704d8b007c58f9688d0e3570d86eee2219c9d2742c376490a73b86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f745f2affbeae13bd980d3f96a3ab3d956b9c870f63b4872372415bf8c1ad0b2",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610013",
+      "record_group_key": "asm_many_answers_data|3610013",
+      "field_path": "choice_2",
+      "jp": "フェンシング",
+      "source_sha256": "7fed7618e212d7eebd28a3e0b0286d53bb650bc052b8e04b8f3fd8104eeda360",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fae0ad7c0408715396a86db56db4cdd45cb84453ce5816912b0feb84953ffb4",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610013",
+      "record_group_key": "asm_many_answers_data|3610013",
+      "field_path": "choice_4",
+      "jp": "スカイダイビング",
+      "source_sha256": "2aff56e843bd4ba9448bfc1e2cff4c3a488f82139f7c8334f39927612e981c62",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6de0c681b8ea9e26c1dbf20047caa48ee2dac391c908ee8df67d6328c22a6fe2",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3610014",
+      "record_group_key": "asm_data|3610014",
+      "field_path": "detail",
+      "jp": "次のうち、「格闘技」であるスポーツをすべて選べ",
+      "source_sha256": "f6ceae7706704fb2bcb85e926f5ac8a7a144300aa2fe20c4b8ba1ab99d93eca0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2884d1716dd6b17733e7dd5696033dc80131c2706b347b7619df562e9cb8e05f",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3610015",
+      "record_group_key": "asm_data|3610015",
+      "field_path": "detail",
+      "jp": "次のうち、マリンスポーツをすべて選べ",
+      "source_sha256": "44f1ee27afdc8944f3c9a35948008c61711c702125dc2b2edb274d06e7cd3af4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610015
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d57ad20405ad479d3715232a2a3daa901e7d8041c335987bb9a9b72a9e7d372e",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3610015",
+      "record_group_key": "asm_many_answers_data|3610015",
+      "field_path": "choice_2",
+      "jp": "シュノーケリング",
+      "source_sha256": "d889197895b22a05ea3264e9c83447fc9d5595ef867c138a6dca96719ad7fb57",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3610015
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a330704a36820225f4776bb526c2791491376c3c9caa625c62f22bf400f3dbbb",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3611001",
+      "record_group_key": "asm_data|3611001",
+      "field_path": "detail",
+      "jp": "次の内、マルチターゲットの敵をすべて選べ",
+      "source_sha256": "27e55cb2d470e57308a137cb173754e2458b12a9f97a40709491d7f78cf034b3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3611001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f590d136fef582267526fdd279c954e8d42af1e099bf1d110394fbf167374e5",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3611002",
+      "record_group_key": "asm_data|3611002",
+      "field_path": "detail",
+      "jp": "2023年8月現在、次のうち、敵を挑発するUBもしくはスキルを持つキャラをすべて選べ",
+      "source_sha256": "8000d8b39b2d1561a2e2cb36f7fb152b0b744caaa9ca7af4c06549b69bdd0ce6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3611002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e71f7375697644e993d41c09994ce24da71621bfa09688343bb2e5734eeb20d6",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3620001",
+      "record_group_key": "asm_data|3620001",
+      "field_path": "detail",
+      "jp": "競泳に使われるプールの長さをすべて選べ",
+      "source_sha256": "91813b0aa82a5f53eb6b4c7fae5253e295d9c3d0eac710d50c9365d6ecabb98c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3620001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af912358e0040aeecbb23b696a5cb061aa518a83b43e93da0b53d8004a236b40",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3620002",
+      "record_group_key": "asm_data|3620002",
+      "field_path": "detail",
+      "jp": "次のうち、剣道の試合で反則とならないものをすべて選べ",
+      "source_sha256": "07a7471570d497c4e5c2bf352b2f3d3bc84c3383ef5f0632498ecd07d8fd3c57",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3620002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

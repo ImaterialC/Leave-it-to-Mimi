@@ -1,0 +1,252 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shinobu_(Halloween)_108101_p01_g0002_8d3d095fcf35",
+  "generation_id": "g0002",
+  "binding_sha256": "8d3d095fcf35915d2afd17e451d7ca814baad7475b33a0d460a08e4789959583",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 108101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "ce50ff292130ed30d30464131753c06a535c411085c606d83fa77d2b9e79d93e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1081001",
+      "record_group_key": "skill_data|skill_id=1081001",
+      "field_path": "description",
+      "jp": "最も物理防御力が低い敵に物理特大ダメージを与え、敵が召喚したキャラにその敵の最大ＨＰに応じて最大200万の物理割合ダメージを与える。自分が召喚した命のロウソクが味方にいる場合、さらに味方全体のＨＰを中回復させ、命のロウソクに最大ＨＰに応じた物理割合ダメージを与える。敵または命のロウソクを倒した場合、さらに追加で敵全体に物理特大ダメージを与える。",
+      "source_sha256": "1c9aa3063a031861028bea07a572fab04b03d15c83bfc17cefbe5db7cf6ad4e1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1081001,
+        "name": "ハロウィンテラー",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（ハロウィン）",
+        "unit_name_en": "Shinobu (Halloween)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Halloween Terror"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d9d63a9b7d6c3ed693d96886949eb0bd76b1e73fc0f21024b8c42e075e62bf0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1081002",
+      "record_group_key": "skill_data|skill_id=1081002",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップする。",
+      "source_sha256": "86aaf25a597d8437608c75c8300abd033c53334f3a0234485971a2cd3167a3e3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1081002,
+        "name": "レイスウェポン",
+        "skill_type": 1,
+        "skill_cast_time": 0.75,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（ハロウィン）",
+        "unit_name_en": "Shinobu (Halloween)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Wraith Weapon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d71eca64fcaf67b6b8691ee5975f9fe9dff7e8a7ff7f517756692e93406d1e83",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1081003",
+      "record_group_key": "skill_data|skill_id=1081003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の敵に物理中ダメージを与える。",
+      "source_sha256": "8cf87cdd5c7346472d711cd9673d803b9f3d9fd43d8c23e07da447b473543602",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1081003,
+        "name": "ホロウサイズ",
+        "skill_type": 1,
+        "skill_cast_time": 1.35,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（ハロウィン）",
+        "unit_name_en": "Shinobu (Halloween)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Hollow Scythe"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1149b4de386cac7538859486153c6fae85affc35881736871fab6e380a637bfe",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1081012",
+      "record_group_key": "skill_data|skill_id=1081012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップ、物理クリティカルを大アップする。",
+      "source_sha256": "7db735b14610c232bfef7455e3fe6923ecef9830092cc5e7fdc585d457e99788",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1081012,
+        "name": "レイスウェポン+",
+        "skill_type": 1,
+        "skill_cast_time": 0.75,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（ハロウィン）",
+        "unit_name_en": "Shinobu (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Wraith Weapon+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e18080c6b7e884b9a02ff8e510dbb8c593e3156db13dd772621e501c7423c73",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1081013",
+      "record_group_key": "skill_data|skill_id=1081013",
+      "field_path": "name",
+      "jp": "ホロウサイズ+",
+      "source_sha256": "84c03a3b923a5b4de7fbd6dd0bb1590d21cdce2b9d3a586582850ca89ecf776a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1081013,
+        "skill_type": 1,
+        "skill_cast_time": 1.35,
+        "unit_name_jp": "シノブ（ハロウィン）",
+        "unit_name_en": "Shinobu (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Hollow Scythe"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69b861d266a7709191c12ce945f32298ee6c793ee72c9b387191f4fd232ac1b0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1081013",
+      "record_group_key": "skill_data|skill_id=1081013",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップ、物理クリティカルダメージを小アップし、自分を中心とした範囲内の敵に物理大ダメージを与える。範囲内の敵の数に応じて、物理攻撃力と物理クリティカルダメージのアップ量とダメージが増加する。敵が召喚したキャラにその敵の最大ＨＰに応じて最大200万の物理割合ダメージを与え、命のロウソクに最大ＨＰに応じた物理割合ダメージを与える。自分のＴＰを特大回復する。",
+      "source_sha256": "fa1c4de77eee495f1715970d266a2d904a30d12ff61bf6ca6bfae8218a6adb4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1081013,
+        "name": "ホロウサイズ+",
+        "skill_type": 1,
+        "skill_cast_time": 1.35,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（ハロウィン）",
+        "unit_name_en": "Shinobu (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96a498cddecb269b41d96cb681d5833202b37e4d75df7b35270447c3f6d9787d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1081022",
+      "record_group_key": "skill_data|skill_id=1081022",
+      "field_path": "name",
+      "jp": "レイスウェポン++",
+      "source_sha256": "1c5a474a4ae4547969f5d45bafd08dc7460144592aee728d09a315f704f7cde2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1081022,
+        "skill_type": 1,
+        "skill_cast_time": 0.75,
+        "unit_name_jp": "シノブ（ハロウィン）",
+        "unit_name_en": "Shinobu (Halloween)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Wraith Weapon+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9557d77ebb2b0e864512fa1e642dad2c1da39309495bf19ac0c5e145707f1650",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1081022",
+      "record_group_key": "skill_data|skill_id=1081022",
+      "field_path": "description",
+      "jp": "【召喚】自分の物理攻撃力を特大アップ、物理クリティカルを大アップする。命のロウソクが味方にいない場合、召喚する。命のロウソクは敵からの攻撃の対象にならず、ＨＰが最大ＨＰの30％以下になった時に、最も近くの敵にその敵の最大ＨＰに応じて最大200万の物理割合ダメージを与え、戦闘不能になる。",
+      "source_sha256": "e24dbda96fab8e17b432f3a8a115e9839c8ec6efb740393ac0a01691e8886229",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1081022,
+        "name": "レイスウェポン++",
+        "skill_type": 1,
+        "skill_cast_time": 0.75,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（ハロウィン）",
+        "unit_name_en": "Shinobu (Halloween)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

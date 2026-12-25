@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Pecorine_(Astraea)_138301_p01_g0003_3c63557ce6d7",
+  "generation_id": "g0003",
+  "binding_sha256": "3c63557ce6d7c2d554600e0585eaa0b837ffcaf93c2e7206acb7e5bcbccf2a16",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 138301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "494bf6f6623bf01ddf4253dc7d89f0046cdc2a013e6283ad698859f408bf63bc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1383001",
+      "record_group_key": "skill_data|skill_id=1383001",
+      "field_path": "name",
+      "jp": "アストライアヴァリアント",
+      "source_sha256": "424393994611f1f565d74c4c157c03b0cc8a2945dd96397ae45536148102570a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1383001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（アストライア）",
+        "unit_name_en": "Pecorine (Astraea)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "77d57195c7541950f69c71315d71f122471ff929cb718b15e83cef80fc19fcfb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1383001",
+      "record_group_key": "skill_data|skill_id=1383001",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力と物理クリティカルを特大アップ、物理クリティカルダメージを小アップさせ、目の前の敵１キャラに物理防御力を一定値無視する物理特大ダメージを与え、物理防御力を小ダウンさせる。初回発動時、自分のダメージブーストを中アップさせる。４回目発動時、自分を【お腹いっぱい☆】状態にする。発動時既に自分が【お腹いっぱい☆】状態だった場合、ダメージは必ずクリティカルする。",
+      "source_sha256": "91c89c0889c5a52ff32514b926fd6df9010a1e08aa65746c9a49abbbc966c692",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1383001,
+        "name": "アストライアヴァリアント",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（アストライア）",
+        "unit_name_en": "Pecorine (Astraea)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f753d6474e97b0bdb3d5938ea20bc2623d1087381778ab8169a912e3839c0e64",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1383002",
+      "record_group_key": "skill_data|skill_id=1383002",
+      "field_path": "name",
+      "jp": "デュアライズスラッシュ",
+      "source_sha256": "2feb8600b55a3e885dc2c548dc7127e2068c7855b022011f9132e690108dd5fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1383002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ペコリーヌ（アストライア）",
+        "unit_name_en": "Pecorine (Astraea)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "285efbe7056c3065025a50193e3baaa4c7a63ffa74b570aa4c4db42845747ce4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1383002",
+      "record_group_key": "skill_data|skill_id=1383002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを２回与え、物理防御力を小ダウン、物理・魔法攻撃力を大ダウンさせる。自分が【お腹いっぱい☆】状態の場合、ダメージは物理防御力を一定値無視し、必ずクリティカルし、さらに自分のＨＰを中回復する。",
+      "source_sha256": "1e41edb8e1925cd150f5af864e7a05a8bd3ede3e8fcd25f4257c1146dd56eccc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1383002,
+        "name": "デュアライズスラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（アストライア）",
+        "unit_name_en": "Pecorine (Astraea)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ec4ef507ccd942998f7ad17a239ea8065388c643f73342b2b9f57d9547f4585",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1383003",
+      "record_group_key": "skill_data|skill_id=1383003",
+      "field_path": "name",
+      "jp": "天秤の守護",
+      "source_sha256": "20d8fdf7203c0bb86f3226b2e4d48485ee9d712a25c77229f08a72ee851b3875",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1383003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ペコリーヌ（アストライア）",
+        "unit_name_en": "Pecorine (Astraea)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f910da4c60e5e2307d195cb9cfc92278f712311e4a3ea4cf21ac8869db87dc7a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1383003",
+      "record_group_key": "skill_data|skill_id=1383003",
+      "field_path": "description",
+      "jp": "味方全体の受けるダメージを減少させ、自分以外の味方のＨＰを中回復させ、自分以外の最も物理攻撃力が高い味方に【裁定の盾】を付与する。【裁定の盾】付与中、その味方への敵の攻撃を代わりに受ける。自分に物理無効バリアと魔法無効バリアを展開して調和状態を付与し、ＴＰを中回復する。自分が【お腹いっぱい☆】状態の場合、味方全体の受けるダメージの減少量が２倍に増加する。",
+      "source_sha256": "1c7cd3f42ad15d5e73134dfb9120e6d58add29fd1cc03de833e8fb7b9d07f336",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1383003,
+        "name": "天秤の守護",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（アストライア）",
+        "unit_name_en": "Pecorine (Astraea)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "14e770d25bc5a16b554e0d0c9c3054617c2f50655f816aa40888af67dbbc438c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1383101",
+      "record_group_key": "skill_data|skill_id=1383101",
+      "field_path": "name",
+      "jp": "おにぎりの絆",
+      "source_sha256": "89092451304d60a08d1bd767881539d8355746b2161e3db57c6c2a07ca664447",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1383101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ペコリーヌ（アストライア）",
+        "unit_name_en": "Pecorine (Astraea)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce955928299adf8f1362b8471b30d8a02eb5540fc3ff0f6938384ed2c77f89e2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1383101",
+      "record_group_key": "skill_data|skill_id=1383101",
+      "field_path": "description",
+      "jp": "敵から攻撃を受けた時に発動し、その敵に物理中ダメージを与え、自分のＨＰが50％未満の場合、自分のＨＰを小回復する。自分が【お腹いっぱい☆】状態の場合、このスキルは必ずクリティカルする。",
+      "source_sha256": "80b0a36854220b0103fdd12eb88b78e72333cb23b1cdd5483ff13a95cf2d1fad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1383101,
+        "name": "おにぎりの絆",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（アストライア）",
+        "unit_name_en": "Pecorine (Astraea)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "964a2859591f71fd8497be9841940bf4a4730109cff863f608fd5e4a6d0f60bc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1383501",
+      "record_group_key": "skill_data|skill_id=1383501",
+      "field_path": "name",
+      "jp": "アストライアフォース",
+      "source_sha256": "d96fe1a56a8b1d72c9fcf71a1168712aedc256556419be1dfc766ad84a860a7d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1383501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（アストライア）",
+        "unit_name_en": "Pecorine (Astraea)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c1d418f92b9e61142d6255010b567177cba5102d4b86046e667903e2f89dc57",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1383511",
+      "record_group_key": "skill_data|skill_id=1383511",
+      "field_path": "name",
+      "jp": "アストライアフォース+",
+      "source_sha256": "085361b116a1c3bd56255e218d4dcfa70683d69cf073f8c0c2fca393949686e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1383511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（アストライア）",
+        "unit_name_en": "Pecorine (Astraea)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

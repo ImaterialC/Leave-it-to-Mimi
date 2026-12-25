@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "systemui_SystemUI_p51_g0003_5b295dccd1cd",
+  "generation_id": "g0003",
+  "binding_sha256": "5b295dccd1cdcc869cbefa219234e58beb5e368e6fe54f5f1d112a4a5836bcab",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "SystemUI",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "47a9c6b5bef0c4877e84c9a942021fee58c7da66b0aef79071a2995058ed85c6",
+      "source_table": "login_bonus_data",
+      "record_key": "login_bonus_id=80017",
+      "record_group_key": "login_bonus_data|80017",
+      "field_path": "name",
+      "jp": "8.5 Year Anniversary カウントダウンログインボーナス",
+      "source_sha256": "cb2c63f3ce53b36abaa6b3241e8d59bd19b1663087e9239eeb0e933929c942fd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "login_bonus_id": 80017
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ecb54870f7a1c29c985dce95a7a46b0081deb2a915f8bd50c26d14354383cae9",
+      "source_table": "stamp",
+      "record_key": "stamp_id=100501",
+      "record_group_key": "stamp|100501",
+      "field_path": "description",
+      "jp": "照れくさいッス",
+      "source_sha256": "0db19cac574bee37c38a3df30b5c83b46924d5194d0c48e476305f46ee90671f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 100501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d0e456d9001bbf8f065c0f95ff90633a4042518a1a4d3f695ec4686e326649c",
+      "source_table": "stamp",
+      "record_key": "stamp_id=100601",
+      "record_group_key": "stamp|100601",
+      "field_path": "description",
+      "jp": "すごぉい♪",
+      "source_sha256": "012e857fb5d2c08d587b416fc59f65f50d04919b272321a3a4421acfea42bbe6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 100601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62898469359b1b0e7931b2f6db760024be4b5571024feea1ab0cdc0abb4d34d5",
+      "source_table": "stamp",
+      "record_key": "stamp_id=100701",
+      "record_group_key": "stamp|100701",
+      "field_path": "description",
+      "jp": "プリン～プリン～",
+      "source_sha256": "101c616e9ed251736fe0d1f39fb950749101ecf87ec050582fcdca087da618d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 100701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a387f41cdcfe5a86898ce3f1a8144aec3b99c20c9915dc49c3c8e8dc43e6ebbf",
+      "source_table": "stamp",
+      "record_key": "stamp_id=100801",
+      "record_group_key": "stamp|100801",
+      "field_path": "description",
+      "jp": "呼んだ？",
+      "source_sha256": "eb53dfdcc254430a2eceb29b69be2282bc409b747ac753d0572e398e30d80552",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 100801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "553074f11e0bd74356286675c48505bb0bdcf1d0b638230b486ca68794891247",
+      "source_table": "stamp",
+      "record_key": "stamp_id=101301",
+      "record_group_key": "stamp|101301",
+      "field_path": "description",
+      "jp": "キタコレ！",
+      "source_sha256": "837d18a98bff5860c904201769a1970c0894de6965dd2693e1f463ee5f1c4e53",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 101301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ed590f8a1c4aeab983d51c748ff218d24a3bf5eb244060f04c8240a12cb780b",
+      "source_table": "stamp",
+      "record_key": "stamp_id=101401",
+      "record_group_key": "stamp|101401",
+      "field_path": "description",
+      "jp": "鍵は揃ったね",
+      "source_sha256": "aa82e9a6f46fc9b35d53fbd0ad8135bcf6b274fab76c8c6d172891729be942ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 101401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12e73bd3738ba8bacddd4aa7e97042ae8d7945e2999a3829da4799f59f2e35b0",
+      "source_table": "stamp",
+      "record_key": "stamp_id=101501",
+      "record_group_key": "stamp|101501",
+      "field_path": "description",
+      "jp": "いいこ、いいこ♪",
+      "source_sha256": "2beee6ff14daeea8fbac3cfb2d33bc6b0d1987fbcfcde1f950e9e7025d8b9770",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 101501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d132df455c6742c40c3d5337c61be81705367e60cc91254eaa1ee43ec9eb294c",
+      "source_table": "stamp",
+      "record_key": "stamp_id=101801",
+      "record_group_key": "stamp|101801",
+      "field_path": "description",
+      "jp": "教えてあ・げ・る",
+      "source_sha256": "66f8b4842a2303daf670a9524dbf9a7bae36e395177f8a4bacac38e3ccedebcb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 101801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4868a2227eba992d727488510a4e432b54b96e3cdab8f132c27156b0052d4559",
+      "source_table": "stamp",
+      "record_key": "stamp_id=102601",
+      "record_group_key": "stamp|102601",
+      "field_path": "description",
+      "jp": "疲れた｜",
+      "source_sha256": "94cac3bbc745c9275d7ec1188f41d1780eb6840d297150112dcc1f12a28bde4e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 102601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8522628aa552745e4a9223337f976dde43fb93549ed7b36d90105ab58e53439f",
+      "source_table": "stamp",
+      "record_key": "stamp_id=103001",
+      "record_group_key": "stamp|103001",
+      "field_path": "description",
+      "jp": "天下統一デース！",
+      "source_sha256": "26f7a108873d5c2a20ebb8ff8ea2ed59ae7429d632d50aa0a0c9302862342641",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 103001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d174e39541df3572806c65857d21b0cbc8cece5a81efa00df5512f6422b4963",
+      "source_table": "stamp",
+      "record_key": "stamp_id=103201",
+      "record_group_key": "stamp|103201",
+      "field_path": "description",
+      "jp": "ごめんあそばせ",
+      "source_sha256": "dda8942054b1f91f56b842bc0e452341f969d761e346f9004d3bc9518fc358a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 103201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed028747e08baee1b5ffcb86a344088d05dac276beea54368377b9ada7bb8545",
+      "source_table": "stamp",
+      "record_key": "stamp_id=103301",
+      "record_group_key": "stamp|103301",
+      "field_path": "description",
+      "jp": "なんちゃって！",
+      "source_sha256": "f0b595f82e00e80056f693cac9f20a1a3f9a4aa90b5c8e21fffe1a08d38e4494",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 103301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66a92d75e73a4265d9371f8c02251359950f2b0fc4d8350f4c0ee402272873ae",
+      "source_table": "stamp",
+      "record_key": "stamp_id=103701",
+      "record_group_key": "stamp|103701",
+      "field_path": "description",
+      "jp": "日々鍛錬",
+      "source_sha256": "e7e03636e29091c323387b1ba9c6d9bbb12ec197f94cac7662516a8d837b33c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 103701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e049fe857079975544a008c1434eda0de99da4f029b170e6fbd66a587cf25e7f",
+      "source_table": "stamp",
+      "record_key": "stamp_id=103801",
+      "record_group_key": "stamp|103801",
+      "field_path": "description",
+      "jp": "休憩…しませんか",
+      "source_sha256": "1b74a18742f76d6a38aa2292b2093499450ffaa3646a440a4b0d9bb5ae6039d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 103801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b08af93456ea6bca327c9b1c7de357bd435c7c698d8339b0c7c2285bb1928ab",
+      "source_table": "stamp",
+      "record_key": "stamp_id=104201",
+      "record_group_key": "stamp|104201",
+      "field_path": "description",
+      "jp": "加護を…",
+      "source_sha256": "22c664c3affe6ddd8a0188dddb00c01f1833a441172603ab1c1c088f61a6840f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 104201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f2d91514dee0e8bf6841cda432f41777b4c9142c4ace512a3794d46837646a6",
+      "source_table": "stamp",
+      "record_key": "stamp_id=104301",
+      "record_group_key": "stamp|104301",
+      "field_path": "description",
+      "jp": "燃えて来たぜ！",
+      "source_sha256": "0c28b2ed0b0b7af9e7576f71791cf41363560a6bab763264fc2e709ed67c20bd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 104301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1572311091ed98422e7c788ed4c78f772bc3352afe8ac2c1b7e78cf5c98b6fde",
+      "source_table": "stamp",
+      "record_key": "stamp_id=104701",
+      "record_group_key": "stamp|104701",
+      "field_path": "description",
+      "jp": "この手で守る！",
+      "source_sha256": "d9f1ed5e23d99c015c7b3e3bcac2090542a4e48b9a0d16d512b8d9d05400049d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 104701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "38ef4e17504acf389dfb2b1129394489ebcf4601cfc4e0d11e0a4b110ac2c5a6",
+      "source_table": "stamp",
+      "record_key": "stamp_id=105101",
+      "record_group_key": "stamp|105101",
+      "field_path": "description",
+      "jp": "実験実験…♪",
+      "source_sha256": "2fb59387c476877ae70c8d0f450d867d23c2628550906bd3ce94b81bb7d203a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 105101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8459f07f38d5605f724f364670af743410b77aee040c18c40b69d5dbd9fdcabe",
+      "source_table": "stamp",
+      "record_key": "stamp_id=105201",
+      "record_group_key": "stamp|105201",
+      "field_path": "description",
+      "jp": "ぺっぺっ！",
+      "source_sha256": "b03270d406f4388234c7ff2be25e04145899695e8d9a6d2d94ba2e105b6813d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 105201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71ae12934557dd95cf298b8612cdfacfe464d593ec5a5ea21fa1b1193b845599",
+      "source_table": "stamp",
+      "record_key": "stamp_id=105401",
+      "record_group_key": "stamp|105401",
+      "field_path": "description",
+      "jp": "仕方ないですねぇ",
+      "source_sha256": "e8786f118cb3dec540aae92b99e06fe82c2dec31e154fcd1da24ed1189bc6a74",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 105401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e7a8cc24283a0110b25990f4f306e501236caa1ec60083dffe32f2befb32a695",
+      "source_table": "stamp",
+      "record_key": "stamp_id=105501",
+      "record_group_key": "stamp|105501",
+      "field_path": "description",
+      "jp": "おつかれさまでしゅっ！",
+      "source_sha256": "fc4a06205e9ef4f441243d3bd9e84c750168fdf705d306cf51fae106b9eb1d23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 105501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c210f8737a89761ef4a6c27005d5eef3dc9591bf53dd94eb4bcbbb089b5a4168",
+      "source_table": "stamp",
+      "record_key": "stamp_id=105601",
+      "record_group_key": "stamp|105601",
+      "field_path": "description",
+      "jp": "遠慮はいらないよ",
+      "source_sha256": "c7781bb25495acccea734e77891c74f514a639cd1fb00063a9ef60434152328f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 105601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a69bf6fe441709420927b668c3ccba8ee7cf0481d54111afaedd8a5d4e6b893",
+      "source_table": "stamp",
+      "record_key": "stamp_id=106101",
+      "record_group_key": "stamp|106101",
+      "field_path": "description",
+      "jp": "はーっはっはっはっ！",
+      "source_sha256": "62082e318a8c23bc19a0bf90abbdcbab1583d2b6b4544eb915f7a0645361762c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 106101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21b24114bdd874f298c8ea24cfd0706728b5b30c09decc22c21c82b8f7c0a3a5",
+      "source_table": "stamp",
+      "record_key": "stamp_id=106401",
+      "record_group_key": "stamp|106401",
+      "field_path": "description",
+      "jp": "よろしくね",
+      "source_sha256": "fc3950aacb2001a48adeccd2886c09938dec677d940d21adbdcf43f94ae20f24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 106401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f5c5a12fdc6f92f05794d44075c10bfdd821c9b01ef8ab2e11085d0a88125e3",
+      "source_table": "stamp",
+      "record_key": "stamp_id=106501",
+      "record_group_key": "stamp|106501",
+      "field_path": "description",
+      "jp": "ケンカの時間だ！",
+      "source_sha256": "e358fa5575e9b484c112a16205f33c240dd92a10d15852e8e2d22ea1089d0ad5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 106501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68be5f3232d49d89bcde8c648a950f00ba7642b3edb0e9e2440110d556e10172",
+      "source_table": "stamp",
+      "record_key": "stamp_id=106601",
+      "record_group_key": "stamp|106601",
+      "field_path": "description",
+      "jp": "こうなりゃヤケです！",
+      "source_sha256": "5144dab8d3a610c7feb1c64f91c4abf27f31bda5961a5e041d48c1d977985c92",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 106601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e79de7156daa6b20a8318b3fb08e560d4c7ec634ebd9c5bd35b6edb73a62aca1",
+      "source_table": "stamp",
+      "record_key": "stamp_id=106701",
+      "record_group_key": "stamp|106701",
+      "field_path": "description",
+      "jp": "せいか～い♪",
+      "source_sha256": "539d8ddde53b8226e6316f6cd4dee0d5b5fb31716698c78133053997d8144588",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 106701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8dbbe0cc6edea6901b686c7149afcec1891e4c8a4e5cf044b9aba76525585c48",
+      "source_table": "stamp",
+      "record_key": "stamp_id=106801",
+      "record_group_key": "stamp|106801",
+      "field_path": "description",
+      "jp": "歓迎しよう！",
+      "source_sha256": "19233ee7a2cf7ea538d05c03199c03c9187bab14cbe4807dc6c5e24d298d5a51",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 106801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "857c35eda6d0c78701f6fdd2bea10fb60fd6bb7d02919c79e75c21d7583fb421",
+      "source_table": "stamp",
+      "record_key": "stamp_id=107001",
+      "record_group_key": "stamp|107001",
+      "field_path": "description",
+      "jp": "真似てみせます",
+      "source_sha256": "480233e90d23d7d801b8c31bf0818ebfa4a516d2075f6e5fcf962d9795f87163",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 107001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9638512331051ab47fe970a68aee3aa686f5a32d1c708cf2357a77303b3e34fe",
+      "source_table": "stamp",
+      "record_key": "stamp_id=107101",
+      "record_group_key": "stamp|107101",
+      "field_path": "description",
+      "jp": "愉しもうじゃないか",
+      "source_sha256": "5e0b7b228c3a7473da7c884b8149db16eac421f31e79bcdd6ce2842b613cf6f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 107101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29e11ef73e60f7352c21decea454828f571560a7088be1396761acd1bc49468c",
+      "source_table": "stamp",
+      "record_key": "stamp_id=110801",
+      "record_group_key": "stamp|110801",
+      "field_path": "description",
+      "jp": "へこむわー。",
+      "source_sha256": "acc27fd5094d59e27d9d1c0c273eea161fd5eb41f86cb0840199a048369e1334",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 110801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "819d5d29e68f3cc9d28060df30cbb65efdeea3f52c82f2f0006b900551cd042d",
+      "source_table": "stamp",
+      "record_key": "stamp_id=110901",
+      "record_group_key": "stamp|110901",
+      "field_path": "description",
+      "jp": "すこっ",
+      "source_sha256": "02b42097c6e0dcd3c0e4c0957e41c0f884a83c25d36d1ffeeb954bdcf176448c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 110901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50dca41467926ac42da2a10d08dcfc4798b90c26da3dc949d3e87e260af2c585",
+      "source_table": "stamp",
+      "record_key": "stamp_id=111001",
+      "record_group_key": "stamp|111001",
+      "field_path": "description",
+      "jp": "興味深い",
+      "source_sha256": "0a7d41001e747d560491fd7cf1bd1e7a762f5b556052167944d436a3b8b1a8b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 111001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f740efbea188a161c2e8428e98370f9935a65228f20b3653592750f1458f6fd3",
+      "source_table": "stamp",
+      "record_key": "stamp_id=111101",
+      "record_group_key": "stamp|111101",
+      "field_path": "description",
+      "jp": "オッケーだよ！",
+      "source_sha256": "133aad6ac42fa007fea97090a9adc78b31723c1a8c518fcacc18de863517f393",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 111101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f567becb46c514de00846e1c19affed92825ee05776b31c62b25bb0895098e8a",
+      "source_table": "stamp",
+      "record_key": "stamp_id=111201",
+      "record_group_key": "stamp|111201",
+      "field_path": "description",
+      "jp": "ハイターイ！",
+      "source_sha256": "3eb64dd34d329d3e28fb43d23bd3106da9093feca0dafcd67f49b7378c32054a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 111201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0586c68c493488bbac3ad2ad703c14bc1a645601c8df5e7f888e46a8764bb10a",
+      "source_table": "stamp",
+      "record_key": "stamp_id=111301",
+      "record_group_key": "stamp|111301",
+      "field_path": "description",
+      "jp": "おおきに♪",
+      "source_sha256": "c4a06b70e3cc8003e291594c1a4845014f29d19a7d17f0a055d5c18272c39346",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 111301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a977a264653251fee4950fe82f46ef67f78b1ad30f15bd3d6d72afb4f5150d83",
+      "source_table": "stamp",
+      "record_key": "stamp_id=111401",
+      "record_group_key": "stamp|111401",
+      "field_path": "description",
+      "jp": "だーい好き！",
+      "source_sha256": "f81fce9f35b11dfd97aa95b936d029a61bc49fc4897bb9ab57614ea60deb7b75",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 111401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c578bb26a6be1d0685391f329ecb2114aca3290c1ad0b5b9d2bf3ab780141cf5",
+      "source_table": "stamp",
+      "record_key": "stamp_id=111501",
+      "record_group_key": "stamp|111501",
+      "field_path": "description",
+      "jp": "心が躍るね",
+      "source_sha256": "23afbfef6acf66420c0f3a8b4aa29956f9924e9e264d4abe5678e66167ab945c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 111501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a5405711fa3c503b5b0348492a72a2a9f1a1112db606b9431d3699f8212f75e",
+      "source_table": "stamp",
+      "record_key": "stamp_id=111601",
+      "record_group_key": "stamp|111601",
+      "field_path": "description",
+      "jp": "あなたも一緒に★",
+      "source_sha256": "a4a6ef5b5e5c023345b5bdae51230bd158ce3025b94df6bdba5377c69d9965f7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 111601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e524de1ea573caa3f997825601047acf597a9939978fda8a3eb07ac74e45f25",
+      "source_table": "stamp",
+      "record_key": "stamp_id=111701",
+      "record_group_key": "stamp|111701",
+      "field_path": "description",
+      "jp": "悪くないね",
+      "source_sha256": "04a35765b54219f8568d8a54668c045a5f7ee867be6ee4b835730a7ed9717d9e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 111701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3127601135b20ceba460374a8e84880a027928a819325d26127b6a05f3939871",
+      "source_table": "stamp",
+      "record_key": "stamp_id=111801",
+      "record_group_key": "stamp|111801",
+      "field_path": "description",
+      "jp": "スヤスヤ…",
+      "source_sha256": "df8cb0bb40c916b49e6e9b5a633a6f87ec7bdd05f0d5784b9c5d624a301517a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 111801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a1cb83cf6778e836a5f99360415ce891969ef64a56195ce4df90973879ff33f6",
+      "source_table": "stamp",
+      "record_key": "stamp_id=111901",
+      "record_group_key": "stamp|111901",
+      "field_path": "description",
+      "jp": "フレー！フレー！",
+      "source_sha256": "8e5ee93aaf8d28f3455168480416b2dfb2ebd305f7c3a1d5879c8c921981f636",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 111901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af91111473bdf9e07a570fa622f0dab85b184ef80b6bade4c3efc0637f9467ec",
+      "source_table": "stamp",
+      "record_key": "stamp_id=112001",
+      "record_group_key": "stamp|112001",
+      "field_path": "description",
+      "jp": "バイブス上がるー♪",
+      "source_sha256": "9f7775c27720d42c905a07457d4add4e9c8a3d3b56216fec4e7bc64431b6d30f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 112001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1433c63dadce048bb5bb0801d10a52d0b65b532f2280f06b38a56c670da55c5",
+      "source_table": "stamp",
+      "record_key": "stamp_id=112101",
+      "record_group_key": "stamp|112101",
+      "field_path": "description",
+      "jp": "ぎゃー！",
+      "source_sha256": "1ffba09656154283d387e08895c8ea256d3b43e950b5da451e9f926b67ce818e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 112101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "caa9eb03426172c91758e02192ccbfdbc08f6883dd0cd4b2307a228d9d4d7625",
+      "source_table": "stamp",
+      "record_key": "stamp_id=112201",
+      "record_group_key": "stamp|112201",
+      "field_path": "description",
+      "jp": "イヤにゃ～！",
+      "source_sha256": "d27c1ac04d3254a355ed7b2895ed576c35c6d7587839dcd8e8b8221662d0d6ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 112201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d885a44aa6d73aa26d6dcda2e112a1512af7fb4fecb4d1d15bb2ffa8282f8a44",
+      "source_table": "stamp",
+      "record_key": "stamp_id=112301",
+      "record_group_key": "stamp|112301",
+      "field_path": "description",
+      "jp": "ええっ！？",
+      "source_sha256": "3e30faa80de01e9852eb3ab74c01218d43a418628c8b693aac39ccead8429b15",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 112301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d2fb0f52d48fb653f23d214fe0f47ab2d409f481433b126dea53a5fefa53cbc0",
+      "source_table": "stamp",
+      "record_key": "stamp_id=112401",
+      "record_group_key": "stamp|112401",
+      "field_path": "description",
+      "jp": "ドキドキしちゃう",
+      "source_sha256": "4b1b05b309f19753fa33ed0b71380bc4e07098d6f616c2e3c114f2fe525a6706",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 112401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a2193d2d3aca1b278f06d4a3cd686505e2c599007388b2e8ba0af9e283bb321",
+      "source_table": "stamp",
+      "record_key": "stamp_id=112501",
+      "record_group_key": "stamp|112501",
+      "field_path": "description",
+      "jp": "なっなんだよ！",
+      "source_sha256": "32bc2a17ef80191a3af78a6f937861d3f385291a458f85f666bc9c13bac491c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 112501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d8a2845218bf456324600c9de5ae4302b9a04ca8f51a29644e65bfb94294c00e",
+      "source_table": "stamp",
+      "record_key": "stamp_id=112601",
+      "record_group_key": "stamp|112601",
+      "field_path": "description",
+      "jp": "簡単なことだよ",
+      "source_sha256": "9d3ca8c38348cd3814e63ef7a731c402e7b2e5e0ebfee23b318f5f97dfe73319",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stamp_id": 112601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p37_g0003_02a9bce61722",
+  "generation_id": "g0003",
+  "binding_sha256": "02a9bce61722c1ee7dd397f9b19da355ba70c53408d61101d12e3d659df3364a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "b82d974e7b7c981e1fc0ce113d60c741c25af57dc96ff18e2fc8d9330e418ac5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314306",
+      "record_group_key": "unit_enemy_data|314306",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】超特級妖魔としての霊力を最大\n解放し、世界の均衡を崩す勢いでじゃれる\nわたあめちゃん。その愛情を全て包み込めるか。\n\n・ユニオンバーストは、敵全体のバリアを解除し、\n　物理中ダメージを与える。さらに自身の物理攻\n　撃力を小アップさせる。この攻撃は物理攻撃力\n　アップ・ダウン効果の影響を受けやすい。\n・目の前の敵１キャラに物理中ダメージを与える。\n　この攻撃は物理攻撃力アップ・ダウン効果の\n　影響を受けやすい。\n・最も近い３キャラの物理/魔法攻撃力を大ダウ\n　ンさせ、さらにバトル終了まで物理防御力を中\n　ダウンさせる。\n・自身の物理攻撃力を小アップさせる。\n・残り時間が30秒を切ると、敵全体の物理防御\n　力を中ダウン、自身の物理/魔法防御力を中\n　アップさせ、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "98ec512af9c4e291ea841aa3f6bf44666e3073a82887d7fbc4e108784c718e3f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314306,
+        "unit_name": "哀暴のわたあめちゃん"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b64b63562850d05f17b138e3b86108e070b584f92b22b6f808fa87ad79d66c4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314401",
+      "record_group_key": "unit_enemy_data|314401",
+      "field_path": "comment",
+      "jp": "【魔法】魔法少女たちのパワーを吸い取って進化\nしたアンチビースト。ランドソルはこのまま魔の\n手に堕ちてしまうのか！？負けるなノワールズ！\n\n・ユニオンバーストは、自身に近い敵３キャラの\n　うち、ＨＰが80％未満のキャラを誘惑状態に\n　する。その後、自身に近い敵３キャラにキャラ\n　の最大ＨＰに応じた魔法割合ダメージを与える。\n　誘惑状態の敵にはダメージがアップする。\n・アンチビーストの下僕を召喚し敵全体をノック\n　バックさせる。アンチビーストの下僕は、一定\n　時間経過すると最も近い敵１キャラを誘惑状態\n　にしたあと、消滅する。ただしアンチビースト\n　の下僕のＨＰが一定値以下になった場合は、\n　パーティ全体の物理攻撃力と魔法攻撃力を特大\n　アップさせたあと、消滅する。\n・自身に近い敵２キャラに魔法小ダメージを与え\n　る。さらに、自身に物理無効バリアを展開する。\n・自身に近い敵２キャラにキャラの最大ＨＰに応\n　じた魔法割合ダメージを与える。",
+      "source_sha256": "8af1e21297dc37582a963674b310c5b01b1629a3689a6c9f7b7b13b713b4a2d0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314401,
+        "unit_name": "アンチビースト・トリニティ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be4f4fced011890af4182a75dca9825944c5a2a453366e68bae52c31f33db872",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314403",
+      "record_group_key": "unit_enemy_data|314403",
+      "field_path": "comment",
+      "jp": "【魔法】魔法少女たちのパワーを吸い取って進化\nしたアンチビースト。ランドソルはこのまま魔の\n手に堕ちてしまうのか！？負けるなノワールズ！\n\n・ユニオンバーストは、自身に近い敵３キャラの\n　うち、ＨＰが80％未満のキャラを誘惑状態に\n　する。その後、自身に近い敵３キャラにキャラ\n　の最大ＨＰに応じた魔法割合ダメージを与える。\n　誘惑状態の敵にはダメージがアップする。\n・アンチビーストの下僕を召喚し敵全体をノック\n　バックさせる。アンチビーストの下僕は、一定\n　時間経過すると最も近い敵１キャラを誘惑状態\n　にしたあと、消滅する。ただしアンチビースト\n　の下僕のＨＰが一定値以下になった場合は、\n　パーティ全体の物理攻撃力と魔法攻撃力を特大\n　アップさせたあと、消滅する。\n・自身に近い敵２キャラに魔法小ダメージを与え\n　る。さらに、自身に物理無効バリアを展開する。\n・自身に近い敵２キャラにキャラの最大ＨＰに応\n　じた魔法割合ダメージを与える。\n・アンチビースト・トリニティ自身のＨＰが\n　30％を切ると、さらに攻撃が激しく凶暴にな\n　る。",
+      "source_sha256": "67e43c676cb9ebd63a15f548068a960abd4256a6518bfce66d5b7b7a1c09044c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314403,
+        "unit_name": "アンチビースト・トリニティ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d6b760a2d8607a54af03ed134f1f3ce62c2540e15837e11c4f81c3e0462c561",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314404",
+      "record_group_key": "unit_enemy_data|314404",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】闇の渦に囚われ希望を失いかけた\n魔法少女たち―そのとき聞こえてきたのは大事\nな人からのエールの声。立ち上がれ魔法少女よ！\n\n・ユニオンバーストは、前方３キャラのうち、\n　ＨＰが75%未満のキャラを誘惑状態にする。\n　その後、前方３キャラにキャラの最大ＨＰに\n　応じた魔法割合ダメージを与える。\n　誘惑状態の敵にはダメージがアップする。\n・バトル開始時、敵全体を呪い状態にする。\n　このスキルにより付与された呪いのダメージ\n　では、ＴＰが回復しない。\n　さらに、何らかの効果でＨＰを回復しようと\n　した場合、本来の回復量の60%をダウンさせ\n　る。\n・前方２キャラに魔法小ダメージを与える。",
+      "source_sha256": "1fb78a01924df24a119113f221d8bca9de2b5d83ef076f305f3e66c2dec87bc2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314404,
+        "unit_name": "アンチビースト・トリニティ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "263a9ac4949e4681b9f25486b597231a61b7e0ee9a60801e61ac3d8a90c6de4a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314405",
+      "record_group_key": "unit_enemy_data|314405",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】再び闇のパワーを蓄え出した仇敵。\nしかし、暴走し始めていたのは敵だけではなかっ\nた―！？　もう誰も、この３人を止められない！\n\n・バリアを張り、敵の攻撃を受け付けなくなる。\n　バリアはダメージ量に関係なく、攻撃を命中\n　させるたびに徐々に耐久性を失っていき、\n　490回攻撃を命中させるとバリアは破壊され\n　る。\n・前方２キャラに魔法小ダメージを与える。",
+      "source_sha256": "3f70c96ce7fd3eb505c7e9caa266f4ef9338139fd28467eb6d161af8e4082389",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314405,
+        "unit_name": "アンチビースト・トリニティ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76e1f4b45e9d8e146fbbbf91d5266c4c369b0b54007bfcbcc9b645b3ba8e4f39",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314406",
+      "record_group_key": "unit_enemy_data|314406",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】戦いはついにクライマックスへ。\nいとしき生徒の、弟くんの、ドＳさんのために\n愛と希望と闇を抱いて、突き進めノワールズ！\n\n・ユニオンバーストは、前方３キャラのうち、\n　ＨＰが80％未満のキャラを誘惑状態にする。\n　その後、前方３キャラにキャラの最大ＨＰに\n　応じた魔法割合ダメージを与える。\n　誘惑状態の敵にはダメージがアップする。\n・アンチビーストの下僕を召喚し敵全体をノック\n　バックさせる。\n　アンチビーストの下僕は、一定時間経過すると\n　目の前の敵１キャラを誘惑状態にしたあと、消\n　滅する。\n　ただしアンチビーストの下僕のＨＰが一定値\n　以下になった場合は、パーティ全体の物理攻撃\n　力と魔法攻撃力を特大アップさせたあと、消滅\n　する。\n・前方２キャラに魔法小ダメージを与える。\n　さらに、自分に物理無効バリアを展開する。\n・前方２キャラにキャラの最大ＨＰに応じた\n　魔法割合ダメージを与える。\n・アンチビースト・トリニティ自身のＨＰが\n　30％を切ると、さらに攻撃が激しく凶暴にな\n　る。",
+      "source_sha256": "38a91a71095821fe682da776a42f6fa915b5c147214e4aad721f185dca6b72a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314406,
+        "unit_name": "アンチビースト・トリニティ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "559f37fd2cfca0bb622c60d3d7e659aae3a629f45a24eb62d7eb0674724c647d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314501",
+      "record_group_key": "unit_enemy_data|314501",
+      "field_path": "comment",
+      "jp": "【物理】遠い昔に人々から忘れられた悲しき妖精。\n信仰を失い、寂しさを紛らわすかのように悪戯を\n働き人目を集めようとする。コンテスト会場の混\n乱を治め、再び信仰を取り戻せるのか！？\n\n・ユニオンバーストは、敵全体にひとりぼっちの\n　聖夜の妖精の物理攻撃力とキャラの最大ＨＰに\n　応じた物理割合ダメージを与える。\n・前から３キャラにひとりぼっちの聖夜の妖精の\n　魔法攻撃力とキャラの最大ＨＰに応じた魔法割\n　合ダメージを与え、大きく吹き飛ばす。このス\n　キルの状態異常はダメージを無効化しても付与\n　される。\n・ひとりぼっちの聖夜の妖精自身の物理/魔法防\n　御力を極大アップ。",
+      "source_sha256": "b7d1240789acb636ba8287d94a99d952c941e54377ec3ec0bfa09ebbf42543e1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314501,
+        "unit_name": "ひとりぼっちの聖夜の妖精"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a37a5240c47fdb90442e4f066836447ae883c7006980cb447540de39aa09e106",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314503",
+      "record_group_key": "unit_enemy_data|314503",
+      "field_path": "comment",
+      "jp": "【物理】遠い昔に人々から忘れられた悲しき妖精。\n信仰を失い、寂しさを紛らわすかのように悪戯を\n働き人目を集めようとする。コンテスト会場の混\n乱を治め、再び信仰を取り戻せるのか！？\n\n・ユニオンバーストは、敵全体にひとりぼっちの\n　聖夜の妖精の物理攻撃力とキャラの最大ＨＰに\n　応じた物理割合ダメージを与える。\n・前から３キャラにひとりぼっちの聖夜の妖精の\n　魔法攻撃力とキャラの最大ＨＰに応じた魔法割\n　合ダメージを与え、大きく吹き飛ばす。このス\n　キルの状態異常はダメージを無効化しても付与\n　される。\n・ひとりぼっちの聖夜の妖精自身の物理/魔法防\n　御力を極大アップ。\n・ひとりぼっちの聖夜の妖精自身のＨＰが40％\n　を切ると、自身の物理/魔法防御力を大ダウン\n　させ、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "66c159b21acd4727fda8f9b02a95dc400b580d7898cb62b2ff1567b500d7ff2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314503,
+        "unit_name": "ひとりぼっちの聖夜の妖精"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c10e19a1bf863fc8f9148586b86994e27cf778590a0402c5d3e78963f097c4f0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314504",
+      "record_group_key": "unit_enemy_data|314504",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】妖精がお菓子で形作ったミヤコた\nちの甘い猛攻と妖精の悪戯が押し寄せる。聖夜に\n育んだ輝く絆でニセモノたちを打ち砕け！\n\n・ミヤコ、マヒル、リノのシャドウを召喚。\n・前から３キャラに魔法中ダメージを与え、物理\n　防御力を特大ダウン。このスキルの効果はダ\n　メージを無効化しても付与される。",
+      "source_sha256": "7a79f61e6d9855cdd7e3ff294098bd22aed34d65a133bb41cb9ee81dafde2a30",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314504,
+        "unit_name": "ひとりぼっちの聖夜の妖精"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0fe8b1fc6b4edda31b430a08c2f65442418fcab57754d899b9ef9b893a7bd66a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314505",
+      "record_group_key": "unit_enemy_data|314505",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】妖精が袋から取り出したるは魅惑\nのお菓子。一瞬でも気を許したが最期、甘味な罠\nに堕ちていく。プリンパワーで甘い幻想を打ち砕\nけ！\n\n・ユニオンバーストは、敵全体にひとりぼっちの\n　聖夜の妖精の物理攻撃力とキャラの最大ＨＰに\n　応じた物理割合ダメージを与える。\n・前から３キャラにひとりぼっちの聖夜の妖精の\n　魔法攻撃力とキャラの最大ＨＰに応じた魔法割\n　合ダメージを与え、大きく吹き飛ばす。このス\n　キルの状態異常はダメージを無効化しても付与\n　される。\n・敵全体にキャラの最大ＨＰに応じた物理割合ダ\n　メージを与え、キャラのＨＰが60%を切って\n　いる場合、誘惑状態にする。このスキルの状態\n　異常はダメージを無効化しても付与される。",
+      "source_sha256": "8c5f0e89e195897ef5b8665cc3f884b67bb09fbd7c606db67ad6f6e82da2d84d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314505,
+        "unit_name": "ひとりぼっちの聖夜の妖精"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a29dc94d325b35d3bb26158148cdd576bbc30f1f63f08376214b379d4d680efc",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314506",
+      "record_group_key": "unit_enemy_data|314506",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】聖夜に独り妖精の哀叫が鳴り響く。\n傍若無人に暴れる妖精をなだめ、プリンの絆で皆\nの幸せのクリスマスと妖精の笑顔を取り戻せ！\n\n・ユニオンバーストは、敵全体にひとりぼっちの\n　聖夜の妖精の物理攻撃力とキャラの最大ＨＰに\n　応じた物理割合ダメージを与える。\n・前から３キャラにひとりぼっちの聖夜の妖精の\n　魔法攻撃力とキャラの最大ＨＰに応じた魔法割\n　合ダメージを与え、大きく吹き飛ばす。このス\n　キルの状態異常はダメージを無効化しても付与\n　される。\n・ひとりぼっちの聖夜の妖精自身の物理/魔法防\n　御力を極大アップ。\n・ひとりぼっちの聖夜の妖精自身のＨＰが30％\n　を切ると、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "3bd29879d74a236533bceff9adb33fbb1ce2407ba06f4136faafec007787baea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314506,
+        "unit_name": "ひとりぼっちの聖夜の妖精"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d04307a1e16b248aab774be2b817f15bdd71c87ffcafc5f0f6d2088fb3697ea",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314601",
+      "record_group_key": "unit_enemy_data|314601",
+      "field_path": "comment",
+      "jp": "【物理】縁起物を取り込み、願いの力を吸収して\n猛り荒ぶる牛の魔物。怒りに身を落とした猛牛が\n周囲の願いを打ち砕く。\n\n・ユニオンバーストは、敵全体に邪牛神モーモン\n　の物理攻撃力とキャラの最大ＨＰに応じた\n　物理割合ダメージを与え、火傷状態にする。\n・最も魔法攻撃力の高い敵１キャラにキャラの最\n　大ＨＰに応じた物理割合ダメージを与え、ノッ\n　クバックさせると同時にスタンさせる。\n・前から１番目と２番目のキャラに物理大ダメー\n　ジを与える。スキル発動後、自身の物理攻撃力\n　を大アップさせ、物理/魔法防御力が大ダウン。",
+      "source_sha256": "05a700fab944ade91a7a05e65e39f199704fa687fe87ec1c77ee2d7d518aa55e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314601,
+        "unit_name": "邪牛神モーモン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "204a10a8cb24474b1d7ba42aac7a382a480aa75c8a929a45d1cf9ac3b979fdba",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314603",
+      "record_group_key": "unit_enemy_data|314603",
+      "field_path": "comment",
+      "jp": "【物理】縁起物を取り込み、願いの力を吸収して\n猛り荒ぶる牛の魔物。怒りに身を落とした猛牛が\n周囲の願いを打ち砕く。\n\n・ユニオンバーストは、敵全体に邪牛神モーモン\n　の物理攻撃力とキャラの最大ＨＰに応じた\n　物理割合ダメージを与え、火傷状態にする。\n・通常攻撃は、目の前の敵１キャラに邪牛神モー\n　モンの物理攻撃力とキャラの最大ＨＰに応じた\n　物理割合ダメージを与える。\n・最も魔法攻撃力の高い敵１キャラにキャラの最\n　大ＨＰに応じた物理割合ダメージを与え、ノッ\n　クバックさせると同時にスタンさせる。\n・前から１番目と２番目のキャラに物理大ダメー\n　ジを与える。スキル発動後、自身の物理攻撃力\n　を大アップさせ、物理/魔法防御力が大ダウン。\n・残り時間が30秒を切ると、さらに攻撃が激し\n　く凶暴になる。",
+      "source_sha256": "91c6d58a412d906d17f42951da74da4ef3216a28dbb0d28f3495937a44e3d0da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314603,
+        "unit_name": "邪牛神モーモン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

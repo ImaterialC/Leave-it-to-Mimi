@@ -1,0 +1,943 @@
+{
+  "schema_version": 4,
+  "workpack_id": "raids_Raids_p10_g0003_a0e17db12da4",
+  "generation_id": "g0003",
+  "binding_sha256": "a0e17db12da47cc5a30be2188249a32b449b73cba3237b5ee917ad0a2c51693e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Raids",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "e46bf611a32eac1b4c19e3addc486b19eeb8e6e783475ea3458f516925786849",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20207",
+      "record_group_key": "mre_mission_data|20207",
+      "field_path": "description",
+      "jp": "サガタウロスに累計2,000,000,000ダメージ与えよう",
+      "source_sha256": "69e43b68e09787a95b1c9be31d6156131466e464768eb3d32104a13c72dbfe37",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20207
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f083dd16e59b1b1a782df15abfe2ae819bbd067bfae4a75019a8db1eda3ab358",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20208",
+      "record_group_key": "mre_mission_data|20208",
+      "field_path": "description",
+      "jp": "サガタウロスに１度のバトルで30,000,000ダメージ与えよう",
+      "source_sha256": "3f1598439e7433a73b042d1667737e1435b2c9e0684b834ba4fc5b47e209ba7e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20208
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7afc977f1b1e76bd25f2de907c55ae895eb7566d0085bf8758f3dc4b6fd13345",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20209",
+      "record_group_key": "mre_mission_data|20209",
+      "field_path": "description",
+      "jp": "サガタウロスに１度のバトルで120,000,000ダメージ与えよう",
+      "source_sha256": "d30f24b0d4a765d49f7fa18155bd88fa112d9f7c89f6d1f0f25d6cb5aa663411",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20209
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b2d90032494f8d0fc86428cfeb605a9f7e8654cf2f262509b9ced16412cb220",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20210",
+      "record_group_key": "mre_mission_data|20210",
+      "field_path": "description",
+      "jp": "サガタウロスと１回バトルしよう (全難易度共通)",
+      "source_sha256": "5947ee6cba2ed4f91dec600194fc0a207ff8e43440531a9e80c7adae2dcc24eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20210
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ea180bc0f31f455c5b32fb8fb656b5d3dbabba830b2adf771a0265abf1fcc4dd",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20211",
+      "record_group_key": "mre_mission_data|20211",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王と１回バトルしよう (全難易度共通)",
+      "source_sha256": "93d8115f60762fe01c293234e870d06eda53e1be3c8a77663718702dbaca3d78",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20211
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b350f4caa886d2bcf7f8612aa082f2df70f2680331879640ed79fa4f624d959c",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20212",
+      "record_group_key": "mre_mission_data|20212",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王（NORMAL）を１回倒そう",
+      "source_sha256": "0e74ffdf50c143af610bb917925953fa10ece23ca2d21e8b0dc0b3ce30c7194f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20212
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c1ee564fab90454cd7b6ae20101cb1db29c36096ed03f61f083f53d244c4154",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20213",
+      "record_group_key": "mre_mission_data|20213",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王（HARD）を１回倒そう",
+      "source_sha256": "e1ed9865986bd9340f12fa80b428cb8077399b949cf244abcf5aaf3f18e13f1b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20213
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8da2ab629d746ff7481dd0c96458d1c81fe2434c1ae616120ba118ae0d288f85",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20214",
+      "record_group_key": "mre_mission_data|20214",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王（VERY HARD）を１回倒そう",
+      "source_sha256": "55de149a8917fcf528db24e051ee015f1908ba37329d67180c6506892fd394b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20214
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e165cbdd522258866cd1e92338c0028ee43c5beba8b6378aa6b373b7683be83b",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20215",
+      "record_group_key": "mre_mission_data|20215",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王を５回倒そう (全難易度共通)",
+      "source_sha256": "cd4c6238ef0e11e3ed3f36263c35c0894296e002173203b15ac7800e39284b24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20215
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a72f536a360d1c5992d9e929bfcb491f5e945b058369f06d0904aaddc8892ee3",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20216",
+      "record_group_key": "mre_mission_data|20216",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王を25回倒そう (全難易度共通)",
+      "source_sha256": "aaab77c0ec5f2ff656e735b1119f108ca8c488922caa35dff922f2d06a259018",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20216
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f66fd0fdcfd758b497a30c25d33d834ae479189dd98a57557bea733bf56614ea",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20217",
+      "record_group_key": "mre_mission_data|20217",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王に累計1,000,000,000ダメージ与えよう",
+      "source_sha256": "70f26125ddd6bd02c1ec2af60c5ce5af08bf1dbc90e0f02da7cc409bea8adcbc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20217
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec8c2311b7c558c1cf4116fafd8440f246440debed3e928fca1bff26854d50f8",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20218",
+      "record_group_key": "mre_mission_data|20218",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王に累計2,000,000,000ダメージ与えよう",
+      "source_sha256": "e5fed8a1802e9f8b40b8b7430444b8de7ed88de9a79c302d244729f0d0caa78c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20218
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21661a71635c005f22eb2d45b623498db81454a4b1f9d83433deba3343f2b4ae",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20219",
+      "record_group_key": "mre_mission_data|20219",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王に１度のバトルで60,000,000ダメージ与えよう",
+      "source_sha256": "945c49aa8ffa1b07b8e02c14e455fe9a9c1e20c7a39da405fbe5a9b819399862",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20219
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69913550863e9e486468d666c7f7ba4e1bae4e5764093c2d2632fd29fb92127c",
+      "source_table": "mre_mission_data",
+      "record_key": "id=20220",
+      "record_group_key": "mre_mission_data|20220",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王に１度のバトルで250,000,000ダメージ与えよう",
+      "source_sha256": "5cbdcf81947d83ae15ecb3cc2194fca9a6b0913a26b5a0a0b7f808ec5d6a4f8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20220
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "77038803f10989448edede162a3cde2db66860750edba75c3e975419599df697",
+      "source_table": "mre_setting",
+      "record_key": "mre_id=30001",
+      "record_group_key": "mre_setting|30001",
+      "field_path": "title",
+      "jp": "ゾンビランドコネクト！\nRe:DIEve",
+      "source_sha256": "a9414b8395dd1adf9cb7cee1c8f89f848c1eb626c7d3726ab3201fea8e8e1376",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mre_id": 30001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4db504bca2ef66873e89ed22190e7fb7fd7c51beefb3149a1a98b8a54549b93a",
+      "source_table": "mre_setting",
+      "record_key": "mre_id=30002",
+      "record_group_key": "mre_setting|30002",
+      "field_path": "title",
+      "jp": "レイドバトル",
+      "source_sha256": "f466dc1aa3f1e87104b3f3c1fb41124c576ea74a6090c707fa955ba9a1318d2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mre_id": 30002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f52b97cbb65a66b578e1666be4146e517c525e813146bea98ab9c670c8141d33",
+      "source_table": "sre_battle_bonus",
+      "record_key": "sre_battle_bonus_id=30041",
+      "record_group_key": "sre_battle_bonus|30041",
+      "field_path": "title",
+      "jp": "スタン15秒",
+      "source_sha256": "1068478419d47869928c978c6d604aae7eb8cea3b9806f6beb087ff06ffe4590",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sre_battle_bonus_id": 30041
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "021848d90dc300d7f4e2d0ec42abb907e09b24de20a309cd7ab700b27c5bce40",
+      "source_table": "sre_battle_bonus",
+      "record_key": "sre_battle_bonus_id=30041",
+      "record_group_key": "sre_battle_bonus|30041",
+      "field_path": "description",
+      "jp": "バトル開始から15秒間、敵がスタン状態になる",
+      "source_sha256": "58a23d1bd4bc27acc6b691929ebeb550385d4bcfc826187aecf8e356f0ac6db1",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sre_battle_bonus_id": 30041,
+        "title": "スタン15秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2407b2760408e1f8abf470a4ab5b7eff665f7de35c53bf33799a974d2bb839be",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100501",
+      "record_group_key": "legion_battle_bonus|100501",
+      "field_path": "title",
+      "jp": "物理攻撃ダウン90秒",
+      "source_sha256": "9c1627eaf88df2257c49404b15180fdf034f85d32a69bd91a0b182c981afb4b1",
+      "linked_entry_count": 82,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3293f7efd5c0fb8ca5ce3ea2f4427888a56be27dc72a1ec7ce2aee3f03ff1b81",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100501",
+      "record_group_key": "legion_battle_bonus|100501",
+      "field_path": "description",
+      "jp": "バトル開始から90秒間、敵の物理攻撃力がダウン",
+      "source_sha256": "5f0ad919c3308d4abf4aaa87e86b54ded4b8b8dccf96fde091ee32b2131b82cd",
+      "linked_entry_count": 82,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100501,
+        "title": "物理攻撃ダウン90秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69f9ce1239f33c513f644051f0faceb20bea6f44e364fbda048012eb9bd88521",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100503",
+      "record_group_key": "legion_battle_bonus|100503",
+      "field_path": "title",
+      "jp": "物理防御ダウン90秒",
+      "source_sha256": "aa2028a3ebf480a2800e43736eca63098b29c082ab0a41f66995f90d1cbc1794",
+      "linked_entry_count": 96,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100503
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "514a1c763b383116a7c0b41fa74b18b16443eb24e1b4a941957bb06fcc4245f7",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100503",
+      "record_group_key": "legion_battle_bonus|100503",
+      "field_path": "description",
+      "jp": "バトル開始から90秒間、敵の物理防御力がダウン",
+      "source_sha256": "734db366c0b809cfb8a3a79e8d1d1681d6dfc5ea01d78c386f2b5f20eb6f9860",
+      "linked_entry_count": 96,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100503,
+        "title": "物理防御ダウン90秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d18426dda65d7174cb319f9821e280095f25449fb497c088e2f9fff836954e44",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100504",
+      "record_group_key": "legion_battle_bonus|100504",
+      "field_path": "title",
+      "jp": "魔法防御ダウン90秒",
+      "source_sha256": "516bcf961d4c8291b5d56f809d8035cb07fc10c8eb30d08a60bf7c726569b35d",
+      "linked_entry_count": 56,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100504
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e0726212244b5713980a5a47967dbf424b42face05fa45262acedd9561279d7",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100504",
+      "record_group_key": "legion_battle_bonus|100504",
+      "field_path": "description",
+      "jp": "バトル開始から90秒間、敵の魔法防御力がダウン",
+      "source_sha256": "cb6a3e5d729fdabe6fede9aa145b4bb1dfcf3334cb1e96606d5c9258684c2afd",
+      "linked_entry_count": 56,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100504,
+        "title": "魔法防御ダウン90秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5c42c1b191bee745092521b3e5ce0489f070bfb49e94e85379998445a17e52c0",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100526",
+      "record_group_key": "legion_battle_bonus|100526",
+      "field_path": "title",
+      "jp": "ＴＰ150アップ",
+      "source_sha256": "17db8a5241e6be90e0ed62442f1ff1514b548739050b3ba0a172095ebeef8eca",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100526
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ddc88d90816da12cf61b8d2855db5846669c10d697b6087dd1cf9858540e04f6",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100526",
+      "record_group_key": "legion_battle_bonus|100526",
+      "field_path": "description",
+      "jp": "バトル開始時、味方のＴＰが150アップ",
+      "source_sha256": "9d2a9d2d3f1d2f79e060bbf7f7df998af22d10254caf5fd2627ce8d89f9fb8a5",
+      "linked_entry_count": 19,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100526,
+        "title": "ＴＰ150アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c9ff4dc90ed39bc477290de7d1991ac37496abbafd3749c34f24327f4c3507fa",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100527",
+      "record_group_key": "legion_battle_bonus|100527",
+      "field_path": "title",
+      "jp": "無敵10秒",
+      "source_sha256": "e0c71ebf4a6b76701de0c6863094230ed49fc2dedbd58103208347b5a159208b",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100527
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82f105a2b750bed15221872a05d9d5584d4ff95c5ebdc2104e2cd855f80ad113",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100527",
+      "record_group_key": "legion_battle_bonus|100527",
+      "field_path": "description",
+      "jp": "バトル開始から10秒間、味方が無敵状態になる",
+      "source_sha256": "fe4ca1760ccc58b77ae4c0a4f801f191ddfd0974eb576016887c9c5ed2577af3",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100527,
+        "title": "無敵10秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b95268f5f144b2642734e4124aa33466f3fa66433fc3f9591ddf32bc970bbe0",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100601",
+      "record_group_key": "legion_battle_bonus|100601",
+      "field_path": "title",
+      "jp": "魔法攻撃アップ90秒",
+      "source_sha256": "6ad4e753ad4cfe35142f218b0cc478dc0110063453023a6b58aa7ea06a2a0ad9",
+      "linked_entry_count": 56,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "881ffcf0c51cde2aaef60b7b04acf64154896ebd41a3d7abcc3c446d50248da9",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100601",
+      "record_group_key": "legion_battle_bonus|100601",
+      "field_path": "description",
+      "jp": "バトル開始から90秒間、味方の魔法攻撃力がアップ",
+      "source_sha256": "30002da4bb83d6433fa83036a3b6a5d01c08c986f320d99bcf4ece8d8e0b5a8f",
+      "linked_entry_count": 56,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100601,
+        "title": "魔法攻撃アップ90秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef734ef20ac509afb6d6d493bddc1982bca647590640b5c5689dcc38ee85cd7c",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100602",
+      "record_group_key": "legion_battle_bonus|100602",
+      "field_path": "title",
+      "jp": "物理攻撃アップ90秒",
+      "source_sha256": "b9872ee1ef7ca77a1841d3c4e6c45801a34691f09974d95cbe6e3973108b4b15",
+      "linked_entry_count": 66,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100602
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d807d3b178f5b7f448d93f4601d5ae364721c97ec76034798b81e4945b29dc6",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100602",
+      "record_group_key": "legion_battle_bonus|100602",
+      "field_path": "description",
+      "jp": "バトル開始から90秒間、味方の物理攻撃力がアップ",
+      "source_sha256": "e6ce12655331d79c709d1d61890907e8b73578bf07465da197a67608b58975de",
+      "linked_entry_count": 66,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100602,
+        "title": "物理攻撃アップ90秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c9348b20ef6425c3351d253637f8392b0a7dab4aec91e266387278e7785be934",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100607",
+      "record_group_key": "legion_battle_bonus|100607",
+      "field_path": "title",
+      "jp": "毎秒ＨＰ回復90秒",
+      "source_sha256": "5d04a326e6e6e329cdf46a9e6a525b2e0f22f1ecb86070e009f1bb8dde12053c",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100607
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86b80dbfa97a1a34c2b8f2ca25cfbdc294b718538b775612585d7f41582ddb7b",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100607",
+      "record_group_key": "legion_battle_bonus|100607",
+      "field_path": "description",
+      "jp": "バトル開始から90秒間、味方のＨＰが毎秒回復",
+      "source_sha256": "9b6535435ebdfe1820e17f4107a49514286390978bc5c8b3222ebf6d32843215",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100607,
+        "title": "毎秒ＨＰ回復90秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc1efe85819b0065fc1316cbf2d7985aec65ab3193bd430e2d599207f5dd5283",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100701",
+      "record_group_key": "legion_battle_bonus|100701",
+      "field_path": "title",
+      "jp": "毎秒ＴＰアップ90秒",
+      "source_sha256": "21a011c95159353e2af8be88c85d67725494254b3f675cd7b88f2b296a9ec82a",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4cf9df363a5bd8ef211b4fe166bfb125d6d79ad6d386d93830c9b27df5eaceda",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100701",
+      "record_group_key": "legion_battle_bonus|100701",
+      "field_path": "description",
+      "jp": "バトル開始から90秒間、味方のＴＰが毎秒アップ",
+      "source_sha256": "474d1d93ef6d5f7d249ebd73c70dd16b4818aaefda2eb5aa3eda887d0e5e17aa",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100701,
+        "title": "毎秒ＴＰアップ90秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae21a7615a6d95eb19cdbf8ad38fff2fdd9bdd1679642072fbd0f46c26377219",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100702",
+      "record_group_key": "legion_battle_bonus|100702",
+      "field_path": "title",
+      "jp": "ＴＰ50アップ",
+      "source_sha256": "aa847ae4a51c9519de970055042de6e059d570a8c9bfcca5d7ec7e87e14479a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100702
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5166c24eb02284a1ccbcbfeac3fd089e395c6a96022293774bd8285532b75c69",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100702",
+      "record_group_key": "legion_battle_bonus|100702",
+      "field_path": "description",
+      "jp": "バトル開始時、味方のＴＰが50アップ",
+      "source_sha256": "a0afa1fb28b6bcb3316600eb06eb47d597755542a71d32fbf3ff176d62291bfa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100702,
+        "title": "ＴＰ50アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "febb7f07f361a5656d38596cf6ac5ba1c7514989a2923164e41279e9cf267a90",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100703",
+      "record_group_key": "legion_battle_bonus|100703",
+      "field_path": "title",
+      "jp": "火傷ダメージ10秒",
+      "source_sha256": "64629353fa214297a039ea0354be20efc06448e9dba890f38814877c00fb9340",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100703
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46917811b13c7663f980f0beb835bdfa78aeb6b9a857610943ace5493a8f73c0",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100703",
+      "record_group_key": "legion_battle_bonus|100703",
+      "field_path": "description",
+      "jp": "バトル開始から10秒間、敵が火傷状態になる",
+      "source_sha256": "4bdebbb583cf6dd56dedd01e11d9d1792b53f3602b9f2a3267fda097efa1bbd8",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100703,
+        "title": "火傷ダメージ10秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "772241351b8e246b0fb5708187a148fffede242ee72b45b3b9b37aef886326c3",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100717",
+      "record_group_key": "legion_battle_bonus|100717",
+      "field_path": "title",
+      "jp": "ＴＰ100アップ",
+      "source_sha256": "bcc8e4c8eaf56e2ca9efc542bd6ed71f2d2dbd391b36b300990c9c837e01bc36",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100717
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fcfd964271881dd18d131e9394e5dec30c79754199f7c3c1f66edee6a7889d34",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100717",
+      "record_group_key": "legion_battle_bonus|100717",
+      "field_path": "description",
+      "jp": "バトル開始時、味方のＴＰが100アップ",
+      "source_sha256": "51d1ca95ea1fd45b4f3d5accc5ab179f26f118008db26f56debc72215c3a6c16",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100717,
+        "title": "ＴＰ100アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4154a856e3397273930f48e2fe05cefbbdb27e0cd5896266d02fa35fc01850ec",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100801",
+      "record_group_key": "legion_battle_bonus|100801",
+      "field_path": "title",
+      "jp": "毒ダメージ10秒",
+      "source_sha256": "236ba7cc2aaf3c2db15aebd8d456e5d3119b1df63b7cff3d61b7c09fbf4cb643",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "032b3fc4b7119ed458dc529b60c334cb9678f3fddcd3cfce9cc74a8e201e4148",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100801",
+      "record_group_key": "legion_battle_bonus|100801",
+      "field_path": "description",
+      "jp": "バトル開始から10秒間、敵が毒状態になる",
+      "source_sha256": "956d98b018f21a1171a669ce0012937aef8d0460995fb07f9de8818e0e9cb3e7",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100801,
+        "title": "毒ダメージ10秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a2c12da69d37cf85a1a866e2662907d3642de9880b44e19fee9daf0d3e3831a8",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100810",
+      "record_group_key": "legion_battle_bonus|100810",
+      "field_path": "title",
+      "jp": "魔法攻撃ダウン90秒",
+      "source_sha256": "081c9cd5bf6578f3c34c27ac0c9a37db0d22574e615e963cbaf2f062bbb6813a",
+      "linked_entry_count": 54,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100810
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b2f485ab39d9da990c87a0fc055ad44b35e4a3dda57fa02324806a596627daa",
+      "source_table": "legion_battle_bonus",
+      "record_key": "legion_battle_bonus_id=100810",
+      "record_group_key": "legion_battle_bonus|100810",
+      "field_path": "description",
+      "jp": "バトル開始から90秒間、敵の魔法攻撃力がダウン",
+      "source_sha256": "37ab93384db2f595e9a41bff3f592a897be4224d93d48bfaa3db17ffa5889fc8",
+      "linked_entry_count": 54,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "legion_battle_bonus_id": 100810,
+        "title": "魔法攻撃ダウン90秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a16e7b594232a79cdb36d4eccd600e9306df38fab8bc718a261bd12609ccec8a",
+      "source_table": "sre_battle_bonus",
+      "record_key": "sre_battle_bonus_id=300124",
+      "record_group_key": "sre_battle_bonus|300124",
+      "field_path": "title",
+      "jp": "TP150アップ",
+      "source_sha256": "93715bf907887cd20cb253a7e401935b5d1d121670345ac1db2ec852831f6d23",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sre_battle_bonus_id": 300124
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11599700f9cb845feaffbb7e837a9d96178a52ef7eb1e849a4dc388aaaab53ca",
+      "source_table": "sre_battle_bonus",
+      "record_key": "sre_battle_bonus_id=300125",
+      "record_group_key": "sre_battle_bonus|300125",
+      "field_path": "title",
+      "jp": "無敵15秒",
+      "source_sha256": "8b1e91d7479e9c9572350eeb284c8aaf48b1e75dceec669c38bd9b973c06d60d",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sre_battle_bonus_id": 300125
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28be6cb116e39c946ae9a6c8a4fa4eb7adccc0b7e0b86ee9457ab9a7d4ffa41c",
+      "source_table": "sre_battle_bonus",
+      "record_key": "sre_battle_bonus_id=300125",
+      "record_group_key": "sre_battle_bonus|300125",
+      "field_path": "description",
+      "jp": "バトル開始から15秒間、味方が無敵状態になる",
+      "source_sha256": "29b74a3c9af14073b354c356ae9ed88fc21aa6d4e1f7eb32e25c7ab2c3bb5c9d",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sre_battle_bonus_id": 300125,
+        "title": "無敵15秒"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b326f49fcd706c00db664f9e10f061cdde0241816a542ad2dc05ac92cec56799",
+      "source_table": "mre_navi_comment",
+      "record_key": "comment_id=1000001",
+      "record_group_key": "mre_navi_comment|1000001",
+      "field_path": "description",
+      "jp": "こんにちは！ギルド管理協会です！\nとっておきの報酬も用意していますので頑張ってくださいね",
+      "source_sha256": "01b3544347671bf7e1a9dfd1b68a60b641b4bfc85385ce3d00473c46e7bbce88",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1000001,
+        "character_name": "カリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

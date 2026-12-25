@@ -1,0 +1,222 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Mio_(Deremas)_112601_p01_g0002_3af57ac7c879",
+  "generation_id": "g0002",
+  "binding_sha256": "3af57ac7c8790afedc9f5a570eeee880a37442d843d463c59f24a567fc76f6d6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 112601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "084cd8afa7b88285a5f2a3a707655b6ec4df55253e721a88b4039beb5dc295f0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1126001",
+      "record_group_key": "skill_data|skill_id=1126001",
+      "field_path": "description",
+      "jp": "目の前の最大３キャラまでの敵に魔法中ダメージを与え、自分の魔法攻撃力を大アップする。自分を除く味方のＨＰが高いほど、効果量が最大３倍まで増加する。",
+      "source_sha256": "3ed1808199cac209d979c3d0bee90c7b66a9d9409d6ce077f5875308fe45368d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1126001,
+        "name": "スパークル・マジック",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミオ（デレマス）",
+        "unit_name_en": "Mio (Deremas)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Sparkle Magic"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a8d83f1554daedc6be290f0afac1f1812bb19bb84a8ac6843f3c95d0f24e936",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1126002",
+      "record_group_key": "skill_data|skill_id=1126002",
+      "field_path": "description",
+      "jp": "目の前の最大３キャラまでの敵に魔法中ダメージを与え、自分の魔法攻撃力を中アップし、ＴＰを中回復する。",
+      "source_sha256": "144907647082abcc0ec0222129fe53248653a432f136843aae0693b174c2f16e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1126002,
+        "name": "トリプル・スター",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミオ（デレマス）",
+        "unit_name_en": "Mio (Deremas)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Triple Star"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d024126e17c6363b465c08a4cc50ded68dee0a0fc9e908c2abd983ba2db9d4a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1126003",
+      "record_group_key": "skill_data|skill_id=1126003",
+      "field_path": "description",
+      "jp": "最もＨＰが低い味方を中心とした範囲内の味方の魔法攻撃力を大アップ、ＨＰを小回復させる。その味方を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開する。",
+      "source_sha256": "da4ee1ef68e663371f4c68c11462f1c12abb2644c19e2bf2060ef3e5c53126a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1126003,
+        "name": "進め☆ファイトエール",
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミオ（デレマス）",
+        "unit_name_en": "Mio (Deremas)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Keep On Fighting! ☆"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e028232f297a2091d3f57ba665000b74c70c9f8fe6259953fb6f73fc0f98a44",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1126012",
+      "record_group_key": "skill_data|skill_id=1126012",
+      "field_path": "name",
+      "jp": "トリプル・スター+",
+      "source_sha256": "acb53717cb5a26c88ed6881553f039523f347f98c973c796fc8ecd7ff72362a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1126012,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "ミオ（デレマス）",
+        "unit_name_en": "Mio (Deremas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Triple Star"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8f6a45d2d033a862a2fce6281561c29765260cfc2ba40749222987a6492ac039",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1126012",
+      "record_group_key": "skill_data|skill_id=1126012",
+      "field_path": "description",
+      "jp": "目の前の最大３キャラまでの敵に魔法中ダメージを与え、自分の魔法攻撃力を中アップし、ＴＰを中回復する。自分を除く味方のＨＰが高いほど、魔法攻撃力のアップ量が最大３倍まで増加する。",
+      "source_sha256": "f924f6ac56e010569b087a00b03c3bc17d253b41c69ef168eca40b3d839ef12b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1126012,
+        "name": "トリプル・スター+",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミオ（デレマス）",
+        "unit_name_en": "Mio (Deremas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86b975229ffe3a4b1c6eb6992e59c587575925fd666d33451c2ea2c0c85b6847",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1126013",
+      "record_group_key": "skill_data|skill_id=1126013",
+      "field_path": "name",
+      "jp": "進め☆ファイトエール+",
+      "source_sha256": "0fc76829c7dac49b53444c8b4db92e3a40f1384a1182f75e239383a83dabdfa8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1126013,
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "unit_name_jp": "ミオ（デレマス）",
+        "unit_name_en": "Mio (Deremas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Keep On Fighting! ☆"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc437008ae7e569c1253f0cca90b95fd159cea5bc873f47d093905b51cd61ccc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1126013",
+      "record_group_key": "skill_data|skill_id=1126013",
+      "field_path": "description",
+      "jp": "最もＨＰが低い味方を中心とした範囲内の味方の魔法攻撃力を大アップ、ＨＰを小回復させる。その味方を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開し、自分のＴＰを中回復する。自分を除く味方のＨＰが高いほど、ＴＰの回復量が最大３倍まで増加する。",
+      "source_sha256": "0747cec48edc3ad1fc766065a927b0362a5256e410deefd23e2af955b26dba79",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1126013,
+        "name": "進め☆ファイトエール+",
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミオ（デレマス）",
+        "unit_name_en": "Mio (Deremas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

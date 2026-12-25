@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Saren_(Salasaria)_127501_p01_g0003_5a27c3a8ac29",
+  "generation_id": "g0003",
+  "binding_sha256": "5a27c3a8ac294fb37ecd82905b334949eabc217627df1cc4de40ddd3ff7927ea",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 127501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "41469e651ceff3a47e61354261293e274142dd4db68ec3b701f5b1e4de5b5067",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1275001",
+      "record_group_key": "skill_data|skill_id=1275001",
+      "field_path": "name",
+      "jp": "シアリングストーム",
+      "source_sha256": "4b1bf0a9fedfcac47e793a9a73f2a7db474b35c65b560561093e5e5f76e854b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1275001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン（サラサリア）",
+        "unit_name_en": "Saren (Salasaria)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "befed1ff5be4416651e9a4a4ac2351d56b8132958f6a83c6d5f88f1ee63ddf22",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1275001",
+      "record_group_key": "skill_data|skill_id=1275001",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を特大アップさせ、目の前の敵１キャラに物理大ダメージを与え、自分に【炎舞の刻印】（上限３）を１個付与する。【炎舞の刻印】の数に応じて、物理攻撃力のアップ量とダメージが増加する。",
+      "source_sha256": "722b7a24210349b7d1401abe79156b55e36c5f6db8caec9016fa06aa64d7b596",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1275001,
+        "name": "シアリングストーム",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（サラサリア）",
+        "unit_name_en": "Saren (Salasaria)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f343df5b0788f7dacecb09fcf22d3832496bf52f1765b817337a8a7f048a1498",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1275002",
+      "record_group_key": "skill_data|skill_id=1275002",
+      "field_path": "name",
+      "jp": "フレイムオービット",
+      "source_sha256": "5509783ae8821e4ec4f0c25b35a643c418f260bd70af634c8f3e467ca07b9bc5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1275002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "サレン（サラサリア）",
+        "unit_name_en": "Saren (Salasaria)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3dbb6ed3315b1173e69ba51aacf957a4161608360cc741692be3df94f7cb2b9f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1275002",
+      "record_group_key": "skill_data|skill_id=1275002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分を中心とした範囲内の味方のＴＰを小回復させる。【炎舞の刻印】の数に応じて、効果量が増加する。",
+      "source_sha256": "472a4f00cf734aca5c53270776d32ae5d154744413677ebad6944ab446260e8e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1275002,
+        "name": "フレイムオービット",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（サラサリア）",
+        "unit_name_en": "Saren (Salasaria)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53e75c03ff0bd51637c600e8e2222c302cc6a6f73ac4238804ef46a45cb1c404",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1275003",
+      "record_group_key": "skill_data|skill_id=1275003",
+      "field_path": "name",
+      "jp": "パッショネイト",
+      "source_sha256": "0e7ab4491dee7c397d68a6b5aac2067ab2fc7284716a80776e73a2e142de237f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1275003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "サレン（サラサリア）",
+        "unit_name_en": "Saren (Salasaria)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7111ba822de1b308a90206194db7d46135749d7916f8aa6ac2ce84689da20c7b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1275003",
+      "record_group_key": "skill_data|skill_id=1275003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力と物理防御力を大アップさせ、物理無効バリアを展開する。",
+      "source_sha256": "51c0fd6ffd54a0d40d336e4556d0702ed372461fe0cbfd34398214caa47b7005",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1275003,
+        "name": "パッショネイト",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（サラサリア）",
+        "unit_name_en": "Saren (Salasaria)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87f56f84bafe39615de2094245001e7624377e14df4f81d5a89f70a7f6df41ae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1275012",
+      "record_group_key": "skill_data|skill_id=1275012",
+      "field_path": "name",
+      "jp": "フレイムオービット+",
+      "source_sha256": "7971dd04b1b633abb155c695828ce8fb1038d68cf86f40a852eb04d3f1a5ea6b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1275012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "サレン（サラサリア）",
+        "unit_name_en": "Saren (Salasaria)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36d96b2e18e00d890a05d05ee2341716ae93f3998fa61d77506b40f47de0f8e1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1275012",
+      "record_group_key": "skill_data|skill_id=1275012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を中アップさせ、目の前の敵１キャラに物理大ダメージを与える。自分を中心とした範囲内の味方のＴＰを小回復させる。【炎舞の刻印】の数に応じて、効果量が増加する。",
+      "source_sha256": "8aee34c1451d45676fe9cbbbd7af43502ef055af27e67489bb358d4ac8518be1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1275012,
+        "name": "フレイムオービット+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（サラサリア）",
+        "unit_name_en": "Saren (Salasaria)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "761e7382426cbe13018b54870a5ba912bab3863005b6e6a1a414ed800c4b5014",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1275501",
+      "record_group_key": "skill_data|skill_id=1275501",
+      "field_path": "name",
+      "jp": "デザートベール",
+      "source_sha256": "3c84c318665852a19437f0a73fb0d0e9c8db30d799174adb45c53e1a9444617a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1275501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン（サラサリア）",
+        "unit_name_en": "Saren (Salasaria)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c0b7d847b02faf12781104cab3a4ba2ef20ff0bf235704be7ddadc47671f6db4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1275511",
+      "record_group_key": "skill_data|skill_id=1275511",
+      "field_path": "name",
+      "jp": "デザートベール+",
+      "source_sha256": "71036216972ec7b1d037fe84a26fb12fec299f285b4735a91c0f67ca93d6151a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1275511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン（サラサリア）",
+        "unit_name_en": "Saren (Salasaria)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

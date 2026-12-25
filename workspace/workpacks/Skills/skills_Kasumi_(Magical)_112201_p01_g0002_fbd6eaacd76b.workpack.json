@@ -1,0 +1,273 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kasumi_(Magical)_112201_p01_g0002_fbd6eaacd76b",
+  "generation_id": "g0002",
+  "binding_sha256": "fbd6eaacd76b36748050ae3ead25b388bcd1e871db7d07c0730eaccc023e9afb",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 112201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "e343812cb314de7722462ca04fa69da1be9efc1d9861a75f2d0a87b67135876f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1122001",
+      "record_group_key": "skill_data|skill_id=1122001",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与え、ＴＰを小ダウンさせる。",
+      "source_sha256": "044de7d6b8eeb7b4e6d04a62a9b8739f7545303b86bfc5ec3e661c8c69cb47f4",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1122001,
+        "name": "ミスティックプリズム",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（マジカル）",
+        "unit_name_en": "Kasumi (Magical)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Mystic Prism"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5745c0b165905ef8b81ac69942a42b7fe403ccd271c8ce3fb5c64f5de0228331",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1122002",
+      "record_group_key": "skill_data|skill_id=1122002",
+      "field_path": "description",
+      "jp": "ＴＰが最大値に達しているキャラを除く最もＴＰが多い敵のＴＰを中ダウンさせる。",
+      "source_sha256": "2966af1a2797eaa905a1d44aec30a871d778fde9784fbf022ef6e290f886b056",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1122002,
+        "name": "マジカルハレーション",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（マジカル）",
+        "unit_name_en": "Kasumi (Magical)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Magical Halation"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b7d073bf40e4b57e5aa881f1222bd2ecd822b9783f4a4cc147c4a3928b3eec9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1122003",
+      "record_group_key": "skill_data|skill_id=1122003",
+      "field_path": "description",
+      "jp": "最も遠い敵を中心とした範囲内の敵に魔法小ダメージを与え、束縛する。",
+      "source_sha256": "d75b8e7338f7120237da5e32cb78d2152ea82df5d33d3986360e6b29ffc78b94",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1122003,
+        "name": "ミスティラッピング",
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（マジカル）",
+        "unit_name_en": "Kasumi (Magical)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Misty Wrapping"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2978d9b6a8342e2407c17a9ac39124704286a869ca7b48322bf7944bd19ed1e1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1122012",
+      "record_group_key": "skill_data|skill_id=1122012",
+      "field_path": "name",
+      "jp": "マジカルハレーション+",
+      "source_sha256": "0929b0cd3df158fdeaddc1e62c1be18dd489a498a69edeea9ee3deb4f0d99c79",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1122012,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "カスミ（マジカル）",
+        "unit_name_en": "Kasumi (Magical)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Magical Halation"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24707d117108cbd30fca113613fb6a8232bac8e33f4ac7246e507e2bd987f438",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1122012",
+      "record_group_key": "skill_data|skill_id=1122012",
+      "field_path": "description",
+      "jp": "ＴＰが最大値に達しているキャラを除く最もＴＰが多い敵のＴＰを中ダウン、物理・魔法攻撃力と物理・魔法クリティカルを短時間大ダウンさせる。",
+      "source_sha256": "10f2cbe783af7124d63beb511941b73dfdcfa3a8680fe596ba5adc391ee5a8f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1122012,
+        "name": "マジカルハレーション+",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（マジカル）",
+        "unit_name_en": "Kasumi (Magical)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4df2194a938eca66ad3fcaeba068af7909303e20c5f94f7f801eef3ea328a8d9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1122013",
+      "record_group_key": "skill_data|skill_id=1122013",
+      "field_path": "name",
+      "jp": "ミスティラッピング+",
+      "source_sha256": "7936ab18110891804b9b70871a4f9ab38c4bc28e5ea8301dbc6e5c510f4d04e2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1122013,
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "unit_name_jp": "カスミ（マジカル）",
+        "unit_name_en": "Kasumi (Magical)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Misty Wrapping"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "adbe974f0151225290528f095cf63f4c864f7888bba42f6e75cb83fb72b7157b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1122013",
+      "record_group_key": "skill_data|skill_id=1122013",
+      "field_path": "description",
+      "jp": "最も遠い敵を中心とした範囲内の敵の魔法防御力を小ダウンさせ、魔法中ダメージを与え、束縛する。自分を中心とした範囲内の味方のＴＰを小回復させる。ダメージを与えた敵の数に応じて、ＴＰの回復量が最大５倍まで増加する。",
+      "source_sha256": "8c919c96c2d358edb40927a1d4df058db5c1e3fd2a573326b6c1c13c488f7aca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1122013,
+        "name": "ミスティラッピング+",
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（マジカル）",
+        "unit_name_en": "Kasumi (Magical)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21fb6315392b8790f1f46c79b227cb3c5b4bf7d7c6f3e07305ce581903c6aaf2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1122202",
+      "record_group_key": "skill_data|skill_id=1122202",
+      "field_path": "description",
+      "jp": "ＴＰが最大値に達しているキャラを除く最もＴＰが多い敵のＴＰを中ダウン、物理・魔法攻撃力を短時間小ダウンさせる。",
+      "source_sha256": "18b75bfa99f33e536a0760c0cb6398ba56eaca37bf36ceed18a0020778aa8862",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1122202,
+        "name": "マジカルハレーション",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（マジカル）",
+        "unit_name_en": "Kasumi (Magical)",
+        "sibling_en": {
+          "name": "Magical Halation"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "08c8bbc682762682f8fc965444511008bc605011ae633200a22f0719a9b8fd2b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1122212",
+      "record_group_key": "skill_data|skill_id=1122212",
+      "field_path": "description",
+      "jp": "ＴＰが最大値に達しているキャラを除く最もＴＰが多い敵のＴＰを中ダウン、物理・魔法攻撃力を短時間特大ダウン、物理・魔法クリティカルを短時間大ダウンさせる。",
+      "source_sha256": "842e2f12cf4a5d231d47688f60b16b436caaaff27558dece3e7d63a24ec71dad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1122212,
+        "name": "マジカルハレーション+",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（マジカル）",
+        "unit_name_en": "Kasumi (Magical)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

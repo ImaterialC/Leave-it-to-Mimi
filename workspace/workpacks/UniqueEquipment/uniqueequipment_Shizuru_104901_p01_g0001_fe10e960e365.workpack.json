@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Shizuru_104901_p01_g0001_fe10e960e365",
+  "generation_id": "g0001",
+  "binding_sha256": "fe10e960e36526257a5995a7487125ecfabcdd325d1e3b69f39cba13d48e44c6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 104901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "12095c7bf99cd75e2c658b3029e3e58adefd2772d60f3909e39137c53ad834b3",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130492",
+      "record_group_key": "unique_equipment_data|equipment_id=130492",
+      "field_path": "equipment_name",
+      "jp": "セイクリッドシスターベール",
+      "source_sha256": "f488262d04cc41d7b4543928261c85d7964854595b4fddad3bf0c1cb12df502f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130492,
+        "unit_name_jp": "シズル",
+        "unit_name_en": "Shizuru"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d58fcc0637565e110307df2e348342f41f125aa70018329b87d826052392b4b1",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130492",
+      "record_group_key": "unique_equipment_data|equipment_id=130492",
+      "field_path": "description",
+      "jp": "シズルが愛用する聖なる力を秘めた\nベール。その力を大切な者達を守る\nために用いる時、あらゆる困難を\n打ち払う力を授けてくれるという。",
+      "source_sha256": "60d9febd016f11ad07b7c98bf92a39e50c783647b7ff91f3650cbccbdc1f1d22",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130492,
+        "equipment_name": "セイクリッドシスターベール",
+        "unit_name_jp": "シズル",
+        "unit_name_en": "Shizuru"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

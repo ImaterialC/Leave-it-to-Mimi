@@ -1,0 +1,168 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Anna_100901_p01_g0001_ac9d6cdb4627",
+  "generation_id": "g0001",
+  "binding_sha256": "ac9d6cdb46273fd3a7f99c38c0fad188c177c438e4cb950f2a7703a3b4de2483",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 100901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "e70c3766ce00f30207e714fceed2c958f3c3795ff93225a0a8afa91663f27f18",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1009001",
+      "record_group_key": "skill_data|skill_id=1009001",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与えるが、バトル終了時まで自分の物理・魔法防御力を特大ダウンする。このステータスダウン効果は解除できない。",
+      "source_sha256": "3233fd8daf485e4538333943fa27960cb7a69576949d1357a52ce1771379d532",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1009001,
+        "name": "羅刹涅槃・極光終天冥壊破",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アンナ",
+        "unit_name_en": "Anna",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Demonic Salvation: Apocalypse Dawn"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf2dcde6acbbe0b7ed2f12288a3e6ed8a7e4362eebb00433994f1ac3b19d44fc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1009003",
+      "record_group_key": "skill_data|skill_id=1009003",
+      "field_path": "description",
+      "jp": "【自爆】自分のＨＰが最大ＨＰの１０％以下になった時に発動し、自分を中心とした範囲内の敵に魔法大ダメージを与えるが、自分は戦闘不能になる。",
+      "source_sha256": "bb518fef71d836a06d09acf07bbb6b1ce31ebe0b5813964228de3555326ee246",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1009003,
+        "name": "冥空天昇",
+        "skill_type": 1,
+        "skill_cast_time": 1.25,
+        "skill_area_width": 2160,
+        "unit_name_jp": "アンナ",
+        "unit_name_en": "Anna",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Void Accession"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2360ff8de557f14765ca7a3387b402b01f7e782727a54a76efa49d37ed147973",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1009011",
+      "record_group_key": "skill_data|skill_id=1009011",
+      "field_path": "name",
+      "jp": "羅刹涅槃・《覇極》万象無尽冥壊破",
+      "source_sha256": "c37fd67adff7c241c4986b4f3b6da6e384b100c341c10cda304f6b9045c8982d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1009011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アンナ",
+        "unit_name_en": "Anna",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6572b72553a078aa6e410a70cc03400d6c7feb222770af4577e8f483f02212a0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1009011",
+      "record_group_key": "skill_data|skill_id=1009011",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力を短時間特大アップし、敵全体に魔法特大ダメージを与えるが、バトル終了時まで自分の物理・魔法防御力が特大ダウンする。このステータスダウン効果は解除できない。",
+      "source_sha256": "fb73077f5311359b7aac0f11bfa24706381425bcc9f455b9651dca2135154923",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1009011,
+        "name": "羅刹涅槃・《覇極》万象無尽冥壊破",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アンナ",
+        "unit_name_en": "Anna",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de911058ac017d070fe7e386e05b9e649864b120329f5ff18e5db59360b95fac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1009012",
+      "record_group_key": "skill_data|skill_id=1009012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与え、魔法防御力を小ダウンさせる。",
+      "source_sha256": "fa274b9af193883e212956bc08a29b8570d2424b4ef488a67de6f9d73e25524f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1009012,
+        "name": "羅刹涅槃・無式+",
+        "skill_type": 1,
+        "skill_cast_time": 1.58,
+        "skill_area_width": 0,
+        "unit_name_jp": "アンナ",
+        "unit_name_en": "Anna",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Demonic Salvation: Infinity+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

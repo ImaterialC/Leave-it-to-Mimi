@@ -1,0 +1,366 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Suzuna_(Halloween)_117901_p01_g0002_b174520a7d85",
+  "generation_id": "g0002",
+  "binding_sha256": "b174520a7d859d3e9e8aa0946c3b75490bc6acddefa4b9ef39e596fc50894a9d",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 117901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "796f7fe85a9624fc7fe035ea3412d781ab3a1d6ff1c73095f399ff8ca0325311",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179001",
+      "record_group_key": "skill_data|skill_id=1179001",
+      "field_path": "name",
+      "jp": "ハロウィンチャームバレット",
+      "source_sha256": "249c94fc2fcf370bbbf4a816d696fc93ed7ea4b0b8cd33e7340caeaa793ec5b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f37e9dd0ec32d2d00ea4dbbbedbf2a2702a27a8d1a93a5ff9d481cac7a392c57",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179001",
+      "record_group_key": "skill_data|skill_id=1179001",
+      "field_path": "description",
+      "jp": "前方の最も物理攻撃力が高い敵に物理大ダメージを与え、誘惑状態にする。発動時既に対象が誘惑状態だった場合、ダメージが増加する。",
+      "source_sha256": "e598e7518b8308f122b55113620187c4747aaf604fe9eb13f05b28366ec69aea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179001,
+        "name": "ハロウィンチャームバレット",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "560d11b57d1eda07150a2f0f92db74be39dcd8536dd1184e7e161231cd6d8b54",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179002",
+      "record_group_key": "skill_data|skill_id=1179002",
+      "field_path": "name",
+      "jp": "ラブリートリック",
+      "source_sha256": "bb1c178bac0876118e4832ad82fe2e36ccb44d8a60c53331fe744dc06d29e51b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179002,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "301ebed471dc1666fce8a302990b1a9474e8f39a90530df625097a3fbda9d56e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179002",
+      "record_group_key": "skill_data|skill_id=1179002",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を中アップし、前方の最も物理攻撃力が高い敵に物理中ダメージを与える。対象の敵が誘惑状態の場合、必ずクリティカルする。",
+      "source_sha256": "a7b65b3ee03110babe5c1a176d0ae74e19d10d69ab1bc71923f74bacb8691e46",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179002,
+        "name": "ラブリートリック",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "816883e5e8bcb3b1c4bc444e943dd506d433353e3757532e1695ee9ec586ed8f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179003",
+      "record_group_key": "skill_data|skill_id=1179003",
+      "field_path": "name",
+      "jp": "ナイトメアルージュ",
+      "source_sha256": "0922441913f69a1c5c059ea8f24822532208391281c703aa6bcab34d5e38edf7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179003,
+        "skill_type": 0,
+        "skill_cast_time": 0.97,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "958cd077be7b6f4f2f3c65598ba16f837e0e95202db5610c220a9b7aafb2faaf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179003",
+      "record_group_key": "skill_data|skill_id=1179003",
+      "field_path": "description",
+      "jp": "前方の最も物理攻撃力が高い敵のＴＰを小ダウンさせ、自分のＴＰを小回復する。対象の敵が誘惑状態の場合、さらにＴＰ上昇を中ダウンさせ、そうでない場合、束縛する。",
+      "source_sha256": "f12567e6e4539e7eb503929ec86705cf137ec7a3818de44f919a6fa127d2d430",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179003,
+        "name": "ナイトメアルージュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ac17c1bc5e01c302dfe56294935d2b835f52dabb101f26eae234b5acba30b92",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179012",
+      "record_group_key": "skill_data|skill_id=1179012",
+      "field_path": "name",
+      "jp": "ラブリートリック+",
+      "source_sha256": "dc87c33db9b63867162e8a4b51558eb572dd1af3a7b87ff6811444db6b5ab342",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179012,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ebd87554cab656e185b701ce844009ffc189e7ff9cf80f048e6506ec6c21352",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179012",
+      "record_group_key": "skill_data|skill_id=1179012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、前方の最も物理攻撃力が高い敵に物理大ダメージを与える。このスキルのクリティカルダメージは３倍になる。対象の敵が誘惑状態の場合、必ずクリティカルし、ダメージが増加する。そうでない場合、さらに誘惑状態にし、物理防御力を中ダウンさせる。",
+      "source_sha256": "e6ba98e445ed811c95441fd4c18847c5fd59ea168f21594f79976de425414cce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179012,
+        "name": "ラブリートリック+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60cf54c01ecfd79a26b3e14891a366aa779aa3b27a0159b7fea4722f88201ec8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179013",
+      "record_group_key": "skill_data|skill_id=1179013",
+      "field_path": "name",
+      "jp": "ナイトメアルージュ+",
+      "source_sha256": "6cfd6145514597ad43302321cb33fb14dc3d27b800a480e1823040326c2ead41",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179013,
+        "skill_type": 0,
+        "skill_cast_time": 0.97,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c384f9185aafbea4b4fd315d865d8fc34b909e5bef66576ffcfa5b2b87699da6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179013",
+      "record_group_key": "skill_data|skill_id=1179013",
+      "field_path": "description",
+      "jp": "前方の敵の中で、誘惑状態の敵と最も物理攻撃力が高い敵のＴＰを中ダウンさせ、自分のＴＰを中回復、物理攻撃力を大アップする。前方の誘惑状態の敵の数に応じてＴＰの回復量が増加する。前方の敵の中で最も物理攻撃力が高い敵が誘惑状態の場合、さらにＴＰ上昇を中ダウンさせ、そうでない場合、誘惑状態にする。",
+      "source_sha256": "8a60d793d5cadc9ca33662bd0ae20a1ec477c6140c862afb67053cc951a595d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179013,
+        "name": "ナイトメアルージュ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "59070cf9930144b613bfc0a63ddecbcad3c54e657921944e14fc7db0b5d12676",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179203",
+      "record_group_key": "skill_data|skill_id=1179203",
+      "field_path": "description",
+      "jp": "前方の最も物理攻撃力が高い敵のＴＰを小ダウンさせ、自分のＴＰを小回復、物理攻撃力を小アップする。対象の敵が誘惑状態の場合、さらにＴＰ上昇を中ダウンさせ、そうでない場合、束縛する。",
+      "source_sha256": "21b72b25914e584f1deaf5718196ef2477c3b5f5d82cfc33673d2b645d78344d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179203,
+        "name": "ナイトメアルージュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1dbbe7e63407b3c460ca771b61a167fab0f1dee9049923af131eec17ef185e5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179501",
+      "record_group_key": "skill_data|skill_id=1179501",
+      "field_path": "name",
+      "jp": "ハロウィンセレクトコーデ",
+      "source_sha256": "6ee679f52cf5400968a787212ba27dd7cc7aad97f6ff66d461b6f3ff5c98f1ea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb9b206b4cdeebe74ae056a7402d897fafcc91414ba2d28f182a8e018b3e53b2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1179511",
+      "record_group_key": "skill_data|skill_id=1179511",
+      "field_path": "name",
+      "jp": "ハロウィンセレクトコーデ+",
+      "source_sha256": "d255ad0f963e2a66699061935154841580160f9b7754a655678c4fc1084cc12f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1179511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "スズナ（ハロウィン）",
+        "unit_name_en": "Suzuna (Halloween)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

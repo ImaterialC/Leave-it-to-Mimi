@@ -1,0 +1,198 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Misaki_105001_p01_g0001_4c3ea3b7b756",
+  "generation_id": "g0001",
+  "binding_sha256": "4c3ea3b7b7564ef644b0bf873797ed63c1dad4fa363ad73dc8f2ceab7c31665a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 105001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "9179241f953772dd51ffb843476e92a75b4c471bfd44c8bd7fb24130b5d2813f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1050001",
+      "record_group_key": "skill_data|skill_id=1050001",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与える。",
+      "source_sha256": "d46fbf478d34db0ccefa919e3945671c01acb548f3d58bbd5f3fac017b3cc0cd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1050001,
+        "name": "デストロイアイ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサキ",
+        "unit_name_en": "Misaki",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "All-Destroying Eye"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e8841affb6301937873f03f57a7d17437f6e03a90eefdc82d273c2341e1dc45",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1050002",
+      "record_group_key": "skill_data|skill_id=1050002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法小ダメージを与え、行動速度を小ダウンさせる。",
+      "source_sha256": "16dcc81d21e5db9b72976c275a309689739a67395e61817cd6e09f44e23b194b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1050002,
+        "name": "ダークフォトン",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサキ",
+        "unit_name_en": "Misaki",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Dark Photon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eaafe6b70e860f5900e8d54b931b2219a1b2c967b2723f669ebc71046b5524d6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1050003",
+      "record_group_key": "skill_data|skill_id=1050003",
+      "field_path": "description",
+      "jp": "目の前の最大３キャラまでの敵を中心とした範囲内の敵に魔法小ダメージを与える。",
+      "source_sha256": "a44ac3be20e58e98da234b41172827ec286fb08645f25d12a328f1ac653e53bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1050003,
+        "name": "スローイングアイ",
+        "skill_type": 1,
+        "skill_cast_time": 0.9,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサキ",
+        "unit_name_en": "Misaki",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Eyeball Volley"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7fc44e613524923cf19d0315725a052628a6990d8f33dc197ba372ed53b65fa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1050011",
+      "record_group_key": "skill_data|skill_id=1050011",
+      "field_path": "name",
+      "jp": "ヴィーナス・ドゥームアイ",
+      "source_sha256": "9fa356738a11aaeaa2e6b8b0c926f8f501d6c515dde1bcb41cf185e4afeaddf3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1050011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミサキ",
+        "unit_name_en": "Misaki",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4ecd5f4c33d3426f7856337a7037700ac82a081f9618e9437d531d150ee70f8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1050011",
+      "record_group_key": "skill_data|skill_id=1050011",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与え、呪詛状態にする。発動時既に呪詛状態だった場合、代わりに呪い状態にする。呪いか呪詛状態だった場合、このスキルのダメージが増加し、さらに誘惑状態にする。",
+      "source_sha256": "7d76f920bc475b0aed43455f725fcbedc8d4daa45517c4206eafb023c5b9596d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1050011,
+        "name": "ヴィーナス・ドゥームアイ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサキ",
+        "unit_name_en": "Misaki",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ffabe6c59103076a071c668b22dc946d7f803d242d6f8531b9dea4e63c13b9d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1050012",
+      "record_group_key": "skill_data|skill_id=1050012",
+      "field_path": "description",
+      "jp": "最も近くの敵を中心とした範囲内の敵に魔法中ダメージを与え、行動速度を大ダウンさせる。",
+      "source_sha256": "1d72bc9bb21960a499f7060067c6c4b393175344cc4c5bd65e2c008adc0fb6bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1050012,
+        "name": "ダークフォトン+",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサキ",
+        "unit_name_en": "Misaki",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Dark Photon+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

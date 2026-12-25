@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Inori_(Phantom_Thief)_121601_p01_g0003_6f71f1a06435",
+  "generation_id": "g0003",
+  "binding_sha256": "6f71f1a06435e6c721501cd7ef0dc34e5c8f07b30a2488e7bdc61798beebf742",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 121601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "fb2f17943bef7d98cee9895050570d6a919deed0449d50c05efb687cdb3c1c02",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1216001",
+      "record_group_key": "skill_data|skill_id=1216001",
+      "field_path": "name",
+      "jp": "ドラゴンズファントム",
+      "source_sha256": "3591c83315ca173ec9255e008082c800473902142f85e399be65d472471bfb73",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1216001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イノリ（怪盗）",
+        "unit_name_en": "Inori (Phantom Thief)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "589e9dbf2f656753ef26ba9aa927fc65e3e1a7b7194552b5fba031da43557239",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1216001",
+      "record_group_key": "skill_data|skill_id=1216001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与える。自分が隠密状態の場合、自分の物理クリティカルダメージを中アップし、ダメージが増加し、１ヒットは必ずクリティカルし、クリティカルダメージは４倍になる。",
+      "source_sha256": "52eda2abd78230e05b4cf1bb73a675091f53a7330978e4dd9f6d4c37cef6b7c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1216001,
+        "name": "ドラゴンズファントム",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イノリ（怪盗）",
+        "unit_name_en": "Inori (Phantom Thief)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8119f16988995e9d836d314593df84fb2597db72a5916dbf6b3af675235114ee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1216002",
+      "record_group_key": "skill_data|skill_id=1216002",
+      "field_path": "name",
+      "jp": "シャドウファング",
+      "source_sha256": "8fbe43fab2eb85b48f5bab7d8f50bf60768e2ac5d715ca9861aba23867736484",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1216002,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "イノリ（怪盗）",
+        "unit_name_en": "Inori (Phantom Thief)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2619e07243581ada45ea43164ac9128d865a9d798f71ac5aa9ad591b29bc38f9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1216002",
+      "record_group_key": "skill_data|skill_id=1216002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。自分が隠密状態の場合、自分のＴＰを小回復し、ダメージが増加し、必ずクリティカルし、クリティカルダメージは４倍になる。",
+      "source_sha256": "ae2487d0045cda1d04cd3b1caf5041d711255142903f448f7a1d3e3f8dbf5246",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1216002,
+        "name": "シャドウファング",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "イノリ（怪盗）",
+        "unit_name_en": "Inori (Phantom Thief)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a2e13fce1fde5534f9a82a98439ea6d5bfc8ae85c8ec90f9b0fd7bc67f19337",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1216003",
+      "record_group_key": "skill_data|skill_id=1216003",
+      "field_path": "name",
+      "jp": "ドラゴンズミスト",
+      "source_sha256": "be401ec61493e04674a445efbe76aa33376a93c84c961e5a041ecdf6fe3c4b24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1216003,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "イノリ（怪盗）",
+        "unit_name_en": "Inori (Phantom Thief)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9525e5482dfc83350603d38c47c73825a08b37b1a1f29ddb935c7d583b24d3b0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1216003",
+      "record_group_key": "skill_data|skill_id=1216003",
+      "field_path": "description",
+      "jp": "【隠密】自分を隠密状態にし、行動速度を大アップ、物理攻撃力を特大アップ、ＴＰを大回復する。",
+      "source_sha256": "c9931ef341fb010ee34f452af974294ba945e7a07f4bf772f0fcbb9f1a811ea0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1216003,
+        "name": "ドラゴンズミスト",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "イノリ（怪盗）",
+        "unit_name_en": "Inori (Phantom Thief)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d986d5bbd9e46499ea2abf8e799d40a2e3606b8da6dc6363f1354132c5a588b4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1216012",
+      "record_group_key": "skill_data|skill_id=1216012",
+      "field_path": "name",
+      "jp": "シャドウファング+",
+      "source_sha256": "2ae059062237fb674fac4bbe62f142433d165136549368b9239e8433ff30544b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1216012,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "イノリ（怪盗）",
+        "unit_name_en": "Inori (Phantom Thief)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62fd7b7e0c6093a1c12ce90b76b187deffaedbfb0eea53c1b0032984784beb5f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1216012",
+      "record_group_key": "skill_data|skill_id=1216012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。自分が隠密状態の場合、自分のＴＰを中回復し、ダメージが増加し、さらに追加で物理小ダメージを与える。このスキルのダメージは必ずクリティカルし、クリティカルダメージは４倍になる。",
+      "source_sha256": "27ce115b7dc32ed8830897f16bbddf5a7c02ca9ebf1f668a7d9ce5e13f9357e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1216012,
+        "name": "シャドウファング+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "イノリ（怪盗）",
+        "unit_name_en": "Inori (Phantom Thief)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83cd044d23905d0891ab8d360b47b02227fa10af2226c7ce054d94ba11a1aab7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1216501",
+      "record_group_key": "skill_data|skill_id=1216501",
+      "field_path": "name",
+      "jp": "いただくですよ！",
+      "source_sha256": "2b72b3812afb2f90c1459b830273b3e0ac8cfb0f59ffbbd67276ca8c13c77a85",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1216501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イノリ（怪盗）",
+        "unit_name_en": "Inori (Phantom Thief)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c13ee3a93f0040560f757297d9096ec9c141e6336726997f146470584c70cb74",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1216511",
+      "record_group_key": "skill_data|skill_id=1216511",
+      "field_path": "name",
+      "jp": "いただくですよ！+",
+      "source_sha256": "819a4cb296635267f5aa92ee0cdf165bfff8e3d64cb2d76a3f8be78e61afd587",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1216511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イノリ（怪盗）",
+        "unit_name_en": "Inori (Phantom Thief)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

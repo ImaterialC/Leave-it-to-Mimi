@@ -1,0 +1,222 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Io_(Summer)_110101_p01_g0002_5561c3322657",
+  "generation_id": "g0002",
+  "binding_sha256": "5561c332265774dd52038fd36b447d41c29a9b078be680e9e42cb951226419a9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 110101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "4a20629f31ea7a145776f573d34ee12d030580754f60fb15f7a5d3b3e129fbe2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1101001",
+      "record_group_key": "skill_data|skill_id=1101001",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与え、味方全体のＨＰを中回復させる。",
+      "source_sha256": "4a9f31441faa283d8dcff5fee97af5dfa40565517d63bdb17ad6e8dbbf3c57d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1101001,
+        "name": "タイフーン・ラブドリーム",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（サマー）",
+        "unit_name_en": "Io (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Love Dream Typhoon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "38aedcf79eaa49fe9c398314061a14d00c9ef107bf25294edce81c2624676a5e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1101002",
+      "record_group_key": "skill_data|skill_id=1101002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法小ダメージを与え、最もＨＰが低い味方のＨＰを小回復させる。対象の敵の数に応じて、ＨＰの回復量が増加する。",
+      "source_sha256": "cb9dc76c3ee15c76f4edc9f4b6fea5a668f8b2bcf1f2eb7310c0b95112f9050a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1101002,
+        "name": "ラブスティール",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（サマー）",
+        "unit_name_en": "Io (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Love Bandit"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a29b27e595661c29b6296ad5b6e512cdfae76ad0fd5610731bf4f453582b251",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1101003",
+      "record_group_key": "skill_data|skill_id=1101003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法小ダメージを与え、魔法防御力を小ダウンさせる。",
+      "source_sha256": "60b4f611975164765d8694a67ad86c95c0784928509bcb59a0833ca23078347b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1101003,
+        "name": "ラブスプラッシュ",
+        "skill_type": 1,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（サマー）",
+        "unit_name_en": "Io (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Love Splash"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9b12b3bd83f7c8f0a8d3f512357973d82f4d477aa84a496988849598def6506",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1101012",
+      "record_group_key": "skill_data|skill_id=1101012",
+      "field_path": "name",
+      "jp": "ラブスティール+",
+      "source_sha256": "7a27e3b845e193e94c3391824b769946929f22812d6b940eb93a04dbe702eba4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1101012,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "イオ（サマー）",
+        "unit_name_en": "Io (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Love Bandit"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2101e92da32119a462c3ef68239643f5416cc9fe1343e9b41e11c003068ad739",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1101012",
+      "record_group_key": "skill_data|skill_id=1101012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法中ダメージを与え、最もＨＰが低い味方のＨＰを小回復させる。対象の敵の数に応じて、ＨＰの回復量が増加する。",
+      "source_sha256": "183fa0e84440fabccbd52fe6cd6b75678733ce4aaa149a9bc53a387600e23149",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1101012,
+        "name": "ラブスティール+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（サマー）",
+        "unit_name_en": "Io (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ae52fc3413e667e8cc6d7ff6f3dc9dbad844f496d81cc9a7f80206635815c31",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1101013",
+      "record_group_key": "skill_data|skill_id=1101013",
+      "field_path": "name",
+      "jp": "ラブスプラッシュ+",
+      "source_sha256": "8d530f198653a819ac3658449699aeeed0e554c52da43c70c4a3320a8b14860e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1101013,
+        "skill_type": 1,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "イオ（サマー）",
+        "unit_name_en": "Io (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Love Splash"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dff9b76db2073db83a66b6c4d5b05f713cb0b442d9cd0d2b9afef767024e9a05",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1101013",
+      "record_group_key": "skill_data|skill_id=1101013",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力を大アップ、魔法クリティカルを大アップする。前方範囲内の敵に魔法中ダメージを与え、魔法防御力を小ダウンさせる。対象の敵の数に応じて、ダメージと魔法防御力のダウン量が増加する。",
+      "source_sha256": "632c57fff34ff88694eadbfff8bc330840e7d2e85218164349c112d0a153081a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1101013,
+        "name": "ラブスプラッシュ+",
+        "skill_type": 1,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（サマー）",
+        "unit_name_en": "Io (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

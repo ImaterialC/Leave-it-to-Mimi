@@ -1,0 +1,222 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kyaru_106001_p01_g0001_4ff3f8ffd013",
+  "generation_id": "g0001",
+  "binding_sha256": "4ff3f8ffd013cffe3a8539493feb9406c6bf5084aa3f696e5470b95082dfd9a9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 106001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "27cb3980fa9d26a06b790c45d28f60b221f6494d38e3e00e36ee102a10683ef7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1060003",
+      "record_group_key": "skill_data|skill_id=1060003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの物理・魔法防御力を小ダウンさせる。",
+      "source_sha256": "6468ee96af75a220e85b529fd88e44120b6e5792610c8e4362ad3452144ba54b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1060003,
+        "name": "アーマーダウン",
+        "skill_type": 1,
+        "skill_cast_time": 0.83,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル",
+        "unit_name_en": "Kyaru",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Reduce Armor"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bfdae9fd6e56ec908957ab6b394d64d79f17d1a361416a3b2da6ba626ab229bc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1060011",
+      "record_group_key": "skill_data|skill_id=1060011",
+      "field_path": "description",
+      "jp": "敵全体に魔法大ダメージを与え、物理・魔法防御力を大ダウンさせ、恐慌状態にする。",
+      "source_sha256": "aa191a7aa86a671af53bfce1cfcb759333826eec42c797a024e2a1e4ae12b0bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1060011,
+        "name": "アビスバースト",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル",
+        "unit_name_en": "Kyaru",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "name": "Abyss Burst"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd075689e531e112af6fc74e5034d89a4ac2b141729df933be271fb7622438b3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1060012",
+      "record_group_key": "skill_data|skill_id=1060012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与える。その敵から前方範囲内の敵に魔法小ダメージを与え、魔法防御力を小ダウンさせる。",
+      "source_sha256": "6b63ee113d6d43b17868c989439a59e587c10bf55d2a0ecb0461b0ed07601084",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1060012,
+        "name": "サンダーボール+",
+        "skill_type": 1,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル",
+        "unit_name_en": "Kyaru",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Lightning Sphere+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "104122bbe3f7e8089861bd3121ad53d1ae0ffba64a2ed432de6180d330f877d5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1060013",
+      "record_group_key": "skill_data|skill_id=1060013",
+      "field_path": "name",
+      "jp": "アーマーダウン+",
+      "source_sha256": "7655c0a95bf05635bc49bb56329e96ef451753ad693afa02d5bf683857a54c38",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1060013,
+        "skill_type": 1,
+        "skill_cast_time": 0.83,
+        "unit_name_jp": "キャル",
+        "unit_name_en": "Kyaru",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Reduce Armor"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66b2af1793bbcd8904972956f6050dd077a9f01374b4cab10547a86da6f43963",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1060013",
+      "record_group_key": "skill_data|skill_id=1060013",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵を麻痺させ、受けるクリティカルダメージを中アップ、物理・魔法防御力を特大ダウンさせる。",
+      "source_sha256": "f39597cf4d7f4212ed65d68f9c79e0058bb22999a7c895fe6edd7c5334e033b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1060013,
+        "name": "アーマーダウン+",
+        "skill_type": 1,
+        "skill_cast_time": 0.83,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル",
+        "unit_name_en": "Kyaru",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dad57b340d03f1e300fbaaeedc34b0b71107acf9f8462230160dc8d7bdc5e6db",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1060022",
+      "record_group_key": "skill_data|skill_id=1060022",
+      "field_path": "name",
+      "jp": "サンダーボール++",
+      "source_sha256": "02c46bd6bf01fccf2a4f11ae5c82c6e4376472c7268ac6e2b38bd5f9b5d42b49",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1060022,
+        "skill_type": 1,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "キャル",
+        "unit_name_en": "Kyaru",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Lightning Sphere+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1fdcd0b0a6b34147fc45ff82ab637f10b760c9f0d1ff6396cd923a4279398e8b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1060022",
+      "record_group_key": "skill_data|skill_id=1060022",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与える。その敵を中心とした範囲内の敵に魔法中ダメージを与え、物理・魔法防御力を小ダウンさせる。",
+      "source_sha256": "2766ce73789b4c17c5e67a7e65aab7d8b74ee0ac289a7e37ede29a9193044efc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1060022,
+        "name": "サンダーボール++",
+        "skill_type": 1,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル",
+        "unit_name_en": "Kyaru",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

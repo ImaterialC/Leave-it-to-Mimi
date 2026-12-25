@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Tamaki_(Café)_125101_p01_g0003_baf3dee94f4f",
+  "generation_id": "g0003",
+  "binding_sha256": "baf3dee94f4f979fe70624dd9d49bf8cac8440d32bb4a772cb33090c84f0893f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 125101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d83fa976a8be4cf7332e5938b093bca8d27a405841313abf76da8607f9dc3e5f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1251001",
+      "record_group_key": "skill_data|skill_id=1251001",
+      "field_path": "name",
+      "jp": "ねこねこカフェパーティー",
+      "source_sha256": "9ad6b528b570d800252111c7397173ab9db9f9cb30e45f277e417190db9b3113",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1251001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "タマキ（カフェ）",
+        "unit_name_en": "Tamaki (Café)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f2ac82b89c9e3d310dd5ec22f430415659951ce0981cd2f56ecd006f4157409",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1251001",
+      "record_group_key": "skill_data|skill_id=1251001",
+      "field_path": "description",
+      "jp": "敵全体に物理大ダメージを与え、自分の物理攻撃力を中アップし、自分を中心とした範囲内の味方のＨＰを小回復させる。範囲内の味方の数に応じて、ダメージと物理攻撃力のアップ量が増加する。",
+      "source_sha256": "638ce8df78286fdd39f242fc09961eef4c348f596a7b2a5c7574288b1cb11ff4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1251001,
+        "name": "ねこねこカフェパーティー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（カフェ）",
+        "unit_name_en": "Tamaki (Café)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13de79de537a1e586952eaa80f8bbfac2b6a651b014e4effb022b76128dd1cd0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1251002",
+      "record_group_key": "skill_data|skill_id=1251002",
+      "field_path": "name",
+      "jp": "ビターエッジ",
+      "source_sha256": "d7cc77939c9f7b4d950e31141a0185c3f6655092849047d97bfba72b65bdbc08",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1251002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "タマキ（カフェ）",
+        "unit_name_en": "Tamaki (Café)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41647c50fcae8282116d8ee9bfecc90ed3e476dc43acdc2939cd1f633910c94a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1251002",
+      "record_group_key": "skill_data|skill_id=1251002",
+      "field_path": "description",
+      "jp": "前方の敵に物理中ダメージを与え、自分を中心とした範囲内の味方のＴＰを小回復させ、自分のＴＰを小回復する。範囲内の味方の数に応じて、ダメージと自分のＴＰの回復量が増加する。",
+      "source_sha256": "09f11386e765db89d617dfb975d7ddfee09c147ed4a3a1b5e40dd46356b9ce27",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1251002,
+        "name": "ビターエッジ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（カフェ）",
+        "unit_name_en": "Tamaki (Café)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ffd6517791eba981d62d44b06e80183095f8042a10f3d6e3ee6ff2549558476c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1251003",
+      "record_group_key": "skill_data|skill_id=1251003",
+      "field_path": "name",
+      "jp": "スウィートサービス",
+      "source_sha256": "ec3f3bd618b1d6624e6be89472c21d37405d3902d8f271c3063a93354c1339b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1251003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "タマキ（カフェ）",
+        "unit_name_en": "Tamaki (Café)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1cb6d1eeddea9681a00a98f7975607f0ad3650cc58aa8d4fb4176ff2159110a6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1251003",
+      "record_group_key": "skill_data|skill_id=1251003",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い味方の傍に移動し、その味方を中心とした範囲内の味方の物理攻撃力を大アップ、ＨＰを小回復させるフィールドを展開する。",
+      "source_sha256": "b243f7ad31254d6321373a62a0f80bd96394ce933aaa4a5384d0b80d3197c735",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1251003,
+        "name": "スウィートサービス",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（カフェ）",
+        "unit_name_en": "Tamaki (Café)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b07f586e4edad57f006453f460544e74f45bad7fce1af01530ea04f8f418f977",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1251012",
+      "record_group_key": "skill_data|skill_id=1251012",
+      "field_path": "name",
+      "jp": "ビターエッジ+",
+      "source_sha256": "6311da96d7ca7ebb924dff086edfdd6028488e4356cbdea470909f75c1da6922",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1251012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "タマキ（カフェ）",
+        "unit_name_en": "Tamaki (Café)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db77a585a2c42a2b32ce90584c2b50cbc8be19b20851ac9689b6512db4b26ee7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1251012",
+      "record_group_key": "skill_data|skill_id=1251012",
+      "field_path": "description",
+      "jp": "前方の敵に物理中ダメージを与え、自分を中心とした範囲内の味方の物理攻撃力を大アップ、ＴＰを小回復させ、自分のＴＰを小回復する。範囲内の味方の数に応じて、ダメージと物理攻撃力のアップ量と自分のＴＰの回復量が増加する。",
+      "source_sha256": "31368676013602a6cf3743a1fdc23d697a4767fdfbac4e9ed584340f0b4cc957",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1251012,
+        "name": "ビターエッジ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（カフェ）",
+        "unit_name_en": "Tamaki (Café)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b7ab80284a111a18552af2112cf2257cf09035464e48903414a55882b3ae16a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1251501",
+      "record_group_key": "skill_data|skill_id=1251501",
+      "field_path": "name",
+      "jp": "キャッツチルアウト",
+      "source_sha256": "0bd4c0eb65f3928f7f691c047743f170be5eaad7ca7459e1334cf634cf7bb188",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1251501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "タマキ（カフェ）",
+        "unit_name_en": "Tamaki (Café)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63a04a981a9db390e59557bf4c67b24a395dea9461c98a33c85e80d0e2e3edb8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1251511",
+      "record_group_key": "skill_data|skill_id=1251511",
+      "field_path": "name",
+      "jp": "キャッツチルアウト+",
+      "source_sha256": "402989774a8afdbafe5f532d413f48741f05640005c889f96e7f1be23ca3fafa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1251511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "タマキ（カフェ）",
+        "unit_name_en": "Tamaki (Café)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

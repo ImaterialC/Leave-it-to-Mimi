@@ -1,0 +1,338 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Yukari_(Christmas)_114601_p01_g0002_1954c6ac7a3a",
+  "generation_id": "g0002",
+  "binding_sha256": "1954c6ac7a3ab354a795e3a1235f15d6d8900adc317041aaf903438c7a930cd5",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 114601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "4cd83ad78802d2f116f36700951abafd605f26fc8e4ff3dbae49da7694cceccb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1146001",
+      "record_group_key": "skill_data|skill_id=1146001",
+      "field_path": "name",
+      "jp": "クリスマスフィズ",
+      "source_sha256": "c194c91efa4f6a84dbaf30bccdd40908df259ac31fb14c83aa3b28759bb6e31f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1146001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユカリ（クリスマス）",
+        "unit_name_en": "Yukari (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d504498d67257308f78334f1848820f999c61ab997ea80f31c3f6bea6f557ea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1146001",
+      "record_group_key": "skill_data|skill_id=1146001",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い味方の物理攻撃力を特大アップさせる。自分の物理攻撃力に応じて、効果量が増加する。",
+      "source_sha256": "f83592aa0574eb6bb1fa0d175867b3dd61a93530d979edd8e52d3bea91d86703",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1146001,
+        "name": "クリスマスフィズ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ（クリスマス）",
+        "unit_name_en": "Yukari (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eef21af053ba112dede99e78b594488c2ac836bd8bcdb73b8de9d29617de4bee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1146002",
+      "record_group_key": "skill_data|skill_id=1146002",
+      "field_path": "name",
+      "jp": "ペールムーン",
+      "source_sha256": "27fc6e34f8087e89731b182fe71e9814448ebbe8aa1aec5e5583cd3ad17adb2b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1146002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ユカリ（クリスマス）",
+        "unit_name_en": "Yukari (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf86a0a6bf56bb71a5a88185ccd7591d213ca47f295d20ad5a27b3d1e8fe82e3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1146002",
+      "record_group_key": "skill_data|skill_id=1146002",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い敵のＴＰを中ダウン、物理防御力を小ダウンさせる。",
+      "source_sha256": "97f788e0aa27551e75da76c34ff412ebbf15ce3a67ad5f292811e9ec3976db48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1146002,
+        "name": "ペールムーン",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ（クリスマス）",
+        "unit_name_en": "Yukari (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7fe9f409d46c9ddcb938d338afddb01d9ae222a11c77fe6081142b2b4ca6f375",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1146003",
+      "record_group_key": "skill_data|skill_id=1146003",
+      "field_path": "name",
+      "jp": "ハッピーホリーデイズ",
+      "source_sha256": "989498a722a2301e4c287e322a15011206fa4cd05c50b000292cf1375f20802b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1146003,
+        "skill_type": 0,
+        "skill_cast_time": 0.82,
+        "unit_name_jp": "ユカリ（クリスマス）",
+        "unit_name_en": "Yukari (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12d6d197cd192e2d0411eed38c7181f634d1dcc1f8350ce5a1284a88dd693d7c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1146003",
+      "record_group_key": "skill_data|skill_id=1146003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法防御力を大アップさせるフィールドを展開する。",
+      "source_sha256": "3d8d4fd73d9a2cd8f334ca035d625d7c03e5ab2b37dcbca172865fba142a8fc0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1146003,
+        "name": "ハッピーホリーデイズ",
+        "skill_type": 0,
+        "skill_cast_time": 0.82,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ（クリスマス）",
+        "unit_name_en": "Yukari (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f1dd3f3ca80afc4a194cdef0637e2035e7d2c4a0496d3fb161bb926926f09de",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1146012",
+      "record_group_key": "skill_data|skill_id=1146012",
+      "field_path": "name",
+      "jp": "ペールムーン+",
+      "source_sha256": "efaca5ea755e8db11b68a43d84e43ca8e3d6f9d0e3765b0f7cc5a0c6d0f5ef26",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1146012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ユカリ（クリスマス）",
+        "unit_name_en": "Yukari (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd87b6fe3f265f7aafdff19f3049d56fae459aad88fdf6c0874baade45c9c0d7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1146012",
+      "record_group_key": "skill_data|skill_id=1146012",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い敵のＴＰと物理防御力を中ダウン、行動速度を大ダウン、魔法クリティカルを特大ダウンさせる。",
+      "source_sha256": "703f1c438a3b1edea79cdab1f46a3a83de2fd5ea4cb8ae243ced7ceed07f534c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1146012,
+        "name": "ペールムーン+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ（クリスマス）",
+        "unit_name_en": "Yukari (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00e550b78bf3293c51f023007ca4060d3ecb4601d004d7345bbe407dd12b4f85",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1146202",
+      "record_group_key": "skill_data|skill_id=1146202",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い敵のＴＰと物理防御力を中ダウンさせる。",
+      "source_sha256": "deccb5f6998f9f2bad26848c263433b9f0ffd7830b6db3732e26da4122c33efe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1146202,
+        "name": "ペールムーン",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ（クリスマス）",
+        "unit_name_en": "Yukari (Christmas)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e30aaf77776142a5190c9ca99ccb49d498c464b53c6e3c3cf83a61a0fba2879",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1146212",
+      "record_group_key": "skill_data|skill_id=1146212",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い敵のＴＰを中ダウン、物理防御力と行動速度を大ダウン、魔法クリティカルを特大ダウンさせる。",
+      "source_sha256": "30b5f41b917f2dc3e8d35d5936243551fd8afadefd128773e5174e81650ae633",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1146212,
+        "name": "ペールムーン+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ（クリスマス）",
+        "unit_name_en": "Yukari (Christmas)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5daa3f1a70bd4acd41ae94d3d71de0ed513d5abca65f76a46b70a53f94c489b6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1146501",
+      "record_group_key": "skill_data|skill_id=1146501",
+      "field_path": "name",
+      "jp": "ファーストレディ",
+      "source_sha256": "412836948ab08d3a9e355e231a6f1b14d62bfc7a92bf726fa047dce4bceae41c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1146501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユカリ（クリスマス）",
+        "unit_name_en": "Yukari (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c40e0e01446d3fec15845f382b048ea8e502a9186dc786bd2d46a11f1f9bad32",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1146511",
+      "record_group_key": "skill_data|skill_id=1146511",
+      "field_path": "name",
+      "jp": "ファーストレディ+",
+      "source_sha256": "4ee9d741f140010b11f3b5b357f44f1fe9aaddb9f11d43bb2ee707591478d965",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1146511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユカリ（クリスマス）",
+        "unit_name_en": "Yukari (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

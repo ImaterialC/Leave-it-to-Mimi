@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Makoto_(Cinderella)_115901_p01_g0002_77dc0947c738",
+  "generation_id": "g0002",
+  "binding_sha256": "77dc0947c7380a976e22ec908dd79bab7753321c33671b89ab2626fadf6af2d2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 115901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "a9f4c85403b20e9cfd8dc52f3a478f6728e54f74549d4bfe974d1ce9529a2a05",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1159001",
+      "record_group_key": "skill_data|skill_id=1159001",
+      "field_path": "name",
+      "jp": "ウルフェンロンド",
+      "source_sha256": "5fe0c80355800bf91ab9872e3cac086efce453c6b6aaa8ee96b52f5a5cc71cdd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1159001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マコト（シンデレラ）",
+        "unit_name_en": "Makoto (Cinderella)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9380dbed09fc01ed97f062c1d86853ef86be5a4a0081bca7513a2f4a2b2c69d8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1159001",
+      "record_group_key": "skill_data|skill_id=1159001",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力と行動速度を中アップさせ、目の前の敵１キャラに物理特大ダメージを与える。範囲内の味方の数に応じて、物理攻撃力のアップ量が増加する。",
+      "source_sha256": "7b3e72f9cebaafba130ccb2f8bf9f7c0718a37a8811b9524007fe9afb293b949",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1159001,
+        "name": "ウルフェンロンド",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（シンデレラ）",
+        "unit_name_en": "Makoto (Cinderella)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86cccaca17df3fd05e9a0fcd8a3b5a3e7427d9ce71e5bf0c4ab38e32871d3555",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1159002",
+      "record_group_key": "skill_data|skill_id=1159002",
+      "field_path": "name",
+      "jp": "シュバルリックオーダー",
+      "source_sha256": "db58656479bd531bc83662d1700c14222ce62c82891edb2e4756acacce9f1b9d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1159002,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "マコト（シンデレラ）",
+        "unit_name_en": "Makoto (Cinderella)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e32853cd53c1b642b72c38d37beb4e212165869a6a158da3df58e029fd2d87c6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1159002",
+      "record_group_key": "skill_data|skill_id=1159002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を小アップさせる。範囲内の味方の数に応じて、効果量が増加する。",
+      "source_sha256": "affe8d6929ad6c99f65f5b14d66d5215163f0d6abda881853a3ee336985b6eba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1159002,
+        "name": "シュバルリックオーダー",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（シンデレラ）",
+        "unit_name_en": "Makoto (Cinderella)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db51f259494cd458cddf204b0878ebd883db1505a943102578d4acda9cf83dc9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1159003",
+      "record_group_key": "skill_data|skill_id=1159003",
+      "field_path": "name",
+      "jp": "クルーエルダンス",
+      "source_sha256": "2aafbc397983389a8993a6c47d654b64ac9b2bdad416cf0122fd5016cbec7d85",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1159003,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "マコト（シンデレラ）",
+        "unit_name_en": "Makoto (Cinderella)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e0063d530b78b0e6aa9ec53603d063146145987aeb851d563528f8a933710b0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1159003",
+      "record_group_key": "skill_data|skill_id=1159003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせる。自分を中心とした範囲内の味方の数に応じて、ダメージが増加する。",
+      "source_sha256": "1cabcf001494509883f35edd129d1f51b5493cd5e25aa072d043e5d8d1fc7719",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1159003,
+        "name": "クルーエルダンス",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（シンデレラ）",
+        "unit_name_en": "Makoto (Cinderella)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c846c593fa1c9aacc61f24fa5272ead08fa0c703617d4125878369b89d79eb22",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1159012",
+      "record_group_key": "skill_data|skill_id=1159012",
+      "field_path": "name",
+      "jp": "シュバルリックオーダー+",
+      "source_sha256": "a3405f7420694da547b91d2a682d27a8ea397aa5aaa9807ae7652560651d363b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1159012,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "マコト（シンデレラ）",
+        "unit_name_en": "Makoto (Cinderella)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a5f32457cb7e17c0c605b3b65f51364d6be606ee49277700aa5bf2295cf7d162",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1159012",
+      "record_group_key": "skill_data|skill_id=1159012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を中アップさせ、自分の物理攻撃力を中アップする。範囲内の味方の数に応じて、効果量が増加する。",
+      "source_sha256": "2207f035c758830ac75cd32cb80bb660695421a1285136c49553602e6f127d0b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1159012,
+        "name": "シュバルリックオーダー+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（シンデレラ）",
+        "unit_name_en": "Makoto (Cinderella)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "93bebebfff939ebb4c10c4a1d9d7535e7974d0ba00615a25a112faf749125510",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1159501",
+      "record_group_key": "skill_data|skill_id=1159501",
+      "field_path": "name",
+      "jp": "麗狼の剣舞",
+      "source_sha256": "99d9cca713f14c31d9445808a918066f28969a37411d2e30e4a864922ddb033e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1159501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マコト（シンデレラ）",
+        "unit_name_en": "Makoto (Cinderella)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3aa0174293b7d876d1fe879780f3c847d0a49a90ece0bf4b63772a5741f6462",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1159511",
+      "record_group_key": "skill_data|skill_id=1159511",
+      "field_path": "name",
+      "jp": "麗狼の剣舞+",
+      "source_sha256": "9d124c551a71444354a1447131bbfbc28029b909795ed9e258123eee9ce04659",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1159511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マコト（シンデレラ）",
+        "unit_name_en": "Makoto (Cinderella)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

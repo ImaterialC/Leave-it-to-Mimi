@@ -1,0 +1,193 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Yuni_111001_p01_g0002_7ef3f6220301",
+  "generation_id": "g0002",
+  "binding_sha256": "7ef3f62203018b9b968e4e8361f73b1303bcf820f298a1cac007ba1a5377981b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 111001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "7357cbf86b4512f40d974cf42d4a2f0b5b179a3ea3443a0293ca3a952dc77a72",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1110001",
+      "record_group_key": "skill_data|skill_id=1110001",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。",
+      "source_sha256": "28061a463b9afb8a493e8048dd14dfbb910c560c7f5d59a51a1434e5c0d46e34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1110001,
+        "name": "認識と発展性の哲学",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユニ",
+        "unit_name_en": "Yuni",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Philosophy of Perception and Potential"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb2b92159ae2b2525faf62cc3ed7ccd9166482bb42c589d779505119e385a832",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1110002",
+      "record_group_key": "skill_data|skill_id=1110002",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い味方の物理攻撃力と物理クリティカルを大アップ、ＴＰを小回復させるが、自分の物理・魔法防御力を小ダウンする。",
+      "source_sha256": "df961bf9b7868dbf52895722ac3cb57ce32410dd95dedd5f5962f193509143a5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1110002,
+        "name": "豪傑生成概論",
+        "skill_type": 1,
+        "skill_cast_time": 0.73,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユニ",
+        "unit_name_en": "Yuni",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Hero Generation Theorem"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a5a9f8b24b31d7273fbc9c0b338b7fcae6141337b4fb1d5ed73a58570358f542",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1110003",
+      "record_group_key": "skill_data|skill_id=1110003",
+      "field_path": "description",
+      "jp": "味方全体に継続ＴＰ回復状態を付与し、魔法無効バリアを展開するが、自分の魔法攻撃力を大ダウンする。",
+      "source_sha256": "68faf59646ad737fea39526b722072830736069d89d35befa8b16453012a36ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1110003,
+        "name": "緩衝因子探求",
+        "skill_type": 1,
+        "skill_cast_time": 0.57,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユニ",
+        "unit_name_en": "Yuni",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "A Study in Insulating Factors"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f6bf7036157bc1cd7546a746f47897a1a4cdd1cc54732fde8df957649885675",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1110012",
+      "record_group_key": "skill_data|skill_id=1110012",
+      "field_path": "name",
+      "jp": "豪傑生成概論+",
+      "source_sha256": "f5141dbb10fed345ab6de4da9948cdfa4f7957d5bc7d33ab0cd1262705c1c5b9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1110012,
+        "skill_type": 1,
+        "skill_cast_time": 0.73,
+        "unit_name_jp": "ユニ",
+        "unit_name_en": "Yuni",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Hero Generation Theorem"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9cb409d8644c2b1c660d3cb7bc7923ad33b57fbdf689633242043f965cf62781",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1110012",
+      "record_group_key": "skill_data|skill_id=1110012",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い味方の物理攻撃力を大アップ、物理クリティカルを特大アップ、物理クリティカルダメージを中アップ、ＴＰを小回復させるが、自分の物理・魔法防御力を小ダウンする。",
+      "source_sha256": "e27215c47f60e1c5d0e06e15f077716d0996824c1c17c72b640eff174d38856c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1110012,
+        "name": "豪傑生成概論+",
+        "skill_type": 1,
+        "skill_cast_time": 0.73,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユニ",
+        "unit_name_en": "Yuni",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a312b6ad21ead7af1036f814ad54d5b20d3b5b0d802c79da458aceacc74e0fa1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1110212",
+      "record_group_key": "skill_data|skill_id=1110212",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを特大アップ、物理クリティカルダメージを中アップ、ＴＰを小回復させるが、自分の物理・魔法防御力を小ダウンする。",
+      "source_sha256": "6ca2b53f9ced88dbcbfd280e9ae9365ccf267590574135b943069e02f6e92197",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1110212,
+        "name": "豪傑生成概論+",
+        "skill_type": 1,
+        "skill_cast_time": 0.73,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユニ",
+        "unit_name_en": "Yuni"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

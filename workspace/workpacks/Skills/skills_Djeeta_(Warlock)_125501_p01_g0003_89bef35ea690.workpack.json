@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Djeeta_(Warlock)_125501_p01_g0003_89bef35ea690",
+  "generation_id": "g0003",
+  "binding_sha256": "89bef35ea690a69216b82231f6d01d410e23e41d59966b64f8a88d1126bd2be0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 125501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "2c137e5a373da004a9e1752cf89d78f8ec36231f73b586921e4ba99cdee16de9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1255001",
+      "record_group_key": "skill_data|skill_id=1255001",
+      "field_path": "name",
+      "jp": "エーテルブラスト",
+      "source_sha256": "2814f22e6c12f1d773a90dac0b23d9facccf9b91b9291dea0095c0b44bbc0add",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1255001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ジータ（ウォーロック）",
+        "unit_name_en": "Djeeta (Warlock)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e1fbffd660a6dc70b5da45270a9339afabe44883a6a4a188a02e69088675fd6f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1255001",
+      "record_group_key": "skill_data|skill_id=1255001",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力を大アップし、目の前の敵１キャラに魔法特大ダメージを与える。自分に【万象の刻印】を付与する。",
+      "source_sha256": "4b49570fc7531a7f55bac9600744f5b0a84f6eeb47e8711bcb863069e7dd8b93",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1255001,
+        "name": "エーテルブラスト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジータ（ウォーロック）",
+        "unit_name_en": "Djeeta (Warlock)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fdcaf4490f95b47520e47d41b838a651283494918c7716495390d62a06054a93",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1255002",
+      "record_group_key": "skill_data|skill_id=1255002",
+      "field_path": "name",
+      "jp": "ブラックヘイズ",
+      "source_sha256": "d9d05f15662799fe74bedeed1aea1af851c397e561aabc9727919fc9a13e0042",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1255002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ジータ（ウォーロック）",
+        "unit_name_en": "Djeeta (Warlock)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cbb376d3f5aabde0a0b5bb2567310b91b2ab4d34d6719428c367bd9d8ba14cdc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1255002",
+      "record_group_key": "skill_data|skill_id=1255002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心に魔法ダメージフィールドと、魔法攻撃力と魔法防御力を中ダウンさせるフィールドを展開する。",
+      "source_sha256": "5d2bec0b0e7605cb4fdd9a2979e697078d1f9f0c256da5d537ec7540358161a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1255002,
+        "name": "ブラックヘイズ",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジータ（ウォーロック）",
+        "unit_name_en": "Djeeta (Warlock)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de8e64dd7a5bce15a5beb3080b0ecd616f6f9d429cdc7f4a67e2894a4345f8c0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1255003",
+      "record_group_key": "skill_data|skill_id=1255003",
+      "field_path": "name",
+      "jp": "チェイサー",
+      "source_sha256": "29a868506789e7acfb0ecd1189d298dfbb202d7ffe987bccabb1441343ca9785",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1255003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ジータ（ウォーロック）",
+        "unit_name_en": "Djeeta (Warlock)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2b4b4d3c1e02e18af0ff634e0264e90db7cefc08fe495d610d0f97502a7bb68",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1255003",
+      "record_group_key": "skill_data|skill_id=1255003",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を大アップ、魔法クリティカルを中アップ、魔法クリティカルダメージを小アップ、ＴＰを小回復させる。【万象の刻印】付与中、魔法攻撃力と魔法クリティカルと魔法クリティカルダメージのアップ量が増加する。",
+      "source_sha256": "92ba5b3b005f0dbf52f4b1a76efa2af745675ad0fe13f1edf89fe34add98297c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1255003,
+        "name": "チェイサー",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジータ（ウォーロック）",
+        "unit_name_en": "Djeeta (Warlock)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7207dc916b019e65c056c7eccb01162fa66a4d6a8dcbf73174827dca34deb290",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1255012",
+      "record_group_key": "skill_data|skill_id=1255012",
+      "field_path": "name",
+      "jp": "ブラックヘイズ+",
+      "source_sha256": "9e10a820d089f01a1bb821daed4a2bca5f0c6e551df0173c30f52545e1d013cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1255012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ジータ（ウォーロック）",
+        "unit_name_en": "Djeeta (Warlock)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c226b574d36ce97e609174bfe5753f8ff5515c72b5d795da7a9ac28a142a7735",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1255012",
+      "record_group_key": "skill_data|skill_id=1255012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心に魔法ダメージフィールドと、魔法攻撃力と魔法防御力を中ダウンさせるフィールドを展開する。【万象の刻印】付与中、効果量が増加する。",
+      "source_sha256": "c9b7a481616c513108da5710236c78938e4191800f287d4fe941df8ce2abfcaf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1255012,
+        "name": "ブラックヘイズ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジータ（ウォーロック）",
+        "unit_name_en": "Djeeta (Warlock)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f3a679aa1e177ba9b1a2f2e02dc1d63e8e9087ea7073ef41aa9160598466314",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1255501",
+      "record_group_key": "skill_data|skill_id=1255501",
+      "field_path": "name",
+      "jp": "魔導の達士",
+      "source_sha256": "d0fe389892d1277390f79f03412b8843c152d092e11dc2263df7eff27dd12d48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1255501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ジータ（ウォーロック）",
+        "unit_name_en": "Djeeta (Warlock)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "872426d97ea3d1fe0f431b977793abeae24b066ba78e9c8cb238069d78d66600",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1255511",
+      "record_group_key": "skill_data|skill_id=1255511",
+      "field_path": "name",
+      "jp": "魔導の達士+",
+      "source_sha256": "560591462da7bcfea7d817f2af97ac0b35b7e282d3df57d467cc1c758dd637a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1255511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ジータ（ウォーロック）",
+        "unit_name_en": "Djeeta (Warlock)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

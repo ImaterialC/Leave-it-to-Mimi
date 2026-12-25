@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kyaru_(Hadou_Tensei)_139101_p01_g0003_8c26c2599819",
+  "generation_id": "g0003",
+  "binding_sha256": "8c26c25998196d29fe1686d2640a1adb1d0f3bc2a15bf495a264d0e4fb6b2a9e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 139101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1c986544b5d5b05cd50821a68e5dacdb8760fe015adbd4e2e9d4909661664302",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1391001",
+      "record_group_key": "skill_data|skill_id=1391001",
+      "field_path": "name",
+      "jp": "覇瞳天星・滅影",
+      "source_sha256": "66586b2697b61a9363deef904133eb9fc86451103645abc59c9ddb4303bf90c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1391001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キャル（覇瞳天星）",
+        "unit_name_en": "Kyaru (Hadou Tensei)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f890a52940d56635618f6e061d8f18d8aa5365b83d02cbe9c387ae56676e82c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1391001",
+      "record_group_key": "skill_data|skill_id=1391001",
+      "field_path": "description",
+      "jp": "敵全体に魔法極大ダメージを与え、魔法防御力を中ダウンさせる。対象の敵の数に応じて、ダメージが減少する。初回発動時、さらに味方全体のデバフ強化を小アップさせる。４回目発動時、さらに自分を【千里真眼】状態にする。",
+      "source_sha256": "5949b39a37c3b62b25335fc6157997de67c25e6119d79bab36fa783eb19be0d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1391001,
+        "name": "覇瞳天星・滅影",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（覇瞳天星）",
+        "unit_name_en": "Kyaru (Hadou Tensei)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f64a3579bbec4cfdd4205215750a51027010eac4f6efab9ed65bcd94c2daa006",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1391002",
+      "record_group_key": "skill_data|skill_id=1391002",
+      "field_path": "name",
+      "jp": "グリムスパーク",
+      "source_sha256": "da46990b552d59f8eb9a2fb9a380dd67fc03e07dc329334956b561bda16457ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1391002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "キャル（覇瞳天星）",
+        "unit_name_en": "Kyaru (Hadou Tensei)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1768a1f88ff0e9408f51c61012c24276913601f24278a4d13e29999aa92b1b3d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1391002",
+      "record_group_key": "skill_data|skill_id=1391002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を小ダウン、受ける魔法ダメージを小アップさせる。【千里真眼】状態の場合、最も魔法防御力が低い敵を対象とし、ダメージは魔法防御力を一定値無視する。",
+      "source_sha256": "19a745f475b60cf2ad843b5cd9dbfdd44789042d5a25c56c71ac45104842b348",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1391002,
+        "name": "グリムスパーク",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（覇瞳天星）",
+        "unit_name_en": "Kyaru (Hadou Tensei)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff5c53b5ede8281dca6950aff61bd589091eef5af2a322d673a45d77f29fb352",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1391003",
+      "record_group_key": "skill_data|skill_id=1391003",
+      "field_path": "name",
+      "jp": "ダークネスベール",
+      "source_sha256": "53a56c181103572f2b20b77ce7a15ce24362faba4cd09ad25325e168d35b263b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1391003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "キャル（覇瞳天星）",
+        "unit_name_en": "Kyaru (Hadou Tensei)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eace27721398993b572e2c3837b75fdfb2e6475349bf40870a17249597f17a5b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1391003",
+      "record_group_key": "skill_data|skill_id=1391003",
+      "field_path": "description",
+      "jp": "自分を一定時間無敵状態にする。敵全体の物理・魔法攻撃力を大ダウン、与える物理・魔法ダメージを小ダウン、受けるクリティカルダメージを小アップさせる。自分のＴＰを中回復する。【千里真眼】状態の場合、さらに追加で闇属性の味方すべてを一定時間無敵状態にする。",
+      "source_sha256": "5d9df82c4bc1cd929929820b5824f7d3715b2dbfe73e7b1cadae555ce1b785cd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1391003,
+        "name": "ダークネスベール",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（覇瞳天星）",
+        "unit_name_en": "Kyaru (Hadou Tensei)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "39eab4e69ba4239358be0ab6209a0d30f0045dc3cb5870c6d70a954acc371acb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1391501",
+      "record_group_key": "skill_data|skill_id=1391501",
+      "field_path": "name",
+      "jp": "覇瞳開眼",
+      "source_sha256": "d10f057eb35d3162023d4366ec1e1a2cca5197d6c3d3f9deeeb99a4c6b61f677",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1391501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キャル（覇瞳天星）",
+        "unit_name_en": "Kyaru (Hadou Tensei)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "707e151659b3d6767c87c906af82f1e3ed34410ed5dd54d0d3bbc2bf7eb283a5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1391511",
+      "record_group_key": "skill_data|skill_id=1391511",
+      "field_path": "name",
+      "jp": "覇瞳開眼+",
+      "source_sha256": "01819c71c27addf78c9343d67338ea9a3a732ed61a8141091873a7b2ef494b1d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1391511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キャル（覇瞳天星）",
+        "unit_name_en": "Kyaru (Hadou Tensei)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

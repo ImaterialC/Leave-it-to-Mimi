@@ -1,0 +1,311 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Misogi_100401_p01_g0001_5e4b1fd144bc",
+  "generation_id": "g0001",
+  "binding_sha256": "5e4b1fd144bc188feee16f6d4d0f268d31b1598dddf020ddd915b933bf53e350",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 100401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "bd4cf54f6e6ef6110cfe476c12c40e4d476b83cb62c603e0ca41ca8d68d6f7ee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1004001",
+      "record_group_key": "skill_data|skill_id=1004001",
+      "field_path": "description",
+      "jp": "２番目に近い敵を中心とした範囲内の敵に物理中ダメージを与える。",
+      "source_sha256": "9d4e6e26053a4f97f3334d6a4c555b34b3727e4af6549b51192d3a6f0addb56d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1004001,
+        "name": "トリックボマー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ",
+        "unit_name_en": "Misogi",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Trick Bomber"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "530ba02fec38c75cadd9df5339c4b2ad2ce409e9ae6676bc778d2412039a6c2c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1004002",
+      "record_group_key": "skill_data|skill_id=1004002",
+      "field_path": "description",
+      "jp": "２番目に近い敵に物理小ダメージを与え、暗闇状態にする。",
+      "source_sha256": "f954ca6c8b43d55f1f53c873c0d779163ed0c41b71ad61e3b72927833e70b903",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1004002,
+        "name": "インクシューター",
+        "skill_type": 0,
+        "skill_cast_time": 1.55,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ",
+        "unit_name_en": "Misogi",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Ink Spray"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b72d4122f958a11f94b6a25b30b6eb023b443d7442a7d42cf9472691fcfaff2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1004003",
+      "record_group_key": "skill_data|skill_id=1004003",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い敵に物理小ダメージを与え、物理攻撃力を大ダウン、物理クリティカルダメージを中ダウンさせる。自分の物理攻撃力を大アップする。目の前の敵がマルチターゲットの場合、さらに魔法攻撃力を大ダウン、魔法クリティカルダメージを中ダウンさせる。",
+      "source_sha256": "13ba40115745d40be0c562632420e8b0ea69efaf7156f7b7f324beb3592d329c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1004003,
+        "name": "ウォーターバルーン",
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ",
+        "unit_name_en": "Misogi",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Water Balloon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa83a0479d2092f258e23df897e1c577f15e946fac210fa6ae52c7f9e8a1d6c6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1004011",
+      "record_group_key": "skill_data|skill_id=1004011",
+      "field_path": "name",
+      "jp": "トリックハート",
+      "source_sha256": "3424d1baaf46f4f5492a528570cdbf132dad607f6826361452662449f71984fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1004011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミソギ",
+        "unit_name_en": "Misogi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d1fbd6b8c8b518377ab6fc859b867a74757603f8b3db211b7d5bd422f42d14a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1004011",
+      "record_group_key": "skill_data|skill_id=1004011",
+      "field_path": "description",
+      "jp": "敵全体に物理大ダメージを与え、物理攻撃力と物理クリティカルを特大ダウン、物理クリティカルダメージを中ダウンさせる。目の前の敵がマルチターゲットの場合、さらに追加で敵全体に物理大ダメージを与え、物理防御力を中ダウンさせる。",
+      "source_sha256": "f515dae6fd04b394fb257afe65ca838c72595b043e7187ec561876edac567572",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1004011,
+        "name": "トリックハート",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ",
+        "unit_name_en": "Misogi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25571251ba09ef430f3734b388221379da42cf7a03042676b6d414f37c331470",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1004012",
+      "record_group_key": "skill_data|skill_id=1004012",
+      "field_path": "description",
+      "jp": "２番目に近い敵に物理中ダメージを与え、暗闇状態にする。その敵を中心とした範囲内の敵の物理攻撃力を大ダウンさせる。",
+      "source_sha256": "6bb23a18ac4163c0b01dc2f8c3c426e47933c47ea0969f0bdcf18abd7b520720",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1004012,
+        "name": "インクシューター+",
+        "skill_type": 0,
+        "skill_cast_time": 1.55,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ",
+        "unit_name_en": "Misogi",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Ink Spray+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "140aa40769a03d70d1b46e6d5e6206df8a7a9fc22390a5298fbd605d1c00bcb8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1004022",
+      "record_group_key": "skill_data|skill_id=1004022",
+      "field_path": "name",
+      "jp": "インクシューター++",
+      "source_sha256": "ee513bf604e2b50e667a33092d2ab04916698b6e404d5d392df0b5c7eb7a4f20",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1004022,
+        "skill_type": 0,
+        "skill_cast_time": 1.55,
+        "unit_name_jp": "ミソギ",
+        "unit_name_en": "Misogi",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Ink Spray+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2cc15c2a93a3225bd0ac8eb8862f7c6610c3f68ed1f8b46d8a816cd53665d1df",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1004022",
+      "record_group_key": "skill_data|skill_id=1004022",
+      "field_path": "description",
+      "jp": "２番目に近い敵を中心とした範囲内の敵に物理中ダメージを与え、暗闇状態にし、物理攻撃力を大ダウン、ＴＰを小ダウンさせる。目の前の敵がマルチターゲットの場合、さらに追加で範囲内の敵に物理中ダメージを与え、物理防御力を小ダウンさせる。",
+      "source_sha256": "64a072b06aae83812268da3ba34d91de11470f2ad859e5883e699adfe51bea94",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1004022,
+        "name": "インクシューター++",
+        "skill_type": 0,
+        "skill_cast_time": 1.55,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ",
+        "unit_name_en": "Misogi",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9753758482e11804164cc1313a2a8a668fd07c5354325cde5da20039ba6a496c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1004501",
+      "record_group_key": "skill_data|skill_id=1004501",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の物理防御力を中アップする。",
+      "source_sha256": "fbe8a90388828b74350efa178f82d6a34c105e6fa01d6ed15018cc15af8c8f0a",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1004501,
+        "name": "トラップエキスパート",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ",
+        "unit_name_en": "Misogi",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Professional Prankster"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e407f4bac726abab3066c2b2d4471acb74de18403e9f10b1cd760a4c565958ae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1004511",
+      "record_group_key": "skill_data|skill_id=1004511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の物理防御力を中アップ、物理攻撃力を小アップする。",
+      "source_sha256": "e36a0ecc803937f687c521d7559c7ee3f1a365556e3f4fa9137973f2405ff813",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1004511,
+        "name": "トラップエキスパート+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ",
+        "unit_name_en": "Misogi",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Professional Prankster+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p23_g0003_e2b78525590c",
+  "generation_id": "g0003",
+  "binding_sha256": "e2b78525590c0c30767d81fba5401f4235a2bdc2905963bc1b6748b3d9eb699d",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1ad538ba7ec6b3ad61c90916f286ecefbd3d4d4f7467e7133957d6f8391f4116",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309002",
+      "record_group_key": "unit_enemy_data|309002",
+      "field_path": "comment",
+      "jp": "【物理】広大な密林に棲む巨大な\n獣。身の危険が迫ると防衛反応が\n働き、大いなる野生を解き放つ。\n\n・ユニオンバーストは、敵全体に\n　キャラの最大ＨＰに応じた魔法\n　割合ダメージを与え、さらに物\n　理攻撃力と魔法攻撃力を大ダウ\n　ン。このスキルの状態異常はダ\n　メージを無効化しても付与され\n　る。\n\n・敵全体に魔法小ダメージを与え\n　スタンさせる。このスキルの状\n　態異常はダメージを無効化して\n　も付与される。",
+      "source_sha256": "795dec6b03bda3f6f2ce0da2eca10dadff84b3a80250595f1ee96931ac5a4e99",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309002,
+        "unit_name": "レイジーママル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1e9f5233ef1dcb7a3a81f9e6c79e6646752bafc07e897e3f2869553ef14d95c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309003",
+      "record_group_key": "unit_enemy_data|309003",
+      "field_path": "comment",
+      "jp": "【物理】夢うつつの狭間で惰眠を貪るナマケモノ。\n眠りを妨げると怒り狂い、超能力で暴れまわる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・敵全体にスタン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "0967ef231603bba5b7afb89d495903b01c89cbcae0dbd8b33551c0517e2c6287",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309003,
+        "unit_name": "ランドスロース",
+        "sibling_en": {
+          "unit_name": "Land Sloth"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48c4cc503591c153e59d5d4071a122986a0efe1ad8292a23ac4c3cb53fb418f5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309004",
+      "record_group_key": "unit_enemy_data|309004",
+      "field_path": "comment",
+      "jp": "【物理】夢うつつの狭間で惰眠を貪るナマケモノ。\n眠りを妨げると怒り狂い、超能力で暴れまわる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・敵全体にスタン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体にスタン",
+      "source_sha256": "9d4d28172a5734d0c1c56f329c1ae40762f5d8d11d08c5616a262351bd65b367",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309004,
+        "unit_name": "ランドスロース",
+        "sibling_en": {
+          "unit_name": "Land Sloth"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8322419e725479dd973e0ac4f0b4282ec645455e06e619f00eb1879c61cac848",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309005",
+      "record_group_key": "unit_enemy_data|309005",
+      "field_path": "comment",
+      "jp": "【物理】夢うつつの狭間で惰眠を貪るナマケモノ。\n眠りを妨げると怒り狂い、超能力で暴れまわる。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ランドスロースから受けるすべてのダメージで\n　発生する、パーティキャラのＴＰ回復量を中ダ\n　ウンさせる。\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた魔法割合ダメージを与え、物理攻\n　撃力と魔法攻撃力を中ダウンさせ、スタン状態\n　を付与する。このスキルのステータスダウン効\n　果と状態異常は、ダメージを無効化しても付与\n　される。\n・敵全体に魔法中ダメージを与える。",
+      "source_sha256": "0a4530743a4f95900885bda85f6eae02eeece7edb26c9fc0e6d5909b261b7309",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309005,
+        "unit_name": "ランドスロース",
+        "sibling_en": {
+          "unit_name": "Land Sloth"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6614ec2d2b16aae5672e7ada336f49846837e70d415d99e99d9e357e9452058",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309101",
+      "record_group_key": "unit_enemy_data|309101",
+      "field_path": "comment",
+      "jp": "【物理】大河に棲む大ワニの魔物。マヌケな顔で、\n不思議な槍で大地を融解させ敵の動きを封じる。\n\n・飛行状態の敵を攻撃対象にできる。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ドロゲーターから受けるすべてのダメージで発\n　生する、パーティキャラのＴＰ回復量を中ダウ\n　ンさせる。\n・ユニオンバーストは、敵の挑発を無視して前か\n　ら３番目の敵を中心にした小範囲内の敵すべて\n　に物理特大ダメージを与える。さらに敵全体の\n　行動速度を中ダウンさせ、このスキルでダメー\n　ジを与えた敵の数に応じてＴＰをダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・敵の挑発を無視して、前から３番目の敵を中心\n　にした小範囲内の敵すべてに物理小ダメージを\n　与え、束縛状態を付与する。このスキルの状態\n　異常はダメージを無効化しても付与される。",
+      "source_sha256": "f8a175a3edb68017dfd82fc1a263c6d526e70079aff63566fccb7e07c1457cee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309101,
+        "unit_name": "ドロゲーター",
+        "sibling_en": {
+          "unit_name": "Dirtigator"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "43bb23f51b04e1fda7b5f1875d2ea3702c789c18637bbf6bc53bc13818513487",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309102",
+      "record_group_key": "unit_enemy_data|309102",
+      "field_path": "comment",
+      "jp": "【物理】大河に棲む大ワニの魔物。マヌケな顔で、\n不思議な槍で大地を融解させ敵の動きを封じる。\n\n・飛行状態の敵を攻撃対象にできる。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、敵全体のＨＰ吸収を特大ダウン\n　させ、ＴＰ上昇を小ダウンさせる。\n・バトル開始時、自身にＴＰダウン50％カット\n　効果を付与する。\n・ドロゲーターから受けるすべてのダメージで発\n　生する、パーティキャラのＴＰ回復量を中ダウ\n　ンさせる。\n・ユニオンバーストは、敵の挑発を無視して前か\n　ら３番目の敵を中心にした小範囲内の敵すべて\n　に物理特大ダメージを与える。さらに敵全体の\n　行動速度を中ダウンさせ、このスキルでダメー\n　ジを与えた敵の数に応じてＴＰをダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・敵の挑発を無視して、前から３番目の敵を中心\n　にした小範囲内の敵すべてに物理小ダメージを\n　与え、束縛状態を付与する。このスキルの状態\n　異常はダメージを無効化しても付与される。",
+      "source_sha256": "0f349f386eafcb200ccc06b90e451e0c02d5b6a93a3d242eff3f93e8263c190c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309102,
+        "unit_name": "ドロゲーター",
+        "sibling_en": {
+          "unit_name": "Dirtigator"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b39bca7527f53ab545081266fd14fb5867c0ef52d5214775529f028cbe7c6f6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309103",
+      "record_group_key": "unit_enemy_data|309103",
+      "field_path": "comment",
+      "jp": "【物理】大河に棲む大ワニの魔物。マヌケな顔で、\n不思議な槍で大地を融解させ敵の動きを封じる。\n\n【特殊効果】\n・飛行効果無視 \n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に行動速度ダウン（必中）\n・敵全体に重複可能の行動速度ダウン（必中）\n・敵の数が少ないほど：ダウン量上昇\n・対象が行動速度ダウン状態：物理／魔法与ダメ\n　ダウン（必中）\n【スキル１】\n・前から３番目の敵と周囲に物理ダメージ\n・前から３番目の敵と周囲に束縛（必中）\n・敵の数が少ないほど：束縛時間アップ\n【通常攻撃】\n・前から敵１体に物理ダメージ\n・前から敵１体に行動速度ダウン（必中）",
+      "source_sha256": "04e092d8c588489805963a1dc4ff731b508aa175e6d03f176e4ab1bdba06593a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309103,
+        "unit_name": "ドロゲーター",
+        "sibling_en": {
+          "unit_name": "Dirtigator"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "644079923bd10980cd9e22f96c73d8f39412567b81798922772fb5d3edeecc7e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309104",
+      "record_group_key": "unit_enemy_data|309104",
+      "field_path": "comment",
+      "jp": "【物理】大河に棲む大ワニの魔物。マヌケな顔で、\n不思議な槍で大地を融解させ敵の動きを封じる。\n\n【特殊効果】\n・飛行効果無視 \n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に重複可能の行動速度ダウン（必中）\n・敵の数が少ないほど：ダウン量上昇\n・対象が行動速度ダウン状態：物理／魔法与ダメ\n　ダウン（必中）\n【スキル１】\n・前から３番目の敵と周囲に物理ダメージ\n・前から３番目の敵と周囲に束縛（必中）\n・敵の数が少ないほど：束縛時間アップ\n【通常攻撃】\n・前から敵１体に物理ダメージ\n・前から敵１体に行動速度ダウン（必中）",
+      "source_sha256": "44a0fce6d82aee9e610de2709750950353446f904755e2b0b898623ddab58315",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309104,
+        "unit_name": "ドロゲーター",
+        "sibling_en": {
+          "unit_name": "Dirtigator"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca26352b3161c283e932d7ebc7be183b07fd4aa16257dfc0fb8f733d55d0e123",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309106",
+      "record_group_key": "unit_enemy_data|309106",
+      "field_path": "comment",
+      "jp": "【物理】大河に棲む大ワニの魔物。マヌケな顔で、\n不思議な槍で大地を融解させ敵の動きを封じる。\n\n・飛行状態の敵を攻撃対象にできる。\n・ドロゲーターから受けるすべてのダメージで発\n　生する、パーティキャラのＴＰ回復量を中ダウ\n　ンさせる。\n・ユニオンバーストは、敵の挑発を無視して前か\n　ら３番目の敵を中心にした小範囲内の敵すべて\n　に物理特大ダメージを与える。さらに敵全体の\n　行動速度を中ダウンさせ、このスキルでダメー\n　ジを与えた敵の数に応じてＴＰをダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・敵の挑発を無視して、前から３番目の敵を中心\n　にした小範囲内の敵すべてに物理小ダメージを\n　与え、束縛状態を付与する。このスキルの状態\n　異常はダメージを無効化しても付与される。",
+      "source_sha256": "b800e2191ecbb6bde79c9e73c87e686d9c00447877424bc6c4f6e2ecf334d5fb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309106,
+        "unit_name": "ドロゲーター",
+        "sibling_en": {
+          "unit_name": "Dirtigator"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f28d293f86db6a3520557fd35789a5fcc0266ed4434d378ed0c6b8708f45237d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309200",
+      "record_group_key": "unit_enemy_data|309200",
+      "field_path": "comment",
+      "jp": "【物理】戦空を駆け舞う、天上の戦乙女。\n目にも留まらぬ連射で、敵の進行を射止める。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・スカイワルキューレから受けるすべてのダメー\n　ジで発生する、パーティキャラのＴＰ回復量を\n　中ダウンさせる。\n・ユニオンバーストは、前方範囲内の敵最大４\n　キャラに物理特大ダメージを与え、ＴＰを中ダ\n　ウンさせ、行動速度を大ダウンさせる。このス\n　キルの状態異常はダメージを無効化しても付与\n　される。\n・最も近い敵４キャラに物理中ダメージを与え、\n　物理攻撃力と魔法攻撃力を大ダウンさせる。さ\n　らに、自身の行動速度を特大アップさせる。",
+      "source_sha256": "52948eefb380caaae0c568d2d0cb71c048f4ec331605122d210593cda3253ab1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309200,
+        "unit_name": "スカイワルキューレ",
+        "sibling_en": {
+          "unit_name": "Sky Valkyrie"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0060abe52daab2e930c63d86aac1f2b02331ceebcf1a7d7e0c9c209364fd920a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309201",
+      "record_group_key": "unit_enemy_data|309201",
+      "field_path": "comment",
+      "jp": "【物理】戦空を駆け舞う、天上の戦乙女。\n目にも留まらぬ連射で、敵の進行を射止める。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、敵全体のＴＰ上昇を小ダウンさ\n　せるフィールドを展開する。\n・バトル開始時、自身にＴＰダウン75％カット\n　効果を付与する。\n・スカイワルキューレから受けるすべてのダメー\n　ジで発生する、パーティキャラのＴＰ回復量を\n　中ダウンさせる。\n・敵から受けるすべてのダメージで発生する、ス\n　カイワルキューレのＴＰ回復量が大ダウンする。\n・ユニオンバーストは、前方範囲内の敵最大４\n　キャラに物理特大ダメージを与え、ＴＰを大ダ\n　ウンさせ、ＴＰ上昇と行動速度を特大ダウンさ\n　せる。さらにこのスキルで敵を倒した場合、自\n　身の物理攻撃力を特大アップさせる。このスキ\n　ルの状態異常はダメージを無効化しても付与さ\n　れる。\n・最も近い敵４キャラに物理中ダメージを与え、\n　物理攻撃力と魔法攻撃力を大ダウンさせる。さ\n　らに、自身の行動速度を特大アップさせる。こ\n　のスキルの状態異常はダメージを無効化しても\n　付与される。",
+      "source_sha256": "3f1ca195794c93b783b0a22fdbffca20196bc45a8ae7d039a70bf29bb2976342",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309201,
+        "unit_name": "スカイワルキューレ",
+        "sibling_en": {
+          "unit_name": "Sky Valkyrie"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "264f7c5d34ec136c32075f7dabd82e3de56905e3bd6e1a78807c80245f07d09c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309202",
+      "record_group_key": "unit_enemy_data|309202",
+      "field_path": "comment",
+      "jp": "【物理】戦空を駆け舞う、天上の戦乙女。\n目にも留まらぬ連射で、敵の進行を射止める。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・周囲の敵４体に物理ダメージ\n・周囲の敵４体にＴＰダウン（必中）\n・周囲の敵４体にＴＰ上昇ダウン（必中）\n・周囲の敵４体に行動速度ダウン（必中）\n【スキル１】\n・前から敵４体に物理ダメージ\n・前から敵４体に物理／魔法攻撃力ダウン\n　（必中）\n・自身に行動速度アップ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "129ef01e1cfa4153a60cfd281b80ee4893fdf21474998c85b4572aa10b825826",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309202,
+        "unit_name": "スカイワルキューレ",
+        "sibling_en": {
+          "unit_name": "Sky Valkyrie"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f3c33dc7f8b83a275937fd87c65d04e7ac04787ee31192ed58a572373607564",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309203",
+      "record_group_key": "unit_enemy_data|309203",
+      "field_path": "comment",
+      "jp": "【物理】戦空を駆け舞う、天上の戦乙女。\n目にも留まらぬ連射で、敵の進行を射止める。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・周囲の敵４体に物理ダメージ\n・周囲の敵４体にＴＰダウン（必中）\n・周囲の敵４体にＴＰ上昇ダウン（必中）\n・周囲の敵４体に行動速度ダウン（必中）\n【スキル１】\n・前から敵４体に物理ダメージ\n・前から敵４体に物理／魔法与ダメダウン\n　（必中）\n・自身に行動速度アップ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "7c60f933bfe55289a37535d9978bb69ea76393e32cab8c520f1b581cb3f1b09d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309203,
+        "unit_name": "スカイワルキューレ",
+        "sibling_en": {
+          "unit_name": "Sky Valkyrie"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bedb9b26a07aca481839afb24d4889c93146c4d612517c4c17c152bc046ab2a8",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=309401",
+      "record_group_key": "unit_enemy_data|309401",
+      "field_path": "comment",
+      "jp": "【物理】覇瞳皇帝が生み出した動く力の貯蔵庫。\n膂力の権能を司り、極大の剣戟で全てを斬破する。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に物理ダメージ（ＴＰ回復不可）\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n【スキル２】\n・前から敵１体に物理ダメージ\n【ＨＰ40％以下時発動】\n・自身に行動速度アップ",
+      "source_sha256": "cdbe49f9918f1286acb1fe027ec11d0012dc22c78012573ceda6927516f555e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 309401,
+        "unit_name": "サーヴァント・ブレド（物理）",
+        "sibling_en": {
+          "unit_name": "Servant Bladd (Physical)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

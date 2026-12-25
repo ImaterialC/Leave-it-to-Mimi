@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Sono_132501_p01_g0003_17fecf0aae44",
+  "generation_id": "g0003",
+  "binding_sha256": "17fecf0aae44b7951735641f08271cbe4d9faf2d9daac8bcd6a2d124f27fd7b0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 132501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d0a427a19c91e9a084e0667060a5b1f7adf255ae7aacca330eb709728e8038bf",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133251",
+      "record_group_key": "unique_equipment_data|equipment_id=133251",
+      "field_path": "equipment_name",
+      "jp": "テイジマデニアガールＺ",
+      "source_sha256": "b68be14c8c5ddfa80d1693c29f05cb8849ffb851cb98c3f7dbff744f93828d22",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133251,
+        "unit_name_jp": "ソノ",
+        "unit_name_en": "Sono"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "750c1f1dfb8388a88b8445d50075817180a7fbc6ae35c4cc20f569c075c8ee94",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133251",
+      "record_group_key": "unique_equipment_data|equipment_id=133251",
+      "field_path": "description",
+      "jp": "アルケス錬金堂でロングセラーを誇\nる栄養剤。作業スピードが爆上がり\nし定時退勤できると評判でギルド管\n理協会の職員も愛飲しているとか。",
+      "source_sha256": "eef64cd98f3fb8626331e25d028e11ebd7f0a580e1d4c1de81df544aaec58de4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133251,
+        "equipment_name": "テイジマデニアガールＺ",
+        "unit_name_jp": "ソノ",
+        "unit_name_en": "Sono"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

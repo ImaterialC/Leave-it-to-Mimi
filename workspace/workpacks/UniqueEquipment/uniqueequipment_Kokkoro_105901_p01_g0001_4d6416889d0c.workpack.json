@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Kokkoro_105901_p01_g0001_4d6416889d0c",
+  "generation_id": "g0001",
+  "binding_sha256": "4d6416889d0ca5f0a54cab35444533382d7a14542727467bc1008b586f6bd1a6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 105901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "ad983675d87c2cf1794889c6fa798725f40a1a4ad2716ca648adc4eb06416f3f",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130592",
+      "record_group_key": "unique_equipment_data|equipment_id=130592",
+      "field_path": "equipment_name",
+      "jp": "コッコロの精霊",
+      "source_sha256": "e1f3079be551b834e7d9096d9d873e7a36c25efe0d408233ca3f123f7c3f8009",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130592,
+        "unit_name_jp": "コッコロ",
+        "unit_name_en": "Kokkoro"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "061ef9d8c11f738df66504612090aca0dcc919801352ee0f6bc93ecb5a349ea6",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130592",
+      "record_group_key": "unique_equipment_data|equipment_id=130592",
+      "field_path": "description",
+      "jp": "常にコッコロの傍らにいる風を司る\n精霊。見た目は小さいが、使役者で\nあるコッコロの成長と共に力を高め\n大精霊級の力を内に秘めている。",
+      "source_sha256": "dfdc5ea0bcf1f1ba864714f89856d4c2ed77fcda71b776752130c6d168c29015",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130592,
+        "equipment_name": "コッコロの精霊",
+        "unit_name_jp": "コッコロ",
+        "unit_name_en": "Kokkoro"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

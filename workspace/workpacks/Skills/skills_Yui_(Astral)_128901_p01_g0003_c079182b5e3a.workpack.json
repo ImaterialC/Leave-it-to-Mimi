@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Yui_(Astral)_128901_p01_g0003_c079182b5e3a",
+  "generation_id": "g0003",
+  "binding_sha256": "c079182b5e3adfc2ee5f0f544fa72b895422ec7ebfbe07587ca19cca46c4bbae",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 128901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "c6ec23ae3ccc18202bc0a9e921e3d6e1f76a89e810fc1d948e5698b8d88790a4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1289001",
+      "record_group_key": "skill_data|skill_id=1289001",
+      "field_path": "name",
+      "jp": "アストラルプリズム",
+      "source_sha256": "6c980f6450cc358a6e3a39731cd1b5ff3f1a49cc2ca660f1cab2778b547742f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1289001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユイ（アストラル）",
+        "unit_name_en": "Yui (Astral)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2f2897f3055d687543fe8c40bd99eb6b773cb0e64a891be49743ffbb4c0a54a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1289001",
+      "record_group_key": "skill_data|skill_id=1289001",
+      "field_path": "description",
+      "jp": "バリア展開中の味方の魔法攻撃力と魔法クリティカルを大アップさせ、目の前の敵１キャラに魔法特大ダメージを与える。味方全体のＨＰが高いほど、魔法攻撃力と魔法クリティカルのアップ量が最大２倍まで増加する。",
+      "source_sha256": "471dafeb632d93eb5d8180af979981823e616757f9146da14ee6e81db03b172c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1289001,
+        "name": "アストラルプリズム",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（アストラル）",
+        "unit_name_en": "Yui (Astral)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90c6291e704d954b082d23063a3f7bbd48dbd58859a83267e0b35cfd57a827e9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1289002",
+      "record_group_key": "skill_data|skill_id=1289002",
+      "field_path": "name",
+      "jp": "ラスターシャワー",
+      "source_sha256": "3cc7449615162e8ca34679303b961eb000c34762b8ba63fa8e10eba1fc745dec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1289002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ユイ（アストラル）",
+        "unit_name_en": "Yui (Astral)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d72f7d41fe1037601d1e71dff1e89b58437e2dd062e6e09892021f60af60005f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1289002",
+      "record_group_key": "skill_data|skill_id=1289002",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力を大アップ、魔法クリティカルダメージを小アップし、目の前の敵１キャラに魔法大ダメージを与え、さらに自分のＴＰを中回復する。味方全体のＨＰが高いほど、魔法攻撃力と魔法クリティカルダメージのアップ量が最大２倍まで増加する。",
+      "source_sha256": "b43b4223433176a3a01337ccb994b950d6f2766680196afc264b2a5d3f1baece",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1289002,
+        "name": "ラスターシャワー",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（アストラル）",
+        "unit_name_en": "Yui (Astral)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ee13c059815e1a41e4f62d84990085bfb8581527e121579309ca2a0cb506b2a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1289003",
+      "record_group_key": "skill_data|skill_id=1289003",
+      "field_path": "name",
+      "jp": "シャイニーガーデン",
+      "source_sha256": "484bd39a2aa02c2a8b08f5520607119b8287a37b2852b7e24076fa20e175303d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1289003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ユイ（アストラル）",
+        "unit_name_en": "Yui (Astral)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "78aaaa35e9ed1c88056b86bd8d969a2739fcba62be27e3a98b19d6ab07e8881d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1289003",
+      "record_group_key": "skill_data|skill_id=1289003",
+      "field_path": "description",
+      "jp": "バリア展開中の味方の魔法攻撃力を特大アップさせ、そうでない味方のＨＰを中回復させ、物理/魔法無効バリアを展開する。自分の魔法攻撃力を大アップ、ＴＰを中回復する。味方全体のＨＰが高いほど、魔法攻撃力のアップ量が最大２倍まで増加する。",
+      "source_sha256": "13cd5fd585df4730c6fedb54144cbae56db9c45b7cfdd2a2a12a4f5f7d6ce313",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1289003,
+        "name": "シャイニーガーデン",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（アストラル）",
+        "unit_name_en": "Yui (Astral)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aaa126c043b3ebfb9d56b5de63076157dbb41adc54555d20636c3cc7ca46d3a2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1289012",
+      "record_group_key": "skill_data|skill_id=1289012",
+      "field_path": "name",
+      "jp": "ラスターシャワー+",
+      "source_sha256": "04fa9ebfd292b00a7acd844b9f81ed8bcb7a5017c2fc5b1575a50402622571f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1289012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ユイ（アストラル）",
+        "unit_name_en": "Yui (Astral)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ebf1214c49bb1f4f2c3ac8f8b386c0a95002c1bf4c7b4e4f5d4d2b986c3afc4d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1289012",
+      "record_group_key": "skill_data|skill_id=1289012",
+      "field_path": "description",
+      "jp": "バリア展開中の味方の行動速度を大アップさせる。自分の魔法攻撃力を大アップ、魔法クリティカルダメージとＴＰ上昇を小アップし、目の前の敵１キャラに魔法大ダメージを与え、自分のＴＰを中回復する。味方全体のＨＰが高いほど、魔法攻撃力と魔法クリティカルダメージのアップ量が最大２倍まで増加する。",
+      "source_sha256": "cc54212a462ded4e6f6883718c60c0c8435072faa3911a40bd32808c688f72b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1289012,
+        "name": "ラスターシャワー+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（アストラル）",
+        "unit_name_en": "Yui (Astral)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc44c8a1cea4cb56a70372d4222b0dc9bf69c598da17a7740230a94c0418fe72",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1289501",
+      "record_group_key": "skill_data|skill_id=1289501",
+      "field_path": "name",
+      "jp": "アストラルルミナス",
+      "source_sha256": "c077f5bfe0724167773e119a55ffc80ddaababd2611daada54980c1c8b14e261",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1289501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユイ（アストラル）",
+        "unit_name_en": "Yui (Astral)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b69ae5ee4fc559034ec4b820e679f82bc29fc96be75556e113bd8299943e5494",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1289511",
+      "record_group_key": "skill_data|skill_id=1289511",
+      "field_path": "name",
+      "jp": "アストラルルミナス+",
+      "source_sha256": "119a584a69429a8f8ff535c0d18d4509eb0e579e8c714cf39a0def742ef9721d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1289511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユイ（アストラル）",
+        "unit_name_en": "Yui (Astral)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

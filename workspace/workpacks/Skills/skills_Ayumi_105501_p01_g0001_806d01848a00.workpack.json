@@ -1,0 +1,168 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ayumi_105501_p01_g0001_806d01848a00",
+  "generation_id": "g0001",
+  "binding_sha256": "806d01848a00ebc8453c05b2cb66bd53e97b8295dabe54d71fdc0847c1b2a2d0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 105501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "bc8d314187b7b755e8f6ff13a55940a7a05dc4cfe3c956d1f10933e61182ad0b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1055001",
+      "record_group_key": "skill_data|skill_id=1055001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、暗闇・混乱状態にする。",
+      "source_sha256": "2cfaf9455c31e3290de2a5a2b1af0c6c8d011531ace2ed21f1c96b9acb09baf0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1055001,
+        "name": "勇気を出して突撃です～！",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アユミ",
+        "unit_name_en": "Ayumi",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "I Can Do This If I Try!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98ebc5fe693b059c9130619e52ae23ffade0d5d7c8872d1f094b78d1e5902d3b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1055002",
+      "record_group_key": "skill_data|skill_id=1055002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の敵に物理小ダメージを与え、物理攻撃力を小ダウンさせる。",
+      "source_sha256": "ea01aed88a8d3434e0e65bbe54a83063ce77b29c2010703cc96d13a4b8a68cfa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1055002,
+        "name": "つ、突き刺します！",
+        "skill_type": 0,
+        "skill_cast_time": 1.23,
+        "skill_area_width": 0,
+        "unit_name_jp": "アユミ",
+        "unit_name_en": "Ayumi",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "I-I'll Spear You!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd04fa6115a7dd49e07f31185e2fd31b4b51ed562072e376c36298f0c0e5de72",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1055011",
+      "record_group_key": "skill_data|skill_id=1055011",
+      "field_path": "name",
+      "jp": "はわわわ、大変です～！？",
+      "source_sha256": "7fbb2b5c682fc5794a8c9314113d66becd017f9460454e38b016262db0041bbb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1055011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アユミ",
+        "unit_name_en": "Ayumi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b543fe8f8355133833cb4f02c8875ab79cc8b70d3c80da5eeb0dba534466e14",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1055011",
+      "record_group_key": "skill_data|skill_id=1055011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、暗闇・混乱状態にし、ＴＰ上昇を大ダウンさせる。発動するたびに、最大３回までダメージが増加する。",
+      "source_sha256": "8705e5bb557cbe3e8a551670afea98290228ad23198caf7b5f0a6d487003f1a9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1055011,
+        "name": "はわわわ、大変です～！？",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アユミ",
+        "unit_name_en": "Ayumi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b57761cb2ef8e877e061934ad3f31b4ff5d1ae04c06391fd0fd0a974d8a06fb4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1055012",
+      "record_group_key": "skill_data|skill_id=1055012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の敵に物理中ダメージを与え、物理攻撃力を中ダウンさせる。",
+      "source_sha256": "8f13955a1a28fa4cb6e8dbc06e882d6e46164dfbcaf6fa7365cb7a932e03ec4a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1055012,
+        "name": "つ、突き刺します！+",
+        "skill_type": 0,
+        "skill_cast_time": 1.23,
+        "skill_area_width": 0,
+        "unit_name_jp": "アユミ",
+        "unit_name_en": "Ayumi",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "I-I'll Spear You!+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

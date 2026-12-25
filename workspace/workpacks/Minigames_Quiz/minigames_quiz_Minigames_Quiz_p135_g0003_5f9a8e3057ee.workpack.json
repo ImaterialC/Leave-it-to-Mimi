@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p135_g0003_5f9a8e3057ee",
+  "generation_id": "g0003",
+  "binding_sha256": "5f9a8e3057eee85579dea07bc19deacd88c6f05a392a4cc4a9804efe5e38f79b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Minigames_Quiz",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "0ef56dcad4927964101d5ff7ef5301ccdbc63bfa63cba2727a99d8f9951ef8c8",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130101",
+      "record_group_key": "asm_reaction_data|13130101",
+      "field_path": "message",
+      "jp": "不正解！",
+      "source_sha256": "747be32fe23dc4ffae409c8e8268d22ee158504847053c036edf14958b121ef2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf789dcceed6a38cf4aca724117badadd76cf41a129b74111eaffa491a36448c",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130102",
+      "record_group_key": "asm_reaction_data|13130102",
+      "field_path": "message",
+      "jp": "違う！",
+      "source_sha256": "00e164d76ddd3e7c746bc81663036892878b6d0dcd850cf5338e6c06f57d504d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b771af69eee86af0e9cfebbfe496cd9bee63aec06842862f52d3e82f9fea6b7c",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130103",
+      "record_group_key": "asm_reaction_data|13130103",
+      "field_path": "message",
+      "jp": "間違いね…！",
+      "source_sha256": "b288048005ac308205302376c2af52070b3c5542c4d127337968a6af6bc593c8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a2663a4ff9ff6439d3fc9522743a8720ec4824181e1da61b03044b42144fee4d",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130104",
+      "record_group_key": "asm_reaction_data|13130104",
+      "field_path": "message",
+      "jp": "やっちゃった…！",
+      "source_sha256": "72b1496e2eb58d531b71b71b261eaf2a33101218c1f0569d12ff24317acaab33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f542f3e9c2fe39d80ee5d48f9445786e0d49774f1fbe20494ae103e42aa980e",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130105",
+      "record_group_key": "asm_reaction_data|13130105",
+      "field_path": "message",
+      "jp": "あちゃ…！",
+      "source_sha256": "faf2647f7b36d3725b3d766e3c780e23f796c5a39feeeb8b52d190fdeb561cc3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5b05b9d0eb23cefa545747c23cd0fcc215e92243ee8ec7ae6999242454217b57",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130106",
+      "record_group_key": "asm_reaction_data|13130106",
+      "field_path": "message",
+      "jp": "残念ね…！",
+      "source_sha256": "db6648e66689e741f992cd54768fe3db5bdf3e32ac354347d8d37460b064bf29",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b962e509485731067e3164ad3c7766b796592218d1fc530cf915fa14761ced40",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130107",
+      "record_group_key": "asm_reaction_data|13130107",
+      "field_path": "message",
+      "jp": "次こそは！",
+      "source_sha256": "155bc8675a7f07cfe238f91b13739d6f588cfbc8d9222bbf7b6df266fe3bc871",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c790d5be89646a2fd260c811298a7db7456f67e7ad8be0eafca218467b47b026",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130201",
+      "record_group_key": "asm_reaction_data|13130201",
+      "field_path": "message",
+      "jp": "落ち着きなさい！？",
+      "source_sha256": "c116559df2189da82509f98942db2294b862184395a68dcfe2660b7c8ddc4f3a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94d4d27db060deddc2ed94d973be90bf53b96ad3aee076859f3a7fc4bfe9dd1d",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130202",
+      "record_group_key": "asm_reaction_data|13130202",
+      "field_path": "message",
+      "jp": "今のなに！？",
+      "source_sha256": "ef6cbb740163f34681fd2d07eb98052d3264e565fac5544bb566ddf71a3e78ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ff4704b0a0921c36cc3890bad4c603cd53d13dd26a9342d6320af3e482c8d94",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130203",
+      "record_group_key": "asm_reaction_data|13130203",
+      "field_path": "message",
+      "jp": "焦んないで！",
+      "source_sha256": "d78ec4f0f8d006733dc33d97ac5d7e66f54fc1b77d6fe3f8c09d64ee3bf36577",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11a7e60223ce021842ea06c7e4102ec5068cf44a6504630334cc93a204e128c8",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130204",
+      "record_group_key": "asm_reaction_data|13130204",
+      "field_path": "message",
+      "jp": "ゆっくりでいいの！",
+      "source_sha256": "30ef5e3b37acde3e0876b80b2399a36ca4c82488178eb655a9e82dfb072b6c90",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b670017336cc614521b0ec6f99c28431db62eae528d15086dcbe1b75232d009c",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130205",
+      "record_group_key": "asm_reaction_data|13130205",
+      "field_path": "message",
+      "jp": "速さより正確さ！",
+      "source_sha256": "d9ef4610a0997c8b20150c647f3c59b3fd7e6af78bad44b8a9465e3aacee04cd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130205
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "871e929d51b7da170cb7b95af9f893ff0ea8e88639cb813d7e207d6efd3fbbba",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130206",
+      "record_group_key": "asm_reaction_data|13130206",
+      "field_path": "message",
+      "jp": "考えすぎた？",
+      "source_sha256": "72cf6c02fc0e74fa3c9ec5e6562aea780d352b4cc3f04c7504f792caab75d1b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130206
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2c8d91df40b0f052243762b99ddc187fb094b521d574aa3ed38b2cee68240043",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130301",
+      "record_group_key": "asm_reaction_data|13130301",
+      "field_path": "message",
+      "jp": "これはしょうがないわ…",
+      "source_sha256": "292381858d46d3b34f2c1b782c73a5e8cce594b236f4d74acb5fb8928aa20832",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf3bc51cd0ffc474e76501f0effcac3c78ef269dbe56a79e29e5e4bcc89e64e0",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130401",
+      "record_group_key": "asm_reaction_data|13130401",
+      "field_path": "message",
+      "jp": "できてた問題よ？",
+      "source_sha256": "a8f9305db0acdbf728b1051fc32b4bfbfd39822da212b5a63882cbfb9eff2564",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e1e8693c2fb4831f757b3afa2e39077cd4d98417ae622e9e14f024cc28fe81c",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130402",
+      "record_group_key": "asm_reaction_data|13130402",
+      "field_path": "message",
+      "jp": "ちゃんと復習した？",
+      "source_sha256": "3de2295af76d6103f3d8afb2abfb38c6d737e8369fb6f68bbac70dd8a47a3f7a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130402
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff1fe37498765c8a76c9f92e602e1e7f6cfd8838b453f444828552e82b12b6fa",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130501",
+      "record_group_key": "asm_reaction_data|13130501",
+      "field_path": "message",
+      "jp": "一部は合ってたわ！",
+      "source_sha256": "8ea374b8e49277b02324057e22605f55e95a6041024e763eb406288a09a2f9d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5409e4e7e84965b4bbcc399b03c4adf4d08f82e4f3ac045b7fc05fbad40eddf5",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13130502",
+      "record_group_key": "asm_reaction_data|13130502",
+      "field_path": "message",
+      "jp": "んー、惜しいわね！",
+      "source_sha256": "c11955eebf132aaac03e7d0b17bf13ce1e5056e9fdf1a1e2f80b1f20d6095f2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13130502
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "620e132d6210d4e3bafc87eb0a35c5052ef5c9b4f2a9a05d7bf0eb228a0bf2c5",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13140101",
+      "record_group_key": "asm_reaction_data|13140101",
+      "field_path": "message",
+      "jp": "どう…？",
+      "source_sha256": "55909ee2f369632df39b868d5a14dbb982008666b3892412e3d6016c3e6426c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13140101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd15002f89f0e49504ef70e445013134d5000b1af196421229f7081f65ab821e",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13140102",
+      "record_group_key": "asm_reaction_data|13140102",
+      "field_path": "message",
+      "jp": "解けそう？",
+      "source_sha256": "4964c2e892b80c29a7679770e323da1c7636d53c726b12120e50296202769073",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13140102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "afad22d32c4888a36e5b2b4b17989ec3ad36f9695e040e6f047af386cf1d7f18",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13140103",
+      "record_group_key": "asm_reaction_data|13140103",
+      "field_path": "message",
+      "jp": "うーん…",
+      "source_sha256": "a5c0858ca7455fe15de98924901d386474c219a31af5ee58bf562c9835e89ae8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13140103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c0e984cbcaa46bab69c10a0f422d3909aa632f0acfd0f5bf07459ba5f6847f12",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13140104",
+      "record_group_key": "asm_reaction_data|13140104",
+      "field_path": "message",
+      "jp": "さあどれ？",
+      "source_sha256": "5536e8c8fc505999a2d921474b0ff88a999ef98552287c24280595b25cdcd66a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13140104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec426c71a66676c43e11295840e8405555bf0f56a488cfae55108de231b88f1a",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13140105",
+      "record_group_key": "asm_reaction_data|13140105",
+      "field_path": "message",
+      "jp": "考えて…",
+      "source_sha256": "2bc61236c0cba22b39b2b0906a3b01b9106c9e0bf9a7cc9d0d11129b3edbe2ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13140105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e80d7aa0f5c628583e3f6e483ce7116d2cab09bed70c402fcd3840de9bbfc1af",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13140106",
+      "record_group_key": "asm_reaction_data|13140106",
+      "field_path": "message",
+      "jp": "寝てる？",
+      "source_sha256": "c33a2ad4e4ff03b74f369762d90c03949d161cb25233415f7e9eccd6e324658b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13140106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af6c65891f043147dcea7ff6bb6a31fa67d426c468cbd7160d7640202381ee52",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13140107",
+      "record_group_key": "asm_reaction_data|13140107",
+      "field_path": "message",
+      "jp": "おーい",
+      "source_sha256": "c0a56b2b10208b70bbdeee06de0dd5a0d54e94887b51e5c119c7ef125776d3ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13140107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "960cf454be16747919103a44093d2761dd7844533359418f0e09446b2010b199",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13140108",
+      "record_group_key": "asm_reaction_data|13140108",
+      "field_path": "message",
+      "jp": "最悪運任せよ！",
+      "source_sha256": "8e8f3ea21f6a36a7027cc6f13aa01444257baa4617374fd4cecd96206b7961b3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13140108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4625023f56ad5f75feaf1f7624da9d6d5c6f234c35dadb2e2e9b3705f4c95c2b",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13140109",
+      "record_group_key": "asm_reaction_data|13140109",
+      "field_path": "message",
+      "jp": "よそ見してんじゃないわよ！",
+      "source_sha256": "dd3aaa4d5c75e1065c1d211621fe981206a5881a3ce8ed1da9ee1d546352d461",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13140109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "808f1e4177486fe6d33b12761b7d5a6da60464ace69b6e42bd49ab29c769da98",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13140202",
+      "record_group_key": "asm_reaction_data|13140202",
+      "field_path": "message",
+      "jp": "難問ね…",
+      "source_sha256": "dcf8fcb6282064ca810dcbb06a53d91d218bb748628ef4d12431fb54a0fe0d86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13140202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "091452d9afefa3ae2fc0ed7bdedd71af51d068e5b6d9ca92ed7d84d7ef966ae4",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13140203",
+      "record_group_key": "asm_reaction_data|13140203",
+      "field_path": "message",
+      "jp": "勘でいっちゃう…？",
+      "source_sha256": "882078733c25f3ee3e901fcd5c38beae813f8c1381571dcbe25d8f153bf08977",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13140203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac1812296c483ade3ff48807165d43df5299c64a15077c69137966a04394656d",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13150101",
+      "record_group_key": "asm_reaction_data|13150101",
+      "field_path": "message",
+      "jp": "ヒントあげるわ！",
+      "source_sha256": "2d5cc6f81b5188e75cf1eb86bd322a7284fcf11bb0349c83e137e74a30ed8356",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13150101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c864f7d51bb1bab6e5f0cac034d155dd1172f2bc0f9f5138acd6770e5e892151",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13150102",
+      "record_group_key": "asm_reaction_data|13150102",
+      "field_path": "message",
+      "jp": "これで分かる？",
+      "source_sha256": "75f4dd2e5eb0b3e09e6ee0621e573c3857114ddcda16d8b3589ec2344acd8c6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13150102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa7dcb3eee4d635ee88b72da976878acc499cbd6fe33e84b84929e4330046f0b",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13150103",
+      "record_group_key": "asm_reaction_data|13150103",
+      "field_path": "message",
+      "jp": "特別サービスよ！",
+      "source_sha256": "0a66bd73430d20d7d72c5e62813c463d6c0792fbbcd7664a7ebdd1518b026499",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13150103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cbe14c4aba92ca4d7ea8d267c1822d194f45d3c9e03877aafb71f82e39334d0a",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13150104",
+      "record_group_key": "asm_reaction_data|13150104",
+      "field_path": "message",
+      "jp": "もう頼っちゃう？",
+      "source_sha256": "5825eb42b693625853fca9e7fc178c5a84ca72f55510e9e5f7549587f67f49df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13150104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6efec3b25a38eac4c39f943b6ef1c45d2b3ebec4378a7d8f9071b415758b29c4",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13150105",
+      "record_group_key": "asm_reaction_data|13150105",
+      "field_path": "message",
+      "jp": "しょうがないわねー",
+      "source_sha256": "004f43650758bf02062cd541f63797d9c083e5fba05aba1a2d1d7f3749266081",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13150105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7cc873340bcdd090db120d2c8df48d8bff18133f0a4cd1d4ba5e6552b1040cd9",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13160101",
+      "record_group_key": "asm_reaction_data|13160101",
+      "field_path": "message",
+      "jp": "なによ？",
+      "source_sha256": "1513579b13f29fbec924f7b9604676183dacaabe65f8c19495c818aadb007796",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13160101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c0e324bdb7f436a9d420a44f79b5e367eb63703ca34fc14a26b9821456a5a82b",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13160102",
+      "record_group_key": "asm_reaction_data|13160102",
+      "field_path": "message",
+      "jp": "消しゴム貸してほしいの？",
+      "source_sha256": "f19a06388e685395365ce9206e14e21fcd982af6a09796f67ead10adc0ed9000",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13160102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8474517502a098b976001a40f079250aaab4ad276d63ffc536e602c9d559cdf9",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13160103",
+      "record_group_key": "asm_reaction_data|13160103",
+      "field_path": "message",
+      "jp": "いやなんなのよ？",
+      "source_sha256": "4a2442d7bef0c7b5755e3c209b78325dbdf9fc52b89cc46181d56396faebd46e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13160103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd13529df64868b9adb55536afacad09eb8a521c35c8b65d6661654f6128da01",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13160104",
+      "record_group_key": "asm_reaction_data|13160104",
+      "field_path": "message",
+      "jp": "ゴミでもついてる？",
+      "source_sha256": "92afab6f703e321075f0bb0790be5824aca99fc263188f0d322e73be067a4f65",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13160104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f4d18223b63765c1e0ee78b64627aa5ce070720062c8b2d3e38394a185f262d",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13160105",
+      "record_group_key": "asm_reaction_data|13160105",
+      "field_path": "message",
+      "jp": "いい加減怒るわよ！",
+      "source_sha256": "300b45b1d8aabdc7e0d269ba44986051a3aac22c10ee4873fdc2fa064ede490e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13160105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a4751123d48b28f06a5656b5a92e8c8e4e000ff20f040faaddd02138d2292f5",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13160106",
+      "record_group_key": "asm_reaction_data|13160106",
+      "field_path": "message",
+      "jp": "何回触んのよ！！",
+      "source_sha256": "77e5fdd572e029660c95227bce429d1195423a4cdd3ff35d8f4861b33ca6bb6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13160106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "08038e6c6de5e83e3b38828edc100dc7ef8c7e00b59a09dc6c75ac90d019166d",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13200101",
+      "record_group_key": "asm_reaction_data|13200101",
+      "field_path": "message",
+      "jp": "どの科目を勉強するか\n選びなさい！",
+      "source_sha256": "8c4f7f27d0ad654cba6a25fc9007741ad63b37199be9724c17a61db210a65a46",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13200101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e8aba098b52dfa3952d4fffb8ecaebcc9de699a75b6a8e297604ca8d863e856",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13200102",
+      "record_group_key": "asm_reaction_data|13200102",
+      "field_path": "message",
+      "jp": "勉強熱心ね！\nさあ科目は何にする？",
+      "source_sha256": "1b9e1e652659a0a97d1fc784856e7773c5ffca4b42773e64142bbfc31d524d2f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13200102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f38fe46bc9d772da15fe468a62f6ab785b9daadb255ce2cbf1d5b7e91c560d2e",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13200103",
+      "record_group_key": "asm_reaction_data|13200103",
+      "field_path": "message",
+      "jp": "勉強、勉強、楽しいな～♪\n…！　は、はやく選びなさい！",
+      "source_sha256": "eb27720a763fe243aef292c97dec4bfbe09851e3ac22dc7f5f58406fbf32e1d1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13200103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4fe2242f9ed36d48a16fe25d20e30298af54d21c636f4498e3e5e52e19a84ab",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=13400101",
+      "record_group_key": "asm_reaction_data|13400101",
+      "field_path": "message",
+      "jp": "これまでに勉強した内容を\n振り返れるわよ\n間違えちゃった問題も\nここで復習できるわ！",
+      "source_sha256": "e0d7768356f0313f6066cf085429d1d9376d2554238d05378dbfd40cba053526",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13400101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ffda170a5c08d5fc10e685ab07dce410cfabf2ac41d903be37e979fcfc3bad6e",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=21120101",
+      "record_group_key": "asm_reaction_data|21120101",
+      "field_path": "message",
+      "jp": "やった、〇ゲット～♪",
+      "source_sha256": "e53cc6ed7ca2cb6b8eabf790f06d74a0b84f4637bbee9cca95d88b01a4102d96",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 21120101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "910250437ddd7948f449789dc16b1ea54dc09757aa82222a6cb10ad05fe88ce1",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=21120102",
+      "record_group_key": "asm_reaction_data|21120102",
+      "field_path": "message",
+      "jp": "やったねヒデサイ♪",
+      "source_sha256": "c82b703988d1dc5000a7dc8998be2d7aecf118927d92f99f52155e557c5e9b9f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 21120102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d195e6883a540171b72434e01d748e862ec64be799c91f0e687781df7ad3599a",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=21120103",
+      "record_group_key": "asm_reaction_data|21120103",
+      "field_path": "message",
+      "jp": "さっすがヒデサイ♪",
+      "source_sha256": "b23b28547b328304191c8867ccfefa6f70c00232e97d34d2c687466762a48f65",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 21120103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c83383839114397c30db1c048c3d4ccd0af3ece933ad80abef4927f9637438ec",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=21120201",
+      "record_group_key": "asm_reaction_data|21120201",
+      "field_path": "message",
+      "jp": "解けたっ…！",
+      "source_sha256": "6a45f5c322b3a3f2b77e4e4d287582b02007f13af24d997d0725cfdd2ff7269d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 21120201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f2386dd2b466a1bd4ef31e68d4af3c32c47f9453391ed3731273b5d02effb6a",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=21120202",
+      "record_group_key": "asm_reaction_data|21120202",
+      "field_path": "message",
+      "jp": "お、正解？",
+      "source_sha256": "1cbda4bcf7425c8678a91833e26cf09d399109223c7ff2647b62db5e36ae1c28",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 21120202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0cb9ee240bbe7a2a4fae13bad9b3d5ede7c1cf68b55c45d37a6bc4d4120f7e42",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=21120301",
+      "record_group_key": "asm_reaction_data|21120301",
+      "field_path": "message",
+      "jp": "すごーい！",
+      "source_sha256": "a22cf9ceb51ac99fdd01583d252277fda198bc1ebcd74418008249bf5c06d72d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 21120301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

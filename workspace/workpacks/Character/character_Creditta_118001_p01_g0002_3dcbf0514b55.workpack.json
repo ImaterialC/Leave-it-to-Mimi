@@ -1,0 +1,153 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Creditta_118001_p01_g0002_3dcbf0514b55",
+  "generation_id": "g0002",
+  "binding_sha256": "3dcbf0514b55a9a53cab3e126d09e59f588ccbf5f00938b42dbb334ba7d61ac9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 118001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "ed5420a545edd71bd8b836ee666ed6c0a50d2e0dea8ccde93e03a1a687b6648c",
+      "source_table": "unit_background",
+      "record_key": "unit_id=118001",
+      "record_group_key": "unit_background|unit_id=118001",
+      "field_path": "bg_name",
+      "jp": "ランドソル_王城周辺_執務室",
+      "source_sha256": "6edffe4bf7a474cad5d2e7a1d93ecdbe6d781f0a13370b2e4660b72a5cd67024",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 118001,
+        "bg_id": 501070,
+        "unit_name": "クレジッタ",
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "sibling_en": {
+          "unit_name": "Creditta"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45b2c98901632fe33a763f1883f5e91942599f08e5f33a34e699acabba784ce4",
+      "source_table": "unit_data",
+      "record_key": "unit_id=118001",
+      "record_group_key": "unit_data|unit_id=118001",
+      "field_path": "comment",
+      "jp": "【物理】後衛で、攻撃と敵の弱体化の二役で輝く女商人。\n生ける金貨が詰まった財布を投げつける不意打ちや、\n金貨の嵐を巻き起こす攻撃で、相手の防御を大きく崩す。",
+      "source_sha256": "f1132467ae1f52f49a3c72fab9598dd74b65257181e89ad7ee2094ed29676925",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 118001,
+        "unit_name": "クレジッタ",
+        "atk_type": 1,
+        "rarity": 3,
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "sibling_en": {
+          "unit_name": "Creditta"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "06792eb4575765ae0dfcd4a00c3eaa329cfe851add8a1b2fd1dc4953cd82299f",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=118001",
+      "record_group_key": "unit_profile|unit_id=118001",
+      "field_path": "catch_copy",
+      "jp": "忠義に目覚めた女商人",
+      "source_sha256": "47580d150076d35128156f2b4f4effa831bb4008167621829d5892c027630cc5",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 118001,
+        "unit_name": "クレジッタ",
+        "guild": "リッチモンド商工会",
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "sibling_en": {
+          "unit_name": "Creditta",
+          "race": "humanfolk"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc168b37feb302bebc99a9a425b124ae055d1dd013a3a2809e8a6da2ecedea52",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=118001",
+      "record_group_key": "unit_profile|unit_id=118001",
+      "field_path": "favorite",
+      "jp": "お金を数えること、悪だくみ",
+      "source_sha256": "e74fd7921add2052181dc4359e87dc84b96718b66bd6ebe828c8c3ed6966df97",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 118001,
+        "unit_name": "クレジッタ",
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "sibling_en": {
+          "unit_name": "Creditta",
+          "race": "humanfolk"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a8ffca87a11f4543714ec9fc3688cd0533ed5b914ea281c06edda77d5c4e733",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=118001",
+      "record_group_key": "unit_profile|unit_id=118001",
+      "field_path": "guild",
+      "jp": "リッチモンド商工会",
+      "source_sha256": "ce660c89ef0aa4bea45238cc8abd66e8742a4077c01c67cb1ab3a130bb1fc109",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 118001,
+        "unit_name": "クレジッタ",
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta",
+        "sibling_en": {
+          "unit_name": "Creditta",
+          "race": "humanfolk"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

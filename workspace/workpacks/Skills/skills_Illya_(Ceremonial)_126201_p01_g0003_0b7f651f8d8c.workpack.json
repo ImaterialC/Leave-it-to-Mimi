@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Illya_(Ceremonial)_126201_p01_g0003_0b7f651f8d8c",
+  "generation_id": "g0003",
+  "binding_sha256": "0b7f651f8d8c5d713979a797d891855c0ad80f4489f312ac518665ac33a41b72",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 126201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "acd370cc779d126aca4561ed8aafd9da37cdfe5086a4d12e0579a678d2ac83ed",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1262001",
+      "record_group_key": "skill_data|skill_id=1262001",
+      "field_path": "name",
+      "jp": "ヴァーミリオンベール",
+      "source_sha256": "e4ad1003f4ee9e9c78091e27420cc9594129560c0211b8a53da0eab6bbeda2dc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1262001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イリヤ（儀装束）",
+        "unit_name_en": "Illya (Ceremonial)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc91203aa3d94d89bc77dcc8c38b730d27aeaa773619fe4daed4f81e43240755",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1262001",
+      "record_group_key": "skill_data|skill_id=1262001",
+      "field_path": "description",
+      "jp": "【召喚】目の前の敵１キャラに魔法大ダメージを与え、自分のＨＰを中回復する。眷属の数に応じて、ダメージが増加する。眷属が味方に２体いない場合、最大２体まで眷属を召喚する。",
+      "source_sha256": "9a8c6e75575986107a56da25e4b887887630c0eb10de21202c7cbfeff8784ca0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1262001,
+        "name": "ヴァーミリオンベール",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ（儀装束）",
+        "unit_name_en": "Illya (Ceremonial)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c5fdce00b6cf144165e7c32b6fda4ea6869c2c0d3d80a0b2fabd320b6f1a548",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1262002",
+      "record_group_key": "skill_data|skill_id=1262002",
+      "field_path": "name",
+      "jp": "ブラッディグレース",
+      "source_sha256": "01b9aff95fbb5727a28ac1eff5f30ec42c91cc5ac738f03260698eebca04c13f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1262002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "イリヤ（儀装束）",
+        "unit_name_en": "Illya (Ceremonial)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ebaecec2c778dbc55a90db9923da6736d18693693d19c88fd7b04c13c11eda78",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1262002",
+      "record_group_key": "skill_data|skill_id=1262002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与え、自分のＴＰを小回復する。眷属の数に応じて、効果量が増加する。",
+      "source_sha256": "a9467669844d9c604d2da56e55f32c0aebb576fb2902e95b06c91900edb39686",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1262002,
+        "name": "ブラッディグレース",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ（儀装束）",
+        "unit_name_en": "Illya (Ceremonial)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "737731c432870b7e8dfeb0fda414b380385e8b71ebc6343bcbe51b671a463674",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1262003",
+      "record_group_key": "skill_data|skill_id=1262003",
+      "field_path": "name",
+      "jp": "エンゲージブルーム",
+      "source_sha256": "d48418d1bc88f0e1f8d6d761c89a86e21752075c4293582c2319726ac2328ea8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1262003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "イリヤ（儀装束）",
+        "unit_name_en": "Illya (Ceremonial)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa0dd851a37ca1501d561d817596e4c197f0a197b6b1f12d47e1ff69e0c683d6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1262003",
+      "record_group_key": "skill_data|skill_id=1262003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力と魔法クリティカルを中アップさせ、行動速度を大アップさせる。",
+      "source_sha256": "bc99a6ac1053f12321be554ed2da2d079f7373fd90a0473184c666aa2fc400d1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1262003,
+        "name": "エンゲージブルーム",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ（儀装束）",
+        "unit_name_en": "Illya (Ceremonial)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57ae2f260b5aa5e54fefa5bec5e7a6dab31888cc545cdfc701790de6f09be20f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1262012",
+      "record_group_key": "skill_data|skill_id=1262012",
+      "field_path": "name",
+      "jp": "ブラッディグレース+",
+      "source_sha256": "c61cd0508403b8ede64db9d5a6a22aabbd6f7efcaea10b91457253f81f2f17ee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1262012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "イリヤ（儀装束）",
+        "unit_name_en": "Illya (Ceremonial)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8504d9bdc63030d20d148eda4a91a943fefde2ba71452727dc5b0db3ee99567a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1262012",
+      "record_group_key": "skill_data|skill_id=1262012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、自分の魔法クリティカルダメージを小アップ、ＴＰを小回復する。眷属の数に応じて、ダメージとＴＰの回復量が増加する。",
+      "source_sha256": "08026f88a12ff05ec91dcabc4f8ac1401877d0b23e7b2d526d62819606bc10ad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1262012,
+        "name": "ブラッディグレース+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ（儀装束）",
+        "unit_name_en": "Illya (Ceremonial)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f50297ee69c0a272388b7a36d81203e93e136178b463a84952adccc649bef90",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1262101",
+      "record_group_key": "skill_data|skill_id=1262101",
+      "field_path": "name",
+      "jp": "ルーラーズエイド",
+      "source_sha256": "5ac17167e364150c92fb32e6b2baea2cefd690565d21643114c35692bc2912d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1262101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "イリヤ（儀装束）",
+        "unit_name_en": "Illya (Ceremonial)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0282195ef28bd40c71581e70757b5ec3aef8450c5fb75b9b1552500145aefef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1262101",
+      "record_group_key": "skill_data|skill_id=1262101",
+      "field_path": "description",
+      "jp": "自分以外の最もＨＰが低い味方のＨＰを小回復させるが、自分のＨＰの20%を消費する。",
+      "source_sha256": "3def6c96720d32862fd1e42a972ac2d00a5cd509bbb0daa6aaf39683c3987057",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1262101,
+        "name": "ルーラーズエイド",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ（儀装束）",
+        "unit_name_en": "Illya (Ceremonial)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7364c3645e18ab2141015c33f98fb5a6ab2b6a600f2840dbd077c83a8d6ca467",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1262501",
+      "record_group_key": "skill_data|skill_id=1262501",
+      "field_path": "name",
+      "jp": "月下の血盟",
+      "source_sha256": "aa92f9c3f760ba92f3901c5f821423ca18043e26c2052293cadd5558d3e5530a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1262501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イリヤ（儀装束）",
+        "unit_name_en": "Illya (Ceremonial)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad8ce2073077c4b0165c1246cd3c7f4d57d99b47c93a8e1631641cac98ed6dee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1262511",
+      "record_group_key": "skill_data|skill_id=1262511",
+      "field_path": "name",
+      "jp": "月下の血盟+",
+      "source_sha256": "d78e0267906255e01ba40503e855a775cf25cc7741e03ab26e6d01712992c5d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1262511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イリヤ（儀装束）",
+        "unit_name_en": "Illya (Ceremonial)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

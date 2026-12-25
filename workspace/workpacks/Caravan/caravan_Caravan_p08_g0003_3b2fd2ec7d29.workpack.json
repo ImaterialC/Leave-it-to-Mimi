@@ -1,0 +1,963 @@
+{
+  "schema_version": 4,
+  "workpack_id": "caravan_Caravan_p08_g0003_3b2fd2ec7d29",
+  "generation_id": "g0003",
+  "binding_sha256": "3b2fd2ec7d295fc45aaa72611d94bfaf7a04a91d1ba61d364a9bf31afbe79d47",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Caravan",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "383309a1f874a1d11caa067612d85ac4edaffe6538feaed5c7584d5360ddfaf0",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52036",
+      "record_group_key": "caravan_dish|52036",
+      "field_path": "name",
+      "jp": "ホウオウの食べる権利をあげます！饅頭",
+      "source_sha256": "885b553bca9100783bceeb44c68423e049f329e75ad1bb6c00c76b60829a7c35",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52036
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6d0bc80c612d0a3dbd7632142c526fb1c7354be1bdbd49cd0da7198210800cd6",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52036",
+      "record_group_key": "caravan_dish|52036",
+      "field_path": "description",
+      "jp": "ジオ・ゲヘナの空の覇者にして煉華のホウオウが\n己への信仰心を集めるべく作らせたお菓子。中の\n餡はしっとり甘く、上品な味わい。ジオ・ゲヘナ\n銘菓の名を恣にする日も近い、かもしれない。",
+      "source_sha256": "0d670c39d53532caf95e0037e4cfe29f34c7d2d087b18c481f64c6b467b4012e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52036,
+        "name": "ホウオウの食べる権利をあげます！饅頭"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e2af0629fe90db332b68ff1bfa387924b32c4ddebb9c0905317dc4e733ac412",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52036",
+      "record_group_key": "caravan_dish|52036",
+      "field_path": "effect_description",
+      "jp": "[FF7C4E,D62146]【上書き不可】[-]このターンに振るダイスの目を必ず「12」に、次とさらにその次のターンに振るダイスの目を必ず「1」にする。",
+      "source_sha256": "614a7d67d71d696faae7c94b9bdc96712f75790c31182cb1851892638db4494b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[FF7C4E,D62146]",
+        "[-]"
+      ],
+      "context": {
+        "dish_id": 52036,
+        "name": "ホウオウの食べる権利をあげます！饅頭"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b8f57128cf587d2d857d74caa9527dc4924787c3440aa276c13100edc992134",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52037",
+      "record_group_key": "caravan_dish|52037",
+      "field_path": "name",
+      "jp": "魔法少女ナナカちゃんウエハース",
+      "source_sha256": "3dea85f35825c21357481bbaff1177c9ca0012e4f584d58039fc48f7aa48ca9b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52037
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86e2d89ad4167f91234eed023cd4ba3d29ab915170eebd95399b22b98aa282ec",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52037",
+      "record_group_key": "caravan_dish|52037",
+      "field_path": "description",
+      "jp": "ナナカ考案＆監修のウエハース。おまけシールの\nコレクション性を高くした結果ランドソル中で\n大ブーム…だが肝心の菓子が棄てられる事態に。\n解決のため、王女が自ら口を開いたのだった。",
+      "source_sha256": "bdc5c38942b0ef39d4bd68fe0813ee006b077ab3b99e43ffa50d5c5734926f86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52037,
+        "name": "魔法少女ナナカちゃんウエハース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc1fff29d9edd361efd0cd0784548e9c1672786a73b211b714b61618192cf0b2",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52037",
+      "record_group_key": "caravan_dish|52037",
+      "field_path": "effect_description",
+      "jp": "マップ上の「マイルマス」「トレジャーマス」 「ショップマス」のRANKが1つ上がる。効果は対象のマスに計1回止まるまで継続する。",
+      "source_sha256": "38b28061e0079126545391790918eae05fd98627bb0ee9e442375093b5b7edaa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52037,
+        "name": "魔法少女ナナカちゃんウエハース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60fbbfe095707cbcff2d13daa91e373cf9dd2d334bee17693d3a045e79a05eef",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52037",
+      "record_group_key": "caravan_dish|52037",
+      "field_path": "sub_effect_description",
+      "jp": "平凡な未鑑定トレジャーを3個獲得する。",
+      "source_sha256": "3c32e6fe945868fad50b87fbd338aa805c8a820081d9370b60cb2a3ff0882774",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52037,
+        "name": "魔法少女ナナカちゃんウエハース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a8bc0344ac86c97e241d1013978b9ea8c2bc3801cbe8be3a53ba47460fd07e9",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52038",
+      "record_group_key": "caravan_dish|52038",
+      "field_path": "name",
+      "jp": "アリサがお届け♪リノセウスの包み焼き",
+      "source_sha256": "f8844cb4794a8f1af42db742f26b6df60617213c9a9e1e75272a2c16090be068",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52038
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac0ca65d4290bb3a55779ee8fcd6e61064f5456b3c51cedfc978c6ad076f1489",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52038",
+      "record_group_key": "caravan_dish|52038",
+      "field_path": "description",
+      "jp": "アリサ特製の包み焼き。伝承の怪物とよく似た\n魔物を材料にしているため、いつしかその怪物と\n同じ名で呼ばれるようになったという。鋭い鎌と\n火傷に気を付けながら、熱々を召し上がれ。",
+      "source_sha256": "afab4b4566bdf88f9c1d868e4662f0b122a247a0076ef150ca5bd913e677f1b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52038,
+        "name": "アリサがお届け♪リノセウスの包み焼き"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "efd682e941a3868537dc6e23ec1f0a6ea875e0648c6ae565c9e3752c4bb389d1",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52039",
+      "record_group_key": "caravan_dish|52039",
+      "field_path": "name",
+      "jp": "イリヤの†ブラッディ†トマトジュース",
+      "source_sha256": "c5d45e8e8f41510cfd924ed0b928c8379fe817c2dcfb4f1a458e1deb662b6160",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52039
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "44cf78df36ffa7f071aea69d4d8bc2076bc69df5f7fa8658852f74fb24432566",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52039",
+      "record_group_key": "caravan_dish|52039",
+      "field_path": "description",
+      "jp": "イリヤの愛飲する赤く鮮やかなトマトジュース。\n伝説の吸血鬼に相応しいクオリティを、と求めた\n末に辿り着いた究極の逸品。しかしお値段も相応\nに張るため、特別な時にしか飲めないらしい。",
+      "source_sha256": "6548181f2321047806bed1a5cdf368f44c0f28e6687b90353696fc0cf8e311c7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52039,
+        "name": "イリヤの†ブラッディ†トマトジュース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b332cab10387bb5d67ee955fdf496d594336cdb7e55ce974437df0e7f6abea33",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52039",
+      "record_group_key": "caravan_dish|52039",
+      "field_path": "effect_description",
+      "jp": "2ターンの間、すべての「マイルマス」をランク3の「ショップマス」に変化させる。",
+      "source_sha256": "1fb3c0e815657604f0795220be3f6735b3cee40763566e7df49f59482cf7aba0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52039,
+        "name": "イリヤの†ブラッディ†トマトジュース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83661ffd208411d04652ba3407ae7fb42864fcd6cfc14a10898fb86612b13b76",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52040",
+      "record_group_key": "caravan_dish|52040",
+      "field_path": "name",
+      "jp": "マツリの活力源～騎士団遠征プレート～",
+      "source_sha256": "cba61bab4afac7818a2911f50142cd777b0547d2bafad580f5dc574f47ae7ac1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52040
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0bef3bb4302d39ef32535c6eeb817ba6af6d770e0041fb3560dd13dca33d2dba",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52040",
+      "record_group_key": "caravan_dish|52040",
+      "field_path": "description",
+      "jp": "【王宮騎士団】遠征時の定番メニューにマツリが\nアレンジを加え調理したプレート。苦手な野菜を\nなくしてお肉倍増を目論んだのが配膳前にバレ、\nジュンの指導できちんと野菜も入れさせられた。",
+      "source_sha256": "6289034a5e3e5c9dbd9a58d4dafd84a58e6bb9c6ce40393f0271b11e2916d6f6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52040,
+        "name": "マツリの活力源～騎士団遠征プレート～"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f44dea512bcce154e3987bfd8bca79906c4cb34a5792935b0e75f2d05d413b1e",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52040",
+      "record_group_key": "caravan_dish|52040",
+      "field_path": "sub_effect_description",
+      "jp": "次にダイスを振った際、2マス多く進める。",
+      "source_sha256": "39e6a268802ade38193346b28a53a89bed0b8a68510b986ca2b422aa920592c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52040,
+        "name": "マツリの活力源～騎士団遠征プレート～"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e02dffedd4f7342affe5c5d90a126e836893c5367c070acfcd263144e8303e7",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52041",
+      "record_group_key": "caravan_dish|52041",
+      "field_path": "name",
+      "jp": "ヴァンピィちゃんのさいきょースープ",
+      "source_sha256": "793c290dd64d65dff63ba9759d8e48c62ce77d5c9c0aa40ae0bbc9cf0c5c4ef6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52041
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2711db9e008f6049c3dafc4ac6793eb56016a87e4ce702aa1f9f2dba890b6ab3",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52041",
+      "record_group_key": "caravan_dish|52041",
+      "field_path": "description",
+      "jp": "ヴァンピィがよく振舞ってくれる特製スープ。\nどうやら家庭料理のようで、素朴な味わいが\n人々を郷愁へと誘う。昔誰かと並んで一緒に\n肉団子を作ったような…とはヴァンピィの言葉。",
+      "source_sha256": "6b15d1ff0c1d4b4c6a806734c18a8d5df4ddb08895e1317cc8f7753dfcc3e107",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52041,
+        "name": "ヴァンピィちゃんのさいきょースープ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f75328a24ec6c891a75917cfcde855d44cd5f7e601983eb8899060dda6be8ef5",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52041",
+      "record_group_key": "caravan_dish|52041",
+      "field_path": "effect_description",
+      "jp": "[FF7C4E,D62146]【上書き不可】[-]このターンに振るダイスの目を必ず「7」に、次のターンに振るダイスの目を必ず「2」にする。",
+      "source_sha256": "9d7ab79cc87a9282e56c967649d1ca44a8452686e70b89f7cc4dfeab6d4f332a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[FF7C4E,D62146]",
+        "[-]"
+      ],
+      "context": {
+        "dish_id": 52041,
+        "name": "ヴァンピィちゃんのさいきょースープ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0032966d3abe18d43b42b84c37b559ef8c07a6d0beaecfbe9f663c02a57a9616",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52042",
+      "record_group_key": "caravan_dish|52042",
+      "field_path": "name",
+      "jp": "アイラのみんなで飲みたい赤麦しゅわ",
+      "source_sha256": "6e8fbe9c704fe8bfab6a6733cb59d5ff6fb790783968876f473498d0b973f8b0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52042
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f928fdf01b7ce754ee0a417c1a0ebfca982022b841def4819e0b927327f84fef",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52042",
+      "record_group_key": "caravan_dish|52042",
+      "field_path": "description",
+      "jp": "アイラが愛する赤麦しゅわ。彼女の熱い要望で\n酩酊感ゼロの子供向けも生産開始した。曰くこの\n美味しさを広めるためとのことだが、本当は単に\n老若男女皆で楽しく飲みたいだけかもしれない。",
+      "source_sha256": "227e9d9f4bb609553bc831d82f75286e0f470898738c52018a98ed03aa8b6903",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52042,
+        "name": "アイラのみんなで飲みたい赤麦しゅわ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3a130e27c018a7f4bbb1a58ad070ea639c96a483b75a155acc1006cff6fbf3d",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52042",
+      "record_group_key": "caravan_dish|52042",
+      "field_path": "effect_description",
+      "jp": "ダイスを2回振るまでの間、出る目が「4・5・6」のみになる",
+      "source_sha256": "c3ae7119660615eb3bb13b86a6aac62b61041490571d914b306956970480d77f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52042,
+        "name": "アイラのみんなで飲みたい赤麦しゅわ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0bdf31293bedf89c77370591a6893d25901c92f929fa307808c2af954fe72f4f",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52043",
+      "record_group_key": "caravan_dish|52043",
+      "field_path": "name",
+      "jp": "レイの釣りたて鮮魚七輪塩焼き",
+      "source_sha256": "c58984df5215a29f6d2926147ffb3d4f022be4a184a76409d86af80cfe8a6be6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52043
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5caaf3ce1e25c8c7de89add0f19e2602aa0e28822f9d3763910bb97ce8b72ab8",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52043",
+      "record_group_key": "caravan_dish|52043",
+      "field_path": "description",
+      "jp": "レイが釣った魚の塩焼き。試行錯誤の末に理想の\n塩と火の加減にたどり着いた。調理は真剣勝負で\n釣りと同様、己の心との戦いだという。レイも\n時々、集中しすぎて仲間に心配されているとか。",
+      "source_sha256": "a0887d23cfce96365ec19c3a187d80e668941505d5ef79f209a2604e76d2c135",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52043,
+        "name": "レイの釣りたて鮮魚七輪塩焼き"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "281ca1268a0e9f2672f2b67bc3ddd74896b941809bff323def7cf3bb6a575c0e",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52043",
+      "record_group_key": "caravan_dish|52043",
+      "field_path": "effect_description",
+      "jp": "[FF7C4E,D62146]【上書き不可】[-]次のターン「移動系カテゴリーの料理」が食べられない代わりに、その場で貴重な未鑑定トレジャーを3個獲得する。",
+      "source_sha256": "06acc955483f590f8f9cbb718d15e43d04c63d3568085afb735c35c539a2119c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[FF7C4E,D62146]",
+        "[-]"
+      ],
+      "context": {
+        "dish_id": 52043,
+        "name": "レイの釣りたて鮮魚七輪塩焼き"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b33ce8937fca6b4dbf72770d8eaf63833fb73a119f2badb20e13a5031efcfff",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52044",
+      "record_group_key": "caravan_dish|52044",
+      "field_path": "name",
+      "jp": "ユキノ製ごろっと果実のかちこち氷菓子",
+      "source_sha256": "9df47777262967da43c9619c58f2d5cae13f67a0b019910c30fb30f0708e1f2b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52044
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73d422f4af234acc718b16736e48c1962e76daf66f7194b7b2740dd6014d8e13",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52044",
+      "record_group_key": "caravan_dish|52044",
+      "field_path": "description",
+      "jp": "ユキノが偶然生み出した、青果実のアイスバー。\n元は誤って凍らせたものだが爽やかな味が好評で\nなんと久遠氷河を代表する手土産に。伸び続ける\n売り上げに本人が一番溶けそうになっている。",
+      "source_sha256": "3ccf322a90ab44c109e29fb30be3a3b6ce029dc4e7bfb082622f80c596c3999c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52044,
+        "name": "ユキノ製ごろっと果実のかちこち氷菓子"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ffea3465f5ce7a0e082ec6d1494279ef3920dcc3f1c202f7965b199d65759be1",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52045",
+      "record_group_key": "caravan_dish|52045",
+      "field_path": "name",
+      "jp": "サレンの思い出ぎっしり焼きそばパン",
+      "source_sha256": "58c297b4c492db2d72723b15844a80eaa8191d65b37d0cd3c8867b379d20cfc1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52045
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61bc06838b9031dd7a333e3ca0727ae2fc8d5f7a56be7ff04a3eb9745de7d3fb",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52045",
+      "record_group_key": "caravan_dish|52045",
+      "field_path": "description",
+      "jp": "サレンが作った思い出の焼きそばパン。どっしり\nしたボリュームある炭水化物×炭水化物の信頼感\nで皆を笑顔に変える。専用の皿に盛り付けたら見\n栄えも十分。カロリーは気にしないのがお作法。",
+      "source_sha256": "e6f61006a8497ccca9dc7c7f8a2879274e69a35e2de9b0bbae68a5f1c469c75b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52045,
+        "name": "サレンの思い出ぎっしり焼きそばパン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d5c8f7749237baa0d4af4563dbf107f719438ddab5e1703b8454407c27f33f8",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52045",
+      "record_group_key": "caravan_dish|52045",
+      "field_path": "effect_description",
+      "jp": "「ショップマス」「ミニゲームマス」「イベントマス」をスキップして移動できる。効果は3ターンの間継続する。",
+      "source_sha256": "96f9f26c7fe97e4d24dc6a3631e3d00fca426b47ac3cbce5e034695ee37fc428",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52045,
+        "name": "サレンの思い出ぎっしり焼きそばパン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed2a382ee7b192ea2942a6bb8cc2d9ceef17a19efcacb0f0b08eedb8f7d4eea7",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52046",
+      "record_group_key": "caravan_dish|52046",
+      "field_path": "name",
+      "jp": "アラクネの肉マシマシマシ炒め野菜入り",
+      "source_sha256": "79b11f81ef2c7f37ba8baf6a6cc4abc52682933306be1ea24076c99fa99f0514",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52046
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a96d0be0c10a0c58199f22b49a875d07994e1f264cb636d1ba94af4c2a5a9d6e",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52046",
+      "record_group_key": "caravan_dish|52046",
+      "field_path": "description",
+      "jp": "アラクネが初めて覚えた料理。周囲の人々が自分\nより小さいのは小食が理由と思っているらしく、\nたくさん食べて大きくなってほしいという優しさ\nから、超ボリュームなデカ盛り仕様となった。",
+      "source_sha256": "48c37c304dacfa4a6cf69e103a672630a7b2fa86a1222557982a687ed52f861e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52046,
+        "name": "アラクネの肉マシマシマシ炒め野菜入り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "829cb69cd9a0f2000405d1d265002f258ed1c69dd3ca54133a413adab37c9274",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52046",
+      "record_group_key": "caravan_dish|52046",
+      "field_path": "effect_description",
+      "jp": "マイルマスをスキップして移動できる。効果は3ターンの間継続する。",
+      "source_sha256": "007eb8a629f108bc0bc731d1c02db3973e2f4909c2d5c6f58d22dbedf0c1ac87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52046,
+        "name": "アラクネの肉マシマシマシ炒め野菜入り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab2e2dca94791350ebd98168becb8cb6279a90b0657cf83c87294b699541ccbe",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52047",
+      "record_group_key": "caravan_dish|52047",
+      "field_path": "name",
+      "jp": "シナツの極うな重　韋駄天仕上げ",
+      "source_sha256": "806a2abd6d32024daa47a9580baa62ef8821182fb4deea5332b3d9978f017661",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52047
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80969c8ddaeaf5245c6b543b9bfe05d2b786edce393eafc5dea0857a3afc4628",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52047",
+      "record_group_key": "caravan_dish|52047",
+      "field_path": "new_line_name",
+      "jp": "シナツの極うな重\n韋駄天仕上げ",
+      "source_sha256": "1e80a81e8184cb6d80d02a2550622de741283cda7c888b0f6faf929e86b54e39",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52047,
+        "name": "シナツの極うな重　韋駄天仕上げ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d0c359a96c15c17f13eeff6fdfdf79a4d09174e2c2c210583ea250cad6b5cc3",
+      "source_table": "caravan_dish",
+      "record_key": "dish_id=52047",
+      "record_group_key": "caravan_dish|52047",
+      "field_path": "description",
+      "jp": "胃に入れば何でも同じ、が信条のシナツが自分で\n釣った鰻で拵えたうな重。レイの協力のもと練習\nを重ね、見た目も味も合格点に到達した。一番\n苦労したのは調理場を破壊しない力加減だとか。",
+      "source_sha256": "6bf85dca501a8dc01bf0a83237f2138cc5e45e747f34e1c3dfc7e011ab194626",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dish_id": 52047,
+        "name": "シナツの極うな重　韋駄天仕上げ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1672f0dc31887c2701755bcb07f19739e4cb514bbe8682ac634b7dcc723fd538",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53001",
+      "record_group_key": "caravan_treasure|53001",
+      "field_path": "name",
+      "jp": "平凡な未鑑定トレジャー",
+      "source_sha256": "c724ea310bf4d3be3999d707034b18db3b1fdb869f20494216686f2ece065deb",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "02df6bb28ecadecf288eeefbde2df3f2059a1ccd745665fe688f82dbae573dd2",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53001",
+      "record_group_key": "caravan_treasure|53001",
+      "field_path": "description",
+      "jp": "正体不明な謎のお宝。ギルド管理協会出張所まで持ち込むとカリンに鑑定してもらえる。鑑定の結果、レアリティが上がる場合がある。",
+      "source_sha256": "7af25d9f1f3d2f1683de71293978921e62536c9d5b54f4ab96bde3608ce89334",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53001,
+        "name": "平凡な未鑑定トレジャー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf2a0b9c03ef244514bb09305734158085850b73005ae2cb837d73e65a99f9d2",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53002",
+      "record_group_key": "caravan_treasure|53002",
+      "field_path": "name",
+      "jp": "貴重な未鑑定トレジャー",
+      "source_sha256": "0b0eb61d75c0b31bbbe37c827fc2e5c04f353ec7c671c616371ce4c3f53dc842",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "088dc6816d16bcae832024318af9382749766a4d764ff7324592fb3656e7f1a8",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53003",
+      "record_group_key": "caravan_treasure|53003",
+      "field_path": "name",
+      "jp": "至高の未鑑定トレジャー",
+      "source_sha256": "f0d275254e9fe2b3a6628a84651d7af1f5586f8580df55dcb3440b762f9d9ada",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4907eac1cdbce7992d8943934dcac20e5945deaf81b216ed40408e395b2fd26d",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53003",
+      "record_group_key": "caravan_treasure|53003",
+      "field_path": "description",
+      "jp": "正体不明な謎のお宝。ギルド管理協会出張所まで持ち込むとカリンに鑑定してもらえる。",
+      "source_sha256": "2641b6c9b0621a14be9abcbaf0a7a1e14d9614ec4fac57e901e37fe5ff6ea636",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53003,
+        "name": "至高の未鑑定トレジャー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3044b7bdafcc66678c2f8d9e0acd7d7c84cdbaf4c5fb5bed318dbe85985ffdce",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53004",
+      "record_group_key": "caravan_treasure|53004",
+      "field_path": "name",
+      "jp": "平凡なジェムストーン",
+      "source_sha256": "d6ae1ee5b1364fd48bcfdeceabb98f03a4e6b885c0a0d535f2730f778d08328d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ce3e2146167bb26f6722a0b6a75954858395c63813d0f0baf355c280e77bbfc",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53004",
+      "record_group_key": "caravan_treasure|53004",
+      "field_path": "description",
+      "jp": "平凡なトレジャー。ギルド管理協会出張所まで持ち込むと、少額のキャラバンコインに換金できる。",
+      "source_sha256": "cbc1606defab4c97cfef2ae9d3efaecd4f20164cf8ed7efd3098b62098661ca2",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53004,
+        "name": "平凡なジェムストーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1964bb7e1f8f6532fed43a086eb9b28069c41629b675edfc1944c2b74c1dd0ac",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53005",
+      "record_group_key": "caravan_treasure|53005",
+      "field_path": "name",
+      "jp": "貴重なジェムストーン",
+      "source_sha256": "0d0eb19c180c03c848ecdd6c74a856889305f5fcd1acd1f7afa811b8a81a9e7d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6201d8f237a7cb1d95c60521669549197e865e72d41182faf85f971539e58f6e",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53005",
+      "record_group_key": "caravan_treasure|53005",
+      "field_path": "description",
+      "jp": "珍しいトレジャー。ギルド管理協会出張所まで持ち込むと、キャラバンコインに換金できる。",
+      "source_sha256": "b52c65209a5fa73ade36e2dd9b57a8e2f027ec439691e777bb2ff34f34637f53",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53005,
+        "name": "貴重なジェムストーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "726b09dffae38858385037eba65736a59539a5d6b448836d8b596337e881ddb4",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53006",
+      "record_group_key": "caravan_treasure|53006",
+      "field_path": "name",
+      "jp": "至高のジェムストーン",
+      "source_sha256": "d43c5bbf55bccfc4208cebe09c231ea3f5b1906f06397c8f1cf30aa16f5a5de3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bdc878973dfddec5c676c569dc132d89e3f221b61e053eefd73ab6001a7df76b",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53006",
+      "record_group_key": "caravan_treasure|53006",
+      "field_path": "description",
+      "jp": "非常に珍しいトレジャー。ギルド管理協会出張所まで持ち込むと、多額のキャラバンコインに換金できる。",
+      "source_sha256": "c8317b15e606e92d9a3e27508d89d1804fb679abe4654b62b8ca4b8d051688ba",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53006,
+        "name": "至高のジェムストーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "56e57fac423da89c2960d5a7e21817d928cb775b872332fec1abec46906373ac",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53007",
+      "record_group_key": "caravan_treasure|53007",
+      "field_path": "name",
+      "jp": "平凡なインゴット",
+      "source_sha256": "9954a4b6927e7187f39a6f1919ea91e7c02e557164c32a4682678db4b380a75c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4501022fb956e64d085267a164c67f92808cf3f98ed925938ddf74920d5a41c1",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53008",
+      "record_group_key": "caravan_treasure|53008",
+      "field_path": "name",
+      "jp": "貴重なインゴット",
+      "source_sha256": "aaa532ac9f0ec3fdfb26d37f7d9d69fa461b69d39cc602c16f1c6912768ce3bd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d2b7ab7164ef5c682fcba71b2eebe6da5da368af843c468bebfaf4500500c23",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53009",
+      "record_group_key": "caravan_treasure|53009",
+      "field_path": "name",
+      "jp": "至高のインゴット",
+      "source_sha256": "71d5daa0faad651bbbdeb70d75e2d1f0713e421a955d04bafc298eebc124f5e6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d4ade4af3909872265f3023b59340ec40c74b50f1f3750333eee5ae7fefb367",
+      "source_table": "caravan_treasure",
+      "record_key": "id=53010",
+      "record_group_key": "caravan_treasure|53010",
+      "field_path": "name",
+      "jp": "平凡なスクロール",
+      "source_sha256": "5bc2a30513baaefcd65551bc9f59db36016deb5a05a57b6fdfc4c8dc1d691c8b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 53010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

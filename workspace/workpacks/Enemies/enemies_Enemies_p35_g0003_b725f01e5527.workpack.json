@@ -1,0 +1,368 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p35_g0003_b725f01e5527",
+  "generation_id": "g0003",
+  "binding_sha256": "b725f01e55279961a016237fc5e720b2d562658713f385984e2bbaf8ac0905fa",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "356c2d45420fe32ef0271059adb46bf6a4d4c4f30bb39858b1aed33430fad027",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313600",
+      "record_group_key": "unit_enemy_data|313600",
+      "field_path": "comment",
+      "jp": "天稟の才と過敏な感覚に懊悩する、幽寂の歌姫。\n争いは好まないが、願いと仲間のため奮戦する。\n\n・ユニオンバーストは、前方範囲内の敵に魔法中\n　ダメージを与え、結晶化状態にする。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n　結晶化状態では行動不能になり、継続ダメージ\n　を受ける。\n　結晶化状態はＨＰが全回復するか、一定時間経\n　過すると解除される。\n・前方範囲内の敵に猛毒状態を付与する。\n　結晶化状態の敵には追加の魔法大ダメージを与\n　える。\n・前から１番目のキャラに魔法小ダメージ。",
+      "source_sha256": "be9e3fd8e90641d720ad14bdae3e8dd749d7664b7ec16e24a2821046517d7170",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313600,
+        "unit_name": "ランファ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f28b0fb7d69714ed1e03d3df3c2db491b39e6165207fb20b7155ff94470e0e4f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313602",
+      "record_group_key": "unit_enemy_data|313602",
+      "field_path": "comment",
+      "jp": "【魔法】天稟の才と過敏な感覚に懊悩する、幽寂\nの歌姫。争いは好まないが、願いと仲間のため奮\n戦する。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前方範囲に魔法割合ダメージ\n・前方範囲に結晶化（必中）\n【スキル１】\n・前方範囲に猛毒（ＴＰ回復不可）\n・対象が結晶化：対象に魔法ダメージ\n・前方範囲にＨＰ吸収ダウン\n・前方範囲にＨＰ回復量ダウン\n【スキル２】\n・前から敵１体に魔法ダメージ\n・対象のＨＰ70％未満：対象に結晶化（必中）\n【結晶化】\n・一定時間自身に行動不能／継続ダメージ\n　（ＴＰ回復不可）\n・ＨＰ最大：効果解除",
+      "source_sha256": "eeaf0d046570679abb2ee7680f870568b7d05a94d4f44fb2183baf1031827aa7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313602,
+        "unit_name": "ランファ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b24a709761c94dbb9dd10fba270d20bef87a690992b4fb64b432e949550b9a52",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313700",
+      "record_group_key": "unit_enemy_data|313700",
+      "field_path": "comment",
+      "jp": "常に明朗快活、誰とでも友達になれる溌溂少女。\n回転式銃を愛用し、単独で飽和攻撃を仕掛ける。\n\n・バトル開始時、ぺんぽこりんを召喚する。\n　召喚時、前方範囲内の敵全てをノックバックす\n　る。\n　ぺんぽこりんは前から２キャラに物理大ダメー\n　ジを与える。\n・ユニオンバーストは、敵全体に物理割合ダメー\n　ジを与える。\n　さらに、ぺんぽこりんの物理攻撃力と行動速度\n　を大アップ。\n・ぺんぽこりんのＨＰを回復する。\n・前から１番目のキャラに物理小ダメージを与え\n　る。",
+      "source_sha256": "ea886816344fa84a0f8f92bb6d71223152520ff78327c693f9620d603e51de03",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313700,
+        "unit_name": "ミソラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46beac7ceb16fd8b8b48febce801ef01716cd69e9d27e38b2874c5bf159be9a1",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313701",
+      "record_group_key": "unit_enemy_data|313701",
+      "field_path": "comment",
+      "jp": "常に明朗快活、誰とでも友達になれる溌溂少女。\n回転式銃を愛用し、単独で飽和攻撃を仕掛ける。\n\n・バトル開始時、ぺんぽこりんを召喚する。\n　召喚時、前方範囲内の敵全てをノックバックす\n　る。\n　ぺんぽこりんは前から２キャラに物理大ダメー\n　ジを与える。\n・ユニオンバーストは、敵全体に物理割合ダメー\n　ジを与える。\n　さらに、ぺんぽこりんの物理攻撃力と行動速度\n　を大アップ。\n　このスキルによるダメージでは、ＴＰ回復量は\n　減少する。\n・ぺんぽこりんのＨＰを回復する。\n・前から１番目のキャラに物理小ダメージを与え\n　る。",
+      "source_sha256": "975a0510ee3665142c5e7268c6168c1ff298bb49c0c9e7168035583c9a695c89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313701,
+        "unit_name": "ミソラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6fe0211e90f5e97684cbcc92ce6edf1f5cba499b2063ded4fa42234e6342654",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313702",
+      "record_group_key": "unit_enemy_data|313702",
+      "field_path": "comment",
+      "jp": "【魔法】ミソラクエスト最後の関門。「退治でき\nなかったら…ぜーんいん。ミナゴロシです♪」\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた魔法割合ダメージを与える。\n・前から１番目、２番目、３番目の敵に魔法小ダ\n　メージを与える。\n・敵全体の魔法防御力を中ダウンさせ、火傷状態\n　を付与する。敵のＨＰが50％未満の場合、混\n　乱状態を付与する。",
+      "source_sha256": "88fc6e60b510c986158c14aa80a8f3565849472ac00e1d75d826b6196d8f0a2c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313702,
+        "unit_name": "ミソラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ced71406fa5752edd725b8be5ff45bf8ff4af2c51b8ca9f8241c9eb3ff618d78",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313705",
+      "record_group_key": "unit_enemy_data|313705",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】蝦蟇口から召喚されしは狂気なる\nぬいぐるみ。その不気味な躯体は、ミソラの盾に\nも矛にも成り得る。「ゴーゴー、ぺんぽこりん★」\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、ぺんぽこりんを召喚する。召喚\n　時、敵全体をノックバックする。\n　ぺんぽこりんは前から２キャラに物理大ダメー\n　ジを与える。\n・ミソラから受けるすべてのダメージで発生する、\n　パーティキャラのＴＰ回復量を中ダウンさせる。\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた魔法割合ダメージを与える。さら\n　に、ぺんぽこりんの物理攻撃力と行動速度を\n　大アップさせる。\n・ぺんぽこりんのＨＰを小回復する。\n・前から１番目、２番目、３番目の敵に魔法小ダ\n　メージを与える。",
+      "source_sha256": "f3c4397e016d053231368b45ba4e9575aedc1801e49382ec5c45c51fb7afb1be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313705,
+        "unit_name": "ミソラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5aba6f903101e00bebd8d3f5297cfe55a90d14a67b5cf608b3cc11ab3326cec",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313706",
+      "record_group_key": "unit_enemy_data|313706",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】現れたのはリリ達のシャドウ。\n降りかかる刃が、忌まわしき過去との対峙を迫る。\nだが打ち克たなければ、前には進めない…！\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ミソラから受けるすべてのダメージで発生する、\n　パーティキャラのＴＰ回復量を中ダウンさせる。\n・前から１番目、２番目、３番目の敵に魔法小ダ\n　メージを与える。",
+      "source_sha256": "04484ec2f9a0ee8f9e31d67157b430a982b74075e9efbbde428e8ab861d4a97e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313706,
+        "unit_name": "ミソラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e3574bb8064d05dbb126e929a25f65a8cc2f64ec9fb27ff3aa23bccc17eff70",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313707",
+      "record_group_key": "unit_enemy_data|313707",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】戦いを止められるのは黒い天使\nのみ。大切なものを守るため、冒険者として踏み\n出すため…その迷いなき翼で巨悪を薙ぎ払え！\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ミソラから受けるすべてのダメージで発生する、\n　パーティキャラのＴＰ回復量を中ダウンさせる。\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた魔法割合ダメージを与える。\n・前から１番目、２番目、３番目の敵に魔法小ダ\n　メージを与える。\n・敵全体の魔法防御力を中ダウンさせ、火傷状態\n　を付与する。敵のＨＰが50％未満の場合、混\n　乱状態を付与する。このスキルにより付与され\n　た火傷のダメージでは、ＴＰが回復しない。",
+      "source_sha256": "352b88ace4559c3d8b42f78229f5c1723b9306e1ac86e6f7c2bf334d6bf6640c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313707,
+        "unit_name": "ミソラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc300ae6965eaffb784e1da70ae315ed78ed8be3cdce14a11dfe3e34b1b6878a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313708",
+      "record_group_key": "unit_enemy_data|313708",
+      "field_path": "comment",
+      "jp": "【物理】常に明朗快活、誰とでも友達になれる溌\n溂少女。回転式銃を愛用し、単独で飽和攻撃を仕\n掛ける。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・ランダムな敵１体に物理ダメージ×７回\n・ぺんぽこりんに物理攻撃力アップ\n・ぺんぽこりんに行動速度アップ\n【スキル１】\n・ぺんぽこりんにＨＰ回復\n【スキル２】\n・ぺんぽこりん召喚\n・前方範囲をノックバック\n【スキル３】\n・ランダムな敵１体に物理ダメージ×３回\n【召喚体スキル１】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "fb551b211452a45cb81477ec806b66a476b6a10dfe8d0044ee5c0faf84f2bfb5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313708,
+        "unit_name": "ミソラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f318fa537c64c905f4bf67e786cabf73c93d9b13d8a7ce3f5278f5fafb3df7e9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313709",
+      "record_group_key": "unit_enemy_data|313709",
+      "field_path": "comment",
+      "jp": "【物理】常に明朗快活、誰とでも友達になれる溌\n溂少女。回転式銃を愛用し、単独で飽和攻撃を仕\n掛ける。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・ランダムな敵１体に物理ダメージ×７回\n・ぺんぽこりんに物理攻撃力アップ\n・ぺんぽこりんに行動速度アップ\n【スキル１】\n・ぺんぽこりんのＨＰを回復\n【スキル２】\n・ぺんぽこりんを召喚\n・敵全体をノックバック\n【スキル３】\n・ランダムな敵１体に物理ダメージ×３回\n【召喚体スキル１】\n・前から敵１体に物理ダメージ（ＴＰ回復減少）",
+      "source_sha256": "da5ee75698ed140949a911186f4ccaed6293816a4c7b96088b3e4c7657673ffd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313709,
+        "unit_name": "ミソラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cad20a1bf450ee8ed792e359b343a30d049337090e380ace27af9e089fdcbd75",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313710",
+      "record_group_key": "unit_enemy_data|313710",
+      "field_path": "comment",
+      "jp": "【物理】常に明朗快活、誰とでも友達になれる溌\n溂少女。回転式銃を愛用し、単独で飽和攻撃を仕\n掛ける。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・ランダムな敵１体に物理ダメージ×７回\n・ぺんぽこりんに物理攻撃力アップ\n・ぺんぽこりんに行動速度アップ\n【スキル１】\n・ぺんぽこりんのＨＰを回復\n【スキル２】\n・ぺんぽこりんを召喚\n・敵全体をノックバック\n【通常攻撃】\n・ランダムな敵１体に物理ダメージ×３回\n【召喚体スキル１】\n・前から敵１体に物理ダメージ（ＴＰ回復減少）",
+      "source_sha256": "f3079b6a34c071b31e489b2fb013e88efcee964152b32c9fd4e6417387980931",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313710,
+        "unit_name": "ミソラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "230a245c7fe86499c501d3628bfa77695349c7d2882146547da8813eed8ba020",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313800",
+      "record_group_key": "unit_enemy_data|313800",
+      "field_path": "comment",
+      "jp": "常に幾つもの奥の手を隠し持つ、大食の紳士。\n万能人形を駆使し、知略戦略で敵を追い詰める。\n\n・ユニオンバーストは、敵全体にアゾールドの物\n　理攻撃力に応じた物理割合ダメージを与える。\n　さらに、アゾールドの物理防御力と魔法防御力\n　を大ダウン。\n・万能人形を召喚し敵全体をノックバックさせる。\n　万能人形は前から１番目のキャラに物理小ダメー\n　ジを与える。\n　万能人形のＨＰが一定値以下になった時、アゾー\n　ルドの物理防御力と魔法防御力を大ダウンさせ\n　る。\n・前から１番目のキャラに物理小ダメージ。",
+      "source_sha256": "615a697ef1c57da1e9041cdf7aa1137bfccf7fb7637ed5d6d09907176e32e356",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313800,
+        "unit_name": "アゾールド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4d31b4b6d9b382fe77ef76c7b7a3cffd02daa88d28113f2abfff4e10a354ee4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313802",
+      "record_group_key": "unit_enemy_data|313802",
+      "field_path": "comment",
+      "jp": "【物理】常に幾つもの奥の手を隠し持つ、大食の\n紳士。万能人形を駆使し、知略戦略で敵を追い詰\nめる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・万能人形の数が多いほど：ダメージアップ\n・自身に物理／魔法防御力ダウン\n【スキル１】\n・万能人形３体召喚\n・敵全体をノックバック\n【スキル２】\n・前から敵１体に物理ダメージ\n【召喚体特殊効果】\n・自身のＨＰが１％になったとき：\n　アゾールドに物理／魔法防御力ダウン\n【召喚体スキル１】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "699792d8a5568b1488be5aa468d32d6eeed78273d56a5949cb4c51bc9a9d274a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313802,
+        "unit_name": "アゾールド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9ceb2fa071f90b6aa7572bb8612c86dd197bef4e49637a8483bdf6299c9347b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313900",
+      "record_group_key": "unit_enemy_data|313900",
+      "field_path": "comment",
+      "jp": "一騎当千、万夫不当の実力を揮う寡黙な剣士。\n覚醒することで、龍は更なる高みへと昇る。\n\n・ユニオンバーストは、敵全体にゼーンの物理\n　攻撃力と残りＨＰに応じた物理割合ダメージ\n　を与える。\n　このスキルによるダメージでは、ＴＰ回復量\n　は減少する。\n・敵全体に物理中ダメージを与え、スタンさせ\n　る。\n・ゼーンのＴＰ上昇、行動速度、物理攻撃力を\n　大アップ。\n　このスキルの効果は発動するたびにアップす\n　る。\n　３回目の発動時は、さらにＴＰ1000アップ。\n・前から１番目のキャラに物理中ダメージを与\n　え、小さく吹き飛ばす。",
+      "source_sha256": "e31dde25bf96003dae00bafa0d148da0459004d5dbd0fce0f195a73db34bdcf4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313900,
+        "unit_name": "ゼーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "262acc1bc8daa1b37e286f1e13b970abfe0f47350cc226b7b0252bb2db71bbbf",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313902",
+      "record_group_key": "unit_enemy_data|313902",
+      "field_path": "comment",
+      "jp": "【物理】一騎当千、万夫不当の実力を揮う寡黙な\n剣士。覚醒することで、龍は更なる高みへと昇る。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に物理割合ダメージ（飛行効果無視・\n　ＴＰ回復不可）\n・自身の物理攻撃力が高いほど：ダメージアップ\n・敵全体に物理／魔法攻撃力ダウン（飛行効果無\n　視・必中）\n【スキル１】\n・敵全体に物理ダメージ（ＴＰ回復不可）\n・敵全体にスタン（必中）\n【スキル２】\n・前から敵１体に物理ダメージ\n・前から敵１体をノックバック（必中）\n【スキル３】\n・自身にＴＰ上昇アップ\n・自身に行動速度アップ\n・自身に物理攻撃力アップ\n・発動するたび：効果量アップ\n・３回目の発動時：ＴＰ上昇アップの代わりに\n　ＴＰ回復",
+      "source_sha256": "ef59ee0d1c54708c3a5d2d94c062e9708a7a1cde0f815e3c56612fdb493d4df8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313902,
+        "unit_name": "ゼーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2789fd24da2ba3763884f53077bec3cd3c0c09f2da32decdbfd2386559691002",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314000",
+      "record_group_key": "unit_enemy_data|314000",
+      "field_path": "unit_name",
+      "jp": "宿題",
+      "source_sha256": "68a74a616bfd5d6eddc37f3e4f82cd5cb034dfd188bf490ceb97a10be5343af1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314000,
+        "atk_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4ac1e806d098748ad0a296fa5e55e205275e4b1c4f6d3a1ee23b385346b0402",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314001",
+      "record_group_key": "unit_enemy_data|314001",
+      "field_path": "comment",
+      "jp": "まずは手始めに得意な宿題を終わらせよう。\nここでつまづいてはいられない。夏休みの宿題は\nほかにもまだまだあるぞ！！\n\n・バトル開始後、大量の宿題が降り注ぎ、\n　敵全体に物理中ダメージ。このスキル\n　によるダメージでは、キャラのＴＰが\n　回復しない。\n・バトル中、一定時間が経過するごとに\n　モンスターが押し寄せてくる。",
+      "source_sha256": "a354bc734975b52d63902025f9ff5df8d2a86d775879fe8380be8686eee73092",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314001,
+        "unit_name": "得意な宿題"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "02ae75806dd495f58e09b1693b2ac603d5e65d5507efa645e9108c42a0be9555",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314002",
+      "record_group_key": "unit_enemy_data|314002",
+      "field_path": "comment",
+      "jp": "誰にでもある苦手科目の宿題。ついつい後回しに\nしがちで、溜まってしまうとなかなか大変。\nここで立ち止まるわけにはいかないぞ！\n\n・バトル開始後、大量の宿題が降り注ぎ、\n　敵全体に物理中ダメージ。このスキル\n　によるダメージでは、キャラのＴＰが\n　回復しない。\n・バトル中、一定時間が経過するごとに\n　モンスターが押し寄せてくる。",
+      "source_sha256": "0a9187711454172b5205af2b2fb3fe5dd8f3f7798c1989a9135365eb7e9ab177",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314002,
+        "unit_name": "ちょっと苦手な宿題"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

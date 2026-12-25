@@ -1,0 +1,191 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kyouka_103601_p01_g0001_ae941fc32577",
+  "generation_id": "g0001",
+  "binding_sha256": "ae941fc32577a15ddfaf7e1d8d85cc88185c9adc5f8131c3cb6c7b60266e42c4",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 103601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "e4af0aaab98c90ffcc92d43d698ed1ca3778efc45d779e91dc12226d7007ec02",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1036003",
+      "record_group_key": "skill_data|skill_id=1036003",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力と魔法クリティカルを短時間特大アップする。",
+      "source_sha256": "867f4b09354930efd2bc48ea80bf09f13da12f12a12da2cf8b083eff2de5fb86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1036003,
+        "name": "マジックブースト",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ",
+        "unit_name_en": "Kyouka",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Magical Surge"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6996901ddc9a104c8c41dcaa71dc8bac046f8e32a001ca7a35fc3e312790475f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1036011",
+      "record_group_key": "skill_data|skill_id=1036011",
+      "field_path": "name",
+      "jp": "コスモブループラネット",
+      "source_sha256": "1da9f7cd71271240c905e5f2b6f02a33ce7c14f35f33294e45549423caba39cd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1036011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キョウカ",
+        "unit_name_en": "Kyouka",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0a336f9736c2ce92eca55cc02f4cbdf76316c8b8ac5d37195ad5925c37d0dd5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1036011",
+      "record_group_key": "skill_data|skill_id=1036011",
+      "field_path": "description",
+      "jp": "目の前の敵がマルチターゲットでない場合、目の前の敵１キャラに魔法特大ダメージを２回与える。目の前の敵がマルチターゲットの場合、敵全体に魔法特大ダメージを２回与える。対象の敵の数に応じて、敵全体へのダメージが減少する。このスキルのクリティカルダメージは４倍になる。",
+      "source_sha256": "95b2d334897c94fd103038c75fc1ab895fdc44ff40c86a3e6ba38358f306445b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1036011,
+        "name": "コスモブループラネット",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ",
+        "unit_name_en": "Kyouka",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9aecca53451c5aae92b63f1b20a1de2f037febb5d3a126f897bd767af149a4de",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1036012",
+      "record_group_key": "skill_data|skill_id=1036012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与える。このスキルのクリティカルダメージは４倍になる。",
+      "source_sha256": "3ea738931db5e661bb401e32e5aaf5fb5fd0c7e3406bd596af1100e88cce5954",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1036012,
+        "name": "アイスランス+",
+        "skill_type": 1,
+        "skill_cast_time": 1.83,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ",
+        "unit_name_en": "Kyouka",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Ice Lance+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf2d87ed553e63f54dc65a2b3d46f0c8c13a02c8c99360c5e2ca3cfb7a88d115",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1036022",
+      "record_group_key": "skill_data|skill_id=1036022",
+      "field_path": "name",
+      "jp": "アイスランス++",
+      "source_sha256": "1e664a0cdf17b7062564c0ee1bcdd3d72af6343f194519db7a0d170a824bd185",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1036022,
+        "skill_type": 1,
+        "skill_cast_time": 1.83,
+        "unit_name_jp": "キョウカ",
+        "unit_name_en": "Kyouka",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Ice Lance+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be17681544b1306cb8d5db1857ebe613b9b0695d9a33a0425c02c3a2cec7ea57",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1036022",
+      "record_group_key": "skill_data|skill_id=1036022",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、凍結させる。目の前の敵がマルチターゲットの場合、さらに追加で前方の敵に魔法大ダメージを与え、自分のＴＰを大回復する。このスキルのクリティカルダメージは４倍になる。",
+      "source_sha256": "c18af35f3038354a53716a3872a57a70b90a914b48bd11044adae3053ee1a698",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1036022,
+        "name": "アイスランス++",
+        "skill_type": 1,
+        "skill_cast_time": 1.83,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ",
+        "unit_name_en": "Kyouka",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

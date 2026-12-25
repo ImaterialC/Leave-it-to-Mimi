@@ -1,0 +1,215 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Quria_(Fallen)_126001_p01_g0003_78f13f690a07",
+  "generation_id": "g0003",
+  "binding_sha256": "78f13f690a078820f88ed0d679fd597d244fe2c854ad580ce6ff6e5161c98607",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 126001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "580086241e63a37bbd12bae907c92d07a39eef71af22adf67b37c33c0d908cdb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1260001",
+      "record_group_key": "skill_data|skill_id=1260001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分のＨＰを中回復させる。自分を除く味方のＨＰが高いほど、ダメージが増加する。",
+      "source_sha256": "a9b3438752bb2c6f59c494eeecb3987fe6ed5c8c25e93e7ac97cb70210a8b2a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1260001,
+        "name": "シャドウ・スプリット -隠棘-",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリア（フォールン）",
+        "unit_name_en": "Quria (Fallen)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bcc8bcec5f7a02a7c444dab29421a6a76823778a9f7cddee19c7a4c7eb660c60",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1260002",
+      "record_group_key": "skill_data|skill_id=1260002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、物理防御力を中ダウンさせる。自分を除く味方のＨＰが高いほど、ダメージが増加する。",
+      "source_sha256": "05a64261c2fb80c0e83725b923bac57261d24045b717df3841c78d3848cf927c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1260002,
+        "name": "ソーンメイデン",
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリア（フォールン）",
+        "unit_name_en": "Quria (Fallen)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1b4bbc90cabe40010607bbc241070558960b6bb62c47675523d4ee268938693",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1260003",
+      "record_group_key": "skill_data|skill_id=1260003",
+      "field_path": "name",
+      "jp": "アンビバレントガード",
+      "source_sha256": "715e64e2be7bf6293d04b5d88d0adff39b063f8ecd384ad8c9531e558e4c59fb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1260003,
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "unit_name_jp": "クリア（フォールン）",
+        "unit_name_en": "Quria (Fallen)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "93108eba82ecc99cb70e2d833119fca7276d3d38c49625459451e65a23de2e01",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1260003",
+      "record_group_key": "skill_data|skill_id=1260003",
+      "field_path": "description",
+      "jp": "自分以外の最もＨＰが低い味方に継続ＨＰ回復状態と【堕天使の加護】を付与する。自分に物理・魔法ダメージカット効果を付与し、敵から受ける行動不能を無効化する。【堕天使の加護】付与中、その味方への敵の攻撃を代わりに受ける。",
+      "source_sha256": "c6e008a3a028e37ac8f3b0e17ff2287111e6e31f997d1a136c05c653d7133fad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1260003,
+        "name": "アンビバレントガード",
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリア（フォールン）",
+        "unit_name_en": "Quria (Fallen)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a9e7882d825b05889da140a76113b7831de9d6c8006c74c77b0cbfd39e3c6b0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1260012",
+      "record_group_key": "skill_data|skill_id=1260012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、目の前の敵１キャラに物理大ダメージを与え、物理防御力を中ダウンさせる。自分を除く味方のＨＰが高いほど、ダメージが増加する。",
+      "source_sha256": "7a60765cede2f4781e514772d4c3b8475cb02539bbddad2cd94c7ea406f8fed0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1260012,
+        "name": "ソーンメイデン+",
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリア（フォールン）",
+        "unit_name_en": "Quria (Fallen)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ee1297a22e24d01641e7cfc57fc48eefdf14708377c4f815139d0ba6fc2d319",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1260501",
+      "record_group_key": "skill_data|skill_id=1260501",
+      "field_path": "name",
+      "jp": "フォールンモード（Q）",
+      "source_sha256": "533eb77c49e3a35cd964ce9b210525f929ea50937f77306838d579eba66dea89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1260501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリア（フォールン）",
+        "unit_name_en": "Quria (Fallen)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "766f83340baf66a5f2eeeb4668457830362f8a25891d86ea91125c50a7ec9909",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1260511",
+      "record_group_key": "skill_data|skill_id=1260511",
+      "field_path": "name",
+      "jp": "フォールンモード（Q）+",
+      "source_sha256": "bd6c88204eb0cdf666042378dad4bb8bd1e9f473ca079deacb3f70f48885f37f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1260511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリア（フォールン）",
+        "unit_name_en": "Quria (Fallen)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Sakura_136101_p01_g0003_b2f419c2f4a3",
+  "generation_id": "g0003",
+  "binding_sha256": "b2f419c2f4a3c315a5cc4e90ab60486d0593adfadb4fda089a2b24f99c396a16",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 136101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "263a11fc7dc689b03f86a39de67c972eeaafad1fef5fb442a2cdae35ad98c75b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1361001",
+      "record_group_key": "skill_data|skill_id=1361001",
+      "field_path": "name",
+      "jp": "グッドモーニングサガ",
+      "source_sha256": "7cc0cb2b7dbfeebb885bc3f0404d8a9cf12ffaf99e3fc4c0fe32763dcb9b288d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1361001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サクラ",
+        "unit_name_en": "Sakura",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb79152fc29160a51de26bc5135367baf9cd9ca1895a1a226d2a47f83c8bbba8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1361001",
+      "record_group_key": "skill_data|skill_id=1361001",
+      "field_path": "description",
+      "jp": "味方全体のＴＰを中回復させ、自分の物理攻撃力を特大アップし、前方の敵にその敵の最大ＨＰに応じて最大4444444の物理割合ダメージを与えるが、自分のＨＰをすべて消費する。",
+      "source_sha256": "4abece270a54ceed780ac6719b26d666cb0288a7ee5375d13676e6a819262c33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1361001,
+        "name": "グッドモーニングサガ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "サクラ",
+        "unit_name_en": "Sakura",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ddf91c27eeacace9ed027b44382a9687e158dd693fc7aaad50762fdd89b35b6d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1361002",
+      "record_group_key": "skill_data|skill_id=1361002",
+      "field_path": "name",
+      "jp": "ゾンビオンステージ",
+      "source_sha256": "ed6cd5bb4aa05859a69c3893265c1bce8f5d682c92cfcb0f3141063955a5bcee",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1361002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "サクラ",
+        "unit_name_en": "Sakura",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e6da237effef1f19044c4323c2abb42f7b89d74de893933f6236e3e5f472474",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1361002",
+      "record_group_key": "skill_data|skill_id=1361002",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。ゾンビ状態の場合、さらに前方の敵に物理大ダメージを与え、発動時の自分の残りＴＰに応じて効果量が増加するが、自分のＴＰを400消費する。",
+      "source_sha256": "e977805db4a82e99148e04e49457f86d5b572bb12d038b11f701747360843cb7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1361002,
+        "name": "ゾンビオンステージ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "サクラ",
+        "unit_name_en": "Sakura",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ef6826c4dbbb213b2ea8329728f598669133affc28891e559f7f454d9eeb06f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1361003",
+      "record_group_key": "skill_data|skill_id=1361003",
+      "field_path": "name",
+      "jp": "リベンジングチューン",
+      "source_sha256": "92df79cb01b2a6f246bd74d2a84305c80afe677cab0ad7653dda1f1bfe1b66bc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1361003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "サクラ",
+        "unit_name_en": "Sakura",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d8b10fa69f89ee25a417087d6aee2d90bc8d87e2106318aad48d745a29462dd8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1361003",
+      "record_group_key": "skill_data|skill_id=1361003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、ＨＰを中回復、ＴＰを小回復させる。ゾンビ状態の場合、さらに前方の敵に物理大ダメージを与え、発動時の自分の残りＴＰに応じて物理攻撃力のアップ量とダメージが増加するが、自分のＴＰを400消費する。",
+      "source_sha256": "c2cea41f7f3fcbaa66c60cc9263d2dbcec4a79fde41a2ab118c13be55b24c18d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1361003,
+        "name": "リベンジングチューン",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "サクラ",
+        "unit_name_en": "Sakura",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "619e360ec287d6efbe2a93bbb7ee834833b57ace397edabc135161ce2423dbd1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1361101",
+      "record_group_key": "skill_data|skill_id=1361101",
+      "field_path": "name",
+      "jp": "死んでも叶えたい！",
+      "source_sha256": "0659dbc79180c383f4e6a8d099ef1fcd1f6d9270d2a66f9b12731abb9c9bb219",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1361101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "サクラ",
+        "unit_name_en": "Sakura",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7add4da767b94b7771963913a6a9c224c50fb19e8ab35638b4649b28bd9a3fc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1361101",
+      "record_group_key": "skill_data|skill_id=1361101",
+      "field_path": "description",
+      "jp": "ＨＰが０になった時に発動し、倒れずに自分のＨＰを極大回復させるが、ゾンビ状態になり、バトル終了までＵＢが発動できなくなる。このスキルはバトル中一度しか発動しない。",
+      "source_sha256": "8519a04aeb4c9e6d0d33a2796897c9a6ba5b0687526ca91acc88233775b2360c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1361101,
+        "name": "死んでも叶えたい！",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "サクラ",
+        "unit_name_en": "Sakura",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a03e55235ce866d91b8ab56b588944fa049fb3adf01ec1acfa6810da0adba624",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1361501",
+      "record_group_key": "skill_data|skill_id=1361501",
+      "field_path": "name",
+      "jp": "私のSAGA",
+      "source_sha256": "570e7e8e7dbb14a1d25d86c8e44d112f341237697401cb26e4e5be4366ae6e2f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1361501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サクラ",
+        "unit_name_en": "Sakura",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aff1c7d1356ce2c7b3931d4dd220dea7fd2f85e661f2320dd7bd66e0bdfaa9cb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1361511",
+      "record_group_key": "skill_data|skill_id=1361511",
+      "field_path": "name",
+      "jp": "私のSAGA+",
+      "source_sha256": "2b1e3111168871ff54eb30333dc4111e00de4f6b4b989f51bdfc2b696d3b8928",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1361511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サクラ",
+        "unit_name_en": "Sakura",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

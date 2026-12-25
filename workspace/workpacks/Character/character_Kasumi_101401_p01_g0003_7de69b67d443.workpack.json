@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Kasumi_101401_p01_g0003_7de69b67d443",
+  "generation_id": "g0003",
+  "binding_sha256": "7de69b67d4431fd064a31d22b2f2df1321bc1125d52737ba82f4a528cce51220",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 101401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "ca53d44881c6119bb73ded38d8ca06e2bf39ac46f749a3a45d235de6a8475e18",
+      "source_table": "unit_background",
+      "record_key": "unit_id=101401",
+      "record_group_key": "unit_background|unit_id=101401",
+      "field_path": "unit_name",
+      "jp": "霧原 かすみ",
+      "source_sha256": "41d226c38727cfcee2f4bcbe2f9d1f0493f4456f2a5f15ef898bd252babca05d",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101401,
+        "bg_id": 500060,
+        "unit_name_jp": "カスミ",
+        "unit_name_en": "Kasumi",
+        "sibling_en": {
+          "bg_name": "Caon Headquarters"
+        }
+      },
+      "prior_en": "Kasumi Kirihara",
+      "validation_errors": [
+        "fix_name: ambiguous or unknown name"
+      ],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p71_g0003_770fa0d4da6f",
+  "generation_id": "g0003",
+  "binding_sha256": "770fa0d4da6f06fc5e213921e2eaf5d888f61f3836cd47c9435d9f4308a8e76a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a5c7c4fdd42ab052ebd795bd2780db592daa56b37bd91ed504f0ba790d1befa6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324000",
+      "record_group_key": "unit_enemy_data|324000",
+      "field_path": "comment",
+      "jp": "【物理】『六凶』・魔蜘から生まれ、かの乱を生\nき延びた魁傑の子蜘蛛。同胞を喰らい宿した魔力\nを糧に、再び煉獄の地へと糸を張り巡らせる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体にスタン（必中）\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n【スキル２】\n・自身に物理攻撃力アップ\n・自身にＴＰ回復\n【残り時間30秒で発動】\n・自身に物理攻撃力アップ\n・自身に行動速度アップ\n・行動パターン変化",
+      "source_sha256": "502d1029b64097786d220fe3b4c58c23d5bb3e3c636a8e248f48ebbaa22c1e16",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324000,
+        "unit_name": "宿業のサイバンチュラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "85a4118feff7e0cdf33c730c32c0718b6b916d94fdaaa8b107f54b3244649eaf",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324001",
+      "record_group_key": "unit_enemy_data|324001",
+      "field_path": "comment",
+      "jp": "【物理】『六凶』・魔蜘から生まれ、かの乱を生\nき延びた魁傑の子蜘蛛。同胞を喰らい宿した魔力\nを糧に、再び煉獄の地へと糸を張り巡らせる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ",
+      "source_sha256": "926c9fbbaff81211f4b410a3211f8039ba2ce91310df19a8ffef83911c6e7f73",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324001,
+        "unit_name": "宿業のサイバンチュラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69dfba53f1dfc55cbf0c3bb8addbc9da315489b2a5f8a95791531d9841e13956",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324002",
+      "record_group_key": "unit_enemy_data|324002",
+      "field_path": "comment",
+      "jp": "【物理】『六凶』・魔蜘から生まれ、かの乱を生\nき延びた魁傑の子蜘蛛。同胞を喰らい宿した魔力\nを糧に、再び煉獄の地へと糸を張り巡らせる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体にスタン（必中）\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n【スキル２】\n・物理か魔法攻撃力が最も高い敵１体に物理ダ\n　メージ\n・ダメージ対象に物理／魔法攻撃力ダウン、束縛\n　（必中）\n・自身に物理攻撃力アップ\n・ダメージ対象の物理／魔法攻撃力が高いほど：\n　アップ量上昇",
+      "source_sha256": "a23814bcf4de7128ffac9c2d65612fffa8682575ca70517eb6a1dcb30771d922",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324002,
+        "unit_name": "宿業のサイバンチュラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e6fc0b734c34115a69e8dbb4d097f46a38bf72ddd44497754d205faebc1934f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324100",
+      "record_group_key": "unit_enemy_data|324100",
+      "field_path": "comment",
+      "jp": "【物理】身丈を超した『願い』の為、幻境竜后に\nついた元三魔姫属。呪術と弓術で相手を翻弄し、\n『強欲』で未来を、希望を、生命を奪う。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・敵全体に物理／魔法攻撃力ダウン\n・敵全体にＴＰダウン（必中）\n・【苦死の冥咆】の数が多いほど：ダウン量上昇\n・【苦死の冥咆】数が３個以上：対象に物理割合\n　ダメージ\n・敵全体の【苦死の冥咆】をリセット\n【スキル１】\n・前から敵１体がバリア状態ではない：前から敵\n　１体に【苦死の冥咆】を１個追加\n・前から敵１体に物理割合ダメージ\n・前から敵１体に物理／魔法与ダメダウン（召喚\n　体無視・必中）\n【スキル２】\n・敵全体に物理割合ダメージ\n・自身が防御力ダウン状態ではない：敵全体に\n　【苦死の冥咆】を１個追加\n【スキル３】\n・敵全体に物理割合ダメージ\n・自身が継続ダメージ状態ではない：敵全体に\n　【苦死の冥咆】を１個追加\n【ＨＰ50％以下時発動】\n・自身に行動速度アップ\n【全ターゲットブレイク時発動】\n・自身に物理／魔法防御力ダウン",
+      "source_sha256": "8a74d2edaa915ede0544abdd57aa7962a0a1120435643842600058314ff8db22",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324100,
+        "unit_name": "リーザ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "366b12819c6eb78b68b042ba74d5cab7108332aee01806098842b04bf9401dda",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324200",
+      "record_group_key": "unit_enemy_data|324200",
+      "field_path": "comment",
+      "jp": "【魔法】幻境竜后のプリンセスナイトであり友。\n妖艶かつ陰惨を極めた牝山羊は邪法を用いて\n弱ったココロに付け込み、魂を堕とし絡み合う。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・物理か魔法攻撃力が最も高い敵１体に魔法割合\n　ダメージ（召喚体無視）\n・物理か魔法攻撃力が最も高い敵１体に誘惑（召\n　喚体無視・必中）\n・物理か魔法攻撃力が最も高い敵１体の攻撃力を\n　奪って自身に魔法攻撃力アップ（召喚体無視・\n　必中）\n・自身にＴＰダウンカット\n【スキル１】\n・前から敵１体に魔法ダメージ\n・敵全体に魔法ダメージ\n・前から敵１体に与えたダメージが多いほど：ダ\n　メージ量アップ\n・敵全体に沈黙\n・前から敵１体に与えたダメージが多いほど：沈\n　黙時間アップ\n【スキル２】\n・敵全体に魔法ダメージ\n・敵全体にＴＰダウン（必中）\n・自身にＴＰ回復\n・敵の数が多いほど：ＴＰ回復量アップ\n【スキル３】\n・前から敵１体に魔法ダメージ\n【ＨＰ50％以下時発動】\n・自身に魔法攻撃力アップ\n・自身にＴＰ回復\n・自身にＴＰダウン無効\n・自身に物理／魔法被ダメアップ",
+      "source_sha256": "6b3fa10995fcfad48fbee32551b908b14d9a3c50facfd06b92fca995d5640186",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324200,
+        "unit_name": "アルシャト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d3743eb0a968ae8c4985537ed2e51334950536c66319693bf33a6218d58c4e8",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324300",
+      "record_group_key": "unit_enemy_data|324300",
+      "field_path": "comment",
+      "jp": "【物理】冷徹にして悲業の革命者。アストライア\nへの『憤怒』の炎は激しく燃え上がり、自身をも\n焚べながら一切を灰燼に帰すまで猛り続ける。\n\n【特殊効果】\n・自身にＴＰダウン無効\n・自身にＴＰ回復\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に継続物理割合ダメージ（飛行効果無視）\n・このスキルの使用回数が多いほど：ダメージア\n　ップ\n・自身に物理固定ダメージ\n・敵全体に与えたダメージが多いほど：ダメージ\n　アップ\n【スキル１】\n・前から敵２体に魔法割合ダメージ（挑発／召喚\n　体無視）\n・前から敵２体に憤怒の伝播（挑発／召喚体無\n　視）\n・自身に魔法割合ダメージ\n【スキル２】\n・敵全体に魔法割合ダメージ（召喚体無視）\n・自身に物理固定ダメージ\n・敵全体に与えたダメージが多いほど：ダメージ\n　アップ\n【スキル３】\n・前から敵２体に物理ダメージ\n【残り時間45秒で発動】\n・自身に物理攻撃力アップ",
+      "source_sha256": "1915171992a35e7a1a277510794a43ac128a61d485dafbf06afc525438b1b2d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324300,
+        "unit_name": "フレイヤ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66f663ebda2aceb8c29204d78bf08a687b699408c83e0c71ce2aa805145f9fa6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324402",
+      "record_group_key": "unit_enemy_data|324402",
+      "field_path": "comment",
+      "jp": "【物理】蜜毒に搦め捕られ、獄蜂への隷属を強い\nられた巨竜。放たれる猛炎は美食の祭典を惨禍に\n沈め、万国から集いし観客の阿鼻叫喚をもたらす。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・前から１番目の敵を中心に物理／魔法ダメージ\n　フィールド（ＴＰ回復不可）\n【スキル１】\n・前から敵１体に物理／魔法ダメージ\n【スキル２】\n・自身に物理／魔法攻撃力アップ\n・自身にＴＰ回復\n・自身に9999999の物理固定ダメージ\n【スキル３】\n・自身に物理／魔法防御力ダウン",
+      "source_sha256": "d11751e6bba13f12bc8cb8e046fa7f21a78dce51b61cd5b7bb659f1181830c5e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324402,
+        "unit_name": "ラストドラゴン・スレイヴ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "343a613658a9d55c715c30191b5e53a99b8ef31ca8ea5853d038d86db8c9b404",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324403",
+      "record_group_key": "unit_enemy_data|324403",
+      "field_path": "comment",
+      "jp": "【物理】蜜毒に搦め捕られ、獄蜂への隷属を強い\nられた巨竜。放たれる猛炎は美食の祭典を惨禍に\n沈め、万国から集いし観客の阿鼻叫喚をもたらす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身に割合ダメージ無効\n【スキル１】\n・前から敵１体に物理／魔法ダメージ",
+      "source_sha256": "b148b976b37e82b439855d35f1b83c19e6fcba02a4a5c498e86849682cd99a77",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324403,
+        "unit_name": "ラストドラゴン・スレイヴ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c15d8a0331cac10cb4b226e4355c4e5939bfa1e15b354697a9361ece38a8db6d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324404",
+      "record_group_key": "unit_enemy_data|324404",
+      "field_path": "comment",
+      "jp": "【物理】蜜毒に搦め捕られ、獄蜂への隷属を強い\nられた巨竜。放たれる猛炎は美食の祭典を惨禍に\n沈め、万国から集いし観客の阿鼻叫喚をもたらす。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身の弱体効果数が多いほど：自身の被ダメー\n　ジアップ\n・敵の弱体効果数が多いほど：敵の被ダメージ\n　アップ\n【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・前から１番目の敵を中心に物理／魔法ダメージ\n　フィールド（ＴＰ回復不可）\n【スキル１】\n・前から敵１体に物理／魔法ダメージ\n【スキル２】\n・敵全体に物理／魔法防御力ダウン\n・敵全体にＨＰ吸収ダウン\n・対象のＨＰが60％未満：物理／魔法攻撃力ダ\n　ウン、重複可能の行動速度ダウン",
+      "source_sha256": "c7c8789b2dc8e5d3448539ac69caf669c4e4df78c995a7762f9c0fc9f619dd15",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324404,
+        "unit_name": "ラストドラゴン・スレイヴ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "32df187a08d480d2f3fb2cb9d12bb2d91bb00675f04753534d872879e4c4318e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324500",
+      "record_group_key": "unit_enemy_data|324500",
+      "field_path": "comment",
+      "jp": "【魔法】色欲の魔女の手先として聖夜に降り立つ\n怪鳥。無窮の愛を求め尾羽から咽返るような色香\nを放ち、物皆総てを艶美なその姿に耽溺させる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ（飛行効果無視）\n・対象がバリア状態でない：誘惑\n・敵全体に物理／魔法攻撃力アップ\n【スキル１】\n・前から敵１体に物理ダメージ\n・対象が誘惑状態：ダメージアップ、誘惑解除\n【スキル２】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法与ダメダウン、誘惑（必中）\n・敵全体にバリア解除（必中）",
+      "source_sha256": "de8f732e7c997c284d5de63523c9ba2bd48deef542f16409fc9c9c96cb6e82a5",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324500,
+        "unit_name": "アルトリクス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7aa66fa498919216df294452358ac3331103059a92e23d6f70fa9ebf2d4711c3",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324501",
+      "record_group_key": "unit_enemy_data|324501",
+      "field_path": "comment",
+      "jp": "【魔法】色欲の魔女の手先として聖夜に降り立つ\n怪鳥。無窮の愛を求め尾羽から咽返るような色香\nを放ち、物皆総てを艶美なその姿に耽溺させる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身に割合ダメージ無効\n【スキル１】\n・前から敵１体に物理ダメージ\n・対象が誘惑状態：ダメージアップ、誘惑解除",
+      "source_sha256": "0522f5d3eb959b56b0b3eca65136579cb7bad81f29dcc75c3b93767902dc41e4",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324501,
+        "unit_name": "アルトリクス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f84d523abfd882a04b887c5a902fff7ee0c3bd79f47d1052085124e68b05bda",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324502",
+      "record_group_key": "unit_enemy_data|324502",
+      "field_path": "comment",
+      "jp": "【魔法】色欲の魔女の手先として聖夜に降り立つ\n怪鳥。無窮の愛を求め尾羽から咽返るような色香\nを放ち、物皆総てを艶美なその姿に耽溺させる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ（飛行効果無視）\n・対象がバリア状態でない：誘惑\n・敵全体に物理／魔法攻撃力アップ\n【スキル１】\n・前方範囲に魔法ダメージ\n・前方範囲に物理／魔法与ダメダウン、誘惑\n【スキル２】\n・前から敵１体に物理ダメージ\n・対象が誘惑状態：ダメージアップ、誘惑解除",
+      "source_sha256": "84f145f7de1c1e5f54c739d15a9f5798772f56c8f0328e8f51e65b070ee8d0f1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324502,
+        "unit_name": "アルトリクス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "67b9a26abe838d65f5f286af77904d41f5381758d80b086d8901be03170765ba",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324600",
+      "record_group_key": "unit_enemy_data|324600",
+      "field_path": "comment",
+      "jp": "【魔法】とある目的で黎明界に仕込まれた奸計。\n七冠が一人、幻境竜后による蠢動を具象化させ\nた姿。その外見は古の防衛兵器に酷似している。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・自身に魔法攻撃力アップ解除\n【スキル１】\n・後ろから敵１体に魔法ダメージ\n【スキル２】\n・後ろから敵３体に物理ダメージ\n・自身に魔法攻撃力アップ\n【残り時間30秒で発動】\n・自身に物理攻撃力アップ（解除不可）\n・自身に魔法攻撃力アップ（解除不可）\n・自身に行動速度アップ",
+      "source_sha256": "53ecda5f7df91c6b40fdab8a559fac8aac3072008f3c76e0ecc4beac5281f86c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324600,
+        "unit_name": "デアム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "17b1b26315c6dbddd6823425d6c3e53753c020ef9a91bab205fccc71e734fccf",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324601",
+      "record_group_key": "unit_enemy_data|324601",
+      "field_path": "comment",
+      "jp": "【魔法】とある目的で黎明界に仕込まれた奸計。\n七冠が一人、幻境竜后による蠢動を具象化させ\nた姿。その外見は古の防衛兵器に酷似している。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身に割合ダメージ無効\n【スキル１】\n・後ろから敵１体に魔法ダメージ",
+      "source_sha256": "74ed90a4e93e7d542861fd3423a1bb4a2f190319260d5b57a2c70509a19b7c67",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324601,
+        "unit_name": "デアム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "08ffbe6afd679ad0dee98bedb3188d4a9540accacf025aa9dfcf8edcea7407a1",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=324602",
+      "record_group_key": "unit_enemy_data|324602",
+      "field_path": "comment",
+      "jp": "【魔法】とある目的で黎明界に仕込まれた奸計。\n七冠が一人、幻境竜后による蠢動を具象化させ\nた姿。その外見は古の防衛兵器に酷似している。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・自身に魔法攻撃力アップ解除\n【スキル１】\n・後ろから敵１体に魔法ダメージ\n【スキル２】\n・シールド・レリック１体召喚\n・ブレイク・レリック１体召喚\n・アタック・レリック１体召喚\n──────────────────────\nシールド・レリック\n【死亡時発動】\n・敵全体に物理／魔法防御力アップ\n【スキル１】\n・前から敵１体に物理ダメージ\n・デアムに物理／魔法ダメージカット\n・味方の召喚体に継続ダメージアップ\n──────────────────────\nブレイク・レリック\n【死亡時発動】\n・デアムに物理／魔法防御力ダウン\n【スキル１】\n・敵全体に物理／魔法防御力ダウン（飛行効果無\n　視）\n──────────────────────\nアタック・レリック\n【死亡時発動】\n・敵全体に物理／魔法攻撃力アップ\n【スキル１】\n・ランダムな敵１体に魔法ダメージ×３回",
+      "source_sha256": "b8cc4bfbae2da029dcb5bc65f0c9b7c8eedff6c65e856c27123227d66d02e7c4",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 324602,
+        "unit_name": "デアム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

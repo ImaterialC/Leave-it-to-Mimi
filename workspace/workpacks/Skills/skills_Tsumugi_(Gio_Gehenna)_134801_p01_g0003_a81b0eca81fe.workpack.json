@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Tsumugi_(Gio_Gehenna)_134801_p01_g0003_a81b0eca81fe",
+  "generation_id": "g0003",
+  "binding_sha256": "a81b0eca81fe3fb5ed2ac840cef6802f7828734fc0d0e7218fc5170a535985e9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 134801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "167101b0c1c4e582aa702ddf0647be3556d65cc0f7fd15e58dd8596c9d735b4e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1348001",
+      "record_group_key": "skill_data|skill_id=1348001",
+      "field_path": "name",
+      "jp": "ブレイジングダンス",
+      "source_sha256": "ff6bb7f0b563525f7a1e89c865375387f98a14bd954866e8763592943e0c760b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1348001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ツムギ（ジオ・ゲヘナ）",
+        "unit_name_en": "Tsumugi (Gio Gehenna)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "016ddc76617233714736c7fe609e934d756569ca33e101d8f01a8794f1f47414",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1348001",
+      "record_group_key": "skill_data|skill_id=1348001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、魔法攻撃力を大ダウン、物理防御力を小ダウンさせる。味方全体の物理攻撃力と物理クリティカルを特大アップさせ、ＨＰを中回復させる。",
+      "source_sha256": "6e9576841c4ce0bbffee9f9438d5b7d87db4a12f22f58ced508c609cbfa5df88",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1348001,
+        "name": "ブレイジングダンス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ツムギ（ジオ・ゲヘナ）",
+        "unit_name_en": "Tsumugi (Gio Gehenna)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ea574646c342c7b5d9ee587fe56c10cdc92e7660e0c390366067fac34ebc403",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1348002",
+      "record_group_key": "skill_data|skill_id=1348002",
+      "field_path": "name",
+      "jp": "テーラードブースト",
+      "source_sha256": "cb368272f59f351bf2153eff5c2a8e8331d992bab31c1fe97d3e82136420dba7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1348002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ツムギ（ジオ・ゲヘナ）",
+        "unit_name_en": "Tsumugi (Gio Gehenna)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81ce2ada4117b49316cf8a2596ef6d5d8f42743fc34876c67da0bc0d4a698906",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1348002",
+      "record_group_key": "skill_data|skill_id=1348002",
+      "field_path": "description",
+      "jp": "自分以外の最も物理攻撃力が高い味方の加算行動速度を大アップ、物理攻撃力を特大アップさせ、ＴＰを小回復させる。味方全体の物理攻撃力と物理クリティカルを大アップさせる。",
+      "source_sha256": "890fa1f0770c889b3bae832e883b5ca4d69d06dbf482044b88acd2ce54c3eb49",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1348002,
+        "name": "テーラードブースト",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ツムギ（ジオ・ゲヘナ）",
+        "unit_name_en": "Tsumugi (Gio Gehenna)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f75cfa41d0aa3928f492ba8ea8c70dc2997504e5114028e8f1d7924ac40ecfe8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1348003",
+      "record_group_key": "skill_data|skill_id=1348003",
+      "field_path": "name",
+      "jp": "エンハンスフルーツ",
+      "source_sha256": "aa7380e292f9dde228ea2db6f3cbfb75cd80a0278ac98e7c77d2bbe89337da0a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1348003,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "ツムギ（ジオ・ゲヘナ）",
+        "unit_name_en": "Tsumugi (Gio Gehenna)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7c2ea5062795d50b51efdb5b7371c88f6d69474c7c6ab38d17f6dcc121b0ae47",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1348003",
+      "record_group_key": "skill_data|skill_id=1348003",
+      "field_path": "description",
+      "jp": "自分以外の最も物理攻撃力が高い味方の物理攻撃力を特大アップさせ、ＴＰを小回復させる。味方全体の物理攻撃力を大アップ、魔法防御力を中アップ、魔法無効バリアを展開し、ＨＰを中回復、ＴＰを小回復させる。",
+      "source_sha256": "f586c31411c57133ec75ccaae3247322efb0db9b910e090bd66eb33519e251de",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1348003,
+        "name": "エンハンスフルーツ",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "ツムギ（ジオ・ゲヘナ）",
+        "unit_name_en": "Tsumugi (Gio Gehenna)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d7a258348596ddc87769ba3c512aa638cbd51d71acb51dd449e31d5d2bc521b6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1348012",
+      "record_group_key": "skill_data|skill_id=1348012",
+      "field_path": "name",
+      "jp": "テーラードブースト+",
+      "source_sha256": "546815f20d395dd6479db0f304e92b22421b16013ae4149116dd73bd4764e9b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1348012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ツムギ（ジオ・ゲヘナ）",
+        "unit_name_en": "Tsumugi (Gio Gehenna)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8335f7ddaafe1f08a2c47ec2b492928fb56036d0a140776917c67c00575970c7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1348012",
+      "record_group_key": "skill_data|skill_id=1348012",
+      "field_path": "description",
+      "jp": "自分以外の最も物理攻撃力が高い味方の加算行動速度を大アップ、物理攻撃力と物理クリティカルを特大アップ、物理クリティカルダメージを小アップ、ＴＰを小回復させる。味方全体の物理攻撃力と物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "847c1d49e81d2400edfbfd26eaa0427c44d09d64a3ed23e15894912cdeead960",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1348012,
+        "name": "テーラードブースト+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ツムギ（ジオ・ゲヘナ）",
+        "unit_name_en": "Tsumugi (Gio Gehenna)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3a4a609d95ef9cff997ee7e19887039ffb4d4bbfad9fd290016402c981741f1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1348501",
+      "record_group_key": "skill_data|skill_id=1348501",
+      "field_path": "name",
+      "jp": "ゲヘナトレンド",
+      "source_sha256": "df116ae175a336d28e0f9ba21f2c86e2b13ad58ae2f69cda1e268e0140e34ce8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1348501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ツムギ（ジオ・ゲヘナ）",
+        "unit_name_en": "Tsumugi (Gio Gehenna)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3da97e8108fa43dd99ef4ff6809a6e7920c44820db4d8a522fa3050c2469af9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1348511",
+      "record_group_key": "skill_data|skill_id=1348511",
+      "field_path": "name",
+      "jp": "ゲヘナトレンド+",
+      "source_sha256": "d5b1e55693f77ff6bf8a90005fc0ae80b3578b790db19aab8913badc4a8e251a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1348511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ツムギ（ジオ・ゲヘナ）",
+        "unit_name_en": "Tsumugi (Gio Gehenna)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

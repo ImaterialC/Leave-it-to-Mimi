@@ -1,0 +1,391 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p14_g0003_b23e4b6a29f7",
+  "generation_id": "g0003",
+  "binding_sha256": "b23e4b6a29f78288ae195bef2236d321a683d17e0c5955e0d4fb3c07e8b9350b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "9e128dde5afc25d2a3fd588e1f6443e25b4b9a7f4cc1a175190b256968084606",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303604",
+      "record_group_key": "unit_enemy_data|303604",
+      "field_path": "comment",
+      "jp": "【物理】強靭な脚と鋭利なツメを操る獰猛な恐竜。\n滅びた大地でマグマを喰らい生きる孤高の存在。\n\n・バトル開始時、自身にダメージ上限スキルを使\n　用し、一度の行動で受けるダメージの値が一定\n　を超えた場合、ダメージ量を減少させる。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、自身の物理攻撃力を大アップ。\n・ユニオンバーストは、敵全体に物理中ダメージ\n　を与え、自身の行動速度と物理攻撃力を大アッ\n　プさせる。このスキルによるダメージでは、敵\n　のＴＰが回復しない。\n・前方３キャラに物理中ダメージを与え、行動速\n　度を中ダウン。\n・前方１キャラに物理特大ダメージ。\n　このスキルによるダメージでは、ＴＰ回復量は\n　減少する。",
+      "source_sha256": "10fc4841f518858fc0c869b9449f3766ab7ffaa6471f33d3d571b6c17ae7709b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303604,
+        "unit_name": "バーンサウルス",
+        "sibling_en": {
+          "unit_name": "Smoldersaurus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0471c1e13fc689bd1a4092f50ff7b6400d69e462ce06092cf975c123b289a166",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303605",
+      "record_group_key": "unit_enemy_data|303605",
+      "field_path": "comment",
+      "jp": "【物理】強靭な脚と鋭利なツメを操る獰猛な恐竜。\n滅びた大地でマグマを喰らい生きる孤高の存在。\n\n・バトル開始時、自身にダメージ上限スキルを使\n　用し、一度の行動で受けるダメージの値が一定\n　を超えた場合、ダメージ量を減少させる。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、敵全体の最大ＨＰを20％減少\n　させる。\n・バトル開始時、自身の物理攻撃力を大アップ。\n・ユニオンバーストは、敵全体に物理中ダメージ\n　を与え、自身の行動速度と物理攻撃力を大アッ\n　プさせる。このスキルによるダメージでは、敵\n　のＴＰが回復しない。\n・前方３キャラに物理中ダメージを与え、行動速\n　度を中ダウン。\n・前方１キャラに物理特大ダメージ。\n　このスキルによるダメージでは、ＴＰ回復量は\n　減少する。",
+      "source_sha256": "63a8d5148576733431b41ccf9e026220b5d0e768dda4df80e5a65cb546935950",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303605,
+        "unit_name": "バーンサウルス",
+        "sibling_en": {
+          "unit_name": "Smoldersaurus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ab324ba00d28d074b894b5c90a3c882d26b11c85c9ed81ce2f7cbe1f9d1dbd4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303606",
+      "record_group_key": "unit_enemy_data|303606",
+      "field_path": "comment",
+      "jp": "【物理】強靭な脚と鋭利なツメを操る獰猛な恐竜。\n滅びた大地でマグマを喰らい生きる孤高の存在。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・対象数が少ないほど：ダメージアップ\n・前から１番目の敵と周囲に物理／魔法攻撃力\n　ダウン（必中）\n・対象数が少ないほど：ダウン量上昇\n・自身に行動速度アップ\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に物理防御力ダウン\n （必中）\n・対象数が少ないほど：ダウン量上昇",
+      "source_sha256": "27a21ff973b3eda16f57c096f13f5bf31990a081adfacee51ac1d5ac6bd2afa9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303606,
+        "unit_name": "バーンサウルス",
+        "sibling_en": {
+          "unit_name": "Smoldersaurus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8eea2d9e14a25d06a988fe15926cf83137e6d6ab48c3cf5a3ae4ed9c1bfeca1c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303607",
+      "record_group_key": "unit_enemy_data|303607",
+      "field_path": "comment",
+      "jp": "【物理】強靭な脚と鋭利なツメを操る獰猛な恐竜。\n滅びた大地でマグマを喰らい生きる孤高の存在。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・対象数が少ないほど：ダメージアップ\n・前から１番目の敵と周囲に物理／魔法攻撃力\n　ダウン（必中）\n・対象数が少ないほど：ダウン量上昇\n・自身に行動速度アップ\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に物理防御力ダウン\n （必中）\n・対象数が少ないほど：ダウン量上昇",
+      "source_sha256": "ce204a59ff934b5e1eb42ae5ffb34077409170dafa0fd05c0f5d6f3ff75ab604",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303607,
+        "unit_name": "バーンサウルス",
+        "sibling_en": {
+          "unit_name": "Smoldersaurus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e2623f1aa8d67798f10920f7cd6b551059f4b17a408df7518169111fa9de4e64",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303608",
+      "record_group_key": "unit_enemy_data|303608",
+      "field_path": "comment",
+      "jp": "【物理】強靭な脚と鋭利なツメを操る獰猛な恐竜。\n滅びた大地でマグマを喰らい生きる孤高の存在。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ（ＴＰ\n　回復不可）\n・対象数が少ないほど：ダメージアップ\n・自身に行動速度アップ\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に物理防御力ダウン\n　（必中）\n・対象数が少ないほど：ダウン量アップ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "314f84d981d0039f4417a484bb7ff0b633c4c00d9ba18923bdbd3b84a31460da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303608,
+        "unit_name": "バーンサウルス",
+        "sibling_en": {
+          "unit_name": "Smoldersaurus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64d59249db9f2f0f5c9b4007c318dd01ab0813d0d931c29a321896d839e67fc0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303609",
+      "record_group_key": "unit_enemy_data|303609",
+      "field_path": "comment",
+      "jp": "【物理】強靭な脚と鋭利なツメを操る獰猛な恐竜。\n滅びた大地でマグマを喰らい生きる孤高の存在。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・対象数が少ないほど：ダメージアップ\n・自身に行動速度アップ\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に物理防御力ダウン\n　（必中）\n・対象数が少ないほど：ダウン量アップ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "7efdc270a2fdf5c6931e8ec25f360acb64321d8a9c707cd22700c85263c3ded0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303609,
+        "unit_name": "バーンサウルス",
+        "sibling_en": {
+          "unit_name": "Smoldersaurus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5ff1251b06bbfedba471acf4d7a24ef0c1fcec360c42c0e3f780752dcc922cb",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303701",
+      "record_group_key": "unit_enemy_data|303701",
+      "field_path": "comment",
+      "jp": "【物理】塔の魔力で、魔界の炎を顕現させる魔狼。\n灼熱の地で、相棒のボニーとともに待ち受ける。\n\n・敵全体に物理大ダメージを与え火傷状態にする。\n　さらに、ボニーのHPを回復する。\n・ボニーを召喚する。\n・敵全体に物理中ダメージを与え、行動速度をダ\n　ウンさせる。さらに、味方全体の物理攻撃力を\n　大アップさせる。",
+      "source_sha256": "788c875e1712bf019e9ea01cef2df4e05a02bf9c76df8ff22659a3cc5f29e393",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303701,
+        "unit_name": "バーンウルフ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ddf3f81c2a4d5b7136739a6ca07f2e56e39b27a4e7bb261ca0268fa3a5506d16",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303900",
+      "record_group_key": "unit_enemy_data|303900",
+      "field_path": "comment",
+      "jp": "【物理】怪力が自慢の、凶暴な一つ目巨人。\n瞳に魔力をみなぎらせ、強力な怪光線を放つ。\n\n【特殊効果】\n・飛行効果無視 \n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・敵全体にＨＰ回復量ダウン（必中）\n・敵全体にＴＰダウン（必中）\n【スキル１】\n・ランダムな敵３体に物理ダメージ\n・このスキルの対象にスタン",
+      "source_sha256": "393183fe457ae4f9fa739c9a9b913b8f17f2217a4ec2244649e20d8647512300",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303900,
+        "unit_name": "サイクロプス",
+        "sibling_en": {
+          "unit_name": "Cyclops"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84dcd95a6d420f8935b882b3a70e2ff9f2455da32d6a38df0fc0c001ea34cb4e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303902",
+      "record_group_key": "unit_enemy_data|303902",
+      "field_path": "comment",
+      "jp": "【物理】怪力が自慢の、凶暴な一つ目巨人。\n瞳に魔力をみなぎらせ、強力な怪光線を放つ。\n\n【特殊効果】\n・飛行効果無視 \n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・敵全体にＨＰ回復量ダウン（必中）\n・敵全体にＴＰダウン（必中）\n【スキル１】\n・ランダムな敵３体に物理ダメージ\n・このスキルの対象にスタン",
+      "source_sha256": "c99426ab144975c93bb0649aae86c3877e390a5dd14527efdaddd0ec5d189e2e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303902,
+        "unit_name": "サイクロプス",
+        "sibling_en": {
+          "unit_name": "Cyclops"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b312a8da7aece91431c80e20fd8c4bd405d83418931ce9231211623a71f227d1",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303903",
+      "record_group_key": "unit_enemy_data|303903",
+      "field_path": "comment",
+      "jp": "【物理】砂塵の中、山のように佇\nむ一つ目の巨人。単眼から超強力\nな光線を発し冒険者を薙ぎ払う。\n\n・ユニオンバーストは、敵全体に\n　魔法大ダメージを与え、さらに\n　行動速度を中ダウンさせる。\n　残りＨＰが100％のキャラ\n　には、ダメージがアップする。\n\n・最も物理攻撃力が高い１キャラ\n　に、最大ＨＰに応じた物理割合\n　ダメージを与え、さらにＴＰを\n　大ダウンさせる。",
+      "source_sha256": "6c3fc1a65c983e91f6cb849ccefc7ba43931484c5088783256032f4026752ddb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303903,
+        "unit_name": "ヒトツメ巨人"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "99d36f8bcdd32f4274712fc1bb8f5576fcf15132d2c001011c0e5fc33e2f0b27",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303904",
+      "record_group_key": "unit_enemy_data|303904",
+      "field_path": "comment",
+      "jp": "【物理】怪力が自慢の、凶暴な一つ目巨人。\n瞳に魔力をみなぎらせ、強力な怪光線を放つ。\n\n【特殊効果】\n・飛行効果無視\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ（ＴＰ回復不可）\n・敵全体にＨＰ回復量ダウン（必中）\n・敵全体にＴＰダウン（必中）\n・敵全体に物理／魔法攻撃力ダウン（必中）\n【スキル１】\n・ランダムな敵１体に物理ダメージ×３回\n・このスキルの対象にスタン（必中）",
+      "source_sha256": "bdd4387ff53416bb2d727892e9eba2379e4be5bf5a0fb3888c05e6b200b93a51",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303904,
+        "unit_name": "サイクロプス",
+        "sibling_en": {
+          "unit_name": "Cyclops"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b88b03e439da74a0f2200d39bcc6b1bbaa3ff415f0088b2927ad77b258888085",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303905",
+      "record_group_key": "unit_enemy_data|303905",
+      "field_path": "comment",
+      "jp": "【物理】怪力が自慢の、凶暴な一つ目巨人。\n瞳に魔力をみなぎらせ、強力な怪光線を放つ。\n\n【特殊効果】\n・飛行効果無視 \n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・敵全体にＨＰ回復量ダウン（必中）\n・敵全体にＨＰ吸収ダウン（必中）\n・敵全体にＴＰダウン（必中）\n・自身にＴＰ上昇アップ\n【スキル１】\n・ランダムな敵１体に物理ダメージ×３回\n・このスキルの対象にスタン（必中）",
+      "source_sha256": "48d04bcadfb3676aca80c285a857cdc96f775ea40f42f80a61fd3681dbf77c05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303905,
+        "unit_name": "サイクロプス",
+        "sibling_en": {
+          "unit_name": "Cyclops"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dce0a7e9243a8bf0af3d8b8d0e211a5118e51e0074c75f05cfce53b02c3e9844",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=304000",
+      "record_group_key": "unit_enemy_data|304000",
+      "field_path": "comment",
+      "jp": "【物理】夢幻より生まれ、闇を彷徨う魔獣。\n悪夢の牢に獲物を縛り、旨そうに生気を喰う。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・物理か魔法攻撃力が最も高い敵１体にステータ\n　スアップ解除、魔法ダメージ\n・物理か魔法攻撃力が最も高い敵１体にＴＰダウ\n　ン、呪詛（必中）\n・呪詛状態の敵全体にステータスアップ解除、魔\n　法ダメージ（飛行効果無視）\n【スキル１】\n・挑発無視\n・後ろから１番目の敵と周囲に魔法ダメージ\n・後ろから１番目の敵と周囲に魔法防御力ダウン、\n　ＴＰダウン、呪い（必中）\n【通常攻撃】\n・物理か魔法攻撃力が最も高い敵１体に物理ダ\n　メージ",
+      "source_sha256": "14d5315d34ac88fab7fb92c2837a8a0f38b4884814d0090c063e701760a2bb98",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 304000,
+        "unit_name": "ムーバ",
+        "sibling_en": {
+          "unit_name": "Night Mare"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "17c90324cd5ec8c1f21e62d2bc9154300de858d1d4a49808e05b903f52490204",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=304001",
+      "record_group_key": "unit_enemy_data|304001",
+      "field_path": "comment",
+      "jp": "【物理】夢幻より生まれ、闇を彷徨う魔獣。\n悪夢の牢に獲物を縛り、旨そうに生気を喰う。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・物理か魔法攻撃力が最も高い敵１体にステータ\n　スアップ解除、魔法ダメージ\n・物理か魔法攻撃力が最も高い敵１体にＴＰダウ\n　ン、呪詛（必中）\n・呪詛状態の敵全体にステータスアップ解除、魔\n　法ダメージ（飛行効果無視）\n【スキル１】\n・挑発無視\n・後ろから１番目の敵と周囲に魔法ダメージ\n・後ろから１番目の敵と周囲に魔法防御力ダウン、\n　ＴＰダウン、呪い（必中）\n【通常攻撃】\n・物理か魔法攻撃力が最も高い敵１体に物理ダ\n　メージ",
+      "source_sha256": "511b6cacf5865f4d67c484983b740161a7fa468b5f4f5aef48d37bb8b959f454",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 304001,
+        "unit_name": "ムーバ",
+        "sibling_en": {
+          "unit_name": "Night Mare"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16180d6a578e63379ce5ea4cdd1a123c67521f4c5780efb03fda4aeac44c0f7b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=304002",
+      "record_group_key": "unit_enemy_data|304002",
+      "field_path": "comment",
+      "jp": "【物理】夢幻より生まれ、闇を彷徨う魔獣。\n悪夢の牢に獲物を縛り、旨そうに生気を喰う。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・物理か魔法攻撃力が最も高い敵１体にステータ\n　スアップ解除\n・このスキルの対象に魔法ダメージ\n・このスキルの対象にＴＰダウン\n【スキル１】\n・後ろから１番目の敵と周囲にＴＰダウン（挑発\n　無視）\n・後ろから１番目の敵と周囲に呪い（挑発無視・\n　ＴＰ回復不可）\n【スキル２】\n・物理か魔法攻撃力が最も高い敵１体に物理ダ\n　メージ",
+      "source_sha256": "c8f738b4941c7aa3a83f61caa8937a674dc4596ff1468288d8ac562def4fff5e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 304002,
+        "unit_name": "ムーバ",
+        "sibling_en": {
+          "unit_name": "Night Mare"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81eac2d5c7ce5220b3e8fbb4cfdb6b607d9f4206a96f83243aac072b829e3cee",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=304004",
+      "record_group_key": "unit_enemy_data|304004",
+      "field_path": "comment",
+      "jp": "【物理】ジオ・ニヴルヘルを縄張り\nとし、闇に潜み獲物を待ち伏せる。\n彷徨う者たちを夢幻に誘う。\n\n・バトル開始時、味方全体の物理防\n　御力と魔法防御力を小アップ。\n　（ダウン不可）\n・ユニオンバーストは、物理もしく\n　は魔法攻撃力が最も高い敵１キャ\n　ラのステータスアップ効果を解除\n　後、魔法特大ダメージを与え、\n　ＴＰを特大ダウン。ダメージを無\n　効化してもＴＰダウン。\n・敵の挑発を無視し、最も遠い敵１\n　キャラを中心にした中範囲内の敵\n　にＴＰ小ダウンと呪い状態を付\n　与。このスキルの呪いではＴＰが\n　回復しない。\n・通常攻撃は、物理もしくは魔法攻\n　撃力が最も高い敵１キャラに物理\n　特大ダメージを与える。",
+      "source_sha256": "0f3299886a19d162bc1117b764d8bb5c635d9c8613afbf1955617336f148105d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 304004,
+        "unit_name": "破角の幻馬"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "163ce45c60eec71c9a1f35bf79a30720d87b5df7345eaa8e67cad538281438fc",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=304101",
+      "record_group_key": "unit_enemy_data|304101",
+      "field_path": "comment",
+      "jp": "【物理】甲羅に大樹が根ざすほどの老大な陸ガメ。\n敵の攻撃を耐え続け、憤怒の反撃を見舞う。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に物理ダメージ\n【スキル１】\n・自身に物理／魔法防御力アップ\n・敵全体に物理固定ダメージ（飛行効果無視）\n・自身の物理攻撃力が高いほど：ダメージアップ\n【全ターゲットブレイク時発動】\n・自身に被クリダメアップ\n・自身にブレイク無効",
+      "source_sha256": "9061989e526c1c090706aa2cb6ef60693e7024cf90fce07aebc4ca9f9e2fa4d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 304101,
+        "unit_name": "ティタノタートル",
+        "sibling_en": {
+          "unit_name": "Titanoturtle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

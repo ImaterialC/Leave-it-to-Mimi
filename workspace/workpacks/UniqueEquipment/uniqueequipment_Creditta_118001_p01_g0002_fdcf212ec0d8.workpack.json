@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Creditta_118001_p01_g0002_fdcf212ec0d8",
+  "generation_id": "g0002",
+  "binding_sha256": "fdcf212ec0d8237e1775830a7872c456b8ef93e0bc5eba38c9f8a9e747264c5f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 118001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "80f5fdf98b6e78ecabe8cc88847e9045aab6a454b8e7337c837db8fe95f4fd72",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=131801",
+      "record_group_key": "unique_equipment_data|equipment_id=131801",
+      "field_path": "equipment_name",
+      "jp": "アバカス・アーバレスト",
+      "source_sha256": "4985120bd7dcd03f2279ecdbfd12d7b2d5f3d6126a7238bbbcfae28d3de7d2f6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 131801,
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65a4dbce26f10dec3052613c9a1b7b293c523e1b2a5e22cd88edd6349a321f5c",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=131801",
+      "record_group_key": "unique_equipment_data|equipment_id=131801",
+      "field_path": "description",
+      "jp": "クレジッタが金に物を言わせて開発\nした特製クロスボウ。そろばん機能\nつきで戦場でも金勘定ができるが、\n一発撃つ度に数字がずれるらしい。",
+      "source_sha256": "407b1c5d87015fbe8988384e2b265bcf7cc2badc738eeaf4c30a480ed979ea68",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 131801,
+        "equipment_name": "アバカス・アーバレスト",
+        "unit_name_jp": "クレジッタ",
+        "unit_name_en": "Creditta"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

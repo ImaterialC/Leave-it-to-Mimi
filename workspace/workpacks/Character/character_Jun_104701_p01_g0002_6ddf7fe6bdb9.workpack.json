@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Jun_104701_p01_g0002_6ddf7fe6bdb9",
+  "generation_id": "g0002",
+  "binding_sha256": "6ddf7fe6bdb957c481db9fd02347aeaf9be893aceb49409b4ad45dcab995bd4f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 104701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "92df73119f8ef399e27182f27443aaf495286de9000b8ad5476b41f6582f9959",
+      "source_table": "unit_background",
+      "record_key": "unit_id=104701",
+      "record_group_key": "unit_background|unit_id=104701",
+      "field_path": "unit_name",
+      "jp": "白銀 純",
+      "source_sha256": "5a80c62c29279a1daaf246712c68dacb140773531582712b45e653fa3d0dac3a",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 104701,
+        "bg_id": 500090,
+        "unit_name_jp": "ジュン",
+        "unit_name_en": "Jun",
+        "sibling_en": {
+          "bg_name": "Landosol - Palace Entrance"
+        }
+      },
+      "prior_en": "Shirogane Jun",
+      "validation_errors": [
+        "fix_name: ambiguous or unknown name"
+      ],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Matsuri_(Wild)_123901_p01_g0003_5161da12bc15",
+  "generation_id": "g0003",
+  "binding_sha256": "5161da12bc151e5e2672193a29e6aed1d35f129b1dd53facfa63de5264c20caf",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 123901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a55977273acb2269e22d2167a97eba6c6583135f024834d8dfa8c3affe3feff5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1239001",
+      "record_group_key": "skill_data|skill_id=1239001",
+      "field_path": "name",
+      "jp": "ブレイブタイガースペシャル",
+      "source_sha256": "d93ee68af99963fcc74b40764a13fb247de88f0223bf7ea47ddd08f07344a669",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1239001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マツリ（ワイルド）",
+        "unit_name_en": "Matsuri (Wild)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d8401d8d258763686485f87298c61844ff2db086cf615af1ae841687f6c0c1cb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1239001",
+      "record_group_key": "skill_data|skill_id=1239001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージと、自分のＨＰが低いほどダメージが増加する物理ダメージを与え、味方全体の物理攻撃力を特大アップさせるが、自分がスタンする。",
+      "source_sha256": "945b9b9b390f80ba1bd7ce28783a2bb915ac04868e0b39da416585147db9f10e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1239001,
+        "name": "ブレイブタイガースペシャル",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マツリ（ワイルド）",
+        "unit_name_en": "Matsuri (Wild)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45e6d7a2f4f4754551b678b2152992cf91075948157ca53c4ae4592f177b7532",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1239002",
+      "record_group_key": "skill_data|skill_id=1239002",
+      "field_path": "name",
+      "jp": "ジャスティスシールド",
+      "source_sha256": "5cdd73249d8f136d18ac73bb51f9071eeb8eb52dee52d99aa240128f2eb30103",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1239002,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "マツリ（ワイルド）",
+        "unit_name_en": "Matsuri (Wild)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe7f60e104a7f323204b8f9ec8815216942d4a7043fa9530b64c5baaf2d72632",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1239002",
+      "record_group_key": "skill_data|skill_id=1239002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、物理防御力を中ダウンさせる。自分のＨＰが低いほど、ダメージが増加する。",
+      "source_sha256": "5163b8adb7b32585ca7f7b7496c699c18b71c800cc7d685794f6dde88a8dc407",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1239002,
+        "name": "ジャスティスシールド",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "マツリ（ワイルド）",
+        "unit_name_en": "Matsuri (Wild)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "819af94cb841ec5cb9ab4df050bd1325b826ba084129483aa030a37ac7928b29",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1239003",
+      "record_group_key": "skill_data|skill_id=1239003",
+      "field_path": "name",
+      "jp": "タイガースピリット",
+      "source_sha256": "96b3cd944754b8c8eb0d24d8fe1480eefd7c7a68b81e2ce0a3bbb0c9a73fe812",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1239003,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "マツリ（ワイルド）",
+        "unit_name_en": "Matsuri (Wild)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13af4288ebeb1d9138446afa3ee183ebee52384df06038fb6c09d069da404a65",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1239003",
+      "record_group_key": "skill_data|skill_id=1239003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップ、物理防御力を小アップし、物理/魔法無効バリアを展開する。自分のＨＰが低いほど、バリアの無効ダメージ量が増加する。",
+      "source_sha256": "163f3242b122ca2c567b706717d5afbb0d8e4bacf371918f64f99c75d4171d95",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1239003,
+        "name": "タイガースピリット",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "マツリ（ワイルド）",
+        "unit_name_en": "Matsuri (Wild)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3fd67b10a07edefecd89cc2d6380ef78d3dc738aedbcd8cf52088e8a7d25872",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1239012",
+      "record_group_key": "skill_data|skill_id=1239012",
+      "field_path": "name",
+      "jp": "ジャスティスシールド+",
+      "source_sha256": "39d2f1d1b862d0456caf0603eaa9e05a605725ada54bd9cbcb841b064b5e8f6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1239012,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "マツリ（ワイルド）",
+        "unit_name_en": "Matsuri (Wild)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04f5d89c4abede2ed74da7a865c4c10d6ecc9f61012f47802fb971ec7a0ca7d8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1239012",
+      "record_group_key": "skill_data|skill_id=1239012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを大アップし、目の前の敵１キャラに物理中ダメージを与え、物理防御力を中ダウンさせる。自分のＨＰが低いほど、ダメージが増加する。",
+      "source_sha256": "9bb46c40ffbdb91ec72a764d5cde5b1724f6ee524c0c1adf0cf289dbd94f5911",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1239012,
+        "name": "ジャスティスシールド+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "マツリ（ワイルド）",
+        "unit_name_en": "Matsuri (Wild)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bdea8f1b8f8d8a64eacad981cf4822982975cad4fef932e44eefe1deb98a0bbd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1239501",
+      "record_group_key": "skill_data|skill_id=1239501",
+      "field_path": "name",
+      "jp": "ブレイブパワーMAX！",
+      "source_sha256": "b4ded15ccacab8b92c27be98bcb94962720b7ad2e13108142e0a003d3cc36a4f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1239501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マツリ（ワイルド）",
+        "unit_name_en": "Matsuri (Wild)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a5fa9e9069adc966ec490742182f35a09f0cc549dc0cddcacadebb44142c32f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1239511",
+      "record_group_key": "skill_data|skill_id=1239511",
+      "field_path": "name",
+      "jp": "ブレイブパワーMAX！+",
+      "source_sha256": "1ade9c7ea639b00776f707537a3e1f05e1994d4d2852b2357316607d9e857e1c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1239511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マツリ（ワイルド）",
+        "unit_name_en": "Matsuri (Wild)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

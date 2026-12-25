@@ -1,0 +1,192 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Suzume_(New_Year)_112101_p01_g0002_616f3f7c3845",
+  "generation_id": "g0002",
+  "binding_sha256": "616f3f7c3845bfde8eeabf1ed1134c819d3b148b65cde5ea166ca36289cd6a13",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 112101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "b21f6d5b2f284183284eb9f7ff593e3351aa3b4be14d97bbfbcf0afcfd083f90",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1121001",
+      "record_group_key": "skill_data|skill_id=1121001",
+      "field_path": "description",
+      "jp": "味方全体のＨＰを中回復、行動速度を大アップさせる。",
+      "source_sha256": "e48d33e1d6e3f376a969e0676a08a27d9b7ce9cee3a86af780d5dfe1ae2e4de0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1121001,
+        "name": "祝福ノ巫女神楽",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ（ニューイヤー）",
+        "unit_name_en": "Suzume (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Ceremony of Blessings"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d7850aa3052c7b8a8d129ac735524a3a0977306f6b5d0ae7fe1d6091b4e7c628",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1121002",
+      "record_group_key": "skill_data|skill_id=1121002",
+      "field_path": "description",
+      "jp": "最も遠くの敵に魔法小ダメージを与え、大きく吹き飛ばす。",
+      "source_sha256": "3cd9da228fe65f60603296bb7488cb5df5d41a2503c069c9ad726a44c0b986e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1121002,
+        "name": "賀春旋風",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ（ニューイヤー）",
+        "unit_name_en": "Suzume (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Fresh New Breeze"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0f90e6c6d0642b2e17708d09615e6e7f10343f962dda7791a0885cdbe7e790d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1121012",
+      "record_group_key": "skill_data|skill_id=1121012",
+      "field_path": "name",
+      "jp": "賀春旋風+",
+      "source_sha256": "35b4e09d702b78953a19e78c2b9a07560be97b3aa615282e66e1bfe40440c122",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1121012,
+        "skill_type": 1,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "スズメ（ニューイヤー）",
+        "unit_name_en": "Suzume (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Fresh New Breeze"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e0a72b8a3078e62d1c3ef2c4fc608fb4c590f17708b891200ca5d85f2dcf25e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1121012",
+      "record_group_key": "skill_data|skill_id=1121012",
+      "field_path": "description",
+      "jp": "最も遠くの敵を中心とした範囲内の敵に魔法小ダメージを与え、大きく吹き飛ばし、スタンさせる。ダメージを与えた敵の数に応じて、スタンの効果時間が増加する。",
+      "source_sha256": "cdb8f40ba418143a2862530a6a0bfe777e27dcc8c60b994d095ac6bb9c33ca7b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1121012,
+        "name": "賀春旋風+",
+        "skill_type": 1,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ（ニューイヤー）",
+        "unit_name_en": "Suzume (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0e21d7d17eff96e7f0df96be019914a38fbeec06ca52bd3f59859ba8c70fcb5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1121013",
+      "record_group_key": "skill_data|skill_id=1121013",
+      "field_path": "name",
+      "jp": "加護ノ破魔矢+",
+      "source_sha256": "b4aff8f2a5744bb1b5e4d28d323be5ae38f920890f73ec7870d34356d9003537",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1121013,
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "unit_name_jp": "スズメ（ニューイヤー）",
+        "unit_name_en": "Suzume (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Warding Arrow"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "167eff2ece8cf2a466ab7a25931725b9f7007ad3d9ff62463a333ef5cb9d7d4b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1121013",
+      "record_group_key": "skill_data|skill_id=1121013",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を大アップさせ、物理無効バリアと魔法無効バリアを展開する。",
+      "source_sha256": "f3ce0aac4c95cb3a40ef559397415079559d3dda868687c3c3ead926f273e0f6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1121013,
+        "name": "加護ノ破魔矢+",
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ（ニューイヤー）",
+        "unit_name_en": "Suzume (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,976 @@
+{
+  "schema_version": 4,
+  "workpack_id": "systemui_SystemUI_p01_g0003_85d3296afcca",
+  "generation_id": "g0003",
+  "binding_sha256": "85d3296afcca8c46a8f1158c8f0d2e981e826bed71b04d5c35bd5e0dfee96b3c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "SystemUI",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "180fc2f278a8ded3af51fd11adfc38381979243e505a836a12f94a93a7805ec7",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100101, notif_type=7",
+      "record_group_key": "notif_data|unit_id=100101, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが完了したよ！お宝も持って帰ってきたから、早く見に来てよー♪",
+      "source_sha256": "9e02d0c5d81af09e56cd7b169951bf2a242eef03b1f7b3e41b79fcff8dc8b3c0",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100101,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d67a993e759d374b2065709a65de761821ab45738322505934c7e8f997b5e3b0",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100101, notif_type=8",
+      "record_group_key": "notif_data|unit_id=100101, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったよ！お宝の確認が楽しみだね♪",
+      "source_sha256": "38b1a6eb2a8a2de323d535b0f9b45b1994832f732cead0b49bf9e58c189abc25",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100101,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6baf7ce1224abbe090f797ee267658301f9ee8fc4079d27c4d9b7bd9d4839b60",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100201, notif_type=7",
+      "record_group_key": "notif_data|unit_id=100201, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが完了したよ。忘れずに報酬を確認してね、騎士クン♪",
+      "source_sha256": "de7d05d7c4406bfcbde7e54da42f454e7afe3e295d694174efc9c51db7aa3d1e",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100201,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a9d86470a098a52b4ff88a91d06b019a4658871d25610462742d25292a785745",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100201, notif_type=8",
+      "record_group_key": "notif_data|unit_id=100201, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったよ。いろんなものが手に入ったから、しっかり確認してね♪",
+      "source_sha256": "4e3ea1f68373f5c3d257900f8dca9c05acebab44e945e2f58bb96ccdab2040a1",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100201,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0df0091922179bb7c79b1f7e2ba7b687d60032726cf97400ad051786a8a716f",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100301, notif_type=7",
+      "record_group_key": "notif_data|unit_id=100301, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが完了した。報酬もあるから、キミにも確認してほしいな",
+      "source_sha256": "a9996dae1cb9c3f34beb6a8d79459aa168f1283890d944f31f72b5eb962ce3a2",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100301,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a163b336fe3e5295ccf59c55dec1b4648b76ebb7471b7de8058d7a6f00b6138",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100301, notif_type=8",
+      "record_group_key": "notif_data|unit_id=100301, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定していた繰り返し出発が完了した。報酬が多くてね…確認を手伝ってくれないか？",
+      "source_sha256": "3fbe68030c4ea50276c0f214d8946d0e31e797c02eed79577559e4173763b466",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100301,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05365af7803b0adab457a819c3acb90bb775a95373f4edc315156853bba2ccb0",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100401, notif_type=7",
+      "record_group_key": "notif_data|unit_id=100401, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャー、完了！お宝も持って帰ってきたし、にいちゃんほめてー♪",
+      "source_sha256": "677dec640e14f55acfa66f6ebcb9047acbf9925d53cdc801559fa2af93d60143",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100401,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f556f5207a186d6f5a48e7ce1d6dbf622bb07b087d7bff6dfc94aa67f02240bc",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100401, notif_type=8",
+      "record_group_key": "notif_data|unit_id=100401, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発…？が終わったよ！いっぱいお宝拾ったから、にいちゃんも見に来てよ♪",
+      "source_sha256": "009380613d60daafdc3d74688758e5b19833da6a19c267d014dcb0b9e4f6c7df",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100401,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "895f06745bdca19fbaec82af524d0bda27fa0ce002bac8d2c12de2d6eeef35bc",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100501, notif_type=7",
+      "record_group_key": "notif_data|unit_id=100501, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーを完了したッス！自分、お宝とかよく分かんないんで、一緒に見てもらえないッスか？",
+      "source_sha256": "aff1163835c7d856acfa1229037097332dc02040417fc7b2d2a25925a8f19de2",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100501,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3636f6d6e31ccb17e8e8b7c4a592ae167d1def47c25dc5e2629810ccd7c4a39",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100501, notif_type=8",
+      "record_group_key": "notif_data|unit_id=100501, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったッス！はやくみんなで、お宝を分けるッス♪",
+      "source_sha256": "0337c04869a1ea719bdedeb1885ad4f37744cfe5c0341d37f0ebf433f95b59aa",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100501,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa73cc60914dc07d5a4103d7c8c519ae63aefab7c9df9223cf07524d4fad8d42",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100601, notif_type=7",
+      "record_group_key": "notif_data|unit_id=100601, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが完了しましたよ、お兄ちゃん！アカリが拾ってきたお宝、見てほしいなぁ～♪",
+      "source_sha256": "c1c73d9991c9fae73b6d81384f30a9f60a4b11ece8d7d1e33d887bde65c5adc7",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100601,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a6a38892f4a0144630a79e1d24c84a699a129d56d4842777407cd47910a913b",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100601, notif_type=8",
+      "record_group_key": "notif_data|unit_id=100601, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わりました。すごいお宝ですよぉ～、お兄ちゃん♪",
+      "source_sha256": "97a467dc5d4feb47e56ec70838f3ef023d941364ef988ce2b56aaebde0d76b7d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100601,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "895193972e781a3f9f95dc0c493892b4ba3bf88b9d640ab370950eccbe2e13ac",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100701, notif_type=7",
+      "record_group_key": "notif_data|unit_id=100701, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが完了したのー！お宝は手に入ったけど、ミヤコはそれよりプリンが欲しいの～！",
+      "source_sha256": "f31e9ee1379d0e0588de3029708423e8b615979969bd51a2f63b8c95d7ec2a41",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100701,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a148e362b34eff0d6541f414f16af3842223c86aa37c1f0bf6ac3db445d7c70",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100701, notif_type=8",
+      "record_group_key": "notif_data|unit_id=100701, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったの！お宝は全部売り飛ばして、プリンを買い占めるの～♪",
+      "source_sha256": "7a01364faeb4450581ee63cd42cfb1dc8a69fdc4fb5fd4f907cb86a91a7b43c7",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100701,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98188a31edb856d7d1cadbcf53e72df42158ad0e33b76bb4edf70c8f14a9f3b6",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100801, notif_type=7",
+      "record_group_key": "notif_data|unit_id=100801, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが完了したよ。報酬？そんなの、かわいいボクが無事帰ってきたことがなによりの報酬じゃないか♪",
+      "source_sha256": "ab125920f9b13de759dd05ab53265fcb31728a67ddec08711f6ad448d4100e9a",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100801,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c506eb933cc9deb88301c10cf59113a0dbadcc1e9770bf62eb2ae82d85b98787",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100801, notif_type=8",
+      "record_group_key": "notif_data|unit_id=100801, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったよ。豪華な報酬に囲まれるボク…美しいよね♪",
+      "source_sha256": "6acce3329f7392ca688ff58f3c4938dda81c57834c0540c6365cf9aa2a2101d4",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100801,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f7ecc78ad168fbc754a7a6056baecf89d38ffa2f22b78e36c3febc88149f03f",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100901, notif_type=7",
+      "record_group_key": "notif_data|unit_id=100901, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが完了したぞ！運命に導かれて得られた、禁断の報酬に刮目せよ！",
+      "source_sha256": "ec8a379f2fbf1200a1d06cb1aba12f4f2375c9ed0ac3ba374ed1c669822bdecf",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100901,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3499b7d4b9ae9d1c929dc35e6a4547933c94967619be130d7007de3329c3eddb",
+      "source_table": "notif_data",
+      "record_key": "unit_id=100901, notif_type=8",
+      "record_group_key": "notif_data|unit_id=100901, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定していた繰り返し出発…ウロボロスの輪が閉じた。さぁ、報酬を確認するがいい！",
+      "source_sha256": "433f23b8e7326360738fad3df36d645117fd34ab213f08689f187d44cc37c286",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100901,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc3b628f68392a7fb6f59e0ee1d5ddc90477fce69336050857a0f257c28d792f",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101001, notif_type=7",
+      "record_group_key": "notif_data|unit_id=101001, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャー、終わりました～♪報酬もちゃんとあるから、はよう見に来てな～？",
+      "source_sha256": "a31c6f25f971f34dacffe46520f1c54e94b1d417744a3a5df5cad7dd20caeb10",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101001,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "921cb5dcc1663da1bfc98d9ada1b4e59dc163301dce9ddb4b72ad87d5753ec64",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101001, notif_type=8",
+      "record_group_key": "notif_data|unit_id=101001, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定しとった繰り返し出発、終わったわ～。王子はん、忘れんと報酬を見に来てや～♪",
+      "source_sha256": "1b8a27bc797011ff7e4cbecb47b273e7df5e503717e4fbcfb9f39c5b171fe195",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101001,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23cfdc95db043f9ca3b07e553c213b71fa35c52372ba50023093b9bc104be33f",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101101, notif_type=7",
+      "record_group_key": "notif_data|unit_id=101101, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャー、一件楽チャックです！お兄ちゃん、手に入れた報酬を確認してくださいね？",
+      "source_sha256": "20c6cf224a5bc573dd44c41c33d23e3ffaf1e4c8d78e7fb4b8d348f66b1ff36d",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101101,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f91238955573811547e0ca25076269b1650ee071e1458f619635367832d41278",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101101, notif_type=8",
+      "record_group_key": "notif_data|unit_id=101101, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定していた繰り返し出発が終わりました！妹も歩けば宝に当たりましたよ。報酬を見てください！",
+      "source_sha256": "fc298afec1eed968031c38d21f81fc59541a3d0dacc034561f40f093b41a597f",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101101,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69dc7794eff822ebdc39d3e96dadde4d08b84f74cbc1f96b84e5c6c89bbf8150",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101201, notif_type=7",
+      "record_group_key": "notif_data|unit_id=101201, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャー、完了だよ～！お宝もゲットしたから、ちゃんと見に来てよね？きらーん☆",
+      "source_sha256": "686b64321f6052b7364b49f22317723f964703965417b1733075325403120d03",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101201,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91917387755001d8771bd9de832f515351f4e69346edc802ccddbb1c1cb9cb75",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101201, notif_type=8",
+      "record_group_key": "notif_data|unit_id=101201, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定しておいた繰り返し出発が完了したよ～！超能力で、楽々お宝をゲットでき…スヤァ♪",
+      "source_sha256": "bb8e0256357b69d6799f96d4de0524c0ad9bf5bb130502dbbcf8fccff310aa5d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101201,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64134ac6a3f8839fdafd3ecb25005f7c5798787a2043ca0cf37e609c04aabfa0",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101301, notif_type=7",
+      "record_group_key": "notif_data|unit_id=101301, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャー、終わりましたぞ～！しっかりお宝も手に入ったので、鑑定ヨロです♪",
+      "source_sha256": "d81f917a5edef0e257cc9366f8574a1d0881a6cb957f97c669862bd5b40049a3",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101301,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fbcb5a984e83931c0d7f04b13ce65a4aa19f13febba5e2db37b95a24134410f7",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101301, notif_type=8",
+      "record_group_key": "notif_data|unit_id=101301, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わりましたぞ～！戦利品の確認タイム…至福のひとときですなぁ♪",
+      "source_sha256": "865d38effe37b5f1aee9a2ff4b710d7d8cc53a678c55b7ee27b2f125308a1804",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101301,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81402a1fec300f219f1dc225ff8617078fe1eafb06e5e265ff3ae86832bc0c26",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101401, notif_type=7",
+      "record_group_key": "notif_data|unit_id=101401, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが完了したよ。助手くん、手に入った証拠物件…もとい、お宝を確認してくれたまえ♪",
+      "source_sha256": "ed1820eec3da61354558f1659ffbde59cf2489be1b30f809096f48b51081209c",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101401,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1eaf851dd7e6755cafdbff49ad462b4191fee1992fbee100853dea83c873c506",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101401, notif_type=8",
+      "record_group_key": "notif_data|unit_id=101401, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定していた繰り返し出発が終わったよ。お宝も手に入ったし、ケースクローズドだ♪",
+      "source_sha256": "1e55e385a9f60c8c90cf98b1f40af2cae6e6722b5a4b660cb6b6f72b92fb9751",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101401,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d8abc2d0c1044060defb2828852143a2c570de14f085cbe0b010a9d6bef054c2",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101501, notif_type=7",
+      "record_group_key": "notif_data|unit_id=101501, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったわよ～。お土産もたくさんあるから、みんなで仲良く分けましょう〜♪",
+      "source_sha256": "ebdfb15b60b7cb2ec16f0e41a0e44350a4382797b71ce8d9753518fea4ff9541",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101501,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "783e3550da36e335ad589218ad4d32b74a34b3f76dc7512877cdd064cc015b76",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101501, notif_type=8",
+      "record_group_key": "notif_data|unit_id=101501, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったわ～。遠足みたいに楽しめて、お土産もいっぱいね～♪",
+      "source_sha256": "b24d69027e97436cf5f4fe7ea19e2220ac6647aeda3d6132314045c057e9ccbb",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101501,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "32961e445ab23090e97dc32ef42586d66b04e79d67f45285febd3d80330aec12",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101601, notif_type=7",
+      "record_group_key": "notif_data|unit_id=101601, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったよー！お宝も手に入って、最高にテンアゲって感じだし♪とりまチェックよろー！",
+      "source_sha256": "84401e397caefcec2aa35827e50bd67bb1a0348347d9d04ce9d2c4d0a97921d6",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101601,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8643718904b7000feaee9ce890d62e025193e91d4cfd482423aaa744b8caf432",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101601, notif_type=8",
+      "record_group_key": "notif_data|unit_id=101601, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーの繰り返し出発がしゅ〜りょ〜！ほーしゅー？もなんかいっぱいあるっぽいんですけどー！",
+      "source_sha256": "514db3af4038fe37b488e0e3b7d66ddc4cd8a772eb4577493f69f4dd396eed13",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101601,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05628fb6c3ab2147ad50d01c25dcf1d0395f5dc888f9cf9ffc65d28295a10bb5",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101701, notif_type=7",
+      "record_group_key": "notif_data|unit_id=101701, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったよ～！面白い物も拾ったし、キミにも見てほしいさ〜♪",
+      "source_sha256": "d7c32566b80f7bde296c7b80a9fa90ce92dd32a5f69f00d7cfe774a0a4d9368f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101701,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc6674eb3206ddc89bf8dbb34b319236ac4d6873e0cd54173d2d678ed69e21b8",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101701, notif_type=8",
+      "record_group_key": "notif_data|unit_id=101701, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったさ～！みんなで頑張ったから、ちゃんと確認してね〜？",
+      "source_sha256": "4f070089cd349e4dbcbe598bb9a94b9c5953b85044a64f8a95e794c1922e3095",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101701,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e851b0356536c116266e3184871ed6610c9bbe319bd114433fa9e0084e32fb0",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101801, notif_type=7",
+      "record_group_key": "notif_data|unit_id=101801, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが無事に終わったわ。お宝も手に入ったし、君にも見てほしいな♪",
+      "source_sha256": "925a79e71827b945498d7900957808245e6008a90f6f7c89a7a35a14c1dcc850",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101801,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ff79820f5f716ceea0ca9be1b8414ca1b94032dcab90e0c5f25a20543d73af0",
+      "source_table": "notif_data",
+      "record_key": "unit_id=101801, notif_type=8",
+      "record_group_key": "notif_data|unit_id=101801, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったわ。予習復習も繰り返しが大事なのよ？忘れないでね♪",
+      "source_sha256": "0f919950d9d6f7daa0cfd1b43f43cede9129180d7e344dd50b5bfd429657fd06",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101801,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f96eeef9a791b016c02af0aa71cc5b4a3ccc83a0902afd97e6e61139e2844cb5",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102001, notif_type=7",
+      "record_group_key": "notif_data|unit_id=102001, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったよ！ミミ、がんばって宝物拾ってきたから、見に来て～♪",
+      "source_sha256": "7e4293f73accf2cac1306fc423f13c0f7b1e62c1a9b43cf0594587c6f7d0d30e",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102001,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "386d0dca7abd2c59d0f7e564c469e596e4298f805c896a41b0625a3e7f384301",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102001, notif_type=8",
+      "record_group_key": "notif_data|unit_id=102001, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーの…くりかえししゅっぱつ？が終わったよ！ミミの拾ってきた宝物、見てほしいな♪",
+      "source_sha256": "f8bb01c5c3ec1e45f79aa2b03a77fe95ce6a67e06e704568e0930568ec42b68a",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102001,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1331b4c358979c578a91b2c9471e483aea89cc5405c834dd85aabc42c0b0b0fa",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102101, notif_type=7",
+      "record_group_key": "notif_data|unit_id=102101, notif_type=7",
+      "field_path": "comment",
+      "jp": "ア、アドベンチャーが終わりました…宝物も拾えたので、お兄ちゃんも確認してください…♪",
+      "source_sha256": "8b4bfcc2faad5fde083367dbf582314d6be7c0bb34fb00fbb3bcd9fc8d322f5e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102101,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "389e08a82b7650f9fbafdd2c7548cbcd6ad764b7904643cca9fc43675bf6b153",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102101, notif_type=8",
+      "record_group_key": "notif_data|unit_id=102101, notif_type=8",
+      "field_path": "comment",
+      "jp": "ア、アドベンチャーの繰り返し出発が終わりました…クルミも宝物探し、頑張ってきましたよ…お兄ちゃん♪",
+      "source_sha256": "8c004b49df04e3c399eba7a80a1a44f5f6735cc73e9f4661bedfa93a2712d941",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102101,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e705203fea9eadf0a94fd972b5003cec2e8e1b591d436b939fa644bfd77de02",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102201, notif_type=7",
+      "record_group_key": "notif_data|unit_id=102201, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったわよ！お宝の確認が終わったら、新しいボードゲームで遊んでみない？",
+      "source_sha256": "e18c05fbdd5ef50ebb0c38efdb7b8645d3dab6ff34ffb1d1755e6bdbc60e770b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102201,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d30ad1506aad677244ca90706587052881e12d2df2e1116022d7ccd3bf7501d",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102201, notif_type=8",
+      "record_group_key": "notif_data|unit_id=102201, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーの繰り返し出発が終わったわよ！面白そうなものも手に入ったし、アンタも見てくれる？",
+      "source_sha256": "827ec6bafd844771eb484a46ac920b9d89afcde6ae0737f9850295491e7e3516",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102201,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "495f9c457b30936919f3914495a189de6da348a1dcef3b1661c9eaf63ea64a33",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102301, notif_type=7",
+      "record_group_key": "notif_data|unit_id=102301, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャー、終わったよ！ほらほら、お兄ちゃんもお宝を確認しようよ♪",
+      "source_sha256": "83e3c49a96bdbf525724f1a955cf229064a840bfe9e9ad3a15526de76c292872",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102301,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a898cbb2bc6428aa80bbbedad32266eb99d08b9dd73448e14c7185792cb1d0be",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102301, notif_type=8",
+      "record_group_key": "notif_data|unit_id=102301, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーの繰り返し出発が終わったよ！ぷうきちと一緒にがんばったから、お宝にも期待してね♪",
+      "source_sha256": "9d48ededa1d346c18ca27d7e3e10293f13268f99dfd2d78665bd2088d68d1781",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102301,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d1ea8561a79cdc6d53ac7a06af2cfdaebcbbb0446d2771b9ca7d42f70115428",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102501, notif_type=7",
+      "record_group_key": "notif_data|unit_id=102501, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わりましたよ～。帰り道、お宝につまずいて転んじゃいましたけど…",
+      "source_sha256": "848edfde2490be52bd20a8e1973a4fdd3c1100bc9b1b3de98266352ea130b9b2",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102501,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4a16c4b40189ab40fece16aaa9f1b34e8d078f0098fc5d12109a00265c27b76",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102501, notif_type=8",
+      "record_group_key": "notif_data|unit_id=102501, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーの繰り返し出発が終わりました～。みなさんと頑張ってきましたから、報酬を確認してくださいね？",
+      "source_sha256": "40493e15c39caa95b19b79729b20eada1401087f4326632b2b8da703aae0c372",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102501,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb74522d732b0de39d285a74ecc2436c0c7fb037e60d8005d17e2c02dc055823",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102601, notif_type=7",
+      "record_group_key": "notif_data|unit_id=102601, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャー、しゅ～りょ～…いやー、しんどかったよ～。お宝も持って帰ってきたし、もう寝かせて…",
+      "source_sha256": "79162088013ee1e10bccb2837e69d604126f6ab5a742e8d53353e47c9b4a5466",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102601,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48afbb00b4a3e8675002d8991d2627bed29dfe7b819f18531ddeca3abd5d06b9",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102601, notif_type=8",
+      "record_group_key": "notif_data|unit_id=102601, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーの繰り返し出発、終わったよ～…もうヘロヘロだから、早く報酬の確認しちゃってよね～？",
+      "source_sha256": "78b834114dc4a21076ca6525d890d9cb42534779b2533de04353bd4012e891f8",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102601,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "702073f2781494c6b0beb279f3ccca180e3d0c47527e6cf6bfe0c97c3c97d6ef",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102701, notif_type=7",
+      "record_group_key": "notif_data|unit_id=102701, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーを終わらせてきました…お宝はさておき、これであなた様のおそばにいられますわ…クスクス♪",
+      "source_sha256": "e82fec0668b02afd973d3ce2b4e766fc62ced86b4625e02cc75aacdf04f4eef4",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102701,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a456cf5fd3a877dfa2a66c765e34bd6b9ba8ae4a9f079ff483e01a25604a9b5a",
+      "source_table": "notif_data",
+      "record_key": "unit_id=102701, notif_type=8",
+      "record_group_key": "notif_data|unit_id=102701, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーの繰り返し出発を終わらせてきました…あなた様への贈り物も、手に入りましたから…クスクス♪",
+      "source_sha256": "286a128ce664acb5b8dc02581b75969592cd0672f4e3cd0208af77922a12dcdb",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102701,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Tamaki_(Summer)_107901_p01_g0002_bada727f4cc8",
+  "generation_id": "g0002",
+  "binding_sha256": "bada727f4cc82d691fed95047e5737a6e7829b4efbd81f3b880ca8f0cd6797ff",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 107901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "3fc1f694cf0d1ad6f2301ef6bb6785b86088e9c18677ed9c9f3fa35c641dec77",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1079001",
+      "record_group_key": "skill_data|skill_id=1079001",
+      "field_path": "description",
+      "jp": "前方範囲内のランダムな敵に物理大ダメージを与え、物理防御力を短時間小ダウンさせる。これを４回行う。",
+      "source_sha256": "6579172ef0edacd499620d66092d62228416e91c7aebfdba15a11f482d4b151c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1079001,
+        "name": "ねこねこサマーレイブ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（サマー）",
+        "unit_name_en": "Tamaki (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Kitty-Cat Summer Rave"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a13f2ce15888254b3a692c4251e9c3184aff0da23cae1763b5d61b40ce4d34de",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1079002",
+      "record_group_key": "skill_data|skill_id=1079002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラのＴＰを中ダウン、物理攻撃力を大ダウンさせ、自分のＴＰを大回復する。",
+      "source_sha256": "e8158264b63404ddb7d9cea39c0d65090cda87ed1e6f7b67ed8ff0ebbbe1c132",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1079002,
+        "name": "サマービーチアブソーブ",
+        "skill_type": 1,
+        "skill_cast_time": 0.5,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（サマー）",
+        "unit_name_en": "Tamaki (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Summer Sun Absorption"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "32c60fc4eebc415d33008e5263c4a7742d5ac755e4853b7bcb2cc6df8bca3610",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1079003",
+      "record_group_key": "skill_data|skill_id=1079003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を中アップ、行動速度を大アップする。",
+      "source_sha256": "64f5a340feead3cacd5bcc202f26b26ddcd778fe3c4bb0e4f552d3530adabcf8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1079003,
+        "name": "アイスブレイク",
+        "skill_type": 1,
+        "skill_cast_time": 1.1,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（サマー）",
+        "unit_name_en": "Tamaki (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Ice Breaker"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9b07cadf40c1d747762fabd004c735ed6292e2c7b85dc5cdc41617a72df4fc1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1079012",
+      "record_group_key": "skill_data|skill_id=1079012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラのＴＰを中ダウン、物理攻撃力を大ダウンさせ、自分の物理攻撃力を特大アップ、ＴＰを大回復する。",
+      "source_sha256": "875f9dff255ec140180baba2dbab487fc1aca809611f526bcd1cdf87dd8bf777",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1079012,
+        "name": "サマービーチアブソーブ+",
+        "skill_type": 1,
+        "skill_cast_time": 0.5,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（サマー）",
+        "unit_name_en": "Tamaki (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Summer Sun Absorption+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b271ab9ba2575cdc2f31785cb9547fabd4636a237b708b92cd8aa1bc0b08b3a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1079013",
+      "record_group_key": "skill_data|skill_id=1079013",
+      "field_path": "name",
+      "jp": "アイスブレイク+",
+      "source_sha256": "0288a1becc07e5e28b7235ea47ccf0dd3a137ad32aeafc4cfec547ebb67f0d2f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1079013,
+        "skill_type": 1,
+        "skill_cast_time": 1.1,
+        "unit_name_jp": "タマキ（サマー）",
+        "unit_name_en": "Tamaki (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Ice Breaker"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0438b783998131230b56aba8767c7b4aafda709ce6c1b86a2c07eea5f3a0fc0f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1079013",
+      "record_group_key": "skill_data|skill_id=1079013",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップ、行動速度を大アップする。",
+      "source_sha256": "98aef34ca5f3951542919f70d8ea5132ba8fac809821fbd3f7c7ec8123964521",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1079013,
+        "name": "アイスブレイク+",
+        "skill_type": 1,
+        "skill_cast_time": 1.1,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（サマー）",
+        "unit_name_en": "Tamaki (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b023182b36563083c6b016096a506fafc2a29393fa3217ced1b86fa23151ce22",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1079022",
+      "record_group_key": "skill_data|skill_id=1079022",
+      "field_path": "name",
+      "jp": "サマービーチアブソーブ++",
+      "source_sha256": "4ca3124ecd54e16d2cd6d1f6880e56fee1cfaf49ad5dc929b4d65c44774598bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1079022,
+        "skill_type": 1,
+        "skill_cast_time": 0.5,
+        "unit_name_jp": "タマキ（サマー）",
+        "unit_name_en": "Tamaki (Summer)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Summer Sun Absorption+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2aeb81a9b526c9aa8c4d991581b71b53f47021303273670aa9f87906a1034931",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1079022",
+      "record_group_key": "skill_data|skill_id=1079022",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、ＴＰを中ダウン、物理攻撃力を大ダウンさせ、自分の物理攻撃力を特大アップ、ＴＰを大回復する。",
+      "source_sha256": "599a17dbab1270c43ec48c66cf4c155373171272b5469ac53d142f59336f44c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1079022,
+        "name": "サマービーチアブソーブ++",
+        "skill_type": 1,
+        "skill_cast_time": 0.5,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（サマー）",
+        "unit_name_en": "Tamaki (Summer)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Precia_(Valkyria)_139701_p01_g0003_bfa5bdba7a1e",
+  "generation_id": "g0003",
+  "binding_sha256": "bfa5bdba7a1ee988f54b59f8405c6dc29680648a10a4723aee15d280684443e2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 139701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "65d608b9acb8e923b3830f3a5876174ae594ce382481a256fd8a27c9ca99ca54",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1397001",
+      "record_group_key": "skill_data|skill_id=1397001",
+      "field_path": "name",
+      "jp": "シャイン・エンゲージ -祝杖-",
+      "source_sha256": "462845d403ee6d3bfcb25585be4fcf88ffee900c33de0ead1b15c6c7159ab558",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1397001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "プレシア（ヴァルキュリア）",
+        "unit_name_en": "Precia (Valkyria)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "07bbb0a93a4e02f99cbb6f7adcc4025a709776a63f38a2e2cf71acb07b2b98b5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1397001",
+      "record_group_key": "skill_data|skill_id=1397001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、聖浄の光状態にする。味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップさせる。発動時既に、目の前の敵１キャラが継続ダメージ状態だった場合、さらに追加で味方全体の魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップさせ、このスキルのダメージは必ずクリティカルする。",
+      "source_sha256": "ae825ae799f4ad5756b2921f9637da831a4e61f9e9f41dc21e6cb9cddacdc214",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1397001,
+        "name": "シャイン・エンゲージ -祝杖-",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "プレシア（ヴァルキュリア）",
+        "unit_name_en": "Precia (Valkyria)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d59c0a78aca419278fed1f7981195289caf17d6afdafb0685beedd59368797f3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1397002",
+      "record_group_key": "skill_data|skill_id=1397002",
+      "field_path": "name",
+      "jp": "シュバイン・ガーベル",
+      "source_sha256": "975c45f17a7b1fe0c0115898d43a7a7e04c70bd55065542eacf69601bb722ca3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1397002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "プレシア（ヴァルキュリア）",
+        "unit_name_en": "Precia (Valkyria)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ebe1f72169a26b8889fae9fa8cbbe26276480c7cd980736c28a459db558df3e2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1397002",
+      "record_group_key": "skill_data|skill_id=1397002",
+      "field_path": "description",
+      "jp": "自分に【戦乙女の聖槍・義】（上限６）を１個付与する。目の前の敵１キャラに魔法大ダメージを与え、味方全体の魔法クリティカルを大アップ、魔法クリティカルダメージを小アップさせる。目の前の敵１キャラが継続ダメージ状態だった場合、さらに追加で味方全体の魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップさせ、このスキルのダメージは必ずクリティカルする。",
+      "source_sha256": "a4dc2fe4c2cc61128c24c3b4b606e505431a378ae1fbd8cc4be5cacbe78c092a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1397002,
+        "name": "シュバイン・ガーベル",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "プレシア（ヴァルキュリア）",
+        "unit_name_en": "Precia (Valkyria)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c66eccbaa868e5ed332a79926c2a27dfb1c538621e3f0c05f165a77c81abc4a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1397003",
+      "record_group_key": "skill_data|skill_id=1397003",
+      "field_path": "name",
+      "jp": "おいしいおいのり・おかわり",
+      "source_sha256": "65cfc2528aaf06823ad2925845383ffe7593255767213ad6c64f8a64cd6f2582",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1397003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "プレシア（ヴァルキュリア）",
+        "unit_name_en": "Precia (Valkyria)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66458ffe87b6fb46d1fabe3ee35febda03927c6cd7eba69b364024adff9c9707",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1397003",
+      "record_group_key": "skill_data|skill_id=1397003",
+      "field_path": "description",
+      "jp": "光属性の味方の数に応じて、自分に【戦乙女の聖槍・義】を付与する。味方全体の魔法クリティカルを大アップ、ＨＰを中回復、ＴＰを小回復させる。",
+      "source_sha256": "e78e0d8912c3b8df9220545ab36dc621e11eb1da02afd884bbc4c19b43555bd5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1397003,
+        "name": "おいしいおいのり・おかわり",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "プレシア（ヴァルキュリア）",
+        "unit_name_en": "Precia (Valkyria)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23bb90a6d6b299ef8a30c432d53c1e902d0881d09cf592997a9cb6ea41d2216e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1397101",
+      "record_group_key": "skill_data|skill_id=1397101",
+      "field_path": "name",
+      "jp": "勧善の戦乙女",
+      "source_sha256": "7d4cd1ff21306c96a6db547d97714b2fa844ab1171fabd86fd769287778f87af",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1397101,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "プレシア（ヴァルキュリア）",
+        "unit_name_en": "Precia (Valkyria)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2f3cd0f6f5de6f9a9ecd952104c34a60bd535d72709bf1dc47b1fb27c1df506",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1397101",
+      "record_group_key": "skill_data|skill_id=1397101",
+      "field_path": "description",
+      "jp": "【戦乙女の聖槍・義】が２個以上の場合、目の前の敵１キャラが継続ダメージ状態になるたびに、その敵に魔法大ダメージを与え、魔法防御力を小ダウンさせ、【戦乙女の聖槍・義】を２個消費する。このスキルのダメージは必ずクリティカルする。",
+      "source_sha256": "fd2d55668ee547c6736c1b48916d9f1136b84ff9bd3cfa4de98c94ce94eb3d89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1397101,
+        "name": "勧善の戦乙女",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "プレシア（ヴァルキュリア）",
+        "unit_name_en": "Precia (Valkyria)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a25d559c4fe8b6969c9a193e59ac96c40874c677afafe0032fe83f478469c35",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1397501",
+      "record_group_key": "skill_data|skill_id=1397501",
+      "field_path": "name",
+      "jp": "ヴァルキュリアモード（P）",
+      "source_sha256": "9e3bb174d7c7c48ed20b9c31100696adb2639fd49833ac13c78c9271ec5b0060",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1397501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "プレシア（ヴァルキュリア）",
+        "unit_name_en": "Precia (Valkyria)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "905b43a460d3ac25c628d79796ae5abae793dd7383b8207b5bba93c29afc83fd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1397511",
+      "record_group_key": "skill_data|skill_id=1397511",
+      "field_path": "name",
+      "jp": "ヴァルキュリアモード（P）+",
+      "source_sha256": "996d2b00fdac18598357cea44e3c748409eae0be6f8d8a21b2fe04914db0c425",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1397511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "プレシア（ヴァルキュリア）",
+        "unit_name_en": "Precia (Valkyria)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

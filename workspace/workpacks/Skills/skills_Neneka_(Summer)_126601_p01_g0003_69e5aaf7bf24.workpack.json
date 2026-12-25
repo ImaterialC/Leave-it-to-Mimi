@@ -1,0 +1,314 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Neneka_(Summer)_126601_p01_g0003_69e5aaf7bf24",
+  "generation_id": "g0003",
+  "binding_sha256": "69e5aaf7bf2488ec26854533e5996ef273a71f78590c7d7b53f565fa43976668",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 126601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "2b3634bbe5231f102c1f265015c1f9731d8911afabea61e8d55996b51629c190",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1266001",
+      "record_group_key": "skill_data|skill_id=1266001",
+      "field_path": "name",
+      "jp": "シークレットフロート",
+      "source_sha256": "b58e0b4bd1b143eba8ad5e6081911f576558fbe9a15ae14d38f1bba801c437be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1266001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネネカ（サマー）",
+        "unit_name_en": "Neneka (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5dd09b11c750b20ac922057c9a7d59774c0fb69286b82cec4e0dd0a483439473",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1266001",
+      "record_group_key": "skill_data|skill_id=1266001",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い味方を中心とした範囲内の味方の魔法攻撃力を大アップさせ、目の前の敵１キャラに魔法大ダメージを与え、最も魔法攻撃力が高い味方の魔法攻撃力をもとにした魔法大ダメージを与える。",
+      "source_sha256": "db7c318b891104741862007836a9a0eb947c7f225204f6dfa8d247f378f49ac4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1266001,
+        "name": "シークレットフロート",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（サマー）",
+        "unit_name_en": "Neneka (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ada4c2a030b760aa1b6c26b13cd266ee584f4142f7a2a3472c27796920dbeca",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1266002",
+      "record_group_key": "skill_data|skill_id=1266002",
+      "field_path": "name",
+      "jp": "ブルーシーブリーズ",
+      "source_sha256": "78dc9edb0adaca07ac379c7eddda299877957408f249d1ba7ba3f8365f594e4d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1266002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ネネカ（サマー）",
+        "unit_name_en": "Neneka (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8709f4d204eebaf82baf564febfedfc53ea11e136aee2c53aab62d09fa49f6f2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1266002",
+      "record_group_key": "skill_data|skill_id=1266002",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い味方を中心とした範囲内の味方の魔法攻撃力を大アップ、ＴＰ上昇を小アップさせ、ＨＰとＴＰを小回復させるフィールドを展開する。",
+      "source_sha256": "dd4eab8123c7f5009681c4ab3e1b8af5eb459c5cd23f0b261ae94afafad4bd61",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1266002,
+        "name": "ブルーシーブリーズ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（サマー）",
+        "unit_name_en": "Neneka (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "844afe575f2683bfdae49f507efd65d157e1d17cf656918e4eb18be7ccec9988",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1266003",
+      "record_group_key": "skill_data|skill_id=1266003",
+      "field_path": "name",
+      "jp": "スパークルミラー",
+      "source_sha256": "95f126f8c81dc9e66ca5dee9b48dee63efb48c192cfbf9c040d528b0ade5c1b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1266003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ネネカ（サマー）",
+        "unit_name_en": "Neneka (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a21d53fc921e5ac65397a8bb65a491ed6b2958fbb280d1f4a91fb90c94344a76",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1266003",
+      "record_group_key": "skill_data|skill_id=1266003",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い味方を中心とした範囲内の味方の魔法攻撃力を大アップ、魔法クリティカルダメージを小アップ、物理防御力を中アップさせ、物理無効バリアを展開する。",
+      "source_sha256": "b2623dfacc37360c4804b99358866c40d6d53bf62fe6e48a54dcea16399a0295",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1266003,
+        "name": "スパークルミラー",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（サマー）",
+        "unit_name_en": "Neneka (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a158f0a781c40d6cb0ba824d21530f0b92615125f543265a80dc87245a672cf9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1266012",
+      "record_group_key": "skill_data|skill_id=1266012",
+      "field_path": "name",
+      "jp": "ブルーシーブリーズ+",
+      "source_sha256": "c72b6f8f0560eaee5b17e1890910fdbdf03c98b2ab4c48c0e37ea11cafc1b6f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1266012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ネネカ（サマー）",
+        "unit_name_en": "Neneka (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "112bbcee3cdbf7ce31880d47562ea6955149ec8415e81516af0b3675e9af2686",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1266012",
+      "record_group_key": "skill_data|skill_id=1266012",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い味方を中心とした範囲内の味方の魔法攻撃力を大アップ、ＴＰ上昇を小アップさせ、ＨＰとＴＰを小回復させるフィールドを展開する。最も魔法攻撃力が高い味方の魔法攻撃力に応じて、魔法攻撃力のアップ量が最大３倍まで増加する。",
+      "source_sha256": "d773c57da26674684e687b87e6d2d93d349734f8ea304abbe49bd2dc8f3c453f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1266012,
+        "name": "ブルーシーブリーズ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（サマー）",
+        "unit_name_en": "Neneka (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6d7928a04c26898de19b29591df1f05ca42793822e8a9e46bebc11b13f6bdf5e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1266501",
+      "record_group_key": "skill_data|skill_id=1266501",
+      "field_path": "name",
+      "jp": "サマーナイトミラージュ",
+      "source_sha256": "0e1603b5204748b9540abc78ad90be465fec78ce7fdbc593bdbe857659bd79d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1266501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネネカ（サマー）",
+        "unit_name_en": "Neneka (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9be49f7875ace46d4e76830a360ba95ded95b9f3ff0c0f9b1c6616d3239fe8e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1266511",
+      "record_group_key": "skill_data|skill_id=1266511",
+      "field_path": "name",
+      "jp": "サマーナイトミラージュ+",
+      "source_sha256": "40fae3f49c2fd83d8c68820b592960ba8ef4528964b06cf20b6fce0f79e4dbf6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1266511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネネカ（サマー）",
+        "unit_name_en": "Neneka (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9632cb34f1836130b7fe9997ca23dd202ecc83c09cca7bd2681249bea8911a5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1266511",
+      "record_group_key": "skill_data|skill_id=1266511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の魔法攻撃力を中アップ、魔法クリティカルを小アップする。",
+      "source_sha256": "e152ad99154f23c0f588bde2c10a9a0db014d69f79478428ed400f79039b12e1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1266511,
+        "name": "サマーナイトミラージュ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（サマー）",
+        "unit_name_en": "Neneka (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

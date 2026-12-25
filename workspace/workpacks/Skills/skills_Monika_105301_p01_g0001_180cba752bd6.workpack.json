@@ -1,0 +1,138 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Monika_105301_p01_g0001_180cba752bd6",
+  "generation_id": "g0001",
+  "binding_sha256": "180cba752bd6bb0a1a9bd6fa2dd0e6ba717c35145dececbffec348cb030a190b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 105301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "2d574c925fafe9e6600afa32a56c12d11f88e45d42abb19a956ec43ac95688cc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1053002",
+      "record_group_key": "skill_data|skill_id=1053002",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を小アップ、行動速度を大アップさせる。",
+      "source_sha256": "6942a3439c3d0fe77f6a5bfbd4da7646f9f8cd982960c176cc0dc80cb81e1fc3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1053002,
+        "name": "フリューゲルエール",
+        "skill_type": 1,
+        "skill_cast_time": 1.06,
+        "skill_area_width": 0,
+        "unit_name_jp": "モニカ",
+        "unit_name_en": "Monika",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Flügel Fanfare"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "38c7610c4879cd798c5873e92f561dd8bb4e162138f1a68be52fa2d72bb119b3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1053011",
+      "record_group_key": "skill_data|skill_id=1053011",
+      "field_path": "name",
+      "jp": "旋風雷閃撃鎖斬",
+      "source_sha256": "f01df34a7cfbebc04759b36ec61431d3ce8ded4d7ff6d498027321109afae5be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1053011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "モニカ",
+        "unit_name_en": "Monika",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fff8a59211adfadfc4b319468ef5de477824149a0947b443f696fa0eac9167ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1053011",
+      "record_group_key": "skill_data|skill_id=1053011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、スタンさせる。味方全体の物理・魔法攻撃力と行動速度を大アップさせる。",
+      "source_sha256": "b9b7dda108d4b2f1149c7387eecfb4832f424ba52f0270decd4868da22edabb9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1053011,
+        "name": "旋風雷閃撃鎖斬",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "モニカ",
+        "unit_name_en": "Monika",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91acb5548be80b658f5f0f04c90457ffa0e01399deeb28f3bb46c2f664e749dd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1053012",
+      "record_group_key": "skill_data|skill_id=1053012",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力と行動速度を大アップさせる。",
+      "source_sha256": "7d53bead17b27a9e1c58541c466f159b8036f6805712f1e2456c5921661d1e2e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1053012,
+        "name": "フリューゲルエール+",
+        "skill_type": 1,
+        "skill_cast_time": 1.06,
+        "skill_area_width": 0,
+        "unit_name_jp": "モニカ",
+        "unit_name_en": "Monika",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Flügel Fanfare+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

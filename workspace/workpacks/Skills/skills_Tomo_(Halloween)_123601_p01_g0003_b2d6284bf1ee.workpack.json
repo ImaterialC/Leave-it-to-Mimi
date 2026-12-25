@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Tomo_(Halloween)_123601_p01_g0003_b2d6284bf1ee",
+  "generation_id": "g0003",
+  "binding_sha256": "b2d6284bf1ee1a49a698ae25514c18598f455d717c4520aff4bf02a3586dd5fc",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 123601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "7a357eba52298a45c3d2bb38a73373bb4101b6972a459f30bb498b065ad09b60",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1236001",
+      "record_group_key": "skill_data|skill_id=1236001",
+      "field_path": "name",
+      "jp": "ミクマ流・夜廻連斬",
+      "source_sha256": "9c5c095a1fa0cdb5e8205e247f3b5884f7c575b2a866a86549c46f6748a3ebac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1236001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "トモ（ハロウィン）",
+        "unit_name_en": "Tomo (Halloween)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54266b054a22e40b82514ec656c7b41ec8f33b3d46187baa3f54ac50514de983",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1236001",
+      "record_group_key": "skill_data|skill_id=1236001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分と自分以外の最も物理攻撃力が高い味方の物理攻撃力を大アップさせる。自分の物理攻撃力に応じて、物理攻撃力のアップ量が最大７倍まで増加する。",
+      "source_sha256": "42cae9249ec9f693a63b5a0775f65a419bf51cc6ceea485e258e79580fcd0219",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1236001,
+        "name": "ミクマ流・夜廻連斬",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "トモ（ハロウィン）",
+        "unit_name_en": "Tomo (Halloween)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a21c32779e7e0599518f7f3dd4be0e72a2a5b8de071554666f39bcd378cff7f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1236002",
+      "record_group_key": "skill_data|skill_id=1236002",
+      "field_path": "name",
+      "jp": "ミクマ流剣術・捕狗",
+      "source_sha256": "0f7b4a9e0f9b5588f88a3e746466b827af0d31d97145705c8feb0d7ace3d673e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1236002,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "トモ（ハロウィン）",
+        "unit_name_en": "Tomo (Halloween)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a7658671eb8998c64ebc650d5f1555aaa96c4fabcb844c2caf2472554ad31de7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1236002",
+      "record_group_key": "skill_data|skill_id=1236002",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、目の前の敵１キャラに物理大ダメージを与える。自分のＴＰを小回復する。",
+      "source_sha256": "0c8e6d98f8e89ea751fdd166dd51dcbfa858ddfa8622b135c9264f29b9e51162",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1236002,
+        "name": "ミクマ流剣術・捕狗",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "トモ（ハロウィン）",
+        "unit_name_en": "Tomo (Halloween)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e871d49b8cb2476dafd9eb809639552147f68ccefb566ccd4e7f4b3e0d8923b2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1236003",
+      "record_group_key": "skill_data|skill_id=1236003",
+      "field_path": "name",
+      "jp": "ミクマ流・流転",
+      "source_sha256": "4636a981f9157741626bc33df311418e459e34a7e0cff205091e9ff981232427",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1236003,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "トモ（ハロウィン）",
+        "unit_name_en": "Tomo (Halloween)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c6b6cf01cf0ee392a4e633d8d8ff4d9d31df072e86eb16518c5cf5ed99808fc6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1236003",
+      "record_group_key": "skill_data|skill_id=1236003",
+      "field_path": "description",
+      "jp": "自分と自分以外の最も物理攻撃力が高い味方の物理攻撃力と物理クリティカルを特大アップさせる。",
+      "source_sha256": "646ccb9ef0c25be8788196b1ff501c3c459787c3e162865facb6ea22676f77ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1236003,
+        "name": "ミクマ流・流転",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "トモ（ハロウィン）",
+        "unit_name_en": "Tomo (Halloween)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a1c16d0d172a8db3d521ceddd9c1abb4c5adc6dc52238347b0e0f791fddf3956",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1236012",
+      "record_group_key": "skill_data|skill_id=1236012",
+      "field_path": "name",
+      "jp": "ミクマ流剣術・捕狗+",
+      "source_sha256": "af09652f64223ffe79940b6263b655a9ca8d2bfab28221c0e66af3581e7e827e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1236012,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "トモ（ハロウィン）",
+        "unit_name_en": "Tomo (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86fcc8b2a66d15863f5b98afc9cbfb59509dbf8b778fbb04e0f8fdc1ccb11d7f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1236012",
+      "record_group_key": "skill_data|skill_id=1236012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、目の前の敵１キャラに物理大ダメージを与え、受けるクリティカルダメージを小アップさせる。自分のＴＰを中回復する。",
+      "source_sha256": "63c7349c340a8b438a6479377e8dfcba505d0bc0305ba802aadc90c3ecc508eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1236012,
+        "name": "ミクマ流剣術・捕狗+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "トモ（ハロウィン）",
+        "unit_name_en": "Tomo (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7d1d7041126d2286d9262f8052182081eebf4f319ebb0dbf608bda5172c5b06",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1236501",
+      "record_group_key": "skill_data|skill_id=1236501",
+      "field_path": "name",
+      "jp": "千変万化・警邏の型",
+      "source_sha256": "f2b03dfc85f1c722a9d753a413d3cfb7162b1599758a2f42059fada7119ec42a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1236501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "トモ（ハロウィン）",
+        "unit_name_en": "Tomo (Halloween)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7b8b6cd84a97f452b57389cb67a88519be44168baccb47238681d0dd60f6078e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1236511",
+      "record_group_key": "skill_data|skill_id=1236511",
+      "field_path": "name",
+      "jp": "千変万化・警邏の型+",
+      "source_sha256": "1e24ccdecf174d8ce101c48571c945de6586e89e65983cbaae47b348fa464499",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1236511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "トモ（ハロウィン）",
+        "unit_name_en": "Tomo (Halloween)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Saren_(Gunner)_140701_p01_g0003_9023330404a5",
+  "generation_id": "g0003",
+  "binding_sha256": "9023330404a56891ecbd78e1e90f752c3061685cdbcc3f484de04fb8cacb87b5",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 140701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8da75b685b3a22f39b7113dcb9e763f83550ce6d9c2af43d21a2ed30d6e1cdec",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1407001",
+      "record_group_key": "skill_data|skill_id=1407001",
+      "field_path": "name",
+      "jp": "ナイトフォールストレイフ",
+      "source_sha256": "c76e0a493e2b4a5df6d4945aa8749a907d6714dd53d186433ce90a68f33df505",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1407001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン（ガンナー）",
+        "unit_name_en": "Saren (Gunner)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8993d1776e290f65b9cb7b581e19470d2849f7dc28646ace4fd3110f3bfa81ba",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1407001",
+      "record_group_key": "skill_data|skill_id=1407001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを２回与え、物理防御力を小ダウンさせる。発動時既に対象の弱体効果が７種類以上だった場合、物理防御力のダウン量が増加し、さらに受けるクリティカルダメージを小アップさせ、自分を中心とした範囲内の味方に物理無効バリアを展開する。",
+      "source_sha256": "aa4c9c2e5a081434b45b358cd3965317d43104a6e7cd607fe4aa1c9d2d2b967f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1407001,
+        "name": "ナイトフォールストレイフ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（ガンナー）",
+        "unit_name_en": "Saren (Gunner)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b5258ce896490cbfa877010088c987bf94f84de1937cd657291016ba7254e46",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1407002",
+      "record_group_key": "skill_data|skill_id=1407002",
+      "field_path": "name",
+      "jp": "ラピッドエレガント",
+      "source_sha256": "1a1cb903f78cca3fe9a78212c370be7e0ee1c83e9aac5c5038e6ad8eb94ad1e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1407002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "サレン（ガンナー）",
+        "unit_name_en": "Saren (Gunner)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30c9485e5ce88ab88b0a4bc83dbe2e92199c6e3ab04667640d4bb98f4b82d42d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1407002",
+      "record_group_key": "skill_data|skill_id=1407002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを２回与え、物理防御力を小ダウン、受けるクリティカルダメージを小アップさせる。発動時既に対象の弱体効果が７種類以上だった場合、物理防御力のダウン量が増加する。",
+      "source_sha256": "0c008c9da2cbf00fe7b033ae04008df23e0d8ee80f0c1aa7f74a889c4b1b8236",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1407002,
+        "name": "ラピッドエレガント",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（ガンナー）",
+        "unit_name_en": "Saren (Gunner)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2004a3d1df1f21573942540ceb0f1d0b0fb3958098d4d10c8c98164ce64bbca8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1407003",
+      "record_group_key": "skill_data|skill_id=1407003",
+      "field_path": "name",
+      "jp": "イルミネートフレア",
+      "source_sha256": "9b90523770a296d09536e10ca4726a526e7b45b8dde540220170d3d315583d2f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1407003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "サレン（ガンナー）",
+        "unit_name_en": "Saren (Gunner)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb3553bf91b4949b329d5e3d55c1b4a42077e35ffac6eb523db6bdb51c0f42c9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1407003",
+      "record_group_key": "skill_data|skill_id=1407003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラをスタンさせ、暗闇状態にし、物理攻撃力を大ダウンさせる。自分の物理攻撃力を大アップ、物理クリティカルダメージを小アップ、ＴＰを大回復する。発動時既に目の前の敵の弱体効果が７種類以上だった場合、物理攻撃力と物理クリティカルダメージのアップ量が増加し、さらに自分を中心とした範囲内の闇属性の味方のＴＰを小回復させる。",
+      "source_sha256": "3fa1780f41c29ac06abc7c1c366c1a654bd42a259cf72c7e6389203555364dbd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1407003,
+        "name": "イルミネートフレア",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（ガンナー）",
+        "unit_name_en": "Saren (Gunner)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a570835a9ce93e1921afaced2502b357f3a1e0aea05c94ff203c8930f5814939",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1407101",
+      "record_group_key": "skill_data|skill_id=1407101",
+      "field_path": "name",
+      "jp": "カウンタースナイプ",
+      "source_sha256": "f50b07ee54a8da96ca1065487e8d654245b219a5559e032bf6c58fe2320d679c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1407101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "サレン（ガンナー）",
+        "unit_name_en": "Saren (Gunner)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80dcc40e49a2f061ab5941663f32b34b3f75ec3b1533ff1462ffe96a57a60c19",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1407101",
+      "record_group_key": "skill_data|skill_id=1407101",
+      "field_path": "description",
+      "jp": "敵から攻撃を受けた時に発動し、その敵に物理中ダメージを与え、回避を大ダウンさせる。このスキルは必ずクリティカルし、発動後一定時間発動しない。",
+      "source_sha256": "076e198633b8a220c19d20355257763bf037d1df79e44cdbcf5cf62d3d00b61a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1407101,
+        "name": "カウンタースナイプ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（ガンナー）",
+        "unit_name_en": "Saren (Gunner)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2e1992a54b72c35d46d18d567d3435d9282c7d7633ee372ba188b3fa4d4d5a9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1407501",
+      "record_group_key": "skill_data|skill_id=1407501",
+      "field_path": "name",
+      "jp": "スピンコック",
+      "source_sha256": "069a6384e78dad72a385ca84e25437992de683e62f8f2df1b96216172a739db9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1407501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン（ガンナー）",
+        "unit_name_en": "Saren (Gunner)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a77b1f68460ad9064ce5089e2aadabe1017593a0913c542181e15c54d4ea251",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1407511",
+      "record_group_key": "skill_data|skill_id=1407511",
+      "field_path": "name",
+      "jp": "スピンコック+",
+      "source_sha256": "1e7e9cdfddcf4bbf9d09b4af7f173906805ed292a6c77c9a4821459b35b9817d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1407511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン（ガンナー）",
+        "unit_name_en": "Saren (Gunner)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

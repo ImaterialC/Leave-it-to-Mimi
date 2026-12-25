@@ -1,0 +1,81 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Monika_105301_p01_g0001_1f6bd550d9c3",
+  "generation_id": "g0001",
+  "binding_sha256": "1f6bd550d9c35caf1e1e947cf4ef2819325904f78bd2139eafee513d935ab13b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 105301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "dfbd74c0b1c3b1c739df2d6442b258d7502423191cb83287b478effe8a3faec3",
+      "source_table": "unit_background",
+      "record_key": "unit_id=105301",
+      "record_group_key": "unit_background|unit_id=105301",
+      "field_path": "unit_name",
+      "jp": "モニカ・ヴァイスヴィント",
+      "source_sha256": "47a14e4f8440c56b0283d1536ffd96476e89e91f9eba81c997c9c0d0825d2365",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105301,
+        "bg_id": 500140,
+        "unit_name_jp": "モニカ",
+        "unit_name_en": "Monika",
+        "sibling_en": {
+          "bg_name": "Prano Plains"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "49a3670f0e500c0fc905f22df1e370642a2cac2f44ca90deb82c4e7d9c3a2f73",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=105301",
+      "record_group_key": "unit_profile|unit_id=105301",
+      "field_path": "self_text",
+      "jp": "「白き翼」こと、ヴァイスフリューゲル…\nその名に恥じぬよう、天高く舞い、\n華麗に敵を倒してみせる！",
+      "source_sha256": "56c63c97a2c4055d15931e598b7c1170d800e94ffa593541922d761ea70af6bd",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105301,
+        "unit_name": "モニカ",
+        "guild": "ヴァイスフリューゲル　ランドソル支部",
+        "catch_copy": "見た目も中身もお子ちゃまな異国の軍人",
+        "unit_name_jp": "モニカ",
+        "unit_name_en": "Monika",
+        "sibling_en": {
+          "unit_name": "Monika",
+          "catch_copy": "A soldier from a foreign land who looks and acts like a child",
+          "voice": "Ayumi Tsuji",
+          "race": "humanfolk",
+          "favorite": "visiting candy stores",
+          "guild": "Weissflügel (Landosol Branch)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

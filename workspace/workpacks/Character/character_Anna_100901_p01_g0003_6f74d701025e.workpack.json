@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Anna_100901_p01_g0003_6f74d701025e",
+  "generation_id": "g0003",
+  "binding_sha256": "6f74d701025e2ae0a82eb4fb2685271790c1820a2eb0a93d477eb823d31a5974",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 100901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "527b05173233e1a2c14c19221c311b3a7c170731b5aa7ddf7201721a30c24a45",
+      "source_table": "unit_background",
+      "record_key": "unit_id=100901",
+      "record_group_key": "unit_background|unit_id=100901",
+      "field_path": "unit_name",
+      "jp": "柊杏奈",
+      "source_sha256": "95c605aba0a03d3c3ae215511282a557d12d59626f3ba841854ead892ee33363",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100901,
+        "bg_id": 500050,
+        "unit_name_jp": "アンナ",
+        "unit_name_en": "Anna",
+        "sibling_en": {
+          "bg_name": "Landosol - Restaurant"
+        }
+      },
+      "prior_en": "Anna Hiiragi",
+      "validation_errors": [
+        "fix_name: ambiguous or unknown name"
+      ],
+      "en": ""
+    }
+  ]
+}

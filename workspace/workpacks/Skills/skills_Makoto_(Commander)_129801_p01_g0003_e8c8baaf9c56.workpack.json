@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Makoto_(Commander)_129801_p01_g0003_e8c8baaf9c56",
+  "generation_id": "g0003",
+  "binding_sha256": "e8c8baaf9c56fea4b4d156ddcb3ffe2c752e86925a737ca76f81108d52d165a9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 129801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "0b0ed134204a9f525f2aa14449bad29f5d07f7a9452452e2568883ef56af46f5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1298001",
+      "record_group_key": "skill_data|skill_id=1298001",
+      "field_path": "name",
+      "jp": "ウルフェンラッシュレイド",
+      "source_sha256": "47fa1a5e899f7975c51981baae111089c8ff8e732b0cd5bb98d1c9adddfc645d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1298001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マコト（コマンダー）",
+        "unit_name_en": "Makoto (Commander)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35de7a43fdddd911ddd1e2c75d3b074111959ab307c07be4af884734c6f2a356",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1298001",
+      "record_group_key": "skill_data|skill_id=1298001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、物理攻撃力を大ダウン、物理防御力を小ダウンさせる。発動時既に対象が物理防御力ダウン状態だった場合、さらに追加で物理大ダメージを与える。",
+      "source_sha256": "3787994e7cd7ff79c6c0c9c60d92a363a2139670cef437e203781abb1b708528",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1298001,
+        "name": "ウルフェンラッシュレイド",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（コマンダー）",
+        "unit_name_en": "Makoto (Commander)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c7e0149ee5031d843ed1af381f2639531ff7366cfc976d605215e5bc42217c4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1298002",
+      "record_group_key": "skill_data|skill_id=1298002",
+      "field_path": "name",
+      "jp": "スピアヘッド",
+      "source_sha256": "1782bfbfccb79924261a4af306f3d5b1c9e7a4e8624bbec12b54f44fe590b7f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1298002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "マコト（コマンダー）",
+        "unit_name_en": "Makoto (Commander)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7177cd4dbbaabcc869846e3678a75ed881dd2b08856b39c1b37074cb42182de",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1298002",
+      "record_group_key": "skill_data|skill_id=1298002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせる。発動時既に対象が物理防御力ダウン状態だった場合、さらに追加で物理中ダメージを与える。",
+      "source_sha256": "ecd2d868fc6673cdaa2b5e21b76a946cccb6e98af8b4ee30cde6b08c7757cf28",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1298002,
+        "name": "スピアヘッド",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（コマンダー）",
+        "unit_name_en": "Makoto (Commander)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57a917a2fea2c776b4ffd6adc02ba20d9e2c9cceaad129ace49c5d358f30afc8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1298003",
+      "record_group_key": "skill_data|skill_id=1298003",
+      "field_path": "name",
+      "jp": "ウォリアーズコード",
+      "source_sha256": "758ddd79d3f59e6b6a2e46e798eed963448613064c55d290a8ec0130e823930e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1298003,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "マコト（コマンダー）",
+        "unit_name_en": "Makoto (Commander)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3aa34c8dc1ac87d858bc4939e0d20e97382043d69be55e469920a40d226d6080",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1298003",
+      "record_group_key": "skill_data|skill_id=1298003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを大アップし、ＴＰを特大回復させる。",
+      "source_sha256": "a4d20359cb379b5ea02a1bede57f8fc4d9b2a4ffb20bf06ea64e9870086f5fda",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1298003,
+        "name": "ウォリアーズコード",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（コマンダー）",
+        "unit_name_en": "Makoto (Commander)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e777f0595f82a566488c4e5a60a1077c879b03932c25eeea0fedc3c2a11f6271",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1298012",
+      "record_group_key": "skill_data|skill_id=1298012",
+      "field_path": "name",
+      "jp": "スピアヘッド+",
+      "source_sha256": "8ea2845d49051c5084b714bbe8d50803e4dc60fc3438692e5a1de85addd3e9f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1298012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "マコト（コマンダー）",
+        "unit_name_en": "Makoto (Commander)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "936c128604fbc25845ab49f8dc387ce9c685b10ef4152625fa8fb6da48fbae03",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1298012",
+      "record_group_key": "skill_data|skill_id=1298012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウン、受けるクリティカルダメージを小アップさせる。発動時既に対象が物理防御力ダウン状態だった場合、さらに追加で物理大ダメージを与える。",
+      "source_sha256": "89382c1779c6ebfb73cc18c2b32bc9ce01a83c3043a26a0862b87fa35782b008",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1298012,
+        "name": "スピアヘッド+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（コマンダー）",
+        "unit_name_en": "Makoto (Commander)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2177c88239ceb579e82ff5ae942f8eee196539036c0492108846542333101e33",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1298501",
+      "record_group_key": "skill_data|skill_id=1298501",
+      "field_path": "name",
+      "jp": "騎士狼の教え",
+      "source_sha256": "a9e7cd0e8e5e22363c9e6a4c2ba578b62e627a3f55d16cce94c973f3840ad96c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1298501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マコト（コマンダー）",
+        "unit_name_en": "Makoto (Commander)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db13d146122ac9dd86de0fc0af4edc0b57ad3e26981fde6d75f0124a9dd5aaa0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1298511",
+      "record_group_key": "skill_data|skill_id=1298511",
+      "field_path": "name",
+      "jp": "騎士狼の教え+",
+      "source_sha256": "361997d23211db6af92c48bb63f4759ee3a4c17c20329d644c4b62b9411520fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1298511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マコト（コマンダー）",
+        "unit_name_en": "Makoto (Commander)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

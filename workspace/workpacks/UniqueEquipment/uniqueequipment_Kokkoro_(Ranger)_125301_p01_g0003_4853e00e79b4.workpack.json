@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Kokkoro_(Ranger)_125301_p01_g0003_4853e00e79b4",
+  "generation_id": "g0003",
+  "binding_sha256": "4853e00e79b48fe5d785ee2c3b692f37240db157f865be2fb0ed067fdda729f1",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 125301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "ab4c4d2ac1f25ae942ac55a42a65878136dadb1f095c64a25cbe0d1d9ef201a9",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132531",
+      "record_group_key": "unique_equipment_data|equipment_id=132531",
+      "field_path": "equipment_name",
+      "jp": "わんわんの主さま",
+      "source_sha256": "191dd35ff03236f079cecfe38e38b43be37b5c263c663b104cb4de88eb37f1b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132531,
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d07496df20ba006ff855cad296a115bae6f8567706707d40aa0676d90ab080b6",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132531",
+      "record_group_key": "unique_equipment_data|equipment_id=132531",
+      "field_path": "description",
+      "jp": "見事レンジャーとなったコッコロの\n可愛い相棒。小さいながらも鼻が\n利き、レンジャーとして飼い主で\nあるコッコロを助ける優しき子犬。",
+      "source_sha256": "6dcae4513f2c9457640bfdc07d0200c31e8cfd17f99df00282c31239d7837827",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132531,
+        "equipment_name": "わんわんの主さま",
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

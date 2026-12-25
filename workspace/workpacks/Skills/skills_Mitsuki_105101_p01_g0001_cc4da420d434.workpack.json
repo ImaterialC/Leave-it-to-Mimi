@@ -1,0 +1,251 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Mitsuki_105101_p01_g0001_cc4da420d434",
+  "generation_id": "g0001",
+  "binding_sha256": "cc4da420d434808f4f3201598d3d6b7270ce77cc1b95bf55958c1d20e743992a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 105101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "f47b0f9b616a0de08e12f5ef8f20afc32ccf1669d9dac2667ef1a1739a7e1492",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1051001",
+      "record_group_key": "skill_data|skill_id=1051001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、自分のＨＰを小回復する。範囲内の敵の数に応じて、ＨＰの回復倍率が最大３倍まで増加する。",
+      "source_sha256": "eb53e7c1e5e76a2690b19e3bf33a162cba15d98dcd4c975dfacb143a72431471",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1051001,
+        "name": "ブラッディローズ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミツキ",
+        "unit_name_en": "Mitsuki",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Bloody Rose"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34100e670da58b26e2ccdae2d7d4617b34e587360ce8ac2446c9b07b93cdc3c9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1051002",
+      "record_group_key": "skill_data|skill_id=1051002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵を呪い状態にする。",
+      "source_sha256": "8ddf1abd1c420e65c55e4997572348b6f32158bc69ed25e416ce0cbf434e6704",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1051002,
+        "name": "カースブルーム",
+        "skill_type": 1,
+        "skill_cast_time": 1.41,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミツキ",
+        "unit_name_en": "Mitsuki",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Cursed Bloom"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bff4829c1b18f4247285a9c416e4755e4272659b71936677672f681baae22973",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1051003",
+      "record_group_key": "skill_data|skill_id=1051003",
+      "field_path": "description",
+      "jp": "前から２番目の敵を中心に物理ダメージフィールドと物理防御力を大ダウンさせるフィールドを展開する。",
+      "source_sha256": "1c7b1fb6887279da3aaf88abaf0b2cf689e05396cd87371df841f8643b7e0f4b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1051003,
+        "name": "ローズフィールド",
+        "skill_type": 1,
+        "skill_cast_time": 0.28,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミツキ",
+        "unit_name_en": "Mitsuki",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Field of Thorns"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "02bbe436657673e16d99db589afda86a4dd9967b9df32aef258a47b2aba4aee5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1051011",
+      "record_group_key": "skill_data|skill_id=1051011",
+      "field_path": "name",
+      "jp": "ブルータルローズ",
+      "source_sha256": "0280458cec54f01e7f04e9b0cce18387d04021f37b81b344f807bca7bdaa506e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1051011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミツキ",
+        "unit_name_en": "Mitsuki",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9e44bf09a795b2ed1a380efcb14bf1f5d1568bcd5fb7037f40d2a8078636490",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1051011",
+      "record_group_key": "skill_data|skill_id=1051011",
+      "field_path": "description",
+      "jp": "前方の敵の物理防御力を大ダウン、受けるクリティカルダメージを小アップさせ、物理大ダメージを与える。自分の物理攻撃力を大アップし、ＨＰを小回復する。範囲内の敵の数に応じて、ＨＰの回復倍率が最大３倍まで増加する。",
+      "source_sha256": "1ad64483afac2d04123e9f5cf048725baf890ca989007519d96a8904ac9b16ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1051011,
+        "name": "ブルータルローズ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミツキ",
+        "unit_name_en": "Mitsuki",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3f3f760978d281a7e57e07f66a51f59ef126c3f429510f7b8e4e124f0cc94d2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1051012",
+      "record_group_key": "skill_data|skill_id=1051012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵を呪い状態にし、行動速度を小ダウンさせる。",
+      "source_sha256": "3857cc9fe290ec62a13076c6bb6d17cd2468799be52f482d7fde34b0cd74b24a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1051012,
+        "name": "カースブルーム+",
+        "skill_type": 1,
+        "skill_cast_time": 1.41,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミツキ",
+        "unit_name_en": "Mitsuki",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Cursed Bloom+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d4f976778b3c23a0d8aa03d3f6efc234951a41d4b16a72e1c7a50837959c26c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1051022",
+      "record_group_key": "skill_data|skill_id=1051022",
+      "field_path": "name",
+      "jp": "カースブルーム++",
+      "source_sha256": "b0c728a9202709ee8ea83223f2f31dad61f5609cb9465f342f297090a9e9d9f6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1051022,
+        "skill_type": 1,
+        "skill_cast_time": 1.41,
+        "unit_name_jp": "ミツキ",
+        "unit_name_en": "Mitsuki",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Cursed Bloom+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7885ee9fddb00b2e748aebf28e93577602b8aace38ecb87c9c7a9a63d8ddc6f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1051022",
+      "record_group_key": "skill_data|skill_id=1051022",
+      "field_path": "description",
+      "jp": "前方の敵を呪い状態と麻痺状態にし、物理・魔法攻撃力を大ダウン、物理防御力を小ダウン、行動速度を中ダウンさせる。自分のＴＰを中回復する。範囲内の敵の数に応じて、呪いのダメージとＴＰの回復量が最大３倍まで増加する。",
+      "source_sha256": "4227d2a4d7c41692e92337eee8c28dd03e6b8c689528a9fad65da902a95ba0b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1051022,
+        "name": "カースブルーム++",
+        "skill_type": 1,
+        "skill_cast_time": 1.41,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミツキ",
+        "unit_name_en": "Mitsuki",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

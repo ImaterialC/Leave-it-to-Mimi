@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "events_Events_p43_g0003_63674efb1255",
+  "generation_id": "g0003",
+  "binding_sha256": "63674efb1255b90f257e38d7983ce827a0f82be2eade0b8ef8c6d3df9aa6870c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Events",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "cfe17cb1f04711ee3f4a757fbc4028009e1e6cda710a3c6e690ebdea3f748c10",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001143",
+      "record_group_key": "hatsune_emblem_mission|99001143",
+      "field_path": "description",
+      "jp": "クイーンウタクラゲを1体倒そう（HARD限定）",
+      "source_sha256": "6cdb1b661686de326dec5f31a00cd210ef8d9ac3b8294bb36f563bc81e506b89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001143
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef835c72c81c778a226683f8e31ea7d7ac626ea925894a49ed9892c896cd8fc5",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001144",
+      "record_group_key": "hatsune_emblem_mission|99001144",
+      "field_path": "description",
+      "jp": "クイーンウタクラゲを1体倒そう（VERY HARD限定）",
+      "source_sha256": "6b01a3258fd41957b83982ed6a7f28aba2eeeebe20c14accae1bb8a6496db1cc",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001144
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7bbee0d33049ae0fd5a3622854da1f4d67b2b0701b2c2135f1c3536653b7e084",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001145",
+      "record_group_key": "hatsune_emblem_mission|99001145",
+      "field_path": "description",
+      "jp": "クイーンウタクラゲを1体倒そう（SPECIAL限定）",
+      "source_sha256": "48b4fd0c215e413e261edfd9efec8d269ca81d59e3ed3744ee3dbf450c2044cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001145
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab1dc6390be5358060e7d59e3cabe7d3033edd58736dc0829a2aac8b25c33405",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001146",
+      "record_group_key": "hatsune_emblem_mission|99001146",
+      "field_path": "description",
+      "jp": "グッズエリアでグッズ全体の50%獲得しよう",
+      "source_sha256": "837ef4c603b8b7d5c28c9f13d31025faecb8d9b06ae5f6b5a9c394bc0c7e1edb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001146
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4da3647fd89ced4da2be37ebe0c3ac60dc727a0153599b5d12a1445dc855ca21",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001147",
+      "record_group_key": "hatsune_emblem_mission|99001147",
+      "field_path": "description",
+      "jp": "グッズエリアで全種類のグッズを獲得しよう",
+      "source_sha256": "d53875c778de8145b2fd322b68e9df3e8e5f2715b1b06587ed159c818d1320ea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001147
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bdf4fc37fbdbb4ad39e38a118fee84bda744d1e55b31f4a904f726529be6cc23",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001148",
+      "record_group_key": "hatsune_emblem_mission|99001148",
+      "field_path": "description",
+      "jp": "ドクターギグルを1体倒そう（NORMAL限定）",
+      "source_sha256": "52e76e06e75af2659235dc104781ca3b30f392dbb29a706fbe778b25e95b8d83",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001148
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "656c802e90188ef20fbaaea16689d9be937124103d62766a0d266597a59a980e",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001149",
+      "record_group_key": "hatsune_emblem_mission|99001149",
+      "field_path": "description",
+      "jp": "ドクターギグルを1体倒そう（HARD限定）",
+      "source_sha256": "eaf455c75516437fd169d5d8e8f0c3eb1c4920293f7ebd04c271906ca3c90398",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001149
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60def352a64887dbad8a1232dc9236436b0a8c4b17b0f6453cab69d4c43820bd",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001150",
+      "record_group_key": "hatsune_emblem_mission|99001150",
+      "field_path": "description",
+      "jp": "ドクターギグルを1体倒そう（VERY HARD限定）",
+      "source_sha256": "e2f0da8787eeccfb485636f7febe55f06d998d3ce9c9f92b592686fd9ca04772",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001150
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b058d7eaba5ec9d73be67f680511d89d962935c8c09f77e123a571c217f4d055",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001151",
+      "record_group_key": "hatsune_emblem_mission|99001151",
+      "field_path": "description",
+      "jp": "ドクターギグルを1体倒そう（SPECIAL限定）",
+      "source_sha256": "a0cd3bdc8a7640d90ad2ee7e0329d99b89fc72b9be116371ab35116ff7c01db7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001151
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd5b0e7924be68c626d3cb86799fa0fb533c9dcea73dc8f79106c79a57983dda",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001152",
+      "record_group_key": "hatsune_emblem_mission|99001152",
+      "field_path": "description",
+      "jp": "哀暴のわたあめちゃんを1体倒そう（NORMAL限定）",
+      "source_sha256": "c290531216f6ef63852d067eaa81a8639d2c8dd479d2dafe7852427848c2e2a5",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001152
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "daed235c8c707a1bcd0b5b55e6d27f23481d850b63af04e2d03741f1b893f91c",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001153",
+      "record_group_key": "hatsune_emblem_mission|99001153",
+      "field_path": "description",
+      "jp": "哀暴のわたあめちゃんを1体倒そう（HARD限定）",
+      "source_sha256": "de04de3f6ed0def966c1a67b6964b8bdc19f3f61c0f44c156d753754ef8dc9b5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001153
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4dbc9fcf1eccf4bb8db38e2cddcf12e2d7f5477ef112e33825e9d66f2dc1bf2",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001154",
+      "record_group_key": "hatsune_emblem_mission|99001154",
+      "field_path": "description",
+      "jp": "哀暴のわたあめちゃんを1体倒そう（VERY HARD限定）",
+      "source_sha256": "576c734ed7ef49fa85ee6f8421dad9c0b24334b874ac7412ea0fd4c8db384788",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001154
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "173a2398ac3168e4d9e7f2cb63ab9d331e44f1a968ad6b71224a886adbed401e",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001155",
+      "record_group_key": "hatsune_emblem_mission|99001155",
+      "field_path": "description",
+      "jp": "哀暴のわたあめちゃんを1体倒そう（SPECIAL限定）",
+      "source_sha256": "becfc7a371928c6a5851f8c0c47089ee91f46a78e622feb95caae037415ede48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001155
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61c421560f7f22dbc9aa75fa6f60da3e33959db5a8c5ea5867b7b198ff947ee5",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001156",
+      "record_group_key": "hatsune_emblem_mission|99001156",
+      "field_path": "description",
+      "jp": "アンチビースト・トリニティを1体倒そう（NORMAL限定）",
+      "source_sha256": "b1a783bcd6b599f7f6e105e2dbeab65afd5dba952ec0df86a6924fd613666f7d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001156
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7431444ad3425f5fab4e99601680373d761df286600981679c48c0e64699d0dd",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001157",
+      "record_group_key": "hatsune_emblem_mission|99001157",
+      "field_path": "description",
+      "jp": "アンチビースト・トリニティを1体倒そう（HARD限定）",
+      "source_sha256": "88e3b46b8c43afa28472e19e9f7b6f6b575402d70b9bbb2848a177b5a3259736",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001157
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "662df25f04f14766af3dbc1a77a2d76d33e582e4e3222400de298277d001b2f7",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001158",
+      "record_group_key": "hatsune_emblem_mission|99001158",
+      "field_path": "description",
+      "jp": "アンチビースト・トリニティを1体倒そう（VERY HARD限定）",
+      "source_sha256": "1be9e48af0f8307276c1b9ff1ff9a82f7b85b0cedf60f894063e6cbd8130128f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001158
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97d2e20fd472bca75cfe02bbebc42b784e6c52ea989f0ec66f6160ac52f8f85f",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001159",
+      "record_group_key": "hatsune_emblem_mission|99001159",
+      "field_path": "description",
+      "jp": "アンチビースト・トリニティを1体倒そう（SPECIAL限定）",
+      "source_sha256": "7e0e5d38a32dcd8cfb585bcfe37553acbb7f0127de9e7d921badab59e4081dd7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001159
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "212c0e65e00d3b820a578ab2cacc03c99aad335b5552aa1160a800ffd666a31b",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001160",
+      "record_group_key": "hatsune_emblem_mission|99001160",
+      "field_path": "description",
+      "jp": "ひとりぼっちの聖夜の妖精を1体倒そう（NORMAL限定）",
+      "source_sha256": "5fd135fd25b3f215d5a900a22d8cf0577f69a7af83d5e06a5b24e998b8664a01",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001160
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0d7a2f586d488e67af6d1d8e0b83347b657bc2549e52e907b9d7e5b11d8a58c",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001161",
+      "record_group_key": "hatsune_emblem_mission|99001161",
+      "field_path": "description",
+      "jp": "ひとりぼっちの聖夜の妖精を1体倒そう（HARD限定）",
+      "source_sha256": "5ce722cd7a3fbc098ec34e41bde74c4c367f414055e43cb39950d1d1c6eebd12",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001161
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29807aec7cd59b7a841ccbe09f340c205121e4d605c53f7d6f77bcebef4533cd",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001162",
+      "record_group_key": "hatsune_emblem_mission|99001162",
+      "field_path": "description",
+      "jp": "ひとりぼっちの聖夜の妖精を1体倒そう（VERY HARD限定）",
+      "source_sha256": "d182f9daf14b78e2353f386794a6e0ad040dd2a5b92b99f459b86433bc422f5b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001162
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b31822ff77334fc4d3ed72109d6335057886bf664115cdd0e0ef2d13ab9c0a48",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001163",
+      "record_group_key": "hatsune_emblem_mission|99001163",
+      "field_path": "description",
+      "jp": "ひとりぼっちの聖夜の妖精を1体倒そう（SPECIAL限定）",
+      "source_sha256": "115594432a21aa72e57b0e9db5e873430473b5b226174728b56acf5252c2d0aa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001163
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "01d49e4e1badbdd87a124b5820e8b068fb26f523f6da748c636b3a65caab4ef2",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001164",
+      "record_group_key": "hatsune_emblem_mission|99001164",
+      "field_path": "description",
+      "jp": "プリンを全66種類食べよう",
+      "source_sha256": "1399a0fc6b6bd757b123d22c070fdf10ebaaeb46289d98066fe394f2bad85a55",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001164
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "805196cbfe0fb1918824d3582b724f5b95786d3ee52ad7eb77911995f5e2b48e",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001165",
+      "record_group_key": "hatsune_emblem_mission|99001165",
+      "field_path": "description",
+      "jp": "プリンノートを100％コンプリートしよう",
+      "source_sha256": "b1e36cf4925375f7b0b1eb1f2e9f0e8334354b4d3736514f8ddfbd709c53bb9a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001165
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa56649fd32bf029164699acda48a39f9249d41d560839d6560c26a9298df01f",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001166",
+      "record_group_key": "hatsune_emblem_mission|99001166",
+      "field_path": "description",
+      "jp": "邪牛神モーモンを1体倒そう（NORMAL限定）",
+      "source_sha256": "0dcb135413e025edef7976267cb06d8fbf61f92d4fb9912099697209bfcfd1a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001166
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "922f35bbbbfdd3869a4638649f46431bdb37df6b49cf1580bd8ba3516421439c",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001167",
+      "record_group_key": "hatsune_emblem_mission|99001167",
+      "field_path": "description",
+      "jp": "邪牛神モーモンを1体倒そう（HARD限定）",
+      "source_sha256": "aad8b68f5c2d82f2a57e5a432adcbf633a414f4d9e8ea2c7c32d19d28839c20f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001167
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab3f50c92adbb742931411bb6e8ca098633c5dbc71d4fe259adadd926b3f5023",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001168",
+      "record_group_key": "hatsune_emblem_mission|99001168",
+      "field_path": "description",
+      "jp": "邪牛神モーモンを1体倒そう（VERY HARD限定）",
+      "source_sha256": "922527bc1188749d326116d4e1409386a0d6e0ff07fd349188ccef0910a721d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001168
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5060684267b5930ee43a5d1711e5be7aefceaa59f01abd18571667b47b728809",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001169",
+      "record_group_key": "hatsune_emblem_mission|99001169",
+      "field_path": "description",
+      "jp": "邪牛神モーモンを1体倒そう（SPECIAL限定）",
+      "source_sha256": "743f7830ec3843a749b513009f09ee3a700e9d003caec9af26562e0451ef77d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001169
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c57b03c3cacc713ff2926e20710b806e750dd87e27c96e82a095e8996351d3c2",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001170",
+      "record_group_key": "hatsune_emblem_mission|99001170",
+      "field_path": "description",
+      "jp": "グレーターゴーレムを1体倒そう（NORMAL限定）",
+      "source_sha256": "7704d2da652c05962c4c51197537f9da00391692bbdd37d7404f11ba6a1236ea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001170
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "07fb598c7abefbde415f026c9b7d87b9dc2d7faf48ae0ceb6fff9c3a2f87c6a2",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001171",
+      "record_group_key": "hatsune_emblem_mission|99001171",
+      "field_path": "description",
+      "jp": "グレーターゴーレムを1体倒そう（HARD限定）",
+      "source_sha256": "5928ca57cbf059d884148336a34548cd209c9309fa9e14e1a6de4f7cd5e6827d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001171
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "183166034ebe5f8d72f7dabff896004db5b61d209a17e5ad8b8e5c46fc1d61d1",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001172",
+      "record_group_key": "hatsune_emblem_mission|99001172",
+      "field_path": "description",
+      "jp": "グレーターゴーレムを1体倒そう（VERY HARD限定）",
+      "source_sha256": "b61e2ff49347dc4e0a7b65874da8878c49f35ee851ef6f93cd3045e6e4d25328",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001172
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68c9b7c98f925f67357b6336044469535b4582ac49c53a4e6ed41ad590b4f631",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001173",
+      "record_group_key": "hatsune_emblem_mission|99001173",
+      "field_path": "description",
+      "jp": "グレーターゴーレムを1体倒そう（SPECIAL限定）",
+      "source_sha256": "957a5c416f6a0347b366cc1e4104a2a6f02f3e08e52e3d58d611b4728af87f02",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001173
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa9276b14dee670ba61545caaea40d9c590c94d2fd6cc8444b586e24d429953d",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001174",
+      "record_group_key": "hatsune_emblem_mission|99001174",
+      "field_path": "description",
+      "jp": "オーバーロードフォースを1体倒そう（NORMAL限定）",
+      "source_sha256": "a87915a8b7bf3e520582489dd13147d74a8a68d63aa152135774d6a0d5b1f244",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001174
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c48438dad111ed07f0444e9166c36e520b36c7ef8438328ffcbe5da1e34eec8b",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001175",
+      "record_group_key": "hatsune_emblem_mission|99001175",
+      "field_path": "description",
+      "jp": "オーバーロードフォースを1体倒そう（HARD限定）",
+      "source_sha256": "b0121e81592e55b4b61b3d896e99ecbd7ce88f558876dbb31a83ec5367412945",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001175
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b450155403b1978c06bb45ac21c13092e4587aa5729d28a27461eb74e11c5a7",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001176",
+      "record_group_key": "hatsune_emblem_mission|99001176",
+      "field_path": "description",
+      "jp": "オーバーロードフォースを1体倒そう（VERY HARD限定）",
+      "source_sha256": "a835577363f68fed26ae09b6d155ac39a9dcdabb766d1c39aaea9afa0485dc8c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001176
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc8fc119b919ad96463e53502c3e8ec7290b4f3c37b799c8c4f00572ece11fae",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001177",
+      "record_group_key": "hatsune_emblem_mission|99001177",
+      "field_path": "description",
+      "jp": "オーバーロードフォースを1体倒そう（SPECIAL限定）",
+      "source_sha256": "200cee77ca723b9cbb0f2f61cbc15b67f4cdbec34d74982b66f1fa40bc08cd03",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001177
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d119e954b307fdd035ddba99e02f43a832788dfd9db7ce65e71eac5dd2e8875",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001178",
+      "record_group_key": "hatsune_emblem_mission|99001178",
+      "field_path": "description",
+      "jp": "讐鼠・怒髪天のチュウジを1体倒そう（NORMAL限定）",
+      "source_sha256": "425817ddb7d35319b53f9824fc6eea798f1f16851898e0194cddbe419df5b151",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001178
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d61ce73e13dbf282610c29e940621fb837a09cf652e03d6771b88fafce1570ae",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001179",
+      "record_group_key": "hatsune_emblem_mission|99001179",
+      "field_path": "description",
+      "jp": "讐鼠・怒髪天のチュウジを1体倒そう（HARD限定）",
+      "source_sha256": "56ed6bff8fe9328c3be782cf7a2027a8bc8d7c197c3abcb9c4de7a81fca6f13b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001179
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c5c4ddd5ba2a7aa490438ab5ecded28651cab6eb98a02655644801c1cfa2cc6d",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001180",
+      "record_group_key": "hatsune_emblem_mission|99001180",
+      "field_path": "description",
+      "jp": "讐鼠・怒髪天のチュウジを1体倒そう（VERY HARD限定）",
+      "source_sha256": "8b07ef92616f0a198afdd1bc95ba7504bdd5fd4f4f56f66adcc0be76a20b26f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001180
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "360dda02d8dc3c7d5add868c1caa68e575085534093583e4846678f1940467ed",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001181",
+      "record_group_key": "hatsune_emblem_mission|99001181",
+      "field_path": "description",
+      "jp": "讐鼠・怒髪天のチュウジを1体倒そう（SPECIAL限定）",
+      "source_sha256": "eefa751375f504ef1b3d973d4ef80a5167f2eec81d1c8221115858bc78d9e59e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001181
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e34954a4651e7b6431759c7720dce7797d3de63f10cae3ad0b202c988fd8a70a",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001182",
+      "record_group_key": "hatsune_emblem_mission|99001182",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王を1体倒そう（NORMAL限定）",
+      "source_sha256": "514079bfdf360efb90cd93a26f73daee1b8d752f1ade4006bf22cdd2e9e24ba8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001182
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "49ba584204a83d71947f9643a6e487e60d3215161bd24f38bceab33e2b266cd1",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001183",
+      "record_group_key": "hatsune_emblem_mission|99001183",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王を1体倒そう（HARD限定）",
+      "source_sha256": "a56ed400cafcf8aa36395fe62b16ef539f92eb9fb2dd06e090b178476e8ebcc2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001183
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "766988165a161f244242d24ed92de0b43d606bb655812d5eb6fb3e2c33f55a04",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001184",
+      "record_group_key": "hatsune_emblem_mission|99001184",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王を1体倒そう（VERY HARD限定）",
+      "source_sha256": "9ea51d53a6d5a2df3ef90e47636327398ff7fe3df48a6184c7fdb02c1d1a5583",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001184
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac8312a0ce9f83cda1f5cebcdd158c51764c952795b06462892ac0cb3dc17e9d",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001185",
+      "record_group_key": "hatsune_emblem_mission|99001185",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王を1体倒そう（SPECIAL限定）",
+      "source_sha256": "131d43ca975ecdad5e48636018251ac0bc95f40db84b4e1dc6827c177013c7b3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001185
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb887d53d2e5d1cc0a5340e3213c6d30e202ab214e71ad49439a793add6f166d",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001186",
+      "record_group_key": "hatsune_emblem_mission|99001186",
+      "field_path": "description",
+      "jp": "解放されし財宝の守護者を1体倒そう（NORMAL限定）",
+      "source_sha256": "71041d299b4f3cb6491b688f9303ddde78bb4388caf92ff9f495457d17ad2cc2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001186
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be48406303eee77c6233e7c44d0a91515f7fe87be5ce7dfd45f17c9299c57aac",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001187",
+      "record_group_key": "hatsune_emblem_mission|99001187",
+      "field_path": "description",
+      "jp": "解放されし財宝の守護者を1体倒そう（HARD限定）",
+      "source_sha256": "e51fd749f601b85d7b542825a585c2184b3227943e5fc435ff333dfc08900fdb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001187
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "483e409d78a7474c6c82dbdc436851b8a6e32a33910979592c8ce076fddfb15d",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001188",
+      "record_group_key": "hatsune_emblem_mission|99001188",
+      "field_path": "description",
+      "jp": "解放されし財宝の守護者を1体倒そう（VERY HARD限定）",
+      "source_sha256": "e9259d7a9a67bd61243b8440f4eea916dfbdab70cdaf93494a6f0fd2d2cb8f69",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001188
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9c4d911704fe3c604e78d4a9bc09b325bd779e43bb661a10ec176d39dd1b57d",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001189",
+      "record_group_key": "hatsune_emblem_mission|99001189",
+      "field_path": "description",
+      "jp": "解放されし財宝の守護者を1体倒そう（SPECIAL限定）",
+      "source_sha256": "05b712428487da6c5518d3b5568f692db6ca8d55d67e061d5cc7f5b2d0cc9597",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001189
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "117b8f8ed394ec812212fbdd4d494d1269aeab6e98369e29978278526e112f39",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001190",
+      "record_group_key": "hatsune_emblem_mission|99001190",
+      "field_path": "description",
+      "jp": "アストライアタケモドキを1体倒そう（NORMAL限定）",
+      "source_sha256": "1992d833cb98b137060b4ec96301f8ec1f864af1dae4a1e246ecfa5e1a2d9759",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001190
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e83277ce242b2c64b8f81a40f2766a9769ea2d02b436ed5a5ddeea07fc10450",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001191",
+      "record_group_key": "hatsune_emblem_mission|99001191",
+      "field_path": "description",
+      "jp": "アストライアタケモドキを1体倒そう（HARD限定）",
+      "source_sha256": "5c2e59d4f6b2d6339ac5375fc70d1766c4e2f8bf279523c4a01fb6a5a06227e1",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001191
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a959db3d4164db3d96c90a079f41f17d53fcdb298a97caa72b50579694eba1e9",
+      "source_table": "hatsune_emblem_mission",
+      "record_key": "mission_id=99001192",
+      "record_group_key": "hatsune_emblem_mission|99001192",
+      "field_path": "description",
+      "jp": "アストライアタケモドキを1体倒そう（VERY HARD限定）",
+      "source_sha256": "74ed1325ac9d2d1b6191a959f1a346195aa083214379328c0350500ba126f36f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 99001192
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

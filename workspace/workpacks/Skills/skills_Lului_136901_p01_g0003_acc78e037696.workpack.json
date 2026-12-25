@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Lului_136901_p01_g0003_acc78e037696",
+  "generation_id": "g0003",
+  "binding_sha256": "acc78e0376960f9a3eb7323fc86b841ddca2ad62d2eae4833ceeb01c85d986b6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 136901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8e7856cd18b24bcd7a9c2538201b713169dfbaab908f16c9fa3b0f6b147d6821",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1369001",
+      "record_group_key": "skill_data|skill_id=1369001",
+      "field_path": "name",
+      "jp": "しゅーぱーうねうねらっしゅ",
+      "source_sha256": "0d9b630fc8432bbee47aac90922044953d1ea79c5c36800ce4f03a6d94c0ba4f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1369001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ルルィ",
+        "unit_name_en": "Lului",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1a81dc7a762699babdfa6439be1e2f5a745fbe087ec3efabbb90003d760112e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1369001",
+      "record_group_key": "skill_data|skill_id=1369001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、物理・魔法攻撃力と物理クリティカルを大ダウン、物理防御力を中ダウン、物理クリティカルダメージを小ダウン、受けるクリティカルダメージを小アップさせる。味方全体のＨＰを小回復させ、物理無効バリアを展開するが、物理攻撃力を小ダウンさせる。味方への物理攻撃力ダウン効果は他のスキルの効果で解除できない。",
+      "source_sha256": "cc8ffcea6287128a96ff4d6d724fd373a77f83ade0131ee0298448fab1ad1cd0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1369001,
+        "name": "しゅーぱーうねうねらっしゅ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルルィ",
+        "unit_name_en": "Lului",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e3d3e11cad3d01b4253a92961e19de531180a3641b2c95b5ac4cd79081ae6fb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1369002",
+      "record_group_key": "skill_data|skill_id=1369002",
+      "field_path": "name",
+      "jp": "おしょうじおしょうじ～",
+      "source_sha256": "dcc2863cb5188c96372fc1477ce4124d24aacd260ec8d162a477698718e15905",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1369002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ルルィ",
+        "unit_name_en": "Lului",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "802e6f85c29dd2cd672448c8501e13330e12697bd1ac137cf19a0f0195e3c7ba",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1369002",
+      "record_group_key": "skill_data|skill_id=1369002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の水属性の味方の物理攻撃力を特大アップさせ、継続ＨＰ回復状態を付与し、自分を除く対象の味方のＴＰを小回復させる。自分のＴＰを小回復する。物理攻撃力ダウン状態の味方に対してはこのスキルの効果がもう一度発動する。",
+      "source_sha256": "17bed15a33c1971f832b9bbf1cb708ddbc36f9daef1abb0bb76752482eb1d6b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1369002,
+        "name": "おしょうじおしょうじ～",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルルィ",
+        "unit_name_en": "Lului",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c33340e6ab977f89503510d59495d423884b227f0e36c6bf0cc5ac878aefc68",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1369003",
+      "record_group_key": "skill_data|skill_id=1369003",
+      "field_path": "name",
+      "jp": "まっくろくろでしゅ！",
+      "source_sha256": "d1c9bead32239bcda8c74ea81b4ef05339506de3fa88d7823f4d4973b4a1cee9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1369003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ルルィ",
+        "unit_name_en": "Lului",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50a2801b38ed5b1e67ca4fedea5f7021ff6b65885627143c2318dd0a12e5995d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1369003",
+      "record_group_key": "skill_data|skill_id=1369003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、物理・魔法攻撃力を大ダウン、物理防御力を小ダウンさせ、暗闇状態にする。発動時既に対象が物理攻撃力ダウン状態だった場合、このスキルの効果がもう一度発動する。",
+      "source_sha256": "9f62d6489ccb25678deacfaa5008029795af369da00cfc7b142270df4c7bb4e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1369003,
+        "name": "まっくろくろでしゅ！",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルルィ",
+        "unit_name_en": "Lului",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa0edd51db160d581ab793bfbca14920d199bd2086c92f67df81bf6eaa482a06",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1369501",
+      "record_group_key": "skill_data|skill_id=1369501",
+      "field_path": "name",
+      "jp": "ディープターコイじゅ",
+      "source_sha256": "809e6a7a540af1cb7761f0dd061b49b57c60bf26ae7828fca9a61310c745f579",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1369501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ルルィ",
+        "unit_name_en": "Lului",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d254cc4fa8e5440807631accad03f2f5b27febc76185a2ffa4c21688154a525d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1369511",
+      "record_group_key": "skill_data|skill_id=1369511",
+      "field_path": "name",
+      "jp": "ディープターコイじゅ+",
+      "source_sha256": "c6890fa770728cfc9721b507d2421c94f9afd9cb3880b258145040a13e18a46f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1369511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ルルィ",
+        "unit_name_en": "Lului",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

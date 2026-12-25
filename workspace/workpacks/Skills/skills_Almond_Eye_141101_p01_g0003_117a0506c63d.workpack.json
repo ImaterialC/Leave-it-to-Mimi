@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Almond_Eye_141101_p01_g0003_117a0506c63d",
+  "generation_id": "g0003",
+  "binding_sha256": "117a0506c63dcf93afe2c6d53a125b3e733a75bfa240d72c21c94dd7bdb19d97",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 141101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "89b73a924d63cda6de6f2009afd12ff349d5499577352fab5146ad6ae1856318",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1411001",
+      "record_group_key": "skill_data|skill_id=1411001",
+      "field_path": "name",
+      "jp": "ピアレスロードスター",
+      "source_sha256": "ee9861d356545df66f42014c0728e3ec28d49fc0f52df0cbf15e42708262aeed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1411001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アーモンドアイ",
+        "unit_name_en": "Almond Eye",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dfe114fa5fc6cdb103a6e22074e42e16ad5e8793e3ddd5394da94d37e21461c7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1411001",
+      "record_group_key": "skill_data|skill_id=1411001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを３回与え、物理防御力を小ダウン、受けるクリティカルダメージを小アップさせる。自分より物理攻撃力が高い味方がいる場合、さらに自分の与える物理ダメージを小アップし、ＴＰを固定量で中回復する。最も物理攻撃力が高い味方の物理攻撃力に応じて、与える物理ダメージのアップ量が最大５倍まで増加する。",
+      "source_sha256": "5d3cd66396bc32ed101d8e9a88e3b2fa64659cbdebf67fafb68870e2ec5e29b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1411001,
+        "name": "ピアレスロードスター",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アーモンドアイ",
+        "unit_name_en": "Almond Eye",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2bb4a4ce22ecff8805f33a0ae1ed33069fa3a4992e59436a2d2e7ba03d78ed55",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1411002",
+      "record_group_key": "skill_data|skill_id=1411002",
+      "field_path": "name",
+      "jp": "直向きな眼差し",
+      "source_sha256": "97a8b6f3fd962a156eeed750e29125e7e9ab86a78468bff9c75957f4eba0bde9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1411002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アーモンドアイ",
+        "unit_name_en": "Almond Eye",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e462271a6626fac66c1f0a480f0147a168e0e6cd08814745e254316563899b63",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1411002",
+      "record_group_key": "skill_data|skill_id=1411002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、その敵を中心に物理ダメージフィールドと、魔法攻撃力を大ダウン、物理防御力を小ダウンさせるフィールドを展開する。自分の【スタミナ】が９以上の場合、自分の【スタミナ】を９消費し、さらに自分のＴＰを小回復する。自分より物理攻撃力が高い味方がいる場合、さらに自分の【スタミナ】を最大３消費し、消費した【スタミナ】の量に応じて自分のＴＰを回復する。",
+      "source_sha256": "bedf552482a8e3e93d46e04c5e0f92d5fab72f00c86618b6aa99c33487359838",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1411002,
+        "name": "直向きな眼差し",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アーモンドアイ",
+        "unit_name_en": "Almond Eye",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0065aaf807fdbd8b9c5e8b2095fc9f8dc203c18b0e0ec5d81fedd1a741fda8d6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1411003",
+      "record_group_key": "skill_data|skill_id=1411003",
+      "field_path": "name",
+      "jp": "勝利へ繋ぐ一呼吸",
+      "source_sha256": "349ec79c31c86c8af44c7b657f2e0f7dde497fd8b6db5c8d523efa9b9fa5b7d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1411003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アーモンドアイ",
+        "unit_name_en": "Almond Eye",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "481ff292053357723559a7a88903e4dc8c98651ca161510f3c0fded0b51eea40",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1411003",
+      "record_group_key": "skill_data|skill_id=1411003",
+      "field_path": "description",
+      "jp": "自分の【スタミナ】（上限99）を99回復し、物理・魔法防御力を中アップ、加算行動速度を大アップする。味方がＵＢを発動するたびに自分の【スタミナ】が２回復する状態になる。",
+      "source_sha256": "a1900f1433b5b2bb54c20b867e172e4afe2a142e894fbcbb3e7f387456172e0f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1411003,
+        "name": "勝利へ繋ぐ一呼吸",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アーモンドアイ",
+        "unit_name_en": "Almond Eye",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "18a427801d31add25ca9e4b3927d1eda84dde088d9c2da9339b7e7a4142537a7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1411501",
+      "record_group_key": "skill_data|skill_id=1411501",
+      "field_path": "name",
+      "jp": "絶対負けないんだから！",
+      "source_sha256": "b5e3e4f8130e64c00b62bf6af6158af58003a17e92c5ab957ec867a1e22e5b07",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1411501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アーモンドアイ",
+        "unit_name_en": "Almond Eye",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9554b630651bec9094804fed8f595d7a6df2bc02ef7e48f5d1dbf5679c144e38",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1411511",
+      "record_group_key": "skill_data|skill_id=1411511",
+      "field_path": "name",
+      "jp": "絶対負けないんだから！+",
+      "source_sha256": "d1ecbdc07d56bca3b55cbc58518313af3f09c6fa8d2ae536837b895baf00ccee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1411511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アーモンドアイ",
+        "unit_name_en": "Almond Eye",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

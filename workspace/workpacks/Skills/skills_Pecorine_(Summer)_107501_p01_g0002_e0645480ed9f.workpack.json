@@ -1,0 +1,221 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Pecorine_(Summer)_107501_p01_g0002_e0645480ed9f",
+  "generation_id": "g0002",
+  "binding_sha256": "e0645480ed9f8a8b989d0d24cc2d78fb66139f2750ba33ca1453817ed7a1c015",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 107501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "8de85a9692f122787d6fc2e0e912214f76d9bb28e97689aca8ac23e90d3e3416",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1075002",
+      "record_group_key": "skill_data|skill_id=1075002",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップするが、魔法防御力を中ダウンする。",
+      "source_sha256": "46f3a53357898e91b9bfb390af9bf8c1b0f358022b60f5bc8a5fe5d38a09f9be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1075002,
+        "name": "デザートタイム",
+        "skill_type": 1,
+        "skill_cast_time": 0.065,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（サマー）",
+        "unit_name_en": "Pecorine (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Dessert Time"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2e61875e416f5491ca03bc3589c51d48406d36f1192fc7ba4d1d0c42bed7b26",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1075003",
+      "record_group_key": "skill_data|skill_id=1075003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理小ダメージを与え、目の前の敵１キャラを小さく吹き飛ばす。",
+      "source_sha256": "9565c8cfb7a901f334793219c2c139e2c6c1db5fe08014c866cf9e93755d34b0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1075003,
+        "name": "パラソルアサルト",
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（サマー）",
+        "unit_name_en": "Pecorine (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Parasol Assault"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "10c36c59a12d21a3feb66992fbc38bc65bf4d9dd76a8b40f4b7a59ead613eb77",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1075011",
+      "record_group_key": "skill_data|skill_id=1075011",
+      "field_path": "name",
+      "jp": "プリンセスマリンインパクト",
+      "source_sha256": "37db215873fd6a985d26e08bb13dd392862567d12d90d04f0297dabe9582bda2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1075011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（サマー）",
+        "unit_name_en": "Pecorine (Summer)",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d599ea275a89612359dede5020e07f24b4b2d784b53bfcdaf2516242e61aa9d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1075011",
+      "record_group_key": "skill_data|skill_id=1075011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理特大ダメージを与え、自分の物理攻撃力を中アップする。与えたダメージに応じて、物理攻撃力のアップ量が最大10倍まで増加する。",
+      "source_sha256": "7ad198f02a7dc769dee4110b315aeb42d750167a61a8d748385f422562da2426",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1075011,
+        "name": "プリンセスマリンインパクト",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（サマー）",
+        "unit_name_en": "Pecorine (Summer)",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e313c1bffc96f45a30039cd32d3cd071a683246ef2ce84a6f51a0eb321929ef5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1075012",
+      "record_group_key": "skill_data|skill_id=1075012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップ、物理クリティカルを大アップするが、魔法防御力を中ダウンする。",
+      "source_sha256": "50ff84504fd1f03f1921ca2cd425e5b8357502056552230eaa4e35c8bb906efa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1075012,
+        "name": "デザートタイム+",
+        "skill_type": 1,
+        "skill_cast_time": 0.065,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（サマー）",
+        "unit_name_en": "Pecorine (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Dessert Time+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be203df70a24c5c4d6d8c882f61a32051561925a459c364f28f177b59012dd0f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1075013",
+      "record_group_key": "skill_data|skill_id=1075013",
+      "field_path": "name",
+      "jp": "パラソルアサルト+",
+      "source_sha256": "77acb20dc1e469a24af383535688bc590cde03b8579539e30a08593fa1f1e3db",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1075013,
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "unit_name_jp": "ペコリーヌ（サマー）",
+        "unit_name_en": "Pecorine (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Parasol Assault"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90b91ff74c8f4c1689503eb86594e246ba4ff911443da4573ab3f5700f175b0f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1075013",
+      "record_group_key": "skill_data|skill_id=1075013",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、目の前の敵１キャラを小さく吹き飛ばす。自分の物理クリティカルダメージを小アップ、【おかわり券】（上限２）を１枚付与し、ＴＰを特大回復する。【おかわり券】付与中にＵＢを発動した場合、【おかわり券】を１枚消費し、さらに自分のＴＰを特大回復する。",
+      "source_sha256": "372981e3d1bbb5ebcf801da77f20e6c52495255d1d5b28454180d9a490c9aa73",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1075013,
+        "name": "パラソルアサルト+",
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（サマー）",
+        "unit_name_en": "Pecorine (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

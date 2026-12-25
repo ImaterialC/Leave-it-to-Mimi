@@ -1,0 +1,313 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Yui_(Princess)_180201_p01_g0003_f4a7dd9a57d4",
+  "generation_id": "g0003",
+  "binding_sha256": "f4a7dd9a57d4cb45ee6e50579ed0589999cc4999a462b0be123fc0e58cc09c6b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 180201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "63c53671186036ec10d8c1e62b2ab2919197fe748d815b28d5eba58bb65e32b6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1802001",
+      "record_group_key": "skill_data|skill_id=1802001",
+      "field_path": "description",
+      "jp": "敵全体に魔法大ダメージを与える。",
+      "source_sha256": "fee64003f1a7911df33385cbc8dbee0cc3a8d41bd6862b90158214dadeab7a63",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1802001,
+        "name": "ディバインレイン",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（プリンセス）",
+        "unit_name_en": "Yui (Princess)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e07b19d147370a7fe7631b0e9baf9f14d798ba7f3688a8c193c724f279817ac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1802002",
+      "record_group_key": "skill_data|skill_id=1802002",
+      "field_path": "name",
+      "jp": "トゥインクルブースト",
+      "source_sha256": "16f03f8060233ed857f2fd83f8c466f06fc6f675f4d6731407465a11c37167c9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1802002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ユイ（プリンセス）",
+        "unit_name_en": "Yui (Princess)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a8cdf948a094283b4d7cf00470101c3cc82791ef0cfada34c0f82df64b578e7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1802002",
+      "record_group_key": "skill_data|skill_id=1802002",
+      "field_path": "description",
+      "jp": "自分のＴＰを中回復、魔法攻撃力と魔法クリティカルと魔法クリティカルダメージを小アップする。",
+      "source_sha256": "078e7b6c289c97583bbf7b99c893f6fe812ad1a77c1e7c87745dd3a1a7495cd3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1802002,
+        "name": "トゥインクルブースト",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（プリンセス）",
+        "unit_name_en": "Yui (Princess)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1ad3277d762aa3935df281b2514f14f3e65928485203c66b12ab94c15250664",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1802003",
+      "record_group_key": "skill_data|skill_id=1802003",
+      "field_path": "name",
+      "jp": "レイディアントショット",
+      "source_sha256": "21b5198f9af81a3a6e67ed7626d85165e1161911be59fa9b723da91506b28716",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1802003,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ユイ（プリンセス）",
+        "unit_name_en": "Yui (Princess)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ccd01690e829b8d9811a1dc0b3c0002725d79b207f7d2a76e725dcfbe207fc73",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1802003",
+      "record_group_key": "skill_data|skill_id=1802003",
+      "field_path": "description",
+      "jp": "前から２番目の敵を中心とした範囲内の敵に魔法中ダメージを与え、魔法攻撃を行う味方の魔法攻撃力を小アップさせる。",
+      "source_sha256": "e181c9d9e507ae33d128d0e30090e28e454cd575afc4255f73357f17749a7afb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1802003,
+        "name": "レイディアントショット",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（プリンセス）",
+        "unit_name_en": "Yui (Princess)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c37bfa8a4fd147621455b295c7eb75080d5201956549dc22ba7ee10357a636ec",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1802012",
+      "record_group_key": "skill_data|skill_id=1802012",
+      "field_path": "name",
+      "jp": "トゥインクルブースト+",
+      "source_sha256": "9981dccac4e7efd062c089a0f0462c47e4dd3375f330c61f40aab49806c6c80d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1802012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ユイ（プリンセス）",
+        "unit_name_en": "Yui (Princess)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fc8ea17a26087aabf3a4cceba62942a09537fdf77af3ae2105a7c1be950e2c0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1802012",
+      "record_group_key": "skill_data|skill_id=1802012",
+      "field_path": "description",
+      "jp": "自分のＴＰを中回復、魔法攻撃力と魔法クリティカルと魔法クリティカルダメージを小アップする。発動するたびに、最大５回まで魔法攻撃力と魔法クリティカルダメージのアップ量が増加する。",
+      "source_sha256": "5c0c9c302e2a058fe1c86ebbffc9875ce2c2cce9f2ad8445b546096471199a3b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1802012,
+        "name": "トゥインクルブースト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（プリンセス）",
+        "unit_name_en": "Yui (Princess)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d2d74c19997ee06d25bdda503b1a49d9baa61296d7068030c38c6bdf82c4253",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1802202",
+      "record_group_key": "skill_data|skill_id=1802202",
+      "field_path": "description",
+      "jp": "自分のＴＰを中回復、魔法攻撃力を中アップ、魔法クリティカルと魔法クリティカルダメージを小アップする。",
+      "source_sha256": "5435327a7a20e4c33a48e321c001dcfae7e618648117d502ce06d285a8f4b8c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1802202,
+        "name": "トゥインクルブースト",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（プリンセス）",
+        "unit_name_en": "Yui (Princess)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "103d67d4e67755643b6f440c52bbaf39a517aa6425e061966bf92ecc391bfa95",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1802212",
+      "record_group_key": "skill_data|skill_id=1802212",
+      "field_path": "description",
+      "jp": "自分のＴＰを中回復、魔法攻撃力を中アップ、魔法クリティカルと魔法クリティカルダメージを小アップする。発動するたびに、最大５回まで魔法攻撃力と魔法クリティカルダメージのアップ量が増加する。",
+      "source_sha256": "42d6e803cb65482c64188021bc8501efa37cc30dc107fd82b484daea1e0c64ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1802212,
+        "name": "トゥインクルブースト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（プリンセス）",
+        "unit_name_en": "Yui (Princess)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c713c82e1719ea84f099b3aeb7e3a85f439d5ac61e1cc0f3cbe1b3a39fe30370",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1802501",
+      "record_group_key": "skill_data|skill_id=1802501",
+      "field_path": "name",
+      "jp": "ディアレストメモリー",
+      "source_sha256": "64844bc2b0103dc4393d70a528e3b066d6875265fafc755b8d356789917c4c8c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1802501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユイ（プリンセス）",
+        "unit_name_en": "Yui (Princess)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5897416caf71cdd10b69f2e3b9fe45000a6d43fc037662ed8c3731c5157d44ea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1802511",
+      "record_group_key": "skill_data|skill_id=1802511",
+      "field_path": "name",
+      "jp": "ディアレストメモリー+",
+      "source_sha256": "a51ae730c6ee2859ee127e2c742c24566840b5d683f34a4a88aea476e67c6ae2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1802511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユイ（プリンセス）",
+        "unit_name_en": "Yui (Princess)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

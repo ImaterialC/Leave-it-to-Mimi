@@ -1,0 +1,77 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Ayane_(Explorer)_123201_p01_g0003_f587b60a45b3",
+  "generation_id": "g0003",
+  "binding_sha256": "f587b60a45b35c660e90533bdceb2af614260ea5457853ff5b6955e27c39e4ac",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 123201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "aaeefb8da677b2b34aaaf3a7cc7af4ced77d91d4e794de61bdb761c33522aade",
+      "source_table": "unit_background",
+      "record_key": "unit_id=123201",
+      "record_group_key": "unit_background|unit_id=123201",
+      "field_path": "bg_name",
+      "jp": "密林",
+      "source_sha256": "408586032d138b7941b0c8463d483be28f6de6e3bd977f04cfbf4a07f1bc913d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 123201,
+        "bg_id": 501850,
+        "unit_name": "アヤネ（エクスプローラー）",
+        "unit_name_jp": "アヤネ（エクスプローラー）",
+        "unit_name_en": "Ayane (Explorer)",
+        "sibling_en": {
+          "unit_name": "Ayane (Explorer)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc411f3688176810a1bbb68bc6189b8f3ea1aab3280474384e85c48773794b83",
+      "source_table": "unit_data",
+      "record_key": "unit_id=123201",
+      "record_group_key": "unit_data|unit_id=123201",
+      "field_path": "comment",
+      "jp": "【物理】前衛で、相棒と困難を越え猛進するアヤネ隊員。\n群る敵を二つの範囲攻撃で一気に捉え、周囲の味方の物理\n攻撃力とクリティカルアップで冒険を阻む壁を打ち崩す。",
+      "source_sha256": "4663882ae46227e36efc1b5a2a14570720b9fb5b3e22eccd63fb93501d01f735",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 123201,
+        "unit_name": "アヤネ（エクスプローラー）",
+        "atk_type": 1,
+        "rarity": 3,
+        "unit_name_jp": "アヤネ（エクスプローラー）",
+        "unit_name_en": "Ayane (Explorer)",
+        "sibling_en": {
+          "unit_name": "Ayane (Explorer)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

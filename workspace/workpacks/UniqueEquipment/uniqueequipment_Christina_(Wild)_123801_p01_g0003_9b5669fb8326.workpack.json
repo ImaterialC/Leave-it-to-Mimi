@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Christina_(Wild)_123801_p01_g0003_9b5669fb8326",
+  "generation_id": "g0003",
+  "binding_sha256": "9b5669fb8326008bcafb2090e4014e5079d9aa70823a7e458a130cc4c308e1c6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 123801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "be1e30336d2ebe9ac7e4943fa2ce02f1e116ccaf27f9e05633cb2803837dda99",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132381",
+      "record_group_key": "unique_equipment_data|equipment_id=132381",
+      "field_path": "equipment_name",
+      "jp": "ワイルドバニーアーマー",
+      "source_sha256": "6dff5f7ae877a1bce78fe256a7c5af06259f1914b482669dce6fc54186668af4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132381,
+        "unit_name_jp": "クリスティーナ（ワイルド）",
+        "unit_name_en": "Christina (Wild)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8221547af51562a99acb8a0c7bbcd42cbacd6881505affae8cbabf38a24046cd",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132381",
+      "record_group_key": "unique_equipment_data|equipment_id=132381",
+      "field_path": "description",
+      "jp": "ウサギ族がクリスティーナのために\n用意した伝統の鎧。徒手空拳での\n戦いに特化しており、七冠の身体\n能力を思う存分に発揮できる。",
+      "source_sha256": "437850a63b886f62df3214c406bcc4ec9bdae3f0bf4fded769ba25234ad312ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132381,
+        "equipment_name": "ワイルドバニーアーマー",
+        "unit_name_jp": "クリスティーナ（ワイルド）",
+        "unit_name_en": "Christina (Wild)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

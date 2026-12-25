@@ -1,0 +1,199 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Eriko_(Valentine)_109001_p01_g0002_a86c9712869c",
+  "generation_id": "g0002",
+  "binding_sha256": "a86c9712869cfba902e56661e484afc7cb27152ff55f39c285b23f1a435a4e61",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 109001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "7abdbc7ce1919b63a848da7b3e759bec94da1828f7cc3240b0824edfc4dac0be",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1090001",
+      "record_group_key": "skill_data|skill_id=1090001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。自分のＨＰが低いほど、ダメージが増加する。",
+      "source_sha256": "58dc153c4a250613cce0ac4daf366d6ab840ce45efafd3c2ab101c9e06514fc3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1090001,
+        "name": "ラブパニッシュメント",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（バレンタイン）",
+        "unit_name_en": "Eriko (Valentine)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Love Punishment"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c86625410cd751846b70a68f768060801bdb1384475cd03d76bbf605e25a76ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1090002",
+      "record_group_key": "skill_data|skill_id=1090002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。自分のＨＰが低いほど、ダメージが増加する。",
+      "source_sha256": "3d5073f85d47fd852eefbda649f6912889af45904ab3e7fd7784d084914d0034",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1090002,
+        "name": "ヘヴィミキシング",
+        "skill_type": 1,
+        "skill_cast_time": 0.925,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（バレンタイン）",
+        "unit_name_en": "Eriko (Valentine)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Heavy Mixing"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36adab226864e554d1294fb1540774cbcc34f7a551460480dfbea221052aab25",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1090003",
+      "record_group_key": "skill_data|skill_id=1090003",
+      "field_path": "description",
+      "jp": "自分のＨＰを消費し、物理攻撃力を中アップする。自分のＨＰが低いほど、物理攻撃力のアップ量が増加する。",
+      "source_sha256": "ad9ab86d3dbd15fa944d3b063948f0db3ef750c4f4ed6d72d443da80b7afb820",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1090003,
+        "name": "スウィートサクリファイス",
+        "skill_type": 1,
+        "skill_cast_time": 1.065,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（バレンタイン）",
+        "unit_name_en": "Eriko (Valentine)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Sweet Sacrifice"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80043186caf41d37728f8eed5a3b661a2150af0f99ecd77f2d7efab317e18512",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1090012",
+      "record_group_key": "skill_data|skill_id=1090012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与える。自分のＨＰが低いほど、ダメージが増加する。このスキルのクリティカルダメージは４倍になる。",
+      "source_sha256": "4c8de9732a7bcf86548f2475d4e5b608a14abf4abbf8cfa1eb51a68d4059d9fb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1090012,
+        "name": "ヘヴィミキシング+",
+        "skill_type": 1,
+        "skill_cast_time": 0.925,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（バレンタイン）",
+        "unit_name_en": "Eriko (Valentine)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Heavy Mixing+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3683a524ca7c0e125c70df194683fab1ffe6b4be148bbbfba49499113f75e7be",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1090013",
+      "record_group_key": "skill_data|skill_id=1090013",
+      "field_path": "name",
+      "jp": "スウィートサクリファイス+",
+      "source_sha256": "b88d8d8333d6ea739da515b6fee0ebfe00dd9cd1f9f52a55d6f2ac23d5b82cce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1090013,
+        "skill_type": 1,
+        "skill_cast_time": 1.065,
+        "unit_name_jp": "エリコ（バレンタイン）",
+        "unit_name_en": "Eriko (Valentine)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Sweet Sacrifice"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "626efe635acb172b67470faae405fadae53f19a63272963e68ec4157b33ec455",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1090013",
+      "record_group_key": "skill_data|skill_id=1090013",
+      "field_path": "description",
+      "jp": "自分のＨＰの50％を消費し、一定時間無敵状態になり、物理攻撃力と物理クリティカルを特大アップ、物理クリティカルダメージを中アップ、ＴＰを大回復する。自分のＨＰが低いほど、物理攻撃力と物理クリティカルと物理クリティカルダメージのアップ量が増加する。",
+      "source_sha256": "c8a1227e0036a1e1421ae6c68b0a74f719abd5c06eca2868ee7ecfe31bba4551",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1090013,
+        "name": "スウィートサクリファイス+",
+        "skill_type": 1,
+        "skill_cast_time": 1.065,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（バレンタイン）",
+        "unit_name_en": "Eriko (Valentine)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

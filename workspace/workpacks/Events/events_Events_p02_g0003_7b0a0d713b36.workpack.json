@@ -1,0 +1,964 @@
+{
+  "schema_version": 4,
+  "workpack_id": "events_Events_p02_g0003_7b0a0d713b36",
+  "generation_id": "g0003",
+  "binding_sha256": "7b0a0d713b36b114fccb170f3ef84d57e2f2408b6ea671a41b1cf0494d0f9744",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Events",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "ea578c07250eba7c3e416cdcda263ff835d0e567bd22ae24f99a1111880953d7",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=30301",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=30301",
+      "field_path": "description",
+      "jp": "ボスバトル（SPECIAL）をクリアしよう",
+      "source_sha256": "a9718e2db128b3ed889a5b5bb731770f25db39f19b345157808389cb126e87b6",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 30301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fdf839c65fc31184917749234b7814ee8f2c1aec85beca5b3467917626d648b8",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=30401",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=30401",
+      "field_path": "description",
+      "jp": "ボスバトル（SPECIAL）を挑戦回数5回以内でクリアしよう",
+      "source_sha256": "e434a571e09ca5c6b37940312ace0f6de13d78ff1a510ee8106808b89a77ac7d",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 30401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "076a89612dc2f7c8c3a2662bed560b01f6edc6b3016b32ba44f9b7af1d0afd75",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=30501",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=30501",
+      "field_path": "description",
+      "jp": "ボスバトル（SPECIAL＋）のMODE1をクリアしよう",
+      "source_sha256": "9b83325cfcecd478744c2b703488005495b566595450c51dc58957028dc37879",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 30501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "56c7b2ad72be88ed32e00331497bdde31e38f83b36449659a75f2ad28c21da4a",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=30601",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=30601",
+      "field_path": "description",
+      "jp": "ボスバトル（SPECIAL＋）のMODE2をクリアしよう",
+      "source_sha256": "bfaecb424e9ec098ea0638a41f86def116b6bba630a5384ae21fa22077623288",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 30601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd8fed70d6e81791aebf85bddd082bfeab789fe1e97ee202b6d507ec78be7b95",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=30701",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=30701",
+      "field_path": "description",
+      "jp": "ボスバトル（SPECIAL＋）を挑戦回数5回以内でクリアしよう",
+      "source_sha256": "72b1ba97dc064ed2282e09564de0aa4d6b0b1a1fc85975cd49963225eb883997",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 30701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30a17783901072dd84976b82f69392b03ff40413c29406177631645aa4f99e88",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=103, mission_id=20107",
+      "record_group_key": "seven_common_mission_data|mission_group_id=103, mission_id=20107",
+      "field_path": "description",
+      "jp": "イベントストーリー 第6話で真犯人を当てよう",
+      "source_sha256": "4e63094eafb59c4652dfcf2015000b3faae1cdd7f2979750b8099f0b1d46c004",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 103,
+        "mission_id": 20107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04d3959b37d924cd2c412d147d7b1e351560838e059cfbfb695c316065194cbf",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20108",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20108",
+      "field_path": "description",
+      "jp": "イベントストーリー 第7話を閲覧しよう",
+      "source_sha256": "d183514c5b036109e437fad73faab669faaaafb02df63fbe8f5cf9e368c4ddc6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "77da4865dc7d54dbab8c030f548d1b3d247e5d2b5341759914556814f040b6d2",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20109",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20109",
+      "field_path": "description",
+      "jp": "イベントストーリー 第8話を閲覧しよう",
+      "source_sha256": "f7add967b3ed4df39dd727f5a70e2e6d2092666220457523e1a4eaa3e7033e5c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0858279a8d39d558f9dd9bfeb74550594af59d8aee1ce94bb0b18c338afc1954",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20110",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20110",
+      "field_path": "description",
+      "jp": "イベントストーリー 第9話を閲覧しよう",
+      "source_sha256": "258105ad78bcc9aa234c43ad8f3e6aba42df69342bfe6fbf86bee47b625f8d0e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5aa1ec6216afcbee77d0f4dc7d8a833e18a40bc7b333a2ce41cbe198b2c735b7",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20111",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20111",
+      "field_path": "description",
+      "jp": "イベントストーリー 第10話を閲覧しよう",
+      "source_sha256": "dee4b2b235d72c259c0461f46199ac6be972b6c2e61217b8f8a6bdc8085ec082",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a8efca520321ab58f94de0e96bce7410c6704a922c6a887cc7e1702a05b527de",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20112",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20112",
+      "field_path": "description",
+      "jp": "イベントストーリー 第11話を閲覧しよう",
+      "source_sha256": "0f09b930fa20fe8445df51671ad212adf907419b921cdd0d00b7203857083821",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20112
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aae161c8d2ad427c2ec6d75e51ecfe0842921eb92eedba2172b2563740c2dadc",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20113",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20113",
+      "field_path": "description",
+      "jp": "イベントストーリー 第12話を閲覧しよう",
+      "source_sha256": "cebb09414040cfa9ed68497b80e29b41de41c7fbf589625f411001dabefdab87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20113
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "697c8f337eb20e149f3754fe98b6666c06b0a0dee435a43fb9f322600e469b54",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20210",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20210",
+      "field_path": "description",
+      "jp": "イベント中編クエスト N-1をクリアしよう",
+      "source_sha256": "db17fa1f99fd104db10eff47e86940871528be644561283179fa77edd4b4bad9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20210
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e463d420eba2cdd67cf84fcab9c8b2611a5e6f315bc39d612172cd803bbf25ae",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20211",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20211",
+      "field_path": "description",
+      "jp": "イベント中編クエスト N-2をクリアしよう",
+      "source_sha256": "3f0371f74a6b1c4351926a132d476c870897d9611d4b2dfd08a0cf7104b669ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20211
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "644f3abb5537950d0dbbbb578679148d31af1c0cbba37de3337ccc634c2334a2",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20212",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20212",
+      "field_path": "description",
+      "jp": "イベント中編クエスト N-3をクリアしよう",
+      "source_sha256": "6de619600fd86dc684d439e8995f28764cdfb393263d6b64a0b5f1a870571cff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20212
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d6f954b07778492e8b4e7d0f871db4c89c9a166cd7b3f70dcba0b8a134a7b86",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20213",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20213",
+      "field_path": "description",
+      "jp": "イベント中編クエスト N-4をクリアしよう",
+      "source_sha256": "f13afefcb16730c7451f53ec09dd9efd437b1fe46723348e3b68e82efb8a564e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20213
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1197333277d5386a5acb22f9454c44025583c594fd688fceece9e015a4340cf6",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20214",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20214",
+      "field_path": "description",
+      "jp": "イベント中編クエスト N-5をクリアしよう",
+      "source_sha256": "89ba80681afb571de28bd397681e2e745dabc5b66c779bd4cb863278f2bd482b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20214
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b07ee051130229e04ba373d05d7748764cb55fc71701cea90097795397e637f2",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20215",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20215",
+      "field_path": "description",
+      "jp": "イベント中編クエスト N-6をクリアしよう",
+      "source_sha256": "c7dc07219d583da1000a7b18ed8a021f4e9af733b978ee31ad676bee62b35996",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20215
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71b3e3989d0d71ee405fc34545352e45cdc5b9960dc20b428b73d5aa5003e281",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20216",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20216",
+      "field_path": "description",
+      "jp": "イベント中編クエスト H-1をクリアしよう",
+      "source_sha256": "549ca8d40c6793c6f5086dacbd5bad86f2e33cd5860a7940a5281bc711774ca6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20216
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3f02549522810ac837745aae37f36af6cb7da4d37f87d72a77f5da6f279821f",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=104, mission_id=20217",
+      "record_group_key": "seven_common_mission_data|mission_group_id=104, mission_id=20217",
+      "field_path": "description",
+      "jp": "イベント中編クエスト H-2をクリアしよう",
+      "source_sha256": "80fb1e06b0ae8e87b4adacd9b594176d4d6cf8eb332257e73ab0e35ef68decaf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 104,
+        "mission_id": 20217
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c6b0b8322c9c3cd61aab6ec36543b6ac632594fd01de7cf49463efe51cf4df6",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=106, mission_id=20103",
+      "record_group_key": "seven_common_mission_data|mission_group_id=106, mission_id=20103",
+      "field_path": "description",
+      "jp": "イベントストーリー 第1話Rを閲覧しよう",
+      "source_sha256": "6b4284d61bcf9a384a5df8ee6cf689009806e4ece14f9c61d4e6387213a61e80",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 106,
+        "mission_id": 20103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d159b9e5e55087b2cc7d163b5469756e400b838e5e05d4fffa6bb0b2fc9217e3",
+      "source_table": "seven_contents_condition",
+      "record_key": "contents_type=1, event_id=10209",
+      "record_group_key": "seven_contents_condition|contents_type=1, event_id=10209",
+      "field_path": "contents_name",
+      "jp": "拝啓　サツキちゃんへ",
+      "source_sha256": "c9e6ef14077be0222d176d35a5083110de46677aad276123eed563ccef9d4d84",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "contents_type": 1,
+        "event_id": 10209
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7b98f5b653f3f4d2719f760dda6b0f9d2d71d408cd1e4246de7c9fb29e58da1c",
+      "source_table": "seven_contents_condition",
+      "record_key": "contents_type=4, event_id=10201",
+      "record_group_key": "seven_contents_condition|contents_type=4, event_id=10201",
+      "field_path": "contents_name",
+      "jp": "アストルム開発録",
+      "source_sha256": "6f2638ac0145fdd8ae76a3942bc9768550276487b69f7ebb9f8c6a2d1a56c653",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "contents_type": 4,
+        "event_id": 10201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af7f317086e9464c3c126f0e3a22c0dffee903c769c9e55a83279801cf6bb252",
+      "source_table": "seven_contents_condition",
+      "record_key": "contents_type=4, event_id=10202",
+      "record_group_key": "seven_contents_condition|contents_type=4, event_id=10202",
+      "field_path": "contents_name",
+      "jp": "コンサートポスター",
+      "source_sha256": "8ce105f83d83be19f49b08056a4a90dd1feea93e145e323ff7074a4413788a94",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "contents_type": 4,
+        "event_id": 10202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d76c0a955d5871080d735f06df5e196872da1f735b43d00dd132b67de6922448",
+      "source_table": "seven_contents_condition",
+      "record_key": "contents_type=4, event_id=10204",
+      "record_group_key": "seven_contents_condition|contents_type=4, event_id=10204",
+      "field_path": "contents_name",
+      "jp": "アルケミック・リプレイ",
+      "source_sha256": "a95e6a0af734fb3586e6071355cb2bc1f33182a5c59075d48c25ab9c01e6987b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "contents_type": 4,
+        "event_id": 10204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e27bc9e6b30e29a57a8bd6bf4c6f4c77ff9575c3fe64bbe9483cf4f6a59b64a7",
+      "source_table": "seven_contents_condition",
+      "record_key": "contents_type=4, event_id=10205",
+      "record_group_key": "seven_contents_condition|contents_type=4, event_id=10205",
+      "field_path": "contents_name",
+      "jp": "ド令嬢更生チャレンジ",
+      "source_sha256": "bf19c181e31110190a92e47f3d3fc2ce6e6ed756ceb1bcedfa9a220afa3f2c63",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "contents_type": 4,
+        "event_id": 10205
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "852b1f39421f94a1eaff9ff783b5f8761c50cb64746654f47412c2e5544ed5ab",
+      "source_table": "seven_contents_condition",
+      "record_key": "contents_type=4, event_id=10207",
+      "record_group_key": "seven_contents_condition|contents_type=4, event_id=10207",
+      "field_path": "contents_name",
+      "jp": "ニノン、オーオクを作る",
+      "source_sha256": "401a040aebe828412a1de957c48f476239d35db443289bf97b2251cc401b0a25",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "contents_type": 4,
+        "event_id": 10207
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe5f7a571c7057ee9a45c279214c77684dbfb98dd9f5ec5fc19fa2924e080bcd",
+      "source_table": "seven_contents_condition",
+      "record_key": "contents_type=4, event_id=10208",
+      "record_group_key": "seven_contents_condition|contents_type=4, event_id=10208",
+      "field_path": "contents_name",
+      "jp": "複製世界メモリーズ",
+      "source_sha256": "c290591809dccb89c467277b9e0cf7148997f64584637eff312716d4a3344aeb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "contents_type": 4,
+        "event_id": 10208
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a76be85b18cab1b685dcbbb23f1196498b2d0787c05be47b6aec6297b570e23",
+      "source_table": "seven_contents_condition",
+      "record_key": "contents_type=4, event_id=10213",
+      "record_group_key": "seven_contents_condition|contents_type=4, event_id=10213",
+      "field_path": "contents_name",
+      "jp": "福弾ける出張ビストロ",
+      "source_sha256": "b0926ac86e5a78b8cf92c9805d384a2dfdf49b21fc9e3751042f46cdbe3b10a0",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "contents_type": 4,
+        "event_id": 10213
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bcc113be0d5c476160995b32dd384f0666e8c1180d0bde7d7ca2acfade4ee4fa",
+      "source_table": "seven_contents_condition",
+      "record_key": "contents_type=4, event_id=10216",
+      "record_group_key": "seven_contents_condition|contents_type=4, event_id=10216",
+      "field_path": "contents_name",
+      "jp": "戦車、作ります！",
+      "source_sha256": "7b655561dd39a46e8de0ff57474bc2cac9024b5171e38229817c07fa63de03f6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "contents_type": 4,
+        "event_id": 10216
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "941e1fe6899e7e83333b687ffd5fd3d2d1705b05c14b66a49e07e0098794d31b",
+      "source_table": "seven_contents_condition",
+      "record_key": "contents_type=4, event_id=10221",
+      "record_group_key": "seven_contents_condition|contents_type=4, event_id=10221",
+      "field_path": "contents_name",
+      "jp": "四世界合同プリンセス杯",
+      "source_sha256": "8a01a01f96eabe9a2bc29ef5654ed2f0bc73a434f995309352e204b30dbdb2c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "contents_type": 4,
+        "event_id": 10221
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "829377f21dd75a27fea448b421c62ef7435cc8012af3664b72b9749f9d32ed0a",
+      "source_table": "dear_reward",
+      "record_key": "id=1",
+      "record_group_key": "dear_reward|1",
+      "field_path": "mission_detail",
+      "jp": "信頼度を100まで到達させよう",
+      "source_sha256": "ce793b73cbc294174b7a1f7186220087931cffa234c3a740b22df551900cd04b",
+      "linked_entry_count": 80,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd297cd94854cada9c9f2c4a1dce6e540f488f2ee8dcf5048ec309d71611f6be",
+      "source_table": "hatsune_description",
+      "record_key": "id=5",
+      "record_group_key": "hatsune_description|5",
+      "field_path": "description",
+      "jp": "イベントクエストを進めるとボスが登場します。\nボスには、ボスチケットを使うことで挑むことができます。\nボス撃破で討伐証を大量にゲットできるので思い切って挑戦しましょう。",
+      "source_sha256": "52cf934aeb3e3dfe266750f82ec417c170aa8bc35b90e6b50577a269f93ce528",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb2faa396763f345532b7d49f8804af7f56e8580d0663968708e869be0369dd1",
+      "source_table": "dear_reward",
+      "record_key": "id=10",
+      "record_group_key": "dear_reward|10",
+      "field_path": "mission_detail",
+      "jp": "信頼度をMAXにしよう",
+      "source_sha256": "c9d11d0961e0edfeb56948b15ea9b953d0b137599a55077553dd5d8486604e36",
+      "linked_entry_count": 80,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3f4e4dac0b00922b0b502c62e2c7fa963f77e66477a762a48f9eec416a3f225",
+      "source_table": "hatsune_unlock_unit_condition",
+      "record_key": "id=10",
+      "record_group_key": "hatsune_unlock_unit_condition|10",
+      "field_path": "top_description",
+      "jp": "ボスNORMAL討伐で解放！",
+      "source_sha256": "cd7bdec3df80028af979e382ea1ce2e6e65ece98d3a7b10e2c9911f7950eb707",
+      "linked_entry_count": 126,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "961cc3889741093dda1d8175d103e76f44dd6cc8ff08c1ba3762b7dd356bd29f",
+      "source_table": "hatsune_unlock_unit_condition",
+      "record_key": "id=10",
+      "record_group_key": "hatsune_unlock_unit_condition|10",
+      "field_path": "description_1",
+      "jp": "[3C404E]イベントを進めて、ボスに挑戦！\nボスNORMALを討伐すると、\n限定キャラ解放！！[-]",
+      "source_sha256": "ad2fae9a5c2a1c75b7a9254d4b92b76c06e0f289b95621ae5432e5fc1e4d49e7",
+      "linked_entry_count": 126,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "id": 10,
+        "top_description": "ボスNORMAL討伐で解放！"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11d335de0de015ffebb7412caf7a49cc6b7066b97b24cc7972cbf5819ed8ae8a",
+      "source_table": "hatsune_unlock_unit_condition",
+      "record_key": "id=10",
+      "record_group_key": "hatsune_unlock_unit_condition|10",
+      "field_path": "description_2",
+      "jp": "[3C404E]ボスNORMAL討伐で解放！",
+      "source_sha256": "4215e12c7cedfd7d82495bbe3fee5b22e541633b600247638c62f5fd3d3ffdc6",
+      "linked_entry_count": 126,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]"
+      ],
+      "context": {
+        "id": 10,
+        "top_description": "ボスNORMAL討伐で解放！"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca9d063d3293d38b4aa8f25d1ce1eae9b7fc685f1e6a139209837e148c93ebf7",
+      "source_table": "shiori_description",
+      "record_key": "id=301",
+      "record_group_key": "shiori_description|301",
+      "field_path": "description",
+      "jp": "ボスに挑戦すると、信頼度エピソードが発生する\nことがございます。会話の結果によって信頼度がアップし、\n特定の信頼度に到達するとプレゼントがもらえます。",
+      "source_sha256": "f5fe4c252ea294df70556509378008df862bd16c045f5fc00e9535a0c76453d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1980140c0cb8f07606236651787b29cf831eeab46a1110111a660b7dabff5ce9",
+      "source_table": "seven_tutorial_data",
+      "record_key": "id=1011",
+      "record_group_key": "seven_tutorial_data|1011",
+      "field_path": "tutorial_text",
+      "jp": "イベントでは、特別なストーリーをお楽しみいただけます。\n閲覧可能なストーリーを読むと、次のお話が解放されていきますよ。\nストーリーの閲覧によって達成されるミッションもあるのだとか。",
+      "source_sha256": "fe087ae0cc84d2a1572e7a2d73e9ebe69b5db4d572dd2f8e5c366224ad9f8d54",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7692d8bbac79508c4dfd1e86fe7e7f289165177ebf15e1895056121c81f1314",
+      "source_table": "seven_tutorial_data",
+      "record_key": "id=1021",
+      "record_group_key": "seven_tutorial_data|1021",
+      "field_path": "tutorial_text",
+      "jp": "イベントクエストやボスバトルに挑戦してみましょう。ボスバトルは\n特定のイベントストーリーを閲覧するか、イベントクエスト・ボス画面で\n「解放する」を選択すると挑戦可能になりますよ。",
+      "source_sha256": "339f0692f08935f00e79c6450bbdeed280eb5acbd1d785a5c40ed0b532571eb0",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1021
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e9ebc958917467eaad76b1cb980a376b4ce8d807e300cb2c816212ab952368b",
+      "source_table": "seven_tutorial_data",
+      "record_key": "id=1041",
+      "record_group_key": "seven_tutorial_data|1041",
+      "field_path": "tutorial_text",
+      "jp": "報酬交換では「イベント報酬券」と様々なアイテムを交換できます。\n目玉となるリセット対象報酬を引くことで、より多くのアイテムが\n獲得できる次のラインナップへと進めるそうです。",
+      "source_sha256": "fd72e9937bbaaf1287a61ac19fab6ffe2350d9d9dbd3b59cd584746915593912",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1041
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6aa7e4a68c98bf77265af8d72b8073ebbe4bbd8d111e976a6b0d94dbc057ae2b",
+      "source_table": "seven_tutorial_data",
+      "record_key": "id=1051",
+      "record_group_key": "seven_tutorial_data|1051",
+      "field_path": "tutorial_text",
+      "jp": "ボスバトルには３種の難易度がございます。\n各難易度ごとにボスの強さやバトルの特徴が異なりますので、\n準備をしっかりして、気を引き締めて挑みましょう。",
+      "source_sha256": "3e270460c01678289249055256238e52c5a0a23b1861f608adc8949af52a69f7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1051
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e6924c54522d31bdc68eee8ccbe53585c4e4d9dc9e13220e3318656cc3c6a4e",
+      "source_table": "seven_tutorial_data",
+      "record_key": "id=2011",
+      "record_group_key": "seven_tutorial_data|2011",
+      "field_path": "tutorial_text",
+      "jp": "イベントでは、特別なストーリーをお楽しみいただけます。\n閲覧可能なストーリーを読むと、次のお話が解放されていきますよ。",
+      "source_sha256": "1d6d5341496741fcaa12f7f7972ece29e480005df1eee77613ebb6b1bbe6cf9f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "72c0a7ca693f56e84d7e332d6c18883af87e0988e8d78ae2f7cf8a94be0bf55e",
+      "source_table": "seven_tutorial_data",
+      "record_key": "id=2051",
+      "record_group_key": "seven_tutorial_data|2051",
+      "field_path": "tutorial_text",
+      "jp": "ボスバトルには２種の難易度がございます。\n各難易度ごとにボスの強さやバトルの特徴が異なりますので、\n準備をしっかりして、気を引き締めて挑みましょう。",
+      "source_sha256": "48ac6d12a14337c32301221cf3e666c048be4ed6d4f3fed9ef8f7ecfd372e4c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2051
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41e5015aa57cac97e81a463bd57615eb1bebe97f54331459b51e79e5a8c91902",
+      "source_table": "seven_tutorial_data",
+      "record_key": "id=3051",
+      "record_group_key": "seven_tutorial_data|3051",
+      "field_path": "tutorial_text",
+      "jp": "ストーリーに登場したボスとのバトルに挑みましょう。勝利するまで何度\nでも挑めます。固定サポートキャラは編成制限やマナ消費なしで編成\nできますよ。苦戦した時はこちらをお試しいただくのも手でございます。",
+      "source_sha256": "7ba19fe4b8eb1d6916c5bd863066dd32f0bfa668fd795b8d7719bee7c9181915",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 3051
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d4492c8ea9f373468ba1f39fd38ac09e6c456b831792c98347e1b4537d5996c",
+      "source_table": "dear_setting",
+      "record_key": "event_id=10153",
+      "record_group_key": "dear_setting|10153",
+      "field_path": "system_name",
+      "jp": "信頼度",
+      "source_sha256": "c24b6c89806f5da0e71f2ef07ce75f286a9f3b5bc85dc97bbb6e5720f1ef62f1",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 10153
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11ef897763ef1f2d8cabd1aeee577d0c919b7e6296d779761e6d0c941ec1489d",
+      "source_table": "seven_event_setting",
+      "record_key": "event_id=10201",
+      "record_group_key": "seven_event_setting|10201",
+      "field_path": "title",
+      "jp": "ダイブ・アストルム　\n七つの願いと創世の残響",
+      "source_sha256": "c482248fca18ebc65260f48465a031d8051d070b90ecde838b59c52bef17ed08",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 10201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76c32a727399e8a1a120971ad1ed4887e8c166d306f86b0e39c1eccf86d12a66",
+      "source_table": "seven_event_setting",
+      "record_key": "event_id=10202",
+      "record_group_key": "seven_event_setting|10202",
+      "field_path": "title",
+      "jp": "アンダンテ・ウィズ・ユー　\n祈りの双唱が響く時",
+      "source_sha256": "aba21a2b0672d0773e3211aab4900f24c5a87972aa4acbe7575aab6a81f0d238",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 10202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "77f6852e16d1413392e1e7b1b00479f381021bc8d7d45253dc2433426bc8d7f4",
+      "source_table": "seven_event_setting",
+      "record_key": "event_id=10203",
+      "record_group_key": "seven_event_setting|10203",
+      "field_path": "title",
+      "jp": "超鋼乙女ギガンティックローチェ　\n～大出撃！ランドソル爆発４.１秒前～",
+      "source_sha256": "d0dff26675a962bb952163c6985a8bfe4b4471efd8354f8bd1f8e199b9ca668d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 10203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2732849586c418cd4e92e6f4662e59bfe31ab6aa6bdeeef8a6ae07f93ed9e62e",
+      "source_table": "seven_event_setting",
+      "record_key": "event_id=10204",
+      "record_group_key": "seven_event_setting|10204",
+      "field_path": "title",
+      "jp": "結集！　アルケス＆トワイライト　\n闇医者と二人の錬金術師",
+      "source_sha256": "54606d693da0694a5c1196e5a646a4db52e43e466b6c4678bf43a5358b6621fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 10204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

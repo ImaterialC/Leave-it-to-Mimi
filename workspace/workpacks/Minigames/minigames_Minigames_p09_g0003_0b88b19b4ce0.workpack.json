@@ -1,0 +1,957 @@
+{
+  "schema_version": 4,
+  "workpack_id": "minigames_Minigames_p09_g0003_0b88b19b4ce0",
+  "generation_id": "g0003",
+  "binding_sha256": "0b88b19b4ce0244bfecdc89848c0bb398e46d9dcda8e88ccce579517e40eacc7",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Minigames",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "13cbc9f6884cca17d903f052823741d6e6eb61cc0a9267eec98ac3d9c936644f",
+      "source_table": "cgg_completion_data",
+      "record_key": "completion_id=102",
+      "record_group_key": "cgg_completion_data|102",
+      "field_path": "description",
+      "jp": "「スタンダードコレクション」のグッズを全種類獲得しよう",
+      "source_sha256": "c9b663304f23c9979c6438d45eda7966836d918982cacc811899961812b3dc3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "completion_id": 102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f64c31d78511a5cd450129c9bd82e6f48fd23a665bc4fb2766ccf9f3982e9352",
+      "source_table": "cgg_completion_data",
+      "record_key": "completion_id=102",
+      "record_group_key": "cgg_completion_data|102",
+      "field_path": "receive_description",
+      "jp": "スタンダードコレクションのグッズを全種類獲得しました！",
+      "source_sha256": "54022d3d8a205774848615ad86543ae0c1d910d460a19d93c57c913304923faa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "completion_id": 102,
+        "description": "「スタンダードコレクション」のグッズを全種類獲得しよう"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4714362ae19b645a8474fb5b5d6692e210fab864ab254b110f886fc128c0074",
+      "source_table": "nbb_navi_comment",
+      "record_key": "comment_id=102",
+      "record_group_key": "nbb_navi_comment|102",
+      "field_path": "description",
+      "jp": "行く手を阻む忌々しい邪魔者を\n蹴散らして、見事ゴールイン…！\nまるで私とあのおかたの人生を\n象徴するような道のりでした…",
+      "source_sha256": "6252041a4c77ec52d838aead0c153fc915e4098ac7af0159ccfc21f9bd5e4f29",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 102,
+        "character_name": "エリコ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7fd468c95cf98eaf2d3fdbb04492673077fdbe3e113f7f8d3e0b2f870be2de7b",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=102",
+      "record_group_key": "psy_note|102",
+      "field_path": "psy_product_name",
+      "jp": "キャルのプリン",
+      "source_sha256": "e3802f2d3d35753f47f8a2567b84092f5166de1f9d3400b375cd87af5805bf26",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5bd3566f362b0ddbab70b48e73b4d3f0c73c174c38fd48aa852a9fc69664d06e",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=102",
+      "record_group_key": "psy_note|102",
+      "field_path": "flavor_1",
+      "jp": "ツンツンデレデレなヤツの\nプリンなの。砂糖とスパイスを\n混ぜてみたの。どんな味になる\nか楽しみなの",
+      "source_sha256": "59c8cd0b84acec34899ad23cb65a1bfca2f96c3b7968965f7db1428a768309a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 102,
+        "psy_product_name": "キャルのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b956186eb81aaec03e3a944ec7c31c01de969693cdcef6ed0577a27cd3688722",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=102",
+      "record_group_key": "psy_note|102",
+      "field_path": "flavor_2",
+      "jp": "いろんな味が一度で楽しめる\nプリンなの。ツンデレはプリン\nにするとおいしいの。ミヤコも\nツンデレを目指してみるの",
+      "source_sha256": "d1e5c3382ae9afe89f93e8433412c2c45a2c36fef4f529c9082ea2b7613de9b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 102,
+        "psy_product_name": "キャルのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b32fdcd8fa7a7fab03874143211536f0603bc583474bd1167f557467b1d09841",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=102",
+      "record_group_key": "psy_note|102",
+      "field_path": "flavor_3",
+      "jp": "ぶっ殺すぞ！なの！\n…デレデレはどこなの？",
+      "source_sha256": "026197faf83c33c8cfd7710e23e9a070404276bf1faf0eff594b6730c2c781d1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 102,
+        "psy_product_name": "キャルのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65675b9541ee9ed4be0003129baa8a1ae18f6e6536604811772ee89affb76011",
+      "source_table": "sjr_name_former",
+      "record_key": "id=102",
+      "record_group_key": "sjr_name_former|102",
+      "field_path": "name",
+      "jp": "スーパーソニック",
+      "source_sha256": "5701cfa967a8c16d7bb53e1d508d5840ec43437e06de4cbc535c150071fcd13b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90497b87158523101ef3af7c59567538214e129a7911fed40a4f1e61ad8703a2",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=102",
+      "record_group_key": "sjr_ub_data|102",
+      "field_path": "top_description",
+      "jp": "中時間、スピードとジャンプを　　小アップ（ＴＰ上昇率：小）",
+      "source_sha256": "b729a29f77bb8b2bcb13ab29fe4f8eca7d17017922e3c021fef7a98cbd55ee6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2188253e4cb0f451e99ee7e785d61ccd044b551bfb09664796736ae5269f0787",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=102",
+      "record_group_key": "sjr_ub_data|102",
+      "field_path": "in_game_description",
+      "jp": "中時間、スピードとジャンプ小アップ！",
+      "source_sha256": "33fe5c0ff4a2b3810e1f21a632ba0337677b56d0d029ee5108ae8edfd3eb18b5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 102,
+        "top_description": "中時間、スピードとジャンプを　　小アップ（ＴＰ上昇率：小）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48477b268753714f510dd7a5cba308e69ad7ec651205b16023d07a216f65cc13",
+      "source_table": "cgg_completion_data",
+      "record_key": "completion_id=103",
+      "record_group_key": "cgg_completion_data|103",
+      "field_path": "description",
+      "jp": "「フェスコレクション」のグッズを全種類獲得しよう",
+      "source_sha256": "02e2941933aa1f248ca264771982b5f6062ad0899e0cd822f778deba45566d05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "completion_id": 103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e9cbf186924714901a5ca7bd710007fd7f0dff5f907120c9aa6ea35fe7693b1",
+      "source_table": "cgg_completion_data",
+      "record_key": "completion_id=103",
+      "record_group_key": "cgg_completion_data|103",
+      "field_path": "receive_description",
+      "jp": "フェスコレクションのグッズを全種類獲得しました！",
+      "source_sha256": "f4c8335f38ac13ababd6258517b3b0e02ed9bd604a62b9ad1e3196b411bda2a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "completion_id": 103,
+        "description": "「フェスコレクション」のグッズを全種類獲得しよう"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4a47ca5ef64d5547d513e36f8e6443bb56b6f97a07aefe3a4f427cd47bf21f5",
+      "source_table": "nbb_navi_comment",
+      "record_key": "comment_id=103",
+      "record_group_key": "nbb_navi_comment|103",
+      "field_path": "description",
+      "jp": "まったくもって不甲斐ない結果です\nしかし、挽回の機会はまだありますわ\n次はゴミ虫の地位から脱却できるよう\n死力を尽くしなさい。いいですね？",
+      "source_sha256": "3963e78c0ed4c2ebc7db9b4e67a823b049698423b0acab69017cddbb2efa44c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 103,
+        "character_name": "エリコ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e9e58509bede7b3106d4e1adbb56dabea7f3f95b00e3014bb987cb58fc40028",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=103",
+      "record_group_key": "psy_note|103",
+      "field_path": "psy_product_name",
+      "jp": "シェフィのプリン",
+      "source_sha256": "6ac1280eb2c9183045fa7ce1dbe8dc82bc8fd6ab64b8449dcbc7a13b5bd43156",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f38ec68456dae6cc390d5c68e43e67a55818079bb7d7b19f848c98885e9f3af1",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=103",
+      "record_group_key": "psy_note|103",
+      "field_path": "flavor_1",
+      "jp": "オマエと同じで、一度赤ちゃん\nみたいになったヤツのプリン\nなの。ヒンヤリ、プリンアイス\nにしてみたの",
+      "source_sha256": "b4cdad01f54a90e554fb076705f78607a098572f53f1b56558910d239c984f5e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 103,
+        "psy_product_name": "シェフィのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51cb0bcf75d190157e28790f38d90462340635a9b7a343062eea204ff94e1631",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=103",
+      "record_group_key": "psy_note|103",
+      "field_path": "flavor_2",
+      "jp": "あったかいところで食べる\nプリンアイスは最高なの～♪\n安心しすぎて昔の記憶のない\nミヤコも心が子どもになるの～",
+      "source_sha256": "38f6398725995b7686d6418068e0bc69d20806017ff11f22a6abcd9c4686aeaf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 103,
+        "psy_product_name": "シェフィのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd3b420774b79491a9c345b40d46c886655d380612374e6872e605cd8c1ef9be",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=103",
+      "record_group_key": "psy_note|103",
+      "field_path": "flavor_3",
+      "jp": "おにーたん♪なの！",
+      "source_sha256": "8a19093b4384c71b8615ebe17985477d17085b180e9c682f422f864bb3ac8670",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 103,
+        "psy_product_name": "シェフィのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "88caa5b644d60e70cf8dcc2bc72ea47bf541a64adfc3d373d5291a8b0dd00c57",
+      "source_table": "sjr_name_former",
+      "record_key": "id=103",
+      "record_group_key": "sjr_name_former|103",
+      "field_path": "name",
+      "jp": "ウルトラ",
+      "source_sha256": "e95d3082e8afbe76f6784770f4b6836c6a52d0c15d79b371361a374df95efa01",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b2603dfbcd9da343664e0440194ff262bf8207b0a523c24afcb47674fc036c4",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=103",
+      "record_group_key": "sjr_ub_data|103",
+      "field_path": "top_description",
+      "jp": "短時間、スピードを中アップ　　　（ＴＰ上昇率：中）",
+      "source_sha256": "31363dec767ff03565da59831b168f54784b163cb4f56b4d965db393e7dea3eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3af1cf03c48e6de236fe23c59408bfd931d494623cc75d4fb6fc959166d7e3f7",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=103",
+      "record_group_key": "sjr_ub_data|103",
+      "field_path": "in_game_description",
+      "jp": "短時間、スピード中アップ！",
+      "source_sha256": "6711915429da85525315e7da54a7e60827fd40cb0042e8580e58ab86103efbf3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 103,
+        "top_description": "短時間、スピードを中アップ　　　（ＴＰ上昇率：中）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7cd1be91948c0facc7960be40e9172f3b16129ecd7e845eb6ff6e47b780ca545",
+      "source_table": "nbb_navi_comment",
+      "record_key": "comment_id=104",
+      "record_group_key": "nbb_navi_comment|104",
+      "field_path": "description",
+      "jp": "クスクス…ああご心配なさらず\nなんとも情けない成績を残す輩には\nどんな罰が相応しいか、考えている\nだけですので…クスクスクス",
+      "source_sha256": "6c7491303d7b48c860baf7de658c6c9747d0bc97cd7756a2b387f76f051b1cfb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 104,
+        "character_name": "エリコ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "10b9479be4a1c19be2806099678851c4a9932defe2df68bbf18ba24926b984cb",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=104",
+      "record_group_key": "psy_note|104",
+      "field_path": "psy_product_name",
+      "jp": "イリヤのプリン",
+      "source_sha256": "fb9f847a3bfe151286584b4a487b54adf1edabb192d254e62be721c03f48f17e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5694b5768d05c6128d44600d075b34ad055d73ce3fa71d5d8fd3fb7954cf7a55",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=104",
+      "record_group_key": "psy_note|104",
+      "field_path": "flavor_1",
+      "jp": "イリヤを見てたら思いついた\nトマトジュースが隠し味の\nプリンなの。栄養満点なの",
+      "source_sha256": "fb1967cb2142488cb0ec37f52ec748e7ed438df67057927818f2dfea3c205f1e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 104,
+        "psy_product_name": "イリヤのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c8ef9ad91b1c0fc421322b558ebe093e5162a12a54ab68a607443b81b06e22b",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=104",
+      "record_group_key": "psy_note|104",
+      "field_path": "flavor_2",
+      "jp": "トマトで栄養補給も完璧なの\nどんどん力がみなぎってきて\n復活も夢じゃないの\nミヤコが復活したら…",
+      "source_sha256": "9cdbab8470d7ec10ae3694890f49fbc3aeff3302b0591e6b874e1b664d92238a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 104,
+        "psy_product_name": "イリヤのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "784eb65feb1efd10cd8abf12c2d30179478750486ebc899097cdaf5e7a20dead",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=104",
+      "record_group_key": "psy_note|104",
+      "field_path": "flavor_3",
+      "jp": "ハーハッハッハ！\n世界征服なのじゃなのー！",
+      "source_sha256": "37b0707b196f9ab854e32fcdcee472f29349e638af3c3029bebda18c84ec6462",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 104,
+        "psy_product_name": "イリヤのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d089fc238119f65f2d55d955d9b6b8037305fbb76f8c8d9101f8a9e684d39f15",
+      "source_table": "sjr_name_former",
+      "record_key": "id=104",
+      "record_group_key": "sjr_name_former|104",
+      "field_path": "name",
+      "jp": "MVPの",
+      "source_sha256": "2d3cd23e9388de7fcb463738364c60abc4937ae2ddc08ec49254c1d064e2d114",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fcb190ecbd97939ef352ea221de04b2622d6eaf7167b5546b1a737c13863967e",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=104",
+      "record_group_key": "sjr_ub_data|104",
+      "field_path": "top_description",
+      "jp": "中時間、障害物バリアを展開する　（ＴＰ上昇率：小）",
+      "source_sha256": "6c3beffba35426d51a5cbde0610a24beb0ba73a05060a89f6f526b87c15cf004",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eae0c89fe6a0b6348f2368e0c271360953a2dd4fc117b26aeb6ae433b04dce7a",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=104",
+      "record_group_key": "sjr_ub_data|104",
+      "field_path": "in_game_description",
+      "jp": "中時間、障害物バリアを展開！",
+      "source_sha256": "d74a87f36c0285eff769b3339924409220f46bd5c6267477e6d9013ca2ac74ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 104,
+        "top_description": "中時間、障害物バリアを展開する　（ＴＰ上昇率：小）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62314f6e35d6d48e2f9dd71de56d0ccd7b58975b5ea17c45f0f224e4b977e03a",
+      "source_table": "nbb_navi_comment",
+      "record_key": "comment_id=105",
+      "record_group_key": "nbb_navi_comment|105",
+      "field_path": "description",
+      "jp": "私が教官として認められなければ、\nあのおかたを失望させてしまう…\nそれだけはあってはなりません\nあなた方も、わかっていますわね？",
+      "source_sha256": "3eb5f30665cdc108938023fe41853472a345ef1e2b5884400354dd6ed8cab34f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 105,
+        "character_name": "エリコ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "225b32e68ff221e4cf9f701e784025e8d192a8786cbfcd083f9f3e2518dc5697",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=105",
+      "record_group_key": "psy_note|105",
+      "field_path": "psy_product_name",
+      "jp": "アカリのプリン",
+      "source_sha256": "69a7672bad9052d07a8ea5ad4e036291fcdb28ee9e7c9791146f0b5b39897351",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb47ada65bb092315b32162503eab0b906b31de3a1484ab265aaf5ddc15d12d7",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=105",
+      "record_group_key": "psy_note|105",
+      "field_path": "flavor_1",
+      "jp": "アカリのプリンなの。ヨリと\n同じくらいかわいく作って\nやったの。正直ミヤコは\nおいしければなんでもいいの",
+      "source_sha256": "eca5017305096cf20b832f5d0a829ab24eadc184858f07a923ce9ca42930c1fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 105,
+        "psy_product_name": "アカリのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff77c0172ab3174cd1b38cd71c2c53ec0eb021209a531049c08f87ded5ebd164",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=105",
+      "record_group_key": "psy_note|105",
+      "field_path": "flavor_2",
+      "jp": "見た目がかわいくてもミヤコは\n味にも厳しいの。あむっ…\nこ、これは…！なんだかすごく\n変な気分になってきたの…",
+      "source_sha256": "9fe7d083230a6a0e8b5c5ecd1b3c124ffd3232018732a0a5a468684f1c826f98",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 105,
+        "psy_product_name": "アカリのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c334a436222e682ba4af07364267a0f6f7cd1f2430cf29fe6082662aefde030",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=105",
+      "record_group_key": "psy_note|105",
+      "field_path": "flavor_3",
+      "jp": "お兄ちゃんのエッチ！　なの！",
+      "source_sha256": "ff532971fe6eedc5b4614e7b16337405c0bf386b996312ba9129e2ff610d06d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 105,
+        "psy_product_name": "アカリのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d0aaec59dffc253163b6374797fc77dc8db53bebc83a81cf14d215be9d1a9b25",
+      "source_table": "sjr_name_former",
+      "record_key": "id=105",
+      "record_group_key": "sjr_name_former|105",
+      "field_path": "name",
+      "jp": "ジェネラル",
+      "source_sha256": "db52c1302cae4254b20964c0b843ab4b20ddde72ee8d7c7aaee05f5175df141c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c06f9e3424dad57cae2be324bb1003be188c891f676baa7e35f9e075253aacda",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=105",
+      "record_group_key": "sjr_ub_data|105",
+      "field_path": "top_description",
+      "jp": "中時間、スピードを小アップ　　　（ＴＰ上昇率：小）",
+      "source_sha256": "1f698dc99b73f26b858a6c209346fbf48f615075f1ded29277486ed2d749dace",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5b6faa46c9cce03bc294eb6c628fb03ab3ec8f82507450d791b802d900d3a3e8",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=105",
+      "record_group_key": "sjr_ub_data|105",
+      "field_path": "in_game_description",
+      "jp": "中時間、スピード小アップ！",
+      "source_sha256": "49867aebaaec80769f6585af306691a5d2152304465bfa5d84dc77b8e3ece8a7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 105,
+        "top_description": "中時間、スピードを小アップ　　　（ＴＰ上昇率：小）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6b835b534469f0420add71689700ebb2f80da8d4ac388e8735b3ce9dfc7f550",
+      "source_table": "nbb_navi_comment",
+      "record_key": "comment_id=106",
+      "record_group_key": "nbb_navi_comment|106",
+      "field_path": "description",
+      "jp": "まずまずの結果ではありますが、\nこの程度で満足してもらっては\n困りますわ。エリコ班の一員として、\nより高みを目指していただきますので",
+      "source_sha256": "c3e6d0ea106e212e4f82731243a87929c98c721503849fa7cddc95dd39f458fb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 106,
+        "character_name": "エリコ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "015e32e9077161d7c0b3934276782551bf3e241e19f48db6265a97629d536b05",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=106",
+      "record_group_key": "psy_note|106",
+      "field_path": "psy_product_name",
+      "jp": "ヨリのプリン",
+      "source_sha256": "f3c43dcc97e214089d4ddba0301c88cf33e77c4e42a125deaffa5be284df5ed4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15b5544e55eccdcf293f4226ba8b5aee88c5e6b50e3ab7ed0fe3f07ff48df6f8",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=106",
+      "record_group_key": "psy_note|106",
+      "field_path": "flavor_1",
+      "jp": "かわいくつくらないとアカリが\n怒りそうだからヨリのプリンは\nかわいく作ったの。自信作なの",
+      "source_sha256": "38ad98ff170771ff71b9466609e2ccc9a17698091e33340d77ae19a270f2b61e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 106,
+        "psy_product_name": "ヨリのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0908c6a356d8a68e8891f56c88e8bc700b13c8f656e047f7a6fabfa9f0e90ea9",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=106",
+      "record_group_key": "psy_note|106",
+      "field_path": "flavor_2",
+      "jp": "んむぅ…これはなかなか感想が\n難しいプリンなの…率直に言い\nたいような…心のうちに秘めて\nおきたいような…",
+      "source_sha256": "1026e8ad7dc80bad51cfe86a165a436d1cc7ce34911b71138e835862ce14cf94",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 106,
+        "psy_product_name": "ヨリのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d86bff9c5719b121b246117e3ece6a63f2e4d34dda7fcbd9fc46db7be5759e5",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=106",
+      "record_group_key": "psy_note|106",
+      "field_path": "flavor_3",
+      "jp": "えっと…その…あんたのこと…\nだ、大っ嫌いなのーー！",
+      "source_sha256": "8bce793f0e5f8b0574aee9715b31d3aff613bfc963bb7cb79a6709c9029618fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 106,
+        "psy_product_name": "ヨリのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c700391628c56ee8851643bd71e72cdcf8c4f4f12c92ef67e1cf860b2dae25c9",
+      "source_table": "sjr_name_former",
+      "record_key": "id=106",
+      "record_group_key": "sjr_name_former|106",
+      "field_path": "name",
+      "jp": "オールラウンド",
+      "source_sha256": "038a348fb092c8753362a92c37e633c3c462a52a79f926d3062d884426d621bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91b8d8e701e9ad264a1c29830aab02a6bd6d42e0230ccab420304c7c70811e16",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=106",
+      "record_group_key": "sjr_ub_data|106",
+      "field_path": "top_description",
+      "jp": "中時間、対戦相手のスピードを　　小ダウン（ＴＰ上昇率：大）",
+      "source_sha256": "cf32d276b444a3e62ae38d047cfde6d935a2c1f0d35048fd77814f4b7c44d626",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7044ea0432bc20243a69d795bd28108c55ad002f1b8a6d68264384871dbd5e8a",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=106",
+      "record_group_key": "sjr_ub_data|106",
+      "field_path": "in_game_description",
+      "jp": "中時間、対戦相手のスピード小ダウン！",
+      "source_sha256": "8da8cdea8fa8bb91ca8804ed0c32076c487dfd101c6a2e0108c4aa4bb5b36ae6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 106,
+        "top_description": "中時間、対戦相手のスピードを　　小ダウン（ＴＰ上昇率：大）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c708bba53c1bbdee6c5dc224313b543e2e59b181473c4b5a89ec2afe805e6197",
+      "source_table": "nbb_navi_comment",
+      "record_key": "comment_id=107",
+      "record_group_key": "nbb_navi_comment|107",
+      "field_path": "description",
+      "jp": "私の指導を受けながら、この結果は…\nもっと真剣に考えねばなりませんね\nあなた方が怠けずにいるには、\nどんなしつけが必要かを…クスクス",
+      "source_sha256": "f754080e3d3a1aded048eff68a192d03301f06852b7b2900559d47937e1335ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 107,
+        "character_name": "エリコ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "641269621288b5c8c99e9933e641a3c87207b7f4c91c49d8b28502059cda70bd",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=107",
+      "record_group_key": "psy_note|107",
+      "field_path": "psy_product_name",
+      "jp": "シノブのプリン",
+      "source_sha256": "612e203d71a2506e0f9deee962320474fe718454a62394963973afe0347f2a70",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16465c1d16007e87b763bc128d24519dcb457dc7477d561454d308837c49a8dc",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=107",
+      "record_group_key": "psy_note|107",
+      "field_path": "flavor_1",
+      "jp": "シノブはいつもミヤコに\nやさしくしてくれるから\n丁寧に作ったの。ドクロ親父は\nいらないから作ってないの",
+      "source_sha256": "a597e95d38a02601c34069841ee2a1bbbf00b8826714a5c87b9b3f42a2842ff9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 107,
+        "psy_product_name": "シノブのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d87b709374384a405ed3a380298eb0ec4509a94d6181b07a4a50c98824999a4",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=107",
+      "record_group_key": "psy_note|107",
+      "field_path": "flavor_2",
+      "jp": "このプリンを食べるとシノブが\nミヤコの中にいるみたいなの！\nシノブの力があれば未来の\nプリンを見放題なの！",
+      "source_sha256": "f46b223c8469d55e01a3d02742dc797d19b8c7dc64652ebf0980eb7c435c9ad0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 107,
+        "psy_product_name": "シノブのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f80ba964bc8549669d41d67fc670b3e5a6b6777ebdf272b0d8da773ee084742f",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=107",
+      "record_group_key": "psy_note|107",
+      "field_path": "flavor_3",
+      "jp": "お父さん…\nいいかげんにしてなの！\nん？プリンの未来は…\n見えなかったの…",
+      "source_sha256": "5b8de322a126969f22d93110cb49506f61bc442fdd7ed529addb6e7a8568bdff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 107,
+        "psy_product_name": "シノブのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cdae75cda60c57fff822f38f08bd6f0aa6ea896bc94edf9fce5ad5d94c6852bc",
+      "source_table": "sjr_name_former",
+      "record_key": "id=107",
+      "record_group_key": "sjr_name_former|107",
+      "field_path": "name",
+      "jp": "シルバーメダル",
+      "source_sha256": "a519e54064d0ab495e56cb6247f15807118c875be3d7839802bf0f13d6ee2f83",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

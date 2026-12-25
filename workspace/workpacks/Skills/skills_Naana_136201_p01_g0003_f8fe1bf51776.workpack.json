@@ -1,0 +1,284 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Naana_136201_p01_g0003_f8fe1bf51776",
+  "generation_id": "g0003",
+  "binding_sha256": "f8fe1bf51776188b9f7f16979db26be8c5fed41fe7c77914be50dadecf5911fc",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 136201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "3f4af2f21d5f94cefdff7b3f2fc9b954ff3e132ae994736b7546a2d092db3264",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1362001",
+      "record_group_key": "skill_data|skill_id=1362001",
+      "field_path": "name",
+      "jp": "アルミラージュバッシュ",
+      "source_sha256": "26e3c4e341e952bab24f4ddc8b431aee945c5e76ef9badaef79199f1fcb19365",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1362001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ナーナ",
+        "unit_name_en": "Naana",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a0899c6d2e2ed41ed7b87f635e92f0ca2dfaaa5b138205253d96befa7877d5f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1362001",
+      "record_group_key": "skill_data|skill_id=1362001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに最も物理攻撃力が高い味方の物理攻撃力をもとにした物理特大ダメージを与え、物理・魔法攻撃力を大ダウンさせる。自分以外の味方の物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせる。このスキルのクリティカルダメージは３倍になる。",
+      "source_sha256": "6a1fa56634673c0f616ce0cd1b75dcc94aff0620faf61271f2aac1a1c5050af7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1362001,
+        "name": "アルミラージュバッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ナーナ",
+        "unit_name_en": "Naana",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed53bb156d6422f2cebbe4facb502a6cd0adc1b6dcca9ef293da7e7a4c46eb89",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1362002",
+      "record_group_key": "skill_data|skill_id=1362002",
+      "field_path": "name",
+      "jp": "ブービークラッカー",
+      "source_sha256": "6c2d51b15f0a131dbf48b7f90d95512f9170f3dcfbc36f90be4587fd64ccb9ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1362002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ナーナ",
+        "unit_name_en": "Naana",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff2359e59e96f415b12be7f094c324d8de39616bfac3b8c2ed82ee00aee80f56",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1362002",
+      "record_group_key": "skill_data|skill_id=1362002",
+      "field_path": "description",
+      "jp": "【挑発】自分以外の最も近くの味方が敵全体を挑発して敵から受ける行動不能を短時間無効化する。その味方の物理・魔法防御力と物理攻撃力を特大アップ、物理クリティカルダメージを小アップ、ＨＰとＴＰを小回復させる。",
+      "source_sha256": "b53e9b683dbb31aa610d3c4cff0c1c6043ec2ca0eeff07d90c03365d8329cdb4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1362002,
+        "name": "ブービークラッカー",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ナーナ",
+        "unit_name_en": "Naana",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5feade2fa83967f8c404277ec04aed39c1ab81653ba8f6a0dea319a1ef963d02",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1362003",
+      "record_group_key": "skill_data|skill_id=1362003",
+      "field_path": "name",
+      "jp": "甘いの食べたいなー？",
+      "source_sha256": "18c78d4f5329638ae79f0a1ec29a44fff170fe42f0c9cf2f505f546c3cd12bdb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1362003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ナーナ",
+        "unit_name_en": "Naana",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d416c78b9c553419595f968b66337d658036e1f8e68b8b646c3f15eb4f069ba9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1362003",
+      "record_group_key": "skill_data|skill_id=1362003",
+      "field_path": "description",
+      "jp": "自分以外の味方の物理・魔法防御力を中アップさせ、ＴＰ上昇を小アップさせる。その後、自分がステータスアップ効果を受けるたびに、自分以外の味方に【とっておきドーナツ】（上限40）を１個付与し、物理攻撃力を小アップさせる。この効果は最大40回発動し、このスキルによって他のスキルの効果は発動しない。",
+      "source_sha256": "2c321ee2f266fa4cc7c03db07daed07c287657f738d208822ec66fdaa94a5dc4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1362003,
+        "name": "甘いの食べたいなー？",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ナーナ",
+        "unit_name_en": "Naana",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46b3d9cd2f57edad8e675beba9c5ed46c0e28edf69806eaa68c54902c8c4d806",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1362012",
+      "record_group_key": "skill_data|skill_id=1362012",
+      "field_path": "name",
+      "jp": "ブービークラッカー+",
+      "source_sha256": "6d1476a66e099b3bbb17b9f609169210723d81d968420f210ceaf0748f0183b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1362012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ナーナ",
+        "unit_name_en": "Naana",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24579f74cc2b0376bb227fc78d4f2b1fb24c496ce56b722357ff0d344c949c63",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1362012",
+      "record_group_key": "skill_data|skill_id=1362012",
+      "field_path": "description",
+      "jp": "【挑発】自分以外の最も近くの味方が敵全体を挑発して敵から受ける行動不能を無効化する。その味方の物理・魔法防御力と物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせ、ステータスダウン効果をすべて解除し、ＨＰとＴＰを中回復させる。",
+      "source_sha256": "72e0b2f1ee78ef849cba635e070ae931a9688c6e742b619fca09f5adc2523472",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1362012,
+        "name": "ブービークラッカー+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ナーナ",
+        "unit_name_en": "Naana",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22ce11332e17cf27f32e4376f5c4ac005c4576162a778ec700d7017ca5e718b4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1362501",
+      "record_group_key": "skill_data|skill_id=1362501",
+      "field_path": "name",
+      "jp": "アルミラージのしっぽ",
+      "source_sha256": "1b51d4f2b3fc5ee4098e937e319157ad78abe1287368f65a6ddc96d436638c57",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1362501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ナーナ",
+        "unit_name_en": "Naana",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4356645bf5c83e682c422d5aaeddecd4116736a8e7302c79b225ef91b8621d6a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1362511",
+      "record_group_key": "skill_data|skill_id=1362511",
+      "field_path": "name",
+      "jp": "アルミラージのしっぽ+",
+      "source_sha256": "a4e5ae9c327169b627d4a512d5a08e97523bd8d6e0732cd56bf14a08d82b1c9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1362511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ナーナ",
+        "unit_name_en": "Naana",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

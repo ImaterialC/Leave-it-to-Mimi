@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rei_(Astral)_128801_p01_g0003_e8e0cf22044a",
+  "generation_id": "g0003",
+  "binding_sha256": "e8e0cf22044a06fcc9640a1ff6a1e3118171a5775c7ba0e8eaf197876600d9df",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 128801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "58c00ad68a465eada0eec7811d7933ce98a038892c3d985d84041fb327cdb9cd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1288001",
+      "record_group_key": "skill_data|skill_id=1288001",
+      "field_path": "name",
+      "jp": "アストラルソニック",
+      "source_sha256": "10273d294632491f753df83d3348da79d24d1c12ed75f876da981603d298b751",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1288001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（アストラル）",
+        "unit_name_en": "Rei (Astral)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4334f7433bb93d638c6370727cc4e3b6267705bb8970984c60fed756601712f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1288001",
+      "record_group_key": "skill_data|skill_id=1288001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、大きく吹き飛ばす。",
+      "source_sha256": "72f76a58778a26ffa4c0839bb5db1ae696e86afbb7c68681ab065cacbcd478e2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1288001,
+        "name": "アストラルソニック",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（アストラル）",
+        "unit_name_en": "Rei (Astral)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4bb9780ea8862064cafa428375d4a93bccb41717279d96116e7f4041e4caace3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1288002",
+      "record_group_key": "skill_data|skill_id=1288002",
+      "field_path": "name",
+      "jp": "エリアルエッジ",
+      "source_sha256": "20aa7f7c61a876c49f33e19d839ed7d3836c3bc37f3ad70d3d8ff9fe7ea398f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1288002,
+        "skill_type": 0,
+        "skill_cast_time": 0.415,
+        "unit_name_jp": "レイ（アストラル）",
+        "unit_name_en": "Rei (Astral)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "42a138be93d44f28016f68c6fe38f3855dc269b7cd4472f08ef2c1855e8689f2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1288002",
+      "record_group_key": "skill_data|skill_id=1288002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、スタンさせ、大きく吹き飛ばし、移動速度を中ダウンさせる。",
+      "source_sha256": "d68b7a490d52922e72ad9b5a652e57a16b348cebc3f837e36ed5a04a371e19d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1288002,
+        "name": "エリアルエッジ",
+        "skill_type": 0,
+        "skill_cast_time": 0.415,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（アストラル）",
+        "unit_name_en": "Rei (Astral)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d7591879a044ccf5f6b1263ad16487d758f0cadad15f60c8589e596d7b72f4d4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1288003",
+      "record_group_key": "skill_data|skill_id=1288003",
+      "field_path": "name",
+      "jp": "ゲイルチャージ",
+      "source_sha256": "0d5b2ac1e70e31a6f3bd14cde446c6d045c97a54ec49012aad0519acd4d99323",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1288003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "レイ（アストラル）",
+        "unit_name_en": "Rei (Astral)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "169fa5691709bec7a6663fb765840b970d175ceaf1bc0df8a34f1bd38ae49db5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1288003",
+      "record_group_key": "skill_data|skill_id=1288003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理・魔法防御力を中アップさせ、物理/魔法無効バリアを展開する。",
+      "source_sha256": "09e382e6c5116d4cdfbb4625c799d468a05dc10579f2cbf6ca85d496fda7e397",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1288003,
+        "name": "ゲイルチャージ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（アストラル）",
+        "unit_name_en": "Rei (Astral)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35d0e89b9095422d10078e278d0bf61b6f6194eae39d7ab3a83f388cdbd485e0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1288012",
+      "record_group_key": "skill_data|skill_id=1288012",
+      "field_path": "name",
+      "jp": "エリアルエッジ+",
+      "source_sha256": "c96ad11bd2ef70928f53426e16d670b10cad438412a858505b0e07a58434cdd2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1288012,
+        "skill_type": 0,
+        "skill_cast_time": 0.415,
+        "unit_name_jp": "レイ（アストラル）",
+        "unit_name_en": "Rei (Astral)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c0e53e5c30289249632ff0935373d9b7c3fe20df5dc9c87ac22e0fe88453b0b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1288012",
+      "record_group_key": "skill_data|skill_id=1288012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、スタンさせ、大きく吹き飛ばし、移動速度を中ダウンさせる。自分のＴＰを中回復する。",
+      "source_sha256": "3fc51d3a3d066568d3466fda597e4d6a8ef3d7300e45a73913ea73a143a1a3e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1288012,
+        "name": "エリアルエッジ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.415,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（アストラル）",
+        "unit_name_en": "Rei (Astral)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "369c793fef7e48425b45ce0fdf69daafe5f15b8491621ec6af24f78e3063d08c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1288501",
+      "record_group_key": "skill_data|skill_id=1288501",
+      "field_path": "name",
+      "jp": "アストラルウィンド",
+      "source_sha256": "101f5b608ee5b740768e4dcb4de161935f169676032d03719d82ad00b343db97",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1288501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（アストラル）",
+        "unit_name_en": "Rei (Astral)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54fe2993cb296e80f72b705a0a549d03f0855cde727d1d8fe67c654b3b7738dd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1288511",
+      "record_group_key": "skill_data|skill_id=1288511",
+      "field_path": "name",
+      "jp": "アストラルウィンド+",
+      "source_sha256": "4269faf57a1e3cb8031dae4ef988f88709c7d651e3b2234f898a1776f122141d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1288511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（アストラル）",
+        "unit_name_en": "Rei (Astral)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,984 @@
+{
+  "schema_version": 4,
+  "workpack_id": "systemui_SystemUI_p36_g0003_970caa0634dc",
+  "generation_id": "g0003",
+  "binding_sha256": "970caa0634dcd9530b042e5b4df21b1254d1363f61d308842f508de520c5cdb9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "SystemUI",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "fe7049f82c6f73a97bc81bd3233b2f5900157eef3172455e8c02858a7ddb3fb6",
+      "source_table": "vote_info",
+      "record_key": "vote_id=1, vote_help_index=3",
+      "record_group_key": "vote_info|vote_id=1, vote_help_index=3",
+      "field_path": "vote_title",
+      "jp": "投票数について",
+      "source_sha256": "c56aa5d37c0576738ea14ee089eed259ca9eb182e7b4a4d09c3a5f89e14792e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "vote_id": 1,
+        "vote_help_index": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c16aa3e1f93785417cdda75ec748745ed4ca9711d3bf7274562e30dad54203eb",
+      "source_table": "vote_info",
+      "record_key": "vote_id=1, vote_help_index=3",
+      "record_group_key": "vote_info|vote_id=1, vote_help_index=3",
+      "field_path": "vote_help",
+      "jp": "投票数上位のキャラの提供割合がアップするピックアップガチャを後日開催予定です。\n※ペコリーヌ、コッコロ、キャル、ユイ、クリスティーナはピックアップガチャに含まれません。",
+      "source_sha256": "93e1a5d79d8ae51c271f711e7bfc5eb85d070aa9817b9b3cb4c937da45b8fd3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "vote_id": 1,
+        "vote_help_index": 3,
+        "vote_title": "投票数について"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35ec3e17dae3ce6177b24f75cbce83e5117c7eb17fdae2bff34013368598396f",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=1",
+      "record_group_key": "login_bonus_message_data|1",
+      "field_path": "message",
+      "jp": "新年を迎え、新たに始まる一日を\nおみくじで占ってみませんか？\n良い運勢であるほど、\n沢山のプレゼントが貰えますよ♪",
+      "source_sha256": "228c0619fb7d00a37faf55551a8ee84466016227440ec84ac4a8ba9e3e42822c",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1,
+        "character_name": "カリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6db19656a9ed6b8486694774760d53f406b7671192c7fc04155d79088f074232",
+      "source_table": "preset_party_inactive_reason",
+      "record_key": "id=1",
+      "record_group_key": "preset_party_inactive_reason|1",
+      "field_path": "message",
+      "jp": "他のレンタルパーティを使用しているため、呼び出せません。",
+      "source_sha256": "52ae46745f235548fc920694bd61980da1b9e04b44c280f1b35e98b62b6e25d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a62e3d0bc794d8527e870fe1d9e4e7d4b6340dc48e9c76faa82ac807ca8adfc7",
+      "source_table": "shop_item_description",
+      "record_key": "id=1",
+      "record_group_key": "shop_item_description|1",
+      "field_path": "title",
+      "jp": "マスターピース（マスターショップ）",
+      "source_sha256": "a56d98106095d496da4e3bb6d67acc932a8dad249323d9b2bab9fe5046fbb955",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a71abce6c44aa1c27f35d4db40681d85bef388b1da8bc2fce5eaf4172cd4522",
+      "source_table": "shop_item_description",
+      "record_key": "id=1",
+      "record_group_key": "shop_item_description|1",
+      "field_path": "description",
+      "jp": "[3B3F4D]毎月1回購入できるマスターピースです。\n購入しなかったマスターピースは\n次月以降も購入可能となります。\n\nあと[-][FFBB00,CE4F00]{0}回[-][3B3F4D]購入できます。[-]",
+      "source_sha256": "d98862768896689c2bbbd78a884f98b1af18447c9e2d2f3803ff1275b89ca813",
+      "linked_entry_count": 1,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [
+        "[3B3F4D]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3B3F4D]",
+        "[-]"
+      ],
+      "context": {
+        "id": 1,
+        "title": "マスターピース（マスターショップ）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "49803db313db63bcdc9d7909d554d044dca1c9ef4cb29a50c9bdf0fa8e847732",
+      "source_table": "preset_party_inactive_reason",
+      "record_key": "id=2",
+      "record_group_key": "preset_party_inactive_reason|2",
+      "field_path": "message",
+      "jp": "このレンタルパーティは本戦参加済のため、他の挑戦権で使用できません。",
+      "source_sha256": "d20c81e1e770e17b92b4e1b6c6ab91699f5bfc85b53e5ba72418cd4eb5184718",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb07ed6ae1e173d00b50c4808650b22f12836f6432a8602678d655fb31cc71c6",
+      "source_table": "shop_item_description",
+      "record_key": "id=2",
+      "record_group_key": "shop_item_description|2",
+      "field_path": "title",
+      "jp": "マスターピース（未獲得分）",
+      "source_sha256": "f2445a1811e81fe120a01878b7fb705a5fc3d3a34968be44239f24ca77a37bae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "336889a9d67f585e559c7860a186dc883151dce1790ba68a585e201594a0707b",
+      "source_table": "shop_item_description",
+      "record_key": "id=2",
+      "record_group_key": "shop_item_description|2",
+      "field_path": "description",
+      "jp": "[3B3F4D]過去に開催されたガチャで、\n未獲得となっているマスターピースです。\n\nあと[-][FFBB00,CE4F00]{0}回[-][3B3F4D]購入できます。[-]",
+      "source_sha256": "6552572161cb4aad05e476142587ba39e8f2922c85e2f975a53c30f91b90655e",
+      "linked_entry_count": 1,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [
+        "[3B3F4D]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3B3F4D]",
+        "[-]"
+      ],
+      "context": {
+        "id": 2,
+        "title": "マスターピース（未獲得分）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4f6c3324bcae9e70d7b94ae8d16a9fdcb70b1e118a1a22c967de30671836c24",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=3",
+      "record_group_key": "login_bonus_message_data|3",
+      "field_path": "message",
+      "jp": "今日の運勢は姫吉！　やること全てが最高潮！　やばいですね☆　ラッキーアイテムはおにぎり！　お腹一杯で幸せが続くでしょう！",
+      "source_sha256": "176944dabbdd3c517a4cac96797e8ac0ef06736a43085f69cc2d1d48cad97427",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2be0957ce503d13863a5adaa5a5cf82a43ebe492ef00ecf6768ed13edc02085a",
+      "source_table": "preset_party_inactive_reason",
+      "record_key": "id=3",
+      "record_group_key": "preset_party_inactive_reason|3",
+      "field_path": "message",
+      "jp": "編成不可のキャラがいるため、このレンタルパーティは呼び出せません。",
+      "source_sha256": "38239258a43f403dbd5cdf5e5a4fc0f13d2614d7edde2b396eb07e77e677928e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "389c71cb3ae3110eca1f2be8880dfb4da408b7b124c58bb9f502ea14f75dffac",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=4",
+      "record_group_key": "login_bonus_message_data|4",
+      "field_path": "message",
+      "jp": "今日の運勢は姫吉！　その高い運気はまさにショーグンの如く！　その溢れる威光は人々を惹きつけ、皆の人気者間違いなしです！",
+      "source_sha256": "82c5ed952b287c80e7a87311f3ee6bcb10f78c34fc9ffb110b81e2a431f5fdeb",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "763f7fd73b8cb648ce0a32c077315eaa06af47e4a7e192aacae7c5279463d79f",
+      "source_table": "preset_party_inactive_reason",
+      "record_key": "id=4",
+      "record_group_key": "preset_party_inactive_reason|4",
+      "field_path": "message",
+      "jp": "このバトルは編成可能な人数に制限があるため、レンタルパーティを使用できません。",
+      "source_sha256": "2cc92315d1949ef606c2f6169f194da52a1d935ca5e255539bcd33cb8d50d8db",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab68b86c36ffb6b991f9e0c847bcccbd758b7a83bd775d8e815f9cd5df25f1fc",
+      "source_table": "preset_party_inactive_reason",
+      "record_key": "id=5",
+      "record_group_key": "preset_party_inactive_reason|5",
+      "field_path": "message",
+      "jp": "全員が戦闘不能のため、このレンタルパーティは呼び出せません。",
+      "source_sha256": "0b9e41e9b3c71e485c30016dee4fc9a704f5b6b35fdc987fd04b9de50d198462",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f0b2d97b17545cbed7d89630e82f1b14e61563e0467dbb50f10f3e5951bf4449",
+      "source_table": "preset_party_inactive_reason",
+      "record_key": "id=6",
+      "record_group_key": "preset_party_inactive_reason|6",
+      "field_path": "message",
+      "jp": "使用可能なレンタルパーティと編成人数が異なるため、呼び出せません。",
+      "source_sha256": "57662a02f950610757ea7ccbdcf2e3dcb2d31c8d1418a1f935489684656ece3f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03b3478e825897e66e04005484ea66123d38726ccd45c4343cf2a81bc03dbcc2",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=10",
+      "record_group_key": "login_bonus_message_data|10",
+      "field_path": "message",
+      "jp": "今日の運勢は中吉！　仕事運が急上昇中です！　　　　　　　　　きっと「煉獄に舞う一陣の疾風」の如き活躍ができますよ！",
+      "source_sha256": "9631b1796cd4fee9a8e3c6c37f99472deb66d06a1849d3bb4f17a4286d0ab438",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24ca0567e45ca1b5567c1d55cacf4abc8641d21af2ba2fe8fee9cf43c3a62715",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=18",
+      "record_group_key": "login_bonus_message_data|18",
+      "field_path": "message",
+      "jp": "おみくじの結果はどうでしたか？\n新たに始まる一日が、あなたに\nとって良い日になりますように\nまた明日も遊びに来て下さいね♪",
+      "source_sha256": "d6390d8dbb24f6f46037f81a5af4fc8e77a30e9bdd75f5c379618267c5c1dc08",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 18,
+        "character_name": "カリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b934af77c97a22aba0b314e2170c4d40f4023ec37ea6b9d2c651ac368456371a",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=19",
+      "record_group_key": "login_bonus_message_data|19",
+      "field_path": "message",
+      "jp": "おみくじは楽しんで頂けましたか？\nあなたの新たなる年が\n素晴らしいものになるよう、\n心からお祈りいたします",
+      "source_sha256": "451ba2a5b3abb875b99358453728aa5336c9949dd67a07c4b91b61945a342c40",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 19,
+        "character_name": "カリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "38c295d575e8d844be4ba3b6a601a7907443a03c70bc269b909dd87b885e5f48",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=20",
+      "record_group_key": "login_bonus_message_data|20",
+      "field_path": "message",
+      "jp": "キミと出会ってもう\n1年もたつんだね！\nう～ん、いつも\n寝てばっかりだから、",
+      "source_sha256": "3d10dbbbc2af35c541ad5025464c00c94a5394bcb1f7026041a30c8b89038056",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20,
+        "character_name": "ハツネ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e8939c52f570ddb64f49ef250e2041020973865b7b1eb934e0eb215bfaeaccb",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=21",
+      "record_group_key": "login_bonus_message_data|21",
+      "field_path": "message",
+      "jp": "少しでも\n寝る時間を減らして\nキミと一緒にいる\n時間増やしたいなぁ♪",
+      "source_sha256": "7263bfb24daf5a7c06dc3e13227b858b236c21113cd228f8b7d9e4c54a026f3a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 21,
+        "character_name": "ハツネ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03baa725c30b5323fee6f2297647f3eb9a10b61b6b23e2d193e6a7bbc8f5546d",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=22",
+      "record_group_key": "login_bonus_message_data|22",
+      "field_path": "message",
+      "jp": "あなたと知り合ってから\nもう1年…\n時がたつのは\n早いですね",
+      "source_sha256": "5f98c368c284b2a55cc35fdea2b483eafb3ee071ee542ace6b359bc53fecb59d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 22,
+        "character_name": "シオリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a195afab996b1eedf03020e24541621ec710723b8f1db9c6d25535927d3e5e6d",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=23",
+      "record_group_key": "login_bonus_message_data|23",
+      "field_path": "message",
+      "jp": "来年も、\n一緒にいられたら…\nうれしいな",
+      "source_sha256": "447281c6822e0b4ba664cd713bc2c4ba0e6961c24a9b7aaf9c59bade170cbeda",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 23,
+        "character_name": "シオリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8001caf047d1c4016617d5ac7fbff903cbb46ce773e73e9d590887bcc60b147e",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=24",
+      "record_group_key": "login_bonus_message_data|24",
+      "field_path": "message",
+      "jp": "あなたと一緒にいるようになって、\nもう1年ですか…",
+      "source_sha256": "10c1c8ca600ba07d2c3be6669f75ebcf9e864a544d493329bed5b354f3c82c74",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 24,
+        "character_name": "キョウカ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "39bf566345c127da4c511c36afdc1b58ff033cf26cd41ba8cdc6d48c9826d5a8",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=25",
+      "record_group_key": "login_bonus_message_data|25",
+      "field_path": "message",
+      "jp": "最初の頃よりも、頼もしく\nなりましたね。私はどうですか？\n成長していますか？",
+      "source_sha256": "01d8ad78b17ace58e7a1b5b8363021d72a30221462ae18bf71b2de0dfbf75288",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 25,
+        "character_name": "キョウカ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c91b72985f56a2b8cf6caaff4a3b67bcd76fa65a3036774aea894d16f30bb1a3",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=26",
+      "record_group_key": "login_bonus_message_data|26",
+      "field_path": "message",
+      "jp": "おにいちゃんとあってから、\n1年たったよ～！",
+      "source_sha256": "2d86043790d0f0627b0427a72668272a7c1dc40657c80932f88cd65466991ed3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 26,
+        "character_name": "ミミ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b38d9311dcd76326bf166b619e9843c34880cfd528b38d3ea072fada26604025",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=27",
+      "record_group_key": "login_bonus_message_data|27",
+      "field_path": "message",
+      "jp": "ミミね、おにいちゃんと\nいっぱい遊べてたのしかったな～♪\nこれからもずっと\nいっしょにいてね～！",
+      "source_sha256": "9c46e0b25ff69934076843e97f0077c6d0bf83ae4e7b58e9be943de880110435",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 27,
+        "character_name": "ミミ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8660188182b5132494588454913a0d742feb5cd9c88e143728261b035c822c33",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=28",
+      "record_group_key": "login_bonus_message_data|28",
+      "field_path": "message",
+      "jp": "にいちゃんがミソギのイタズラに\n引っかかり続けてもう1年かぁ",
+      "source_sha256": "00ee6a4b31dd44c6492131c8ae5b1c850049348c312aa343f084d6a58dce320b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 28,
+        "character_name": "ミソギ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e8b602d1f795df83314d47b388a75d2e71093312b17e5465133bcf39c5a94c3",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=29",
+      "record_group_key": "login_bonus_message_data|29",
+      "field_path": "message",
+      "jp": "…これからもいっぱいミソギと\n遊んでね、にいちゃん！",
+      "source_sha256": "bd6c04ba79a21a451d1558f4b394021ae8b21c89d2400649a9720e4a3169e8ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 29,
+        "character_name": "ミソギ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "530a50bd3d35183a168b0cb4bd733d7426c6a3af2e81183276819813343e2c0e",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=30",
+      "record_group_key": "login_bonus_message_data|30",
+      "field_path": "message",
+      "jp": "もう王子はんと会うてから\n1年ぐらいたつそうどすえ\n早いもんやなあ",
+      "source_sha256": "05125144b7eb76fa81f4b57bd784d7e6c9adf6d008d0e2aebf42ea8148b3894c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 30,
+        "character_name": "マホ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5bc6ee61c0dd79d7092e55cf96ffdb8bbeeb824b4476df6e6154ef2480976ee2",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=31",
+      "record_group_key": "login_bonus_message_data|31",
+      "field_path": "message",
+      "jp": "このままやと、\nうちもあっという間に\n干からびてしまいそうどすえ\nなーんてな。うふふ",
+      "source_sha256": "b0b94bc5334a93c43aac522b89e34bf763b9f3371bd4e2c268fc954e58e355fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 31,
+        "character_name": "マホ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd4a4ad505f70a024b50618b678a6bfb4375303764536d64bc3346906a512fba",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=32",
+      "record_group_key": "login_bonus_message_data|32",
+      "field_path": "message",
+      "jp": "お主と会って早1年じゃな\nこれからも存分に尽くすがよい",
+      "source_sha256": "de3172987fea88d31bd5ef13d45708c5d0b07b998c1706ca99d8d28e892c56cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 32,
+        "character_name": "イリヤ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0266ea8b53fb89d20711fbffae8ef5047315a9d720cd9fc215452955f923abb5",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=33",
+      "record_group_key": "login_bonus_message_data|33",
+      "field_path": "message",
+      "jp": "わらわもたまには、お主の献身に\n報いてやらぬでもない♪",
+      "source_sha256": "379e024c95d07a95d35f0f8cb65ef3f17427fe238016f325d8a768902cd9a6a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 33,
+        "character_name": "イリヤ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b297e03b2bd89baec5f18137e45360de0007e28abcbcfda6ff5d850fec9b8d0f",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=34",
+      "record_group_key": "login_bonus_message_data|34",
+      "field_path": "message",
+      "jp": "もう、キミと出会って結構な時間が\nたつさ～。でも、私たちの旅は\nまだまだ始まったばかりさ～！",
+      "source_sha256": "0644034c2992daab650fbac4ce0e40a0dc45d529a5e6160a7504e8dfcc4d1912",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 34,
+        "character_name": "カオリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21e5f082af047a80e4198acba72d4b46a5c0623aace0a472f662554746d405cd",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=35",
+      "record_group_key": "login_bonus_message_data|35",
+      "field_path": "message",
+      "jp": "これからも、どうぞよろしく\nお願いするさ～！",
+      "source_sha256": "2c4ad9764017531f0afbae969f6965d91a8a94b5174b46420ccdf2a6328056ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 35,
+        "character_name": "カオリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "422109290382500846615be31bd6a5318ae01377e8a2b69602864dedce6dcd89",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=36",
+      "record_group_key": "login_bonus_message_data|36",
+      "field_path": "message",
+      "jp": "あんたと出会ってからもうそんなに\nたつのね～",
+      "source_sha256": "460fbdb0adcde78510a96514026d58e9408e6e1d69c21634ba6cc464859df07b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 36,
+        "character_name": "サレン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "139977c78e32bd20a79fced06c35071edf27ffc1c3df54384ae06e86ab0f6cc4",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=37",
+      "record_group_key": "login_bonus_message_data|37",
+      "field_path": "message",
+      "jp": "あっという間だったって感じるほど\n楽しかったわ！\nこれからも一緒に頑張りましょ！",
+      "source_sha256": "c2af3548b84e758d0405b553c8b8cd0a6be6732c9ae57465340fc8af1e3cecd4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 37,
+        "character_name": "サレン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7fee15bebb96ac408fb916bdf4c0ef1ac228c5d61d2b4830e5f59a3197195cf7",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=38",
+      "record_group_key": "login_bonus_message_data|38",
+      "field_path": "message",
+      "jp": "出会ってから1年間、ずっと\nご迷惑をかけっぱなしで、\nすみません…",
+      "source_sha256": "5c6b5d4d7c6c3b8a9e56b32dde53c79561be04de39304883c4b08125c28dda24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 38,
+        "character_name": "スズメ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05757d226c5299c9f8bd126c542c1128f255d7c022fd066f8d8e5e22e696b505",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=39",
+      "record_group_key": "login_bonus_message_data|39",
+      "field_path": "message",
+      "jp": "これからはもっと頑張りますから\n見ていてくださいね\nできれば…\n今までよりも、私の近くで♪",
+      "source_sha256": "6228aad353f085854107f3064c22d91d11437cd84d580c108f814bcc087ce502",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 39,
+        "character_name": "スズメ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b0c3b7636bde89f22926c3242ad3cda41425217a1e931986243b91c303571d9",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=40",
+      "record_group_key": "login_bonus_message_data|40",
+      "field_path": "message",
+      "jp": "振り返れば、今までいろんなことが\nあったにゃあ…",
+      "source_sha256": "72d2763fc07fde13907cd82cc56572bd66f874b973020b0f292817e178067ad6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 40,
+        "character_name": "タマキ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6bcea35099e7fe4e68faf728744aea0a2f4383a4da3662fba56eacec79a284af",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=41",
+      "record_group_key": "login_bonus_message_data|41",
+      "field_path": "message",
+      "jp": "これからも、二人でたくさんの\n思い出をがっぽり作っていく\nにゃー！",
+      "source_sha256": "de99b0a93eb0346719c466096c5d44f2ee9628a09fc5f00dc6011399376dc487",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 41,
+        "character_name": "タマキ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa547392ab7e950ebb039fc8a8e9ad481c261f4fdc9265d843074a188b7688f8",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=42",
+      "record_group_key": "login_bonus_message_data|42",
+      "field_path": "message",
+      "jp": "キミとの師弟関係も、\nもう1年なのね…\nでもキミに教えることは、",
+      "source_sha256": "6fcc5890d1bdbf647085842dfe1628ea5aa040b74e28118fa245b2010dfec25b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 42,
+        "character_name": "ミフユ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "489a5cc04f8f11aa8ac50a594ed79ab394fe7ec39f52475bce3700885cd3326b",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=43",
+      "record_group_key": "login_bonus_message_data|43",
+      "field_path": "message",
+      "jp": "まだまだいっぱいあるわ\nこれからも、\nしっかりついて来てね！",
+      "source_sha256": "4967e8d9011bd242f225a9e75b5ff8c624ccac46ec9e599f628c289d6f250c35",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 43,
+        "character_name": "ミフユ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6959a5d341e666edec928a2d2bdb1a64e1db7b8de2f4fa60bdaa41ca4ce104ce",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=45",
+      "record_group_key": "login_bonus_message_data|45",
+      "field_path": "message",
+      "jp": "光陰矢のごとし、とはまさに\nこのことですわ。…思い出は決して\nお金では買えませんわね",
+      "source_sha256": "d92842de897835cfffa4bff95b7f6bc362f6ebec8716c8a05806c54a7f729509",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 45,
+        "character_name": "アキノ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "02eccebcdab4402f565870113fd450b79b87511e501e984dab4a88bc4831cd67",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=46",
+      "record_group_key": "login_bonus_message_data|46",
+      "field_path": "message",
+      "jp": "ダメな私を1年間も見捨てないで\nくれて、本当にありがとう",
+      "source_sha256": "31f55faa9090526ff6c74f57b5256941a564782ef0348b683f9bd8d6e0b9b359",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 46,
+        "character_name": "ユカリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45b1128942a6fc6628c3bd1fd47de3c7394a8fd4d71535e6f761bd16887786f6",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=47",
+      "record_group_key": "login_bonus_message_data|47",
+      "field_path": "message",
+      "jp": "情けないところいっぱいみせるかも\nしれないけど、これからも一緒に\nいてくれると、うれしいな",
+      "source_sha256": "c59fbb792d5051d420fc666a86eb9e4b2b3db163d10f452ece70f38306095a71",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 47,
+        "character_name": "ユカリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f068fb358ff6d8bd7879567cda3c6cea7320bfe045f72eea412ef74abdd14b09",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=48",
+      "record_group_key": "login_bonus_message_data|48",
+      "field_path": "message",
+      "jp": "オマエと出会ってもう1年か\nまさかこのワタシの結婚相手に\nなろうとはな…",
+      "source_sha256": "fcf8fe3b0659454ad8ae0333247545a459ccc61ceda78529b271af7e5c9c5c79",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 48,
+        "character_name": "クリスティーナ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "685735121545ed3482c1093d07b5807761d1ad1f55f49392b431fdf213fceaf1",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=49",
+      "record_group_key": "login_bonus_message_data|49",
+      "field_path": "message",
+      "jp": "ともかくこれからも\n愉しませてくれよ☆",
+      "source_sha256": "2c629c13f473688651ed0cf8be4f95983163401b40acbab3b0abecf8ff2c0d91",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 49,
+        "character_name": "クリスティーナ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9707d0b32a07b358a4b46753f0464b6350fd512d8bc6b22c5099e768d55ac1df",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=50",
+      "record_group_key": "login_bonus_message_data|50",
+      "field_path": "message",
+      "jp": "君と出会ってからもう1年か。\n以前と比べて私の表情もいくらか\n柔らかくなった気がするんだが、\nどうだろう？",
+      "source_sha256": "24b7d68b319d10fd18c32a3d5cc12a4f8ae2ca6e4742ea1fd0684faa348d5256",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 50,
+        "character_name": "ジュン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f43d1ff2446174cebdb562c22e8a868e2e56a1688b73f0914d07a07828b4c3a9",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=51",
+      "record_group_key": "login_bonus_message_data|51",
+      "field_path": "message",
+      "jp": "見えないから分からないって？\nそれもそうだな…",
+      "source_sha256": "744d6610d3445faeaea5a70cb586368d77b6c5f9eb79505bc6712d7088b6091f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 51,
+        "character_name": "ジュン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31458ea7816df41949a1e59c3dfa9a006b19ab862af4cfed5e44e2c5c6e4deed",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=52",
+      "record_group_key": "login_bonus_message_data|52",
+      "field_path": "message",
+      "jp": "もう1年たったみたいだね\nあなたをからかってばかりだった\nけど、楽しかった♪",
+      "source_sha256": "eb22f78e246fcf64b0ea9aba69eaa9b06aa22d14a6a37534790673b50fdf6fb6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 52,
+        "character_name": "トモ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

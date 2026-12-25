@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Lucky_Lilac_141201_p01_g0003_ec11031cb8bb",
+  "generation_id": "g0003",
+  "binding_sha256": "ec11031cb8bbf653c1b9d37c6f8e73582cc31706ddacde5772f4d93a2137abf6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 141201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1b46faa57ee1e2e74bac82ed8130233dd86864643caaf562ef649dbe7a98ec66",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1412001",
+      "record_group_key": "skill_data|skill_id=1412001",
+      "field_path": "name",
+      "jp": "空に咲う花形",
+      "source_sha256": "5b6b015f240ca164f982e4411edca00c4be24fece0ffb2e72055736a177276d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1412001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラッキーライラック",
+        "unit_name_en": "Lucky Lilac",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0fe3a8e9986e205d1f314046601e5f61da6ee245cff3c9391ac924b8e9c0ef5a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1412001",
+      "record_group_key": "skill_data|skill_id=1412001",
+      "field_path": "description",
+      "jp": "最も魔法防御力が低い敵に魔法特大ダメージを２回与える。バトルの残り時間が30秒未満の場合、さらに追加で最も魔法防御力が低い敵に魔法特大ダメージを与える。",
+      "source_sha256": "b515593ebfb8e8024276972b7e12b7c70948525b0844ce81c8c8aa0005dcc22d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1412001,
+        "name": "空に咲う花形",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラッキーライラック",
+        "unit_name_en": "Lucky Lilac",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb59be8225018a25db68c6b64a8f9069ed948bcf052ed7bd119d409d5effe2e2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1412002",
+      "record_group_key": "skill_data|skill_id=1412002",
+      "field_path": "name",
+      "jp": "なんでやねん！",
+      "source_sha256": "023da631ac37944729965353f4d52ad26a44d9edbf8fdb8b44d21941b110ac71",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1412002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ラッキーライラック",
+        "unit_name_en": "Lucky Lilac",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91cec395033ae22cf35d19a9497d1e272482592d303011385a9c89ad1408c916",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1412002",
+      "record_group_key": "skill_data|skill_id=1412002",
+      "field_path": "description",
+      "jp": "自分が敵から受ける行動不能を１回まで無効にする。最も魔法防御力が低い敵に魔法大ダメージを２回与え、自分のＴＰを小回復する。自分の【スタミナ】が15以上の場合、自分の【スタミナ】を15消費し、さらに追加で最も魔法防御力が低い敵に魔法大ダメージを与え、自分のＴＰを小回復する。バトルの残り時間が30秒未満の場合の初回発動時、さらに自分の【スタミナ】（上限99）を99回復し、行動パターンが変化する。",
+      "source_sha256": "00be7d5eb053897e74fc1155165e9a8596a8edc416ee232124a7691af8216616",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1412002,
+        "name": "なんでやねん！",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラッキーライラック",
+        "unit_name_en": "Lucky Lilac",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "235966c8cfc0ad9747d6f821e92c162dbc14a67e5c4e038f49eb6a959e6f9a60",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1412003",
+      "record_group_key": "skill_data|skill_id=1412003",
+      "field_path": "name",
+      "jp": "静かな気炎",
+      "source_sha256": "a6a882485f973bc4b4803eff19da37ccf3479de829f1872964608cb2844c7945",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1412003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ラッキーライラック",
+        "unit_name_en": "Lucky Lilac",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "58569b544271ebab97ff3fdfe7d14e5938698c0a5d7f6f88ea566de11bd586ed",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1412003",
+      "record_group_key": "skill_data|skill_id=1412003",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップする。初回発動時、さらに自分の【スタミナ】を99回復し、物理・魔法防御力を中アップ、加算行動速度を大アップし、自分がステータスアップ効果を受けるたびに、自分の【スタミナ】が１回復する状態になる。",
+      "source_sha256": "1178f4decb07d0cd92a04db13cc8bb044b1fdf116004c6f0351694eead6aa710",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1412003,
+        "name": "静かな気炎",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラッキーライラック",
+        "unit_name_en": "Lucky Lilac",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f35622b375b3b20c74b1b6d4af72ac17a2f41967c6f447427d7f4c23b8ca8c05",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1412501",
+      "record_group_key": "skill_data|skill_id=1412501",
+      "field_path": "name",
+      "jp": "しとやかな足取り",
+      "source_sha256": "a645bb9e7fab5903038da2e865be056c05259d2fc2985577434e82dee55b2b1c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1412501,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラッキーライラック",
+        "unit_name_en": "Lucky Lilac",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23587e3da4cc417a19e6cec21068bf641a45303b812c9f9fd3a7d9b85e70af47",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1412511",
+      "record_group_key": "skill_data|skill_id=1412511",
+      "field_path": "name",
+      "jp": "しとやかな足取り+",
+      "source_sha256": "5c3cc94cbe9eaa1862a7fd28e80031a66c587e9d44aab79ace2d8dc2c9ca9fe5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1412511,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラッキーライラック",
+        "unit_name_en": "Lucky Lilac",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

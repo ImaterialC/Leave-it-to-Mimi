@@ -1,0 +1,315 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Croce_(Aerial)_134501_p01_g0003_bfcdec40e3b9",
+  "generation_id": "g0003",
+  "binding_sha256": "bfcdec40e3b9d53626ad99b10fd1c4ee0178f70c787725daa3764b5bc3295ebe",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 134501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "06037e417c87a449c0c5e6825c633909fe615237735ef423ec85c947dcfa72ae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1345001",
+      "record_group_key": "skill_data|skill_id=1345001",
+      "field_path": "name",
+      "jp": "エアリアルブラストーム",
+      "source_sha256": "238104165c851cf7fe0e7c1000be2e6921cdcde2fa2dcb0a3f80e11d817d0012",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1345001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クローチェ（エアリアル）",
+        "unit_name_en": "Croce (Aerial)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a095347b3090b27260ae0e17bf5b513c6320d01c10f4eb368598dde9656c807",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1345001",
+      "record_group_key": "skill_data|skill_id=1345001",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力と魔法クリティカルを特大アップさせ、目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を小ダウンさせる。このスキルは１ヒットは必ずクリティカルし、クリティカルダメージは３倍になる。",
+      "source_sha256": "ab323317b344dcd9844fd1a88d2e85323558780815a8f232a878273b71377001",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1345001,
+        "name": "エアリアルブラストーム",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クローチェ（エアリアル）",
+        "unit_name_en": "Croce (Aerial)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3862c30148dd8dddb7cd754694132c2749bb6eeeb9c13ee71f01609ced8954ad",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1345002",
+      "record_group_key": "skill_data|skill_id=1345002",
+      "field_path": "name",
+      "jp": "クロスピンボルト",
+      "source_sha256": "da8689cfae6b90251dd248196ca002c3bf28cc9ee6c776ba2a9a9366367e7cb9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1345002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クローチェ（エアリアル）",
+        "unit_name_en": "Croce (Aerial)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b83c3e6a86e018100598a7d82011d8f33d429cc874cff8ae03f0dad815a425d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1345002",
+      "record_group_key": "skill_data|skill_id=1345002",
+      "field_path": "description",
+      "jp": "敵全体の物理・魔法攻撃力を大ダウン、魔法防御力を小ダウン、受けるクリティカルダメージを小アップ、行動速度を大ダウンさせる。自分のＴＰを小回復する。自分がバリア展開中の場合、自分のバリアをすべて解除し、さらに追加でＨＰとＴＰを小回復する。",
+      "source_sha256": "0ed2a7353ae74d285feb7c39c897252ab730f7098160594cd195c373871dfd68",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1345002,
+        "name": "クロスピンボルト",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クローチェ（エアリアル）",
+        "unit_name_en": "Croce (Aerial)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91187286af72ada4c473d1e8b2fd8dd2b3c68e929d0f10b6966728d18130f6e6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1345003",
+      "record_group_key": "skill_data|skill_id=1345003",
+      "field_path": "name",
+      "jp": "エアリアルバリア",
+      "source_sha256": "8caca4e693d057c788841c3c5c1a333eb7fb0cdffdef1a5fd4d37c0bd5b0f124",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1345003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クローチェ（エアリアル）",
+        "unit_name_en": "Croce (Aerial)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b33a416a8025c1a7d91a551364e383eb285bd9205423b42289ccfca5780711e9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1345003",
+      "record_group_key": "skill_data|skill_id=1345003",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップ、物理・魔法防御力を大アップ、魔法クリティカルダメージを小アップ、行動速度を大アップさせる。自分のＴＰを小回復する。自分がバリア展開中の場合、自分のバリアをすべて解除し、さらに追加でＨＰとＴＰを小回復する。",
+      "source_sha256": "bf9539fcbcb4953dc7096df5fa9b36eb76aa7fceaf953ddffde63bfdae0c8a57",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1345003,
+        "name": "エアリアルバリア",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クローチェ（エアリアル）",
+        "unit_name_en": "Croce (Aerial)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64c7c21fabe18e94578f46f9fada8d57927ee10b403c1132e0d878da0970efda",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1345012",
+      "record_group_key": "skill_data|skill_id=1345012",
+      "field_path": "name",
+      "jp": "クロスピンボルト+",
+      "source_sha256": "48b5e5efd2c9e853fffd9e2980805b687564b88af63027e9b0787e05ce0ba130",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1345012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クローチェ（エアリアル）",
+        "unit_name_en": "Croce (Aerial)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55f80468968c1e689267c7f1597f2908e41c6a0454b573f3a3bcf2e044976a24",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1345012",
+      "record_group_key": "skill_data|skill_id=1345012",
+      "field_path": "description",
+      "jp": "敵全体の物理・魔法攻撃力を大ダウン、魔法防御力を小ダウン、受けるクリティカルダメージを小アップ、行動速度を大ダウンさせ、麻痺状態にする。自分のＴＰを小回復する。自分がバリア展開中の場合、自分のバリアをすべて解除し、さらに追加でＨＰとＴＰを小回復する。",
+      "source_sha256": "7425506f4264d90ef7579d55d5eaa81782293bfeceb50d525f493fa00b1b71ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1345012,
+        "name": "クロスピンボルト+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クローチェ（エアリアル）",
+        "unit_name_en": "Croce (Aerial)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7de1a83cac24b823038d9b0575759c23de661cacf4eab24dd24bfd1b9bdfa800",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1345101",
+      "record_group_key": "skill_data|skill_id=1345101",
+      "field_path": "name",
+      "jp": "スラスターＯＮ！",
+      "source_sha256": "c37aa2c91c9ef7cea7295278d9d35d512748248f205a1d75f27c00abeb5a771b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1345101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クローチェ（エアリアル）",
+        "unit_name_en": "Croce (Aerial)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b09e26daf8fb048a188357b336785c4b3f35ae824ac0990cf261b101dbd1df19",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1345501",
+      "record_group_key": "skill_data|skill_id=1345501",
+      "field_path": "name",
+      "jp": "フルバースト",
+      "source_sha256": "912e12335f4acaefef263a59a409d2fe7631466106b3b36adf21e31663adb7e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1345501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クローチェ（エアリアル）",
+        "unit_name_en": "Croce (Aerial)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7bc2ea5127ed5abe3c8cb47fe010248b766eb3318504e68eb1bbf9a8ab78a5cd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1345511",
+      "record_group_key": "skill_data|skill_id=1345511",
+      "field_path": "name",
+      "jp": "フルバースト+",
+      "source_sha256": "c2e354ece039ed99cdf9e36206ded584ce890e201a1816b3b9e27c8f8cd82f33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1345511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クローチェ（エアリアル）",
+        "unit_name_en": "Croce (Aerial)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

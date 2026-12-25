@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Violet_(Isanami)_138001_p01_g0003_7ed5f76c7344",
+  "generation_id": "g0003",
+  "binding_sha256": "7ed5f76c73447ef6dfaf00c2336346de64fcfd46463fcdd33759fd1cdbfad61e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 138001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "df1234f649b9d77e764f334c1c32a58829570a796776add546fb749b6da624e8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1380001",
+      "record_group_key": "skill_data|skill_id=1380001",
+      "field_path": "name",
+      "jp": "かんながら・ゐさなをろし",
+      "source_sha256": "d4ab09889b790b334099f20e32b65ab41e0bfa96a7788df7e5a59bed3750ef53",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1380001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァイオレット（イサナミ）",
+        "unit_name_en": "Violet (Isanami)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34cd8fd457543d352f529306595a426b5a5094b9a4517afdb7907d60874662a5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1380001",
+      "record_group_key": "skill_data|skill_id=1380001",
+      "field_path": "description",
+      "jp": "敵全体の物理防御力を大ダウンさせ、その敵の最大ＨＰに応じて最大200万の物理割合ダメージを与え、味方全体のＨＰを大回復させる。【冥海の加護】が30個以上の場合、さらに味方全体の物理攻撃力を特大アップさせる。【冥海の加護】が最大の場合、【冥海の加護】を30個消費し、さらに味方全体の与える物理ダメージを小アップし、物理・魔法攻撃力ダウン効果と物理・魔法防御力ダウン効果を解除する。",
+      "source_sha256": "6a2ed59c18f8e702774dce20a3254959ea4a887fca9243cbe8f9413162336cc6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1380001,
+        "name": "かんながら・ゐさなをろし",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァイオレット（イサナミ）",
+        "unit_name_en": "Violet (Isanami)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "995eb42edda20fbc28fd56b8811b78885dceb825b636210bf23330f8f906a466",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1380002",
+      "record_group_key": "skill_data|skill_id=1380002",
+      "field_path": "name",
+      "jp": "つらなぎのゐざなひ",
+      "source_sha256": "de8e320d88722219b444f0c08e85cef40b6da80b2b2d10e4848eae602753fa2f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1380002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヴァイオレット（イサナミ）",
+        "unit_name_en": "Violet (Isanami)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "268bced884a8c4064e3f2d7a8706a453e2204769040c76ed9af59bcc1227284d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1380002",
+      "record_group_key": "skill_data|skill_id=1380002",
+      "field_path": "description",
+      "jp": "敵全体の物理防御力を小ダウンさせる。【冥海の加護】が30個以上の場合、さらに味方全体の物理・魔法防御力を中アップさせる。初回発動時、敵がステータスダウンを受けるたびに、自分に【冥海の加護】（上限60）が１個付与される状態になる。",
+      "source_sha256": "733a96f2de4e4767b766ca5295845543ffe2b7ec96e996d1e1145844a497bc7e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1380002,
+        "name": "つらなぎのゐざなひ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァイオレット（イサナミ）",
+        "unit_name_en": "Violet (Isanami)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "06358c1d9ebecf1db9d7e00e0acd1fbe10ab7d9bd1882a518afd488af57de685",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1380003",
+      "record_group_key": "skill_data|skill_id=1380003",
+      "field_path": "name",
+      "jp": "あめのみくまり",
+      "source_sha256": "7b3489459d697d3989b0e3e6995611f99dd93578aee3d6150cb1652716cab41d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1380003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヴァイオレット（イサナミ）",
+        "unit_name_en": "Violet (Isanami)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a0dea3dc95fa86d2ad559203c8b8bca389a8547d18e04d182a13035d0dcf592",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1380003",
+      "record_group_key": "skill_data|skill_id=1380003",
+      "field_path": "description",
+      "jp": "敵全体の物理・魔法攻撃力を大ダウン、ＴＰ上昇とＴＰを小ダウンさせる。【冥海の加護】が30個以上の場合、さらに味方全体の物理・魔法攻撃力を特大アップ、ＴＰ上昇を小アップ、ＴＰを小回復させる。",
+      "source_sha256": "381d34a389e28c992aecc53b24fdb87552be2020578ebc0c56c6fcc189c65122",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1380003,
+        "name": "あめのみくまり",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァイオレット（イサナミ）",
+        "unit_name_en": "Violet (Isanami)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "028eba227b06856778aad600cf13fac845ffaf1c7de0dfe86bff33f928b0639c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1380501",
+      "record_group_key": "skill_data|skill_id=1380501",
+      "field_path": "name",
+      "jp": "イサナミの加護",
+      "source_sha256": "291697771ec5d9000c0558ef642a051e4f4a31f49ba2e62e18ca14c0ba05f976",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1380501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァイオレット（イサナミ）",
+        "unit_name_en": "Violet (Isanami)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e58e6bf1ef0a028ccdbe9f89db4dfc74de7852b88c9b511b856db5bd44314528",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1380511",
+      "record_group_key": "skill_data|skill_id=1380511",
+      "field_path": "name",
+      "jp": "イサナミの加護+",
+      "source_sha256": "2c16784184731d2de99a4f38fb0afa4450b909bb60d1611ab9b2fab46ac188ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1380511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァイオレット（イサナミ）",
+        "unit_name_en": "Violet (Isanami)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

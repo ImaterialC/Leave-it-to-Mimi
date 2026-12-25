@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Nozomi_(Liberator)_124801_p01_g0003_67a712cdeade",
+  "generation_id": "g0003",
+  "binding_sha256": "67a712cdeadefac24f679070d70000d349749bcd05f2559dd53421324b1af960",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 124801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "9a0a19cc1c2ab3c6b28e0c704711c5cc7080e6084560833ce847543e3be29622",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1248001",
+      "record_group_key": "skill_data|skill_id=1248001",
+      "field_path": "name",
+      "jp": "ホープ・オンステージ",
+      "source_sha256": "acf442c3c5f7b8da24ad8c891318f8666d861c28878f1c6a6cfa99293c03d0b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1248001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ノゾミ（リベレイター）",
+        "unit_name_en": "Nozomi (Liberator)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "286c196c7fec099acb86f57ca5c4c503fdfe7d79c1f630a1f0aafa63d1eed652",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1248001",
+      "record_group_key": "skill_data|skill_id=1248001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせる。物理攻撃を行う味方の物理攻撃力を特大アップさせる。",
+      "source_sha256": "9447fbe90986593b20e52b9ebd22b0450bf79a610803b0a780bf4cb6118c7aa4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1248001,
+        "name": "ホープ・オンステージ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（リベレイター）",
+        "unit_name_en": "Nozomi (Liberator)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34a04d5ab5d28d109f87d2c17d8609de37c8cc9d2d7c8c4ccf7456c8d6977e8f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1248002",
+      "record_group_key": "skill_data|skill_id=1248002",
+      "field_path": "name",
+      "jp": "グロウイレーション",
+      "source_sha256": "858a5cfec21f22d2f96e88cb737af708215bcc5d62a64975237a9844e3b0ec11",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1248002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ノゾミ（リベレイター）",
+        "unit_name_en": "Nozomi (Liberator)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ecebe4042dadd65bca26b9605831787a7ee70f842eb55910ba81ca82a2249f43",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1248002",
+      "record_group_key": "skill_data|skill_id=1248002",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方の物理攻撃力と物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "ff598d0ef5ce26fa8e5b5dd994521efc98e1bc397ffce43ae8281aedd1296a83",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1248002,
+        "name": "グロウイレーション",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（リベレイター）",
+        "unit_name_en": "Nozomi (Liberator)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5c82e3d3cbbc319a3689e56bb3e2dcc66db84fe6b5dc18a5bfd104f45ad5658",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1248003",
+      "record_group_key": "skill_data|skill_id=1248003",
+      "field_path": "name",
+      "jp": "エールフォーフューチャー",
+      "source_sha256": "fdd080aa135d8a3be98be858290d66b59d1f48d132031720edcba05da9e99fad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1248003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ノゾミ（リベレイター）",
+        "unit_name_en": "Nozomi (Liberator)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27848ee1930e5636ad263533400a6da661492a7152732da1e7f26cd47c7eeae1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1248003",
+      "record_group_key": "skill_data|skill_id=1248003",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方の物理攻撃力を大アップ、ＴＰを小回復させる。初回発動時、ＴＰの回復量が大幅に増加し、さらに敵全体の物理防御力を小ダウンさせる。",
+      "source_sha256": "deaa0c3eaa168b62e3353c4905172b3bf19cbec7c07978b798c1ee4a26721c8b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1248003,
+        "name": "エールフォーフューチャー",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（リベレイター）",
+        "unit_name_en": "Nozomi (Liberator)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "893b41cbc3e9fed9fe631a338329325c375f693c26dfea4e5a040ba3e402706f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1248012",
+      "record_group_key": "skill_data|skill_id=1248012",
+      "field_path": "name",
+      "jp": "グロウイレーション+",
+      "source_sha256": "d5b34d8662cb6a4f7dc3261c23deb47ff97cda3b005cc09c773454377bb52aff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1248012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ノゾミ（リベレイター）",
+        "unit_name_en": "Nozomi (Liberator)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e9070d08bb003443f56084a29258270f4c328fb9ff54200f81fcdb6aec2077b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1248012",
+      "record_group_key": "skill_data|skill_id=1248012",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージとＴＰ上昇を小アップさせる。",
+      "source_sha256": "b9bf7a7179dada6923ab2d1c7936a6f37dd9b3520bea2c9297e298ad7660bacb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1248012,
+        "name": "グロウイレーション+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（リベレイター）",
+        "unit_name_en": "Nozomi (Liberator)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "574b681640796cb2b2e12fd35f91cbbaad7b680c6a815c76cad1940a955f7b47",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1248501",
+      "record_group_key": "skill_data|skill_id=1248501",
+      "field_path": "name",
+      "jp": "ホープフルスマイル",
+      "source_sha256": "e7fa78340fbe917dbee5fcbbae32e2a34937e91a6ff3025d95f52b00028b0e82",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1248501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ノゾミ（リベレイター）",
+        "unit_name_en": "Nozomi (Liberator)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c701f717bdb2cccf434bb5f096a5656070ee9c64b9938530e88a4745ec0f4393",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1248511",
+      "record_group_key": "skill_data|skill_id=1248511",
+      "field_path": "name",
+      "jp": "ホープフルスマイル+",
+      "source_sha256": "6a45039d9425d32243a47aa7e13b157e66e25f9f01bfb1c36c81acfb17c3b2d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1248511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ノゾミ（リベレイター）",
+        "unit_name_en": "Nozomi (Liberator)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

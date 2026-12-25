@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kururu_(Christmas)_141901_p01_g0003_91b7ae77f70a",
+  "generation_id": "g0003",
+  "binding_sha256": "91b7ae77f70a6c1297c88b1de6947125ec760442bd4d961877acac09a8df2217",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 141901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "f88feb965336c2038cf2e0f2808e6e025fd2bc475cec69c3d3cc83274a31c2fe",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1419001",
+      "record_group_key": "skill_data|skill_id=1419001",
+      "field_path": "name",
+      "jp": "クリスマスレイルドリーム",
+      "source_sha256": "fdb75b21f9d14f45c8260d943b87947aac19cbf708dc3fda0a04e08d14edf56a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1419001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クルル（クリスマス）",
+        "unit_name_en": "Kururu (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc0934a3bb21ec732ea3c3fcdcaad21b7cb59f02a8474d904932254dff68ed22",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1419001",
+      "record_group_key": "skill_data|skill_id=1419001",
+      "field_path": "description",
+      "jp": "自分を一定時間無敵状態にする。前方の敵に魔法大ダメージを与え、魔法防御力を小ダウン、物理・魔法攻撃力を大ダウンさせる。味方全体に継続ＨＰ回復状態を付与する。このスキルのクリティカルダメージは３倍になる。【かばばん君サンタさんモード】が１体以上の場合、このスキルは必ずクリティカルする。",
+      "source_sha256": "7b8a76cb502d362bd0a92d7846bbd34b3d6db3e4ffa463c8d12e213a473da8bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1419001,
+        "name": "クリスマスレイルドリーム",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルル（クリスマス）",
+        "unit_name_en": "Kururu (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62228878e1013182707df31b037eba42b99c7673a8ae42a0347bec583f419200",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1419002",
+      "record_group_key": "skill_data|skill_id=1419002",
+      "field_path": "name",
+      "jp": "かばばん君応援モード",
+      "source_sha256": "8baa2184cf28ee05e1b3dbb3ea9f24658a40f70dbb7af2a279fff8ac86e20b2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1419002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クルル（クリスマス）",
+        "unit_name_en": "Kururu (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "afb919b2fbf30e18f830c6b47a6c4d86ce7dd85bdf6e338b4bc6ba1cd69bf879",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1419002",
+      "record_group_key": "skill_data|skill_id=1419002",
+      "field_path": "description",
+      "jp": "【かばばん君サンタさんモード】をすべて消費し、行動パターン変化を解除する。自分以外の味方の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップさせる。これを４回行う。バトル中４回まで自分以外の風属性の味方のＨＰを大回復、ＴＰを特大回復させる。",
+      "source_sha256": "30e33727a422ceaef3c2a7b5e76b1be89872e6f1f2c54ff68308dec4c1680079",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1419002,
+        "name": "かばばん君応援モード",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルル（クリスマス）",
+        "unit_name_en": "Kururu (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a9824f9aa47c596dd063da3e57fe864c171d9c0898974138d5ee034bc4a8825",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1419003",
+      "record_group_key": "skill_data|skill_id=1419003",
+      "field_path": "name",
+      "jp": "プレゼントどうぞどうぞ♪",
+      "source_sha256": "68428fb2d775a65269f92c92dc698acb5f897577115703c027f025669e73d046",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1419003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クルル（クリスマス）",
+        "unit_name_en": "Kururu (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "14153d4fee3e012970f515ec42e664e2f3e503b3357292701906cd099f7a370c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1419003",
+      "record_group_key": "skill_data|skill_id=1419003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせる。このスキルのクリティカルダメージは３倍になる。自分のＨＰとＴＰを小回復する。【かばばん君サンタさんモード】が最大の場合、さらに行動パターンが変化する。初回発動時、自分がステータスアップ効果を受けるたびに、【かばばん君サンタさんモード】（上限60）を１体追加する状態にする。",
+      "source_sha256": "13471c59d8a6acf23d57e62b48dae031fa02375b4a46180d4063e2c238a016fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1419003,
+        "name": "プレゼントどうぞどうぞ♪",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルル（クリスマス）",
+        "unit_name_en": "Kururu (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ad9e04a0913460883cff94d3000f1c3a88246eca4b1b1e5f28e7c480290737d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1419501",
+      "record_group_key": "skill_data|skill_id=1419501",
+      "field_path": "name",
+      "jp": "ホーリーナイトジュエル",
+      "source_sha256": "a02dacffd70fa9198e1dd07f30794ef9c984ec4c6ee23fb65a8914ae4917373d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1419501,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クルル（クリスマス）",
+        "unit_name_en": "Kururu (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4be04fa07741a83dd49d1dba8eb508b50b967223b37f3b46d6cd3fb7d0f6b402",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1419511",
+      "record_group_key": "skill_data|skill_id=1419511",
+      "field_path": "name",
+      "jp": "ホーリーナイトジュエル+",
+      "source_sha256": "23b7f9a6a473721eb12110fd064d42b2e568b412ad59f72eae38f5cd6973d92b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1419511,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クルル（クリスマス）",
+        "unit_name_en": "Kururu (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

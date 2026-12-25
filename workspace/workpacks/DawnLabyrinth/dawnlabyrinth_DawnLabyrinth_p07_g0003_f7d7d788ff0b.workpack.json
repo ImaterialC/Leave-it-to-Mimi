@@ -1,0 +1,916 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dawnlabyrinth_DawnLabyrinth_p07_g0003_f7d7d788ff0b",
+  "generation_id": "g0003",
+  "binding_sha256": "f7d7d788ff0b2a0b23c7f3156e895677c735a7648acc102db807239cbbb1a517",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "DawnLabyrinth",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "c808ad548c2759ab0fafd3f289f323cc46fec833e5294dc436dbf06288d55613",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23001",
+      "record_group_key": "labyrinth_relic|23001",
+      "field_path": "name",
+      "jp": "フェイタリティ",
+      "source_sha256": "3ac618fb7c89693d7efbf8e3cdecb323743d35887a33d0920ed073dc2977a113",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ba99bfe5cbfa070ed6a291a94240725a5a03e9d82b686b262189073a094ab2f3",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23001",
+      "record_group_key": "labyrinth_relic|23001",
+      "field_path": "description",
+      "jp": "迷宮内部で発見された、槍の遺物\n特殊な形の穂先が、敵により深い\n傷を刻み込む。",
+      "source_sha256": "028f72a56509a868c12322772ef88b23f405c9118f0a4c87455fcf6cbb8796cd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23001,
+        "name": "フェイタリティ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "040e7d5463fe03c810c14198d2631f08e26010ba862039a1080ef24cfb31d45b",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23001",
+      "record_group_key": "labyrinth_relic|23001",
+      "field_path": "effect_description",
+      "jp": "敵の物理/魔法被クリダメ＋20％",
+      "source_sha256": "394cf1c9c869426cf774dea98ca70fafde2af08100b913ad4375f5dda442a12b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23001,
+        "name": "フェイタリティ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a2451f01d3cc5c8d3f76457d19be6dbd1a7d7df88d9c1e9d07b2d7385d6a436",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23002",
+      "record_group_key": "labyrinth_relic|23002",
+      "field_path": "name",
+      "jp": "クレナイノタチ",
+      "source_sha256": "39987c7d92967b9a2284f62f27731619415f4bd5c8fd91224b54cb43fd8ce208",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7b0addbe1cb505520cc934a6920a07c682d4683366a2b01f92890a7293bf2ae6",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23002",
+      "record_group_key": "labyrinth_relic|23002",
+      "field_path": "description",
+      "jp": "迷宮内部で発見された、刀の形を\nした遺物。秋の紅を映す美しき刃\nは致命の攻撃をさらに強化する。",
+      "source_sha256": "12d0d2417bcfab0eeff1dcbe0389dcc3d059e75691b169dd892a11340aebada9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23002,
+        "name": "クレナイノタチ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96e3bceab80012bf27240223fba149143bd1a6a983e777b92c8e500cf1ed70ad",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23002",
+      "record_group_key": "labyrinth_relic|23002",
+      "field_path": "effect_description",
+      "jp": "物理/魔法クリダメ＋20％",
+      "source_sha256": "6540a5621bd67c5eb28200412c1787530c95bf9d73db770ff31ea890705eb2dc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23002,
+        "name": "クレナイノタチ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "475b808b839a7e06739b583524fec61c77ee360d5e192caa92a0b45b18c603b3",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23003",
+      "record_group_key": "labyrinth_relic|23003",
+      "field_path": "name",
+      "jp": "ラプチャーガントレット",
+      "source_sha256": "afe46716a36b15bec4d8ff1babab5fa294e5182a0cd8476b3319ef21bab20270",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a98be85b51ae828e08005681d2924c0bb9f573572a4e4fd1f36bdb87a179143",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23003",
+      "record_group_key": "labyrinth_relic|23003",
+      "field_path": "description",
+      "jp": "迷宮内部で発⾒された籠⼿の遺\n物。装備者は研ぎ澄まされた強\n力な一撃を放つことができる。",
+      "source_sha256": "44a4885bef11b05128ffa8ab2770c9e271b9f7cbd1ff9d90fa39eea4f14ad0f9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23003,
+        "name": "ラプチャーガントレット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2e795de1620b55f29d94c68e3ded8cd7ce35896a855d857ae05218457bb8e7e",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23003",
+      "record_group_key": "labyrinth_relic|23003",
+      "field_path": "effect_description",
+      "jp": "通常攻撃強化＋60",
+      "source_sha256": "ee914e0ba2ad2c63a96985270dc028444f5720afc21f7a1ef17697cddee313e9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23003,
+        "name": "ラプチャーガントレット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94d84382a44fbc4cf03b925920e8b8b8d0dbb97007c77386d60077b31c85473e",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23004",
+      "record_group_key": "labyrinth_relic|23004",
+      "field_path": "name",
+      "jp": "スカイストライク",
+      "source_sha256": "bc2839724b22bf86dc05f356fe47776ac6303da675101dd22dedf168e73a31e9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a6a2a1b1bd078ef2858c55967e67a4f686a07a7d9153c187474596bd9766ef2",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23004",
+      "record_group_key": "labyrinth_relic|23004",
+      "field_path": "description",
+      "jp": "迷宮内部で発⾒された、⼸の遺物\n装備者は烈⾵の⼒を授かり、獲物\nの急所を貫きやすくなる。",
+      "source_sha256": "99b1afb135f8fc895564b0e612dc84d41362d2b920d3981eba44466dca6f64cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23004,
+        "name": "スカイストライク"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "acf2ea34955b90babccb5f3c3f5110fa67d9c50be297901e80a4b25740f972dc",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23004",
+      "record_group_key": "labyrinth_relic|23004",
+      "field_path": "effect_description",
+      "jp": "物理/魔法クリティカル＋20％",
+      "source_sha256": "b3ea6a263294e19c13713cd72c82b3ecd8b14e218f02c557865c2a6df97a1e39",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23004,
+        "name": "スカイストライク"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94b846f4c6ab25b0b1b9d873f61c95ccbf9e4b93480f64a018bb35cb5e4a3dc4",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23005",
+      "record_group_key": "labyrinth_relic|23005",
+      "field_path": "name",
+      "jp": "インヘイルアックス",
+      "source_sha256": "b52920bf534d311f00c4b9d732f12c4c66d2d055d12a23fcee046ae47b39df93",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7662037f70f6d8a0c1eb50f1fe0ca0abd7ceecbc46b1c00b298f2614508e9759",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23005",
+      "record_group_key": "labyrinth_relic|23005",
+      "field_path": "description",
+      "jp": "迷宮内部で発⾒された斧の遺物。\n繰り出される⼀撃は、掠めるだけ\nで獲物の魂を吸い取る。",
+      "source_sha256": "797be417d09d486e1b977607ed984d529ec8edc4836540560551d1ca129ce25c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23005,
+        "name": "インヘイルアックス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e80ba3540da511613913c53e5d33e6d9f150e706f6009e4b02f66685f2269bc6",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=23005",
+      "record_group_key": "labyrinth_relic|23005",
+      "field_path": "effect_description",
+      "jp": "ＨＰ吸収＋20",
+      "source_sha256": "80fa485e46e9fde340bf2ac77c02f78b0952455a1208935f4e4e6a4bd2c465c8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23005,
+        "name": "インヘイルアックス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "693d3db18a314f7a46b220adc0aefbdf585c18d7a6f2b58bcd2de00abdd116c7",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=23141",
+      "record_group_key": "labyrinth_event_choice|23141",
+      "field_path": "description",
+      "jp": "25％で★2迷宮遺物×1\nさらに次のイベントへ",
+      "source_sha256": "601b188abd7502f20cbbde2bd03a9810f7e0460c7a46b4bf55accb132a1ad001",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 23141
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7cf94dd91e7c6862277880f55b5550f2529ea23f5eb28d8223b4bd5b28403d6e",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=23141",
+      "record_group_key": "labyrinth_event_choice|23141",
+      "field_path": "unit_comment",
+      "jp": "もう一回挑戦だ！",
+      "source_sha256": "ad3009aec7e1b97199f50aa16251a7ccbec75843ab8a17e7f3ab526c9bf86bad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 23141
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21e782923fb77522ea44f719eca0235dab130e36192d84f3746fba4c3c2d3947",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=23151",
+      "record_group_key": "labyrinth_event_choice|23151",
+      "field_path": "unit_comment",
+      "jp": "まだまだ\n食べ足りません☆",
+      "source_sha256": "b5ee747335e9e98d061bd52aa9e42850ec785c185cd8826c6684b80207e87594",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 23151
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87d86c36583a215f53733fa883f68242a3a523ac2d18a1ad43828a9b25535387",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=23152",
+      "record_group_key": "labyrinth_event_choice|23152",
+      "field_path": "description",
+      "jp": "ランダムなロールの\nランダムサイン×2",
+      "source_sha256": "b2317df0023e9671a744892e8542b1b8aa3070fcf3e4111dfcab60883b8a38c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 23152
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1cfa45c910398d2519c8a26b70ef524b12d6dfe8d7339130abd24d5d03563852",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=23152",
+      "record_group_key": "labyrinth_event_choice|23152",
+      "field_path": "unit_comment",
+      "jp": "それくらいで\nいいんじゃない？",
+      "source_sha256": "f4c17bfa69ad759bd49b4b196742a175b84ce2e2f5ee61f53b40cd7454779dfe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 23152
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b673199f6795833908d7eaee71d89295933afdab41b6c0921c128f730d4af3e9",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=23161",
+      "record_group_key": "labyrinth_event_choice|23161",
+      "field_path": "description",
+      "jp": "50％でアルファルピ×4000\nさらに次のイベントへ",
+      "source_sha256": "bf936a07cc012b915ae2f5be29f11f6b08b1de22c377ca24c510180cf86671be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 23161
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5dc84f2dfd5f8ad9871e0ace8bf11a47571206b0a4eed83e47788dbd56c38181",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=23161",
+      "record_group_key": "labyrinth_event_choice|23161",
+      "field_path": "unit_comment",
+      "jp": "今日はツイてるです！",
+      "source_sha256": "d700b677a8d2c1cf44daed52f4c76877479b37131a7f5515d2647e13745da701",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 23161
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab61b7fe56b1a7e4ba5ea9c8a47b5d3a9d9ad15f26a86343b58723d1495f43f9",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=23162",
+      "record_group_key": "labyrinth_event_choice|23162",
+      "field_path": "description",
+      "jp": "挑戦終了",
+      "source_sha256": "a9f7937b9981cf31157d425f5b14ae9b27b1e34a15addaabb90a125d8d32cb66",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 23162
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "512b3cc3c9a845bb6799dda1727dd1044f709e1d2bfbad7f02ce1ff1c63b22b7",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=23162",
+      "record_group_key": "labyrinth_event_choice|23162",
+      "field_path": "unit_comment",
+      "jp": "もうこの辺で……",
+      "source_sha256": "04d4fa8d23957f45172842c82ed0b13802bcaa0f6e070528e1633f53e41c6c00",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 23162
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a9367f9601676c3ad9b14a60ec4536d122f7b808a1029580b32bdad946bfda55",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24001",
+      "record_group_key": "labyrinth_relic|24001",
+      "field_path": "name",
+      "jp": "進化のイヤリング",
+      "source_sha256": "5f459b42dbf30e9bd5edb02884dd66fd31abe0aa0bb6fc8ff138745a06dbfc7e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be13970cb033c5d304416bb710ac6792a5222f2321c49c19665fc5027b5a0b08",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24001",
+      "record_group_key": "labyrinth_relic|24001",
+      "field_path": "description",
+      "jp": "迷宮内部で発見された、耳飾りの\n形をした遺物。魔石に込められた\n魔力が強化の力を増幅させる。",
+      "source_sha256": "c85b0fe5ea23f819cf3e6fdee70bbefc6773ab72068457526b6e08e31b4c022a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24001,
+        "name": "進化のイヤリング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46c63fd7fbf1bbcacb0c9b1c79898d905a5f9ea4720a434f879b1b813bbbdeff",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24001",
+      "record_group_key": "labyrinth_relic|24001",
+      "field_path": "effect_description",
+      "jp": "バフ強化＋60",
+      "source_sha256": "a60401a46537c33e4b1b1561ed027360cc187d53c091502b23dc1d1d92015281",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24001,
+        "name": "進化のイヤリング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ed81b746afdb9f163e5ffb0dfdaa2c40b3810a80c778f8f1bd0b09c84a7971f",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24002",
+      "record_group_key": "labyrinth_relic|24002",
+      "field_path": "name",
+      "jp": "紅反鋼のアーマー",
+      "source_sha256": "69be98c12f0e5ef3f689bdabd1c684afe40b1b896d85c0500a80dd53a24c7d23",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51e230c3034832fdd63b73d1b57d10f942950a630fbcd7c8d513dedf747f6958",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24002",
+      "record_group_key": "labyrinth_relic|24002",
+      "field_path": "description",
+      "jp": "迷宮内部で発⾒された、鎧の遺物\n紅き鋼の加護は、守備力を攻撃力\nへと変換する力を持つ。",
+      "source_sha256": "1cbc52fc5802f0d4085273d0cd441ea817ef26cf8f51bd6845cd21fd21b208cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24002,
+        "name": "紅反鋼のアーマー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bab9e707661b2fa5e4c3d31f5df474036dcd0975add698700e89d4cf0cfb61c1",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24002",
+      "record_group_key": "labyrinth_relic|24002",
+      "field_path": "effect_description",
+      "jp": "物理/魔法攻撃力アップ\n（先頭キャラの物理防御力×10）",
+      "source_sha256": "805fe7fce44938abdccecf272158a6127ee96cec034c0c088ff0f79d0caca0b7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24002,
+        "name": "紅反鋼のアーマー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d27acdcc8787f3ecc5e032beedca51c92fa48ee52bf190f919a66bf92a94dc1a",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24003",
+      "record_group_key": "labyrinth_relic|24003",
+      "field_path": "name",
+      "jp": "聖減術のテラドレス",
+      "source_sha256": "eee69d41188022dec5f0d504635aaa949394528e41599f0d75287fda11183eee",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc1ab66575f3057d570903645106b1b11dc0b803153681ca429a16659d039160",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24003",
+      "record_group_key": "labyrinth_relic|24003",
+      "field_path": "description",
+      "jp": "迷宮内部で発⾒された、ドレスの\n遺物。精霊の加護が、防魔結界か\nら力を集めてくれる。",
+      "source_sha256": "165791d442affbfa4374553a0358226f0df56b87d11da2515398eb54e82d11d1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24003,
+        "name": "聖減術のテラドレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09658e81bf4236ea75e061f4f5c819c2bc30b7c48d2b46f82e9eee46a275ae04",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24003",
+      "record_group_key": "labyrinth_relic|24003",
+      "field_path": "effect_description",
+      "jp": "物理/魔法攻撃力アップ\n（先頭キャラの魔法防御力×10）",
+      "source_sha256": "c38e4402c7e621d8abccd888a86cca65b6c22449b95623b0c4d4a3e4cf3e19a5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24003,
+        "name": "聖減術のテラドレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4204695ec2756503c655a7067aea27bd49f52292b730270f7b01e0f451c2f3b",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24004",
+      "record_group_key": "labyrinth_relic|24004",
+      "field_path": "name",
+      "jp": "炎王のグレートソード",
+      "source_sha256": "5a10d1858d0eca5b0cdef809774a89d8db2dbea2b3f87f1496aac64c4471ff77",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ed6b908411b1471fcb8920c200fb12cf49c4b61912dc8c143f107193b221a5a",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24004",
+      "record_group_key": "labyrinth_relic|24004",
+      "field_path": "description",
+      "jp": "迷宮内部で発見された、大剣の形\nをした遺物。湧き出る炎の力が、\n攻撃の能力を大きく高める。",
+      "source_sha256": "c8a754ae379de8d0d59007735052e1514ad97bc878d34f19d4274348a141dac1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24004,
+        "name": "炎王のグレートソード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a61c7cbd7beaf6cdf8890688b0f4d38292954d03d406a752f30cd4d538de1ce",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24004",
+      "record_group_key": "labyrinth_relic|24004",
+      "field_path": "effect_description",
+      "jp": "物理/魔法攻撃力＋40％",
+      "source_sha256": "1027d642cab66dca8347fa4c2253bede316ee95a2f49be121ab7ccdf8c3900e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24004,
+        "name": "炎王のグレートソード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a84c4d191846cda0e7db038797c9febe71c5a208db6a087405c9f6d4b379a713",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24005",
+      "record_group_key": "labyrinth_relic|24005",
+      "field_path": "name",
+      "jp": "桜堅牢のコート",
+      "source_sha256": "1a27dbbb53ca8b35b31236c53d1d64a0ed608068d61f55db3bbf8fd5a01b6d4b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd51426641418b24fada4207a5fb1d4bb51f11e9fa9067beb7dc2273b1f3e3dd",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24005",
+      "record_group_key": "labyrinth_relic|24005",
+      "field_path": "description",
+      "jp": "迷宮内部で発⾒された鎧の遺物。\n千年咲く桜の如く、盤石な堅牢さ\nを装備者に与える。",
+      "source_sha256": "503c7d8d3ba4cc66bae6cb3860eb99ebce1fa49b05450460ccc66baed6d85376",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24005,
+        "name": "桜堅牢のコート"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e4512e40ffc446490df63163e49a8f8bb4d96e3bd9d32e85c96e264ad433bbb",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=24005",
+      "record_group_key": "labyrinth_relic|24005",
+      "field_path": "effect_description",
+      "jp": "物理/魔法防御力＋20％",
+      "source_sha256": "30b8ab547139385c490d0571042000add66e1dcaf3c5d54a7ca3f7cd09d614a2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24005,
+        "name": "桜堅牢のコート"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3eeb3d50bfda9c683175182a7966807ac5b3a65692c3ea2a504f91e9d9d0326f",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25001",
+      "record_group_key": "labyrinth_relic|25001",
+      "field_path": "name",
+      "jp": "創世緑杖",
+      "source_sha256": "f865359d4212be26e0bc769ab3c0c3f33c3a83cb2389efa329406846aa539737",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8cf6fdf97ad656d2ffa8e805602309726480e197523367896c990b921d6c191",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25001",
+      "record_group_key": "labyrinth_relic|25001",
+      "field_path": "description",
+      "jp": "迷宮内部で発⾒された杖の遺物。\n装備者に⼤樹の恵みを施し、治癒\n術の才覚を授けてくれる。",
+      "source_sha256": "97a4e5b5545b18f8586ef115b3501a5e71f78b14fa3f185425b70aad4ea16be2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25001,
+        "name": "創世緑杖"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c10ce19574b72758841b0de7f08d8ff9bba1fe67d79cf80150bf1943e75ff495",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25001",
+      "record_group_key": "labyrinth_relic|25001",
+      "field_path": "effect_description",
+      "jp": "回復強化＋20",
+      "source_sha256": "a264f04f7ccd7db28d287c58d68fe7e15e3dde4d0ac35e6454873c27c8368e7b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25001,
+        "name": "創世緑杖"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac3f089cda48a620fb2f2b4ce639819fe351b5a7b466cd58a042b40a66ef7097",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25002",
+      "record_group_key": "labyrinth_relic|25002",
+      "field_path": "name",
+      "jp": "空命護珠",
+      "source_sha256": "3f81306e0db963817707ba63d93f853de034cd6ab9421750f5bd237b24bb100c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc2604634fe8582632897007a9da41427800c6f3a1f93b5bf908d444543a24e4",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25002",
+      "record_group_key": "labyrinth_relic|25002",
+      "field_path": "description",
+      "jp": "迷宮内部で発見された、指輪の形\nをした遺物。装備者を天空の護り\nで包み込み生命力を増幅させる。",
+      "source_sha256": "6073d7ab781647fba2bb680b454ab076170d2aea178e204e25c77112c64b35ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25002,
+        "name": "空命護珠"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4cc6d19f5025e1acf018ad0f5d530caafba7137a425edc940b03ed51d76b5493",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25002",
+      "record_group_key": "labyrinth_relic|25002",
+      "field_path": "effect_description",
+      "jp": "ＨＰ＋20％",
+      "source_sha256": "fc4efe6d41b2e881782d54273c6fa992f053762e05823d32ce042b70e93f6b4c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25002,
+        "name": "空命護珠"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5193b3f7b56e7ef994f3973dec7dd64bc435f0e5c29517502f0cb649db75194c",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25003",
+      "record_group_key": "labyrinth_relic|25003",
+      "field_path": "name",
+      "jp": "鋼装堅鎧",
+      "source_sha256": "5fc4c0c73dbe0d8aa61e86cadb9dad6598ffde435ca418bf8363421130a8024a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8506bf2161a780a385ecf23abc44c633baef81b4c3f46611d7e81e3c1881e169",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25003",
+      "record_group_key": "labyrinth_relic|25003",
+      "field_path": "description",
+      "jp": "迷宮内部で発見された、鎧の形を\nした遺物。高度な技術で精錬され\nた鋼は、物理攻撃から身を護る。",
+      "source_sha256": "7b98536197ed5155b947d80eb109951fbbd9011aee77202ee47966b1da378c64",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25003,
+        "name": "鋼装堅鎧"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b061ce352749e393a1a4b5fc80b478cff8879452f1a42f6fc34aee0eb39bdd3a",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25003",
+      "record_group_key": "labyrinth_relic|25003",
+      "field_path": "effect_description",
+      "jp": "15秒ごとに物理無効バリア展開（【守備】数×1000無効）",
+      "source_sha256": "e8a8602bb157b8c70fdc71f3b4ed3d2d4c938c05387762787d58685fe17eafb1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25003,
+        "name": "鋼装堅鎧"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

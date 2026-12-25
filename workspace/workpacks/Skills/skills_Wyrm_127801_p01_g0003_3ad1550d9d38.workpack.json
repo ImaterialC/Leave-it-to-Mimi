@@ -1,0 +1,344 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Wyrm_127801_p01_g0003_3ad1550d9d38",
+  "generation_id": "g0003",
+  "binding_sha256": "3ad1550d9d38524cbd94eef1c1f2016c8bb8a8029f0f788b88542984ca1d25f0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 127801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8ea08718ba7ed2802ca76106d1db2b0c1f00449d8cd98201d0cf15accdc67442",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1278001",
+      "record_group_key": "skill_data|skill_id=1278001",
+      "field_path": "name",
+      "jp": "支援要請：コード266",
+      "source_sha256": "df626e783781b978570c5f19a03f9ab346de5e7b1934ea82476a6f3ccf413f58",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1278001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴルム",
+        "unit_name_en": "Wyrm",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a8c73ebda6152d995d3da0de280d714ad467a93211f7689fc82be48c69b53167",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1278001",
+      "record_group_key": "skill_data|skill_id=1278001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を大ダウン、受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "f5207c01ef368cb321c1c249a748f85b8c9c0e5189e28dab6c9442eb442a1df7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1278001,
+        "name": "支援要請：コード266",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴルム",
+        "unit_name_en": "Wyrm",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09f7594d91865222a4b721977420801ee8286c00e015e0f320b8631f1fcc27ed",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1278002",
+      "record_group_key": "skill_data|skill_id=1278002",
+      "field_path": "name",
+      "jp": "めんどくさ…",
+      "source_sha256": "9df2382d6ac0d54726e78351cdca4803bf4703dc7bcdd3dffc504d4a71734cdc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1278002,
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヴルム",
+        "unit_name_en": "Wyrm",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc0c5a85f653cdc8fe484ea3524b9560309194d9f4353a81961a67cbc04a1388",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1278002",
+      "record_group_key": "skill_data|skill_id=1278002",
+      "field_path": "description",
+      "jp": "【サボりの誘惑】が39個以下の場合、目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を小ダウンさせるが、自分に【サボりの誘惑】（上限60）を20個付与する。【サボりの誘惑】が40個以上の場合、目の前の敵１キャラに魔法中ダメージを与え、【サボりの誘惑】を10個消費する。ステータスアップ効果を受けるたびに、【サボりの誘惑】が１個解除される。",
+      "source_sha256": "9ac925fc82e775b2b8c099c4cf4338f9db510d88b7c3f04a31df3a7287706493",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1278002,
+        "name": "めんどくさ…",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴルム",
+        "unit_name_en": "Wyrm",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c5aa319f88c2cf1c635440031e2846fa7b36b8249a91cb9de68e003c98a00140",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1278003",
+      "record_group_key": "skill_data|skill_id=1278003",
+      "field_path": "name",
+      "jp": "休憩入りまーす",
+      "source_sha256": "2b4bcd245f6e6742210f8e3568a31c026b5d9be586c4176ecddb7ae2b85cee57",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1278003,
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヴルム",
+        "unit_name_en": "Wyrm",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff753950625aeab18ce149da5a976190cff01355418c86b5cb416c9f22ec6665",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1278003",
+      "record_group_key": "skill_data|skill_id=1278003",
+      "field_path": "description",
+      "jp": "【サボりの誘惑】を５個消費し、自分のＴＰを中回復する。味方全体に物理無効バリアを展開する。",
+      "source_sha256": "e8174eb6bde6d539d181efe031c623e4a0b9eb0abd824cbf5943e69872db06b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1278003,
+        "name": "休憩入りまーす",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴルム",
+        "unit_name_en": "Wyrm",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "680ada1ab289961fca78b3b30923ba43879c708894a135873ce54170329f70f2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1278012",
+      "record_group_key": "skill_data|skill_id=1278012",
+      "field_path": "name",
+      "jp": "めんどくさ…+",
+      "source_sha256": "8e436cf3950d27d41385d6e9a64a8b5cb83c6fb00af8431f659bd0a218d009cd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1278012,
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヴルム",
+        "unit_name_en": "Wyrm",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b3f76cff34d373a969ee56912da9c7bf6fd9a3ce7fc7a697522a5baa1fdf0d5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1278012",
+      "record_group_key": "skill_data|skill_id=1278012",
+      "field_path": "description",
+      "jp": "【サボりの誘惑】が39個以下の場合、目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせるが、自分に【サボりの誘惑】（上限60）を20個付与する。【サボりの誘惑】が40個以上の場合、目の前の敵１キャラに魔法中ダメージを与え、【サボりの誘惑】を10個消費する。ステータスアップ効果を受けるたびに、【サボりの誘惑】が１個解除される。",
+      "source_sha256": "c9bae0562e880905ee2dd826cbb01c38cd2b90498914ff1e8a406ccbb4f9fa34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1278012,
+        "name": "めんどくさ…+",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴルム",
+        "unit_name_en": "Wyrm",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec767fd4bc9ca59505bc6c88b9f9ae4325ba9bca5a44acd126910db0a8f6de41",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1278101",
+      "record_group_key": "skill_data|skill_id=1278101",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を小ダウンさせるが、自分に【サボりの誘惑】（上限60）を20個付与する。ステータスアップ効果を受けるたびに、【サボりの誘惑】が１個解除される。",
+      "source_sha256": "999c09aa42450be083371f50ec6e45560bc1b3196ee1c0678bd87e79e44a634f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1278101,
+        "name": "めんどくさ…",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴルム",
+        "unit_name_en": "Wyrm",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d50fb0cb2d4b7d621d80b673ac1fb13642ca05ecb431a42fd46e89001449192a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1278111",
+      "record_group_key": "skill_data|skill_id=1278111",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせるが、自分に【サボりの誘惑】（上限60）を20個付与する。ステータスアップ効果を受けるたびに、【サボりの誘惑】が１個解除される。",
+      "source_sha256": "bcc32a5a0d5bd1ce2cc251933ea7b4894682cb5c16db9da4acb74d042ad77386",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1278111,
+        "name": "めんどくさ…+",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴルム",
+        "unit_name_en": "Wyrm",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "06cfb2da184f8358daac42cfb180cc35aed44cb5dcdc548dfd07af374363fac9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1278501",
+      "record_group_key": "skill_data|skill_id=1278501",
+      "field_path": "name",
+      "jp": "つまみ食いマイスター",
+      "source_sha256": "1424daaf7c803a015e29f399a6613e831e645e3b123c0fba32e95592d0730bff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1278501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴルム",
+        "unit_name_en": "Wyrm",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "feae4d62f199ef19c7349f494c6a87d34d2878ca6e1e7cdd95d196a461324c22",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1278511",
+      "record_group_key": "skill_data|skill_id=1278511",
+      "field_path": "name",
+      "jp": "つまみ食いマイスター+",
+      "source_sha256": "451825f736fbc71ea075992cd9918c02af9867c7764f28cad149dc1ff99bc8b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1278511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴルム",
+        "unit_name_en": "Wyrm",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

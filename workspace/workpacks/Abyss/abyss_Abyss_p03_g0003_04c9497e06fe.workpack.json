@@ -1,0 +1,963 @@
+{
+  "schema_version": 4,
+  "workpack_id": "abyss_Abyss_p03_g0003_04c9497e06fe",
+  "generation_id": "g0003",
+  "binding_sha256": "04c9497e06fef8fc1a877bb786c6a83cd833aead0cc9340191857003ca520df8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Abyss",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "64fbe7f27d446e133cea436d6515f4390dc4878768439e89b840f0432aa0313a",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=227",
+      "record_group_key": "tdf_battle_effect|227",
+      "field_path": "description",
+      "jp": "シズル（ノワール）、コッコロ（サマー）が追加される。",
+      "source_sha256": "0dd30dfe635f6ef7c3dfaddb5d1045a95e157f3d4326955cacadcb8fb062c8e6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 227,
+        "effect_name": "モンスター追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d7ddd68397c99896fc5954bf00ca9aa7da164e73d08590d97cafc54c47521bc",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=251",
+      "record_group_key": "tdf_battle_effect|251",
+      "field_path": "description",
+      "jp": "ゴーレム、ウパルパが追加される。",
+      "source_sha256": "8bdb60eca103d3cb3f9258d096900e1a362f0a37b3d4dcb92d315ac3acdf943e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 251,
+        "effect_name": "モンスター追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ddf6c1ecf3f87cb5b04436ffe5ccb7d05bb11818d6e5bf07a4e22def5e42d0a",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=258",
+      "record_group_key": "tdf_battle_effect|258",
+      "field_path": "description",
+      "jp": "ミヤコ、アオイが追加される。",
+      "source_sha256": "d1105c4cede8ea53ccef4a475f3b36b66d621c70c9a429899d3e1e55838f542a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 258,
+        "effect_name": "モンスター追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5801eca9e8a5e35824ca3f27adb8fdaeab2cbbb3d2b4ddcb2b91c1cd0c66b095",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=283",
+      "record_group_key": "tdf_battle_effect|283",
+      "field_path": "effect_name",
+      "jp": "物理無効バリア",
+      "source_sha256": "86bbb7313dd0ee9ca66ca260b5e9940e9a0d6969e2843abe719e823bddbb9097",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 283
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "01d1c0339cf498914ccdcce1250bc725c2065c2aea93783fadfa92d852818d7e",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=283",
+      "record_group_key": "tdf_battle_effect|283",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのシャドウに物理無効バリアを展開する。",
+      "source_sha256": "2b586c0594149ead5cdd78de1fac34cc37b5ea41e867888a5823d82ca8ff7e89",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 283,
+        "effect_name": "物理無効バリア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd24ca14a1a61a02ad348f7ec8e2266821dc13997b726833b92fadfb0c1b8c07",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=284",
+      "record_group_key": "tdf_battle_effect|284",
+      "field_path": "effect_name",
+      "jp": "魔法無効バリア",
+      "source_sha256": "b39e4676442569a76919955bf8829b74b7c7a56f1cf8628853c45a96c02312dd",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 284
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3d7c0d1cddfa6613a86f53406d0793d9a51dbbfbb01217fcd7b38f2f6473bec",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=284",
+      "record_group_key": "tdf_battle_effect|284",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのシャドウに魔法無効バリアを展開する。",
+      "source_sha256": "f044cc77b817c9d324b0feeed1a0f579e8bda07b088f55d82fdc6567a114810e",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 284,
+        "effect_name": "魔法無効バリア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5417b801d50a1e37b874f58e06799e15e27c91ee4ea3a64dff5417cfba519867",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=292",
+      "record_group_key": "tdf_battle_effect|292",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのシャドウのＴＰを特大回復。",
+      "source_sha256": "eb1351490c1b8ea67e60679fa65f234ef2aebad22cc638b322b5b33dc7e1d45e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 292,
+        "effect_name": "ＴＰ回復"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51ceb1a0586e1145e7b2c48cf8b073da8ddc044f13df0a3b5ad0e41188ba6b6b",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=294",
+      "record_group_key": "tdf_battle_effect|294",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのシャドウのＴＰを特大回復させ、ＴＰ継続回復状態を付与する。",
+      "source_sha256": "7c2ae5858b15f2414a0ec65c829a9acda85f69f5b343660f78b2a483780532d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 294,
+        "effect_name": "ＴＰ回復"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f79f8d50e9eb0a859f165c9e1a5289e657c73598af34a94e8bce7d59cb6f0658",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=298",
+      "record_group_key": "tdf_battle_effect|298",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが魔法ダメージ30％カット状態になる。",
+      "source_sha256": "658a6445e4a2ace7e5df5772d23627c47f65e51d8084ad58267e315a83a3f5d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 298,
+        "effect_name": "魔法ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b796b7626bf9bb3eabece488c30801cb7430a13330bf9e2e446ad4fbc5ce36c8",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=302",
+      "record_group_key": "tdf_battle_effect|302",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが魔法ダメージ60％カット状態になる。",
+      "source_sha256": "c49ea56d0e43c40e3615bdee49983d8ec8fab166cad7453fcb5edf5a250d4b2d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 302,
+        "effect_name": "魔法ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4908f20bfb3834100e07d092be788dc013427aaecacbcc22fcac932f1dd5ff1c",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=306",
+      "record_group_key": "tdf_battle_effect|306",
+      "field_path": "effect_name",
+      "jp": "ボス行動パターン変化",
+      "source_sha256": "16144386eb8dd966f7392bba2e9ea537c9b7481ebfa0005d1ed8d3bdd7fe2b13",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 306
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d963147f6edb6732671a588d60177aedeb54fbaee76d5951f3ee4f4726eba2af",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=306",
+      "record_group_key": "tdf_battle_effect|306",
+      "field_path": "description",
+      "jp": "ボスモンスターの行動パターンが変化する。",
+      "source_sha256": "dfb98670d175db9961b450430ad118e21938154ddceef40e6d5e5a1411e5749f",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 306,
+        "effect_name": "ボス行動パターン変化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be6113a62ceb8db50f71a4b1bec36a5ad7ec4309b82e7450b30d7ba4182d8d1f",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=307",
+      "record_group_key": "tdf_battle_effect|307",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが魔法ダメージ90％カット状態になる。",
+      "source_sha256": "dcbd6e133ec712f3d388aa3de633da3cee8cb28a6652e267e99e9eab75d631fd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 307,
+        "effect_name": "魔法ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2e4edf4b155bfb00bb2bc204aad4f7ed05797529f57a5da89721f5afebb5cb9",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=318",
+      "record_group_key": "tdf_battle_effect|318",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが物理ダメージ30％カット状態になる。",
+      "source_sha256": "0506778475fadde205244d5fee5abce2f0c46c7bc9701352766e957fbf0ed08f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 318,
+        "effect_name": "物理ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6bab2658a228ca97002472a2bf1b98e44677f654b1e5faf0181fadb365cac363",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=321",
+      "record_group_key": "tdf_battle_effect|321",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが物理ダメージ60％カット状態になる。",
+      "source_sha256": "e43d7a9ac884d07967c9ad5e9321cedb95bb7222cf2ee80e529c80f3dd85193d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 321,
+        "effect_name": "物理ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f4bc4543fd850760f7d2668ddb8fa0537706d5af8a71cc6e224292c5253eefc",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=324",
+      "record_group_key": "tdf_battle_effect|324",
+      "field_path": "description",
+      "jp": "ジャングルガード、マコトのシャドウ、エリコのシャドウ、スタンプが追加される。",
+      "source_sha256": "055b448d80f6fc1fc62b52dbe66b5e4217c05fe98e160214fe36da056d19c7cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 324,
+        "effect_name": "モンスター追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "952a96084a2a82484938978e230b97642eff4d6071c6544868c8b33e22efaad4",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=326",
+      "record_group_key": "tdf_battle_effect|326",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが物理ダメージ90％カット状態になる。",
+      "source_sha256": "05a07ee5187be9c2d401e3bcd584f57f738bb5a5e0fe67455e379a0800696013",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 326,
+        "effect_name": "物理ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae1e3bb1e4959a46b67d73c16706ef0921c32f5c4560150e194a46ed669692d6",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=340",
+      "record_group_key": "tdf_battle_effect|340",
+      "field_path": "effect_name",
+      "jp": "全属性ボーナス特大アップ",
+      "source_sha256": "9a1ac501c81b117a0173adcd11013656831089a5dfad070b5d0fd69cd13576ac",
+      "linked_entry_count": 53,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 340
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89db293a419dbeebd6dfa725aa5873d0a9dda4905336bea006e6c281f9ef7bd5",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=340",
+      "record_group_key": "tdf_battle_effect|340",
+      "field_path": "description",
+      "jp": "同属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。",
+      "source_sha256": "83c5e56c465831ce66a7de02f9330bd2138bce17c7a80c31a59194b616bca8a0",
+      "linked_entry_count": 53,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 340,
+        "effect_name": "全属性ボーナス特大アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe840825abfdaadb9725c4e80a2b90a1503fe46afcc3bcf0a7dec5d0d025d5d3",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=369",
+      "record_group_key": "tdf_battle_effect|369",
+      "field_path": "description",
+      "jp": "リン（レンジャー）、サレン（サマー）、リノのシャドウに専用装備１が追加される。",
+      "source_sha256": "3f4c32afe9cb31a7ffdef16a8bead0d2675635c414b2dfcaa77df7ede9401d0f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 369,
+        "effect_name": "シャドウ強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c159009cb66ae283f9fe429564bc1947d746f160ff420793085ac049efc6429",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=372",
+      "record_group_key": "tdf_battle_effect|372",
+      "field_path": "description",
+      "jp": "サレン（サマー）、リノのシャドウに専用装備２が追加される。",
+      "source_sha256": "a5c015aaf1809654012dd8a12671bd725075497ddd2d7fbd9446e3bb9ada3aba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 372,
+        "effect_name": "シャドウ強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aaf17184d4b1e58b2d09c755a397c7875186d2e6371abe059345c2f8c19bed94",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=379",
+      "record_group_key": "tdf_battle_effect|379",
+      "field_path": "description",
+      "jp": "マツリ、ハツネ（サマー）、イオ（サマー）、アメス（サマー）のシャドウに専用装備１が追加される。",
+      "source_sha256": "69bafab9dac1139cf2092984d2dd300c0d69ef64ee7f1f4d63e93b8bed1ca33c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 379,
+        "effect_name": "シャドウ強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b03e34e676804da1fe3ff3f01a222159950eb683d0799baa498bb48e7ee200ce",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=382",
+      "record_group_key": "tdf_battle_effect|382",
+      "field_path": "description",
+      "jp": "ハツネ（サマー）、イオ（サマー）のシャドウに専用装備２が追加される。",
+      "source_sha256": "6162fb9f9864ad7cd00609e3944e165272c5a02b0059fe32223aca4db747c1c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 382,
+        "effect_name": "シャドウ強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "694a9d0dc9d2e9f4c7ee9d6b6f2f3bf7f29447d98464ec47bf09e6b7e7fcb55a",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=389",
+      "record_group_key": "tdf_battle_effect|389",
+      "field_path": "effect_name",
+      "jp": "防御力（ダウン不可）アップ",
+      "source_sha256": "7dd50a2913f1281f3870a78f337971c89639bfb94783aae0fc95cd753548a7f5",
+      "linked_entry_count": 31,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 389
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ba106db9ef4bf792200ecbd9274d8951eb5248fbec0e6f1975e2824a4e1ae56",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=389",
+      "record_group_key": "tdf_battle_effect|389",
+      "field_path": "description",
+      "jp": "すべてのモンスターの物理/魔法防御力をアップさせる。この効果は物理/魔法防御力ダウンの影響を受けない。",
+      "source_sha256": "c34189495238ac7cb5fcc2616828fe6a575d569b0514e039408c7afef4d8c324",
+      "linked_entry_count": 31,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 389,
+        "effect_name": "防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41cb59851176328b3576bb17fd9e217bb913ceb6376cab772cc160e650d23df2",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=392",
+      "record_group_key": "tdf_battle_effect|392",
+      "field_path": "effect_name",
+      "jp": "全ダメージカット",
+      "source_sha256": "b0e7e6a19f540d1806f1dc77094d48fc5a43ed3e1b42d9cbc6e31d1b357f9e4f",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 392
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "99d8da918a5cd3a26c570aef54a2f9bfa5b511ea8351d16f158c2e4ed29528b8",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=392",
+      "record_group_key": "tdf_battle_effect|392",
+      "field_path": "description",
+      "jp": "すべてのモンスターが受けるダメージを一定値カットさせる。",
+      "source_sha256": "935c0ffc2b0de7a0e4f083fefa0a45100e922566e5032e0dd2a8db116347256e",
+      "linked_entry_count": 18,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 392,
+        "effect_name": "全ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6f8ee5b32ba0870a3b961f2e75ace6cc0d5835f75f263ed3810b3aaee656104",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=393",
+      "record_group_key": "tdf_battle_effect|393",
+      "field_path": "effect_name",
+      "jp": "与ダメージアップ",
+      "source_sha256": "371536ad7941c699bfefb9ccf8652baa9b39d5970a11d0d51693f4f339a29f85",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 393
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "85980af34ce47707fab24776539eb020cf358ba397e5ae7fb55c3e56da5f00dd",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=393",
+      "record_group_key": "tdf_battle_effect|393",
+      "field_path": "description",
+      "jp": "すべてのモンスターの与えるダメージをアップさせる。",
+      "source_sha256": "344365caab008e4388a886f2237ae43d03b7e5a278ccd5f99370149442929ab6",
+      "linked_entry_count": 19,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 393,
+        "effect_name": "与ダメージアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aea8209be22c070569b50af6008ba826c1efe32e4b9cd363622dd6a0ae8ed741",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=394",
+      "record_group_key": "tdf_battle_effect|394",
+      "field_path": "effect_name",
+      "jp": "防御力アップ",
+      "source_sha256": "f7cda39b92078394f1bc962a91924b2a902a7716445e56780756b19ba7b7d9e9",
+      "linked_entry_count": 20,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 394
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0517e482e81aafead14338f2c7dacc904b71772d2bb8735bf5167b38c53f25f9",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=394",
+      "record_group_key": "tdf_battle_effect|394",
+      "field_path": "description",
+      "jp": "すべてのモンスターの物理/魔法防御力をアップさせる。",
+      "source_sha256": "5b4f7ce230f7038dd4a0352c660089373683e9317da9ad6e7e64abff449dc4e4",
+      "linked_entry_count": 18,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 394,
+        "effect_name": "防御力アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "daf449d803128b7fd2fa1e052ff067ee812c998948568e8e4aea3d14f2539802",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=400",
+      "record_group_key": "tdf_battle_effect|400",
+      "field_path": "effect_name",
+      "jp": "クリティカルダウン",
+      "source_sha256": "0ae0a27353451b46210ae466be6e8c15616a08e9a1852a7cf6c5b49471b301fd",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9fa9e398f2a41f5c2bc41244c656cc77fe11484868d2d145b92c6f729b9a1b37",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=400",
+      "record_group_key": "tdf_battle_effect|400",
+      "field_path": "description",
+      "jp": "すべてのキャラの物理/魔法クリティカルをダウンさせる。",
+      "source_sha256": "e921ed7cafcd56de78a0fbf771c7c27c0a57b13ed8ebc0aba9e6ac2e47fd4971",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400,
+        "effect_name": "クリティカルダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2eeacf37e11280161c4dccf6a11d94b21a834bb7a0d2c126b110016532d1e17d",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=407",
+      "record_group_key": "tdf_battle_effect|407",
+      "field_path": "description",
+      "jp": "すべてのキャラのＨＰ吸収をダウンさせる。",
+      "source_sha256": "fe7939e7b0a87ce9acb0baf68902c1d198c6e770c84ab3b1bc458e0b92289f52",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 407,
+        "effect_name": "ＨＰ吸収ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4bc4720e17ad91098f7899c46b64d853eddb48521451b771b24ef51be6d34bbf",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=415",
+      "record_group_key": "tdf_battle_effect|415",
+      "field_path": "description",
+      "jp": "すべてのモンスターがＴＰダウンカット状態になる。",
+      "source_sha256": "2595dcf946c3da93a5200eeb428383d03b75b57aa27b2b9ab68184e4395f5fb0",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 415,
+        "effect_name": "ＴＰダウンカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f275448588c26079cfd3ed1e379894cc65d1603f0fb998d407728a7793b30e99",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=416",
+      "record_group_key": "tdf_battle_effect|416",
+      "field_path": "effect_name",
+      "jp": "ＨＰ回復量ダウン",
+      "source_sha256": "d28416b8579b03e2ce03965748ca9ab3950d8fea4b6535355ea111929fd7672d",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 416
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e173e5698586c181a80165187af8e5d9c630a59ffc1cd1270af7ba159cfebd4",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=416",
+      "record_group_key": "tdf_battle_effect|416",
+      "field_path": "description",
+      "jp": "すべてのキャラのＨＰ回復量をダウンさせる。",
+      "source_sha256": "cb27baa5095a5d17237b497134b918624fc1a258fccff5219c7d3972cfa34ab8",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 416,
+        "effect_name": "ＨＰ回復量ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27e29ee96d88d56ba021b164a9ac6658dc28463c94c52cc71a7339c614a7ef39",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=427",
+      "record_group_key": "tdf_battle_effect|427",
+      "field_path": "description",
+      "jp": "すべてのモンスターが一度の行動で受けるダメージの値が「2000000」以上の場合、ダメージの値に応じてダメージ量を減少させる。",
+      "source_sha256": "d85af5abee1f27bf271d08e4ada3a9cdc3df6f09ce1e4af87ebe801f0d5908c2",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 427,
+        "effect_name": "ダメージ減衰"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f471fbb064cf9a72c28e7ed03ea64047cd7710900e3ff4af4d1bfbc9317a48c",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=446",
+      "record_group_key": "tdf_battle_effect|446",
+      "field_path": "effect_name",
+      "jp": "ＴＰ上昇ダウン",
+      "source_sha256": "8d83b174c9ca1990b4e772f0c8c1740bf3741222ba8e52542c978fc1e5e5d200",
+      "linked_entry_count": 35,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 446
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd95e24c40aa63d58cf309f3d2509102b0a9155c1e2e4e3816f9309c1fdd9bd4",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=446",
+      "record_group_key": "tdf_battle_effect|446",
+      "field_path": "description",
+      "jp": "すべてのキャラのＴＰ上昇をダウンさせる。",
+      "source_sha256": "9a7fb938782f605e0def8f026360e6aac1e09a38de01435c132d3f369ef4ebbc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 446,
+        "effect_name": "ＴＰ上昇ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9d6f84c676cc4f7d2570d75e625862e944ea4c816fff8fbd28551196d5c99ef",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=514",
+      "record_group_key": "tdf_battle_effect|514",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのシャドウのＴＰを回復。",
+      "source_sha256": "4650bd0e592356b4cc5434fccc103dc0228e91db132aa988f6a7080470c5e21e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 514,
+        "effect_name": "ＴＰ回復"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eef5ca769ecccbf7ce45399417c545e1fd61bba0b6ac60eb20eeabd1f98dff34",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=524",
+      "record_group_key": "tdf_battle_effect|524",
+      "field_path": "description",
+      "jp": "プチグリフォン、バルーンバードが追加される。",
+      "source_sha256": "355958d326f7e10aaa9867f92b34a263f2eae89bfe8b3eabb5412e89af488719",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 524,
+        "effect_name": "モンスター追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab78df082c32f27e8f877de0fe7c2187fc53087c29e6236d5dbded6da2e1bd6a",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=556",
+      "record_group_key": "tdf_battle_effect|556",
+      "field_path": "description",
+      "jp": "ゴーレム、ウェアウルフが追加される。",
+      "source_sha256": "5f9f36c45ebf322e6c6800cca84f9e0e34fd26e6de9ed506c8b83c494039d46a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 556,
+        "effect_name": "モンスター追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e1646de7d7863a2a8f359b8bff474adddbd81e11f32761d007e5dd6b8dbea15",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=591",
+      "record_group_key": "tdf_battle_effect|591",
+      "field_path": "description",
+      "jp": "ゴブリンガード、アルトバードが追加される。",
+      "source_sha256": "89b708fe45ba6ba3594ffe252cf986c1457746f15df8fadc44e8129c5fa3bad9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 591,
+        "effect_name": "モンスター追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6ffffd1a17192829fd23ac38164c637fcfc6201a80d38098c008cb3c45042e5",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1000",
+      "record_group_key": "abyss_battle_effect|1000",
+      "field_path": "effect_name",
+      "jp": "魔法防御力（ダウン不可）アップ",
+      "source_sha256": "26d14ed1f01c46f7a6a8758d83dbc8f43b009caf04bab146c30a8f9f93433734",
+      "linked_entry_count": 1167,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "43aab5a727bffa8406384106ba92d7738bbdd9331acce3c44fe0d76d55ecb4e3",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1000",
+      "record_group_key": "abyss_battle_effect|1000",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの魔法防御力を中アップさせる。この効果は魔法防御力ダウンの影響を受けない。",
+      "source_sha256": "8b55d26b05af976e6863a954c3afe139a1fdcc52a984512ab876febd5b1637e4",
+      "linked_entry_count": 369,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1000,
+        "effect_name": "魔法防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c9ffd4d1aaf16466f69ab016bc678aab0621f1b4d7988b7c62990978d1c23bb",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1001",
+      "record_group_key": "abyss_battle_effect|1001",
+      "field_path": "effect_name",
+      "jp": "ＴＰ上昇上限付与",
+      "source_sha256": "3b84cceba3e382ea152167c554ab97ec9c627de966c38a1a2800e05dbc46bd41",
+      "linked_entry_count": 1043,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b84591ff9f7e957b40280879b94f72e3fbf3ff47e2dc0bf56e2054c1d0b93b5",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1001",
+      "record_group_key": "abyss_battle_effect|1001",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラのＴＰ上昇の上限値を150にする。",
+      "source_sha256": "a8b079ec4e8769a9f7cc17b202647f1e57436320a2ae134097462226b2371e27",
+      "linked_entry_count": 1043,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1001,
+        "effect_name": "ＴＰ上昇上限付与"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "52769decc83980badcd0facbca2b6a94c77e81436afc20df1420a35729909430",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1002",
+      "record_group_key": "abyss_battle_effect|1002",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラのＨＰ吸収を中ダウンさせる。",
+      "source_sha256": "0e0e2a21d1f58bf18f0d56bf0dc976986190216425425084915d4d76c51ebe00",
+      "linked_entry_count": 323,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1002,
+        "effect_name": "ＨＰ吸収ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

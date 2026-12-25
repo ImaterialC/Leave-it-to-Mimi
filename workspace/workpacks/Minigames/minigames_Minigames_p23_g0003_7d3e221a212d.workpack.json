@@ -1,0 +1,928 @@
+{
+  "schema_version": 4,
+  "workpack_id": "minigames_Minigames_p23_g0003_7d3e221a212d",
+  "generation_id": "g0003",
+  "binding_sha256": "7d3e221a212d46ff7b792f9a270b77d628de6051085457eae781dfc25c294471",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Minigames",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "2358266df7d90048a592ddbcf31120dce82caab234a9e871af7d1e0aa3f76e17",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201500",
+      "record_group_key": "bsm_chara|201500",
+      "field_path": "effect_description",
+      "jp": "最大HPを200％アップさせる。",
+      "source_sha256": "39d92d5ced734fa42f00cf87c56745e45558b8f7a49fbdac331eb654cf86d4ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201500,
+        "name": "ペコリーヌ",
+        "effect_title": "最大HPをアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c56a05705aabbd60faccf2167dd58384c091ab0fb5e85842f85b144fb3a6b94b",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000100",
+      "record_group_key": "srt_panel|1000100",
+      "field_path": "detail_text",
+      "jp": "赤くて甘酸っぱい果物。",
+      "source_sha256": "64ee647e1efffddb0ac6c89f933f7a4486b9badd6c199be6b4959b7da9e2970f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000100
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35b87c43bb338ad099ec760c9cc7541115c5d95a6696c7731a3f4ba0adbb2120",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000101",
+      "record_group_key": "srt_panel|1000101",
+      "field_path": "detail_text",
+      "jp": "「リンゴ」の英語読み。",
+      "source_sha256": "b12f45c9180b323c94e7f7ac24a02b0a1d72e8e094db0e971135eb7de30e72c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ea266fa912df9ba579726fb5654e5c25d285b15c396bc615bf61bf44787736f",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000102",
+      "record_group_key": "srt_panel|1000102",
+      "field_path": "detail_text",
+      "jp": "知恵の樹になると言われる果物。実はリンゴじゃなかった説もあるとかないとか。",
+      "source_sha256": "e8b09a616274e1681e5ad87765c00bb5eddb522ea619ddc18c4ebc43091f2b0a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e2dcf9c202f7df2d4e9c1bf3e21b6a47a4170ee2275ef00ed18d0df7f8b86324",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000200",
+      "record_group_key": "srt_panel|1000200",
+      "field_path": "detail_text",
+      "jp": "強くて黒くてムキムキ。バナナが大好きな生き物。",
+      "source_sha256": "e717428ec4b836fc5e915b71e1efff3a3b9aeb616361e8e635211bb55d3768d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000200
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f437d646b8148b7a0bca0c44727317f2239fbf1cdee4baa632094dd7cbc29ee",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000201",
+      "record_group_key": "srt_panel|1000201",
+      "field_path": "detail_text",
+      "jp": "動物の分類のうちのひとつ。",
+      "source_sha256": "c224e5a5e25043815495cb6d8de479f5cfa9fb4c56e6977d69da915e9f646d2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ae2157639cbb0a5c6a6e34a96923d6f12d6cb7156d713235ca67df06ef0e6ae",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000202",
+      "record_group_key": "srt_panel|1000202",
+      "field_path": "detail_text",
+      "jp": "ゴリラの猛々しい鳴き声をあらわした擬声語。",
+      "source_sha256": "718a3da4b11688fdcdb3a41132cbdc03be026ec8a2cfa0942890dc68c1b59da0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bccd1c3549bee4e3c167a4030333cabf6940c57b660d45943fb4f34c9c194bca",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000203",
+      "record_group_key": "srt_panel|1000203",
+      "field_path": "detail_text",
+      "jp": "「ルナの塔」に鎮座する強力な仙猿。ゴリラではなく猿だが、親戚みたいなものなので辛うじてセーフ。",
+      "source_sha256": "01b1a6bfd2cc490521667d2b311521a0c6cb4fd27422662be5ab6406df83e44d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f980e2da493cb8e794b2972b02d14e55b0fb0bf72121f8bf7ae8395d5ab6c4e",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000300",
+      "record_group_key": "srt_panel|1000300",
+      "field_path": "detail_text",
+      "jp": "特定の金管楽器をひとまとめにした呼び方。",
+      "source_sha256": "08a84df2493b9bf6a051df733e5c633d245b542a6909867b019645255d455b9d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000300
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d40a858a6aebeec0c1de4e01a189c2eef5e498da908a88379586872e5df9187",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000301",
+      "record_group_key": "srt_panel|1000301",
+      "field_path": "detail_text",
+      "jp": "金管楽器のうちのひとつ。",
+      "source_sha256": "b6693a4575066a0237ba4a2eb438d4c8f4573312b6c5cd180d0fc4165a386bfc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24af80ae7cc3a1715a5e581c8ebdd320d0c0a80fdc822ee7482441134fe49200",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000302",
+      "record_group_key": "srt_panel|1000302",
+      "field_path": "detail_text",
+      "jp": "楽器の分類のうちのひとつ。なお「サックスのれんしゅう」などのプリコネ読みは、ありそうで無い。",
+      "source_sha256": "65fcbc85bb016c48e5849169796ce0e7011cb1ef4e71baf37d23b71c2d05237a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19d4259cbf3183387d90701ff7b6644314e63a3354b2e069a5686af6dc9a6469",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000400",
+      "record_group_key": "srt_panel|1000400",
+      "field_path": "detail_text",
+      "jp": "暖かい地域で育つ、黄色くて甘酸っぱい果物。",
+      "source_sha256": "011f8b4475d9819737def8ee3f4b4aad66928b134f634291a5512cf36e0889c9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000400
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb195c314fff74b2ec14fd5c0480eef27c399eb7feeae3736b411b3eeedff47b",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000401",
+      "record_group_key": "srt_panel|1000401",
+      "field_path": "detail_text",
+      "jp": "「パイナップル」のまた別の呼び方。",
+      "source_sha256": "0686331d0e4fae9bb9f8d41aafc141b36796b938c9628868c19029e7b9909f28",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "542f9fb314906aa32c71a2a89e0d81046993af538b98608a267ac64d2b38f1ce",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000500",
+      "record_group_key": "srt_panel|1000500",
+      "field_path": "detail_text",
+      "jp": "宝石の女王とも呼ばれる、鮮やかな赤色の宝石。",
+      "source_sha256": "411cc936bc33d7bf93250649995698e5f99c524aff091f2a2ac2c38b2d1e54d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000500
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "915b482d59e13042f369b98447058a7eed6158122610b6abd4d715ba8d91fe68",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000501",
+      "record_group_key": "srt_panel|1000501",
+      "field_path": "detail_text",
+      "jp": "装飾品に用いられる、美しく希少価値の高い鉱物。",
+      "source_sha256": "67d53fc76822d797e4d8f2610f5ef716c0d625ed8fbfff11e4b08f9664c4f264",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "279503129a6df2cabf728f83d143a16eee72db8832099be13b13800070456b1b",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000502",
+      "record_group_key": "srt_panel|1000502",
+      "field_path": "detail_text",
+      "jp": "ワインレッド色の宝石。ザクロ石とも呼ばれる。",
+      "source_sha256": "010e8f311f0ae9abff2c263d28c8d937887b0f9d74b6e24a86fc968f18c5f229",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000502
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b72ee2ab4daddba07916549015bb7096f8d38a2b7c1832dc1e7f30cfcbea74a",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000503",
+      "record_group_key": "srt_panel|1000503",
+      "field_path": "detail_text",
+      "jp": "「ほうせき」の英語読み。",
+      "source_sha256": "419c7978a37f8ecbdb3daaf914f6c139e60cb978e13e5470670c99f6f1d78dca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000503
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc315d79b083db73b639fccc454b58faf77c905dc273c5f0ecde2de5c78dfcba",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000504",
+      "record_group_key": "srt_panel|1000504",
+      "field_path": "detail_text",
+      "jp": "「ウィスタリア家」のご令嬢「アキノ」が身に着けている美しいブローチ。",
+      "source_sha256": "5c4a6035b40f9e02f58461d601f6bf787d3033d0c87d3debb89a15a7b40bb1bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000504
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "128e429073d6c4203bf66d5daa7f3c49b1fe945aab8e92d9566ff679d7a8f8d6",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000505",
+      "record_group_key": "srt_panel|1000505",
+      "field_path": "detail_text",
+      "jp": "「アキノ」の専用装備。ウィスタリア家に代々伝わる輝石。",
+      "source_sha256": "99f33029b563eebaa74d636886f8ae1d7991d37c411df5e743ef08c939ec0abf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000505
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9467cdd0b1f57cc38150ce9f242567369705f047cc210f2c2c6fe0b99307c099",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000600",
+      "record_group_key": "srt_panel|1000600",
+      "field_path": "detail_text",
+      "jp": "「ビール」なる飲み物によく似た飲み物。",
+      "source_sha256": "ea167099b15b4bb209ae3be60387e447dcedef6c9a6b17759cefc2db09fb2e66",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000600
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "651039beaa351ae01bf3752b7c5e80b4c694d1440896463eb6f689e1b9d3fad9",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000601",
+      "record_group_key": "srt_panel|1000601",
+      "field_path": "detail_text",
+      "jp": "片っ方に取っ手のついた、飲み物用の容器。",
+      "source_sha256": "f0000120116eb8af9e2e998de10d49e8099afc8e07a2da203ccd390558498133",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16d9b3b11b3bd65c8f4dda6aa898c0dbf8e25596723c5579a5497af7096122b9",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000602",
+      "record_group_key": "srt_panel|1000602",
+      "field_path": "detail_text",
+      "jp": "「ユカリ」が「ビールっぽいもの」のことを、こう呼ぶ。飲ませすぎてはいけない。",
+      "source_sha256": "4504041171514d2e95611e76cc4bd1d55d611aed8727a4b3f6c43c712402b980",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000602
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e61603ebbd5ffd37fdac0b7f74aa8d81bd6255a7ad6974b9d1e9b30cac2c4c0",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000603",
+      "record_group_key": "srt_panel|1000603",
+      "field_path": "detail_text",
+      "jp": "「ユカリ」の専用装備。飲んでも飲んでもエターナルに湧き出てくる。",
+      "source_sha256": "1bf49f29acbc2d47926dde42dc2335192303ca826d5c74b13551ad0be5de4bdb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000603
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65c5034596ac5cf73b47738160e8c3ad5a472406dfbe1c3a7d1942b22b751320",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000700",
+      "record_group_key": "srt_panel|1000700",
+      "field_path": "detail_text",
+      "jp": "弓と矢からなる武器。",
+      "source_sha256": "afcb9240bc1d0456e425aa6d8c1a8e54a07e60494bc72f1778b0ed66f7ca536d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000700
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6e5435836889206125b41737ac960e20a4abdfb09997ec102bebdd94c30e0fe",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000701",
+      "record_group_key": "srt_panel|1000701",
+      "field_path": "detail_text",
+      "jp": "遠くから飛ばして攻撃するタイプの武器のこと。",
+      "source_sha256": "7f5d38643cc81ec71e4022a87361dab57d7f497a3c5ddee5c34b13b4dbf82e36",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a4fd2208ee010411fee3d7f6a56572ff876ac6b3b93b6c883027699f7fc1f44",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000702",
+      "record_group_key": "srt_panel|1000702",
+      "field_path": "detail_text",
+      "jp": "「矢」の英語読み。",
+      "source_sha256": "c954f76a6d46b16bc5c390babfe930849e2bf863f0704dc0f2a7317b1fef1e06",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000702
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d3ce0a8aca85e7aa1050822ee82e87330d42cafe1d834175c39aec11257f2e8",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000703",
+      "record_group_key": "srt_panel|1000703",
+      "field_path": "detail_text",
+      "jp": "「弓」の英語読み。",
+      "source_sha256": "b3034674e7ae7367670a6eb1da8b5aa60b8343308487ee78d46135ee4bcf03bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000703
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "356b86c2b921a23fec99beb752ac9a52d303f5a7c3bf02010265070de81ae983",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000800",
+      "record_group_key": "srt_panel|1000800",
+      "field_path": "detail_text",
+      "jp": "音楽において音を書き表すための記号。",
+      "source_sha256": "b2783ca289e64988316ba2199fd2f67da40ee3cd5f888cdbdb2ff11d74456d63",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000800
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5bc2a7e0cf2175866be589679555a6df81f477877170aeaf49681745b2148657",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000801",
+      "record_group_key": "srt_panel|1000801",
+      "field_path": "detail_text",
+      "jp": "音楽における音の流れの構造。",
+      "source_sha256": "b44bd63c61de956192930c875ac415c1aefd7e62766d3f680e73fbf96b2df78b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f0cfe7bb4f0fe6930c3f2cfb8547349586d989fb31aad75c115be04657484144",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000802",
+      "record_group_key": "srt_panel|1000802",
+      "field_path": "detail_text",
+      "jp": "「音楽」のまた別の呼び方。",
+      "source_sha256": "a6369439c21a2a59db2134c3056af950cd3adef96b5233f16f2b585e487a2f05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000802
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d41ec2a3568716c6789ac438e574fd67d281491f06ce4828d7c74bafcd01b668",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000803",
+      "record_group_key": "srt_panel|1000803",
+      "field_path": "detail_text",
+      "jp": "声を用いた音楽のこと。",
+      "source_sha256": "50ae5c15f74ce3064d6849a67525ae9ee2ad02d7b5870523ddf19fd722cf1370",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000803
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a9d4113949be225132136185b4459347ec0557e53304df47c30c2cc7d5b8c16",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000804",
+      "record_group_key": "srt_panel|1000804",
+      "field_path": "detail_text",
+      "jp": "音の階名を低い順に３つ並べたもの。",
+      "source_sha256": "d30d4a06134496b7ba4ed8bb93e878cea95be7f5c4bc487ede0658d97ee7eb3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000804
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "379f8ec713e821a9d6223a7910ce7880e75dba36e1d08a0cb41a7210c1d42eca",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000900",
+      "record_group_key": "srt_panel|1000900",
+      "field_path": "detail_text",
+      "jp": "絵の色をつけるための材料。",
+      "source_sha256": "a35e0e4f1e561150e08483c142ec939b6bdafd8f5e02e253cf2b840191b0c342",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000900
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8df85b951a0e978beb178288665e12a5365021286c4ac294465564e18987fe88",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000901",
+      "record_group_key": "srt_panel|1000901",
+      "field_path": "detail_text",
+      "jp": "ペースト上のものをつめる容器。",
+      "source_sha256": "3dca2e38ad1a21afaa4078d6f6006b577657ff101de7bfdae47f646765ed2edb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8193c2f7273539fdf2f358216840a771f4d9f3a30bef2108ca423ba0c4cd4bf5",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000902",
+      "record_group_key": "srt_panel|1000902",
+      "field_path": "detail_text",
+      "jp": "青色のこと。または憂鬱な様子。",
+      "source_sha256": "8a575a88fe8a3bc43a638b41d0ddc21b50ce77cb50f672701844c5ddb76fd451",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000902
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4b4a85e09b2bf854622694dbd3de07502b29bd4b63d46582b0cd9fbf9794e7d",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1000903",
+      "record_group_key": "srt_panel|1000903",
+      "field_path": "detail_text",
+      "jp": "青色の絵の具。",
+      "source_sha256": "003a549c21313e2d1395251f643189124761b8a58cb1edb0cfdb226c8aaabd5a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1000903
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3aae44adac8be78c903f014fd81300033dc28b7472739b7f2a255f1d0cf427a4",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001000",
+      "record_group_key": "srt_panel|1001000",
+      "field_path": "detail_text",
+      "jp": "刃によって攻撃する武器の総称。",
+      "source_sha256": "49c6da6780ec27fb4bf8e370faa7959e8664aa1add71f13dc3018ded13110c20",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db94ee56db6995aba3685d8ef7ec360688cfa5341534951a1c3998af2f2e382b",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001001",
+      "record_group_key": "srt_panel|1001001",
+      "field_path": "detail_text",
+      "jp": "「剣」の英語読み。",
+      "source_sha256": "03f7ad7e5794108238ba991b0ef0470a14d6456aa3896b59d573b3d718884d9f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a53546814c1c290eaab32c8f8055c3856ecf46f0f50341c32ce6fc9b0d841eab",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001002",
+      "record_group_key": "srt_panel|1001002",
+      "field_path": "detail_text",
+      "jp": "もろ刃になっている剣。",
+      "source_sha256": "16bf3676aef52a96a44d1f0725e9950af1e08ce62275b3665c79c345a4a4421d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2732289c9266bc0299a973482de3175ecaf60a14898b7402e237ec2441f7ee9b",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001003",
+      "record_group_key": "srt_panel|1001003",
+      "field_path": "detail_text",
+      "jp": "刃がついている道具や武器のこと。",
+      "source_sha256": "33644b8460d458b21152fd1920bf65c4806cc18f58527ff6ba3c4f2f0c550f9d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "604d41b787ebd813a5470f9d9582a9ef0e0c5e3c1907657fdf75b168d7a902e2",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001004",
+      "record_group_key": "srt_panel|1001004",
+      "field_path": "detail_text",
+      "jp": "「ペコリーヌ」の専用装備。ペコリーヌに更なる力を与える、『王家の装備』の真なる姿。",
+      "source_sha256": "dda0a8fd70178089b4002cf08c8392258c7b94d0893889abf22d6687481cfc9a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "440c0982e8d9f18585418241a802c308a76fde8d80411a093a706a2db4bbb12b",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001100",
+      "record_group_key": "srt_panel|1001100",
+      "field_path": "detail_text",
+      "jp": "視力を補正するために、目の辺りに身に着ける道具。",
+      "source_sha256": "9ef4c5f1dd8114e02390acb4eff60819417453828fe890bcedac3484c4bd3b14",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001100
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ecb93914ed210352ee65e2c97b3721d29cbcd9c169d78a1d3cde2804f344c87",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001101",
+      "record_group_key": "srt_panel|1001101",
+      "field_path": "detail_text",
+      "jp": "眼鏡やさまざまなものに用いられる、光を屈折させるための透明な物体。",
+      "source_sha256": "a082e9577bc75acf54eba31f27bba150958efcced69faeff5a1a2c7761987a41",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1090b1e23b8ec02f7e66eb126685a8b1dc71090cb801dd955162377efb1bd37f",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001102",
+      "record_group_key": "srt_panel|1001102",
+      "field_path": "detail_text",
+      "jp": "ビンの底のような厚いレンズの眼鏡。",
+      "source_sha256": "46402794bb7654354260b81e270c1d1b0f285ba7ae5715a7187ced21f95cb50f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff547012d96f7ccacf05c9cf8dfa03d53e68cf421eb71cb1c238e08c07767cb2",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001103",
+      "record_group_key": "srt_panel|1001103",
+      "field_path": "detail_text",
+      "jp": "変装に用いられたり、外すと美人だったりする眼鏡。",
+      "source_sha256": "9b0c031cdbc7ccb97a252e5a3bd69cfc7eeab18bafe1b82b61f35954a46ca7d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fd89cfb3e1f51ae2c558d84a88c681dd28f951f37c0d065b8392ac3415c7169",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001104",
+      "record_group_key": "srt_panel|1001104",
+      "field_path": "detail_text",
+      "jp": "ギルドハウスの管理人さん「カリン」がかけている眼鏡。",
+      "source_sha256": "8abbdc3f321c21cb10762c8ebbf69aee4ae66828d5ffff1d762c26e21f9b73f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "210d9ecc176454aaef674331a4cc54adf255657fc69424d07dcbcd1f954efa51",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001200",
+      "record_group_key": "srt_panel|1001200",
+      "field_path": "detail_text",
+      "jp": "小さいものを拡大して見るための道具。",
+      "source_sha256": "e4b78d2b1a019ea532c572a88ab316c482f4c62dc9659dc97cd5784692b0466a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001200
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3961bcf0284fb5e31a9d457402a85c9c0c4f2e23205d462b9902953be49c2df6",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001201",
+      "record_group_key": "srt_panel|1001201",
+      "field_path": "detail_text",
+      "jp": "虫眼鏡やさまざまなものに用いられる、光を屈折させるための透明な物体。",
+      "source_sha256": "2cbf11289b1872938a261c90b3a67ea285f32d9d7c3586c8c3a67f64cfd3f7ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cbc2fda1b0fbeef11f83c0e7dbfea067a530b05f6b29ca7031d76c758b23560d",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001202",
+      "record_group_key": "srt_panel|1001202",
+      "field_path": "detail_text",
+      "jp": "「虫眼鏡」のまた別の呼び方。",
+      "source_sha256": "de763051ed24fcaa69a15d7fcb6712c55c7ba93a7db8adb1cd5acca639014313",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8f920a6cd6050f3c293f7e49a8225b856820f5f17496d9358aff1d44a5083e5",
+      "source_table": "srt_panel",
+      "record_key": "reading_id=1001203",
+      "record_group_key": "srt_panel|1001203",
+      "field_path": "detail_text",
+      "jp": "レンズを用いて、物を大きく見たり小さく見たりする操作。",
+      "source_sha256": "3a22fe457f9a53c2ca9c4e23fac87b6d4ffceef81da509e5de69e7cd593057b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "reading_id": 1001203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,943 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dimension_Dimension_p01_g0003_5c7b2cc78904",
+  "generation_id": "g0003",
+  "binding_sha256": "5c7b2cc78904cda05579f25bbfb9fc8f2b4a0e10b37fa937d570084a9aac05f0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Dimension",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a33fa54b4a1b6eb61337d6be0a4b6ccaa173e1e9e93851cea7e373db8ba4714d",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=1, trigger_count=15",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=1, trigger_count=15",
+      "field_path": "description",
+      "jp": "【加速】15以上：\n【烈風】20：【烈風】をすべて消費して\nＴＰ1000回復\nダメージブースト＋10％\n",
+      "source_sha256": "2a2bf00ef73415d28806c215af9faac617ebfd4fdb807be7afa8efcc540fed6e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 1,
+        "trigger_count": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af39db0ef16f1a29c8df431883ea9f69f326fb9a7a5ccccc5a01737014e48d1d",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=1, trigger_count=4",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=1, trigger_count=4",
+      "field_path": "description",
+      "jp": "【加速】4以上：\n重複可能の行動速度アップ（【加速】数×5％）\n",
+      "source_sha256": "4c91ed987ac5272715e6ec82c36477d7a5d8ce65c17fe44fbdd9c69caeef4673",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 1,
+        "trigger_count": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1459a37d8880407851dd3a2217c1b9e5536cc294f55b0c43a75009b3e62af8ff",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=1, trigger_count=9",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=1, trigger_count=9",
+      "field_path": "description",
+      "jp": "【加速】9以上：\nユニオンバースト発動時に【烈風】＋１（最大20）\nＴＰ上昇アップ（【烈風】数×2）\n",
+      "source_sha256": "e124a3143eef77178ff495b55021bdc56f480330125000de7356f2a4c6ba9430",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 1,
+        "trigger_count": 9
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7888d6d324fe248df8b91a43373ef6ca305a97e731098a51db364c39e56bfdf4",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=2, trigger_count=15",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=2, trigger_count=15",
+      "field_path": "description",
+      "jp": "【弱体】15以上：\n敵の【衰弱】66以上：１秒ごとに最大ＨＰの5％の\n割合ダメージ（最大200万）\n",
+      "source_sha256": "2bdda3a7f474adfffd09078ce9c275e0806b46c85d0ed4e20f6e55055d2f2445",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 2,
+        "trigger_count": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9467396cf6c4673d8391be562d17e3fb018a5e906f8f3fbc48471d5b336a3ae6",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=2, trigger_count=4",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=2, trigger_count=4",
+      "field_path": "description",
+      "jp": "【弱体】4以上：\n敵への継続ダメージアップ（【弱体】数×50％）\n",
+      "source_sha256": "03e00f761132c10690ff02819087f50055612e134ed7b279db16a05d19d85788",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 2,
+        "trigger_count": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61a3c10f51cf26bff40380820c9cc7c17db604fd89b96f1984cab03eaec5f02c",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=2, trigger_count=9",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=2, trigger_count=9",
+      "field_path": "description",
+      "jp": "【弱体】9以上：\n敵にデバフを付与するたびに敵に【衰弱】＋１\n（最大99）\n敵の物理/魔法被ダメアップ（【衰弱】数×4％）\n",
+      "source_sha256": "1f0a2e5bb8f111e3546b7ce91b7e85ffa2fba2e037579ce3d5176fb415e6012d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 2,
+        "trigger_count": 9
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61a9904aebdb4866ff364461ee49a445af56b1e21d9aee5eae1fedc89d7164c9",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=3, trigger_count=15",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=3, trigger_count=15",
+      "field_path": "description",
+      "jp": "【会心】15以上：\n敵の【看破】99：攻撃時追加ダメージ＋30％\n",
+      "source_sha256": "6e10ce7de75cff780078f080e23da332ed86ab196d682d033b106cf04eee114c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 3,
+        "trigger_count": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2638412c10142567329ddbf32ed03ca15b6c0fad9b702fe993fd57a98881dba6",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=3, trigger_count=4",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=3, trigger_count=4",
+      "field_path": "description",
+      "jp": "【会心】4以上：\n物理/魔法クリダメアップ（【会心】数×5％）\n物理/魔法クリティカルアップ（【会心】数×200）\n",
+      "source_sha256": "6fc55f4affec149e3f0bc294531a1f86fa34f51605b886a385514e6996119629",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 3,
+        "trigger_count": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f42173c2cb4fa6d9181d4c5038d49f0d723a29895e49063af9fe2b1ed6d1d7f4",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=3, trigger_count=9",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=3, trigger_count=9",
+      "field_path": "description",
+      "jp": "【会心】9以上：\nクリティカルするたびに敵に【看破】＋１（最大99）\n敵の物理/魔法被クリダメアップ（【看破】数×1％）\n",
+      "source_sha256": "09a3fc5411f8fbc8ac76215051f9ed74ccf9c877d7d5e9cc9182f21f26dd685d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 3,
+        "trigger_count": 9
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f6752e87a9e2d836b894cb3a290c5f47c7dbf26b1771099da503273c9da252f",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=4, trigger_count=15",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=4, trigger_count=15",
+      "field_path": "description",
+      "jp": "【強化】15以上：\n【高揚】99：１秒ごとに物理/魔法攻撃力ダウンと\n物理/魔法防御力ダウン効果解除\n物理/魔法攻撃力アップ（現在値＋10％）\n",
+      "source_sha256": "071c3d9bef9021df8aff1a16d442f607d0587e650ccd9d7f3016703524aa2005",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 4,
+        "trigger_count": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be7c30015ffa1005fd2bfdd80157ec8d29fb4f5249b739220f7c6f070381ca30",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=4, trigger_count=4",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=4, trigger_count=4",
+      "field_path": "description",
+      "jp": "【強化】4以上：\nダメージブーストアップ（【強化】数×2％）\n",
+      "source_sha256": "49cd3b223cc9571e732f601255bc532b266c8493e5a60f354fc6241e700d0534",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 4,
+        "trigger_count": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4894be5e731cd22fcfd5e2218f7e16fd9b0f262b06e4fe695451f277d45bb12c",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=4, trigger_count=9",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=4, trigger_count=9",
+      "field_path": "description",
+      "jp": "【強化】9以上：\n味方からバフを受けるたびに【高揚】＋１（最大99）\n物理/魔法攻撃力アップ（【高揚】数×1％）\n",
+      "source_sha256": "ebc6a11b2c94ce5611709aef6355268b97ef55452db3974175c6b20f11f2501d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 4,
+        "trigger_count": 9
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ea854e2dbf27bc14c2b66dc70b8de3eeb8bbef12182b12ebc065ed572c88d112",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=5, trigger_count=15",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=5, trigger_count=15",
+      "field_path": "description",
+      "jp": "【守備】15以上：\n【闘志】15：【闘志】をすべて消費して\n与ダメ＋50％\nダメージブースト＋25％\n",
+      "source_sha256": "674d25fa3e9f5f1d1cc4c9ddc28957cd70595dcfdfbd3eceaefeb8af4f57114a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 5,
+        "trigger_count": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9826bfa86d41d76d49c57f16cfc668bbb76a6fa97b25cae9430cd6373aa8077d",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=5, trigger_count=4",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=5, trigger_count=4",
+      "field_path": "description",
+      "jp": "【守備】4以上：\n全ダメージカット（【守備】数×2％）\n",
+      "source_sha256": "aa3325192aa3854de395385d6d00472ebb924aded03506b1d694e62baf279f1d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 5,
+        "trigger_count": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f79aacc2053e2d88226ff161a501e155c8a4348240203a087c47d2510fa1a27",
+      "source_table": "invasion_relic_mark_effect",
+      "record_key": "relic_mark_id=5, trigger_count=9",
+      "record_group_key": "invasion_relic_mark_effect|relic_mark_id=5, trigger_count=9",
+      "field_path": "description",
+      "jp": "【守備】9以上：\n敵から攻撃かデバフを受けるたびに【闘志】＋１\n（最大15）\n与ダメアップ（【闘志】数×5％）\nＨＰ吸収アップ（【闘志】数×5）\n",
+      "source_sha256": "f80e6626a17171277929e76c4c39f92a798becb844e8b36e9355f0a3e70e5e66",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_mark_id": 5,
+        "trigger_count": 9
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6584d84dbbf45be9679e967db50befb339acd3be6bfe495fc2d52b8a0b6bff7a",
+      "source_table": "mirage_nemesis_area",
+      "record_key": "nemesis_id=1",
+      "record_group_key": "mirage_nemesis_area|1",
+      "field_path": "nemesis_area_name",
+      "jp": "覇瞳皇帝の領域",
+      "source_sha256": "a591a06987678c952e1898f640e65773c57c1c2b090e8fcf964dd2e892e7febc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "nemesis_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90e5a0052550ef30a10c600209eee0ea3c6bc4d796f1b0aecf0e8fa6f6b1614d",
+      "source_table": "mirage_nemesis_area",
+      "record_key": "nemesis_id=2",
+      "record_group_key": "mirage_nemesis_area|2",
+      "field_path": "nemesis_area_name",
+      "jp": "ゼーンの領域",
+      "source_sha256": "c6fde25d400f1947797adf681285ae3bc0d5f40b974951a7e3d4a67f1b26f9e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "nemesis_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4617df811b6632cf0a1b5b2faa78df824e1fafe7fc035c1139936b76caa16b75",
+      "source_table": "mirage_nemesis_area",
+      "record_key": "nemesis_id=3",
+      "record_group_key": "mirage_nemesis_area|3",
+      "field_path": "nemesis_area_name",
+      "jp": "ミロクの領域",
+      "source_sha256": "0069b3c8a63b13b1a7f01a37c4f04ee54ddc78876ab2c24c511861b8877aa93f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "nemesis_id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6f3d96f5fe2e6844197e577bacd7543a552535c694b0b3a6674045427e5bf56",
+      "source_table": "mirage_nemesis_area",
+      "record_key": "nemesis_id=4",
+      "record_group_key": "mirage_nemesis_area|4",
+      "field_path": "nemesis_area_name",
+      "jp": "アラクネの領域",
+      "source_sha256": "2c8e0ff3ff1ef95a2adf5b08981df0b0db707057f5159fc2d462023ef000b52d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "nemesis_id": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "683020b731457feb3eaef6f7dcccb93ef6cb6224a843a5a30c62b5b38c37fa30",
+      "source_table": "hunt_schedule",
+      "record_key": "schedule_id=1001",
+      "record_group_key": "hunt_schedule|1001",
+      "field_path": "achievement_title",
+      "jp": "今回の達成数",
+      "source_sha256": "9f784e643e82861f631efe7ee12ec6aedd4743c28f3cd37aa8037fe8f8a33f43",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "schedule_id": 1001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ef6e8b51cb659a5a1f09c85ef770db487973a34703f593f4756512c8aefbfba",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10011",
+      "record_group_key": "invasion_mission_data|10011",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのゴブリングレートを0:30秒以上残してクリアしよう",
+      "source_sha256": "ec7897d130435562afed2a63d1914d88dd95d9ecba049f3bbe88329508017298",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b5708afc219aefe3070e60f732e24fed9d75d69f06202ddc6b78cb390096ae0",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10012",
+      "record_group_key": "invasion_mission_data|10012",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのトライロッカーを0:30秒以上残してクリアしよう",
+      "source_sha256": "d8b174e96e419002ba8fa4e3630a8936327138ce9a920ab8f8da4fd28e591abb",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6545d77b7eebd1f155b96edf689ee4d7432ba7fde4c49885f5b6d34ed6b96e31",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10013",
+      "record_group_key": "invasion_mission_data|10013",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのマスター・ウキキーを0:30秒以上残してクリアしよう",
+      "source_sha256": "bd82c5b156558c63a5b41d56cf219b91f27ce933fa876033e387f7bca72a9563",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c98a987df5c8a860f82edba7a0914665ca8e100ae5220dce7d0c4a5f33c45acf",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10014",
+      "record_group_key": "invasion_mission_data|10014",
+      "field_path": "description",
+      "jp": "難易度VERY HARDの歪音の精霊を0:30秒以上残してクリアしよう",
+      "source_sha256": "4d77073601fdade5624069d59fec9f2612ce25591e501e72081a279b357b490b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c828005fcf812edab4a83e8a6ffce4021dd4db5dd471fb7e4154948bf99f8069",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10015",
+      "record_group_key": "invasion_mission_data|10015",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのラストドラゴンを0:30秒以上残してクリアしよう",
+      "source_sha256": "7a12187b4925d9cfe7388e0c58d97f46641aac4ff01f797cc3756ed74550c0ff",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10015
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d0b6832c1ec5838f27157380723568122124be7338e6b283d8cd743a381c533",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10016",
+      "record_group_key": "invasion_mission_data|10016",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのラストドラゴンをパーティ2までにクリアしよう",
+      "source_sha256": "624aed385c8a7919af949c4bd5f0f36c162bda5ffd30ad27dc3ac90942f6b06b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10016
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae63f581faa031bfebad52e1cd8c9444b62075823cbb11c173369138d476c7e6",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10017",
+      "record_group_key": "invasion_mission_data|10017",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのラストドラゴンをパーティ1までにクリアしよう",
+      "source_sha256": "f94d6a261657e12d18aa853de9f8abe563ae584a5f461439d28567a60245edf0",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10017
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c9751ed00785c6de9a9de467c486bf5a207bb2cae67e6f4e09d0341d888e720",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10028",
+      "record_group_key": "invasion_mission_data|10028",
+      "field_path": "description",
+      "jp": "風属性か水属性だけを編成して難易度VERY HARDのラストドラゴンをパーティ1までにクリアしよう",
+      "source_sha256": "6b9006d068c7fbf9577ecc4db4dfbcb28c2f2db8e580acec82df5b1ec889cdb7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10028
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "649fea3f6f6814875b7514628ff9d79adc22a2c6c51d256a1eceb0fee218afd6",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10038",
+      "record_group_key": "invasion_mission_data|10038",
+      "field_path": "description",
+      "jp": "光属性か闇属性だけを編成して難易度VERY HARDのラストドラゴンをパーティ1までにクリアしよう",
+      "source_sha256": "6fbdb6cc4144bfe6086103f2820ba2b58f1cf7ff857c6f968fb4a044d115e0f6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10038
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac7da5700d28a80968e38fa6770ac9199910ff461c21375ca6067b0c4d9a4229",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10041",
+      "record_group_key": "invasion_mission_data|10041",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのタフガイストを0:30秒以上残してクリアしよう",
+      "source_sha256": "89cd1d9b5600cc79755e2dd39bbb7db02c2f07ac93bc10b48156d57947cb65f3",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10041
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0cdb71a95a31639018e5761e68021dc5fa8d7b576ed35fb7745f439b1cfe52e1",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10042",
+      "record_group_key": "invasion_mission_data|10042",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのドロゲーターを0:30秒以上残してクリアしよう",
+      "source_sha256": "8514406769ec45c7b4a4a1c075296ae82ace7265a15c0c30ea4058fc78d9246d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10042
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d6480d7aac9ae6a8326482730f92ec9dcf3e9d60e0a49dd2059fcafeabc207b",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10043",
+      "record_group_key": "invasion_mission_data|10043",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのサイクロプスを0:30秒以上残してクリアしよう",
+      "source_sha256": "8e866601d0af8af02e5d44ca60f28b868534a6ac3afa847d310e6bb7a1841e53",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10043
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e4f04eca7e539b3c96d6897cc7474c5aa68f96af46c895d6e1e1b64d30a613a",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10044",
+      "record_group_key": "invasion_mission_data|10044",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのフラワーシュバリエを0:30秒以上残してクリアしよう",
+      "source_sha256": "1e6504d1c7dfeffb19ce33336ff3285ac314b9bb063ed8620ee741cf11d218ce",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10044
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d53a34838f72bfffe7573002a52b2fe1a97c2e3d60212d70ebde5abc440f9456",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10045",
+      "record_group_key": "invasion_mission_data|10045",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのジャバウォックを0:30秒以上残してクリアしよう",
+      "source_sha256": "5c3dda83a601c4f0f27918819b71e7c6685bf9e7df0138fa704b18b9c7a44ff6",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10045
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5065ac2af49fe7a3593313f2e777d289483fa419d90cdb2b5a5910444608ee48",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10046",
+      "record_group_key": "invasion_mission_data|10046",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのジャバウォックをパーティ2までにクリアしよう",
+      "source_sha256": "4f0b42d4202b203f82dc2276c8ef916f44bfdfe0dd7eb61042fd29b2ae7ac2b5",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10046
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4707181e956297f954eb20046eb88294053fdcdf8e0701b96bcff53aafafb51a",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10047",
+      "record_group_key": "invasion_mission_data|10047",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのジャバウォックをパーティ1までにクリアしよう",
+      "source_sha256": "8534d6f01c012e365985076e8f9455f47b58b60223afb64e789e7968737c9e46",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10047
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a214ab0258fe362cac40f5478c0428c3e3a165b0bc26f35766cc3286fbc5cd9",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10048",
+      "record_group_key": "invasion_mission_data|10048",
+      "field_path": "description",
+      "jp": "火属性か水属性だけを編成して難易度VERY HARDのジャバウォックをパーティ1までにクリアしよう",
+      "source_sha256": "b07415d7e8e6e543aa1b5a8c91b9cd7ad19c4eb5f57d06b8af68129032d9276a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10048
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "88244f59d17b3d5c84ec7faf9b93ad5e926d6a58c07ae9870a9a1739a5fc5212",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10049",
+      "record_group_key": "invasion_mission_data|10049",
+      "field_path": "description",
+      "jp": "難易度EXTREMEのタフガイストをクリアしよう",
+      "source_sha256": "1aa27c7269d7dc11f88df066c4c4057bfcd61001abf02d931fde34bab1b556f5",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10049
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9cd95464cdb72e2399d7aca1941e0f2c2a7783eec202b3347be2104f6c6ad82c",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10050",
+      "record_group_key": "invasion_mission_data|10050",
+      "field_path": "description",
+      "jp": "難易度EXTREMEのドロゲーターをクリアしよう",
+      "source_sha256": "53322d71226746eecd8569d58c86e7cc9dfa1bc605f838d6932beb4789a0c23f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10050
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "147a659835bab6b25dbcdb21251063f04dbe7ae1310692ab5c166bbab077d52e",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10051",
+      "record_group_key": "invasion_mission_data|10051",
+      "field_path": "description",
+      "jp": "難易度EXTREMEのサイクロプスをクリアしよう",
+      "source_sha256": "f71dbe4048e7decf8ad3317327badd5ba62cd2d6fe89e53df658185bf31a20cb",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10051
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e7d3710e907bdc57733a09c542d25bf07bf0d4106df3f31e74909ad0026217a1",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10052",
+      "record_group_key": "invasion_mission_data|10052",
+      "field_path": "description",
+      "jp": "難易度EXTREMEのフラワーシュバリエをクリアしよう",
+      "source_sha256": "f7cd4380ce5f102a177752ed8600d22e65750a654818ca2ca7f8548ea22f8e89",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10052
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d2ebd84c1f83a8eee04a696d0299ee17887dc8f1c1f98045a94708c36d4f3d1d",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10053",
+      "record_group_key": "invasion_mission_data|10053",
+      "field_path": "description",
+      "jp": "難易度EXTREMEのジャバウォックをクリアしよう",
+      "source_sha256": "3797b544c4dee4900b512846c49232df07319fcc569d33b1ab89fcaf28338376",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10053
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7659dc8fb18a33bece70f7bf6faeb007ed8b60c0c96a30cc7b9355fdd601aa94",
+      "source_table": "invasion_difficulty_effect",
+      "record_key": "id=10101",
+      "record_group_key": "invasion_difficulty_effect|10101",
+      "field_path": "effect_name",
+      "jp": "火属性ボーナスアップ",
+      "source_sha256": "9cd9f98375653a08bf43e70ed7350b27d95230b267ba9396a63ebe9062f4efc7",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f58441cb40c88fc9680cac7579271bfded4876dc288705c9030908220ce4f23",
+      "source_table": "invasion_difficulty_effect",
+      "record_key": "id=10101",
+      "record_group_key": "invasion_difficulty_effect|10101",
+      "field_path": "description",
+      "jp": "火属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。火属性と風属性以外の属性ボーナスを無効化する。",
+      "source_sha256": "6b83116057032fad0b5dd04d313c968337b8ae1bae99f1e6e9e7665547e66835",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10101,
+        "effect_name": "火属性ボーナスアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "177034d4cc826d83066e9872e03a8a36fbb86939c6cbc04bd5caa6a2a9d08029",
+      "source_table": "invasion_difficulty_effect",
+      "record_key": "id=10102",
+      "record_group_key": "invasion_difficulty_effect|10102",
+      "field_path": "effect_name",
+      "jp": "風属性ボーナスアップ",
+      "source_sha256": "359ec77a415dc7bf099c67cdb444efee3023795395dec40273978ca71e04f971",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1581f97b4bb34a9745568094b7c6c80186fd90062b9a05f374eb46f1af8d24c5",
+      "source_table": "invasion_difficulty_effect",
+      "record_key": "id=10102",
+      "record_group_key": "invasion_difficulty_effect|10102",
+      "field_path": "description",
+      "jp": "風属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。火属性と風属性以外の属性ボーナスを無効化する。",
+      "source_sha256": "a2a053cd2307ea544401d76f817b7049f021e0b5dc8b2e2a500d903c320f2919",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10102,
+        "effect_name": "風属性ボーナスアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51817b9ce86d9a1793bdf4114aa41086b0b49cc914237d57a27fba440ec0931d",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10521",
+      "record_group_key": "invasion_mission_data|10521",
+      "field_path": "description",
+      "jp": "難易度HARDのタフガイストを0:30秒以上残してクリアしよう",
+      "source_sha256": "b6b2bfd55cfc345da96408a63161e3df7c67079a675704822eca664e0d46172d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10521
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "723fe2ea08cbf9de3c83ca0ecd18fb1fe9d0bfa7d65f2d2b13ee24141c4b1aee",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10522",
+      "record_group_key": "invasion_mission_data|10522",
+      "field_path": "description",
+      "jp": "難易度HARDのドロゲーターを0:30秒以上残してクリアしよう",
+      "source_sha256": "5c758a23a01e7e4c914b761d1a0a028c6405bdc6bf21acb55bc844681b4d36bf",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10522
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34b5f69eb4eaf9dd97e12290fdefd720df438396b99fe67bddcdf0e34e63c0db",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10523",
+      "record_group_key": "invasion_mission_data|10523",
+      "field_path": "description",
+      "jp": "難易度HARDのサイクロプスを0:30秒以上残してクリアしよう",
+      "source_sha256": "1558518dc1a7061415952af3d4677bac8af23e507b8c93e3d5cb08c70ef8b70c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10523
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3764ed2cf62c8f341f14e195b71d38e68ee5ab53b427b36f9815c9bb3835288",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10524",
+      "record_group_key": "invasion_mission_data|10524",
+      "field_path": "description",
+      "jp": "難易度HARDのフラワーシュバリエを0:30秒以上残してクリアしよう",
+      "source_sha256": "068ebb52c61eb63f265de9d9ca35c5c84ea460a1aa4288fac6ef49f1daee26a9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10524
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Mahiru_(Ranger)_112801_p01_g0002_7eeee8d1cc4c",
+  "generation_id": "g0002",
+  "binding_sha256": "7eeee8d1cc4c12c33694f07844ec34997f186306052ba3a750758e50ceee5e4e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 112801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "11b377db13e85f5ba1e02d859b564d50e4600ba03c8dabb0cfb9573a1148eebd",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=131281",
+      "record_group_key": "unique_equipment_data|equipment_id=131281",
+      "field_path": "equipment_name",
+      "jp": "エリザベスフォーク",
+      "source_sha256": "a7201b1d79f014239192e6d6fc1a5824147a0eef1979091c8c32fbde622da48d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 131281,
+        "unit_name_jp": "マヒル（レンジャー）",
+        "unit_name_en": "Mahiru (Ranger)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "939871f3743983e02d2d17ae778602c2e3f36828fa6576e51483826427b0b818",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=131281",
+      "record_group_key": "unique_equipment_data|equipment_id=131281",
+      "field_path": "description",
+      "jp": "牧場に代々伝わる由緒正しい装備。\n魔物から牧場を守るためのものだが\n日常の動物たちの世話にも生かせる\nよう農具に似た形状である。",
+      "source_sha256": "e7153594f42dc7d27fd97eba637fbc78b5cded495aff184455604125a11398d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 131281,
+        "equipment_name": "エリザベスフォーク",
+        "unit_name_jp": "マヒル（レンジャー）",
+        "unit_name_en": "Mahiru (Ranger)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

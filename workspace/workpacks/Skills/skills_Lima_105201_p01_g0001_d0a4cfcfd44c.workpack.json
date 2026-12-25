@@ -1,0 +1,229 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Lima_105201_p01_g0001_d0a4cfcfd44c",
+  "generation_id": "g0001",
+  "binding_sha256": "d0a4cfcfd44cea137bd1b48f08e15f823754fc288d9f843e01a47f451a7c0ab2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 105201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "e574ea344e4a1f04d54254c795fd239ff0d566d0066bcde298aacc50e12881b7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1052001",
+      "record_group_key": "skill_data|skill_id=1052001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、自分の物理防御力を特大アップする。",
+      "source_sha256": "035751dbc8e2416e6c0a1f7ea151977422bb1e9901a59cadc77c36b19649d3a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1052001,
+        "name": "もふもふストライク",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "リマ",
+        "unit_name_en": "Lima",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Woolly Wallop"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "407cde3739379df8df09fb87f4944f2b7565074dc6f69dc332382529777f106c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1052002",
+      "record_group_key": "skill_data|skill_id=1052002",
+      "field_path": "description",
+      "jp": "バトル開始後しばらくして、最も前の敵まで突進し、その敵に物理中ダメージを与え、自分の物理防御力を中アップする。",
+      "source_sha256": "f83b1a219bba878119588219666b6b6ee249c8b5acbb6fcf874737a733650576",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1052002,
+        "name": "もふもふアサルト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 4000,
+        "unit_name_jp": "リマ",
+        "unit_name_en": "Lima",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Fuzzy Fury"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b59d010898ce7e4c758ddd23289f2fb950e57fe8f37ec55ad912bc0f819173f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1052003",
+      "record_group_key": "skill_data|skill_id=1052003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、小さく吹き飛ばし、スタンさせる。",
+      "source_sha256": "065fc8b3ca0bf8011333b73b2318fcaedc7e3982549537da9ee2f333ce42d312",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1052003,
+        "name": "もふもふヘッドバット",
+        "skill_type": 0,
+        "skill_cast_time": 1.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "リマ",
+        "unit_name_en": "Lima",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Hairy Headbutt"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "02ae3e4e3056ef78d59fea6f22afefa51dc7334cf54907d555157eb72d516044",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1052011",
+      "record_group_key": "skill_data|skill_id=1052011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、小さく吹き飛ばす。自分の物理防御力を特大アップし、味方全体に物理無効バリアを展開する。発動するたびに、最大２回までダメージが増加する。",
+      "source_sha256": "559bb1ad7452e4e87a9a82983f854f8747288684db4e42f38b0885d2e0bae6cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1052011,
+        "name": "メリーウールストライク",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "リマ",
+        "unit_name_en": "Lima",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "name": "Whopping Woolly Wallop"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a4a910195804ec89ce6519eebcf0864bd1dc5870396b4ca1d972ba140d85a1f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1052012",
+      "record_group_key": "skill_data|skill_id=1052012",
+      "field_path": "description",
+      "jp": "バトル開始後しばらくして、最も前の敵まで突進し、その敵に物理中ダメージを与え、自分の物理防御力を中アップする。味方全体に物理無効バリアを展開する。",
+      "source_sha256": "7598883f934a041535d19adeaf95cf3951b2519f5d4c6f51175d696b2be0637b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1052012,
+        "name": "もふもふアサルト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 4000,
+        "unit_name_jp": "リマ",
+        "unit_name_en": "Lima",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Fuzzy Fury+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0bf7e77f70242c705b2c18041b4aecfa74d0021efa28e412c15c3b540af9dcf3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1052022",
+      "record_group_key": "skill_data|skill_id=1052022",
+      "field_path": "name",
+      "jp": "もふもふアサルト++",
+      "source_sha256": "5d6a1c175baff636cc2e718b07fc5c26216cc2eb7c2a9f6cba608fb46e3e4713",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1052022,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リマ",
+        "unit_name_en": "Lima",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Fuzzy Fury+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "385bb8de56d2272a84bd12291480ff282947cf05e425dce939112b5d884f9c55",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1052022",
+      "record_group_key": "skill_data|skill_id=1052022",
+      "field_path": "description",
+      "jp": "バトル開始後しばらくして、最も前の敵まで突進し、その敵の最大ＨＰに応じて最大200万の物理割合ダメージを与え、大きく吹き飛ばす。自分の物理防御力を中アップ、味方全体に物理無効バリアを展開する。初回発動後、自分が５回ダメージを与えるたびに、自分の物理攻撃力と物理クリティカルを特大アップし、ＨＰを小回復する。",
+      "source_sha256": "04d3485681a0a741eb33172f22a99deeadddf9c5cdfc6218ee00abed8e578ba2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1052022,
+        "name": "もふもふアサルト++",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 4000,
+        "unit_name_jp": "リマ",
+        "unit_name_en": "Lima",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

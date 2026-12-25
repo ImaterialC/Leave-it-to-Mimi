@@ -1,0 +1,278 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Luna_111401_p01_g0002_d5c8a78f3856",
+  "generation_id": "g0002",
+  "binding_sha256": "d5c8a78f385681ce1b7a824137e54014977320c64e396f1c8cb14fdd05be6b08",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 111401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "f68ff38c03c32b9fe910bd4ede61c123184e1934d4b09dfa0a8b3fec71fad4f6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1114001",
+      "record_group_key": "skill_data|skill_id=1114001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与える。【おともだち】がいる場合、最大５人まで【おともだち】を消費してダメージを増加させる。",
+      "source_sha256": "6abbd45b03f01d2cba2ee649d5e93a14eaad1881c93fca4496cae6129d400a7b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1114001,
+        "name": "ファントムハウル",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルナ",
+        "unit_name_en": "Luna",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Phantom Howl"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ffd2a9b746265fcf5b570a847568ee15a5b525215ed8c232783094872ff9e7d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1114002",
+      "record_group_key": "skill_data|skill_id=1114002",
+      "field_path": "description",
+      "jp": "最もＨＰが高い味方に魔法中ダメージを与え、ＴＰを中回復させる。【おともだち】（上限99）を１人増やす。",
+      "source_sha256": "1e72aeb46ca37cfc48d9c6821caf95af3411e5918eb5a24447aa3277b8815530",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1114002,
+        "name": "ソウルコンバージョン",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルナ",
+        "unit_name_en": "Luna",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Soul Conversion"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "92b8f4ed503573e3ce20715c64f2c72fadbd09839cf8d7ef46b6a483749dcd1a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1114003",
+      "record_group_key": "skill_data|skill_id=1114003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与える。【おともだち】が２人以上いる場合、代わりに【おともだち】を２人消費して魔法大ダメージを与える。",
+      "source_sha256": "8ec8ab756ed1799fe63a36f4c61bda018a94be567f6f32604e5603ecdd9be40e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1114003,
+        "name": "消えぬ怨恨",
+        "skill_type": 1,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルナ",
+        "unit_name_en": "Luna",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Undying Resentment"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fefb6c65c6adb3f418cc78dc0839f47005ec3921087ee0bde3ff113ea3bc6fce",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1114012",
+      "record_group_key": "skill_data|skill_id=1114012",
+      "field_path": "name",
+      "jp": "ソウルコンバージョン+",
+      "source_sha256": "6440a6ff76330f89fa929380cb852c22b3f8728a03b89cb44fcffa67ab4c6580",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1114012,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "ルナ",
+        "unit_name_en": "Luna",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Soul Conversion"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22038d2ef8220d009978444b6eb96abefca29e371ea2bed0aa70e4de58a6192b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1114012",
+      "record_group_key": "skill_data|skill_id=1114012",
+      "field_path": "description",
+      "jp": "最もＨＰが高い味方に魔法中ダメージを与え、ＴＰを中回復、魔法攻撃力を小アップ、魔法クリティカルを大アップさせる。自分のＴＰを小回復し、【おともだち】（上限99）を１人増やす。",
+      "source_sha256": "ea2f89fca26eff190884dbe86b548f6baf36c2272b5c63a62b7a082c03d0e257",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1114012,
+        "name": "ソウルコンバージョン+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルナ",
+        "unit_name_en": "Luna",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "126b21b67972ca6192f5c1c1ec1e92de8f04f0298381567dd4726d35e7fe866b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1114101",
+      "record_group_key": "skill_data|skill_id=1114101",
+      "field_path": "description",
+      "jp": "自分がダメージを与えるたびに、【おともだち】（上限99）が１人増える状態になる。",
+      "source_sha256": "4bf5b95f022a6630d5dd1495530c5f8ce41da5e29be3aafe41196d19806bda96",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1114101,
+        "name": "ルナのおともだちになってくれる？",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルナ",
+        "unit_name_en": "Luna",
+        "skill_slots": [
+          "sp_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Come On My Adventure"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "272124ca64ce408469c14d442838ba0803e96c09d0aef99d0f2fa48bb1a356be",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1114202",
+      "record_group_key": "skill_data|skill_id=1114202",
+      "field_path": "description",
+      "jp": "最もＨＰが高い味方に魔法中ダメージを与え、ＴＰを中回復、魔法攻撃力を小アップさせる。【おともだち】（上限99）を１人増やす。",
+      "source_sha256": "923ecd508a2fb787b33523760772361b6c1006907a32266371c288a4000431b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1114202,
+        "name": "ソウルコンバージョン",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルナ",
+        "unit_name_en": "Luna",
+        "sibling_en": {
+          "name": "Soul Conversion"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48b3bfb4ca6ba89660287b57dd33cf076fa427acc50f6a2c49cfd8a32706e94a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1114212",
+      "record_group_key": "skill_data|skill_id=1114212",
+      "field_path": "description",
+      "jp": "最もＨＰが高い味方に魔法中ダメージを与え、ＴＰを中回復、魔法攻撃力を中アップ、魔法クリティカルを大アップさせる。自分のＴＰを小回復し、【おともだち】（上限99）を１人増やす。",
+      "source_sha256": "047aa4d603723803024023eb5db36739c759567bfdc632b6ede40adfa13f0013",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1114212,
+        "name": "ソウルコンバージョン+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルナ",
+        "unit_name_en": "Luna"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9229c333eaaf41dff44920ebbfab19f5a33f466b825eee493eb8218a156b41ba",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1114501",
+      "record_group_key": "skill_data|skill_id=1114501",
+      "field_path": "name",
+      "jp": "おともだちになってくれる？",
+      "source_sha256": "888c738588490e4209b6e7a0e0aadccabc15c14b4360061c95ec6fef537c8f08",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1114501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ルナ",
+        "unit_name_en": "Luna",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

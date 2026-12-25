@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Karin_118501_p01_g0002_f38980567cf8",
+  "generation_id": "g0002",
+  "binding_sha256": "f38980567cf87f302e0f81314dd24facfe7761e4bada0d9eafd4bb4acc12a58b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 118501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "2ad72dbdfd58d730ef1e06ef4bbe1e41a55e20d59873bd3b22a35428d2ffa379",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=131851",
+      "record_group_key": "unique_equipment_data|equipment_id=131851",
+      "field_path": "equipment_name",
+      "jp": "剣よりも強いフェザーペン",
+      "source_sha256": "9b325d6f26005ed7a91883d54a97864845d4457258ffd4672060b39bb141be82",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 131851,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe1e75286685dc02cfbd4d976c474e54f2fef037654b0bef58119dd17558e14f",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=131851",
+      "record_group_key": "unique_equipment_data|equipment_id=131851",
+      "field_path": "description",
+      "jp": "カリンのトレードマークともいえる\n愛用の羽ペン。仕事の大半を一緒に\nこなすよき相棒で、いざという時に\nは剣より強い武器となることも。",
+      "source_sha256": "2eb4fdf2deb51f91417149ba32f8bcbce08cb4c459b516ff73701d65e16e4f30",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 131851,
+        "equipment_name": "剣よりも強いフェザーペン",
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

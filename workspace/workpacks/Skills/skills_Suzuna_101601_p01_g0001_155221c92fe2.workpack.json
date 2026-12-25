@@ -1,0 +1,304 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Suzuna_101601_p01_g0001_155221c92fe2",
+  "generation_id": "g0001",
+  "binding_sha256": "155221c92fe213cbed7718f1bf68badc3de1d4f203cbaedc78eb60d175f058f3",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 101601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "199294ae2c19a6bdef820df0aa403ef2e7e00819f880be728590ec3e89868b2d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1016001",
+      "record_group_key": "skill_data|skill_id=1016001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。このスキルは必ずクリティカルする。",
+      "source_sha256": "7bd47e7562a5cdd84838339162c9fdad0b5ab2c4a88b8420635ece3fe9933016",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1016001,
+        "name": "ハートブレイク",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Heart Breaker"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55bf0173da2617c56c9d6c5c32689704c3f58479b85279c1977d8b58948e2c66",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1016002",
+      "record_group_key": "skill_data|skill_id=1016002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。このスキルは必ずクリティカルする。",
+      "source_sha256": "a1d53ed7c4a4d861cce8d1dac6a1bc9505523dbb0f117d1c72495fe9759b2000",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1016002,
+        "name": "おこぷんダーツ",
+        "skill_type": 0,
+        "skill_cast_time": 0.71,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Meany Missile"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1f190742751b344b3463819985ed4bc238ddb3b983bedda49239f0569d84a7f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1016003",
+      "record_group_key": "skill_data|skill_id=1016003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を中アップする。",
+      "source_sha256": "c6838640baefcb0866eb8a071bbafef9d7eff4ec0fde57e4c4eb7e2f7315b15c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1016003,
+        "name": "カリスマオーラ♪",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Charming Aura ♪"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4859aa6fb76299b48631a879cde296aa2c1fdbea63896e23d851a8fc40bf84af",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1016011",
+      "record_group_key": "skill_data|skill_id=1016011",
+      "field_path": "name",
+      "jp": "オートクチュール・ハート",
+      "source_sha256": "d2c20236731417fe2f4c54378ebc6d0f766b6b72969e9095ee7157c2a4867035",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1016011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd58d301dd1b07f17e91214d0147ff9cdcae1a0e9d0e21898881e96e8b4be9aa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1016011",
+      "record_group_key": "skill_data|skill_id=1016011",
+      "field_path": "description",
+      "jp": "自分の物理クリティカルダメージを中アップし、目の前の敵１キャラに物理特大ダメージを与える。このスキルは必ずクリティカルし、クリティカルダメージは３倍になる。",
+      "source_sha256": "0ba08d97434e680dfe57f634bcfe7dec44ec240ae2d63e32f9ac1fcff05e73b5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1016011,
+        "name": "オートクチュール・ハート",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b903512f17d858c36b67a6cdca215e62fdf1db66ddf7e58cf9c3e4c254f05964",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1016012",
+      "record_group_key": "skill_data|skill_id=1016012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを１回、物理小ダメージを２回与える。このスキルの１ヒットのダメージは必ずクリティカルし、クリティカルダメージは３倍になる。",
+      "source_sha256": "f221e19e11c413cbc9f7287c42f23a69f58e4b980297f329edebab7248c31760",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1016012,
+        "name": "おこぷんダーツ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.71,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Meany Missile+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7d0e7537546883c03675cdee077408e3d9f3f336e32254266f57a238aaa10c4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1016013",
+      "record_group_key": "skill_data|skill_id=1016013",
+      "field_path": "name",
+      "jp": "カリスマオーラ♪+",
+      "source_sha256": "2e829dc88c70e449c62bada81faee01f1eaa4a6da26ef13ce2a4100c3e9b92ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1016013,
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Charming Aura ♪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4c650d8ee263b751c7a4fcca4be0ef1bc715885fcaefb3f85b756585c91aea5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1016013",
+      "record_group_key": "skill_data|skill_id=1016013",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。",
+      "source_sha256": "196d44b7a49224b76f9b965a824b0c67187b8bb5a3d22bdbb95276eeae09289f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1016013,
+        "name": "カリスマオーラ♪+",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d0095786b8f76adfc55e90924b67da524fd6364d4370c09e00e837594c2c697a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1016022",
+      "record_group_key": "skill_data|skill_id=1016022",
+      "field_path": "name",
+      "jp": "おこぷんダーツ++",
+      "source_sha256": "75242519790f7b0b17bb6c6b4d4715561ff64f41e8b637559732bb342e20cf6c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1016022,
+        "skill_type": 0,
+        "skill_cast_time": 0.71,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Meany Missile+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8128d85f8c9f167267519d3b45a9a974f7cd5d4af1251ac244ea93b694c0ac7c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1016022",
+      "record_group_key": "skill_data|skill_id=1016022",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを３回与える。このスキルは必ずクリティカルし、クリティカルダメージは３倍になる。初回発動時、自分が敵にクリティカルでダメージを与えるたびに、その敵の最大ＨＰに応じて最大50万の物理割合ダメージを与える状態になる。",
+      "source_sha256": "73e7996e8487f070a480045062543b1162342bd627f2278fa775fb853bc2b02a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1016022,
+        "name": "おこぷんダーツ++",
+        "skill_type": 0,
+        "skill_cast_time": 0.71,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

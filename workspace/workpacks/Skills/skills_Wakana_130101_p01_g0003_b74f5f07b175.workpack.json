@@ -1,0 +1,336 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Wakana_130101_p01_g0003_b74f5f07b175",
+  "generation_id": "g0003",
+  "binding_sha256": "b74f5f07b175d19957dd84eee168cc106431bdedc2cebb4ad5b784c482552efa",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 130101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "184406bb8a7eec57a304d5c1cefbf148ce831c0281005bdcecee866079e4ad1d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1301001",
+      "record_group_key": "skill_data|skill_id=1301001",
+      "field_path": "name",
+      "jp": "お願い！スパイクブラザーズ",
+      "source_sha256": "ae682cb126dabb9562e1853392425fe41eabd75dc58203852bfb0bc2d2dac4bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1301001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ワカナ",
+        "unit_name_en": "Wakana",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "777fe53974afbb8dd5b67bd396f95e04963442a0a385b19739e1f8ce253ec189",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1301001",
+      "record_group_key": "skill_data|skill_id=1301001",
+      "field_path": "description",
+      "jp": "【召喚】味方全体の物理攻撃力を特大アップさせ、目の前の敵１キャラに物理特大ダメージを与え、物理防御力を小ダウンさせる。自分が呼び出したスパイクブラザーズが味方にいる場合、さらにスパイクブラザーズのＨＰを大回復させ、そうでない場合スパイクブラザーズを１体呼び出す。",
+      "source_sha256": "db54d502dc66d251fee1d9d44cf615197d13431f0faa675e06bab1db37c09d4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1301001,
+        "name": "お願い！スパイクブラザーズ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ワカナ",
+        "unit_name_en": "Wakana",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9be1f0b2d75f001c33f14b73df80e54b08de332b29583282f9c18d2c765f1cfb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1301002",
+      "record_group_key": "skill_data|skill_id=1301002",
+      "field_path": "name",
+      "jp": "カレー、いかがです？",
+      "source_sha256": "10d8c2e7585c8a0e033962d19d0d9d7799b340c1b65914db0c1536843c116a46",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1301002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ワカナ",
+        "unit_name_en": "Wakana",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e9ce1fa2dd1b0943ab49489dd27cb85de1051fba1e08333ec15e68a02eadf44",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1301002",
+      "record_group_key": "skill_data|skill_id=1301002",
+      "field_path": "description",
+      "jp": "自分以外の味方の物理攻撃力と物理クリティカルを特大アップ、ＨＰとＴＰを中回復させる。自分の物理攻撃力を中アップ、物理クリティカルを大アップ、ＨＰとＴＰを小回復する。",
+      "source_sha256": "15ff9c78321b5da70b726f2a4a3583d01eb5222f2ffc6e82385cb2042edfbb42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1301002,
+        "name": "カレー、いかがです？",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ワカナ",
+        "unit_name_en": "Wakana",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "07eabe7b8898ac2c1af19ef5685e53a37b8899891a11e933e7b58b86070dbf45",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1301003",
+      "record_group_key": "skill_data|skill_id=1301003",
+      "field_path": "name",
+      "jp": "スパイクラッシュ",
+      "source_sha256": "452a6eb924bc7e25b0136ca8117fabd6c2b04d47a02dd750d89092624585786a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1301003,
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "unit_name_jp": "ワカナ",
+        "unit_name_en": "Wakana",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68f4bf294420f5adda425966b446263604b40dd969870d95b6427fe01e4ba10c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1301003",
+      "record_group_key": "skill_data|skill_id=1301003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、味方全体に物理/魔法無効バリアを展開する。",
+      "source_sha256": "c973118e4a3ed2ed730547eced55759ce6b9d17a2c6aa1debcc7f804ad291e28",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1301003,
+        "name": "スパイクラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "ワカナ",
+        "unit_name_en": "Wakana",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84e5e19a0b70cd35be7a08ddab6b55bc9cb8936513df1457f5db9422bd83aaa3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1301012",
+      "record_group_key": "skill_data|skill_id=1301012",
+      "field_path": "name",
+      "jp": "カレー、いかがです？+",
+      "source_sha256": "32abfba3f034e57674157617bb6d8833ef810d3b805a4843ce439b2e31a03bca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1301012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ワカナ",
+        "unit_name_en": "Wakana",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "99354badedc2cf4a7d4701f16f3571feadd4814731c849ec528f238eae1e1a57",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1301012",
+      "record_group_key": "skill_data|skill_id=1301012",
+      "field_path": "description",
+      "jp": "自分以外の味方の物理攻撃力と物理クリティカルを特大アップ、物理クリティカルダメージを小アップ、ＨＰとＴＰを中回復させる。自分の物理攻撃力を中アップ、物理クリティカルを大アップ、物理クリティカルダメージを小アップ、ＨＰとＴＰを小回復する。",
+      "source_sha256": "f182149025de68952cfd13b22b111e14576c307419dc87e4824c7a73a9e84cb9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1301012,
+        "name": "カレー、いかがです？+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ワカナ",
+        "unit_name_en": "Wakana",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a48d7903b206eac3fa3227e4842602cabb1f288b0303cb965af45fe841d99d7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1301101",
+      "record_group_key": "skill_data|skill_id=1301101",
+      "field_path": "name",
+      "jp": "誰か助けて～！",
+      "source_sha256": "98c272b65305aa6a56249ff0beef77b9392ce41eeae9f6d1c679ee22be084736",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1301101,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ワカナ",
+        "unit_name_en": "Wakana",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33230a3671d9817cbd4deb4c82ee02a920302b4383f290e3f34cde3fce8d9712",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1301101",
+      "record_group_key": "skill_data|skill_id=1301101",
+      "field_path": "description",
+      "jp": "【召喚】自分が呼び出したスパイクブラザーズが味方にいない場合、１体呼び出す。スパイクブラザーズは召喚後、自分に【スパイクガード】を付与し、敵から攻撃を受けるたびに、その敵の最大ＨＰに応じて最大99999の割合ダメージを与える状態になる。さらに次の行動から、スパイクブラザーズがスキルを発動した後、一定時間【スパイクガード】付与中のキャラへの敵の攻撃を代わりに受ける。",
+      "source_sha256": "f7178544c2295fcef533afbcf59731c12e1b701c5dd918fd59bb38405371ae8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1301101,
+        "name": "誰か助けて～！",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ワカナ",
+        "unit_name_en": "Wakana",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8119772984c0024b998e3aa3cdb67367a13e8c0dd92fca6420600700ec28e1f5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1301501",
+      "record_group_key": "skill_data|skill_id=1301501",
+      "field_path": "name",
+      "jp": "とっておき節約レシピ",
+      "source_sha256": "5c8da931451947253b324ffbd44c8017e756d0473d748e0d1a8f634838de9a6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1301501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ワカナ",
+        "unit_name_en": "Wakana",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6be78024ec3c102dee218af7c45ecca263668ae4efbf35260c73c62cc635db86",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1301511",
+      "record_group_key": "skill_data|skill_id=1301511",
+      "field_path": "name",
+      "jp": "とっておき節約レシピ+",
+      "source_sha256": "5c8d6661364fcbc4e22065ef4e0de4cc40caa43cdc9df3d8b14cfbd37d4a0b26",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1301511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ワカナ",
+        "unit_name_en": "Wakana",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

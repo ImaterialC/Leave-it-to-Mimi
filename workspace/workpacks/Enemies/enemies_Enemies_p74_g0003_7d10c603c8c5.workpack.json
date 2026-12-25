@@ -1,0 +1,437 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p74_g0003_7d10c603c8c5",
+  "generation_id": "g0003",
+  "binding_sha256": "7d10c603c8c5529f8ef26e134ec165945e6c017e91a45cbed672a80ab6265f7a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d24dbbb42c9ce94a67228bd3efe9c0620dd5b019f121454679cee78a6369bc55",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325801",
+      "record_group_key": "unit_enemy_data|325801",
+      "field_path": "comment",
+      "jp": "【魔法】より妖しく、より淫らに。さらなる力を\n得た色欲の魔女が操る山羊頭の魔物。邪悪な魔術\nで世を混沌で満たし、人々が抱く希望を葬り去る。\n\n【特殊効果】\n・自身に無敵\n【スキル１】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "3a76f21d7f557d2e067cdd8e358b2603afbda812a7edd047518e859c50b24556",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325801,
+        "unit_name": "凶星・アルゲティ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "18bf3e9edaa83601ba64feba7d9dbc648ce74c0cd786b6f87416021ff772cb82",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325802",
+      "record_group_key": "unit_enemy_data|325802",
+      "field_path": "comment",
+      "jp": "【魔法】より妖しく、より淫らに。さらなる力を\n得た色欲の魔女が操る山羊頭の魔物。邪悪な魔術\nで世を混沌で満たし、人々が抱く希望を葬り去る。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n【スキル１】\n・前から敵１体に魔法ダメージ\n・前から敵１体に暗闇（必中）\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法与ダメダウン（必中）\n【スキル２】\n・残りＨＰが最も低い敵１体にバリア解除\n・残りＨＰが最も低い敵１体に魔法固定ダメージ\n・残りＨＰが最も低い敵１体に沈黙（必中）\n・対象の残りＨＰが少ないほど：沈黙時間アップ\n【スキル３】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "87f1f6e6985acc3498d02709cbd6e3e119845de106c1956d17b363f9945e94c0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325802,
+        "unit_name": "凶星・アルゲティ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "39880e6f9989b4fd08cd68e31c2c0759101afee401ed0600175abb334f9d4204",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325900",
+      "record_group_key": "unit_enemy_data|325900",
+      "field_path": "comment",
+      "jp": "【物理】勇猛果敢にして歴戦を誇るゴブリン族の\n槍騎兵。灼熱の竜を駆りて自慢の鋭槍を揮わせる。\n \n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・敵全体に火傷（必中）\n・前から１番目の敵を中心に物理／魔法攻撃力\n　ダウンフィールド\n【スキル１】\n・前から敵２体に魔法ダメージ\n・前から敵２体に火傷（必中）\n【スキル２】\n・前から敵１体に物理／魔法ダメージ\n【バトル開始時発動】\n・自身に行動速度、魔法攻撃力アップ",
+      "source_sha256": "8e15442a47cb868514600224ce616f46a6b57070277aa0a33409841210297932",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325900,
+        "unit_name": "ゴブリンランサー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "919cd09b2a65068bdbf930c720b8bc7dee2afecf85af4a45126eb9b51051386b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326000",
+      "record_group_key": "unit_enemy_data|326000",
+      "field_path": "comment",
+      "jp": "【物理】ゴールドシップの力を巨躯に宿した竜。\n無比の俊足を持ち、行動は予測不能にして混沌。\nだがレースでは、心に宿した熱が真紅に燃え盛る。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n【ユニオンバースト】\n・敵全体にバリア解除（必中）\n・敵全体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n・敵全体にＴＰダウン（必中）\n【スキル１】\n・敵全体にステータスアップ解除（必中）\n・敵全体に物理ダメージ\n・敵全体をノックバック（必中）\n【スキル２】\n・敵全体に物理ダメージ\n・敵全体に火傷（必中）\n【残り時間30秒で発動】\n・自身に物理／魔法攻撃力アップ\n・自身に行動速度アップ",
+      "source_sha256": "30ad038342be6b5fa342666cbea7245bf4e4ac91405ec71255b7f3c707b3a441",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326000,
+        "unit_name": "ラースゴルシ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ad2f6823cdab1c32c366aad4d6431aa7cc045528ea31a5a0e23d4d8cdc6cb69",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326001",
+      "record_group_key": "unit_enemy_data|326001",
+      "field_path": "comment",
+      "jp": "【物理】ゴールドシップの力を巨躯に宿した竜。\n無比の俊足を持ち、行動は予測不能にして混沌。\nだがレースでは、心に宿した熱が真紅に燃え盛る。\n\n【特殊効果】\n・自身に無敵\n【スキル１】 \n・前から１番目の敵と周囲に魔法割合ダメージ\n・自身の魔法攻撃力が高いほど：ダメージアップ\n【スキル２】\n・前から敵１体に物理ダメージ\n【残り時間30秒で発動】\n・自身に物理／魔法攻撃力アップ\n・自身に行動速度アップ",
+      "source_sha256": "3f4eca122fefc462473bce753c3062886d26eea64053e624e23ed9df8a4af9a9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326001,
+        "unit_name": "ラースゴルシ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d06df3c9571d2a252ea46e2f122d0f4219f390b6cec0db8fa9295b8ea15468ca",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326002",
+      "record_group_key": "unit_enemy_data|326002",
+      "field_path": "comment",
+      "jp": "【物理】ゴールドシップの力を巨躯に宿した竜。\n無比の俊足を持ち、行動は予測不能にして混沌。\nだがレースでは、心に宿した熱が真紅に燃え盛る。\n\n【特殊効果】\n・自身に無敵\n【スキル１】\n・前から敵１体に物理ダメージ\n【残り時間30秒で発動】\n・自身に物理／魔法攻撃力アップ\n・自身に行動速度アップ",
+      "source_sha256": "e39e780215ca7ee5414eafe120d625c6f329a61a4702cbb7f6ee45530e62b896",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326002,
+        "unit_name": "ラースゴルシ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f39cc7303232d5fef70567ebabba63069f00f924d75f8f705baf1e01a4387794",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326003",
+      "record_group_key": "unit_enemy_data|326003",
+      "field_path": "comment",
+      "jp": "【物理】ゴールドシップの力を巨躯に宿した竜。\n無比の俊足を持ち、行動は予測不能にして混沌。\nだがレースでは、心に宿した熱が真紅に燃え盛る。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n【ユニオンバースト】\n・敵全体にバリア解除（必中）\n・敵全体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n・敵全体にＴＰダウン（必中）\n【スキル１】\n・敵全体にステータスアップ解除（必中）\n・敵全体に物理ダメージ\n・敵全体をノックバック（必中）\n【スキル２】\n・敵全体に物理ダメージ\n・敵全体に火傷（必中）\n【スキル３】\n・ゴールドシップのシャドウを召喚\n【残り時間30秒で発動】\n・自身に物理／魔法攻撃力アップ\n・自身に行動速度アップ\n\n【召喚体ユニオンバースト】\n・後ろから敵１体に物理ダメージ\n・後ろから敵１体に物理防御力ダウン\n・後ろから敵１体を引き寄せる\n・残り時間30秒未満：対象が敵全体になる\n・残り時間10秒未満：【スタミナ】半分消費\n・【スタミナ】消費量に応じてダメージアップ\n【召喚体スキル１】\n・後ろから敵１体に物理ダメージ\n・後ろから敵１体に物理防御力ダウン\n・後ろから敵１体に被クリダメアップ\n・自身の【スタミナ】６回復\n・対象の弱体効果種類が多いほど：【スタミナ】\n　回復量アップ\n・残り時間30秒未満：対象が後ろから１番目の\n　敵と周囲になる\n・残り時間10秒未満：自身にＴＰ回復\n【召喚体スキル２】\n・自身の【スタミナ】99回復\n・自身に物理／魔法防御力アップ\n・自身に加算行動速度アップ\n・残り時間30秒未満：【スタミナ】564回復",
+      "source_sha256": "f9effc7dbbb03bbbcbb66cca43d7cf44661f4002f71d6f71a340a59ce5505d90",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326003,
+        "unit_name": "ラースゴルシ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "853a4acc9ea81a2181f8499f6180ded0ccfefd8c7feae9cc4292ecc0fce7a61e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326100",
+      "record_group_key": "unit_enemy_data|326100",
+      "field_path": "comment",
+      "jp": "【物理】戦闘車輛と融合した暴走ワニ。脅威的な\n機動力で縦横無尽に駆け、遮るものは轍とする。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・敵全体に物理／魔法クリダメダウン（飛行効果\n　無視・必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法攻撃力ダウン（飛行効果無\n　視・必中）\n【スキル２】\n・敵全体に物理ダメージ\n・敵全体にＴＰダウン\n【スキル３】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "3d304e3dab87bc1ff297585720c441979b6844e8d50cd4446daf7f7282ef19df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326100,
+        "unit_name": "ターボファング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae37fc18f2f380214650473f5b872b7020bd1f99bf81fae0d12312be9a07fd07",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326101",
+      "record_group_key": "unit_enemy_data|326101",
+      "field_path": "comment",
+      "jp": "【物理】戦闘車輛と融合した暴走ワニ。脅威的な\n機動力で縦横無尽に駆け、遮るものは轍とする。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・自身にＴＰダウン上限\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n・自身への継続ダメージ量アップ\n【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・敵全体に物理／魔法クリダメダウン（飛行効果\n　無視・必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法攻撃力ダウン（飛行効果無\n　視・必中）\n【スキル２】\n・敵全体に物理ダメージ\n・敵全体にＴＰダウン\n【スキル３】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "924e1b10980b7d8af787ec599d2680610fd4287a2a542f2d5407ccfac1c5e5cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326101,
+        "unit_name": "ターボファング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf1f1176a8fa6b6f0c0866b493bcfe745698cacb4ad7575ca90d93d819e67557",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326200",
+      "record_group_key": "unit_enemy_data|326200",
+      "field_path": "comment",
+      "jp": "【魔法】はるか古の秘術で駆動する防衛兵器。\n石柱の包囲で活路を断ち侵入者を圧倒する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体にバリア解除（飛行効果無視）\n・物理か魔法攻撃力が低い敵順に魔法割合ダメー\n　ジ×７回（挑発無視／飛行効果無視）\n【スキル１】\n・前から敵１体に魔法ダメージ\n【スキル２】\n・敵全体に物理ダメージ\n・物理攻撃をする敵全体に物理クリダメダウン\n　（必中・飛行効果無視）\n・敵の数が少ないほど：ダウン量上昇\n・魔法攻撃をする敵全体に魔法クリダメダウン\n　（必中・飛行効果無視）\n・敵の数が少ないほど：ダウン量上昇",
+      "source_sha256": "5e7b3dad1aa0ada471b19a2443143505bf1794afca490ffe27ae5da93f2750a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326200,
+        "unit_name": "アーク・デアム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "58bf9d032947a9e3ed538003ccad69e09bb638d6573c07470a62e3a1a0e307c0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326201",
+      "record_group_key": "unit_enemy_data|326201",
+      "field_path": "comment",
+      "jp": "【魔法】はるか古の秘術で駆動する防衛兵器。\n石柱の包囲で活路を断ち侵入者を圧倒する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・自身にＴＰダウン上限\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体にバリア解除（飛行効果無視）\n・物理か魔法攻撃力が低い敵順に魔法割合ダメー\n　ジ×７回（挑発無視／飛行効果無視）\n【スキル１】\n・前から敵１体に魔法ダメージ\n【スキル２】\n・敵全体に物理ダメージ\n・物理攻撃をする敵全体に物理クリダメダウン\n　（必中・飛行効果無視）\n・敵の数が少ないほど：ダウン量上昇\n・魔法攻撃をする敵全体に魔法クリダメダウン\n　（必中・飛行効果無視）\n・敵の数が少ないほど：ダウン量上昇",
+      "source_sha256": "6e7908bbebaddd4e6af71f59d1ec0609f01586ba36e182407648a53003c2efa1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326201,
+        "unit_name": "アーク・デアム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d475bdad09551239cac8be19e03a362b48ba06118be8ea5d47f8163a9b412cd",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326400",
+      "record_group_key": "unit_enemy_data|326400",
+      "field_path": "comment",
+      "jp": "【物理】冷気を撒き尊大に振る舞う魔物。癇に障\nりし他種族へ怜悧狡猾な立ち回りで襲いかかる。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）",
+      "source_sha256": "b1d30e6c432b058ff8b03b2261ecdcf80588f8da0df14c8ff992deb7a226c51d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326400,
+        "unit_name": "マウントペンギン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b85563f35c8f4295e42c9d62f6b19b6faffbe1e0f3be03538ebfed4c0372fda8",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326401",
+      "record_group_key": "unit_enemy_data|326401",
+      "field_path": "comment",
+      "jp": "【物理】冷気を撒き尊大に振る舞う魔物。癇に障\nりし他種族へ怜悧狡猾な立ち回りで襲いかかる。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・自身にＴＰダウン上限\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n・環境効果【寒気凛冽】発動\n【寒気凛冽】\n・敵味方全体に重複可能の行動速度ダウン\n・一定時間が経過するごとに初期値より行動速度\n　が低いキャラに凍結",
+      "source_sha256": "a3b9d419c3da49201c6e60b9ed193d2b9fbbec2f6eca9f64e0b4272d95b60f78",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326401,
+        "unit_name": "マウントペンギン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "489559d6e3cc0d16d27fbc8070e1b23aff12bc9f8f908f6138a632a51b62f032",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326500",
+      "record_group_key": "unit_enemy_data|326500",
+      "field_path": "comment",
+      "jp": "【魔法】エルダークラウドを操り王都に現れた\nおてんばカミナリ娘。雷撃で聖夜の街を混乱に\n陥れるが、当の本人は楽しくて仕方ない様子。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n【ユニオンバースト】\n・敵全体に魔法現在ＨＰ割合ダメージ\n・対象のＨＰが75％未満：麻痺（必中）\n・対象のＨＰが50％未満：麻痺時間アップ\n・対象のＨＰが25％未満：麻痺時間アップ\n【スキル１】\n・前から敵１体に魔法現在ＨＰ割合ダメージ\n【スキル２】\n・敵全体に魔法現在ＨＰ割合ダメージ\n・敵全体にＨＰ回復無効（必中）\n・敵全体にＨＰ吸収無効（必中）\n・対象のＨＰが75％未満：麻痺（必中）\n・対象のＨＰが50％未満：麻痺時間アップ\n・対象のＨＰが25％未満：麻痺時間アップ",
+      "source_sha256": "9f0c66e1b2ef4c6e961e13abc08e2806702c11f041a45821d1dbdef605986805",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326500,
+        "unit_name": "聖夜のお騒がせ娘"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65791168f960985cd9336204ea587d842b0c300e8b1effa4e3e98000573ec0a7",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326501",
+      "record_group_key": "unit_enemy_data|326501",
+      "field_path": "comment",
+      "jp": "【魔法】エルダークラウドを操り王都に現れた\nおてんばカミナリ娘。雷撃で聖夜の街を混乱に\n陥れるが、当の本人は楽しくて仕方ない様子。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【スキル１】\n・ランダムな敵１体に魔法最大ＨＰ割合ダメージ\n・このスキルの対象に麻痺",
+      "source_sha256": "e2efc6c7552099b4eeda1f187c6adefabf255c127775ccbee4a437a1a4af0099",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326501,
+        "unit_name": "聖夜のお騒がせ娘"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "edb98aef1416fb3ed421fba57cff403b90ca9e130eaa8b7bdad289371d2a6611",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=326502",
+      "record_group_key": "unit_enemy_data|326502",
+      "field_path": "comment",
+      "jp": "【魔法】エルダークラウドを操り王都に現れた\nおてんばカミナリ娘。雷撃で聖夜の街を混乱に\n陥れるが、当の本人は楽しくて仕方ない様子。\n\n【特殊効果】\n・自身に無敵\n【スキル１】\n・前から敵１体に魔法現在ＨＰ割合ダメージ",
+      "source_sha256": "78c0deaf9ef913249d59ce5e81cfd9498b572dffdbe000d6d706172dc9e21c5f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 326502,
+        "unit_name": "聖夜のお騒がせ娘"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef00b4d80c44d612c63ad0baa3a78d2bd35e00ef4bb2ba473742a0111d261a7e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=399800",
+      "record_group_key": "unit_enemy_data|399800",
+      "field_path": "unit_name",
+      "jp": "黒月の守護像、白陽の守護像",
+      "source_sha256": "e405493170920063ce5905d017869b23e4c7ab55a22a627f363d79288210cdd3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 399800,
+        "atk_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "02e8b42b3b9635c9a216fc1cf3aacdd8918096d1de9676a30456a50e990c05f3",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=606701",
+      "record_group_key": "unit_enemy_data|606701",
+      "field_path": "comment",
+      "jp": "ホマレの姿をした特殊な魔物\n\n・特殊スキルは、最も魔法攻撃力が高い敵１キャ\n　ラを龍眼状態にし、さらに魔法攻撃を受けた際\n　のダメージを小アップさせる。",
+      "source_sha256": "fdd84fae94d500e9c5bef659b3e657b4f9c3da3c658326d6ddc6074c4d1589dc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 606701,
+        "unit_name": "ホマレのシャドウ",
+        "sibling_en": {
+          "unit_name": "Homare's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ea9568df2c77f890a0fc5c798ae3b68b2fd443fe602c147e39be1619ea0f41d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=606901",
+      "record_group_key": "unit_enemy_data|606901",
+      "field_path": "comment",
+      "jp": "カイザーインサイトの姿をした特殊な魔物\n\n・特殊スキルは、前方の敵に物理中ダメージと魔\n　法中ダメージを与え、物理・魔法防御力を小ダ\n　ウンさせる。このスキルのダメージは物理・魔\n　法攻撃力の値を合わせ、クリティカルは物理・\n　魔法クリティカルの値を合わせる。",
+      "source_sha256": "b06240e2b5c101902a67c7295d3b79359cb3ffcb7953cee52d3cb05acf1b53ea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 606901,
+        "unit_name": "カイザーインサイトのシャドウ",
+        "sibling_en": {
+          "unit_name": "Kaiser Insight's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fbee2fa47b7b56da5755ac6994f9749e0eecca940cc180dc649bb9f7d2708266",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=618201",
+      "record_group_key": "unit_enemy_data|618201",
+      "field_path": "comment",
+      "jp": "ミソラの姿をした特殊な魔物\n\n・特殊スキルは、自分に【PSI★チャージ】状\n　態を付与する。【PSI★チャージ】状態中は\n　ＨＰが毎秒回復し、ダメージスキルを使用する\n　際、目の前の敵１キャラの魔法防御力を小ダウ\n　ンさせる。",
+      "source_sha256": "313d3ee51087dcbfc97688757ce9e069c2ca4b3958909e10ab800600cf3ef549",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 618201,
+        "unit_name": "ミソラのシャドウ",
+        "sibling_en": {
+          "unit_name": "Misora's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "72464af233f67b0d1b99f0537ed72452b66a355221563d41955894a2bb6d6851",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=618501",
+      "record_group_key": "unit_enemy_data|618501",
+      "field_path": "comment",
+      "jp": "カリンの姿をした特殊な魔物\n\n・特殊スキルは、味方全体の物理・魔法攻撃力と\n　物理・魔法防御力を中アップさせる。風属性の\n　味方の物理・魔法攻撃力と物理・魔法防御力を\n　小アップさせる。",
+      "source_sha256": "c470d62ede54214a0df59d65b01f6fa75c139d31adf9f98ad0bbace87ce1df5f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 618501,
+        "unit_name": "カリンのシャドウ",
+        "sibling_en": {
+          "unit_name": "Karin's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

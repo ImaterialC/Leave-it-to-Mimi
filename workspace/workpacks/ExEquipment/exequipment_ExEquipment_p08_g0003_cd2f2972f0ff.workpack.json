@@ -1,0 +1,951 @@
+{
+  "schema_version": 4,
+  "workpack_id": "exequipment_ExEquipment_p08_g0003_cd2f2972f0ff",
+  "generation_id": "g0003",
+  "binding_sha256": "cd2f2972f0ff014e705b8f381c0177e8cf480045e8ca70f9fb21bbe4d2863ce3",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "ExEquipment",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d434b3c62dd0e2fe6467657dbad18e65a768135529b6c3da123094add90053cb",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4202514",
+      "record_group_key": "ex_equipment_data|4202514",
+      "field_path": "name",
+      "jp": "黎明光鎧アルファレゾルテ",
+      "source_sha256": "1a5b278f38b48448cb2a561f90368f87392118f3ca00197e5b5371006b3beb88",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4202514
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a703f4e4bc880b5ed4bc43cb25ae4f742fbf287571e7a803792cc6794df4c37",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4202514",
+      "record_group_key": "ex_equipment_data|4202514",
+      "field_path": "description",
+      "jp": "LoA開発黎明期にテスト用に作成\nされた鎧タイプの装備。最大値テス\nト用装備の為、光属性のクリティカ\nルダメージを大幅に増幅させる。",
+      "source_sha256": "3f73e9db8683edaabfe9ef8dfccd554e2e47e876a8c6831f709273189d213a9d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4202514,
+        "name": "黎明光鎧アルファレゾルテ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "56dcf43f475d7ecccc4a5e9ed79111f0f8e655cef8e1e8cf7351212c42b54c17",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4202515",
+      "record_group_key": "ex_equipment_data|4202515",
+      "field_path": "name",
+      "jp": "黎明闇鎧アルファレゾルテ",
+      "source_sha256": "448ef8e21f4f1f50d7024fa90799baf4f1b337ac95920cbc3ffdf8c87637248e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4202515
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8cd3ff228adca7ce889f3fc1099cc7898615d3c95c6f3863761c679d9fca4fa0",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4202515",
+      "record_group_key": "ex_equipment_data|4202515",
+      "field_path": "description",
+      "jp": "LoA開発黎明期にテスト用に作成\nされた鎧タイプの装備。最大値テス\nト用装備の為、闇属性のクリティカ\nルダメージを大幅に増幅させる。",
+      "source_sha256": "aaeeecf2f991bb0531255585027574c27bdf2ecbb4114e164827516d20c94d6a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4202515,
+        "name": "黎明闇鎧アルファレゾルテ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4df42e40f519bbdc1aad571f8697c3291cea9e19b08fc37a50258335f3ba11b",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203101",
+      "record_group_key": "ex_equipment_data|4203101",
+      "field_path": "name",
+      "jp": "ヒーラーローブ",
+      "source_sha256": "97f8e53850ab389a5aa9fc6fd5375f40b24be46b0cd9a82b4d1a0f1654454f4d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62dee83bc56f1e8434265586404d6f3cec77348fd6682eae4cb3e08e8eeb9575",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203101",
+      "record_group_key": "ex_equipment_data|4203101",
+      "field_path": "description",
+      "jp": "祈祷師が下積みの間、身に着ける装\n束。魔力を高める効果があり、まだ\n未熟な祈祷師にとっては大切な装備\nとなる。",
+      "source_sha256": "bf3025e582b71e49eb37591217f3a51d3e8bee64ac941c5b93e58e6b08d1c623",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203101,
+        "name": "ヒーラーローブ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eeaccc355f8c757442e76bf2e767cf9086e3904fa9cdc78370b5cee98df5358a",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203201",
+      "record_group_key": "ex_equipment_data|4203201",
+      "field_path": "name",
+      "jp": "マジカルドレス",
+      "source_sha256": "e99cc61a1e480cbb4a9b31611965eaaec02b70c292933e154c9ef40072b438c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "708d0e99dd43ef2ce11c4c6ee1697faf4a54d2abcb2935ad6302f561b72f5869",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203201",
+      "record_group_key": "ex_equipment_data|4203201",
+      "field_path": "description",
+      "jp": "装備した者の魔力を高めることに重\n点を置いたドレス。あしらわれた宝\n石によって魔法が強化され、より強\n力な一撃を放つことができる。",
+      "source_sha256": "a93928129e011aa92b00847d959e70e99d4d72ee33d6239fbb339720b508bdea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203201,
+        "name": "マジカルドレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7dd4ee1570b3fd4ffac732f7fd39f7c8dc69baae423d2eda4219dc48b74f510",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203202",
+      "record_group_key": "ex_equipment_data|4203202",
+      "field_path": "name",
+      "jp": "巫女の法衣",
+      "source_sha256": "6be7f21e7bf1a5f234db5ea9d621ac2a18ad2621360339524c44d88e226573b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "360bb51e2d7acb21f1df35680c064523095e8bad56c72a65cf58b2e8a262f03d",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203202",
+      "record_group_key": "ex_equipment_data|4203202",
+      "field_path": "description",
+      "jp": "遥か東の国から伝わった、巫女がま\nとう法衣。全身をおおう神聖な気が\n邪悪な魔力から着用者を守ってくれ\nる。",
+      "source_sha256": "7c6dc44dad4dabbb6cde031f196a08ae1fdf6e4b3943e7b432c5c2529e86f416",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203202,
+        "name": "巫女の法衣"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51176f1fa2634cb72c75bf20d5521887a778ec411ac37a1347374f4a759029fe",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203203",
+      "record_group_key": "ex_equipment_data|4203203",
+      "field_path": "name",
+      "jp": "パールドレス",
+      "source_sha256": "aef3cc6521dd6b876a1b535ec5e8fb1b7a985eed968eed4f6de3c451848ba1a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b4f0991c5ecbd79ac11d19f5ce646ea82fd0944bfe923ed0f8db4c1f29cac4d",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203203",
+      "record_group_key": "ex_equipment_data|4203203",
+      "field_path": "description",
+      "jp": "高級感溢れる純白のドレス。貴族の\n女性が舞踏会などで身に着けること\nが多く、清純な印象を与えられるよ\nうデザインされている。",
+      "source_sha256": "bc3905c6ffc7f27d9fb74886c56d6b016d996726e44516a75abbad20a7e65ce1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203203,
+        "name": "パールドレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "42f09497e9cde88066470fa6d32cd199161eee271a2e0614f86fdb59941960db",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203251",
+      "record_group_key": "ex_equipment_data|4203251",
+      "field_path": "name",
+      "jp": "【クラン】オナーオブプリースト",
+      "source_sha256": "4b94ce2a5f318e2f71bb73d4e6cfca13ecc5f95966f3e62aa2de505534d658b3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203251
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1fe8d08fef1bade95d19f5ea1b4ea5454ccce3fd31240e0d5f30c97da6d3451c",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203251",
+      "record_group_key": "ex_equipment_data|4203251",
+      "field_path": "description",
+      "jp": "虹色に輝く鉱石を、職人が丁寧に加\n工した法衣。他者を守ろうとする決\n意に呼応し、傷ついた者を癒す力を\n与えるという。",
+      "source_sha256": "9947590b498e5cca1ae022e96639350473c66cfb484d40e27c4880bdb687e2ea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203251,
+        "name": "【クラン】オナーオブプリースト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54c4015cd39f3e90b90092bc1c4ac251a51b44c1fcf599691dacbb559915d3fe",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203301",
+      "record_group_key": "ex_equipment_data|4203301",
+      "field_path": "name",
+      "jp": "エルブンローブ",
+      "source_sha256": "dd441319157873dfdc6b25b4c79865dd7d72421ca0b927e926d9d5d25298fd34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0715c648c0d6ebe86f37cf8c823d1a9221bbe2e8df4856f68b9974405afc6525",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203301",
+      "record_group_key": "ex_equipment_data|4203301",
+      "field_path": "description",
+      "jp": "森で暮らすエルフたちが、その豊富\nな知識を用いて制作したローブ。自\n然の魔力を吸収し、着用者に還元す\nることができる。",
+      "source_sha256": "1fbf647f0bc059b3f752727e7d9ec06cdf8c29c66eb96234759f02ef5f8b93cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203301,
+        "name": "エルブンローブ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9283e2744e6474fe8d9cc5c5f58a56d334920d9ffca120e82ef7e9addbd266e",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203302",
+      "record_group_key": "ex_equipment_data|4203302",
+      "field_path": "name",
+      "jp": "蓮花宣誓の装束",
+      "source_sha256": "3499c45cfefb6a4cb968bbb8b489158f6912e6a274bd94f8f9b06f19a831ad0a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4808654bcd48e8bc62e9c2e5cae9423cf739ac870249a542ef532437905bc29f",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203302",
+      "record_group_key": "ex_equipment_data|4203302",
+      "field_path": "description",
+      "jp": "咲き誇る蓮の花に向かい、神々への\n誓いを立てるための装束。誓いと引\nき換えに得られた加護は、あらゆる\n災いから着用者を守り抜く。",
+      "source_sha256": "bca1eee8820c924b459239b0e2ad070a6b54a48a9a3044f9abd3818a1dd65995",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203302,
+        "name": "蓮花宣誓の装束"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e08a7adbaafd7b92ad01323388b26a35317105006141ab2fe219a3cfea19dca7",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203303",
+      "record_group_key": "ex_equipment_data|4203303",
+      "field_path": "name",
+      "jp": "ホーリーエイド",
+      "source_sha256": "61baf5641f8e37947d0bffdd8c42a7c0f49bdffdd6b39b5e4ad645a963f92282",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "49f283bc433fe387eb29208ef81b3f6e849334d88606dac8cd5f9146c2be6170",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203303",
+      "record_group_key": "ex_equipment_data|4203303",
+      "field_path": "description",
+      "jp": "回復魔法を扱う者のための装束。清\nらかな心で負傷者を救ってほしいと\nいう願いが込められており、着用者\nは速やかな治療が可能になる。",
+      "source_sha256": "4acf9410341f1cd9841880a5a9939b260482d261328d17c33962216a0f3813bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203303,
+        "name": "ホーリーエイド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86d265b19ddfc815617bf8a0986a6ca0be0aeb68c4cd408bc11d887795b59104",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203351",
+      "record_group_key": "ex_equipment_data|4203351",
+      "field_path": "name",
+      "jp": "【クラン】フェイトオブプリースト",
+      "source_sha256": "5799918fe99b7d635695dafbe9bc04482bfe41487f4ea9f9ddae544adac49bd4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203351
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc5328b58f71dc4563d55c3081cb1a0f5d3b5a269a8e8caf430160fe19271849",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203351",
+      "record_group_key": "ex_equipment_data|4203351",
+      "field_path": "description",
+      "jp": "虹色に輝く鉱石を、一流の職人が心\n血を注いで加工した法衣。大切な人\nを守り抜くという決意に呼応し、瀕\n死の者さえ癒す奇跡を起こす。",
+      "source_sha256": "23fbbd164cd8e13235c7430e72617272338b07030d8a9ac58fd0c6db53e0b66c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203351,
+        "name": "【クラン】フェイトオブプリースト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76f93824fa37cdf04c8f400458bf17caa2baf4ce7685627ba4d89f73a8913ebc",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203401",
+      "record_group_key": "ex_equipment_data|4203401",
+      "field_path": "name",
+      "jp": "福音装イノセントプレイヤー",
+      "source_sha256": "0ee8c4126361efb8ea8dca88d58b23279dad90c4305c1e57411d04b47d3993a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e229dffd6a8cae0f53349828cc2e3a7a81130bf8d2a2a7cc8c0d8ba14e149831",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203401",
+      "record_group_key": "ex_equipment_data|4203401",
+      "field_path": "description",
+      "jp": "幾千の人々の平和への祈りが形を成\nしたローブ。その純粋な願いの力\nからもたらされる加護は、祈祷の効\n果を極限にまで高めるという。",
+      "source_sha256": "e2588dee2cf4789e8854da587faa721087d9c0f51e1cddb17a614b8966368f42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203401,
+        "name": "福音装イノセントプレイヤー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "729a6992612c6d1b5436b60c9eca67b75144f6553fda5a54b7e9ca990d716204",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203402",
+      "record_group_key": "ex_equipment_data|4203402",
+      "field_path": "name",
+      "jp": "愛情つなぐ健康エプロン",
+      "source_sha256": "5927d724e640e47fd5b49adf134556fe12a43751dc28fc4cdc25be0a26271073",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203402
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47df000eda7cfe39053f3233534a79a3bf45e5ae2a6d9a6d309053a1e6b28a19",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203402",
+      "record_group_key": "ex_equipment_data|4203402",
+      "field_path": "description",
+      "jp": "ユイが料理をする時に着用していた\nエプロン。食べる人のことを一番に\n考えることで優しい想いがつまった\n素敵なお弁当を作ることができる。",
+      "source_sha256": "998faa22e0d2a7f8531efd3bd816041363a98b447e03dbae04b3e29b273bb478",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203402,
+        "name": "愛情つなぐ健康エプロン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "243bdfa196e29656e54356364932dffcf382aad352fbf3b19fc15d08e661d5df",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203501",
+      "record_group_key": "ex_equipment_data|4203501",
+      "field_path": "name",
+      "jp": "薔薇天装セレスティア",
+      "source_sha256": "cd71ce4e3d83cd08f5d57436d00d3cbdd271dddfad9691dc432e7e2af1a99d4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00e21eee96124f7adbd32fede029f37107492fc4cc53c2a12626872240cc6714",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203501",
+      "record_group_key": "ex_equipment_data|4203501",
+      "field_path": "description",
+      "jp": "偽りの救済者の残魂を滅却せし勇者\nに授けられたローブ。眠りから目覚\nめた黒薔薇は愛する者のため神聖な\nる管理者権限の残滓を振るう。",
+      "source_sha256": "b34f061dbff187933bceeae0ce07d1a992d07ed8fba3a39f9dcf452c97f65146",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203501,
+        "name": "薔薇天装セレスティア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7215cdaf226c0ab029710aab88c0949d9138884232aee9c00cf79caedb14fc75",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203511",
+      "record_group_key": "ex_equipment_data|4203511",
+      "field_path": "name",
+      "jp": "黎明火絹アルファチェリッシュ",
+      "source_sha256": "081dbec65c8e4a2b3723122958fd1f60507731e20488a18b0d33828664c899a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203511
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "111b3ae526c2bc744ce6f04f6e7c0def901414a6e14778fc1d0737d41bf3c3cf",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203511",
+      "record_group_key": "ex_equipment_data|4203511",
+      "field_path": "description",
+      "jp": "LoA開発黎明期にテスト用に作成\nされた白ローブ型の装備。最大値テ\nスト用装備の為、火属性のクリティ\nカルダメージを大幅に増幅させる。",
+      "source_sha256": "65d45b5cce5fc9a2b1a636eedeac36235d2adc57d0099e2993dfda8dcf971da3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203511,
+        "name": "黎明火絹アルファチェリッシュ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef96f2c63df78655e9a044b9e1e9fbcf09387ed92d0093fca7a428af148b14b5",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203512",
+      "record_group_key": "ex_equipment_data|4203512",
+      "field_path": "name",
+      "jp": "黎明水絹アルファチェリッシュ",
+      "source_sha256": "ef7e15650eb64477d61c22ac23c1a61b4de40fc69ba6a7b754907a5d85290357",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203512
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60fd4ffa6d87b83a2c85af9df57afcdc2b700853e01e12d98d38bb493c583c7d",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203512",
+      "record_group_key": "ex_equipment_data|4203512",
+      "field_path": "description",
+      "jp": "LoA開発黎明期にテスト用に作成\nされた白ローブ型の装備。最大値テ\nスト用装備の為、水属性のクリティ\nカルダメージを大幅に増幅させる。",
+      "source_sha256": "5164afcb2db165cb3dd3c66e7cb21adb2ab044103665ca844087358ba059c087",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203512,
+        "name": "黎明水絹アルファチェリッシュ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ed687310955695db9240633cf9f0418b69103ea17746989d9a14f4d259c544a",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203513",
+      "record_group_key": "ex_equipment_data|4203513",
+      "field_path": "name",
+      "jp": "黎明風絹アルファチェリッシュ",
+      "source_sha256": "a63e339b8efe0ee5659055daeb614b9204c2e5d80e47518b77e05326d286dc2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203513
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8efa7715a491ef04bfba8acf09fc2b79cc19784826ff5fe6b8abf9dd07d458b3",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203513",
+      "record_group_key": "ex_equipment_data|4203513",
+      "field_path": "description",
+      "jp": "LoA開発黎明期にテスト用に作成\nされた白ローブ型の装備。最大値テ\nスト用装備の為、風属性のクリティ\nカルダメージを大幅に増幅させる。",
+      "source_sha256": "62a5b378874a55ed00ed723ba38243fc605b025eaab340cb458005b30412f6da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203513,
+        "name": "黎明風絹アルファチェリッシュ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5473c9e405981c494890c89f934a592e02300ac9564d568f0b6144e0258cf29",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203514",
+      "record_group_key": "ex_equipment_data|4203514",
+      "field_path": "name",
+      "jp": "黎明光絹アルファチェリッシュ",
+      "source_sha256": "1a624d19913a69d983ad63af3b7600b37e3301c131496ebf70b7bf3230384fa6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203514
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12e5e6d7eaeee8719a216b8508bda66e4bcddad9597011e3d1efee2a60bc74e6",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203514",
+      "record_group_key": "ex_equipment_data|4203514",
+      "field_path": "description",
+      "jp": "LoA開発黎明期にテスト用に作成\nされた白ローブ型の装備。最大値テ\nスト用装備の為、光属性のクリティ\nカルダメージを大幅に増幅させる。",
+      "source_sha256": "182010a321317436fc17fa9a07b72f8a9e45724f0c742836c155ab4c49652127",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203514,
+        "name": "黎明光絹アルファチェリッシュ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55447eeba5e8b9b09b109f825f7e599331aea7d68a39bd960b668b5f3a874b67",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203515",
+      "record_group_key": "ex_equipment_data|4203515",
+      "field_path": "name",
+      "jp": "黎明闇絹アルファチェリッシュ",
+      "source_sha256": "5254729e1a8409ffe9c4563c7dc1cf100184ba14247d3c60786a488ebadfff27",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203515
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "67e62ba31e1007fb6786bd159150ea317009797d75e949c89ce8a3a6a6438a16",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4203515",
+      "record_group_key": "ex_equipment_data|4203515",
+      "field_path": "description",
+      "jp": "LoA開発黎明期にテスト用に作成\nされた白ローブ型の装備。最大値テ\nスト用装備の為、闇属性のクリティ\nカルダメージを大幅に増幅させる。",
+      "source_sha256": "029ba3fb66fbc6616b61d1c1b394d32a5e99a151fbf7ac5c6da9469cacde7b02",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4203515,
+        "name": "黎明闇絹アルファチェリッシュ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c63a5e9c653dc4a58a400eec54380bde9fe81af0c932ac75aa197e1c623304d",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4204101",
+      "record_group_key": "ex_equipment_data|4204101",
+      "field_path": "name",
+      "jp": "ビギナーズローブ",
+      "source_sha256": "34eb793a34b307c9723a88be4349de1e89aa76832eaea5cd9fd1f85014ecb090",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4204101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84f0f00d4d64ea65dc02e2b25b53d4f60fb1670949fbb1d54794edae31e8f16d",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4204101",
+      "record_group_key": "ex_equipment_data|4204101",
+      "field_path": "description",
+      "jp": "勉学に励む魔法使いのための装束。\n魔力の制御を助ける効果があり、未\n熟な魔法使いが安全に魔法を研究す\nるのに欠かせない装備である。",
+      "source_sha256": "f1b66b3e03461e976de3a609f0cac2dc97e045a601ad956fb83c2e6eae6b9a0f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4204101,
+        "name": "ビギナーズローブ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0793ddf5503c09aecd26e1f76ba2b373835035d76c4293e3fe36ba25751f6579",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4204201",
+      "record_group_key": "ex_equipment_data|4204201",
+      "field_path": "name",
+      "jp": "隠者の装束",
+      "source_sha256": "3db366fbe2a2847b9001a723d06c8c7e979615c3ccfa596f7db0da5ca53a9287",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4204201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac8c95b0165171eeb2b13a1271c71e621cd6b547db072a09f15c966855c2a9bf",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4204201",
+      "record_group_key": "ex_equipment_data|4204201",
+      "field_path": "description",
+      "jp": "俗世から離れ、魔法の探求に没頭す\nる者のための装束。より高位の魔法\nを扱えるようにするため、魔力を高\nめる特殊な素材で作られている。",
+      "source_sha256": "cd00b3457b92104582eeb213978ef870cd7ef364321f8daf5d8096f97baea69e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4204201,
+        "name": "隠者の装束"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5fb9f0b4e91df6d7fee453ac9bdf9b30ed3f070df70d7dafe253c81acc0fe5a5",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4204202",
+      "record_group_key": "ex_equipment_data|4204202",
+      "field_path": "name",
+      "jp": "シーカーズローブ",
+      "source_sha256": "d783bdde6de1477cc4fce2f631d2c70eec836ccfca086727b45eb8adb154c05a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4204202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b255a6811085358b20e9854106a736d6e1279e2c4891f94c19919f967a58f963",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4204202",
+      "record_group_key": "ex_equipment_data|4204202",
+      "field_path": "description",
+      "jp": "研究者が身に着けているローブ。厚\n手の生地を採用しており、危険な薬\n品を取り扱う際に重宝される。",
+      "source_sha256": "83ab2b39af3fd52b4018ce0e30999b4b78cee5433ab186a6ed6916485d56bf17",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4204202,
+        "name": "シーカーズローブ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2114f9a7957dcdf49f5956e5d7000d9d604fc41a76894d92b1d75fa0b6328e9e",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4204203",
+      "record_group_key": "ex_equipment_data|4204203",
+      "field_path": "name",
+      "jp": "クラシカルドレス",
+      "source_sha256": "f20be916d0b9ad7cbbf2ea6366a2166a35fe52957977f2dcfb35241948a634c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4204203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b5302d675c4bc7bf3b201c086e01cf49119e55ba79d954ad60afa732cacbd80",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4204203",
+      "record_group_key": "ex_equipment_data|4204203",
+      "field_path": "description",
+      "jp": "厳かな雰囲気のドレス。落ち着いた\n色合いであるため、どのような式典\nにも着用していける。",
+      "source_sha256": "738b921208406d4e125e2059716328d4e5535bac5ebeb71dcbd1d28963fd6684",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4204203,
+        "name": "クラシカルドレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2974b70649f85cddc93f90b083d71e8d905904e779f4beb0d67bbd3e34b12b7d",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4204251",
+      "record_group_key": "ex_equipment_data|4204251",
+      "field_path": "name",
+      "jp": "【クラン】オナーオブソーサラー",
+      "source_sha256": "6981b51aa8063f360fc45df1041bd70eb59f6e600c11ab488322262031a8b016",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4204251
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d38a5da693b42be937f59765a4f8dc1f43ccc83dacf7e16be55c609c1e2522d8",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4204251",
+      "record_group_key": "ex_equipment_data|4204251",
+      "field_path": "description",
+      "jp": "虹色に輝く鉱石を、職人が丁寧に加\n工した魔装。他者を守ろうとする決\n意に呼応し、眠れる魔法の才を呼び\n起こす力があるという。",
+      "source_sha256": "a7f987c6349d1a067fa40f1ab9c56f8280bb41bcca50d43b44800cf434203c5a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4204251,
+        "name": "【クラン】オナーオブソーサラー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e685e3eddaf05625d6c0e80989cd89264b016889e9e96e7d219dec2ebd92d828",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4204301",
+      "record_group_key": "ex_equipment_data|4204301",
+      "field_path": "name",
+      "jp": "グレイブウィッチ",
+      "source_sha256": "f00b010a05be7f2783fc13e403278a9048bf784bca8bd9ef38c7c258cdb95b3d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4204301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0186504a218a3045911a06e385b9fb9a2047b21fbe5b8c9ad0c4c3b4091a683f",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4204301",
+      "record_group_key": "ex_equipment_data|4204301",
+      "field_path": "description",
+      "jp": "死霊を操る魔女がまとうドレス。そ\nの製法には黒い噂が囁かれ、強大な\n魔力を得られるが、死者の念に呪わ\nれるとも言われている。",
+      "source_sha256": "633aee824a32a8c07f8310bdba69e85ac4320947f062bfed5a156c20975043eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4204301,
+        "name": "グレイブウィッチ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Anemone_129601_p01_g0003_d880e54e4f23",
+  "generation_id": "g0003",
+  "binding_sha256": "d880e54e4f23b0459a77acc8255c2e784d1f6f23190887a141b7abd17479c429",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 129601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8efafeb8671c25b19f875962808451a1fbce19ce24816e4f54b139ba95a6dbd3",
+      "source_table": "unit_background",
+      "record_key": "unit_id=129601",
+      "record_group_key": "unit_background|unit_id=129601",
+      "field_path": "bg_name",
+      "jp": "ジオ・ゲヘナ_ジャングル_夜",
+      "source_sha256": "9da6097ca8f9d081f1a60e2e7b17cd2546e07a25a6ac98105235480a962bdbfd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 129601,
+        "bg_id": 502071,
+        "unit_name": "アネモネ",
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "sibling_en": {
+          "unit_name": "Anemone"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f084f2c4ad8fd7ee5b9574444c5181e10311ec32bbec7944f1a63cfa585faf49",
+      "source_table": "unit_data",
+      "record_key": "unit_id=129601",
+      "record_group_key": "unit_data|unit_id=129601",
+      "field_path": "comment",
+      "jp": "【物理】中衛で怜悧麗花の陣を張るアルラウネの妖魔人。\n敵の攻撃力、防御力、与ダメージを下げ、ＴＰを吸収し、\nＵＢの継続ダメージで領域を侵す敵を絶えず拒み退ける。",
+      "source_sha256": "ffe21783170de1d6d526800ca5e49e91347771e96b73957c34d023a5583412a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 129601,
+        "unit_name": "アネモネ",
+        "atk_type": 1,
+        "rarity": 3,
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "sibling_en": {
+          "unit_name": "Anemone"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce4aa2de1442bd6d930a4ca42281493ffaf605556655bf564cb2a4c6d81bb5fd",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=129601",
+      "record_group_key": "unit_profile|unit_id=129601",
+      "field_path": "catch_copy",
+      "jp": "孤絶の香を纏う花の妖魔人",
+      "source_sha256": "5378bd1c9b18554573fd4a3f6d915e0458defaecd4d67a5980c6b486b89f8f4e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 129601,
+        "unit_name": "アネモネ",
+        "guild": "？？？",
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "sibling_en": {
+          "unit_name": "Anemone",
+          "guild": "???"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6196def225590cfbc368181952b488c3735203fbb04fd897102a9e2cd09c44be",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=129601",
+      "record_group_key": "unit_profile|unit_id=129601",
+      "field_path": "favorite",
+      "jp": "花の手入れ、トゲぬき",
+      "source_sha256": "ecee48c2e39a038e58f65567f3d163511b0da3d09f9db9e894e2da58bc7454f6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 129601,
+        "unit_name": "アネモネ",
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "sibling_en": {
+          "unit_name": "Anemone",
+          "guild": "???"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "274264ca457b987e075eff6a492e9f2aa8e23f10ed32bed78e71c6d0de741838",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=129601",
+      "record_group_key": "unit_profile|unit_id=129601",
+      "field_path": "race",
+      "jp": "妖魔人",
+      "source_sha256": "f7e204459bf31c95fe54b0a1e58ce4868d6ca7f8ce9e7ef4b9594781891b8aea",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 129601,
+        "unit_name": "アネモネ",
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "sibling_en": {
+          "unit_name": "Anemone",
+          "guild": "???"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3a7fddebea0d7cf9bd215d1836114124b1cab9b91909514ab6bd72a7efefbd1",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=129601",
+      "record_group_key": "unit_profile|unit_id=129601",
+      "field_path": "voice",
+      "jp": "立花日菜",
+      "source_sha256": "1c17ba94c877cfbc15d390dc929e157eaaf78355b59495c8c7b8c58129d66ffe",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 129601,
+        "unit_name": "アネモネ",
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "sibling_en": {
+          "unit_name": "Anemone",
+          "guild": "???"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

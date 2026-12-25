@@ -1,0 +1,213 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Miho_(GuP)_139201_p01_g0003_9a1a38659a35",
+  "generation_id": "g0003",
+  "binding_sha256": "9a1a38659a35dd2fb63ae680c6013a6409fb7da0c4b5c40f4a3fb0a119d21853",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 139201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "ab469b88e8bbb9bfabbad5b1276fadb860e19ca17ba0cdc89a0b6fc95180469c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1392001",
+      "record_group_key": "skill_data|skill_id=1392001",
+      "field_path": "name",
+      "jp": "ボコ召喚作戦です！",
+      "source_sha256": "a6f421e3395732399451c5d29b9d602c387dcbaec19d5005b894b26fcb9d9b19",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1392001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミホ（ガルパン）",
+        "unit_name_en": "Miho (GuP)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5b939d30545d3ffb095c940827a1084d7a56e990f1b05df2ef80038c81bd6da8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1392001",
+      "record_group_key": "skill_data|skill_id=1392001",
+      "field_path": "description",
+      "jp": "【召喚】ボコられグマのボコが味方にいる場合、ボコのＨＰを中回復し、そうでない場合、ボコを１体召喚する。自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、ＨＰを中回復させる。目の前の敵１キャラの物理防御力を小ダウンさせる。自分の物理・魔法攻撃力に応じて、ＨＰの回復量が増加する。",
+      "source_sha256": "7e8cb1ddb7209d53d91eb32d427b90cd796f567b36142030d251a435e8f6f78b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1392001,
+        "name": "ボコ召喚作戦です！",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミホ（ガルパン）",
+        "unit_name_en": "Miho (GuP)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e939193000e8dcb3dd1ec9a43cdcca23cbc1cb05ed169ab140b2668685474da",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1392002",
+      "record_group_key": "skill_data|skill_id=1392002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、ＨＰとＴＰを小回復させる。自分を短時間物理回避状態にする。自分の物理・魔法攻撃力に応じて、ＨＰの回復量が増加する。",
+      "source_sha256": "0134eef2f9dec297ca9b957d71690918f65d72b037763650b530b512dc82b0c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1392002,
+        "name": "パンツァー・フォー！",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミホ（ガルパン）",
+        "unit_name_en": "Miho (GuP)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce7b9107dbe6513cc23d472536970296f8aba78b9e7875f742341a704f6de93e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1392003",
+      "record_group_key": "skill_data|skill_id=1392003",
+      "field_path": "name",
+      "jp": "ボコ、がんばれ！",
+      "source_sha256": "3995b1a83036af461e665264ba4530102f2001216f04f60cf73a14cfea0c2429",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1392003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ミホ（ガルパン）",
+        "unit_name_en": "Miho (GuP)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f12cd93094a7877a1db168081b14d2686c0c84a4e3438a22f7e1066dca579245",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1392003",
+      "record_group_key": "skill_data|skill_id=1392003",
+      "field_path": "description",
+      "jp": "【召喚】自分を中心とした範囲内の味方の物理・魔法防御力を小アップ、ＨＰを小回復させる。ボコられグマのボコが味方にいる場合、ボコのＨＰを中回復し、そうでない場合、ボコを１体召喚する。自分の物理・魔法攻撃力に応じて、ＨＰの回復量が増加する。",
+      "source_sha256": "725b87e7e3fdd15611bf50f6a64962a377baf3549696c33bc6b63c92ec838f12",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1392003,
+        "name": "ボコ、がんばれ！",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミホ（ガルパン）",
+        "unit_name_en": "Miho (GuP)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "457f4fcd6bff5aac3c2f3fadf4fa6c21514d8d1526bd809f12bc3c12f76f5af4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1392501",
+      "record_group_key": "skill_data|skill_id=1392501",
+      "field_path": "name",
+      "jp": "みんなで勝つ西住流",
+      "source_sha256": "05bf87ae0700aaf53ef52a2db93d1a0a9aede996239ec7195306035b1444d435",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1392501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミホ（ガルパン）",
+        "unit_name_en": "Miho (GuP)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2653388ca92d6435731edfc869c01e67c3b88bed474d67385d285516b9cd61f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1392511",
+      "record_group_key": "skill_data|skill_id=1392511",
+      "field_path": "name",
+      "jp": "みんなで勝つ西住流+",
+      "source_sha256": "355368a8c735a4ceb3f90ce3b166d6a45e038174933a0524beb270b3e5878d09",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1392511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミホ（ガルパン）",
+        "unit_name_en": "Miho (GuP)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

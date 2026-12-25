@@ -1,0 +1,282 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Suzume_(Summer)_107701_p01_g0002_ec98bd858f39",
+  "generation_id": "g0002",
+  "binding_sha256": "ec98bd858f3991718a1b9c92e919a036cc37df34ed52737945023a7e0f6e2891",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 107701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "73848a579034385e663ce8b1f599efb43b8520a8585f954ac3b262367def124c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1077001",
+      "record_group_key": "skill_data|skill_id=1077001",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を特大アップ、物理・魔法防御力を小アップさせ、継続ＨＰ回復状態を付与し、物理/魔法無効バリアを展開する。",
+      "source_sha256": "81290d5aab65170c61ffb841f79bfe594962100e4a4f463ea823c982ffdc3dc9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1077001,
+        "name": "トロピカルバケーション",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ（サマー）",
+        "unit_name_en": "Suzume (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Tropical Vacation"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a88a8509066746cb1be0e48b94bc5ecd9686f817f84e9d4a761f4ec03dce061",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1077002",
+      "record_group_key": "skill_data|skill_id=1077002",
+      "field_path": "description",
+      "jp": "【召喚】自分の前に、目の前の敵１キャラを攻撃するぷちゴーレムを召喚する。",
+      "source_sha256": "af026abec57a9798ae1532028bcf036b43c23c3e7606bf669de858cdccc6b59d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1077002,
+        "name": "ぷちゴーレムサモン",
+        "skill_type": 1,
+        "skill_cast_time": 0.85,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ（サマー）",
+        "unit_name_en": "Suzume (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Summon Mini-Golem"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b8ca953cf3e49afa7b11b406e31c865dbbb7b0b30732ead494fe27e619ae56ba",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1077003",
+      "record_group_key": "skill_data|skill_id=1077003",
+      "field_path": "description",
+      "jp": "最も前の味方を中心とした範囲内の味方の魔法防御力を中アップさせる。",
+      "source_sha256": "840b1690c16c0e919126331564e8bc6913d74bb67ce618f12e829fb7d4a7da66",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1077003,
+        "name": "ソーダエール",
+        "skill_type": 1,
+        "skill_cast_time": 0.92,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ（サマー）",
+        "unit_name_en": "Suzume (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Soda Support"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48f6f0140bf1cf37fe0cc2d3921152e6a628ddbd4d9262b3fa0b9006a348ce84",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1077012",
+      "record_group_key": "skill_data|skill_id=1077012",
+      "field_path": "description",
+      "jp": "【召喚】自分の前に、目の前の敵１キャラを攻撃するぷちゴーレムを召喚し、最も前の味方を中心とした範囲内の味方の物理・魔法防御力を大アップさせるフィールドを展開する。",
+      "source_sha256": "8d91a54156b36deb414ffce72b651595021aab2f6eef362e74e9ebd9b783fa00",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1077012,
+        "name": "ぷちゴーレムサモン+",
+        "skill_type": 1,
+        "skill_cast_time": 0.85,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ（サマー）",
+        "unit_name_en": "Suzume (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Summon Mini-Golem+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a79eb22ec042581cdfbd7f589d9a15a6379a5430550a134fda3c98276a517cae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1077013",
+      "record_group_key": "skill_data|skill_id=1077013",
+      "field_path": "name",
+      "jp": "ソーダエール+",
+      "source_sha256": "46f83d3a09fb9ab4bc1e33eaf487e8a52285ac25c10700ea69d97d52247e910b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1077013,
+        "skill_type": 1,
+        "skill_cast_time": 0.92,
+        "unit_name_jp": "スズメ（サマー）",
+        "unit_name_en": "Suzume (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Soda Support"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6294b15ef936d66f9f7efca2ac9e85cdc8a7a0d4541ff0a71ff9d3eef95d129a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1077013",
+      "record_group_key": "skill_data|skill_id=1077013",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法防御力と物理・魔法攻撃力を特大アップ、ＨＰを中回復させ、魔法吸収バリアを展開する。",
+      "source_sha256": "97c6bb3dfd4b388bcc4c89dbc9e00c26e99c77ea792436c412c95f9b5f138357",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1077013,
+        "name": "ソーダエール+",
+        "skill_type": 1,
+        "skill_cast_time": 0.92,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ（サマー）",
+        "unit_name_en": "Suzume (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "67dcb3a0ed0a931ebfa9bb08c87dd5420f4d799936c11d91125bc9291e05e49f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1077022",
+      "record_group_key": "skill_data|skill_id=1077022",
+      "field_path": "name",
+      "jp": "ぷちゴーレムサモン++",
+      "source_sha256": "9588d2fe628d90100e66ebd96d5ef3fbe41e27baa59a09b8222b42ee6bbd967c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1077022,
+        "skill_type": 1,
+        "skill_cast_time": 0.85,
+        "unit_name_jp": "スズメ（サマー）",
+        "unit_name_en": "Suzume (Summer)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Summon Mini-Golem+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f680337365801614eac3c605ebc7024f190897325a277706804f568beac57393",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1077022",
+      "record_group_key": "skill_data|skill_id=1077022",
+      "field_path": "description",
+      "jp": "【召喚】自分が召喚したぷちゴーレムが味方にいる場合、ぷちゴーレムのＨＰを中回復させ、そうでない場合、前方にぷちゴーレムを召喚する。自分を中心とした範囲内の味方の物理・魔法防御力を大アップ、ＨＰとＴＰを小回復させるフィールドを展開する。",
+      "source_sha256": "984ab04f3eb7b9cf6f2d7038ba227b9406c612bf6b6c01105a8b69d21d38be66",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1077022,
+        "name": "ぷちゴーレムサモン++",
+        "skill_type": 1,
+        "skill_cast_time": 0.85,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ（サマー）",
+        "unit_name_en": "Suzume (Summer)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "56aa9c9678802c898b39ad64f632f23378b3c851aafd8a6defde5c4bf224a190",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1077511",
+      "record_group_key": "skill_data|skill_id=1077511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の魔法防御力を中アップ、物理防御力を小アップする。",
+      "source_sha256": "54905ac3301eccfe6283c2c730581553588c6b7f9697feb2c2b8ef98a4283e63",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1077511,
+        "name": "トロピカルメイド+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ（サマー）",
+        "unit_name_en": "Suzume (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Tropical Maid+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

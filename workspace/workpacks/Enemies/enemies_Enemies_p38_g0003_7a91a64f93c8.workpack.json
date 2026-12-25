@@ -1,0 +1,247 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p38_g0003_7a91a64f93c8",
+  "generation_id": "g0003",
+  "binding_sha256": "7a91a64f93c8e0e5177bfa3a01a1ad017bd9c70e01cd14fbb58401a36bb9a142",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "0fd4a2b38020057fb31f9c31e6b6b8f59e3f0e3c22a925d3434be6e9426f95ec",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314604",
+      "record_group_key": "unit_enemy_data|314604",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】力への渇望から魔物は子分を率\nい、再び略奪へ踏みだす。迫り来るならず者た\nちを打倒し、おせちの具材を守り抜け。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・邪牛神モーモンおよびハイオークから受けるす\n　べてのダメージで発生する、パーティキャラの\n　ＴＰ回復量を中ダウンさせる。\n・バトル開始時、ハイオークを３体召喚する。\n・ハイオークを１体倒すたびに、残りハイオーク\n　数が１減少する。その後、ハイオークが再度\n　召喚される。\n・目の前の敵１キャラに魔法小ダメージを与え、　物理防御力を大ダウンさせる。このスキルの状\n　態異常はダメージを無効化しても付与される。",
+      "source_sha256": "c6f4ed54daf4fc8176c1f237d2fe0cfff9aa4d278cefc109e911d6d885b606d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314604,
+        "unit_name": "邪牛神モーモン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bbc3239f6e4662575daa134f6a25a82d4fac766c6d149452aa286e6ca079bf1d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314605",
+      "record_group_key": "unit_enemy_data|314605",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】猛牛の強靭な肉体が爆ぜる。\n怪腕から繰り出される殴打をまともに受けると\n肉体と、そこに宿る全ての煩悩をも吹き飛ばす。\n\n・敵からの攻撃による麻痺、スタン、束縛、凍結、\n　時間停止、行動速度低下効果への耐性を持たな\n　い。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・邪牛神モーモンから受けるすべてのダメージで\n　発生する、パーティキャラのＴＰ回復量を中ダ\n　ウンさせる。\n・ユニオンバーストは、敵全体に邪牛神モーモン\n　の物理攻撃力とキャラの最大ＨＰに応じた\n　物理割合ダメージを与え、火傷状態にする。\n・通常攻撃は、目の前の敵１キャラに邪牛神モー\n　モンの物理攻撃力とキャラの最大ＨＰに応じた\n　物理割合ダメージを与える。\n・前から１番目と２番目のキャラに物理大ダメー\n　ジを与える。スキル発動後、自身の物理攻撃力\n　を大アップさせ、物理/魔法防御力が大ダウン。\n・敵全体のステータスアップ効果を解除し、一定\n　時間バトルフィールドを展開する。\n【バトルフィールド効果】\n・敵全体の物理攻撃力と魔法攻撃力を100％\n　ダウンした後、物理攻撃力と魔法攻撃力を極大\n　アップ。\n・邪牛神モーモンの物理攻撃力を100％ダウン\n　した後、物理攻撃力を極大アップ。",
+      "source_sha256": "ba370429487029643a01a26ec11a96988d9c7c7e314195fc7f7eac557edad966",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314605,
+        "unit_name": "邪牛神モーモン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa6d13b9e8220c9450c812e1fee0938be39214191211dccae24c7162a0c380d6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314606",
+      "record_group_key": "unit_enemy_data|314606",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】猛牛は痛手を負おうとも、鼻息\nを荒げ立ちはだかる。妄執に取りつかれた迷惑\nな魔物を打ち倒し、謹賀新年を取り戻せ！\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・邪牛神モーモンから受けるすべてのダメージで\n　発生する、パーティキャラのＴＰ回復量を中ダ\n　ウンさせる。\n・ユニオンバーストは、敵全体に邪牛神モーモン\n　の物理攻撃力とキャラの最大ＨＰに応じた\n　物理割合ダメージを与え、火傷状態にする。\n・最も魔法攻撃力の高い敵１キャラに物理割合\n　ダメージを与え、ノックバックさせると同時に\n　スタンさせる。\n・前から１番目と２番目のキャラに物理大ダメー\n　ジを与える。スキル発動後、自身の物理攻撃力\n　を大アップさせ、物理/魔法防御力が大ダウン。\n・残り時間が30秒を切ると、さらに攻撃が激し\n　く凶暴になる。",
+      "source_sha256": "7c7456245ce923c4b238e8dc46eb0041b6a40e3de20a403385c6f2646d6d0222",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314606,
+        "unit_name": "邪牛神モーモン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dfb694b9d95971dabe9b3f5207ebb48a52d6de2fc52688f79c00e1be5d6cf1ad",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314701",
+      "record_group_key": "unit_enemy_data|314701",
+      "field_path": "comment",
+      "jp": "【物理】同族のゴーレムを次々に呼び寄せる\n岩石の魔物。大地を揺さぶる巨腕が冒険者たちに\n襲い掛かる。\n\n・主人公が目覚めていないため、バトル開始時\n　に全キャラクターのユニオンバーストが発動\n　不能状態になる。\n・ぺコリーヌが目覚めていないため、本バトルで\n　はペコリーヌ（同名キャラ含む）が編成不可。\n・ユニオンバーストは、前から4キャラにグレー\n　ターゴーレムの物理攻撃力とキャラの最大ＨＰ\n　に応じた物理割合ダメージを与える。\n・敵全体をノックバックさせ、ゴーレムを召喚す\n　る。さらに自分の物理攻撃力を中アップさせ\n　る。\n・前から１番目のキャラに物理大ダメージ。",
+      "source_sha256": "b9714ef006ef11a435fae5b2d24f0072ddb0bb64f805643692396721a50b2b5f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314701,
+        "unit_name": "グレーターゴーレム",
+        "sibling_en": {
+          "unit_name": "Greater Golem"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2706a1cf243d823459d2738a6fd67dd785b836d435c0a3246bfeff5d07903df8",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314704",
+      "record_group_key": "unit_enemy_data|314704",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】巨岩の合図に隷属したゴーレムが\n冒険者の前に立ち塞がる。岩の魔物たちは、ただ\nひたすら大地を震わせ、侵攻する。\n\n・主人公が目覚めていないため、バトル開始時\n　に全キャラクターのユニオンバーストが発動\n　不能状態になる。\n・ぺコリーヌが目覚めていないため、本バトルで\n　はペコリーヌ（同名キャラ含む）が編成不可。\n・バトル開始時、自分の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ユニオンバーストは、前から4キャラにグレー\n　ターゴーレムの物理攻撃力とキャラの最大ＨＰ\n　に応じた物理割合ダメージを与える。",
+      "source_sha256": "65f239a46f41e92cbdf40435191a9c256eb82b7f801a1d835ef457e59604c96a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314704,
+        "unit_name": "グレーターゴーレム",
+        "sibling_en": {
+          "unit_name": "Greater Golem"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0975a383b0031bda941a76006ac92c1183c820f21c9c55e0a88de76849e8f5c4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314705",
+      "record_group_key": "unit_enemy_data|314705",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】森の奥から突如、現れた数多の\n虚像たち。自分たちの似姿の前に本当の絆が\n試される。\n\n・主人公が目覚めていないため、バトル開始時\n　に全キャラクターのユニオンバーストが発動\n　不能状態になる。\n・ぺコリーヌが目覚めていないため、本バトルで\n　はペコリーヌ（同名キャラ含む）が編成不可。\n・バトル開始時、自分の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・敵全体をノックバックさせ複数のシャドウを召\n　喚する。\n・前から１番目のキャラに物理小ダメージ。",
+      "source_sha256": "7278ce6ab5bebd2684c83219ca796d7addb7cf1fcfbeefea3b189ed11daac10b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314705,
+        "unit_name": "グレーターゴーレム",
+        "sibling_en": {
+          "unit_name": "Greater Golem"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "173b5c88e244bcff56cee8f04343d80a424e1da8ac2a6131d5438b410aa64576",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314706",
+      "record_group_key": "unit_enemy_data|314706",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】ひび割れた巨岩の咆哮に岩々が\n再び立ちはだかる。岩の躯体の奥から覗く紅き\n瞳が敵を見据え、巨大な剛腕で全てを薙ぎ払う。\n\n・主人公が目覚めていないため、バトル開始時\n　に全キャラクターのユニオンバーストが発動\n　不能状態になる。\n・ぺコリーヌが目覚めていないため、本バトルで\n　はペコリーヌ（同名キャラ含む）が編成不可。\n・バトル開始時、自分の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ユニオンバーストは、前から4キャラにグレー\n　ターゴーレムの物理攻撃力とキャラの最大ＨＰ\n　に応じた物理割合ダメージを与える。\n・敵全体をノックバックさせ、ゴーレムを召喚す\n　る。さらに自分の物理攻撃力を中アップさせ\n　る。このスキルの効果は発動するたびにアッ\n　プする。\n・前から１番目のキャラに物理大ダメージ。",
+      "source_sha256": "aed153a069ae1b86207793161feb6e6ee275c98f22aed30ae7902dacd1f2e424",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314706,
+        "unit_name": "グレーターゴーレム",
+        "sibling_en": {
+          "unit_name": "Greater Golem"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "59124babe7e156d5009030e5a6fdd1a8ef6334261f40e683d8e224dbb791587c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314801",
+      "record_group_key": "unit_enemy_data|314801",
+      "field_path": "comment",
+      "jp": "【物理】『強さを求める願い』から生まれた力。\n本当の強さとは何か？　自分自身に問い続け答え\nを見つけられるのか。絆を取り戻すべく立ち上が\nれ。\n\n・ユニオンバーストは、敵全体に物理大ダメージ\n　を与える。オーバーロードスフィアのターゲッ\n　トがブレイクしていない場合、ダメージがアッ\n　プする。\n・敵全体の物理防御力を中ダウンさせ、物理中ダ\n　メージを与える。オーバーロードスフィアの\n　ターゲットがブレイクしていない場合、ダメー\n　ジとスキルの効果がアップする。このスキルの\n　効果はダメージを無効化しても付与される。\n・前から1番目のキャラに物理大ダメージ。\n・オーバーロードスフィアのターゲットのブレイ\n　ク時、自身の物理防御力と魔法防御力が中ダウ\n　ン。",
+      "source_sha256": "54d3f6e61a22eefc29499c8f294de530723a2c25c742d500d20f238ec395c961",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314801,
+        "unit_name": "オーバーロードフォース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96c6cf3d338694bab5f432bb7e8d4c7ec206a197036239b75e9b383d2c1c2002",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314804",
+      "record_group_key": "unit_enemy_data|314804",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】器から溢れ出した過負荷の力に\nより創造された仮初の【美食殿】。再び繋がった\nこの絆で、自分を超えていけ！\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・オーバーロードフォースから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・ペコリーヌ、コッコロ、キャル、シェフィの\n　シャドウを召喚。\n・前から1番目のキャラに物理大ダメージ。\n・オーバーロードスフィアのターゲットのブレイ\n　ク時、自身の物理防御力と魔法防御力が中ダウ\n　ン。",
+      "source_sha256": "0e530f5b4e84ca834b6e0ba109603d59176bce861ba8fffcfdbf90711e56c351",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314804,
+        "unit_name": "オーバーロードフォース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf05b9d95e95410efbd8ee973045aafeb86ef25675ab9a1b2d8078d2f5c5dffa",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314805",
+      "record_group_key": "unit_enemy_data|314805",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】溢れ出た力の球塊の脈動が変化し\n殲滅の強襲をかける。剣の雨を突破し、思いの刃\nは届くのか？　全力を超越し、進むべき道を\n示せ！\n\n・バトル開始時、オーバーロードスフィアが起動\n　し、本体のさらなる力を解放する。\n　敵全体のＨＰ吸収を特大ダウンさせ、さらに攻\n　撃が激しく強力になる。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・オーバーロードフォースから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・ユニオンバーストは、敵全体に物理特大\n　ダメージを与える。\n・敵全体に物理中ダメージを与え、物理防御力を\n　小ダウンさせる。さらに、オーバーロード\n　スフィアのターゲットがブレイクしていない場\n　合、スキルの効果がアップする。このスキルの\n　効果はダメージを無効化しても付与される。\n・オーバーロードスフィアのターゲットのブレイ\n　ク時、自身の物理防御力と魔法防御力が大ダウ\n　ン。",
+      "source_sha256": "17d3f365269d439b523c9ddf0ff78db92f0d79e30a4e77d4395e9147b3bd608a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314805,
+        "unit_name": "オーバーロードフォース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dca766c3aeb9e29a583a6a1c16cace506ee9f4b12ba521f72c0ba98b2f5d1124",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314806",
+      "record_group_key": "unit_enemy_data|314806",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】溢れ出たもう一つの力は形を変え\n蒼き剣閃となり、流星のごとく降り注ぐ。歩んだ\n道と結んだ絆の証明。僕のつなぐ未来へ！\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・オーバーロードフォースから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・ユニオンバーストは、敵全体に物理大ダメージ\n　を与える。さらに、オーバーロードスフィアの\n　ターゲットがブレイクしていない場合、\n　ダメージがアップする。\n・敵全体に物理中ダメージを与え、物理防御力を\n　中ダウンさせる。さらに、オーバーロード\n　スフィアのターゲットがブレイクしていない場\n　合、ダメージとスキルの効果がアップする。こ\n　のスキルの効果はダメージを無効化しても付与\n　される。\n・前から1番目のキャラに物理大ダメージ。\n・オーバーロードスフィアのターゲットのブレイ\n　ク時、自身の物理防御力と魔法防御力が中ダウ\n　ン。",
+      "source_sha256": "5079ffc459014d8907da6d6233fb74b24caad78777acd0df49f5746a713c5aec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314806,
+        "unit_name": "オーバーロードフォース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

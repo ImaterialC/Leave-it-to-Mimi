@@ -1,0 +1,263 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Sheffy_(Wahrdrache)_139801_p01_g0003_b360d400ec70",
+  "generation_id": "g0003",
+  "binding_sha256": "b360d400ec707408691c8d8d6a1637e41c721bb12b158e934372e7f4edf71e23",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 139801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "86866c12cd00f2b1f78a527283cbcfb77e94022e6d4458605037fa6b51c29f2d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1398001",
+      "record_group_key": "skill_data|skill_id=1398001",
+      "field_path": "name",
+      "jp": "クロスドファング",
+      "source_sha256": "98af226deab774773fe21ce23e15f3e5783b2a8bd3dacae6ee9a391c0680c112",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1398001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シェフィ（ヴァードラッヘ）",
+        "unit_name_en": "Sheffy (Wahrdrache)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "969f9894f2f727f7a8a4c760716f9416b11d87dccab067918b1ffb7f9046a13f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1398001",
+      "record_group_key": "skill_data|skill_id=1398001",
+      "field_path": "description",
+      "jp": "前方の敵に物理大ダメージを２回与え、最も物理防御力が低い敵に物理特大ダメージを与える。初回発動時、さらに自分のダメージブーストを中アップする。４回目発動時、さらに自分を【氷竜超克】状態にする。",
+      "source_sha256": "177d098bb35ae8c5b8a0864da0bd916dd01f56aefbb9d505792eccd3fb9a63b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1398001,
+        "name": "クロスドファング",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ（ヴァードラッヘ）",
+        "unit_name_en": "Sheffy (Wahrdrache)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bdda494f74335a893f813c3b1f81519102aed64c4a397b3f8b3c227cd923074e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1398002",
+      "record_group_key": "skill_data|skill_id=1398002",
+      "field_path": "name",
+      "jp": "晶閃",
+      "source_sha256": "57699666d60ded09ce4c5ef5df7d379e2a92336c96725639ec9c2bd4453c24e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1398002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "シェフィ（ヴァードラッヘ）",
+        "unit_name_en": "Sheffy (Wahrdrache)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ffe1660e961dab14d402187dbb3bb7e1aa24814b848dbb22d577023d976a0d7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1398002",
+      "record_group_key": "skill_data|skill_id=1398002",
+      "field_path": "description",
+      "jp": "最も物理防御力が低い敵に物理大ダメージを与え、自分のＴＰを中回復する。【氷竜超克】状態でない場合、さらにその敵に物理大ダメージを与える。【氷竜超克】状態の場合、さらに前方の敵に物理大ダメージを与える。",
+      "source_sha256": "5de85fbe5e6fa6443e6279f1acbd5c52ddd69a59e12111415d65f21dfb125e9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1398002,
+        "name": "晶閃",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ（ヴァードラッヘ）",
+        "unit_name_en": "Sheffy (Wahrdrache)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b50b19fa9e0f12909426104a70261207a8668cf3439cbf8fb266e0112d61b4a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1398003",
+      "record_group_key": "skill_data|skill_id=1398003",
+      "field_path": "name",
+      "jp": "闇氷の竜気",
+      "source_sha256": "b9b9815c3d4032d167ca8750e021d9082bd3bdd6d0a5f8ff7a19fe15daba323d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1398003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "シェフィ（ヴァードラッヘ）",
+        "unit_name_en": "Sheffy (Wahrdrache)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7b0e4e7148715b9170138455236e0284f5c07b0d6d57d3caf13e8569afc61c72",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1398003",
+      "record_group_key": "skill_data|skill_id=1398003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップ、ＴＰを中回復する。発動するたびに、最大３回まで効果量が増加する。【氷竜超克】状態の場合の初回発動時、さらに加算行動速度を大アップし、物理追撃状態にする。追撃状態中、敵に通常攻撃またはスキルでダメージを与えた時、追加のダメージが発生する。",
+      "source_sha256": "050f0dd2c7c8493cb749dfd3637f548741c8d1d62b67b5aeb036e8ec20bed24c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1398003,
+        "name": "闇氷の竜気",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ（ヴァードラッヘ）",
+        "unit_name_en": "Sheffy (Wahrdrache)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82d5abdf9989003be50b409029dce16da6f9e429b01d4626f2e54c67fc88310a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1398101",
+      "record_group_key": "skill_data|skill_id=1398101",
+      "field_path": "name",
+      "jp": "真・覚醒",
+      "source_sha256": "4d157ade90db69e86d4f9127fb96c0332d8f521345949d59b2cf480d1670cd9e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1398101,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シェフィ（ヴァードラッヘ）",
+        "unit_name_en": "Sheffy (Wahrdrache)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4514af25d76101b77ef6f9075f16c3506bbc2647f8bb34a4f08e77ef230eab2b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1398501",
+      "record_group_key": "skill_data|skill_id=1398501",
+      "field_path": "name",
+      "jp": "クロスドシークエンス",
+      "source_sha256": "67eb4dcbcee833d387a71b7ebe201757ff063c997105a24baaf7514c0737b06f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1398501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シェフィ（ヴァードラッヘ）",
+        "unit_name_en": "Sheffy (Wahrdrache)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "239a6e793b3c5c697e7d521235b0c79b909068473b5d5e8ae08b0695d2a301e5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1398511",
+      "record_group_key": "skill_data|skill_id=1398511",
+      "field_path": "name",
+      "jp": "クロスドシークエンス+",
+      "source_sha256": "68656479d15867dbe6b0dbc590d439d095c3c5964f70a3bae7bc12404b8ad836",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1398511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シェフィ（ヴァードラッヘ）",
+        "unit_name_en": "Sheffy (Wahrdrache)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

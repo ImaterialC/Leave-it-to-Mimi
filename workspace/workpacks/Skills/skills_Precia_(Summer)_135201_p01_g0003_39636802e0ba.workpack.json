@@ -1,0 +1,315 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Precia_(Summer)_135201_p01_g0003_39636802e0ba",
+  "generation_id": "g0003",
+  "binding_sha256": "39636802e0bad8588535d82f44a7dfda75981e0ffd66066ca4779cb0d81eec77",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 135201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "dce08ebdee769444cacdc2f1c92a9a7a862ff4c0257e3ec5f7bec0c2732359ae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1352001",
+      "record_group_key": "skill_data|skill_id=1352001",
+      "field_path": "name",
+      "jp": "ビッグピッグヒップドロップ",
+      "source_sha256": "af5000ecb09b0388aff4b86ae7596177d1ac1553ddf17322755e04cf193dc2a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1352001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "プレシア（サマー）",
+        "unit_name_en": "Precia (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a6e443614afcf66437aceed0eac2a05d85688503564aaa332ea963829f6c275",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1352001",
+      "record_group_key": "skill_data|skill_id=1352001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに対象の物理防御力が魔法防御力より低い場合、物理ダメージ扱いになる魔法特大ダメージを与え、さらに追加で物理特大ダメージを与える。味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。味方の数に応じて、物理攻撃力と物理クリティカルのアップ量が変化する。",
+      "source_sha256": "556d2e7c77ef4e2d56110794162dc7176b53b49aba7823e778df5fe1e0c55eba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1352001,
+        "name": "ビッグピッグヒップドロップ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "プレシア（サマー）",
+        "unit_name_en": "Precia (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e12c52e9ffffe5c308ec782547b9a9e48546aeac20b459a0d881a3c1ca9d6103",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1352002",
+      "record_group_key": "skill_data|skill_id=1352002",
+      "field_path": "name",
+      "jp": "たねれんしゃ",
+      "source_sha256": "9d6b50faa0bdbe888657e1817f1e22bde10b662f0e26d467a68846660cffe9c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1352002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "プレシア（サマー）",
+        "unit_name_en": "Precia (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "331c346e8d88baf84ee2aba9587ddb44ad00327967a3d4ad27b0a4b6650b02f4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1352002",
+      "record_group_key": "skill_data|skill_id=1352002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに対象の物理防御力が魔法防御力より低い場合、物理ダメージ扱いになる魔法大ダメージを与える。味方全体の物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせ、物理無効バリアを展開する。味方の数に応じて、物理攻撃力と物理クリティカルダメージのアップ量とバリアの無効ダメージ量が変化する。",
+      "source_sha256": "db66a0145bb48820d515f3edd42e66765e55c492852f2431541a830b855ecaed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1352002,
+        "name": "たねれんしゃ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "プレシア（サマー）",
+        "unit_name_en": "Precia (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36dfa4e3ae86730f656d8ed5f86a1e768369a340c5a662649665b1f67897e142",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1352003",
+      "record_group_key": "skill_data|skill_id=1352003",
+      "field_path": "name",
+      "jp": "おいしいひんやり",
+      "source_sha256": "aefb446e99a6a0108e29448cba6239f1ade9f7f7283c75779b2a9d9635df1dc3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1352003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "プレシア（サマー）",
+        "unit_name_en": "Precia (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d87bd25eb4f6941101b92d5135a07a505798717671fa046c944fcd1ab11dc754",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1352003",
+      "record_group_key": "skill_data|skill_id=1352003",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力を特大アップし、味方全体の物理クリティカルダメージを小アップ、ＨＰを小回復させる。自分のＴＰを小回復し、自分以外の味方のＴＰを小回復させる。味方の数に応じて、魔法攻撃力と物理クリティカルダメージのアップ量とＴＰの回復量が変化する。",
+      "source_sha256": "541cb05920de09114a27b6ebebb5f6a0c1fb5625357b9f242b68cad3ff844e60",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1352003,
+        "name": "おいしいひんやり",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "プレシア（サマー）",
+        "unit_name_en": "Precia (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a5f3eb83e0001b6cb91ed23d626bbf97905c9f68879cba42334f5e64772ca969",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1352012",
+      "record_group_key": "skill_data|skill_id=1352012",
+      "field_path": "name",
+      "jp": "たねれんしゃ+",
+      "source_sha256": "02e97dd0937480270cc98bd38201cbe20207376dfc901e7f0485baa577ffc450",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1352012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "プレシア（サマー）",
+        "unit_name_en": "Precia (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41633181f0c96d15ea613ff32540c87f6409fafe813bcca13195be4fdc34d316",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1352012",
+      "record_group_key": "skill_data|skill_id=1352012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに対象の物理防御力が魔法防御力より低い場合、物理ダメージ扱いになる魔法特大ダメージを与える。味方全体の物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせ、物理無効バリアを展開する。味方の数に応じて、効果量が変化する。",
+      "source_sha256": "191231077a873853d01628028142e047f35746a1c9d5fd889616ce11d2db728e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1352012,
+        "name": "たねれんしゃ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "プレシア（サマー）",
+        "unit_name_en": "Precia (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5327550402ec007a3862e077bf816374212c5338e4c5e052e0a2e598291fd26a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1352101",
+      "record_group_key": "skill_data|skill_id=1352101",
+      "field_path": "name",
+      "jp": "すーぱーはっぴー",
+      "source_sha256": "3da0fa582d395454e2f9d4fe95f18189e291ce19954c3ac4d32f27e276ebc673",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1352101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "プレシア（サマー）",
+        "unit_name_en": "Precia (Summer)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d03dbf3548141e6599d4b50df222d02b41d02ecb385074c2b87ba47f5fa49f46",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1352501",
+      "record_group_key": "skill_data|skill_id=1352501",
+      "field_path": "name",
+      "jp": "はっぴーさまー",
+      "source_sha256": "aeebc43ee7b6b6e613e3e065972403197650ebfbe4abca233b66f1c94873a8bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1352501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "プレシア（サマー）",
+        "unit_name_en": "Precia (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c5025e20260db6586ceb98de5885cd0ce4f81d49f4e227a2738113c168c7312f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1352511",
+      "record_group_key": "skill_data|skill_id=1352511",
+      "field_path": "name",
+      "jp": "はっぴーさまー+",
+      "source_sha256": "0463669eca527bccb294ee2aacc7cd5e9cd6926a443cfb7514454a05baecea91",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1352511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "プレシア（サマー）",
+        "unit_name_en": "Precia (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

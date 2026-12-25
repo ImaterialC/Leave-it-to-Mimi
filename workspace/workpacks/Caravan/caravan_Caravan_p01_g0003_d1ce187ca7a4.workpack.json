@@ -1,0 +1,932 @@
+{
+  "schema_version": 4,
+  "workpack_id": "caravan_Caravan_p01_g0003_d1ce187ca7a4",
+  "generation_id": "g0003",
+  "binding_sha256": "d1ce187ca7a4c336ad80af5b58620376ab74a6fa2f046c46b3466523a1ab6248",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Caravan",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d0d4548fadc1c48bbe28ddeeeb2a6848a87e764d5fd7303fff67eb05937731b7",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=1",
+      "record_group_key": "caravan_buff_disp|1",
+      "field_path": "description",
+      "jp": "【料理】ダイスが2個に増える",
+      "source_sha256": "00b43577be1f8773c459c84d79c4882d15f782d2433e53a1469e2effe1f2ea8e",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7109e83ccab426f12cc83031c47a349c472be9a42381720e21a5a2c5f0d61f12",
+      "source_table": "caravan_event_effect",
+      "record_key": "event_id=1",
+      "record_group_key": "caravan_event_effect|1",
+      "field_path": "description",
+      "jp": "料理入手イベント",
+      "source_sha256": "09f4bafd1048aee5f0c211ea134ef844b30114efcce4a0afe21d9e19d0e4f31e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "744101bdf621b6b2fa681af08101f017160b366b39e383af2395877f1cea5a25",
+      "source_table": "caravan_rival_minigame_list",
+      "record_key": "rival_minigame_id=1",
+      "record_group_key": "caravan_rival_minigame_list|1",
+      "field_path": "title",
+      "jp": "フルーツキャッチ",
+      "source_sha256": "cca81c1f18724877acedf918fb67643d6d83f08b5c0409ad5d8f08f68d150152",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "rival_minigame_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "74e6d907a8ce5121e8a68071b8a9f3c0115d8c73a22fcd5c769fc46c9aee5612",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=2",
+      "record_group_key": "caravan_buff_disp|2",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が必ず「1」になる",
+      "source_sha256": "cc2d559b5a4bf6b810594c173197997aa29c6d058aa3304700e409e5743998d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bab7a4168d66c72dbd1e7d0d90b501540d805fba3a1627521d520d0125107bf0",
+      "source_table": "caravan_event_effect",
+      "record_key": "event_id=2",
+      "record_group_key": "caravan_event_effect|2",
+      "field_path": "description",
+      "jp": "ダイス入手イベント1",
+      "source_sha256": "663b3cd64b889aff1201426de3f969105bdd6dfcbc2e4921c0fb80347075a9cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0053ebbe372cadb4f962d3afdfc94cc3058c1797a9f0d4f4551ba2b87fd5f4c",
+      "source_table": "caravan_event_effect",
+      "record_key": "event_id=3",
+      "record_group_key": "caravan_event_effect|3",
+      "field_path": "description",
+      "jp": "ダイス入手イベント2",
+      "source_sha256": "5d15e58df98e30ef9fa0a0405624fb56630e8705f6089a976e9150449ee6ecd9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94dc6a672395a828a6ef294b9f15a3a121dd7f00302c8ef919312aa1c3491e27",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=4",
+      "record_group_key": "caravan_buff_disp|4",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が必ず「4」になる",
+      "source_sha256": "4f2906c1541bf6560248406530d2ffdc48d42518f19da30d61f131e804a3b52b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27d05b9f0ad556b0855fb1e3b7c951e6690273b21fe2be1108f6bc4ccc11b385",
+      "source_table": "caravan_event_effect",
+      "record_key": "event_id=4",
+      "record_group_key": "caravan_event_effect|4",
+      "field_path": "description",
+      "jp": "ターン数カウントスキップ",
+      "source_sha256": "6370bf6bf81e56a8b09fe1b6041c0bc0a47dcf86afc88950bf24351def85d618",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b843d4371d03215f463178bca98b9a27a470ffba0edc4b3c53cfa972867dada",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=5",
+      "record_group_key": "caravan_buff_disp|5",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が\n「4・5・6」のみになる",
+      "source_sha256": "4e748f54e8453e886607047d014452fe6de41e9a9e241712bd2dcf7e55caa4a8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e34913f399fd2ed003bbfd63d363253de342c03c070e99572a25a5ef58c1d3bd",
+      "source_table": "caravan_event_effect",
+      "record_key": "event_id=5",
+      "record_group_key": "caravan_event_effect|5",
+      "field_path": "description",
+      "jp": "マイル+100%",
+      "source_sha256": "16a44bfe86818f9a624d62b7109a040ab22c6a915c965a4b6c6cf62c4ca73a12",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "572e5e73c08b5615ecacf568246690ef6bb83b3b49254ebf47894c533d158c32",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=6",
+      "record_group_key": "caravan_buff_disp|6",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が1ターン目は必ず「3」に、2ターン目は必ず「6」になる",
+      "source_sha256": "2c56ff94d4bdec44bdd68501b8f44650cf56f77f6003dead0a5215e0eec3bf6f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96bead7a2c6d49a39702669ffb086357fe90b05455917768b4b85530a3e29c37",
+      "source_table": "caravan_event_effect",
+      "record_key": "event_id=6",
+      "record_group_key": "caravan_event_effect|6",
+      "field_path": "description",
+      "jp": "ミニゲームマイル+100%",
+      "source_sha256": "bd524b2919aaa8b764a162f79921f87fc7e8ba937be79e2f66daf76839c9e83e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7635cf017ddd3f29ebd9deee9ac718a7db5cad6377f0f83349d688d26b2586f",
+      "source_table": "caravan_event_effect",
+      "record_key": "event_id=7",
+      "record_group_key": "caravan_event_effect|7",
+      "field_path": "description",
+      "jp": "ショップ割引イベント",
+      "source_sha256": "74ef55c3880575bb1474f80cdb412d53d49417eff1affd64d4d0ca0fa12fd498",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b081d2df1dcf6061c7016741ad4ad105ffe241e7c83c131e42690cfce6b9ca46",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=8",
+      "record_group_key": "caravan_buff_disp|8",
+      "field_path": "description",
+      "jp": "【料理】マイルマスの獲得マイルが200%アップする",
+      "source_sha256": "fea1e959c5453c468b1a1c29b40e2457a253b68b41047781ba23b106ff938092",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6414924eac1e9aefe31f8f4517e02a690109986451d235c9bd9c19eedf0e2819",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=10",
+      "record_group_key": "caravan_buff_disp|10",
+      "field_path": "description",
+      "jp": "【イベント】マイルマスの獲得マイルが100%アップする",
+      "source_sha256": "ab3a56d905f0542c9ba572ce6c92efc543ca09979ecc6d3b23360bc619203f9a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5a1c0b83bd8b41f63adb002991c33e5a1202e8664835d05ee896e932b3e6652",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=11",
+      "record_group_key": "caravan_buff_disp|11",
+      "field_path": "description",
+      "jp": "【イベント】ミニゲームの獲得マイルが100%アップする",
+      "source_sha256": "b07d58b2581a138695b278ed46738badc418c30ff9c2757d01c38fad9ace7d80",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c8ec63884e0f4367895018dee553a378e4e66f83c2c4a4e306e7cf86fdceeae",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=12",
+      "record_group_key": "caravan_buff_disp|12",
+      "field_path": "description",
+      "jp": "【イベント】マイルショップの全商品が20%以上割引される",
+      "source_sha256": "e41dfc236ac5cd3fd7dca4cd2a1e2ae555e986b62808b5428539d11c0660fea4",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 12
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e1060ef089a5729ae530c2ed99dab702d6cf1de0a47e60580222a061c53bd03",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=13",
+      "record_group_key": "caravan_buff_disp|13",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が1ターン目は必ず「8」に、2ターン目は必ず「1」になる",
+      "source_sha256": "bbb982c8aaf8a724843cb30db5b2a580cab5ac34abf3f89347aa9fba2575083e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "240338ace7a2086eceb2e91e9b8add36dc77ec5c4351c9294e54130c2c237b04",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=14",
+      "record_group_key": "caravan_buff_disp|14",
+      "field_path": "description",
+      "jp": "【料理】「マイルマス」「トレ\nジャーマス」「ショップマス」のRANKが1つ上がる",
+      "source_sha256": "b5e54ad602789607ff89f7725f5270f3b70764d136ff0c7a50f87f71b2d2fe45",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 14
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e52003fb72c96f97ee0bac2b10feb398cd08ee2b8a1449d2f049fa0734c63e2",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=15",
+      "record_group_key": "caravan_buff_disp|15",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が1ターン目は必ず「2」に、2ターン目は必ず「7」になる",
+      "source_sha256": "d7b1966e461245cffa52bb60a2ceb8c8f764225f7d71f486cc1198d96af8d94a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bdcaacb4c17d44acb1edc96cc39fe4d8ca9eeba5d63e865de34d826c54a9c8da",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=16",
+      "record_group_key": "caravan_buff_disp|16",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が\n「1・2・3」のみになる",
+      "source_sha256": "7d4a8f58d44cbf94b27330ae495de205df3baef311e9f96bb829a1e93ed10034",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 16
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6082d2f679c7f24bf73a8121b587927509da8c8c824f91faed8363fe8e99a9cd",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=17",
+      "record_group_key": "caravan_buff_disp|17",
+      "field_path": "description",
+      "jp": "【料理】次のターン数のカウントをスキップする",
+      "source_sha256": "987deb53995873c772a493080ee01490f39050f4d3ea986cc6aad7955046e217",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 17
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "92106c6b240cc8a121a362a2dceee1e237f3a2804ba7d600030b46ecf870a872",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=18",
+      "record_group_key": "caravan_buff_disp|18",
+      "field_path": "description",
+      "jp": "【料理】移動時にマイルマスをスキップできる",
+      "source_sha256": "9567616d31119638c40f1c53c80946be8755fccd7a85f81c03b8c64a025e54d9",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 18
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa40662873da8d75dc731636f5db612bfae97928120c7a511007ff68d126979e",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=19",
+      "record_group_key": "caravan_buff_disp|19",
+      "field_path": "description",
+      "jp": "【料理】次回移動時に1マス分多く進める",
+      "source_sha256": "0d4429eeb22dce529a1fc603e40f528068880eae9709419f3aadc20a26766410",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 19
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6ad03c08aca1f0748cd163bf160e17afa37fbd1deaeff51147266046bebd92d",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=23",
+      "record_group_key": "caravan_buff_disp|23",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が必ず「6」になる",
+      "source_sha256": "d2bc189fc50604ba7a6e084fe37d8a3dae42166480a623a4f593a9033262c9d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 23
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd013bc316006217a96f10982e7098d09369de8e3ed1afcd196f9f86e0430e78",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=24",
+      "record_group_key": "caravan_buff_disp|24",
+      "field_path": "description",
+      "jp": "【料理】移動系カテゴリーの料理が食べられなくなる",
+      "source_sha256": "03af11ad3658b9a994e9540ff35f5b71d3df57fd096aabc5ca7e0a2af5807a0e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 24
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4da45ff17f486353749fd569594704044ebcb160a203db3c6801fea3bb59b3f",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=25",
+      "record_group_key": "caravan_buff_disp|25",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が必ず「3」になる",
+      "source_sha256": "ab86e67144ee8fe611ab102883ff9f2d7854640c9efc751b8166ab73ec4d20c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 25
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c06a40ff8457f635918b3ae0aff9db05510a9fca0161f909c9de1813c838a9cd",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=26",
+      "record_group_key": "caravan_buff_disp|26",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が必ず「8」になる",
+      "source_sha256": "d6de6f4853e083f6e437ba0f1530950d01bbc2e05a4c6d6dc9d30dae334c9075",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 26
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f5f503cb34d10c59c4de7a8246f506798007b5ff89a87eac7441dc24349fa2a8",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=27",
+      "record_group_key": "caravan_buff_disp|27",
+      "field_path": "description",
+      "jp": "【イベント】次のターン数のカウントをスキップする",
+      "source_sha256": "d8eca9b0e24ea9055a88a99d1ae45470d036ea4ac254e1407da34990c3d382ca",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 27
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7e23f464bda94c9df88b5426a1e4bd6193319c17ba022294b64139f2f130a67",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=31",
+      "record_group_key": "caravan_buff_disp|31",
+      "field_path": "description",
+      "jp": "【料理】移動時にトレジャーマスをスキップできる",
+      "source_sha256": "cb249b94e1db94b616c585b6f34e5dbd4e02527a2b4fdcd0ca4f456b59880e4a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 31
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28f7bb9a61a0402a28b9f47973f4ae6ab624b05a7de0774ebee891ba66460a40",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=32",
+      "record_group_key": "caravan_buff_disp|32",
+      "field_path": "description",
+      "jp": "【料理】ダイスの「5と6」の\n目が出る確率が3倍になる",
+      "source_sha256": "92ee61b641717e2e0f2d670e4088951f2b5d368f105681345c37ab9b66ae9df5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 32
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ff005a86ca691540d2147266d2ae7e7318855ecb2dbdc106a42b9fd754d1922",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=33",
+      "record_group_key": "caravan_buff_disp|33",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が1ターン目は必ず「6」に、2ターン目は必ず「3」になる",
+      "source_sha256": "9644e559e008dce350ee78dfc0bb8a979b238060c471aa2ee980c9c1cc30751f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 33
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a468c6a8313640433685385c6552ce56008eb19aec73e9eea23bd6bc40732c53",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=34",
+      "record_group_key": "caravan_buff_disp|34",
+      "field_path": "description",
+      "jp": "【料理】次回移動時に3マス分多く進める",
+      "source_sha256": "54ba8229c86268230cc56576e371b81a9a16ee1b49c62bb7a91de0d9eca22a9a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 34
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e5e4cbaf41afebe4b80a830701806acc60dda4fec79763a28808f163e2a2cd64",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=35",
+      "record_group_key": "caravan_buff_disp|35",
+      "field_path": "description",
+      "jp": "【料理】移動時に「マイルマス」「トレジャーマス」をスキップできる",
+      "source_sha256": "175896bf84739044c7375f2f13c325b5f861942367008a3c5d6ee9fbfc9ec0d1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 35
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b78009fcaf4b29b2128cf95e1eb6e5b8dc39a14b718e2099693af25ab7dc4804",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=36",
+      "record_group_key": "caravan_buff_disp|36",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が必ず「5」になる",
+      "source_sha256": "547a27b23518a96af8d18cd34eba06e0efc1d97513c59eee4856698135ea4787",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 36
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "234900e8b9d6266920a788c4fa48cb232f4e90fb80b49e95d3b27b7d86b81e59",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=37",
+      "record_group_key": "caravan_buff_disp|37",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が\n「1・2」のみになる",
+      "source_sha256": "da6e97eab596eb9974328ff146f9d37a4156f1a5811e0d172c70887ed5c9bf70",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 37
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3531b856a03732338d783e1899434f4237e284acd4741d83f4bd8bdc5d692133",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=38",
+      "record_group_key": "caravan_buff_disp|38",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が必ず「2」になる",
+      "source_sha256": "30530e37493296247d0d1ee542038cbef1134914051b99bca8bded2c89b05b0f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 38
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3838541192a1294f46a725f40437406907cd4d9039640067ff02dbdc39812134",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=41",
+      "record_group_key": "caravan_buff_disp|41",
+      "field_path": "description",
+      "jp": "【料理】「マイルマス」を「トレジャーマス」に変化させる",
+      "source_sha256": "45b8dfd3ad1451ba4f1e41361f519da6caed748f9390436ec7a8698ee1295907",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 41
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e26ae5bb81948d626a6033ca9bd6b7ec473edf4698476832d2cd49635bbdd5e",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=42",
+      "record_group_key": "caravan_buff_disp|42",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が\n「1・6・6・6・8・8」になる",
+      "source_sha256": "942f50853616a256bfe9e78de4d9837e2fa6495a696cf96f0bfba6067c9f7b6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 42
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2802daac195d767c1820ead03374d57120ae81f5cf6e67a988d829175953f903",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=43",
+      "record_group_key": "caravan_buff_disp|43",
+      "field_path": "description",
+      "jp": "【料理】移動時に料理マスをスキップできる",
+      "source_sha256": "524a441bb85cab28863f13bcbe7678741af9ef3e772eb884eccb70480775ad32",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 43
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff013e67629e9d70e334ee565316e64a0f4dd8ca73edfe7b5cbecd2df1eba401",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=45",
+      "record_group_key": "caravan_buff_disp|45",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が1ターン目は必ず「12」に、2・3ターン目は必ず「1」になる",
+      "source_sha256": "323a71827ac3c1b8c555f4bda8f4b5c7aa36b4bde14fede625e3440ab8f70c72",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 45
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de45b366f84b4014e76f4dfff298b480c48344d945d0e7e6858efbd55244e2e3",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=48",
+      "record_group_key": "caravan_buff_disp|48",
+      "field_path": "description",
+      "jp": "【料理】「マイルマス」を「ショップマス」に変化させる",
+      "source_sha256": "073eff64aff224d60572f1613294f495affad4a6f78e6b203bfc52900a4bd9d7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 48
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e31620d4b8da4d21fd0e194b38bcf9c2c7592ee1fb947e84f8a514429ee2b3e2",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=50",
+      "record_group_key": "caravan_buff_disp|50",
+      "field_path": "description",
+      "jp": "【料理】ダイスの目が1ターン目は必ず「7」に、2ターン目は必ず「2」になる",
+      "source_sha256": "815d25d46b0f6186b78280197b29e6eb3770b203e7e44d332f861c8bd0e2c7c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 50
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a388353b3a9994d38ae682426e6dcb399f22aae7c385014cb741b2fe9ae8e60",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=55",
+      "record_group_key": "caravan_buff_disp|55",
+      "field_path": "description",
+      "jp": "【料理】移動時に「ショップマス」「ミニゲームマス」「イベントマス」をスキップできる",
+      "source_sha256": "02b97395a1e7a9ef131d376825070e881daddcb024198ae9ed7cc083b65dd949",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 55
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c926aae8e79a9af99d0d6ec586082245050749d49c5f05a29c795f7b2b9ecbf",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1001",
+      "record_group_key": "caravan_buddy|1001",
+      "field_path": "name",
+      "jp": "ライラエル",
+      "source_sha256": "b50a0acb3edfdda9e3f397fe059ec7edd75b0c880617b7c89cbed522bf799bd3",
+      "linked_entry_count": 22,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1001,
+        "unit_id": 126501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97fb2a18c625fcd7c0881ff8a90df1eec5fe017b0f94997b36112bb522c4c18d",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1001",
+      "record_group_key": "caravan_buddy|1001",
+      "field_path": "description",
+      "jp": "最大50％割引確定のショップを開く（1品100％割引あり）",
+      "source_sha256": "2ab6064a5b24d9ecf1546afb93859f39ef169ae3f8e895c497a7dd25ab143d78",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1001,
+        "unit_id": 126501,
+        "name": "ライラエル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1963b56ec8f0bbcea0c04405dd41d507986b8dce32fc6739f7e0b5e29453bff9",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=1001",
+      "record_group_key": "caravan_buff_disp|1001",
+      "field_path": "description",
+      "jp": "最大ｎマイルを入手する",
+      "source_sha256": "c9c3c73bf3b547efde80541fa4429082caad78ca77473fec448be6e9eaeadf6a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d91483575911cf168d57c57db295442fa0a26c25e53a768e5c270c6d6a742eee",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1002",
+      "record_group_key": "caravan_buddy|1002",
+      "field_path": "name",
+      "jp": "モニカ",
+      "source_sha256": "0970dc4593d4dd5e3ea1da6c0eb85f406f74742f9ccdad8949a2a8bd0d058697",
+      "linked_entry_count": 32,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1002,
+        "unit_id": 105301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "030c3ba4ca8768f8f7eb789baacbdd7fe9b1ca60dc6d91c9c558ff78d58b340c",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1002",
+      "record_group_key": "caravan_buddy|1002",
+      "field_path": "description",
+      "jp": "最大1000マイルを入手する",
+      "source_sha256": "44a1bd8752e6516a490e8dcc0cd36a2a58fb8949d168260d49f1d54253a0ded2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1002,
+        "unit_id": 105301,
+        "name": "モニカ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50f480d18a1a300fed490eada40d3954fc1d203e72d3d74a1feb43e991a2f70c",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=1002",
+      "record_group_key": "caravan_buff_disp|1002",
+      "field_path": "description",
+      "jp": "ダイスを1回振りなおせる",
+      "source_sha256": "2f23d012608c0667453a1ebd51af7f7f4c83a84238d25d04529bfe68ea84df34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ameth_123001_p01_g0003_2d90bbfaa4f2",
+  "generation_id": "g0003",
+  "binding_sha256": "2d90bbfaa4f2c2f46445ddcdb0462bfa50f8a2fe863b58989ccdbdc086ffc6d5",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 123001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1d0429ddc521180cf46d6380d109fee061c05aad1f55e8467a0fb5e23634c6b4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1230001",
+      "record_group_key": "skill_data|skill_id=1230001",
+      "field_path": "name",
+      "jp": "フィオレ・フェリチータ",
+      "source_sha256": "68a90d561c9dfc64b9c1fded5e54e23d92620e5a74557c050c1d938cdf46a5b3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1230001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アメス",
+        "unit_name_en": "Ameth",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9319a26c905529849450faabba13044adc84bafbcf59afbe6eff8572e644a669",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1230001",
+      "record_group_key": "skill_data|skill_id=1230001",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法防御力を大アップさせ、継続ＨＰ回復状態を付与し、物理/魔法無効バリアを展開する。",
+      "source_sha256": "b4d159e9b14633bdcc26f54ba2af9d4364a734f56fa1469550c86aa94eba9b7f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1230001,
+        "name": "フィオレ・フェリチータ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アメス",
+        "unit_name_en": "Ameth",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13afb0ac01f12d0ad54edd82168936fab190757ae4a35313675a400b0f27966e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1230002",
+      "record_group_key": "skill_data|skill_id=1230002",
+      "field_path": "name",
+      "jp": "ルーチェ・クラティーヴァ",
+      "source_sha256": "5d27d4b5f8fcc3a60566962b3898c0cd4fc475a865ed1aa92a0f327acd7f6271",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1230002,
+        "skill_type": 0,
+        "skill_cast_time": 1.04,
+        "unit_name_jp": "アメス",
+        "unit_name_en": "Ameth",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "109462da67030d9d9c6575b58f54f831bdeba62689c1544f1ec4fa7ab7489fe3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1230002",
+      "record_group_key": "skill_data|skill_id=1230002",
+      "field_path": "description",
+      "jp": "最もＨＰが低い味方のＨＰを中回復させ、物理・魔法ダメージカット効果を付与する。",
+      "source_sha256": "49883dbe5fce7c5f951d61363e7b7da8ab27acc81639f0621e4c42da20207fe8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1230002,
+        "name": "ルーチェ・クラティーヴァ",
+        "skill_type": 0,
+        "skill_cast_time": 1.04,
+        "skill_area_width": 0,
+        "unit_name_jp": "アメス",
+        "unit_name_en": "Ameth",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a87d479c0a3bb1635ed7116a93121fa2b98fd0b3cf9e1070a464d8182693e9d7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1230003",
+      "record_group_key": "skill_data|skill_id=1230003",
+      "field_path": "name",
+      "jp": "トーレ・スプレデンテ",
+      "source_sha256": "200cca5ac239732a98f47198476237fc045a064722ab47d2589c5ba0ba65bc79",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1230003,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "アメス",
+        "unit_name_en": "Ameth",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b0b404faefe4b798814728b72091ee87b2145aee3d7a8f070e7bd1bdd5bf930",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1230003",
+      "record_group_key": "skill_data|skill_id=1230003",
+      "field_path": "description",
+      "jp": "バリア展開中の味方の物理・魔法攻撃力を極大アップ、ＴＰを中回復させる。自分の魔法攻撃力に応じて、物理・魔法攻撃力のアップ量が最大５倍まで増加する。",
+      "source_sha256": "b2ac6b216c6caf4f014b271a6d6ee5e092f7f3f9fa77a2e8ba2635c028c21af8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1230003,
+        "name": "トーレ・スプレデンテ",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "アメス",
+        "unit_name_en": "Ameth",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53ff15843bffbf70b45dc01037488e1a0d03733a2c86ca9d78dc537cdce254c6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1230101",
+      "record_group_key": "skill_data|skill_id=1230101",
+      "field_path": "name",
+      "jp": "スクデット",
+      "source_sha256": "9511286ebe11f4133e3ec386ee54c344075d46e4f5745d17da9d5e6b505d670a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1230101,
+        "skill_type": 0,
+        "skill_cast_time": 2.04,
+        "unit_name_jp": "アメス",
+        "unit_name_en": "Ameth",
+        "skill_slots": [
+          "sp_skill_1"
+        ],
+        "sibling_en": {
+          "description": "Slightly increases all allies' Physical Defense and Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a584407a8e27edb7e5bfdcf9bf5a685f2f166b0c514f050e5b51e8d91379bc2c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1230501",
+      "record_group_key": "skill_data|skill_id=1230501",
+      "field_path": "name",
+      "jp": "リファーレピウマ",
+      "source_sha256": "484c79bc953460aa0499be67bf938b702ba1bdc9f59386585e41a3cc1f4c50ef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1230501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アメス",
+        "unit_name_en": "Ameth",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5e27c8f232608c94ae283d38df69f5392d8cc5a1886ff5480bb68a570d57c43",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1230511",
+      "record_group_key": "skill_data|skill_id=1230511",
+      "field_path": "name",
+      "jp": "リファーレピウマ+",
+      "source_sha256": "815444e0315b264cdc865f7043345f701bfab065fc14e103d43ae559a90893ea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1230511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アメス",
+        "unit_name_en": "Ameth",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

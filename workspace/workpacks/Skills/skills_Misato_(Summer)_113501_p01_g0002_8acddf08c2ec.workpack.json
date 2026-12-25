@@ -1,0 +1,314 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Misato_(Summer)_113501_p01_g0002_8acddf08c2ec",
+  "generation_id": "g0002",
+  "binding_sha256": "8acddf08c2ecd7a72e6551ea03c018ceb3acf3a9f1733f9c410939d06fc8f455",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 113501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "e501870e826063538a522bfa56d4e89c8c8f9d8bc6f77b8a2c3cc6ccdb1a262d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1135001",
+      "record_group_key": "skill_data|skill_id=1135001",
+      "field_path": "name",
+      "jp": "サマーゴッデスコーチング",
+      "source_sha256": "081b3cf17a67cb93ca60b7a9deebd9fd6afbe2300d2600ae7dcc05ac1d277071",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1135001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミサト（サマー）",
+        "unit_name_en": "Misato (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28070f9bc7035b80490440974e9b003ff82a0ef687fa3139be3ee2d9e5f4588e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1135001",
+      "record_group_key": "skill_data|skill_id=1135001",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方に魔法無効バリアを展開し、魔法攻撃を行う味方に物理無効バリアを展開する。",
+      "source_sha256": "cadccc68aaef133f1514578d53c535d25c74d474f0e9d47e53bf75650814448b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1135001,
+        "name": "サマーゴッデスコーチング",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサト（サマー）",
+        "unit_name_en": "Misato (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c6ff3d48152fa5e3992c2f08172a56e43189a42656b8e708c145e90e619b7ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1135002",
+      "record_group_key": "skill_data|skill_id=1135002",
+      "field_path": "name",
+      "jp": "ヒーリングドリンク",
+      "source_sha256": "46f922ecb7e06f3f684f741f1adf7f64e67298a9ff00001f1a4d4665371540b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1135002,
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "unit_name_jp": "ミサト（サマー）",
+        "unit_name_en": "Misato (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f0088d17e7ac67c8a2be605bba32ecd7887b0f54d62c14068fb6fb8cca27ece",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1135002",
+      "record_group_key": "skill_data|skill_id=1135002",
+      "field_path": "description",
+      "jp": "最も前の味方の魔法防御力を大アップさせ、継続ＨＰ回復状態を付与する。",
+      "source_sha256": "af1d88b4779abebd5bf89179c4e2be730d371662167de3f1c50df456a15578c9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1135002,
+        "name": "ヒーリングドリンク",
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサト（サマー）",
+        "unit_name_en": "Misato (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ac49d90fc80404ec119f42d02764db0ca9feba485fceb8aa0cc9aad38c12abd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1135003",
+      "record_group_key": "skill_data|skill_id=1135003",
+      "field_path": "name",
+      "jp": "アドバイスエール",
+      "source_sha256": "1956ff4688f79867485f664ffe6b4a19a5707b0027c38c88a26843bafa5cb3e6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1135003,
+        "skill_type": 1,
+        "skill_cast_time": 0.94,
+        "unit_name_jp": "ミサト（サマー）",
+        "unit_name_en": "Misato (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f0ee478f94a0682310c39870684755ae158f630ba5f6d531b63fc96aeee106a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1135003",
+      "record_group_key": "skill_data|skill_id=1135003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力と魔法防御力を中アップさせる。",
+      "source_sha256": "3960d769905a48cc05c1d123b970258d9742d9822c0b60d7cc4d23711d539b4d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1135003,
+        "name": "アドバイスエール",
+        "skill_type": 1,
+        "skill_cast_time": 0.94,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサト（サマー）",
+        "unit_name_en": "Misato (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd8a7ab57f39f9dcbfb72a5c2726654864845eda3569d617fcffd2e472dabb0b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1135012",
+      "record_group_key": "skill_data|skill_id=1135012",
+      "field_path": "name",
+      "jp": "ヒーリングドリンク+",
+      "source_sha256": "e76751449b0f9ff6df05bc20fda2d66deceec87d873c2ee92da18fef606d7f19",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1135012,
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "unit_name_jp": "ミサト（サマー）",
+        "unit_name_en": "Misato (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "557c08123a86a5baa44c78d1b146d64d9c368aa90bd37a4a6c120d022fe81633",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1135012",
+      "record_group_key": "skill_data|skill_id=1135012",
+      "field_path": "description",
+      "jp": "最も前の味方の魔法防御力を大アップさせ、継続ＨＰ回復状態を付与する。対象が物理攻撃を行う場合、さらに追加で魔法防御力を大アップさせ、魔法攻撃を行う場合、物理防御力を大アップさせる。",
+      "source_sha256": "93d3d426094551710b0a383f087c4db6363d45e51de96a2878346d428fa5f23d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1135012,
+        "name": "ヒーリングドリンク+",
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサト（サマー）",
+        "unit_name_en": "Misato (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "37fc40f2fe49b8feb78fd99c497c561a33956fd7d8a5c855d797c64eef37ffa4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1135501",
+      "record_group_key": "skill_data|skill_id=1135501",
+      "field_path": "name",
+      "jp": "サマーガイダンス",
+      "source_sha256": "55453591bd2db3e4106a0a6c33bdc7498ee06c11cf42953e39c3d4b39a8e7a42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1135501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミサト（サマー）",
+        "unit_name_en": "Misato (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84f197dbe0c2d203543e547feb3d24a40adc2b1183c1a99eff614e3e7fa8d554",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1135511",
+      "record_group_key": "skill_data|skill_id=1135511",
+      "field_path": "name",
+      "jp": "サマーガイダンス+",
+      "source_sha256": "9b3495e03d2190e7aa4a961c6b8f4b63b5e2feb03544ee108df4c5cb76a129dc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1135511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミサト（サマー）",
+        "unit_name_en": "Misato (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f7753f2928b2b5df48ff3dd6306c6f8efe514f4c35ca8b88297b181fb9fe5f1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1135511",
+      "record_group_key": "skill_data|skill_id=1135511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の魔法防御力を中アップ、魔法攻撃力を小アップする。",
+      "source_sha256": "febc57cd05f6d56ad3811211dbf879934ef7e527a9aaa31d8848f114b79b1f20",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1135511,
+        "name": "サマーガイダンス+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサト（サマー）",
+        "unit_name_en": "Misato (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rem_(Summer)_132101_p01_g0003_c836361f8751",
+  "generation_id": "g0003",
+  "binding_sha256": "c836361f875195a79857306813267ed612d434a2118466c97c9c3d34a4e5d74f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 132101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "20f7a47a7b7dde71695709b508985fc6679e13f4df6ebd4563e7ad9316b3d618",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321001",
+      "record_group_key": "skill_data|skill_id=1321001",
+      "field_path": "name",
+      "jp": "納涼 アル・ヒューマ",
+      "source_sha256": "71834e841b27896390b4320dd14d5ad46ad460c7a3c312f8c190f648f4f2ece0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca9265978414957472f67ecc403698396206de947195cb99e1be44b02d4e06b1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321001",
+      "record_group_key": "skill_data|skill_id=1321001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分に【狂騒】（上限５）を１個付与する。鬼化していない場合、さらに自分の物理攻撃力と物理・魔法防御力を特大アップ、ＨＰ吸収を大アップし、鬼化する。",
+      "source_sha256": "74586f11c6e78cf8b5e06c03ee16542f16cf078ed308fc7f057c48afb76687ad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321001,
+        "name": "納涼 アル・ヒューマ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "42839f1abe6dc23099c3b4a53e8e0037a135c6ff14118433fba48a587f78ae66",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321002",
+      "record_group_key": "skill_data|skill_id=1321002",
+      "field_path": "name",
+      "jp": "ビーチサイドスター",
+      "source_sha256": "dc59e798586d06dde8ad841b6f6b0699a695ccca66a552f1ac138cca75f4c8b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "description": "Deals large physical damage to 1 enemy in front and greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04962e90e10366b962e9b91bc838f5ac4a83c4cc72f7ec79de4305f10fe7abce",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321003",
+      "record_group_key": "skill_data|skill_id=1321003",
+      "field_path": "name",
+      "jp": "水際の癒し",
+      "source_sha256": "ab4b88da9038a1c3cde84a510e0213af7fc97c91492d8ee4c4478b899d4bd844",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "description": "Moderately restores the HP of the ally with the lowest HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b249026ea9cf522f433732f9567d65466780e1adcd8d3fe0ee3f543e8a12b153",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321012",
+      "record_group_key": "skill_data|skill_id=1321012",
+      "field_path": "name",
+      "jp": "ビーチサイドスター+",
+      "source_sha256": "c8fc4cf4d3e5e515e8917ccecc5d334dd2bd66132ac3855dd490b975243607c8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2db06c65f117c78d7bba854d81c4a0455ae196b27952a9a448ea669fcd7da58c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321012",
+      "record_group_key": "skill_data|skill_id=1321012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分の物理攻撃力を大アップする。",
+      "source_sha256": "e6fe0435c0219cda5e52c54fd3b8681048157bcd47e6b0c17959027b77bad8b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321012,
+        "name": "ビーチサイドスター+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ebf7234e2d3cc597aa3d297804bb02a4be8864af6fa156cfea0220bc4488b582",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321100",
+      "record_group_key": "skill_data|skill_id=1321100",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分に【狂騒】を１個付与する。",
+      "source_sha256": "8e9266ac982fc6a0de286cb535ddc3c3c6e6765a58ac75dd06a1734d4cd2da72",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321100,
+        "name": "納涼 アル・ヒューマ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "sp_union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2837409d675371387105c430623121f0505bee7ee5a0cbd28b3d4ca1b4e36b56",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321101",
+      "record_group_key": "skill_data|skill_id=1321101",
+      "field_path": "name",
+      "jp": "逆巻く鉄球",
+      "source_sha256": "e9e942a85fb4d2eb6e1857cc336f96e5c8d7edda7871f5b5464b3ef7e7ec4489",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a5ebd44ef2876e27c3a1764f8ab805e999e3dbfdebbe826e1960abe1cfaca6b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321101",
+      "record_group_key": "skill_data|skill_id=1321101",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分のＴＰを中回復する。自分以外の味方に最大ＨＰに応じた物理割合ダメージを与える。【狂騒】の数に応じて、ダメージが増加する。このスキルによる味方へのダメージでは味方のＴＰは回復しない。",
+      "source_sha256": "cd8fd9d244ae02ac6d3802b8f1e9f5382e5e4f82d66ac947edab5901361986c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321101,
+        "name": "逆巻く鉄球",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9aac5264dff61dcd45ab369aeec289990d98594364c4499fbc42c6a26d877604",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321102",
+      "record_group_key": "skill_data|skill_id=1321102",
+      "field_path": "name",
+      "jp": "ブレイジングフリーズ",
+      "source_sha256": "97df5ed505e0b220b68d72f140306549a938c58b876010d771a6537172dfa032",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321102,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e896a597f1fa71cf68b108fcca79e81902f550582e7df91f7c0b9ce26f1fff40",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321102",
+      "record_group_key": "skill_data|skill_id=1321102",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分のＨＰを中回復する。自分以外の味方に最大ＨＰに応じた物理割合ダメージを与える。【狂騒】の数に応じて、ダメージが増加する。このスキルによる味方へのダメージでは味方のＴＰは回復しない。",
+      "source_sha256": "5649e3d9887d58d8f5d8f632e5a87b27acbaaf81ee18bcd1e37140067640e3bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321102,
+        "name": "ブレイジングフリーズ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b1573cdae6d0e91b6b4b9473e0b2a1c737806b0dd43478e2ce49219e2973d31",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321111",
+      "record_group_key": "skill_data|skill_id=1321111",
+      "field_path": "name",
+      "jp": "逆巻く鉄球+",
+      "source_sha256": "ce6cac118ed3dec6bf7287fac3f92ae6eab67940e33ba362121f2437bf20bf7a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321111,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dbaf2e0bd800cfdfda50a033d8d94810245ed9c4d06de2971714bdcf1c105fab",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321111",
+      "record_group_key": "skill_data|skill_id=1321111",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを２回与え、物理防御力を小ダウンさせ、自分のＴＰを中回復する。自分以外の味方に最大ＨＰに応じた物理割合ダメージを与える。【狂騒】の数に応じて、ダメージが増加する。このスキルによる味方へのダメージでは味方のＴＰは回復しない。",
+      "source_sha256": "72a6bbd841bb27eea7b0b00826f8209802edd95bb6c408abc2216ccc17d034a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321111,
+        "name": "逆巻く鉄球+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e1890983286fcc652dec04fb8bcb489c1bff53a3b90d8ba1fbacb9f943b96e4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321501",
+      "record_group_key": "skill_data|skill_id=1321501",
+      "field_path": "name",
+      "jp": "夏まっ盛りです！",
+      "source_sha256": "43f511d3fb44bc6cadcf97534b35a3bcb902c85c07acd3f4b25ff1061566459a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed005643e8ed069039cb060d03f68b2ea8ed05d379d88921812b1deca54cd192",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1321511",
+      "record_group_key": "skill_data|skill_id=1321511",
+      "field_path": "name",
+      "jp": "夏まっ盛りです！+",
+      "source_sha256": "19de8e7165f474b8aa177fdb983d4d7076cc0cd5b2880f269447460ad18674e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1321511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レム（サマー）",
+        "unit_name_en": "Rem (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

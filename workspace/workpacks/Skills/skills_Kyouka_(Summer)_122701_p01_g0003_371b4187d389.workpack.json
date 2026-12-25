@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kyouka_(Summer)_122701_p01_g0003_371b4187d389",
+  "generation_id": "g0003",
+  "binding_sha256": "371b4187d3894feeac7197d3a924e05ee3b09a8eb5738a38fea0a52b844d18fc",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 122701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "e56063a1a103175ef823b3e176d1187d315792fcdf166aab154ed06f91e2ce70",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1227001",
+      "record_group_key": "skill_data|skill_id=1227001",
+      "field_path": "name",
+      "jp": "サマーアクアフロック",
+      "source_sha256": "8904565da14f0c73245cdf9f71140cf0b9cf9bb2b6d087d78d7b3ba8a6850833",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1227001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キョウカ（サマー）",
+        "unit_name_en": "Kyouka (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae10af4651a0c45b70b4efa1104b2ffbf526962f6488772d3250a0016a74b712",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1227001",
+      "record_group_key": "skill_data|skill_id=1227001",
+      "field_path": "description",
+      "jp": "ランダムな敵に魔法中ダメージを与える。これを３回行う。対象の【バタフライシール】の数に応じて、ダメージが増加する。",
+      "source_sha256": "5620dca252d20498fb05751ddee4dcdc7525e33a89b7c6768d841ad58d63633c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1227001,
+        "name": "サマーアクアフロック",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ（サマー）",
+        "unit_name_en": "Kyouka (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fedf0e0ea05384a2b442988fcd60263ccb7ab5a9c919dd49dbb51d7134d63683",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1227002",
+      "record_group_key": "skill_data|skill_id=1227002",
+      "field_path": "name",
+      "jp": "アクアクレスト",
+      "source_sha256": "cb374300daa7d5a1064db5b77889b00d0b8b005cf7b6036b13aaf89910e6e789",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1227002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "キョウカ（サマー）",
+        "unit_name_en": "Kyouka (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "93617c7fddfedf16054bca27acfc449e560fc71154d45a927e55b390266017b2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1227002",
+      "record_group_key": "skill_data|skill_id=1227002",
+      "field_path": "description",
+      "jp": "ランダムな敵に魔法小ダメージを与え、魔法防御力を小ダウンさせる。これを２回行う。対象の【バタフライシール】の数に応じて、ダメージが増加する。",
+      "source_sha256": "b18dffd261f64b4dccf8d79727c9558af9b55b58d4e4f5d676207b7c8730fdc2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1227002,
+        "name": "アクアクレスト",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ（サマー）",
+        "unit_name_en": "Kyouka (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b16c570c49b9bf77cc259eeab52117d1ae7e9092820133db77535d2a7a29276",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1227003",
+      "record_group_key": "skill_data|skill_id=1227003",
+      "field_path": "name",
+      "jp": "アクアウィング",
+      "source_sha256": "a42004e528dc5d655fdd2e540d40cda849c2fa429c078bf622927df460223961",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1227003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "キョウカ（サマー）",
+        "unit_name_en": "Kyouka (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d2679197885b4bdc903fc602f702a54dd633ec42bb574304c14a937a5c9c146",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1227003",
+      "record_group_key": "skill_data|skill_id=1227003",
+      "field_path": "description",
+      "jp": "ランダムな敵に魔法小ダメージを与える。これを３回行う。対象の【バタフライシール】の数に応じて、ダメージが増加する。",
+      "source_sha256": "5ef10927ccdd727b37f3175f0451abd35d1800fc332c0253763a169de52bebfb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1227003,
+        "name": "アクアウィング",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ（サマー）",
+        "unit_name_en": "Kyouka (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb017fc067350ff04dee75608e3f7a255499869a4d3b47aff3aeb774835275a7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1227012",
+      "record_group_key": "skill_data|skill_id=1227012",
+      "field_path": "name",
+      "jp": "アクアクレスト+",
+      "source_sha256": "3abda87d97c4e69a878e55570277be9268b7906fe369f613d504bc1ca03d75b3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1227012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "キョウカ（サマー）",
+        "unit_name_en": "Kyouka (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c7113b71b43366f5f451fa51106911ad74582116585740275c099711a2019f6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1227012",
+      "record_group_key": "skill_data|skill_id=1227012",
+      "field_path": "description",
+      "jp": "ランダムな敵に魔法小ダメージを与え、魔法防御力を小ダウンさせる。これを２回行う。対象の【バタフライシール】の数に応じて、ダメージが増加する。自分の魔法攻撃力を大アップする。",
+      "source_sha256": "c9c03d4a1e019e7b8401a97e01781189f728323c10e8f666943796fce92209df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1227012,
+        "name": "アクアクレスト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ（サマー）",
+        "unit_name_en": "Kyouka (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "415c2c52da810590c216de7454e3ee0758b10162011bf1c9a8710280c55ff058",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1227101",
+      "record_group_key": "skill_data|skill_id=1227101",
+      "field_path": "name",
+      "jp": "サマーブースト",
+      "source_sha256": "545294baa44ba1a8726d9c6084aede358133fa3ade8c0f17e75b7740b50f2b1c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1227101,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キョウカ（サマー）",
+        "unit_name_en": "Kyouka (Summer)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7b35d021b828a9502ebe5c2ab5f6b3d55b3a704959efc238c0ce55960149b0bd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1227101",
+      "record_group_key": "skill_data|skill_id=1227101",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力を大アップし、自分の攻撃が敵に当たるたびに、敵に【バタフライシール】（上限30）を１個付与する状態になる。",
+      "source_sha256": "7d5eee5a18106e68a332c90bdd8c50f6da19f970d3e54275d05404569cdb4f7b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1227101,
+        "name": "サマーブースト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ（サマー）",
+        "unit_name_en": "Kyouka (Summer)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2a617befc77a61b7b6f2bbc9f8f8e94962f57004a48c94b4606d928a64662ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1227501",
+      "record_group_key": "skill_data|skill_id=1227501",
+      "field_path": "name",
+      "jp": "サマーリトルブレイブ",
+      "source_sha256": "145f1e71ac17357d71cccf5cf082023012dda4555680d237f2448e6d1e3eae5a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1227501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キョウカ（サマー）",
+        "unit_name_en": "Kyouka (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc5f139382bbd24584a01cfbc1c1812eee7b9f189cabb704dab53b051838d2a1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1227511",
+      "record_group_key": "skill_data|skill_id=1227511",
+      "field_path": "name",
+      "jp": "サマーリトルブレイブ+",
+      "source_sha256": "872a3ab5032589ad0921dab7b4785a668889df0a2096169aec083dec26c83ae4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1227511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キョウカ（サマー）",
+        "unit_name_en": "Kyouka (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

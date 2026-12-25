@@ -1,0 +1,215 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kokkoro_(Princess)_180501_p01_g0003_f7a42c2b0f57",
+  "generation_id": "g0003",
+  "binding_sha256": "f7a42c2b0f5754ee55ec2e502c3e637d0b079b765e65169130d76c36892afdd3",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 180501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a8c8cf4193ee9607b41ac00ecab7b3fdf109742b88ba54c8c2dcfc7a1ee6e3fc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1805001",
+      "record_group_key": "skill_data|skill_id=1805001",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のＨＰを小回復、ＴＰ上昇を小アップさせるフィールドを展開する。味方全体の物理・魔法クリティカルダメージを小アップさせ、敵全体の物理・魔法防御力を小ダウンさせる。",
+      "source_sha256": "f877eb61d1c1a70587b7042bd12c9d7c67836a091f7135f77ba0b189949c9154",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1805001,
+        "name": "オーロラ・サンクチュアリ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（プリンセス）",
+        "unit_name_en": "Kokkoro (Princess)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82cc1e90fec5e462090ee86565561f147442bf4f848507e6fb19874d2d29fdbd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1805002",
+      "record_group_key": "skill_data|skill_id=1805002",
+      "field_path": "name",
+      "jp": "エアロヒーリング",
+      "source_sha256": "99bd14be9e37628c60c74c44e21a1fc88edd11ef5c8807352ac3cee1d7ed0024",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1805002,
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "unit_name_jp": "コッコロ（プリンセス）",
+        "unit_name_en": "Kokkoro (Princess)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1fd5d0efd5c9d491fea774577799b7675183d2af9e4ccfd2f5495beaf430e5b9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1805002",
+      "record_group_key": "skill_data|skill_id=1805002",
+      "field_path": "description",
+      "jp": "味方全体のＨＰを小回復させる。",
+      "source_sha256": "38e9daf4e1ef6637b5504cf93fc3ca576b8e0652bf4b3145078f1f8bc21b97c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1805002,
+        "name": "エアロヒーリング",
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（プリンセス）",
+        "unit_name_en": "Kokkoro (Princess)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89d63fb2becb52c6a818b3a9b0a9081cdd34c8b6c6562b2450aed61e6695bdf7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1805003",
+      "record_group_key": "skill_data|skill_id=1805003",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を大アップ、ＴＰを小回復させる。",
+      "source_sha256": "03d7e4be8786e022f19491abde6f60feedba5526ae0aaf1ae8fc0ecde412e435",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1805003,
+        "name": "ブライトアテンション",
+        "skill_type": 1,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（プリンセス）",
+        "unit_name_en": "Kokkoro (Princess)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f39a11f0a73dda5be85a703892dcdab355b1415992daae50cd49e900546eef38",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1805012",
+      "record_group_key": "skill_data|skill_id=1805012",
+      "field_path": "description",
+      "jp": "味方全体のＨＰを小回復、物理・魔法攻撃力を特大アップ、物理・魔法クリティカルを大アップ、物理・魔法クリティカルダメージを小アップさせる。",
+      "source_sha256": "47aaa102e85ad8bc90db8253fe3dbf010c213e9e28693d941c51e7f835683c05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1805012,
+        "name": "エアロヒーリング+",
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（プリンセス）",
+        "unit_name_en": "Kokkoro (Princess)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e1b506ee33522f94553710bfbca2c7fb9811ea586a00764714285978afc901ac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1805501",
+      "record_group_key": "skill_data|skill_id=1805501",
+      "field_path": "name",
+      "jp": "純白の天啓",
+      "source_sha256": "ccb705440428478db5ec0b5d6ac40d08e3ff1732edc210828dd2d43b24fd17c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1805501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "コッコロ（プリンセス）",
+        "unit_name_en": "Kokkoro (Princess)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac7f3abe1d068e0f3172facc8c0df713085f70eb244228b804b328a8b4708c74",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1805511",
+      "record_group_key": "skill_data|skill_id=1805511",
+      "field_path": "name",
+      "jp": "純白の天啓+",
+      "source_sha256": "886bc280ce70a081d73bad1fcbd4125a0bff3c286d2b7e46a4c7878173306f0b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1805511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "コッコロ（プリンセス）",
+        "unit_name_en": "Kokkoro (Princess)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

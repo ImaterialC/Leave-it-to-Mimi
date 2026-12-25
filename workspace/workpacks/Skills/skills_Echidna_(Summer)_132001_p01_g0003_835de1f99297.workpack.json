@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Echidna_(Summer)_132001_p01_g0003_835de1f99297",
+  "generation_id": "g0003",
+  "binding_sha256": "835de1f99297dc4cfc8acd74dfdbe60875fd9edf73e653f7b80acf9215237cc4",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 132001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "dbc8b6d276e80a58ba17a701487cac3e0a783c96a7ea19f98d1e9566ea20da4b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1320001",
+      "record_group_key": "skill_data|skill_id=1320001",
+      "field_path": "name",
+      "jp": "未知なる夏の果実",
+      "source_sha256": "8cefc829ba22716bea5bc007c4e1f9e3fac9027cb1b6307c10e1efe066e2f0e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1320001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エキドナ（サマー）",
+        "unit_name_en": "Echidna (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b52e969082703e60cda61d8a763c051c67d757471ac515f048bc55c224b2ad45",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1320001",
+      "record_group_key": "skill_data|skill_id=1320001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法防御力を一定値無視する魔法特大ダメージを２回与える。",
+      "source_sha256": "496274856144d64b635b5db5f33ca541ed3a0e61328d382a842c17190244a63f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1320001,
+        "name": "未知なる夏の果実",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "エキドナ（サマー）",
+        "unit_name_en": "Echidna (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fdd7bba14b60addda4b50be8d39c4fd2bb6cbfcb37cf30d8e32977ea8ec9b824",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1320002",
+      "record_group_key": "skill_data|skill_id=1320002",
+      "field_path": "name",
+      "jp": "君たちの可能性を見せてほしい",
+      "source_sha256": "c58f6f7631a56cda31366d1e48608992239265242e2f524748423d69aaf4b807",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1320002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "エキドナ（サマー）",
+        "unit_name_en": "Echidna (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f0ff8b7c56ce2b6c14093f89b2bba9079479b84adaaab4316fb2c0bdfec82fef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1320002",
+      "record_group_key": "skill_data|skill_id=1320002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力と魔法クリティカルを大アップ、魔法クリティカルダメージを小アップ、ＴＰを小回復させる。",
+      "source_sha256": "97d90403a4569fa94149f4f4da714cf427d89e3527554ad6ddd32d84ab5f5b90",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1320002,
+        "name": "君たちの可能性を見せてほしい",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "エキドナ（サマー）",
+        "unit_name_en": "Echidna (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b56aac39146b9c42bfcc826258b3a797f2ebfdc7fdf548ba256bebad1d2f993f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1320003",
+      "record_group_key": "skill_data|skill_id=1320003",
+      "field_path": "name",
+      "jp": "悪巧みだよ",
+      "source_sha256": "5ac48edee516934c589b0130c4c531ccc920c147ca7c0ee1aaa5547fb39045a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1320003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "エキドナ（サマー）",
+        "unit_name_en": "Echidna (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c3d7f771a0ce001525b80c56bb432c370863f53e1a4d64d5eb55b77b92d8183",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1320003",
+      "record_group_key": "skill_data|skill_id=1320003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "86a208f3b457f69e5454e894d84dcf3756fd6dcecda9668c3d42ebf4c06717fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1320003,
+        "name": "悪巧みだよ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "エキドナ（サマー）",
+        "unit_name_en": "Echidna (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d115e1d1f3a5dc3caacdd52086f140dcaa22a99d78e1d62849ae2da839f9929b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1320012",
+      "record_group_key": "skill_data|skill_id=1320012",
+      "field_path": "name",
+      "jp": "君たちの可能性を見せてほしい+",
+      "source_sha256": "b610d5099c2d6153c9aa1d53679792800aa758dead95a1263ffe0684284f0b53",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1320012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "エキドナ（サマー）",
+        "unit_name_en": "Echidna (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6bdfed0e42e8c9052b4c633f20a6d53fa6f68c433de08def208b97993d20f50",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1320012",
+      "record_group_key": "skill_data|skill_id=1320012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力と魔法クリティカルと行動速度を大アップ、魔法クリティカルダメージを小アップ、ＴＰを小回復させる。",
+      "source_sha256": "45e369445a314da8f5ccaad05487ba53f02dc165a05fd4e6b800918fc5806261",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1320012,
+        "name": "君たちの可能性を見せてほしい+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "エキドナ（サマー）",
+        "unit_name_en": "Echidna (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e7c17ac1ddeab6b4f286bd726dc937280deee9a1430da9da59887d9a498aceb4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1320101",
+      "record_group_key": "skill_data|skill_id=1320101",
+      "field_path": "name",
+      "jp": "魔女を安く見られては困るな",
+      "source_sha256": "434f09465dfab99d05e6728c87c7ff06a67abe1dae270052694e21dae3015237",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1320101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "エキドナ（サマー）",
+        "unit_name_en": "Echidna (Summer)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd755e91154f78406fbac880f12bd55d852a74611c313ba4eef3511a6b9b475a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1320101",
+      "record_group_key": "skill_data|skill_id=1320101",
+      "field_path": "description",
+      "jp": "ＨＰが０になった時に発動し、倒れずに自分のＨＰを大回復し、幻化状態にする。幻化状態中、自分が受けるダメージを50％軽減する。自分より前に味方がいない場合、幻化状態は解除される。このスキルはバトル中一度しか発動しない。",
+      "source_sha256": "f25aee13e79beb865c43b54246a7d915e5c54fbc0b924902803e87759cf0d10a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1320101,
+        "name": "魔女を安く見られては困るな",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "エキドナ（サマー）",
+        "unit_name_en": "Echidna (Summer)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b14759c9fa6f5bc8b717d64b4fff54a702e79df2f796be0968ef04d33b36b2b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1320501",
+      "record_group_key": "skill_data|skill_id=1320501",
+      "field_path": "name",
+      "jp": "知識欲の権化",
+      "source_sha256": "c092f7faa5328a824005565908bd1483a65513893c8204f0097b057e2a68cba5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1320501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エキドナ（サマー）",
+        "unit_name_en": "Echidna (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f1e7bc2dafe2f4bf4ba2dbfbb6d7017a2dd294ca4271f8fbbe0d10b2a0c7f53",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1320511",
+      "record_group_key": "skill_data|skill_id=1320511",
+      "field_path": "name",
+      "jp": "知識欲の権化+",
+      "source_sha256": "730472fe0fbdd46f4213cae064d3315abdb57a7e96749072e67c8d51abda122d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1320511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エキドナ（サマー）",
+        "unit_name_en": "Echidna (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

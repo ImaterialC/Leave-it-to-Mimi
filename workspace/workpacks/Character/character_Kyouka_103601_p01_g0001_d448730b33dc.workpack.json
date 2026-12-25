@@ -1,0 +1,76 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Kyouka_103601_p01_g0001_d448730b33dc",
+  "generation_id": "g0001",
+  "binding_sha256": "d448730b33dcc3ec921d30ab43c18239b35acfab0a368580b50fe135058a63d8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 103601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "204487c80a8d83233c59eb4795fa68d4dc3f4676c1a0447470a4f912e0b8683f",
+      "source_table": "unit_background",
+      "record_key": "unit_id=103601",
+      "record_group_key": "unit_background|unit_id=103601",
+      "field_path": "unit_name",
+      "jp": "氷川 鏡華",
+      "source_sha256": "f399a837dca3bbd5c52ffdb7c433fb26be0f03ca0b38dd210e6ded6bb158a8ff",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 103601,
+        "bg_id": 500140,
+        "unit_name_jp": "キョウカ",
+        "unit_name_en": "Kyouka",
+        "sibling_en": {
+          "bg_name": "Prano Plains"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51aa962136e24ecdc4c25cefe14986019efc0cdef846e52d961d39ead6fc3edc",
+      "source_table": "unit_data",
+      "record_key": "unit_id=103601",
+      "record_group_key": "unit_data|unit_id=103601",
+      "field_path": "comment",
+      "jp": "【魔法】後衛から強力な魔法で攻撃するちびっこ優等生。\nスキルで魔法攻撃力を瞬間的に高めた後に放つ\nユニオンバーストは威力抜群。",
+      "source_sha256": "2c3b44087a94ea773ad2859e6eb18b8e6179264ad9d819e062f6c26989629298",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 103601,
+        "unit_name": "キョウカ",
+        "atk_type": 2,
+        "rarity": 3,
+        "unit_name_jp": "キョウカ",
+        "unit_name_en": "Kyouka",
+        "sibling_en": {
+          "unit_name": "Kyouka"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

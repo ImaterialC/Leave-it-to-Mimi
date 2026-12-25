@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Tia_140301_p01_g0003_20f46de4cd36",
+  "generation_id": "g0003",
+  "binding_sha256": "20f46de4cd3653236d6f495867ba43fc6e922202ad7a5e00bced995a4a79b1ec",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 140301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "fd7225efd97e5587356071933e89eddc148a0e50b1ee20edaac7c7c28d1e34bf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1403001",
+      "record_group_key": "skill_data|skill_id=1403001",
+      "field_path": "name",
+      "jp": "レコグナイズ・リバース",
+      "source_sha256": "bf0a29b3504e71685cd7236982be21fffc9c2bd7a3fc28ea1c871d72fcc7f07e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1403001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ティア",
+        "unit_name_en": "Tia",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb2f8a0a8036f501e7f5098b17508bd4e0a22bb905352eaae2f9bfb40ce9e76a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1403001",
+      "record_group_key": "skill_data|skill_id=1403001",
+      "field_path": "description",
+      "jp": "敵全体の受ける物理・魔法ダメージを小アップ、物理・魔法防御力を小ダウンさせる。目の前の敵１キャラの弱体効果の種類の数に応じて、受ける物理・魔法ダメージのアップ量が最大５倍まで増加する。水属性の味方に【幻識痛】を付与する。【幻識痛】付与中は受ける特定のダメージの15％を継続ダメージに変換する。",
+      "source_sha256": "6bf046dbfa24b98f42d9c07894f28226900026cb2a953a584037aa0d96d696ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1403001,
+        "name": "レコグナイズ・リバース",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ティア",
+        "unit_name_en": "Tia",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d19cd3eda80ba675f6337d8b22d151bc920418c4a443d537df33528fc17d87f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1403002",
+      "record_group_key": "skill_data|skill_id=1403002",
+      "field_path": "name",
+      "jp": "オーバークロック",
+      "source_sha256": "cb321566bcc49c7dd06aa82369223aee0a35d036ad626676a4abcd7ed3cfb853",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1403002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ティア",
+        "unit_name_en": "Tia",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e625bb176cc1dc6e032bf4ab6ff71fbb61c0b0be6cafadd735cbbabf36e804d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1403002",
+      "record_group_key": "skill_data|skill_id=1403002",
+      "field_path": "description",
+      "jp": "敵全体の与える物理・魔法ダメージを小ダウンさせる。味方全体の物理・魔法攻撃力と行動速度を大アップさせる。目の前の敵１キャラの弱体効果の種類の数に応じて、物理・魔法攻撃力のアップ量が最大５倍まで増加する。",
+      "source_sha256": "aece51770697d08ada540675066b6bd8eda71d66ea3473979199d1de75fa39ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1403002,
+        "name": "オーバークロック",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ティア",
+        "unit_name_en": "Tia",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd94aaaebc975ee40832d84116dc088cb616425783cb8412195768293b2de261",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1403003",
+      "record_group_key": "skill_data|skill_id=1403003",
+      "field_path": "name",
+      "jp": "エクスプロイト",
+      "source_sha256": "27467c717067b9998bcdcf25fb1ee3ca44a5006ffceda0e019d19004dacd0153",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1403003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ティア",
+        "unit_name_en": "Tia",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3230f51c7b751863079b35c457e3fe2047d4e8137aa724fd97f163f31b7516b3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1403003",
+      "record_group_key": "skill_data|skill_id=1403003",
+      "field_path": "description",
+      "jp": "敵全体の物理・魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。味方全体のＴＰを小回復させる。目の前の敵１キャラの弱体効果の種類の数に応じて、ＴＰの回復量が最大５倍まで増加する。",
+      "source_sha256": "53fbee31d2b3c8c2eb3cf7475fc052d2297c5b2e4df8f3da7e70820eb88775de",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1403003,
+        "name": "エクスプロイト",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ティア",
+        "unit_name_en": "Tia",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad1784e187f8c0178153f0db9519f7e518a2649a78fb1135c2f1b7c45dc98284",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1403101",
+      "record_group_key": "skill_data|skill_id=1403101",
+      "field_path": "name",
+      "jp": "ブランクブロック",
+      "source_sha256": "09ca08b79359f0d1789ec9eb1f1876f319e7a5c0ea2bb0a0158a979522789049",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1403101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ティア",
+        "unit_name_en": "Tia",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f25afe383adfebd3b606705d29a980789e1c17415f3dcec139809e50ab3f948",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1403101",
+      "record_group_key": "skill_data|skill_id=1403101",
+      "field_path": "description",
+      "jp": "味方全体の受ける混乱と誘惑を無効化する。",
+      "source_sha256": "f7c74a8cf78f5cde8dadd1a4157709b7f80d48fce6e8e2cff14151d9e06c2d2a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1403101,
+        "name": "ブランクブロック",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ティア",
+        "unit_name_en": "Tia",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d96e9beac0784f87985e8548c1cc3506fab4bb94ead7696a9fdb631c6259a0d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1403501",
+      "record_group_key": "skill_data|skill_id=1403501",
+      "field_path": "name",
+      "jp": "クイズの時間よ♪",
+      "source_sha256": "0f1f941bb8d498dafd3e29aad40d7f18fec16037c7945da1676926d693343a27",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1403501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ティア",
+        "unit_name_en": "Tia",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "465bd2d69f5ac03e900085d617ad8ae24d96a2157e5c1a55d7618fca46e41354",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1403511",
+      "record_group_key": "skill_data|skill_id=1403511",
+      "field_path": "name",
+      "jp": "クイズの時間よ♪+",
+      "source_sha256": "ee8d3aea63afab53ddc7cd159526dea1011030c42672478f13f28a4308654e2f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1403511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ティア",
+        "unit_name_en": "Tia",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

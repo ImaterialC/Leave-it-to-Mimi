@@ -1,0 +1,378 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p18_g0003_959ff1d5c6bd",
+  "generation_id": "g0003",
+  "binding_sha256": "959ff1d5c6bd7b170af4c692a2ebd1f32c52373701835c20ebcc36ce30c905e8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a1a8381a2baf1c6c6251dbc136d39be38dcc60583591a9cc9b6e80569cd851f1",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=305800",
+      "record_group_key": "unit_enemy_data|305800",
+      "field_path": "comment",
+      "jp": "【魔法】海神の使者で、不思議な軟体の魔物。\n身体のほとんどは魔力を帯びた海水だとか。\n\n【特殊効果】\n・挑発無視\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n【スキル１】\n・後ろから２番目の敵を中心に魔法ダメージ\n　フィールド\n【スキル２】\n・後ろから２番目の敵に魔法ダメージ\n・後ろから２番目の敵と周囲に行動速度ダウン\n　（必中）",
+      "source_sha256": "18a76e061ee4575ce25f029582d4b788f25f8100f000f29636993cc88e5693b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 305800,
+        "unit_name": "ネプテリオン",
+        "sibling_en": {
+          "unit_name": "Nepterion"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e62fdc9c1d613a30993a36def05a7992333f20a19e2e0a2a2fec57168afed8eb",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=305802",
+      "record_group_key": "unit_enemy_data|305802",
+      "field_path": "comment",
+      "jp": "【魔法】海神に仕える奇体な魔物。\n水域の平穏を脅かす侵入者を見るや\n神使いの力を行使し、一掃する。\n\n・敵全体に魔法大ダメージ。\n\n・前から２番目のキャラに魔法特大\n　ダメージ、前から３番目のキャラ\n　に魔法中ダメージ。\n\n・一定範囲に、魔法防御力をダウン\n　させ、継続魔法ダメージを与える\n　フィールドを展開。",
+      "source_sha256": "3639ecfb8bad3ce0b7da18120cfcf3e492b5c0e4896bc2001e38cf959614e373",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 305802,
+        "unit_name": "ネプテリオン",
+        "sibling_en": {
+          "unit_name": "Nepterion"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5de61f67afdf0bab19ee6e94d50239ee620783fc797eeb87b7ead716b0aaa57d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=305803",
+      "record_group_key": "unit_enemy_data|305803",
+      "field_path": "comment",
+      "jp": "【魔法】海神の使者で、不思議な軟体の魔物。\n身体のほとんどは魔力を帯びた海水だとか。\n\n【特殊効果】\n・挑発無視\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n【スキル１】\n・後ろから２番目の敵を中心に魔法ダメージ\n　フィールド\n【通常攻撃】\n・後ろから２番目の敵に魔法ダメージ\n・後ろから２番目の敵と周囲に行動速度ダウン\n　（必中）",
+      "source_sha256": "6d12f3dd35930e7a75e04655e28a73e67d40e9332e33d9896d30cb661aff92e6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 305803,
+        "unit_name": "ネプテリオン",
+        "sibling_en": {
+          "unit_name": "Nepterion"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3160132dee3c18eff5844762644ee9f4157dd7e8586965e70601cbd6574ff8b3",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=305805",
+      "record_group_key": "unit_enemy_data|305805",
+      "field_path": "comment",
+      "jp": "【魔法】海神の使者で、不思議な軟体の魔物。\n身体のほとんどは魔力を帯びた海水だとか。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に魔法ダメージ（ＴＰ回復不可）\n・敵全体に物理／魔法クリティカルダメージダウ\n　ン（必中）\n【スキル１】\n・後ろから１番目の敵を中心に魔法ダメージ\n　フィールド（ＴＰ回復不可）\n【スキル２】\n・後ろから１番目の敵に魔法ダメージ\n・後ろから１番目の敵と周囲に行動速度ダウン\n　（必中）",
+      "source_sha256": "997e822726e7b49b76c1c5dd36ba8d69d228c4f70a996ce8b6db336069fa5cf5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 305805,
+        "unit_name": "ネプテリオン",
+        "sibling_en": {
+          "unit_name": "Nepterion"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e79f40e70d04171bb4b0357e8e4c6e9977fcf2a72cff11a79a90eb24d686d6e1",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=305900",
+      "record_group_key": "unit_enemy_data|305900",
+      "field_path": "comment",
+      "jp": "【魔法】圧倒的な魅力を放つ麗しき極彩色の艶鳥。\nその色香に囚われれば、味方を襲う下僕となる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・対象がバリア状態でない：誘惑\n・敵全体に物理／魔法攻撃力アップ（必中）\n【スキル１】\n・周囲の敵全体に魔法ダメージ\n・周囲の敵全体に誘惑（必中）\n【スキル２】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "ab91d35a3290b2cee698b3d32e7b551e6a17e1e8137fa166da7b507c9d9f22a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 305900,
+        "unit_name": "マダムプリズム",
+        "sibling_en": {
+          "unit_name": "Prisma Hen"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d46b2219bc1e90cb5b2606408d23999db9cdc3ae9dad0932bd47c96c14f50a2f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=305901",
+      "record_group_key": "unit_enemy_data|305901",
+      "field_path": "comment",
+      "jp": "【魔法】圧倒的な魅力を放つ麗しき極彩色の艶鳥。\nその色香に囚われれば、味方を襲う下僕となる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・自身にＴＰダウン上限\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・対象がバリア状態でない：誘惑\n・自身を中心にＴＰダウンフィールド\n【スキル１】\n・周囲の敵全体に魔法ダメージ\n・周囲の敵全体に誘惑（必中）\n・周囲の敵全体に物理／魔法与ダメダウン\n　（必中）\n・周囲の敵全体に継続ＴＰダウン（必中）\n【スキル２】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "1e882b6d80244fba805c5e2519688a1316caefbe33c6ba5a3b4b3ad915069f3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 305901,
+        "unit_name": "マダムプリズム",
+        "sibling_en": {
+          "unit_name": "Prisma Hen"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65e75a4d03e8365879eeefbeb15e6789eb2641c322c7a42ce551b4d3ec5bed2e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=305902",
+      "record_group_key": "unit_enemy_data|305902",
+      "field_path": "comment",
+      "jp": "【魔法】圧倒的な魅力を放つ麗しき極彩色の艶鳥。\nその色香に囚われれば、味方を襲う下僕となる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ（ＴＰ回復不可）\n・対象がバリア状態でない：誘惑\n・敵全体に物理／魔法攻撃力アップ（必中）\n【スキル１】\n・前方範囲に魔法ダメージ\n・前方範囲に誘惑（必中）\n・前方範囲に物理／魔法与ダメージダウン（必中）\n【スキル２】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "2d190182fbeac6d9b342913651b38a8cc17b9f67672f63d21950637a9da9c411",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 305902,
+        "unit_name": "マダムプリズム",
+        "sibling_en": {
+          "unit_name": "Prisma Hen"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9db6ced7667f8cd35ac296c89bef05ccf599e20fb9002fa3653073f4fbde93a0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=306101",
+      "record_group_key": "unit_enemy_data|306101",
+      "field_path": "comment",
+      "jp": "【物理】闇に紛れ、人里で盗みを働く魔物の頭目。\nくすねたエモノを器用に使って戦う、ならず者。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に麻痺（必中）\n・対象が毒状態：麻痺時間アップ\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に毒\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "7391a1d0868c443b733ac04cbad1ff2a829fcc249ca054a623db7d7634181792",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 306101,
+        "unit_name": "ジャッカルシーフ",
+        "sibling_en": {
+          "unit_name": "Jackal Thief"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9392721206737f6ac40a25395e565d0372a13e68faa8c6717cb0cf4465fe7d65",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=306102",
+      "record_group_key": "unit_enemy_data|306102",
+      "field_path": "comment",
+      "jp": "【物理】闇に紛れ、人里で盗みを働く魔物の頭目。\nくすねたエモノを器用に使って戦う、ならず者。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・自身にＴＰダウン上限\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に麻痺（必中）\n・対象が毒状態：麻痺時間アップ\n・敵全体に物理／魔法クリダメダウン（必中）\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に毒\n・敵全体にＨＰ回復量ダウン\n【スキル２】\n・前から敵１体に物理ダメージ\n・前から敵１体に猛毒（必中）\n・前から敵１体に行動速度ダウン（必中）",
+      "source_sha256": "85fbeb0d623de768e0394942bd4496845bd18f69f85e03507a4dcd356a8fc8c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 306102,
+        "unit_name": "ジャッカルシーフ",
+        "sibling_en": {
+          "unit_name": "Jackal Thief"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3085738533ee3d01ee099b735c8e69237401653d13acc81a7d2e97ebae3a2769",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=306103",
+      "record_group_key": "unit_enemy_data|306103",
+      "field_path": "comment",
+      "jp": "【物理】闇に紛れ、人里で盗みを働く魔物の頭目。\nくすねたエモノを器用に使って戦う、ならず者。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・ジャッカルシーフから受けるすべてのダメージ\n　で発生する、パーティキャラのＴＰ回復量を中\n　ダウンさせる。\n・ユニオンバーストは、敵全体に物理大ダメージ\n　を与え、短時間麻痺状態にする。\n　毒状態の場合は長時間麻痺状態にする。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n　このスキルによるダメージでは、敵のＴＰが回\n　復しない。\n・敵全体に物理中ダメージを与え、行動速度を中\n　ダウンさせる。\n　さらに、敵全体のＨＰ吸収を特大ダウンさせる。\n　キャラのＨＰが90％未満の場合、毒状態を付\n　与する。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n　このスキルにより付与された毒のダメージでは、\n　ＴＰが回復しない。\n・通常攻撃は最も近い敵１キャラに物理大ダメー\n　ジを与え、毒状態を付与する。\n　このスキルにより付与された毒のダメージでは、\n　ＴＰが回復しない。",
+      "source_sha256": "e0ef184d7471067de2b9fe0b8ea49d839c4e0321b35f80b2a75524e8313f4b1d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 306103,
+        "unit_name": "ジャッカルシーフ",
+        "sibling_en": {
+          "unit_name": "Jackal Thief"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b460da8a6ed31867641183d04b88b08acae02601fc5dfc122becaaf62db8883",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=306104",
+      "record_group_key": "unit_enemy_data|306104",
+      "field_path": "comment",
+      "jp": "【物理】闇に紛れ、人里で盗みを働く魔物の頭目。\nくすねたエモノを器用に使って戦う、ならず者。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に物理ダメージ（ＴＰ回復不可）\n・敵全体に麻痺（必中）\n・対象が毒：麻痺時間アップ\n【スキル１】\n・敵全体に物理ダメージ（ＴＰ回復不可）\n・敵全体に毒（ＴＰ回復不可）\n・敵全体にＨＰ吸収ダウン（必中）\n【スキル２】\n・前から敵１体に物理ダメージ\n・前から敵１体に毒（ＴＰ回復不可・必中）\n・前から敵１体に行動速度ダウン（必中）",
+      "source_sha256": "4ca7af698b2178b06e3ba8ce2aeb0ad8e0eaa141091e355da42060d6e87021ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 306104,
+        "unit_name": "ジャッカルシーフ",
+        "sibling_en": {
+          "unit_name": "Jackal Thief"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2945f3e787370e39b1ba9746627102891e8b7972dc3459cb4a2c1776dd433cf4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=306201",
+      "record_group_key": "unit_enemy_data|306201",
+      "field_path": "comment",
+      "jp": "【物理】森奥に座し、一帯を支配する老獪な大狸。\n口寄せした子狸との多彩な連携で敵を惑わせる。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・ユニオンバーストは、敵全体に魔法中ダメージ\n　を与え、ワッパダヌキ２体を召喚する。\n　このスキルによるダメージでは、敵のＴＰが回\n　復しない。\n・敵全体に魔法小ダメージを与え、ノックバック\n　し、無敵状態でないワッパダヌキを消滅させる。\n　さらに敵のＨＰが50％未満の場合、麻痺状態\n　を付与する。",
+      "source_sha256": "fc1824c7604b6afdeb2ba7d54c658284fcdb8c04fc948504270b6d8422809a3a",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 306201,
+        "unit_name": "マスター・センリ",
+        "sibling_en": {
+          "unit_name": "Master Senri"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d961e755213acb08407c8cafc861d3d8af62dee72f943287a6c5f4e12164c07",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=306302",
+      "record_group_key": "unit_enemy_data|306302",
+      "field_path": "comment",
+      "jp": "【物理】ルナの魔力を使いウキキーを統べる仙猿。\n宝武具の棍を自在に操り、すべての敵をなぎ払う。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・マスター・ウキキーから受けるすべてのダメー\n　ジで発生する、パーティキャラのＴＰ回復量を\n　中ダウンさせる。\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた物理大ダメージを与え、スタンさせ\n　る。この攻撃は火傷状態の敵に対して、ダメー\n　ジが1.5倍になる。このスキルによるダメー\n　ジでは、敵のＴＰが回復しない。\n・前方３キャラに物理中ダメージを与える。\n・前方２キャラに魔法中ダメージを与え、火傷状\n　態にする。このスキルにより付与された火傷の\n　ダメージでは、ＴＰが回復しない。\n・前方１キャラに物理大ダメージを与える。",
+      "source_sha256": "3c6c458c39cf1df31174a392cf0872241e1fa9e77bdb3a0b7c21072073320081",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 306302,
+        "unit_name": "マスター・ウキキー",
+        "sibling_en": {
+          "unit_name": "Monkey Master"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4018afd2fa7d9a74753a2efff8bc72dc6869eb2eeb6789c0af613eeec9ec3184",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=306303",
+      "record_group_key": "unit_enemy_data|306303",
+      "field_path": "comment",
+      "jp": "【物理】ルナの魔力を使いウキキーを統べる仙猿。\n宝武具の棍を自在に操り、すべての敵をなぎ払う。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、味方全体の物理防御力と魔法防\n　御力を特大アップ。\n・マスター・ウキキーから受けるすべてのダメー\n　ジで発生する、パーティキャラのＴＰ回復量を\n　中ダウンさせる。\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた物理大ダメージを与え、スタンさせ\n　る。この攻撃は火傷状態の敵に対して、ダメー\n　ジが1.5倍になる。このスキルによるダメー\n　ジでは、敵のＴＰが回復しない。\n・前方３キャラに物理中ダメージを与える。\n・前方２キャラに魔法中ダメージを与え、火傷状\n　態にする。このスキルにより付与された火傷の\n　ダメージでは、ＴＰが回復しない。\n・前方１キャラに物理大ダメージを与える。",
+      "source_sha256": "d9605c4809229f07ee9d2971a63a93d676f4a7b03b952ac73fdb2d00eea91aa3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 306303,
+        "unit_name": "マスター・ウキキー",
+        "sibling_en": {
+          "unit_name": "Monkey Master"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48824915d0b62f4ff7bc6e66d0e1ba528e20d2c8e5a570586dae3f3b6c695def",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=306304",
+      "record_group_key": "unit_enemy_data|306304",
+      "field_path": "comment",
+      "jp": "【物理】魔力を用いてウキキーを統べる仙猿。\n宝武具の棍を自在に操り、すべての敵をなぎ払う。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に物理割合ダメージ（ＴＰ回復不可）\n・対象が火傷：ダメージアップ\n・敵全体にスタン（必中）\n【スキル１】\n・前から敵３体に物理ダメージ\n【スキル２】\n・前から敵３体に魔法ダメージ\n・前から敵３体に火傷（ＴＰ回復不可）\n【スキル３】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "5eef20e92f002db9f6c3ea6b5dcb1743899658f6d7dec0b83267dc6ccae7b8f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 306304,
+        "unit_name": "マスター・ウキキー",
+        "sibling_en": {
+          "unit_name": "Monkey Master"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd8266550a3d425f17d1692e01b9ad608233841e8a36d9d6291bdb9a88a33ca6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=306305",
+      "record_group_key": "unit_enemy_data|306305",
+      "field_path": "comment",
+      "jp": "【物理】魔力を用いてウキキーを\n統べる仙猿。宝武具の棍を自在に\n操り、すべての敵をなぎ払う。\n\n・敵全体に物理大ダメージを与え\n　る。この攻撃は火傷状態の敵に\n　対して、ダメージが1.8倍に\n　なる。\n・前方中範囲の敵に物理中ダメージ\n　を与える。\n・前方小範囲の敵に魔法中ダメージ\n　を与え、火傷状態にする。",
+      "source_sha256": "9ea3a846703ac94e24176292125cc2de2adcba59ce08d50fb34eb72b53675f4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 306305,
+        "unit_name": "マスター・ウキキー",
+        "sibling_en": {
+          "unit_name": "Monkey Master"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

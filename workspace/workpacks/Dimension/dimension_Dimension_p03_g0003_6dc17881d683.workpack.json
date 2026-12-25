@@ -1,0 +1,976 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dimension_Dimension_p03_g0003_6dc17881d683",
+  "generation_id": "g0003",
+  "binding_sha256": "6dc17881d683a4c953964590a4a7179880e20dd9a91ae80ee785584b6da63f3e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Dimension",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "48ee90f04a456cfa41bc39d993bce778a6373f2283a1a56d13258f93a88143b2",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=15001",
+      "record_group_key": "invasion_relic|15001",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ杖。\n癒しの⼒を高めてくれる。",
+      "source_sha256": "577d97a6c0b708a9f439719215e94a01eb0d2c535527048d30c9f41d80022910",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 15001,
+        "name": "回生杖"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a177ed471a6a2162a21898dc44b6618396ad5c4cc8a74ed5b10509fa6ba6732d",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=15002",
+      "record_group_key": "invasion_relic|15002",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ指輪。\n装備者の生命力を強化する。",
+      "source_sha256": "4ecb9d9bad5b0c850afb9f9b5e6f22aebed616baf35483fd4a7be5491c7a25b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 15002,
+        "name": "豊命輪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5997ecfac9029e464259cd52045bf6d8f0448aac6c4e798baa945eb0a7d4488e",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=15003",
+      "record_group_key": "invasion_relic|15003",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ鎧。\n装備者を物理攻撃から守る。",
+      "source_sha256": "3a246547e9dd5af496e4e482a8d284c4348ca2cfe12cd254f31ea52550e9319f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 15003,
+        "name": "鉄防甲"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e6fc7ea63e7684b5d0bd351c2f58f6e37536bd1988fbbc5692131efa2d68e5b",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=15004",
+      "record_group_key": "invasion_relic|15004",
+      "field_path": "description",
+      "jp": "不思議な効果を持つローブ。\n装備者を魔法攻撃から守る。",
+      "source_sha256": "78240d928dc40fa06fca0beb1c1cad6a2d32189165524e3a7d08695daef1c304",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 15004,
+        "name": "魔封衣"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19d9762a7dcd49398a2d5c5218bac7562823afbd4b5909dd52e33b67b80c1ef7",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=15005",
+      "record_group_key": "invasion_relic|15005",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ腕輪。\n装備者に再生の力を与える。",
+      "source_sha256": "b4d95d30a7c87eee99721843aae6d33ce105a7912aa6eeb617c001b52c8538c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 15005,
+        "name": "再生ノ腕輪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "846dd65841526dbd2ab98fa7bc349ec8bd01d61bf51e3845eb4ed6f4ab7f39c7",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=21001",
+      "record_group_key": "invasion_relic|21001",
+      "field_path": "description",
+      "jp": "不思議な効果を持った耳飾りの形\nをした遺物。流水の激しさのよう\nに、活力加速を増幅させる。",
+      "source_sha256": "7e0a7445f9cb270b60a177498b5424d36374d30ba35f0ef6296ee96e73a01960",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 21001,
+        "name": "流烈の耳飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29683e9e5015c4dbf3c1974a05102bb8a6097a0d94d409fd52c3baa6ccd802a0",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=21002",
+      "record_group_key": "invasion_relic|21002",
+      "field_path": "description",
+      "jp": "不思議な効果を持った円盾の形を\nした遺物。装備者に星の癒しを与\nえ攻撃をエネルギーに変換する。",
+      "source_sha256": "65f696d38a8237df509cfb8bfcfb8ca503dd6f00b60cb33c410723df7cb9e8b5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 21002,
+        "name": "星涙の輝盾"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a9f596af4271043680de75b00ed2d0a08f42830ec0d8e95d3fc2541d229bb2a8",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=21003",
+      "record_group_key": "invasion_relic|21003",
+      "field_path": "description",
+      "jp": "不思議な効果を持った腕輪の遺物\nあしらわれた蒼珠が、敵を感知し\n力を授ける。",
+      "source_sha256": "5be5cf2bfac91d2bf37c663a89ebd43eaabdea66a7ac838c851740dabf4e718b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 21003,
+        "name": "蒼珠の腕輪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f93b689161e4c2a88e693a8d450d26f004860feb0799a926bd9af953092639f9",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=21004",
+      "record_group_key": "invasion_relic|21004",
+      "field_path": "description",
+      "jp": "不思議な効果を持った杖の遺物。\n封じられた星々の神秘が、力の消\n耗を肩代わりしてくれる。",
+      "source_sha256": "d70be64cf37a89b5bd37a10aff8642fa9763c3485ecf2a372ec78741f3910af1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 21004,
+        "name": "星明りの儀杖"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "061321ae8abc22e3836d3a684dd3bf298e93f41501d4c1e500692889e3ada9fa",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=21004",
+      "record_group_key": "invasion_relic|21004",
+      "field_path": "effect_description",
+      "jp": "ＴＰ消費軽減＋3",
+      "source_sha256": "f29e3afc49cb36bf794b8d611c11090de7aa1a59c785d439fa23c10e1b3c3dcf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 21004,
+        "name": "星明りの儀杖"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a5fb4bc4f9f58a730309d308d8032a776fa999043850e59afa7146c4d8b6688",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=21005",
+      "record_group_key": "invasion_relic|21005",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、翼の生え\nた靴形の遺物。装備した者に疾風\nの力を施し、行動を速める。",
+      "source_sha256": "eabec9cb5dc352ab273b7a33edcc5b8a7183aafea75ce5abec17b7169b58ab29",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 21005,
+        "name": "疾風の翼靴"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b78aa0a97d03137a8ac7ed96f50f561ae4442a6e8f07dc6fedb468c61a8a90a2",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=22001",
+      "record_group_key": "invasion_relic|22001",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、⾸飾りの\n遺物。宝⽯の輝きで敵を虜にし、\n怪異をもたらすという。",
+      "source_sha256": "729b4ec2c28a442fc0d03567f9e08556c023caf7d192ed5de2cc11301d39b59a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 22001,
+        "name": "闇至宝アノマリーラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a655fdd895d0cc404b9393a2d4f1a32f329e6671f1bdac95991f334218b1ac8c",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=22002",
+      "record_group_key": "invasion_relic|22002",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、杖の形を\nした遺物。杖先のコアから流れる\n邪気が敵に呪いを付与する。",
+      "source_sha256": "1f5f91875c2ced9ddae5f9d10268fb47a85c1b57905b6900b3fd4f1a9d5da6a1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 22002,
+        "name": "邪眼杖ドゥーム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57f74d80b627429681e28f89cc66fcecc356fdd9b3655b397f4e5352cd3376c5",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=22002",
+      "record_group_key": "invasion_relic|22002",
+      "field_path": "effect_description",
+      "jp": "敵全体に呪い付与（毎秒【弱体】数×600ダメージ）",
+      "source_sha256": "7e0d5da2a4d81492402850c48b1600feadf0b5e730f85121b1fc7f30193ae829",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 22002,
+        "name": "邪眼杖ドゥーム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4d7710dc2aa1c7182d7a386799ba71ab5b2f44c6808c198acf11f72010527c8",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=22003",
+      "record_group_key": "invasion_relic|22003",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、短剣の形\nをした遺物。刃に仕込まれた毒が\n気化し、接敵と共に毒を与える。",
+      "source_sha256": "0fe9508db1716b1e3918d26e6358b98aad75b16e6db78c84908681fc04294223",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 22003,
+        "name": "影刃剣プラール"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "854aa36f663725502d7ffd7bcf6766dbe0ba104a6b5185350cadf36471fd70ad",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=22003",
+      "record_group_key": "invasion_relic|22003",
+      "field_path": "effect_description",
+      "jp": "敵全体に毒付与（毎秒【弱体】数×600ダメージ）",
+      "source_sha256": "afbe46363adfc962dec232a3d59072fde8a4483593cd527a929714ccf9972377",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 22003,
+        "name": "影刃剣プラール"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a71661e4884dcc0e5410586d84ba00cb41ec5dcf030d14f49ab0b4f6b10279f8",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=22004",
+      "record_group_key": "invasion_relic|22004",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、帽子の形\nをした遺物。絡みつく茨の様に、\n敵の攻撃力を阻害する。",
+      "source_sha256": "fcb8be7f8e5456e2737048b41c4a8d9905676f2ae261006e0314d7e8e13b3872",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 22004,
+        "name": "薔薇飾帽イレース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4dbbe3f7bdb12bb105b033a17f7f8fb24b2395123c2b0cd75186cdff71ec2965",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=22004",
+      "record_group_key": "invasion_relic|22004",
+      "field_path": "effect_description",
+      "jp": "敵の物理/魔法攻撃力－15％",
+      "source_sha256": "bcee6096b20304e48871bc99bb0c04333cc858f801f35bca389894aa48e4b325",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 22004,
+        "name": "薔薇飾帽イレース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e67e1473e61d2d214fda99e6c96bff260f9c77ae2e016bc0c73b69c078c78a8",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=22005",
+      "record_group_key": "invasion_relic|22005",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、⼑の遺物\n血で⾚く染まった⼑⾝で、敵の装\n甲をたやすく断ち割る。",
+      "source_sha256": "3d807a7bc74fe76b28c218c2b55756462ac9efbbb172c065805b4e74cabb627c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 22005,
+        "name": "斬赤刃ディバイド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5930dcef9d23236b0a60072612f59472359f55009d628e04c24ec41ea4b27e69",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=22005",
+      "record_group_key": "invasion_relic|22005",
+      "field_path": "effect_description",
+      "jp": "敵の物理/魔法防御力－15％",
+      "source_sha256": "f1314e986095bebaeafc3fc728ec07e51cff49c3c9dfb2fb5a7e9811d683e141",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 22005,
+        "name": "斬赤刃ディバイド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "77da45f67d4612bc98d4a3e8158b59c5a58ff626c0ac2f83a4ebd3530520c205",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=23001",
+      "record_group_key": "invasion_relic|23001",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、槍の遺物\n特殊な形の穂先が、敵により深い\n傷を刻み込む。",
+      "source_sha256": "6ae91de906af2d423b081aed7eabd6e85fa8ae0cb103bb537e9322fe2b51b5b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23001,
+        "name": "フェイタリティ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e3a78b136241a3d8d6997333737df5ea905007238bfc108ef8d701dc4e95a15",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=23002",
+      "record_group_key": "invasion_relic|23002",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、刀の形を\nした遺物。秋の紅を映す美しき刃\nは致命の攻撃をさらに強化する。",
+      "source_sha256": "a6783b1ab76a7454856054b40098faed89e2fe5dd25da558535890fa283a8849",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23002,
+        "name": "クレナイノタチ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e5652d59997abec5386e3f1bfc6da98813bbb35bc9a545e9e46fb99f9404bd6",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=23003",
+      "record_group_key": "invasion_relic|23003",
+      "field_path": "description",
+      "jp": "不思議な効果を持った籠⼿の遺\n物。装備者は研ぎ澄まされた強\n力な一撃を放つことができる。",
+      "source_sha256": "8bef4f3c70fb0abc23dee9b6001bfbb60e4bba95a32fcb0b2e5dde393d3157e6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23003,
+        "name": "ラプチャーガントレット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36a4e772eee205ff911402d202e1586abf26ddd2a042de96933fb47716178324",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=23004",
+      "record_group_key": "invasion_relic|23004",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、⼸の遺物\n装備者は烈⾵の⼒を授かり、獲物\nの急所を貫きやすくなる。",
+      "source_sha256": "2210e6bd54f68ca9a5827a67e8ce30d174edb8f52bc5eded53ce360cd91a08b3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23004,
+        "name": "スカイストライク"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6189ed281196ae9acb1b6489fdfbdb3ce43f27d03682b6b68e29e8cd89d9e8e2",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=23005",
+      "record_group_key": "invasion_relic|23005",
+      "field_path": "description",
+      "jp": "不思議な効果を持った斧の遺物。\n繰り出される⼀撃は、掠めるだけ\nで獲物の魂を吸い取る。",
+      "source_sha256": "957d15766808a96e746975939fb4e2fa7eb01dacb4f6fdf5a3346259aa69d6ea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 23005,
+        "name": "インヘイルアックス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e220b03f811d56af7de84b5ec6957f63210fe507528789a0f264f2c031c0f31c",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=24001",
+      "record_group_key": "invasion_relic|24001",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、耳飾りの\n形をした遺物。魔石に込められた\n魔力が強化の力を増幅させる。",
+      "source_sha256": "00b18d9339fbf49f11e0bdb4b6fa34721806fa956284f4ff37d93fc4a1bfa0bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24001,
+        "name": "進化のイヤリング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97d582d7db41d26850381658ca581c474225518f20741610b44cc9f0ccc68000",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=24001",
+      "record_group_key": "invasion_relic|24001",
+      "field_path": "effect_description",
+      "jp": "バフ強化＋20",
+      "source_sha256": "34622181faa3fb917c1be65e446390a22115cb311f50a7272a26a61359402a1a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24001,
+        "name": "進化のイヤリング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e261b1bebad10edfaa188dd6a95e914fa512a4c9ffaa6e0a0a034d6b217c40e9",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=24002",
+      "record_group_key": "invasion_relic|24002",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、鎧の遺物\n紅き鋼の加護は、守備力を攻撃力\nへと変換する力を持つ。",
+      "source_sha256": "c0676130bc568eabf750a4da99df319d0af6b55d9c514b9e063abc221eeae70f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24002,
+        "name": "紅反鋼のアーマー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6d2e05c71744345983c019246d2444d59bb7552ce8d041a332307c3a98654ff1",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=24003",
+      "record_group_key": "invasion_relic|24003",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、ドレスの\n遺物。精霊の加護が、防魔結界か\nら力を集めてくれる。",
+      "source_sha256": "a523e6e7744813ae2a8510c47fe5d04136e73972b16e694540593c5448dfcf9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24003,
+        "name": "聖減術のテラドレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "17f1554df43debd4b110b31d457a925bc9e9f0ac563be43b1a61ed7e228c3ac3",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=24004",
+      "record_group_key": "invasion_relic|24004",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、大剣の形\nをした遺物。湧き出る炎の力が、\n攻撃の能力を大きく高める。",
+      "source_sha256": "c2f5ba7216b77d13b4ff6811874a23df807542895183df0469ee048811c750b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24004,
+        "name": "炎王のグレートソード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35ca0fb67059310794d232be29fdd86c07089af50c176ff34a921742f7783493",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=24005",
+      "record_group_key": "invasion_relic|24005",
+      "field_path": "description",
+      "jp": "不思議な効果を持った鎧の遺物。\n千年咲く桜の如く、盤石な堅牢さ\nを装備者に与える。",
+      "source_sha256": "05e9e157cca9e4411967f4006884c5d4c57074da06c13c3d9f01e835911a59fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 24005,
+        "name": "桜堅牢のコート"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd18da49f1a532be7d96595b8c0cd7cd0c10ef585fcdb3f966ed544bfb5c79f0",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=25001",
+      "record_group_key": "invasion_relic|25001",
+      "field_path": "description",
+      "jp": "不思議な効果を持った杖の遺物。\n装備者に⼤樹の恵みを施し、治癒\n術の才覚を授けてくれる。",
+      "source_sha256": "5d8f1783cfdb7e8a5cf5fbbf6677f81bf8daf7592ba5f3ac92b4e1d2b7376289",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25001,
+        "name": "創世緑杖"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19556b030096e9fc59887d1b59d5dd5149658c699689b9a8d214dea6c6d9f9d7",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=25002",
+      "record_group_key": "invasion_relic|25002",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、指輪の形\nをした遺物。装備者を天空の護り\nで包み込み生命力を増幅させる。",
+      "source_sha256": "e8944fb5e7a37547f1d87507f037945a5cdc41443db4a31818c881bc63b424ee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25002,
+        "name": "空命護珠"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "088a8807b6cd1ce7ae47605474b6906839c92493eaeb434545425b58958ecd1d",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=25003",
+      "record_group_key": "invasion_relic|25003",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、鎧の形を\nした遺物。高度な技術で精錬され\nた鋼は、物理攻撃から身を護る。",
+      "source_sha256": "101d67c1842f72ca2e858844cf1d4a71f246b5e5d141f0303a08c7a89ffa1e8b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25003,
+        "name": "鋼装堅鎧"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4f93cde4f175d8e0e06ae096bcf8edc209bb5af729c33077ef27511037da235",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=25004",
+      "record_group_key": "invasion_relic|25004",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、ローブの\n遺物。神樹の蔦が織り込まれ、装\n備者を魔法から護る。",
+      "source_sha256": "6016f76c96af3215cc800163c8472d1742909e792540ef5fc10165dfda864159",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25004,
+        "name": "魔護霊装"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f9835e90281e9f1c63d0ca04f8a4dae75004cb35686c2f46636b67d158452bb",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=25005",
+      "record_group_key": "invasion_relic|25005",
+      "field_path": "description",
+      "jp": "不思議な効果を持った、腕輪の遺\n物。溢れ出す⾃然の⼒は装備者に\n生命の息吹をもたらす。",
+      "source_sha256": "1fbfaf74063fb275c3bed50b6c442272d353dbce007349a0276c3ce5de34d368",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25005,
+        "name": "緑護ノ盾輪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1cf556bf256149a4b0378162a21539723818cb50063d4d31238260bb68b31fdb",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=30001",
+      "record_group_key": "invasion_relic|30001",
+      "field_path": "description",
+      "jp": "不思議な効果を持っている秘宝。\nデータ保管のため属性の⼒の断⽚\nが封じられており、内なるアスト\nラルを著しく上昇させる。",
+      "source_sha256": "f260f3e73c7a4ef0ad827bb69b652a9312ab283d421eda8efe3e4e3e45b0077a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 30001,
+        "name": "エレメントサージオーブ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "887e5a30a0878e4675db2c3fa5366833ef7f68884ed2ca89a3c35d12ed962059",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=31001",
+      "record_group_key": "invasion_relic|31001",
+      "field_path": "description",
+      "jp": "不思議な効果を持っている月を象\nる耳飾り。内部から発する魔力は\n装備者に蝶のような瞬麗さを授け\n活力加速を大きく上昇させる。",
+      "source_sha256": "c55321ef780116c026eca06e86d170c00b2d197cf584cfa2dd768e624a4bae3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31001,
+        "name": "瞬閃蝶の月飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "145fc079418494b727a9cfd4ea3464abe2d4c36730ade3845775f49e5613edcd",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=31002",
+      "record_group_key": "invasion_relic|31002",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ宝石を飾った\n円盾。海のような青き魔力は装備\n者に庇護を与え、迫り来る脅威す\nらエネルギーへと昇華させる。",
+      "source_sha256": "64790e247dc41408d309ae79f6899397926b0ae76c47d7fc05da4bd4ae4d8dbf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31002,
+        "name": "海宝華の煌盾"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac3aa4e39c686569a90351da1b224f958884cf785f3e2cbad99bf861ef8cccb7",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=31003",
+      "record_group_key": "invasion_relic|31003",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ聖なる腕輪。\n失われた技術で装飾された宝石が\n装備者に加護を齎し、危機が迫る\nと膨大な力を分け与える。",
+      "source_sha256": "4f9e5da879139b65b74bcd0f11e8b3ca9d818941ee3592b802876b2a90aabccf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31003,
+        "name": "碧貴石の聖輪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "712abd19507824c4e6d1c5e4ce7a57b38472925ceb14c671b3e2a72f8bcd73ba",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=31004",
+      "record_group_key": "invasion_relic|31004",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、かつて天界\nに伝えられし杖。天にかざすと鏡\n⽟に篭められた祈りが溢れ出して\n尽きることなき力を授ける。",
+      "source_sha256": "7fc245e5f3895f58923d7b3057d09760daf750c80182eb116b42f4a6ea2b2939",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31004,
+        "name": "永天鏡の王笏"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3cc96a5020bbc03e976d98c26dab776729302b55fda06900603cce7269ff078e",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=31004",
+      "record_group_key": "invasion_relic|31004",
+      "field_path": "effect_description",
+      "jp": "ＴＰ消費軽減＋5",
+      "source_sha256": "30003a72574553e48cc3774c1cc93e54cb531b144e13cae4fb66f6c28ea5ec24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31004,
+        "name": "永天鏡の王笏"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e06041d77bee614d87365a70cf69629178f13e471239af268cf6721c31de1909",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=31005",
+      "record_group_key": "invasion_relic|31005",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、天使の加護\nを宿した戦靴。装備するだけで神\n性を授かり、天使のような自在さ\nで空を翔ることができる。",
+      "source_sha256": "5503f57443ea86d705aaf584b9cdde331a54a96c3027b2dd27652a5c3d68c1a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31005,
+        "name": "熾天使の翔靴"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b0991e9893da2bca3d0d738b1cb55fc757c0d125263d77b24c4339d74f85007",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=32001",
+      "record_group_key": "invasion_relic|32001",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、幻獣を象る\n首飾り。この宝石の神秘に魅せら\nれた者は、一切の異変や脅威に抗\nうことができなくなってしまう。",
+      "source_sha256": "1b7a8561db412893917fc49bcffd0171805dd07a203efb6b1ba57d7d898fc306",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32001,
+        "name": "幻獣飾テンタシオン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "094a91c31ee35c92d86108d0a3f0cb411fb6aeab8354c75fb3aeffb236e121cf",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=32001",
+      "record_group_key": "invasion_relic|32001",
+      "field_path": "effect_description",
+      "jp": "デバフ強化＋30",
+      "source_sha256": "e0b24149ccc3dec54f1043428080522ac564b90408e78a2393436171b0ee4b76",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32001,
+        "name": "幻獣飾テンタシオン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16305a7e87f1a5d404dae738efbc43a69ab29640749e3f8e92b018748401c833",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=32002",
+      "record_group_key": "invasion_relic|32002",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、月を蝕む杖\n存在するだけで、絶えず呪力の奔\n流を溢れさせ、近づく全ての敵を\n呪いで浸食していく。",
+      "source_sha256": "bd9358795edb573cc04b8faf6bc60b8bc41235d533c55e1c97e47313e3c64017",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32002,
+        "name": "深淵蝕杖マリディクト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4da549803e371beb80386a87c147b9ebd1b0351a4c9fa63edcdc0817ec98eb6",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=32002",
+      "record_group_key": "invasion_relic|32002",
+      "field_path": "effect_description",
+      "jp": "敵全体に呪い付与（毎秒【弱体】数×900ダメージ）",
+      "source_sha256": "79e3a314ae12ade2f61928c1e0f4c7eaabae2beb9e826c0c87bbb19f977dc8f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32002,
+        "name": "深淵蝕杖マリディクト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b6ff401d9a644dafef089ba9a9bccbadb224ab2ca021f3632a04c57acc33322",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=32003",
+      "record_group_key": "invasion_relic|32003",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、黒刃の刺剣\n刃に埋め込まれた宝玉が、絶え間\nなく邪毒を撒き散らし、破滅へと\n刻々と時を数える。",
+      "source_sha256": "d6acbe757bc04afdd5aca92a038269a4853e81fca89031593ea4d408353cf45a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32003,
+        "name": "滅刻凶刃ヴェノマス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1b026db6867c762aaa702f06f6a8999531f23df05068d3948ec25a7cc8cdbb8",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=32003",
+      "record_group_key": "invasion_relic|32003",
+      "field_path": "effect_description",
+      "jp": "敵全体に毒付与（毎秒【弱体】数×900ダメージ）",
+      "source_sha256": "73d06f7e9b950e344de97fc58c08a10ea2db2d3cbf8b76b64aaedb08268cca05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32003,
+        "name": "滅刻凶刃ヴェノマス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a8ce2d8844204211da2320cabf7072fac248d90ebd2ecdcc8eeb791e4b608b2b",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=32004",
+      "record_group_key": "invasion_relic|32004",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、宝飾をあし\nらったベール。蔽布の下から滲み\n出るオーラが、相手の敵意を解き\nほぐし、無力化させてしまう。",
+      "source_sha256": "f6f68483592bf1b8e71d924a7d46fa76f91b37066d9a2a18888f2787f4f50b91",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32004,
+        "name": "燦然御纏アノラ・ベイラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 4,
+  "workpack_id": "guildhouse_Tsumugi_105401_p01_g0002_5122bcbfa40a",
+  "generation_id": "g0002",
+  "binding_sha256": "5122bcbfa40a3ee98d3a0887cc909f9b49d057b1fc7932adf973364e6a3d1603",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "GuildHouse",
+  "unit_id": 105401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "ee11846520984b7120ee30bb82cdedee46a6e4170c9f8d12db6bb508f2747250",
+      "source_table": "room_unit_comments",
+      "record_key": "unit_id=105401, trigger=1, voice_id=103, time=0",
+      "record_group_key": "room_unit_comments|unit_id=105401, trigger=1, voice_id=103, time=0",
+      "field_path": "description",
+      "jp": "レイ様も格好良いけど\n騎士さんもなかなか…\nって、今の聞こえて\nませんよねっ？",
+      "source_sha256": "5bee63767b97854cbb2bfc3f93612c1d99c94be86d6586f33a42439034f7db88",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105401,
+        "trigger": 1,
+        "voice_id": 103,
+        "time": 0,
+        "face_id": 1,
+        "unit_name_jp": "ツムギ",
+        "unit_name_en": "Tsumugi"
+      },
+      "prior_en": "Rei-sama is cool, but you have your moments, too... You didn't hear that just now, did you!?",
+      "validation_errors": [
+        "2nd/3rd-person token drop for [[G_F_1040:sama]]: input=1, output=0",
+        "2nd/3rd-person token drop for [[G_M_2003]]: input=1, output=0"
+      ],
+      "en": ""
+    },
+    {
+      "entry_id": "60a89244835f8055736409cf42e311577d1c82800bb17a0059c6e4f3f87c4a3e",
+      "source_table": "room_unit_comments",
+      "record_key": "unit_id=105401, trigger=2, voice_id=103, time=0",
+      "record_group_key": "room_unit_comments|unit_id=105401, trigger=2, voice_id=103, time=0",
+      "field_path": "description",
+      "jp": "騎士さんはシンプルな\n服が似合いそうです！\n今度、一緒に\n見に行きましょう♪",
+      "source_sha256": "03fa70a311b9fc65cdca7e78bf7a440bdb2df34066ce61eede2228520ad0f19f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105401,
+        "trigger": 2,
+        "voice_id": 103,
+        "time": 0,
+        "face_id": 1,
+        "unit_name_jp": "ツムギ",
+        "unit_name_en": "Tsumugi"
+      },
+      "prior_en": "Simple clothes would probably suit you! Let's go look together sometime♪",
+      "validation_errors": [
+        "2nd/3rd-person token drop for [[G_M_2003]]: input=1, output=0"
+      ],
+      "en": ""
+    }
+  ]
+}

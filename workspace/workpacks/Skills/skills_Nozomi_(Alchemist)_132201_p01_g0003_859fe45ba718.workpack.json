@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Nozomi_(Alchemist)_132201_p01_g0003_859fe45ba718",
+  "generation_id": "g0003",
+  "binding_sha256": "859fe45ba7189059070e4309562288b39594914de7cadb56bf268f1e96b02c91",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 132201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "ea817399505fd55dff0100f735fb2a8f64851007527911411f9b523cbf463a5f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1322001",
+      "record_group_key": "skill_data|skill_id=1322001",
+      "field_path": "name",
+      "jp": "アルケミー・オンステージ",
+      "source_sha256": "fd322dc2c4cfdd4d6819d5b63800df301c391ce7a683078955e2e675b192aa2d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1322001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ノゾミ（アルケミスト）",
+        "unit_name_en": "Nozomi (Alchemist)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "694ca86295e3fc02834521c2c306a66335239fe685e202a6afee0dbe7a8eec14",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1322001",
+      "record_group_key": "skill_data|skill_id=1322001",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力と魔法クリティカルを特大アップさせ、目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を小ダウンさせる。【錬金素材】が３個以上の場合、３個消費して自分の魔法攻撃力を特大アップし、【パフューム】（上限４）を１個付与する。",
+      "source_sha256": "4602efd50afb1885393f0613e5fb128f7f06478dac0cad1cf7e13891d819f952",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1322001,
+        "name": "アルケミー・オンステージ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（アルケミスト）",
+        "unit_name_en": "Nozomi (Alchemist)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fffe5dd6e3402735bfddab328cad02cfd1b6b890c8489b9f419db45c1421439",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1322002",
+      "record_group_key": "skill_data|skill_id=1322002",
+      "field_path": "name",
+      "jp": "エレメントエール",
+      "source_sha256": "07dd69f7952682254972fdc690e34e1df0d63d166eb2b259505d878be43012a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1322002,
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "unit_name_jp": "ノゾミ（アルケミスト）",
+        "unit_name_en": "Nozomi (Alchemist)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8147ef539e97e0044be615b69118177aa5b9cfc9d4b3c61c3691c2c5029c61e6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1322002",
+      "record_group_key": "skill_data|skill_id=1322002",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を大アップ、ＴＰを小回復させる。自分の魔法攻撃力を中アップ、ＴＰを小回復し、【錬金素材】（上限５）を１個付与する。【パフューム】の数に応じて、効果量が増加する。",
+      "source_sha256": "79479b6efd95af6c47b4caadad736ed6dbaf2d6ef938f66d3c2e6e95c7d0181e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1322002,
+        "name": "エレメントエール",
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（アルケミスト）",
+        "unit_name_en": "Nozomi (Alchemist)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd6dbcbb0dfa1031a552eb61276c831c368dedc3032c8cb63f23f6f660a0ddc9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1322003",
+      "record_group_key": "skill_data|skill_id=1322003",
+      "field_path": "name",
+      "jp": "ミスティーマテリアル",
+      "source_sha256": "ace3506361ccec330935c6c051515d3e204f1a796f49b67fbf8a4d2cbfea29ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1322003,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "ノゾミ（アルケミスト）",
+        "unit_name_en": "Nozomi (Alchemist)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7c95ba72b15a93c9a0d8c17c2c6815acfec553bfdafc6001b91d655c660881a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1322003",
+      "record_group_key": "skill_data|skill_id=1322003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせ、自分に【錬金素材】（上限５）を１個付与する。【パフューム】の数に応じて、効果量が増加する。",
+      "source_sha256": "886a3c5684254af81f9416ad3e8bf514faa45374d3a299f69a51f0e6c72900e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1322003,
+        "name": "ミスティーマテリアル",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（アルケミスト）",
+        "unit_name_en": "Nozomi (Alchemist)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f500a97087c8640bf10593c125a808fda7f5d3f364dbfaf453250820e344db9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1322012",
+      "record_group_key": "skill_data|skill_id=1322012",
+      "field_path": "name",
+      "jp": "エレメントエール+",
+      "source_sha256": "3d235af77e8a7b40fd7901167f8c0b024226b0f66a6e8109e034816fb75e5a54",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1322012,
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "unit_name_jp": "ノゾミ（アルケミスト）",
+        "unit_name_en": "Nozomi (Alchemist)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "990c282473a91699ae5e7f28bfdd2745282f9893a9a97d57e4ba56c28a74cbb5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1322012",
+      "record_group_key": "skill_data|skill_id=1322012",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を大アップ、魔法クリティカルダメージを小アップ、ＴＰを小回復させる。自分の魔法攻撃力を中アップ、ＴＰを小回復し、【錬金素材】（上限５）を１個付与する。【パフューム】の数に応じて、魔法攻撃力のアップ量とＴＰの回復量が増加する。",
+      "source_sha256": "7a607d033b06ca23bc1d78fd86f64e72d2df9de79365fee0c106ba796c67eb01",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1322012,
+        "name": "エレメントエール+",
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（アルケミスト）",
+        "unit_name_en": "Nozomi (Alchemist)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8413aa981c499c790022d8395d30e197db4f37b1014fefef4fb98d4a38f1ea20",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1322501",
+      "record_group_key": "skill_data|skill_id=1322501",
+      "field_path": "name",
+      "jp": "フレグランススマイル",
+      "source_sha256": "f4fbc81014149152498d00452bc77a30462addc13ed96749b745cb52ffa450e1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1322501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ノゾミ（アルケミスト）",
+        "unit_name_en": "Nozomi (Alchemist)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81e5a2174ac72deef7f107860c780c0cb8c3028d5fb2cffcaa423841a248a620",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1322511",
+      "record_group_key": "skill_data|skill_id=1322511",
+      "field_path": "name",
+      "jp": "フレグランススマイル+",
+      "source_sha256": "ea9f38d8b1d75fb5326236a935e41e2daf96f137b49eb98a74ec1941e73ca99b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1322511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ノゾミ（アルケミスト）",
+        "unit_name_en": "Nozomi (Alchemist)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Aira_135501_p01_g0003_03e2e18c3a34",
+  "generation_id": "g0003",
+  "binding_sha256": "03e2e18c3a343b2b906fe67e16cf10cc60a09cee6128fc3e627ec3947d08bb48",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 135501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a418d00436fc380f1b174b5534bb455b1885c567f0b567f82f408371337dafbe",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1355001",
+      "record_group_key": "skill_data|skill_id=1355001",
+      "field_path": "name",
+      "jp": "天楼覇断剣・焔",
+      "source_sha256": "5904ef28a1ebddb4c83f02f2f4a65a36f9576f2ef550385eae55059121b348fb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1355001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アイラ",
+        "unit_name_en": "Aira",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "378e44af77c2e5ee3521cc8fbe2c654de28262cd1dd7e241b934d798d4a65062",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1355001",
+      "record_group_key": "skill_data|skill_id=1355001",
+      "field_path": "description",
+      "jp": "最も物理防御力が低い敵を中心とした範囲内の敵に物理中ダメージを２回与え、最も物理防御力が低い敵に物理極大ダメージを与える。このＵＢの初回発動後、自分が敵を攻撃するたびに、以降その敵に自分が与えるダメージが増加する。この効果は最大100回まで累積する。行動パターンが変化し、通常攻撃が強化通常攻撃になる。強化通常攻撃は目の前の敵１キャラに物理中ダメージを与え、前方の敵に物理小ダメージを２回与える。",
+      "source_sha256": "30336ab6d7fc90c57bddb9d9ac0571ed3c0e79e03192b61c3e6a83d44d5ecb00",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1355001,
+        "name": "天楼覇断剣・焔",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アイラ",
+        "unit_name_en": "Aira",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be49e2b6d28a6a57eccfa3e5f76f7ff9c8ac5f012bd85c9ead10d1dbb0bbdc65",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1355002",
+      "record_group_key": "skill_data|skill_id=1355002",
+      "field_path": "name",
+      "jp": "バァーニィーーングッ！！",
+      "source_sha256": "6897e43faee7f7c517d02ba7a7dae04c8870bd21d517eb97d7bee937daf2e10b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1355002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アイラ",
+        "unit_name_en": "Aira",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ecd3f15223326107ae2e09997eea7bece8c64e60202d5800c69dbf2859ebe255",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1355002",
+      "record_group_key": "skill_data|skill_id=1355002",
+      "field_path": "description",
+      "jp": "最も物理防御力が低い敵に物理大ダメージを２回与え、物理防御力を小ダウンさせる。",
+      "source_sha256": "3939cb58b701eb964d1b446ab1798ec31ab117f1a6ec7e97ebfa1d940b5b112a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1355002,
+        "name": "バァーニィーーングッ！！",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アイラ",
+        "unit_name_en": "Aira",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3aa29ac77baf4088e81288301583ebb7260f113b6df9bdf4dda98be0e9e15ce5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1355003",
+      "record_group_key": "skill_data|skill_id=1355003",
+      "field_path": "name",
+      "jp": "リンクスコンビネーション",
+      "source_sha256": "b3da75b371ce564ece69108dcb617151c69a6b94fd3668c9e85b14c79ea610ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1355003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アイラ",
+        "unit_name_en": "Aira",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ff3bbd0ea26e6ac7ae8a64f304d1820b456e6be8485ec103b570be80a99fc57",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1355003",
+      "record_group_key": "skill_data|skill_id=1355003",
+      "field_path": "description",
+      "jp": "前方の敵に物理中ダメージを２回与え、自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップする。",
+      "source_sha256": "616264abbda361fee4a8f7eeb400dbd7aed3ae09c65e1a428f1699d73b1a20a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1355003,
+        "name": "リンクスコンビネーション",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アイラ",
+        "unit_name_en": "Aira",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc1daa5e0ab4d0bda1cc7a385c0c85688743a194730035e8ec51c856c2d5bc09",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1355101",
+      "record_group_key": "skill_data|skill_id=1355101",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、前方の敵に物理小ダメージを２回与える。",
+      "source_sha256": "cf8dc0110976e235e95cb9ff32ae8fc79bf050f983ef769949d6e8b62eb3ffef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1355101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アイラ",
+        "unit_name_en": "Aira",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61945d9f01bb55c9680e6dd5944855294a474e63960abab39467747ac45df31a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1355501",
+      "record_group_key": "skill_data|skill_id=1355501",
+      "field_path": "name",
+      "jp": "バーニング肉球パワー！",
+      "source_sha256": "f2df25ae80377541824ef900cf892fdab2245fac3d28fa084f5af65fd6fd8169",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1355501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アイラ",
+        "unit_name_en": "Aira",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9cea705b6a4dacad2bcbb64194c46f2e19eb6326bc3a524ce8077e7546a79d99",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1355511",
+      "record_group_key": "skill_data|skill_id=1355511",
+      "field_path": "name",
+      "jp": "バーニング肉球パワー！+",
+      "source_sha256": "9578fb83984f6abbfc47cd23d85a158427c95bb47e29be0d0f43cf97b4e22e9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1355511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アイラ",
+        "unit_name_en": "Aira",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

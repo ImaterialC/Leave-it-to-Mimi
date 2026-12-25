@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ameth_(Gunner)_140801_p01_g0003_84af8e4ab11c",
+  "generation_id": "g0003",
+  "binding_sha256": "84af8e4ab11c543ee4a4e4e6332cdf24fd0a36184d372d3c0ad5ba1bcb490ade",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 140801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "90320df6dd49b90b56cbe34d6a258d30fb0741ff046b667d76e5b7315f1eac34",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1408001",
+      "record_group_key": "skill_data|skill_id=1408001",
+      "field_path": "name",
+      "jp": "フィオレ・ティラトーレ",
+      "source_sha256": "21586550886d6f8ec7a3917b35ddf61c0eac61b2618c4c8e710a635a83dec36c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1408001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アメス（ガンナー）",
+        "unit_name_en": "Ameth (Gunner)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "646d7dda0c3397313265740eee0d80bb0a7b36db0aaee5abf40ff1f056ed6a89",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1408001",
+      "record_group_key": "skill_data|skill_id=1408001",
+      "field_path": "description",
+      "jp": "敵全体に魔法特大ダメージを２回与え、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。【ファータ・ポルヴェレ】が30個以上の場合、ダメージが増加する。【ファータ・ポルヴェレ】が最大の場合、【ファータ・ポルヴェレ】を30個消費し、さらにダメージとヒット数が増加する。対象の敵の数に応じて、ダメージが減少する。",
+      "source_sha256": "6563aa572f3f9f7c5621369ce5045c6fcba1285bbefed6bc67e33a054fc0ec59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1408001,
+        "name": "フィオレ・ティラトーレ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アメス（ガンナー）",
+        "unit_name_en": "Ameth (Gunner)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "357d70f74ea52fa1541628ed091e8c8277b63e9ddc1f22cac716ec0fb6f07490",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1408002",
+      "record_group_key": "skill_data|skill_id=1408002",
+      "field_path": "name",
+      "jp": "ルーチェ・アッサルト",
+      "source_sha256": "d8687ae2a6aedb25e12bad9007c8ef3bf87f826400ee8e194c88dff13b4f72a9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1408002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アメス（ガンナー）",
+        "unit_name_en": "Ameth (Gunner)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a77ce9d709fcdd5fa2c10b50c5e285da50080e906aecbc3ce32b309e0fcd7c71",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1408002",
+      "record_group_key": "skill_data|skill_id=1408002",
+      "field_path": "description",
+      "jp": "敵全体に魔法特大ダメージを２回与え、物理・魔法攻撃力を特大ダウン、魔法防御力を小ダウンさせる。【ファータ・ポルヴェレ】が30個以上の場合、ダメージが増加する。対象の敵の数に応じて、ダメージが減少する。",
+      "source_sha256": "3389c105637c6c2c2537b67c99cdaaebd071b9d9ae296f8a74f0cdfc4030ecf1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1408002,
+        "name": "ルーチェ・アッサルト",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アメス（ガンナー）",
+        "unit_name_en": "Ameth (Gunner)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c4dc5be30d4b4df4aadf1a8bae5520accc49abf4ec3e897a7cf7c4b2dc209b4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1408003",
+      "record_group_key": "skill_data|skill_id=1408003",
+      "field_path": "name",
+      "jp": "バッテリーア",
+      "source_sha256": "4114b341e2f2b608eb1ebd7acadc1d51ccbeb218d26b814e84dd68842c9a2edc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1408003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アメス（ガンナー）",
+        "unit_name_en": "Ameth (Gunner)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a7fa3f16259ef5b793fa277835b1f0a37c514829fb2889549eb62161caa2f1b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1408003",
+      "record_group_key": "skill_data|skill_id=1408003",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力と魔法クリティカルを特大アップ、魔法クリティカルダメージを小アップし、ＴＰを中回復する。初回発動時、自分がステータスアップ効果を受けるたびに、【ファータ・ポルヴェレ】（上限60）が１個付与される状態と、自分が10回ダメージを与えるたびに、近い敵５キャラに最大ＨＰに応じて最大20万の魔法割合ダメージを与える状態になる。",
+      "source_sha256": "06fa1ee6029b127a310b263de866e6655e47830c1187a9934d39fe4137ff0134",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1408003,
+        "name": "バッテリーア",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アメス（ガンナー）",
+        "unit_name_en": "Ameth (Gunner)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db170ec435e3c51fafdbec36915dc26b5f15f17a0ed33c79d718c74ca5c1991a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1408101",
+      "record_group_key": "skill_data|skill_id=1408101",
+      "field_path": "name",
+      "jp": "ドゥーエ・スクード",
+      "source_sha256": "056a56d344d7dc3373b9bf80619d81adbfbf8c9cc44ebc6f365fb18e49630958",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1408101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アメス（ガンナー）",
+        "unit_name_en": "Ameth (Gunner)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7feb33f3974f758922e32f6b3726a54368c9fc3b99896c547aad7334a02e6afd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1408101",
+      "record_group_key": "skill_data|skill_id=1408101",
+      "field_path": "description",
+      "jp": "敵から攻撃を受けた時に発動し、自分に【ペタロ】（上限２）を２個付与する。【ペタロ】付与中に１回ダメージを受けると【ペタロ】を１個消費してダメージを無効化する。このスキルは発動後一定時間発動しない。",
+      "source_sha256": "8a30a31b089154426e21428c59788c25e5ea0ddd89b570118ad0617c381a7525",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1408101,
+        "name": "ドゥーエ・スクード",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アメス（ガンナー）",
+        "unit_name_en": "Ameth (Gunner)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23b55933fdb625adc743a157e0a2b83be8a72b00bff6de799bad5b208cf01875",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1408501",
+      "record_group_key": "skill_data|skill_id=1408501",
+      "field_path": "name",
+      "jp": "ミーラ・ファタータ",
+      "source_sha256": "1321de0df61c75b9f9585a1fd93ef700b115bb506fbecdda6f3208dd01181989",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1408501,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アメス（ガンナー）",
+        "unit_name_en": "Ameth (Gunner)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b67f2c0771d799eab8d2c38468aad5840df5fb93584c9ae0f833d0196cc76da",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1408511",
+      "record_group_key": "skill_data|skill_id=1408511",
+      "field_path": "name",
+      "jp": "ミーラ・ファタータ+",
+      "source_sha256": "cf7fb1d9b65057c6e254113ee970cc0e6b09a81cabd33eee6e1b0f8a19bd6598",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1408511,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アメス（ガンナー）",
+        "unit_name_en": "Ameth (Gunner)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

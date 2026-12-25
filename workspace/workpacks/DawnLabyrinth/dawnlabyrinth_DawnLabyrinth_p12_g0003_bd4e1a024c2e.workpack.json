@@ -1,0 +1,1024 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dawnlabyrinth_DawnLabyrinth_p12_g0003_bd4e1a024c2e",
+  "generation_id": "g0003",
+  "binding_sha256": "bd4e1a024c2ea65298922f935e2e30670b1a9eed19709fc8b1ffab5cf6c1d0f6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "DawnLabyrinth",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "f65c2174017604b5663807dca1bb0fb46f44aab17edc22aa2b0786db2bbad980",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=11002000",
+      "record_group_key": "labyrinth_summon_unit|11002000",
+      "field_path": "description",
+      "jp": "ブレイカーロールのキャラから1人選んで仲間にできる。",
+      "source_sha256": "0407763f6eaeb9d70a09bc2d0fe92619dc98765ccbf0940fe34752383753660f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 11002000,
+        "name": "ブレイカーロールのセレクトサイン",
+        "sibling_en": {
+          "name": "Breaker Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "469d1217ee49c3a7aaa29ee10c8574b0d1d045ebd90a49e2bec19782c8c5b8b2",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=11003000",
+      "record_group_key": "labyrinth_summon_unit|11003000",
+      "field_path": "description",
+      "jp": "バッファーロールのキャラから1人選んで仲間にできる。",
+      "source_sha256": "c3c54f7f533f7d26545e2f26655aede3943448f23f3e5679ebe0aa168518d242",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 11003000,
+        "name": "バッファーロールのセレクトサイン",
+        "sibling_en": {
+          "name": "Buffer Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed65b150e3b33d0166da411b074550dc66e2d4d23603ba7629ab548a99338d72",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=11004000",
+      "record_group_key": "labyrinth_summon_unit|11004000",
+      "field_path": "description",
+      "jp": "デバッファーロールのキャラから1人選んで仲間にできる。",
+      "source_sha256": "2309b27495675c8b36689718423132b86be3b3cb0effbf92f06e9b7568428df6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 11004000,
+        "name": "デバッファーロールのセレクトサイン",
+        "sibling_en": {
+          "name": "Debuffer Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e30b09bd4a96d3f184b6a66c57283472d8241e147724887d1b2972ef22f6965",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=11005000",
+      "record_group_key": "labyrinth_summon_unit|11005000",
+      "field_path": "description",
+      "jp": "ブースターロールのキャラから1人選んで仲間にできる。",
+      "source_sha256": "490ce18dbb777e2a3b25786d199b1ee76cbe46f82dd4e71fb7a493d999d8f0e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 11005000,
+        "name": "ブースターロールのセレクトサイン",
+        "sibling_en": {
+          "name": "Booster Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "908d1714a98d8e54ec61ce27f7eb69248c5efa32de9a57bda31689783f39314a",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=11006000",
+      "record_group_key": "labyrinth_summon_unit|11006000",
+      "field_path": "description",
+      "jp": "ヒーラーロールのキャラから1人選んで仲間にできる。",
+      "source_sha256": "9941f39e4c51ab9db24d09d25495161ec9fbd9d6164aa644ce855c3fe1e083bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 11006000,
+        "name": "ヒーラーロールのセレクトサイン",
+        "sibling_en": {
+          "name": "Healer Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "762ce0865987732c87ee37384e0b6d3962e09b14519683f8d93147435f8e29d1",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=11007000",
+      "record_group_key": "labyrinth_summon_unit|11007000",
+      "field_path": "description",
+      "jp": "タンクロールのキャラから1人選んで仲間にできる。",
+      "source_sha256": "df5570b9e667a0b8d334c8d0506bddb9f59f8e5ba60f0e8d58e390a33c078acb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 11007000,
+        "name": "タンクロールのセレクトサイン",
+        "sibling_en": {
+          "name": "Tank Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c36ce01c1e625b11ff750a37386a1ce83d5a85878cbaf79a5df83435f022016",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=11008000",
+      "record_group_key": "labyrinth_summon_unit|11008000",
+      "field_path": "description",
+      "jp": "ジャマーロールのキャラから1人選んで仲間にできる。",
+      "source_sha256": "d9960e9bf79754a61448b37ec21b58fb2157dfa5dd6919c4807233d53f7a6313",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 11008000,
+        "name": "ジャマーロールのセレクトサイン",
+        "sibling_en": {
+          "name": "Jammer Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef1c6eb99d3602e8c6b947819d6589b574f2484dc328118bb7eb8769e88dc61f",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000001",
+      "record_group_key": "labyrinth_summon_unit|13000001",
+      "field_path": "description",
+      "jp": "【美食殿】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "494cdfeb5acd19baa7ab82a674bc508a9b939201061f2289a1dd701a3c3fb316",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000001,
+        "name": "【美食殿】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Gourmet Guild] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a0c5a982e8a6ae5d3daf686c8c87e1cf5fb3b71f7190410812e1958b2fe11a1e",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000002",
+      "record_group_key": "labyrinth_summon_unit|13000002",
+      "field_path": "description",
+      "jp": "【トゥインクルウィッシュ】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "09f67cebc063a141f3d726eb8a56cea02982888f9627a7d4e9cf89c194b74798",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000002,
+        "name": "【トゥインクルウィッシュ】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Twinkle Wish] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ecc4cf2dbe8fdb3586f06c44c66c61ced5328ddc2153ac9ad1cfe365cfa6d061",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000003",
+      "record_group_key": "labyrinth_summon_unit|13000003",
+      "field_path": "description",
+      "jp": "【ラビリンス】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "f8ece35877da14d0909d9a3fd120d768427d42366f14e9179ca2cc2e07c5fb72",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000003,
+        "name": "【ラビリンス】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Labyrinth] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "710884979718748e92bbbfc26cfc7519988b34985403ddac81d56d3284a840d5",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000004",
+      "record_group_key": "labyrinth_summon_unit|13000004",
+      "field_path": "description",
+      "jp": "【カルミナ】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "ab13e2e5611aa69cf5cc1a8714918de6abe8693238268b3031d4f8a63233e30e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000004,
+        "name": "【カルミナ】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Carmina] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7755155fd0c8c661a0f12ca51be26c2324d1d0ae8cb5909d950dadb1ca41eaa3",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000005",
+      "record_group_key": "labyrinth_summon_unit|13000005",
+      "field_path": "description",
+      "jp": "【リトルリリカル】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "e1a42cfc73aecf54269355eb7ec04f87fc5f86f676a416a7ec8974e013d232fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000005,
+        "name": "【リトルリリカル】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Little Lyrical] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4781e130ec5d8c1f9824211948920395c5ac8fb56594c9d49482ee860e7e7396",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000006",
+      "record_group_key": "labyrinth_summon_unit|13000006",
+      "field_path": "description",
+      "jp": "【フォレスティエ】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "49fdec2025f313ff44f741ca43132aae7fc0faccec792fa7a80c7c659765cc4d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000006,
+        "name": "【フォレスティエ】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Forestier] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b876df92557ef88eb31411da2644eb33dcad9e7b2916b60779957a9be4eef13c",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000007",
+      "record_group_key": "labyrinth_summon_unit|13000007",
+      "field_path": "description",
+      "jp": "【悪魔偽王国軍（ディアボロス）】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "9e7d885496f53e395cccbaa89cdbe40ebc11e73093346db8a640dd46324c193a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000007,
+        "name": "【悪魔偽王国軍（ディアボロス）】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Diabolos] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76ae0744f1f07319da20572f74ce0511a27a6f53252a10f7e6cfe3f5f6ff5e5a",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000008",
+      "record_group_key": "labyrinth_summon_unit|13000008",
+      "field_path": "description",
+      "jp": "【王宮騎士団（NIGHTMARE）】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "a946eeba6024a2c6204eeb7bac98751659dede16c7a4f8b8521f1c51abf0e20d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000008,
+        "name": "【王宮騎士団（NIGHTMARE）】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Nightmare] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7824a5fee00874ff8cfa55b4b3611598cd49d6d6c5a3c1934407675518c2504",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000009",
+      "record_group_key": "labyrinth_summon_unit|13000009",
+      "field_path": "description",
+      "jp": "【サレンディア救護院】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "4184f24244e4bbb62510c0e6505a33b02b9d6c320747c9988bd3619946430b2a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000009,
+        "name": "【サレンディア救護院】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Sarendia Orphanage] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1315f8e327e335d1c3a2e700a7963a78ef4e946cc017f2a778179b8cf8b735d3",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000010",
+      "record_group_key": "labyrinth_summon_unit|13000010",
+      "field_path": "description",
+      "jp": "【自警団（カォン）】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "a6ab687fabccc77b224254f68b6b346c850f837fccd7906d04de2b4b9578c953",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000010,
+        "name": "【自警団（カォン）】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Caon] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ef377368f55fb2d3b2253edcdd3bdc99586f385717eef282fe7515716e334af",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000011",
+      "record_group_key": "labyrinth_summon_unit|13000011",
+      "field_path": "description",
+      "jp": "【牧場（エリザベスパーク）】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "1c7dcee8a1a719acb271815624de1824705691efdb5c4cedd4b71d2903ed23ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000011,
+        "name": "【牧場（エリザベスパーク）】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Elizabeth Park] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "10d6b87bef85619ff56d39234ade47bc87c79ee37c0e190007ff6a626564fa6c",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000012",
+      "record_group_key": "labyrinth_summon_unit|13000012",
+      "field_path": "description",
+      "jp": "【メルクリウス財団】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "1dc7a1d8400e6b3bd03e5a7b5841af1e039f90761ab60af009fbe34d7fc06629",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000012,
+        "name": "【メルクリウス財団】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Mercurius Foundation] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0422c539e08d296d3bd390de3709575a121fae9e82b2fca065314639deedaf9f",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000013",
+      "record_group_key": "labyrinth_summon_unit|13000013",
+      "field_path": "description",
+      "jp": "【トワイライトキャラバン】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "ed5c53af22457afd7fc5b379bac1c6720b579fc91c1f7c8d71e9d2f11d906455",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000013,
+        "name": "【トワイライトキャラバン】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Twilight Caravan] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "209296ad34a43cfb163acbf5db358b4ac5739f34bdf5fc9e608a36c6ea4d7e0c",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=13000014",
+      "record_group_key": "labyrinth_summon_unit|13000014",
+      "field_path": "description",
+      "jp": "【ルーセント学院】のキャラから3人選んで仲間にできる。",
+      "source_sha256": "ef94242f2829c5d6632a4aa3d00ac0a260c83c8ae94dc950a534932705a62783",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 13000014,
+        "name": "【ルーセント学院】のセレクトサイン",
+        "sibling_en": {
+          "name": "[Lucent Academy] Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33808cffde783b513783344a7caea990bb14b64f3e4e0131d08e291330c5ae0f",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=21000000",
+      "record_group_key": "labyrinth_summon_unit|21000000",
+      "field_path": "name",
+      "jp": "バトル報酬ランダムサイン",
+      "source_sha256": "b9798a76029875190f2f312eb78dd1425633117afa7caa853f4ed1b8e8f6e986",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21000000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a8b804d04e5ec4c231c4810cc49e19c4f99b8038bbf3e8eb996b5aa3c87d62fe",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31000000",
+      "record_group_key": "labyrinth_summon_unit|31000000",
+      "field_path": "name",
+      "jp": "全対象のランダムサイン",
+      "source_sha256": "0561da510e8003baee0cf0d4b08650f239442f882563bdd2c1f40e327ecc301d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31000000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a09f9b22d4fbf19df4cfea4bcdf7e680781df95156842950360c5a57523869be",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31000000",
+      "record_group_key": "labyrinth_summon_unit|31000000",
+      "field_path": "description",
+      "jp": "全対象のキャラからランダムに1人仲間にできる。",
+      "source_sha256": "4154e070121dccdf584e242befca349823cf530d25064b4df27e22a25dfdfc5a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31000000,
+        "name": "全対象のランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3932fe05cc5bb73f714db4fc24333a296d631231a79a0461bceb0f30f5a3ac76",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31000999",
+      "record_group_key": "labyrinth_summon_unit|31000999",
+      "field_path": "name",
+      "jp": "プリンセスフェスのランダムサイン",
+      "source_sha256": "4b422036857a8f785fdc9f01f46c419b503022db0cfbc067182e9e71cd80dfe8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31000999
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "902a2d5527af9d9d62d2e6067d375c3c24eb4a25e9c1d72c74fd4927c5b7fe07",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31000999",
+      "record_group_key": "labyrinth_summon_unit|31000999",
+      "field_path": "description",
+      "jp": "プリンセスフェスのキャラからランダムに1人仲間にできる。",
+      "source_sha256": "044e4ab4df341f61fa164a6c2c48b190a65e2d6a01a6b0ec437d533a4bb0ff21",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31000999,
+        "name": "プリンセスフェスのランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa01cbb229d2a5b3cd586e5407fed292a907d32ae0ec896f1ffa5422672466c6",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31001000",
+      "record_group_key": "labyrinth_summon_unit|31001000",
+      "field_path": "name",
+      "jp": "アタッカーロールのランダムサイン",
+      "source_sha256": "caf1ad6b95868107a10113e14933635b94378cd713bcb1eff7f233fd2818ada6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31001000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "416aca9443d9703bb48a0572e2307e2e32d5e60db1706ddef1140441eed6639d",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31001000",
+      "record_group_key": "labyrinth_summon_unit|31001000",
+      "field_path": "description",
+      "jp": "アタッカーロールのキャラからランダムに1人仲間にできる。",
+      "source_sha256": "2e4ff7521996c6933af07d9b8a5d6285646fba200d0ba03926d55b21410e9fc4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31001000,
+        "name": "アタッカーロールのランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4503fd824fbe22816d292a5719574e3ecaaa7f7772d7d987a66b7bc96247ead2",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31002000",
+      "record_group_key": "labyrinth_summon_unit|31002000",
+      "field_path": "name",
+      "jp": "ブレイカーロールのランダムサイン",
+      "source_sha256": "7d315407918f1ca97697c934cced27da09095328e4038975eb1d8bc42a9ba8e5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31002000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1458c7b11f74654b858e45032d68adee9344a2727886897e923e0ff139ec86f",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31002000",
+      "record_group_key": "labyrinth_summon_unit|31002000",
+      "field_path": "description",
+      "jp": "ブレイカーロールのキャラからランダムに1人仲間にできる。",
+      "source_sha256": "911389bed8847ead6b3560145dab125db0b9369cee2ff8feaf77c131a2f5f3c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31002000,
+        "name": "ブレイカーロールのランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "050956cf44673bd47c3564bb8905bc240e32399353277142452b9a08137a4e26",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31003000",
+      "record_group_key": "labyrinth_summon_unit|31003000",
+      "field_path": "name",
+      "jp": "バッファーロールのランダムサイン",
+      "source_sha256": "e3bbe5173d4d16283b85597a83b3514c94ae9c0d9ad302f3837e9b3dafe6a073",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31003000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b880f6b77508df83c27031798d40362b84b033dfae34c15e7d07af2cafed9260",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31003000",
+      "record_group_key": "labyrinth_summon_unit|31003000",
+      "field_path": "description",
+      "jp": "バッファーロールのキャラからランダムに1人仲間にできる。",
+      "source_sha256": "e711fe26f29e7e7e87021339540e581c8944ad8d6f2122c7bf747a7815a1111c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31003000,
+        "name": "バッファーロールのランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1bc92f9816a05438fddb178b6ad5b0af1b746fb40b0ca6c832e5f55acf231be5",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31004000",
+      "record_group_key": "labyrinth_summon_unit|31004000",
+      "field_path": "name",
+      "jp": "デバッファーロールのランダムサイン",
+      "source_sha256": "c5dd3194919f70218ea1ae5e70f380331f9382450873fbc61c0b8eb09f729cc6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31004000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3c9af0c23a33448b0d82bc79d8a5839d064d33d2ea4994e88af8e09d50bf628",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31004000",
+      "record_group_key": "labyrinth_summon_unit|31004000",
+      "field_path": "description",
+      "jp": "デバッファーロールのキャラからランダムに1人仲間にできる。",
+      "source_sha256": "b5323d85ec4aa046ec1c5979120f2c72984274895d8f18dc43ed9a9d315dc225",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31004000,
+        "name": "デバッファーロールのランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1db31006951a29f81474f1d4787573cd58c73bdda716261ec17df90554083e1c",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31005000",
+      "record_group_key": "labyrinth_summon_unit|31005000",
+      "field_path": "name",
+      "jp": "ブースターロールのランダムサイン",
+      "source_sha256": "d281fd54284342e6d0f94cc55117369b59bbcff1d3d544d23349b7d6567e6206",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31005000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "42c6c100767a91c84bc17bc74df8fc1fc510949e9471cdf032bf5d038b450b7d",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31005000",
+      "record_group_key": "labyrinth_summon_unit|31005000",
+      "field_path": "description",
+      "jp": "ブースターロールのキャラからランダムに1人仲間にできる。",
+      "source_sha256": "90b45cd492d81ac0019f4b8069d68548139ec396ba19f537107429600861aa79",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31005000,
+        "name": "ブースターロールのランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a90787b5abde99ff027c87ba3a190c9ecc62e431390e4f11806f6db056cca997",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31006000",
+      "record_group_key": "labyrinth_summon_unit|31006000",
+      "field_path": "name",
+      "jp": "ヒーラーロールのランダムサイン",
+      "source_sha256": "a8c7e31127127a1e5bf401f149a2943e27d49fa019ac267afdf1691b3e6ce357",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31006000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6cb5de1972ab763341adfaa764b136d8d09c473b2659e3f67081a4fe636b6f1",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31006000",
+      "record_group_key": "labyrinth_summon_unit|31006000",
+      "field_path": "description",
+      "jp": "ヒーラーロールのキャラからランダムに1人仲間にできる。",
+      "source_sha256": "ed51dfffd705cb4d3e30b0de029a8c235803fb69ace27286ac8211f69936ee34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31006000,
+        "name": "ヒーラーロールのランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45f8d6da61bc926383a5a1f0a12097c31401dcfec8202be918f007035e0338e8",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31007000",
+      "record_group_key": "labyrinth_summon_unit|31007000",
+      "field_path": "name",
+      "jp": "タンクロールのランダムサイン",
+      "source_sha256": "c4ee63718a5aba7401b52c19260a3f0fafd150f8ed0a6f82e6929c4b50b8e4a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31007000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "14a063680c343a6659b8b6b6604aaef57a8c2650ba156a5db8b29e0ffe5db91f",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31007000",
+      "record_group_key": "labyrinth_summon_unit|31007000",
+      "field_path": "description",
+      "jp": "タンクロールのキャラからランダムに1人仲間にできる。",
+      "source_sha256": "a42b34e7bf0a44aa438b98c1e6a0c5560351e92ace092cc3fc676a8f708c1114",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31007000,
+        "name": "タンクロールのランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6427e7f5b76cd824e6e73558225d7f0e24ec17513416f69c4ff83f2d203139af",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31008000",
+      "record_group_key": "labyrinth_summon_unit|31008000",
+      "field_path": "name",
+      "jp": "ジャマーロールのランダムサイン",
+      "source_sha256": "30466c762d614f8e278396fa9e3204df046d4fff8dbb8d29222f85e90903f944",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31008000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf5be656135cff3893663bd3f30a3750e2e580b9f47bbca6801f501c292b8069",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31008000",
+      "record_group_key": "labyrinth_summon_unit|31008000",
+      "field_path": "description",
+      "jp": "ジャマーロールのキャラからランダムに1人仲間にできる。",
+      "source_sha256": "dd0723fe0b70879cd552db5f0607376d1f8249cdffd45b7b0d3f4f33fce65e3b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31008000,
+        "name": "ジャマーロールのランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5be6508c7e793b1a8cc328851413a7ec0d8f95a6c3edeffe0bfd9f53425b289",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31040005",
+      "record_group_key": "labyrinth_summon_unit|31040005",
+      "field_path": "name",
+      "jp": "ラビリスタサイン",
+      "source_sha256": "532eb49242b1926d798a2421b2f3c963c0c92944337f2d339a919258b10ae486",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31040005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8660b2bae63159f0ce8c04e3bf105c7bc47e09a1265aaa670870c5a34e2f1d8",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31040005",
+      "record_group_key": "labyrinth_summon_unit|31040005",
+      "field_path": "description",
+      "jp": "ラビリスタを仲間にできる。",
+      "source_sha256": "59c922d9576a62b6b7f6885b6382dadff9ba264ebd26c03cf147a1fc48292691",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31040005,
+        "name": "ラビリスタサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15e35376dcda3e21af9366d0961bebd129a9c3545003dd73e3dfeadacb4d03fc",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31040006",
+      "record_group_key": "labyrinth_summon_unit|31040006",
+      "field_path": "name",
+      "jp": "ジュンサイン",
+      "source_sha256": "75cec81cd5c2864e3a7b83c815b9dacfb5fb2a904cac87c27ac0c034a7d8a2f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31040006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f402ca26e3f445a8b45ee79d13af1fdb60500c87c9a59474182941b4bffc3f2c",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31040006",
+      "record_group_key": "labyrinth_summon_unit|31040006",
+      "field_path": "description",
+      "jp": "ジュンを仲間にできる。",
+      "source_sha256": "89ec59f02f9a524f1cf8243bd5a32e80c6b1e3b95018b2ccb250ddaa51dcbe61",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31040006,
+        "name": "ジュンサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9738bac94ddde578d1fe114cfe9583630f35e30b81c000d1de64abe6034f38fd",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31040011",
+      "record_group_key": "labyrinth_summon_unit|31040011",
+      "field_path": "name",
+      "jp": "ミソギ＆ミミ＆キョウカサイン",
+      "source_sha256": "d62bf7b23a49b5d199bff20f4eab7fa036a45bd3903461b723c5a8f0157cac85",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31040011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62d2c5d6489b7ab5b9fa0d9433af7c4d10771abf7d732edecc9c763f00c3002a",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31040011",
+      "record_group_key": "labyrinth_summon_unit|31040011",
+      "field_path": "description",
+      "jp": "ミソギ＆ミミ＆キョウカを仲間にできる。",
+      "source_sha256": "0f1143dcf8833b382e312f858857ac83956ec44d0914e851a86b009bb1f78efa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31040011,
+        "name": "ミソギ＆ミミ＆キョウカサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a9b81b46e75c589dfa715af38b5a92c69bb1919f131e2b5cf71584a7748ee24",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31100000",
+      "record_group_key": "labyrinth_summon_unit|31100000",
+      "field_path": "name",
+      "jp": "火属性のランダムサイン",
+      "source_sha256": "e2e1b244a3bdadeea77e017ae1331df2a86ec1af1463442cd8435a5630479765",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31100000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82be851d83b353a8a33882621f9b9456ff3c13674202f778f03cc3772bcff6fe",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31100000",
+      "record_group_key": "labyrinth_summon_unit|31100000",
+      "field_path": "description",
+      "jp": "火属性のキャラからランダムに1人仲間にできる。",
+      "source_sha256": "ec6e48a2ff26a1afe8f731bd6b28ccb1b495a36f2907755304835cfa4a76c343",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31100000,
+        "name": "火属性のランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

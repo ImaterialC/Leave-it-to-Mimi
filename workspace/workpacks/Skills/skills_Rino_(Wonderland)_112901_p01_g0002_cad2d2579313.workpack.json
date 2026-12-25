@@ -1,0 +1,314 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rino_(Wonderland)_112901_p01_g0002_cad2d2579313",
+  "generation_id": "g0002",
+  "binding_sha256": "cad2d25793130f7242816a269a3d62eaffa410ffea7d1001984d45f25ad2a3db",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 112901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "101854795ea67dbdee4927bbc109b890d6bb3f3ea2b820ed1f93130340aea427",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1129001",
+      "record_group_key": "skill_data|skill_id=1129001",
+      "field_path": "name",
+      "jp": "ファンタジックユニゾン",
+      "source_sha256": "3c1c6b05c0dc18ac742df88ba03c82ecd7fc05a39fdad62fec64edb702cf0952",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1129001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リノ（ワンダー）",
+        "unit_name_en": "Rino (Wonderland)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d95716d74ff7ca0d9aaaa03a60cce1ca13c0980c51d8b3b9f9fefa6417f47173",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1129001",
+      "record_group_key": "skill_data|skill_id=1129001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。味方の数に応じて、ダメージが増加する。このスキルのクリティカルダメージは３倍になる。",
+      "source_sha256": "eefb87bb3c98975c47c905018cbba4984acf54acde0c15c217fe0ed4fba0a06f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1129001,
+        "name": "ファンタジックユニゾン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ（ワンダー）",
+        "unit_name_en": "Rino (Wonderland)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5d01344bb2f2b89dd9c0195670d6b4829335624bf6293d6aa687467439d163d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1129002",
+      "record_group_key": "skill_data|skill_id=1129002",
+      "field_path": "name",
+      "jp": "ワンダーイリュージョン",
+      "source_sha256": "286e2eb8a62b9aa5125afb30a2785aaacc423e578f69c01a5f5a592fb04bcd3c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1129002,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "リノ（ワンダー）",
+        "unit_name_en": "Rino (Wonderland)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8dc1799f5147915f28704a5ffb91a6f6318c74e489339524eb0292263b9de94c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1129002",
+      "record_group_key": "skill_data|skill_id=1129002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理小ダメージを与え、自分の物理クリティカルを中アップ、ＴＰを中回復する。",
+      "source_sha256": "9e8030eb0b9a138da38bb4e1c910ccbf1a2860d0679dec740bd4c732e315524d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1129002,
+        "name": "ワンダーイリュージョン",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ（ワンダー）",
+        "unit_name_en": "Rino (Wonderland)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2cfecdda6f4c26b8c2891a4467f1fcd1e0a1c4a5d74a42af079acca058862261",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1129003",
+      "record_group_key": "skill_data|skill_id=1129003",
+      "field_path": "name",
+      "jp": "ワンダーアロー",
+      "source_sha256": "01d057af3e4ff235f8824e0fe6d9dd4c511dc6c66a372d8db6e96dc0e8ae3fd4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1129003,
+        "skill_type": 0,
+        "skill_cast_time": 0.97,
+        "unit_name_jp": "リノ（ワンダー）",
+        "unit_name_en": "Rino (Wonderland)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca8cf51d84a8d0a48ca5b40fd055745b7aea9fd34ae7ff68ead5b60ce1266a3b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1129003",
+      "record_group_key": "skill_data|skill_id=1129003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。クリティカルした場合、物理防御力を中ダウンさせる。",
+      "source_sha256": "3a9bcb5f4545c572f3100280b6364c0fcade52e71bd9fd50e8b85d2459e7abf9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1129003,
+        "name": "ワンダーアロー",
+        "skill_type": 0,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ（ワンダー）",
+        "unit_name_en": "Rino (Wonderland)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b81451830c61290659719c547ccf732894d412e4fedaaf7a41790919c35aa66",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1129012",
+      "record_group_key": "skill_data|skill_id=1129012",
+      "field_path": "name",
+      "jp": "ワンダーイリュージョン+",
+      "source_sha256": "e8c0665543236ea95e6fff7a87a1bbb24af7e967ea3ba5f5c45cee7e76ab53a5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1129012,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "リノ（ワンダー）",
+        "unit_name_en": "Rino (Wonderland)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84d08b2336a606a53b9ea3526c6df145dd6255c9296f3459a534bd8275e9f276",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1129012",
+      "record_group_key": "skill_data|skill_id=1129012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分の物理クリティカルを中アップ、ＴＰを中回復する。味方の数に応じて、効果量が増加する。",
+      "source_sha256": "22112d0b0f845666878b47854b4f12a838092b3c45b55d6bf120283807ede884",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1129012,
+        "name": "ワンダーイリュージョン+",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ（ワンダー）",
+        "unit_name_en": "Rino (Wonderland)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8556fec0a66870ec5951b969f5b2943eb065cade36d3935af81682ad56538bb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1129202",
+      "record_group_key": "skill_data|skill_id=1129202",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分の物理クリティカルを中アップ、ＴＰを中回復する。",
+      "source_sha256": "39093a2785779961984223380ed35aef074b92ab49930a8802fd291d1515b40c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1129202,
+        "name": "ワンダーイリュージョン",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "リノ（ワンダー）",
+        "unit_name_en": "Rino (Wonderland)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25d814469a84324854698e59d56ec87b625fc6e32f8ee191972e9711f6b99a69",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1129501",
+      "record_group_key": "skill_data|skill_id=1129501",
+      "field_path": "name",
+      "jp": "ハートフルフレンズ",
+      "source_sha256": "4f65e5c081002d8690cba68efd528955fa0393b3696b0fd6d9fe48eb1265da9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1129501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リノ（ワンダー）",
+        "unit_name_en": "Rino (Wonderland)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7373072e14643e102e60e023ed4d0cf5e2ea19769eae4efcc5e2d64fe77a84de",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1129511",
+      "record_group_key": "skill_data|skill_id=1129511",
+      "field_path": "name",
+      "jp": "ハートフルフレンズ+",
+      "source_sha256": "0826d85b62d00483523788e6a58840223ec4488c6508925a8fe8b492152261ad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1129511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リノ（ワンダー）",
+        "unit_name_en": "Rino (Wonderland)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

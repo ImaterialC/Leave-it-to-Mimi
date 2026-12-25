@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p85_g0003_bd88db363616",
+  "generation_id": "g0003",
+  "binding_sha256": "bd88db363616474ac812c25480d537303eb8be9b11db206366e9efff3fed1d90",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "b0583fb1941c2e46752d1e27f2aa5cced8dcc4c5f2372a10697e8f8eff5bb2c3",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410100101",
+      "record_group_key": "enemy_comment_override|410100101",
+      "field_path": "comment",
+      "jp": "【魔法】はるか古に作られし防衛兵器。\n全身から放たれる光の束で侵入者を灼き尽くす。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ（飛行効果無視）\n・敵全体に物理／魔法クリダメダウン（飛行効果\n　無視・必中）\n【スキル１】\n・前から１番目の敵と周囲に魔法ダメージ\n・前から１番目の敵と周囲に魔法防御力ダウン\n　（必中）\n【スキル２】\n・前から１番目の敵と周囲に魔法ダメージ",
+      "source_sha256": "058c7b23bd0339a734ad92e9fd4793fabefd82c781dcba58795ed64eadf9edd4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410100101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c82679ef15fbfc77a276de779b01915fd1663b0f2550c4e951e41d65e65d0005",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410100201",
+      "record_group_key": "enemy_comment_override|410100201",
+      "field_path": "comment",
+      "jp": "【物理】過酷な環境に棲み変異した巨大トカゲ。\n硬い棘状のうろこが、敵の体力と鎧を削り落とす。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体にバリア解除（必中）\n・敵全体に物理ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・前から１番目の敵を中心に物理／魔法与ダメ\n　ダウンフィールド\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に物理／魔法防御力ダウン（必中）\n・敵全体にＴＰダウン（必中）\n【スキル２】\n・前から敵１体に物理ダメージ\n・前から敵１体に物理／魔法与ダメダウン（必\n　中）",
+      "source_sha256": "b381d910de1e1f3a7f75d0c8e3a938ea667f1d08d6f1d139dce09010892d2c2e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410100201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "033ccc1f7f18f2e01fcb7eb93742ef97b97c96cbb8c2bbfd07491e8cc056226b",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410100301",
+      "record_group_key": "enemy_comment_override|410100301",
+      "field_path": "comment",
+      "jp": "【魔法】秘術を用いて支配を目論む小鬼学者。\n禁忌の劇毒を創出し、全ての自由を強奪する。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体にバリア解除（必中）\n・敵全体に魔法割合ダメージ\n・敵の数が少ないほど：ダメージアップ\n【スキル１】\n・敵全体に魔法ダメージ\n・物理攻撃をする敵全体に物攻ダウン（必中）\n・敵の数が少ないほど：ダウン量上昇\n・魔法攻撃をする敵全体に魔攻ダウン（必中）\n・敵の数が少ないほど：ダウン量上昇\n【スキル２】\n・前から敵２体に魔法ダメージ\n・前から敵２体に行動速度ダウン（必中）\n・前から敵２体に猛毒（必中）\n【スキル３】\n・前から敵１体に魔法ダメージ\n【残り時間30秒で発動】\n・自身に行動速度、魔法攻撃力アップ\n・行動パターン変化",
+      "source_sha256": "06187505cb490e24b3c7595d97349f3454f2cb7d59c226a92c777b923b0869ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410100301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1bb68a0912de7023093f4cd2791d53a0ebb5881c7b6ac76400210c64693214ae",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410100401",
+      "record_group_key": "enemy_comment_override|410100401",
+      "field_path": "comment",
+      "jp": "【魔法】圧倒的な魅力を放つ麗しき極彩色の艶鳥。\nその色香に囚われれば、味方を襲う下僕となる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・対象がバリア状態でない：誘惑\n【スキル１】\n・周囲の敵全体に魔法ダメージ\n・周囲の敵全体に誘惑（必中）\n【スキル２】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "3c1b289e8e218edb24d3be805f822102bb8aa6b8979583f20f8b16341fd8cb83",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410100401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b790f6349d6040319dc643dbb8aca8e32580ca1aaf1870560ae3256db5eba3a1",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410100501",
+      "record_group_key": "enemy_comment_override|410100501",
+      "field_path": "comment",
+      "jp": "【物理】戦闘車輛と融合した暴走ワニ。脅威的な\n機動力で縦横無尽に駆け、遮るものは轍とする。\n\n【特殊効果】\n・自身への継続ダメージ量アップ\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・敵全体に物理／魔法クリダメダウン（飛行効果\n　無視・必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法攻撃力ダウン（飛行効果無\n　視・必中）\n【スキル２】\n・敵全体に物理ダメージ\n・敵全体にＴＰダウン\n【スキル３】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "c7fd956755df0d2f3eccfe4b1c8da8879067eb392c20a104c8d748f6db6719cd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410100501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "477fb4e33028ed1a53a6894cb8c838bd80cc43bcc6b2295fe6cfac8c455f7ff3",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410100601",
+      "record_group_key": "enemy_comment_override|410100601",
+      "field_path": "comment",
+      "jp": "【物理】無数の残骸で再構築された巨大ゴーレム。\n巨岩の腕を振り下ろし、地盤ごと敵を粉砕する。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n・ＴＰ増加不可無視\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・自身がバリア状態：ダメージアップ\n【スキル１】\n・自身に物理無効バリア\n・自身に魔法無効バリア\n【スキル２】\n・前から敵２体に物理ダメージ",
+      "source_sha256": "051eac5ebf6da84ae1db956885131950bc9f49faf94f0822873740b9f9d525a1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410100601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f8a62679bd4b93554b94cf04b769ad487d792a7c1f17d44ca70c4999a4db859",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410100701",
+      "record_group_key": "enemy_comment_override|410100701",
+      "field_path": "comment",
+      "jp": "【魔法】はるか古の秘術で駆動する防衛兵器。\n石柱の包囲で活路を断ち侵入者を圧倒する。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体にバリア解除（必中・飛行効果無視）\n・物理か魔法攻撃力が低い敵順に魔法割合ダメー\n　ジ×７回（挑発／飛行効果無視）\n【スキル１】\n・前から敵１体に魔法ダメージ\n【スキル２】\n・敵全体に物理ダメージ\n・物理攻撃をする敵全体に物理クリダメダウン\n　（必中・飛行効果無視）\n・敵の数が少ないほど：ダウン量上昇\n・魔法攻撃をする敵全体に魔法クリダメダウン\n　（必中・飛行効果無視）\n・敵の数が少ないほど：ダウン量上昇",
+      "source_sha256": "8413790bb05cee8a755fe8dfe63d3de49b0db5b032e57d6b39a960a24e8cb4f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410100701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed6b2734c90e5348f138be744f7c4cdbc447460469a4a1945918e66b8c351840",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=410100701",
+      "record_group_key": "enemy_m_parts|410100701",
+      "field_path": "name",
+      "jp": "アーク・デアム_チャレンジクエスト",
+      "source_sha256": "2100daf26da95a8fb3744a23ae054b8834c1ac17284c9112208bc69779a7ee80",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410100701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a507f49d9ce81848a3dc58c86615e54f1272cefc720e2c649f0869c6f770ef4b",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410100801",
+      "record_group_key": "enemy_comment_override|410100801",
+      "field_path": "comment",
+      "jp": "【魔法】魔力の雨が集まり形を成した冷酷な水霊。\n吹き荒れる暴雨は、無慈悲に冒険者を飲み込む。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体にスタン（必中）\n・前方範囲ＨＰ70％未満：ノックバック（必中）\n・後方範囲ＨＰ70％未満：引き寄せ（必中）\n【スキル１】\n・後ろから敵１体に魔法ダメージ（挑発無視）\n・後ろから敵１体を引き寄せる（挑発無視・必中）\n・後ろから敵１体に行動速度ダウン（挑発無視・\n　必中）\n【スキル２】\n・前から１番目の敵と周囲に魔法ダメージ\n・前から１番目の敵と周囲に物理／魔法攻撃力ダ\n　ウン（必中）",
+      "source_sha256": "6b9d58fe90dd500dc206b469575185a77bf13eb75e82945e63c42f3337be7557",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410100801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ba6438de9d82f0acb9b0b484ae9c26693058b835604a2d2e67b519d54bc06288",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410100901",
+      "record_group_key": "enemy_comment_override|410100901",
+      "field_path": "comment",
+      "jp": "【物理】紅き邪剣を尾に宿す、凶暴な大毒蛇。\n獲物を毒息で弱らせ、一撃必殺の剣で葬り去る。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・ランダムな敵１体に物理固定ダメージ\n・対象が毒状態：物理固定追加ダメージ\n・対象が猛毒状態：物理固定追加ダメージ\n・上記対象に物理／魔法攻撃力ダウン\n・敵全体にＨＰ吸収ダウン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・対象が毒状態でない：対象に毒\n・対象が毒状態：対象に猛毒\n【スキル２】\n・前から敵１体に物理ダメージ\n・前から敵１体に毒",
+      "source_sha256": "ae3bc9600c1531aeb03b95515fa2a42ed320b0148ead437fc03437486b04bca5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410100901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05d55a23921b881c72b3c4e8d5240b0d58d5356eae4c9ef5c3c53d164ae51bd1",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410101001",
+      "record_group_key": "enemy_comment_override|410101001",
+      "field_path": "comment",
+      "jp": "【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に継続ダメージ量アップ（必中）\n・行動パターン変化\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に毒（必中）\n【スキル２】\n・自身に物理／魔法無効バリア\n・レサトガードの数が多いほど：効果量アップ\n【スキル３】\n・前から敵１体に物理ダメージ\n【スキル４】\n・レサトガードを１体召喚\n・自身に挑発\n【召喚体特殊効果】\n・全スキルダメージＴＰ回復不可\n・死亡時：レサトパルトに魔法割合ダメージ\n・死亡時：レサトパルトに物理攻撃力ダウン\n・行動不能状態：自身の行動不能状態を解除し、\n　自身に魔法割合ダメージ\n【召喚体スキル１】\n・敵全体に魔法割合ダメージ\n・敵全体に継続ＴＰダウン（必中）\n・敵全体に重複可能の行動速度ダウン（必中）\n【召喚体スキル２】\n・レサトパルトに物理／魔法防御力アップ\n【レサトガードが３体揃った時発動】\n・敵全体にバリア解除（必中・飛行効果無視）\n・敵全体に魔法割合ダメージ（飛行効果無視）\n・敵全体にスタン（必中・飛行効果無視）",
+      "source_sha256": "e65a5e81cd56601b56cc9e0ee1bb3dae088e940c6ef60e4fa2ae869fac90df2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410101001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9580e8efe6e461632b6b486481348dc1ca4fd8f48a1a5332dea1d47a91ef493c",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=501010701",
+      "record_group_key": "enemy_m_parts|501010701",
+      "field_path": "name",
+      "jp": "黒月の守護像",
+      "source_sha256": "f1e0351745417361763d3a7c3c0e6b710652328a9507b0f0f067a80617516984",
+      "linked_entry_count": 50,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33d24139a09c1995574559d3096d1edf6c78ce8c0ff9e626fec47e2b67f84422",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010702",
+      "record_group_key": "enemy_parameter|501010702",
+      "field_path": "name_jp",
+      "jp": "盾",
+      "source_sha256": "345a74c4fc378924b5dcf195c1a69f0a40189e8af79b1ae9b75500dbf7476dcf",
+      "linked_entry_count": 63,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010702
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04ae9c1e99e3416853f2940fcd90c0dab89ff07e2f43a038f9cb4cbe2a6f625f",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010704",
+      "record_group_key": "enemy_parameter|501010704",
+      "field_path": "name_jp",
+      "jp": "翼",
+      "source_sha256": "d665e5e81ea876939c01ff675a115aa9ee5ff231f30f1f221569e9b6548a75a1",
+      "linked_entry_count": 62,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010704
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1e2b5df561af056b5b4695fdce3fff72c2ed0a55da865054aecf3ee6db3b148",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=501010705",
+      "record_group_key": "enemy_m_parts|501010705",
+      "field_path": "name",
+      "jp": "白陽の守護像",
+      "source_sha256": "6c9babe71c1ddc68af1d28938549ca92e604dd57f348beb938ec324e42137a84",
+      "linked_entry_count": 49,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010705
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e12e55e7ad57bef41ffd4c4b3b97808bec98d95d830c781336e68af99e8eea9",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=501010801",
+      "record_group_key": "enemy_m_parts|501010801",
+      "field_path": "name",
+      "jp": "ゴブリンロード",
+      "source_sha256": "34794668cc11e854d1bee946213ed18f20e9bc70ca841d2722c7dcdb1e332fe5",
+      "linked_entry_count": 46,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7c69da4a922cfb8b3accf487931520a017efab8797645557287c50ffd39b30e0",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010801",
+      "record_group_key": "enemy_parameter|501010801",
+      "field_path": "name_jp",
+      "jp": "ゴブリンロード＆ゴブミニオン",
+      "source_sha256": "2639c2cd79efea0ff9939f9c6be4cb48a86bbdbcba1a94a3cf0dbca470ea423d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc970a45e13e344a8288c3378b40016d6fe686aab3534603866138c34c2e6ef4",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010802",
+      "record_group_key": "enemy_parameter|501010802",
+      "field_path": "name_jp",
+      "jp": "旗ゴブリン",
+      "source_sha256": "f5a3c440fdec6b439dc3e3c62611645a9a4a07427f5860ad15341893e1eb4aa6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010802
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "232840adfc94aa16cc1bfef8198d90acd265f94f49be452ed833d87434abbfc6",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010803",
+      "record_group_key": "enemy_parameter|501010803",
+      "field_path": "name_jp",
+      "jp": "笛ゴブリン",
+      "source_sha256": "10a3a0c78db694e6aa4b5dfed7a33dca1db0c56e3ac13a7bfe21bb3c09330942",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010803
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e941e9246480f13b9a59975781c8ec316b8b45946f2e407f7c1d24e6d98b1514",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010804",
+      "record_group_key": "enemy_parameter|501010804",
+      "field_path": "name_jp",
+      "jp": "エンジン・コア",
+      "source_sha256": "cf66393e9d10fa19fa83cb1d20d6bdfa31d8107989559ac6c6c55b581f34ce68",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010804
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c43edae01bbb5acc69a7e9e54457eae15e6897a6a6273eb80cbf00c203fbcc21",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010805",
+      "record_group_key": "enemy_parameter|501010805",
+      "field_path": "name_jp",
+      "jp": "盾ゴブリン",
+      "source_sha256": "630dd40badc8df532a3546c0b1c71fc80b728e843d6ed5f4e5bedf9a8ab5a01a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010805
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "874bc67acd68f306bd4bda73b383798d2f7f18326e771359b71689bc382ccaf9",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010806",
+      "record_group_key": "enemy_parameter|501010806",
+      "field_path": "name_jp",
+      "jp": "槍ゴブリン",
+      "source_sha256": "a66de7b182fe9f267a769540b1019445ee698e52fa05e94dba963ed16eb53ba7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010806
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb1e2a26af86e89008df7b7796902b1e254e246df18914eed92efa311018dff1",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010901",
+      "record_group_key": "enemy_parameter|501010901",
+      "field_path": "name_jp",
+      "jp": "ポセイドン・海神の剣",
+      "source_sha256": "b072dc48706dbf79973cb55ebe15fc07e6418c5cb35e03698b269cd03a88a77c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa126a08d5225f3307c46805737df6689205ede099619142fe8b6f963cf11902",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010902",
+      "record_group_key": "enemy_parameter|501010902",
+      "field_path": "name_jp",
+      "jp": "ポセイドン・大洋の杖",
+      "source_sha256": "c0b75b8be2993473a6b149cae817b7c03edef07141823f7401d6d803e96a8593",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010902
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0bdb8c02949a0932e68baca0c2d19cb730418f183ae67d042b60808c11cdb7e3",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=501010903",
+      "record_group_key": "enemy_m_parts|501010903",
+      "field_path": "name",
+      "jp": "ポセイドン・嵐撃の槍",
+      "source_sha256": "b32cc4a566545065fb621be4168058744f33df3537e73156b06e9c3178fd5ed0",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010903
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ac3893859cf28c0dee732bd36c9ab75f11e308d6ed286bffd5ce37ecca9a4e6",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010904",
+      "record_group_key": "enemy_parameter|501010904",
+      "field_path": "name_jp",
+      "jp": "ポセイドン・激波の拳",
+      "source_sha256": "adb43174caffbdbbb3076a1b631c27f059081a109888cf5731d57a0aa20f0843",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010904
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6af592221cd4cada1d0467855761c4e8b6364105ac979c0a3525d0118ba8327e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010905",
+      "record_group_key": "enemy_parameter|501010905",
+      "field_path": "name_jp",
+      "jp": "ポセイドン・雷撃の槍",
+      "source_sha256": "42c3d743f087d84988398ad3d3d483059b2ee2346dcde2e4b62ddabaf5b8dd26",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010905
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e2d7341b6c96148e81166892db081969d6815206c4c029402264b5dc488d9f19",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010906",
+      "record_group_key": "enemy_parameter|501010906",
+      "field_path": "name_jp",
+      "jp": "ポセイドン・嵐撃の槍_部位A",
+      "source_sha256": "0cf089078d568a116daf9328552101a20d690280a1b3815fc8f6a86e1350cb51",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010906
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2cfa2c1c5bd50aff2c431fbbe6a11e3ab0af56f0d7d4b8a6342a96b8ffa215f7",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010907",
+      "record_group_key": "enemy_parameter|501010907",
+      "field_path": "name_jp",
+      "jp": "ポセイドン・嵐撃の槍_部位B",
+      "source_sha256": "a6f826d2d9666b98fa48682d99fc9dfb96d543964909b2cc00a834d990dc37d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010907
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3b3fe139f9873bcb31724ee11b1ad7d6ea7c0b5e235a2e67c2294812ed55243",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501010908",
+      "record_group_key": "enemy_parameter|501010908",
+      "field_path": "name_jp",
+      "jp": "ポセイドン・嵐撃の槍_部位C",
+      "source_sha256": "f83d0f0d8090b8a3103c40cd054dcf87edc272299b303a1d7fbdcbe8944b7ed0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501010908
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c6a3a209860c6d045085050e66329d3d58fd605b88f2a395d20563ce44d4338b",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501011001",
+      "record_group_key": "enemy_parameter|501011001",
+      "field_path": "name_jp",
+      "jp": "妖狐カムラヲ・春臨",
+      "source_sha256": "53d68f7b6446cebe45b2e51d8bb311795ffd5d15676ca9b350d05edf9bc15370",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501011001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "14406037dc05c154a679dc13f8ecfaa1e45ebc8b571853c00c5725405399aac6",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501011002",
+      "record_group_key": "enemy_parameter|501011002",
+      "field_path": "name_jp",
+      "jp": "妖狐カムラヲ・炎夏",
+      "source_sha256": "189c1675b4a894088098acd0feeeff6b594d0955c962803ae9da3d45f829793f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501011002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc519932db418ca5940ea7359a9b0be601043c5542eb65f28ac97c9e7425ff06",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501011003",
+      "record_group_key": "enemy_parameter|501011003",
+      "field_path": "name_jp",
+      "jp": "妖狐カムラヲ・爽秋",
+      "source_sha256": "cb2450d87c713bd15fe90d514bc4e42886d850bb280f6138b821a90ffb4114e2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501011003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1cc2a761d36c38fabd09a1404126618cf287ec7806dd8b6a20c5bfe028301497",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501011004",
+      "record_group_key": "enemy_parameter|501011004",
+      "field_path": "name_jp",
+      "jp": "妖狐カムラヲ・寒威",
+      "source_sha256": "09b3f253f95745991eaeeb181a6767bbf9cb5a335b81acbb7204f6a2f3f3c7e3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501011004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28ab59af83f73a771bdb822d88d84afc520cf2ddf0a2443a325c25f12563672e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501011005",
+      "record_group_key": "enemy_parameter|501011005",
+      "field_path": "name_jp",
+      "jp": "妖狐_式神1",
+      "source_sha256": "ae073b453ffbb2b7af3587cf8bb3c88c9e4cd4f0ff8bd2c5b71541be806bcd9b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501011005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ad7320d1035f0f146da212a1e28c595ce0d45b8f5cd9ff0b644aa3345c584ec",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501011006",
+      "record_group_key": "enemy_parameter|501011006",
+      "field_path": "name_jp",
+      "jp": "妖狐_式神2",
+      "source_sha256": "86055358d01cf9dc4b9fe1a12a0f6d1f348d3d73f1c3ed27af71e3e259aa50c2",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501011006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e23fe9437301919cb2062656f845726afd03b1bc805a6fbc80bf95cf1adbbf8e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501011007",
+      "record_group_key": "enemy_parameter|501011007",
+      "field_path": "name_jp",
+      "jp": "妖狐_式神3",
+      "source_sha256": "edc1f8c89a6afba59b2fb51663a786db9f9750359449d48b25c8d495ce0695ba",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501011007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "657c01318e73b7f235f0955359de095284fb4bd0250af1587cc08126ef0b405e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501011008",
+      "record_group_key": "enemy_parameter|501011008",
+      "field_path": "name_jp",
+      "jp": "EX7環境効果_春",
+      "source_sha256": "8398977bad52bcbaad1bbddf06fc5a64ede968aa2c2573ff40579720a475b927",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501011008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "586a9e075f3fa77c3bd6ef7fce9809a9e761c1a72783d253d612371a4229e0f0",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501011009",
+      "record_group_key": "enemy_parameter|501011009",
+      "field_path": "name_jp",
+      "jp": "EX7環境効果_夏",
+      "source_sha256": "375a998520a873988fe6c274fd2110caf0a328d341bdb9b8c38867b4bd525be5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501011009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16ff612a7478604928d5e4b948d85026afe1a5b2d01216a9ebbd58063bc8c610",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501011010",
+      "record_group_key": "enemy_parameter|501011010",
+      "field_path": "name_jp",
+      "jp": "EX7環境効果_秋",
+      "source_sha256": "0922a4df756f318641ae0ba4898c8e2367429748d8021c451e6c6574a447ca87",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501011010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7cd57aa4993f8222bc612967b40d53de7a502bd1dc7e7ee945add7ba57f75eb1",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=501011011",
+      "record_group_key": "enemy_parameter|501011011",
+      "field_path": "name_jp",
+      "jp": "EX7環境効果_冬",
+      "source_sha256": "878e4dab4f9dc077fbf976643a43ed529642967453a73bff8b41b71497f22bb8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 501011011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6d71197d56b3b8fe790146d1f325c258908f9fb1f41cfa9d9ed5eb348eaa478",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=502003109",
+      "record_group_key": "enemy_parameter|502003109",
+      "field_path": "name_jp",
+      "jp": "カース・オラム",
+      "source_sha256": "196c16ed81f0ed9093b6936564ba3c443b257ffdf7d8223540605ba54cd7e50c",
+      "linked_entry_count": 28,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502003109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a36803ff4b05c80749ef6b333436143c5528b5d93320ec39559d0158acf90597",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502007112",
+      "record_group_key": "enemy_m_parts|502007112",
+      "field_path": "name",
+      "jp": "ソードコブラ 09階",
+      "source_sha256": "b9d97fb4d25df94d478db4eff5761c2f91d78c10bc0ba6b373ddbf38c4e95413",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502007112
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca1c7b52f9eea15e2e6b0b7d5d9f425a6dbae8cd99c45cc065652ca586483da0",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=502007116",
+      "record_group_key": "enemy_parameter|502007116",
+      "field_path": "name_jp",
+      "jp": "アルティマガーディアン",
+      "source_sha256": "1d6a6497cfa3b1590c91625d0c213964afc7a86c9429b6619f3adbfd0c054214",
+      "linked_entry_count": 29,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502007116
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fcfe688217705a174015d6e3da3b74d323788d329ebd6b5ccdd7b8fe07d7f85",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502007212",
+      "record_group_key": "enemy_m_parts|502007212",
+      "field_path": "name",
+      "jp": "ソードコブラ 19階",
+      "source_sha256": "9b1a85d980f59eb9893c8e04c10794f69c96223989bafadae0ecd40dc81310ad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502007212
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "596d451666931530b064a54ba6567a873401980198d991156c55ffed7acc2e53",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502007312",
+      "record_group_key": "enemy_m_parts|502007312",
+      "field_path": "name",
+      "jp": "ソードコブラ 29階",
+      "source_sha256": "9b03bde7ee48f22ab5d8cefbed08f7908b39e014fc55cc26324e7a533e9fd184",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502007312
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34a4fc987d34c1b7627643a1434420511fdac85204059e7131f822f784c2272e",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502007412",
+      "record_group_key": "enemy_m_parts|502007412",
+      "field_path": "name",
+      "jp": "ソードコブラ 39階",
+      "source_sha256": "0d2d6d00cf5e087686431bed861341ef7af9bc8cd52b20a18db156f2bc8c148a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502007412
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1142a94f84dcbface5a5fbc8c687cb74ccf79c7156425cca99e44b5713b45de",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502007512",
+      "record_group_key": "enemy_m_parts|502007512",
+      "field_path": "name",
+      "jp": "ソードコブラ 49階",
+      "source_sha256": "5ae8dc82f43d8cb379ea6a10b798214a6987903869c30cef541b38d5fac26968",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502007512
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc2d88e60bc25ea261f750218667fe904fbd09adc41d2ff8914f7964c08ba2e8",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502008111",
+      "record_group_key": "enemy_m_parts|502008111",
+      "field_path": "name",
+      "jp": "ゴブリンライダー SPダンジョン1段階目",
+      "source_sha256": "926e651c3e5ee1f45634b1cf25dd21faadd0dc6b9bb4d1970be8118db2e2597a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502008111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "feb0b12957f7f70ae0b7a1b22c5057980ddd2c007f32670908a6b7128ba9ab8c",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502008114",
+      "record_group_key": "enemy_m_parts|502008114",
+      "field_path": "name",
+      "jp": "ライデン SPダンジョン1段階目",
+      "source_sha256": "9822d32535bb6b9a083154e0cdb4782dff93658b289d576de2cf183f29182983",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502008114
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

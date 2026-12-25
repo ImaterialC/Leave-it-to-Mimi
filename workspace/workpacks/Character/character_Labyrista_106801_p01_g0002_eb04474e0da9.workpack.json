@@ -1,0 +1,105 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Labyrista_106801_p01_g0002_eb04474e0da9",
+  "generation_id": "g0002",
+  "binding_sha256": "eb04474e0da9efb46ca06ed6000193daa011fdb4185bca5111fac2ed54b8b1e6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 106801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "1614a39e118adcfa69509a918000b0aedb4b553f073f02a86a0d1b397b8d8923",
+      "source_table": "unit_background",
+      "record_key": "unit_id=106801",
+      "record_group_key": "unit_background|unit_id=106801",
+      "field_path": "unit_name",
+      "jp": "模索路晶",
+      "source_sha256": "93ee12e3f296fe9d96b39e08f1723b12386985189c01d8ccfec466715119d314",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106801,
+        "bg_id": 500030,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "sibling_en": {
+          "bg_name": "Landosol - Business District"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f24c301daae523675e6cccaf98d9757526f4e07e29380b053478b2d523c5631f",
+      "source_table": "unit_data",
+      "record_key": "unit_id=106801",
+      "record_group_key": "unit_data|unit_id=106801",
+      "field_path": "comment",
+      "jp": "【物理】中衛で、万有を自在に創造する『迷宮女王』。\n七冠としての権能を解放するユニオンバーストで自身を\n極大に強化し比類ない攻撃能力で仇なす者を剿滅する。",
+      "source_sha256": "38581e430bc429c3516f773a75719e5ccc92c5c67005c778cc1c261cc7a954a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106801,
+        "unit_name": "ラビリスタ",
+        "atk_type": 1,
+        "rarity": 3,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "sibling_en": {
+          "unit_name": "Labyrista"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4076be265842fba3a13f4587b30cdac5927ebed31cc0f59d0bd9f39a4b4f8077",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=106801",
+      "record_group_key": "unit_profile|unit_id=106801",
+      "field_path": "catch_copy",
+      "jp": "秘密結社ラビリンスの『迷宮女王』",
+      "source_sha256": "96ffd7344099a91967837befd1746f47c5130be3e45cccf1c3d415baab04f6a4",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106801,
+        "unit_name": "ラビリスタ",
+        "guild": "ラビリンス",
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "sibling_en": {
+          "unit_name": "Labyrista",
+          "race": "humanfolk",
+          "guild": "Labyrinth",
+          "favorite": "people watching",
+          "voice": "Miyuki Sawashiro"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

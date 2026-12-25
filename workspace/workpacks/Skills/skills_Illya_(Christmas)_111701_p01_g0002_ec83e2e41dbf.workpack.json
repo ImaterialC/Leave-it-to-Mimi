@@ -1,0 +1,222 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Illya_(Christmas)_111701_p01_g0002_ec83e2e41dbf",
+  "generation_id": "g0002",
+  "binding_sha256": "ec83e2e41dbfd4b8dce1dc893775917325b0d0931815a8a4c8a29a0ebc924805",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 111701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "2ad0bb84d5d4943afc624ff72a5517fdf68c34ee18635ffd9892c73da68dbfaa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1117001",
+      "record_group_key": "skill_data|skill_id=1117001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、自分の魔法攻撃力を中アップする。自分のＨＰが低いほど、ダメージが増加する。",
+      "source_sha256": "c904bfea5849cbf40272747bca97545653d61bef624b8157eba19968ff1a617c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1117001,
+        "name": "ヴァーミリオンノエル",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ（クリスマス）",
+        "unit_name_en": "Illya (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Vermilion Nowell"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d508888eae9c1e9e86809a5454896b18373f0e3c7ab0892363b5125bed6386c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1117002",
+      "record_group_key": "skill_data|skill_id=1117002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与える。自分のＨＰが低いほど、ダメージが増加する。",
+      "source_sha256": "3f6d26b0ab457307a81180dce2fc3842ab579b5e51c29d6eaea9b17a885f6a9a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1117002,
+        "name": "バットカーニバル",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ（クリスマス）",
+        "unit_name_en": "Illya (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Bat Carnival"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6566fb69fe645e992c95f8484af479828a4ec15f87e251c3a11f0092b4d2855",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1117003",
+      "record_group_key": "skill_data|skill_id=1117003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法中ダメージを与え、自分の魔法攻撃力を中アップするが、ＨＰの20%を消費する。自分のＨＰが低いほど、ダメージが増加する。",
+      "source_sha256": "9b202e83f15137e642fa2e6ca39ad0f05120263e16f091c742ba21fb8b83d873",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1117003,
+        "name": "ブラッディソーン",
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ（クリスマス）",
+        "unit_name_en": "Illya (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Bloody Thorn"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3315b4246b2be3e104b95ff7daf4616c7216b9312e675c7117ddbc6fb0af0ebf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1117012",
+      "record_group_key": "skill_data|skill_id=1117012",
+      "field_path": "name",
+      "jp": "バットカーニバル+",
+      "source_sha256": "bb34ac6a766cfc13c3ddce79fe309dfeb3309bbb05304ca565d8f6ac45c20bd9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1117012,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "イリヤ（クリスマス）",
+        "unit_name_en": "Illya (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Bat Carnival"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ba32051edebc6aa80c65b7015c89833ef099e195556f387f21fccced8ed5af25",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1117012",
+      "record_group_key": "skill_data|skill_id=1117012",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力を小アップし、目の前の敵１キャラに魔法大ダメージを与える。自分のＨＰが低いほど、効果量が増加する。",
+      "source_sha256": "2c3d00f998a15a4fd453c0bca010aecc122e8374344a98dfd9ab148ce61ccd46",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1117012,
+        "name": "バットカーニバル+",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ（クリスマス）",
+        "unit_name_en": "Illya (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e91e1c14d556303e00b3bc50c949dbcde44f9819c302cfbeae474ebc5d369fe4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1117013",
+      "record_group_key": "skill_data|skill_id=1117013",
+      "field_path": "name",
+      "jp": "ブラッディソーン+",
+      "source_sha256": "24a7438806789062cf93fa26e12ac79d4f4e11dd0ec19992de026aea55695ccb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1117013,
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "unit_name_jp": "イリヤ（クリスマス）",
+        "unit_name_en": "Illya (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Bloody Thorn"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "906c6182f0905ebb0c4fa7456c390f6b5adf676f97d0b68a3871b383c2a74c1b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1117013",
+      "record_group_key": "skill_data|skill_id=1117013",
+      "field_path": "description",
+      "jp": "自分のＨＰの20％を消費して、自分を一定時間無敵状態にする。自分の魔法攻撃力を特大アップし、前方範囲内の敵に魔法特大ダメージを与え、自分のＴＰを特大回復する。自分のＨＰが低いほど、ダメージが増加する。",
+      "source_sha256": "926beab8ee740cececa0282c718de94ff97fbf59b1a32d24aaa583fc86b5cfdb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1117013,
+        "name": "ブラッディソーン+",
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ（クリスマス）",
+        "unit_name_en": "Illya (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

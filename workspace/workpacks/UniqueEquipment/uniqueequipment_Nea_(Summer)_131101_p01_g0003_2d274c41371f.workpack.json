@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Nea_(Summer)_131101_p01_g0003_2d274c41371f",
+  "generation_id": "g0003",
+  "binding_sha256": "2d274c41371f367e0122ce0419b1c5357ec2ecc33cd77031746d15cc31b99100",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 131101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a1c1a50bdc4f425ffc1ff3b81886779043848247e972ec136913a98bf655c8d1",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133111",
+      "record_group_key": "unique_equipment_data|equipment_id=133111",
+      "field_path": "equipment_name",
+      "jp": "カリザきゅんランド",
+      "source_sha256": "31141c923a1ef28922e318976cc364af0bf264d7cbde9eb02219bd3c1b7846af",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133111,
+        "unit_name_jp": "ネア（サマー）",
+        "unit_name_en": "Nea (Summer)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "895779f0132f01e1bab20a9851cd931f11fe12cab6a8ccbf1d13189c8d9495f3",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133111",
+      "record_group_key": "unique_equipment_data|equipment_id=133111",
+      "field_path": "description",
+      "jp": "ネアがスライムで型取りして作った\n巨大な砂のお城。カリザが脱出した\n後は、ビーチの少年少女たちに人気\nのアトラクションとなった。",
+      "source_sha256": "883c892ad299c155b99f73d786368f47edcfe9f4cb988ee1f70d0eef9dcd7252",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133111,
+        "equipment_name": "カリザきゅんランド",
+        "unit_name_jp": "ネア（サマー）",
+        "unit_name_en": "Nea (Summer)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

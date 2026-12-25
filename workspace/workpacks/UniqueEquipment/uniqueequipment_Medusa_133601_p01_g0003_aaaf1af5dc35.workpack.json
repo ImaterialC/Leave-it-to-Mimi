@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Medusa_133601_p01_g0003_aaaf1af5dc35",
+  "generation_id": "g0003",
+  "binding_sha256": "aaaf1af5dc354313c3b9164bc9ae7d819e859f19c555958c707f6d7d631820c6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 133601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "3da21285d69463d9cca06fee41d029243b08bc8b8dec0fdefd77e42d28f1594f",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133361",
+      "record_group_key": "unique_equipment_data|equipment_id=133361",
+      "field_path": "equipment_name",
+      "jp": "姫衛の大蛇・メドゥシアナ",
+      "source_sha256": "23a3980120594121bcd5aec7400d8c57a47ecc1cf3077bfebf16e8c089970d59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133361,
+        "unit_name_jp": "メドゥーサ",
+        "unit_name_en": "Medusa"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94fc450d79aba81830149caa58e3b846c0c1d4c8c24dbb216b7b82590206bd57",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133361",
+      "record_group_key": "unique_equipment_data|equipment_id=133361",
+      "field_path": "description",
+      "jp": "メドゥーサと絆を結んだ闇の魔蛇。\n蛇祭りでの戦いを経てメドゥーサを\n真なる主と認め、忠誠を誓うように\nなった。笛の音は今でも少し苦手。",
+      "source_sha256": "a1f9ce0f0c552bccaaea485ae91986272317d02f86aeb3eae293a6579b9e16d1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133361,
+        "equipment_name": "姫衛の大蛇・メドゥシアナ",
+        "unit_name_jp": "メドゥーサ",
+        "unit_name_en": "Medusa"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

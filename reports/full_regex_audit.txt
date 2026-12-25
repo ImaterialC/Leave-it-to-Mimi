@@ -1,0 +1,213 @@
+=== EXISTING config/pattern_rules.json (3 rules) ===
+  - ? | mode=sr | tables=?
+  - ? | mode=r | tables=?
+  - ? | mode=r | tables=?
+
+=== PART 1: ALREADY-REGISTERED 256 TABLES (sum_uniq=71389, total_num_regex_save=14357, ph_uniq=957) ===
+Top fields with numeric regex savings >= 15 OR placeholders > 0 (sorted by save desc):
+  [StoryTitles  ] story_detail.title (global=True ) | uniq= 2756 save= 2329 (84.5%) ph=  0
+  [Missions     ] stationary_mission_data.description (global=True ) | uniq= 2297 save= 2244 (97.7%) ph=  0
+  [StoryTitles  ] chara_story_status.unlock_story_name (global=True ) | uniq= 1635 save= 1277 (78.1%) ph=  0
+  [Quests       ] quest_data.quest_name (global=True ) | uniq= 1091 save= 1006 (92.2%) ph=  0
+  [Events       ] hatsune_quest.quest_name (global=True ) | uniq= 1052 save=  964 (91.6%) ph=  0
+  [Events       ] shiori_quest.quest_name (global=True ) | uniq= 1012 save=  927 (91.6%) ph=  0
+  [Events       ] hatsune_stationary_mission_data.description (global=True ) | uniq=  963 save=  684 (71.0%) ph=  0
+  [Talent       ] talent_quest_data.quest_name (global=False) | uniq=  500 save=  495 (99.0%) ph=  0
+  [Missions     ] emblem_mission_data.description (global=True ) | uniq= 1205 save=  453 (37.6%) ph=  0
+  [StoryTitles  ] event_story_detail.title (global=True ) | uniq=  686 save=  421 (61.4%) ph=  0
+  [Events       ] hatsune_special_mission_data.description (global=True ) | uniq=  534 save=  412 (77.2%) ph=  0
+  [Items        ] item_data.item_name (global=True ) | uniq= 1400 save=  330 (23.6%) ph=  0
+  [Talent       ] unit_role_mastery_slot_data.name (global=False) | uniq=  320 save=  288 (90.0%) ph=  0
+  [StoryTitles  ] story_detail.sub_title (global=True ) | uniq= 2977 save=  259 ( 8.7%) ph=  0
+  [Missions     ] limited_mission_detail.description (global=False) | uniq=  309 save=  214 (69.3%) ph=  0
+  [Enemies      ] enemy_m_parts.name (global=True ) | uniq=  374 save=  202 (54.0%) ph=  0
+  [StoryTitles  ] tower_story_detail.title (global=True ) | uniq=  179 save=  177 (98.9%) ph=  0
+  [Talent       ] knight_mission_data.description (global=False) | uniq=  257 save=  170 (66.1%) ph=  0
+  [StoryTitles  ] seven_story_data.title (global=False) | uniq=  326 save=  164 (50.3%) ph=  0
+  [DawnLabyrinth] labyrinth_mission.description (global=False) | uniq=  155 save=  119 (76.8%) ph=  0
+  [Skills       ] skill_action.description (global=True ) | uniq= 1925 save=   95 ( 4.9%) ph=813 | ph_sample=虚数付与中、敵単体に{0}の物理ダメージ
+  [Events       ] shiori_stationary_mission_data.description (global=True ) | uniq=  330 save=   72 (21.8%) ph=  0
+  [Music        ] music_content.detail (global=True ) | uniq=  506 save=   69 (13.6%) ph=  0
+  [BattlePass   ] battlepass_limited_mission.description (global=False) | uniq=   90 save=   57 (63.3%) ph=  0
+  [Events       ] seven_common_mission_data.description (global=False) | uniq=   95 save=   56 (58.9%) ph=  0
+  [DawnLabyrinth] labyrinth_relic.effect_description (global=False) | uniq=  109 save=   51 (46.8%) ph=  0
+  [Dimension    ] invasion_relic.effect_description (global=False) | uniq=   76 save=   48 (63.2%) ph=  0
+  [Raids        ] sre_mission_data.description (global=False) | uniq=   87 save=   47 (54.0%) ph=  0
+  [SystemUI     ] content_release_data.dialog (global=True ) | uniq=   47 save=   42 (89.4%) ph=  0
+  [Dimension    ] zodiac_mission.description (global=False) | uniq=   72 save=   39 (54.2%) ph=  0
+  [Events       ] seven_quest_data.quest_name (global=False) | uniq=   47 save=   39 (83.0%) ph=  0
+  [Quests       ] training_quest_data.quest_name (global=True ) | uniq=   40 save=   38 (95.0%) ph=  0
+  [Dimension    ] mirage_nemesis_quest_display.quest_name (global=False) | uniq=   35 save=   31 (88.6%) ph=  0
+  [Items        ] item_data.description (global=True ) | uniq= 1011 save=   29 ( 2.9%) ph=  0
+  [StoryTitles  ] seven_story_data.sub_title (global=False) | uniq=  306 save=   24 ( 7.8%) ph=  0
+  [Profiles     ] album_voice_list.title (global=True ) | uniq=   37 save=   22 (59.5%) ph=  0
+  [Abyss        ] tdf_battle_effect.description (global=False) | uniq=  152 save=   21 (13.8%) ph=  0
+  [Dome         ] dome_mission_data.description (global=False) | uniq=   21 save=   20 (95.2%) ph=  0
+  [Raids        ] legion_mission_data.description (global=False) | uniq=   29 save=   20 (69.0%) ph=  0
+  [Colosseum    ] colosseum_mission_data.description (global=False) | uniq=   26 save=   19 (73.1%) ph=  0
+  [Enemies      ] sre_enemy_parameter.name (global=False) | uniq=   61 save=   18 (29.5%) ph=  0
+  [Caravan      ] caravan_buff_disp.description (global=False) | uniq=   53 save=   15 (28.3%) ph=  0
+  [SystemUI     ] gift_message.discription (global=True ) | uniq=  165 save=   10 ( 6.1%) ph= 24 | ph_sample=「{1}」で獲得したアイテムです。
+  [Skills       ] skill_data.description (global=True ) | uniq= 1861 save=   10 ( 0.5%) ph= 17 | ph_sample=【スキル{0}】\n・後ろから敵１体に物理ダメージ（挑発無視）
+  [Caravan      ] caravan_buddy.description (global=False) | uniq=   20 save=    1 ( 5.0%) ph=  7 | ph_sample=出目の合計が{0}以上になるまで\nダイスを追加で振れる
+  [Skills       ] skill_action.level_up_disp (global=True ) | uniq=   84 save=    0 ( 0.0%) ph= 81 | ph_sample=召喚するグレゴールのＬｖ+{0}
+  [Caravan      ] caravan_buddy.effect_description1 (global=False) | uniq=    7 save=    0 ( 0.0%) ph=  6 | ph_sample=出目が{0}のダイスを同時に振って\nどちらか選択できる
+  [BattlePass   ] season_pack.receive_text (global=True ) | uniq=   13 save=    0 ( 0.0%) ph=  3 | ph_sample=第4部開幕記念 30日間スタミナ応援パック{1}日目のアイテムセット
+  [SystemUI     ] shop_item_description.description (global=False) | uniq=    2 save=    0 ( 0.0%) ph=  2 | ph_sample=[3B3F4D]過去に開催されたガチャで、\n未獲得となっているマスターピースです。\n\
+  [Caravan      ] caravan_buddy.effect_description2 (global=False) | uniq=    1 save=    0 ( 0.0%) ph=  1 | ph_sample=ダイスの目を{0}回振りなおせる\n振りなおせない場合、マイルを入手する
+  [Events       ] hatsune_unlock_unit_condition.top_description (global=True ) | uniq=    2 save=    0 ( 0.0%) ph=  1 | ph_sample=BOSS討伐で解放！\n残り{0}体
+  [Events       ] hatsune_unlock_unit_condition.description_2 (global=True ) | uniq=    2 save=    0 ( 0.0%) ph=  1 | ph_sample=[3C404E]BOSS討伐（全難易度共通）で解放！\n残り[FFBB00,CE4F00]
+  [Events       ] sd_navi_comment.description (global=True ) | uniq=   16 save=    0 ( 0.0%) ph=  1 | ph_sample=こちらは{0}ルピで\n販売中！\nぜひ購入して\n遊んでくださいね！
+
+Top 35 collapsed numeric templates across ALREADY-REGISTERED tables (excl. skill_action):
+  save=1144 (n=1145) | limited_mission_detail.description,stationary_mission_data.description | メインクエスト<N>-<N> (NORMAL)をクリアしよう || ex: メインクエスト1-1 (NORMAL)をクリアしよう
+  save= 509 (n= 510) | stationary_mission_data.description | クリアランクの☆を<N>個集めよう || ex: クリアランクの☆を10020個集めよう
+  save= 308 (n= 309) | hatsune_special_mission_data.description | スペシャルバトルのボスのHPを<N>まで減らそう || ex: スペシャルバトルのボスのHPを10000000まで減らそう
+  save= 291 (n= 292) | story_detail.title | 第<N>部 第<N>章 第<N>話 || ex: 第2部 第10章 第10話
+  save= 239 (n= 240) | limited_mission_detail.description,stationary_mission_data.description | メインクエスト<N>-<N> (HARD)をクリアしよう || ex: メインクエスト1-1 (HARD)をクリアしよう
+  save= 162 (n= 163) | story_detail.sub_title | <N>月<N>日のストーリー<N> || ex: 10月10日のストーリー2
+  save= 148 (n= 149) | tower_story_detail.title | ルナの塔 第<N>章 第<N>話 || ex: ルナの塔 第10章 第1話
+  save= 144 (n= 145) | story_detail.title | 第<N>章 第<N>話 || ex: 第10章 第1話
+  save=  99 (n= 100) | talent_quest_data.quest_name | 紅焔の深域<N>-<N> || ex: 紅焔の深域1-1
+  save=  99 (n= 100) | talent_quest_data.quest_name | 蒼波の深域<N>-<N> || ex: 蒼波の深域1-1
+  save=  99 (n= 100) | talent_quest_data.quest_name | 翠嵐の深域<N>-<N> || ex: 翠嵐の深域1-1
+  save=  99 (n= 100) | talent_quest_data.quest_name | 珀天の深域<N>-<N> || ex: 珀天の深域1-1
+  save=  99 (n= 100) | talent_quest_data.quest_name | 紫冥の深域<N>-<N> || ex: 紫冥の深域1-1
+  save=  97 (n=  98) | story_detail.sub_title | <N>月<N>日のストーリー || ex: 10月10日のストーリー
+  save=  76 (n=  77) | stationary_mission_data.description | ルナの塔<N>階をクリアしよう || ex: ルナの塔100階をクリアしよう
+  save=  68 (n=  69) | stationary_mission_data.description | メインクエスト<N>-<N> (VERY HARD)をクリアしよう || ex: メインクエスト18-1 (VERY HARD)をクリアしよう
+  save=  60 (n=  61) | story_detail.title | <N>th Anniversary 第<N>話 || ex: 4th Anniversary 第10話
+  save=  55 (n=  56) | stationary_mission_data.description | ルナの塔<N>階EXクエストをクリアしよう || ex: ルナの塔110階EXクエストをクリアしよう
+  save=  51 (n=  52) | story_detail.title | <N> Year Anniversary 第<N>話 || ex: 4.5 Year Anniversary 第10話
+  save=  47 (n=  48) | knight_mission_data.description | ノードを<N>個強化完了しよう || ex: ノードを100個強化完了しよう
+  save=  41 (n=  42) | stationary_mission_data.description | <N>キャラをRANK<N>にしよう || ex: 5キャラをRANK10にしよう
+  save=  34 (n=  35) | stationary_mission_data.description | <N>キャラ獲得しよう || ex: 100キャラ獲得しよう
+  save=  32 (n=  33) | stationary_mission_data.description | プレイヤーLvを<N>にしよう || ex: プレイヤーLvを100にしよう
+  save=  30 (n=  31) | dome_mission_data.description,hunt_mission_data.description | ★を累計<N>個獲得しよう || ex: ★を累計12個獲得しよう
+  save=  29 (n=  30) | hatsune_quest.quest_name,quest_data.quest_name,shiori_quest.quest_name | フローラ湖畔 <N>-<N> || ex: フローラ湖畔 6-1
+  save=  29 (n=  30) | tower_story_detail.title | ルナの塔 第<N>章 オープニング || ex: ルナの塔 第10章 オープニング
+  save=  29 (n=  30) | content_release_data.dialog | メインクエスト<N>-<N>（NORMAL）クリアで解放 || ex: メインクエスト1-5（NORMAL）クリアで解放
+  save=  29 (n=  30) | hatsune_quest.quest_name,shiori_quest.quest_name | ハロウィンパーク <N>-<N> || ex: ハロウィンパーク 1-1
+  save=  29 (n=  30) | hatsune_quest.quest_name,shiori_quest.quest_name | 神殿への参道 <N>-<N> || ex: 神殿への参道 1-1
+  save=  29 (n=  30) | hatsune_quest.quest_name,shiori_quest.quest_name | 聖テレサ女学院 <N>-<N> || ex: 聖テレサ女学院 1-1
+  save=  29 (n=  30) | hatsune_quest.quest_name,shiori_quest.quest_name | ランドソル　繁華街 <N>-<N> || ex: ランドソル　繁華街 1-1
+  save=  29 (n=  30) | hatsune_quest.quest_name,shiori_quest.quest_name | ランドソル 市街地 <N>-<N> || ex: ランドソル 市街地 1-1
+  save=  29 (n=  30) | hatsune_quest.quest_name,shiori_quest.quest_name | イルシオンの孤島 <N>-<N> || ex: イルシオンの孤島 1-1
+  save=  29 (n=  30) | hatsune_quest.quest_name,shiori_quest.quest_name | レンジャー合宿所周辺 <N>-<N> || ex: レンジャー合宿所周辺 1-1
+  save=  29 (n=  30) | hatsune_quest.quest_name,shiori_quest.quest_name | タパスビーチ周辺 <N>-<N> || ex: タパスビーチ周辺 1-1
+
+=== PART 2: REMAINING PR 4 CANDIDATES (tables=90, bytecode_drama=26, sum_uniq=15574, total_num_regex_save=1899, ph_uniq=23) ===
+By family (sorted by uniq desc):
+  asm          tables= 6 uniq=  6731 num_save=  127 ( 1.9%) ph=  0
+  taq          tables= 4 uniq=  3588 num_save=   19 ( 0.5%) ph=  0
+  bsm          tables= 8 uniq=  1788 num_save= 1608 (89.9%) ph=  0
+  srt          tables= 4 uniq=  1536 num_save=    0 ( 0.0%) ph= 19
+  sjr          tables= 6 uniq=   322 num_save=   14 ( 4.3%) ph=  0
+  psy          tables= 3 uniq=   286 num_save=    8 ( 2.8%) ph=  0
+  obtent       tables= 4 uniq=   155 num_save=   43 (27.7%) ph=  0
+  cgg          tables= 3 uniq=   141 num_save=    0 ( 0.0%) ph=  3
+  ysn          tables= 1 uniq=   135 num_save=    0 ( 0.0%) ph=  0
+  fpc          tables= 1 uniq=   121 num_save=    0 ( 0.0%) ph=  0
+  arcade       tables= 3 uniq=    82 num_save=    0 ( 0.0%) ph=  1
+  nbb          tables= 4 uniq=    77 num_save=   11 (14.3%) ph=  0
+  pkb          tables= 4 uniq=    63 num_save=    0 ( 0.0%) ph=  0
+  dvs          tables= 1 uniq=    41 num_save=    0 ( 0.0%) ph=  0
+  nyx          tables= 3 uniq=    38 num_save=    0 ( 0.0%) ph=  0
+  dsb          tables= 1 uniq=    36 num_save=    0 ( 0.0%) ph=  0
+  mhp          tables= 1 uniq=    34 num_save=    0 ( 0.0%) ph=  0
+  mme          tables= 1 uniq=    34 num_save=    8 (23.5%) ph=  0
+  alces        tables= 1 uniq=    32 num_save=    0 ( 0.0%) ph=  0
+  won          tables= 1 uniq=    30 num_save=    0 ( 0.0%) ph=  0
+  ttk          tables= 4 uniq=    25 num_save=    1 ( 4.0%) ph=  0
+  asb          tables= 1 uniq=    22 num_save=   19 (86.4%) ph=  0
+  fke          tables= 2 uniq=    21 num_save=    0 ( 0.0%) ph=  0
+  bmy          tables= 1 uniq=    20 num_save=    0 ( 0.0%) ph=  0
+  svd          tables= 1 uniq=    20 num_save=   14 (70.0%) ph=  0
+  uek          tables= 2 uniq=    19 num_save=    3 (15.8%) ph=  0
+  ais          tables= 1 uniq=    18 num_save=    0 ( 0.0%) ph=  0
+  xac          tables= 1 uniq=    18 num_save=    0 ( 0.0%) ph=  0
+  tpr          tables= 1 uniq=    17 num_save=    0 ( 0.0%) ph=  0
+  lsv          tables= 1 uniq=    15 num_save=   14 (93.3%) ph=  0
+  kmk          tables= 2 uniq=    13 num_save=    0 ( 0.0%) ph=  0
+  wtm          tables= 1 uniq=    13 num_save=    0 ( 0.0%) ph=  0
+  ske          tables= 1 uniq=    12 num_save=   10 (83.3%) ph=  0
+  lss          tables= 1 uniq=    10 num_save=    0 ( 0.0%) ph=  0
+  ssp          tables= 1 uniq=    10 num_save=    0 ( 0.0%) ph=  0
+  xeh          tables= 1 uniq=    10 num_save=    0 ( 0.0%) ph=  0
+  nyd          tables= 1 uniq=     9 num_save=    0 ( 0.0%) ph=  0
+  rag          tables= 1 uniq=     8 num_save=    0 ( 0.0%) ph=  0
+  wts          tables= 1 uniq=     7 num_save=    0 ( 0.0%) ph=  0
+  omp          tables= 1 uniq=     6 num_save=    0 ( 0.0%) ph=  0
+  abd          tables= 1 uniq=     5 num_save=    0 ( 0.0%) ph=  0
+  apg          tables= 1 uniq=     4 num_save=    0 ( 0.0%) ph=  0
+  lto          tables= 1 uniq=     1 num_save=    0 ( 0.0%) ph=  0
+  pct          tables= 1 uniq=     1 num_save=    0 ( 0.0%) ph=  0
+
+Top 40 PR 4 fields (sorted by uniq desc):
+  asm_data.detail pk=['asm_id'] (global=False) | uniq= 2047 save=   4 ph=  0 | 円周率「3.14」の次の数字は「6」である
+  bsm_parts_bonus.description pk=['bonus_id'] (global=False) | uniq= 1547 save=1530 ph=  0 | タイヤ（小）に<1>HP+10%
+  taq_data.assist_detail pk=['taq_no'] (global=False) | uniq= 1164 save=   0 ph=  0 | コンセント
+  taq_data.word pk=['taq_no'] (global=False) | uniq= 1122 save=   0 ph=  0 | コンセント
+  taq_data.detail_2 pk=['taq_no'] (global=False) | uniq= 1085 save=   5 ph=  0 | 行き交う人たちが突然息を合わせてダンスなどをするパフォーマンス。プロポーズにも使われる
+  asm_4_choice_data.choice_1 pk=['asm_id'] (global=False) | uniq=  822 save=  29 ph=  0 | 天元
+  asm_4_choice_data.choice_4 pk=['asm_id'] (global=False) | uniq=  817 save=  28 ph=  0 | 災難続き
+  asm_4_choice_data.choice_3 pk=['asm_id'] (global=False) | uniq=  810 save=  27 ph=  0 | 炭素液
+  asm_4_choice_data.choice_2 pk=['asm_id'] (global=False) | uniq=  809 save=  26 ph=  0 | 昼夜
+  srt_panel.detail_text pk=['reading_id'] (global=True ) | uniq=  735 save=   0 ph=  0 | 飛べる鳥もいる。飛べない鳥もいる。
+  srt_panel.reading pk=['reading_id'] (global=True ) | uniq=  727 save=   0 ph=  0 | ケーキ
+  asm_reaction_data.message pk=['id'] (global=False) | uniq=  511 save=   0 ph=  0 | どこ間違ったんだろ？\nうちさっぱりだった…\nやっぱムズいだけあるね
+  asm_many_answers_data.choice_2 pk=['asm_id'] (global=False) | uniq=  228 save=   0 ph=  0 | クモ
+  asm_many_answers_data.choice_3 pk=['asm_id'] (global=False) | uniq=  225 save=   0 ph=  0 | 塩水
+  asm_many_answers_data.choice_4 pk=['asm_id'] (global=False) | uniq=  224 save=   0 ph=  0 | 王宮騎士団
+  asm_many_answers_data.choice_1 pk=['asm_id'] (global=False) | uniq=  223 save=   0 ph=  0 | アネモネ咲き
+  taq_data.chunk pk=['taq_no'] (global=False) | uniq=  149 save=   0 ph=  0 | 読まずに食べた
+  ysn_story_data.title pk=['sub_story_id'] (global=False) | uniq=  135 save=   0 ph=  0 | 後半_ハツネ
+  sjr_name_former.name pk=['id'] (global=False) | uniq=  127 save=   0 ph=  0 | そこそこの
+  fpc_story_data.title pk=['sub_story_id'] (global=False) | uniq=  121 save=   0 ph=  0 | ベニタケのおもちゃ
+  obtent_object_list.object_name pk=['object_id'] (global=False) | uniq=  119 save=  25 ph=  0 | ザリガニとお惣菜とポエム
+  sjr_name_later.name pk=['id'] (global=False) | uniq=   95 save=   0 ph=  0 | 玄人
+  psy_note.psy_product_name pk=['psy_product_id'] (global=False) | uniq=   66 save=   0 ph=  0 | ナナカのプリン
+  psy_note.flavor_3 pk=['psy_product_id'] (global=False) | uniq=   66 save=   0 ph=  0 | …ぐふふ、じゅるり～なの
+  psy_note.flavor_2 pk=['psy_product_id'] (global=False) | uniq=   66 save=   0 ph=  0 | 一口食べる度に味が変わって\n魔法みたいなの！\nもしかして全部食べたら\nミヤコも魔法少
+  psy_note.flavor_1 pk=['psy_product_id'] (global=False) | uniq=   66 save=   0 ph=  0 | 見た目は完ぺきなの！\nこれをつくったやつは\nきっと天才なの！\n早く食べたいの！
+  cgg_goods_data.name pk=['goods_id'] (global=False) | uniq=   63 save=   0 ph=  0 | チカのマフラータオル
+  bsm_chara.effect_description pk=['bsm_chara_id'] (global=False) | uniq=   62 save=  41 ph=  0 | バトル開始から３秒間、敵の移動速度を15％\nダウンさせる。
+  cgg_goods_data.description pk=['goods_id'] (global=False) | uniq=   59 save=   0 ph=  0 | チカ・オンステージ！チカがキャップのステージでかわいく\nポーズを決めている。どこでも好き
+  bsm_solo_mode.machine_name pk=['solo_mode_id'] (global=False) | uniq=   50 save=   0 ph=  0 | シルバーころろん君
+  taq_data.detail pk=['taq_no'] (global=False) | uniq=   46 save=   0 ph=  0 | 初対面のとき何と呼んだ？
+  srt_top_talk.talk_text pk=['id'] (global=True ) | uniq=   45 save=   0 ph=  0 | ぐもっ！？（ヒッ！）
+  bsm_mission.description pk=['mission_id'] (global=False) | uniq=   43 save=  37 ph=  0 | 総戦力を10000以上にしよう
+  pkb_navi_comment.description pk=['comment_id'] (global=True ) | uniq=   33 save=   0 ph=  0 | 特訓の成果が出たみたいだ！\nもっと練習を重ねて\nこの調子で上達していこう！
+  arcade_story_list.sub_title pk=['story_id'] (global=True ) | uniq=   32 save=   0 ph=  0 | 教えてキャル先生
+  alces_story.title pk=['story_id'] (global=False) | uniq=   32 save=   0 ph=  0 | 千変万化の秘薬
+  bsm_chara.effect_title pk=['bsm_chara_id'] (global=False) | uniq=   31 save=   0 ph=  0 | 敵の移動速度を中ダウン
+  won_story_data.title pk=['sub_story_id'] (global=False) | uniq=   30 save=   0 ph=  0 | イワアライグマの生態メモ④
+  sjr_chara.description pk=['sjr_chara_id'] (global=False) | uniq=   30 save=   0 ph=  0 | 夏でも天邪鬼な、夕凪のテーラー。張り巡らされた魔法の糸で、他の走者の自由を奪う。
+  nbb_navi_comment.description pk=['comment_id'] (global=False) | uniq=   30 save=   0 ph=  0 | 私の指導を受けながら、この結果は…\nもっと真剣に考えねばなりませんね\nあなた方が怠けず
+
+Top 25 collapsed numeric templates across PR 4 candidates:
+  save=  90 (n=  91) | bsm_parts_bonus.description | タイヤ（小）に<<N>>HP+<N>% || ex: タイヤ（小）に<1>HP+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | ブースターに<<N>>HP+<N>% || ex: ブースターに<1>HP+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | ドリルに<<N>>攻撃力+<N>% || ex: ドリルに<0>攻撃力+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | オムレツに<<N>>HP+<N>% || ex: オムレツに<1>HP+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | キャノンに<<N>>攻撃力+<N>% || ex: キャノンに<0>攻撃力+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | タイヤ（中）に<<N>>HP+<N>% || ex: タイヤ（中）に<1>HP+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | タイヤ（大）に<<N>>HP+<N>% || ex: タイヤ（大）に<1>HP+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | オニギリに<<N>>HP+<N>% || ex: オニギリに<1>HP+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | リフトに<<N>>HP+<N>% || ex: リフトに<1>HP+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | タイヤ（特大）に<<N>>HP+<N>% || ex: タイヤ（特大）に<1>HP+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | フックに<<N>>HP+<N>% || ex: フックに<1>HP+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | ケバブに<<N>>HP+<N>% || ex: ケバブに<1>HP+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | スライサーに<<N>>攻撃力+<N>% || ex: スライサーに<0>攻撃力+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | ショットガンに<<N>>攻撃力+<N>% || ex: ショットガンに<0>攻撃力+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | ハンマーに<<N>>攻撃力+<N>% || ex: ハンマーに<0>攻撃力+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | タコヤキに<<N>>HP+<N>% || ex: タコヤキに<1>HP+10%
+  save=  90 (n=  91) | bsm_parts_bonus.description | ギョーザに<<N>>HP+<N>% || ex: ギョーザに<1>HP+10%
+  save=  36 (n=  37) | asm_memory_gauge.completion_detail,nbb_score_reward.detail,taq_rewards.mission_detail | 累計スコアを<N>pt 獲得しよう || ex: 累計スコアを10000pt 獲得しよう
+  save=  23 (n=  24) | asm_4_choice_data.choice_1,asm_4_choice_data.choice_2,asm_4_choice_data.choice_3... | <N>本 || ex: 0本
+  save=  21 (n=  22) | asm_4_choice_data.choice_1,asm_4_choice_data.choice_2,asm_4_choice_data.choice_3... | <N>人 || ex: 10人
+  save=  14 (n=  15) | lsv_story_data.title | みゅ～ちゃんすくすく日記その<N> || ex: みゅ～ちゃんすくすく日記その1
+  save=  14 (n=  15) | sjr_reward.mission_detail | スコアを累計で<N>獲得しよう || ex: スコアを累計で100000獲得しよう
+  save=  13 (n=  14) | asb_story_data.title | <N>番目のメッセージ || ex: 10番目のメッセージ
+  save=  13 (n=  14) | obtent_deco_list.object_name,obtent_object_list.object_name | ネフィ＝ネラ <N>品目 || ex: ネフィ＝ネラ 1品目
+  save=  13 (n=  14) | obtent_deco_list.object_name,obtent_object_list.object_name | ヴァイオレット <N>品目 || ex: ヴァイオレット 1品目

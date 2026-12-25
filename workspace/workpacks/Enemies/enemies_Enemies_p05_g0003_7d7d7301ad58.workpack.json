@@ -1,0 +1,1075 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p05_g0003_7d7d7301ad58",
+  "generation_id": "g0003",
+  "binding_sha256": "7d7d7301ad58878a29335c8cd104a8cfba6ac3486e2af00bf752623404f196f6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "9ac195898415131f2a33b0a4d2491eec50b8f616c7948d9b6d0cb48aa8ab7b4d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=254300",
+      "record_group_key": "unit_enemy_data|254300",
+      "field_path": "comment",
+      "jp": "【物理】【遠距離】【範囲】【妨害】\n目にしみる激臭ガス爆弾を、\n自在に駆使する、スカンクの魔物。\n\n・後ろから２番目中心範囲攻撃、暗闇\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "38709c91404cc16083de4dab6622f6996826982d13884c3af84a87d35785a0d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 254300,
+        "unit_name": "スティンクスカンク",
+        "sibling_en": {
+          "unit_name": "Stinkskunk"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb46161f92dfade0142466f2fd93a713ab7ae95716dee46fddcea94f8201ed75",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=254400",
+      "record_group_key": "unit_enemy_data|254400",
+      "field_path": "comment",
+      "jp": "【物理】【妨害】\n大人を真似て、楽器をたたく、\n悪戯好きなオークのこども。\n\n・近接攻撃、ノックバック\n　（ダメージ無効化時も付与）\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "58da47b1a5570d4c62f16c568ac7b19c693ffe382b2a1ddc1ba8cd4a51c9de9a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 254400,
+        "unit_name": "ウーピーオーク",
+        "sibling_en": {
+          "unit_name": "Whoopee Orc"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8db03ddfa1053b4ebadf179a25867da67bf920c60f8f6a5f5723804821429d3",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=254500",
+      "record_group_key": "unit_enemy_data|254500",
+      "field_path": "comment",
+      "jp": "【魔法】【中距離】\n魔力の弾を投げつけて、\n少し後ろを攻撃する朽木の魔物。\n\n・前から２番目攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "772effc441a634af2ff46a4352c4c4fbd8153d3027174409aedb493b27089dd1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 254500,
+        "unit_name": "ウッドソウル",
+        "sibling_en": {
+          "unit_name": "Wood Soul"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c547296dc2e979126d9989fce85ba26470104717e3ae40b76e26fdabc52770e0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=254600",
+      "record_group_key": "unit_enemy_data|254600",
+      "field_path": "comment",
+      "jp": "【魔法】【中距離】【妨害】\n燃えさかる炎を投げつけ、\n火傷の追加ダメージを与える呪いの石像。\n\n・前から２番目攻撃、火傷\n・与えるダメージによるＴＰ回復量80％ダウン\n・火傷ダメージによるＴＰ回復なし",
+      "source_sha256": "f9f8e712889d9d7dfb653bff51c346d939460cf788f857854c4240bd223f87c8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 254600,
+        "unit_name": "ロックソウル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a409dc09384527ee7e2caa502c90518c3b0dbdf80f421a5a8f6e473dd96587e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=254700",
+      "record_group_key": "unit_enemy_data|254700",
+      "field_path": "comment",
+      "jp": "【回復】\n癒しの歌声が遠くまでよく届く\nトリ魔物界の有名歌手。\n\n・味方全体回復",
+      "source_sha256": "8b05704cecd2b443140b2870e0258e01e7c5f19f8707543eb27fc9feac77c681",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 254700,
+        "unit_name": "アルトバード",
+        "sibling_en": {
+          "unit_name": "Alto Bird"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "58b129b7e8ea135981a271cd1772eda32e5ffa2e7f361a2072cfd3523f677244",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=254800",
+      "record_group_key": "unit_enemy_data|254800",
+      "field_path": "comment",
+      "jp": "【物理】【妨害】\n擬態した宝石に釣られた者を捕食する、\n毒舌ガマの魔物。\n\n・近接攻撃、毒\n・与えるダメージによるＴＰ回復量80％ダウン\n・毒ダメージによるＴＰ回復なし",
+      "source_sha256": "c3e292afa043e0dea9f69061126d0782c863f93416d44f1776ecb86aae776395",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 254800,
+        "unit_name": "ポイズントード",
+        "sibling_en": {
+          "unit_name": "Poison Toad"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c43fdc71ea5d82db0fb3573b93d5cbc125deaf641aad4854f5e8edeba1068e3e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=254900",
+      "record_group_key": "unit_enemy_data|254900",
+      "field_path": "comment",
+      "jp": "【魔法】\n洞窟に棲み、獲物の足音を聞いて襲い掛かる、\nコウモリの魔物。\n\n・近接攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "1ec8d7ed51183a2fbfafef6c686bb2e2359549da78ddc688bde2f2d2093c5abb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 254900,
+        "unit_name": "バットケイブ",
+        "sibling_en": {
+          "unit_name": "Cave Bat"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cee12b8a9dc604c40a0fa4f1f3e3b7b20683cf1cdf021fe6edb07b342d74a827",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=255000",
+      "record_group_key": "unit_enemy_data|255000",
+      "field_path": "comment",
+      "jp": "【物理】【妨害】\n物陰から飛びかかり魔力を吸って\n腹を満たすという魔物ヘビの変種。\n魔力が高いほど狙われやすい。\n\n・魔攻高いキャラ攻撃、ＴＰダウン\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "ad220a41be4702bf3a36dd683cbb7581bcbb35649bc231fe644fd46ef919f77e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 255000,
+        "unit_name": "ツチノコブラ",
+        "sibling_en": {
+          "unit_name": "Tsuchino Kobra"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4482c65f1aef73bff4917f480f8a1bcbe94aeea4a7bf0868cc13da9b30ab36b5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=255100",
+      "record_group_key": "unit_enemy_data|255100",
+      "field_path": "comment",
+      "jp": "【魔法】【中距離】\n氷を纏う尾羽根を飛ばして攻撃するトリの魔物。\n\n・前から２番目攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "16b64c6359647aa5430cfe6a6c310a479928f8b877ba7fc7b50423bbae2be5e4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 255100,
+        "unit_name": "アイスチック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f5ab3cae0e2988a2953e02300dfa9d18e1acc5be01b7ecdc902d3c38a7dd3e2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=255200",
+      "record_group_key": "unit_enemy_data|255200",
+      "field_path": "comment",
+      "jp": "【物理】\n氷河を削って巣を作り、近づく者は\n無差別に襲うサカナの魔物。\n\n・近接攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "59d72bf7c73d89e6de757a7e0e12c21b68ba137cda24998b2da3c33353288f9e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 255200,
+        "unit_name": "アイスフィッシュ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "711c8f1cb3fd01ecb92acbe6ce0017d50501c99782f587311522cd810d0305ce",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=255300",
+      "record_group_key": "unit_enemy_data|255300",
+      "field_path": "comment",
+      "jp": "【物理】\n岩石をも噛み砕く強靭なアゴで\n辺りを喰い荒らすサカナの魔物。\n\n・近接攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "f578fd1f0e0dd1548a52134b0de32f38b742ef8d40adbbcf1355739802b24ab9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 255300,
+        "unit_name": "マグマフィッシュ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b428b324f3de537cb5525327204ed73c0cc9f2373d3faa3b37d53e8346bc8dc5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=255400",
+      "record_group_key": "unit_enemy_data|255400",
+      "field_path": "comment",
+      "jp": "【物理】【妨害】\n穴を掘って獲物をじっと待ち、\n毒牙で確実に仕留めるヘビの魔物。\n\n・近接攻撃、行動速度ダウン、毒\n・与えるダメージによるＴＰ回復量80％ダウン\n・毒ダメージによるＴＰ回復なし",
+      "source_sha256": "095065028969bad5f4e457e7973bafa9f93647d2b5e7956475a1953307063422",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 255400,
+        "unit_name": "ランドスネーク"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0023fc4a3bf90bac14d9b8bf11e8c8aebdf77e4588d8f18ab12cc3e30ff46fc",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=255500",
+      "record_group_key": "unit_enemy_data|255500",
+      "field_path": "comment",
+      "jp": "【物理】【妨害】\n脅威となる敵をいち早く察知し、\n的確に狙い穿つハチの魔物。\n\n・ＴＰ高いキャラ攻撃、ＨＰ50％以下麻痺\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "3076ba41fd2d374dc6a6a6b4ccd209ca0fa9010677d6dd68985aaa695fc13b44",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 255500,
+        "unit_name": "キラービー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0e8385700a4f69205eaef7b27390232dcac29b72c6070ad9f2938cbb271f216",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=255600",
+      "record_group_key": "unit_enemy_data|255600",
+      "field_path": "comment",
+      "jp": "【物理】【中距離】【妨害】\n行き過ぎた綺麗好きのアライグマ。\n特製のガマ油石鹸を一度浴びると、\nまともに武器も握れない。\n\n・前から２番目攻撃、ノックバック、移動速度\n　ダウン（ダメージ無効化時も付与）\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "175ac56e6b3338bfb3668b8946ac5b7ab0ec1c80c45edc33021e9eaae2df7239",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 255600,
+        "unit_name": "イワアライグマ",
+        "sibling_en": {
+          "unit_name": "Rockoon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a98a57a1ffc55411a3662fe583262f5c5a9774d924b0842238a9ff3f5e2df75",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=255700",
+      "record_group_key": "unit_enemy_data|255700",
+      "field_path": "comment",
+      "jp": "【魔法】【妨害】\n寝不足で気怠げなフクロウの魔物。\n敵を睨み術をかけ、動きを奪う。\n\n・ＨＰ高いキャラ攻撃、束縛\n　（ダメージ無効化時も付与）\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "c1829446a404dfd2e498da39a7f66494dd92d47c62a117be1bd6058bf1b8b29a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 255700,
+        "unit_name": "スリーピィオウル",
+        "sibling_en": {
+          "unit_name": "Sleepy Owl"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2c0a17d04c8a5fe93cb9b7bce1cbd19175c004c6a5fbc90a55b17a594722b7a2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=255800",
+      "record_group_key": "unit_enemy_data|255800",
+      "field_path": "comment",
+      "jp": "【物理】【中距離】\nブーメランのように組んだ骨を、\n投げて攻撃する山犬の魔物。\n\n・前から３番目攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "f316335575dcd356f2b435ec575f7a3e61a9041c59a4733c0757847906e73904",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 255800,
+        "unit_name": "コボルト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34e34361d6375a470fcc6742bbc84d161e1392c74c0e308a26245c49e6848ccc",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=255900",
+      "record_group_key": "unit_enemy_data|255900",
+      "field_path": "comment",
+      "jp": "【物理】【中距離】\n素早いステップで翻弄し、わずかな\n隙にナイフを飛ばす、山犬の魔物。\n\n・前から３番目攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "40498b927949b29162bed76d602e10868e12a38e37070dfd5c60dab69b12d464",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 255900,
+        "unit_name": "コボルトアサシン",
+        "sibling_en": {
+          "unit_name": "Kobold Assassin"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "10a2fb2e3e92128defcfc65d7d3ed096227d40d8c95e61685596a813065471f3",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=256000",
+      "record_group_key": "unit_enemy_data|256000",
+      "field_path": "comment",
+      "jp": "【魔法】\n大きな耳をはばたかせて、\n勢いよく突き上げるウサギの魔物。\n\n・近接攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "4802eede0c256faff440046c1edbe17af7d9325f22d2664bda95f8572323a5fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 256000,
+        "unit_name": "ウイングロップ",
+        "sibling_en": {
+          "unit_name": "Rabbicorn"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ab2129ddd5956ad89d8e6738a9dff355061aec3477591845bcb107f59c91280",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=256100",
+      "record_group_key": "unit_enemy_data|256100",
+      "field_path": "comment",
+      "jp": "【物理】\nアストルム中の強い魔物を\n倒して回ったという放浪カラス。\n\n・近接攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "5beada031795f563d96f16a6c1834488c96ed37489e745c24cc5eac773658166",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 256100,
+        "unit_name": "タビガラス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ded652e5e22ff99c06db04cf486404218a193e1201a7b6595d9d3e432dd9b70",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=256200",
+      "record_group_key": "unit_enemy_data|256200",
+      "field_path": "comment",
+      "jp": "【物理】【範囲】\n荒野に生き、荒野に死ぬという\n生き様に憧れ、独り旅をするトビ。\n\n・近接２体攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "6c655500b966f9f2f41408c6831f1b0d4e66ddb88cab3f89c0fbbfc073898a75",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 256200,
+        "unit_name": "ワタリトビ",
+        "sibling_en": {
+          "unit_name": "Wandering Kite"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9dc228b669e3832409fd62d21c2b25b2d54690d6f6090e8d97d387f3f505ee22",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=256300",
+      "record_group_key": "unit_enemy_data|256300",
+      "field_path": "comment",
+      "jp": "【魔法】\n身の丈に合わない大きなカギ爪で\nひっかき攻撃する、見習い悪魔。\n\n・近接攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "7fa9f18aadb02e384d935975ec9de69f05ce9b3373998f30fb762046e26261c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 256300,
+        "unit_name": "インプ",
+        "sibling_en": {
+          "unit_name": "Imp"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97ffe8b66ef70c9f4c9948d9b79d1104f1e0fd0e7f2cfe77d11de9e6adfc6c24",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=256400",
+      "record_group_key": "unit_enemy_data|256400",
+      "field_path": "comment",
+      "jp": "【物理】\n翼が小さく、まだ飛べないこどものグリフォン。\n\n・近接攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "061d771f4d0daa85cfb3c1e53d04e45dad556c1411dfeb95e111ad43f78bfe9d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 256400,
+        "unit_name": "プチグリフォン",
+        "sibling_en": {
+          "unit_name": "Mini-Gryphon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1caa79ef460c28c58a36510aa1cb32d8a4f8d43e08b210697435b566ef882f7b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=256500",
+      "record_group_key": "unit_enemy_data|256500",
+      "field_path": "comment",
+      "jp": "【物理】【中距離】\n海で溺れた騎士の槍を奪い、\n縄張りを警備するタツノコの戦士。\n\n・前から３番目攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "acc05009967b9e0b1bde982b1ad458442e08ba265022b61e8e24781fe798a1e2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 256500,
+        "unit_name": "タツノコナイト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4434834f933fb593358476026d1249e5d91a8af47e22d3abc9a3c9fca88cbff2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=256600",
+      "record_group_key": "unit_enemy_data|256600",
+      "field_path": "comment",
+      "jp": "【物理】【妨害】\n片っ端から木を削り倒すビーバー。\n削った木片は家作りだけでなく、\n家を守るための飛び道具となる。\n\n・魔攻高いキャラ攻撃、魔攻ダウン\n　（ダメージ無効化時も付与）\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "84ec67745b462fdca5cb09f8852167608728e84076a0721bfc4c2529a4771a4e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 256600,
+        "unit_name": "ノーティビーバー",
+        "sibling_en": {
+          "unit_name": "Heaver"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40dccf65cfbb5ea397e3660f77ce1c6c80dcee6576df7e66552510ad9d444823",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=256700",
+      "record_group_key": "unit_enemy_data|256700",
+      "field_path": "comment",
+      "jp": "【物理】【遠距離】【妨害】\n貝殻をぶつけて不意をつく、\n意地悪な北海のチンピラっこ。\n\n・後ろから２番目攻撃、スタン\n　（ダメージ無効化時も付与）\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "ed4bd89a3227f24a0f39d4a0c801fe789ed192e8bb26ef4bc0eb542b9806830d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 256700,
+        "unit_name": "ギャングオッター",
+        "sibling_en": {
+          "unit_name": "Mafiotter"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2d5119bdaca9e002706b692315198e1df6d175835328790eba15487d2451c6a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=256800",
+      "record_group_key": "unit_enemy_data|256800",
+      "field_path": "comment",
+      "jp": "【物理】\n強靭な腕の筋肉で、鍾乳石を\n掴んで渡る大ザルの魔物。\n\n・近接攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "7ea179cdd96270ea4a35cddf9f38e2abcaa3f96b813006cf38ca090b5df59af0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 256800,
+        "unit_name": "ケイブエイプ",
+        "sibling_en": {
+          "unit_name": "Cave Ape"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "feb3073b62222f70582cff300185ca56d30b6fecb3dd4c059ed0f4c783d6472e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=256900",
+      "record_group_key": "unit_enemy_data|256900",
+      "field_path": "comment",
+      "jp": "【回復】\n分泌するヌルヌルが美容にいいと\nウワサの、カタツムリの魔物。\n\n・全体回復",
+      "source_sha256": "498fc3138003c7ea38ef0afcfd7921b78f89c8613ddab76cc5873e3cf007ceb6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 256900,
+        "unit_name": "ケイブスネイル",
+        "sibling_en": {
+          "unit_name": "Cave Snail"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9b0721f441624dbbec7184ac68819d35f664599b916a43382c3b8c052b40778",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=257000",
+      "record_group_key": "unit_enemy_data|257000",
+      "field_path": "comment",
+      "jp": "【物理】【中距離】\n地中に手を伸ばし、足元から\n攻撃するモグラの魔物。\n\n・後ろから３番目攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "3e13ba3d39329b1c8eafc5d3d2fee93db14de87b8047537502e39ffd00ebf505",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 257000,
+        "unit_name": "ドリルモール"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f824833b1a87469ff4d4a8455b46660c5da38eaf516b25df5d629f0d1afa469",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=257100",
+      "record_group_key": "unit_enemy_data|257100",
+      "field_path": "comment",
+      "jp": "【物理】【中距離】\n発達したツメで氷を砕き攻撃する雪モグラの魔物。\n\n・後ろから３番目攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "82c8c03ac7a3ec1fcaf893116dc38b0abef24a1eefc3396c64977d1691d662da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 257100,
+        "unit_name": "アイスモール"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eba50966b2d21be08defc9b1ccfc34731e1cac7578ee040baf15516c2668d102",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=257200",
+      "record_group_key": "unit_enemy_data|257200",
+      "field_path": "comment",
+      "jp": "【物理】【妨害】\n大きく開いた口に溜めた溶解液で獲物を食らう。\n\n・近接攻撃、毒\n・与えるダメージによるＴＰ回復量80％ダウン\n・毒ダメージによるＴＰ回復なし",
+      "source_sha256": "6bf59f1a20ad92e9137c0d39a0fc765b9c3f304b22e0c56ff40dcfe43a1ce030",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 257200,
+        "unit_name": "ポイズンポッド",
+        "sibling_en": {
+          "unit_name": "Poison Pod"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a7de41c99aeb3303c969a7bc1448dfa13f4ab21453fd41fbc4e7fc83a4fbba6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=257300",
+      "record_group_key": "unit_enemy_data|257300",
+      "field_path": "comment",
+      "jp": "【魔法】【中距離】\n覚えたての魔法で手当り次第に\n攻撃する赤ちゃん悪魔。\n\n・後ろから３番目攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "2df60db38994fb006fe7d71fab9475010289d902e98f118baad94d5d9e2c6de7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 257300,
+        "unit_name": "プチデビル",
+        "sibling_en": {
+          "unit_name": "Little Devil"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "37ebb516773daa2933048d1ecd0537979e39076231710e21b8d16734cd48ee5f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=257400",
+      "record_group_key": "unit_enemy_data|257400",
+      "field_path": "comment",
+      "jp": "【回復】【補助】\n拾った潜水服に水を溜め、\n陸でも戦えるクラゲの魔物。\n\n・全体回復\n・全体魔攻アップ",
+      "source_sha256": "c043e4ecaf7b5b5c6f5e68d27747420b3da3976cb2363184729f671f65ff58c9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 257400,
+        "unit_name": "モグリクラゲ",
+        "sibling_en": {
+          "unit_name": "Jellyfish Diver"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd06d7b6b497b2fd52d70db8e7f8d005ada7bdd07242e0b11ba2a7b5a25c7e03",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=257500",
+      "record_group_key": "unit_enemy_data|257500",
+      "field_path": "comment",
+      "jp": "【物理】【遠距離】\n大きな岩を投げて、遠くから\n攻撃してくるサルの魔物。\n\n・一番後ろ攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "c666e01a89269d69d5765dc02385f9cb622990618f0fc3297636f85a55a61e5f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 257500,
+        "unit_name": "ウキキー",
+        "sibling_en": {
+          "unit_name": "Monkey King"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30f3190eb0d40653b0d19dde24c94af1228e4995e64efe34019103bebbbc1911",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=257600",
+      "record_group_key": "unit_enemy_data|257600",
+      "field_path": "comment",
+      "jp": "【回復】\nぷっくりお腹に溜めた魔力を、\n癒しの波動に変えるトリの魔物。\n\n・全体回復",
+      "source_sha256": "fe5b71847df961d28a996c85a563758ffeefb2c412d8c943244ccfddc353fa7f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 257600,
+        "unit_name": "バルーンバード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd46a61c9e96eb21afbe36778ef745e4fecb7d87384e292bd44a58618f65524e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=257700",
+      "record_group_key": "unit_enemy_data|257700",
+      "field_path": "comment",
+      "jp": "【物理】【中距離】【範囲】\n小石を弾丸のように飛ばして攻撃する、\n岩でできた動く花。\n\n・後ろから３番目中心範囲攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "2277299a92587c98bf713bfc69b834fbf6fd34fed242a5e7c2dbdf1de86a68ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 257700,
+        "unit_name": "ロックフラワー",
+        "sibling_en": {
+          "unit_name": "Rock Flower"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "548605a3bfa67a8a7162e139db82845b8f1269f4782180c4ca6c0746e644cee2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=257800",
+      "record_group_key": "unit_enemy_data|257800",
+      "field_path": "comment",
+      "jp": "【物理】【遠距離】【範囲】\n尾の花はひどい臭いを放つが、\n慣れると案外癖になるらしい。\n\n・後ろから２番目中心範囲攻撃、毒\n・与えるダメージによるＴＰ回復量80％ダウン\n・毒ダメージによるＴＰ回復なし",
+      "source_sha256": "c4d25e708f15db927b2e325bce13e8b59aa34fa01ec50fe1906515520091526c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 257800,
+        "unit_name": "マッドフラワー",
+        "sibling_en": {
+          "unit_name": "Mad Flower"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e2d79d6ac130d88420ff7228a6eb97a30250146fe274bf30da4970e44d96b651",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=257900",
+      "record_group_key": "unit_enemy_data|257900",
+      "field_path": "comment",
+      "jp": "【物理】【遠距離】【範囲】【妨害】\n触ると痺れる針山を無限に\n飛ばしてくる、動くサボテン。\n\n・後ろから２番目中心範囲攻撃、麻痺\n　（ダメージ無効化時も付与）\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "f96d69e85b4ec1947e97e21073cad9edb1853796c695b45c80b4b7218f0d8666",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 257900,
+        "unit_name": "カクタスフラワー",
+        "sibling_en": {
+          "unit_name": "Cactus Flower"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c07dfce9927e5448da1d332970031a0fc820dd7f01386d37027f5c49eca4976",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=258000",
+      "record_group_key": "unit_enemy_data|258000",
+      "field_path": "comment",
+      "jp": "【魔法】【召喚】\n大地の魔力でキノコの魔物\nを自在に生やす、森の精霊。\n\n・近接攻撃\n・ヒカリタケを召喚\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "463f85507dff2cb7e738c412021aa20fe73269bdb8f2542e428c3c84425dab73",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 258000,
+        "unit_name": "ドリアード",
+        "sibling_en": {
+          "unit_name": "Dryad"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7a70cc190033714e4b04567f0f4d6fac1eb05c6342c97bb1ea5e16328babcac",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=258100",
+      "record_group_key": "unit_enemy_data|258100",
+      "field_path": "comment",
+      "jp": "【魔法】【中距離】【妨害】\n遊び相手を見つけては、見境なしに\nイタズラをする、森の精霊。\n\n・前から２番目攻撃、行動速度ダウン\n　（ダメージ無効化時も付与）\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "82731324fc06f27cca66aaa5bc18eaf47cf6667815c388e48b4fd7b63c7a9873",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 258100,
+        "unit_name": "ニンフ",
+        "sibling_en": {
+          "unit_name": "Nymph"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd3662baa1828f8d7079c17f1ce7715b1f548ba3a0aee5b7f233c3bd5762693f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=258200",
+      "record_group_key": "unit_enemy_data|258200",
+      "field_path": "comment",
+      "jp": "【魔法】\n小さくても強力な炎を吐く、こどものオオトカゲ。\n\n・近接攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "33289b56adea6e904e57fd51ebce524e0b4f253fde411bcda5d41d9f02f71c03",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 258200,
+        "unit_name": "コドモオオトカゲ",
+        "sibling_en": {
+          "unit_name": "Wyrmling"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28b04288b076b19631e3029f814943b8126c464c2f81b991545fc167706a3962",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=258300",
+      "record_group_key": "unit_enemy_data|258300",
+      "field_path": "comment",
+      "jp": "【回復】\nお尻に溜まった蜜が、魔物の\n栄養源になる、不思議なホタル。\n\n・単体回復",
+      "source_sha256": "de37ade5b06252ac5e8b2a747eaef569b2c534723b9f6dcb93205e54dce52791",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 258300,
+        "unit_name": "ホオズキムシ",
+        "sibling_en": {
+          "unit_name": "Fire Lover"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a53a8089d2c157c72d431716665c8cc74997c6055a3605eb0988034331aab92d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=258400",
+      "record_group_key": "unit_enemy_data|258400",
+      "field_path": "comment",
+      "jp": "【回復】\nお尻の花から鱗粉を振りまき、\n魔物を癒す、不思議なホタル。\n\n・単体回復",
+      "source_sha256": "1e0a7583afea86a5397abe5c39b7c0dff536e136d816a94a0bf629530ef1d157",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 258400,
+        "unit_name": "スズランムシ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d668fb27b4de8ca1d143731d0cca21c0998159f8626ca48da36ba2c7bbaf8b5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=258500",
+      "record_group_key": "unit_enemy_data|258500",
+      "field_path": "comment",
+      "jp": "【魔法】【範囲】【妨害】\n花畑に棲み、特殊な光線で獲物を\n弱らせる、花つぼみの魔物。\n\n・近接２体攻撃、攻撃力ダウン\n　（ダメージ無効化時も付与）\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "ffdb577d49f30ba1f3cf05ab21dac5958db0ecc778309f8a952f394a73ba1414",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 258500,
+        "unit_name": "ポーチカ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4ad8968ed26eb60e4a21af02c8027b7217579550bad29bf4a25098bf00263e6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=258600",
+      "record_group_key": "unit_enemy_data|258600",
+      "field_path": "comment",
+      "jp": "【魔法】【中距離】【妨害】\n風を自在に操り、冒険者を翻弄する花の精霊。\n\n・前から２番目攻撃、麻痺\n　（ダメージ無効化時も付与）\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "794ad39905b1ee4fb1343428e8e50f8f79912d7c27a3e1b61f5f6ece08face53",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 258600,
+        "unit_name": "フェアリー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4856a68c0507e223b37d60e54df5587e1d14f7bc348de1f7edfa62eac8359dc7",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=258700",
+      "record_group_key": "unit_enemy_data|258700",
+      "field_path": "comment",
+      "jp": "【物理】【遠距離】\n岩を食べられるほど頑丈な歯をもつ山の精霊。\n\n・一番後ろ攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "0b3524d32405878284e3ab7be941a14b93f50556e81093487ba4bc8eeab2646e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 258700,
+        "unit_name": "ビッグル",
+        "sibling_en": {
+          "unit_name": "Biggle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "673ac0c4ca6bf91328c0a832a53cdeaadf81d4eddcda519ee24072d233e70591",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=258800",
+      "record_group_key": "unit_enemy_data|258800",
+      "field_path": "comment",
+      "jp": "【物理】【遠距離】\n氷の塊を武器にも食料にもする雪山の精霊。\n\n・一番後ろ攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "b724784ca4ebf671c018d4b4ce6c5e5e3fc7ce22c7b351d55852936fbbf3f1a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 258800,
+        "unit_name": "ムックル",
+        "sibling_en": {
+          "unit_name": "Mookle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f264b5b18c8b674a52e2f3ccbca71fe6275f097d925d9be0b591f855660f04a9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=258900",
+      "record_group_key": "unit_enemy_data|258900",
+      "field_path": "comment",
+      "jp": "【魔法】【中距離】\n地獄の炎をまとい、\n生者に襲い掛かる怨念の集合体。\n\n・後ろから３番目攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "03ea66a47ad4ec5790e82ef6a0bd8db6d8721c49c23a97464a5fd6c34faec82d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 258900,
+        "unit_name": "スカルフレイム",
+        "sibling_en": {
+          "unit_name": "Flaming Skulls"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36877a6ae9d5055888c43c4624a61f2380f33159e36eb9ca6003d06a968fecf4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=259000",
+      "record_group_key": "unit_enemy_data|259000",
+      "field_path": "comment",
+      "jp": "【魔法】【中距離】【範囲】【補助】\n気象を自在に操り、雷を落とす雲の魔物。\n\n・前から２、３番目攻撃\n・全体魔攻アップ\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "a7ea3369238455cbec9e8b8a9f075a031a1b592ac41f1e3fc90f8c0a81d014b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 259000,
+        "unit_name": "エルダークラウド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13469c2735252be46291d4821066c135bfed91cc8134ff52a6a3fc80c403c108",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=259100",
+      "record_group_key": "unit_enemy_data|259100",
+      "field_path": "comment",
+      "jp": "【物理】【中距離】【妨害】\nヘドロの沼に棲み、\n口から強力な毒を吐く山椒魚の魔物。\n\n・前から２番目攻撃、毒\n・与えるダメージによるＴＰ回復量80％ダウン\n・毒ダメージによるＴＰ回復なし",
+      "source_sha256": "ea61352fca30ad543aa9bb30828faba11bfd935fe018ce43ebf7da77b4293329",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 259100,
+        "unit_name": "ウパルパ",
+        "sibling_en": {
+          "unit_name": "Sludge Salamander"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "78483479f4c1a69c1a7f399efbfababf0e8a17736a7c42bd841ed0fcf39644bd",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=259200",
+      "record_group_key": "unit_enemy_data|259200",
+      "field_path": "comment",
+      "jp": "【物理】【中距離】【妨害】\n熔岩の海に潜み、近づくものには\n灼熱の体液を吐く、山椒魚の魔物。\n\n・前から２番目攻撃、火傷\n・与えるダメージによるＴＰ回復量80％ダウン\n・火傷ダメージによるＴＰ回復なし",
+      "source_sha256": "fd0459b76ab0d7f500ea43ce6a9694579f8cd91667e7d43aeca0f764f0ff587b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 259200,
+        "unit_name": "マグマウパルパ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

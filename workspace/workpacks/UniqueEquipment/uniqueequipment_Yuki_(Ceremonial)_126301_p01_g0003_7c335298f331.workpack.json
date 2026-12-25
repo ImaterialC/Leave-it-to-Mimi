@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Yuki_(Ceremonial)_126301_p01_g0003_7c335298f331",
+  "generation_id": "g0003",
+  "binding_sha256": "7c335298f33122ca5bffc06c4720fc4b94852199ef3865aebb26e0877a990e5f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 126301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "db1ba6af627a1444088ed2c462ee20d61e0da702f6e43db380bb83f12c560c86",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132631",
+      "record_group_key": "unique_equipment_data|equipment_id=132631",
+      "field_path": "equipment_name",
+      "jp": "美を統べる者の装束",
+      "source_sha256": "e045faa8c3df4350933863f85c48bcbc515cf0ee642b47c4e97585c6a1d59e57",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132631,
+        "unit_name_jp": "ユキ（儀装束）",
+        "unit_name_en": "Yuki (Ceremonial)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "050ca338f7a6e5e524a8efd954179a4ac3bc6867ad2a53d036486f25d0dfeb4a",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132631",
+      "record_group_key": "unique_equipment_data|equipment_id=132631",
+      "field_path": "description",
+      "jp": "伝説の吸血鬼の力の結晶により何故\nか変身してしまったユキの装束。\nその美しさはただそこに存在して\nいるだけで周囲を昂らせてしまう。",
+      "source_sha256": "a5e7ec3cc6c3484f9d65a9d7e79144a975948bcab127fad96d1eb1aa8b4035cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132631,
+        "equipment_name": "美を統べる者の装束",
+        "unit_name_jp": "ユキ（儀装束）",
+        "unit_name_en": "Yuki (Ceremonial)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

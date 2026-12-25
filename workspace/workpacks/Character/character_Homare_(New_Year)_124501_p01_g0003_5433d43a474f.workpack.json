@@ -1,0 +1,77 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Homare_(New_Year)_124501_p01_g0003_5433d43a474f",
+  "generation_id": "g0003",
+  "binding_sha256": "5433d43a474f7e8cf84f8ca67534509a2f76ef9af10f705f121d6dd25a4a6bed",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 124501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "31278ab60a0b4f3094e8879c8e75d9b7d11de84534768c773417d6568ae770ae",
+      "source_table": "unit_background",
+      "record_key": "unit_id=124501",
+      "record_group_key": "unit_background|unit_id=124501",
+      "field_path": "bg_name",
+      "jp": "オーエド_温泉旅館_客室_昼",
+      "source_sha256": "ca44b3b54a82c9835cf1a0fbccc04692777785d1ff45f90a6daed70d998bfa8b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 124501,
+        "bg_id": 501890,
+        "unit_name": "ホマレ（ニューイヤー）",
+        "unit_name_jp": "ホマレ（ニューイヤー）",
+        "unit_name_en": "Homare (New Year)",
+        "sibling_en": {
+          "unit_name": "Homare (New Year)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "169207fe67c12777bfdf3fe35cd4c180e868d51351752e77afccfe03279d587a",
+      "source_table": "unit_data",
+      "record_key": "unit_id=124501",
+      "record_group_key": "unit_data|unit_id=124501",
+      "field_path": "comment",
+      "jp": "【魔法】後衛で、魔力を笑顔に隠す晴れ着姿の龍の首魁。\n自分の攻撃強化とＴＰ回復をし、ＵＢで放つ曙光の落涙は\n敵数で威力と防御力の減少量を上げ、全ての災厄を祓う。",
+      "source_sha256": "1cfca48c6a6f6cca1e7d8f43b678d8581e5d6d2ae867ee5fb77d34f3e763cf8a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 124501,
+        "unit_name": "ホマレ（ニューイヤー）",
+        "atk_type": 2,
+        "rarity": 3,
+        "unit_name_jp": "ホマレ（ニューイヤー）",
+        "unit_name_en": "Homare (New Year)",
+        "sibling_en": {
+          "unit_name": "Homare (New Year)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "schema_version": 4,
+  "workpack_id": "equipment_Equipment_p22_g0003_1b215143bd6f",
+  "generation_id": "g0003",
+  "binding_sha256": "1b215143bd6f1553c66b2571ae9331d6d7e6a38e6f676481b20bf00685c03804",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Equipment",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "0481ab41d7f9b71ba98b5b178cc2dc0ba97d5668ca3ce35d17bd544fd88845c2",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150001",
+      "record_group_key": "equipment_data|150001",
+      "field_path": "equipment_name",
+      "jp": "銅枠の原鉱",
+      "source_sha256": "8905dc01c277fd60a7ac8161f0018587e66648b216e5feb710c156a47eb8dbfb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9e7410c88ff526dcd62aab1390afde03d728480718c75c8d4b3fef0e612a9a5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150001",
+      "record_group_key": "equipment_data|150001",
+      "field_path": "description",
+      "jp": "銅枠（RANK2～4）のRANK装備作成時に必要な欠片・設計図の代用として使える、貴重な資材。",
+      "source_sha256": "70959bf8b0e5b9e81f1ad1078d3aaafddc177a78ad07c39bc409a29113bc9e4d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150001,
+        "equipment_name": "銅枠の原鉱"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b1b8253e326fd56d802c196f84bd61ea588c594951a15e91fe0b63dd54d7e5c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150002",
+      "record_group_key": "equipment_data|150002",
+      "field_path": "equipment_name",
+      "jp": "銀枠の原鉱",
+      "source_sha256": "82012f4dd610671e7dd53fab4271b3893d6ff0e677d4436be9cbd79c6a242009",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd88441feb71c073a716ce4781f1575f84ac060a017b536aa16ba5b7a813c074",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150002",
+      "record_group_key": "equipment_data|150002",
+      "field_path": "description",
+      "jp": "銀枠（RANK3～8）のRANK装備作成時に必要な欠片・設計図の代用として使える、貴重な資材。",
+      "source_sha256": "80ca43a5ae088d8080a0eeba7a060e2a6fa36c6acb5df7157b54698e97b19583",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150002,
+        "equipment_name": "銀枠の原鉱"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "725b89869827e4dee07630b8cdc27ef7a2ffdf1132190e0ae96e595cd3c54665",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150003",
+      "record_group_key": "equipment_data|150003",
+      "field_path": "equipment_name",
+      "jp": "金枠の原鉱",
+      "source_sha256": "51e15ba814ade5f2a8daa8813996c6b605ad6d43708e8e2c1c048448d8a00926",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6a874d5498be180dae6d7e20471c84108243403d01a0a817013c05091b8860d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150003",
+      "record_group_key": "equipment_data|150003",
+      "field_path": "description",
+      "jp": "金枠（RANK6～11）のRANK装備作成時に必要な欠片・設計図の代用として使える、貴重な資材。",
+      "source_sha256": "20f5e3520f2ce4a911b2def57a45851076df479d60ece19054edaa33d4aecee9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150003,
+        "equipment_name": "金枠の原鉱"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a8a8985b11e43b0a99a5d31002901d7723d554780b6a3e3641292343fb9820d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150004",
+      "record_group_key": "equipment_data|150004",
+      "field_path": "equipment_name",
+      "jp": "紫枠の原鉱",
+      "source_sha256": "e7d472a244cc323bc625ef1b7695ecb41cf261c1f8f009c105a251b45653daf9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ba818666839a4dfd4580bdef8000964e8418ddefb6f9cf18c944fd405f5e1ae5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150004",
+      "record_group_key": "equipment_data|150004",
+      "field_path": "description",
+      "jp": "紫枠（RANK10～18）のRANK装備作成時に必要な欠片・設計図の代用として使える、貴重な資材。",
+      "source_sha256": "78fcb523e661ccf35c6f9976efba0f248fe1fbb1e7156c2999251213fbbff23b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150004,
+        "equipment_name": "紫枠の原鉱"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3896c974007d20e435a91a65b82ef6235f8414b4cfcedc607cac97886290f2b1",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150005",
+      "record_group_key": "equipment_data|150005",
+      "field_path": "equipment_name",
+      "jp": "赤枠の原鉱",
+      "source_sha256": "0fe8c53b99167f9021f1a802a1d5a1bc772a6ad177d933eeab189be103b00555",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27fd4478040e6cd2f6a4ed9bf8b0ca707ab84cb0124111f02f122fce1b5e145a",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150005",
+      "record_group_key": "equipment_data|150005",
+      "field_path": "description",
+      "jp": "赤枠（RANK17～21）のRANK装備作成時に必要な欠片・設計図の代用として使える、貴重な資材。",
+      "source_sha256": "80eae9cd2bb0dac9911e4813fd2c4371c0347bfc69dd5f9a883df8c7fed08574",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150005,
+        "equipment_name": "赤枠の原鉱"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50b2c42d515b08ff3720e194b8efc74da401ed8f3714f7f6761e1435f2558dde",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150006",
+      "record_group_key": "equipment_data|150006",
+      "field_path": "equipment_name",
+      "jp": "緑枠の原鉱",
+      "source_sha256": "ca01c295b3a02112599ee8e2bca06495331df4e8fbcc0a29196debe0a0940f39",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4697a9835b1d975713acfbf8c9f6a4887d5f4d53e34027d43805b3fd1590333e",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150006",
+      "record_group_key": "equipment_data|150006",
+      "field_path": "description",
+      "jp": "緑枠（RANK20～24）のRANK装備作成時に必要な欠片・設計図の代用として使える、貴重な資材。",
+      "source_sha256": "fc02ce84694eca44bb4baac9ca476fe5fc5dda89ed7ac0e55561c32692ca5040",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150006,
+        "equipment_name": "緑枠の原鉱"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c78f679e21c1588d14e2aabd1e7c551b10a75b5c54e6eca81239e634fc682478",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150007",
+      "record_group_key": "equipment_data|150007",
+      "field_path": "equipment_name",
+      "jp": "橙枠の原鉱",
+      "source_sha256": "be105b25bdd63322106391e19d2764f35b16d15c4d7a88540d544e4ac353fb6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7b51d632bc98dc79dd030d84f30593365630e66e838e2c95c40da29fbe4998dc",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150007",
+      "record_group_key": "equipment_data|150007",
+      "field_path": "description",
+      "jp": "橙枠（RANK23～28）のRANK装備作成時に必要な欠片・設計図の代用として使える、貴重な資材。",
+      "source_sha256": "af79ff828ec0051c5dd23825b6a5577a2446a365525960d837ff0bf0db77813a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150007,
+        "equipment_name": "橙枠の原鉱"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc734bab36532c20a975b3c4c474b1774f2950d74773ba301ee16adfb2349734",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150008",
+      "record_group_key": "equipment_data|150008",
+      "field_path": "equipment_name",
+      "jp": "空枠の原鉱",
+      "source_sha256": "b512d25f607a155219c0668c7218491347edab66102155e0d0207d9d733724ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c2f27a0b3f32000a0b147e96ff7a377a89c778fb325c28c34c2707db35dbb94c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150008",
+      "record_group_key": "equipment_data|150008",
+      "field_path": "description",
+      "jp": "空枠（RANK27～32）のRANK装備作成時に必要な欠片・設計図の代用として使える、貴重な資材。",
+      "source_sha256": "0286851b1939b4e6453a50c4741d2689388121b0ea5920a46ccfc338cfca000c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150008,
+        "equipment_name": "空枠の原鉱"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b50b69eae7c773b6c72e07f2a3bb50fcd353a9d3014ded4ba908b92ab5800b9",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150009",
+      "record_group_key": "equipment_data|150009",
+      "field_path": "equipment_name",
+      "jp": "桃枠の原鉱",
+      "source_sha256": "060d7b2f38830361c655bbef5e1b39f22a6bbed3e7b64c5bbf1098352e881250",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "216c21b93b6f348df67c491132a3b22e6bba15ef10917256b6e2e2aab9ebf7dc",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150009",
+      "record_group_key": "equipment_data|150009",
+      "field_path": "description",
+      "jp": "桃枠（RANK31～40）のRANK装備作成時に必要な欠片・設計図の代用として使える、貴重な資材。",
+      "source_sha256": "f83aa2b1de4adf4c9de4a16c74d3edfde8ff25f9365bd8f3f709da8b8f566cbf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150009,
+        "equipment_name": "桃枠の原鉱"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b753021af5602702df19a94912a6845890c5efb21b60238f4ce8912064ad9cc9",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150010",
+      "record_group_key": "equipment_data|150010",
+      "field_path": "equipment_name",
+      "jp": "黄枠の原鉱",
+      "source_sha256": "11d82c3df34ace7f236c914d92b7bcfaea535e5910cc63c752807f7e6b9f9808",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "18e8efe31b1118899f71c14dc64b4a0d88903ea183f6a43f35aa3798b5722a5e",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=150010",
+      "record_group_key": "equipment_data|150010",
+      "field_path": "description",
+      "jp": "黄枠（RANK39～）のRANK装備作成時に必要な欠片・設計図の代用として使える、貴重な資材。",
+      "source_sha256": "67d5fc7bc8371a04dcd095712313b552e70d5348640c2d4f50ff392915622b21",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 150010,
+        "equipment_name": "黄枠の原鉱"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

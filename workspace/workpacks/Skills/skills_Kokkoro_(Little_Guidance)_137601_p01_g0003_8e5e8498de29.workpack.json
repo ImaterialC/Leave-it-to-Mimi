@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kokkoro_(Little_Guidance)_137601_p01_g0003_8e5e8498de29",
+  "generation_id": "g0003",
+  "binding_sha256": "8e5e8498de29f4bce10cfd0d00fc96e44acc01b1193011f8ba592feb00576149",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 137601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "3eccd9e7c50ce069afde2c52395855ed6cb2c6fd72747954875e16986f4205e0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1376001",
+      "record_group_key": "skill_data|skill_id=1376001",
+      "field_path": "name",
+      "jp": "幼君の創槍",
+      "source_sha256": "90072e768e022d0996278cd7306a856891a2ccbfc727fb6fd5e26720b04ee11a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1376001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "コッコロ（嚮導幼君）",
+        "unit_name_en": "Kokkoro (Little Guidance)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd51f8cbfc13844fbced84130a71adebb4f72699a2fa664fa294a0bbd0027ce3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1376001",
+      "record_group_key": "skill_data|skill_id=1376001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法極大ダメージを与え、魔法防御力を小ダウンさせ、味方全体の魔法クリティカルダメージを小アップさせる。初回発動時、さらに味方全体のバフ強化とダメージブーストを小アップさせる。４回目発動時、さらに自分を【進化超越】状態にする。",
+      "source_sha256": "5c5212bdb776eeeff39ddf731225176a226144049cba8832db52702c6ef1131a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1376001,
+        "name": "幼君の創槍",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（嚮導幼君）",
+        "unit_name_en": "Kokkoro (Little Guidance)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "471a5dbcf42a293cec0cc059d6733d7520ae516e29fb1200483f086b07ba6ac2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1376002",
+      "record_group_key": "skill_data|skill_id=1376002",
+      "field_path": "name",
+      "jp": "エーテライザー",
+      "source_sha256": "d27a6774a27c2e49d1cbb7845759c5dd8c656ec58ef1d31074b6e1e59cbbafbf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1376002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "コッコロ（嚮導幼君）",
+        "unit_name_en": "Kokkoro (Little Guidance)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e772514c92c679da795416f4ea7bda477783c8ab42cf21f4fec5fd149b7c628b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1376002",
+      "record_group_key": "skill_data|skill_id=1376002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを２回与え、味方全体の魔法攻撃力と魔法クリティカルを大アップする。【進化超越】状態の場合、ダメージは魔法防御力を一定値無視し、魔法攻撃力と魔法クリティカルのアップ量が２倍になる。",
+      "source_sha256": "20a92be0d75ccc7da7c72d6ae5ce53926c095258f4fe036cc7f8b6ba7fcc8de4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1376002,
+        "name": "エーテライザー",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（嚮導幼君）",
+        "unit_name_en": "Kokkoro (Little Guidance)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7241121bb62643366fdf78f2ebd0c61386b1c68a4063a938d6ebf05f2928a23",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1376003",
+      "record_group_key": "skill_data|skill_id=1376003",
+      "field_path": "name",
+      "jp": "エクスブルーム",
+      "source_sha256": "d24383284eb4061739c82ff12dedc7027c21e4d9b3aee1fb8be42c0ca4aeba51",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1376003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "コッコロ（嚮導幼君）",
+        "unit_name_en": "Kokkoro (Little Guidance)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f28b08e398163fd1e5e1cbff66a675dcc66eb1e945421241be1dc2c0937d8e3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1376003",
+      "record_group_key": "skill_data|skill_id=1376003",
+      "field_path": "description",
+      "jp": "味方全体のＨＰ25％を消費するが、味方全体の魔法攻撃力を特大アップ、与える魔法ダメージを小アップさせ、自分のＴＰを中回復する。味方全体のＨＰが高いほど、魔法攻撃力と与える魔法ダメージのアップ量が最大２倍まで増加する。【進化超越】状態の場合、魔法攻撃力と与える魔法ダメージのアップ量は最大２倍ではなく４倍まで増加する。このスキルによる味方へのダメージでは味方のＴＰは回復しない。",
+      "source_sha256": "01309fad6256364303d551a3bc7c55e1ed08769bd1ff47e4d3df288f875693df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1376003,
+        "name": "エクスブルーム",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（嚮導幼君）",
+        "unit_name_en": "Kokkoro (Little Guidance)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "615ca7edc6391e265e697e6b5ba04691faa3bb33f75a895a4508922437c645bf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1376501",
+      "record_group_key": "skill_data|skill_id=1376501",
+      "field_path": "name",
+      "jp": "嚮導の天啓",
+      "source_sha256": "97bb705ed6489425ebd260c5d9dc7f54d7c3e6263be65fcd6e5800fec5affddb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1376501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "コッコロ（嚮導幼君）",
+        "unit_name_en": "Kokkoro (Little Guidance)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "839b897dcb6021d578ee579297297839883df23c87a6239900606e603ba84d46",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1376511",
+      "record_group_key": "skill_data|skill_id=1376511",
+      "field_path": "name",
+      "jp": "嚮導の天啓+",
+      "source_sha256": "b6e17414130565116990b7c698616ad35f1d8a3cfb9a63a06f2ddac894c2a0f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1376511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "コッコロ（嚮導幼君）",
+        "unit_name_en": "Kokkoro (Little Guidance)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

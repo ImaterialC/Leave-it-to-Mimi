@@ -1,0 +1,221 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rem_109701_p01_g0002_5cf63081557a",
+  "generation_id": "g0002",
+  "binding_sha256": "5cf63081557a62724c3eef855c2e4297b6546fb198fe652218a9eb39bcc3b31a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 109701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "3fa1f28e341e353125be0ee1df7b20056974be1ccee6a260e797c28928ea7a3b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1097001",
+      "record_group_key": "skill_data|skill_id=1097001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与える。敵が行動不能状態の場合、ダメージが増加する。",
+      "source_sha256": "740050d7bfde8e522a1f4b27bc87efbbfc38c5d98dfe7776ca475a88678ff3f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1097001,
+        "name": "アル・ヒューマ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レム",
+        "unit_name_en": "Rem",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Al Huma"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f13ba20082183a91f535088e6b6fdad422bf8e1cf4462983aed4329238b1a95",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1097002",
+      "record_group_key": "skill_data|skill_id=1097002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、凍結させる。",
+      "source_sha256": "ca49772e3cb60db7240f698d30cb3d173fd71d6e07a7f3e957ed1e9557c51a4d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1097002,
+        "name": "エル・ヒューマ",
+        "skill_type": 0,
+        "skill_cast_time": 0.99,
+        "skill_area_width": 0,
+        "unit_name_jp": "レム",
+        "unit_name_en": "Rem",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "El Huma"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9fc8cc6a979a1d28db7133451b27d775781a22d172c87cd46f696770639ef0da",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1097003",
+      "record_group_key": "skill_data|skill_id=1097003",
+      "field_path": "description",
+      "jp": "最もＨＰが低い味方のＨＰを中回復させる。",
+      "source_sha256": "2e7c4f766acbaa24fdf11cc4d51177c23641e04f9779f193fa740d9afa7fe6d8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1097003,
+        "name": "アクアヒーリング",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "レム",
+        "unit_name_en": "Rem",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Aqua Healing"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9687d3369d6662070b3fe6614815b1590e5153a0bf5e94e287e4a087718870a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1097011",
+      "record_group_key": "skill_data|skill_id=1097011",
+      "field_path": "name",
+      "jp": "鬼がかったアル・ヒューマ",
+      "source_sha256": "8f5264650aa846e836178b9a7a9f36e63342727887334e4aba47df92003ad21a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1097011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レム",
+        "unit_name_en": "Rem",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab0a6735e69d0a8d57135de0b2f56efce9e6bf7b0d307a9ebc11a34cc368b579",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1097011",
+      "record_group_key": "skill_data|skill_id=1097011",
+      "field_path": "description",
+      "jp": "前方の敵に物理大ダメージを与える。敵が行動不能状態の場合、このダメージが増加する。最も遠くの敵を中心とした範囲内の敵に物理大ダメージを与える。",
+      "source_sha256": "0e21acefe339a8dc76cce8ebec5b19b5b8ff32cadbc538c4336bbf86ec1db880",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1097011,
+        "name": "鬼がかったアル・ヒューマ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レム",
+        "unit_name_en": "Rem",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c019ebc2ae22fb9c645ab2b94a10fe4074e3d3255f87f7483be28a3645ffac49",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1097012",
+      "record_group_key": "skill_data|skill_id=1097012",
+      "field_path": "name",
+      "jp": "エル・ヒューマ+",
+      "source_sha256": "40bef60458041f3b2d6d3fffed62dfd9d59b2bcfed395121eb9b23af7befe965",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1097012,
+        "skill_type": 0,
+        "skill_cast_time": 0.99,
+        "unit_name_jp": "レム",
+        "unit_name_en": "Rem",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "El Huma"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cfb50f0a7c5921b02c2d8e462e8f951213ea229e322d046af37ad387d7b43d66",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1097012",
+      "record_group_key": "skill_data|skill_id=1097012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理中ダメージを与え、凍結させる。",
+      "source_sha256": "65bcdca9a33fcf947314afe356317378635b1cb34a3254ea3650eda1839e4fda",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1097012,
+        "name": "エル・ヒューマ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.99,
+        "skill_area_width": 0,
+        "unit_name_jp": "レム",
+        "unit_name_en": "Rem",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

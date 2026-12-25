@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kokkoro_(Ranger)_125301_p01_g0003_3f76c9b292d8",
+  "generation_id": "g0003",
+  "binding_sha256": "3f76c9b292d85380231e21f6e732dec1c1f89f31a46134342e6f5c4a00dbc5a4",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 125301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "fea7c78c61b3afe370d68406ba4342b8dbe69972f4dd05695915c0bd1ca4a3b3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1253001",
+      "record_group_key": "skill_data|skill_id=1253001",
+      "field_path": "name",
+      "jp": "主従の絆風",
+      "source_sha256": "6fb58f655811d852da604b5c59d80ee7ff53a6b7d72c5880e9a0757187539d3f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1253001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e5abaa7c68f053bf42b94008d9ad2ae6880c9e3af1b003148321dbe889cc2230",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1253001",
+      "record_group_key": "skill_data|skill_id=1253001",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを中アップさせる。自分の物理攻撃力に応じて、物理攻撃力と物理クリティカルのアップ量が最大５倍まで増加する。",
+      "source_sha256": "d7ad1b157d830aee1183dfd48996d06e135c492137349642032c96b82b0970fb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1253001,
+        "name": "主従の絆風",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "44c91c682389bf803a13ef527e462caa7982b469e1c9b9a8bfa767e0705b3526",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1253002",
+      "record_group_key": "skill_data|skill_id=1253002",
+      "field_path": "name",
+      "jp": "わんわんと一緒",
+      "source_sha256": "f736479012b54529bfbd7b9f082f35c20a7eda9970f77d28630e614e0a89ac37",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1253002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "75a43b66353218ff3c5f09d162010a12bf04eafe8f84dde4d1bdfbd305833e23",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1253002",
+      "record_group_key": "skill_data|skill_id=1253002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルダメージを小アップさせる。自分の物理攻撃力に応じて、物理攻撃力のアップ量が最大５倍まで増加する。",
+      "source_sha256": "e17dd9e26047660cc38c4dcff63a353abb32487fcbf0c20cf34c4d345e99cc73",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1253002,
+        "name": "わんわんと一緒",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c5606f96f49b778647d3afbd0b365e5e2a26c298133bb4612773afece4fcf9a3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1253003",
+      "record_group_key": "skill_data|skill_id=1253003",
+      "field_path": "name",
+      "jp": "深緑の癒風",
+      "source_sha256": "c311bd7430d796dfdec34b5db127a4e3c9d7705a539b18404de1150e458e9254",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1253003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "67515320aea87b46bbfdec96cc51cdb11af3335be62df89edf07aebff72dcb50",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1253003",
+      "record_group_key": "skill_data|skill_id=1253003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方に継続ＨＰ回復状態を付与し、物理/魔法吸収バリアを展開する。",
+      "source_sha256": "adb0e0bd86b9dd3c56bd1220a5be6294c3e5e682a67f218d3df7b4fe7a08c9d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1253003,
+        "name": "深緑の癒風",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7944793f7206f47f8e08c3c6e4691961ca718510c6640f2a8f3a4c33039058ed",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1253012",
+      "record_group_key": "skill_data|skill_id=1253012",
+      "field_path": "name",
+      "jp": "わんわんと一緒+",
+      "source_sha256": "71a08b8c40df3ac5c1c20c4841034dcaa9d4b15b1054d2b6afb6c194957abcc1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1253012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5677208997c31a022b0c637aece9c2006efc94b35b3558d077bba48670c1aa07",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1253012",
+      "record_group_key": "skill_data|skill_id=1253012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルダメージと物理・魔法防御力を小アップさせる。自分を中心とした範囲内の味方のＴＰを小回復させる。自分の物理攻撃力に応じて、物理攻撃力のアップ量が最大５倍まで増加する。",
+      "source_sha256": "90de5ceee1665e814da6a41bd0fdf8796017ec626c7d24b6d67434cdbfdffe81",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1253012,
+        "name": "わんわんと一緒+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d812df0e0b017636336a3d83f715046a7e44af797ab76adf8fb8d2fe4d70b03",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1253501",
+      "record_group_key": "skill_data|skill_id=1253501",
+      "field_path": "name",
+      "jp": "わんわんコンビネーション",
+      "source_sha256": "a9c82b39e14ed5f27dcf9e70ee658b9c75a87b030749550e8c611cec1525c8f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1253501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b93afa317554a725ec18b6b16595d6ba02a9942bf812726175a18de24ce51b2d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1253511",
+      "record_group_key": "skill_data|skill_id=1253511",
+      "field_path": "name",
+      "jp": "わんわんコンビネーション+",
+      "source_sha256": "d8205ac7bdf5edf66e8c8b35955fd807107d171497b53bc0cd33aa06f99631b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1253511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

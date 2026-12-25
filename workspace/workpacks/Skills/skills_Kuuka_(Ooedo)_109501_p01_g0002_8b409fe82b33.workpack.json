@@ -1,0 +1,222 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kuuka_(Ooedo)_109501_p01_g0002_8b409fe82b33",
+  "generation_id": "g0002",
+  "binding_sha256": "8b409fe82b33b92dfad4c3442a09bc0c6061c43a5c96b9dd5034f9421e32caf4",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 109501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "5c2ef5a23aabe394773a18b3b0c90187d816535c831a2b59eb741d6ff59d6f6a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1095001",
+      "record_group_key": "skill_data|skill_id=1095001",
+      "field_path": "description",
+      "jp": "自分のＨＰを特大回復し、自分を中心とした範囲内の味方の物理・魔法防御力を大アップさせる。",
+      "source_sha256": "673c674f67c84975c94b1c721d6b4e248fbf262056a6e91a409b84e5410957d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1095001,
+        "name": "恍惚絶頂の舞～！",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（オーエド）",
+        "unit_name_en": "Kuuka (Ooedo)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Dance of Purest Ecstasy"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fe576a20f755bc6bbf7ed65fe5092c760ad45315c8b6444b0b7c1e4a466ee92",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1095002",
+      "record_group_key": "skill_data|skill_id=1095002",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を中アップさせる。",
+      "source_sha256": "1c36909b688c3e9801b6931f2225b048ff007edf6294dc6ea4c47d831df61dfd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1095002,
+        "name": "みんな昂りますよぉ！",
+        "skill_type": 1,
+        "skill_cast_time": 0.675,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（オーエド）",
+        "unit_name_en": "Kuuka (Ooedo)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Let's Get Passionate!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c12c64648c8990f5aa3ec9e192637d034bd052b185f0b5e5afe8ba00025b6b96",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1095003",
+      "record_group_key": "skill_data|skill_id=1095003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法小ダメージを与え、魔法防御力を小ダウンさせる。",
+      "source_sha256": "703912f0d8931026e8e9c2055c54981fcec7778e743384e077e78a6a8611caaf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1095003,
+        "name": "妖しい桃色吐息ですぅ！",
+        "skill_type": 1,
+        "skill_cast_time": 0.715,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（オーエド）",
+        "unit_name_en": "Kuuka (Ooedo)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "My Breath Is Bewitching!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a64cfec8ee74e6621da8244b4cb84cb9b38d9cd1fef5009ef085cae6e75ac8f0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1095012",
+      "record_group_key": "skill_data|skill_id=1095012",
+      "field_path": "name",
+      "jp": "みんな昂りますよぉ！+",
+      "source_sha256": "689581dbc671ba5f868374eb24282ea4a5f16f5d501cfbc25643e3490f3943ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1095012,
+        "skill_type": 1,
+        "skill_cast_time": 0.675,
+        "unit_name_jp": "クウカ（オーエド）",
+        "unit_name_en": "Kuuka (Ooedo)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Let's Get Passionate!"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "559fa481a1a299b25209b191f95229f903b0e34d76d5aaee6e613fe631b8dca8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1095012",
+      "record_group_key": "skill_data|skill_id=1095012",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を大アップ、魔法クリティカルと行動速度を中アップさせる。",
+      "source_sha256": "5d3c041c15daac744612f2c42003882c1ae20ce35a6906aa554f1706747e2f97",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1095012,
+        "name": "みんな昂りますよぉ！+",
+        "skill_type": 1,
+        "skill_cast_time": 0.675,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（オーエド）",
+        "unit_name_en": "Kuuka (Ooedo)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5738da81eae4dd0682363f975d0eaff2ef9c2a4a17211eebeb958c2f278eb24b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1095013",
+      "record_group_key": "skill_data|skill_id=1095013",
+      "field_path": "name",
+      "jp": "妖しい桃色吐息ですぅ！+",
+      "source_sha256": "4d43d10bcb67327e916028b56b9f7b8af8f4c948d3470d37301d340b504d7287",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1095013,
+        "skill_type": 1,
+        "skill_cast_time": 0.715,
+        "unit_name_jp": "クウカ（オーエド）",
+        "unit_name_en": "Kuuka (Ooedo)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "My Breath Is Bewitching!"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91a8975b026739d0e5e3f90f6798163fdcf2d9c810e23a0c8f91e9d51093e37f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1095013",
+      "record_group_key": "skill_data|skill_id=1095013",
+      "field_path": "description",
+      "jp": "自分に物理/魔法無効バリアを展開し、物理・魔法防御力を中アップする。目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を特大ダウンさせる。",
+      "source_sha256": "0149eec795604bec51257d75c8e5702b11becb5da7c43e9905d61b4b4c7f03a1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1095013,
+        "name": "妖しい桃色吐息ですぅ！+",
+        "skill_type": 1,
+        "skill_cast_time": 0.715,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（オーエド）",
+        "unit_name_en": "Kuuka (Ooedo)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

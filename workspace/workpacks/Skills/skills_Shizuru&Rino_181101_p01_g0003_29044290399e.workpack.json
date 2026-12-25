@@ -1,0 +1,232 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shizuru&Rino_181101_p01_g0003_29044290399e",
+  "generation_id": "g0003",
+  "binding_sha256": "29044290399ec1219bed61936623dd6285385622eb5ccad093ba3817f4707224",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 181101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "3da13162cdb12d9f33c97d340954f85a11d6d99147b094903d763a508ac67d58",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1811001",
+      "record_group_key": "skill_data|skill_id=1811001",
+      "field_path": "name",
+      "jp": "セイクリッドレイン",
+      "source_sha256": "61688838a9a4a5624e20d0c67006c04db9140d610b08109bccc6e56a17c6160a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1811001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル＆リノ",
+        "unit_name_en": "Shizuru&Rino",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb4868db3ff9d6e58bb51ccf4a1a75a9d55c31e67a666180f0f28b56205ecdba",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1811001",
+      "record_group_key": "skill_data|skill_id=1811001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを２回与え、自分のＨＰを中回復する。このスキルのクリティカルダメージは3.5倍になる。自分の後方に範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせるフィールドを展開する。",
+      "source_sha256": "e751e1f18623c6246276ab2621bb1a6d15ccb76c3762ac628a15231da0b23f5a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1811001,
+        "name": "セイクリッドレイン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル＆リノ",
+        "unit_name_en": "Shizuru&Rino",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0649fb4f47c7e1e123ef3202aba4e9cb86850e0f34fb7b931fad01e0769f23a4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1811002",
+      "record_group_key": "skill_data|skill_id=1811002",
+      "field_path": "name",
+      "jp": "セイントアロー",
+      "source_sha256": "4a330dc58f3b6dca0fe9e3343878982b6da1155cb03e0df008e7d61f5c56d36e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1811002,
+        "skill_type": 0,
+        "skill_cast_time": 0.92,
+        "unit_name_jp": "シズル＆リノ",
+        "unit_name_en": "Shizuru&Rino",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f76ad507aec2c44f64bf7a2eb3a8ff9b6c4da385c079df173eca013318700bf7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1811002",
+      "record_group_key": "skill_data|skill_id=1811002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを２回与える。このスキルのクリティカルダメージは3.5倍になる。【フィールド展開中】さらに味方全体のＴＰを小回復させる。",
+      "source_sha256": "ea3e75e1c77e7a34f1e7533690a583c65d9c466409505ab2dc94f69f98182e44",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1811002,
+        "name": "セイントアロー",
+        "skill_type": 0,
+        "skill_cast_time": 0.92,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル＆リノ",
+        "unit_name_en": "Shizuru&Rino",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1a9c94ae1c499ccabd71d9b8ec2d38d2dd24446a1774ebb01ba26d29b4f7121",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1811003",
+      "record_group_key": "skill_data|skill_id=1811003",
+      "field_path": "name",
+      "jp": "プレシャスコネクション",
+      "source_sha256": "d5794b4a94ffde9918651add576a09dd620a9a4acfdea75f7cb4a35b6d241ac1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1811003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "シズル＆リノ",
+        "unit_name_en": "Shizuru&Rino",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "43688820ff2efc9e99d24ce0ecac8a96fa591efd14f2a81a3889d0db217aa599",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1811003",
+      "record_group_key": "skill_data|skill_id=1811003",
+      "field_path": "description",
+      "jp": "自分に物理無効バリアを展開し、物理攻撃力と物理クリティカルを特大アップ、物理クリティカルダメージを小アップする。【フィールド展開中】バリアの無効ダメージ量が増加し、さらに敵全体の物理防御力を小ダウンさせる。",
+      "source_sha256": "88d49e6f0d3dbf0633ec6aaa74cd019c10b58f8d89ae2ac1f1cb61e8821e5e00",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1811003,
+        "name": "プレシャスコネクション",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル＆リノ",
+        "unit_name_en": "Shizuru&Rino",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da81945b46b3acacb59a9da9bf57859abad514a7244f4a9061612138a325d595",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1811501",
+      "record_group_key": "skill_data|skill_id=1811501",
+      "field_path": "name",
+      "jp": "お姉ちゃん＆妹パワー",
+      "source_sha256": "5faa7f456491003a308645df643752be69ec0e0fa4846e90951e2a67309b6d82",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1811501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル＆リノ",
+        "unit_name_en": "Shizuru&Rino",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d8458b671a557313b81ed3acd410bc7596d2883a01d4a6f8286063bec3584cc5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1811511",
+      "record_group_key": "skill_data|skill_id=1811511",
+      "field_path": "name",
+      "jp": "お姉ちゃん＆妹パワー+",
+      "source_sha256": "7804d74309bb789a130ae624da2ad4d7880fc60f9960bfe74da67d5b6185ad7b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1811511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル＆リノ",
+        "unit_name_en": "Shizuru&Rino",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

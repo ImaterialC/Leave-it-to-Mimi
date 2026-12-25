@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Quria_(Valkyria)_139601_p01_g0003_16ab1c71a66b",
+  "generation_id": "g0003",
+  "binding_sha256": "16ab1c71a66b6c6d4032f9160d6f11da4519f20ba9e916d4f4dfc1ab6c24f815",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 139601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "b11c83bd4576532f7abe9cc17845e73f7ed14be989241c65f83c7dc1f9362dd9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1396001",
+      "record_group_key": "skill_data|skill_id=1396001",
+      "field_path": "name",
+      "jp": "シャイン・エンゲージ -愛棘-",
+      "source_sha256": "743eadba8196d4b96c8bc0e252f6a1038c4c08ccba5879bcffa84bbc41f7e47e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1396001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリア（ヴァルキュリア）",
+        "unit_name_en": "Quria (Valkyria)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2a941d9ee99a45184cbc215e67130cfcc5e6edd126445fb9f460b7d1840a229",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1396001",
+      "record_group_key": "skill_data|skill_id=1396001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を中ダウンさせ、聖浄の光状態にする。味方全体の物理・魔法防御力を中アップ、ＨＰを中回復させる。発動時既に、目の前の敵１キャラが継続ダメージ状態だった場合、さらに受けるクリティカルダメージを小アップさせ、このスキルのダメージは必ずクリティカルする。",
+      "source_sha256": "3e7b0c5695430d7ba8f76ccc961abd70af274ac6766aff1af95d1308a17a59a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1396001,
+        "name": "シャイン・エンゲージ -愛棘-",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリア（ヴァルキュリア）",
+        "unit_name_en": "Quria (Valkyria)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3013acb443bf65f8c1b240734cc640197d1c88d152ad9522539842cf6a65c812",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1396002",
+      "record_group_key": "skill_data|skill_id=1396002",
+      "field_path": "name",
+      "jp": "ハートピアース",
+      "source_sha256": "12bb1875b979a961a9efe73d48094101f767b238fedbfa1d61ec827ae0ab16dc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1396002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "クリア（ヴァルキュリア）",
+        "unit_name_en": "Quria (Valkyria)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd97ce5ae9ac9832c9318c1ebe7342b0e5e2aebfb0e8b514a6bafbee3b212f63",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1396002",
+      "record_group_key": "skill_data|skill_id=1396002",
+      "field_path": "description",
+      "jp": "自分に【戦乙女の聖槍・愛】（上限６）を１個付与する。目の前の敵１キャラに魔法大ダメージを与え、物理攻撃力を大ダウン、魔法防御力を小ダウンさせる。目の前の敵１キャラが継続ダメージ状態だった場合、さらに自分のＨＰを中回復し、このスキルのダメージは必ずクリティカルする。",
+      "source_sha256": "e9704c721154daeb96541a02795083073db15367096432e9e90855563ecb3322",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1396002,
+        "name": "ハートピアース",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリア（ヴァルキュリア）",
+        "unit_name_en": "Quria (Valkyria)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e49a24ea7141634fae99de5b2d3b722b37a00d103aaa1a400c86941af096366f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1396003",
+      "record_group_key": "skill_data|skill_id=1396003",
+      "field_path": "name",
+      "jp": "フェザープロテクト",
+      "source_sha256": "e20eaaabd7f65cd3916f5d5edd71de0ddec6714936fced9d1187e8e92957622c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1396003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "クリア（ヴァルキュリア）",
+        "unit_name_en": "Quria (Valkyria)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d33a08587e1b6eecf7b45ab75ce955e83250d756cd9fdf9bc149c6c7c935856",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1396003",
+      "record_group_key": "skill_data|skill_id=1396003",
+      "field_path": "description",
+      "jp": "光属性の味方の数に応じて、自分に【戦乙女の聖槍・愛】を付与する。味方全体に物理無効バリアを展開し、受ける物理ダメージを減少させる。",
+      "source_sha256": "34851a3803da5cc9852ec493fd911414a56691a43ad18cade338d5f1ef1b5fc4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1396003,
+        "name": "フェザープロテクト",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリア（ヴァルキュリア）",
+        "unit_name_en": "Quria (Valkyria)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad7df32d7900372fee2b46f5ac9bcb301aea90b72e182cedb081bd83a3db0280",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1396101",
+      "record_group_key": "skill_data|skill_id=1396101",
+      "field_path": "name",
+      "jp": "浄罪の戦乙女",
+      "source_sha256": "1fa16c518c4169416bdafe2b548749fffaf5eece737c100a20fafa55cda6f172",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1396101,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "クリア（ヴァルキュリア）",
+        "unit_name_en": "Quria (Valkyria)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "844fb3b2bf2f238773961467e767bdc36b180c603a9e19a1a086cba21825cf98",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1396101",
+      "record_group_key": "skill_data|skill_id=1396101",
+      "field_path": "description",
+      "jp": "【戦乙女の聖槍・愛】が２個以上の場合、目の前の敵１キャラが継続ダメージ状態になるたびに、その敵に魔法大ダメージを与え、魔法防御力を小ダウンさせ、【戦乙女の聖槍・愛】を２個消費する。このスキルのダメージは必ずクリティカルする。",
+      "source_sha256": "af8b72aa93b9b79bcc5fcdf3f33c96bf24cc4205d7deb78ab3e052f69914c899",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1396101,
+        "name": "浄罪の戦乙女",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリア（ヴァルキュリア）",
+        "unit_name_en": "Quria (Valkyria)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d35d80531cfe37abb19ba836037590fccee3880bf5415ca6f772ca978ba4a26b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1396501",
+      "record_group_key": "skill_data|skill_id=1396501",
+      "field_path": "name",
+      "jp": "ヴァルキュリアモード（Q）",
+      "source_sha256": "4e7ab878291b39f22ede9da2175f882d27bb5bd6e60ef0686311ab9da5c2543f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1396501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリア（ヴァルキュリア）",
+        "unit_name_en": "Quria (Valkyria)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ddfddc7dbfe005d80dad53be72eeca79127f136c0d09d48ec85cb50ec74923cd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1396511",
+      "record_group_key": "skill_data|skill_id=1396511",
+      "field_path": "name",
+      "jp": "ヴァルキュリアモード（Q）+",
+      "source_sha256": "0f17a40cce7d75e2885d4d66567673625d97dbaacf95cb654fd153848221b460",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1396511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリア（ヴァルキュリア）",
+        "unit_name_en": "Quria (Valkyria)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

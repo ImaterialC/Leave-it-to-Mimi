@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p77_g0003_b9fcfcc840a0",
+  "generation_id": "g0003",
+  "binding_sha256": "b9fcfcc840a093b309b3e9ce5e97fd34097a21901af4b9d7fe6bade42141954f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "5add3766ec1823a17ac908ad800c341e26cf93273ab4209d40ac17b52591a5ca",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=105800101",
+      "record_group_key": "enemy_comment_override|105800101",
+      "field_path": "comment",
+      "jp": "【物理】強力な氷のブレスで前衛を一瞬で\n氷漬けにし、咬みついて身体を砕く獰猛な深海竜。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・シードレイクから受けるすべてのダメージで発\n　生する、パーティキャラのＴＰ回復量を中ダウ\n　ンさせる。\n・ユニオンバーストは、召喚体、分身を除いた最\n　も近い敵３キャラに物理特大ダメージを与え、\n　さらに物理防御力と魔法防御力を特大ダウンさ\n　せる。このスキルの状態異常はダメージを無効\n　化しても付与される。\n・召喚体、分身を除いた最も近い敵２キャラに魔\n　法大ダメージを与え、短時間凍結状態を付与す\n　る。敵キャラのＨＰが70％未満の場合、長時\n　間凍結状態を付与する。このスキルの状態異常\n　はダメージを無効化しても付与される。",
+      "source_sha256": "59527ef9c2b64e54fed3516a74b38a9dfc56934ad286cea5ef9ab4b00746ec3b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105800101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "151b877dcdff8aef932cf1e109be4988ab86e4dd2a4716c7b315d3f0618e1516",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=105800201",
+      "record_group_key": "enemy_comment_override|105800201",
+      "field_path": "comment",
+      "jp": "【物理】人竜一体となって戦うゴブリン騎手。\n敏速に空を駆け巡り、地上の敵に襲いかかる。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ゴブリンライダーから受けるすべてのダメージ\n　で発生する、パーティキャラのＴＰ回復量を特\n　大ダウンさせる。\n・ユニオンバーストは、召喚体、分身を除いた最\n　も遠い敵３キャラに物理大ダメージを与え、ス\n　タン状態を付与する。このスキルの状態異常は\n　ダメージを無効化しても付与される。\n・召喚体、分身を除いた最も遠い敵２キャラに物\n　理小ダメージを与え、物理防御力を大ダウンさ\n　せる。このスキルの効果はダメージを無効化し\n　ても付与される。\n・通常攻撃は、挑発を無視して最も遠い敵１キャ\n　ラに物理中ダメージを与える。このスキルによ\n　るダメージでは、ＴＰが回復しない。",
+      "source_sha256": "7e5113d317f62ecf497dcfda84cb0583f61bc51825e76a578e2b65257b85a296",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105800201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0a34d4c25900ac8a5fffbaf3a7fd5c205a2ac5885d7d17c56872c19bb4d8ebe",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105800202",
+      "record_group_key": "enemy_parameter|105800202",
+      "field_path": "name_jp",
+      "jp": "ゴブリンライダー部位A",
+      "source_sha256": "761ee61501cbf689e1e9dfff000f96c3d6e2d7530a38598c586d9052922218dd",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105800202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1edf95c62f1b22b15fb54300e5bb58ba627e0db4613744a44028bbc338b14f43",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105800203",
+      "record_group_key": "enemy_parameter|105800203",
+      "field_path": "name_jp",
+      "jp": "ゴブリンライダー部位B",
+      "source_sha256": "5aae10820251b58f64241311cf001a461fdcb9a6d73341b91e78eec8d1984cf8",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105800203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a34c57c0846630265b11707b8bb3c793cfcd018888e7e27976cd90f9bd6fab3a",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=105800401",
+      "record_group_key": "enemy_comment_override|105800401",
+      "field_path": "comment",
+      "jp": "【魔法】氷河地帯を支配する厳霜の魔狼。\n冷酷な仔らが標的を貫き、氷爪が獲物を引き裂く。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・フロストハウンドから受けるすべてのダメージ\n　で発生する、パーティキャラのＴＰ回復量を中\n　ダウンさせる。\n・ユニオンバーストは、召喚体、分身を除いた最\n　も近い敵３キャラに魔法特大ダメージを与え、\n　凍結状態を付与し、自身の魔法防御力をバトル\n　終了まで小アップさせる。このスキルの状態異\n　常はダメージを無効化しても付与される。\n・召喚体、分身を除いた最も近い敵３キャラに魔\n　法大ダメージを与え、魔法防御力を中ダウンさ\n　せる。このスキルの効果はダメージを無効化し\n　ても付与される。",
+      "source_sha256": "f2b72055689033a3899437924fc7813551fa15f28ecf800a5d2e466328a074f9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105800401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd161a59a6e09fcce0cdae1dd7f6e419963b0dd8d220e6dffd5b0c555586cceb",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=105810101",
+      "record_group_key": "enemy_comment_override|105810101",
+      "field_path": "comment",
+      "jp": "【物理】強者の魂を幽鬼とし従える、冥府の高官。\n亡者の念が刃に絡みつき、動きを鈍らせる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前から１番目の敵と周囲に魔法割合ダメージ\n・自身の魔法攻撃力が高いほど：ダメージアップ\n・前から１番目の敵と周囲に最大ＨＰダウン\n　（必中）\n・与えた総ダメージが高いほど：ＨＰダウン量\n　アップ\n【スキル１】\n・前から１番目の敵と周囲に呪い（ＴＰ回復不可）\n・自身の魔法攻撃力が高いほど：ダメージアップ\n・前から１番目の敵と周囲にＨＰ回復量ダウン\n・前から１番目の敵と周囲にＨＰ吸収ダウン\n【スキル２】\n・前から敵１体に魔法割合ダメージ\n・自身の魔法攻撃力が高いほど：ダメージアップ",
+      "source_sha256": "14991eae8455e513a36135c4574ff7b2a004f1fc775023820f1012271ba1875c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105810101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3752edd1ec9a611010d278c2ff2deca23f2e390971980b3474b3f4d4b4d9b5c",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=105810201",
+      "record_group_key": "enemy_comment_override|105810201",
+      "field_path": "comment",
+      "jp": "【物理】魔力を用いてウキキーを統べる仙猿。\n宝武具の棍を自在に操り、すべての敵をなぎ払う。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に物理割合ダメージ（ＴＰ回復不可）\n・対象が火傷：ダメージアップ\n・敵全体にスタン（必中）\n【スキル１】\n・前から敵３体に物理ダメージ\n【スキル２】\n・前から敵３体に魔法ダメージ\n・前から敵３体に火傷（ＴＰ回復不可）\n【スキル３】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "8a90d7b111b0c9cd9dada0bfcdeb369383248097616fe1bd0916dce58580c82e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105810201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7037452fc4cce87af56914170c0cb6c79d7b0758b460fed4a6e3785f0228a7dc",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=105810301",
+      "record_group_key": "enemy_comment_override|105810301",
+      "field_path": "comment",
+      "jp": "【物理】甲羅に大樹が根ざすほどの老大な陸ガメ。\n敵の攻撃を耐え続け、憤怒の反撃を見舞う。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に行動速度ダウン（必中）\n【スキル１】\n・自身に物理／魔法防御力アップ\n・自身を中心に物理ダメージフィールド展開\n【スキル２】\n・前から敵１体に物理ダメージ\n【全ターゲットブレイク時発動】\n・自身に物理／魔法防御力ダウン\n・自身にブレイク無効化",
+      "source_sha256": "5b2760a71f33c9346bbc1a55d619e54405168d384a7a2477f9f124a31c4ea6d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105810301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09fe753c2a2176bb40cb0b9658311d97f1bf18a3fbf65aef6da7c7501d25345d",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=105810301",
+      "record_group_key": "enemy_m_parts|105810301",
+      "field_path": "name",
+      "jp": "ティタノタートル メインクエストEX",
+      "source_sha256": "13ed1b46a5e547baf5ff3c0ddffb58e719e23e310457f57cc34aaa00f053f623",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105810301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ab7ae6dc162ef483cfc4f235da3e8e289e1f09d03b986a1616d56a8172cad24",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105810302",
+      "record_group_key": "enemy_parameter|105810302",
+      "field_path": "name_jp",
+      "jp": "ティタノタートル 部位A",
+      "source_sha256": "219cfec1616c17cd16c4ee75db038d8abde06090234c2cf5b7648ff33e440c21",
+      "linked_entry_count": 29,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105810302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0ce3903b0c3f2adfd2978912b7de5eb1c1b94bba8e2900679b6ba42934d602c",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105810303",
+      "record_group_key": "enemy_parameter|105810303",
+      "field_path": "name_jp",
+      "jp": "ティタノタートル 部位B",
+      "source_sha256": "36e7644f0120cb9f434390a39c2792e5b4a345e1e2549b37ebe0660f13ab64de",
+      "linked_entry_count": 29,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105810303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dcc85a64d204d2e4e7afffc9c198a1e51d84555db34bfeb5a30d8b438b6ce2b8",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105810304",
+      "record_group_key": "enemy_parameter|105810304",
+      "field_path": "name_jp",
+      "jp": "ティタノタートル 部位C",
+      "source_sha256": "e75b6a6d6cbc475805d4efab89a5234c1dad58ca83099d1999e5387fff76afbb",
+      "linked_entry_count": 29,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105810304
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d2d96678f272896c996c662c38f794894bbc1b31f70eef893e445f48b120a0bc",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=105820101",
+      "record_group_key": "enemy_comment_override|105820101",
+      "field_path": "comment",
+      "jp": "【物理】吸い続けた他者の魔力で妖術を得た魔物。\n敵に付けた傷から魔力を奪いさらなる力を求める。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前から１番目の敵と周囲に毒（ＴＰ回復不可）\n・敵全体に物理／魔法攻撃力ダウン\n・敵全体にＨＰ吸収ダウン\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "6178c029be6cc494cbf63f41d9f0fc1569ea3d0e00b852e7adaf2dd28baada23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105820101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d58fcce7845e41e97ada1c5d0794a09927eb4f855fc3353d0780b48ae8f98fcc",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=105820201",
+      "record_group_key": "enemy_comment_override|105820201",
+      "field_path": "comment",
+      "jp": "【魔法】雷雲を従え、無邪気に暴れるカミナリ娘。\n油断すると、加減知らずの雷撃を見舞われる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体にスタン（必中）\n【スキル１】\n・後ろから敵２体にＴＰダウン（必中）\n・後ろから敵２体に魔法ダメージ\n【スキル２】\n・後ろから敵２体に魔法ダメージ\n・後ろから敵２体に物理／魔法攻撃力ダウン\n　（必中）",
+      "source_sha256": "ddc2c79629bd7441fb9de877cbe3af13d3fb5fe5a0653514b7c4c715f0b626ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105820201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bdeeb23660032261cb12e4a04c8bedcc3dc0b208bf0864cfebe7d812c6002a32",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=105820301",
+      "record_group_key": "enemy_comment_override|105820301",
+      "field_path": "comment",
+      "jp": "【物理】熟練の戦闘術で翻弄するクワガタの魔物。\n豪雷を纏う技のキレに、シビれる者が続出。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前から敵１体に物理ダメージ\n・敵全体に麻痺（必中）\n・敵全体に物理／魔法攻撃力ダウン（必中）\n【スキル１】\n・丸太状態：自身に物理／魔法防御力アップ\n・丸太状態解除：自身に物理／魔法防御力ダウン\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "6b04d7fa19f988a2e5bc7a256c507dba895df73ac965689f7c9f3b34c5e6b7f7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105820301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9299a1f57fff1d981e341893f283891325b02e1a50f4b8edb87560abfc70b750",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=105820301",
+      "record_group_key": "enemy_m_parts|105820301",
+      "field_path": "name",
+      "jp": "ライデン メインクエストEX82-3",
+      "source_sha256": "cab4c8f97fb52643995137cdf4dcd7d13c4ead33a8e63a7cfdb71662e80c8cf1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105820301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e6ada50f96bd006e0453f316eda02991a1d663e72872d8174684f16b9138c176",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105820302",
+      "record_group_key": "enemy_parameter|105820302",
+      "field_path": "name_jp",
+      "jp": "ライデン部位A",
+      "source_sha256": "ecc3f8aa166c009eaf7e1f28c1571bf7fd386819b1b4c02221349de12d331058",
+      "linked_entry_count": 29,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105820302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4858c3436082db043b8651c7e9d925dd74711d2f25d9c8d7f1074d922f2b446",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105820303",
+      "record_group_key": "enemy_parameter|105820303",
+      "field_path": "name_jp",
+      "jp": "ライデン部位B",
+      "source_sha256": "a14a357181ed1463550ac5f1199734d2884f0c90e31e2134b4a5187fa9cefa04",
+      "linked_entry_count": 29,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105820303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96a94cb891de2aeaee2b5c96f34a76bbc8b25b934a6436601cf52e643760827f",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105820304",
+      "record_group_key": "enemy_parameter|105820304",
+      "field_path": "name_jp",
+      "jp": "ライデン部位C",
+      "source_sha256": "c41bd28dd5b79a66fae87067b2a8675ca5c0eb01cbfe79a10f29525828a3978b",
+      "linked_entry_count": 29,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105820304
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f091907d9d8d0cce014a272add23ee9180c87e1cee36758e0e19741c469f0ab9",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=105830101",
+      "record_group_key": "enemy_comment_override|105830101",
+      "field_path": "comment",
+      "jp": "【物理】巨体を駆使して暴れ回る大ウサギの魔物。\n繰り出す一撃は消耗が大きく、持てあまし気味。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に物理ダメージ（ＴＰ回復不可）\n・敵全体をノックバック（必中）\n・対象のＨＰ80％未満：スタン（必中）\n【スキル１】\n・敵全体に物理ダメージ（ＴＰ回復不可）\n・敵全体を打ち上げる\n・自身にＴＰ回復\n【スキル２】\n・前から敵１体に物理ダメージ\n・前から敵１体をノックバック（必中）",
+      "source_sha256": "7d76edf744ee069b94906e828c844f2b569aeca1704c9d3d5f9083cb49263c0c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105830101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1307980c7547dcadd39408bdcf13b3580693565f5b028a04a3047bcb700a2b4c",
+      "source_table": "labyrinth_skill_action_replace",
+      "record_key": "action_id=109000301",
+      "record_group_key": "labyrinth_skill_action_replace|109000301",
+      "field_path": "description",
+      "jp": "自分の残りＨＰの30%を消費",
+      "source_sha256": "f4f6c814dd357f96c1003062b0e3a3e3ca66675dbb153468693a661c541a389d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "action_id": 109000301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "17b2e157775540cd9c974b62cf372849a621bf86f208cd448782e2034e0430a6",
+      "source_table": "labyrinth_skill_action_replace",
+      "record_key": "action_id=111400201",
+      "record_group_key": "labyrinth_skill_action_replace|111400201",
+      "field_path": "description",
+      "jp": "味方単体の残りＨＰの20%を消費",
+      "source_sha256": "04b9e7a6c6ac1497debb0fc3fd6018466df00a2d8d167232a483f8a3b48fb31d",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "action_id": 111400201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f0ba405ba82999e764f6db3093e2f2c6e30c62e2b070da81c1d7e1d6b3e4b0d9",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=140143021",
+      "record_group_key": "enemy_m_parts|140143021",
+      "field_path": "name",
+      "jp": "サジタリウス 4部HELL-2",
+      "source_sha256": "2f16485271409d82dc1b1a11641916f7ad104e3e8f454adcafdd6b3abe331fb7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 140143021
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a9d909098795a3a5ba20ce755eb8c7001b79ffbf4941a33b48c34b7b5d12bf24",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=220000404",
+      "record_group_key": "enemy_parameter|220000404",
+      "field_path": "name_jp",
+      "jp": "ボム・レリック",
+      "source_sha256": "2db4d94319ad9aad50b247bbf12881434a887d3368c7b91067a790d0ac9787e3",
+      "linked_entry_count": 63,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 220000404
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab659425ee255db39364eb794e2545f68f3b6127504a5d2255598152743cbb4b",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=220000501",
+      "record_group_key": "enemy_parameter|220000501",
+      "field_path": "name_jp",
+      "jp": "ブレイク・レリック",
+      "source_sha256": "19032dbf38b5095914e69e7f73490b565859fb1a3063de9b16a1b08846ea624a",
+      "linked_entry_count": 51,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 220000501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69318e7925ad6ae2b1d4ebe1294d587584aa1691701dc4724129b28d7fd08e0b",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=220000504",
+      "record_group_key": "enemy_parameter|220000504",
+      "field_path": "name_jp",
+      "jp": "カーズ・レリック",
+      "source_sha256": "ca7bb4d467f949b8ec51edd0fd7b9ed4e2ceca1241be065756d26a1ee66230ea",
+      "linked_entry_count": 56,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 220000504
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a2d5733b1cbffb6be61b5527a80f310a80313403cdb0516bec783172ed9794f",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401022307",
+      "record_group_key": "enemy_parameter|401022307",
+      "field_path": "name_jp",
+      "jp": "水瓶",
+      "source_sha256": "4c6dd63f704570fc0e81b99bb18b8baa43eaad9a1437ebd6e65f013072fe6774",
+      "linked_entry_count": 52,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401022307
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0648b05f6cff8a8896e751452adb47fd977e2aec10215dd0f98d67a78c01407",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401305405",
+      "record_group_key": "enemy_m_parts|401305405",
+      "field_path": "name",
+      "jp": "ツインピッグス 4段階目",
+      "source_sha256": "09b9155d8febbf069d7db08902dfffb51a6a70654f3f96e8d5e8889741304ebd",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401305405
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6a5f5e99e611c393034c9d4ae223fcfebf03e917376a75d811ec6ce1b748e3d",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401305505",
+      "record_group_key": "enemy_m_parts|401305505",
+      "field_path": "name",
+      "jp": "ツインピッグス 1段階目 シングルモード",
+      "source_sha256": "791268560d960936fd6f93bcbab5d7d12c35f38d6b4e348d1eb129509247e6af",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401305505
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "172e51465a8cf5a6a74e328be62e982acc3af09889fa67a80cdc0b0b57f6fb0f",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401305605",
+      "record_group_key": "enemy_m_parts|401305605",
+      "field_path": "name",
+      "jp": "ツインピッグス 2段階目 シングルモード",
+      "source_sha256": "deebb946faf3b8847a6b92ea47541082d84c55a0a8709ccdf460f25cd9b17ad0",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401305605
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a07af50878ee7b0b09eb09065eaedeb21e6d87b316652849edffe67896262031",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401305705",
+      "record_group_key": "enemy_m_parts|401305705",
+      "field_path": "name",
+      "jp": "ツインピッグス 3段階目 シングルモード",
+      "source_sha256": "1c709b827eee961a24da266c518ee9255073edcdc07d91271a121a27a8b26b03",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401305705
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e38f6804386a76d8c79619b2f583997d613cb080b5df19dea54d4776ade23dbd",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401307104",
+      "record_group_key": "enemy_m_parts|401307104",
+      "field_path": "name",
+      "jp": "ティタノタートル 1段階目",
+      "source_sha256": "abccda6b0d871a07b83bf37f5e4fbbb0947ac0e5c450dcc704d87e089e42747a",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401307104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a5f5d450078e9ada3e162e06effc015333fa11563181f8fdd543b3b952d36d9",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401307106",
+      "record_group_key": "enemy_parameter|401307106",
+      "field_path": "name_jp",
+      "jp": "ティタノタートル 頭部",
+      "source_sha256": "056e3a22775918149f4a01a11d6f63c4aeb83241613b10aa14d1325104b8c75a",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401307106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af62946f0a5352818ec448258ae26db7738ee1cf34c5590968f8284fee409fa2",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401307107",
+      "record_group_key": "enemy_parameter|401307107",
+      "field_path": "name_jp",
+      "jp": "ティタノタートル 甲羅",
+      "source_sha256": "df6755bb99b16901d8e13bb3630931a4eff6cb2493fd0fef8122bd4c4966ee98",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401307107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22ba32faecd731f91049a0978563e7e6a811889628f765c8215adaf721908525",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401307204",
+      "record_group_key": "enemy_m_parts|401307204",
+      "field_path": "name",
+      "jp": "ティタノタートル 2段階目",
+      "source_sha256": "0fbf3abb7ba0ea6deb4327d00ee49953881fe4156bc326e27e63fb6d41871b78",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401307204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c85f60471c3d9bb2f9647474189072ced2dec8109fe39a65480aea5d5957901",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401307304",
+      "record_group_key": "enemy_m_parts|401307304",
+      "field_path": "name",
+      "jp": "ティタノタートル 3段階目",
+      "source_sha256": "2266d6546ce032881b00e06f3ae800727bea954d70153679f481075dc4edbdcf",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401307304
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d559f97c6b9c322b7fa20f27c9abf2f2eb853b16b2128301b5ba4ef37e990ddf",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401307404",
+      "record_group_key": "enemy_m_parts|401307404",
+      "field_path": "name",
+      "jp": "ティタノタートル 4段階目",
+      "source_sha256": "db276dff7b44687e7119cbb6c423c2d6ca475327989ef94c6904705980c9e8f1",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401307404
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f26501c4a95a1da7c8bf3ab7a4c513afafde6521e479993a1b3f8bba13a34e2",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401307504",
+      "record_group_key": "enemy_m_parts|401307504",
+      "field_path": "name",
+      "jp": "ティタノタートル 1段階目 シングルモード",
+      "source_sha256": "eb7a6b23eacc751fc98979b9d562c8c984315b4b9ea5bf5aebc29b8675e87140",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401307504
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e67b269597449d9d7600a422ba7d4724505d8a1293bd75cd2c79686e1d05f5a",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401307604",
+      "record_group_key": "enemy_m_parts|401307604",
+      "field_path": "name",
+      "jp": "ティタノタートル 2段階目 シングルモード",
+      "source_sha256": "9ceb69b43f508d129f82884aa92f096e5fbd352c03d7748346c8479d3b86036d",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401307604
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cde90b47ec01d18cbe63b9bbb61d4d438bad290691795bffded527ae3aa3fa13",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401307704",
+      "record_group_key": "enemy_m_parts|401307704",
+      "field_path": "name",
+      "jp": "ティタノタートル 3段階目 シングルモード",
+      "source_sha256": "f9b819c0e16ded955922b4815094898e886c3153f01d827015725047ac4ef676",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401307704
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aca5ff421593a561160ec8f587d55646d1dc1df32d3fbac54c0e8f0cacc710d9",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401308406",
+      "record_group_key": "enemy_parameter|401308406",
+      "field_path": "name_jp",
+      "jp": "メデューサのしもべ",
+      "source_sha256": "1d6d832a125811252b85d66262d2637d0a3c51c97b0fdde9bf97edb9d4244f67",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401308406
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "78ab80f731a7c022255c3d4971c185a98d9bb211a4cfad51bd3119205a6623c3",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401309405",
+      "record_group_key": "enemy_m_parts|401309405",
+      "field_path": "name",
+      "jp": "グラットン 4段階目",
+      "source_sha256": "3b5d95e861d251e255e69dde13f66250828e5320dbd9aade5af9b1e5068f1f00",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401309405
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d94ba78af5e363a3a328740b63dc9f43226eab7d99090b242b24652246b9f3d",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401310104",
+      "record_group_key": "enemy_m_parts|401310104",
+      "field_path": "name",
+      "jp": "オブシダンワイバーン 1段階目",
+      "source_sha256": "3b611dc731d62d665cf0894ff68d5af07a6aa758bd85a34fba111948d84bafa2",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401310104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a47db47842e5283f5646e15443728ac813eeae4b4b285d083dbde8c204bcd9f",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401310105",
+      "record_group_key": "enemy_parameter|401310105",
+      "field_path": "name_jp",
+      "jp": "オブシダンワイバーン部位Ａ",
+      "source_sha256": "035ad719547e6dde2f89d4e61b821002a6c848fab512ca642e5c61707a9160ac",
+      "linked_entry_count": 43,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401310105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a9639105e2441d0729b50dbf439e8d8d457ff319133f22932d21efb6221b07f3",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401310106",
+      "record_group_key": "enemy_parameter|401310106",
+      "field_path": "name_jp",
+      "jp": "オブシダンワイバーン部位Ｂ",
+      "source_sha256": "990d84658a5143bcef5ed57519207fe6af78ed93a8331af5d32d72d784e00563",
+      "linked_entry_count": 43,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401310106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "368208568559a5690b4164be1d0aadd68f26ff291a2a4f45f31c2fd3e4db21a0",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401310107",
+      "record_group_key": "enemy_parameter|401310107",
+      "field_path": "name_jp",
+      "jp": "オブシダンワイバーン部位Ｃ",
+      "source_sha256": "d404fdc4d036454a2eb6a8f2a7cb7840552cbfcd3aed521800ef463dc8b8afda",
+      "linked_entry_count": 43,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401310107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed6c24a5d76f49a3a9a69d4000a52d05d31a362454811b27eb582e8436cb9344",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401310204",
+      "record_group_key": "enemy_m_parts|401310204",
+      "field_path": "name",
+      "jp": "オブシダンワイバーン 2段階目",
+      "source_sha256": "d4bd12c118fb3e0ffc69032a0b10fa0cdb8574558ee515dd25f6dcfae0f0674f",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401310204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "74d42d6a1ef99aee3e6fdd20974a167d00ba68b905d25c2bd480489e975462d4",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401310304",
+      "record_group_key": "enemy_m_parts|401310304",
+      "field_path": "name",
+      "jp": "オブシダンワイバーン 3段階目",
+      "source_sha256": "7d12c5bed01b747fb178bc9bff42ccd5ac1d0b8644fa3feba1acdde80fbae38d",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401310304
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e5f93675183b91b26b30aebd04cb5d29be281620c867dc9ed4c61fe770689a5",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401310404",
+      "record_group_key": "enemy_m_parts|401310404",
+      "field_path": "name",
+      "jp": "オブシダンワイバーン 4段階目",
+      "source_sha256": "3a89ad38181649a2ff50d8339ecce2683a37cc9cf0cc0276f719289ec8619455",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401310404
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0eb437e9f0d35b7d7546124fae0e9942016b1d0cb6fc7035124f8c0ac0796b1d",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401310409",
+      "record_group_key": "enemy_parameter|401310409",
+      "field_path": "name_jp",
+      "jp": "レサトガード７",
+      "source_sha256": "8c901cffabd43c9640b2858f86ac7067b39a9a388d3cbdae1abee4ac0ad9a565",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401310409
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

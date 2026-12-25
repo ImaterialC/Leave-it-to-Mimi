@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ho-oh_134701_p01_g0003_bef2052f3e72",
+  "generation_id": "g0003",
+  "binding_sha256": "bef2052f3e72e3bd1a80d91c9e047eb5780505ffe77a19509f0bcf73e4b18fa5",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 134701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "5233e53411c66f1b2ba07d7d0a59d8237d61ff280817bad4770c07d033f14c3e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1347001",
+      "record_group_key": "skill_data|skill_id=1347001",
+      "field_path": "name",
+      "jp": "五色絢爛の浄炎",
+      "source_sha256": "ec0c588d09f04b442954ea0bc684946be82d73c1d88efec0282d1251826fe473",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1347001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ホウオウ",
+        "unit_name_en": "Ho-oh",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3ea76230dd55c0f9816180156b43a340065760a692b2b82722e61187f31f790",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1347001",
+      "record_group_key": "skill_data|skill_id=1347001",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方の物理・魔法防御力を中アップさせ、物理/魔法吸収バリアを展開し、物理・魔法ダメージカット効果を付与し、物理攻撃力を大アップ、物理クリティカルダメージを小アップさせる。目の前の敵１キャラに物理中ダメージを与える。自分を除く味方のＨＰが高いほど、物理攻撃力のアップ量とダメージ倍率が最大５倍まで増加する。",
+      "source_sha256": "8bed4dc68500935f9d7ff3cf38c041b0a407c5e4c72b75e36a6052ca98d9ad04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1347001,
+        "name": "五色絢爛の浄炎",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホウオウ",
+        "unit_name_en": "Ho-oh",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8fcfa6ad38c08c22aa8986069f1ab416c60a8f3472cc0bc2eeba25bb4950d6a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1347002",
+      "record_group_key": "skill_data|skill_id=1347002",
+      "field_path": "name",
+      "jp": "リカバリーオブフェニクス",
+      "source_sha256": "301b1dad1c088b513c7a3eb25cb4aa2d1bc37da5f9230d89b2dafa84fb5e1e39",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1347002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ホウオウ",
+        "unit_name_en": "Ho-oh",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35f443ad8f86bf158a1e4629eb32f15ca30105e725ad6c52d8c19d1a6df73ba6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1347002",
+      "record_group_key": "skill_data|skill_id=1347002",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方の物理攻撃力を中アップ、ＨＰ吸収を小アップさせる。自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開する。火属性の味方のＨＰを小回復させ、継続ＨＰ回復状態を付与する。自分を除く味方のＨＰが高いほど、物理攻撃力のアップ量が最大５倍まで増加する。",
+      "source_sha256": "672ae847fa2018622c1d2da34c104c0352bb1c7dce02e0e4aa759c4b1df28203",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1347002,
+        "name": "リカバリーオブフェニクス",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホウオウ",
+        "unit_name_en": "Ho-oh",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d438f7864b2710f201102cfec979d45120b4b567b6b16c1bb01a6b3777ef9d5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1347003",
+      "record_group_key": "skill_data|skill_id=1347003",
+      "field_path": "name",
+      "jp": "鳳凰の庭炎",
+      "source_sha256": "00f360a1148ad949d16399cb4434fd6646fc8a4e3e2cdf5a37edc2bfee821962",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1347003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ホウオウ",
+        "unit_name_en": "Ho-oh",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ec8cb0479d91d240ea50984c21fa7c1170b9157b64ffec26979529778ca4874",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1347003",
+      "record_group_key": "skill_data|skill_id=1347003",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方の物理攻撃力を中アップ、ＴＰ上昇を小アップさせる。自分を中心とした範囲内の味方のＴＰを小回復させるフィールドを展開する。火属性の味方のＴＰを小回復させ、継続ＴＰ回復状態を付与する。自分を除く味方のＨＰが高いほど、物理攻撃力のアップ量が最大５倍まで増加する。",
+      "source_sha256": "fe501ecc5c236386d4f8a857e662765a741693fb8e3fb0aa4d5fdc5e1afa2c0f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1347003,
+        "name": "鳳凰の庭炎",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホウオウ",
+        "unit_name_en": "Ho-oh",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3495eb971ba7e900675dd77e2c9f82c12951c43fdd10e8267786852c6518b09b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1347012",
+      "record_group_key": "skill_data|skill_id=1347012",
+      "field_path": "name",
+      "jp": "リカバリーオブフェニクス+",
+      "source_sha256": "6cb646dbe9edde11d40325df1ce3fc52687a9488ce9385ed7ab3cc1cd771b655",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1347012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ホウオウ",
+        "unit_name_en": "Ho-oh",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c862f6495da296df6a921dac090dcea4a63b482700ea90e9ce50a4f12a4ecece",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1347012",
+      "record_group_key": "skill_data|skill_id=1347012",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方の物理攻撃力を中アップ、物理クリティカルダメージを小アップ、ＨＰ吸収を小アップさせる。自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開する。火属性の味方のＨＰを小回復させ、継続ＨＰ回復状態を付与する。自分を除く味方のＨＰが高いほど、物理攻撃力のアップ量が最大５倍まで増加する。",
+      "source_sha256": "5de5e8bd996abc86d5c26c7d25d6daac863177cc445dba2e3f7e90d2e36a715b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1347012,
+        "name": "リカバリーオブフェニクス+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホウオウ",
+        "unit_name_en": "Ho-oh",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc5d435e6af13a7c15907196b587c2e8f07fa31cd912fd5561017f2015dd282b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1347501",
+      "record_group_key": "skill_data|skill_id=1347501",
+      "field_path": "name",
+      "jp": "讃える権利をあげましょう",
+      "source_sha256": "3383bba58176236e74e5c0e96b23b025124eb18081f17faf7b380b8e7dbd6bc3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1347501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ホウオウ",
+        "unit_name_en": "Ho-oh",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6354644e0ad2d90f18bc5f696382e2575c690fdea5e723e08e19563e2c4b42a0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1347511",
+      "record_group_key": "skill_data|skill_id=1347511",
+      "field_path": "name",
+      "jp": "讃える権利をあげましょう+",
+      "source_sha256": "da4b900b2996faa0227e519c619b4fe5771cce052a8b1b9211d46fd900bf1997",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1347511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ホウオウ",
+        "unit_name_en": "Ho-oh",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

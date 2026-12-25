@@ -1,0 +1,222 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Suzuna_(Summer)_110001_p01_g0002_866f968dc339",
+  "generation_id": "g0002",
+  "binding_sha256": "866f968dc3398300a5b29f3d1bf2b8c3c4f58ffe4568fdb2ec729acce03c1b3a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 110001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "2b2383fe4ff4ade72d4a4cce452c5243f8ea5e80a71a82789424fd731996c822",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1100001",
+      "record_group_key": "skill_data|skill_id=1100001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。既に「サマーランウェイ♪」を発動していた場合、このスキルは必ずクリティカルする。",
+      "source_sha256": "2af95d0ae4e3d89594261dfbeb304cc4fb7db005ce2462c10329d0de04799f9b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1100001,
+        "name": "トロピカルスプラッシュ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（サマー）",
+        "unit_name_en": "Suzuna (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Tropical Splash"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2352546921fda6079bfc047ff7bbc4316628f51d43209e75ce44c1f363ca234b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1100002",
+      "record_group_key": "skill_data|skill_id=1100002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理小ダメージを３回与える。",
+      "source_sha256": "ba986230f9a21a82f8a5d83544cbc57e48a048436504edbe2e3192a991cec900",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1100002,
+        "name": "トロピカルダーツ",
+        "skill_type": 0,
+        "skill_cast_time": 0.9,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（サマー）",
+        "unit_name_en": "Suzuna (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Tropical Darts"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "184703e5365cb68553c574a3cd4ace7cd287408b8481ec25708cd1f20716147d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1100003",
+      "record_group_key": "skill_data|skill_id=1100003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップ、ＴＰを特大回復する。",
+      "source_sha256": "e7599b1183534e8c844d70b5daee4efedf0277377adc9ab374fce1cce11d23f6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1100003,
+        "name": "サマーランウェイ♪",
+        "skill_type": 1,
+        "skill_cast_time": 0.1,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（サマー）",
+        "unit_name_en": "Suzuna (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Summer Catwalk"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8115ede88449fa235dc10a730534f5ece1c10927499fbd04cd13064787fb1228",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1100012",
+      "record_group_key": "skill_data|skill_id=1100012",
+      "field_path": "name",
+      "jp": "トロピカルダーツ+",
+      "source_sha256": "ecaeea041adaf754466ea5e7015331f3534edab4e9d67b6e354d1cf188e7324e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1100012,
+        "skill_type": 0,
+        "skill_cast_time": 0.9,
+        "unit_name_jp": "スズナ（サマー）",
+        "unit_name_en": "Suzuna (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Tropical Darts"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f21530d7ffa87f41f368419313687aa97c5e7e80a49f142f46d5b366779731e5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1100012",
+      "record_group_key": "skill_data|skill_id=1100012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理小ダメージを３回与え、自分の物理攻撃力を中アップする。このスキルは必ずクリティカルする。",
+      "source_sha256": "c654f66960ca2433433e6edc7f879245f13d1000fec73a127eee6c171cccd07b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1100012,
+        "name": "トロピカルダーツ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.9,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（サマー）",
+        "unit_name_en": "Suzuna (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9df4b58e9a20fea90a727af7880ff314a097ac5f961010955fae3c2f3266c0b1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1100013",
+      "record_group_key": "skill_data|skill_id=1100013",
+      "field_path": "name",
+      "jp": "サマーランウェイ♪+",
+      "source_sha256": "61e9135c9a6f00095fa9f517fdfab3abf4cb040c931e62d378a3e2bbb1f03005",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1100013,
+        "skill_type": 1,
+        "skill_cast_time": 0.1,
+        "unit_name_jp": "スズナ（サマー）",
+        "unit_name_en": "Suzuna (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Summer Catwalk"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a26fc1e35f6b19b279affd2cb0c53a63e8ad9ec31064b47dd381bcf814ed9449",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1100013",
+      "record_group_key": "skill_data|skill_id=1100013",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップ、物理クリティカルダメージを中アップ、ＴＰを特大回復する。初回発動時、行動パターンが変化する。",
+      "source_sha256": "c57d4fed068f6b34c0190cfff2100c3d5cbbfd7774fcf7cb66ca7de6f168045d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1100013,
+        "name": "サマーランウェイ♪+",
+        "skill_type": 1,
+        "skill_cast_time": 0.1,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（サマー）",
+        "unit_name_en": "Suzuna (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Iroha_132401_p01_g0003_780bbffa370b",
+  "generation_id": "g0003",
+  "binding_sha256": "780bbffa370bd3fea05c7ac3c3828c31e3590a22f41d064bfa8b79e234d8e6f2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 132401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "80cca1936a14732fbbcd0c65f712358d78933cdabf3da02664c8dc49640e8d85",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133241",
+      "record_group_key": "unique_equipment_data|equipment_id=133241",
+      "field_path": "equipment_name",
+      "jp": "天下一振・八百楓",
+      "source_sha256": "6b4fab38ffeecaf97f18d7a47a6e313994f40c243e0cb3ea000b2e1ac765beb8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133241,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82d6ceaa9d5ea25f1b30403444e2be9a6ffcdac32d9ec62f100d406d0a76ebb7",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133241",
+      "record_group_key": "unique_equipment_data|equipment_id=133241",
+      "field_path": "description",
+      "jp": "イロハ愛用の虫取り網。機を見定め\n網を振るう──クワガタ100億匹\nの誓いは未だ道半ばですが、と匠\n（10歳）は真剣な表情で語った。",
+      "source_sha256": "c9783d6cfacba6a2970441b9bbe2151247d39b8a895b868768fc89712addea3c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133241,
+        "equipment_name": "天下一振・八百楓",
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

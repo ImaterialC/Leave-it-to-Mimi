@@ -1,0 +1,1054 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dawnlabyrinth_DawnLabyrinth_p02_g0003_6ec1ff4ebe8f",
+  "generation_id": "g0003",
+  "binding_sha256": "6ec1ff4ebe8f6de292f00061908dd695582a753d316246772c13377f8d783458",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "DawnLabyrinth",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "0b430dfd42d18a9826e6883a270602309134b8f1d642b377370d23345cde205e",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=15",
+      "record_group_key": "labyrinth_enhance_information|15",
+      "field_path": "title",
+      "jp": "全キャラ 物理与ダメージ強化",
+      "source_sha256": "f93f3727270abac8f8d592fbd5a7c6f88fda2ab9ec3f7f9ac220f91f77e9e084",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e58c54dfa287ea960a0dd561c922c147cebb054f6bada83531d695602c7aaee1",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=15",
+      "record_group_key": "labyrinth_enhance_information|15",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラの物理与ダメージが[-][FFBB00,CE4F00]{enhanceValue}{percentage}[-][3C404E]アップ[-]",
+      "source_sha256": "7755bb3df96c51d4d71f00cb9b0c6a156239db79305ff38575ae251205fc2a0f",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 15,
+        "title": "全キャラ 物理与ダメージ強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3cccec878553309fec2408065c1df38a45496d8eea29ad70b405fa9330425714",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=15",
+      "record_group_key": "labyrinth_mission|15",
+      "field_path": "description",
+      "jp": "アルファ強化でノードを10個解放しよう",
+      "source_sha256": "b7dae2ae93b1ef0315d4cbb7ef4fb7f372eef89534973c89038e4286f39d61b5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "78754ec7bdd88ecae0a22b3b5e7daa404635423a62019f368df4e17ef30c9dd5",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=16",
+      "record_group_key": "labyrinth_enhance_information|16",
+      "field_path": "title",
+      "jp": "全キャラ デバフ強化",
+      "source_sha256": "5ab1ff570924d538bb573c0b90a3461ea7b4f3aff5f7e3280e7f31c54151c010",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 16
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4c6d03823b8f7d97feed775f73a34e333620d0fdfa0a6272695746d8498765e",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=16",
+      "record_group_key": "labyrinth_enhance_information|16",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラのデバフ強化ステータスが[-][FFBB00,CE4F00]10[-][3C404E]アップ（※対象となる弱体化効果はロールマスタリーと共通）[-]",
+      "source_sha256": "fe95ead5d85d518b45d0284e215b6bab71f791072bf0f969b0aff93c04527699",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 16,
+        "title": "全キャラ デバフ強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c97eb1d1e098d824c60189d8544711427abf5cada1b48ec75cd9a85e3ae60206",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=16",
+      "record_group_key": "labyrinth_mission|16",
+      "field_path": "description",
+      "jp": "アルファ強化でノードを15個解放しよう",
+      "source_sha256": "2a9edef5f39b6dc09bb0377cc47f01dc1af729a6f3502c7fcb42bb2401a2efcf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 16
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c492553e35db33422639afc2545ca7e90cc91053199034f3dee975c9d13f9c0",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=17",
+      "record_group_key": "labyrinth_enhance_information|17",
+      "field_path": "title",
+      "jp": "全キャラ 魔法与ダメージ強化",
+      "source_sha256": "39d2da2dce7098359c41638fadf5f7f3c250f6604c281a22dc7a2734ad65afa8",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 17
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96e5213181ca31b32a23043af187a5fadbf3d4cae6ae52e322ceb7472943f450",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=17",
+      "record_group_key": "labyrinth_enhance_information|17",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラの魔法与ダメージが[-][FFBB00,CE4F00]{enhanceValue}{percentage}[-][3C404E]アップ[-]",
+      "source_sha256": "61c788692151ecc779b668337d04955e093e4f11e9a286493fb7b10d3c8e3e85",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 17,
+        "title": "全キャラ 魔法与ダメージ強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62cfcda3daa25063cbe632c069c2e2627a2051e5ecedab4b63f408dffd9eb61e",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=17",
+      "record_group_key": "labyrinth_mission|17",
+      "field_path": "description",
+      "jp": "アルファ強化でノードを20個解放しよう",
+      "source_sha256": "523aaffa981672180f1e588cae047457016f0e918faf7e08a1ee5790197b9101",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 17
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c1e55384c22527840d62dfe4c2358ae10cd55f767c3bbdfb95a29cc0861efe3",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=18",
+      "record_group_key": "labyrinth_mission|18",
+      "field_path": "description",
+      "jp": "アルファ強化でノードを25個解放しよう",
+      "source_sha256": "3b4bbad4b6d2d2fa9b3e42d8478a8b81124ac1e9f78924cab61866174ca61046",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 18
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0005e3757903fe9315c15109d5401c11582dafcb3d49e8be1e349a8f61921899",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=19",
+      "record_group_key": "labyrinth_enhance_information|19",
+      "field_path": "title",
+      "jp": "属性ボーナス強化",
+      "source_sha256": "ef4c47dd26cbaebf7db0bbdca837e311a9b31cefc8975ca90933814f9b4bbf87",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 19
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5bebc5d381ce34145bb3b76dda1f79743c2db57d277e61011f4974ee10c02289",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=19",
+      "record_group_key": "labyrinth_mission|19",
+      "field_path": "description",
+      "jp": "アルファ強化でノードを30個解放しよう",
+      "source_sha256": "d2e35924822ba97ebeeb5362865de9f334de8d896b502804864b7bc40e33811c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 19
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d8048f2566a11c5aaa922de8eb49fea1bd15c8fd67d793a7632f925e9f23fc2",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=20",
+      "record_group_key": "labyrinth_mission|20",
+      "field_path": "description",
+      "jp": "アルファ強化でノードを40個解放しよう",
+      "source_sha256": "521d1ee28411a1e19bbef616eb4ace8a8612b60a08d268862292660be4cacd45",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c8ee7cd42905a2f27f34aa0479fd100d681c20bfdf8943e5b449396d96a19a5",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=21",
+      "record_group_key": "labyrinth_enhance_information|21",
+      "field_path": "title",
+      "jp": "アルファルピショップ割引",
+      "source_sha256": "fea0a0377a2ec58910b3a33dfcd44ec08e0a92865fa996eb79ed88da4598befc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 21
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d75d2b896fcfce916821d460b02d017bed65d71a46c5cec72798a746932e883",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=21",
+      "record_group_key": "labyrinth_enhance_information|21",
+      "field_path": "description",
+      "jp": "[3C404E]挑戦中、ショップに並ぶアイテムの価格が[-][FFBB00,CE4F00]25％OFF[-][3C404E]になる（「アルファルピ」を使用して購入するショップのみ有効）[-]",
+      "source_sha256": "c4772049aa0789bc69fb148bb8e48e18e48bae1861560600e9025c53e56aeab9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 21,
+        "title": "アルファルピショップ割引"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec0c9f0b4465837b006d346b0e7fbbea5f7dc8e732566cb998c5e48437ed8643",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=21",
+      "record_group_key": "labyrinth_mission|21",
+      "field_path": "description",
+      "jp": "難易度2以上で3回クリアしよう（スキップを除く）",
+      "source_sha256": "9699c941b981eed9f55aa33de251d2831ba4187131ea0922fcaac091b66b9a35",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 21
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3615fc78b190e0a73a5988502c6e9cb26ae04a4a84c4c31224282aec65ec1640",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=22",
+      "record_group_key": "labyrinth_mission|22",
+      "field_path": "description",
+      "jp": "難易度2以上で5回クリアしよう（スキップを除く）",
+      "source_sha256": "53992906600907ee8880e85e03c772768651a5b5c74a3689591494b9f2b56140",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 22
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a953f28b9c05efecf328dbb120ac066f5fc9d29300edad4fb732ba0316e0265a",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=23",
+      "record_group_key": "labyrinth_enhance_information|23",
+      "field_path": "title",
+      "jp": "全キャラ 通常攻撃強化",
+      "source_sha256": "f086f836e1604964383617aaca30418724b90548bf6439de83b68157c45a365f",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 23
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9bc712625416b2438f1948413d46cbf40fa6d7d65e9a31c897447c8d8fc6f749",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=23",
+      "record_group_key": "labyrinth_enhance_information|23",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラの通常攻撃強化ステータスが[-][FFBB00,CE4F00]30[-][3C404E]アップ[-]",
+      "source_sha256": "1db30fabcb64465d7a03128c3e992e06fb153b6f7595f81251bc1a3bcbefc360",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 23,
+        "title": "全キャラ 通常攻撃強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d2ea9c4ccc39947eb1a56ddb4c3b8969ccc3e2819c139901d3afa055b8133f7",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=23",
+      "record_group_key": "labyrinth_mission|23",
+      "field_path": "description",
+      "jp": "難易度2以上で10回クリアしよう（スキップを除く）",
+      "source_sha256": "eaab7a00bb81ea7b39bba5824b2a3eaf3efc952914e26f1a18799591e79535f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 23
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4977ff0caaf6cc8a0f7c0855f87f120d66457e3cb38a4e43bef9f0a6731ee050",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=24",
+      "record_group_key": "labyrinth_enhance_information|24",
+      "field_path": "title",
+      "jp": "全キャラ 魔法攻撃力強化",
+      "source_sha256": "d281ac2e236798bbfdb98fb1c9579da79b5e023dd4a23b9923e011877cf54aeb",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 24
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "165e3d4296c788716527d86c60952836c9d34395b393613f6df8f181efd033e4",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=24",
+      "record_group_key": "labyrinth_mission|24",
+      "field_path": "description",
+      "jp": "難易度2以上で12回クリアしよう（スキップを除く）",
+      "source_sha256": "1c3ca4087ee1a97a10285653fbab5be58ccdd43612e4f043cfadd56e2b997206",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 24
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c38dcdc8d0b172c674005298f1286a3f9a249281ed6b43b8066e756acdcb1ba",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=25",
+      "record_group_key": "labyrinth_enhance_information|25",
+      "field_path": "title",
+      "jp": "全キャラ 物理防御力強化",
+      "source_sha256": "ad403cdbec2c791e3b23204c276163868133a174b6b6b49b1074dcac86aa179e",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 25
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7d037ae81459d90b68a4dcf3261fac6eb02e551b04dc42914a12a0feafe4acf",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=25",
+      "record_group_key": "labyrinth_mission|25",
+      "field_path": "description",
+      "jp": "難易度2以上で14回クリアしよう（スキップを除く）",
+      "source_sha256": "fe3cea05fd19bce785824b83d696b8a07c11c46aadf338e1ded3859f126b374e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 25
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41b96e934bd34460fa32ba05ca20e80c32897e6168e9fea9ff6b8f9388d9582c",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=26",
+      "record_group_key": "labyrinth_enhance_information|26",
+      "field_path": "title",
+      "jp": "全キャラ 回復強化",
+      "source_sha256": "7789f05c35d35dd378929b597a34ce966bdde1e198ec5b89f132bdc526e134b5",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 26
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd8d6876d6721dcb840679ac7e512ec3757fa74809662a454a65a0fe9052d968",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=26",
+      "record_group_key": "labyrinth_enhance_information|26",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラの回復強化ステータスが[-][FFBB00,CE4F00]15[-][3C404E]アップ[-]",
+      "source_sha256": "eece8fca2f235f306032ad5435887108c362df7fdb0518884cf9ba6df71158aa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 26,
+        "title": "全キャラ 回復強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "700898ec4a64a7cdd0556b545a247743abc92675863334eacb034dc06f77a144",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=26",
+      "record_group_key": "labyrinth_mission|26",
+      "field_path": "description",
+      "jp": "難易度2以上で16回クリアしよう（スキップを除く）",
+      "source_sha256": "7a909aa082e54fd6f886958e585991bedcd7f0532395b8c39ba1ffd02c303b3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 26
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c182f78127dac7a5af4e0475a4369805bd6292b06531a13f74e90f9f2cbf4e3",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=27",
+      "record_group_key": "labyrinth_enhance_information|27",
+      "field_path": "title",
+      "jp": "全キャラ 魔法防御力強化",
+      "source_sha256": "39ded9a22930264a282e73e1b513ef3ac11c36fef9557eeece011056ff48ce9c",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 27
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "360ee369a4cf2e732f18edba28eebbaea62057167cf1528cef7f8e94b3a73d87",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=27",
+      "record_group_key": "labyrinth_mission|27",
+      "field_path": "description",
+      "jp": "難易度2以上で18回クリアしよう（スキップを除く）",
+      "source_sha256": "9ace1891c9569c48bd15a4f77db15838b82a4d86d426fac48d73936bcd1fee77",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 27
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "363f0a87a21250e469f2095bc615be47f6cb242b942a7f482a8c062652227a95",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=28",
+      "record_group_key": "labyrinth_enhance_information|28",
+      "field_path": "title",
+      "jp": "全キャラ 物理クリティカル強化",
+      "source_sha256": "4f1865e8a0e6264a341bfd1c6640a73a08609eeb7380960c55d1de406b170eb6",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 28
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87c14017926a1bd85375d56b36acc3971965f3a5671910f8b34a58836c4549d0",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=28",
+      "record_group_key": "labyrinth_mission|28",
+      "field_path": "description",
+      "jp": "難易度2以上で20回クリアしよう（スキップを除く）",
+      "source_sha256": "c8e38b34d063b60b4a38a4ed316438aabfaccf06040642a906e984e6e4f4bec4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 28
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e28f9d39891736e7fff6e632f922b02715d54d2b16ee7bafd6c3aee16318f530",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=29",
+      "record_group_key": "labyrinth_enhance_information|29",
+      "field_path": "title",
+      "jp": "全キャラ 状態異常命中強化",
+      "source_sha256": "e79642683e80103d905ec6d9be034a676858887e0652b3cfec1631ef19c70d3c",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 29
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ef1e0055e53380c1727531d097b36c0761b7edc2773d992ed84622dbd7213a1",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=29",
+      "record_group_key": "labyrinth_enhance_information|29",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラの状態異常命中ステータスが[-][FFBB00,CE4F00]30[-][3C404E]アップ[-]",
+      "source_sha256": "1b4b410adddfb2223de5fcc68b5cc9bffe4ee879b54b60a1e5c1c4a1f600e601",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 29,
+        "title": "全キャラ 状態異常命中強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0cb7fe6b5eef5fadd786618e42c7d9054a46b3ba59d9e3d2e6b33711b0eedf6",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=29",
+      "record_group_key": "labyrinth_mission|29",
+      "field_path": "description",
+      "jp": "キャラを20人以上勧誘した状態でクリアしよう",
+      "source_sha256": "fe8e937e0b7c7caf7d7273abd0dbc3664db7a8073b9cbd9ce57f44977504b002",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 29
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "661f98c3792e2ef448a258408ba90d31347630cfac0dbbcb3b348907ab6d48b7",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=30",
+      "record_group_key": "labyrinth_mission|30",
+      "field_path": "description",
+      "jp": "キャラを25人以上勧誘した状態でクリアしよう",
+      "source_sha256": "76dca623000e83f54788df99c9f48207b7f2f19c32d38702b5b3948dc47d1c26",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 30
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "39de7a592b395802fb21ae3c5750eeea45014399b72989244b535f84e361fb67",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=31",
+      "record_group_key": "labyrinth_enhance_information|31",
+      "field_path": "title",
+      "jp": "挑戦開始時の迷宮遺物追加",
+      "source_sha256": "9dba9927dd1470adb92b8363e55352fa2260be32dae0ae221eb649efa68a673a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 31
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c700927f578cc4c778c87e378d4cdefa241ec582ff1eaabdf5e7440968eead3",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=31",
+      "record_group_key": "labyrinth_enhance_information|31",
+      "field_path": "description",
+      "jp": "[3C404E]挑戦開始時、選択したギルドに応じた[-][FFBB00,CE4F00]迷宮遺物[-][3C404E]を追加獲得できる[-]",
+      "source_sha256": "4ab9c29aebafee7d2307a680098c30f42c7fd71cb2c77e9c3f0f1a108e3ed0f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 31,
+        "title": "挑戦開始時の迷宮遺物追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f57f647e8a00d678f57f9d2b50af3741d9cff22c240f9a0efa8f42940a19b7ab",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=31",
+      "record_group_key": "labyrinth_mission|31",
+      "field_path": "description",
+      "jp": "キャラを30人以上勧誘した状態でクリアしよう",
+      "source_sha256": "ab89d35fc099927146a0e3c53bf334b6f8b42140adcfa1a3ee0d5b5d6ac08086",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 31
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f419a181795a114708adb6afe44fefc7abc511115a66538bc895054ab4807e01",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=32",
+      "record_group_key": "labyrinth_mission|32",
+      "field_path": "description",
+      "jp": "迷宮遺物を15個以上所持した状態でクリアしよう",
+      "source_sha256": "adb4976450849364a300c44acb45fbba5a5717f4c21da69f1d8cd9400169985e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 32
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15685bfe791214120aa33995f0a95242d94602eebe0db92dfb76ff641c6097e7",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=33",
+      "record_group_key": "labyrinth_enhance_information|33",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラのバフ強化ステータスが[-][FFBB00,CE4F00]15[-][3C404E]アップ（※対象となる強化効果はロールマスタリーと共通）[-]",
+      "source_sha256": "40595487e2eaa5d0760217aa0b30f2f5111e7583fe15f9414cbebdd9962934f9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 33,
+        "title": "全キャラ バフ強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "888c5b1d9fd2e828964d9cb8cb514bd92088f01b1d72fb44b36dc3f27a0de565",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=33",
+      "record_group_key": "labyrinth_mission|33",
+      "field_path": "description",
+      "jp": "迷宮遺物を20個以上所持した状態でクリアしよう",
+      "source_sha256": "d92fc6339382bb16b394f7763c4e4e220aafb7e75561cabefd3bb335784aeffd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 33
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f590b17a1b1e522f87b4c89b2fad8d94b71f58092197feda27449f8e1ea67e6",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=34",
+      "record_group_key": "labyrinth_mission|34",
+      "field_path": "description",
+      "jp": "迷宮遺物を25個以上所持した状態でクリアしよう",
+      "source_sha256": "3f9544aeb0bf371d4e077ee0b2fca2f208aafd8896ef22073f2af14fec3ce748",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 34
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a056adf5dd52565b001786ecce3e0a2745db9f9115f38256c25fce54fed1eab8",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=36",
+      "record_group_key": "labyrinth_enhance_information|36",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラのデバフ強化ステータスが[-][FFBB00,CE4F00]15[-][3C404E]アップ（※対象となる弱体化効果はロールマスタリーと共通）[-]",
+      "source_sha256": "a5449023886443f7b5b9a21ee21b9d2017a662ae68cd914bf9ddb2a515b03be6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 36,
+        "title": "全キャラ デバフ強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a30cddea8b678296dec4eb04b9808939120c067077be83b82774007bb373078",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=41",
+      "record_group_key": "labyrinth_enhance_information|41",
+      "field_path": "title",
+      "jp": "バトル勝利時報酬増加",
+      "source_sha256": "8f41106ae932ed3e626486c38333f4acf88c9f03b79b91f55a9f3c4a50f046f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 41
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27a8858ce730169f2b0c4739d059986ab2d8a4aca3b44395d6cad810445c0e23",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=41",
+      "record_group_key": "labyrinth_enhance_information|41",
+      "field_path": "description",
+      "jp": "[3C404E]バトル勝利時のアルファルピ獲得量が[-][FFBB00,CE4F00]50％[-][3C404E]増加する[-]",
+      "source_sha256": "8d688a7f3e9902c5b648a7ea09d93190ce4963c15e5eaad4d0e80ed74c4975bd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 41,
+        "title": "バトル勝利時報酬増加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ddc50c916173912b7fc683ee37253be82b5fd89966fa805504542fde8cb5ad5",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=43",
+      "record_group_key": "labyrinth_enhance_information|43",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラの通常攻撃強化ステータスが[-][FFBB00,CE4F00]10[-][3C404E]アップ[-]",
+      "source_sha256": "63af8c7d1fc79c8896afb3bd0ff7286077416685e2669d24f15f24533d8b5d9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 43,
+        "title": "全キャラ 通常攻撃強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d29f66b28fc346f86960cf9871bda24a23761dc8f9e1c20649348b48b8c3937c",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=46",
+      "record_group_key": "labyrinth_enhance_information|46",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラの回復強化ステータスが[-][FFBB00,CE4F00]5[-][3C404E]アップ[-]",
+      "source_sha256": "31fab022c7897d15e9c74e7b47c4eea1066e3e23cc402aaf20c21b2ceb66921c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 46,
+        "title": "全キャラ 回復強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c0dfb35a2916a3e3371c272f3ee007aafbd626731d67ec8e1c697bf0c153ba5d",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=49",
+      "record_group_key": "labyrinth_enhance_information|49",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラの状態異常命中ステータスが[-][FFBB00,CE4F00]10[-][3C404E]アップ[-]",
+      "source_sha256": "1acdc6a135675c6f74f6449777633dbbf7919d17577f3d7394ecc272db484e65",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 49,
+        "title": "全キャラ 状態異常命中強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ca40cd0cfb095925656467fb1a6a0a266783682e9cb437dcd2bb7ca17986bd1",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=53",
+      "record_group_key": "labyrinth_enhance_information|53",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラのバフ強化ステータスが[-][FFBB00,CE4F00]5[-][3C404E]アップ（※対象となる強化効果はロールマスタリーと共通）[-]",
+      "source_sha256": "4ea6fb4afeeedd44ba119345a9ea1991d8b349603a40ba91fdcf15c39093df06",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 53,
+        "title": "全キャラ バフ強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d398b82b663b1491d962045a3c1673cb05a692d0f0f452ebe683f103c0bbb35",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=56",
+      "record_group_key": "labyrinth_enhance_information|56",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラのデバフ強化ステータスが[-][FFBB00,CE4F00]5[-][3C404E]アップ（※対象となる弱体化効果はロールマスタリーと共通）[-]",
+      "source_sha256": "ad3be977c0553b782085e83172b301ab239615807a0bdeeba27eb4330fd7361e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 56,
+        "title": "全キャラ デバフ強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

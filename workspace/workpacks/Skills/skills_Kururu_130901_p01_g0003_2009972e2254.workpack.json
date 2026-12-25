@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kururu_130901_p01_g0003_2009972e2254",
+  "generation_id": "g0003",
+  "binding_sha256": "2009972e225459a26c9111dd2ca6da46c3536f1f1b9a614477b4871914656272",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 130901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "630cad5f65b836fc8f44be54b8f369067f1216d480cfa64b2194025190e1168d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1309001",
+      "record_group_key": "skill_data|skill_id=1309001",
+      "field_path": "name",
+      "jp": "グランドリームパレード",
+      "source_sha256": "051a8b77c99f4b61ccdaabf1417f546c4480681104fe68384d48ca97e59962ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1309001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クルル",
+        "unit_name_en": "Kururu",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6b97b95fe9107a72d3a16821d153a54c34a6b16183722afee1d641032fe58c7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1309001",
+      "record_group_key": "skill_data|skill_id=1309001",
+      "field_path": "description",
+      "jp": "前方の敵に魔法大ダメージを与え、自分のＨＰを中回復し、一定時間無敵状態になる。【かばばん君】の数に応じて、ダメージが増加し、クリティカルダメージは３倍になる。【かばばん君】が20体以上の場合、必ずクリティカルし、40体の場合、さらに味方全体の魔法クリティカルダメージを小アップさせる。",
+      "source_sha256": "7a2f22e2e74bf168a017e9f21ad033badb2c0bf0b0d1f12cd54609a69c39287d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1309001,
+        "name": "グランドリームパレード",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルル",
+        "unit_name_en": "Kururu",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4531988679c6c254fa93d328c0ac400b29f5d93800476c0e6f059328453dd78f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1309002",
+      "record_group_key": "skill_data|skill_id=1309002",
+      "field_path": "name",
+      "jp": "かばばん君警備員モード",
+      "source_sha256": "ddc575c64636fc3559b4bf878d21fc8225bb7176b8ea36389277a0f32051360a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1309002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クルル",
+        "unit_name_en": "Kururu",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5af562abca61b91e2bf72fecfa007697828075472142ebda125b4ff8a7674e07",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1309002",
+      "record_group_key": "skill_data|skill_id=1309002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法中ダメージを与え、自分のＨＰを小回復し、物理/魔法吸収バリアを展開する。【かばばん君】の数に応じて、ダメージが増加する。",
+      "source_sha256": "f2c44a22fba8ba15895f1585b61f150b7c9eb118326298a05935fb0dc45367df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1309002,
+        "name": "かばばん君警備員モード",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルル",
+        "unit_name_en": "Kururu",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2819ccf52d1c4ad32474c9ba491ec6bedcb3f19d7b88371fccc6ed78f558ed94",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1309003",
+      "record_group_key": "skill_data|skill_id=1309003",
+      "field_path": "name",
+      "jp": "恩返しですっ！",
+      "source_sha256": "32bc3c7f030ccc20b829f1ebac770141672951ff10fc4363ee01e0dcf9dd31ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1309003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クルル",
+        "unit_name_en": "Kururu",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a58a010554c45b49f06f716f125c685fcd1b1826ccd62955e0f8a6027e60efb1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1309003",
+      "record_group_key": "skill_data|skill_id=1309003",
+      "field_path": "description",
+      "jp": "自分の物理・魔法防御力を中アップする。自分がステータスアップ効果を受けるたびに【かばばん君】を１体追加し、自分以外の味方の魔法攻撃力を小アップさせる。この効果は【かばばん君】が40体より少ない場合に発動し、このスキルによって他のスキルの効果は発動しない。",
+      "source_sha256": "8fda7ef61eecce20d1e2d077cfe69bfa76c830d6291b0c86688bd2f4fa77aa15",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1309003,
+        "name": "恩返しですっ！",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルル",
+        "unit_name_en": "Kururu",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "497f585d17e6920fe3afcb32f5b16ebb790b73a826d9c59c1743e13836ad6a9f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1309012",
+      "record_group_key": "skill_data|skill_id=1309012",
+      "field_path": "name",
+      "jp": "かばばん君警備員モード+",
+      "source_sha256": "a57c9157ce1877ff24d7e0818fdc9c0c2710e9fb5d62d1e2cffdcf0e88bd89bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1309012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クルル",
+        "unit_name_en": "Kururu",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd77ecc4d2aded1ddcf66eb4285fd9a9b5be1ee15afb68383f2255ba99ef7b53",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1309012",
+      "record_group_key": "skill_data|skill_id=1309012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法中ダメージを与え、自分のＨＰを小回復し、物理/魔法吸収バリアを展開する。【かばばん君】の数に応じて、ダメージが増加し、クリティカルダメージは３倍になる。【かばばん君】が20体以上の場合、必ずクリティカルし、40体の場合、さらにダメージを与えた敵を束縛する。",
+      "source_sha256": "e280201b89a89fc425326a8d8542c6d54e7a79e6c08bcedbc0d23752500f6b0c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1309012,
+        "name": "かばばん君警備員モード+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルル",
+        "unit_name_en": "Kururu",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd60a2df952a9b5bb79f6bb0b02597f7b15efafdccbaf8077c12d3ade279f781",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1309501",
+      "record_group_key": "skill_data|skill_id=1309501",
+      "field_path": "name",
+      "jp": "オープニングジュエル",
+      "source_sha256": "28eb1a4eb6768603002d85666660dce13d145e19634c2f75a3edab733256ebab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1309501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クルル",
+        "unit_name_en": "Kururu",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af6b8024769238c8530e1bc6eaa491a8adf1100e8aa7be295fd8ca189cdcbd19",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1309511",
+      "record_group_key": "skill_data|skill_id=1309511",
+      "field_path": "name",
+      "jp": "オープニングジュエル+",
+      "source_sha256": "6485ddc510fca7b8cf461072a3e657444c3fcc74764495c0bf8f19956b0f592a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1309511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クルル",
+        "unit_name_en": "Kururu",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Saren_(Christmas)_114501_p01_g0002_a5c8471a6f68",
+  "generation_id": "g0002",
+  "binding_sha256": "a5c8471a6f681bbc6b63f4fb1ac11fcece0c7c2bc31f35a1a22eeec37963eaeb",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 114501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "1f7be6f711819310193b154932618dcdcdd2bd64e93ba2be0c63c4cc243719af",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1145001",
+      "record_group_key": "skill_data|skill_id=1145001",
+      "field_path": "name",
+      "jp": "シールドオブガーデン",
+      "source_sha256": "6b20075ac37c00457c38bb6e7b9cbebb046ca89e0ac682296eb22383ebb1da1f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1145001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン（クリスマス）",
+        "unit_name_en": "Saren (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94899c92b575841704ab6ec5f21bcc48defe4b0d978cc914fcfd637d89c5fd18",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1145001",
+      "record_group_key": "skill_data|skill_id=1145001",
+      "field_path": "description",
+      "jp": "前方のランダムな敵に物理大ダメージを与える。これを３回行う。味方全体の物理・魔法攻撃力を中アップさせ、自分に【光の盾】（上限５）を３個付与する。【光の盾】は１回ダメージを受ける毎に代わりに１つ破壊され、同時に敵にダメージを与える。",
+      "source_sha256": "fa5bfe67809bf32d296debbf05890d251a87228e60ec191a681522a3a447ce97",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1145001,
+        "name": "シールドオブガーデン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（クリスマス）",
+        "unit_name_en": "Saren (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0bd32686c9c2b42a501381f5526d6e28fe33fa3de758dceef216c6f6568f9042",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1145002",
+      "record_group_key": "skill_data|skill_id=1145002",
+      "field_path": "name",
+      "jp": "アメイジングギフト",
+      "source_sha256": "7dd9c08fee5e88984b95a5c918091c5c375978fda5184da3e32c136710675f61",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1145002,
+        "skill_type": 0,
+        "skill_cast_time": 0.8,
+        "unit_name_jp": "サレン（クリスマス）",
+        "unit_name_en": "Saren (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7f300edb3bc9c17a624deae6d1a48361da2b8b898b46b41e10d421420dc03ec",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1145002",
+      "record_group_key": "skill_data|skill_id=1145002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理・魔法攻撃力を大アップ、物理・魔法防御力を中アップさせる。",
+      "source_sha256": "739bb72419c687dcb5d4f4ebb2ec3a8aca4f2139081b88ae05b0f9bd4be214ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1145002,
+        "name": "アメイジングギフト",
+        "skill_type": 0,
+        "skill_cast_time": 0.8,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（クリスマス）",
+        "unit_name_en": "Saren (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b28181a62a3251eb4e798f1a8e64e06ccd4b4501ed9d7d28e7a30603adff5bb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1145003",
+      "record_group_key": "skill_data|skill_id=1145003",
+      "field_path": "name",
+      "jp": "ルミナスバレット",
+      "source_sha256": "50068b9bd57705409b9a6d528516af0e2e9941d8928b5bc4af00b4ba058e822f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1145003,
+        "skill_type": 0,
+        "skill_cast_time": 0.8,
+        "unit_name_jp": "サレン（クリスマス）",
+        "unit_name_en": "Saren (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "229c3eedb156af932d95363f4a76c3107e4cd40bdf051800e3fa0050504f15f6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1145003",
+      "record_group_key": "skill_data|skill_id=1145003",
+      "field_path": "description",
+      "jp": "前方のランダムな敵に物理小ダメージを与える。これを３回行う。最もＨＰが低い味方のＨＰを中回復させる。",
+      "source_sha256": "1bc8ac7c26efc928e9cc8315f7fa24285ffddbc53d05ccc8c7afba8496b4e985",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1145003,
+        "name": "ルミナスバレット",
+        "skill_type": 0,
+        "skill_cast_time": 0.8,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（クリスマス）",
+        "unit_name_en": "Saren (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fd289cc564c40e9cf0065b5784c0d5d0ea0682ac9a0bfecf5458223aadf7207",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1145012",
+      "record_group_key": "skill_data|skill_id=1145012",
+      "field_path": "name",
+      "jp": "アメイジングギフト+",
+      "source_sha256": "0ab804537d81a0edbe1d9affbe1bd49f39c9d617a690ad4979647b6cffbe01a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1145012,
+        "skill_type": 0,
+        "skill_cast_time": 0.8,
+        "unit_name_jp": "サレン（クリスマス）",
+        "unit_name_en": "Saren (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1ec13c187b82ea28b5bd87cc710e9bc5be7066fa67ec865e63fb7cf423f5754",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1145012",
+      "record_group_key": "skill_data|skill_id=1145012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理・魔法攻撃力を特大アップ、物理・魔法防御力を中アップ、物理・魔法クリティカルを大アップさせる。",
+      "source_sha256": "6203ddb605c678e68eadf6f2bcfb4dc35da6ae21b6b75f861fcc87376ca083ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1145012,
+        "name": "アメイジングギフト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.8,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（クリスマス）",
+        "unit_name_en": "Saren (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d369c793a14a3de77a05909be9ab2f5edc52493a752e52dc605e6bc24bffd75a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1145013",
+      "record_group_key": "skill_data|skill_id=1145013",
+      "field_path": "name",
+      "jp": "ルミナスバレット+",
+      "source_sha256": "0eaf318bc30812aff0a0df50e1e18e7f88d90ed4ed1780d343ddf73441e13a37",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1145013,
+        "skill_type": 0,
+        "skill_cast_time": 0.8,
+        "unit_name_jp": "サレン（クリスマス）",
+        "unit_name_en": "Saren (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a48d4dfe7df1800ca932ac33c980dc91a87ce2e65fa274a79251f1cf674cb08d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1145013",
+      "record_group_key": "skill_data|skill_id=1145013",
+      "field_path": "description",
+      "jp": "目の前の最大３キャラまでの敵に物理中ダメージを与え、物理防御力を小ダウンさせる。最もＨＰが低い味方のＨＰを中回復させ、味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "37f19e2e254ba399626f66f86584012d1cec936e314131cadc97a44f98be38b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1145013,
+        "name": "ルミナスバレット+",
+        "skill_type": 0,
+        "skill_cast_time": 0.8,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（クリスマス）",
+        "unit_name_en": "Saren (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a56241917d1cddc018ac5ff879a78184baba8e7a1fe15d8ed1ab5f923f62089",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1145501",
+      "record_group_key": "skill_data|skill_id=1145501",
+      "field_path": "name",
+      "jp": "サイレントブレイズ",
+      "source_sha256": "f17c4438fccd238661fd92d51f8e8a386c5659306dc28624d2a87f20a3b9738c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1145501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン（クリスマス）",
+        "unit_name_en": "Saren (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48711c26cf0fb4af2d7be806f40418c6c0c576f4c70be8c237c21cad9af97b90",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1145511",
+      "record_group_key": "skill_data|skill_id=1145511",
+      "field_path": "name",
+      "jp": "サイレントブレイズ+",
+      "source_sha256": "7308b2165b9995bd71cc3aa03ff1cef683ba15602378d296555e23b2caae5dfb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1145511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン（クリスマス）",
+        "unit_name_en": "Saren (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Defense and slightly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kokkoro_105901_p01_g0001_53164cdc9d8e",
+  "generation_id": "g0001",
+  "binding_sha256": "53164cdc9d8ef4da0742b7c3c78786bcb56ca1ec8fedb3d400db9f59db5cd47f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 105901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "c8966e58d0c804113d8b7d2b8964447045d5e0245ee9c638de71cbf336bbd8e0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1059001",
+      "record_group_key": "skill_data|skill_id=1059001",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を小アップさせ、自分のＨＰを中回復する。",
+      "source_sha256": "c373f9d5c541d33e61755ce39d41e37916c2b7b87b468771d6b24901159eb58f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1059001,
+        "name": "オーロラ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ",
+        "unit_name_en": "Kokkoro",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Aurora"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41cc0e5fde96de4abde4d2df6633e7db1546f957ccb924f41976dbdfdb38ead9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1059003",
+      "record_group_key": "skill_data|skill_id=1059003",
+      "field_path": "description",
+      "jp": "味方全体の行動速度を小アップさせ、物理攻撃力を小アップさせる。",
+      "source_sha256": "22ac67b79dd00c2f6aced2517798ea3fff2ba136c0f7931efea4bfafaa1798b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1059003,
+        "name": "スピードアップ",
+        "skill_type": 0,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ",
+        "unit_name_en": "Kokkoro",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Speed Boost"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "003876a646e4848139a225c8d589c62936c8ffa22ed44695a88ca0e74cace8e7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1059011",
+      "record_group_key": "skill_data|skill_id=1059011",
+      "field_path": "description",
+      "jp": "自分のＨＰを大回復する。味方全体のＨＰを中回復、物理・魔法攻撃力を大アップ、ＴＰ上昇を小アップさせる。発動時既に自分が物理・魔法攻撃力アップ状態だった場合、さらに追加で味方全体の物理・魔法攻撃力を極大アップさせる。",
+      "source_sha256": "eb9ecd1ac015150076da8063c1f06e12c90e9d194e82d91900f3dc99711f86b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1059011,
+        "name": "オーロラブルーミング",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ",
+        "unit_name_en": "Kokkoro",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "name": "Aurora Blooming"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d07e712764f511b5495a601e521b462ab690bf45625c171a9c564e41d447f291",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1059012",
+      "record_group_key": "skill_data|skill_id=1059012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を中アップ、ＴＰ上昇を小アップする。",
+      "source_sha256": "586451b334bd30e90142a2b678d9389508419bafd627a59c5d753816c878379b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1059012,
+        "name": "トライスラッシュ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ",
+        "unit_name_en": "Kokkoro",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Tri-Slash+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0434e8967a8a0489c93125920401c348c13990900a4c0125491edaff447041a0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1059013",
+      "record_group_key": "skill_data|skill_id=1059013",
+      "field_path": "name",
+      "jp": "スピードアップ+",
+      "source_sha256": "821c8687099d0b1231985445588ecb5a68ff73027427752640fb6a5e7921fa74",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1059013,
+        "skill_type": 0,
+        "skill_cast_time": 1.4,
+        "unit_name_jp": "コッコロ",
+        "unit_name_en": "Kokkoro",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Speed Boost"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36766e86b8f96922f9dcadda0fc7e71b20e1d6070388d476deb1bba382062a28",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1059013",
+      "record_group_key": "skill_data|skill_id=1059013",
+      "field_path": "description",
+      "jp": "味方全体の行動速度を大アップ、物理攻撃力を特大アップ、物理クリティカルを大アップさせる。最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせ、味方全体のＴＰを小回復させる。",
+      "source_sha256": "f6d367cd83a31ad2ff627913049f26c25fe0ad6efefe4cf125eb2db68feb8a7e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1059013,
+        "name": "スピードアップ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ",
+        "unit_name_en": "Kokkoro",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4068ddd2a14a8b7a11ffc99247d9594f549982436b9b24a88652724671e8e57d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1059022",
+      "record_group_key": "skill_data|skill_id=1059022",
+      "field_path": "name",
+      "jp": "トライスラッシュ++",
+      "source_sha256": "e52c0ea0605765bb6bd5a51ecccbb70cc300e6f82205c5f84aefce3686802e21",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1059022,
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "unit_name_jp": "コッコロ",
+        "unit_name_en": "Kokkoro",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Tri-Slash+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97e156fec29ad1b7a9f89779aa99102f1a317ecddee99b5cce8d9dc52e32425c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1059022",
+      "record_group_key": "skill_data|skill_id=1059022",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分の物理攻撃力を中アップ、ＴＰ上昇を小アップする。自分が物理・魔法攻撃力アップ状態の場合、さらに追加で物理大ダメージを与え、最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージとＴＰ上昇を小アップ、ＴＰを中回復させる。",
+      "source_sha256": "5375a4f70903fab12cffd18cfccfb51112fc88a0ec723fe0badd76f3667c6efe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1059022,
+        "name": "トライスラッシュ++",
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ",
+        "unit_name_en": "Kokkoro",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

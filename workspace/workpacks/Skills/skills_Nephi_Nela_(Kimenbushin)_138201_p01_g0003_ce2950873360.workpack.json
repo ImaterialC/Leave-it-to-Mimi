@@ -1,0 +1,286 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Nephi_Nela_(Kimenbushin)_138201_p01_g0003_ce2950873360",
+  "generation_id": "g0003",
+  "binding_sha256": "ce29508733603770d1d1bda500ffa62bd428eae9520e66d70494d0fd3f32e3b4",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 138201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "c1ca3973ca1df80b5410365473a7750af13815b737307b5c3e186eaf2d14beaf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1382001",
+      "record_group_key": "skill_data|skill_id=1382001",
+      "field_path": "name",
+      "jp": "天元万化・鬼神仏掌",
+      "source_sha256": "9ada5b5978271a4bc0d467977a4c16788b0e3120795b2ba84284249a7a3bb6f4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1382001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネフィ＝ネラ（鬼面仏心）",
+        "unit_name_en": "Nephi Nela (Kimenbushin)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab672b3fc530b9284ef073a94cc4cb7740f7afb9201f52a6c9c72f21bf1ae32a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1382001",
+      "record_group_key": "skill_data|skill_id=1382001",
+      "field_path": "description",
+      "jp": "自分に【蛇落印】（上限６）を１個付与し、敵全体の物理防御力を中ダウンさせ、物理大ダメージを与える。【蛇落印】が２個以上の場合、さらに追加で敵全体に物理大ダメージを与える。【蛇落印】が初めて４個になった時、さらに自分以外の光属性の味方のＴＰを大回復させる。【蛇落印】が初めて最大になった時、さらに自分以外の光属性の味方のＴＰを特大回復させる。このスキルは必ずクリティカルする。",
+      "source_sha256": "d1ad28334a15e85b2e063c6c88a4f5a21aa2e21a8349f4e5ebb243d34ec53785",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1382001,
+        "name": "天元万化・鬼神仏掌",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネフィ＝ネラ（鬼面仏心）",
+        "unit_name_en": "Nephi Nela (Kimenbushin)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c00ec37e4e52962a7a964d4c31d1c22eaec7cabbcd17e9d2f779091a69469cf2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1382002",
+      "record_group_key": "skill_data|skill_id=1382002",
+      "field_path": "name",
+      "jp": "万化・閃手",
+      "source_sha256": "d395527e8be1087dd6db64e2f8aebc6be777d70b5a7224bcbd9dd1adf136e19f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1382002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ネフィ＝ネラ（鬼面仏心）",
+        "unit_name_en": "Nephi Nela (Kimenbushin)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d6e3ca3502bb2e0a24529982752bf7ed800cffa204f63b1b24d595b1b6f96f9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1382002",
+      "record_group_key": "skill_data|skill_id=1382002",
+      "field_path": "description",
+      "jp": "敵全体の物理防御力を小ダウンさせ、物理中ダメージを与える。【蛇落印】が２個以上の場合、さらに追加で敵全体の物理防御力を小ダウンさせる。【蛇落印】が４個以上の場合、さらに味方全体の物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせる。【蛇落印】が最大の場合、さらに追加で敵全体に物理中ダメージを与える。このスキルは必ずクリティカルする。",
+      "source_sha256": "039c285c3dccb31efff09014c98eebd401e9181881ce04537cdebee1d0a6d6e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1382002,
+        "name": "万化・閃手",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネフィ＝ネラ（鬼面仏心）",
+        "unit_name_en": "Nephi Nela (Kimenbushin)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "85bd6055314a1e790bcf2377c4c6a250e74027a2160e807cb52713c51743ad61",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1382003",
+      "record_group_key": "skill_data|skill_id=1382003",
+      "field_path": "name",
+      "jp": "来光・金剛",
+      "source_sha256": "1d44cc871c8ebef632b469eed6782ac84edcc1a3d50a88350a176367008a00c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1382003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ネフィ＝ネラ（鬼面仏心）",
+        "unit_name_en": "Nephi Nela (Kimenbushin)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73ae5d3e346860bef535df5d6b1670d669fcbc164ebc0b1ab643c52960bf795a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1382003",
+      "record_group_key": "skill_data|skill_id=1382003",
+      "field_path": "description",
+      "jp": "味方全体に物理無効バリアと魔法無効バリアを展開、調和状態を付与し、行動速度を大アップ、ＨＰを小回復させる。【蛇落印】が２個以上の場合、無効バリアではなく吸収バリアを展開する。【蛇落印】が４個以上の場合、さらに味方全体に継続ＴＰ回復状態を付与する。【蛇落印】が最大の場合、さらに味方全体のＴＰを小回復させる。",
+      "source_sha256": "4ae392626250d212e448d2d4115eba82c8abd79d5ecf2d03a75611bf288ec9df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1382003,
+        "name": "来光・金剛",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネフィ＝ネラ（鬼面仏心）",
+        "unit_name_en": "Nephi Nela (Kimenbushin)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ecc2b200635b40915f1320ec4433a290498bd29a014f1d0f924fd04f522c9347",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1382501",
+      "record_group_key": "skill_data|skill_id=1382501",
+      "field_path": "name",
+      "jp": "万華・煉華",
+      "source_sha256": "292a4601877f07aab42971a1eec01906b32a8ff18616497862641e0777aa6b1d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1382501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネフィ＝ネラ（鬼面仏心）",
+        "unit_name_en": "Nephi Nela (Kimenbushin)",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e57f767a3e24aac9f447c238afc0f109144c33729a284e6001740974e4d39918",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1382501",
+      "record_group_key": "skill_data|skill_id=1382501",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の最大ＨＰ、物理・魔法防御力を小アップする。",
+      "source_sha256": "5a89c8ccfd1a8e2c828a3a6815291ddc770a71292e9b9291dfe14cd589527519",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1382501,
+        "name": "万華・煉華",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネフィ＝ネラ（鬼面仏心）",
+        "unit_name_en": "Nephi Nela (Kimenbushin)",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86fc03d5ef03c7533a2c250667da96056af400953b088e3abc783d8e2fd107ed",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1382511",
+      "record_group_key": "skill_data|skill_id=1382511",
+      "field_path": "name",
+      "jp": "万華・煉華+",
+      "source_sha256": "d3e385d717c2c043a2fc853c8c05c30d406af8c3890eaa27d3832ec1c5f955f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1382511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネフィ＝ネラ（鬼面仏心）",
+        "unit_name_en": "Nephi Nela (Kimenbushin)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0252f4fc0c930520d1accca4ec25957ebbe5318effb0a1e8e73190c8c4b2ef80",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1382511",
+      "record_group_key": "skill_data|skill_id=1382511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の最大ＨＰ、物理・魔法防御力を中アップする。",
+      "source_sha256": "f1639bc706da18de871c0808bb179e53a5cdc593fdced736f7cfa8ad66ec7e53",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1382511,
+        "name": "万華・煉華+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネフィ＝ネラ（鬼面仏心）",
+        "unit_name_en": "Nephi Nela (Kimenbushin)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,942 @@
+{
+  "schema_version": 4,
+  "workpack_id": "exequipment_ExEquipment_p01_g0003_63dd22623471",
+  "generation_id": "g0003",
+  "binding_sha256": "63dd22623471843bc474cf021cac0f3b6acd0b1436752bccca99ecc0e924074d",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "ExEquipment",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "f7836bb38339d9af0538fb35997bfc1490e165118fb298a764760ac2a91a538d",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=101",
+      "record_group_key": "ex_equipment_category|101",
+      "field_path": "category_name",
+      "jp": "片手剣",
+      "source_sha256": "0e9ee6b7b3867d141deec730c690530d4daf62d26fa1d2d11e1b1014b6cc0fac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7d7b9feb8d640253d4762fb69f1bd3c49c113ff334edc592a8b354e41585578",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=102",
+      "record_group_key": "ex_equipment_category|102",
+      "field_path": "category_name",
+      "jp": "両手剣",
+      "source_sha256": "5fec2184acf679cf79e57a988813d5a9f8b431b2d268ccae15c34abf6e9ef3ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87a2033559d8503d0bac63b9925eafdbf9cc9a0fbc80dcacf61f9af118a6b9c7",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=103",
+      "record_group_key": "ex_equipment_category|103",
+      "field_path": "category_name",
+      "jp": "短剣",
+      "source_sha256": "a5918b021b291c2f3e039342928c2aa08e406e7252e504503f03c70860d3d65a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3cb67a5461c08647db6427f36006ef197aa1cd31bb800a53b112b227013ecd82",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=104",
+      "record_group_key": "ex_equipment_category|104",
+      "field_path": "category_name",
+      "jp": "槍",
+      "source_sha256": "76ac21d90c5cf8d3c547be82a3c8b98f61eb8a8f5fdecce7bdc983969018ec23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d44c5f4c8857a91d64c5c86cc351d53e29dfc69f75c501c80a7fa367d6d54ba",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=105",
+      "record_group_key": "ex_equipment_category|105",
+      "field_path": "category_name",
+      "jp": "斧",
+      "source_sha256": "bcc22d6487dba22754f02c2810e8c7c4d18bb5a33dc013d6d866e97679fbaf87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3deaf48216d63471fff98e7929b419a29606dec1d8bf0a73d5f3a1a77dce3e17",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=106",
+      "record_group_key": "ex_equipment_category|106",
+      "field_path": "category_name",
+      "jp": "弓",
+      "source_sha256": "d97da89d3d0532b2821b01dfe64f75bb737461457af5961d42b1e6cf4f4d99f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d375b1d8734224f3e3db0cdee603fd1d0783df02d38f2c5250e26648c81390c1",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=107",
+      "record_group_key": "ex_equipment_category|107",
+      "field_path": "category_name",
+      "jp": "拳",
+      "source_sha256": "2818d99ee33fa20e9ce7bbb373941e99cfdf7f58fcdec98d0b9e3635d8bf7784",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53aa7778936e5afa1c53c1f07f78f973b02f2d11e8cc4ad5c3f58d3910fb749b",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=109",
+      "record_group_key": "ex_equipment_category|109",
+      "field_path": "category_name",
+      "jp": "杖",
+      "source_sha256": "2938003a913f9fc3f0a394de8bb93c5c76a6bcb58a7d4cef000131882353ac87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2c55ea81ccf9846206e4faabf409890e97a4024f6a9da1a4effb2da26ad0e875",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=110",
+      "record_group_key": "ex_equipment_category|110",
+      "field_path": "category_name",
+      "jp": "本",
+      "source_sha256": "83831c3f910cf940c6612b867eb51568bf88da301e66898f54f50aab5c276358",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae0c8839ef874cef63f7366663501fc0e0201d21c66ff70c1c01241e149c31d6",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=201",
+      "record_group_key": "ex_equipment_category|201",
+      "field_path": "category_name",
+      "jp": "服",
+      "source_sha256": "4cf80999c7ff0af59533a52996ab626379e50e37a3b099878a98fea78193ace8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3fd780bc0b958f4721a354d973b5406b9a2cfeb6e7bee24d6c305f8a74b8bbd",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=202",
+      "record_group_key": "ex_equipment_category|202",
+      "field_path": "category_name",
+      "jp": "鎧",
+      "source_sha256": "49569981024560147e840d262a54cb3fd982119dccc71357c653423df73252ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "934b4d404922b587500bae84aa7d74c7ed423cdc69a0b3019fc1986afd37879f",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=203",
+      "record_group_key": "ex_equipment_category|203",
+      "field_path": "category_name",
+      "jp": "白ローブ",
+      "source_sha256": "cdabacd2be16e7c2a988a66294fce9305d2765de71d143a5c0a961bdb98ba619",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "37961fb227e1cbf2b861d47df77419a3332bb17e2751f5c52ec1ac5eaece967b",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=204",
+      "record_group_key": "ex_equipment_category|204",
+      "field_path": "category_name",
+      "jp": "黒ローブ",
+      "source_sha256": "2fa1997c9ca10246e3e56f6acd806c5ddd3d1b3191ba9ae8c56ffeb5a3718cfb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7c94fd139a229e8c28f5449e7348252e09f3cb03a0b2e729373697a888922201",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=301",
+      "record_group_key": "ex_equipment_category|301",
+      "field_path": "category_name",
+      "jp": "指輪",
+      "source_sha256": "b97b85e501eff2adb99ab60852e9885476aee008182170a367a946ee46886f67",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8bd8a20142fb6c2430e3baf94c988ee67514b0b85e475b151b55ea584b48b318",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=302",
+      "record_group_key": "ex_equipment_category|302",
+      "field_path": "category_name",
+      "jp": "腕輪",
+      "source_sha256": "89630c33faa489eb3c83e8797523b4fec95cdee83c1e5f1953de38579dcc1cb6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30203cdf11bbb18ea803d9682edfb463e5f40e4a46c36abeaadbc0448941d35e",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=303",
+      "record_group_key": "ex_equipment_category|303",
+      "field_path": "category_name",
+      "jp": "ネックレス",
+      "source_sha256": "fa8dcf486421d9917bf1f62e572c817f5836663bad74e1368f89aeab5e7ec83b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9614eeb249f5ae2edecadcce4f7c5491dd151d72b23fe18326d2db82f2555b93",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=304",
+      "record_group_key": "ex_equipment_category|304",
+      "field_path": "category_name",
+      "jp": "宝珠",
+      "source_sha256": "5608c64216d4914711bd229a999fbc5d7f89350b8baa503dd2497ebe574ee880",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 304
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee172955c914c04141f8181e31e8e4e93df4f9442a82d2e23d3347473a0b5491",
+      "source_table": "ex_equipment_category",
+      "record_key": "category=305",
+      "record_group_key": "ex_equipment_category|305",
+      "field_path": "category_name",
+      "jp": "イヤリング",
+      "source_sha256": "d9e038fe752e9805dfa6035663c52fac7f0a1343126d64a40e65d1cfc4ffa1e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category": 305
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f09f8a4cde2e8c5fbd029b6016f12c8ca65bfea8e6b29769e1f335743b5baf25",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101101",
+      "record_group_key": "ex_equipment_data|4101101",
+      "field_path": "name",
+      "jp": "ウッドソード",
+      "source_sha256": "8a10a72e14e4d7ad7d460a21b2d054c8a1cff7d4b0b46776f737c4f5d6215dd3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a84bb1cc06def37c6c28ca68d5e2f535f2af9329684672a6f813a7f00626141",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101101",
+      "record_group_key": "ex_equipment_data|4101101",
+      "field_path": "description",
+      "jp": "見習い騎士たちが訓練で使う木剣。\nまずはこれを使って、騎士たちは戦\nいの基本を学ぶ。",
+      "source_sha256": "aed6de90ea7d6862125086b7e0aaafcbbd594128729138afd13dba70326b9915",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101101,
+        "name": "ウッドソード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c55b284886153973dee53e3c5a3b3b1d5197ab7223b7d912843e944d32a993ea",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101201",
+      "record_group_key": "ex_equipment_data|4101201",
+      "field_path": "name",
+      "jp": "スティールソード",
+      "source_sha256": "2c4ba383d78efbf9ca4125a47114e61452399440d6e8942b2d0f508a7bf88aa6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bff384e53bbd043f00fc6a2ffbe0e5393a84ac3e3b927a222e84630477100e84",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101201",
+      "record_group_key": "ex_equipment_data|4101201",
+      "field_path": "description",
+      "jp": "広く普及している鉄製の剣。安価だ\nがしっかりとした造りで、旅人の護\n身用の武器としても人気が高い。",
+      "source_sha256": "0ed127c301e8886496923916a0d0108d641cedbab2fad5bb650c66dcbbc546b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101201,
+        "name": "スティールソード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "129bc516997dd50d9c80c771c0fd4962bf0f0aba522d008d5298ceedd814d621",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101202",
+      "record_group_key": "ex_equipment_data|4101202",
+      "field_path": "name",
+      "jp": "パイレーツカットラス",
+      "source_sha256": "ad0cf463c13380a1263d7474d07229c7bc3d08d624971df065362adfb05f9a5c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6ac7c3b0abbd32c93434ea7dddf352534de207555ee0ea651cf0c6def00413f",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101202",
+      "record_group_key": "ex_equipment_data|4101202",
+      "field_path": "description",
+      "jp": "やや短く、湾曲した刀身を持つ剣。\n閉所でも存分に振るえることから、\n船上で戦う海賊たちがよく携えてい\nる。",
+      "source_sha256": "c44c666bff7517184a75821b42e2f94b1c073c8687fafaf3fde1f9b59afc7da6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101202,
+        "name": "パイレーツカットラス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd17e5d01e6b2afecf3319c50f3242853a89f174b5b3e36d78251ab027a359cd",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101203",
+      "record_group_key": "ex_equipment_data|4101203",
+      "field_path": "name",
+      "jp": "アイアンレイピア",
+      "source_sha256": "b82ddbe135f5cb36864fe0d79257c3a6938895e39f0db6e6ad73f195bde4cc03",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a2372eb2895fa079e266612705df8dd7d749c2a92905ece292a44a5d18399f1",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101203",
+      "record_group_key": "ex_equipment_data|4101203",
+      "field_path": "description",
+      "jp": "刺突に特化した鉄製の剣。兵士より\nは貴族に好んで用いられ、決闘など\nで使われることが多い。",
+      "source_sha256": "2d5cae4769963121159ceb1b640469c4cb75795b0cb1cc0185ef8a52543fb55e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101203,
+        "name": "アイアンレイピア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d4c9702eff164c5be65130ef300a9de6a729154159b9f7d105b6f88c337145e",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101251",
+      "record_group_key": "ex_equipment_data|4101251",
+      "field_path": "name",
+      "jp": "【クラン】ウィッシュオブナイト",
+      "source_sha256": "4b19fa59d40b8869373099618ac4f3d8c24198d579034c7096b2543f1782587e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101251
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "617a77b36c20eaf105fee05ee11e70ebda8a38914d6914766468aa6edd22cd60",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101251",
+      "record_group_key": "ex_equipment_data|4101251",
+      "field_path": "description",
+      "jp": "虹色に輝く鉱石を、職人が丁寧に鍛\nえ上げた剣。強く他者を想うほど鉱\n石に力が宿り、刃が強靭になってい\nく性質を持つ。",
+      "source_sha256": "c83a6ec478c16f0b9e3b3f1e79924871e3f3f24baff0c36190a0dcc34fec5371",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101251,
+        "name": "【クラン】ウィッシュオブナイト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09a0dd41d7c3515091212def3a01329ea01288fbfbaefa13325919f103c4a355",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101301",
+      "record_group_key": "ex_equipment_data|4101301",
+      "field_path": "name",
+      "jp": "ノーブルフラッシュ",
+      "source_sha256": "675b76d0d9494c3788b18cd925f55ce0e8acc490151933a962877d95ab7ab471",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d1420941586004604a8dba35826c194f704c29315329e792ca18d0aa06b208a",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101301",
+      "record_group_key": "ex_equipment_data|4101301",
+      "field_path": "description",
+      "jp": "ある貴族のために制作された長剣。\nその絢爛ながらも上品な装飾には、\n強さと優雅さを備えた貴族たれ、と\nいう願いが込められている。",
+      "source_sha256": "76aeab9a23c766b5d9206e21d1cee4d5eb9ae24625f5acc801fc38f1c105e7c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101301,
+        "name": "ノーブルフラッシュ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb9a86c7857cee5e16bed84edd3aea732f308f5a4ffbaa893fd46efaf731e9a2",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101302",
+      "record_group_key": "ex_equipment_data|4101302",
+      "field_path": "name",
+      "jp": "暗殺者の装飾剣",
+      "source_sha256": "c346b413dd84790689d96add501413ceec4df27c8bc82a315e92abcb9cfaf23e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b456384ad95ce80f5b1db52bb6e9cc8020ce6510671edbff589a0b40050715e3",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101302",
+      "record_group_key": "ex_equipment_data|4101302",
+      "field_path": "description",
+      "jp": "遺跡から発掘された、美しい装飾の\n曲剣。伝承では、暗殺者がこれを王\nに献上するふりをして近づき、一刀\nで命を絶ったという。",
+      "source_sha256": "800b07cd3e6cc3218ce38823952f9f0a58ed7d2516d722b26d0e20c28961a733",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101302,
+        "name": "暗殺者の装飾剣"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a8a89f00f4bd80caf4b8ec41f75276d2a9aece9989bffabdbeb767a789f1b98",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101303",
+      "record_group_key": "ex_equipment_data|4101303",
+      "field_path": "name",
+      "jp": "ゴールデンソーン",
+      "source_sha256": "f2b49f655b6916e4968a1e35e11c3cf963d8ff8eb4b780b383dfa50791ce15f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c936037cdc332d2cfbab9a5871a676145c6a8ccfcbaae54583d01bd9f104e1ae",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101303",
+      "record_group_key": "ex_equipment_data|4101303",
+      "field_path": "description",
+      "jp": "金色の棘を刀身に備えたレイピア。\n聖者が祝福した薔薇を用いて作った\nとされ、あらゆる困難を耐え忍ぶ信\n仰心を持ち主に与えるという。",
+      "source_sha256": "a2972cf751d9322aaa00c596745ac5762a6d3d7e2d7c96c325d51641b04061e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101303,
+        "name": "ゴールデンソーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b981410d5c22cfae337a396d2419df34338d0b9f8687c2a0d2b5fee7d188029",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101351",
+      "record_group_key": "ex_equipment_data|4101351",
+      "field_path": "name",
+      "jp": "【クラン】ホープオブナイト",
+      "source_sha256": "a80600e5a09a733aff6591c1cbca2c92a7199ee8d6c67dabcdb6486e89818b62",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101351
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "248d91e0f0dc8fcac5dcf10b96e47a5da431d37db171c798f6962af4c2952ada",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101351",
+      "record_group_key": "ex_equipment_data|4101351",
+      "field_path": "description",
+      "jp": "虹色に輝く鉱石を、一流の職人が心\n血を注いで鍛え上げた剣。人々の絆\nを鋭さに変え、それを脅かそうとす\nる全てを斬り払う力を持つ。",
+      "source_sha256": "76e4ad6b34dedfbc19601df8bde83faf810219fc4439eb788e37df013925df7f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101351,
+        "name": "【クラン】ホープオブナイト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9e5d6253f0ed7a07d243fd98baa1aa891ddbef9d283a8d51f7b170b78e3d34b",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101401",
+      "record_group_key": "ex_equipment_data|4101401",
+      "field_path": "name",
+      "jp": "ソードオブエレメント",
+      "source_sha256": "e7b5ba53f697269752a9fa0b2e6c0b22e9e146a2ff4adc60fef18845222afd8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b068a54075dc46c7ac20174f2bb55325361682c8b3025dc1d15d5f63a04cd4b3",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101401",
+      "record_group_key": "ex_equipment_data|4101401",
+      "field_path": "description",
+      "jp": "伝承に謳われる精霊の加護を宿した\n霊剣。風の元素をまとうその刃は\nあらゆる鎧を両断し、使い手に\n勝利をもたらしたという。",
+      "source_sha256": "ce32b88291a832bddfdf246e154dcf30ad2710a95baa556dd20a1bbdfdcdbea8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101401,
+        "name": "ソードオブエレメント"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ba7cdccdf67a4f996104e9fa5d897ac5d03f9396cb246f8cdf6361ea0fceb7f",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101402",
+      "record_group_key": "ex_equipment_data|4101402",
+      "field_path": "name",
+      "jp": "スコフニュング",
+      "source_sha256": "c67c844f5c39e084c4e2aeb5a021273c6b9b006debcc8014433583095d71f06f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101402
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d458404cd23bff987515bce9bc331de19253b39378bc7eda3422a38879426d13",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101402",
+      "record_group_key": "ex_equipment_data|4101402",
+      "field_path": "description",
+      "jp": "苦しみ嘆く人々のため悪を斬る心と\n呼応し真なる姿を解放した剣。絶望\nに沈みゆく人々の心を掬い、邪悪の\n心を持つ存在を滅し、安寧を齎す。",
+      "source_sha256": "eae0cb64c6b2b687bda1025b5651080617954a7a65ba19fb2f657f75e53c7657",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101402,
+        "name": "スコフニュング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d842986156e99db7a5cfbf857c744099c34bd4cb9d560d87f03820a84055366",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101403",
+      "record_group_key": "ex_equipment_data|4101403",
+      "field_path": "name",
+      "jp": "量産型ヤマトの蛇腹剣",
+      "source_sha256": "084922ebebf669188bccd86a0c066678e4ca2d1cb512c5f2e9c89092a8934e04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b85d2aae91bd5e3f2a7e567639d3ac4729d527f377d50a1a901eb77d08afbd4",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101403",
+      "record_group_key": "ex_equipment_data|4101403",
+      "field_path": "description",
+      "jp": "ヤマト御用達のスネークソード…の\n複製品。折れた剣を直すついでに\nフブキが伸縮機構を追加。鞭の如く\n扱えるが、自傷には注意が必要。",
+      "source_sha256": "bcba295df1e070541de033b0357437226bf1021f14adc510b5ed350d41a8dc20",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101403,
+        "name": "量産型ヤマトの蛇腹剣"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76c2cf08b4e81fdc3710057f464d8c136b93b67401460c23d350e8d94085378b",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101404",
+      "record_group_key": "ex_equipment_data|4101404",
+      "field_path": "name",
+      "jp": "とある騎士の愛用バット",
+      "source_sha256": "e60abd075dbf7dc0f644526aed043779abe197781ea39116a3e3074ac267bd6f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101404
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee164bccbdff06f2f3355b835bf3c0a77210cadbc9409a3b4590bff7e9861a1c",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101404",
+      "record_group_key": "ex_equipment_data|4101404",
+      "field_path": "description",
+      "jp": "ビーチベースボールに明け暮れた\nあの夏の思い出のバット。汗と涙が\n染み込んだ猛特訓の日々が力となり\n奇蹟のホームランを夏空に放つ。",
+      "source_sha256": "70c37862e36c769638da875d351bd4cd5a2e138688edda86c5cd078ff3606648",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101404,
+        "name": "とある騎士の愛用バット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d19bc4b9fc8bec5e77d48c24232ccaa47ee273716142df6b860ce2ccc8db775",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101501",
+      "record_group_key": "ex_equipment_data|4101501",
+      "field_path": "name",
+      "jp": "残燭の刃リジル・レギオン",
+      "source_sha256": "03cb2aa148cd4c7f687d53e2b843f85d90d8b31d9e6d43928da446970d2ef3e6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f383d02071594095c79b6a6df77af47ee5a215a82c3bcd66da8c10f1d271219",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101501",
+      "record_group_key": "ex_equipment_data|4101501",
+      "field_path": "description",
+      "jp": "気高き竜戦士の残火を越えた勇者に\n託された剣。消えることなき誇りは\n邪気を払う翼となり、蒼き魂を受け\n継ぐ真なる勇者の礎となるだろう。",
+      "source_sha256": "265b228652d12a8ff91e3fe0764aa62400aa5201f127b5ea33702e2197909015",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101501,
+        "name": "残燭の刃リジル・レギオン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8f570563e0f7adb6099bfd9bef50c832d912afa41c2ca8fa10277d4887d1b6f0",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101502",
+      "record_group_key": "ex_equipment_data|4101502",
+      "field_path": "name",
+      "jp": "アルベドの剣",
+      "source_sha256": "6167dbd771c6165f200b55a54cb9e2aa86680f0b953a474a0068eff71617dd7f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101502
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63d81ac3bfca9e910ac92c12bfeac66d1c16e4d23221d2726fe2771d6db75b09",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101502",
+      "record_group_key": "ex_equipment_data|4101502",
+      "field_path": "description",
+      "jp": "ルイズマリーがアルケス錬金堂の\n秘術の粋を凝らして生み出した無垢\nなる剣。如何なる物質へも変性可能\nな無限の可能性を秘めている。",
+      "source_sha256": "4b00834a5dadf470fe869a528d32f5891c29684402aee4f14e65be1fe60b6ce0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101502,
+        "name": "アルベドの剣"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ea8fa7340c1d79325089dc65d97cdcc70d8895555f2bebcfb8c8dce779e19a9",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101511",
+      "record_group_key": "ex_equipment_data|4101511",
+      "field_path": "name",
+      "jp": "オーバー・ザ・ムーン",
+      "source_sha256": "373c86c8d085063fa294415feb3dd1b0358550c3489c26b30943ebeb4fa9282f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101511
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ec3a27898e87c64d3b114a8349544588b73d0300221b357db82dd9241be8d4d",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4101511",
+      "record_group_key": "ex_equipment_data|4101511",
+      "field_path": "description",
+      "jp": "己を越え魔力満ちる月の塔を制覇し\nた真の英雄に相応しき剣。超負荷の\n力を宿した一閃は仲間たちとの絆の\n証となり未来を切り開く。",
+      "source_sha256": "f5247188a5fdadf95d3955236056afb8e54f3c1fb15beef752ce69f0b24701db",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4101511,
+        "name": "オーバー・ザ・ムーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

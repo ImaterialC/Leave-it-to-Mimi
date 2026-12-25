@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kyaru_(Overload)_121101_p01_g0003_07c7b948687e",
+  "generation_id": "g0003",
+  "binding_sha256": "07c7b948687ebfc722808994b21cda2e89725efdf4007bd5c974bdee5df8c070",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 121101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "fd4302e9286428655cc448c676928e08a0a1fe2041cf9b2797419125831dc6fa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1211001",
+      "record_group_key": "skill_data|skill_id=1211001",
+      "field_path": "name",
+      "jp": "オーバーロードバースト",
+      "source_sha256": "31ed75f4c0e4addb402142125e369dab8778d5e8dd1dd4ad67c4de1128b27c5d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1211001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キャル（オーバーロード）",
+        "unit_name_en": "Kyaru (Overload)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "58b6bd3b1ff78bff0fe12478cf423c2861827fa269123000ff82c0cfe700d177",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1211001",
+      "record_group_key": "skill_data|skill_id=1211001",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与え、恐慌状態にする。このスキルによるダメージでは敵のＴＰは回復しない。発動時既に恐慌状態の敵がいた場合、さらにその敵のＴＰを小ダウンさせる。",
+      "source_sha256": "58530cc68af05d5ab6d7041469746d08d99b2d3ea2e2c11b6ebf5bd7d2035d6f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1211001,
+        "name": "オーバーロードバースト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（オーバーロード）",
+        "unit_name_en": "Kyaru (Overload)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b23e682b6a9bda980cc4062aebcb3f064fc26c111c9c84a01b1b4d617b4dd1e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1211002",
+      "record_group_key": "skill_data|skill_id=1211002",
+      "field_path": "name",
+      "jp": "ダークボルテックス",
+      "source_sha256": "738f9ce7f7e64894937a01a8a0e115b1f8b559ae5685eceadcc593bd863d9763",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1211002,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "キャル（オーバーロード）",
+        "unit_name_en": "Kyaru (Overload)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ddb7218b3d3e132ffe2ba829d6a26f26490048e377b9ddafe62d3d6212f685fb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1211002",
+      "record_group_key": "skill_data|skill_id=1211002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法中ダメージを与え、ＴＰを小ダウンさせる。",
+      "source_sha256": "4a97dce706386009ddaef53d1ba1ef7d178ce7071e66551a450a40a5c2deced0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1211002,
+        "name": "ダークボルテックス",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（オーバーロード）",
+        "unit_name_en": "Kyaru (Overload)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bceb0664ca59d72256fe87f5a7d875d7e4d7bfc2bfa4004e03ca33996e408b1f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1211003",
+      "record_group_key": "skill_data|skill_id=1211003",
+      "field_path": "name",
+      "jp": "デッドエンドカース",
+      "source_sha256": "7329cfa4ef17af2a19aadf896abf33eea1076ded634ef143a637a4a4e040f688",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1211003,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "キャル（オーバーロード）",
+        "unit_name_en": "Kyaru (Overload)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "314eb9646af76fcf0283b10d3a0c903da9d79dd1f9b0e31e72b67a0c71002a3b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1211003",
+      "record_group_key": "skill_data|skill_id=1211003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法小ダメージを与え、麻痺状態にする。",
+      "source_sha256": "1d873c7c340bf6e3bf18301df2799042ecbb015da3e2befe5e2c18b63f2e3a9a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1211003,
+        "name": "デッドエンドカース",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（オーバーロード）",
+        "unit_name_en": "Kyaru (Overload)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a93a4a05efc85a2934e18fbcf8092d8b32a4b4ef8cf69cb7753473751a5c6487",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1211012",
+      "record_group_key": "skill_data|skill_id=1211012",
+      "field_path": "name",
+      "jp": "ダークボルテックス+",
+      "source_sha256": "55317517bbc52a662a8053ceb3c935302ad75fdb77073edc85cb3221aff992c5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1211012,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "キャル（オーバーロード）",
+        "unit_name_en": "Kyaru (Overload)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a1fad083531823a4530ff5c7c2a3da65e5231b2db4d36f9050c71674343b2185",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1211012",
+      "record_group_key": "skill_data|skill_id=1211012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、ＴＰを中ダウンさせる。対象が恐慌状態の場合、さらに追加でＴＰを中ダウンさせる。",
+      "source_sha256": "256c131e953644654a682577ab6274ef4e19683cffc111ebe7cd43777b6743c6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1211012,
+        "name": "ダークボルテックス+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（オーバーロード）",
+        "unit_name_en": "Kyaru (Overload)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "75bcf0fbf66ca34f7c9ba9d7304e15d7d6a99eb1f1ef9346c7e41b5da6a1dc5d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1211501",
+      "record_group_key": "skill_data|skill_id=1211501",
+      "field_path": "name",
+      "jp": "ダークアブソリュート",
+      "source_sha256": "928fba6410088a3377ca2921a280fbef657a9c39e96506184fb8b98f4869a986",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1211501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キャル（オーバーロード）",
+        "unit_name_en": "Kyaru (Overload)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f0a79e10289862d750dd59618e53637674d3dd296e3ee8fa2a6c56739b1f4f93",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1211511",
+      "record_group_key": "skill_data|skill_id=1211511",
+      "field_path": "name",
+      "jp": "ダークアブソリュート+",
+      "source_sha256": "a212ae72df6ab246c091ddc74c688bcf96e2d6c4b5f946392d2d9a6977148110",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1211511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キャル（オーバーロード）",
+        "unit_name_en": "Kyaru (Overload)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

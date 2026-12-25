@@ -1,0 +1,440 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p82_g0003_1306f481d33a",
+  "generation_id": "g0003",
+  "binding_sha256": "1306f481d33ae1ef64f8c5a3d0a8ef479178e6ac15014c58f51bf089a0b6a275",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a16ca07135fb5b0e2845676b0b7c09988353baceb4e377a3b5db2c8957bd935c",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410031001",
+      "record_group_key": "enemy_comment_override|410031001",
+      "field_path": "comment",
+      "jp": "【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n・ＴＰ増加不可無視\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ\n・対象が行動不能状態：魔法追加ダメージ\n・対象が行動不能状態：ＴＰダウン\n【スキル１】\n・前方範囲に魔法割合ダメージ\n【スキル２】\n・残りＨＰ割合が最も低い敵１体に束縛\n　（挑発／召喚体無視）\n・対象のＨＰ70％未満：対象周囲に束縛\n【スキル３】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ\n・敵全体に束縛\n・対象のＨＰ70％未満：束縛時間アップ\n【スキル４】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ \n・敵全体にＨＰ回復量ダウン（必中）\n・敵全体にＨＰ吸収ダウン（必中）\n・敵全体に物理／魔法クリダメダウン（必中） ",
+      "source_sha256": "543fb6ee8c5ccd4479675ad4a15b3553ea4d4bcc91c40d7acaf8036014a4fcff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410031001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "684c94324c1b52cb42f3cf8f3c6c440a9c32b266d84f51484f8c992c0d06068f",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410040101",
+      "record_group_key": "enemy_comment_override|410040101",
+      "field_path": "comment",
+      "jp": "【魔法】武具に取り憑き、手足のように操る魔物。\n堅牢な装甲と巨大な魔剣で冒険者を苦しめる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・前から敵１体にスタン（必中）\n・自身に魔法攻撃力アップ\n・自身に物理防御力アップ\n【スキル１】\n・前から敵１体に魔法ダメージ\n・前から敵１体にスタン（必中）\n・前から敵１体にＨＰ回復量ダウン（必中）",
+      "source_sha256": "0af095cfc6e16460b4320b9b32d2c7fd2f1d686f6a78ca526892691dd8085862",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6941bfbca9157974db703e7234d8cf5b3e6664863011c48cb8d881c76b4bd882",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410040201",
+      "record_group_key": "enemy_comment_override|410040201",
+      "field_path": "comment",
+      "jp": "【魔法】死してなお強敵を求め続けるタフガイ。\n生前の腕力と死後の霊力を駆使し相手を圧倒する。\n\n【特殊効果】\n・飛行効果無視\n・自身への継続ダメージ量アップ\n・自身の弱体効果数が多いほど：自身の被ダメー\n　ジアップ\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n・敵全体に魔法割合ダメージ\n・自身の魔法攻撃力が高いほど：ダメージアップ\n【スキル１】\n・自身に物理／魔法攻撃力アップ\n・自身が継続ダメージ状態ではない：自身に\n　物理／魔法防御力アップ\n【通常攻撃】\n・前から敵１体に物理／魔法ダメージ\n【部位ブレイク効果】\n・部位１ブレイク：物理／魔法攻撃力ダウン\n・部位２ブレイク：物理／魔法攻撃力ダウン\n・部位３ブレイク：物理／魔法攻撃力ダウン",
+      "source_sha256": "c2931049ac44685eb14b521b24d20fe7cd6d30c6ff3d5815782cc6479a84f5c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4a65a970903c4ff44822e14fb7ccd8bcd63f9f76974890fa13bac26980332ad",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=410040201",
+      "record_group_key": "enemy_m_parts|410040201",
+      "field_path": "name",
+      "jp": "タフガイスト_チャレンジクエスト",
+      "source_sha256": "2fdd0de71a9d462d709d03b069c47633b71a27b0b10576dd4f3028444e095e23",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ecd1dd1cf9884533af2fd4d2e169e92ea57513c2f353d61d6dd97cf2fb71e8e8",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410040301",
+      "record_group_key": "enemy_comment_override|410040301",
+      "field_path": "comment",
+      "jp": "【物理】砂地にのさばる獰猛な大怪鳥。紫電を\n纏い嵐を巻き起こすさまは、天災と恐れられる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に魔法防御力ダウン（必中）\n【スキル１】\n・前から敵２体に物理ダメージ\n・前から敵２体にスタン（必中）\n【スキル２】\n・前から敵２体に物理ダメージ\n・前から敵２体に物理防御力ダウン（必中）",
+      "source_sha256": "0ac046565a3f2d3e679558be5ce893eca007cf4b408847d708b16b11406f4254",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e1d319fcf335794e8e4ba1c8bec14e8ebb58eefd11b9be7a7b0d432eda3c5b43",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410040401",
+      "record_group_key": "enemy_comment_override|410040401",
+      "field_path": "comment",
+      "jp": "【物理】人竜一体となって戦うゴブリン騎手。\n敏速に空を駆け巡り、地上の敵に襲いかかる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・後ろから敵３体に物理ダメージ\n・後ろから敵３体にスタン（必中）\n【スキル１】\n・後ろから敵２体に物理ダメージ\n・後ろから敵２体に物理防御力ダウン（必中）\n・後ろから敵２体にＴＰダウン（必中）\n・後ろから敵２体にＴＰ上昇ダウン（必中）\n【通常攻撃】\n・後ろから敵１体に物理ダメージ（挑発無視）",
+      "source_sha256": "3aef99bef2e1e4434d54a14c7e18d83938ff0b4c7389d41ecb7a8bef808f3b7c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6eedc02240759a0186f9264bd376c5e5c9e7b763b89dcd4c0d90e7aa3b9be52",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=410040401",
+      "record_group_key": "enemy_m_parts|410040401",
+      "field_path": "name",
+      "jp": "ゴブリンライダー_チャレンジクエスト",
+      "source_sha256": "fdaef4fe62bae3f3018a8b1cab75960cfa5025bfac7ff0db4c9252382f1c87c8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e8b0328fbf299a4a14ad6c15cb4c66cd5042b6524ff3a67d5fee217d5ebf1e96",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410040501",
+      "record_group_key": "enemy_comment_override|410040501",
+      "field_path": "comment",
+      "jp": "【物理】戦空を駆け舞う、天上の戦乙女。\n目にも留まらぬ連射で、敵の進行を射止める。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前方範囲の敵４体に物理ダメージ\n・前方範囲の敵４体にＴＰダウン（必中）\n・前方範囲の敵４体にＴＰ上昇ダウン（必中）\n・前方範囲の敵４体に行動速度ダウン（必中）\n【スキル１】\n・前から敵４体に物理ダメージ\n・前から敵４体に物理／魔法攻撃力ダウン（必\n　中）\n・自身に行動速度アップ",
+      "source_sha256": "974aa640f2cfca5b40b2f589e9bd4744a06196baec04e4c496859b85db8c4484",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aed4a23d47cae33972cf6fc20443e61c42caee1ee948aba6d9ab37aaf3e1e485",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410040601",
+      "record_group_key": "enemy_comment_override|410040601",
+      "field_path": "comment",
+      "jp": "【物理】甲羅に大樹が根ざすほどの老大な陸ガメ。\n敵の攻撃を耐え続け、憤怒の反撃を見舞う。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に物理／魔法クリダメダウン（必中）\n【スキル１】\n・自身に物理／魔法防御力アップ\n・敵全体に物理固定ダメージ（飛行効果無視）\n・自身の物理攻撃力が高いほど：ダメージアップ\n【全ターゲットブレイク時発動】\n・自身に被クリダメアップ\n・自身にブレイク無効",
+      "source_sha256": "349be5c85b5f8efdf0760ba1ee2b1eac8bb556d5075f7bcdc8f545b215ff2135",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dec2329985d58c5ad762b50d74a8fd47ef026b7c00057c2ef762764946b731f1",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410040701",
+      "record_group_key": "enemy_comment_override|410040701",
+      "field_path": "comment",
+      "jp": "【物理】鋭い眼つきで、獲物と波を探し求める海\nのハンター。魔力で無限に生み出す潮水は敵の刃\nと気力を鈍らせる。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に物理割合ダメージ\n・敵の数が少ないほど：ダメージアップ\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体にＴＰダウン（必中）\n・敵の数が少ないほど：ダウン量上昇\n・敵全体にＴＰ上昇ダウン（必中）\n・敵の数が少ないほど：ダウン量上昇\n【スキル２】\n・前から敵２体に物理ダメージ\n・前から敵２体に物理／魔法クリティカルダメー\n　ジダウン（必中）",
+      "source_sha256": "83125bec27a5458745d6e6fc084fff0d09bf308ca7b18fc8c301e643e881251a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca185a029f229601b79e11754c460f87a4a540cd941b694f714226742f3ef3ad",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410040801",
+      "record_group_key": "enemy_comment_override|410040801",
+      "field_path": "comment",
+      "jp": "【魔法】棄てられたモノの怨念より生まれた悪霊。\n怨む者の心臓を狙い定め、呪いの釘を打ち込む。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・敵全体にＨＰ回復量ダウン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に呪い（必中）\n・敵全体に束縛（必中）\n・最もＨＰ割合が低い敵のＨＰ割合が低いほど：\n　束縛時間アップ\n【スキル２】\n・物理か魔法攻撃力が最も高い敵１体に魔法ダ\n　メージ\n・物理か魔法攻撃力が最も高い敵１体に物理／\n　魔法与ダメージダウン、呪詛（必中）",
+      "source_sha256": "4c4653f93c8c9126ac430e2a02ba6d2c6adca7ee81c301f93bccf78041cb9641",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d52a3cfd88fe19de558d1f09785125a729ae54ee07bc64c15a5dc83eba962a0c",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410040901",
+      "record_group_key": "enemy_comment_override|410040901",
+      "field_path": "comment",
+      "jp": "【物理】大地に穿たれし禍穴より現れた、災いを\nもたらす巨竜。放たれる猛炎は万象を焼き尽くし、\n愚かなる冒険者の覚悟を、希望を灰燼へと帰す。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・前から１番目の敵を中心に物理／魔法ダメージ\n　フィールド\n【スキル１】\n・前から敵１体に物理／魔法ダメージ\n【スキル２】\n・敵全体に物理／魔法防御力ダウン\n・敵全体にＨＰ吸収ダウン\n・対象のＨＰが60％未満：物理／魔法攻撃力ダ\n　ウン、重複可能の行動速度ダウン\n【ＨＰ40％以下時発動】\n・自身にＴＰダウンカット\n・自身に物理／魔法攻撃力アップ\n・自身に重複可能の行動速度アップ\n・自身に物理／魔法防御力ダウン",
+      "source_sha256": "70d600c8abd81e9edf6d342d61338f69682403fa3aa25c269ae11c0951c1c5b4",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2655019eb3a46657e4d1fde839c35b5d698675b5cb3d71b6f3c907452ab0237c",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=410040901",
+      "record_group_key": "enemy_m_parts|410040901",
+      "field_path": "name",
+      "jp": "ラストドラゴン_チャレンジクエスト",
+      "source_sha256": "6b267a1bbe18e0f826b2f9fd6c9452cdcbb82559feb67bca42fe594f1ed1d562",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee65487b564eb32566475be4ed968c79c5464f588182aee58e054880f8dd37a1",
+      "source_table": "hunt_enemy_parameter",
+      "record_key": "enemy_id=410040901",
+      "record_group_key": "hunt_enemy_parameter|410040901",
+      "field_path": "name",
+      "jp": "ラストドラゴン",
+      "source_sha256": "f080a49b9d490b8f2a1a85eaf59e4c2163cd7294eeb138b3a39f113ed0c3d78f",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "587c21444dac2447f271dd1f7d48142c45b88e539394d082de9919a73a69cd0f",
+      "source_table": "hunt_enemy_parameter",
+      "record_key": "enemy_id=410040902",
+      "record_group_key": "hunt_enemy_parameter|410040902",
+      "field_path": "name",
+      "jp": "ラストドラゴン部位A",
+      "source_sha256": "ca1dde2675a414fd4e3346c34cb972630fa30fd6e840cdd141d8affc9f2ec961",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040902
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a2e42855e125b899e26131667327c5e5e3d319c4d13a5b87c29713525c4dddff",
+      "source_table": "hunt_enemy_parameter",
+      "record_key": "enemy_id=410040903",
+      "record_group_key": "hunt_enemy_parameter|410040903",
+      "field_path": "name",
+      "jp": "ラストドラゴン部位B",
+      "source_sha256": "3ccf54640c2751f174759e249a8834cdc066dc7df85173d6c3ff5c80b0d33ec2",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410040903
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7846772fa3dfc60a0e9c8679c7768301da995745afac3e6e0afc0bbd910dae74",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410041001",
+      "record_group_key": "enemy_comment_override|410041001",
+      "field_path": "comment",
+      "jp": "【物理】さらなる力を得た牡牛座の魔星獣。\n力の限界を超えた戦斧の一撃が全てを破砕する。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n・敵全体に火傷（必中）\n【スキル１】\n・前から敵１体に物理ダメージ\n・前から敵１体をノックバック（必中）\n・前から敵１体にスタン（必中）\n・自身に物理攻撃力アップ\n・対象のＨＰ割合が低いほど：アップ量上昇\n【スキル２】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法クリティカルダウン（必中）\n・敵全体に麻痺（必中）\n【スキル３】\n・前から敵２体に物理ダメージ（召喚体無視）\n・前から敵２体にスタン（召喚体無視・必中）\n・自身に物理攻撃力アップ\n・対象のＨＰ割合が低いほど：アップ量上昇\n【スキル４】\n・飛行効果無視\n・敵味方全体に物理／魔法攻撃力アップ\n・敵味方全体に物理／魔法防御力ダウン\n・敵味方全体に行動速度アップ\n・自身にＴＰ継続回復",
+      "source_sha256": "e61f16987eca661204a9939599fc93e83e26064e240048d9cf1e4643ef7039d7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410041001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1cc7b85e8890f73f16c6795b70a34d3c2361a93b27bab2882c4f1612aae9c96d",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410050101",
+      "record_group_key": "enemy_comment_override|410050101",
+      "field_path": "comment",
+      "jp": "【物理】ルナの魔力の結晶でその身を覆う巨大\nゴーレム。身に纏う結晶は堅牢な盾であり、全\nてを穿つ矛となる。\n\n【特殊効果】\n・継続ダメージ状態になった時：自身に行動速度\n　ダウン\n【ユニオンバースト】\n・自身にステータスダウン解除\n・自身に物理／魔法防御力アップ\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体にスタン\n【スキル２】\n・前方範囲に物理ダメージ\n・自身にＴＰ回復\n・自身に物理／魔法攻撃力アップ\n【ＨＰ40％以下時発動】\n・自身に物理攻撃力アップ\n・自身に行動速度アップ\n・行動パターン変化",
+      "source_sha256": "fb8497ff64688c37c4757e9fc22eb1bf08ce3dd23f0375a8a8e4647dd899bbd1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410050101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82a163d9e4f027006d66ace2eb393103cce51b86aa865d8a86ec396b0ff4c251",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410050201",
+      "record_group_key": "enemy_comment_override|410050201",
+      "field_path": "comment",
+      "jp": "【物理】過酷な環境で進化したプチグリフォン。\n竜巻で獲物を巻き上げ、空で狩りをする。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から敵５体に魔法ダメージ\n・前から敵５体をノックバック（必中）\n・前から敵５体にスタン（必中）",
+      "source_sha256": "d9ce49e633acae35d65c1a2d24b010cb2f129c4ccf5f16447d9f158ad93555e5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410050201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "614bc4c471afc12a1968ad9fb2e82d153bdde55e830e3d3db77d388b48695b7e",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410050301",
+      "record_group_key": "enemy_comment_override|410050301",
+      "field_path": "comment",
+      "jp": "【魔法】魔力を蓄え雷撃として放電する怪鳥。\n雷雲と共に顕現し、天災の如き雷で敵を葬り去る。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・自身に魔法攻撃力アップ\n・自身に魔法防御力アップ",
+      "source_sha256": "cff240a32af2e23dae98fbfb3d2a7a341745050ac9ec966cd2017375d88307e0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410050301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "295456403548e68c3162738911f5eac71364c8ceb3432b7ae03859ed19edf95a",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410050401",
+      "record_group_key": "enemy_comment_override|410050401",
+      "field_path": "comment",
+      "jp": "【物理】遠吠えで獲物をひるませツメで引き裂く。\n自身の欲望のまま、残虐の限りを尽くす魔狼。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・ランダムな敵３体にステータスアップ解除\n・このスキルの対象に物理ダメージ\n【スキル１】\n・敵全体に物理／魔法攻撃力ダウン\n・自身に行動速度アップ",
+      "source_sha256": "4b7c895d51eb1335d35843bf1f00d8828e37049c3630b8ddb77497741e213d56",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410050401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe1e72be5869470a063ea319c0f7d8282f3bf2c7f92ff81b726e86583a0df331",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410050501",
+      "record_group_key": "enemy_comment_override|410050501",
+      "field_path": "comment",
+      "jp": "【魔法】氷河地帯を支配する厳霜の魔狼。\n冷酷な仔らが標的を貫き、氷爪が獲物を引き裂く。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n・自身への継続ダメージ量アップ\n【ユニオンバースト】\n・前から敵３体に魔法ダメージ（召喚体無視）\n・前から敵３体に凍結（召喚体無視・必中）\n・自身に物理／魔法防御力アップ\n【スキル１】\n・前から敵３体に魔法ダメージ（召喚体無視）\n・前から敵３体に魔法防御力ダウン（召喚体無視・\n　必中）",
+      "source_sha256": "5f88b129578693f6298b30561ae0699e5d3a7bc3f0f9bdf90a09acd7a7c1efee",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410050501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a1f75bc45e58dea8181b35b2a8beb29c5e525131a5da51512d5c9935d216388a",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410050601",
+      "record_group_key": "enemy_comment_override|410050601",
+      "field_path": "comment",
+      "jp": "【物理】強者の魂を幽鬼とし従える、冥府の高官。\n亡者の念が刃に絡みつき、動きを鈍らせる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前から１番目の敵と周囲に魔法割合ダメージ\n・自身の魔法攻撃力が高いほど：ダメージアップ\n・前から１番目の敵と周囲に最大ＨＰダウン\n　（必中）\n・与えた総ダメージが高いほど：ＨＰダウン量\n　上昇\n【スキル１】\n・前から１番目の敵と周囲に呪い（ＴＰ回復不可）\n・自身の魔法攻撃力が高いほど：ダメージアップ\n・前から１番目の敵と周囲にＨＰ回復量ダウン\n・前から１番目の敵と周囲にＨＰ吸収ダウン\n【通常攻撃】\n・前から敵１体に魔法割合ダメージ\n・自身の魔法攻撃力が高いほど：ダメージアップ",
+      "source_sha256": "163d4b984de0c49119221267efad6eeb364dfb18b11dff350807ccee62bdc933",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410050601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

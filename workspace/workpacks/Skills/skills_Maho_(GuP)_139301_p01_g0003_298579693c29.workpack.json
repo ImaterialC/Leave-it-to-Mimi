@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Maho_(GuP)_139301_p01_g0003_298579693c29",
+  "generation_id": "g0003",
+  "binding_sha256": "298579693c293a9c8d3c53241c7a53439d9da0737ce380d7f285fe2a0e76ae1d",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 139301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "95839f3efa774cb68a6d6bdedd623b5a951d1dfd2a2c4218f464960b564b41e9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1393001",
+      "record_group_key": "skill_data|skill_id=1393001",
+      "field_path": "name",
+      "jp": "ブリッツクリーク",
+      "source_sha256": "e822d6a2d495a4eef804752975b8cfe89bc582d8335fe87d4482dc424b26fc72",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1393001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マホ（ガルパン）",
+        "unit_name_en": "Maho (GuP)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68e7e77e60b2d8c56b09dfc7c5263183b5c0a42cb8f8d6b8be4bf8ea73cf89d8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1393001",
+      "record_group_key": "skill_data|skill_id=1393001",
+      "field_path": "description",
+      "jp": "最も物理防御力が低い敵に物理特大ダメージを与え、その敵を中心とした範囲内の敵に最大ＨＰに応じて最大200万の物理割合ダメージを与える。この攻撃は必ず命中する。【榴弾】付与中、【榴弾】を１個消費し、さらに最も物理防御力が低い敵を中心とした範囲内の敵を火傷状態にするフィールドを展開する。",
+      "source_sha256": "80095137a489f7d76235c85cb20b76fcf1bc869f13ffcf47d847e45a0749c317",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1393001,
+        "name": "ブリッツクリーク",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（ガルパン）",
+        "unit_name_en": "Maho (GuP)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d19b4ac97b11546a6720857f580f1f2d7b38ccfab4c5062168512053f07095c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1393002",
+      "record_group_key": "skill_data|skill_id=1393002",
+      "field_path": "name",
+      "jp": "シュプレンググラナーテ",
+      "source_sha256": "045fdd39481a195191910c238ee832c08411feefeea12d76085c637a1d46e911",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1393002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "マホ（ガルパン）",
+        "unit_name_en": "Maho (GuP)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "653b6f54065657d2c55731eaffd26a61a43157c7905e1c8955c0d426373d4d95",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1393002",
+      "record_group_key": "skill_data|skill_id=1393002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを２回与え、物理防御力を小ダウンさせる。対象が火傷状態の場合、ダメージが増加し、さらに追加でその敵の最大ＨＰに応じて最大100万の物理割合ダメージを与える。",
+      "source_sha256": "34c9af291c3bea8d728ea6f17a4f9041fe1679a0a8773e27d0cdc233d669ad47",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1393002,
+        "name": "シュプレンググラナーテ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（ガルパン）",
+        "unit_name_en": "Maho (GuP)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d828b9a41cd723b6ccd2215dc6fcc56fa95de7c0d7af5ba0c95fb58b44e4e2d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1393003",
+      "record_group_key": "skill_data|skill_id=1393003",
+      "field_path": "name",
+      "jp": "アイゼンヘルツ",
+      "source_sha256": "739021b4db19a960720d39012008de293db7bc4055e17b39b9cc85b15452b7aa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1393003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "マホ（ガルパン）",
+        "unit_name_en": "Maho (GuP)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d264614a62d854a78161c98a63e7bc45ab62d2f83e3656afa5330658de3c8d0c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1393003",
+      "record_group_key": "skill_data|skill_id=1393003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップし、【榴弾】（上限１）を１個付与し、一定時間物理回避状態にする。自分のＴＰを特大回復する。",
+      "source_sha256": "191d63f373889a96c0cad6f9989bd2e849081c9cd4ed159231ddb711fad2d38b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1393003,
+        "name": "アイゼンヘルツ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（ガルパン）",
+        "unit_name_en": "Maho (GuP)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a8d267eda84b4acaee499ffc6ed2521a820bf3032cf5ea1c1c19ba4727c9ef4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1393501",
+      "record_group_key": "skill_data|skill_id=1393501",
+      "field_path": "name",
+      "jp": "ゲーゲンシュラーク",
+      "source_sha256": "914ac70db09b316725112d9271b51b3243334765552e04eaebc1192aae98a88e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1393501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マホ（ガルパン）",
+        "unit_name_en": "Maho (GuP)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6613f3453b455066d2ee3758f611d9c1c126aa5e7f8d994337706f3e00aab50",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1393511",
+      "record_group_key": "skill_data|skill_id=1393511",
+      "field_path": "name",
+      "jp": "ゲーゲンシュラーク+",
+      "source_sha256": "c0b0675d6722881990a8f337be74c0b25b053b37e35e12182836ba9f916fb8d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1393511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マホ（ガルパン）",
+        "unit_name_en": "Maho (GuP)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

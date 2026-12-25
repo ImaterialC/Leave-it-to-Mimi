@@ -1,0 +1,336 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Homare_106701_p01_g0001_43a32c755c2d",
+  "generation_id": "g0001",
+  "binding_sha256": "43a32c755c2dbecbe866c365d704c19550f1c5bfad98e57eb06445bd598ad200",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 106701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "20831d931da96b3f9c1cbd93d0a70d51e7393dfb94f075edb5b164b7f5da0f38",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1067001",
+      "record_group_key": "skill_data|skill_id=1067001",
+      "field_path": "name",
+      "jp": "ドラゴンズドゥーム",
+      "source_sha256": "b5699748339a782a9e916b37d6f39adcd7f52cdd067d5f8c232a76d93b279c4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1067001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ホマレ",
+        "unit_name_en": "Homare",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d945c23c0c645b825f42e7dd4979eb6660d42220879084cce7a532048d05d52",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1067001",
+      "record_group_key": "skill_data|skill_id=1067001",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与える。最も魔法攻撃力が高い敵が龍眼状態の場合、その敵に魔法特大ダメージを与え、魔法防御力を中ダウンさせる。",
+      "source_sha256": "a63d2f113db4918c17100fe9a09439548b513c8beddeee4fbdab2ba4d982e0d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1067001,
+        "name": "ドラゴンズドゥーム",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホマレ",
+        "unit_name_en": "Homare",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8187083d46fdd8bdddaece75cba34429be6dfafc88fdf0a777fdef7877db90a6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1067002",
+      "record_group_key": "skill_data|skill_id=1067002",
+      "field_path": "name",
+      "jp": "マインドクラック",
+      "source_sha256": "934a0758571982d0759e344a57a62552a49424a2236b4d9bfd9a1e1625d0c21d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1067002,
+        "skill_type": 1,
+        "skill_cast_time": 1.09,
+        "unit_name_jp": "ホマレ",
+        "unit_name_en": "Homare",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2ff619fbdfd752b2a8bd62f3dcb743e9d248735746fbcc5b0378640d25f0ac1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1067002",
+      "record_group_key": "skill_data|skill_id=1067002",
+      "field_path": "description",
+      "jp": "龍眼状態の敵の魔法防御力を中ダウンさせる。龍眼状態の敵がいない場合、最も魔法攻撃力が高い敵を龍眼状態にし、受ける魔法ダメージを小アップさせる。",
+      "source_sha256": "664e270ddf32f16764cae70742d34244c489f3c72dadbd5af3aeb07d29c208c7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1067002,
+        "name": "マインドクラック",
+        "skill_type": 1,
+        "skill_cast_time": 1.09,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホマレ",
+        "unit_name_en": "Homare",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "773d73f76cfd2a42b7ebc76c2cc1e7991d196a0989bc1fd03fbb791ced92ca83",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1067003",
+      "record_group_key": "skill_data|skill_id=1067003",
+      "field_path": "name",
+      "jp": "エクスプロイトフレイム",
+      "source_sha256": "5d3f5986ea2b4d18ac283e70777ab2704e0d7f14369ea910458bcaabb6768d30",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1067003,
+        "skill_type": 1,
+        "skill_cast_time": 1.09,
+        "unit_name_jp": "ホマレ",
+        "unit_name_en": "Homare",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45dea15b44c05a6e0d513074f9d537569b1d9c6b1cd9ce5d03ccb4f555f3b6fa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1067003",
+      "record_group_key": "skill_data|skill_id=1067003",
+      "field_path": "description",
+      "jp": "龍眼状態の敵に魔法中ダメージを与え、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。自分のＴＰを小回復する。",
+      "source_sha256": "96afb692a324b408830fda24d32c4c5cacb5db3b7195d59c6afee24d13388f6b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1067003,
+        "name": "エクスプロイトフレイム",
+        "skill_type": 1,
+        "skill_cast_time": 1.09,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホマレ",
+        "unit_name_en": "Homare",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e249ee6b2f211517227e0bce21d30a76998b2b8aa42a5c49ad55f0b2b31b681",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1067012",
+      "record_group_key": "skill_data|skill_id=1067012",
+      "field_path": "name",
+      "jp": "マインドクラック+",
+      "source_sha256": "07e66dd31aefa39d6968f3538e770299e91631b2e12873b112ddb7b4d9d24a39",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1067012,
+        "skill_type": 1,
+        "skill_cast_time": 1.09,
+        "unit_name_jp": "ホマレ",
+        "unit_name_en": "Homare",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1771dd17ac2473ce60eeb512aedb470e98382e8f55a0ad7cf6da3550c8500a38",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1067012",
+      "record_group_key": "skill_data|skill_id=1067012",
+      "field_path": "description",
+      "jp": "龍眼状態の敵がいる場合、龍眼状態でない敵を龍眼状態にし、受ける魔法ダメージを小アップ、龍眼状態の敵の魔法防御力を中ダウンさせ、魔法中ダメージを与え、自分を【臥竜覚醒】状態にする。【臥竜覚醒】状態中のＵＢは敵全体に最大ＨＰの20％、最大200万の魔法割合ダメージを追加で与えるようになる。龍眼状態の敵の数に応じて、与えるダメージの割合は最大100％まで増加する。龍眼状態の敵がいない場合、最も魔法攻撃力が高い敵を龍眼状態にし、受ける魔法ダメージを小アップさせる。",
+      "source_sha256": "10093d32fab28251eb17059ee0187648783b1ab7768c41f17c828ad865a0bac4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1067012,
+        "name": "マインドクラック+",
+        "skill_type": 1,
+        "skill_cast_time": 1.09,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホマレ",
+        "unit_name_en": "Homare",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b18462222aced3783839b75795d615e393f36f4abb11f1f7713168917aac91a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1067101",
+      "record_group_key": "skill_data|skill_id=1067101",
+      "field_path": "name",
+      "jp": "龍眼",
+      "source_sha256": "8132a78153294f0a8bd1e81d6fa9ebf0ded629f921a062fc25bdfd8a44d7dac6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1067101,
+        "skill_type": 1,
+        "skill_cast_time": 0.93,
+        "unit_name_jp": "ホマレ",
+        "unit_name_en": "Homare",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf81d05df4cbec5ccff109e302e4798e18ca3b58ddc67eb366c7cbaaff46c0a2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1067101",
+      "record_group_key": "skill_data|skill_id=1067101",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い敵を龍眼状態にし、受ける魔法ダメージを小アップさせる。",
+      "source_sha256": "6bd7bbd49ea8a9876e9d457db99dd61148f06d4ba74b12bbc99e62724deea24a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1067101,
+        "name": "龍眼",
+        "skill_type": 1,
+        "skill_cast_time": 0.93,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホマレ",
+        "unit_name_en": "Homare",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0bcbe2a3497c68ee34f35c1aaa099404274f0124f00293dea34831be3c1db2ea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1067501",
+      "record_group_key": "skill_data|skill_id=1067501",
+      "field_path": "name",
+      "jp": "クロージングアイズ",
+      "source_sha256": "f6b8a3b6b6abe7c8732dc88770cb71ddbe73382fa2cb9ce8ca1c0338b8de70ea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1067501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ホマレ",
+        "unit_name_en": "Homare",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db3914c7a429adaa69af65d1ce5387fb76ceea0aa7e51ac0fae7dd801e59b6f8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1067511",
+      "record_group_key": "skill_data|skill_id=1067511",
+      "field_path": "name",
+      "jp": "クロージングアイズ+",
+      "source_sha256": "261876c357cc0ccc7e2b6682dc135ec9659d7b8f05a02b607203b8e5537350e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1067511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ホマレ",
+        "unit_name_en": "Homare",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

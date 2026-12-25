@@ -1,0 +1,289 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Yui_100201_p01_g0001_1b4e73d1867c",
+  "generation_id": "g0001",
+  "binding_sha256": "1b4e73d1867c4e0d75e4de9edcb6b15c2532829e102e614840a49c63f4ebe3a0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 100201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "697b12fc76d701ea240ec6ce1f51bda1199c02635aba1e4e2411ba7f7d1a315e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1002001",
+      "record_group_key": "skill_data|skill_id=1002001",
+      "field_path": "description",
+      "jp": "味方全体のＨＰを中回復させる。",
+      "source_sha256": "c8d7e8c5f9d0903eef48fc7662b6e3bece1f3ec6f9708b6c9f1f4ceafb34bb9b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1002001,
+        "name": "ヒールオール",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ",
+        "unit_name_en": "Yui",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Group Heal"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "727d81ba796b009ab8c988e3a0521eadba0573f2aec5e7acbf01acd20c78905a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1002002",
+      "record_group_key": "skill_data|skill_id=1002002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与える。",
+      "source_sha256": "57b7837f2a2c113b20eb0bb8376b7d6a8678d5a3cf308224259cf57c788f35bb",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1002002,
+        "name": "フラワーショット",
+        "skill_type": 1,
+        "skill_cast_time": 1.6,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ",
+        "unit_name_en": "Yui",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Blooming Blast"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d10795446e20d6906ed1c588682ca6ebc4075d131f54f37ae9ccc805fc0af22d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1002003",
+      "record_group_key": "skill_data|skill_id=1002003",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法防御力を小アップさせ、物理無効バリアを展開する。発動時既に自分にバリア展開中の場合、さらに味方全体のＴＰを小回復させる。",
+      "source_sha256": "272f9f6199a74d908159b095489850fdaa1a3582d1b175b88901eda2491664ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1002003,
+        "name": "フローラルシールド",
+        "skill_type": 1,
+        "skill_cast_time": 1.46,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ",
+        "unit_name_en": "Yui",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Flower Guard"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "597adbdbee5d0d5d5aa7eff27b440ce0abe4b243af46dc9cec772bd15d4e4a2b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1002011",
+      "record_group_key": "skill_data|skill_id=1002011",
+      "field_path": "description",
+      "jp": "味方全体のＨＰを中回復、物理・魔法防御力を大アップ、魔法クリティカルダメージを小アップさせ、物理吸収バリアを展開し、行動速度を大アップさせる。発動時既に自分にバリア展開中の場合、さらに味方全体に魔法無効バリア、物理/魔法無効バリアを展開する。",
+      "source_sha256": "fef73aecb9d70f3977822aec1764725b6871cce5f13d584401817b0fa450eec7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1002011,
+        "name": "フラワリングヒール",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ",
+        "unit_name_en": "Yui",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "name": "Flowering Heal"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c563eaed5619421052b12d0b7a91920bb74c81bd862bb4333a9c3235e749d02a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1002012",
+      "record_group_key": "skill_data|skill_id=1002012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与え、物理攻撃力を中ダウンさせる。",
+      "source_sha256": "633b425e154efd2132a2b0d76443dc9d9481870afe0e2d2b82a24821ccdd4ec0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1002012,
+        "name": "フラワーショット+",
+        "skill_type": 1,
+        "skill_cast_time": 1.6,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ",
+        "unit_name_en": "Yui",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Blooming Blast+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a66f5758e1b5169d0267f78a6e9bb94c1c96045f4995375a09a500d79b6f71a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1002022",
+      "record_group_key": "skill_data|skill_id=1002022",
+      "field_path": "name",
+      "jp": "フラワーショット++",
+      "source_sha256": "3f42f8f5a217ca057ef6e7fd7b89a002bc8fecb7d31a79c0da1335dc1e97af61",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1002022,
+        "skill_type": 1,
+        "skill_cast_time": 1.6,
+        "unit_name_jp": "ユイ",
+        "unit_name_en": "Yui",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Blooming Blast+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33ae725933fb967c220ad1bc87e1c7215855b7c490f9e9695d677a012eef426c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1002022",
+      "record_group_key": "skill_data|skill_id=1002022",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、物理・魔法攻撃力を大ダウン、魔法防御力を小ダウンさせる。自分にバリア展開中の場合、さらに自分のＴＰを大回復する。",
+      "source_sha256": "82449a4753ae54457d6e0cf2a8a9bbadbd5e2f843f81d56ccdf3bb660866e1c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1002022,
+        "name": "フラワーショット++",
+        "skill_type": 1,
+        "skill_cast_time": 1.6,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ",
+        "unit_name_en": "Yui",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e9b86b1a017506189ebbb31cc730765725578afc3a95e0f86792afff591a6ef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1002501",
+      "record_group_key": "skill_data|skill_id=1002501",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の魔法攻撃力を中アップする。",
+      "source_sha256": "c09e6471d5d43ada7d2f55b30c8262a0c9195de41a5082094585593cb2618ed1",
+      "linked_entry_count": 115,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1002501,
+        "name": "フラワーオーラ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ",
+        "unit_name_en": "Yui",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Floral Aura"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5045b04772a801197ef0224f5009815e927d0363968bfda19233ad317f2a7702",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1002511",
+      "record_group_key": "skill_data|skill_id=1002511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の魔法攻撃力を中アップ、魔法防御力を小アップする。",
+      "source_sha256": "8fa5c4abe522aebc45275131b2aca587dd82941aa1f9e0751f8ef2bed720949e",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1002511,
+        "name": "フラワーオーラ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ",
+        "unit_name_en": "Yui",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Floral Aura+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

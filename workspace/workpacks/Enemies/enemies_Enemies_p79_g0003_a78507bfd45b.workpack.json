@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p79_g0003_a78507bfd45b",
+  "generation_id": "g0003",
+  "binding_sha256": "a78507bfd45b863d672615a9f46809d4efbba25ecd61584b97cda3f02dcd56b8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "02b2edbda960b33ecb87f9064562d5c23cead405292364f37ef0ff2cb6b81917",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401603603",
+      "record_group_key": "enemy_m_parts|401603603",
+      "field_path": "name",
+      "jp": "ライデン 1段階目 シングルモード",
+      "source_sha256": "9efb1e54c3d8c875b6a37276599ad3b02f6ecd1dce283ad5d8c0018149622d52",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401603603
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c388ff5a42c1d9e69742a6b74e7383c4825da837170a047a6e4e78f624dbbad8",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401603703",
+      "record_group_key": "enemy_m_parts|401603703",
+      "field_path": "name",
+      "jp": "ライデン 2段階目 シングルモード",
+      "source_sha256": "ab907c9a3fbcc8da16553e5e9637a418778a55ae86c75553ecf0b58fe565369b",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401603703
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5128d16f871f88a265a71fb3ba8ba29d0658c99e9bab470654f54eac2b0af60c",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401603803",
+      "record_group_key": "enemy_m_parts|401603803",
+      "field_path": "name",
+      "jp": "ライデン 3段階目 シングルモード",
+      "source_sha256": "49ab4540457b3f4729c790cf47ec5d2d3957b27b54be29365432077cb3f3c77e",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401603803
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f9949e313bc385003ffa77d044a8d867b12f1a184b5e74b3815f5e0d5ba457f",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401606104",
+      "record_group_key": "enemy_m_parts|401606104",
+      "field_path": "name",
+      "jp": "ネプテリオン 1段階目",
+      "source_sha256": "c6970b5a3613badccac914b44f03b85652f7fc41891e5bbcf71e3b319dcd8f78",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401606104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fff094432cb36ea8be4ef023cf052af0fc14ce5180b19555aeac127f69179246",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401606105",
+      "record_group_key": "enemy_parameter|401606105",
+      "field_path": "name_jp",
+      "jp": "ネプテリオン部位A",
+      "source_sha256": "997511c2363577cba246cfbee6991311be1c2d09e0f188df89a6c51af319d286",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401606105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac47c0749dc2bb7198860b7c6bd669435e443f54534660f2936b0c65a4a2a8ac",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401606106",
+      "record_group_key": "enemy_parameter|401606106",
+      "field_path": "name_jp",
+      "jp": "ネプテリオン部位B",
+      "source_sha256": "7b3202efa8cae7221d7be9e834c3b1782c1564394dee0b5959bd46cd6d79f226",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401606106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ecdc0f41730c4e3dd5884ff5dd160d314c08c212938432e6483377039152ab82",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401606107",
+      "record_group_key": "enemy_parameter|401606107",
+      "field_path": "name_jp",
+      "jp": "ネプテリオン部位C",
+      "source_sha256": "ed6bd9e793495b59168db7f3499f337f98dd2904a51b9ef4942a3a00d5b7d77c",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401606107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "49ce9b4070e4254214e9a4a51b773531630c58cda42834b9fc3ba858dda88737",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401606204",
+      "record_group_key": "enemy_m_parts|401606204",
+      "field_path": "name",
+      "jp": "ネプテリオン 2段階目",
+      "source_sha256": "2ea319cbc2dc1d2daa8af979f4621a70b4e31ceebff92ba029f0f08ca69f4923",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401606204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2cbf53c0a3865942862ee7586602df76c305b12036007558bb437ea7441336ae",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401606304",
+      "record_group_key": "enemy_m_parts|401606304",
+      "field_path": "name",
+      "jp": "ネプテリオン 3段階目",
+      "source_sha256": "c705e3801dbff9bd5ed76e2382172a77951cbcf168818415da81bc13851704a6",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401606304
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7c655e3edf943d21c49425fc993acebfb3c5caade97079722a9d9cd1dcdd2fb",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401606404",
+      "record_group_key": "enemy_m_parts|401606404",
+      "field_path": "name",
+      "jp": "ネプテリオン 4段階目",
+      "source_sha256": "6644a19e7302b092c8b111036dd4e34cd25757ac4884605f9c6b42c77f3d4d57",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401606404
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2052cf2557903e435bf6a1ff6e964497a1dc5133f257002efdefc9ecfaf9d8d",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401606504",
+      "record_group_key": "enemy_m_parts|401606504",
+      "field_path": "name",
+      "jp": "ネプテリオン 1段階目 シングルモード",
+      "source_sha256": "79832816bdd8472bd45eeb261a14bc6b2833f707517129cb3fa36fd3e477d08d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401606504
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a64f60ba4903184f2341a9617aaf8529ba5d50ab5da5d7f22ea34ea8b1834405",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401606604",
+      "record_group_key": "enemy_m_parts|401606604",
+      "field_path": "name",
+      "jp": "ネプテリオン 2段階目 シングルモード",
+      "source_sha256": "d80d465bb76d527da9722380fe34bd61a5d4328f0d03f817450302c8a6315c4a",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401606604
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ef61cb8b0884d50373d6e352f641d1745e09ef9314e054872ade4355bd73f02",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401606704",
+      "record_group_key": "enemy_m_parts|401606704",
+      "field_path": "name",
+      "jp": "ネプテリオン 3段階目 シングルモード",
+      "source_sha256": "935074b1b74571c0be68d623b2221a0ab93a2f9be6fb128bb37eb11df5324bf4",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401606704
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1b7be0b80f1695c1be481341b8e06a37be342c7d7be58ba511ad9bddb94930d",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401609101",
+      "record_group_key": "enemy_m_parts|401609101",
+      "field_path": "name",
+      "jp": "フロストハウンド 1段階目",
+      "source_sha256": "f274db57fe8b21b940df51b6cc48a6bd896b7ecf4f635bfd1b2c37372cbaed32",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401609101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b85178c99f89e90998444fb966df09de34f0476df7c385def1caf0f0a4d44d2",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401609201",
+      "record_group_key": "enemy_m_parts|401609201",
+      "field_path": "name",
+      "jp": "フロストハウンド 2段階目",
+      "source_sha256": "a8f7ee8610e4f150ed44044c9873b404b3e1e7a3d9e0e54e2e08071c566665f2",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401609201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "487b06bb27f07458668a258099aed42e4983e26b4452e12160d6708e5f3e6441",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401609301",
+      "record_group_key": "enemy_m_parts|401609301",
+      "field_path": "name",
+      "jp": "フロストハウンド 3段階目",
+      "source_sha256": "af8d5093de21ac9284f9b32542f1443321ea59161ae97c86134f1501781ea8da",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401609301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf10bc9a79f5ffdad814ed8cbb2a43c1b809fe751d55766d1094e327c912be73",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401609401",
+      "record_group_key": "enemy_m_parts|401609401",
+      "field_path": "name",
+      "jp": "フロストハウンド 4段階目",
+      "source_sha256": "0f62fd1a008ce297a22527fdcf17b8ae1454d402eb6e7e41e9de91db4d0a2aa2",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401609401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b2e54c7edfe1ae26364041fd023befd4179a8f7ad0cc340ec994dd3fdd012fc",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401609501",
+      "record_group_key": "enemy_m_parts|401609501",
+      "field_path": "name",
+      "jp": "フロストハウンド 1段階目 シングルモード",
+      "source_sha256": "dd150f37e69ed311cbf2d5baa81c723032b91f3aa533973ec91428b503e94dfa",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401609501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0107201c8152793c871840086a3aabb2504edb510e3a1cd03be18781c1b843bf",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401609601",
+      "record_group_key": "enemy_m_parts|401609601",
+      "field_path": "name",
+      "jp": "フロストハウンド 2段階目 シングルモード",
+      "source_sha256": "f9816f764c6da904f1582fce4642534d471be725e64baf498f7f1704a927eb25",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401609601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ce5286000f72e9c0f1590c6c515400f397a69e595ebcb2a7062aad2d3452bb1",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401609701",
+      "record_group_key": "enemy_m_parts|401609701",
+      "field_path": "name",
+      "jp": "フロストハウンド 3段階目 シングルモード",
+      "source_sha256": "9092d2f1ae5e38eb3e6ec0509e1da6689cf5ac30e5c1856f9980afa2967d3a1c",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401609701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48c46aa37b3e402ff7b6c71ae40525cc33d133f81d640e3e11cfe73e540603d5",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401703102",
+      "record_group_key": "enemy_m_parts|401703102",
+      "field_path": "name",
+      "jp": "タフガイスト 1段階目",
+      "source_sha256": "7e92b8802952f07c6e41fc2c00cac5f66eb18f7d36a0e71a8646ec8d7deba38a",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401703102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e4e41ab98b7c073462e56c69a73e38aac636f540fffb6f07b050839e36be795",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401703103",
+      "record_group_key": "enemy_parameter|401703103",
+      "field_path": "name_jp",
+      "jp": "右拳",
+      "source_sha256": "c2379b5a5388804aaae05ca2b3b3b34588d91de3ba5c509327d4fdd0a838eb71",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401703103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "01fdc6549ee8b9da494c54204071e4ac343efb0a044bcaefcc0576f4f59eb530",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401703104",
+      "record_group_key": "enemy_parameter|401703104",
+      "field_path": "name_jp",
+      "jp": "タフガイスト本体",
+      "source_sha256": "d7bd19fc99f07b0a87e68db50e70100bce75ad1e2a96aa95bc59e78dd8109505",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401703104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "484cc950a9d299ad27d9a9e72ad50ee95b79aa4ccc3f550b5a6ec7d946dbf24a",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401703105",
+      "record_group_key": "enemy_parameter|401703105",
+      "field_path": "name_jp",
+      "jp": "左拳",
+      "source_sha256": "fc2c47b06d2da537ed353509fa0e6442d91b3ab1789f457cba212f8f529cf15a",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401703105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bcaa467edf206eb5cdf0b0134788bb1fe386641429aca6c059934bff30c119f0",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401703202",
+      "record_group_key": "enemy_m_parts|401703202",
+      "field_path": "name",
+      "jp": "タフガイスト 2段階目",
+      "source_sha256": "727d57d5776ef0627a1a6efd6389528e75bdda40cef53643c3efb35621438d1b",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401703202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f725aa9dd2632357f0fd888a3ac86c2a239a28f0eecf32cdf43962b4d8394c49",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401703302",
+      "record_group_key": "enemy_m_parts|401703302",
+      "field_path": "name",
+      "jp": "タフガイスト 3段階目",
+      "source_sha256": "7e7c6e9357f4f3cc33fe4cc72d960a349c36eb821799b066d56d20e58e1734dd",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401703302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a064a89a3fd0dcde42eeb966d8aeefda501bb095a081d0ff2797c5f745a9983c",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401703402",
+      "record_group_key": "enemy_m_parts|401703402",
+      "field_path": "name",
+      "jp": "タフガイスト 4段階目",
+      "source_sha256": "164ca1f5a6415f42587178a5679ed7f76e5c81d7ad8c7ecd42a3a0cb032b8991",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401703402
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d5835126ccf3efff2857dc924df29d1b7c1792c05a66f754e9c0b5ece4f6327",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401703502",
+      "record_group_key": "enemy_m_parts|401703502",
+      "field_path": "name",
+      "jp": "タフガイスト 1段階目 シングルモード",
+      "source_sha256": "f601b78f462453b35acb08f12c5578b206d1f4b3b042dd6aa845879137923485",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401703502
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34d57e610894d4b0a634e4a6fe802b6150caf5ba9e677b96b2919347378cba59",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401703602",
+      "record_group_key": "enemy_m_parts|401703602",
+      "field_path": "name",
+      "jp": "タフガイスト 2段階目 シングルモード",
+      "source_sha256": "a8afe42bdd6f55fc3c83b24b54cdb6e41af53a0d1922694e27c7805e119d9f02",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401703602
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "92043a6d4bce453d56cd69246dcd9a230fcc0bff6db3ad31b90e2e3374b2d16f",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401703702",
+      "record_group_key": "enemy_m_parts|401703702",
+      "field_path": "name",
+      "jp": "タフガイスト 3段階目 シングルモード",
+      "source_sha256": "2b34dc223a04ba478613f71a9e89941934732a2ec9594230b1cb0901fb86e192",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401703702
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c630691bf2fdebb5cfc79d32dfab50be85cee0eb81edd1c76857e598c5be952e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401709106",
+      "record_group_key": "enemy_parameter|401709106",
+      "field_path": "name_jp",
+      "jp": "グラットンA",
+      "source_sha256": "d9f0c365fe101d971056156f128cb27a73414f003798e701c5e506a04e31bf33",
+      "linked_entry_count": 22,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401709106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd8344cc6e1e7794ad60a53584e40e96033c46a2a6663faac3d406ff3d9e146c",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401709107",
+      "record_group_key": "enemy_parameter|401709107",
+      "field_path": "name_jp",
+      "jp": "グラットンB",
+      "source_sha256": "6ee6a102281b2088805616b97040a5aac233fcc96bdc2f71f410da7c64446909",
+      "linked_entry_count": 22,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401709107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1dbad34de91f3de8d49bb0a1e58bfc0e70832beb84bfa5d567d96429f18bc3df",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401709108",
+      "record_group_key": "enemy_parameter|401709108",
+      "field_path": "name_jp",
+      "jp": "グラットンC",
+      "source_sha256": "35b9413dfbd697be436640d35cd70cc0a07da4c72a3a08aa7d050159f2566f53",
+      "linked_entry_count": 22,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401709108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ffd25d9e86cad399a8614f78d1b55343b84a93922fdda95a5c0bbc7ef383aaf5",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401711109",
+      "record_group_key": "enemy_parameter|401711109",
+      "field_path": "name_jp",
+      "jp": "サジタリウス本体",
+      "source_sha256": "68fcae341f0a1780efbca76bbc7afc9ab60b9de9216883d2bf23c9775ad2d6d5",
+      "linked_entry_count": 22,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401711109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3be7b22e8aada15cd9cc9b23360f9f33ec7def5384fd56d98696cfb3d55c12e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401801109",
+      "record_group_key": "enemy_parameter|401801109",
+      "field_path": "name_jp",
+      "jp": "アクアリオス本体",
+      "source_sha256": "0df7cf9f3f0e3e16bc2d5360f19bf94d84bf357c0e290516a4c9d98a5ee31121",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401801109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c45f1c6fc5bf5a9aa6fa7894ce9c6351cdbab5d593990def56e968c8e412fc14",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401805109",
+      "record_group_key": "enemy_parameter|401805109",
+      "field_path": "name_jp",
+      "jp": "ツインピッグスA",
+      "source_sha256": "b937ed9678d8b48cdaa3a83624020003af4d62cce3ae450838ce2ec13a1f1ecd",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401805109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da7e7aed6023c28e4ba254c82c14cdbc8e80b8cdffc816194c49617e20cb4078",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401805110",
+      "record_group_key": "enemy_parameter|401805110",
+      "field_path": "name_jp",
+      "jp": "ツインピッグスB",
+      "source_sha256": "dc3f10dc6fe8765855c7a7e5bebb3d4ec2921406b31499003a1eaa01e69ccae6",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401805110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e6e872796f079e4148e02ca79d14840f2b2c5e36abd0a6f3e29c877931c25b62",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401805111",
+      "record_group_key": "enemy_parameter|401805111",
+      "field_path": "name_jp",
+      "jp": "ツインピッグスC",
+      "source_sha256": "000c1c31aa2706d29cf7a1bb096909eaaf33008a5bffab625dc9a95335c305ac",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401805111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ca45297184d4fa131694d793a23a84b07f98828579d0f0c3e80e1ee5e1f143c",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401805112",
+      "record_group_key": "enemy_parameter|401805112",
+      "field_path": "name_jp",
+      "jp": "ツインピッグスD",
+      "source_sha256": "ee073d0ef3f03e0340301771907626cb9fe90b2251ab28245d29d10eb8b20a33",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401805112
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "190bab6135478ec987f14d95a73c499c1bf42354b547b467c13dc4ba5ee49421",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401807106",
+      "record_group_key": "enemy_parameter|401807106",
+      "field_path": "name_jp",
+      "jp": "オルレオンA",
+      "source_sha256": "f1f55d4ff046e5f7aac90f2c697924fc7066a79d4755cd7d4c8d4bc4144914da",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401807106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f58a3594679d229f5dd4b6811c63ac39534ff354025684468a41121a6f366bcf",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401807107",
+      "record_group_key": "enemy_parameter|401807107",
+      "field_path": "name_jp",
+      "jp": "オルレオンB",
+      "source_sha256": "6dfcaa24d6144ae69b9d51fc650eb22288dc910a04951f6686b161c6d22f2441",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401807107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d2c116cc928b8bf3b630df04a0610644363e8dfa4979581cc8847d4c60b9f1bf",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401807108",
+      "record_group_key": "enemy_parameter|401807108",
+      "field_path": "name_jp",
+      "jp": "オルレオンC",
+      "source_sha256": "00d874786cee631a8d2664a85e1a245ac0492931e881f53475d1740bc409dcd1",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401807108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "541c5b3f36743cf6f73f164c10c2349e7140a4ff016b1ee47f24aa3f881e89e2",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401808105",
+      "record_group_key": "enemy_parameter|401808105",
+      "field_path": "name_jp",
+      "jp": "トライロッカーA",
+      "source_sha256": "8c780942fa7ce99de3a4b45c0a1542199ca56da9006a3c07f49b7f0a29b2042a",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401808105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5acc237aa82c890ffd0c7a1d7bf81b454757a540f13de438cbd12a137453be46",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401808106",
+      "record_group_key": "enemy_parameter|401808106",
+      "field_path": "name_jp",
+      "jp": "トライロッカーB",
+      "source_sha256": "f6422d917e98060a013317ce1e86c8ddf8276780bced12447e99275f74a92876",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401808106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a449bf63458e4cf977d8968022367beac5be0efd77de901da07136abeac0f353",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401811103",
+      "record_group_key": "enemy_m_parts|401811103",
+      "field_path": "name",
+      "jp": "トレントキャッスル 1段階目",
+      "source_sha256": "044d1a128dae9e86918d5ffcb76e8893e2ba1524be8500b1a5799428faaeab37",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401811103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "719a07886df2954a170db7199a4ff4ea93eb480172f0f3262a066f26bdcab476",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401811203",
+      "record_group_key": "enemy_m_parts|401811203",
+      "field_path": "name",
+      "jp": "トレントキャッスル 2段階目",
+      "source_sha256": "43658f503e5bd4a950b754339cdb668dfee16b8d6c2345de0f7649ee71b610f7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401811203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ef60a28a61f89ddb8a0b7451e77c87845c02d56046b51da458a638f483576df",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401811303",
+      "record_group_key": "enemy_m_parts|401811303",
+      "field_path": "name",
+      "jp": "トレントキャッスル 3段階目",
+      "source_sha256": "2bcac9e46928d0d9537da7ab4afecb51facca989d127a8f59e579ef28c19df42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401811303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30115b7cf15b2549fcca57e4ec99b6dc4a1c292ebf151ffa8e14e516056c0e30",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401811403",
+      "record_group_key": "enemy_m_parts|401811403",
+      "field_path": "name",
+      "jp": "トレントキャッスル 4段階目",
+      "source_sha256": "57834edb9c9a60d4a5ce67d6e8cd4da86deee3645d74ed258128074ba5799ac6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401811403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e531d8fa8b26511139133630078e45666386c2d0efbe33564a4ead02dc2bb18",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401811503",
+      "record_group_key": "enemy_m_parts|401811503",
+      "field_path": "name",
+      "jp": "トレントキャッスル 1段階目 シングルモード",
+      "source_sha256": "3d1a6d6103cf74d456a79b7980e91eef92abdbe9f2a5ee4bb97b8b7e3975c7a9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401811503
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1248b535944dc50e00d85705bd0e0cadbf00a997f13765b4514fefb71a0b6ddd",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401811603",
+      "record_group_key": "enemy_m_parts|401811603",
+      "field_path": "name",
+      "jp": "トレントキャッスル 2段階目 シングルモード",
+      "source_sha256": "03aaafdf5edcebb51114fa3acdcb2618402153c4a246a3748afae102986598eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401811603
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

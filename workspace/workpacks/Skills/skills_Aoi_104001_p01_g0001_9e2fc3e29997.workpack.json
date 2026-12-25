@@ -1,0 +1,221 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Aoi_104001_p01_g0001_9e2fc3e29997",
+  "generation_id": "g0001",
+  "binding_sha256": "9e2fc3e299971edb9f46b2ccb4417a0d706602e5dcd62310dd4d247fc9c091c1",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 104001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "23d44947abef2e8106c2a0b09ba75836d3e55cc467467448e94dd1f80fd0a571",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1040001",
+      "record_group_key": "skill_data|skill_id=1040001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理中ダメージを与える。",
+      "source_sha256": "255e850e42b809cf4cdaac063bc18c00e104341cf0fb60094d394a67e87c51e0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1040001,
+        "name": "ツイストヴァイン",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ",
+        "unit_name_en": "Aoi",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Twisting Vines"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca1b12959417fd345b496f6ca10f1c1708ef579a11d4c683a416c920e6de209d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1040003",
+      "record_group_key": "skill_data|skill_id=1040003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理小ダメージを与え、麻痺状態にする。発動時既に対象が毒状態だった場合、ダメージと麻痺状態の効果時間が増加する。発動時既に対象が毒状態かつ猛毒状態だった場合、物理防御力を小ダウンさせる。自分を中心とした範囲内の味方の数が２キャラ以下の場合、ダメージが増加する。",
+      "source_sha256": "f5174106def6dcef60d8ee18c4174529a75d1bdf925ee42fccc94cfa215c9fbb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1040003,
+        "name": "パラライズアロー",
+        "skill_type": 1,
+        "skill_cast_time": 1.06,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ",
+        "unit_name_en": "Aoi",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Paralyzing Shot"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "550f14e565949b39d166a513c22d7d4a0a59151e137d29edc472300a974e730c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1040011",
+      "record_group_key": "skill_data|skill_id=1040011",
+      "field_path": "name",
+      "jp": "ヴェノムブルーミング",
+      "source_sha256": "4a994492d60769b3c39b0839efcfb9393cce7933848be4222b8dcf50f01bb625",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1040011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アオイ",
+        "unit_name_en": "Aoi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9778253cd9163199ccd9bd4e54a369e18650b598542a29c9bf299d957a7123b5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1040011",
+      "record_group_key": "skill_data|skill_id=1040011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理中ダメージを与え、毒状態にする。発動時既に対象が毒状態だった場合、物理ダメージと毒のダメージが増加し、さらに猛毒状態にする。発動時既に対象が毒状態かつ猛毒状態だった場合、物理ダメージがさらに増加し、物理防御力を小ダウンさせる。自分を中心とした範囲内の味方の数が２キャラ以下の場合、物理ダメージが増加する。",
+      "source_sha256": "f21e4a8754daed0bce7988b7b3f0d4fe8eef8c23edcd98ef3e770b253935211c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1040011,
+        "name": "ヴェノムブルーミング",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ",
+        "unit_name_en": "Aoi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "541f3f4fbf033795f3621bb9b3854d61c6d889655d0846d0ff38b775d6a8876f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1040012",
+      "record_group_key": "skill_data|skill_id=1040012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、毒状態にする。発動時既に対象が毒状態だった場合、物理ダメージが増加し、猛毒状態にする。",
+      "source_sha256": "2b34cd884446afe5c19fbd736acedad128b8b3a6960dc4fbd994295f52068c90",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1040012,
+        "name": "ポイズンアロー+",
+        "skill_type": 1,
+        "skill_cast_time": 0.86,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ",
+        "unit_name_en": "Aoi",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Poison Arrow+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a0a54d3b4d746978667195d298a68f9fc0f65e7e1807cf36275c73f1887399be",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1040022",
+      "record_group_key": "skill_data|skill_id=1040022",
+      "field_path": "name",
+      "jp": "ポイズンアロー++",
+      "source_sha256": "c8c40209e39ff26aa16a415c131be869c811e04f143be7f5d1a2143ae2ab41ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1040022,
+        "skill_type": 1,
+        "skill_cast_time": 0.86,
+        "unit_name_jp": "アオイ",
+        "unit_name_en": "Aoi",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Poison Arrow+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a4b620a94a24c8aa970acfe0e8fcd5b749e0423bba3c8795996945ae6149acf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1040022",
+      "record_group_key": "skill_data|skill_id=1040022",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、毒状態にする。発動時既に対象が毒状態だった場合、物理ダメージと毒のダメージが増加し、さらに猛毒状態にする。発動時既に対象が毒状態かつ猛毒状態だった場合、物理防御力を小ダウンさせる。自分を中心とした範囲内の味方の数が２キャラ以下の場合、物理ダメージが増加する。",
+      "source_sha256": "433a6fa19520a04a72d9935d17a987f298a8600ccbc1856cc6b4d1c729378370",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1040022,
+        "name": "ポイズンアロー++",
+        "skill_type": 1,
+        "skill_cast_time": 0.86,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ",
+        "unit_name_en": "Aoi",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

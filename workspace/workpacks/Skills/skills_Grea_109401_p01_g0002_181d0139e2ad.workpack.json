@@ -1,0 +1,173 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Grea_109401_p01_g0002_181d0139e2ad",
+  "generation_id": "g0002",
+  "binding_sha256": "181d0139e2addf022e7eee3ab476b34f734437777a8898fbe5bf473ce5700fd8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 109401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "bf96fb95706a2e419525d26435fcbdebeccbc9d88bb06eb3c934cd36f547c661",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1094001",
+      "record_group_key": "skill_data|skill_id=1094001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法大ダメージを与える。【フィールド展開中】さらに追加で魔法大ダメージを与える。",
+      "source_sha256": "5c26e62bba2f60f4a99c25819ba0487245f8cffefbdb02120cb1d59af22898eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1094001,
+        "name": "マッドネスクリーヴ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "グレア",
+        "unit_name_en": "Grea",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Cleaving Madness"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64ae3052cf61b330e1698dc4c41b199f1861c26f98bb9c925ece84d684d4da38",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1094002",
+      "record_group_key": "skill_data|skill_id=1094002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラまで無敵状態で突進し、魔法中ダメージを与える。",
+      "source_sha256": "835c7e1947970ab3dcdd6c6afb29e1de3457c2443e40703568126b1cdb8aa387",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1094002,
+        "name": "ドラグインフェルノ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "グレア",
+        "unit_name_en": "Grea",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Dragon Inferno"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68cf8a9f4a75c6f4cab0474de1afa5cb2336de0926bb3aa7c1b617f7e055d0f0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1094003",
+      "record_group_key": "skill_data|skill_id=1094003",
+      "field_path": "description",
+      "jp": "最も魔法防御力が低い敵を中心に魔法ダメージフィールドを展開する。",
+      "source_sha256": "013f58637defaa4aadd24a765de03a69da3b2e4b5cde825b71c59e33a5eb12b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1094003,
+        "name": "ドラグアグニ",
+        "skill_type": 1,
+        "skill_cast_time": 0.92,
+        "skill_area_width": 0,
+        "unit_name_jp": "グレア",
+        "unit_name_en": "Grea",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Dragon Agni"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7fda4b36a51efdfc064a86bd06403709ac1aaeaf416559980b283659e638ee2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1094012",
+      "record_group_key": "skill_data|skill_id=1094012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラまで無敵状態で突進し、魔法大ダメージを与え、その敵を中心とした範囲内の敵に魔法中ダメージを与える。",
+      "source_sha256": "dac6c02b747174227a0ad4e14e0da5ddb0ac38c5bcc8d8e95f8d5f47b881ec78",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1094012,
+        "name": "ドラグインフェルノ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "グレア",
+        "unit_name_en": "Grea",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Dragon Inferno+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e106190431479e7f0254226f055529ce924139df9e43050d7db2fd4bd9df9ee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1094022",
+      "record_group_key": "skill_data|skill_id=1094022",
+      "field_path": "description",
+      "jp": "【召喚】前方の最も魔法防御力が低い敵まで無敵状態で突進し、魔法大ダメージを与え、その敵を中心とした範囲内の敵に魔法大ダメージを与える。初回発動時、アン（同名キャラを含む）が味方にいない場合、火属性のアンが駆け付ける。",
+      "source_sha256": "07dde7a097377cee5f81bdcd3b40aa90e92bed8c08a051b06b04194058bebb59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1094022,
+        "name": "ドラグインフェルノ++",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "グレア",
+        "unit_name_en": "Grea",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

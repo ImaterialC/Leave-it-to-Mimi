@@ -1,0 +1,266 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Inori_(Time_Travel)_116501_p01_g0002_ba2e04b7b196",
+  "generation_id": "g0002",
+  "binding_sha256": "ba2e04b7b196eb63797bb1ff8ded502100320333e48eb3a3d2ab2378b75cade4",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 116501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "5fc44a2f2e62199ad0b0f9ef02e9f9dc21aa9be3d03c80189f6c0a8b3add743c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1165001",
+      "record_group_key": "skill_data|skill_id=1165001",
+      "field_path": "name",
+      "jp": "ドラゴンズタクト",
+      "source_sha256": "c09a84f82d15ad8f1832fa7d39e62f2f9c7655e196888d0abfc16f13818815c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1165001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イノリ（タイムトラベル）",
+        "unit_name_en": "Inori (Time Travel)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f15e525c91a4347c68ee3350e6fa04dffc82f6ef8ed0c914fca48b2cbc15b95",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1165001",
+      "record_group_key": "skill_data|skill_id=1165001",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップさせるが、自分以外の味方の物理・魔法防御力を中ダウンさせる。自分のＨＰが高いほど、物理攻撃力のアップ量が増加する。",
+      "source_sha256": "1406b77994ffa6bf3a3eb6313c6cfe0dbb0dfe665cae4c50cdf74a12338f3a2d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1165001,
+        "name": "ドラゴンズタクト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イノリ（タイムトラベル）",
+        "unit_name_en": "Inori (Time Travel)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "99c9b1399a4edaf3d93f4e401c07d48f3429acf43d93896819ef0a73636686f1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1165002",
+      "record_group_key": "skill_data|skill_id=1165002",
+      "field_path": "name",
+      "jp": "ドラゴニックショット",
+      "source_sha256": "813a183c486c3148a0c5edca37f2ffaff43a241929d32ba291166d2aff1c1fe3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1165002,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "イノリ（タイムトラベル）",
+        "unit_name_en": "Inori (Time Travel)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "description": "Deals medium physical damage to 1 enemy in front and slightly decreases their Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3ae6c3fc7b0822b0bbf5c6bbe8dbcd2d42a7419f6463aa04ac7eb84da3cf9da",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1165003",
+      "record_group_key": "skill_data|skill_id=1165003",
+      "field_path": "name",
+      "jp": "ドラモフレイム",
+      "source_sha256": "a5e55c079d594e07b733acc7cea4f4e85826e84cab772fc5bb5f1a599e66a8ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1165003,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "イノリ（タイムトラベル）",
+        "unit_name_en": "Inori (Time Travel)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "37dec761c05e4830990cae9e7979bbc71a82d7aa91537d9d046cc81256aefc60",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1165003",
+      "record_group_key": "skill_data|skill_id=1165003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。自分のＨＰが高いほど、ダメージが増加する。",
+      "source_sha256": "46d9753541e5a0f80ab986f32b6042f4f5e685809c54528838f7c22e4269ddd3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1165003,
+        "name": "ドラモフレイム",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "イノリ（タイムトラベル）",
+        "unit_name_en": "Inori (Time Travel)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc39debcc68d1e8762144e2f3b7678408610842d4b95c91be5909e6584bfbc0c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1165012",
+      "record_group_key": "skill_data|skill_id=1165012",
+      "field_path": "name",
+      "jp": "ドラゴニックショット+",
+      "source_sha256": "6c462cfe8113aa7dec007bb8cc8c4d4b51e662a09389b67a53e48e78e4c63e04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1165012,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "イノリ（タイムトラベル）",
+        "unit_name_en": "Inori (Time Travel)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2abc8f05ea116db4a5c05a650f9a8af39b701bbd792c6c8f16ed2e6bf8aa820d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1165012",
+      "record_group_key": "skill_data|skill_id=1165012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、物理防御力を大ダウンさせる。自分のＨＰが高いほど、ダメージが増加する。味方全体の物理攻撃力を大アップさせる。",
+      "source_sha256": "75b5e24012de8baa9bb339f4bad72a0a68581b2f3eb8b81855dac13967a2cb36",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1165012,
+        "name": "ドラゴニックショット+",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "イノリ（タイムトラベル）",
+        "unit_name_en": "Inori (Time Travel)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a8aafc418cb40b5fb5ab3eb4ec5d1c2ca04ff826ef6b962886289c6a959b3354",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1165501",
+      "record_group_key": "skill_data|skill_id=1165501",
+      "field_path": "name",
+      "jp": "下剋上ですよ！",
+      "source_sha256": "b38379103a338093e4b09dd15167867d63bf3ddcff7091d9145cf856e1620d89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1165501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イノリ（タイムトラベル）",
+        "unit_name_en": "Inori (Time Travel)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a90326e3767d779fe3b139042956d3a0ddcdb83055ed0ceb7f53b19664cb955",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1165511",
+      "record_group_key": "skill_data|skill_id=1165511",
+      "field_path": "name",
+      "jp": "下剋上ですよ！+",
+      "source_sha256": "9e62bb24d252b6aa4b3fb250cd3a245ecf05e935e1b003acf146478c6ec7a4d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1165511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イノリ（タイムトラベル）",
+        "unit_name_en": "Inori (Time Travel)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

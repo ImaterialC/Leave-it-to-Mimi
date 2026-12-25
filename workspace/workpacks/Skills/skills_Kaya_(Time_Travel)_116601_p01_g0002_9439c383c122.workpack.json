@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kaya_(Time_Travel)_116601_p01_g0002_9439c383c122",
+  "generation_id": "g0002",
+  "binding_sha256": "9439c383c12291f1b65ea304e44530199ad2c54fe9c4852ea25765d3164e756e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 116601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "e83b70773b8de060cf7540e6e063bf7de5b3d7b1a9f0a2a7c170f7a37ad23c78",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1166001",
+      "record_group_key": "skill_data|skill_id=1166001",
+      "field_path": "name",
+      "jp": "ドラゴンズエンドバースト",
+      "source_sha256": "18efb876047850fd73791423e7640e4ee390ffea2d0002d993d1a6b609f2d9ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1166001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カヤ（タイムトラベル）",
+        "unit_name_en": "Kaya (Time Travel)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70559660b687d27b5097ca138ab6a4fe6d6b44fc8baf85a28c08271db3ff3423",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1166001",
+      "record_group_key": "skill_data|skill_id=1166001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分の行動速度を極大アップ、ＴＰ上昇を小アップする。",
+      "source_sha256": "218cd3455801543fe7376850e6b7fb29e17fba7b44d302e7499ae1da39324264",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1166001,
+        "name": "ドラゴンズエンドバースト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カヤ（タイムトラベル）",
+        "unit_name_en": "Kaya (Time Travel)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "993595f589dfc83b74afc656e9f1aa89a0383aa8f70b303a525b1cbebb75ec66",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1166002",
+      "record_group_key": "skill_data|skill_id=1166002",
+      "field_path": "name",
+      "jp": "ドラゴンズエッジ",
+      "source_sha256": "2d9d1a9d8e2fe937988880fad141d1b2687c5bc8b7acc57eefd429b16b977bed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1166002,
+        "skill_type": 0,
+        "skill_cast_time": 1.295,
+        "unit_name_jp": "カヤ（タイムトラベル）",
+        "unit_name_en": "Kaya (Time Travel)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "description": "Deals medium physical damage to 1 enemy in front."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dcc2caecd87992a2238b6c642f3ffa16b99b06bdd0ef147b6f91520f998ec977",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1166003",
+      "record_group_key": "skill_data|skill_id=1166003",
+      "field_path": "name",
+      "jp": "アクセルリアクター",
+      "source_sha256": "da276a1d958054315a75af30e54079ac70a3abb98371f78136b6605b7c373491",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1166003,
+        "skill_type": 0,
+        "skill_cast_time": 0.625,
+        "unit_name_jp": "カヤ（タイムトラベル）",
+        "unit_name_en": "Kaya (Time Travel)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d202dd9a3b0716748c810a593886c8d54d3212c35b362bac77d1eca47e565d52",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1166003",
+      "record_group_key": "skill_data|skill_id=1166003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップさせる。自分が行動速度アップ状態の場合、さらにＴＰを中回復し、そうでない場合、行動速度を特大アップする。",
+      "source_sha256": "ce29f5d8a28c77c9c6d3b78eda70a9182a7b636f6be5e303f534749788237683",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1166003,
+        "name": "アクセルリアクター",
+        "skill_type": 0,
+        "skill_cast_time": 0.625,
+        "skill_area_width": 0,
+        "unit_name_jp": "カヤ（タイムトラベル）",
+        "unit_name_en": "Kaya (Time Travel)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9187440b5b67991d74df5f9ac325be7cb11aa38b676c94767a65f0d2de12184",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1166012",
+      "record_group_key": "skill_data|skill_id=1166012",
+      "field_path": "name",
+      "jp": "ドラゴンズエッジ+",
+      "source_sha256": "e543531a66b98e2eb5f289a545ad24a4715bdf310ee18fb8714c5f87fc9180b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1166012,
+        "skill_type": 0,
+        "skill_cast_time": 1.295,
+        "unit_name_jp": "カヤ（タイムトラベル）",
+        "unit_name_en": "Kaya (Time Travel)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2ace2fd38450de27ec6547a3ed002ff1f9d1bd5c5a62f02970e8bd6352b5054",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1166012",
+      "record_group_key": "skill_data|skill_id=1166012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。自分が行動速度アップ状態の場合、さらに追加で目の前の敵１キャラに物理大ダメージを与え、自分の物理攻撃力を大アップする。",
+      "source_sha256": "ab3143754bc94c2207fd98ce9bb120a92ddcc3e504d7729d592459360cf5ee24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1166012,
+        "name": "ドラゴンズエッジ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.295,
+        "skill_area_width": 0,
+        "unit_name_jp": "カヤ（タイムトラベル）",
+        "unit_name_en": "Kaya (Time Travel)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "890555e21cb48922190714bca77e64ed1f3779ac5fc0454a694e1b1385bd9544",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1166203",
+      "record_group_key": "skill_data|skill_id=1166203",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップする。自分が行動速度アップ状態の場合、さらにＴＰを中回復し、そうでない場合、行動速度を特大アップする。",
+      "source_sha256": "0b45b2225677c5b0e4d596e3120da0cd1142b936a8ca54e2499e0b81fcb2525a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1166203,
+        "name": "アクセルリアクター",
+        "skill_type": 0,
+        "skill_cast_time": 0.625,
+        "skill_area_width": 0,
+        "unit_name_jp": "カヤ（タイムトラベル）",
+        "unit_name_en": "Kaya (Time Travel)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1bf0f2d60bfb636e2fc505c5224bdb1f3c088a65f9ba6410f4f5c000aa768a02",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1166501",
+      "record_group_key": "skill_data|skill_id=1166501",
+      "field_path": "name",
+      "jp": "フルバーストドラゴン",
+      "source_sha256": "4ac405068983d0fc6d5fd2e0d800af24d52fc6ee6d5f86b6134e6d6b752ab919",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1166501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カヤ（タイムトラベル）",
+        "unit_name_en": "Kaya (Time Travel)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "961bdf14201f655621dc97dee9d50147c13da887ec3ec535230ec15c5f639237",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1166511",
+      "record_group_key": "skill_data|skill_id=1166511",
+      "field_path": "name",
+      "jp": "フルバーストドラゴン+",
+      "source_sha256": "ec27308fb2dcaab58e99b9d6f903f572fab5d9a32d9735ec77e01ad7837d6a5b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1166511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カヤ（タイムトラベル）",
+        "unit_name_en": "Kaya (Time Travel)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

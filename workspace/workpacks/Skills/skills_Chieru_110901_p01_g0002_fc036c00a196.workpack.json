@@ -1,0 +1,169 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Chieru_110901_p01_g0002_fc036c00a196",
+  "generation_id": "g0002",
+  "binding_sha256": "fc036c00a196ec783a1160f3f73840a59b323ebf5fdbb30f5210b215dce1e540",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 110901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "96ce060145ba043e6ae6ec0eae76473509da3cc9c47fee02bb8961327c053321",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1109001",
+      "record_group_key": "skill_data|skill_id=1109001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分の物理攻撃力と物理クリティカルを大アップする。",
+      "source_sha256": "ffdabde88aa9811aab17a205c1e1be12545011f773dc892d3d3fda3b62258e5b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1109001,
+        "name": "ちぇるちぇる☆じぇのさい",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "チエル",
+        "unit_name_en": "Chieru",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Cheru-Cheru☆Carnage"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63c6d3f027cfd5dfe7c6608bcf7bdee9926d0b0e8283510309ccd83b14ad27ee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1109002",
+      "record_group_key": "skill_data|skill_id=1109002",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルと行動速度を大アップし、自分が敵にクリティカルダメージを与えるたびに、自分に【ちぇる】（上限30）が１個付与される状態になる。",
+      "source_sha256": "22fff674e0c0a4e4e2fc04200539f3ed59cc117612688c81e0a1a7526923890c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1109002,
+        "name": "ちぇるうぃ☆だんす？",
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "チエル",
+        "unit_name_en": "Chieru",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Chell☆We☆Dance?"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bde6cf0b69e91a98d987d2325baeaa8d9ca543f19783fc346451a5432e8dcfb3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1109003",
+      "record_group_key": "skill_data|skill_id=1109003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理小ダメージを与え、物理攻撃力を大ダウンさせ、自分の物理攻撃力と物理クリティカルを小アップさせる。【ちぇる】の数に応じて、物理攻撃力と物理クリティカルのアップ量が増加する。",
+      "source_sha256": "4769c2f9ef68e05e11a4f73cd35c1016de608d4eb0a91f982121bfcc5479781e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1109003,
+        "name": "きゃすと☆あ☆ちぇるーん",
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "チエル",
+        "unit_name_en": "Chieru",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Mega☆Cheru~n"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00a73dbbe29af46e9da768c1d08d9a74575cfbffc82dec8d84fc38318e9a2f1a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1109012",
+      "record_group_key": "skill_data|skill_id=1109012",
+      "field_path": "name",
+      "jp": "ちぇるうぃ☆だんす？+",
+      "source_sha256": "e5b90c8dd476dadcf46b9fc6df75d3dd2f2d4cc0324573f81a535a915136da92",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1109012,
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "unit_name_jp": "チエル",
+        "unit_name_en": "Chieru",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Chell☆We☆Dance?"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46b33d555b647d7cb6f4e0811fc7d261f0eb3b2d89288f253872f3d6282cbd4e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1109012",
+      "record_group_key": "skill_data|skill_id=1109012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と行動速度を特大アップ、物理クリティカルを大アップし、自分が敵にクリティカルダメージを与えるたびに、自分に【ちぇる】（上限77）が１個付与される状態になる。自分に【ちぇる】を30個付与する。",
+      "source_sha256": "ff0033c199187817f79788d4294faa65f08601fb85ed7e2a75868753c7d539e1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1109012,
+        "name": "ちぇるうぃ☆だんす？+",
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "チエル",
+        "unit_name_en": "Chieru",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

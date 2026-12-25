@@ -1,0 +1,192 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Uzuki_(Deremas)_112401_p01_g0002_d24473d84659",
+  "generation_id": "g0002",
+  "binding_sha256": "d24473d846595ac40629e5f0a243a83feeeca5b39e96c91823ba0a2b346e3933",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 112401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "99f3dac51d4765f6750587dc8a36daf800fd25505702ec5271b30a06b3107880",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1124001",
+      "record_group_key": "skill_data|skill_id=1124001",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を特大アップさせ、前方範囲内の敵に物理大ダメージを与え、物理・魔法防御力を小ダウンさせる。敵の数が３キャラ以上の場合、さらに追加で物理大ダメージを与える。このスキルのダメージは物理・魔法攻撃力の値を合わせ、対象の魔法防御力が物理防御力より低い場合、魔法ダメージ扱いになる。",
+      "source_sha256": "ba2736f530d20eba66e8351884044a3b0b6f45e5ae5c8a52fc70a5b2c31485be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1124001,
+        "name": "スマイリング・ブレイブ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ウヅキ（デレマス）",
+        "unit_name_en": "Uzuki (Deremas)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Smiling Bravery"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7438457e64c28fb833e7ad288b9e30a31b0a742de673346b4b51aaa94e592150",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1124002",
+      "record_group_key": "skill_data|skill_id=1124002",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を中アップ、ＴＰ上昇を小アップ、ＴＰを中回復させる。",
+      "source_sha256": "2908bf0ef960ed0046772d6877a4383ffcba2309781707fe057dc3b85cd89f5c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1124002,
+        "name": "レボリューションスマイル",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "ウヅキ（デレマス）",
+        "unit_name_en": "Uzuki (Deremas)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Revolutionary Smile"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a9d96d78b3b94b555eb40fb58a3d85a09fa07be183e3a0e9cec7feb937dc71c9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1124012",
+      "record_group_key": "skill_data|skill_id=1124012",
+      "field_path": "name",
+      "jp": "レボリューションスマイル+",
+      "source_sha256": "3b94f82fe9f50c0b29156e6bbed30b0224271cf5c9118bee804cd69a958b7889",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1124012,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "ウヅキ（デレマス）",
+        "unit_name_en": "Uzuki (Deremas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Revolutionary Smile"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f96cfc13c72c020315c07542209c783f7e455a2bcd3af84206009291fd35f59",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1124012",
+      "record_group_key": "skill_data|skill_id=1124012",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を大アップ、ＴＰ上昇を小アップ、ＴＰを中回復させる。敵の数が３キャラ以上の場合、さらに追加で自分のＴＰを中回復する。",
+      "source_sha256": "f9851bd3a9ae71d4d5eb6d65d24e311d2e7e057a018926fd129a16988e78666a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1124012,
+        "name": "レボリューションスマイル+",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "ウヅキ（デレマス）",
+        "unit_name_en": "Uzuki (Deremas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c87bed151b1662aa3d6367e52a7ef7366d2b193309e6683235fb9140e04d4ea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1124013",
+      "record_group_key": "skill_data|skill_id=1124013",
+      "field_path": "name",
+      "jp": "ピンキー・ライブリィ+",
+      "source_sha256": "6802e626d75ef1d303ecf79af5be6139b9087f98d340c8162bcb83ce47e9a7fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1124013,
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "unit_name_jp": "ウヅキ（デレマス）",
+        "unit_name_en": "Uzuki (Deremas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Pink Lively"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6475da2727e502e04191ada98a1fea71cc65dd27c06e1f563ff6d8f76550c80",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1124013",
+      "record_group_key": "skill_data|skill_id=1124013",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を特大アップさせ、前方範囲内の敵に物理中ダメージを与える。敵の数が３キャラ以上の場合、さらに追加で物理中ダメージを与える。このスキルのダメージは物理・魔法攻撃力の値を合わせ、対象の魔法防御力が物理防御力より低い場合、魔法ダメージ扱いになる。",
+      "source_sha256": "0469dd01a3614116dbe62d1cd0dce37c547a807d4468737584889580bce836fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1124013,
+        "name": "ピンキー・ライブリィ+",
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "ウヅキ（デレマス）",
+        "unit_name_en": "Uzuki (Deremas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

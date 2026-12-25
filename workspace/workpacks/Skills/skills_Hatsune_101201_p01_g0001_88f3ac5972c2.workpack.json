@@ -1,0 +1,229 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Hatsune_101201_p01_g0001_88f3ac5972c2",
+  "generation_id": "g0001",
+  "binding_sha256": "88f3ac5972c25670e9722972675cde01482d0650f7f0afc4a6dd584d518ba2a3",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 101201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "ba9d61efb37ee772b893e2e3af3c1ddbb3ae7ecece5afe1fb6915b63c1919c20",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1012001",
+      "record_group_key": "skill_data|skill_id=1012001",
+      "field_path": "description",
+      "jp": "物理攻撃を行う敵に魔法小ダメージを与え、敵全体に魔法中ダメージを与える。",
+      "source_sha256": "72a6dfb141b6d76d15e63df5100ee04986c7944ab323d152a6cf0277bc7f8768",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1012001,
+        "name": "シューティング☆スター",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ",
+        "unit_name_en": "Hatsune",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Shooting☆Star"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e86b5da30f34f3018130419cd2eafc3bf42a7f3a9a05dcd756c54a2af60e32ee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1012002",
+      "record_group_key": "skill_data|skill_id=1012002",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い敵に魔法中ダメージを与える。",
+      "source_sha256": "1034ade2fe6a94f7ecfeeace9d21b96c957431b7500569de3805b1d27a7c97c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1012002,
+        "name": "サイコ☆ブラスト",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ",
+        "unit_name_en": "Hatsune",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Psychic☆Blast"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e48c800de37479f3c43487d5639f91e193e25f00649a6e134f3dbd68757321e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1012003",
+      "record_group_key": "skill_data|skill_id=1012003",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い敵に魔法中ダメージを与え、スタンさせる。その敵を中心とした範囲内の敵に魔法中ダメージを与える。",
+      "source_sha256": "ad127dcf3312dfd56151d53b17857cc3a9b501bd1334c2d223bb09424c010ec5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1012003,
+        "name": "スター☆ライト",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ",
+        "unit_name_en": "Hatsune",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Star☆Light"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d8714ca9f8780a561d6cb4602386c0b0d5dca93a4f259fbd9c4f6925252b6ab",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1012011",
+      "record_group_key": "skill_data|skill_id=1012011",
+      "field_path": "description",
+      "jp": "物理攻撃を行う敵に魔法大ダメージを与え、魔法防御力を小ダウンさせ、長時間スタンさせる。敵全体に魔法中ダメージを与える。魔法攻撃を行う敵がいない場合、さらに追加で敵全体に魔法中ダメージを与える。",
+      "source_sha256": "a262bcda30fe5734e6372dbbb0b923023d42682cc03378a4ad05ee8a71fdcb61",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1012011,
+        "name": "シューティング☆ミーティア",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ",
+        "unit_name_en": "Hatsune",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "name": "Shooting☆Meteor"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "93ba1fb20b4862e25247a2038fe76ad44e06fa4394afea40a44845d345916c45",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1012012",
+      "record_group_key": "skill_data|skill_id=1012012",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い敵に魔法中ダメージを与え、魔法防御力を小ダウンさせる。",
+      "source_sha256": "01ac548aacd0f635e8a3c32cc0640bcd265631df290fac5b3012b7b591c4db48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1012012,
+        "name": "サイコ☆ブラスト+",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ",
+        "unit_name_en": "Hatsune",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Psychic☆Blast+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3136e05dbfd14368ea138f5a2b76ddfff59f5dab67894c3acd709208c87d1c8d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1012022",
+      "record_group_key": "skill_data|skill_id=1012022",
+      "field_path": "name",
+      "jp": "サイコ☆ブラスト++",
+      "source_sha256": "50efbc47e368dda364b8755263ae6ea9a8cccd53da8a3fb841994cd5d767b90b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1012022,
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "unit_name_jp": "ハツネ",
+        "unit_name_en": "Hatsune",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Psychic☆Blast+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c383f16cd6efe5af1cfce1a8c6e5c5c97b7ad8199d2baf16e8996bd08439ca1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1012022",
+      "record_group_key": "skill_data|skill_id=1012022",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い敵を中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせる。魔法攻撃を行う敵がいない場合、さらに追加で敵全体に魔法中ダメージを与え、物理攻撃力を大ダウンさせ、自分の魔法攻撃力を特大アップし、ＴＰを大回復する。",
+      "source_sha256": "d5fea2ba5897c705727120b1ab0bd8ec52e4bcedb31bc15fb7d4208c6f8f73be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1012022,
+        "name": "サイコ☆ブラスト++",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ",
+        "unit_name_en": "Hatsune",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

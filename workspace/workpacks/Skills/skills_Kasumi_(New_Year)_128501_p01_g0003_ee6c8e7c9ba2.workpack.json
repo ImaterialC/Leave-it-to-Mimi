@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kasumi_(New_Year)_128501_p01_g0003_ee6c8e7c9ba2",
+  "generation_id": "g0003",
+  "binding_sha256": "ee6c8e7c9ba26c52267fc003c5ddec6c5db9e3c51ccd2db8f51f873a75abcfa2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 128501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "c7a15aef748a056b6360c341d1b25fbfac59af63cf52d82f147c3d7654e442cd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1285001",
+      "record_group_key": "skill_data|skill_id=1285001",
+      "field_path": "name",
+      "jp": "ニューディスカバリー",
+      "source_sha256": "0f83233a3b6a33b6b4cc3488e9850e41aa1f44ad313081d67638bda1fdd55f8c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1285001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カスミ（ニューイヤー）",
+        "unit_name_en": "Kasumi (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "228e86537470779c1be96c3a1d9041177f7bf22a3dd48e3e27aa72648f4bbbe2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1285001",
+      "record_group_key": "skill_data|skill_id=1285001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法中ダメージを与え、自分を中心とした範囲内の味方のＨＰを中回復、魔法攻撃力を特大アップさせる。味方と敵の数に応じて、ダメージと魔法攻撃力のアップ量が最大10キャラ分まで増加する。",
+      "source_sha256": "74afbe6000c90cfd771d3b0cfb7cf66ee8176a632880045c978d5dbe4b5bc31a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1285001,
+        "name": "ニューディスカバリー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（ニューイヤー）",
+        "unit_name_en": "Kasumi (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "640c85feb3af54fcb8bb19d722f7c5ec96ffb441ce5a1439ee43ec8bd99ae76d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1285002",
+      "record_group_key": "skill_data|skill_id=1285002",
+      "field_path": "name",
+      "jp": "スピニングフォーチュン",
+      "source_sha256": "4b8f5ac26d4293e8588b006bc45051b35da1dbcc8d939dc8f16b53ead548032f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1285002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "カスミ（ニューイヤー）",
+        "unit_name_en": "Kasumi (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25d9d70bf5440f4b9740edcb9e9b2fda923bdc701c5c11d969a8120865fd6e77",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1285002",
+      "record_group_key": "skill_data|skill_id=1285002",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い味方のＴＰを小回復させる。その味方を中心とした範囲内の味方の魔法攻撃力を中アップさせる。味方と敵の数に応じて、効果量が最大10キャラ分まで増加する。",
+      "source_sha256": "10cd0145361a67967ca05eb66938a5f35735083f87b646b49966612e1b8cead4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1285002,
+        "name": "スピニングフォーチュン",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（ニューイヤー）",
+        "unit_name_en": "Kasumi (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eeb7e14420c90deda68a10e39b274df9b1fc023086d5d9c0fe3d70ce9db0e9fe",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1285003",
+      "record_group_key": "skill_data|skill_id=1285003",
+      "field_path": "name",
+      "jp": "テリングサークル",
+      "source_sha256": "acbcc37ec06282d3eec43ee458d2571763115d19ddde975a7ea80d499141ea93",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1285003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "カスミ（ニューイヤー）",
+        "unit_name_en": "Kasumi (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c68ad36dbbffdb4822e2d7438b2101197a231078e229bba8c2ff4f189374fb0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1285003",
+      "record_group_key": "skill_data|skill_id=1285003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力を中アップさせ、前方範囲内の敵に魔法中ダメージを与える。味方と敵の数に応じて、効果量が最大10キャラ分まで増加する。",
+      "source_sha256": "43d7c2a6ad42c9322a6ec8446f974136549d1ee47ff8c7a29389dc72db605265",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1285003,
+        "name": "テリングサークル",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（ニューイヤー）",
+        "unit_name_en": "Kasumi (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c154dc01285c9e3992a82a206fda2e8f400b03aa866224e1d39aa4956ccbc2e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1285012",
+      "record_group_key": "skill_data|skill_id=1285012",
+      "field_path": "name",
+      "jp": "スピニングフォーチュン+",
+      "source_sha256": "db0f2670b5e259ff155a937048f3a91e6123f893055dbcd25694c41a9eb5327d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1285012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "カスミ（ニューイヤー）",
+        "unit_name_en": "Kasumi (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e22dc142751bfc00f93986f9adebb10b5af8ad1854abbbddcb9b43b5fac7a40b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1285012",
+      "record_group_key": "skill_data|skill_id=1285012",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い味方のＴＰを小回復、魔法攻撃力を中アップ、魔法クリティカルダメージを小アップさせる。その味方を中心とした範囲内の味方の魔法攻撃力を中アップさせる。味方と敵の数に応じて、効果量が最大10キャラ分まで増加する。",
+      "source_sha256": "4fe84e629f5cea8dfa3f8792e6228c68f0d6eeac7f74c31492c1c728c6c4b2e4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1285012,
+        "name": "スピニングフォーチュン+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（ニューイヤー）",
+        "unit_name_en": "Kasumi (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b5f91c3c32b807ad5577fc3b8abe3be7042cbd21dc151f9bfb4a4d040c9db1a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1285501",
+      "record_group_key": "skill_data|skill_id=1285501",
+      "field_path": "name",
+      "jp": "ニューイヤートゥルース",
+      "source_sha256": "c80852e4ea735bacfced8c0204ef727525f082eeef7a9b46f72f364943421c6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1285501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カスミ（ニューイヤー）",
+        "unit_name_en": "Kasumi (New Year)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0aeba286b9c190c3de32e214d2d753f5a3abd69143648c62c3969068867325ca",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1285511",
+      "record_group_key": "skill_data|skill_id=1285511",
+      "field_path": "name",
+      "jp": "ニューイヤートゥルース+",
+      "source_sha256": "772483f64f38b62fd27fa21c7db51373dc3101a95c6e77ec200b34f7bd096836",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1285511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カスミ（ニューイヤー）",
+        "unit_name_en": "Kasumi (New Year)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

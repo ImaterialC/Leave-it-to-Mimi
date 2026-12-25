@@ -1,0 +1,318 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Labyrista_(Overload)_121201_p01_g0002_2537167d2eba",
+  "generation_id": "g0002",
+  "binding_sha256": "2537167d2eba32b798081e0e2d8fdf10518578803d1d36ddd8e998400b3ade39",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 121201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "435ae639b8fddace6b92ab70c8dca5f3db6f8d09c8419cc047835ba6f16a678c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1212001",
+      "record_group_key": "skill_data|skill_id=1212001",
+      "field_path": "name",
+      "jp": "オーバーロードストラクチャ",
+      "source_sha256": "1cb8e4d55fe144388efa343af5faa9477110ee56f5d8e81f2d9c2d2a1f580741",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1212001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラビリスタ（オーバーロード）",
+        "unit_name_en": "Labyrista (Overload)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d864f864f200eaa09b58a9bceb9ca055f87c2d2b84e344ce423c2c4023c2aee6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1212001",
+      "record_group_key": "skill_data|skill_id=1212001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、受ける物理ダメージを小アップさせる。七冠の権能を解放し自分の物理攻撃力を大アップする。",
+      "source_sha256": "2484e74823340ac4a19e0104863e2646bf6314033487a711be5f9535a2611e17",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1212001,
+        "name": "オーバーロードストラクチャ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ（オーバーロード）",
+        "unit_name_en": "Labyrista (Overload)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1482b71e3ad221a36eddab49d5961029787c82f0ab0c3bbe3f90dd3c26c9c6cf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1212002",
+      "record_group_key": "skill_data|skill_id=1212002",
+      "field_path": "name",
+      "jp": "アペンドカレッジ",
+      "source_sha256": "65f110bdc1d0a8ea902d827bb0b0cf128568de3676a74f6fe0ac58b1233de50d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1212002,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "ラビリスタ（オーバーロード）",
+        "unit_name_en": "Labyrista (Overload)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "635504727b376cfbd4847a22e373706ff83c7609c3d0cc0b5d790a91ffe3c97d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1212002",
+      "record_group_key": "skill_data|skill_id=1212002",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を中アップ、物理クリティカルを中アップさせ、継続ＨＰ回復状態を付与する。",
+      "source_sha256": "a363cbefbef7512505289bda7606216f90e3645f51a771316d01f82de38c0d04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1212002,
+        "name": "アペンドカレッジ",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ（オーバーロード）",
+        "unit_name_en": "Labyrista (Overload)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3ba1bb49f321baafa40bfd21eb495930f1f4b416420b9c69903ca772b84db1b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1212003",
+      "record_group_key": "skill_data|skill_id=1212003",
+      "field_path": "name",
+      "jp": "プロテクトブレイク",
+      "source_sha256": "09e65f5051321a280de4cdb6b8c67b0a2bdc9446f94065f14b79c5e1e9564bc5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1212003,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "ラビリスタ（オーバーロード）",
+        "unit_name_en": "Labyrista (Overload)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "description": "Deals medium physical damage to 1 enemy in front and slightly decreases their Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "873ffda17528213fde1bffbd203059adf138f457a891c38c833f843b215e9bf4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1212012",
+      "record_group_key": "skill_data|skill_id=1212012",
+      "field_path": "name",
+      "jp": "アペンドカレッジ+",
+      "source_sha256": "0cf680825223891f5aecd1520990b777bc5d72fc6b1141ad5858bd232b0799cd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1212012,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "ラビリスタ（オーバーロード）",
+        "unit_name_en": "Labyrista (Overload)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "acb8fb9c959763139f6242bd37948e5eedfb1ff8ffa8f6c00bd2e8d3877ceeac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1212012",
+      "record_group_key": "skill_data|skill_id=1212012",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力と物理クリティカルを大アップさせ、物理無効バリアを展開し、継続ＨＰ回復状態を付与する。",
+      "source_sha256": "be669496ce08320cd8facd34e789b2b64b26e6fb76bc2c90e91e7f0440df5369",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1212012,
+        "name": "アペンドカレッジ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ（オーバーロード）",
+        "unit_name_en": "Labyrista (Overload)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a2a07d41c32c3a2b19679e0ec4e4612dde85626fcff31951c4e5af198f43f6b2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1212101",
+      "record_group_key": "skill_data|skill_id=1212101",
+      "field_path": "name",
+      "jp": "スカルプト",
+      "source_sha256": "f1f7c67acaaba0e89b803b0df52d62e8b8c7e018d58be9de8caab06025bb3415",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1212101,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "ラビリスタ（オーバーロード）",
+        "unit_name_en": "Labyrista (Overload)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a7426be08427a99647787285058bcd6fe9060f0bd9d1adc49857fec305c5f06",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1212101",
+      "record_group_key": "skill_data|skill_id=1212101",
+      "field_path": "description",
+      "jp": "敵単体に物理大ダメージを与える。",
+      "source_sha256": "f0e65bec1e14730946abaca628e32951984e62a87383db144426258650430f23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1212101,
+        "name": "スカルプト",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ（オーバーロード）",
+        "unit_name_en": "Labyrista (Overload)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a822d8d1c2e9a78b82a792211f4ffa8dc5756d0db11ac1679f1ee4e1459f2fcf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1212501",
+      "record_group_key": "skill_data|skill_id=1212501",
+      "field_path": "name",
+      "jp": "エンスローンメント",
+      "source_sha256": "94b66aa8d61480c46c0deac14d3fe4a26d2a3eb1384d08e830b6845efcf9c291",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1212501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラビリスタ（オーバーロード）",
+        "unit_name_en": "Labyrista (Overload)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "271220d031895aa6aeb8374715cd9e6b22c9c0521210b03c12944cc9086f3f89",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1212511",
+      "record_group_key": "skill_data|skill_id=1212511",
+      "field_path": "name",
+      "jp": "エンスローンメント+",
+      "source_sha256": "bc26ae1c242dac55e37086aaa9067ef362f741071e54ae50feb26e23a5a7d39c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1212511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラビリスタ（オーバーロード）",
+        "unit_name_en": "Labyrista (Overload)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,955 @@
+{
+  "schema_version": 4,
+  "workpack_id": "profiles_Profiles_p01_g0003_352a80586e9d",
+  "generation_id": "g0003",
+  "binding_sha256": "352a80586e9db9f1ee3b934c02e72fbccfe98e03166b5f9a9a4a38c9633b8020",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Profiles",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1aeb92e60666f1ca8d73e94b25e187efddda78b7ed5b8651994b3e83ecf91da2",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=1, unit_id=141001",
+      "record_group_key": "unit_profile_display_override|unknown_1=1, unit_id=141001",
+      "field_path": "unknown_3",
+      "jp": "身長",
+      "source_sha256": "2bc002ced77af9953fc17e96b991d0a821e77e635826d90799c311f69cecaa31",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 1,
+        "unit_id": 141001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4367b32218111942c2fea96021f49dc91580036f98d8b182a0a993e985d93d15",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=2, unit_id=141001",
+      "record_group_key": "unit_profile_display_override|unknown_1=2, unit_id=141001",
+      "field_path": "unknown_3",
+      "jp": "体重",
+      "source_sha256": "38f7c7e22faf477be74292ebe1402479e5318fa50200c0e51b241bac68ec6192",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 2,
+        "unit_id": 141001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36e28cab69d7cc8541c7c4c5934aa36d8fe3b828bdc73e9f29e77881d6ab2640",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=2, unit_id=141001",
+      "record_group_key": "unit_profile_display_override|unknown_1=2, unit_id=141001",
+      "field_path": "unknown_4",
+      "jp": "測定不能",
+      "source_sha256": "59681246e0c14c79044f4d57237fece6dc7fdc406edb8152a723034625983b25",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 2,
+        "unit_id": 141001,
+        "unknown_3": "体重"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "095f9fbc42fc147875f3175173832e1860536b1de1242f89560ee95c4e27d2df",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=2, unit_id=141101",
+      "record_group_key": "unit_profile_display_override|unknown_1=2, unit_id=141101",
+      "field_path": "unknown_4",
+      "jp": "完璧、よ",
+      "source_sha256": "84b10cb6297c462e1da7164da693b4fd0cfbf5e49a2116bc0bd07f2299453015",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 2,
+        "unit_id": 141101,
+        "unknown_3": "体重"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be57cbb12aa3b889a7edc489df213887006f56752e097050eea9436035481e66",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=2, unit_id=141201",
+      "record_group_key": "unit_profile_display_override|unknown_1=2, unit_id=141201",
+      "field_path": "unknown_4",
+      "jp": "たおやかな推移",
+      "source_sha256": "4d860d8b05d2e90127f645d2bb5c3694d91fbe7ef035b3a193f0c296b91533a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 2,
+        "unit_id": 141201,
+        "unknown_3": "体重"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "599ebdd0ba85acd268aae913faa97fd7ac641ccf11bfe6e144b30e4dbe6a726e",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=2, unit_id=141301",
+      "record_group_key": "unit_profile_display_override|unknown_1=2, unit_id=141301",
+      "field_path": "unknown_4",
+      "jp": "自然な推移",
+      "source_sha256": "57e3afebf63f1f1cb6823487720d63e2168ecdbd9a614bfb6b1d0ec309c5a1ff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 2,
+        "unit_id": 141301,
+        "unknown_3": "体重"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22a2f7657d4561490181332cd071db59bf5acc99fc713033d826202da6d22b2a",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=3, unit_id=141001",
+      "record_group_key": "unit_profile_display_override|unknown_1=3, unit_id=141001",
+      "field_path": "unknown_4",
+      "jp": "3月6日",
+      "source_sha256": "05f8522f37de8328847fc9786bcebed1d09afdf21b99cc4ca268f74cdb9c97b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 3,
+        "unit_id": 141001,
+        "unknown_3": "誕生日"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "26e511920dadb36e2551fb5304ade236fd0b0aae1866bd0855384e532ccbfbf1",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=3, unit_id=141101",
+      "record_group_key": "unit_profile_display_override|unknown_1=3, unit_id=141101",
+      "field_path": "unknown_4",
+      "jp": "3月10日",
+      "source_sha256": "7efc3f25d832e0f9667c864021ebe0378c3f6180ce44076def46f6a09bef9ef1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 3,
+        "unit_id": 141101,
+        "unknown_3": "誕生日"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c386ef500495bea5f72a4d5e807cc216fd76192b142c0ba0990875301c8ba066",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=3, unit_id=141201",
+      "record_group_key": "unit_profile_display_override|unknown_1=3, unit_id=141201",
+      "field_path": "unknown_4",
+      "jp": "4月3日",
+      "source_sha256": "95baecf99fdca8ac9d51d8f91e126196e87587049bf08289a394ff93d3a22cca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 3,
+        "unit_id": 141201,
+        "unknown_3": "誕生日"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "717a9d2523577481ea870ab177501f9770b08c42c06bc41e121255811f0d526e",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=3, unit_id=141301",
+      "record_group_key": "unit_profile_display_override|unknown_1=3, unit_id=141301",
+      "field_path": "unknown_4",
+      "jp": "4月15日",
+      "source_sha256": "4b250558045429e84a83cc829b63d0861594344a38adc0b75053f93666ced233",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 3,
+        "unit_id": 141301,
+        "unknown_3": "誕生日"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4624df96f057b9d45825fee6d798bed8eecc67fd2bb16cab7fc9f4986d7ad094",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=5, unit_id=141001",
+      "record_group_key": "unit_profile_display_override|unknown_1=5, unit_id=141001",
+      "field_path": "unknown_3",
+      "jp": "種族",
+      "source_sha256": "20136656da61ccaaf46a4d9ba8bf84ee0b3a38b8521f4fd3a88c403d908c05db",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 5,
+        "unit_id": 141001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a3e24628d31ed7208212a05148fa42206110565bb1716562c32e647117bb638",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=7, unit_id=141001",
+      "record_group_key": "unit_profile_display_override|unknown_1=7, unit_id=141001",
+      "field_path": "unknown_3",
+      "jp": "趣味",
+      "source_sha256": "681804a18cf8497b795f2bacdc18563951576302c46ab40af9d451b768e24e42",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 7,
+        "unit_id": 141001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9da183bfdbe1b26e75cc65c8d74376788c84ada6921b467fede4dd5a20128a1d",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=7, unit_id=141001",
+      "record_group_key": "unit_profile_display_override|unknown_1=7, unit_id=141001",
+      "field_path": "unknown_4",
+      "jp": "他愛もない可愛いイタズラ",
+      "source_sha256": "7c0a47b87258de1aed95ad0f0985368db95724a41fcc49af11a0f748307e30a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 7,
+        "unit_id": 141001,
+        "unknown_3": "趣味"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c10398d6aa07b7463108eea5223f72d8ab32b070a93f8124b17e2dec1f61c0b",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=7, unit_id=141101",
+      "record_group_key": "unit_profile_display_override|unknown_1=7, unit_id=141101",
+      "field_path": "unknown_4",
+      "jp": "ゆっくりお風呂につかること",
+      "source_sha256": "7c8dc0d2873fbc64a932e4aa0157ea5e875af52e8d069c976a76d45faf5c1ed1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 7,
+        "unit_id": 141101,
+        "unknown_3": "趣味"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b92e7a363c7cc96d96214987de8542437c90e90f66a5b41a9221950e980503cd",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=7, unit_id=141201",
+      "record_group_key": "unit_profile_display_override|unknown_1=7, unit_id=141201",
+      "field_path": "unknown_4",
+      "jp": "花のお世話",
+      "source_sha256": "9a7c92c9de06bcbebea463d2060b7c8c0b1c9500009f98186d0bfdf35292d51c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 7,
+        "unit_id": 141201,
+        "unknown_3": "趣味"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c114ac4d788cfb9b924266a69e15821811646cf7beac304b48db056444b4836",
+      "source_table": "unit_profile_display_override",
+      "record_key": "unknown_1=7, unit_id=141301",
+      "record_group_key": "unit_profile_display_override|unknown_1=7, unit_id=141301",
+      "field_path": "unknown_4",
+      "jp": "ジャズを聴くこと",
+      "source_sha256": "6b4792b1c86aae06480902cfe66b17beefe54a42a80cb2cc270b2258096cd700",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unknown_1": 7,
+        "unit_id": 141301,
+        "unknown_3": "趣味"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13842cd7ebc8109e64dfa46835ad9dbb9540a21b0ead08ec185d6698e231d5c7",
+      "source_table": "myprofile_content",
+      "record_key": "id=8",
+      "record_group_key": "myprofile_content|8",
+      "field_path": "name",
+      "jp": "グレー",
+      "source_sha256": "527ecc45c67fcdbd396778a49fad9064a76d0abca5b93eceb778bcdd582b1686",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48496483a016115c707c2ab6dbf48ec413e20e278ff4f4b6bae88d4fb36693b3",
+      "source_table": "clanprofile_content",
+      "record_key": "id=21",
+      "record_group_key": "clanprofile_content|21",
+      "field_path": "name",
+      "jp": "聖テレサ女学院\n（なかよし部）",
+      "source_sha256": "cb722e5e4726b24ae9150693b47fe2eb403068339a8fafab83d41095213cca2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 21
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a4b4244da44dc9d5aa84c10f569c6d0754d46cec5da4318e73157d419e5c8f1",
+      "source_table": "guild",
+      "record_key": "guild_id=22",
+      "record_group_key": "guild|22",
+      "field_path": "description",
+      "jp": "禁断の秘薬を完成させるため奮闘する錬金術ギルド。妄想爆発な天才錬金術師ルイズマリー。クワガタ推しの美女剣士イロハ。怠惰な子ども店長ソノの３人組。",
+      "source_sha256": "2b1c87cbea73a14a16652d6501a13ff67fdf3da613f97882c673092f9a7b58e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "guild_id": 22,
+        "guild_name": "アルケス錬金堂"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9703bfa2db4a1ccc08b405082af560ae4afe239ee691d051476dabda31618299",
+      "source_table": "clanprofile_content",
+      "record_key": "id=31",
+      "record_group_key": "clanprofile_content|31",
+      "field_path": "name",
+      "jp": "不思議の国のお城",
+      "source_sha256": "509d7e7cb873b7dd36dfe2dbac00b33df574043e1e1c2a8d763c078413f52c99",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 31
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "37e46ed70a428718cb1b253af9a0ad1a2dc83b2b870f0440c2d0771021c31b31",
+      "source_table": "clanprofile_content",
+      "record_key": "id=32",
+      "record_group_key": "clanprofile_content|32",
+      "field_path": "name",
+      "jp": "不思議の国の平原",
+      "source_sha256": "d8fbbaef5dd6a7a8312d1e6eb4ea6e557b42570a5735a0c10fc1234398b06032",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 32
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bbc4357bbebe9c4cdf3ee6eeebaef61c78d562979cc340f20d5a9793e285e4c9",
+      "source_table": "clanprofile_content",
+      "record_key": "id=34",
+      "record_group_key": "clanprofile_content|34",
+      "field_path": "name",
+      "jp": "願い竹の村の昼",
+      "source_sha256": "24ef903743ca8d545134b2ea6e59e65167c8f8b398fe6ed21a50d94c7014b37e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 34
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de4545d96ef35e921377b23aa1260cf8bbe1f9363f0571422313f84679f0dc23",
+      "source_table": "clanprofile_content",
+      "record_key": "id=35",
+      "record_group_key": "clanprofile_content|35",
+      "field_path": "name",
+      "jp": "願い竹の村の夜",
+      "source_sha256": "38fe1daa81c3b254b0f3602a27023dac47f1510ff820ae888070d4e499a197a8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 35
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33ba818351ae0564f52d515c18cd480f0d39702e6a1ce34303d863d331499032",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=10001",
+      "record_group_key": "custom_mypage_group|10001",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive 1",
+      "source_sha256": "2bec9cc1df36d3b2946e66807d19631ac5633dd493bc840847346eb0c3b68dd3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 10001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "425f0242450dd6d4b101148bd8645df12070b4d29ccbabb362e411d44c9e8494",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=10002",
+      "record_group_key": "custom_mypage_group|10002",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive 2",
+      "source_sha256": "3330fe4c4f21fc781b2a09735df90525cca6d4acf1bb40e289773d5bba8e514b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 10002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e0fa1aea903a71d88408492ad310ec8250b5ced8c936f710884f6e02e98f4e3",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=10003",
+      "record_group_key": "custom_mypage_group|10003",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive 3",
+      "source_sha256": "da7f05c3701425a466ec04b4473efe5253b48b8308ea7821c15915f1b6ed390f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 10003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "06c76a557f7f74b584672c7acc0c55003376d735ecc0eac4063978e192279d9b",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=10004",
+      "record_group_key": "custom_mypage_group|10004",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive 4",
+      "source_sha256": "5df99cc76552abe86aa8ac8de40293bf4fd58c93006409415d9c23c72e660604",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 10004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c064c3d6e9937235c7d800fa9af2fd6e34058e31892cc4bdc735ba7888770e1",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=10005",
+      "record_group_key": "custom_mypage_group|10005",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive Season2 1",
+      "source_sha256": "70552dbc5326ab8c81cc92a15842e65d58a289c48194d49bd3e52f8ada958e70",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 10005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b37880a9cf03a08f400f477bced6faf2fa4bd427b79ae33550d1f1d727e1f69",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=10006",
+      "record_group_key": "custom_mypage_group|10006",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive Season2 2",
+      "source_sha256": "207c9dac94b7a99dd39f54facbf9d619afc888719109100f5df9183c4e552a71",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 10006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca81b5e6fc64ca520ed0465db7e3828b4ba336695a2fce36f1b2930d6be7ec58",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=10007",
+      "record_group_key": "custom_mypage_group|10007",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive Season2 3",
+      "source_sha256": "20208c2c6f4dbd6b8de94a74ea8c28fdd211472445b7aa7da354e57179dbd139",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 10007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11f8fe3c412dd1ba8e534a6e0dbf4ab4fa69909f4d0056865648b410744cff49",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=10008",
+      "record_group_key": "custom_mypage_group|10008",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive Season2 全巻購入特典",
+      "source_sha256": "c3fb53b9834913aef72802880a9b1f9c3f571d7104b8eb5469b97f65e5e5c16c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 10008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16206ad8325b0b18ecda9a4d351bd87bab9fb9b391efb06467ef0250751b7ffa",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=10009",
+      "record_group_key": "custom_mypage_group|10009",
+      "field_path": "group_name",
+      "jp": "CD購入特典",
+      "source_sha256": "24d5378ff226f0e86a85c788e431278add8caa9078bfa3ab41670d0ae30a34e4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 10009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca7d35fd3c443b3b415740645cc094c0afbe60401e5130dc175747208ada97f1",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=10010",
+      "record_group_key": "custom_mypage_group|10010",
+      "field_path": "group_name",
+      "jp": "Shadowverse EVOLVE 特典",
+      "source_sha256": "395e3bc87f29a78f6ea9d8fe917875c2c82bf85e9d45b3602f97cf90018571c2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 10010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c190040ea1989a1ec7c92253db9dd6bcfffccd6a4a7a1a95f6efa29276b23e4",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=20001",
+      "record_group_key": "custom_mypage_group|20001",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive 3周年記念",
+      "source_sha256": "5bcd2cd6fd6e662dcd46d6b81db480293fe8ba2584d094c7e0a395211cd2cc85",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 20001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "99a88b4070c995259bd603dbc79105dd521b99001dbf415b3dc558806d21b7ec",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=20002",
+      "record_group_key": "custom_mypage_group|20002",
+      "field_path": "group_name",
+      "jp": "公式アートワークス Vol.3 発売記念アイテム",
+      "source_sha256": "537952a1e0b808a0d319906f2fc48c34d912cd488a90022e85a68faeccb83bf8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 20002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4fc83b36aad81e3ff68fbfe4c961fe84bbd329f5fb640e5cecdc4702957f44d2",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=20003",
+      "record_group_key": "custom_mypage_group|20003",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive 3.5周年記念",
+      "source_sha256": "011940f1ff552b2a7990e3baa05f59bbd955c211a36714ab468e0639ae6196d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 20003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "92a61e4de258857c433be3295aab674bd4be632f63acd75ca8b66913824b6841",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=20004",
+      "record_group_key": "custom_mypage_group|20004",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive 4周年記念",
+      "source_sha256": "18980b3b40a9a1e2f6b96d29e84d718328de473b225937f8cf9457a0b162d2eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 20004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6adeca5cbe47efd3ed3d25b93403f5a238fe6aeab81f6750a133e532d5eb4984",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=20005",
+      "record_group_key": "custom_mypage_group|20005",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive 4.5周年記念",
+      "source_sha256": "804f0260b76d741299fc62eb15959b9267a1a34b333e244e538e0a0c023ac009",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 20005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b79593429eeefeffc2914889b3f6e45adb492d80d7a386246270080d1cea0c2",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=20006",
+      "record_group_key": "custom_mypage_group|20006",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive 5周年記念",
+      "source_sha256": "b18813a3882dcf9e74cda107c282988b32e30daa6f4514d7fd001801662b4bf0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 20006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f98b25b705091832c3045836523c9d043b13929f2f2e9955b7453ed93d92939b",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=20007",
+      "record_group_key": "custom_mypage_group|20007",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive 6周年記念",
+      "source_sha256": "17746286c5fe1a80eece2b35543ce1e1e5478d555f9eada0b5eab3e384cf7c13",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 20007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "233a00377b3467e5ac08181aa4eb9bbc2fba06b0295bfdf2871ee423ed5647e8",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=20008",
+      "record_group_key": "custom_mypage_group|20008",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive 7周年記念",
+      "source_sha256": "49eea06e721a63f9ca39477e65bc59b6013521aa2a5bec2c0ca59f688d0bd3a1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 20008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc395778ce85b60bc07e0386cafabd1d581b813a395713a8ff516563307c6ce3",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=20009",
+      "record_group_key": "custom_mypage_group|20009",
+      "field_path": "group_name",
+      "jp": "プリンセスコネクト！Re:Dive 8周年記念",
+      "source_sha256": "e085a60ed24e1962d8c2181e1fe1009e238fc4d934c5674213785a764331814e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 20009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e11acaa6fe1c069198cda42a90990898b847b946badb8d84c1a557da1875b8ba",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=30000",
+      "record_group_key": "custom_mypage_group|30000",
+      "field_path": "group_name",
+      "jp": "ストーリーイベント",
+      "source_sha256": "9b6b6bfc9737ff6270a48cf2c222ed4dc121c3d8c23312c5ec74e845688de8dd",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 30000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b33d2f9703d3540a729476e436cf9de70df9f699354867a79b96190cb628d1c",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=30001",
+      "record_group_key": "custom_mypage_group|30001",
+      "field_path": "group_name",
+      "jp": "ミニゲーム・ミニコンテンツ",
+      "source_sha256": "69a2485bd96872d1c366a1cfe57e53207bc4808d377e1966bb41db88ee85a069",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 30001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cde2a7e1785d1738bb94c68f267c695c23f4f82608a763e6076103b251aaa69f",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=40002",
+      "record_group_key": "custom_mypage_group|40002",
+      "field_path": "group_name",
+      "jp": "ローソンコラボ記念",
+      "source_sha256": "780984bbeea6cbdae454f517fce5e943fa5564c6944d04c7ea4c35406aee538d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 40002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "32faba4ebbfcee655bf31b53c9be68dbf2694e3c0a012b75b337bd823c14e1b5",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=40003",
+      "record_group_key": "custom_mypage_group|40003",
+      "field_path": "group_name",
+      "jp": "TANITAコラボ記念",
+      "source_sha256": "d1e2625ac1dfc61f113686d7f2787ff818a8f5cb6fa59e1b710f86a8b5e43511",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 40003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3c1fc3ab6854033cd760b5fa2d144be438d530ef56d0fb5c19d2c27e0268298",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=40004",
+      "record_group_key": "custom_mypage_group|40004",
+      "field_path": "group_name",
+      "jp": "2024年バレンタイン記念",
+      "source_sha256": "774a99505eb07a5d52916a4d4a06df1c54ae10b72d20141d7e1bd8b626e9ad35",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 40004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "664aa40405ad99f8f49229fdee934ebb4bd24a700f3637d1bbf3828e0be1a10a",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=40005",
+      "record_group_key": "custom_mypage_group|40005",
+      "field_path": "group_name",
+      "jp": "銀だこハイボール酒場コラボ記念",
+      "source_sha256": "e00d93c6f124f3794dac0b82a547746f68c1ac042d91255bbf98c4e2c193cf24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 40005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ba9d7d5585a63c08ab7b6aa5299c9ca0854963c3e0a1de4604a363ed9cf5519",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=40007",
+      "record_group_key": "custom_mypage_group|40007",
+      "field_path": "group_name",
+      "jp": "豊島園 庭の湯コラボ記念",
+      "source_sha256": "b096c3cce8b86fb9578932e00d919fa4b758e0f30cb9f21df2e25533b487d39e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 40007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "729ee248aa8939917fc37c5b1bbed2edaebdde54fb920b073a83cdf1c071c9fd",
+      "source_table": "custom_mypage_group",
+      "record_key": "group_id=40008",
+      "record_group_key": "custom_mypage_group|40008",
+      "field_path": "group_name",
+      "jp": "劇場版『ゾンビランドサガ ゆめぎんがパラダイス』コラボ記念",
+      "source_sha256": "04bf373c2cba157e34658597217f49d3cf39e62487ca725051403a1ab9cc4c28",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 40008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

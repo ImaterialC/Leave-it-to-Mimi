@@ -1,0 +1,311 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kurumi_102101_p01_g0001_b5471f918747",
+  "generation_id": "g0001",
+  "binding_sha256": "b5471f9187474e8991355c8fd1b42c5f47704e3e9e4e7cd6cb12bc71f9b73712",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 102101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "8dec71e6fe42233aac8f1f7cb144bb2e86198024ad10baaff893d00f3f9a95cc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1021001",
+      "record_group_key": "skill_data|skill_id=1021001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、長時間スタンさせる。",
+      "source_sha256": "bc7c8433e0a3b826d29590367d94e14e868eaf0158a792c588eb847fc4a74eb8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1021001,
+        "name": "怖がりベルスイング",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ",
+        "unit_name_en": "Kurumi",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Fearful Bell Bash"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d1e307cf1693b07bd5065a554aab1c7c1e401c16bad2ea5a8200d48fbcbf9634",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1021002",
+      "record_group_key": "skill_data|skill_id=1021002",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法防御力を小アップさせる。",
+      "source_sha256": "9a48c50a86c39979cf1b5a828fc45d906928b8a4e94667460169304b1c481ff4",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1021002,
+        "name": "ブレイブリーベル",
+        "skill_type": 0,
+        "skill_cast_time": 1.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ",
+        "unit_name_en": "Kurumi",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Bravery Bell"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "99892a0d9283d346e20ba19325ea03256c24ed8a4fcc58365883151a2a28977f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1021003",
+      "record_group_key": "skill_data|skill_id=1021003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、スタンさせる。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルする。",
+      "source_sha256": "c6db4b2c73b61adc94bee884cdc1d5084aee74e940a10765e0a7ab5636943938",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1021003,
+        "name": "ベルビブラート",
+        "skill_type": 1,
+        "skill_cast_time": 1.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ",
+        "unit_name_en": "Kurumi",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Bell Ringer"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6d0a83e33d397a4f1da3ded50bcb9110f093e32e23af2274fd6c3c137609dc7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1021011",
+      "record_group_key": "skill_data|skill_id=1021011",
+      "field_path": "name",
+      "jp": "デビュースターアクション",
+      "source_sha256": "6378cac141f30387c013e5a50bec2e5ecd32424bf7e4d61cebe979c1bef9ec89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1021011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クルミ",
+        "unit_name_en": "Kurumi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27d4b3c517d8520e2dd005493d7b9a20ab0c7d9be474fe021a50a06e10a8a173",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1021011",
+      "record_group_key": "skill_data|skill_id=1021011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせ、長時間スタンさせる。味方全体の物理・魔法防御力を大アップし、継続ＨＰ回復状態を付与する。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルする。",
+      "source_sha256": "83a89f4d3ef574eaf53746568e7a9ea4e16aab5684b6ed8a0e715367922199d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1021011,
+        "name": "デビュースターアクション",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ",
+        "unit_name_en": "Kurumi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9d79b4892bb609880f250484a433d3868a2f47f6fd6b9660ce172ac6b0f088e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1021012",
+      "record_group_key": "skill_data|skill_id=1021012",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法防御力を中アップ、ＴＰを小回復させる。",
+      "source_sha256": "a1bc1f3b85576a5432334797ee68221378c34dba77c956cc6c9e3aef2da74a32",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1021012,
+        "name": "ブレイブリーベル+",
+        "skill_type": 0,
+        "skill_cast_time": 1.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ",
+        "unit_name_en": "Kurumi",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Bravery Bell+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41d35ba2078b3344c78f2a8b26b53de583d1bf7545059005094daeb809381ca1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1021022",
+      "record_group_key": "skill_data|skill_id=1021022",
+      "field_path": "name",
+      "jp": "ブレイブリーベル++",
+      "source_sha256": "48b00e0b61362a06eae0de8b016b5796472dbc38a4eb08497954cc94c799130e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1021022,
+        "skill_type": 0,
+        "skill_cast_time": 1.375,
+        "unit_name_jp": "クルミ",
+        "unit_name_en": "Kurumi",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Bravery Bell+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40e5be1224430ac88c87ea6f26836ec16b1242b712dce8741d32f0894177d37b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1021022",
+      "record_group_key": "skill_data|skill_id=1021022",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法防御力を中アップ、ＴＰを小回復させる。目の前の敵が魔法防御力ダウン状態の場合、さらに味方全体の物理攻撃力を特大アップさせ、物理無効バリアと魔法無効バリアを展開し、ＴＰを小回復させる。",
+      "source_sha256": "345d0d2abaa6140db286f60e552f906790b1a518e0ab41f6a041134e436756d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1021022,
+        "name": "ブレイブリーベル++",
+        "skill_type": 0,
+        "skill_cast_time": 1.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ",
+        "unit_name_en": "Kurumi",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3bd7846f7a1d3f7d9be0e4abdc972fdea9aed9b79cb175afe4f4ccc8f4bd1a1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1021501",
+      "record_group_key": "skill_data|skill_id=1021501",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の最大ＨＰを中アップする。",
+      "source_sha256": "c19d889a4708a8bc260dc8cba7f22fdedbf98504302d4e3ebee0075d1b67bcf4",
+      "linked_entry_count": 19,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1021501,
+        "name": "ブリリアントアクト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ",
+        "unit_name_en": "Kurumi",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Brilliant Resolve"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de1a42f2da7977bdbe923cc5ef0dd55eeb8c44f873966632a27563af10ad8e3b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1021511",
+      "record_group_key": "skill_data|skill_id=1021511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の最大ＨＰを大アップ、魔法防御力を小アップする。",
+      "source_sha256": "b40e5240ca9db7bf2f82da44d2f45691a9dc5d27a2ac167ad4120f36885b724e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1021511,
+        "name": "ブリリアントアクト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ",
+        "unit_name_en": "Kurumi",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Brilliant Resolve+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Mahiru_103301_p01_g0001_1ec0bf78d717",
+  "generation_id": "g0001",
+  "binding_sha256": "1ec0bf78d71715203518931e0ff6b2a02612b843234b0046deee847afd204b53",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 103301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "5d14d4976a02d328967f8108e390cd79366a1c20813825858e4a9df071cd84c9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1033001",
+      "record_group_key": "skill_data|skill_id=1033001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、スタンさせる。",
+      "source_sha256": "e131ee8bdc1dfc4bc3426600543b996f97af772f611886d55612a7a6905afbcd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1033001,
+        "name": "エリザベス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マヒル",
+        "unit_name_en": "Mahiru",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Elizabeth"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e9c1a0603c063f066ea00c886244fb18300697e0c99d39192463d4f720881ed",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1033002",
+      "record_group_key": "skill_data|skill_id=1033002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理小ダメージを与え、小さく吹き飛ばす。",
+      "source_sha256": "7cccae1b826e8dc41adf40dad0c1ebedeb4a4d10e06c44497dac5427a2ace90f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1033002,
+        "name": "ミルクタンクアタック",
+        "skill_type": 0,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "マヒル",
+        "unit_name_en": "Mahiru",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Milk Can Slam"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "609de0873352b19aa41fcb77c72b0fc211fa41cf7c439db6c0a1272017cf184f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1033003",
+      "record_group_key": "skill_data|skill_id=1033003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を小アップする。",
+      "source_sha256": "e064a5a3438992a2c76eb9e3314320f209c7f5feb12b0c45aee2441e2f2c4fe4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1033003,
+        "name": "フォークスラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "マヒル",
+        "unit_name_en": "Mahiru",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Pitchfork Pummel"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6adcbbf846d1968ed13c5f45138d8d9d48f06fff79ca59ba694503693d11fde",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1033011",
+      "record_group_key": "skill_data|skill_id=1033011",
+      "field_path": "name",
+      "jp": "エリザベスコンビネーション",
+      "source_sha256": "e90ed930a2a7f8143d4230f051a738c864c942fb27e65a5810c69b27ee6e8879",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1033011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マヒル",
+        "unit_name_en": "Mahiru",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "85bf64a2992102176a243ae9f11abd1952d0191a690c872f60670801ec127dcd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1033011",
+      "record_group_key": "skill_data|skill_id=1033011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、長時間スタンさせ、大きく吹き飛ばし、その敵を中心とした範囲内の敵に物理大ダメージを与え、混乱させる。",
+      "source_sha256": "e1f84108baec7448880a42d8e411a408e706e471b49b5f8680714c3c8e395ca3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1033011,
+        "name": "エリザベスコンビネーション",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マヒル",
+        "unit_name_en": "Mahiru",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bdad6fd842d8928aa3453dd58bdd748ee3cc37ac5c934a5c8d88b4b581c98959",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1033012",
+      "record_group_key": "skill_data|skill_id=1033012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、混乱状態にし、大きく吹き飛ばす。",
+      "source_sha256": "1b487421865d2fb092da224d66ca5b941a049a63489a94e175401a43dc0bafda",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1033012,
+        "name": "ミルクタンクアタック+",
+        "skill_type": 0,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "マヒル",
+        "unit_name_en": "Mahiru",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Milk Can Slam+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5515aebfbd09a697f13fe8b195d6488ec336934edcbd4b00df688fbfbed605f4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1033013",
+      "record_group_key": "skill_data|skill_id=1033013",
+      "field_path": "name",
+      "jp": "フォークスラッシュ+",
+      "source_sha256": "432259562e103988855c75633efb485b014c61a7cc9d9c72e734d82840efb9c7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1033013,
+        "skill_type": 0,
+        "skill_cast_time": 1.4,
+        "unit_name_jp": "マヒル",
+        "unit_name_en": "Mahiru",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Pitchfork Pummel"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a13110b1a8eca07a83cc589566c02a3f6d6250d00dfe2ce0a06bfb40b797c35b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1033013",
+      "record_group_key": "skill_data|skill_id=1033013",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、スタンさせる。自分の物理攻撃力を大アップする。",
+      "source_sha256": "6acde348849b05acd7de3842ad0f040dd76dbf771d7b9f58487eb9c0dd21df22",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1033013,
+        "name": "フォークスラッシュ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "マヒル",
+        "unit_name_en": "Mahiru",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

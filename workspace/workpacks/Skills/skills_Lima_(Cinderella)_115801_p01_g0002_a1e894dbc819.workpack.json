@@ -1,0 +1,478 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Lima_(Cinderella)_115801_p01_g0002_a1e894dbc819",
+  "generation_id": "g0002",
+  "binding_sha256": "a1e894dbc8199e6921f3d8dee5850524f5bc74a86caf2b0e1db028e507274529",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 115801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "7c882dc334e190878bd55c398255f5e2ca3792690feabd33dee1e6fc0f453713",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158001",
+      "record_group_key": "skill_data|skill_id=1158001",
+      "field_path": "name",
+      "jp": "メタモルプリンセス",
+      "source_sha256": "16e5804865f8d20f248b783b0e0898d7818b3513bdf79f3cb3d25774d06c6a54",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "439ace37d37d06bf41c187ad34b64e7fc117a3ff1869ec67190b9b8740f63d90",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158001",
+      "record_group_key": "skill_data|skill_id=1158001",
+      "field_path": "description",
+      "jp": "自分を人の姿に変化させ、物理攻撃力を大アップする。",
+      "source_sha256": "570bff4f3bab280f8d0886a33448b175f069926ff1b2d422e7441e943c4f75df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158001,
+        "name": "メタモルプリンセス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa2ffb128f1042d2876c9954e1cdf6ffb5e6623b05ee7fb32f5357a9bb5e6c85",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158002",
+      "record_group_key": "skill_data|skill_id=1158002",
+      "field_path": "name",
+      "jp": "もふもふスマッシュ",
+      "source_sha256": "c9e0a1f7b4ce8f31a725758916dc20df2dd5e8b46d3baef4cc64202c135af752",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158002,
+        "skill_type": 0,
+        "skill_cast_time": 0.865,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "description": "Deals major physical damage to 1 enemy in front."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25dbc2d0e5e8bfd6fdf1c55239a2c6efbab1a965664f8cba4fd4a1780310bbdf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158003",
+      "record_group_key": "skill_data|skill_id=1158003",
+      "field_path": "name",
+      "jp": "もふもふタックル",
+      "source_sha256": "5eee6c7c10e813b66f8ef5e473aecaebf8ef0d57ad4bb6184e60a7439df11a59",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158003,
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "950849a69c9db17e3a16150fb69ebbe9c721faae28ee1c9981cb7f6d1b0a566a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158003",
+      "record_group_key": "skill_data|skill_id=1158003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分のＴＰを中回復する。",
+      "source_sha256": "b4e54eca31d3a5869c42319a278b5919aed867a425d30061286579f42a77e343",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158003,
+        "name": "もふもふタックル",
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "skill_area_width": 0,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3cee580bc8a43babe0d239d6956b579b5de923d709c3fbfb5f487ef7ed6e01b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158012",
+      "record_group_key": "skill_data|skill_id=1158012",
+      "field_path": "name",
+      "jp": "もふもふスマッシュ+",
+      "source_sha256": "0ab36b2b2aecf4ac77bfdb52eb9abd22ed39110fbe2351427da9d0eb7680c4c9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158012,
+        "skill_type": 0,
+        "skill_cast_time": 0.865,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "Deals massive physical damage to 1 enemy in front."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "74cd9e90703d3c296b8936a684013726040e0aca0c80b9e9adbe7cf5623c1751",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158100",
+      "record_group_key": "skill_data|skill_id=1158100",
+      "field_path": "name",
+      "jp": "ビヨンドザドリーム",
+      "source_sha256": "8c0b6fb181fc9621cc1b92d25016c461bf6ec25e2b24b8fa17a8b9527fa72435",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158100,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "sp_union_burst"
+        ],
+        "sibling_en": {
+          "description": "Deals massive physical damage to 1 enemy in front."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3140a829e428e50c31273397d9c2b44d37a96e13d6fcac4a423fe7d404b9289e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158101",
+      "record_group_key": "skill_data|skill_id=1158101",
+      "field_path": "name",
+      "jp": "ビューティーアンドビースト",
+      "source_sha256": "8317d71bd398e09c9df751d5e1e3a817fe84fb16f91925edac95bf92443de84f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158101,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff72d6620172b99988ec77357bd309b9434e28b9dcda3dcfe16107d40cb708c5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158101",
+      "record_group_key": "skill_data|skill_id=1158101",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を中アップ、ＴＰを中回復する。",
+      "source_sha256": "ad7b8f944b79044a2469d4c3e0401b855ef3fd9d8c2ca2f46264343150e832a2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158101,
+        "name": "ビューティーアンドビースト",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db0ad5469f27c8029dd271c381e1a048fd673130c4aa1d2f9d526633560e6f2d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158102",
+      "record_group_key": "skill_data|skill_id=1158102",
+      "field_path": "name",
+      "jp": "ダンスウィズミー",
+      "source_sha256": "88ee08d39551a0b5a3a6d8a446b79cf62ea6409b9950a529acc79eeb29bc6f6e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158102,
+        "skill_type": 0,
+        "skill_cast_time": 0.625,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4d0f44fc8933b904f91ccb3ea025e56f09bade07488067083cad2c836c069c2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158102",
+      "record_group_key": "skill_data|skill_id=1158102",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を大アップさせる。自分の物理攻撃力に応じて、効果量が増加する。",
+      "source_sha256": "97e811d7358904cb656c14bcc2576dc4d5e03d6e68295a27a1a7523e5811eb33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158102,
+        "name": "ダンスウィズミー",
+        "skill_type": 0,
+        "skill_cast_time": 0.625,
+        "skill_area_width": 0,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3016cb43dc06dda427a6a972190cb17a2b8accfb0b14be2209f9af39169892e9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158103",
+      "record_group_key": "skill_data|skill_id=1158103",
+      "field_path": "name",
+      "jp": "メタモルフォーゼ",
+      "source_sha256": "0a18428a61c8265b003a543cb41042945d807730b01788eb99b5024b4d1ee250",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158103,
+        "skill_type": 0,
+        "skill_cast_time": 0.595,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "sp_skill_3"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "72aa844563ef741a523ee10c0fd0fb5fbb0de8498ec9d82e069dc78b95ee0b1b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158103",
+      "record_group_key": "skill_data|skill_id=1158103",
+      "field_path": "description",
+      "jp": "自分を変身させる。",
+      "source_sha256": "2cd62777f155fe702f73ec6aace4f30b9b32048466fdd9f0f2477837bee55a45",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158103,
+        "name": "メタモルフォーゼ",
+        "skill_type": 0,
+        "skill_cast_time": 0.595,
+        "skill_area_width": 0,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "sp_skill_3"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33a19f4ab6c07e953752b8f86bc9e4c2432b03c92a08f169c5a7bbf6fe134ed9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158111",
+      "record_group_key": "skill_data|skill_id=1158111",
+      "field_path": "name",
+      "jp": "ビューティーアンドビースト+",
+      "source_sha256": "f1e59db9b3475157530c94318b02bd0b255e35a6c7f41cd3182176ee17a76c4a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158111,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "619a33d63a13af25761d074d2b9bbcb066983546607e1af56a2715dbf1ce12ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158111",
+      "record_group_key": "skill_data|skill_id=1158111",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップ、ＴＰを中回復する。味方全体の物理攻撃力を中アップさせる。",
+      "source_sha256": "965756887e17932264b47c852096fbf29c46f6d38b76f60f7fc9c392e9a944cd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158111,
+        "name": "ビューティーアンドビースト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f62977c7437542251218a6e25f7c1029110e576a9b600a16c8685d28fe6713f4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158501",
+      "record_group_key": "skill_data|skill_id=1158501",
+      "field_path": "name",
+      "jp": "夢への階段",
+      "source_sha256": "06631b5b743a94c9d731d5c7033e394befa3e42510d5d39a99ce3a59563e324c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9a65f9b9f4176b117f65e5ec2b6d0fa2eabf59648af1d71117b568ede3f7f8d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1158511",
+      "record_group_key": "skill_data|skill_id=1158511",
+      "field_path": "name",
+      "jp": "夢への階段+",
+      "source_sha256": "8784ae88ae75ba7cc9f4b8526a5a1bf685fabf25e9206a23328b5463863cc0dd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1158511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リマ（シンデレラ）",
+        "unit_name_en": "Lima (Cinderella)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

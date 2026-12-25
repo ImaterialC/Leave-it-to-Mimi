@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Liza_140401_p01_g0003_5a8c9092b6ba",
+  "generation_id": "g0003",
+  "binding_sha256": "5a8c9092b6ba12c893947388e604467ac1b71c29040145b78dfa04dce413ac47",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 140401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "3b3f8c8e614c25cdfbf61c0264bc63538ae4b44a535cbc66a37eda7f18464cca",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1404001",
+      "record_group_key": "skill_data|skill_id=1404001",
+      "field_path": "name",
+      "jp": "イクリプス・ショット",
+      "source_sha256": "23f8dad3a969255c551d8f1a77c109073971625568a1b44b70f000dc7bc7e9f4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1404001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リーザ",
+        "unit_name_en": "Liza",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7bd29a9c2a827a6926b47410091b593a4b833fa0e9abaa5142427bbc4773379a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1404001",
+      "record_group_key": "skill_data|skill_id=1404001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせ、呪い状態にする。発動時既に対象が呪い状態だった場合、物理ダメージと呪いのダメージが増加し、さらに呪詛状態でない場合、呪詛状態にする。発動時既に前方範囲内の最も物理防御力が低い敵が呪い状態かつ呪詛状態だった場合、その敵の最大ＨＰに応じて最大444万の物理割合ダメージを与え、さらに弱体効果が９種類以上の場合、受ける物理ダメージを小アップさせる。",
+      "source_sha256": "2e6914764d094406c91b0fbf9da75f70736530e110a41262a9079b285184ac32",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1404001,
+        "name": "イクリプス・ショット",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "リーザ",
+        "unit_name_en": "Liza",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16adf6065cbc4c8207b4b42fd664048bc3cab24577fc13d91ca342ee86959202",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1404002",
+      "record_group_key": "skill_data|skill_id=1404002",
+      "field_path": "name",
+      "jp": "ゴーストハンド",
+      "source_sha256": "dbccbdcf1f27068aa654622d3f708e8bee0dfc947355b5a56ea6fe004fb968c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1404002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "リーザ",
+        "unit_name_en": "Liza",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6cc4a7ab748c53bf13f131bcf90a509bba807f43cd07a12e85321a0aefe4034",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1404002",
+      "record_group_key": "skill_data|skill_id=1404002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、束縛する。対象が呪い状態の場合、ダメージが増加し、さらに物理防御力を小ダウンさせる。対象が呪い状態かつ呪詛状態の場合、さらにダメージが増加する。",
+      "source_sha256": "a3d3b34eaf345def8d526212731f4823a63c562e9afd501c235325d8d0b226b5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1404002,
+        "name": "ゴーストハンド",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "リーザ",
+        "unit_name_en": "Liza",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a1b52f51a77c33ca07d9528659d133d73e048e76eb2ad9704d17ffa073bc1b1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1404003",
+      "record_group_key": "skill_data|skill_id=1404003",
+      "field_path": "name",
+      "jp": "カースサークル",
+      "source_sha256": "601e808ca6f8f0965f6e30c623ac543b62963efecd85ac7fa98e0adacb3eccdc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1404003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "リーザ",
+        "unit_name_en": "Liza",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69789e962f18ce508b5d00c87244f03cb49c3caacd0828f1cd13f72f5c89c34d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1404003",
+      "record_group_key": "skill_data|skill_id=1404003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵のＨＰ回復量と行動速度を大ダウンさせる。前方範囲内の最も物理防御力が低い敵が呪い状態の場合、さらにその敵のＴＰを中ダウンさせ、自分のＴＰを中回復する。前方範囲内の最も物理防御力が低い敵が呪い状態かつ呪詛状態の場合、さらにその敵の受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "7a6affd2c864ed79368430be867cf574b2c3f95f5b81215f4f56f641fc8c4002",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1404003,
+        "name": "カースサークル",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "リーザ",
+        "unit_name_en": "Liza",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0436ff7f1a0f3af75202986caf915d34cbcafdd93fbd8f77b8b82783a459b5bb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1404501",
+      "record_group_key": "skill_data|skill_id=1404501",
+      "field_path": "name",
+      "jp": "ダークエルフの秘術",
+      "source_sha256": "e5bc3b945c4dcf93cc670b12d47f481eec5fb9ca769c228edd826d74dec62ed9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1404501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リーザ",
+        "unit_name_en": "Liza",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b3eacb1979b1e0087af5a7cc16222a984ee4d45a1c7ada8c963e7bdf1cda9a5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1404511",
+      "record_group_key": "skill_data|skill_id=1404511",
+      "field_path": "name",
+      "jp": "ダークエルフの秘術+",
+      "source_sha256": "c431e21fb87603ecb387562960cd9a4e91413a35a52ebde13f961b1a93abbef2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1404511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リーザ",
+        "unit_name_en": "Liza",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

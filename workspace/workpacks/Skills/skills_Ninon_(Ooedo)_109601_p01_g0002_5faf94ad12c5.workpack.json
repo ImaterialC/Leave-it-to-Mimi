@@ -1,0 +1,162 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ninon_(Ooedo)_109601_p01_g0002_5faf94ad12c5",
+  "generation_id": "g0002",
+  "binding_sha256": "5faf94ad12c5fb22d6ad1ed0367912476c841e128904cc8ca8fc031b2c9e591c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 109601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "6bd41b2d2cbe51f4d816da0dc663f9f4db70035a4d4a62874608c30243eb41fd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1096001",
+      "record_group_key": "skill_data|skill_id=1096001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。このスキルのクリティカルダメージは３倍になる。",
+      "source_sha256": "71c19c9d16bb99abb9c468e2cfd93525284c16713b6fcc41932181f4cd9a5df4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1096001,
+        "name": "忍法・フジヤマ手裏剣",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ニノン（オーエド）",
+        "unit_name_en": "Ninon (Ooedo)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Ninpo: Fujiyama Shuriken"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a00025376f2004b331f5ce7eebc5782cc6ff7189009c813e9969c885f843c7b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1096012",
+      "record_group_key": "skill_data|skill_id=1096012",
+      "field_path": "name",
+      "jp": "忍法・チュバメ返し+",
+      "source_sha256": "630c768191a008f84e121b7d166f2f0b2b81c2b7b6a6cd8ae7dd0e6ef34784a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1096012,
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "unit_name_jp": "ニノン（オーエド）",
+        "unit_name_en": "Ninon (Ooedo)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Ninpo: Swoopy Swallow"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf9bc59905827ec54c297d050cc0b590d4726272a8c11791356c191b08be49a1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1096012",
+      "record_group_key": "skill_data|skill_id=1096012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせる。このスキルのクリティカルダメージは３倍になる。",
+      "source_sha256": "c92814922c857d40c5057db98b96093d10aacc8af0d8f868dd8a67e10f40efff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1096012,
+        "name": "忍法・チュバメ返し+",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "ニノン（オーエド）",
+        "unit_name_en": "Ninon (Ooedo)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29ba0af40ee379878efb9710ebb9c5c91502208b9c2d8dfcd8febdb90acec24d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1096013",
+      "record_group_key": "skill_data|skill_id=1096013",
+      "field_path": "name",
+      "jp": "忍法・影分身の術+",
+      "source_sha256": "6c751c1afe55980a9a98995c1905c25d80a0e7db4a96af0e9c94417394328620",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1096013,
+        "skill_type": 1,
+        "skill_cast_time": 0.34,
+        "unit_name_jp": "ニノン（オーエド）",
+        "unit_name_en": "Ninon (Ooedo)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Ninpo: Shadow Clone no Jutsu"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9286cfddb42389fa3cca348cabe1abde6b3c8c98e90b6831a8ee0508f5280d9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1096013",
+      "record_group_key": "skill_data|skill_id=1096013",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップ、行動速度を大アップ、ＴＰを大回復する。",
+      "source_sha256": "1d8bee9f40eb12fce512edd87102f4bcc74e0172b1bd2126379a21978197bca0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1096013,
+        "name": "忍法・影分身の術+",
+        "skill_type": 1,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "ニノン（オーエド）",
+        "unit_name_en": "Ninon (Ooedo)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

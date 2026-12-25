@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shizuru_(Summer)_117101_p01_g0002_e3cf8cc5b47c",
+  "generation_id": "g0002",
+  "binding_sha256": "e3cf8cc5b47c524c0f405991fd013ee0f26cdeed4aeae15a04da7a137d8f6ee8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 117101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "065db8a804731187e3e50bdf4784f4c3410ee691adcbec4af4df2e2df145ace6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1171001",
+      "record_group_key": "skill_data|skill_id=1171001",
+      "field_path": "name",
+      "jp": "サマーセイクリッドスプラッシュ",
+      "source_sha256": "65bd2235f018956e2be0cf3db2463d65a9ae40f876c2d170543e8b3be9e96430",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1171001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル（サマー）",
+        "unit_name_en": "Shizuru (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d156c70cdb00933d176a2f90e3ff23eff0f70049077ac9408c7f0ce0fe14c398",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1171001",
+      "record_group_key": "skill_data|skill_id=1171001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、自分に物理吸収バリアを展開する。自分の物理防御力に応じて、効果量が増加する。",
+      "source_sha256": "cf1f34385509d8027126a087f2b106165634f2038a797ce1efa35f4fa1d82138",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1171001,
+        "name": "サマーセイクリッドスプラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル（サマー）",
+        "unit_name_en": "Shizuru (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "388f17155e19385ad5c86ccc30668b81737fcc3ea351e4cac101cc5368cf704e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1171002",
+      "record_group_key": "skill_data|skill_id=1171002",
+      "field_path": "name",
+      "jp": "ブルーウェービング",
+      "source_sha256": "ed7696d3e8744f190cb0fd9ca855448775e3162ade4b1dc2a3c08b9cd92df2df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1171002,
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "unit_name_jp": "シズル（サマー）",
+        "unit_name_en": "Shizuru (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03c6e9def4992018f16d3a14bfad681d587182aadeb4c926831687992cf55169",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1171002",
+      "record_group_key": "skill_data|skill_id=1171002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理小ダメージを与え、自分の物理防御力を大アップ、ＨＰを小回復する。自分の物理防御力に応じて、ダメージとＨＰの回復量が増加する。",
+      "source_sha256": "0fa1b161543c5f7cb9ba3ce65719bab6351739942bfa9f302df82e9e15761364",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1171002,
+        "name": "ブルーウェービング",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル（サマー）",
+        "unit_name_en": "Shizuru (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41e0134925b67a7809b5de748d3eb93ac3bc96b7f86b1954b950a086a0ef3d5f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1171003",
+      "record_group_key": "skill_data|skill_id=1171003",
+      "field_path": "name",
+      "jp": "サン・フラワリー",
+      "source_sha256": "5b298aa099acbb3560237d381290ca7ef607c740d28b2730b9231950111017cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1171003,
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "unit_name_jp": "シズル（サマー）",
+        "unit_name_en": "Shizuru (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c086ce3fb001e032f7574358c45ed0586d2d0715cea97ecf67089d1d85f79310",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1171003",
+      "record_group_key": "skill_data|skill_id=1171003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を小アップ、ＨＰを小回復させる。自分の物理防御力に応じて、効果量が増加する。",
+      "source_sha256": "1075c304ec41ccdf5e9f360cb3a754acb14b8d6986d1ee0d3e78b750937b5d7a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1171003,
+        "name": "サン・フラワリー",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル（サマー）",
+        "unit_name_en": "Shizuru (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c508b940012151e536d0338d029b68ba4ba899293968e89fa46f5095d360e758",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1171012",
+      "record_group_key": "skill_data|skill_id=1171012",
+      "field_path": "name",
+      "jp": "ブルーウェービング+",
+      "source_sha256": "109a16d6e988a06c225501a7b15deb8047e9634bde23ba37b42cdd1b8ad3a48d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1171012,
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "unit_name_jp": "シズル（サマー）",
+        "unit_name_en": "Shizuru (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e18703bf7b379c40c498fb9d9fd8bf0d57edcb6d5ac722d5c9152afe046ad62",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1171012",
+      "record_group_key": "skill_data|skill_id=1171012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、自分の物理防御力を大アップ、ＨＰを小回復し、味方全体の物理攻撃力を中アップさせる。自分の物理防御力に応じて、ダメージとＨＰの回復量と物理攻撃力のアップ量が増加する。",
+      "source_sha256": "fb19f57ec25f1bb2ffd6164123755e09f885d82fa7f2d495fba1dc2f21f5b256",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1171012,
+        "name": "ブルーウェービング+",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル（サマー）",
+        "unit_name_en": "Shizuru (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "176636a82cfe1e36dd085c4cc9e9bef7b7205e61cffda9d7f2507614d628f92d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1171013",
+      "record_group_key": "skill_data|skill_id=1171013",
+      "field_path": "name",
+      "jp": "サン・フラワリー+",
+      "source_sha256": "ac70dce112d025c972a409b14fd77a30bd2e62c21cc3e12fe34ea145a580ca19",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1171013,
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "unit_name_jp": "シズル（サマー）",
+        "unit_name_en": "Shizuru (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3dfd43cfd445a24ca3482fc37b6a3e77675f6205045375d0600153b1cc4833cf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1171013",
+      "record_group_key": "skill_data|skill_id=1171013",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を大アップ、ＨＰを小回復させ、継続ＨＰ回復状態を付与する。自分の物理攻撃力を大アップ、物理防御力を小アップする。自分の物理防御力に応じて、味方全体の物理攻撃力のアップ量とＨＰの回復量が増加し、自分の物理防御力と敵の数に応じて、自分の物理攻撃力のアップ量が増加する。",
+      "source_sha256": "ead639829a150abb300de8e6d717b5ae0a9c71b4eb69f82c4860ea57c88ab39f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1171013,
+        "name": "サン・フラワリー+",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル（サマー）",
+        "unit_name_en": "Shizuru (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "690b7a1cd026d45fafd06187885a6bb9573671a783aea145315b0b6454114e9c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1171501",
+      "record_group_key": "skill_data|skill_id=1171501",
+      "field_path": "name",
+      "jp": "お姉ちゃんサマーサンライズEX",
+      "source_sha256": "496bc5d29920c8d39eef3700f906c3f75f0e15253d8466bd264f003a551a503c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1171501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル（サマー）",
+        "unit_name_en": "Shizuru (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc237c5538118e31e4ed358c2af5cd1de232081b1a9f161ac11afec9609c585c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1171511",
+      "record_group_key": "skill_data|skill_id=1171511",
+      "field_path": "name",
+      "jp": "お姉ちゃんサマーサンライズEX+",
+      "source_sha256": "f4e7a7799eccb9295583d2321805623a00e820f08d15ec6c26c15e61ec56d332",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1171511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル（サマー）",
+        "unit_name_en": "Shizuru (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

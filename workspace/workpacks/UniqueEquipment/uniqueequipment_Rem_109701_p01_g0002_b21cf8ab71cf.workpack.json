@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Rem_109701_p01_g0002_b21cf8ab71cf",
+  "generation_id": "g0002",
+  "binding_sha256": "b21cf8ab71cff14f468e1c230eecdc7bc9b5bd10767ecde64a642589a966ec9e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 109701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "e4e9d4a7390c814b474976f5f54856ce7c51b2e1aab8dfc79fc13ccccacc8d16",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130971",
+      "record_group_key": "unique_equipment_data|equipment_id=130971",
+      "field_path": "equipment_name",
+      "jp": "レムの髪飾り",
+      "source_sha256": "c072c3b3ee83a61a1b3d619ed5c66f26440c422dfb77a833fab8e3bf7707bba3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130971,
+        "unit_name_jp": "レム",
+        "unit_name_en": "Rem"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87d0f15529493b7f14776744c107f47765aeba97258c1a61ebd3cb444794f0c9",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130971",
+      "record_group_key": "unique_equipment_data|equipment_id=130971",
+      "field_path": "description",
+      "jp": "レムが常に身に着けている髪飾り。\n大好きな姉とお揃いであり、姉の髪\n色に合わせた赤の紐細工が気に入っ\nているらしい。",
+      "source_sha256": "498888c40e62bb3de13879a612d11229c66e361a8b459bd67efbef95b3b2a0c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130971,
+        "equipment_name": "レムの髪飾り",
+        "unit_name_jp": "レム",
+        "unit_name_en": "Rem"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p41_g0003_9fc3b392a001",
+  "generation_id": "g0003",
+  "binding_sha256": "9fc3b392a001e197c5914c989145ea61a764a4d8d127970df2443815d8ef47fd",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d3727230562106aa2249bca04f7b2749f3e4643ca7f3404138de2b1e091c6a0f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315407",
+      "record_group_key": "unit_enemy_data|315407",
+      "field_path": "comment",
+      "jp": "【物理】利己心にまみれた、非道なる大慾暴君。\n『龍の卵』による蛮力で対敵を排除せんとする。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前から敵１体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n【スキル１】\n・自身に物理／魔法防御力アップ\n【スキル２】\n・サイコロを振る\n・自身に物理攻撃力アップ\n・出目が大きいほど：効果量アップ\n【スキル３】\n・前から敵１体に物理ダメージ\n【ＨＰ40％以下時発動】\n・自身に物理攻撃力アップ\n・行動パターン変化",
+      "source_sha256": "56c7618b929f49f435c8027db95750738bac52a8894d35de754afe4cedabf955",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315407,
+        "unit_name": "大慾暴君・カジノ王"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f189d01f8887efee4c22623d2b271fba485a3b7cc32e3ead2ede13fdbadef6b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315500",
+      "record_group_key": "unit_enemy_data|315500",
+      "field_path": "comment",
+      "jp": "【物理】亡き主の命に従い続ける、砂岩の像。\n苛烈になっていく攻撃が冒険者を追い詰める。\n\n・ユニオンバーストは、敵全体に物理小ダメージ\n　を与える。\n　このスキルによるダメージでは、ＴＰが回復し\n　ない。\n・最も近い敵１キャラに物理小ダメージを与える。",
+      "source_sha256": "a4258ee840dda186a9b7a1ba459e5a4c57623c976de79955e87365e89a380bb8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315500,
+        "unit_name": "ガーゴイル",
+        "sibling_en": {
+          "unit_name": "Gargoyle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55b038f70230f6e9d2cec484c7f467541e5cb60db6ab1a71d43428cd21fb9909",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315501",
+      "record_group_key": "unit_enemy_data|315501",
+      "field_path": "comment",
+      "jp": "【物理】亡き主の命に従い続ける、砂岩の像。\n苛烈になっていく攻撃が冒険者を追い詰める。\n\n・ユニオンバーストは、敵全体に物理小ダメージ\n　を与える。\n　このスキルによるダメージでは、ＴＰが回復し\n　ない。\n・自身に近い敵３キャラに物理小ダメージを与え\n　自身の物理攻撃力を小アップする。\n・最も近い敵１キャラに物理小ダメージを与える。",
+      "source_sha256": "66ba21af55d0247817139180fc5e390d3bf6b3beec062d3f82adb3f689cfdfff",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315501,
+        "unit_name": "ガーゴイル",
+        "sibling_en": {
+          "unit_name": "Gargoyle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4511c696f7385264ae7562f48e68422a9201ed9e45d6f24e2208fdfc74d8e30",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315502",
+      "record_group_key": "unit_enemy_data|315502",
+      "field_path": "comment",
+      "jp": "【物理】亡き主の命に従い続ける、砂岩の像。\n苛烈になっていく攻撃が冒険者を追い詰める。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・ユニオンバーストは、敵全体に物理中ダメージ\n　を与える。\n　このスキルによるダメージでは、ＴＰが回復し\n　ない。\n・自身に近い敵３キャラに物理小ダメージを与え\n　自身の物理攻撃力を小アップする。\n・敵全体の物理防御力を中ダウンさせる。\n・最も近い敵１キャラに物理中ダメージを与える。",
+      "source_sha256": "bcda68e6e57b6e22208fbc1c46aaa49d226d88bd99a2262ce49fc21cad923db6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315502,
+        "unit_name": "ガーゴイル",
+        "sibling_en": {
+          "unit_name": "Gargoyle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40f0e00a8a107e2ea0c3fb7c75841c8a59d95d58dbb42657f546fb6a571d96cd",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315503",
+      "record_group_key": "unit_enemy_data|315503",
+      "field_path": "comment",
+      "jp": "【物理】亡き主の命に従い続ける、砂岩の像。\n苛烈になっていく攻撃が冒険者を追い詰める。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・ユニオンバーストは、敵全体に物理大ダメージ\n　を与える。\n　このスキルによるダメージでは、ＴＰが回復し\n　ない。\n・自身に近い敵３キャラに物理中ダメージを与え\n　自身の物理攻撃力を中アップする。\n・敵全体の物理防御力を大ダウンさせる。\n・最も近い敵１キャラに物理大ダメージを与える。\n・ガーゴイル自身のＨＰが50％を切ると、さら\n　に攻撃が激しく凶暴になる。",
+      "source_sha256": "421024c99c769d177a2d8632751ad6910edd49dce1af8d4f55d817a25230bc20",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315503,
+        "unit_name": "ガーゴイル",
+        "sibling_en": {
+          "unit_name": "Gargoyle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98eb408d9c55af9381534b9610ec3867618dbd5fd1bcec587e39daa3daa0f743",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315504",
+      "record_group_key": "unit_enemy_data|315504",
+      "field_path": "comment",
+      "jp": "【物理】亡き主の命に従い続ける、砂岩の像。\n苛烈になっていく攻撃が冒険者を追い詰める。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・ユニオンバーストは、敵全体に物理特大ダメー\n　ジを与える。\n　このスキルによるダメージでは、ＴＰが回復し\n　ない。\n・自身に近い敵３キャラに物理大ダメージを与え\n　自身の物理攻撃力を中アップする。\n・敵全体の物理防御力を大ダウンさせる。\n・最も近い敵１キャラに物理大ダメージを与える。\n・ガーゴイル自身のＨＰが50％を切ると、さら\n　に攻撃が激しく凶暴になる。",
+      "source_sha256": "e75bc2af2b752882b7ecef2a1651ba144d66476503034058f4159392c8fc833d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315504,
+        "unit_name": "ガーゴイル",
+        "sibling_en": {
+          "unit_name": "Gargoyle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eda78a12f9474dddade35de18df4c12babe673d4974ec75f0346dea8dd248cb0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315600",
+      "record_group_key": "unit_enemy_data|315600",
+      "field_path": "comment",
+      "jp": "【魔法】亡き主の命に従い続ける、魔鉱石の像。\n苛烈になっていく攻撃が冒険者を追い詰める。\n\n・ユニオンバーストは、敵全体に魔法小ダメージ\n　を与える。\n　このスキルによるダメージでは、ＴＰが回復し\n　ない。\n・最も近い敵１キャラに魔法小ダメージを与える。",
+      "source_sha256": "ee29452125e7edc248af4e6e0ec9041cf32335b7755d3658eb456d0dd8100074",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315600,
+        "unit_name": "マグスガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11121cf2ba5816723f485041c49cf2516ee2b156145a9a7a16b51eb6263ab7c9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315601",
+      "record_group_key": "unit_enemy_data|315601",
+      "field_path": "comment",
+      "jp": "【魔法】亡き主の命に従い続ける、魔鉱石の像。\n苛烈になっていく攻撃が冒険者を追い詰める。\n\n・ユニオンバーストは、敵全体に魔法小ダメージ\n　を与える。\n　このスキルによるダメージでは、ＴＰが回復し\n　ない。\n・自身に近い敵３キャラに魔法小ダメージを与え\n　自身の魔法攻撃力を小アップする。\n・最も近い敵１キャラに魔法小ダメージを与える。",
+      "source_sha256": "122be9dd0c21bddbb2e471c8e74b05f87d78a85b65b8fe2702393b34e57a0322",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315601,
+        "unit_name": "マグスガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c9f990ad000afcb0cda236df06e00f8a59e757d559dcddeee2ff4f12b1cf1e5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315602",
+      "record_group_key": "unit_enemy_data|315602",
+      "field_path": "comment",
+      "jp": "【魔法】亡き主の命に従い続ける、魔鉱石の像。\n苛烈になっていく攻撃が冒険者を追い詰める。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・ユニオンバーストは、敵全体に魔法中ダメージ\n　を与える。\n　このスキルによるダメージでは、ＴＰが回復し\n　ない。\n・自身に近い敵３キャラに魔法小ダメージを与え\n　自身の魔法攻撃力を小アップする。\n・敵全体の魔法防御力を中ダウンさせる。\n・最も近い敵１キャラに魔法中ダメージを与える。",
+      "source_sha256": "e9df1bfa818263e04d5232e5b7f609aa8fb5e81d0eb8d4d23034256ad4381b97",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315602,
+        "unit_name": "マグスガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "847c366570f3464a17c9ac089acb898dded51bd7605ec87c166e30129786b7a0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315603",
+      "record_group_key": "unit_enemy_data|315603",
+      "field_path": "comment",
+      "jp": "【魔法】亡き主の命に従い続ける、魔鉱石の像。\n苛烈になっていく攻撃が冒険者を追い詰める。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与える。\n　このスキルによるダメージでは、ＴＰが回復し\n　ない。\n・自身に近い敵３キャラに魔法中ダメージを与え\n　自身の魔法攻撃力を中アップする。\n・敵全体の魔法防御力を大ダウンさせる。\n・最も近い敵１キャラに魔法大ダメージを与える。\n・マグスガーゴイル自身のＨＰが50％を切ると\n　さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "5afe2e77386b6305eaf6805faaa56a5ec8f7f03f6d1474251f260644ba4f4435",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315603,
+        "unit_name": "マグスガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96c55c28a4592fc4953d410ca5d4c6e6f7b0d6c02ac8206ef173149a1b4dfeb0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315604",
+      "record_group_key": "unit_enemy_data|315604",
+      "field_path": "comment",
+      "jp": "【魔法】亡き主の命に従い続ける、魔鉱石の像。\n苛烈になっていく攻撃が冒険者を追い詰める。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・ユニオンバーストは、敵全体に魔法特大ダメー\n　ジを与える。\n　このスキルによるダメージでは、ＴＰが回復し\n　ない。\n・自身に近い敵３キャラに魔法大ダメージを与え\n　自身の魔法攻撃力を中アップする。\n・敵全体の魔法防御力を大ダウンさせる。\n・最も近い敵１キャラに魔法大ダメージを与える。\n・マグスガーゴイル自身のＨＰが50％を切ると\n　さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "4a09bfd65d087158dfd13e14522830217d341d7612e40a55e6122383948a0c52",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315604,
+        "unit_name": "マグスガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9dcc2f0a85e261cfca0299f8477297399a63bd53ce92e9dbf1b2b3fbecf42933",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315700",
+      "record_group_key": "unit_enemy_data|315700",
+      "field_path": "comment",
+      "jp": "【物理】亡き主の命に従い続ける、鋼の像。\n堅牢な体で冒険者の矛を試さんと立ちはだかる。\n\n・ユニオンバーストは、自身の物理防御力と魔法\n　防御力を小アップする。\n・最も近い敵１キャラに物理小ダメージを与える。",
+      "source_sha256": "1554a443ac09ebd16cb7f8cfe7ee9c9f4255b01eefe3083e443c89661faadde6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315700,
+        "unit_name": "ガードガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "afe8755543f5f1fc06e7a67e7d9d1516340b4ff7a302dda4a72dbffb87fa7e33",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315701",
+      "record_group_key": "unit_enemy_data|315701",
+      "field_path": "comment",
+      "jp": "【物理】亡き主の命に従い続ける、鋼の像。\n堅牢な体で冒険者の矛を試さんと立ちはだかる。\n\n・ユニオンバーストは、自身の物理防御力と魔法\n　防御力を小アップする。\n・敵全体の物理攻撃力と魔法攻撃力を大ダウンさ\n　せる。\n・最も近い敵１キャラに物理小ダメージを与える。",
+      "source_sha256": "2a38de11b7a1bc548e8a432e91ebb6e90f7371ec464a52f3a145be6c71ef586b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315701,
+        "unit_name": "ガードガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0fde191b0c6de019d40180d0d82ec22c054abe9fc7f46892b0aa937c2f62c881",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315702",
+      "record_group_key": "unit_enemy_data|315702",
+      "field_path": "comment",
+      "jp": "【物理】亡き主の命に従い続ける、鋼の像。\n堅牢な体で冒険者の矛を試さんと立ちはだかる。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・バトル開始時、ダメージ上限スキルを使用し\n　て一度の行動で与えるダメージの値が200万\n　を超えた場合、与えるダメージの値に応じて\n　ダメージ量を減少させる。\n・ユニオンバーストは、自身の物理防御力と魔法\n　防御力を中アップする。\n・敵全体の物理攻撃力と魔法攻撃力を大ダウンさ\n　せる。\n・自身のＴＰを小回復する。\n・最も近い敵１キャラに物理中ダメージを与える。",
+      "source_sha256": "827ceffe73af8f093bdfed9ec4e1230f60294ed65bed2a63883d3f55ffa6fedc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315702,
+        "unit_name": "ガードガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0b0259115d875d5d5dc40d5d5d4e20e7d2a228816462d081009346d0d063634",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315703",
+      "record_group_key": "unit_enemy_data|315703",
+      "field_path": "comment",
+      "jp": "【物理】亡き主の命に従い続ける、鋼の像。\n堅牢な体で冒険者の矛を試さんと立ちはだかる。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・バトル開始時、ダメージ上限スキルを使用し\n　て一度の行動で与えるダメージの値が200万\n　を超えた場合、与えるダメージの値に応じて\n　ダメージ量を減少させる。\n・ユニオンバーストは、自身の物理防御力と魔法\n　防御力を大アップする。\n・敵全体の物理攻撃力と魔法攻撃力を大ダウンさ\n　せる。\n・自身のＴＰを中回復する。\n・最も近い敵１キャラに物理大ダメージを与える。\n・ガードガーゴイル自身のＨＰが50％を切ると\n　行動速度が上がり、激しく凶暴になる。",
+      "source_sha256": "e6149b2f27d01c0ff31c56420ee286367d82b93473f3b3b88aac1c55182136fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315703,
+        "unit_name": "ガードガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3639f83df63f80ed02f9132557404cc35803e44cc790913d5a2b99d8bd05dde",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315704",
+      "record_group_key": "unit_enemy_data|315704",
+      "field_path": "comment",
+      "jp": "【物理】亡き主の命に従い続ける、鋼の像。\n堅牢な体で冒険者の矛を試さんと立ちはだかる。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・バトル開始時、ダメージ上限スキルを使用し\n　て一度の行動で与えるダメージの値が200万\n　を超えた場合、与えるダメージの値に応じて\n　ダメージ量を減少させる。\n・ユニオンバーストは、自身の物理防御力と魔法\n　防御力を特大アップする。\n・敵全体の物理攻撃力と魔法攻撃力を大ダウンさ\n　せる。\n・自身のＴＰを大回復する。\n・最も近い敵１キャラに物理大ダメージを与える。\n・ガードガーゴイル自身のＨＰが50％を切ると\n　行動速度が上がり、激しく凶暴になる。",
+      "source_sha256": "ed8d112afe21771d5ed6330f7da89eb2109ff5cb5f1a102622103d0d8e4eadcd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315704,
+        "unit_name": "ガードガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "43fb5759ac36eac57e42559fbec2c9a469ede8a3e0a18a5666201597166a1d10",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=315803",
+      "record_group_key": "unit_enemy_data|315803",
+      "field_path": "comment",
+      "jp": "【物理】亡き主の命に従い続ける、砂岩の像。\n苛烈になっていく攻撃が冒険者を追い詰める。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・ユニオンバーストは、敵全体に物理大ダメージ\n　を与える。\n　このスキルによるダメージでは、ＴＰが回復し\n　ない。\n・自身に近い敵３キャラに物理中ダメージを与え\n　自身の物理攻撃力を中アップする。\n・敵全体の物理防御力を大ダウンさせる。\n・最も近い敵１キャラに物理大ダメージを与える。\n・ガーゴイル・バースト自身のＨＰが50％を切\n　ると、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "681d216b694a20ff5b89d4680bb1a5a670c2f3a51aeec83b685837804c859559",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 315803,
+        "unit_name": "ガーゴイル・バースト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rei_(Summer)_122501_p01_g0003_a28fd304c527",
+  "generation_id": "g0003",
+  "binding_sha256": "a28fd304c5273894ea64edbc0b22ccc90c3079a3be840688244349502f16f881",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 122501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1685e5cb8568cc4d9df2313046bb18607a9a9a79cfe2c15f2f5d26c4f7c32a06",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1225001",
+      "record_group_key": "skill_data|skill_id=1225001",
+      "field_path": "name",
+      "jp": "サマーオーシャングレイス",
+      "source_sha256": "b9b960ac2474095f7c6d95cc9d8b84eae9ecc5e6f70c9e66ff92b8a962228948",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1225001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（サマー）",
+        "unit_name_en": "Rei (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c33ed022f853cf986612f5f2c8bb9468af07190c45070eb7a4e2280381aa57b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1225001",
+      "record_group_key": "skill_data|skill_id=1225001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分に【水刃の加護】（上限10）を７個付与する。【水刃の加護】の数に応じて、ダメージが増加し、１ヒットは必ずクリティカルする。",
+      "source_sha256": "3e57d6a7c72c12e56da00f9b79bf95e07ad8814f54170c623e5d0d5b0cee70e1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1225001,
+        "name": "サマーオーシャングレイス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（サマー）",
+        "unit_name_en": "Rei (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23b418e9df105aced2f161a5c761f4410c4e33d887413c731efe64a87914154d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1225002",
+      "record_group_key": "skill_data|skill_id=1225002",
+      "field_path": "name",
+      "jp": "レイジングフラッド",
+      "source_sha256": "3883c7599028a0a174c0248cbc066f54990f3b3e8a24edb4d8fe3cec23b1a81a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1225002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "レイ（サマー）",
+        "unit_name_en": "Rei (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d2ab3a807038782b482cc982893c3cfdedd81b48a0056a5e2c981efb32d32ee6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1225002",
+      "record_group_key": "skill_data|skill_id=1225002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を特大アップさせ、目の前の敵１キャラに物理小ダメージを与える。【水刃の加護】の数に応じて、効果量が増加する。【水刃の加護】を１個消費する。",
+      "source_sha256": "8ca8570f36f232447055fcc83c716aefb4444073549420ad5e27372651a98689",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1225002,
+        "name": "レイジングフラッド",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（サマー）",
+        "unit_name_en": "Rei (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c4efc05273ba51ce64e8ddfd8e16a967dabc20ccb34ba617cb55d4a35b402a2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1225003",
+      "record_group_key": "skill_data|skill_id=1225003",
+      "field_path": "name",
+      "jp": "アズールショット",
+      "source_sha256": "dce0be35b01e2efca71d26a4de21fed7a0368c38b7f5f5b12a5b96c4959e7a71",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1225003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "レイ（サマー）",
+        "unit_name_en": "Rei (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a877c8889efddf5abbe4f41ad571b56d59cdf8f1795947f0df32c5a2cd70ebb3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1225003",
+      "record_group_key": "skill_data|skill_id=1225003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、受けるクリティカルダメージを小アップさせる。【水刃の加護】の数に応じて、ダメージが増加する。【水刃の加護】を１個消費する。",
+      "source_sha256": "8f028a787553576cdca33ac3e4cea553c043efd5cbe9bbda9e8ae2697508b8b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1225003,
+        "name": "アズールショット",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（サマー）",
+        "unit_name_en": "Rei (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4871a9396e9d9e9d3596f17711b3047cd5378581a2ac3483515dc3f1d40b5c0e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1225012",
+      "record_group_key": "skill_data|skill_id=1225012",
+      "field_path": "name",
+      "jp": "レイジングフラッド+",
+      "source_sha256": "f4b959833eaf5df31324c6cb1e2336e84035ea1449e2796737bc55ec1bd16c9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1225012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "レイ（サマー）",
+        "unit_name_en": "Rei (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc12aac4fabb16ad72d81f7d9934565a37e32f8780a54c267eabfdc59343e281",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1225012",
+      "record_group_key": "skill_data|skill_id=1225012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせ、目の前の敵１キャラに物理大ダメージを与える。【水刃の加護】の数に応じて、物理攻撃力のアップ量とダメージが増加する。自分のＴＰを中回復し、【水刃の加護】を１個消費する。",
+      "source_sha256": "633fedcddc2e08c985b7f5282b7f0af407563af7cdbd80244237f152842471d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1225012,
+        "name": "レイジングフラッド+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（サマー）",
+        "unit_name_en": "Rei (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "37b568ab9e5908cf3aacaee0f6795ecd488ac802c5484c538fa1585d53bb6918",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1225501",
+      "record_group_key": "skill_data|skill_id=1225501",
+      "field_path": "name",
+      "jp": "アンリミットサマー",
+      "source_sha256": "46b7169441e98be730ece4edd44f501aa1b8cc7cbdea72800debe54777a83e81",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1225501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（サマー）",
+        "unit_name_en": "Rei (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd2ec5724a3cb280f34900b3672465994ec29feccb9448416a51167c6ebfb54b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1225511",
+      "record_group_key": "skill_data|skill_id=1225511",
+      "field_path": "name",
+      "jp": "アンリミットサマー+",
+      "source_sha256": "ff7cc53ecb68038a8c9a4fed537f8be26b0187ae00e18e2b960c6984025c4c0b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1225511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（サマー）",
+        "unit_name_en": "Rei (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

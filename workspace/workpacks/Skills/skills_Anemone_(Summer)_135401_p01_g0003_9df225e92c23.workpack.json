@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Anemone_(Summer)_135401_p01_g0003_9df225e92c23",
+  "generation_id": "g0003",
+  "binding_sha256": "9df225e92c23408210def2146d235eae66fa9bcedae679769d737167bf62ca40",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 135401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "c4b430be9c23ab4ee1a81242c291f66e084863533ce9c3d75e51971ff672dd6d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1354001",
+      "record_group_key": "skill_data|skill_id=1354001",
+      "field_path": "name",
+      "jp": "フルートフル・ブルーム",
+      "source_sha256": "f8770f8051f3e8ffd948c573bddd84d86c32f1158997b00d7566e564ddc813a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1354001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アネモネ（サマー）",
+        "unit_name_en": "Anemone (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d994a41ff4ad8c7dc44b8215640b5988c97a561f2305a64fa7922ba351496b6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1354001",
+      "record_group_key": "skill_data|skill_id=1354001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに対象の物理防御力が魔法防御力より低い場合、物理ダメージ扱いになる魔法特大ダメージを与え、魔法防御力を小ダウンさせる。味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップさせ、継続ＨＰ回復状態を付与する。",
+      "source_sha256": "6c0c750115afce9bf094a1f2fe2be98ce0f581d68665c663070c9ac537ca623d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1354001,
+        "name": "フルートフル・ブルーム",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アネモネ（サマー）",
+        "unit_name_en": "Anemone (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c84be409e80ec903f4f96d305730b8ecdbf7b9b2f5e5e78d37dc45c436efdf4d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1354002",
+      "record_group_key": "skill_data|skill_id=1354002",
+      "field_path": "name",
+      "jp": "バルーンクラップ",
+      "source_sha256": "73bbe4740b6c5058463d852042c63a243cfa3d2bb48c1318666428235e5a398a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1354002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アネモネ（サマー）",
+        "unit_name_en": "Anemone (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c1d6d7249d3de9ed26744485cce5e7f3a6260d38f5bc7a776e2e0c20e896004",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1354002",
+      "record_group_key": "skill_data|skill_id=1354002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの物理・魔法攻撃力を大ダウン、魔法防御力を小ダウンさせる。初回発動時、さらに目の前の敵１キャラの与える物理・魔法ダメージを小ダウンさせる。",
+      "source_sha256": "4d35e91c33402e2a8b2da60d206348c23d66eccd551a892d63e1ac862247a246",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1354002,
+        "name": "バルーンクラップ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アネモネ（サマー）",
+        "unit_name_en": "Anemone (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fc36bc014ae4bdf5ed8996ce1d7c4295857014e1dc071a94d0339f0ec973a73",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1354003",
+      "record_group_key": "skill_data|skill_id=1354003",
+      "field_path": "name",
+      "jp": "サマーネクター",
+      "source_sha256": "035a5eabbd10cad0b7ad7d3fc5228cc7b6aa61eaaee8609dc1fb9f1fd9813d4d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1354003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アネモネ（サマー）",
+        "unit_name_en": "Anemone (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3903cd6ae4fb6fa80a3f3f6bac8fd4cb042a8cf0c4b048daf5cf655a15d7e73",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1354003",
+      "record_group_key": "skill_data|skill_id=1354003",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法防御力を小アップさせ、行動速度を大アップさせる。光属性の味方のＨＰとＴＰを小回復させる。初回発動時、光属性の味方の数に応じてＴＰの回復量が最大５倍まで増加する。",
+      "source_sha256": "9276ebbed1b1b17ad009ea58edbbafe16d9a6c9d6283797cb22eeb8a5d0357d7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1354003,
+        "name": "サマーネクター",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アネモネ（サマー）",
+        "unit_name_en": "Anemone (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "414af0ce08d29934b3de05fb396c6cb9089367345861772ea06ce4f3a4a44c37",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1354012",
+      "record_group_key": "skill_data|skill_id=1354012",
+      "field_path": "name",
+      "jp": "バルーンクラップ+",
+      "source_sha256": "5fc26a9887327147eb029e7b40c6d4477f9954130233cd085402941d1df2f898",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1354012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アネモネ（サマー）",
+        "unit_name_en": "Anemone (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5eb290b34e43844b2be24a6b9df1b3649b25436abd453db4e201acd391460f08",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1354012",
+      "record_group_key": "skill_data|skill_id=1354012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの物理・魔法攻撃力を特大ダウン、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。初回発動時、さらに目の前の敵１キャラの与える物理・魔法ダメージを小ダウンさせる。",
+      "source_sha256": "236e6ea70549591fa19524db84e5c0bee931b3bfd1a55254387a239c749df7a9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1354012,
+        "name": "バルーンクラップ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アネモネ（サマー）",
+        "unit_name_en": "Anemone (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ffd1cef3498f84dfa4a89a28a866472e72ee72bffcd0567986529967dade618d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1354501",
+      "record_group_key": "skill_data|skill_id=1354501",
+      "field_path": "name",
+      "jp": "トロピカルリーフ",
+      "source_sha256": "96080710a13a59c6082b3d22b60fe3f03de7ebce0dbe66e3cbea3b4bfe41b1fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1354501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アネモネ（サマー）",
+        "unit_name_en": "Anemone (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f9dfee404b7d6478f2f8c1a2e705dac3dce955250c794959c4f0617922e3ef2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1354511",
+      "record_group_key": "skill_data|skill_id=1354511",
+      "field_path": "name",
+      "jp": "トロピカルリーフ+",
+      "source_sha256": "8b72da6423afb38674835315c34fc13dcbf835c16119b619321250ae547a7044",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1354511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アネモネ（サマー）",
+        "unit_name_en": "Anemone (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

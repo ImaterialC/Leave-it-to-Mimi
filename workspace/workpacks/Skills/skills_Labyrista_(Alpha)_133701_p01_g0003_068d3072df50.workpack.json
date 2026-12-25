@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Labyrista_(Alpha)_133701_p01_g0003_068d3072df50",
+  "generation_id": "g0003",
+  "binding_sha256": "068d3072df503ac7e3a34f40285e8efb1e285c4edb47aeee7e6cfad24cda5972",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 133701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "7a29f18c5e8839a7c97237ff4560ed55e91c35011319e7e2c1db05cdb0689809",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1337001",
+      "record_group_key": "skill_data|skill_id=1337001",
+      "field_path": "name",
+      "jp": "バレット・ワールド",
+      "source_sha256": "91c12bcf6a4e8643b146c95324e261632ec339c12275f50398e45d0caac538a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1337001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラビリスタ（アルファ）",
+        "unit_name_en": "Labyrista (Alpha)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28d1bbf636ab80cd1dfbd3c5dc2c899bc9444896f1fd3f2b051966e9f79bf14b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1337001",
+      "record_group_key": "skill_data|skill_id=1337001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを３回与える。１回ごとにダメージが増加する。自分を中心とした範囲内の味方の魔法攻撃力を大アップさせるフィールドと、水属性の味方の魔法攻撃力を大アップ、ＴＰ上昇を小アップさせるフィールドを展開する。",
+      "source_sha256": "84d8e0745edce445d2f1c54d27a64e61f3d9a6ec034db18cb107f1d741bace52",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1337001,
+        "name": "バレット・ワールド",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ（アルファ）",
+        "unit_name_en": "Labyrista (Alpha)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f42c7aa8f15516bd8d4741cab0e221a6cfe82e20afcada4022c4755bb1045406",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1337002",
+      "record_group_key": "skill_data|skill_id=1337002",
+      "field_path": "name",
+      "jp": "デコーデッドスナイプ",
+      "source_sha256": "c6ef0b715288c852b0f22845eb4a2eb13ffd12e2e67419c7f3022f8dbf122ff0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1337002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ラビリスタ（アルファ）",
+        "unit_name_en": "Labyrista (Alpha)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d7dcc37bd43974d92b2cd33d414dad08d89e7c16cb129d77875c4fab8086260",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1337002",
+      "record_group_key": "skill_data|skill_id=1337002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与え、魔法防御力を小ダウンさせる。これを３回行い、１回ごとにダメージと魔法防御力のダウン量が増加する。",
+      "source_sha256": "00122c1051dbd5bdfee8d885d47571512556c1f22f570522a705eca2136cb7ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1337002,
+        "name": "デコーデッドスナイプ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ（アルファ）",
+        "unit_name_en": "Labyrista (Alpha)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f660bb5463f254462d4cfe49795015fede222503b5a338227333a88e693a9b8f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1337003",
+      "record_group_key": "skill_data|skill_id=1337003",
+      "field_path": "name",
+      "jp": "リロードスクリプト",
+      "source_sha256": "79d5ca3fde58f33e3fb1fdb74005655eefaf3ae07287ffce904172f75277b719",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1337003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ラビリスタ（アルファ）",
+        "unit_name_en": "Labyrista (Alpha)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ceb5e4e3822ecb606b5ae0e21c19e7f01fcf659d39a4796a3646199fb08606ba",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1337003",
+      "record_group_key": "skill_data|skill_id=1337003",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力を大アップ、魔法クリティカルダメージを小アップ、ＴＰを小回復する。【フィールド展開中】効果量が増加する。",
+      "source_sha256": "2820a5040e9e3fab6228a573e5cfa565a27cc4bf63c0c8a691e6b88ab979bd6f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1337003,
+        "name": "リロードスクリプト",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ（アルファ）",
+        "unit_name_en": "Labyrista (Alpha)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95af16a0ceb3eda4093872593c3e7ab2fb1ef18363765af9f0926e955d8dd1cc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1337012",
+      "record_group_key": "skill_data|skill_id=1337012",
+      "field_path": "name",
+      "jp": "デコーデッドスナイプ+",
+      "source_sha256": "d2bd6b02c71510167786d2daac08660404b2b9ed4f6f5fc0f03f31d58adf086f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1337012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ラビリスタ（アルファ）",
+        "unit_name_en": "Labyrista (Alpha)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c793d0cee5e50bb1d005a23150c61a14fb846f790ff1d8dfac6a5d746411e707",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1337012",
+      "record_group_key": "skill_data|skill_id=1337012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与え、魔法防御力を小ダウンさせる。これを３回行い、１回ごとにダメージと魔法防御力のダウン量が増加する。自分の魔法攻撃力を中アップする。",
+      "source_sha256": "a4f02ad6ea4d980df7c5358cb05509f1ea472c0f6c28959937b2ffa3d82c6094",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1337012,
+        "name": "デコーデッドスナイプ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ（アルファ）",
+        "unit_name_en": "Labyrista (Alpha)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "295b72d29b01fd0df4cb312ca4bf011bcb9b86cc049962ca89266e56d5728b0c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1337501",
+      "record_group_key": "skill_data|skill_id=1337501",
+      "field_path": "name",
+      "jp": "アームズクリエイション",
+      "source_sha256": "95c7692c752d7bd5b4bac071ea91f3da44f021e0daec77e96832b825bd7c9d1f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1337501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラビリスタ（アルファ）",
+        "unit_name_en": "Labyrista (Alpha)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d6b4aa06ab176a3994b9ead5a1dc0331a297bb87a7348a9125d09b14f9fa423",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1337511",
+      "record_group_key": "skill_data|skill_id=1337511",
+      "field_path": "name",
+      "jp": "アームズクリエイション+",
+      "source_sha256": "843bb8581612d54a044abbc24bc27ca405ae6cd9593e83bade9ccbabb4b55a42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1337511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラビリスタ（アルファ）",
+        "unit_name_en": "Labyrista (Alpha)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

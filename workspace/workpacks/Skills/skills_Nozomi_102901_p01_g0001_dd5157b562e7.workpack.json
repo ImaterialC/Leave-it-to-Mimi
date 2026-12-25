@@ -1,0 +1,198 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Nozomi_102901_p01_g0001_dd5157b562e7",
+  "generation_id": "g0001",
+  "binding_sha256": "dd5157b562e76eadad7ffcd1da1bc83fafdfd8bc9c5329b1863e6aa9c364fe4e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 102901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "91a66e498b5c21735037d5524c8c628bdc042a2fe665372b19b778ae0a780d34",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1029001",
+      "record_group_key": "skill_data|skill_id=1029001",
+      "field_path": "description",
+      "jp": "【挑発】味方全体の物理攻撃力を小アップさせ、自分の物理・魔法防御力を大アップする。敵全体を挑発する。",
+      "source_sha256": "84a63c6d07af6e2f9684e07be8b09997949e3bb38a660dc77ea44aa1f0fc3375",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1029001,
+        "name": "ライブ・オンステージ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ",
+        "unit_name_en": "Nozomi",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Live on Stage"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c2d37478ab03acab4e9095fa1b3db8342d4a6ff54cf887b04a6d1d25dbfbc277",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1029003",
+      "record_group_key": "skill_data|skill_id=1029003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のＨＰを中回復させる。",
+      "source_sha256": "4eab3665baa5d0f4ece0a3880833478af3234578c9e04a1fcac4e16ae4e78c3c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1029003,
+        "name": "アイドルエール",
+        "skill_type": 1,
+        "skill_cast_time": 1.65,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ",
+        "unit_name_en": "Nozomi",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Idol's Encouragement"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cefc95c8c622cb7af9b13d0a884b3fe12c1620478f54004f985c13d68d77fdf6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1029011",
+      "record_group_key": "skill_data|skill_id=1029011",
+      "field_path": "name",
+      "jp": "ライブ・オンスペシャルステージ",
+      "source_sha256": "ff37b0c8ba1d0c90de9b86d7f582c0b9f168443768ee30273958ccef85651fbe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1029011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ノゾミ",
+        "unit_name_en": "Nozomi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98d9a0f9fa7ba334f56f5cf9ca4156a48ec16353575610614584381a2d410c18",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1029011",
+      "record_group_key": "skill_data|skill_id=1029011",
+      "field_path": "description",
+      "jp": "【挑発】味方全体の物理攻撃力を大アップさせ、物理/魔法無効バリアを展開し、自分の物理・魔法防御力を特大アップする。敵全体を挑発し、スタンさせる。",
+      "source_sha256": "cbe9c92c63f0d6e4347d58e0c25e03a545adb44be7fa97699149fea29e3ba12e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1029011,
+        "name": "ライブ・オンスペシャルステージ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ",
+        "unit_name_en": "Nozomi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55a55c07639cbd6d66016bcf278caffc02ea27e340a2d98d56934d0d941bb651",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1029012",
+      "record_group_key": "skill_data|skill_id=1029012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理小ダメージを与え、スタンさせ、物理攻撃力を小ダウンさせる。",
+      "source_sha256": "d281198b0ea8f9a444887a29a1956fe01d0d1e56faf4c3f4552ce186bba38583",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1029012,
+        "name": "クレールスラッシュ+",
+        "skill_type": 1,
+        "skill_cast_time": 1.25,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ",
+        "unit_name_en": "Nozomi",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Glamorous Slice+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab23bf438ee0a15bd3ff51bca09a7569f437e1456fb5bf66efda958a11289df7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1029511",
+      "record_group_key": "skill_data|skill_id=1029511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の物理防御力を中アップ、魔法防御力を小アップする。",
+      "source_sha256": "ad8294d88563744e228404d3830951fe30b8f19e827f6432344cdbc067dd3cc7",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1029511,
+        "name": "ルミナススマイル+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ",
+        "unit_name_en": "Nozomi",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Radiant Smile+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

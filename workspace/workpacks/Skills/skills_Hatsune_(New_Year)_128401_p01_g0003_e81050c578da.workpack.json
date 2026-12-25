@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Hatsune_(New_Year)_128401_p01_g0003_e81050c578da",
+  "generation_id": "g0003",
+  "binding_sha256": "e81050c578da8894e6ada2b5c85a74a31a88993f06feb1e2c15e99ef1cd642c1",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 128401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "6b9e6f4fb4da61e6977073612ffe420323028735118019edb9dfee7f8050260f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1284001",
+      "record_group_key": "skill_data|skill_id=1284001",
+      "field_path": "name",
+      "jp": "ラッキーチャーム☆ドロップス",
+      "source_sha256": "b2c38f52217d403dbe0a9e8fb3754a662b61351aa7d3c15c6ef4549dc4471693",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1284001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ハツネ（ニューイヤー）",
+        "unit_name_en": "Hatsune (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ccfb7a0dae24c4e047674f4726021a53484e596f66a2bc46f8a6e0c374ce718f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1284001",
+      "record_group_key": "skill_data|skill_id=1284001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、味方全体の魔法攻撃力を大アップさせる。対象が物理攻撃を行う敵の場合、効果量が増加し、さらに物理攻撃力を大ダウンさせる。",
+      "source_sha256": "28348417cefc6bb8633fd818a58cd4baa69a810517892ca7df988ae038939618",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1284001,
+        "name": "ラッキーチャーム☆ドロップス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ（ニューイヤー）",
+        "unit_name_en": "Hatsune (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c49b5658a79270395e26eca152c32b6cbec600d0247800e822b0c862c00abae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1284002",
+      "record_group_key": "skill_data|skill_id=1284002",
+      "field_path": "name",
+      "jp": "ドリーム☆シュート",
+      "source_sha256": "628c8a161ec8bed73b8c46f799cb7e1fb907d644b6a56b2e70bdefe6a780e0b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1284002,
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "unit_name_jp": "ハツネ（ニューイヤー）",
+        "unit_name_en": "Hatsune (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae6e370576cbfb9d85e48ee48e8caf4a22748652abd4deb17a75d48e3dc95576",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1284002",
+      "record_group_key": "skill_data|skill_id=1284002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与える。対象が物理攻撃を行う敵の場合、ダメージが増加し、さらに物理攻撃力を大ダウン、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "dc54b97ff2dccb54ecc98a3e9be75c46c3d6fb36c7a0b388174d6525f159070d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1284002,
+        "name": "ドリーム☆シュート",
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ（ニューイヤー）",
+        "unit_name_en": "Hatsune (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3ab00c6ddf9a7c749f6b0b6fbf47ff6b8f604b2d9fbed4cf34fb2f7dc0fd675",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1284003",
+      "record_group_key": "skill_data|skill_id=1284003",
+      "field_path": "name",
+      "jp": "ミラクル☆スパークル",
+      "source_sha256": "9ffe68dbe0e3e5cc922f113df39473add1420850efe97ec42cb6f7862d9602d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1284003,
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "unit_name_jp": "ハツネ（ニューイヤー）",
+        "unit_name_en": "Hatsune (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "547dc0342c2077ef4ed1cf1622b293dda8bb5071ecadc4cfdf805cb796134473",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1284003",
+      "record_group_key": "skill_data|skill_id=1284003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与え、味方全体の魔法攻撃力を大アップさせる。対象が物理攻撃を行う敵の場合、効果量が増加し、さらに味方全体に物理無効バリアを展開する。",
+      "source_sha256": "b42b1f8f2e8db7c5682e983da585f10ea0503b5351050dccb8f6c219dbbbd203",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1284003,
+        "name": "ミラクル☆スパークル",
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ（ニューイヤー）",
+        "unit_name_en": "Hatsune (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bbcd123d226e69fbdac0d0a374a7f84375dd1c1efee15c81041077feb1d1e31f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1284012",
+      "record_group_key": "skill_data|skill_id=1284012",
+      "field_path": "name",
+      "jp": "ドリーム☆シュート+",
+      "source_sha256": "c2bb9b9df99b211189397d2e59cf62cf3441a414531888b18203cebaaab4892e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1284012,
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "unit_name_jp": "ハツネ（ニューイヤー）",
+        "unit_name_en": "Hatsune (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef771411dcca808d103c634faf3722e742aefd497720af80dd1702b826cfa432",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1284012",
+      "record_group_key": "skill_data|skill_id=1284012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与える。対象が物理攻撃を行う敵の場合、ダメージが増加し、さらに物理攻撃力を大ダウン、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせ、追加で魔法中ダメージを与える。",
+      "source_sha256": "d1d2d544b4c5833661deb7dd17d8084d329eada09ee3da4974608803162732bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1284012,
+        "name": "ドリーム☆シュート+",
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ（ニューイヤー）",
+        "unit_name_en": "Hatsune (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff7c979f8005d1b9592539b9d1619d1e03f3b509fc011a148ed46b18baf1deba",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1284501",
+      "record_group_key": "skill_data|skill_id=1284501",
+      "field_path": "name",
+      "jp": "ニューイヤー☆ドリーム",
+      "source_sha256": "2ff5bf7525a8dfad7d3c3228adcafbcc27999db881ac6c3888a79dd8440a8286",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1284501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ハツネ（ニューイヤー）",
+        "unit_name_en": "Hatsune (New Year)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d335ef71230c6774e3ba9f342d1ba7e4675eae36180afc145e8de3cfda52885",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1284511",
+      "record_group_key": "skill_data|skill_id=1284511",
+      "field_path": "name",
+      "jp": "ニューイヤー☆ドリーム+",
+      "source_sha256": "5e0b3e61709d20b95ed78ea3bdd3a9c7efbd813f54be6085e08b0cc707e8a337",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1284511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ハツネ（ニューイヤー）",
+        "unit_name_en": "Hatsune (New Year)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

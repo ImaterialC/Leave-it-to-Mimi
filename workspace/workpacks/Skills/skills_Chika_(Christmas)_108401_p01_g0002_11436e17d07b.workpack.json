@@ -1,0 +1,252 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Chika_(Christmas)_108401_p01_g0002_11436e17d07b",
+  "generation_id": "g0002",
+  "binding_sha256": "11436e17d07b557e3af1eda921827a955f7c47ae11ef49c611a6d2f08a6f0c67",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 108401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "e177513921297eda8ea28015ffd399d10589a9294927b054f3583ccea13c1cb9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1084001",
+      "record_group_key": "skill_data|skill_id=1084001",
+      "field_path": "description",
+      "jp": "【召喚】物理攻撃を行う味方の行動速度を大アップさせる。自分が唱喚した精霊が味方にいない場合、さらに自分の目の前に精霊を唱喚し、そうでない場合、さらに精霊の魔法攻撃力を大アップさせ、行動速度のアップ量が増加する。自分の魔法攻撃力に応じて、魔法攻撃力のアップ量が最大２倍まで増加する。精霊のスキルは物理攻撃を行う味方の物理攻撃力を３回中アップ、最もＨＰが低い味方のＨＰを中回復、味方全体のＴＰを小回復させる。",
+      "source_sha256": "5cc37144a54ed3eb097be4f659d4df30c888e0bbff72d4875ad661b04de27207",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1084001,
+        "name": "シルフィードキャロル",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "チカ（クリスマス）",
+        "unit_name_en": "Chika (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Sylphide Carol"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53de6f19fe86d2c4bab046b265e81c054de197ac28ddaf2bb7c69024142faeb0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1084002",
+      "record_group_key": "skill_data|skill_id=1084002",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い味方の物理攻撃力を大アップさせる。",
+      "source_sha256": "5ba3f5c62531596cd301be0f413654e65a5e6ae92321cd0e84afa21e8a7e9c2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1084002,
+        "name": "アセンションワルツ",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "チカ（クリスマス）",
+        "unit_name_en": "Chika (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Ascension Waltz"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89e6c5520284073a1083b3ee0d5e4a9c99c72f589647c65ae0e7fe3bc43afd77",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1084003",
+      "record_group_key": "skill_data|skill_id=1084003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理防御力を大アップ、ＴＰを中回復させる。",
+      "source_sha256": "7a4e54a9ae017fbcc84aed0c7de3787815de600f7413ba0d775faa50c916e30a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1084003,
+        "name": "ガーディアンメロディ",
+        "skill_type": 1,
+        "skill_cast_time": 1.19,
+        "skill_area_width": 0,
+        "unit_name_jp": "チカ（クリスマス）",
+        "unit_name_en": "Chika (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Guardian Melody"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae064a7852770e11f32450ab6cab0fb514e40ec6431fd75f668ae5a9474bb1c9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1084012",
+      "record_group_key": "skill_data|skill_id=1084012",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い味方の物理攻撃力と物理クリティカルを大アップさせる。対象が水属性かつ自分が唱喚した精霊が味方にいる場合、これを３回行う。",
+      "source_sha256": "9f59357d3ee49467d3ce20ab3f5f18a8fc702ca868bffbde892f5d8926d43ca4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1084012,
+        "name": "アセンションワルツ+",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "チカ（クリスマス）",
+        "unit_name_en": "Chika (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Ascension Waltz+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c3da74afab34248284e4a7f8479394c2ce5d58eba15d26c8ef039df16674ae6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1084013",
+      "record_group_key": "skill_data|skill_id=1084013",
+      "field_path": "name",
+      "jp": "ガーディアンメロディ+",
+      "source_sha256": "3bdebf9f18e510e88bae67064ab6bafe022b38fcef77e7c2a9a4cfebb85458bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1084013,
+        "skill_type": 1,
+        "skill_cast_time": 1.19,
+        "unit_name_jp": "チカ（クリスマス）",
+        "unit_name_en": "Chika (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Guardian Melody"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9813d2370a0a754780c518e96f0f033bf4655eef3a7587fc05eb4a2a417a34d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1084013",
+      "record_group_key": "skill_data|skill_id=1084013",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力を特大アップし、最も物理攻撃力が高い味方を中心とした範囲内の味方の物理攻撃力を特大アップ、物理防御力を大アップ、ＴＰを中回復させる。自分が唱喚した精霊が味方にいる場合、さらに追加で最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。",
+      "source_sha256": "69fecbc9af713d2510695ad23eee4f4de4a707c4d8412daab68c794df8abb2f6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1084013,
+        "name": "ガーディアンメロディ+",
+        "skill_type": 1,
+        "skill_cast_time": 1.19,
+        "skill_area_width": 0,
+        "unit_name_jp": "チカ（クリスマス）",
+        "unit_name_en": "Chika (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cdd6681688c821473710bc138c931057d97619b6495d9b58afb132aef5829941",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1084022",
+      "record_group_key": "skill_data|skill_id=1084022",
+      "field_path": "name",
+      "jp": "アセンションワルツ++",
+      "source_sha256": "e7c519316444afacd4a4758264c2321a4d536d82530e115990766118e56f2ecf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1084022,
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "チカ（クリスマス）",
+        "unit_name_en": "Chika (Christmas)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Ascension Waltz+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a65d97f5543b385bceb70ff1716f4587d8b13733ae75b0e3e1a80160a9b6a7ed",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1084022",
+      "record_group_key": "skill_data|skill_id=1084022",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い味方の物理攻撃力と物理クリティカルを大アップさせる。対象が水属性かつ自分が唱喚した精霊が味方にいる場合、これを６回行い、さらにダメージブーストを大アップさせる。初回発動時、さらに自分のＴＰを特大回復する。",
+      "source_sha256": "3632e787e11cb285cbaa9f8de4b0643468896679c4ba236d74f08aba2900a8c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1084022,
+        "name": "アセンションワルツ++",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "チカ（クリスマス）",
+        "unit_name_en": "Chika (Christmas)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

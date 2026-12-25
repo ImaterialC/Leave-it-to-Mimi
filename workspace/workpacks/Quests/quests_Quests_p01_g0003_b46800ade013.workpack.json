@@ -1,0 +1,931 @@
+{
+  "schema_version": 4,
+  "workpack_id": "quests_Quests_p01_g0003_b46800ade013",
+  "generation_id": "g0003",
+  "binding_sha256": "b46800ade0138daeca843bdeca551db899c266a749b46dbf9edb54dad97949ae",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Quests",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "5be4c02e0ddda3c2ce047763a331b237db8f00dcfadfeeecfeef3d2fd59c17c6",
+      "source_table": "travel_area_data",
+      "record_key": "travel_area_id=11001",
+      "record_group_key": "travel_area_data|11001",
+      "field_path": "travel_area_name",
+      "jp": "1.ユピテル樹海",
+      "source_sha256": "610577e500fc185c9b85dac1866e86dcdfe10e855889f1aa736f07748857c55f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "travel_area_id": 11001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d2473759495c52b81033cf375933844166ea31c3b33520d04a81fbc2aa4748f",
+      "source_table": "travel_area_data",
+      "record_key": "travel_area_id=11002",
+      "record_group_key": "travel_area_data|11002",
+      "field_path": "travel_area_name",
+      "jp": "2.マーキュリア湾口",
+      "source_sha256": "e127bbe6ff487c362262ce37b2c59d3a6b2c43c2e884836773b97337e6787044",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "travel_area_id": 11002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "964deeb2219dccce1a5187e52eb3b96e26614576114589c4e9d82d9aaa6b66a7",
+      "source_table": "travel_area_data",
+      "record_key": "travel_area_id=11003",
+      "record_group_key": "travel_area_data|11003",
+      "field_path": "travel_area_name",
+      "jp": "3.スカディア山脈",
+      "source_sha256": "10196be6aba5b5e3980eead9676b0a4eed9cd23b1636e3e43c13819a2a76ce6e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "travel_area_id": 11003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0960fb42d64141f3eb35a1bd5b30abcf25044b21270e0f48c675d13b52bba20a",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11034",
+      "record_group_key": "quest_area_data|11034",
+      "field_path": "area_name",
+      "jp": "34.デクスティア岩崖・西壁",
+      "source_sha256": "b6ee81df1d91a1bfabbc42487062d977cc762ec01e24a08cffefaa7e04c32c6f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11034
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e06796143b27fa8340e94b4d4355c28fce6f37a051477b4ecd3f5d3317b46060",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11034",
+      "record_group_key": "quest_area_data|11034",
+      "field_path": "area_display_name",
+      "jp": "34.デクスティア\\n　　　　　岩崖・西壁",
+      "source_sha256": "7af974f2b86cf4671b73287d356c2fd1caa4ba89552af4d5e9ef441492af315d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11034,
+        "area_name": "34.デクスティア岩崖・西壁"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2a9c9a6dca28027397f01852424d41c4f1fb98eacf0898663b0d6b70a3552ba",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11035",
+      "record_group_key": "quest_area_data|11035",
+      "field_path": "area_name",
+      "jp": "35.デクスティア岩崖・東壁",
+      "source_sha256": "f4fc72335b529c4a43271ec0a0ffcb6dcb7efb48023e9754f679e5ca0e62e6a1",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11035
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6a03c492b0ef91fdb4dd0584d8b665412d800641104c9a8c68040a913635bca",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11035",
+      "record_group_key": "quest_area_data|11035",
+      "field_path": "area_display_name",
+      "jp": "35.デクスティア\\n　　　　　岩崖・東壁",
+      "source_sha256": "d1212588ac1f4cb3b7b955ce57269867bdb8cf3388c8410603554619f1543a4f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11035,
+        "area_name": "35.デクスティア岩崖・東壁"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c5724a8f13cfe3861e827e2b94ae17184d20fb2598c8856544eabd2eb5532ff",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11036",
+      "record_group_key": "quest_area_data|11036",
+      "field_path": "area_name",
+      "jp": "36.ヴェーナ湖畔道・南部",
+      "source_sha256": "a5570863bc6154a101dc98482011ecb4548aafe0cf72010bc14377e238e968a1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11036
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f8cebdf2fc32f09c0e74a9d482d67d75c617ae85670a01e8a3e64dd86f51050",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11036",
+      "record_group_key": "quest_area_data|11036",
+      "field_path": "area_display_name",
+      "jp": "36.ヴェーナ\\n　　　　　湖畔道・南部",
+      "source_sha256": "41e2cedd28184973ae4cbdf8a4ab9ad2f13576ade8489afbaa29a5c669ff1052",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11036,
+        "area_name": "36.ヴェーナ湖畔道・南部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f5c7fae6930427c7f7983a40241c5db773b309be58c79bb88407e82098106ef",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11037",
+      "record_group_key": "quest_area_data|11037",
+      "field_path": "area_name",
+      "jp": "37.ヴェーナ湖畔道・北部",
+      "source_sha256": "676a4f1e450ba3e357640f64c7bca0deac16cbf6ecfa25abe6472c86cba0097f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11037
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b09939e64b4677ce98a9cc3a02ebd2782c4a5fa5b66fba1e98db7bdbe50f286d",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11037",
+      "record_group_key": "quest_area_data|11037",
+      "field_path": "area_display_name",
+      "jp": "37.ヴェーナ\\n　　　　　湖畔道・北部",
+      "source_sha256": "9347b2e9b76baffe5fd93f0fd8da719c6d7205e093eb11afc7d87cef60186269",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11037,
+        "area_name": "37.ヴェーナ湖畔道・北部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34090d8046c3564f6293be71cf92bf1c95971898b528c38e009019bc4133edad",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11038",
+      "record_group_key": "quest_area_data|11038",
+      "field_path": "area_name",
+      "jp": "38.ラトゥス断崖・南部",
+      "source_sha256": "64d036d35ab9b42731a5333429f5d49e90372cfb796346307a916706e648b680",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11038
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ad9844e5068c76f450e0291751f9939cbebf5df7378792979dbcb5a98d6c915",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11038",
+      "record_group_key": "quest_area_data|11038",
+      "field_path": "area_display_name",
+      "jp": "38.ラトゥス\\n　　　　　断崖・南部",
+      "source_sha256": "94ca4094b0d2841588786834ba84518d4d597121eda7cb04effccec58157864f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11038,
+        "area_name": "38.ラトゥス断崖・南部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6936d0f0cafa8d86eeecd120fc6b82adb4f6a0fd42d2a8e7215af2a60aa64aa",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11039",
+      "record_group_key": "quest_area_data|11039",
+      "field_path": "area_name",
+      "jp": "39.ラトゥス断崖・北部",
+      "source_sha256": "fffaf8354d92a0ad07dfbf43bcd77e5aee23af165773403a3e9f9dd48f7ff67b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11039
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28b924ad5a97b4c1fb740b5b71860a4048b0f71d8c729cf9c5fa840a816f1a15",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11039",
+      "record_group_key": "quest_area_data|11039",
+      "field_path": "area_display_name",
+      "jp": "39.ラトゥス\\n　　　　　断崖・北部",
+      "source_sha256": "bad854014df42ae858adcec8cdf5fefcc45676b45a95323cf0030f1bcb8115f2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11039,
+        "area_name": "39.ラトゥス断崖・北部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac2317e07e3c0bd86a61dce2a7c20e9f9a7ad05fb3265fcda06d0ae5780aca90",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11040",
+      "record_group_key": "quest_area_data|11040",
+      "field_path": "area_name",
+      "jp": "40.スカプ山系・西麓",
+      "source_sha256": "1abfbc7be80ad08f517792dc7cb1676fb7965f61e302e05d35df2e21e5b1860f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11040
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e1f86e38e5a39977249e6dd938dd3e26405db2b6ab359675ed531fd0594774bd",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11040",
+      "record_group_key": "quest_area_data|11040",
+      "field_path": "area_display_name",
+      "jp": "40.スカプ\\n　　　　　山系・西麓",
+      "source_sha256": "7741c3489657bae4d075fe22f97225c4934e5037985cbf9d105483dceab81b7a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11040,
+        "area_name": "40.スカプ山系・西麓"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a21f8bac0c4b7c135fa96f6f2df97eaa504334baeb5a616fc16ec310f4c16cf",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11041",
+      "record_group_key": "quest_area_data|11041",
+      "field_path": "area_name",
+      "jp": "41.スカプ山系・東麓",
+      "source_sha256": "d54f449325bb438abbae7cb4f0f5347654b784a30d4846aeaee6d8b729e89cdc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11041
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9d297ee79b7a18c40a5b5d17bb2a9988159a0e5e2768f31e9f535b02596c420",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11041",
+      "record_group_key": "quest_area_data|11041",
+      "field_path": "area_display_name",
+      "jp": "41.スカプ\\n　　　　　山系・東麓",
+      "source_sha256": "009ca62e5d3853df21f6147ac0c389d965201379af4837516982a6f834c292e9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11041,
+        "area_name": "41.スカプ山系・東麓"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90e42e9b8f514d5993abddff928e423c03bce2af0d8a7714a5d248d9bc7d94ce",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11042",
+      "record_group_key": "quest_area_data|11042",
+      "field_path": "area_name",
+      "jp": "42.ペクトス氷峰・西壁",
+      "source_sha256": "05a9d3de960e68e420e75aba03a89aa14092e781a9969dd8a6e110a452ac4de8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11042
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d80cd680bb360eb4d53920c7450db8decc133a37627fd5127de97460baf1a7b9",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11042",
+      "record_group_key": "quest_area_data|11042",
+      "field_path": "area_display_name",
+      "jp": "42.ペクトス\\n　　　　　氷峰・西壁",
+      "source_sha256": "8dab875e4bf615dc9e9ff75ded4e6185e9aa06ce660069070cd588d633586116",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11042,
+        "area_name": "42.ペクトス氷峰・西壁"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97f0ee9a6f37613077af7f79ee0ea889c4e64f2c899f2100207cce331aeda242",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11043",
+      "record_group_key": "quest_area_data|11043",
+      "field_path": "area_name",
+      "jp": "43.ペクトス氷峰・東壁",
+      "source_sha256": "f4c51b63801a3e1f0e34ee1ac665c960e0d2a4bea78029d90465b07cd5f0ace4",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11043
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c68aa2f908ff8780545fdbf43e52faef433cdad66d025a1130df4aaf1bb859f6",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11043",
+      "record_group_key": "quest_area_data|11043",
+      "field_path": "area_display_name",
+      "jp": "43.ペクトス\\n　　　　　氷峰・東壁",
+      "source_sha256": "d678c7afc4e4abd8547cbd51cab318d0b2851b4d096e98f6a008214a88a6adc2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11043,
+        "area_name": "43.ペクトス氷峰・東壁"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c711e7332897791d145553ab5ff9651c9190552600b2f466706b3292cc3554fc",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11044",
+      "record_group_key": "quest_area_data|11044",
+      "field_path": "area_name",
+      "jp": "44.スクァーマ氷脈・西壁",
+      "source_sha256": "c43559a4608db9acdd8b0000f5491ef7dd066abd0fc5e03aee1cf39fccac4714",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11044
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "72c359d67c7f47506187c46afd615df6dd0004055a505e6d81ec287d2c2858b0",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11044",
+      "record_group_key": "quest_area_data|11044",
+      "field_path": "area_display_name",
+      "jp": "44.スクァーマ\\n　　　　　氷脈・西壁",
+      "source_sha256": "688fd5a7c4717ccef328b554d6bb21ec82fce0ce01d5e7292303e67a73e040cf",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11044,
+        "area_name": "44.スクァーマ氷脈・西壁"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f94b63bd0860cd971731c4d921c2a43fcee56e9fa8ba655db41c74efaa06b775",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11045",
+      "record_group_key": "quest_area_data|11045",
+      "field_path": "area_name",
+      "jp": "45.スクァーマ氷脈・東壁",
+      "source_sha256": "e8d1f371662a2e32cb3e6248678a82c733a53393a8507a92da6cf0eda257edaf",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11045
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8780827bc3d3f8c563153062f23f67329da25ab0a4b622d972827c9274019b15",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11045",
+      "record_group_key": "quest_area_data|11045",
+      "field_path": "area_display_name",
+      "jp": "45.スクァーマ\\n　　　　　氷脈・東壁",
+      "source_sha256": "29a55ed997c87249bc168c8e1a7560afbde62ec0ed55c6d429fade059713edda",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11045,
+        "area_name": "45.スクァーマ氷脈・東壁"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f4e539848d192ff94d76902093bc91af8977bcb9886ba3f23fc89cced8d542d",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11046",
+      "record_group_key": "quest_area_data|11046",
+      "field_path": "area_name",
+      "jp": "46.ラテリ連山・崖上",
+      "source_sha256": "291508d1df4595824ed1463c69c9f04f91e650ef470aef0ae7464dc2ffe5e642",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11046
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf979a6ba3206eae07509b72efb7dae8327e19b3619fc111a37597e1c6d237fe",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11046",
+      "record_group_key": "quest_area_data|11046",
+      "field_path": "area_display_name",
+      "jp": "46.ラテリ\\n　　　　　連山・崖上",
+      "source_sha256": "a9ac5eec74cbd722b26ce281d033262811ffb02f610ebd61c3a911b2fd9b99b1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11046,
+        "area_name": "46.ラテリ連山・崖上"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ced0865c13cbc06c12635d544304b24e25133c7eff6b8321ef9358354643681",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11047",
+      "record_group_key": "quest_area_data|11047",
+      "field_path": "area_name",
+      "jp": "47.ラテリ連山・崖下",
+      "source_sha256": "6e5de1066f8e37e986c9d08bc48dce5ce50f2838b8f0befd73ebd10a6cd95d95",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11047
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7927c454c3b3161557a63e22b8ab4c5253931f0d0d746ea72ccbd9d3a5d53cb0",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11047",
+      "record_group_key": "quest_area_data|11047",
+      "field_path": "area_display_name",
+      "jp": "47.ラテリ\\n　　　　　連山・崖下",
+      "source_sha256": "22b278de4af56c2b29ca35d43fde4bd347e913d4b83665ea40b18a979e27fda6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11047,
+        "area_name": "47.ラテリ連山・崖下"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd544c4aca27b8186a17e7d117b40dcba956636df2c66b438773b05bf56a6a3a",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11048",
+      "record_group_key": "quest_area_data|11048",
+      "field_path": "area_name",
+      "jp": "48.エスタ荒野・南部",
+      "source_sha256": "f12e50d04c0dccbb82c8b19e55c95e5987f979707db2136b8c686791f10f2484",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11048
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0597bec3264b4028727cc189a4e8131af5dec78971fa13412d231ab06cebcc1d",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11048",
+      "record_group_key": "quest_area_data|11048",
+      "field_path": "area_display_name",
+      "jp": "48.エスタ\\n　　　　　荒野・南部",
+      "source_sha256": "7e44a9cd35c0b8293aaf643379d63d73210aa72121dbb35ec2edd949c8aeacbd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11048,
+        "area_name": "48.エスタ荒野・南部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c5d225d221487ff14152515f13f6cf11ae5784408dbf8da9776bdf61e4d09dd2",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11049",
+      "record_group_key": "quest_area_data|11049",
+      "field_path": "area_name",
+      "jp": "49.エスタ荒野・北部",
+      "source_sha256": "5a6c1b08dcb8ad455186e72721a7f4a80c6cc7ece8b9fbffe785d506bf280e50",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11049
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a0ed054eed1fa1b65f8d7f7d1cef233598adab4c1f960fbc40171dae6ddc0027",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11049",
+      "record_group_key": "quest_area_data|11049",
+      "field_path": "area_display_name",
+      "jp": "49.エスタ\\n　　　　　荒野・北部",
+      "source_sha256": "e8c5fe5674946a65eef3c63615f0dcfd666af716e0b6b66696a6e60d60e5c21a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11049,
+        "area_name": "49.エスタ荒野・北部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "58b0b14df26f44b0d7a6bdd2896e2a6aa543dcab80a6cf8b5c8e964f2e617de6",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11050",
+      "record_group_key": "quest_area_data|11050",
+      "field_path": "area_name",
+      "jp": "50.ネロ岩礁・西部",
+      "source_sha256": "9e1aac68fe219ff63fdca48c2064f425956c1f4bfd10470fcec60a22c6781dd1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11050
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f5915c4c5ccb3ddd4456caa1da1c9e3094eea0f54e66b2c377ce020eef7de482",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11050",
+      "record_group_key": "quest_area_data|11050",
+      "field_path": "area_display_name",
+      "jp": "50.ネロ\\n　　　　　岩礁・西部",
+      "source_sha256": "62e5b731ffcbab1f770c6e5f4a9d983b45d212d642f3220eefc28f845d0d311b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11050,
+        "area_name": "50.ネロ岩礁・西部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b672eb48706e6a8074d3d054025cb3a2b239c9c8b816f664a267582b1434f215",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11051",
+      "record_group_key": "quest_area_data|11051",
+      "field_path": "area_name",
+      "jp": "51.ネロ岩礁・東部",
+      "source_sha256": "583ba0d6bda199d673279ebe1f70dbdc36c15cbb468d6d15b1e25b1065693cac",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11051
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "20a0bcac314c02d1578d9a7da2f36f18673c723515a493b898c99ff974f69d80",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11051",
+      "record_group_key": "quest_area_data|11051",
+      "field_path": "area_display_name",
+      "jp": "51.ネロ\\n　　　　　岩礁・東部",
+      "source_sha256": "43425edd40a2beeb089591e11427428007229d90fa0ae3a2f06e17c3a1b4b72f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11051,
+        "area_name": "51.ネロ岩礁・東部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69fbcd14992eab37fa49b9c178ff9923dac179d2a9026292039e9319e9bcdcc7",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11052",
+      "record_group_key": "quest_area_data|11052",
+      "field_path": "area_name",
+      "jp": "52.ピニオン浜堤・西岸",
+      "source_sha256": "fdff8d359f4d5808ccfeffe58e0a2113fd9339ca42626a7bedbcb18387f3e9b9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11052
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66b9bd6390bc77e2d3077490248385318cba0187fc69eafbe09f6af0c677d8f2",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11052",
+      "record_group_key": "quest_area_data|11052",
+      "field_path": "area_display_name",
+      "jp": "52.ピニオン\\n　　　　　浜堤・西岸",
+      "source_sha256": "32b254690916b26786d0dfe964758feb680edf645d4ce06cebd7f0b449eb5148",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11052,
+        "area_name": "52.ピニオン浜堤・西岸"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ae8d3e87e24d884cf12a95b9e3eb35daf9ab75d11e4492e77b8e05e339e1347",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11053",
+      "record_group_key": "quest_area_data|11053",
+      "field_path": "area_name",
+      "jp": "53.ピニオン浜堤・東岸",
+      "source_sha256": "cd582df1c1d209ee6f0eef60484de5fbbab04498aa1b2cdd6e6d159de6f15af6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11053
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d55fe9f289ac8f0fcba8c4fc16e4667dc7fc34a93620ea41b59a277b43a59e31",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11053",
+      "record_group_key": "quest_area_data|11053",
+      "field_path": "area_display_name",
+      "jp": "53.ピニオン\\n　　　　　浜堤・東岸",
+      "source_sha256": "ebd92231f7611f3ec478a8e8e3cb9c47fa2068f28dc796325fb5880deaf722f4",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11053,
+        "area_name": "53.ピニオン浜堤・東岸"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe6d138e2dd2de73203c38ed1a56780d8b517a9db81dffa013cd12fa823593d5",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11054",
+      "record_group_key": "quest_area_data|11054",
+      "field_path": "area_name",
+      "jp": "54.トータティス砂岸・西部",
+      "source_sha256": "a3e3be399319d28b7f6bf1d77f70276704bd130418cf1238aae85a0bb14e155f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11054
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "237bbcda42fc739e12acf1ee42aa709e3602f22a44600dbb23e53c36f3a255e3",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11054",
+      "record_group_key": "quest_area_data|11054",
+      "field_path": "area_display_name",
+      "jp": "54.トータティス砂岸\\n　　　　　西部",
+      "source_sha256": "01ba5c8fb3b2f7e0347179ae56e98d2635a6e2e61afa6c51692bdf3fdd2eff43",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11054,
+        "area_name": "54.トータティス砂岸・西部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6b2f0cd3262785891fb67d56b57c718f5777dea0d23a8bc00d397d85ce35970",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11055",
+      "record_group_key": "quest_area_data|11055",
+      "field_path": "area_name",
+      "jp": "55.トータティス砂岸・東部",
+      "source_sha256": "b952311e6bedaea7b6217a7971e20a31c48d4baeec2aa7220332ca4043694f07",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11055
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d52ef8e8fe92d614e2de6d8f99a8856a2ccfe64575aa5a3786b256624b06cd79",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11055",
+      "record_group_key": "quest_area_data|11055",
+      "field_path": "area_display_name",
+      "jp": "55.トータティス砂岸\\n　　　　　東部",
+      "source_sha256": "56d0a82d8e28566bb84bbd828d810f6d3b2322fc8eb5f4a4c6bd8f9a0c0dcc68",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11055,
+        "area_name": "55.トータティス砂岸・東部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7676a9bb12b4c3c5ea60cb87663fe5ca93629d9e125d9ad757464eb633411ad7",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11056",
+      "record_group_key": "quest_area_data|11056",
+      "field_path": "area_name",
+      "jp": "56.オニュクス砂島・北部",
+      "source_sha256": "43bd66ed11006c4bc79d2767899b377617e064f675004e444917242a06542bf1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11056
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "018d7e7bb551057e6463a78768e1bfb254f548309e8d1d8d8831d1129b92c7e4",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11056",
+      "record_group_key": "quest_area_data|11056",
+      "field_path": "area_display_name",
+      "jp": "56.オニュクス砂島\\n　　　　　北部",
+      "source_sha256": "4f0bfd8be96558254ce7ed5bafbe2525c217fdf9150a411898dbcf7136f50ba7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11056,
+        "area_name": "56.オニュクス砂島・北部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

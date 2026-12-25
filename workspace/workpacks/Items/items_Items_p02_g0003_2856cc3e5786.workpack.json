@@ -1,0 +1,981 @@
+{
+  "schema_version": 4,
+  "workpack_id": "items_Items_p02_g0003_2856cc3e5786",
+  "generation_id": "g0003",
+  "binding_sha256": "2856cc3e5786a2f9a99cbba962971f3657a871af28768ffbd729162287ffc4f2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Items",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a70cf83d34ebc615dae0bf60de93c5db3551b8a6737c2a16977badc12e0991eb",
+      "source_table": "item_data",
+      "record_key": "item_id=25201",
+      "record_group_key": "item_data|25201",
+      "field_path": "item_name",
+      "jp": "コネクトオーブ・アーツ",
+      "source_sha256": "772fef36a742fe1922d520f1abcef202721873a4ee9f6a6a66a3ca937689a596",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f12ad94916c2d0efca37db910aec2da8c00d7ee786ac758c1984044dfcf5dbac",
+      "source_table": "item_data",
+      "record_key": "item_id=25201",
+      "record_group_key": "item_data|25201",
+      "field_path": "description",
+      "jp": "キャラの中に眠る才気の力を呼び醒まし、技巧を洗練させる小さな　　オーブ。使用するとコネクトRANKを強化できる。",
+      "source_sha256": "785bf15e8e8d83889f936655d11bc9f14b8fe54e878a1649d92bedbb319ee4ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25201,
+        "item_name": "コネクトオーブ・アーツ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc59c598f33cde97368627e5284b72d33840f8f9e522d619ebbc02d2e5e96440",
+      "source_table": "item_data",
+      "record_key": "item_id=25202",
+      "record_group_key": "item_data|25202",
+      "field_path": "item_name",
+      "jp": "ブロンズレガリア",
+      "source_sha256": "fda008426cd2af8bc683a3e8e1cbf356d6a1588c9621b7acfa7dedd841b9e3a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "72c1191afd818e24ebd5207757ca0b3de2b519b27f8ecdf4a1a954f444dfb6fc",
+      "source_table": "item_data",
+      "record_key": "item_id=25202",
+      "record_group_key": "item_data|25202",
+      "field_path": "description",
+      "jp": "古の王が遺した、女神の聖像。込められた祈りによって微かな恵みが灯る。コネクトRANKの強化上限を解放するために必要。",
+      "source_sha256": "4f27942d9d75b356f27b6a4285de97067dd7d5b6bde0e5c91b0355ed5c1b4039",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25202,
+        "item_name": "ブロンズレガリア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8981257648fc7e3fbfe2f6fc9a954d5530b3739c3aee714e70d1334d5c376ef7",
+      "source_table": "item_data",
+      "record_key": "item_id=25203",
+      "record_group_key": "item_data|25203",
+      "field_path": "item_name",
+      "jp": "コネクトオーブ・ソウル",
+      "source_sha256": "0b2c11c7dc2ea3874f4b98b4abecb6495c00609fe81d7ff239c94678ea768c66",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "601ebf7a797fed4ccfbb3aaba68490807dfe4665af20be66c0cc28caffd9b9e8",
+      "source_table": "item_data",
+      "record_key": "item_id=25203",
+      "record_group_key": "item_data|25203",
+      "field_path": "description",
+      "jp": "キャラの中に眠る闘志の力を呼び醒まし、立ち向かう勇気を湧き上がらせる小さなオーブ。使用すると　　コネクトRANKを強化できる。",
+      "source_sha256": "b6d2d9a9cc6fb794c398d980754119a2cb4b955f9283512f403ddb5fa0ea8a64",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25203,
+        "item_name": "コネクトオーブ・ソウル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf2e28ed88165c5b26504acd0deaa90be7782a4abbcfe90ee21b6681d02d2963",
+      "source_table": "item_data",
+      "record_key": "item_id=25204",
+      "record_group_key": "item_data|25204",
+      "field_path": "item_name",
+      "jp": "シルバーレガリア",
+      "source_sha256": "dd4595ed467add841669e047d935d17ede0ac7467de0711041eb852ae92e0d79",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2c3367131ed471734f56483bce51524fdfbac16ba3b8fbc1ef2e546116fc4a04",
+      "source_table": "item_data",
+      "record_key": "item_id=25204",
+      "record_group_key": "item_data|25204",
+      "field_path": "description",
+      "jp": "古の王が遺した、銀色に輝く女神の聖像。心まで澄む白銀の輝きには清らかな祝福が宿る。コネクトRANKの強化上限を解放するために必要。",
+      "source_sha256": "ee1cdd8b97f2fd476bedf6a154a4fad390529784ca1693528cedaa57f3776bce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25204,
+        "item_name": "シルバーレガリア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "17ac71b7e542d605ab0aaf12264858f661007f044b528ee9a774b8e15503505e",
+      "source_table": "item_data",
+      "record_key": "item_id=25205",
+      "record_group_key": "item_data|25205",
+      "field_path": "item_name",
+      "jp": "コネクトオーブ・ガード",
+      "source_sha256": "045cadfebd98545e69538d56f78b63ace4b1d779679bbc3a7962ad07aab8890c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25205
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19094e662765a76dfcd8f59f76ab096528eeab4ae4b2bdb420ed1ecafb22e823",
+      "source_table": "item_data",
+      "record_key": "item_id=25205",
+      "record_group_key": "item_data|25205",
+      "field_path": "description",
+      "jp": "キャラの中に眠る加護の力を呼び醒まし、守りを強固なものとする小さなオーブ。使用するとコネクト　　RANKを強化できる。",
+      "source_sha256": "8e8885608a2a8af86463499d7fc1218a528fd9d6fc92d351b2e80f049fd6829d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25205,
+        "item_name": "コネクトオーブ・ガード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a49d2e889827cca6f86519b880aa42e4e0e79aa2603185c88dcf55b79a0f988e",
+      "source_table": "item_data",
+      "record_key": "item_id=25206",
+      "record_group_key": "item_data|25206",
+      "field_path": "item_name",
+      "jp": "ゴールドレガリア",
+      "source_sha256": "fbfcaeca7ed0e906e274c57a64e5f8b761efd3db9d373c583d23eef325fced64",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25206
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f622c925289edb7c91903859b086bdbdd95d833deb41aee906301f2e5b28b264",
+      "source_table": "item_data",
+      "record_key": "item_id=25206",
+      "record_group_key": "item_data|25206",
+      "field_path": "description",
+      "jp": "古の王が遺した、黄金に輝く女神の聖像。煌めく星の恩寵が進むべき道を示す。コネクトRANKの強化上限を解放するために必要。",
+      "source_sha256": "49c920e45e75b8099a6f582ad35c50a24fa0e043fd927d11e6806cfad2f09cc3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25206,
+        "item_name": "ゴールドレガリア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7595a0c20eb13013669cf7e50743192824b73ab92cd68b180d1cad46e98fcbb5",
+      "source_table": "item_data",
+      "record_key": "item_id=26101",
+      "record_group_key": "item_data|26101",
+      "field_path": "item_name",
+      "jp": "ルナコイン",
+      "source_sha256": "a3d7afb5c5930a87e70740686fb4fd14554a68a35ebe0e07a8b0d71d0666e0d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a915cb66402468d571eacc2ce49005ad1f971541f07695af11472811e75a92c6",
+      "source_table": "item_data",
+      "record_key": "item_id=26101",
+      "record_group_key": "item_data|26101",
+      "field_path": "description",
+      "jp": "ルナの塔に挑戦した者のみが獲得できる、アストルム内のショップでは流通していない珍しいコイン。",
+      "source_sha256": "d79bb4f0ed1a768777717447e75a121811707efae8b496b30f6a0fd9f819090e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26101,
+        "item_name": "ルナコイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5c5c55764a779c20f0c1b207ee5a8019e5031bb3ec4f69baa631c4b5154b45c7",
+      "source_table": "item_data",
+      "record_key": "item_id=26201",
+      "record_group_key": "item_data|26201",
+      "field_path": "item_name",
+      "jp": "EX装備強化Pt",
+      "source_sha256": "2bb9c0069265b70b57075958b20ef61006ffd7ab665ef2564413d043a0ff3f5e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b976b60f5f7dffc673598cbc6e2bbefd15f7e219c6252b32e2504701d600e557",
+      "source_table": "item_data",
+      "record_key": "item_id=26201",
+      "record_group_key": "item_data|26201",
+      "field_path": "description",
+      "jp": "EX装備の強化に使用すると、強化Ptが1加算される。",
+      "source_sha256": "5fb4b0f5d10b1367369cdf927aa990408ab1db239f6ffeb61ea39b42ffc20c8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26201,
+        "item_name": "EX装備強化Pt"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d46d0a5e3171af782064ced0523e52e81569c2f899590dd0bec7d995d901cffe",
+      "source_table": "item_data",
+      "record_key": "item_id=26202",
+      "record_group_key": "item_data|26202",
+      "field_path": "item_name",
+      "jp": "EX装備錬成Pt",
+      "source_sha256": "be6018551f4d535d11fef57bb59cc383f74c74bbfa55155045b22c3439e5a8f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "319ce27d155f80b6eceb18ddd158fbf86ff1c858d069ec1d78a5023ead5e7c66",
+      "source_table": "item_data",
+      "record_key": "item_id=26202",
+      "record_group_key": "item_data|26202",
+      "field_path": "description",
+      "jp": "EX装備の錬成に使用することができる。",
+      "source_sha256": "dcd2ee2c68aabc4b04a000b14e5cadc87972b506b8241e73875265d849c8bcea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26202,
+        "item_name": "EX装備錬成Pt"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e8a75c4580e5b8f49aad37d156b1d2a5e762cd1f5b8f4329b757a13d11112474",
+      "source_table": "item_data",
+      "record_key": "item_id=26203",
+      "record_group_key": "item_data|26203",
+      "field_path": "item_name",
+      "jp": "錬成スフィア",
+      "source_sha256": "4e07e034d15e963fd1910097bcea4c925ed3de088cb997513d72d50d7ff6a65d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9aac4c0838af01645e86d2a4775099b22b0fdabbd69b296584de16ab026b39bd",
+      "source_table": "item_data",
+      "record_key": "item_id=26203",
+      "record_group_key": "item_data|26203",
+      "field_path": "description",
+      "jp": "アルケス錬金堂の最高の秘術である究極錬成において使用される宝玉。装備の効果自体を物質化したもので特殊な武具に付与することが可能。",
+      "source_sha256": "dd84f9219bf35a2cd03b4f3b94527499e7c33cb83407a1ed62a94dcfdf651e69",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26203,
+        "item_name": "錬成スフィア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31768aaf634562f02097853d63301a3cc4e29483e1b0247d4c6a13f1410e108b",
+      "source_table": "item_data",
+      "record_key": "item_id=26205",
+      "record_group_key": "item_data|26205",
+      "field_path": "item_name",
+      "jp": "ステラミネーラ・アレス",
+      "source_sha256": "419e7e112b7160dbe48d9b3ec0e5d52055c00fe816ef514c264acf26c873448f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26205
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "272b8a15565b1e5abf45e54ba50be0210cbe713766e8c46ae55593beeb9c5827",
+      "source_table": "item_data",
+      "record_key": "item_id=26205",
+      "record_group_key": "item_data|26205",
+      "field_path": "description",
+      "jp": "一部のEX装備作成の素材となる、外宇宙からもたらされし赤色の鉱石。",
+      "source_sha256": "4a452595a58595cfb492b34acb179cdc47284cc8e80d7b348429bacfca6190bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26205,
+        "item_name": "ステラミネーラ・アレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b14a962ec00db928c415c216f89d9277dfff45b71f0ed849526b0ded7001a693",
+      "source_table": "item_data",
+      "record_key": "item_id=26206",
+      "record_group_key": "item_data|26206",
+      "field_path": "item_name",
+      "jp": "ステラインゴット・アレス",
+      "source_sha256": "07130d6187a88bb21be15fc4e6140bddd624a498a0160f4b5d5cb96d18d77e6a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26206
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2427f45beef345bd7115bf298a94b3ca68ae0f03017d23c0f1e55a9dce46c5d8",
+      "source_table": "item_data",
+      "record_key": "item_id=26206",
+      "record_group_key": "item_data|26206",
+      "field_path": "description",
+      "jp": "一部のEX装備を超越錬醒する際に必要な、外宇宙からもたらされし赤色の鋳塊。",
+      "source_sha256": "9c211c9c53229d76a4d9ff8f41d7779d8637d379437bfc01f3cf8799d6e62863",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26206,
+        "item_name": "ステラインゴット・アレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae5e0b0eb4ba555ad01a43f7ed8157953d1960f0f8361fcc0410549460ed111e",
+      "source_table": "item_data",
+      "record_key": "item_id=26207",
+      "record_group_key": "item_data|26207",
+      "field_path": "item_name",
+      "jp": "ステラミネーラ・リゲル",
+      "source_sha256": "b16ded3127dba78016200e4aec63eb56fd24ace431ee53e4262b84ca39216462",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26207
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ebc07e00f81cc9e1ce7549db50fdc1daf0472f990371dc8237d915bbfc2f3d81",
+      "source_table": "item_data",
+      "record_key": "item_id=26207",
+      "record_group_key": "item_data|26207",
+      "field_path": "description",
+      "jp": "一部のEX装備作成の素材となる、外宇宙からもたらされし青色の鉱石。",
+      "source_sha256": "c3735b8acfec2c8c389ea25068062e1c174f71895d32734fc35924c4c00378f6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26207,
+        "item_name": "ステラミネーラ・リゲル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "840bd02627539d2a431cbb8b02aa74c6be9c5c7c61496f9c5a1c579d6afb9ca9",
+      "source_table": "item_data",
+      "record_key": "item_id=26208",
+      "record_group_key": "item_data|26208",
+      "field_path": "item_name",
+      "jp": "ステラインゴット・リゲル",
+      "source_sha256": "59595830b0e68e2ceb6aa16d80f004360f2df65817b69eaf4a2f50f5ba04f8dd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26208
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7dba907747fcf27605cd8e4b390ffe0c4e7d4dfca66c0078c6f946de9c3cef9",
+      "source_table": "item_data",
+      "record_key": "item_id=26208",
+      "record_group_key": "item_data|26208",
+      "field_path": "description",
+      "jp": "一部のEX装備を超越錬醒する際に必要な、外宇宙からもたらされし青色の鋳塊。",
+      "source_sha256": "6724fdeda801f58f5ca7ce47f8ca7ee7d5748b65e141b7657804e58b75345d2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26208,
+        "item_name": "ステラインゴット・リゲル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f6052b29a8b1baf6dca1d03ee5db46d5f84f1d2688015282ce58d39e06540b6",
+      "source_table": "item_data",
+      "record_key": "item_id=26209",
+      "record_group_key": "item_data|26209",
+      "field_path": "item_name",
+      "jp": "ステラミネーラ・カペラ",
+      "source_sha256": "84617cd68cb13731159d4877c469d0f4f6a780a66f760f6c72b722e611418661",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26209
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a982e912b83b7ecbbf962b022a334a8d36dc25f784e95a5db292a5b987d76f1",
+      "source_table": "item_data",
+      "record_key": "item_id=26209",
+      "record_group_key": "item_data|26209",
+      "field_path": "description",
+      "jp": "一部のEX装備作成の素材となる、外宇宙からもたらされし黄色の鉱石。",
+      "source_sha256": "1cd078a945e8997b8890e75ee17b0f2e537d238c12165b5dba3ce9380d4bda4f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26209,
+        "item_name": "ステラミネーラ・カペラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2bad9f38f404cdceeea4b7c945fbd4cfb60806e8101e5851dc0f516f5f188cce",
+      "source_table": "item_data",
+      "record_key": "item_id=26210",
+      "record_group_key": "item_data|26210",
+      "field_path": "item_name",
+      "jp": "ステラインゴット・カペラ",
+      "source_sha256": "6da66f6a0e5401b87f1cad84eed8a3382995eb522e7ef24ba886824e230d9c08",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26210
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34fe34c520b6609e978ffd081f5141674bb46c6596ce7f1b93352dd809958c2b",
+      "source_table": "item_data",
+      "record_key": "item_id=26210",
+      "record_group_key": "item_data|26210",
+      "field_path": "description",
+      "jp": "一部のEX装備を超越錬醒する際に必要な、外宇宙からもたらされし黄色の鋳塊。",
+      "source_sha256": "2c7027268e6e54f7a5225b6f19f6b95e6159946181880952c372b54dc53c2a42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26210,
+        "item_name": "ステラインゴット・カペラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51fccc48b195a3eb18aa40f31a2f7853889d9fd147651f1f564035f32e185fb8",
+      "source_table": "item_data",
+      "record_key": "item_id=26301",
+      "record_group_key": "item_data|26301",
+      "field_path": "item_name",
+      "jp": "射手座の星彩片",
+      "source_sha256": "f934cc836b07ce6bcf9abe0ba7e2cedc1775682f106fd5c584bfa400410333d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1c749c80f4db5e268ae440082c815a5fa0e0baa44cd6b412df9e7ed2f0a1e14",
+      "source_table": "item_data",
+      "record_key": "item_id=26301",
+      "record_group_key": "item_data|26301",
+      "field_path": "description",
+      "jp": "彼方より来訪せし射手座の星獣姫の力を宿した結晶片。根源を等しくする武具の鍛錬に用いることで、秘められた星海の力を解き放つ。",
+      "source_sha256": "f0c23bde77eeecb697165df02d1f887c4e60a1247eaec6eda76deda31786a121",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26301,
+        "item_name": "射手座の星彩片"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a54f90e2ff6ba0edd1b548c4d89f5988545cf70bc3220afbcaa77c0aedbc0fa",
+      "source_table": "item_data",
+      "record_key": "item_id=26302",
+      "record_group_key": "item_data|26302",
+      "field_path": "item_name",
+      "jp": "射手座の星彩石",
+      "source_sha256": "f00b15e8ef3c6ec24a8ebef3ba639787c045a68fbf8b7bafe593495b9bb4e3b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a5337aec6566d77d5e413d726503ec3560d2d75b1e7160b3c903b43e02bdc29",
+      "source_table": "item_data",
+      "record_key": "item_id=26302",
+      "record_group_key": "item_data|26302",
+      "field_path": "description",
+      "jp": "彼方より来訪せし射手座の星獣姫の力を宿した結晶石。根源を等しくする武具の鍛錬に用いることで、秘められた星海の力を解き放つ。",
+      "source_sha256": "740d6d5ac01c80f12f02afdabcf1a6803ce070494e897452224161b6f7683c06",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26302,
+        "item_name": "射手座の星彩石"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04806548356140719a53dfac150afe43b9c6f356a0c7c0a68f09fc83f065cd5f",
+      "source_table": "item_data",
+      "record_key": "item_id=26303",
+      "record_group_key": "item_data|26303",
+      "field_path": "item_name",
+      "jp": "射手座の星彩塊",
+      "source_sha256": "b71bfca6559f062fdd241acc62fc2b944e4fc43e1f0593c03c3eea8dbcffd871",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2065bc65e9a20f8ffa57d67d07fc5605fb1a95a39d8d46aa37cd926aba06f00",
+      "source_table": "item_data",
+      "record_key": "item_id=26303",
+      "record_group_key": "item_data|26303",
+      "field_path": "description",
+      "jp": "彼方より来訪せし射手座の星獣姫の力を宿した結晶塊。根源を等しくする武具の鍛錬に用いることで、秘められた星海の力を解き放つ。",
+      "source_sha256": "f2db198c7726a983c0878cda625c2556fe55ef198cb9d86d02cc1b1cef10d2c8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 26303,
+        "item_name": "射手座の星彩塊"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c598d54b064185acafb00e7c067cb6fc2552e863e6209572328d12093f7c38a",
+      "source_table": "item_data",
+      "record_key": "item_id=27005",
+      "record_group_key": "item_data|27005",
+      "field_path": "item_name",
+      "jp": "4th Anniv. スペシャル交換チケット",
+      "source_sha256": "40720544b5d3c558f29726ac5f2b959ea360dc2469f17440bab3b53f1fff0c23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27005,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ace5b4fba8b9d25158245e66e568ee6d6cade135c17a26dea51c02a24045059c",
+      "source_table": "item_data",
+      "record_key": "item_id=27008",
+      "record_group_key": "item_data|27008",
+      "field_path": "item_name",
+      "jp": "5th Anniv. スペシャル交換チケット",
+      "source_sha256": "b36f959985d260d1fb4df93e936fc71524f9ec0f88d2d81dd89b295aa7dd6964",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27008,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6925516c6a60bc0f1847be4086f071ebb6adb3483dd942be30965de6d6a9e645",
+      "source_table": "item_data",
+      "record_key": "item_id=27009",
+      "record_group_key": "item_data|27009",
+      "field_path": "item_name",
+      "jp": "コラボ記念 スペシャル交換チケット",
+      "source_sha256": "83702ebee37338097334b4e1dcdae971e79323c328a6f2a69d611536ffa73641",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27009,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e7542c96ebab443a8bb3c7a4fe6fe2b992a8277dd0bb960b7e8df1ab84a337b",
+      "source_table": "item_data",
+      "record_key": "item_id=27011",
+      "record_group_key": "item_data|27011",
+      "field_path": "item_name",
+      "jp": "Sダッシュ スペシャル交換チケット",
+      "source_sha256": "1392a347adee8c38d5a94f57f0a1853736747c1f4f479693627ea27f46d4d1cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27011,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1f045b3110c898a355fb065028f68f2436b7579203210ebab95630b5e699948",
+      "source_table": "item_data",
+      "record_key": "item_id=27012",
+      "record_group_key": "item_data|27012",
+      "field_path": "item_name",
+      "jp": "スペシャル交換チケット（限定＋）",
+      "source_sha256": "75aa80e117bd98fbe762655604964cb82f6675f456b5377bc1e536bcfbb84ae4",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27012,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "38c4119802b478d4c886cc8a0f489b3b172c4899c7b5391a52f45e00480b8bec",
+      "source_table": "item_data",
+      "record_key": "item_id=27013",
+      "record_group_key": "item_data|27013",
+      "field_path": "item_name",
+      "jp": "6th Anniv. スペシャル交換チケット",
+      "source_sha256": "3c223e64b434aee27d82be70f56eb0e207afd87d84689f2b52a7f05b52cee5dd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27013,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "503d0e2f9a29dbd829e301042c8799f78afcaee35301a94755bc34f6eb7d8cdc",
+      "source_table": "item_data",
+      "record_key": "item_id=27018",
+      "record_group_key": "item_data|27018",
+      "field_path": "item_name",
+      "jp": "スペシャル交換チケット（フェス限定＋）",
+      "source_sha256": "e379093dbb525c0e0de3aadf0ff0c36ee483f1351cecd48e048c05907fb0d47a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27018,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c07d983db4b449685da5a3b5512f305f95a8cc03e9a68c9f2745547862781601",
+      "source_table": "item_data",
+      "record_key": "item_id=27021",
+      "record_group_key": "item_data|27021",
+      "field_path": "item_name",
+      "jp": "スタートダッシュキャラ交換チケット",
+      "source_sha256": "509e4f2833a4c50eb7eba10c95039b8a04c157c0fe7a4d32d57201cf065857b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27021,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "642d706673ce92c5e3c806dff1ad41a0c9794d8b6f23e522c7ac803c64631648",
+      "source_table": "item_data",
+      "record_key": "item_id=27022",
+      "record_group_key": "item_data|27022",
+      "field_path": "item_name",
+      "jp": "スタートダッシュプリンセスキャラ交換チケット",
+      "source_sha256": "ee96187f2a8fc1193377ff49ee194c852fa2794e9b8af493132dfaf1ea29915f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27022,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "838da55104f502df2459aebfb7a10c4695f261c23fd55d4b38a129fdddaf130b",
+      "source_table": "item_data",
+      "record_key": "item_id=27026",
+      "record_group_key": "item_data|27026",
+      "field_path": "item_name",
+      "jp": "スタートダッシュ限定キャラ交換チケット",
+      "source_sha256": "23fb4190bc9ceff94bc1539a7810b7f7d8af2b721fa47021fe62b67c3ebd6a39",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27026,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e8f95de537a3bfe3997c3992186890e17081f2d4f95b6b53b258addc0deba38b",
+      "source_table": "item_data",
+      "record_key": "item_id=27027",
+      "record_group_key": "item_data|27027",
+      "field_path": "item_name",
+      "jp": "スタートダッシュプリンセスキャラ交換チケット＋",
+      "source_sha256": "7b1f4cd9585fa88ae0815af6951c818b64d0dd5c960eb68bcca47641e7115b99",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27027,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e0f6e1a677fd8f784ae365bec1f396192550b1ec7133181ef4fb99bfdfd23d9",
+      "source_table": "item_data",
+      "record_key": "item_id=27031",
+      "record_group_key": "item_data|27031",
+      "field_path": "item_name",
+      "jp": "スペシャル交換チケット（火属性）",
+      "source_sha256": "654fb183bb93a517844a5d7a528ba7b3ffa387a1943e1dd563cbed5d88cfbc12",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27031,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

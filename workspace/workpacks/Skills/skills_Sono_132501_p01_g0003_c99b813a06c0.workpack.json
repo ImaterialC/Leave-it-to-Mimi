@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Sono_132501_p01_g0003_c99b813a06c0",
+  "generation_id": "g0003",
+  "binding_sha256": "c99b813a06c0f12f990d0f7b933486f5a2b485df0b4cfded1217675fc8f7d725",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 132501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "26301ac00e23887ef24ce3813dee0c4060bf711f34c7e7edd64905bdf8139522",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1325001",
+      "record_group_key": "skill_data|skill_id=1325001",
+      "field_path": "name",
+      "jp": "アムニス・オケアノス",
+      "source_sha256": "b1d93d6a6d688f53c3b5abe4fe99c250d2ead8d6e1523842f28daa000b1d6c6c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1325001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ソノ",
+        "unit_name_en": "Sono",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "02c57f47c825b249be16b0fd601a4e949ac1d1b2499f09c8af713df3ba60669f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1325001",
+      "record_group_key": "skill_data|skill_id=1325001",
+      "field_path": "description",
+      "jp": "敵全体の魔法防御力を特大ダウンさせ、魔法大ダメージを与える。最も魔法防御力が低い敵の【虚脱】が最大の場合、さらに味方全体の魔法攻撃力を極大アップ、魔法クリティカルダメージを小アップさせ、追加で最も魔法防御力が低い敵に魔法特大ダメージを与える。",
+      "source_sha256": "9b8c715a854feaf584890a1c75a43d2b812bb857bb33f29e2a7bfde3adfad1c8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1325001,
+        "name": "アムニス・オケアノス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ソノ",
+        "unit_name_en": "Sono",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "699466e9974015ebe0d140688aba6299923368a37c02f02c7f835fc3be1311c1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1325002",
+      "record_group_key": "skill_data|skill_id=1325002",
+      "field_path": "name",
+      "jp": "アダルトメランコリー",
+      "source_sha256": "e8d3673b2d9f685628ca539dd8ac85befbd5edca8ceef0429963de750efcb9ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1325002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ソノ",
+        "unit_name_en": "Sono",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9282238201cf8132161843faa25adfeb435d8f66943183430ee954847a8d260c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1325002",
+      "record_group_key": "skill_data|skill_id=1325002",
+      "field_path": "description",
+      "jp": "敵全体の魔法防御力を中ダウン、ＴＰ上昇を小ダウン、ＴＰを大ダウンさせる。最も魔法防御力が低い敵の【虚脱】が最大の場合、さらに味方全体の魔法攻撃力を特大アップ、ＴＰ上昇を小アップ、ＴＰを中回復させる。",
+      "source_sha256": "ae6b190a0d1f8325023913c7e85653bb2cab5afe545fbb67b7227dd3a436ffa9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1325002,
+        "name": "アダルトメランコリー",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ソノ",
+        "unit_name_en": "Sono",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d36c962d610ec74cf59c9a01fdcfc3625f5715a5a4c2c850c087e6760bf3efb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1325003",
+      "record_group_key": "skill_data|skill_id=1325003",
+      "field_path": "name",
+      "jp": "アルケス印の秘薬",
+      "source_sha256": "ce54057752a4f6a331914778be87c56c4d068113f4229565b6cab98eb41303ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1325003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ソノ",
+        "unit_name_en": "Sono",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ce204d46516ef7a549771d1aa47ec6107e178e8c6669c6276ad5abbff40bdb5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1325003",
+      "record_group_key": "skill_data|skill_id=1325003",
+      "field_path": "description",
+      "jp": "敵全体の物理・魔法攻撃力を中ダウン、魔法防御力を小ダウンさせる。初回発動時、敵がステータスダウンを受けるたびに、その敵に【虚脱】（上限80）が１個付与される状態にする。",
+      "source_sha256": "aec6b7f473e83c286effac43a287cbb703ad8e100241f232cf0ca99df5ae2e8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1325003,
+        "name": "アルケス印の秘薬",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ソノ",
+        "unit_name_en": "Sono",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "526aa26305db9ea70ad4419c5345deab4c958e66f3bb841333482e9e87ad07bd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1325012",
+      "record_group_key": "skill_data|skill_id=1325012",
+      "field_path": "name",
+      "jp": "アダルトメランコリー+",
+      "source_sha256": "88a06fa34b04b92902bd48a5929756c83a0fcaf3c3e13bf825809140db709fc2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1325012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ソノ",
+        "unit_name_en": "Sono",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "159f363f0911087e195a6fadf246855bc2643e963bf37fbecf8001b87d7e8f44",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1325012",
+      "record_group_key": "skill_data|skill_id=1325012",
+      "field_path": "description",
+      "jp": "敵全体の魔法防御力を中ダウン、ＴＰ上昇を小ダウン、ＴＰを大ダウンさせる。最も魔法防御力が低い敵の【虚脱】が最大の場合、さらに味方全体の魔法攻撃力を特大アップ、魔法クリティカルダメージとＴＰ上昇を小アップ、ＴＰを中回復させる。",
+      "source_sha256": "83a930cf1a684ce93f0eab60299e6a0f44b8b781dc7036338909754cecb7eed8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1325012,
+        "name": "アダルトメランコリー+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ソノ",
+        "unit_name_en": "Sono",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57316dca18ad33cb1e462acdcfbb9fb2571507f5e22784df3a64a6395b7d296b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1325501",
+      "record_group_key": "skill_data|skill_id=1325501",
+      "field_path": "name",
+      "jp": "定時退勤の心得",
+      "source_sha256": "5aba6c4724051a3d1ac5026b8bdf5719558f57b0f592827d0f0f609744aab88b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1325501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ソノ",
+        "unit_name_en": "Sono",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22504cfc223b54e5f6c4187f0743060387fa41335ecc4facd1f03c8079fad61d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1325511",
+      "record_group_key": "skill_data|skill_id=1325511",
+      "field_path": "name",
+      "jp": "定時退勤の心得+",
+      "source_sha256": "4af133572995e36be7c7e891585d9692d8f6da34032e14ef5c51196d867f08ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1325511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ソノ",
+        "unit_name_en": "Sono",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

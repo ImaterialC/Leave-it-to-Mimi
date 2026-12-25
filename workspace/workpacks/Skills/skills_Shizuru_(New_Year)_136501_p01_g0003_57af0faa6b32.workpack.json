@@ -1,0 +1,232 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shizuru_(New_Year)_136501_p01_g0003_57af0faa6b32",
+  "generation_id": "g0003",
+  "binding_sha256": "57af0faa6b3252d812d0f2664339b9ec9c0bf2c38eb77360e66d143b7ff2dca9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 136501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "f37b37a93dc5c78cc70ca290f6bea50c0e32e8b06d8d34f9afbd75a159d60aa8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1365001",
+      "record_group_key": "skill_data|skill_id=1365001",
+      "field_path": "name",
+      "jp": "新春・姉文字斬り",
+      "source_sha256": "d0691306dc04967b603b5eb8b03ac038afe8fb456092939b28ef3c3377304668",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1365001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル（ニューイヤー）",
+        "unit_name_en": "Shizuru (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d601b3abee0794131b15cfe7ac646a0d35af3cf564bd8f8dbf637ac224ec0f7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1365001",
+      "record_group_key": "skill_data|skill_id=1365001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに対象の魔法防御力が物理防御力より低い場合、魔法ダメージ扱いになる物理特大ダメージを与え、物理・魔法防御力を小ダウンさせる。味方全体の物理・魔法攻撃力を特大アップ、ＨＰを小回復させる。",
+      "source_sha256": "c487565969080df8c4035567b0a5b7328d7171556f725ce2ac3207fdfb767e96",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1365001,
+        "name": "新春・姉文字斬り",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル（ニューイヤー）",
+        "unit_name_en": "Shizuru (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d57e9f29f51b65eb9645c12033755d99ac41f5efa5bcba681da90478fabb41d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1365002",
+      "record_group_key": "skill_data|skill_id=1365002",
+      "field_path": "name",
+      "jp": "新春お姉ちゃん頭突き",
+      "source_sha256": "1fc29bd09afc3ff7c208181622aaea4364cee0f27bb74106c4dc94bbd11090b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1365002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "シズル（ニューイヤー）",
+        "unit_name_en": "Shizuru (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7ef5a713ca9466c15ffa24409fe4ac6c444595c83bd0f4b8b50252f2bb3ecf5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1365002",
+      "record_group_key": "skill_data|skill_id=1365002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに対象の魔法防御力が物理防御力より低い場合、魔法ダメージ扱いになる物理大ダメージを与え、物理・魔法防御力を小ダウン、物理・魔法攻撃力を大ダウンさせる。自分が物理・魔法攻撃力アップ状態の場合、さらに目の前の敵１キャラの受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "d732e988da27ece1a981fd6720606eafb7ea657a9957f0862cc80b5ded5b9bb2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1365002,
+        "name": "新春お姉ちゃん頭突き",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル（ニューイヤー）",
+        "unit_name_en": "Shizuru (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d51097b3705004ad67a9a3af93dc7ae4d4ae27ab09becefe74cef9232e78fa4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1365003",
+      "record_group_key": "skill_data|skill_id=1365003",
+      "field_path": "name",
+      "jp": "見せつけるきょうだい愛",
+      "source_sha256": "7e35b4efdf6e9284d6a96f2b55cdbee56e59d029c444d071726225d67ac43a71",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1365003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "シズル（ニューイヤー）",
+        "unit_name_en": "Shizuru (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5fc77d32cb6b5420163ef59e3da75288338bc524a3276139f49aa8743bb015e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1365003",
+      "record_group_key": "skill_data|skill_id=1365003",
+      "field_path": "description",
+      "jp": "【挑発】敵全体を挑発し、自分が敵から受ける行動不能を３回まで無効にする。自分が物理攻撃力アップ状態の場合、さらに味方全体の物理攻撃力を特大アップさせる。自分が魔法攻撃力アップ状態の場合、さらに味方全体の魔法攻撃力を特大アップさせる。自分が物理・魔法攻撃力アップ状態の場合、さらに味方全体のＴＰを中回復させる。",
+      "source_sha256": "aa7462e3182081d56bd0be02a59c546759b438f371d29bc032f53f842c26ade9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1365003,
+        "name": "見せつけるきょうだい愛",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル（ニューイヤー）",
+        "unit_name_en": "Shizuru (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1269cb1d08e4d7a4f9c008da7bf60141daef944643ccdfd3371cc5a394fa4521",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1365501",
+      "record_group_key": "skill_data|skill_id=1365501",
+      "field_path": "name",
+      "jp": "春は、あけぼのお姉ちゃん",
+      "source_sha256": "366fd093aa8b31c034379a5f4270136060ab89e3f842e879cb2372ff69bee6f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1365501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル（ニューイヤー）",
+        "unit_name_en": "Shizuru (New Year)",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aba54df97da5debde88a7bf0ee09e715f229f35b9641fd4fa45f266a3f3279f9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1365511",
+      "record_group_key": "skill_data|skill_id=1365511",
+      "field_path": "name",
+      "jp": "春は、あけぼのお姉ちゃん+",
+      "source_sha256": "043ea54977c409fe20c058a9f106847e5b84ef5951fdc58a8f1142c417b4f6fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1365511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル（ニューイヤー）",
+        "unit_name_en": "Shizuru (New Year)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

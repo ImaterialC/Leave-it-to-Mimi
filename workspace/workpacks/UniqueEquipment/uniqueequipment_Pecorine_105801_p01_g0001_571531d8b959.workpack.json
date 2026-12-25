@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Pecorine_105801_p01_g0001_571531d8b959",
+  "generation_id": "g0001",
+  "binding_sha256": "571531d8b959e0ba6e1a1546332cec297b46cd31fb8874ceb944717f549a6d33",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 105801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "7b60b5baff8eaddb93e4e50bbb78b92d6f27bf838989159f5ab85690eff060b6",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130582",
+      "record_group_key": "unique_equipment_data|equipment_id=130582",
+      "field_path": "equipment_name",
+      "jp": "プリンセスティアラ",
+      "source_sha256": "277ccd8aca8a9c8e5315fcd863cc13974092278fa01f7f53f72dcfcb0c53dcaa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130582,
+        "unit_name_jp": "ペコリーヌ",
+        "unit_name_en": "Pecorine"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a09a2f9aeba7383bf8d1d47cc4e58ef2ecb6b5d6e4843f257588fde2c43c172a",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130582",
+      "record_group_key": "unique_equipment_data|equipment_id=130582",
+      "field_path": "description",
+      "jp": "ペコリーヌが使う『王家の装備』の\n一部。多くの闘いを共にした結果、\nペコリーヌの身体の一部と言える程\n馴染んでおり、絶大な力を与える。",
+      "source_sha256": "13c477f828a66f690a1a09a4ecbf8ec7c46a0a4511b6f77de864a739dc942e84",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130582,
+        "equipment_name": "プリンセスティアラ",
+        "unit_name_jp": "ペコリーヌ",
+        "unit_name_en": "Pecorine"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Mitsuki_(Ooedo)_117501_p01_g0002_f00c6a09e77f",
+  "generation_id": "g0002",
+  "binding_sha256": "f00c6a09e77fb905f73e7b6a3535597e49956a98d1be37bc7009bb35a667516f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 117501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "b0f2d5294f4fdfed14b1bb619b0d0d7f7d8ca236faa2070932be382461dc921e",
+      "source_table": "unit_background",
+      "record_key": "unit_id=117501",
+      "record_group_key": "unit_background|unit_id=117501",
+      "field_path": "bg_name",
+      "jp": "オーエド_診察室_昼",
+      "source_sha256": "fb039373076c855a0e31318e9050b83a750b76dfa2423a13856aacb3291036e1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 117501,
+        "bg_id": 501380,
+        "unit_name": "ミツキ（オーエド）",
+        "unit_name_jp": "ミツキ（オーエド）",
+        "unit_name_en": "Mitsuki (Ooedo)",
+        "sibling_en": {
+          "unit_name": "Mitsuki (Ooedo)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5c2365e2ab0f6c69c7814ffd6f2f3b7c7e7653f82f16299e525756e3716e437c",
+      "source_table": "unit_data",
+      "record_key": "unit_id=117501",
+      "record_group_key": "unit_data|unit_id=117501",
+      "field_path": "comment",
+      "jp": "【物理】中衛で、戦況のすべてを見据える隻眼の闇医者。\nＨＰが低い敵を束縛し防御力ダウンスキルで仕掛けつつ\n呪詛の毎秒増加する継続ダメージで敵の命を刻々と蝕む。",
+      "source_sha256": "1c0cc36dd17d11a0706444f4d44e1b9ab9877026954cef959431cde29514b969",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 117501,
+        "unit_name": "ミツキ（オーエド）",
+        "atk_type": 1,
+        "rarity": 3,
+        "unit_name_jp": "ミツキ（オーエド）",
+        "unit_name_en": "Mitsuki (Ooedo)",
+        "sibling_en": {
+          "unit_name": "Mitsuki (Ooedo)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

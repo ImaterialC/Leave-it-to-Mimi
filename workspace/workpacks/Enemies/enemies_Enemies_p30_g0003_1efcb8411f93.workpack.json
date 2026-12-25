@@ -1,0 +1,482 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p30_g0003_1efcb8411f93",
+  "generation_id": "g0003",
+  "binding_sha256": "1efcb8411f93456a4d20c82d446ece6f4f3b7523413c987a05724427873c16cd",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d7d9720892ca729beca27c489251cb53232e2ef48326d553e95c812d4422ce81",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311606",
+      "record_group_key": "unit_enemy_data|311606",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】蓄えた力をすべて吐き出し、真の\n力を解放する。この世界を支配すべく、残虐非道\nの限りを尽くし、地獄へと染め上げる。\n\n・ユニオンバーストは、敵全体にキャラの元々の\n　最大ＨＰに応じた魔法割合ダメージを与える。\n　さらに、敵全体のキャラの最大ＨＰを10％減\n　少させる。減少したＨＰは、バトル終了まで解\n　除できない。\n・自身に物理/魔法無効バリアを展開する。\n・ゴーストファーザー自身のＨＰが40％を\n　切ると、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "d119bb54179668e8502e7480028d3bdbf1425621297830874d7e599bab1bfc85",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311606,
+        "unit_name": "叫怖のゴーストファーザー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "735acdd76c8fb17fce2aff1fa78ba7456d142c64b72d765b38693f8b98d81992",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311700",
+      "record_group_key": "unit_enemy_data|311700",
+      "field_path": "comment",
+      "jp": "ゴーストファーザーの側近の手下。\n自身の体を盾にして、一切の攻撃から首領を守る。",
+      "source_sha256": "0efecf927e192e49728c5a79ea85ce2cf50c76525b4080a7fb405ddec27508c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311700,
+        "unit_name": "ゴーストブラザーズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "edae0c651494b274f00746abe3ae3dff743e024639e50f091b39f383afdd6675",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311701",
+      "record_group_key": "unit_enemy_data|311701",
+      "field_path": "comment",
+      "jp": "ゴーストファーザーの側近の手下。\n鍛え上げた鉄砲玉で、街に特攻をしかける。血気\n盛んに突撃し、逃げ惑う人々を恐怖の底に陥れる。\n\n・ゴーストブラザーズは攻撃の対象にならない。",
+      "source_sha256": "b6eacaaa875762c77a6285d7f860f66c83e1093ef326c497246839166a7bc869",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311701,
+        "unit_name": "ゴーストブラザーズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "39f40b83f6aa401ace2e303e4996313b827c81fd26662992e363c059dd0a8839",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311702",
+      "record_group_key": "unit_enemy_data|311702",
+      "field_path": "comment",
+      "jp": "ゴーストファーザーの側近の手下。\n鉄砲玉たちと集めた上質な精気を首領へ献上する。\n\n・ゴーストブラザーズは攻撃の対象にならない。\n・ゴーストファーザーのＴＰを回復させる。\n　ゴーストファーザーが行動不能状態のときは、\n　ＴＰを回復しない。",
+      "source_sha256": "891121b4be82bc42bc6ce400f5dc7f758a585bbc4c5ecd10ca17c6ec2eb6a068",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311702,
+        "unit_name": "ゴーストブラザーズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98f1c8a1205e7a97c827ddd20acb9efa885081037ce82bb377360f5f6ff3e279",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311703",
+      "record_group_key": "unit_enemy_data|311703",
+      "field_path": "comment",
+      "jp": "いよいよ訪れた出番に、鼻息荒く推参する。\n気合十分の最強の盾が、歯向かう相手の心を折る。",
+      "source_sha256": "e4c98a7a8704124f80209cba2066fae5793db66c9ebd9d5e0f20011252f00ec2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311703,
+        "unit_name": "ゴーストブラザーズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "accabbdd5d578a33c9353286452e1a32912993433738a33c0f4787f0036b6785",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311800",
+      "record_group_key": "unit_enemy_data|311800",
+      "field_path": "comment",
+      "jp": "ゴーストファーザーの側近の手下。\n取り立てた精気を首領へ渡し、補佐を務めあげる。\n\n・ゴーストファーザーのＴＰを小回復させる。",
+      "source_sha256": "2c2d042ba1ebcf59d1534e06f7e8568b23aae2f6fa133a384c30a07253942b9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311800,
+        "unit_name": "ゴーストブラザーズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a1458f2f2b9a59256f9b12cd44feedbfddef12354e56ca116d7fe55bab8d28b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311801",
+      "record_group_key": "unit_enemy_data|311801",
+      "field_path": "comment",
+      "jp": "ゴーストファーザーの側近の手下。\n首領の近辺を警護し、一分の隙も見せない。裏で\nは密かに街の人々を絶望へ追い込もうと暗躍する。\n\n・ゴーストブラザーズは攻撃の対象にならない。",
+      "source_sha256": "81296cc754b0b3d41f69e6ac585575b04833f2626b0eb9c00b3c58bd296cab7e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311801,
+        "unit_name": "ゴーストブラザーズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "20a98d3043700e3ae256c20df43d65fe2d8ac65693733d2e232ffaefd0b1c5b7",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311802",
+      "record_group_key": "unit_enemy_data|311802",
+      "field_path": "comment",
+      "jp": "ゴーストファーザーの側近の手下。\n部下と取り立てた極上の精気を首領へ差し出す。\n\n・ゴーストブラザーズは攻撃の対象にならない。\n・ゴーストファーザーのＴＰを回復させる。\n　ゴーストファーザーが行動不能状態のときは、\n　ＴＰを回復しない。",
+      "source_sha256": "9a07e2a64c48b74e0f144a42371aafaeb78aeb168b3ccbda6fb45b80d19e5f97",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311802,
+        "unit_name": "ゴーストブラザーズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb69ffe5adc2e7648f8347b4dadae14ec204f4ef22158a37b420f9dd9a620c5c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311803",
+      "record_group_key": "unit_enemy_data|311803",
+      "field_path": "comment",
+      "jp": "ファミリーの危機を守るべく、冷静に戦況を見極\nめる。命尽きる直前まで、首領の忠実なる右腕と\nして補佐に徹する。\n\n・ゴーストファーザーのＴＰを回復させる。",
+      "source_sha256": "cb891a5a585b6ef9f323782506729c1cc7ac451eba44c5addcea2c854612c58f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311803,
+        "unit_name": "ゴーストブラザーズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "afc9a1dd5299915af31f766942c1042ea923872b24aa4aaa0cf04392a801046b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311900",
+      "record_group_key": "unit_enemy_data|311900",
+      "field_path": "comment",
+      "jp": "【物理】霞を食み、自身の姿も霞の\n如く掴みどころがない。人を嫌い、\n近づく者は容赦なく踏み潰す。\n\n・敵全体に魔法大ダメージを与え\n　る。さらに、火傷状態の敵はダ\n　メージがアップする。\n\n・最も物理攻撃力が高い敵を中心に\n　した範囲内に魔法中ダメージを与\n　え、火傷状態にする。",
+      "source_sha256": "5692ab01e69b151ca8436218c89bb4d508e8a7aba1e7bdfbec03e7f53d61a8ad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311900,
+        "unit_name": "ブライトホーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dbaabd4a97c3705ed8a48b4408d910ff7543ece5c07dbe471887b4fc0b5be9b8",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312000",
+      "record_group_key": "unit_enemy_data|312000",
+      "field_path": "comment",
+      "jp": "【物理】魔力を宿せし黒曜の結晶竜。美しい体躯\nの輝きは冥府を彷徨いし魂の嘆きといわれている。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体にＴＰダウン（必中）\n【スキル１】\n・敵全体にＨＰ吸収ダウン\n・敵全体に物理防御力ダウン\n【スキル２】\n・物理か魔法攻撃力が最も高い敵１体に物理ダ\n　メージ\n・このスキルの対象と周囲に物理ダメージ\n・このスキルの対象と周囲にＴＰダウン（必中）",
+      "source_sha256": "59ca596a348b5a53cacb4c67a05223ff3283f5e7011362065ac9f935efc1b80b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312000,
+        "unit_name": "オブシダンワイバーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c6367ef6963d76fae172c47160a773df92c3fc979f89f50c5056fd93692f3438",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312001",
+      "record_group_key": "unit_enemy_data|312001",
+      "field_path": "comment",
+      "jp": "【物理】魔力を宿せし黒曜の結晶竜。美しい体躯\nの輝きは冥府を彷徨いし魂の嘆きといわれている。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・オブシダンワイバーンから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回\n　復量を中ダウンさせる。\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与え、さらにＴ\n　Ｐを大ダウンさせる。このスキルはダメージを\n　無効化してもＴＰをダウンさせる。\n・敵全体のＨＰ吸収を特大ダウンし、さらに物理\n　防御力を大ダウンさせる。\n・物理攻撃力、魔法攻撃力いずれかで、最も攻撃\n　力が高い１キャラに物理大ダメージを与える。\n　さらにそのキャラを中心にした小範囲に物理中\n　ダメージを与え、ＴＰを中ダウンさせる。この\n　スキルはダメージを無効化してもＴＰをダウン\n　させる。",
+      "source_sha256": "c030b3185e319a618e72028f72195064ee46b402782921187a4b2877d43d28f7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312001,
+        "unit_name": "オブシダンワイバーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6baf5a84b1e1d9da3ccd047db435f52492c2c1d4805da80a6f7bef9efa9a401",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312002",
+      "record_group_key": "unit_enemy_data|312002",
+      "field_path": "comment",
+      "jp": "【物理】魔力を宿せし黒曜の結晶竜。美しい体躯\nの輝きは冥府を彷徨いし魂の嘆きといわれている。\n\n・オブシダンワイバーンから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回\n　復量を中ダウンさせる。\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与え、さらにＴ\n　Ｐを大ダウンさせる。このスキルはダメージを\n　無効化してもＴＰをダウンさせる。\n・敵全体のＨＰ吸収を特大ダウンし、さらに物理\n　防御力を大ダウンさせる。\n・物理攻撃力、魔法攻撃力いずれかで、最も攻撃\n　力が高い１キャラに物理大ダメージを与える。\n　さらにそのキャラを中心にした小範囲に物理中\n　ダメージを与え、ＴＰを中ダウンさせる。この\n　スキルはダメージを無効化してもＴＰをダウン\n　させる。",
+      "source_sha256": "e75cd0dbfc8e28a86f59fdddd01ca8d5e2c8fdcff522f3a2d23d6f580c1ee61d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312002,
+        "unit_name": "オブシダンワイバーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33e10ba0ca82b4994ce4685a18eb48ec7775e076e24aee3f39ce22c4aef47e40",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312003",
+      "record_group_key": "unit_enemy_data|312003",
+      "field_path": "comment",
+      "jp": "【物理】魔力を宿せし黒曜の結晶竜。美しい体躯\nの輝きは冥府を彷徨いし魂の嘆きといわれている。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ（ＴＰ回復不可）\n・敵全体にＴＰダウン（必中）\n【スキル１】\n・敵全体にＨＰ吸収ダウン\n・敵全体に物理防御力ダウン\n【スキル２】\n・物理か魔法攻撃力が最も高い敵１体に物理ダ\n　メージ\n・このスキルの対象と周囲に物理ダメージ\n・このスキルの対象と周囲にＴＰダウン（必中）\n【スキル３】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "81548a20858250f71f7265d50bf3f25ac8f7fb5c558865e13addaa87f1c85ebb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312003,
+        "unit_name": "オブシダンワイバーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96bfd2b137f87c6c589dcdbb3310906098ae06aa46e4ef5d6aaeb21c224af2a5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312004",
+      "record_group_key": "unit_enemy_data|312004",
+      "field_path": "comment",
+      "jp": "【物理】魔力を宿せし黒曜の結晶竜。美しい体躯\nの輝きは冥府を彷徨いし魂の嘆きといわれている。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ（ＴＰ回復不可）\n・敵全体にＴＰダウン（必中）\n【スキル１】\n・敵全体にＨＰ吸収ダウン\n・敵全体に物理防御力ダウン\n【スキル２】\n・物理か魔法攻撃力が最も高い敵１体に物理ダ\n　メージ\n・このスキルの対象と周囲に物理ダメージ\n・このスキルの対象と周囲にＴＰダウン（必中）",
+      "source_sha256": "3897f58139b1f0dc5a48c10275b1e8d137940b3fdba9c24b027f974adf43b5e4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312004,
+        "unit_name": "オブシダンワイバーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6e6a959c624033072288ddda5072bbc4f821537d64350c5b3d29679b285f25d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312005",
+      "record_group_key": "unit_enemy_data|312005",
+      "field_path": "comment",
+      "jp": "【物理】魔力を宿せし黒曜の結晶竜。美しい体躯\nの輝きは冥府を彷徨いし魂の嘆きといわれている。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体にＴＰダウン（必中）\n【スキル１】\n・敵全体にＨＰ吸収ダウン\n・敵全体に物理防御力ダウン\n【スキル２】\n・物理か魔法攻撃力が最も高い敵１体に物理ダ\n　メージ\n・このスキルの対象と周囲に物理ダメージ\n・このスキルの対象と周囲にＴＰダウン（必中）",
+      "source_sha256": "4d65470d46542ea12e51b915879aed33be4885853fb922f4fddc9fe81a0a9967",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312005,
+        "unit_name": "オブシダンワイバーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e54a11c1fc9da844fc7c162702e13dc521196c4e80ccc9667172e68cae9b5170",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312100",
+      "record_group_key": "unit_enemy_data|312100",
+      "field_path": "comment",
+      "jp": "【物理】人々の夢を奪い去る、負の魔法生物。\n陰鬱な黒い霧で希望を覆い、人々の心を蝕む。",
+      "source_sha256": "f73e0a1f7fc3636b751286845d4de262b36af9a7b288b956059d4ceda5bb1e69",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312100,
+        "unit_name": "アンチビースト de M"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98176baf6844313b691b93aa3bcdc36bfa1f48bb871061eb5494d4da8e073e21",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312101",
+      "record_group_key": "unit_enemy_data|312101",
+      "field_path": "comment",
+      "jp": "【物理】人々の夢を奪い去る、負の魔法生物。\n陰鬱な黒い霧で希望を覆い、人々の心を蝕む。\n\n・ユニオンバーストは、敵全体のバリアを解除し、\n　魔法中ダメージを与える。さらに、物理防御力\n　を小ダウン、魔法防御力を中ダウンさせ、\n　一定時間ＨＰ回復量を70％ダウンさせる。\n・前方２キャラに物理中ダメージを与える。",
+      "source_sha256": "1341fdaee6088a6cedbcd04521163a129d945316c75c9307f5f2027040f481f1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312101,
+        "unit_name": "アンチビースト de M"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2000624bcd253bde3953baf8dda844270c28becf3e4bcd382ea9b72682e16fb",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312103",
+      "record_group_key": "unit_enemy_data|312103",
+      "field_path": "comment",
+      "jp": "【物理】人々の夢を奪い去る、負の魔法生物。\n陰鬱な黒い霧で希望を覆い、人々の心を蝕む。\n\n・ユニオンバーストは、敵全体のバリアを解除し、\n　魔法中ダメージを与える。さらに、物理防御力\n　と魔法防御力を中ダウンさせ、一定時間ＨＰ回\n　復量を70％ダウンさせる。\n・前方２キャラに物理大ダメージを与える。\n・アンチビースト de M自身のＨＰが15％\n　を切ると、自分のＴＰを中アップさせ、\n　さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "2ba69f73a0a77d250142505cdeb176fe8ba0c87f1f8f0caf1e5f43cc954b6cdd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312103,
+        "unit_name": "アンチビースト de M"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e2fa6dcbe99f86831c7fae35a9c50c5a7274a3c1113d56fa62ead5560c812e5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312104",
+      "record_group_key": "unit_enemy_data|312104",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】街から愛と希望を吸い上げ奪う\nアンチビースト。魔法少女たちをもねじ伏せ、\n街中の全ての輝く力を取り込もうとする。\n\n・ユニオンバーストは、敵全体のバリアを解除し、\n　魔法大ダメージを与える。さらに、物理防御力\n　と魔法防御力を大ダウンさせ、一定時間ＨＰ回\n　復量を70％ダウンさせる。\n・最も後ろの敵１キャラに最大ＨＰに応じた物理\n　割合ダメージを与え、束縛状態にし、ＴＰを\n　特大ダウンさせる。\n　さらに、アンチビースト de M自身のＴＰ\n　を中アップ。",
+      "source_sha256": "b1ff6396a1b2a56c5b1876f06503a5aa27b203d21c1095df8fd60c2dd06867b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312104,
+        "unit_name": "アンチビースト de M"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ddadb60d672af4e658e3f4dbe38898965d52d2f79710b49ad792d9ba83fa9c81",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312105",
+      "record_group_key": "unit_enemy_data|312105",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】魔法少女たちの猛攻をも取り込み\nさらに膨れ上がるアンチビーストの渇望。更には\n人々を守るための勇気までも溶蝕されてゆく。\n\n・ユニオンバーストは、敵全体のバリアを解除し、\n　魔法大ダメージを与える。さらに、物理防御力\n　と魔法防御力を大ダウンさせ、一定時間ＨＰ回\n　復量を70％ダウンさせる。\n・敵全体のバリアを解除し、最大ＨＰに応じた\n　魔法割合ダメージを与え、毒状態にする。",
+      "source_sha256": "b5b597b1d0af2acaed50cf8ac9b3e1de31708efccdb700a2f8c06f8b67738ada",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312105,
+        "unit_name": "アンチビースト de M"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a8473c70653b8204e09728428fb4d842ec63e69ed3e12fd3f7a9cbd223ce8595",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312106",
+      "record_group_key": "unit_enemy_data|312106",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】負の情念は最高潮に達し、歪んだ\n渇望が一帯を包み込む。魔法少女たちの信念を\n挫き、守護者なき街を我が一部とせんとする。\n\n・ユニオンバーストは、敵全体のバリアを解除し、\n　魔法大ダメージを与える。さらに、物理防御力\n　と魔法防御力を大ダウンさせ、一定時間ＨＰ回\n　復量を70％ダウンさせる。\n・前方２キャラに物理大ダメージを与える。\n・アンチビースト de M自身のＨＰが12％\n　を切ると、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "4f19cfbbc0c2759ab71e1af6069ddbf498dd699631a75351a2065ac059aaa7c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312106,
+        "unit_name": "アンチビースト de M"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12aad88e5ceb16596b54285b974515b1ea9dcbba59694fd3377947ae55f8380f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312200",
+      "record_group_key": "unit_enemy_data|312200",
+      "field_path": "comment",
+      "jp": "【物理】でっぷりとした眼光鋭い最恐雪ダルマ。\n狂気をその身に纏いながら聖夜の街中を縷々転々。\n年に一度の特別な夜がブラッククリスマスと化す。",
+      "source_sha256": "2028e4d40ddb1332d143839e9677780d05b178b3e74dcbed8627d1803da59a23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312200,
+        "unit_name": "ドミネイテッドスノーマン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "56d3de8321ea9d94ca1c0098bec4c5d00476966db345d0f3aedd258cfe601500",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312201",
+      "record_group_key": "unit_enemy_data|312201",
+      "field_path": "comment",
+      "jp": "【物理】でっぷりとした眼光鋭い最恐雪ダルマ。\n狂気をその身に纏いながら聖夜の街中を縷々転々。\n年に一度の特別な夜がブラッククリスマスと化す。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、大きく\n　吹き飛ばす。さらに、自身のターゲットがブレ\n　イクしていない場合、物理防御力を中アップ、\n　魔法防御力を小アップ。このスキルの効果は\n　ダメージを無効化しても付与される。\n・敵全体にキャラの最大ＨＰに応じた物理割合ダ\n　メージを与える。自身のターゲットがブレイク\n　していない場合、追加でスタン状態を付与。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・残り時間が20秒を切ると、プレゼント型爆弾\n　を取り出し、その後一定時間が経過で、敵全体\n　にキャラの最大ＨＰに応じた物理割合ダメージ\n　を与える。\n　さらに、ドミネイテッドスノーマンにも自身の\n　残りＨＰに応じた物理割合ダメージを与え、\n　ＴＰを特大ダウンさせる。\n・頭部のブレイク時、物理防御力と魔法防御力\n　が小ダウン。\n・胴部のブレイク時、物理防御力と魔法防御力\n　が小ダウン。",
+      "source_sha256": "eb784ae154e8798982da05d5aa04f108223152b8191adfa71644ad56defd2c3d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312201,
+        "unit_name": "ドミネイテッドスノーマン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

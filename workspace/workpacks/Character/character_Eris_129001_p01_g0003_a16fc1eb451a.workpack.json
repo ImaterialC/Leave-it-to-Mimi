@@ -1,0 +1,156 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Eris_129001_p01_g0003_a16fc1eb451a",
+  "generation_id": "g0003",
+  "binding_sha256": "a16fc1eb451a2992d7e3ec0c8b2928e0c9e74924f48bf5f217c13a2e6e14a459",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 129001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "81cc26fffffe23f22bcc5e6dd646e21c8048cdbe83c8f1226e0b9382068139ba",
+      "source_table": "unit_background",
+      "record_key": "unit_id=129001",
+      "record_group_key": "unit_background|unit_id=129001",
+      "field_path": "bg_name",
+      "jp": "花畑",
+      "source_sha256": "960336fb8e14e502cbcaf2583931f48c79d1d22a83227b41daaecc77348fba44",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 129001,
+        "bg_id": 500510,
+        "unit_name": "エリス",
+        "unit_name_jp": "エリス",
+        "unit_name_en": "Eris",
+        "sibling_en": {
+          "unit_name": "Eris"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3137ff44d2f0a279438953b8dbf38681c88e3dfb57c0cacd2fc45ab774c5a9b",
+      "source_table": "unit_data",
+      "record_key": "unit_id=129001",
+      "record_group_key": "unit_data|unit_id=129001",
+      "field_path": "comment",
+      "jp": "【魔法】後衛で、眠りから目覚め美しく咲き誇る黒薔薇。\n終焉を超えし【回帰の薔薇】と、行動速度アップを始めと\nした多種の攻防支援で味方を強化し、新たな未来を掴む。",
+      "source_sha256": "6485d4a727eb56c216b0b90a144e5a305682f83baef18317a87ac3712d992770",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 129001,
+        "unit_name": "エリス",
+        "atk_type": 2,
+        "rarity": 3,
+        "unit_name_jp": "エリス",
+        "unit_name_en": "Eris",
+        "sibling_en": {
+          "unit_name": "Eris"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de7c13bdd623c382a12c86ace27c0a3bbcbac1252029a5421ba900009c0dfe7c",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=129001",
+      "record_group_key": "unit_profile|unit_id=129001",
+      "field_path": "catch_copy",
+      "jp": "悲劇の根源に咲き誇る美しき黒薔薇",
+      "source_sha256": "59a4d19d7cb1fc63f0fff046e49d09e5231bad3a4aa3c420b3d8ac025060dcc0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 129001,
+        "unit_name": "エリス",
+        "guild": "？？？",
+        "unit_name_jp": "エリス",
+        "unit_name_en": "Eris",
+        "sibling_en": {
+          "unit_name": "Eris",
+          "race": "humanfolk",
+          "guild": "???"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1518194cbc2f557ad232b93c56f8107d7bfeda1db4f79201603d4f5a12a572fb",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=129001",
+      "record_group_key": "unit_profile|unit_id=129001",
+      "field_path": "favorite",
+      "jp": "騎士クンの話を聞くこと",
+      "source_sha256": "5b2fa7f7e1322a212550ecd8260f1d008cda29bbe683eeb9ab4bb57f9453c506",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 129001,
+        "unit_name": "エリス",
+        "unit_name_jp": "エリス",
+        "unit_name_en": "Eris",
+        "sibling_en": {
+          "unit_name": "Eris",
+          "race": "humanfolk",
+          "guild": "???"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33023a0bdb5e37871b37f5a07fd215bcd29e066a43a224ada01b7ea56e0a753f",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=129001",
+      "record_group_key": "unit_profile|unit_id=129001",
+      "field_path": "voice",
+      "jp": "桑島法子",
+      "source_sha256": "b02334b0a950667c06a1b758586395ca226ba96e0c351bb98953d0da8c8332f8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 129001,
+        "unit_name": "エリス",
+        "unit_name_jp": "エリス",
+        "unit_name_en": "Eris",
+        "sibling_en": {
+          "unit_name": "Eris",
+          "race": "humanfolk",
+          "guild": "???"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kurumi_(Stage)_121301_p01_g0002_4b0ad86f6dc7",
+  "generation_id": "g0002",
+  "binding_sha256": "4b0ad86f6dc7a560d6a8b177a2ac6a56f03dea663313e3c549efcb86e67c2e1b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 121301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "2de43b2a08018c6e33f8d096b773156098dcb5a4e42716124347cd5b46b4a4eb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1213001",
+      "record_group_key": "skill_data|skill_id=1213001",
+      "field_path": "name",
+      "jp": "ブルーミングスポットライト",
+      "source_sha256": "dba3a72c652f0dd5891280a92fdbdd4841a163e72563163e916ef76f83ac8d6f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1213001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クルミ（ステージ）",
+        "unit_name_en": "Kurumi (Stage)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4535104e5e71b55b7c0038a5e60214392789df8bfe2aab46783b6b9847b7fece",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1213001",
+      "record_group_key": "skill_data|skill_id=1213001",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方の物理攻撃力を中アップさせる。自分のＨＰが高いほど、効果量が増加する。",
+      "source_sha256": "f355669ee57f864b855e9e98596607bf38d0395226772b1e429a36fa8dcba6ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1213001,
+        "name": "ブルーミングスポットライト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ（ステージ）",
+        "unit_name_en": "Kurumi (Stage)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4edcc525b95dfdea941c6d31c086134ab5746a0a012fab6de676f5c27939237",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1213002",
+      "record_group_key": "skill_data|skill_id=1213002",
+      "field_path": "name",
+      "jp": "タイニーエール",
+      "source_sha256": "badd9031e50c7a3902ddaf2332f2a8dae46a1ccbc5d6c470e3191790408fc4a1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1213002,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "クルミ（ステージ）",
+        "unit_name_en": "Kurumi (Stage)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b816a050222243ac1f73852e712e7beeb5308bb37431360e2cf0e490c07a3ad0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1213002",
+      "record_group_key": "skill_data|skill_id=1213002",
+      "field_path": "description",
+      "jp": "自分のＴＰを小回復し、物理攻撃を行う味方に継続ＨＰ回復状態と継続ＴＰ回復状態を付与する。",
+      "source_sha256": "f51791fa324dd5e087ede59cebe2c37fa258913e3da7e83e4f317a571db29d91",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1213002,
+        "name": "タイニーエール",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ（ステージ）",
+        "unit_name_en": "Kurumi (Stage)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ad15125373b69be49d1c1c2c22bbba451c413908b1d9df6fb329ed799c27771",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1213003",
+      "record_group_key": "skill_data|skill_id=1213003",
+      "field_path": "name",
+      "jp": "プロテクトベル",
+      "source_sha256": "61e1a71a5e0ee90bf68248aedae001163fbfaa5070b5001c6957bc56e22cf622",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1213003,
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "unit_name_jp": "クルミ（ステージ）",
+        "unit_name_en": "Kurumi (Stage)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "683493e3d52df39aae2804ba71e3d4d2ae61a3546200e048afa3f8c9a05e31b6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1213003",
+      "record_group_key": "skill_data|skill_id=1213003",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方に物理無効バリアを展開し、物理攻撃力を小アップさせる。自分のＨＰが高いほど、効果量が増加する。",
+      "source_sha256": "0adc905b26a4171f9350ca6472782c4a78df85a483e1c5421d843afae71b5d60",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1213003,
+        "name": "プロテクトベル",
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ（ステージ）",
+        "unit_name_en": "Kurumi (Stage)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c86ea1209b6f2c727a6780e40da5f738b6b8be23dead87024fe7be224127a65",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1213501",
+      "record_group_key": "skill_data|skill_id=1213501",
+      "field_path": "name",
+      "jp": "ステージの魔法",
+      "source_sha256": "d2af97a02aab5974d8cd53ac5658678b9c0f70d9ad53f3ab4c77ba68a3860d2f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1213501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クルミ（ステージ）",
+        "unit_name_en": "Kurumi (Stage)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c87fbd1c9d6744ddb15f09a26d096e959d3b498774375f61821f48124ffc4e4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1213511",
+      "record_group_key": "skill_data|skill_id=1213511",
+      "field_path": "name",
+      "jp": "ステージの魔法+",
+      "source_sha256": "80fda9cbd26ade834a9e37790c086797b2237a44855fc7ce85b338df416ded4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1213511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クルミ（ステージ）",
+        "unit_name_en": "Kurumi (Stage)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

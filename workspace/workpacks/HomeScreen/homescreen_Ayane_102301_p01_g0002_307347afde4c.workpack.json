@@ -1,0 +1,53 @@
+{
+  "schema_version": 4,
+  "workpack_id": "homescreen_Ayane_102301_p01_g0002_307347afde4c",
+  "generation_id": "g0002",
+  "binding_sha256": "307347afde4c0d40215b6f7da015c91f5370b2a4cf9a8e8c72d355215d29644f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "HomeScreen",
+  "unit_id": 102301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "fbabf153a8387e0b7b3dee694bced940e437d7b877fcd21fee8bde7573eb8a84",
+      "source_table": "unit_comments",
+      "record_key": "id=1023017",
+      "record_group_key": "unit_comments|id=1023017",
+      "field_path": "description",
+      "jp": "『お、俺の家族がこんなに！？』\n大家族のお兄ちゃんとして、\n頑張らないとね、ぷうきち♪",
+      "source_sha256": "033d27475e86ee214e8cbdaa5cce04078834158c684f13c38b78f1558ae1b36b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1023017,
+        "unit_id": 102361,
+        "target_unit_id": 0,
+        "use_type": 1,
+        "voice_id": 5,
+        "unit_name_jp": "アヤネ",
+        "unit_name_en": "Ayane"
+      },
+      "prior_en": "\"W-wait, I have this many family members!?\" As the big brother of a big family, you have to do your best, Onii-chan♪",
+      "validation_errors": [
+        "2nd/3rd-person token drop for [[G_M_2015]]: input=1, output=0",
+        "Found forbidden 'Big Brother' for 'お兄ちゃん' (expected 'Onii-chan')"
+      ],
+      "en": ""
+    }
+  ]
+}

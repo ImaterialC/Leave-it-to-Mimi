@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Yuni_111001_p01_g0002_401b47479c01",
+  "generation_id": "g0002",
+  "binding_sha256": "401b47479c012d756003fdf843998267abbbda03e7f254dde9bc14b7807b14d3",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 111001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "ab00533d297fe52f87765a0235b9e8169ccfdc045459645e8bcda0a8e753d8cc",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=131101",
+      "record_group_key": "unique_equipment_data|equipment_id=131101",
+      "field_path": "equipment_name",
+      "jp": "ペンシルアックス・レプリカ",
+      "source_sha256": "5e0c705901cb8c04d4b18fc87906b9a50e280b680d2986d157cfc454492c623a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 131101,
+        "unit_name_jp": "ユニ",
+        "unit_name_en": "Yuni"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c1bd481593a8ec5dd398dcd34ca4dbe914ca8174768ac2916f55ebbe53ae888",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=131101",
+      "record_group_key": "unique_equipment_data|equipment_id=131101",
+      "field_path": "description",
+      "jp": "ユニが伊達や酔狂で携行する、鉾槍\nの模造品。重厚な外見に反してお子\n様も安心の軽量設計。自立性はなく\n支えが失われればパタリと倒れる。",
+      "source_sha256": "03ae19dc06dbf8aeae59c3ae5832fff571df2cafb14d4ebd92ae5e94f4baa360",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 131101,
+        "equipment_name": "ペンシルアックス・レプリカ",
+        "unit_name_jp": "ユニ",
+        "unit_name_en": "Yuni"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

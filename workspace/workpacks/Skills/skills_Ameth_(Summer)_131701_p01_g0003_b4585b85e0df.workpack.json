@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ameth_(Summer)_131701_p01_g0003_b4585b85e0df",
+  "generation_id": "g0003",
+  "binding_sha256": "b4585b85e0df869b048e2a86c2f1d380c94d4ba5f3d464ca6243a5a83e18e493",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 131701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "b6e43739fdc2251b625acdea19bb8d92ac2e4d38b6234a56e2b9f111e5a12a4d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1317001",
+      "record_group_key": "skill_data|skill_id=1317001",
+      "field_path": "name",
+      "jp": "フィオレ・オセアーノ",
+      "source_sha256": "06d9b03abbea736046c290cf6a6b069b56fbbb36ec1cc975d2d578bcbab98350",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1317001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アメス（サマー）",
+        "unit_name_en": "Ameth (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d8dff45af88f0127b41b466198f5ae14e66cb08a926fe0accce933184a845cb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1317001",
+      "record_group_key": "skill_data|skill_id=1317001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、物理・魔法攻撃力を大ダウン、魔法防御力を小ダウンさせる。",
+      "source_sha256": "5694b92111b6bc35103f0e71eee4b1f36de7cc8e233a672277c55a49b1d6a415",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1317001,
+        "name": "フィオレ・オセアーノ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アメス（サマー）",
+        "unit_name_en": "Ameth (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d0c7e5305aa2a7653e594425c5adf691cf6d575f76bbb8e44b412fbdb7dceb7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1317002",
+      "record_group_key": "skill_data|skill_id=1317002",
+      "field_path": "name",
+      "jp": "アクア・メンブラーナ",
+      "source_sha256": "567eaa2824bf24992d7ec1ea2ed6db457d267e15835ace2c20e3ae2d814d8804",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1317002,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "アメス（サマー）",
+        "unit_name_en": "Ameth (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ecc3b36ee92941d8f4ab6fb0f6389d74f07b77e4c671a0147e4b2813a874cd1b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1317002",
+      "record_group_key": "skill_data|skill_id=1317002",
+      "field_path": "description",
+      "jp": "味方全体に物理/魔法無効バリアを展開する。最もＴＰが低い味方のＴＰを小回復させ、その味方を中心とした範囲内の味方に継続ＴＰ回復状態を付与する。",
+      "source_sha256": "3721310affffe9edf61fee98a96b23dab92f1996d86ccf85d497fcb4a67bf537",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1317002,
+        "name": "アクア・メンブラーナ",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "アメス（サマー）",
+        "unit_name_en": "Ameth (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf5502ffc888654052ebd9b31a130fe584d27660c330af4e675b80a098334818",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1317003",
+      "record_group_key": "skill_data|skill_id=1317003",
+      "field_path": "name",
+      "jp": "ヴィータ・オペラーレ",
+      "source_sha256": "0c6dfbbe0ad2dc3093b9181ba80de3182ad464a6d8d6c2586657056fab8a4b1a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1317003,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "アメス（サマー）",
+        "unit_name_en": "Ameth (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f139b32ef6d50477e2f3daedf40f0c4b466c7eb4c255a50dbaecd00a96bfb72d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1317003",
+      "record_group_key": "skill_data|skill_id=1317003",
+      "field_path": "description",
+      "jp": "味方全体の行動速度を大アップさせる。最もＨＰが低い味方のＨＰを中回復させ、その味方を中心とした範囲内の味方に継続ＨＰ回復状態を付与する。",
+      "source_sha256": "d80ccf3807f31c007b84a2b610fec46f97887d36f3cf013d62e69e98e29aae47",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1317003,
+        "name": "ヴィータ・オペラーレ",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "アメス（サマー）",
+        "unit_name_en": "Ameth (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f5a1d9f204f31c536b91d285d1b3837db89d8a7463ae0cd0f9a04209b089536",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1317012",
+      "record_group_key": "skill_data|skill_id=1317012",
+      "field_path": "name",
+      "jp": "アクア・メンブラーナ+",
+      "source_sha256": "75a4ae094f9b2ef93c2346aefb46e193e3526df87b37c576a7a5ab8971c371ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1317012,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "アメス（サマー）",
+        "unit_name_en": "Ameth (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c52688627c4519b9841f20c4aa6e3e85d7504310478d8af695e7e80dee8240c4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1317012",
+      "record_group_key": "skill_data|skill_id=1317012",
+      "field_path": "description",
+      "jp": "味方全体に物理/魔法無効バリアを展開し、調和状態を付与する。最もＴＰが低い味方のＴＰを小回復させ、その味方を中心とした範囲内の味方に継続ＴＰ回復状態を付与する。",
+      "source_sha256": "67582be224165bda532593ffe34ed30ce5e2757196f933772e00ed40b3c2d4ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1317012,
+        "name": "アクア・メンブラーナ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "アメス（サマー）",
+        "unit_name_en": "Ameth (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28c07af12971c6c4ae158c3e632abbdbf46e9ff320c670db4d6e31d802f21244",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1317501",
+      "record_group_key": "skill_data|skill_id=1317501",
+      "field_path": "name",
+      "jp": "ファータスプルッツォ",
+      "source_sha256": "a2d74e221e20067a7340e71a607773c482af5935310afd896b445163a52986de",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1317501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アメス（サマー）",
+        "unit_name_en": "Ameth (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce2b1cc6b8203c649e863afcc8500e41b72b290e53bf84d5fd3e05f419c2a324",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1317511",
+      "record_group_key": "skill_data|skill_id=1317511",
+      "field_path": "name",
+      "jp": "ファータスプルッツォ+",
+      "source_sha256": "9fafdaa9d93c037f377909395baa3d49ef6fe8afa08675b412076ebcb0773d0e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1317511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アメス（サマー）",
+        "unit_name_en": "Ameth (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

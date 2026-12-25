@@ -1,0 +1,390 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p27_g0003_78a0e7ace754",
+  "generation_id": "g0003",
+  "binding_sha256": "78a0e7ace75467c53b22c5c23c1c44f446837d1c01044de7aedb478d6c71f297",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "65c4e5ce0861322133712042a4687aa87cd5979ca9f6731188d2ecfdccd31f87",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310707",
+      "record_group_key": "unit_enemy_data|310707",
+      "field_path": "comment",
+      "jp": "【物理】規格外のアイデアと歪んだ情熱から爆誕\nした鋼鉄の巨人。礎となった者の特性を、異常な\n解釈で再構築し敵の言語中枢と精神を破壊する。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n・自身への継続ダメージ量アップ\n・自身に行動速度アップ\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n【スキル１】\n・自身に物理攻撃力アップ\n・敵全体に物理ダメージ\n【スキル２】\n・前から敵３体に魔法割合ダメージ\n・前から敵３体に行動速度ダウン\n【スキル３】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "492eab6859dc524e8d9982be8fba9cfb1fb4a157d556bb8ad027c12ea0bfcd50",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310707,
+        "unit_name": "なかよしＸ",
+        "sibling_en": {
+          "unit_name": "Friendbot X"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30c5b662b6463fa30a981df5cbc53bb8aeed54e1f5996fe4fc8d38105ef56d88",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310800",
+      "record_group_key": "unit_enemy_data|310800",
+      "field_path": "comment",
+      "jp": "【物理】悪徳監査官に雇われた忍びの頭領。\n義を失った忍びは、その身を金に落とす。だが\nしかし、円熟の業は健在で皆の行く手を阻む。\n\n・バトル開始後、監査官が登場する。監査官がダ\n　メージを受けると、その直後に忍びの頭領ハン\n　ゾウの物理防御力と魔法防御力を特大ダウンさ\n　せる。\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた物理割合ダメージを与える。\n・大ガマに変化して毒を吐き、敵全体を毒状態に\n　する。この攻撃は必ず命中する。\n・敵全体に物理中ダメージを与える。",
+      "source_sha256": "d56fb6926f249758da2c9131e0a7b57d604f5b66a71cce1a9abbf7205ac52fc0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310800,
+        "unit_name": "忍びの頭領ハンゾウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89521d14f301e5f1021bfd2f6a5d3b223c18f09799cf0c571fa9e1caa81fa723",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310802",
+      "record_group_key": "unit_enemy_data|310802",
+      "field_path": "comment",
+      "jp": "【物理】悪徳監査官に雇われた忍びの頭領。\n義を失った忍びは、その身を金に落とす。だが\nしかし、円熟の業は健在で皆の行く手を阻む。\n\n・バトル開始後、監査官が登場する。監査官がダ\n　メージを受けると、その直後に忍びの頭領ハン\n　ゾウの物理防御力と魔法防御力を特大ダウンさ\n　せる。\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた物理割合ダメージを与える。\n・大ガマに変化して毒を吐き、敵全体を毒状態に\n　する。自身のＨＰが30%以下の場合、敵全体\n　を猛毒状態にする。この攻撃は必ず命中する。\n・敵全体に物理中ダメージを与える。自身のＨＰ\n　が30%以下の場合、さらに敵全体をスタンさ\n　せる。\n・忍びの頭領ハンゾウ自身のＨＰが30％を切る\n　と、スキルの効果が変化する。",
+      "source_sha256": "2e86005dd152503dbff210bad52acfc08310ab8de4e09e060419a4ea76ed4274",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310802,
+        "unit_name": "忍びの頭領ハンゾウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e887161aab7be7481bb2004779db48455b404ac4ba234c198d8e148776169a8",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310804",
+      "record_group_key": "unit_enemy_data|310804",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】【牧場（エリザベスパーク）】の\nシャドウを召喚。幻術で造りだした四農士の幻影\nが皆の帰る場所を再び窮地に陥れる。\n\n・目の前の敵１キャラに物理ダメージを与える。",
+      "source_sha256": "721338e41e23b90faf11c797a12319bcc22bddd587e789d092f350e4cb35841d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310804,
+        "unit_name": "忍びの頭領ハンゾウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "896d43a6944ae74f0f00c5b80b9bee440dffc69d3f8603eda9b6319e0a693422",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310805",
+      "record_group_key": "unit_enemy_data|310805",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】秘伝の口寄せで忍蛙に化け、\nガマの猛毒をあたり一帯に噴霧する。その猛毒は\nひと吸いで全身を蝕み、徐々に躰を爛れ落とす。\n\n・バトル開始後、監査官が登場する。監査官がダ\n　メージを受けると、その直後に忍びの頭領ハン\n　ゾウの物理防御力と魔法防御力を特大ダウンさ\n　せる。\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた物理割合ダメージを与える。\n・大ガマに変化して猛毒を吐き、敵全体を猛毒状\n　態にする。この攻撃は必ず命中する。\n・敵全体に物理中ダメージを与え、さらに敵全体\n　をスタンさせる。",
+      "source_sha256": "649ab621251034cf67091af8886828d02d206d8ee205d3de2ce5443157b520c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310805,
+        "unit_name": "忍びの頭領ハンゾウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b10912df2d58d0982c8805df382820f0a231cffede3d9d2746bf1b6bcebcb35a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310806",
+      "record_group_key": "unit_enemy_data|310806",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】最期は、忍びとしての尊厳を取り\n戻し、己が真の力を発揮する。紫電一閃の早業に\n叫声を上げる間もなく屍と化す。\n\n・バトル開始直後に、自身のスキル威力をアップ\n　させる。\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた物理割合ダメージを与える。\n・大ガマに変化して猛毒を吐き、敵全体を猛毒状\n　態にする。この攻撃は必ず命中する。\n・敵全体に物理中ダメージを与え、さらに敵全体\n　をスタンさせる。",
+      "source_sha256": "9026831ca213d3b19e90c9ffb5b83c0fea02b3e0e4a4e5b7470fc00d01944121",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310806,
+        "unit_name": "忍びの頭領ハンゾウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a08676b9f8e69fb8f3d71c5a05f0e75fa4b56e88635b86d75dff5f9b2fba8e89",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311000",
+      "record_group_key": "unit_enemy_data|311000",
+      "field_path": "comment",
+      "jp": "【物理】塔の魔力で変異し要塞と化した巨大魔樹。\n大地の力を砲弾に変え、堅牢なその身を以って\n破壊の限りを尽くす。\n\n・敵全体に物理大ダメージを与える。\n・範囲内の敵すべてに継続魔法ダメージを与え\n　物理防御力を下げるフィールドを展開する。\n・後ろから２番目のキャラを中心とした小範囲内\n　に物理中ダメージを与え、ＴＰを下げる。\n　その後、味方全体のＴＰを回復する。",
+      "source_sha256": "eb5e10f3a083766db1c3e17e95ee33fbd7dcb452264294aef2d3eb72fe1cde4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311000,
+        "unit_name": "トレントキャッスル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9aabc50318653d6e6f295beb21a74e7679ba58e1c0ee12ad8ee18d4f6c646639",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311001",
+      "record_group_key": "unit_enemy_data|311001",
+      "field_path": "comment",
+      "jp": "【物理】魔力で変異し要塞と化した魔樹。\n大地の力を砲弾に変え、破壊の限りを尽くす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体にバリア解除\n・物理攻撃をする敵全体に物理ダメージ\n・自身の物理防御力が高いほど：ダメージアップ\n・魔法攻撃をする敵全体に物理ダメージ\n・自身の魔法防御力が高いほど：ダメージアップ\n・敵全体にスタン（必中）\n【スキル１】\n・前から３番目の敵と周囲に魔法ダメージ\n・前から３番目の敵を中心に物理防御力ダウン\n　フィールド\n・ダメージを与えた対象数が少ないほど：ダウン\n　量上昇",
+      "source_sha256": "3a08abb7417c594542bd942572002d12bed9740bb93de5b86a6f0564278e16e4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311001,
+        "unit_name": "トレントキャッスル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d60a2a13370518a9e8b753780d3d9411640415d9df25b54bbdb78e0aba88d554",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311002",
+      "record_group_key": "unit_enemy_data|311002",
+      "field_path": "comment",
+      "jp": "【物理】魔力で変異し要塞と化した魔樹。\n大地の力を砲弾に変え、破壊の限りを尽くす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効 \n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体にバリア解除\n・物理攻撃をする敵全体に物理ダメージ\n・自身の物理防御力が高いほど：ダメージアップ\n・魔法攻撃をする敵全体に物理ダメージ\n・自身の魔法防御力が高いほど：ダメージアップ\n・敵全体にスタン（必中）\n【スキル１】\n・前から３番目の敵と周囲に魔法ダメージ\n・前から３番目の敵を中心に物理防御力ダウン\n　フィールド\n・ダメージを与えた対象数が少ないほど：ダウン\n　量上昇",
+      "source_sha256": "5dbba5790c7b36bbfc3d3b1aa677d5fc5c848df06caa69be9e45b235a9226515",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311002,
+        "unit_name": "トレントキャッスル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36dd1e29a567e5d44231779d2091f0585adf7e34afdbc2af24d9c8fa368c10f1",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311100",
+      "record_group_key": "unit_enemy_data|311100",
+      "field_path": "comment",
+      "jp": "【物理】世界を歪ませ狭界より顕現した黒の王。\n暗黒の瘴気を纏い不思議の国を蹂躙せんとする。\n\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与え、毒状態に\n　し、さらにノックバックさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・前から２キャラに物理中ダメージを与え、物理\n　防御力とＴＰをダウンさせる。",
+      "source_sha256": "48673a9d2a3da82d81093889be0c2608bac9cb7930962b5c6ac1e995bf5d5c45",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311100,
+        "unit_name": "黒の王ジャバウォック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3a3df235af4f3eb2a8164a3a022418c8c2ca459926671fe0ca5a4bf502c78f2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311101",
+      "record_group_key": "unit_enemy_data|311101",
+      "field_path": "comment",
+      "jp": "【物理】世界を歪ませ狭界より顕現した黒の王。\n暗黒の瘴気を纏い不思議の国を蹂躙せんとする。\n\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与え、毒状態に\n　し、さらにノックバックさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・前から２キャラに物理中ダメージを与え、物理\n　防御力とＴＰを中ダウンさせる。",
+      "source_sha256": "fd250208f0994cd25c5001ebf603e35b560127cbfc4bc728b95f3d09b4b6eb75",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311101,
+        "unit_name": "黒の王ジャバウォック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3712194c2ef4a76bb7f0e29ac0ab8d47d51a3c328bc9512d3f1b5a72a20c296b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311102",
+      "record_group_key": "unit_enemy_data|311102",
+      "field_path": "comment",
+      "jp": "【物理】世界を歪ませ狭界より顕現した黒の王。\n暗黒の瘴気を纏い不思議の国を蹂躙せんとする。\n\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与え、毒状態に\n　し、さらにノックバックさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・前から２キャラに物理中ダメージを与え、物理\n　防御力とＴＰを中ダウンさせる。\n・前方範囲内のキャラに魔法中ダメージを与え、\n　魔法防御力を大ダウンさせる。\n　さらにキャラのＨＰが50％未満の場合、行動\n　速度をダウンさせる。",
+      "source_sha256": "51b9f846b7534395d949164f7bfecddc9bd14a8ffd8a3d62c13a003f567ec6cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311102,
+        "unit_name": "黒の王ジャバウォック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "75bb66d6c065eb05f37eccf1095ae9bf408b9bc2fc3f241a8c199ef1ecee6ab1",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311103",
+      "record_group_key": "unit_enemy_data|311103",
+      "field_path": "comment",
+      "jp": "【物理】世界を歪ませ狭界より顕現した黒の王。\n暗黒の瘴気を纏い不思議の国を蹂躙せんとする。\n\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与え、毒状態に\n　し、さらにノックバックさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・前から２キャラに物理中ダメージを与え、物理\n　防御力とＴＰを中ダウンさせる。\n・前方範囲内のキャラに魔法中ダメージを与え、\n　魔法防御力を大ダウンさせる。\n　さらにキャラのＨＰが50％未満の場合、行動\n　速度をダウンさせる。\n・黒の王ジャバウォック自身のＨＰが35％を切\n　ると、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "120ae27593e844722b56f863d64c80a65d26620c4747aa5e59fa823896b5b532",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311103,
+        "unit_name": "黒の王ジャバウォック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ea445cc5bea394074e8b2d8a014c56fdc96bf068a96a10d03a0142d402452aab",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311104",
+      "record_group_key": "unit_enemy_data|311104",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】瘴黒の幕を身に纏い、黒の王が再\n臨する。闇と混沌を集約した障壁は、救世主の光\nの一射をも耐えるという。\n\n・バリアを張り、敵の攻撃を受け付けなくなる。\n　バリアはダメージを与えるたびに徐々に耐久性\n　を失っていき、2400000ダメージを与え\n　るとバリアは破壊される。\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与え、毒状態に\n　し、さらにノックバックさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・前方範囲内のキャラに魔法中ダメージを与え、\n　魔法防御力を大ダウンさせる。",
+      "source_sha256": "e1c88c78acde05a2920a940b27c56432f5b90d7e7a97fbe4197c88b0b6bb4f9e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311104,
+        "unit_name": "黒の王ジャバウォック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b4634a8fb2cb26830458c2359973372a2fc1ef2dcd76526343302d9b090501f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311105",
+      "record_group_key": "unit_enemy_data|311105",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】リノ、アユミ、ヒヨリのシャドウ\nを召喚。心の闇が具現化し、自己の弱さを露見さ\nせる。希望の心を取り戻せるか？今、問われる。\n\n・目の前の敵１キャラに物理ダメージを与える。",
+      "source_sha256": "1523bc7fcdc1e56a763283f7750d3df85a1c50ce817efb76bc95c39ca68ab02e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311105,
+        "unit_name": "黒の王ジャバウォック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e72c462bb0ae9921131db25ce5a4a9db57673278d3ee70ea40e4bec94754d66",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311106",
+      "record_group_key": "unit_enemy_data|311106",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】黒の王が終の力を解放し、世界は\n常闇へと堕ちていく。本の殆どの頁は黒に染まり\n救世主の物語は終焉を迎えようとする。\n\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与え、毒状態に\n　し、さらにノックバックさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・前から２キャラに物理中ダメージを与え、物理\n　防御力とＴＰをダウンさせる。\n・前方範囲内のキャラに魔法中ダメージを与え、\n　魔法防御力を大ダウンさせる。\n　さらにキャラのＨＰが50％未満の場合、行動\n　速度を大ダウンさせる。\n・バトル開始直後に、さらに攻撃が激しく\n　凶暴になる。",
+      "source_sha256": "14ffc1c5b5d11bc15dda35890f45ddb55708c7d213e25c2be9a13d9ca7901984",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311106,
+        "unit_name": "黒の王ジャバウォック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f462d37472579b0c86f720ba945148b79002f2fb8367af50f98fa4fd88fd6f6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311200",
+      "record_group_key": "unit_enemy_data|311200",
+      "field_path": "comment",
+      "jp": "【物理】大輪の花に擬態する魔物。\nその美しさに惹かれた、不用意な\n獲物の前に絶望の光が花開く。\n\n・前方３キャラに物理大ダメージを\n　与え、さらに敵全体に物理大\n　ダメージを与える。\n\n・前方２キャラに物理小ダメージを\n　与え、さらに自分の物理攻撃力を\n　中アップさせる。\n\n・前から１番目のキャラに物理中\n　ダメージを与え、物理防御力を\n　中ダウンさせる。\n\n・前から２番目のキャラに物理中\n　ダメージを与え、物理防御力を\n　中ダウンさせる。",
+      "source_sha256": "05b51d33a2836f7fbae80ded82106526d584d8edd1bb8fb94ed1862f1dfc13b5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311200,
+        "unit_name": "フラワーシュバリエ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a566545f553eeecccdff3984b675f05fb4f39f893085ca2ba40e60c6f7a4e35d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311202",
+      "record_group_key": "unit_enemy_data|311202",
+      "field_path": "comment",
+      "jp": "【物理】大輪の花に擬態する魔物。その美しさに\n惹かれた、不用意な獲物の前に絶望の光が花開く。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・敵全体に魔法ダメージ（飛行効果無視）\n・与えた物理ダメージが高いほど：魔法ダメージ\n　量アップ\n【スキル１】\n・自身に物理攻撃力アップ\n・自身に物理／魔法防御力アップ\n・自身にＴＰ回復\n【通常攻撃】\n・前から１番目の敵と周囲の敵１体に物理\n　ダメージ",
+      "source_sha256": "cd022dd38c1dfcb10526c0a273df1d613e71c9090dc730764e28e0ed79f3b9ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311202,
+        "unit_name": "フラワーシュバリエ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89b504fb74b3876b00db1eb10be3fa78adc3f460634239ddfcb4b08d7b8545e4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311203",
+      "record_group_key": "unit_enemy_data|311203",
+      "field_path": "comment",
+      "jp": "【物理】大輪の花に擬態する魔物。その美しさに\n惹かれた、不用意な獲物の前に絶望の光が花開く。\n\n【特殊効果】\n・攻撃の命中率が高い\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・敵全体に魔法ダメージ（飛行効果無視）\n・与えた物理ダメージが高いほど：魔法ダメージ\n　アップ\n【スキル１】\n・自身に物理攻撃力アップ\n・自身に物理／魔法防御力アップ\n・自身にＴＰ回復\n【スキル２】\n・前から１番目の敵と周囲の敵１体に物理ダ\n　メージ",
+      "source_sha256": "1116cdf0ea0dbc07755382970d3851a6c3909d43e5354319e4878aa02c84a155",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311203,
+        "unit_name": "フラワーシュバリエ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

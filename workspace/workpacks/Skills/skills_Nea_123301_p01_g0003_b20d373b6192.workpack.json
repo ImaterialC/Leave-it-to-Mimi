@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Nea_123301_p01_g0003_b20d373b6192",
+  "generation_id": "g0003",
+  "binding_sha256": "b20d373b6192aeb14db2b24621f89fa6da0a8b9a8f8f726a6f0beca85ac5cb50",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 123301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "f6162c0453f8441ba05579bab0badf1b376537cfe9c0506c18d0b450e2d77a24",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1233001",
+      "record_group_key": "skill_data|skill_id=1233001",
+      "field_path": "name",
+      "jp": "スライミィストリーム",
+      "source_sha256": "992bfa4fb65a5098cd92bb6a4ed34ff34667d5092bb19e0f6fb1f0fcb16b084f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1233001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec064760d8a81052cfc4b3efc920a1a85549b0553c6c3b078dc10d018a383baf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1233001",
+      "record_group_key": "skill_data|skill_id=1233001",
+      "field_path": "description",
+      "jp": "【挑発】敵全体に物理大ダメージを与え、自分を短時間無敵状態にし、敵全体を挑発する。",
+      "source_sha256": "c3fe83d6344667ceac83c05cf117760c8e23cac76fd9f0af004b13c6a2929462",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1233001,
+        "name": "スライミィストリーム",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e016281e9e21d6d2df189516b46e9b2e4b93aa468dca611ccded2f5463d1e622",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1233002",
+      "record_group_key": "skill_data|skill_id=1233002",
+      "field_path": "name",
+      "jp": "カムカムスライム",
+      "source_sha256": "d7dac7d660f01d4cd8169998d4d75cc9a569dcf99a2d9a0a333eea5dc8e25820",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1233002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "88b0aebc6c868600316f3595f564a36b8bf5b934f46b11a2a1d47bd1718bf2cf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1233002",
+      "record_group_key": "skill_data|skill_id=1233002",
+      "field_path": "description",
+      "jp": "ＴＰが最大値に達しているキャラを除く最もＴＰが多い敵に物理中ダメージを与え、ＴＰを中ダウンさせる。",
+      "source_sha256": "ac01813d0fe22e97cf47d82606b0ab98ffd550e7c3613041522212fe95f2e2cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1233002,
+        "name": "カムカムスライム",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40645e2eebf294f318a8b8a1f01883857245a5c507d2186ffb3f36fa2a3133d2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1233003",
+      "record_group_key": "skill_data|skill_id=1233003",
+      "field_path": "name",
+      "jp": "ジャムジャムスライム",
+      "source_sha256": "d74245be15ab3e0d1f08bc0f74867875be8be593b97b28fa721e130afaf9fd17",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1233003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "52560a8f132a76c16365b4ac6b7fbb646d2866b0c0da675afcde39d5b598de0b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1233003",
+      "record_group_key": "skill_data|skill_id=1233003",
+      "field_path": "description",
+      "jp": "敵全体の物理攻撃力を大ダウン、物理クリティカルとＴＰ上昇を中ダウンさせる。",
+      "source_sha256": "00b3b174353bf1ca523dcac6d52af6df82ca5bd54cd9fd858c0fc357c95f9b42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1233003,
+        "name": "ジャムジャムスライム",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "75654bd7948427480572deb37548d1589587af81375914def976ae2513f124c5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1233011",
+      "record_group_key": "skill_data|skill_id=1233011",
+      "field_path": "name",
+      "jp": "スライミィダーリン♡",
+      "source_sha256": "b894f94ccca9e23e2be1869462c2286bdb42f7c3ce4c7cc57d4c1e66dbbfd820",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1233011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3462558b4ceaaeed45011ea87da9e85f6e7267d581ec73a495e013b23f0dcafd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1233011",
+      "record_group_key": "skill_data|skill_id=1233011",
+      "field_path": "description",
+      "jp": "【召喚・挑発】敵全体に物理大ダメージを与え、物理防御力を小ダウンさせる。自分を短時間無敵状態にし、敵全体を挑発する。アカ、アオが味方にいる場合１体につき追加で敵全体に物理小ダメージを与え、そうでない場合召喚する。アカのスキルは目の前の敵１キャラを中心とした範囲内の敵に物理中ダメージを与え、スタンさせ、物理攻撃力を中ダウン、物理防御力を小ダウンさせる。アオのスキルは味方全体のＨＰとＴＰを小回復、物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "7aa57cbc8b85132be04663bbb21c2ba6ac8fa9907b02bdd7a6ebf0ebe82b1100",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1233011,
+        "name": "スライミィダーリン♡",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1afdef39f92d819a08c1312eaf42492d29e7dae3cef95fc66edf31d8eb1d44f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1233012",
+      "record_group_key": "skill_data|skill_id=1233012",
+      "field_path": "name",
+      "jp": "カムカムスライム+",
+      "source_sha256": "205230ba64e501915a582da23ee9e9a8cd25f34539431108708de9720ce122c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1233012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65d5cd63af8c7435eec7577d0ded943acdbe0d29feed1d44d6a9c6d69d8265ea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1233012",
+      "record_group_key": "skill_data|skill_id=1233012",
+      "field_path": "description",
+      "jp": "ＴＰが最大値に達しているキャラを除く最もＴＰが多い敵を中心とした範囲内の敵に物理大ダメージを与え、ＴＰを中ダウン、行動速度を大ダウンさせる。このスキルによるダメージでは敵のＴＰは回復しない。",
+      "source_sha256": "ffb64076516aabb50f31c49b739fc792332d12a0d8ca35abbd86db770bd6f125",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1233012,
+        "name": "カムカムスライム+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a44f8e34cf39f375233296584614d6491bf316f6a1ed2a4f00b4133af11fcf1f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1233501",
+      "record_group_key": "skill_data|skill_id=1233501",
+      "field_path": "name",
+      "jp": "イエロージェル",
+      "source_sha256": "2ce6096d7fd582ce794979b680c043d564e466220bdba035cad68ad208a3c4ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1233501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ea5e42fcf3646406bbb6925e2acc7b15708bb90e8a009939d52868d54c7ab2c7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1233511",
+      "record_group_key": "skill_data|skill_id=1233511",
+      "field_path": "name",
+      "jp": "イエロージェル+",
+      "source_sha256": "865387625726028b68596c0a3dca636f35d90ffc2ae72ab85b73256d3e4d51a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1233511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

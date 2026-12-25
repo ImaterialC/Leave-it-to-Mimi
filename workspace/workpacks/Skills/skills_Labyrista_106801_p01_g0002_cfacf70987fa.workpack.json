@@ -1,0 +1,474 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Labyrista_106801_p01_g0002_cfacf70987fa",
+  "generation_id": "g0002",
+  "binding_sha256": "cfacf70987fa2b5f0f1f7b3ab0b401f76063ce4a6f36662fca39bdee9127838a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 106801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "ec0610b16c05862e913901c1142c24fd010bef12bf8770b7633e114ebed8fa5e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068001",
+      "record_group_key": "skill_data|skill_id=1068001",
+      "field_path": "name",
+      "jp": "オブジェクトクリエイション",
+      "source_sha256": "1075f4b4bbc1cb46f71c47dc74aa146a50fd622e6be3a31360ee998a23d91236",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d42a277f06680d5634e4a4d07aeda9978340d5ce00600fc44487de091aeedcdc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068001",
+      "record_group_key": "skill_data|skill_id=1068001",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを特大アップする。七冠の権能を解放し、味方の物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "01322dce8bd97b886e67f0484f8668c35e90b102b462233941c08f462fde8196",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068001,
+        "name": "オブジェクトクリエイション",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "748f5cb6217ab70234caa886cf47aa3de7f82b4de8e37c4d52fb893534987ee1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068002",
+      "record_group_key": "skill_data|skill_id=1068002",
+      "field_path": "name",
+      "jp": "オプティマイズ",
+      "source_sha256": "ab234386880fc974a7eaac4c1314483aabe0b87c5900373b14d8cc445bb7a4d1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068002,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d53297bc8f2b199160786ae25a0a480ab61b33fe51b4d2ba6183aed12baab1d5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068002",
+      "record_group_key": "skill_data|skill_id=1068002",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を大アップ、物理クリティカルを中アップさせる。",
+      "source_sha256": "8253ee847361c0394184cb19e3e7bcadbe12eb76bc55872bee203377f78fd573",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068002,
+        "name": "オプティマイズ",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "015e3a43cbd64747182ded498f0125a261d32de910c77518136bcef99ea3bebf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068003",
+      "record_group_key": "skill_data|skill_id=1068003",
+      "field_path": "name",
+      "jp": "ビルド",
+      "source_sha256": "bbffbd972dffe28bfe8d5be0046b6992b9ae94fe670255536c9461d8a44b7a34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068003,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "description": "Deals medium physical damage to 1 enemy in front and slightly decreases their Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "93c334f777b718b9c96f58cdd4c6cf653ac80f621287e48953df896716bbc025",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068012",
+      "record_group_key": "skill_data|skill_id=1068012",
+      "field_path": "name",
+      "jp": "オプティマイズ+",
+      "source_sha256": "e5bcd26814a6527afe7e092edbd5e3fe9947f8fd734eead8ec00d9ce4cbe4eaf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068012,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa682689e5078c0c598b8b2ce0d1bc17185e598faad40ddce22087a1148454bf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068012",
+      "record_group_key": "skill_data|skill_id=1068012",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルを中アップさせる。自分のＴＰを中回復する。",
+      "source_sha256": "8907e1845eda3556c8afe27cb2c260435a0118c99a3071c1c735483277bb8e16",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068012,
+        "name": "オプティマイズ+",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45fe31c23e840a531ace393c8f88c43b807fd1ba2728b3bf4ab33ed173ee821a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068101",
+      "record_group_key": "skill_data|skill_id=1068101",
+      "field_path": "name",
+      "jp": "アクセラレーション",
+      "source_sha256": "02710ac38f2fdf969eb2072c31e054fa22d4127483128c3ee7b4c4a91f56ae96",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068101,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2086381bbc60ddabae73a4bc90f82dfa6de3fa966e6929d612e01bb4a459e665",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068101",
+      "record_group_key": "skill_data|skill_id=1068101",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルを中アップ、行動速度を大アップさせる。",
+      "source_sha256": "6d90f7de8c9a143ead78ca91b249125006577746c3d79de13fae088a57290dee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068101,
+        "name": "アクセラレーション",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7561899696eeb1ef0e9d11ddcc2493fb98b17d1f2b8d26408982ab0fe4108ea1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068102",
+      "record_group_key": "skill_data|skill_id=1068102",
+      "field_path": "name",
+      "jp": "エクスポート",
+      "source_sha256": "a66fb7a848ae2e24c218bdfa8580e4e5519e51a6032109d5416013011e0670ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068102,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69649bd6127b99b56b8295fd85b693e6f4e555dfcbe4ba7ac3e1781f10d704b7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068102",
+      "record_group_key": "skill_data|skill_id=1068102",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせる。",
+      "source_sha256": "db81e900961ddbce64daab6c633acbe1cbc39a93eb2059c1ec46147c75b0e532",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068102,
+        "name": "エクスポート",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "43b81cf1cd7a58ec754b3fb710509488bb037f7ccb15f2a18a52ad68db793bdb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068103",
+      "record_group_key": "skill_data|skill_id=1068103",
+      "field_path": "name",
+      "jp": "イニシャライズ",
+      "source_sha256": "c2adcb422662e66929928327f3ecc277c10843523815ccc7caec7e6bdcb0fcfa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068103,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "sp_skill_3"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33510f394003eca3d27716195f9bbf35852f5fd266af0e36783645280e9d3e9f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068103",
+      "record_group_key": "skill_data|skill_id=1068103",
+      "field_path": "description",
+      "jp": "敵全体に物理特大ダメージを与え、七冠の権能を解除する。自分のＴＰを1000消費する。",
+      "source_sha256": "1297dcb78248b51c159e14f9721a39c62917ce31bbd9356f67effdfcb92aaaf7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068103,
+        "name": "イニシャライズ",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "sp_skill_3"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e54c4508fa16b81c7d8624359dfa72f9dbc208fc2c757e465188f8d926ff7e4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068111",
+      "record_group_key": "skill_data|skill_id=1068111",
+      "field_path": "name",
+      "jp": "アクセラレーション+",
+      "source_sha256": "ef6bec2ae762ac80f4516c2ec68b373f72d9dd1de63f78ce44563940e8a832c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068111,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ebe2325c029264022a35824ec1d5308ce59ca59595f01d8cf2952865756fe5b9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068111",
+      "record_group_key": "skill_data|skill_id=1068111",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルと行動速度を大アップさせる。",
+      "source_sha256": "becd910f33107fef1b1b5fefc621fb1e4f5a315868b179050c34ac3113bd8d92",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068111,
+        "name": "アクセラレーション+",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "851de42faa9ab10ad42010c6114f7b943e92fbcbe8cd17dac267f9f820ec1b01",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068501",
+      "record_group_key": "skill_data|skill_id=1068501",
+      "field_path": "name",
+      "jp": "クイーンズドメイン",
+      "source_sha256": "7e3af3122c7a32fdfbe54525589d973add196946431c62fbe1135f2b2b12ce00",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3a08778f01e48ca4e7c35fc2307dc558a20fb49f7fdcf320ac38186521037ef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1068511",
+      "record_group_key": "skill_data|skill_id=1068511",
+      "field_path": "name",
+      "jp": "クイーンズドメイン+",
+      "source_sha256": "ebe06f90792a274292749f9e4fb996aa7c752d5a4b92d8905c9e55f9f363d100",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1068511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ラビリスタ",
+        "unit_name_en": "Labyrista",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

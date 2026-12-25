@@ -1,0 +1,251 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Illya_104401_p01_g0001_7d246add4c82",
+  "generation_id": "g0001",
+  "binding_sha256": "7d246add4c82d145f9c4b2658b0cac1ad7db397ae9d31f5bdd5f6e4fb749079a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 104401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "6081a12070205e1102a6c01611cc7dd0804f205e17e1fb4d8f843f6d8b21f709",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1044001",
+      "record_group_key": "skill_data|skill_id=1044001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、自分のＨＰを中回復する。",
+      "source_sha256": "7da1ed8545b2501058188a6753433381b5414cca905d5d1e4828fc80e4f0a6ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1044001,
+        "name": "ヴァーミリオンバイト",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ",
+        "unit_name_en": "Illya",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Vermilion Bite"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9069b624763c64375d1d7136ce55070243163afeaa384d86a09f4b79ffef0eac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1044002",
+      "record_group_key": "skill_data|skill_id=1044002",
+      "field_path": "description",
+      "jp": "自分のＨＰの90％を消費して、目の前の敵１キャラに魔法中ダメージを与え、自分の魔法攻撃力を中アップ、ＴＰを大回復する。消費したＨＰ量に応じて、ＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。",
+      "source_sha256": "25a11384606afbcfa8cdc211e93586a6661e70ca05ce919c1180cb7f845efcc1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1044002,
+        "name": "ブリーディングブラスト",
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ",
+        "unit_name_en": "Illya",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Bloodthirsty Blast"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d084bec2df04f75335021091824c525be128d8045d548e19850f9f7b128168c8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1044003",
+      "record_group_key": "skill_data|skill_id=1044003",
+      "field_path": "description",
+      "jp": "自分のＨＰの90％を消費して、前方範囲内の敵に魔法中ダメージを与え、自分のＴＰを小回復する。消費したＨＰ量に応じて、ＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。",
+      "source_sha256": "988f3b509d3c1a3d55fdba7716ef76ca46a5f1a7592673d94aafe8e6286516e2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1044003,
+        "name": "ブラッディスピア",
+        "skill_type": 1,
+        "skill_cast_time": 0.865,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ",
+        "unit_name_en": "Illya",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Bloody Spear"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9eae3a03ca435d809d7fc2065f994b7f27fd5740f81290a2a960160a97c09658",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1044011",
+      "record_group_key": "skill_data|skill_id=1044011",
+      "field_path": "name",
+      "jp": "ヴァーミリオンエンプレス",
+      "source_sha256": "eed36d6c76b2ef0a223b87aaa57dd385032c0bf5ee241a1f544b44b5edda3daa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1044011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イリヤ",
+        "unit_name_en": "Illya",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2168dddf61a1c45be198ce7f8e541568d78266278c3c0adbedd6252b53a7f46a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1044011",
+      "record_group_key": "skill_data|skill_id=1044011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法特大ダメージを与え、自分のＨＰを中回復し、【宵闇の加護】（上限１）を付与する。【宵闇の加護】付与中に１回魔法ダメージを受けると【宵闇の加護】を消費してダメージを無効化する。",
+      "source_sha256": "27c01c3bab1e8908934f628797233277495916c8275de8973768eb3f737dbf50",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1044011,
+        "name": "ヴァーミリオンエンプレス",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ",
+        "unit_name_en": "Illya",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "07ae9acaa46431c6b3fa82ab7e141e23abd3041b5d79d0c25c32d11e0aefb773",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1044012",
+      "record_group_key": "skill_data|skill_id=1044012",
+      "field_path": "description",
+      "jp": "自分のＨＰの90％を消費して、目の前の敵１キャラに魔法大ダメージを与え、自分の魔法攻撃力を中アップ、ＴＰを大回復する。消費したＨＰ量に応じて、ＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。",
+      "source_sha256": "b7d09fcf574b8f5e1441cc2170509181bcc5e5038595edb11fb7812d7187de77",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1044012,
+        "name": "ブリーディングブラスト+",
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ",
+        "unit_name_en": "Illya",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Bloodthirsty Blast+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eeb5b3fe4754d4038d60f47e8e44e9a69a9e87bb42e38bbee510daafdaa9fccb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1044022",
+      "record_group_key": "skill_data|skill_id=1044022",
+      "field_path": "name",
+      "jp": "ブリーディングブラスト++",
+      "source_sha256": "986bd402ff6c2159ab9995bda5b614bdcc6d6fb20083f6f2d4bfd19ff6b739d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1044022,
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "unit_name_jp": "イリヤ",
+        "unit_name_en": "Illya",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Bloodthirsty Blast+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dcf0b44bd1a667ca3d8bc3766c18cdf7ab0cb4792132f59da91a232ca7f0ff03",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1044022",
+      "record_group_key": "skill_data|skill_id=1044022",
+      "field_path": "description",
+      "jp": "自分のＨＰの90％を消費して、目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、目の前の敵１キャラが呪い状態の場合、さらに自分を短時間物理回避状態にする。闇属性の味方の行動速度を大アップさせ、自分の魔法攻撃力を大アップ、ＴＰを大回復する。消費したＨＰ量に応じて、物理回避状態の効果時間、魔法攻撃力のアップ量、ＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。",
+      "source_sha256": "f461a2b400a1446597c162e44b2488d4413eefc41a0d323d0fcd2b788228b7fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1044022,
+        "name": "ブリーディングブラスト++",
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "イリヤ",
+        "unit_name_en": "Illya",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

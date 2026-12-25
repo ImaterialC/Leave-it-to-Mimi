@@ -1,0 +1,934 @@
+{
+  "schema_version": 4,
+  "workpack_id": "quests_Quests_p02_g0003_247e00a9ce82",
+  "generation_id": "g0003",
+  "binding_sha256": "247e00a9ce82b7a6c065d964e439474dd35d863baad55941bd81c5cb47e66c60",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Quests",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "e46e004f582c20a31e9d30adb1f73b2e907d9a5b11a1941cb6f1e776317d5e6f",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11057",
+      "record_group_key": "quest_area_data|11057",
+      "field_path": "area_name",
+      "jp": "57.オニュクス砂島・南部",
+      "source_sha256": "8d6250698d1b1d5ec2e84d5a6d0550a44bc2757d2c0159c06b16cc4624717357",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11057
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4824342a22872e20662ec8640f3bd9ebf69787b528e44f8eea05741b54400dce",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11057",
+      "record_group_key": "quest_area_data|11057",
+      "field_path": "area_display_name",
+      "jp": "57.オニュクス砂島\\n　　　　　南部",
+      "source_sha256": "48eac8c0b0737cf01d92cf194855ccfb2242792130849fddc997bfa95d98c21f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11057,
+        "area_name": "57.オニュクス砂島・南部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fee11160effcefdcccc0915dae3bd2cb5051126b2d18dcb1b996a7447c7dce9",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11058",
+      "record_group_key": "quest_area_data|11058",
+      "field_path": "area_name",
+      "jp": "58.クルース密林・東部",
+      "source_sha256": "925be2653ce0eec353b0524eb3c8b2df538be1957cb97d9529cdaa4d00ed1ad7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11058
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f86ad0fb8d18ff23a7dc1e87686be819b650b4311a47ec4692b76c0787b34c0",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11058",
+      "record_group_key": "quest_area_data|11058",
+      "field_path": "area_display_name",
+      "jp": "58.クルース\\n　　　　　密林・東部",
+      "source_sha256": "660ed416ad34f9546b26d97a1838dc4c7d6f0c13fc89bc3c5f78c77302b18054",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11058,
+        "area_name": "58.クルース密林・東部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7de47db8b65498c7d3b08d04cb120f1565cf9e1eb153d574be3e0b606ecd1fdc",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11059",
+      "record_group_key": "quest_area_data|11059",
+      "field_path": "area_name",
+      "jp": "59.クルース密林・西部",
+      "source_sha256": "f74e6ffbb18d25a438c8d5cbfee54caed8a6ef64d47a59b3b612375c6f65a87b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11059
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3441aa12791bd132741506d2cd66f5b275d8747145c0a25248022441b9326741",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11059",
+      "record_group_key": "quest_area_data|11059",
+      "field_path": "area_display_name",
+      "jp": "59.クルース\\n　　　　　密林・西部",
+      "source_sha256": "1fb4e66d0cff48c42f8f1b41735059766678fdfd05bb2d91a77757313d2fc77d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11059,
+        "area_name": "59.クルース密林・西部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7620f00b207e96ef87c0f317f9c0c37751146a39b4b49c69a47c2574597cce39",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11060",
+      "record_group_key": "quest_area_data|11060",
+      "field_path": "area_name",
+      "jp": "60.カウダ砂浜・北部",
+      "source_sha256": "912d0c311119c8d8275473b82484e398d135437d004c27a8ad7b41b8307fb273",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11060
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c2fcacd4c88687ef627cb1077fe0193647962c47c99a86917a06efdf11f7241",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11060",
+      "record_group_key": "quest_area_data|11060",
+      "field_path": "area_display_name",
+      "jp": "60.カウダ\\n　　　　　砂浜・北部",
+      "source_sha256": "e0b65a13127e5ce735e747c3340933d184dfe938c5fd614d71defe9025e57d70",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11060,
+        "area_name": "60.カウダ砂浜・北部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad62ba447fde4b7a969e78d49b142f2e1f07667af179a71db6746f00c5939eda",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11061",
+      "record_group_key": "quest_area_data|11061",
+      "field_path": "area_name",
+      "jp": "61.カウダ砂浜・南部",
+      "source_sha256": "dc2ef66c6b13e5deff67a2deb768df4206508ab81ff8828a1f992309e9df23ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11061
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1acb4a329d23f456f49dd4edd7523a36d2d3cc99b4f26dc20f8cf1366e6a2763",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11061",
+      "record_group_key": "quest_area_data|11061",
+      "field_path": "area_display_name",
+      "jp": "61.カウダ\\n　　　　　砂浜・南部",
+      "source_sha256": "6a450b0db20d680f58c4a0590580235b2e995ce745655eeed3a3fa1ddf358337",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11061,
+        "area_name": "61.カウダ砂浜・南部"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9bd6eb4e7ba29a50b268173fcb5d2e38eed5e2b9f4c05395f0c70743c83f012",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11062",
+      "record_group_key": "quest_area_data|11062",
+      "field_path": "area_name",
+      "jp": "62.プロピーナ岬",
+      "source_sha256": "f86244c5f073c59b366edb5b0b98418f1ab35b86c29c004027dc9e3ed4349f27",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11062
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ed8f06cc36159dffb67a28ace7ee2072bc9c81d6b6b8b6b71a833020560c425",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11063",
+      "record_group_key": "quest_area_data|11063",
+      "field_path": "area_name",
+      "jp": "63.アパレーユ街道・西側",
+      "source_sha256": "4a46afd6cdc84e204b0c2f82157d80752df9eff07198788a32c3984e206fc1eb",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11063
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc158b05b194109e67620177e4136eb1185d225d8f475731b67a08be3bb2e79c",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11063",
+      "record_group_key": "quest_area_data|11063",
+      "field_path": "area_display_name",
+      "jp": "63.アパレーユ\\n　　　　　街道・西側",
+      "source_sha256": "def2a90500be0fd83b6ed5ce5b4e7e9e316befb4c673e7010e750ea2765f9ed9",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11063,
+        "area_name": "63.アパレーユ街道・西側"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a533857294d47e8ea55501a8bb54b8793a39889ad63a403865ae3c7a9148889d",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11064",
+      "record_group_key": "quest_area_data|11064",
+      "field_path": "area_name",
+      "jp": "64.アパレーユ街道・東側",
+      "source_sha256": "007b1d8cf7a6f45a2e71830c0d0a3d750e3fd6239dcdd7f5771bf0eb54a98c41",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11064
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4f3d365f2a65d04e9ed69ac9f21364a76eef16b82d3a735127f6dfb270e683b",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11064",
+      "record_group_key": "quest_area_data|11064",
+      "field_path": "area_display_name",
+      "jp": "64.アパレーユ\\n　　　　　街道・東側",
+      "source_sha256": "462cc597f390e975c04d203c471678d21a44cb32b948a26e557b686a215998d8",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11064,
+        "area_name": "64.アパレーユ街道・東側"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "536e88b149d49608440e49e9f63bdae557497c099d05e023880a648ed856b01b",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11065",
+      "record_group_key": "quest_area_data|11065",
+      "field_path": "area_name",
+      "jp": "65.キャッスル・オブ・パルフェ　城下町",
+      "source_sha256": "8c4e3ef649fa519cd32c0791d378a03762817090334428c50df883b6d9c4947b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11065
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa32d00ef11f1e32fba2a7cec8253088d588d8caf92b76f90171fabcfecdb83e",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11065",
+      "record_group_key": "quest_area_data|11065",
+      "field_path": "area_display_name",
+      "jp": "65.キャッスル・オブ・パルフェ\\n　　　　　　城下町",
+      "source_sha256": "d9889d79eff8d7d831d8d9accfd9e60246c93a4e9495d70215194379ad718596",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11065,
+        "area_name": "65.キャッスル・オブ・パルフェ　城下町"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1154e80d7fce1a799a1767f0f75ad252bde05296b4a524ed3e148a49a51fb47",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11066",
+      "record_group_key": "quest_area_data|11066",
+      "field_path": "area_name",
+      "jp": "66.ラモリール平原",
+      "source_sha256": "4b22796047ce89af547dce1140f324f061e6768a3ce4d62791b7e9b4caf9b35f",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11066
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80c6ab32b843310845819760e8908deddb26e878b584f1da503b667222613025",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11067",
+      "record_group_key": "quest_area_data|11067",
+      "field_path": "area_name",
+      "jp": "67.渦炎密林",
+      "source_sha256": "3cb3e641527283c921f0451483ab1677060077178a415066ca4f3d0377519e06",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11067
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f923591e47376e450394da125a746ab101ea2295030de5dba2dd690213d6c56",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11068",
+      "record_group_key": "quest_area_data|11068",
+      "field_path": "area_name",
+      "jp": "68.思索樹海",
+      "source_sha256": "8dcb8a371e2cc19d1487d849df58077668a8dceaea2086b1e7e3781ff4dde85b",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11068
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b7e2b11593cce122827d66e2d22a68fa7d2296da07249283b8620c812cc6c8e",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11069",
+      "record_group_key": "quest_area_data|11069",
+      "field_path": "area_name",
+      "jp": "69.鬼ノ膝元",
+      "source_sha256": "4e7436d2d1243d2f3bcc96f85d0912a9a8ad85171a5a0f7550c598e8fcc00f1f",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11069
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "790836867b5fbd70a5a0567943579daad4947eee7469210729adcb54a0de891d",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11070",
+      "record_group_key": "quest_area_data|11070",
+      "field_path": "area_name",
+      "jp": "70.炎縄河",
+      "source_sha256": "6438247bb4692bcebb042d15fe8a6bba05c211b74a09c98a09efdcc8edb79934",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11070
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1328c3534a35ecf1337aaabc04719a821a240b56a00e5584ca3dd60d1c0031a4",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11071",
+      "record_group_key": "quest_area_data|11071",
+      "field_path": "area_name",
+      "jp": "71.崩豹峠",
+      "source_sha256": "bf703ef894d79d2216f2b6c8b02ac2a84ca1bfd58c0f08c076618966dfd0e108",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11071
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b36d3e97c02d462a3a1997b50e58c003fe531fe14eba4d61bedb4abda02113c",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11072",
+      "record_group_key": "quest_area_data|11072",
+      "field_path": "area_name",
+      "jp": "72.怒錐ヶ岳",
+      "source_sha256": "e55572f690e7b252372599fce6f5ac99305b9d6a885806a54b28b866d36a8f83",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11072
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "159e7c915cf627274c5e50d082b0ecb29a3aeabaf78adef2d572299b6a8f3b74",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11073",
+      "record_group_key": "quest_area_data|11073",
+      "field_path": "area_name",
+      "jp": "73.久遠氷河・南端",
+      "source_sha256": "b242ac0da9cfb199deee1ae319b6a5c182221290da81c913dfd925c9be017350",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11073
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60bf9e5fae3c274d7ad35f57a70535c6a7ee0fd6d7765b0392868554b69fedf4",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11074",
+      "record_group_key": "quest_area_data|11074",
+      "field_path": "area_name",
+      "jp": "74.幽魂湿原",
+      "source_sha256": "2506b0b16d4d79efd7509ba884880a5435b355ca3540560e48c14da3eb2baa22",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11074
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df86a82e7a259f8be4aa73db45e3c9cb137d7c27cb5102350a79de7986c60bc0",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11075",
+      "record_group_key": "quest_area_data|11075",
+      "field_path": "area_name",
+      "jp": "75.巨鯨城・近隣",
+      "source_sha256": "733124ca57481f62ff25c408d4236e8a5a3353baa95b93cf60aa5937c7e96dff",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11075
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0cf37e294ecd82bba116495deaab7c3e924e1385030c3f189f6a683589f5a87",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11076",
+      "record_group_key": "quest_area_data|11076",
+      "field_path": "area_name",
+      "jp": "76.忘却された町",
+      "source_sha256": "b7d5e16ca481fae8b3fc61ee71f184a38de685063b4090973d0f3021be624e17",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11076
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5b6d809d45c30ac748f0551c65397d134f60663b882d3152d06aec6ed4ad2e8c",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11077",
+      "record_group_key": "quest_area_data|11077",
+      "field_path": "area_name",
+      "jp": "77.黒曜に臨む丘",
+      "source_sha256": "a18bd96cefd94ea9b56acdd3cc5229a601d8ac83875d975d6cedc0116019d1f3",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11077
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16de1a04c2b10c0adb2bfea39f268d10140b6dd8cd8a4784d789086fadad12b5",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11078",
+      "record_group_key": "quest_area_data|11078",
+      "field_path": "area_name",
+      "jp": "78.屍蝋の眠り城",
+      "source_sha256": "72628c50ed1c91bf10890e40c083d57560d269e72896ceeba23cdfaf7d0c3335",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11078
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1cfb710fdc5dfc200687f3c7fcb4f87072d370f79f7211082ab92bb19846be49",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11079",
+      "record_group_key": "quest_area_data|11079",
+      "field_path": "area_name",
+      "jp": "79.はぐれ鬼の集落",
+      "source_sha256": "0fee832fdf773b3ceaa228bda312b38abdbcf57210fde909fb29f0e19d860d5a",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11079
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6245030a15ec699edab57eb8f789315886421637e39f0bc824a99daa6739d73e",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11080",
+      "record_group_key": "quest_area_data|11080",
+      "field_path": "area_name",
+      "jp": "80.幻葬湖のほとり",
+      "source_sha256": "88bc6b7455ea528fbcdc429b7bdc6edc96c3e39cde79662cba974c49ccc5dc5b",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11080
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec845a4a69c7fda93953eedcfa5ecb0405877bf554bef842367cc6b15f7c5ebe",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11081",
+      "record_group_key": "quest_area_data|11081",
+      "field_path": "area_name",
+      "jp": "81.影蚕の礼拝所",
+      "source_sha256": "f5c6aac6bfd1e888626daa3b11d8c341bdb91a14dba38ce908e3abd8bc48591b",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11081
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "26f728d1a629c1b4d6a04f767f049136d89b36b505cc99ef4b2db35a0455548c",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11082",
+      "record_group_key": "quest_area_data|11082",
+      "field_path": "area_name",
+      "jp": "82.影の森・南西",
+      "source_sha256": "f27803a132793ce4288dd1bb2f7af414afb11c0e92f319cfc7541a650b7ed782",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11082
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b90388d9dbe5e1ab0ed9b2ea11b63c0dc789857dc51635fc0c92f7c74c7caa4c",
+      "source_table": "quest_area_data",
+      "record_key": "area_id=11083",
+      "record_group_key": "quest_area_data|11083",
+      "field_path": "area_name",
+      "jp": "83.シュガーブルームの三叉路",
+      "source_sha256": "73d5876f7c433c6188f8d151867ca2157e6d58378e141593337dc98df74c679d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 11083
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9de2672b22c0f81c2e414fe0c327105cd7507f4a1cc3e1e0f9927e7ec723e029",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000000",
+      "record_group_key": "travel_ex_event_data|8000000",
+      "field_path": "title",
+      "jp": "お腹が空いたらひと休み！",
+      "source_sha256": "9a530f41a004bbd327e9cad7cb2cdbd4119b0b2d3ae48a6b81b6348915d77b34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8884642abbc77cb730f43a0d1a57d838660df59ec5b4168c665bb08e85ac4067",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000001",
+      "record_group_key": "travel_ex_event_data|8000001",
+      "field_path": "title",
+      "jp": "夜は秘密のガールズトーク",
+      "source_sha256": "3be9750a9a05a1c139bb5d5d099f395f38c837da642f9017374bac2baee686bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e00fa70fd8c1506ecb2ee80eca421b82f2fcadd9f19f007453e69f6665b5513",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000002",
+      "record_group_key": "travel_ex_event_data|8000002",
+      "field_path": "title",
+      "jp": "⼩さな⼀歩、⼤きな冒険！",
+      "source_sha256": "30734c993fe8bbb7829fc5928fd4405d8be5d8a6455856310cb15cc16542b3ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d51475cc31fe1a3045b07bb7b87ef1c48ae044192429673ed28b0545d862bb83",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000003",
+      "record_group_key": "travel_ex_event_data|8000003",
+      "field_path": "title",
+      "jp": "幸せあふれる朝のひととき",
+      "source_sha256": "bd58972adb9bdd420a0ee6397bd0a3394d9b48c4b02085074c47f75c5b380332",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8cfe91d1f9ac542de837b22ed7210113e7691c34cfd1d624a6a67d112e39c1d5",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000004",
+      "record_group_key": "travel_ex_event_data|8000004",
+      "field_path": "title",
+      "jp": "混沌が通るぞ道を退け",
+      "source_sha256": "41eae357737c330a5b5174b2b5478c4bcf6529e50dea60bead6cc997e674bd7d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76dfb438aa7b1882b7b8599a0f219a5174ad206bc0e898186b43331aab41d93f",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000005",
+      "record_group_key": "travel_ex_event_data|8000005",
+      "field_path": "title",
+      "jp": "ワイルドライフ・アドベンチャー！",
+      "source_sha256": "de6da4b5178d8dd3abe52e09c36c39f65fd8ef7ff88b08b234e1a8f81a2f66e1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d0c65c4a332d360e7ff174c7cceda93613f1a315cb0fb7ed2769757bc1b7f3d2",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000006",
+      "record_group_key": "travel_ex_event_data|8000006",
+      "field_path": "title",
+      "jp": "アオハル登⼭♪徒歩で来た☆",
+      "source_sha256": "2b91964ab9eec595a55cc19889e4574a07ee177b07b9ca86453a46141af4f7d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "85e7248f7b91944ca7ae05945e33895b5c9eac18381634c9c3e41ce4f1d48d0f",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000007",
+      "record_group_key": "travel_ex_event_data|8000007",
+      "field_path": "title",
+      "jp": "迷える悪魔の狂詩曲",
+      "source_sha256": "c1d45fd0a98a24eacf667c83dc9d7366bd3c604626f5f00b79528c30038ac4ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "298891ec975072422d3429a4aa3c90261d8bb7a49df8181807c2016e500a2d55",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000008",
+      "record_group_key": "travel_ex_event_data|8000008",
+      "field_path": "title",
+      "jp": "『急がば舞い上がれ』ですね！",
+      "source_sha256": "096031f6a8cfd0b09078c1da6d6e4ecfecddeac9f9166f94cd7790d00f629aac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e979186c0bf9282ad8dbc2679352a7bfc16ba3ac686420ef5162c1f36a2977e1",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000009",
+      "record_group_key": "travel_ex_event_data|8000009",
+      "field_path": "title",
+      "jp": "エルフたちのためのニギヤカ大冒険",
+      "source_sha256": "0046f51ecb8a83034e42af28e28a5ec7adde89893757eaae026c4bf8ea871f59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c242c8c5be812bcf2dd2a5d245a4e66e1a740983e29a02afb7982107a6f86fb",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000010",
+      "record_group_key": "travel_ex_event_data|8000010",
+      "field_path": "title",
+      "jp": "前途多難の冒険レクチャー？",
+      "source_sha256": "b6417ed49de6f51adfbe9b40811c03dcf1eba275bb858c9d00c4f0b3bd03fcaa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ed0fa89b93b20e0289cfb3a12988c50719ea644089cbb60e7beed6bcc6d85af",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000011",
+      "record_group_key": "travel_ex_event_data|8000011",
+      "field_path": "title",
+      "jp": "ナイツ・オン・ザ・シー",
+      "source_sha256": "943b85d03495fd194c41bd7185d10fd1c40893cbcb92f477aff7f0622ae0c8e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b6897cd60cb2a6416df7012d04d062221f3b9920efea61daae11867e358698e",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000012",
+      "record_group_key": "travel_ex_event_data|8000012",
+      "field_path": "title",
+      "jp": "冒険は山あり「谷」あり",
+      "source_sha256": "ca8d0102ab7338da91f0fff0bdc280dcb9f39e950828fc182b39843a9c0d0236",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e187472e49591d6d8537c2d4b5824360ce66e6bc7d9642613b70fde2a2c5438a",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000013",
+      "record_group_key": "travel_ex_event_data|8000013",
+      "field_path": "title",
+      "jp": "五人五色のお昼寝模様",
+      "source_sha256": "b95822180710ac5dcdbee8ddbc8a0a80eef633d58b15bd4aacc19b3a28c93bef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a34723cafd51493a552d60292a630b86e649072e18bf5c288446cc9cc9e14c5f",
+      "source_table": "travel_ex_event_data",
+      "record_key": "still_id=8000014",
+      "record_group_key": "travel_ex_event_data|8000014",
+      "field_path": "title",
+      "jp": "船頭酔っぱらいて船滝を下る",
+      "source_sha256": "3431af19f297181008e469b9a9a68b5fd82b9cda4abe03bf45586f5a7d4e3611",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "still_id": 8000014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Hiyori_100101_p01_g0001_fcdf6efa4475",
+  "generation_id": "g0001",
+  "binding_sha256": "fcdf6efa447596d0fbc6b5bb34616d33bc8ff668f405a918cb6848c80e16626f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 100101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "765f6217d6f5620931b06746cf5bd8c7e45217d5819ef38b5339dfd445ae5593",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1001001",
+      "record_group_key": "skill_data|skill_id=1001001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、前方範囲内の敵に物理中ダメージを与える。",
+      "source_sha256": "dea1e22e02f1649317e586ff8e8abbbf69718075b0faea7559b688fd8626bf07",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1001001,
+        "name": "ヒヨリラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ",
+        "unit_name_en": "Hiyori",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Hiyori Rush"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e9dc2f4836044dcfa94d382c1dcfc90fc86863b1dada6ecdb7534b7a353fbaa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1001002",
+      "record_group_key": "skill_data|skill_id=1001002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。",
+      "source_sha256": "492c098fa61026dfcc6a20066f92b4afc3ec11d05fd20a887612365d8de315b7",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1001002,
+        "name": "キャットストライク",
+        "skill_type": 0,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ",
+        "unit_name_en": "Hiyori",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Kitty Kapow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ec7537f7efb96db12694819cebf424a9dc7352ce95161b987b2f7be39121cf7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1001003",
+      "record_group_key": "skill_data|skill_id=1001003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、目の前の敵１キャラに物理中ダメージを与える。敵の数が２キャラ以上の場合、さらに追加で前方範囲内の敵に物理中ダメージを与える。",
+      "source_sha256": "8382006f6b4a02109f3a5ea573412baa7b413ee64cb0e4ba2ff35f34613f4518",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1001003,
+        "name": "キャットコンビネーション",
+        "skill_type": 0,
+        "skill_cast_time": 1.295,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ",
+        "unit_name_en": "Hiyori",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Kitty Combo"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dacf2ff6d59735a79b898454f13473d2b0b1cdba582a31cab8dd07aeafc47afb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1001011",
+      "record_group_key": "skill_data|skill_id=1001011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、前方範囲内の敵に物理大ダメージを与える。",
+      "source_sha256": "a681b536ab4171a08fbd9f92579b8b6eaa8fa579ca50a83eb58d12cda40f0c29",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1001011,
+        "name": "ヒヨリバーニングラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ",
+        "unit_name_en": "Hiyori",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "name": "Hiyori Burning Rush"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c95fbca4efb6663815ba9e98a4ac456a46c92cc8436e5d712b5f468481fefc03",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1001012",
+      "record_group_key": "skill_data|skill_id=1001012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、前方範囲内の敵に物理小ダメージを与える。",
+      "source_sha256": "430f4af2c63641bc60104685bff732c40dce8f03f3f5c1d839b5e57815152a29",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1001012,
+        "name": "キャットストライク+",
+        "skill_type": 0,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ",
+        "unit_name_en": "Hiyori",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Kitty Kapow+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4e9a54acf5a2480c114570683f879ebdeb2fcb9131c0af3490e1867af618511",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1001022",
+      "record_group_key": "skill_data|skill_id=1001022",
+      "field_path": "name",
+      "jp": "キャットストライク++",
+      "source_sha256": "581de7fccf21e678bf7cc9e16d8f393860e62cf160013f93599fe7bdd4e785c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1001022,
+        "skill_type": 0,
+        "skill_cast_time": 1.125,
+        "unit_name_jp": "ヒヨリ",
+        "unit_name_en": "Hiyori",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Kitty Kapow+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e5047d7e609e0fbdde333bec19db4593319e7cc3661fe80246cae98cc5bef71",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1001022",
+      "record_group_key": "skill_data|skill_id=1001022",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、前方範囲内の敵に物理大ダメージを与える。敵の数が２キャラ以上の場合、自分の行動速度を特大アップ、ＴＰを特大回復する。初回発動時、自分が敵を攻撃するたびに、以降その敵に自分が与えるダメージが増加する。この効果は最大100回まで累積する。",
+      "source_sha256": "2a9c4107a774df26006b8a10bbca56190d97d3f656c66d87a158962cca923367",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1001022,
+        "name": "キャットストライク++",
+        "skill_type": 0,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ",
+        "unit_name_en": "Hiyori",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6bcb56a19eadee9d8108dc9fa5a942e1240fd33faef011da6ff03f2a9ddbda4d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1001501",
+      "record_group_key": "skill_data|skill_id=1001501",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の物理攻撃力を中アップする。",
+      "source_sha256": "e4bc6d13162c83333c4dbed765906d92ccd81bb6466a543a3afc772d2aef5723",
+      "linked_entry_count": 172,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1001501,
+        "name": "肉球パワー！",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ",
+        "unit_name_en": "Hiyori",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Paw Power"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15a8efd4fce1ef4defc047bc4caf452b8c16b32a6b861a04b8ea016091549387",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1001511",
+      "record_group_key": "skill_data|skill_id=1001511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の物理攻撃力を大アップする。",
+      "source_sha256": "03377dc7ef93a9ad0051092e6413b8f26e87fe874b036c873f5a9563d6af9b26",
+      "linked_entry_count": 162,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1001511,
+        "name": "肉球パワー！+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ",
+        "unit_name_en": "Hiyori",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Paw Power+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

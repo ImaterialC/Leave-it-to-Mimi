@@ -1,0 +1,311 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kasumi_101401_p01_g0001_ec894f0be70b",
+  "generation_id": "g0001",
+  "binding_sha256": "ec894f0be70baf4433f22434fd24ef954c2436bffe14775b5ebfae958caa56c2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 101401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "a8a6fd7125fb6ea307eb12769c4c4252d836b9a692f1e969dddbb7933102ad47",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1014001",
+      "record_group_key": "skill_data|skill_id=1014001",
+      "field_path": "description",
+      "jp": "前から３番目の敵を中心とした範囲内の敵の魔法防御力を特大ダウン、ＴＰ上昇を小ダウンさせるフィールドを展開し、行動速度を小ダウンさせる。",
+      "source_sha256": "a3e05ac351d8a5eda85195418fe40196b243cb0c22ce9368aba5104dbbe59f3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1014001,
+        "name": "クリミナルプリズン",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ",
+        "unit_name_en": "Kasumi",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Criminal Prison"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36d767bca4151087e49b7f1700e6afe569757613d5640fbe026ed01cbf63d0cb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1014002",
+      "record_group_key": "skill_data|skill_id=1014002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法小ダメージを与え、束縛し、自分に【証拠】（上限５）を１個付与する。",
+      "source_sha256": "fd4c4c609d9aed071695520054b32290462681d8ae162b576f393515df8663df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1014002,
+        "name": "ルートオブバインド",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ",
+        "unit_name_en": "Kasumi",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Binding Route"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b90ec8440cf7a66491ff3fd0735967fa649696ed4299ab97998afebc40d239f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1014003",
+      "record_group_key": "skill_data|skill_id=1014003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与え、混乱させる。【証拠】が最大の場合、このスキルは必ずクリティカルし、前方範囲内の敵に魔法中ダメージを与える。範囲内の敵の数に応じて、追加ダメージが増加する。",
+      "source_sha256": "a9858232165f89fdb6525410bf7c46eda197aa49788ee82f61c5726204fe4fbf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1014003,
+        "name": "ミスリードバレット",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ",
+        "unit_name_en": "Kasumi",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Misdirection Bullet"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec97206f4aa22d85f4c63bb5154070fb0c3a8ec4213b6906f0da8f2ef8607b33",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1014011",
+      "record_group_key": "skill_data|skill_id=1014011",
+      "field_path": "name",
+      "jp": "トゥルーエンドケース",
+      "source_sha256": "155ed71bb7d70cd4d2d823c7bcec117f6ef5f2a34f87894c0a7e083f91a65b36",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1014011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カスミ",
+        "unit_name_en": "Kasumi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e1d2dfb5de26222f19a04e668d0d6788217f11d4649feeae05a3d40b7d8bd1a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1014011",
+      "record_group_key": "skill_data|skill_id=1014011",
+      "field_path": "description",
+      "jp": "前から３番目の敵を中心とした範囲内の敵の魔法防御力を特大ダウン、ＴＰ上昇を小ダウンさせるフィールドを展開し、行動速度を中ダウンさせ、【カウントダウン】を付与し、５カウント後に敵全体に魔法小ダメージを与える。このスキルによるダメージでは敵のＴＰは回復しない。【証拠】が最大の場合、このスキルは必ずクリティカルする。",
+      "source_sha256": "0a4d7cf1fdf190c039b8d254c3097342f1efa0a5a3860a90bd7fa7dca46095b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1014011,
+        "name": "トゥルーエンドケース",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ",
+        "unit_name_en": "Kasumi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87a25923fbd5886b000a1d9a016e4b3cb3e215fd457798b6a0aa8b26a18c09ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1014012",
+      "record_group_key": "skill_data|skill_id=1014012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法小ダメージを与え、束縛し、自分に【証拠】（上限５）を１個付与する。範囲内の敵の数に応じて、束縛時間が増加する。",
+      "source_sha256": "c624ff2a5cb401fb7f307a746ac96018e6711083702b27416cb5fac451d9b777",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1014012,
+        "name": "ルートオブバインド+",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ",
+        "unit_name_en": "Kasumi",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Binding Route+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "149f30dcb84a44d40fcc8f7330fa685db12a6d2cb706574d2078f261f6602b6b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1014022",
+      "record_group_key": "skill_data|skill_id=1014022",
+      "field_path": "name",
+      "jp": "ルートオブバインド++",
+      "source_sha256": "181d2b8ff33d0d45853c4de8e6f29c44ea8d75a4ddb68e31bb2e5c0ca22c979c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1014022,
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "unit_name_jp": "カスミ",
+        "unit_name_en": "Kasumi",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Binding Route+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ecaae467b276c347536792311b07597dc30455adad5817f1da80365bcf53722",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1014022",
+      "record_group_key": "skill_data|skill_id=1014022",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法中ダメージを与え、束縛し、自分に【証拠】（上限５）を１個付与する。その後、【証拠】が最大の場合、前方範囲内の敵に魔法中ダメージを与え、受けるクリティカルダメージを小アップさせ、物理・魔法攻撃力アップ効果を解除する。範囲内の敵の数に応じて、束縛時間、ダメージ、【証拠】の付与数が増加する。このスキルは必ずクリティカルする。",
+      "source_sha256": "2f4955ed818ca95b8b2aadc1d8b31f48ab8b632067ee24f22970492c76ea7fc5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1014022,
+        "name": "ルートオブバインド++",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ",
+        "unit_name_en": "Kasumi",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f6de6f6acf4f6f924faca0d4ed19068f634d88590eb2f9aa4166f42f30aee88",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1014501",
+      "record_group_key": "skill_data|skill_id=1014501",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の魔法防御力を中アップする。",
+      "source_sha256": "b2ec08da9b8bb21395c1e302d543a037273cf209531036798b6bba44eaee3926",
+      "linked_entry_count": 20,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1014501,
+        "name": "ディテクティブマインド",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ",
+        "unit_name_en": "Kasumi",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Detective Mind"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95719ad290d33a590937389bde0815d860bf0f79c63df80e144c648c2931b0e7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1014511",
+      "record_group_key": "skill_data|skill_id=1014511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の魔法防御力を大アップする。",
+      "source_sha256": "478ee8212315520faf0086da5466471ba7708f76b896d37b346f7f42cce2c60c",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1014511,
+        "name": "ディテクティブマインド+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ",
+        "unit_name_en": "Kasumi",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Detective Mind+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

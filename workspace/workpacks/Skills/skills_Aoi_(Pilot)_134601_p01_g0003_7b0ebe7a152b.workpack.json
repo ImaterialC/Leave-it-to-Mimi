@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Aoi_(Pilot)_134601_p01_g0003_7b0ebe7a152b",
+  "generation_id": "g0003",
+  "binding_sha256": "7b0ebe7a152b0f0d05b8a6ef533577c92020cfff200d3b573b6c7d74682922c2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 134601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "030b3e73059e99a2ed024a710728ae252173ce4c05de451d302970d20ce46151",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1346001",
+      "record_group_key": "skill_data|skill_id=1346001",
+      "field_path": "name",
+      "jp": "ギガンティックキャノン発射！",
+      "source_sha256": "1379ae3d2c100b5c9dd7b5340d1439b9a57c21585a4c3c6a3ab2364cbe22d81e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1346001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アオイ（パイロット）",
+        "unit_name_en": "Aoi (Pilot)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5147b76204f2614ee8c60f08c626cacd871bb2e2f77e95366080393213880feb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1346001",
+      "record_group_key": "skill_data|skill_id=1346001",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップし、目の前の敵１キャラに物理特大ダメージを与える。目の前の敵１キャラを中心に、物理ダメージフィールドと、物理攻撃力を大ダウン、物理防御力を特大ダウンさせるフィールドを展開する。",
+      "source_sha256": "4c6b70efd67c9d9e6999840c279d7d6b6231a466d2894aea0439e91bf2eca8f7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1346001,
+        "name": "ギガンティックキャノン発射！",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（パイロット）",
+        "unit_name_en": "Aoi (Pilot)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d8c59c60520c778296e1bfb446717ddea8a908edc9698fbf2dcbac983043aa8f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1346002",
+      "record_group_key": "skill_data|skill_id=1346002",
+      "field_path": "name",
+      "jp": "クロースぼっちコンバット",
+      "source_sha256": "4623e18f233c95f5150d796f0ea20b617265aa30566b2e163223eaf004d651c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1346002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アオイ（パイロット）",
+        "unit_name_en": "Aoi (Pilot)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09bc999dbd7526f8a55c457711ffad0a877a9e31025dae76fc798056da0ea402",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1346002",
+      "record_group_key": "skill_data|skill_id=1346002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与える。その敵を中心とした範囲内の敵に物理中ダメージを与え、物理攻撃力を中ダウン、物理防御力を小ダウンさせる。【フィールド展開中】ダメージが増加し、目の前の敵１キャラを中心とした範囲内の敵の受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "0a6b3a3a34f485c4d368e3f5501203689f13082b35d334a81ad0b1544dcefc11",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1346002,
+        "name": "クロースぼっちコンバット",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（パイロット）",
+        "unit_name_en": "Aoi (Pilot)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c84c17eaf80b7b2c9865d40b8948c04132c63e7aae4e09839c63695c9e6bc70",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1346003",
+      "record_group_key": "skill_data|skill_id=1346003",
+      "field_path": "name",
+      "jp": "ピンポイントぼっちバリア",
+      "source_sha256": "d2e155757fe48be2e6860d993443b400ca331119cddfb9dedc1073b80765b4ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1346003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アオイ（パイロット）",
+        "unit_name_en": "Aoi (Pilot)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e00184389d026fc26b8de1cf39d4e2a5b4fbbbffccd009097ec106fb41509e5e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1346003",
+      "record_group_key": "skill_data|skill_id=1346003",
+      "field_path": "description",
+      "jp": "自分に物理無効バリアを展開し、自分の物理攻撃力を特大アップ、ＴＰ上昇を小アップし、ＴＰを中回復する。【フィールド展開中】さらに味方全体に物理/魔法吸収バリアを展開し、味方全体の物理攻撃力を特大アップ、ＴＰを小回復させる。",
+      "source_sha256": "be5f744c1891a9c236333ec0ddc868bbe9332239ae9bc0f5f46f81bdd98e3e51",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1346003,
+        "name": "ピンポイントぼっちバリア",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（パイロット）",
+        "unit_name_en": "Aoi (Pilot)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e89b40946aa412abae9d5aa5b510a992ca533072fb48c8f29be00ab50de7112",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1346012",
+      "record_group_key": "skill_data|skill_id=1346012",
+      "field_path": "name",
+      "jp": "クロースぼっちコンバット+",
+      "source_sha256": "4c3378d2a345c661ffc84599dc6469b3cc85222b9107c2342e53b9c9ba84a2a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1346012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アオイ（パイロット）",
+        "unit_name_en": "Aoi (Pilot)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98d9bae8602b8870e95125a231fae06cd0fde8865001979c13ddd3338cb4627f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1346012",
+      "record_group_key": "skill_data|skill_id=1346012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、目の前の敵１キャラに物理大ダメージを与える。目の前の敵１キャラを中心とした範囲内の敵に物理中ダメージを与え、物理攻撃力を中ダウン、物理防御力を小ダウンさせる。【フィールド展開中】ダメージが増加し、さらに目の前の敵１キャラを中心とした範囲内の敵の受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "4474d3a307ce8082a98534b14ce12c6a9f35714f014be110feff83d89c5f7aa6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1346012,
+        "name": "クロースぼっちコンバット+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（パイロット）",
+        "unit_name_en": "Aoi (Pilot)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cca0f02e0d4563deabebcd3fcdc453435583bdaa7f515ff84fd16ea71801ef7d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1346501",
+      "record_group_key": "skill_data|skill_id=1346501",
+      "field_path": "name",
+      "jp": "ぼっちの出撃",
+      "source_sha256": "fbce85246d9768315d4c8a663ecc8497f631d75cc54b5815e0c0a823d8d02930",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1346501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アオイ（パイロット）",
+        "unit_name_en": "Aoi (Pilot)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63a8e6c1386d87abc4f876bb69e172f17a4cc6dce24a885905fbdc5cc2f14836",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1346511",
+      "record_group_key": "skill_data|skill_id=1346511",
+      "field_path": "name",
+      "jp": "ぼっちの出撃+",
+      "source_sha256": "1cc6c2331e3a7e36543fb07b720a4519b3ad98c69f40cfb6241a103d3020d1ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1346511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アオイ（パイロット）",
+        "unit_name_en": "Aoi (Pilot)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,659 @@
+{
+  "schema_version": 4,
+  "workpack_id": "gacha_Gacha_p09_g0003_9a7e2844794d",
+  "generation_id": "g0003",
+  "binding_sha256": "9a7e2844794d65b40b244e7b0741eaa0058055771dfaafb434ef4e2cc5b55819",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Gacha",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1c64789c786660a2ec2423ce9802ce201f2fecd100f78d70ebcf15be5c5ff794",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=110034",
+      "record_group_key": "gacha_data|110034",
+      "field_path": "description",
+      "jp": "有償ジュエル限定！[3C404E]10キャラ目は[FFBB00,CE4F00]★3キャラ確定！",
+      "source_sha256": "a63cf261de8c4253f81846a39d75d1298132e74f98e1c5b9208cd2942b3258c6",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[FFBB00,CE4F00]"
+      ],
+      "context": {
+        "gacha_id": 110034,
+        "gacha_name": "★3確定プラチナガチャ",
+        "sibling_en": {
+          "gacha_name": "Guaranteed 3★ Gacha"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "154ba6ffee1f44a2e8c79a9b298a061d1927bacba26a4a7358cb6bfa32bf5cf3",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=110034",
+      "record_group_key": "gacha_data|110034",
+      "field_path": "description_2",
+      "jp": "[3C404E]マスターピース×１獲得可能！[-]",
+      "source_sha256": "727b485b8ca1c5ad7670e9f2471680fa261c0156220e6f066c84c954fa8d9b60",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "gacha_id": 110034,
+        "gacha_name": "★3確定プラチナガチャ",
+        "sibling_en": {
+          "gacha_name": "Guaranteed 3★ Gacha"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "573714db50077e474492999eb7a90210c740967ed2d41fb46a1ed0d02ebf608a",
+      "source_table": "gacha_data",
+      "record_key": "gacha_id=120001",
+      "record_group_key": "gacha_data|120001",
+      "field_path": "description_2",
+      "jp": "[3C404E]※すでに仲間にしているキャラは女神の秘石に変換されます。[-]",
+      "source_sha256": "c5d4d86012f49f320882cbc4043d974313ddd28da694907117956431b78ee516",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "gacha_id": 120001,
+        "gacha_name": "カムバック スペシャルフェスガチャ",
+        "sibling_en": {
+          "gacha_name": "Comeback Special Gala Gacha"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1906606ca89c9080c2eab2455cfcf1323d472d861db024105fedabdd1824a921",
+      "source_table": "odds_name_data",
+      "record_key": "id=1005001",
+      "record_group_key": "odds_name_data|1005001",
+      "field_path": "name",
+      "jp": "マツリ（ハロウィン）のメモリーピース",
+      "source_sha256": "4475a996d6f8b83ae26ac0082ad3778e83c16ada703c1a81c59ef861de69bcad",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1005001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed9a6a8d85a8ec9222571e91eeb4598c6885980ca5394e6c7275d4a7befb64fc",
+      "source_table": "odds_name_data",
+      "record_key": "id=1005401",
+      "record_group_key": "odds_name_data|1005401",
+      "field_path": "name",
+      "jp": "ユカリ（クリスマス）のメモリーピース",
+      "source_sha256": "72c4807210120d3a5df082ec71147cee8e0fcc296d4e2a2737919513e650c128",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1005401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fffdb6fdcd2352f46332a8b17c456410eac8766e61bf01e890a0a8606c83792a",
+      "source_table": "odds_name_data",
+      "record_key": "id=1005601",
+      "record_group_key": "odds_name_data|1005601",
+      "field_path": "name",
+      "jp": "ムイミ（ニューイヤー）のメモリーピース",
+      "source_sha256": "20163bc0a56098293a08586eb698f39bb8c3e6600068f97976f1d56ac55acc29",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1005601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55c96080451904def9ff2997ec9d85977091300d92330a09945258c3dee12f69",
+      "source_table": "odds_name_data",
+      "record_key": "id=1005801",
+      "record_group_key": "odds_name_data|1005801",
+      "field_path": "name",
+      "jp": "ユイ（儀装束）のメモリーピース",
+      "source_sha256": "15d29b2e9b134427419c455ceb8ecedfd11ae5dc17471a93980a5fd40a4b5472",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1005801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1121e2614efc4589b6b3c7a25861b4ba23871486174ef9da776320b16daf3468",
+      "source_table": "odds_name_data",
+      "record_key": "id=1006101",
+      "record_group_key": "odds_name_data|1006101",
+      "field_path": "name",
+      "jp": "リマ（シンデレラ）のメモリーピース",
+      "source_sha256": "a0c9b9c43973598e76cd841f2aab0d276c24a7d34ef8d05491a863c5634eba5f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1006101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d44093de95d70482cddc32479bdc76c4600677aaea0fcd07ae33af12211440c5",
+      "source_table": "odds_name_data",
+      "record_key": "id=1006801",
+      "record_group_key": "odds_name_data|1006801",
+      "field_path": "name",
+      "jp": "タマキ（作業服）のメモリーピース",
+      "source_sha256": "3c3b4cb9de7f8d947c77cbc07758d96d7e86499c12be6b2649d91cd4568912a1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1006801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09f6bb2664a345a91032e8c29ef792551b78ce665d85b968a619aa265c944106",
+      "source_table": "odds_name_data",
+      "record_key": "id=1006901",
+      "record_group_key": "odds_name_data|1006901",
+      "field_path": "name",
+      "jp": "アユミ（ワンダー）のメモリーピース",
+      "source_sha256": "ebc94f87317dd5b89978f2bd480c3cfb34f3b08d4daaeb1484ff8a6ad3b2553f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1006901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dafbf80565ee6d21372b5b58c1e2e61f7bb363a732497a9f8899ab58b4f67088",
+      "source_table": "odds_name_data",
+      "record_key": "id=1007101",
+      "record_group_key": "odds_name_data|1007101",
+      "field_path": "name",
+      "jp": "アンナ（サマー）のメモリーピース",
+      "source_sha256": "85a65bdb2311fa0e99864215824fefeee853b40b82c5ac509cf8624b9bea3cd2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1007101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4dad28738993551ec9bf883a19bfc877e600a32e4e515a4e14b076d27761671",
+      "source_table": "odds_name_data",
+      "record_key": "id=1007201",
+      "record_group_key": "odds_name_data|1007201",
+      "field_path": "name",
+      "jp": "ツムギ（サマー）のメモリーピース",
+      "source_sha256": "f2ec71bbccf8353763859fe78de8525ba90401ecbff21931b45ee39a122a6bd5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1007201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0198dbe7cbd5cf735a2b945d126c53781175f113004d9b80733e72783c9ab719",
+      "source_table": "odds_name_data",
+      "record_key": "id=1007301",
+      "record_group_key": "odds_name_data|1007301",
+      "field_path": "name",
+      "jp": "ミサト（サマー）のメモリーピース",
+      "source_sha256": "b731e929be6c7fb1d519b268a67be86d43f0a5d76dcf12408449cee0bbdf44c4",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1007301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2348382d34c21a14e7175f0ea7f9dfd2b5209ff1861ccadf38f7c33089815da8",
+      "source_table": "odds_name_data",
+      "record_key": "id=1007601",
+      "record_group_key": "odds_name_data|1007601",
+      "field_path": "name",
+      "jp": "ニノン（ハロウィン）のメモリーピース",
+      "source_sha256": "aa4660a0c5e05f8653dbb36ac7371c30a4d593a8f0a826cfe4fc484fc789d1ed",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1007601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "723ccc351fc835416524fe4087a919f8739cca8a27b0df792d3b095246f1c7a9",
+      "source_table": "odds_name_data",
+      "record_key": "id=1008001",
+      "record_group_key": "odds_name_data|1008001",
+      "field_path": "name",
+      "jp": "マヒル（クリスマス）のメモリーピース",
+      "source_sha256": "1c1e9df9ae6e13bfacb6534e3e34bed500b122b4551127501aa0b3e7f0ef62fa",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1008001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a7358c01671d38f81a87ec4bc508606bb043942d3e9bdd2c5bd3168e848add2",
+      "source_table": "odds_name_data",
+      "record_key": "id=1008201",
+      "record_group_key": "odds_name_data|1008201",
+      "field_path": "name",
+      "jp": "ルカ（ニューイヤー）のメモリーピース",
+      "source_sha256": "ff5ea4fdd07b1a74f72ed5b8abe72ff4cb1d5cc9ba37c092665b5e3eecf704b7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1008201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd5e4bc5071faed19abb203bdb46664a115099d4712c93e27b6c497013fdf01a",
+      "source_table": "odds_name_data",
+      "record_key": "id=1008801",
+      "record_group_key": "odds_name_data|1008801",
+      "field_path": "name",
+      "jp": "マヒル（レンジャー）のメモリーピース",
+      "source_sha256": "051f9ebc38f1b39070170d73c5a267ca9afb38bd67df8052f485276423c17019",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1008801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3201e9d6e7165002417503ebc7e26943015d8d04e6721e9e2b6a2060b88396f9",
+      "source_table": "odds_name_data",
+      "record_key": "id=1009401",
+      "record_group_key": "odds_name_data|1009401",
+      "field_path": "name",
+      "jp": "アオイ（キャンプ）のメモリーピース",
+      "source_sha256": "0051329d9b2a90a7ec06832c7bf849752cc860012afd0c31d78bafbec358d99c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1009401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6395eeac14d6886ed3ba5325e1f6f57624628dbd3d5083d43c8e06e901ed9511",
+      "source_table": "odds_name_data",
+      "record_key": "id=1009601",
+      "record_group_key": "odds_name_data|1009601",
+      "field_path": "name",
+      "jp": "ヒヨリ（サマー）のメモリーピース",
+      "source_sha256": "5b2f3af5be6e756cdf6073cb84e2c6b629caeca04bd5aff1603a460612cda9b7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1009601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65bcf7a35809d0d1da85411894661f17ba594ae29d8865886fd3c868ce4e9bd4",
+      "source_table": "odds_name_data",
+      "record_key": "id=1009801",
+      "record_group_key": "odds_name_data|1009801",
+      "field_path": "name",
+      "jp": "ミソギ（サマー）のメモリーピース",
+      "source_sha256": "0aaaf190814bf33a189c17c5cd45369fd33695589875c4223bd0dd6da94b6715",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1009801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f01d6890e475abf5fa76e3900fe65e1c08b5dbdfbd208fbc13a22f4bbc6a7644",
+      "source_table": "odds_name_data",
+      "record_key": "id=1010201",
+      "record_group_key": "odds_name_data|1010201",
+      "field_path": "name",
+      "jp": "リン（ハロウィン）のメモリーピース",
+      "source_sha256": "54b473847b739e1fc292c876dd623d05883bb2505148a342ba8346306f420978",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1010201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6716bc4276619a71bd23a38dd49799152f13f4ff1e6543757b754cc1f5f8338",
+      "source_table": "odds_name_data",
+      "record_key": "id=1010601",
+      "record_group_key": "odds_name_data|1010601",
+      "field_path": "name",
+      "jp": "ヨリ（クリスマス）のメモリーピース",
+      "source_sha256": "498318a32a0db44599c9f14e857aca4e137b64d93a5464f9f092c77bfd603c3c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1010601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68d5a2dbb963434e8deedbcb21714fbae999f1b7728368a251dbdfb7202bba5c",
+      "source_table": "odds_name_data",
+      "record_key": "id=1010801",
+      "record_group_key": "odds_name_data|1010801",
+      "field_path": "name",
+      "jp": "ミツキ（ニューイヤー）のメモリーピース",
+      "source_sha256": "35093255a00849d28227f2ef07cbbc16e446d10f1e3473963b1e6b8d1c67b536",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1010801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fbda855317006543c20938797cdb72fe154674a3487902e405e0313c6d138fd5",
+      "source_table": "odds_name_data",
+      "record_key": "id=1010802",
+      "record_group_key": "odds_name_data|1010802",
+      "field_path": "name",
+      "jp": "イノリのメモリーピース",
+      "source_sha256": "9cb3c3509e5c5d16590b8876f1017a58ddf618de0c5326abe8a3f152049dc06f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1010802
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "edda55250b595457df78c68980c0a09c1d782748b6c0458e772909ba425dad0b",
+      "source_table": "odds_name_data",
+      "record_key": "id=1011001",
+      "record_group_key": "odds_name_data|1011001",
+      "field_path": "name",
+      "jp": "カヤ（リベレイター）のメモリーピース",
+      "source_sha256": "e08afe16d250aeadfe4d188c1949f786c8529a6c22e151bda98c5abcf0c236ae",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1011001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2eb2af206e0e314cd95966534f42114119825749521188cde1fb3d6f913caac9",
+      "source_table": "odds_name_data",
+      "record_key": "id=1011801",
+      "record_group_key": "odds_name_data|1011801",
+      "field_path": "name",
+      "jp": "カリン（アルケミスト）のメモリーピース",
+      "source_sha256": "be881a212cb8ab3e15bbdd2ed0f3bf0b8fd56173ad81d24200fff82be3dadd10",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1011801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9711c885f8aed08a87770b6396513ead46d55236d41cab10928d65cbd59755da",
+      "source_table": "odds_name_data",
+      "record_key": "id=1012002",
+      "record_group_key": "odds_name_data|1012002",
+      "field_path": "name",
+      "jp": "ユキのメモリーピース",
+      "source_sha256": "7666e82136dc4f6141f60b842c527e1f1d4cd96ba1439ba11a64fd0c59863d58",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1012002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69c885c65827f72216bb1777b7b03f25e78b3e629e712ec4ca2a8bd2d39d9810",
+      "source_table": "odds_name_data",
+      "record_key": "id=1012201",
+      "record_group_key": "odds_name_data|1012201",
+      "field_path": "name",
+      "jp": "アキノ（サマー）のメモリーピース",
+      "source_sha256": "2ea79aa4ca0b8b1f6a0e43a168ae35d208002dcdec278df6e32068de02a75a9c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1012201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5aaa70a93e3a23c97dcfa822667b20e0f5b683ec8ef3d5f562ad512d07ce575b",
+      "source_table": "odds_name_data",
+      "record_key": "id=1012401",
+      "record_group_key": "odds_name_data|1012401",
+      "field_path": "name",
+      "jp": "クウカ（サマー）のメモリーピース",
+      "source_sha256": "5f7a8cc97697658e5206b237650cbb272e0ed81555e0d2fcc8c362aabd9d2da1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1012401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d25eb30ea92ca0c707c286ec4a317685f51229ab19db61ba190db6f9738bae5e",
+      "source_table": "odds_name_data",
+      "record_key": "id=1013401",
+      "record_group_key": "odds_name_data|1013401",
+      "field_path": "name",
+      "jp": "イノリ（ニューイヤー）のメモリーピース",
+      "source_sha256": "18d0a591c65cffe69245f341507a05234aa7116504aeb7152dffcb7cb4829507",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1013401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a21e5f0245250815c2041a4f2e403b08501deac0450fa4de95d5d55d70e0ba03",
+      "source_table": "odds_name_data",
+      "record_key": "id=1013601",
+      "record_group_key": "odds_name_data|1013601",
+      "field_path": "name",
+      "jp": "レイ（アストラル）のメモリーピース",
+      "source_sha256": "49d150697a037dece4f3ee871bd8697a781a662616c26e0421851cfb40ed32eb",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1013601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e7945c73a09c087c28d17a58611a9166a2f7b205a970ae61c7f8e95a4b33656a",
+      "source_table": "odds_name_data",
+      "record_key": "id=1014201",
+      "record_group_key": "odds_name_data|1014201",
+      "field_path": "name",
+      "jp": "マコトのメモリーピース",
+      "source_sha256": "a3e16676a6f47116b82fc4c9772cd8dfb614f02d28889782aa2f38cbc468af8a",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1014201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "827e3880138130a230fe649d735c2f520ea081b9f61c2b0a7551c4faf8574655",
+      "source_table": "odds_name_data",
+      "record_key": "id=1015201",
+      "record_group_key": "odds_name_data|1015201",
+      "field_path": "name",
+      "jp": "エミリア（サマー）のメモリーピース",
+      "source_sha256": "427fe4a00cce272b38e374b5f8390f036773bc167a897aef6ae030bc67302544",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1015201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "406ea1a9d3793e101e9b7c9693896dc50aad8e5f31d4d7f5960964ae31a68539",
+      "source_table": "odds_name_data",
+      "record_key": "id=1016001",
+      "record_group_key": "odds_name_data|1016001",
+      "field_path": "name",
+      "jp": "モニカ（ニューイヤー）のメモリーピース",
+      "source_sha256": "8ca4eaef6e3e370fb01ef4358fdb4aa9ce2bea53a0f9f347bca5fa5a8811c8c6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1016001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

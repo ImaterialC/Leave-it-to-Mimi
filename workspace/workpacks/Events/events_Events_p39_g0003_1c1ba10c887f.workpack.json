@@ -1,0 +1,710 @@
+{
+  "schema_version": 4,
+  "workpack_id": "events_Events_p39_g0003_1c1ba10c887f",
+  "generation_id": "g0003",
+  "binding_sha256": "1c1ba10c887fd9e341aba49133b1bb78d2ce5fb5eb9491414db21378136955e1",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Events",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "17c37b8c67b1251c50811fcdf95d4cfebd81a2dbeca0b825aa555ebf2ec249a2",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81070006",
+      "record_group_key": "hatsune_special_mission_data|81070006",
+      "field_path": "description",
+      "jp": "スペシャルかエキシビションのバトルで5回以内にクリアしよう",
+      "source_sha256": "e5a0a5b7db179cc3a1128bbde86ec51b04e467316d5b9001019675c334a15b08",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81070006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab35f1a7575b5f9de5598f88c7381faf6305d9c6e0b24977f67e49f86ea2d0d5",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81072001",
+      "record_group_key": "hatsune_special_mission_data|81072001",
+      "field_path": "description",
+      "jp": "ウタクラゲを30体倒そう",
+      "source_sha256": "3c4d35566d70306f59d363c158b7e9d4e7bcd71ac5952022a748f20a13e26df3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81072001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7109d409d9fca0330b8756e2caec84dc97cad2285e4faeb9da7a2cfdac3cc5fa",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81072002",
+      "record_group_key": "hatsune_special_mission_data|81072002",
+      "field_path": "description",
+      "jp": "カルミナのシャドウを倒そう",
+      "source_sha256": "586574b9285c625040d986aa9e6f0f411ab19446200695d745bdaf7c5f09da5e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81072002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a2cc6797efeba91304654f14fe6ac1b6fe4af2d5f2a8ea5ab3818015fee6adf",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81074001",
+      "record_group_key": "hatsune_special_mission_data|81074001",
+      "field_path": "description",
+      "jp": "ミツキとユキのシャドウとお供のモンスターを倒そう",
+      "source_sha256": "531a5fab32f039828ad8832abe04684695605b55cdd8bb8e6ee42946ad4ce8e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81074001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da11953057e3ff78b2ed8faa70684ec3c4e3831055989d8de08c8be7ef0ea426",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81074002",
+      "record_group_key": "hatsune_special_mission_data|81074002",
+      "field_path": "description",
+      "jp": "ターゲットを40体倒そう",
+      "source_sha256": "afc53a932c8043803118a33d057c4d807eec4053621405480749766f4a617f60",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81074002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a670898630dc0c4f67d60a85d2d7b42e85bd02c0dfaea76e3361c4832308779",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81076001",
+      "record_group_key": "hatsune_special_mission_data|81076001",
+      "field_path": "description",
+      "jp": "カオリ、ニノン、スズナのシャドウを倒そう",
+      "source_sha256": "865f374822a28135f02abbbc7496d038b6a603ee922a58724bd812895a455e4b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81076001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec4efd2307a49a4b6bd3c39f565131f52d05666d84f8f7bf826fc51a619f2bb5",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81078004",
+      "record_group_key": "hatsune_special_mission_data|81078004",
+      "field_path": "description",
+      "jp": "アンチビースト・トリニティのバリアを破ろう",
+      "source_sha256": "0ecf26e87282f787c93b03b89e950c6a4f01d90adf7904294a000e6fc406da95",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81078004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13ade4fcb3560d679d0fb774110723d7f3191369c67e967feca38f0604893a9a",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81080001",
+      "record_group_key": "hatsune_special_mission_data|81080001",
+      "field_path": "description",
+      "jp": "ミヤコ、マヒル、リノのシャドウを倒そう",
+      "source_sha256": "1ffd59ae78ba76ee8180a540b95899027e30e0974f3a6140733a847dedd720be",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81080001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63d51816f5151cb34732eed208bccb456eb309c68d4c3b48d780bf260eee5b1d",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81082001",
+      "record_group_key": "hatsune_special_mission_data|81082001",
+      "field_path": "description",
+      "jp": "ハイオークを20体倒そう",
+      "source_sha256": "7faa613f39cb37521f340c41adb2e2d070dc6d1795a6443ba211a3c74bcaca1c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81082001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "186d028a1d4fd991f13a4b8bb4169dda1a49230ca266e1b45b78b7ef9d47c567",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81084001",
+      "record_group_key": "hatsune_special_mission_data|81084001",
+      "field_path": "description",
+      "jp": "ゴーレムとブルーゴーレムを倒そう",
+      "source_sha256": "f2150f5e3f8f5ffa33dc91428b52f14f97d5af0fc3dc9b05f89b9325a9413d1b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81084001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51a6c7df44a2a030da5bdda54307d07114cacd779b08add2bf6fa48dd2b2ce43",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81084002",
+      "record_group_key": "hatsune_special_mission_data|81084002",
+      "field_path": "description",
+      "jp": "シャドウを10体倒そう",
+      "source_sha256": "80f31f400ce8f39863085662eb1ee0e3375c2ca37032907b54900cf7fce8f181",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81084002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5691804f7e444e3f6a6fc906edf8f08b75c90b40e0e5b9f3cf36813e5426396",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81084005",
+      "record_group_key": "hatsune_special_mission_data|81084005",
+      "field_path": "description",
+      "jp": "グレーターゴーレムを討伐しよう",
+      "source_sha256": "47bc0978e6e15bae0f1b71a4609b59e4f76ba886f0598669e191b491e360634e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81084005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54a48413323592b5cd1bdacf68bb662396301ed570ff0a93fc87f37ed75548ec",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81085001",
+      "record_group_key": "hatsune_special_mission_data|81085001",
+      "field_path": "description",
+      "jp": "ペコリーヌ、キャル、コッコロ、シェフィのシャドウを倒そう",
+      "source_sha256": "6cfa1c29ba83db6cd7540fd725b81a4bdb65bcfb09ed968f47d8da6c85f3a2ec",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81085001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "abacbd97972ff3f3f73fec91aaef1b2846262e01bc7f7b642d46179523ede0ec",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81085004",
+      "record_group_key": "hatsune_special_mission_data|81085004",
+      "field_path": "description",
+      "jp": "オーバーロードフォースのMODE2をクリアしよう",
+      "source_sha256": "1e20941e08e52d46899b9f86435d74a3d193bce0ad58816ca480f1af9a6333a8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81085004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31a082d12a9ab67184892722c9aedc823539640651c4be27f89faeae373acc96",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81085007",
+      "record_group_key": "hatsune_special_mission_data|81085007",
+      "field_path": "description",
+      "jp": "オーバーロードフォースを討伐しよう",
+      "source_sha256": "ca0fc9886ba1af9040756739d32697fee54f333fad917c589d6abccba3877d61",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81085007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "335118f1f9ee4d4c87d4aed8bd44cb8012a3d764a5c3ca4da40ce9821fd67a03",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81085008",
+      "record_group_key": "hatsune_special_mission_data|81085008",
+      "field_path": "description",
+      "jp": "スペシャルかエキシビションのバトルでオーバーロードフォースを5回以内に討伐しよう",
+      "source_sha256": "ad7fa2efc119a563ebe0b259fa539a5d3c94e97dc5f99aeaef6a7431e90a32bd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81085008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "add36163b97b117f3b54cb8bddc1ac0f88b08d18f4f8ec8dd9dc96b6e702e6dd",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81086001",
+      "record_group_key": "hatsune_special_mission_data|81086001",
+      "field_path": "description",
+      "jp": "ワイルドホーンを20体倒そう",
+      "source_sha256": "46877b9b387fd6e0c71293918c951bd5a47fbf887bd63894c350212f4ec41554",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81086001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9c8967081cab4df4032502286ffe91d843ccb20d972fd97958ffd4de5a9db12",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81088001",
+      "record_group_key": "hatsune_special_mission_data|81088001",
+      "field_path": "description",
+      "jp": "舎弟ネズミを15体倒そう",
+      "source_sha256": "d18d7947448dfd96edebd4e5509d6b0e00a620793e9faf83935b6604775cc4fe",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81088001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7036f4c41381e4f75c1e3a781541ee59160aedf3b87da9a75b68fb254587c27e",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81090004",
+      "record_group_key": "hatsune_special_mission_data|81090004",
+      "field_path": "description",
+      "jp": "大慾暴君・カジノ王のバリアを破ろう",
+      "source_sha256": "55d973760ac7a0cfd32ef9a173aa40b654aa6f3d6d103afd7ecd8e2cf5668f9c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81090004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09058ec6c4478c4301a01575e6355ecbcb3dbabfccc175f78e2af7593ddc5353",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81094001",
+      "record_group_key": "hatsune_special_mission_data|81094001",
+      "field_path": "description",
+      "jp": "子分を10体倒そう",
+      "source_sha256": "da3aae48bf5d06d7357c8d572b27430dca62f600cea572282d07f4942ac0b987",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81094001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23b988c8307f38fbad478476a7d099fa1aa9ea782d7ecce782e7ecd49fbafdd6",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81096004",
+      "record_group_key": "hatsune_special_mission_data|81096004",
+      "field_path": "description",
+      "jp": "トゥインクルウィッシュのシャドウを倒そう",
+      "source_sha256": "8caed4860732ba9e17f6dc04de0f64339fd9e2ad0414f652d884e000987323bb",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81096004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9dc29cc957b01b0778674276e8d3b7abf98a2bee67c6596d06f6265545b00338",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81098001",
+      "record_group_key": "hatsune_special_mission_data|81098001",
+      "field_path": "description",
+      "jp": "リトルリリカルのシャドウを倒そう",
+      "source_sha256": "335972784e96acf5784d2d7fe93f75ae060d96f5ad6a15cfe15e0d8b782a3f39",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81098001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc28d2262ea9a3f6de4543695bb4c14b638b0201769a03b02b03f250a0577c54",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81099001",
+      "record_group_key": "hatsune_special_mission_data|81099001",
+      "field_path": "description",
+      "jp": "ウタクラゲを25体倒そう",
+      "source_sha256": "415c2b92dd4561d21796d572be49da3dfe3c79b9c3b5819ed3dade4e45739cfc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81099001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a5132852597e38064770b7a5d99b432093a3bac951fb06d18b749fdbb9eda29a",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81101001",
+      "record_group_key": "hatsune_special_mission_data|81101001",
+      "field_path": "description",
+      "jp": "ミツキとユキのシャドウとお供モンスターを倒そう",
+      "source_sha256": "74b823d5585f46d6c3da30b9c5a7c29a9c58b99cbb5deec13c6457c81b66cbd9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81101001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ec461dae2b38238440117402a9e8ffd5fb98d9854b793e2e3abe90f3eceba8b",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81101002",
+      "record_group_key": "hatsune_special_mission_data|81101002",
+      "field_path": "description",
+      "jp": "ターゲットを25体倒そう",
+      "source_sha256": "89eef002ababa16fd3c300d513a3018d2782160b13ca18421c3d50447a8086ea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81101002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a5093c4b55dca1fb7624e978645e80edd17da8693da8f8f3a040c67c4dcd084",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81102004",
+      "record_group_key": "hatsune_special_mission_data|81102004",
+      "field_path": "description",
+      "jp": "トモ、リン、ナナカのシャドウを倒そう",
+      "source_sha256": "68111c18ea2a01c5431fb56eeb89840bbe098acef1fe792b7bcf7aec434f846b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81102004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d2fb4b544073bf98ba3b42afc484d634e70a2e1cd0a1778386cbccf1eb1a7ed",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81104001",
+      "record_group_key": "hatsune_special_mission_data|81104001",
+      "field_path": "description",
+      "jp": "クリスティーナとマツリのシャドウとお供モンスターを倒そう",
+      "source_sha256": "f0b3bbccc14376e9b1b9b1de3bfc9f8208183bd8dbcaa3b9540a3c8f5fd1301f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81104001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91066cf00d1b7429a97498adc68f058a069245d4601cf08a27eef48d0b6569a8",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81106001",
+      "record_group_key": "hatsune_special_mission_data|81106001",
+      "field_path": "description",
+      "jp": "ターゲットを12体倒そう",
+      "source_sha256": "efe27471fe768ea0f6d5910389fb170d5664527a263921a9c053dd748217a968",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81106001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90f34123a7619b0aec063bb9281655b2956a10a7b43440debdd5f74dd3347915",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81110001",
+      "record_group_key": "hatsune_special_mission_data|81110001",
+      "field_path": "description",
+      "jp": "スペシャルバトルの楽園の守護者のHPを123000000まで減らそう",
+      "source_sha256": "5ef3e510b28390bc183c23379e2141e5a5ee70491efb4747d01dc2aa3fd2874d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81110001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc9380b9fae7daba58006faddd74711c1bb4c9612ead2ce92378879e1b9d9f4f",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81110002",
+      "record_group_key": "hatsune_special_mission_data|81110002",
+      "field_path": "description",
+      "jp": "スペシャルバトルの楽園の守護者のHPを101000000まで減らそう",
+      "source_sha256": "8b0e3870ba84787a257e8d422859163677c05aa6b9fac342134149654115b7f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81110002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cba0bf6e2039cb6bce61e9ad0af4f9347787b960e652536ab7233c1e98481820",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81110003",
+      "record_group_key": "hatsune_special_mission_data|81110003",
+      "field_path": "description",
+      "jp": "楽園の守護者のMODE1をクリアしよう",
+      "source_sha256": "5da645365dc66ac8276d1e621c0784e2a9ebe02ea0782f10584c720561829813",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81110003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7401bdecf8fe4b6877c7c4420a3b39724c68475894e1ad53724f0649ed4d4a1",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81110004",
+      "record_group_key": "hatsune_special_mission_data|81110004",
+      "field_path": "description",
+      "jp": "チカとツムギのシャドウとお供モンスターを倒そう",
+      "source_sha256": "d97c59ace0afcf60e890053456c0e2adb3ba89bb5996b193bdc04869ade56c92",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81110004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5b4c8b35dea3cf800980ba7109d4b6d5d2a2029a4c61c053f863338600c241af",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81110005",
+      "record_group_key": "hatsune_special_mission_data|81110005",
+      "field_path": "description",
+      "jp": "スペシャルバトルの楽園の守護者のHPを53200000まで減らそう",
+      "source_sha256": "24befb609232859c35e953796c46e982625c1fa285da504ad1dd31c432c08866",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81110005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "caf8c1fe41d737206be14110ae61e3005a89f2981726f629d21808a1ad3e909a",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81110006",
+      "record_group_key": "hatsune_special_mission_data|81110006",
+      "field_path": "description",
+      "jp": "スペシャルバトルの楽園の守護者のHPを26600000まで減らそう",
+      "source_sha256": "efbdfc6c91696d1946c73977b5bfbf2b90725973e08389cadb49ceb2d5056118",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81110006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89aab54bae18724eda5fdd5e8ea8e14898b1426e0af56c03464473cba39e7950",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81110007",
+      "record_group_key": "hatsune_special_mission_data|81110007",
+      "field_path": "description",
+      "jp": "スペシャルバトルの楽園の守護者を討伐しよう",
+      "source_sha256": "941a805dac0bd26b18251c895d85f1755fc506daf158422eac8d25208964f561",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81110007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2161a359e7957cb9552e869fa61d8937e43dd97aeb0a0d4d0bf14bf138458e46",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81110008",
+      "record_group_key": "hatsune_special_mission_data|81110008",
+      "field_path": "description",
+      "jp": "スペシャルかエキシビションのバトルで楽園の守護者を5回以内に討伐しよう",
+      "source_sha256": "408d1755d7d5fd360eb6197b0fac65e4540419c68d2af94eda6c413e8b1ca97b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81110008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "428e097fc63e52fdd18081ce842dbf5f32dff79818f0266cc6967ff0af679be6",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81111001",
+      "record_group_key": "hatsune_special_mission_data|81111001",
+      "field_path": "description",
+      "jp": "スペシャルバトルの久遠の園を象る者のHPを65900000まで減らそう",
+      "source_sha256": "d8469f2ccb326e6ca0c2a88f2657005189141f32a13a2264d2ea991f9d59705d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81111001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c860b9df39f10ddca1c1af880ee3ef4061fedc662a05cca5dce66e29ec8bc3d6",
+      "source_table": "hatsune_special_mission_data",
+      "record_key": "special_mission_id=81111002",
+      "record_group_key": "hatsune_special_mission_data|81111002",
+      "field_path": "description",
+      "jp": "スペシャルバトルの久遠の園を象る者のHPを55800000まで減らそう",
+      "source_sha256": "d62f79dfb59ce269f17fd0e22e7dc0ffde346e7929f683c1592f3d6c9b50aa5b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "special_mission_id": 81111002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

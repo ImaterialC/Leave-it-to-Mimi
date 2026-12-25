@@ -1,0 +1,163 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Gold_Ship_141001_p01_g0003_6fb6917053c5",
+  "generation_id": "g0003",
+  "binding_sha256": "6fb6917053c59c9b6150a7bae062d2727fa0f22c023504f1f7aa2d2e9436ff37",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 141001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "c2f74e47fbb586d90b80049a34bb6e7ac3cc8f0a9f61c4ec697a263d304ea209",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1410001",
+      "record_group_key": "skill_data|skill_id=1410001",
+      "field_path": "description",
+      "jp": "前方の最も遠くの敵に物理特大ダメージを与え、物理防御力を中ダウンさせ、大きく引き寄せる。バトルの残り時間が30秒未満の場合、敵全体が対象になる。バトルの残り時間が10秒未満の場合、自分の【スタミナ】を半分消費し、消費した【スタミナ】の量に応じてダメージ倍率が増加する。",
+      "source_sha256": "ce714135cf6c982bea01e32e74d4ec728a075a05a3827c1fb73dca88c8513883",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1410001,
+        "name": "君と出逢い、君にキック",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ゴールドシップ",
+        "unit_name_en": "Gold Ship",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "452494e4ff5ce06f9963a2685da981ed201b6d2cdd82ca76fd4c085623c58a95",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1410002",
+      "record_group_key": "skill_data|skill_id=1410002",
+      "field_path": "description",
+      "jp": "前方の最も遠くの敵に物理大ダメージを与え、物理防御力を小ダウン、受けるクリティカルダメージを小アップさせる。対象の敵の弱体効果の種類の数に応じて、自分の【スタミナ】（上限564）を最大で42回復する。バトルの残り時間が30秒未満の場合、敵への効果は前方の最も遠くの敵を中心とした範囲内の敵が対象になる。バトルの残り時間が10秒未満の場合、さらに自分のＴＰを特大回復する。",
+      "source_sha256": "543c7c213b0c64287935856926764990e4488b54b417bf9ee538e21d7174888d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1410002,
+        "name": "不沈艦抜錨・LoAコース",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ゴールドシップ",
+        "unit_name_en": "Gold Ship",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96ad765ed3127eb620f718d73138e9b7078607261da48f81672ca656eca60f6b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1410003",
+      "record_group_key": "skill_data|skill_id=1410003",
+      "field_path": "description",
+      "jp": "自分の【スタミナ】を99回復し、物理・魔法防御力を中アップ、加算行動速度を大アップする。バトルの残り時間が30秒未満の場合、さらに自分の【スタミナ】を最大まで回復する。",
+      "source_sha256": "56b0e8d6a97b2ce2f1d86b5f870d9ab43a2ea3a53a97c8253cef9c2e2cf7ff5e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1410003,
+        "name": "マックちゃんのやつ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ゴールドシップ",
+        "unit_name_en": "Gold Ship",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dcc0778ef7e784259c8166da124a1e1bdecc14472599d8bcfd0776558ceaae6f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1410501",
+      "record_group_key": "skill_data|skill_id=1410501",
+      "field_path": "name",
+      "jp": "勇者ゴルシの威光",
+      "source_sha256": "d2974bda67820e615bef018300b05c1c8ef9c865f999b0772a6e63ccd173d6c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1410501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ゴールドシップ",
+        "unit_name_en": "Gold Ship",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6c49be3df24928231141f254f83bbc648efd91da38046d5b27eb5d277d67529",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1410511",
+      "record_group_key": "skill_data|skill_id=1410511",
+      "field_path": "name",
+      "jp": "勇者ゴルシの威光+",
+      "source_sha256": "de2e8d7b830b229217f9250875c306734e01ce99900808c3aa7b6e001cabe867",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1410511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ゴールドシップ",
+        "unit_name_en": "Gold Ship",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

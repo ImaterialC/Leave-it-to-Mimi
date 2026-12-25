@@ -1,0 +1,301 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dungeon_Dungeon_p01_g0003_4cf7b3bd4d9e",
+  "generation_id": "g0003",
+  "binding_sha256": "4cf7b3bd4d9e9463bec70d74b331750d092dd00334191fd6e3c05e0f1584e788",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Dungeon",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d73cdcd20aa840e34ba46acade442359300c4b0bcd30edb87aefe9de693cc2d2",
+      "source_table": "dungeon_area_data",
+      "record_key": "dungeon_area_id=31007",
+      "record_group_key": "dungeon_area_data|31007",
+      "field_path": "dungeon_name",
+      "jp": "天上の浮城",
+      "source_sha256": "4a212124b0c4e2c8e5bb57f0d6582e54fe8945b6700a62732a9775a557ba2b0b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dungeon_area_id": 31007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ea86169f18d520649d9eba27694eeed8035c01d5144f64d15a4df1e86590b826",
+      "source_table": "dungeon_area_data",
+      "record_key": "dungeon_area_id=31007",
+      "record_group_key": "dungeon_area_data|31007",
+      "field_path": "description",
+      "jp": "天空の番人が静かに眠る聖城",
+      "source_sha256": "e2252bae6b8b28b917893cf0bd512545c731ac992aa3709e0886164544ac4d23",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dungeon_area_id": 31007,
+        "dungeon_name": "天上の浮城"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e5d186285146e5a941841464465eb5c95a5ecc9662509f78fd7dba264d64fe7b",
+      "source_table": "dungeon_area",
+      "record_key": "dungeon_area_id=31008",
+      "record_group_key": "dungeon_area|31008",
+      "field_path": "dungeon_name",
+      "jp": "砂瀑の底都",
+      "source_sha256": "a7b0d8878d5d2e2ffe831cc991b086fceea3cfc513e9ba2baca1f090e94b99a1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dungeon_area_id": 31008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dcabf32674093d48b661d51e342b7be12f116d0ca19d59f42461cbfcd9519300",
+      "source_table": "dungeon_area",
+      "record_key": "dungeon_area_id=31008",
+      "record_group_key": "dungeon_area|31008",
+      "field_path": "description",
+      "jp": "砂の大瀑布が落ちゆく果ての都",
+      "source_sha256": "d87798f7c3b8ed5d871775f19d50a49c5e3d73762710b6c3c4bf5d48326772a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dungeon_area_id": 31008,
+        "dungeon_name": "砂瀑の底都"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6423ac60acd9ba5fcd4fbd4adfd35ded1a633c11d653c93aea82c865802092d3",
+      "source_table": "dungeon_area",
+      "record_key": "dungeon_area_id=31009",
+      "record_group_key": "dungeon_area|31009",
+      "field_path": "dungeon_name",
+      "jp": "紺碧の王砦",
+      "source_sha256": "79d480302c43fece1c2575db6e1fa3a8ec36687449c03044c20aeb0b1382b0a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dungeon_area_id": 31009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3582b47bcf8b19cc68ee9fda7793463e0fb4b69e1ca24712dbfd310833e97170",
+      "source_table": "dungeon_area",
+      "record_key": "dungeon_area_id=31009",
+      "record_group_key": "dungeon_area|31009",
+      "field_path": "description",
+      "jp": "紺碧の底に君臨する海王の城砦",
+      "source_sha256": "55b82b6a5b2d56f7eed0c1ba78dfdb798e9f317bfcfa6dd98e595dbb7baa9a3d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dungeon_area_id": 31009,
+        "dungeon_name": "紺碧の王砦"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80ac339014b8efadbf482a398b42cd4ed0c8500860f4f55c821b58f097348f1f",
+      "source_table": "dungeon_area",
+      "record_key": "dungeon_area_id=31010",
+      "record_group_key": "dungeon_area|31010",
+      "field_path": "dungeon_name",
+      "jp": "四彩の霊峰",
+      "source_sha256": "732e02d04cd0895e787baa7dc13dc5375967b91a8fbfa516f52655404b7243af",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dungeon_area_id": 31010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "744fba2480ec5fdf8e98bb4a877182642b52fecc8c1e11e5d798912a98a7853e",
+      "source_table": "dungeon_area",
+      "record_key": "dungeon_area_id=31010",
+      "record_group_key": "dungeon_area|31010",
+      "field_path": "description",
+      "jp": "四季彩りし霊狐の仙境",
+      "source_sha256": "d092c73104e9c807f8745e18aa5246488a40b930109591400f4228e690b28f4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dungeon_area_id": 31010,
+        "dungeon_name": "四彩の霊峰"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f24d1d00414239b4443402d8cd60087efc388cf8b0ef9f75cf2e97302f380450",
+      "source_table": "dungeon_area",
+      "record_key": "dungeon_area_id=32001",
+      "record_group_key": "dungeon_area|32001",
+      "field_path": "dungeon_name",
+      "jp": "スペシャルダンジョン",
+      "source_sha256": "8a2a42440c10a213eb164ce9a212f973f7b96592901c21086c535eeee9b3d5f4",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dungeon_area_id": 32001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84bc3b4e872eaaedb87a1cc290488a3edf87ecf13f96c01d14822f15c817adb4",
+      "source_table": "dungeon_area",
+      "record_key": "dungeon_area_id=32001",
+      "record_group_key": "dungeon_area|32001",
+      "field_path": "description",
+      "jp": "期間限定ダンジョンの踏破に挑戦",
+      "source_sha256": "2b011e01786d2eadc9ca612bd7d858defbfb8bc24e7223e91bef82b168216994",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "dungeon_area_id": 32001,
+        "dungeon_name": "スペシャルダンジョン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68f3ef89c4a78c5eae55ab17137d040b23f0734cb7d1fda1da0f36038696ded7",
+      "source_table": "secret_dungeon_emblem_mission",
+      "record_key": "mission_id=3200101",
+      "record_group_key": "secret_dungeon_emblem_mission|3200101",
+      "field_path": "mission_description",
+      "jp": "スペシャルダンジョンを1回登頂しよう",
+      "source_sha256": "da784d701495495d03b422c6f8356efd6aa614e7ceed7ae8dfaf4da8ff9041dd",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 3200101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "08aab44289f0c72045cb52b91796c880232433e1ea6550c968ae9e879d688a5a",
+      "source_table": "secret_dungeon_emblem_mission",
+      "record_key": "mission_id=3200102",
+      "record_group_key": "secret_dungeon_emblem_mission|3200102",
+      "field_path": "mission_description",
+      "jp": "スペシャルダンジョンを2回登頂しよう",
+      "source_sha256": "56f6ab47f867a6d2bfaa12b67cad69e1bfaa8d18ec59724a14ca880e1593f252",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 3200102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "706d988ff57d674a6e1a411a6eb18324c7e0e0c713aea470f6f8aa44763b1b61",
+      "source_table": "secret_dungeon_emblem_mission",
+      "record_key": "mission_id=3200103",
+      "record_group_key": "secret_dungeon_emblem_mission|3200103",
+      "field_path": "mission_description",
+      "jp": "スペシャルダンジョンを3回登頂しよう",
+      "source_sha256": "d8e25b7f8ac4baad810e5d129465c4092783130935584f6d1e4799ee81797a49",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 3200103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d9b793678d8395acf69597f4eb5acfa4e88007372aa0c297175e748d4cc897e",
+      "source_table": "secret_dungeon_emblem_mission",
+      "record_key": "mission_id=3200104",
+      "record_group_key": "secret_dungeon_emblem_mission|3200104",
+      "field_path": "mission_description",
+      "jp": "スペシャルダンジョンを4回登頂しよう",
+      "source_sha256": "ce2600314057629fdbd2f0234238eec2c16ed2980d57ba8bc1f6c06e21658311",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 3200104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef52134c3da382826b4aefbdcad2f37b212850fd31bdb994cf06c0fc9c77c9bf",
+      "source_table": "secret_dungeon_emblem_mission",
+      "record_key": "mission_id=3200105",
+      "record_group_key": "secret_dungeon_emblem_mission|3200105",
+      "field_path": "mission_description",
+      "jp": "スペシャルダンジョンを5回登頂しよう",
+      "source_sha256": "3b9319a9a53b729dd80b17a504e0e07d92e6d0fca002a0bef737a6bde6d0961c",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 3200105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

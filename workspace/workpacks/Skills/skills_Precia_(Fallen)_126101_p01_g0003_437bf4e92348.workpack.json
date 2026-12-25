@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Precia_(Fallen)_126101_p01_g0003_437bf4e92348",
+  "generation_id": "g0003",
+  "binding_sha256": "437bf4e92348abef5550ad393019abc678fe4ba9e399cfdea2695d4808774fb6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 126101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "dcfba7e7cc84d5644c94d59f7a808d923b846db26cbe9a67d374be7038b29f5c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1261001",
+      "record_group_key": "skill_data|skill_id=1261001",
+      "field_path": "name",
+      "jp": "シャドウ・スプリット -破杖-",
+      "source_sha256": "12102fc05e3308d0d9867bccedbddd1ae23a656c0145d428659445edb4f08a75",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1261001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "プレシア（フォールン）",
+        "unit_name_en": "Precia (Fallen)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35af6b2704626b02800b577b6ff244a16e2059735d5f5824dc36202ddd1cd4af",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1261001",
+      "record_group_key": "skill_data|skill_id=1261001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分を中心とした範囲内の味方の物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。範囲内の味方の数に応じて、味方への効果量が増加する。このスキルのダメージは物理・魔法攻撃力の値を合わせ、クリティカルは物理・魔法クリティカルの値を合わせる。",
+      "source_sha256": "c880285f2454d55f24d02ac4d53d8c5754b9d7e1aa8ff8987b8b0f90cd509f07",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1261001,
+        "name": "シャドウ・スプリット -破杖-",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "プレシア（フォールン）",
+        "unit_name_en": "Precia (Fallen)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b51e09880f0cca4f6baf8ef502a0145d52f1ab4843e5b19db869d44f316b402",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1261002",
+      "record_group_key": "skill_data|skill_id=1261002",
+      "field_path": "name",
+      "jp": "シュバイン・クラプフェン",
+      "source_sha256": "d4d4e841284b0492c70153eb39aefba54a58f9785c1ec5475162e5cb11b18a61",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1261002,
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "unit_name_jp": "プレシア（フォールン）",
+        "unit_name_en": "Precia (Fallen)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c15617a141ab63e99a597520f5edf7e6e49e216778443581f0e930e52f225b0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1261002",
+      "record_group_key": "skill_data|skill_id=1261002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、受けるクリティカルダメージを小アップさせ、その敵を中心とした範囲内の敵を束縛する。このスキルのダメージは物理・魔法攻撃力の値を合わせ、クリティカルは物理・魔法クリティカルの値を合わせる。",
+      "source_sha256": "6d20dcd9f1a0f607d317e4edd0b01df88324af200d9a14e15bf6313ec85acb9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1261002,
+        "name": "シュバイン・クラプフェン",
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "skill_area_width": 0,
+        "unit_name_jp": "プレシア（フォールン）",
+        "unit_name_en": "Precia (Fallen)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "08c5c73df999579a08810ff7b24f5dacbecc132fcb6ca1f649322950ffae2194",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1261003",
+      "record_group_key": "skill_data|skill_id=1261003",
+      "field_path": "name",
+      "jp": "おいしいおいのり",
+      "source_sha256": "7bff57f1f8ee97453bdbf19a689ca1f2938d8ebbf1f35319847d3991ce0f853a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1261003,
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "unit_name_jp": "プレシア（フォールン）",
+        "unit_name_en": "Precia (Fallen)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "93a70b4306fd643cf51d494a230a450682cc1316c9429ce4252443f2e282915a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1261003",
+      "record_group_key": "skill_data|skill_id=1261003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理クリティカルを中アップ、ＨＰを中回復、ＴＰを小回復させる。目の前の敵１キャラの受けるクリティカルダメージを小アップさせる。範囲内の味方の数に応じて、物理クリティカルのアップ量が増加する。このスキルのＨＰ回復量は、物理・魔法攻撃力の値を合わせる。",
+      "source_sha256": "03a3d4f04a58ff9f2b17ed2817849091adba08772edf1e8c977f5ea49ba161c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1261003,
+        "name": "おいしいおいのり",
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "skill_area_width": 0,
+        "unit_name_jp": "プレシア（フォールン）",
+        "unit_name_en": "Precia (Fallen)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cfe2672833f8f3f8ce70200b07182015e0b55aa18ac098a2ca394ac8094b44df",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1261012",
+      "record_group_key": "skill_data|skill_id=1261012",
+      "field_path": "name",
+      "jp": "シュバイン・クラプフェン+",
+      "source_sha256": "d84966d95bf3da7b24d30ef6ab12908d24fe48aac1af356d0eb1a9775af1c90e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1261012,
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "unit_name_jp": "プレシア（フォールン）",
+        "unit_name_en": "Precia (Fallen)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5dda934c43bbe43b97c6bc763f3acf8506e74ed4917eab22bfa2f3d52a23673a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1261012",
+      "record_group_key": "skill_data|skill_id=1261012",
+      "field_path": "description",
+      "jp": "自分の物理・魔法攻撃力を中アップし、目の前の敵１キャラに物理大ダメージを与え、受けるクリティカルダメージを小アップさせ、その敵を中心とした範囲内の敵を束縛する。このスキルのダメージは物理・魔法攻撃力の値を合わせ、クリティカルは物理・魔法クリティカルの値を合わせる。",
+      "source_sha256": "e596d20093e67fc80e3f2b0643bc381216afd8b645d1a27abded47ebba8ff2b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1261012,
+        "name": "シュバイン・クラプフェン+",
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "skill_area_width": 0,
+        "unit_name_jp": "プレシア（フォールン）",
+        "unit_name_en": "Precia (Fallen)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1413d3e8705df9c7c39d5b1fa29652e09aee58dff9437b14772f4537f8c558ae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1261501",
+      "record_group_key": "skill_data|skill_id=1261501",
+      "field_path": "name",
+      "jp": "フォールンモード（P）",
+      "source_sha256": "9b00d945895f9528922cfda43ab1c79ed791c472f97329155e86fd149b53933c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1261501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "プレシア（フォールン）",
+        "unit_name_en": "Precia (Fallen)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50a4a08fe07a2bbacef34828dcee8a349eaae95296a33bdece49e8bbe52432aa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1261511",
+      "record_group_key": "skill_data|skill_id=1261511",
+      "field_path": "name",
+      "jp": "フォールンモード（P）+",
+      "source_sha256": "ea4de7ee179afb104e17b6d98964dd2fe150bc6a604bfe015f9fba5c770bdd1d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1261511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "プレシア（フォールン）",
+        "unit_name_en": "Precia (Fallen)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

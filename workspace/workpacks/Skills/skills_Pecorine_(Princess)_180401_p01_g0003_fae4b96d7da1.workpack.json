@@ -1,0 +1,143 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Pecorine_(Princess)_180401_p01_g0003_fae4b96d7da1",
+  "generation_id": "g0003",
+  "binding_sha256": "fae4b96d7da1063ef3049745640e2392ed3841f0078f8b6dda7324978476b3cb",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 180401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "3446009800f231150f5f90d64f7a5918863d93e4cf7b2d2f6894a20d113e0fa8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1804001",
+      "record_group_key": "skill_data|skill_id=1804001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。自分のＨＰが高いほど、ダメージが増加する。ＨＰが50%未満の場合、さらに自分に【騎士の加護】を付与する。【騎士の加護】付与中にＨＰが０になると、倒れずに【騎士の加護】を消費してＨＰを中回復する。",
+      "source_sha256": "5be2b866ec2f0da4cd9d527296914b656e63a03b2921aa19f1ce44fc42f2fe60",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1804001,
+        "name": "超全力全開☆プリンセスストライク",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（プリンセス）",
+        "unit_name_en": "Pecorine (Princess)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Ultimate Princess Strike"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a448824d7faef96b5751203d54b677ce307732afd2b035a85d393a80bcfcec15",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1804002",
+      "record_group_key": "skill_data|skill_id=1804002",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップする。自分のＨＰが高いほど攻撃力のアップ量が増加する。ＨＰが50%未満の場合、さらに自分に物理/魔法吸収バリアを展開する。",
+      "source_sha256": "cdb2cd974dc3227fba553e8dcc5050a47a4eba15c39f0e6264c70e68deb7997b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1804002,
+        "name": "オニギリタイム",
+        "skill_type": 0,
+        "skill_cast_time": 0.92,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（プリンセス）",
+        "unit_name_en": "Pecorine (Princess)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Rice Ball Time"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b58c9988cbeab3d5232b561547d8e1b0b8689a9c2c4fa94fb230146708752309",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1804003",
+      "record_group_key": "skill_data|skill_id=1804003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与える。自分のＨＰが高いほど、ダメージが増加する。ＨＰが50%以上の場合、与えたダメージに応じて自分の物理攻撃力が増加し、そうでない場合、与えたダメージに応じて自分のＨＰを回復する。",
+      "source_sha256": "712cda56e93f8ab775babf3ab79e2f8f2ade69c52e1936322cddeb1128aa8ce4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1804003,
+        "name": "ロイヤルスラッシュ",
+        "skill_type": 1,
+        "skill_cast_time": 0.62,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（プリンセス）",
+        "unit_name_en": "Pecorine (Princess)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Royal Slash"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b403f3bb5bf1f34dbe110e5aa180871f681fb9664f9d89e67080834e6631cfe",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1804012",
+      "record_group_key": "skill_data|skill_id=1804012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップし、継続ＨＰ回復状態を付与する。自分のＨＰが高いほど、攻撃力のアップ量が増加する。ＨＰが50%未満の場合、さらに自分に物理/魔法吸収バリアを展開する。",
+      "source_sha256": "bf874a48d8d3b60784f3ec2896191eed7ab17d17584a7814fb6a42bfd015655b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1804012,
+        "name": "オニギリタイム+",
+        "skill_type": 0,
+        "skill_cast_time": 0.46,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（プリンセス）",
+        "unit_name_en": "Pecorine (Princess)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

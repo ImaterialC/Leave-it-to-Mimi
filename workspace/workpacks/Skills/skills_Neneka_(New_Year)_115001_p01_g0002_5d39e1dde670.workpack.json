@@ -1,0 +1,314 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Neneka_(New_Year)_115001_p01_g0002_5d39e1dde670",
+  "generation_id": "g0002",
+  "binding_sha256": "5d39e1dde670db2d1115da373eeb2d9da79eabd0c303bee3de1046f3d6ffd3fb",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 115001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "be032cec46f02c767e1da0720d7fcb4b42cc5c12ac85bd6ad387c4d74dfda290",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1150001",
+      "record_group_key": "skill_data|skill_id=1150001",
+      "field_path": "name",
+      "jp": "ニューイヤープリズム",
+      "source_sha256": "e0b50d968fec888a26d4cd24991fc4bc76fae10d9b4d7e4f732e099e73b0b5cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1150001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネネカ（ニューイヤー）",
+        "unit_name_en": "Neneka (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "caf64c613fbc4fab71239fe8c3e66db990724e809a5d3a73c4388177f8604e04",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1150001",
+      "record_group_key": "skill_data|skill_id=1150001",
+      "field_path": "description",
+      "jp": "魔法攻撃を行う味方の魔法攻撃力を大アップ、魔法クリティカルと魔法クリティカルダメージとＴＰ上昇を小アップさせる。自分の魔法攻撃力に応じて、魔法攻撃力と魔法クリティカルのアップ量が増加する。",
+      "source_sha256": "087e48cc3dba2812ef5d8d53046cdd1bf321454cade2eff5b36a677d9ea81bee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1150001,
+        "name": "ニューイヤープリズム",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（ニューイヤー）",
+        "unit_name_en": "Neneka (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be6b6d9c13b972cb85fb0a1422b3353d34432330457ef1eec4c73c4d1d8785b5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1150002",
+      "record_group_key": "skill_data|skill_id=1150002",
+      "field_path": "name",
+      "jp": "フラワーブレッシング",
+      "source_sha256": "463b68662c76fffc00bd78c68e492a203c402eff5bd328caa5b66e01cfff20b5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1150002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ネネカ（ニューイヤー）",
+        "unit_name_en": "Neneka (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27421670d67ec779a1048f61f349f17c2d8465644b32cb345e0dff935f827b97",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1150002",
+      "record_group_key": "skill_data|skill_id=1150002",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い味方の魔法攻撃力と魔法クリティカルを大アップ、魔法クリティカルダメージを小アップ、ＴＰを小回復させる。",
+      "source_sha256": "7436e98ef14d584fa53b9a5d3d45dc1abcbd2b4d580b1bda81807346ce097de7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1150002,
+        "name": "フラワーブレッシング",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（ニューイヤー）",
+        "unit_name_en": "Neneka (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dcdc15afa6ecd39272b8b0561795214bdd406e745c79277b38a514737246d83c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1150003",
+      "record_group_key": "skill_data|skill_id=1150003",
+      "field_path": "name",
+      "jp": "サンライズヒール",
+      "source_sha256": "c9b523944ba815109683f0441e24820b07392ed6a0c4b95ede93e0146f20c002",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1150003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ネネカ（ニューイヤー）",
+        "unit_name_en": "Neneka (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "badaba3a02e90005ce793de766c6b544ef20d3d2f3a444c3f536b61bdb90829b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1150003",
+      "record_group_key": "skill_data|skill_id=1150003",
+      "field_path": "description",
+      "jp": "最もＨＰが低い味方のＨＰを小回復、魔法攻撃力を中アップさせる。",
+      "source_sha256": "a44bbb5f67906388cd9c051c71c9b4ef51d1c006448c2db6959c9011db966c62",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1150003,
+        "name": "サンライズヒール",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（ニューイヤー）",
+        "unit_name_en": "Neneka (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a82f1084439c85659d1e9add27e3ed947c194bf01f17afb3a8c516c5cadf387c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1150012",
+      "record_group_key": "skill_data|skill_id=1150012",
+      "field_path": "name",
+      "jp": "フラワーブレッシング+",
+      "source_sha256": "81846b05752dfac366b1b7c82d8e772889c6672c33c424589668d51487e5e007",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1150012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ネネカ（ニューイヤー）",
+        "unit_name_en": "Neneka (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "edc2328312f0b6c4baa3e6b54111e20976ac707395b8f4168a4cdcfdb42fe14d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1150012",
+      "record_group_key": "skill_data|skill_id=1150012",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い味方の魔法攻撃力と魔法クリティカルを大アップ、魔法クリティカルダメージを小アップ、ＴＰを小回復させる。自分の魔法攻撃力に応じて、魔法攻撃力と魔法クリティカルのアップ量が最大４倍、魔法クリティカルダメージのアップ量が最大２倍まで増加する。",
+      "source_sha256": "6c962f7de802cd0b7d6439140f0672c324ee10f9e109fced538af5eefb3dbf03",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1150012,
+        "name": "フラワーブレッシング+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（ニューイヤー）",
+        "unit_name_en": "Neneka (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c2cfbc9e464a8f6e7e2d5bf07716024d8890ed822aca0e4d2e75f1e6b9ad13d2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1150212",
+      "record_group_key": "skill_data|skill_id=1150212",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い味方の魔法攻撃力と魔法クリティカルを大アップ、魔法クリティカルダメージを小アップ、ＴＰを小回復させる。自分の魔法攻撃力に応じて、魔法攻撃力と魔法クリティカルと魔法クリティカルダメージのアップ量が増加する。",
+      "source_sha256": "75148013e866fb3208fab60630b49656859e30e55bfcd6c557a1685ac381f710",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1150212,
+        "name": "フラワーブレッシング+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（ニューイヤー）",
+        "unit_name_en": "Neneka (New Year)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "74756204e051a90618bc09645e58f7212a57cf9a6eaf62153f675bfaac5c117d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1150501",
+      "record_group_key": "skill_data|skill_id=1150501",
+      "field_path": "name",
+      "jp": "ブランニューイリュージョン",
+      "source_sha256": "1a703267e98567c7c43c776a63b941eef7625c84f8aae2d25514d4801713bb9d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1150501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネネカ（ニューイヤー）",
+        "unit_name_en": "Neneka (New Year)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9f3911a6afa84fef1b8d92922616bdf6ff7669c80b069906a0527206be0e2bc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1150511",
+      "record_group_key": "skill_data|skill_id=1150511",
+      "field_path": "name",
+      "jp": "ブランニューイリュージョン+",
+      "source_sha256": "b2e43de9d8d6054cb4c88d05fd6b264ed4c8e1be035a12027fb977c044c89e94",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1150511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネネカ（ニューイヤー）",
+        "unit_name_en": "Neneka (New Year)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

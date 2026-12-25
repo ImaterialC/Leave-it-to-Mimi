@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Saren_(New_Year)_133501_p01_g0003_f35717e07fc8",
+  "generation_id": "g0003",
+  "binding_sha256": "f35717e07fc83c7eada85ae861d02814975facb8e97bd00d46e47079e229c679",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 133501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "9823c9150c5decc230f4f93c83f3c84f64398725737c11136f6e55ec96002032",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133351",
+      "record_group_key": "unique_equipment_data|equipment_id=133351",
+      "field_path": "equipment_name",
+      "jp": "救護院長の新春晴れ着",
+      "source_sha256": "29b2dbe20b3fc2f486b8d5b2d4e60c2e1593c7c584ff863e001c39d554f78867",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133351,
+        "unit_name_jp": "サレン（ニューイヤー）",
+        "unit_name_en": "Saren (New Year)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a29bf29128b3132198c3170a1db26003ff0aa6c24aee0b17683579bae89b319",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133351",
+      "record_group_key": "unique_equipment_data|equipment_id=133351",
+      "field_path": "description",
+      "jp": "正月用にサレンが用意した晴れ着。\n大切な人と新春を祝いたいと願って\n仕立てたが、正月以外でも時々出し\nては眺めているお気に入りの一着。",
+      "source_sha256": "33c467c17ee2749c3a3474ff097087299b7ba9b2e927197970dd6b9ce51418ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133351,
+        "equipment_name": "救護院長の新春晴れ着",
+        "unit_name_jp": "サレン（ニューイヤー）",
+        "unit_name_en": "Saren (New Year)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

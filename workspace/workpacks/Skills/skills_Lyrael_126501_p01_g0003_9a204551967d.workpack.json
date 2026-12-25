@@ -1,0 +1,265 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Lyrael_126501_p01_g0003_9a204551967d",
+  "generation_id": "g0003",
+  "binding_sha256": "9a204551967d8b240a95801d1cb57f3afc80595f1903598f9450a89b8819ea4b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 126501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "7b5a8ee24f06aa35eb74f344703d1c93c09286ed787ba201d25eb123db3afa78",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1265001",
+      "record_group_key": "skill_data|skill_id=1265001",
+      "field_path": "name",
+      "jp": "白雷夜天",
+      "source_sha256": "b09c604d5fca5802bbf669bda7301ed8127f2558660afee73f75be73451a93a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1265001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ライラエル",
+        "unit_name_en": "Lyrael",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d2b190714fcd4127a7f252b0268c6a4cb14b0039a8084689d6e897f154af376",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1265001",
+      "record_group_key": "skill_data|skill_id=1265001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を小ダウンさせる。【界雷】中、ダメージが増加する。",
+      "source_sha256": "5e06077b08609b2e57c2602abfe8c76b45e937f8f18a827839161cc6326f482b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1265001,
+        "name": "白雷夜天",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル",
+        "unit_name_en": "Lyrael",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "644b5b94467cf94def984ebf29b1f8596ae4a7a24d4b2d31a26cce6593e5c7a8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1265002",
+      "record_group_key": "skill_data|skill_id=1265002",
+      "field_path": "name",
+      "jp": "霹靂の調べ",
+      "source_sha256": "5f4498766004c0d8fd2759c5481041d7561eda873a9ed7d7c6f100a85f2697ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1265002,
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "unit_name_jp": "ライラエル",
+        "unit_name_en": "Lyrael",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e31e5df195d7bb89e1148ec472efad24d0083909e95968bf3b86588eab0cb512",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1265002",
+      "record_group_key": "skill_data|skill_id=1265002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力を大アップさせる。目の前の敵１キャラに魔法中ダメージを与え、魔法防御力を小ダウンさせる。【界雷】中、魔法攻撃力のアップ量とダメージが増加する。",
+      "source_sha256": "e88b0445ae8923dc8b62fbe85be27d2a18a25915feb8bab58a8b4552699a4d32",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1265002,
+        "name": "霹靂の調べ",
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル",
+        "unit_name_en": "Lyrael",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e138e457235296592018b09c8110900a3351c55844eba6ad0917aa0369d205f0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1265003",
+      "record_group_key": "skill_data|skill_id=1265003",
+      "field_path": "name",
+      "jp": "震霆の聖奏",
+      "source_sha256": "053a457a2d88dd057ced014f0197401d88f3e9c6bedce42be40c2d7383ac773d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1265003,
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "unit_name_jp": "ライラエル",
+        "unit_name_en": "Lyrael",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5b258e028bf304673f7129fb23c9ed0a2950b93d79a361d1a823f45a99223353",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1265003",
+      "record_group_key": "skill_data|skill_id=1265003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力を大アップ、魔法クリティカルダメージを小アップさせる。【界雷】中、効果量が増加する。",
+      "source_sha256": "a6219e347ae054ca2a451fbe6d0713f1f15bb9477e439f95b675318336621ea8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1265003,
+        "name": "震霆の聖奏",
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル",
+        "unit_name_en": "Lyrael",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b42c35c959bf5a8da887e148efdeda865e48df400f0def40980b7e58e8b2046",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1265101",
+      "record_group_key": "skill_data|skill_id=1265101",
+      "field_path": "description",
+      "jp": "環境効果【界雷】を発動する。このスキルの効果は敵、味方に適用される。与える魔法ダメージを小アップさせ、物理攻撃を行うキャラが行動するたびに、そのキャラの最大ＨＰに応じて最大99999の割合ダメージを与える。",
+      "source_sha256": "6723345377af2b5263befcc27dfe55436c0f637c88e24d1b4a3dc69b481c8aa0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1265101,
+        "name": "界雷",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル",
+        "unit_name_en": "Lyrael",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28abb5857ca1cba69525436b1db9b40790118666a8982cf37ffb994867d8ecb4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1265501",
+      "record_group_key": "skill_data|skill_id=1265501",
+      "field_path": "name",
+      "jp": "傲慢なる雷",
+      "source_sha256": "61be8652674da468336ea9d25bd641e323c15d297808a853f56d604476db1bf0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1265501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ライラエル",
+        "unit_name_en": "Lyrael",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "59887cb19e454a940845e2b91f0eb3a36e7f97c70a5b36dfeaf10a34d6c055e1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1265511",
+      "record_group_key": "skill_data|skill_id=1265511",
+      "field_path": "name",
+      "jp": "傲慢なる雷+",
+      "source_sha256": "82b87a5c2160c85a60c8707150b18ca762843052e1a615afb265aba571f5d118",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1265511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ライラエル",
+        "unit_name_en": "Lyrael",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

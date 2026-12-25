@@ -1,0 +1,192 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kyouka_(Halloween)_111101_p01_g0002_25720225861a",
+  "generation_id": "g0002",
+  "binding_sha256": "25720225861a3fcfc4d4557c1028d173e851326bfb8ee0624d76f996c12af0fc",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 111101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "db0818bd1c66bb3d293a9001bda3300d512b5b3045e4c5eb80a8e4e1eddc0974",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1111001",
+      "record_group_key": "skill_data|skill_id=1111001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの魔法防御力を中ダウンさせ、味方全体の魔法攻撃力を特大アップさせる。",
+      "source_sha256": "321ce7f115e7006463e91436a291551d2bef33535007d56e6195cbb6de3054aa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1111001,
+        "name": "ハロウィンブルームダンス",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ（ハロウィン）",
+        "unit_name_en": "Kyouka (Halloween)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Halloween Bloom Dance"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9cb6c9b2974a83a4e89b19ac3733335cdd9ec77f1f70592fc71d4a6ffdd35772",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1111002",
+      "record_group_key": "skill_data|skill_id=1111002",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い味方の魔法攻撃力を中アップさせる。自分の魔法攻撃力に応じて、効果量が増加する。",
+      "source_sha256": "6173c0a432014df24a37bd7d9640539437ef863414c859b5ea31c0e08ff2daaa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1111002,
+        "name": "マジカルトリック",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ（ハロウィン）",
+        "unit_name_en": "Kyouka (Halloween)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Magical Trick"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8bb336a391b9a5868de5dd40f4fee8fd5788e173dec6d40b83daee042cf934a8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1111012",
+      "record_group_key": "skill_data|skill_id=1111012",
+      "field_path": "name",
+      "jp": "マジカルトリック+",
+      "source_sha256": "4b4830feb7376714547c68f8367a46462749fe6dbe7e5acdf7b9d2a77c531193",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1111012,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "キョウカ（ハロウィン）",
+        "unit_name_en": "Kyouka (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Magical Trick"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "520037a45edc641f417d10a77461c15220454fa400ce141c278735eb6fe6bd61",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1111012",
+      "record_group_key": "skill_data|skill_id=1111012",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い味方の魔法攻撃力を大アップさせる。自分の魔法攻撃力に応じて、効果量が増加する。",
+      "source_sha256": "26363b08499752fe518c7a4b03afd49e0e12c3f15a3c04440c59d727f17c137d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1111012,
+        "name": "マジカルトリック+",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ（ハロウィン）",
+        "unit_name_en": "Kyouka (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65d593d90fd2b960eb46077f9b44f79371a8298eee9305670677bd7b0014dcb9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1111013",
+      "record_group_key": "skill_data|skill_id=1111013",
+      "field_path": "name",
+      "jp": "マジカルトリート+",
+      "source_sha256": "c7f7ca97ebdee97d49353630b7b6e29d968d11ebcb043de34c3ce49450176564",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1111013,
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "unit_name_jp": "キョウカ（ハロウィン）",
+        "unit_name_en": "Kyouka (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Magical Treat"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a04544c2ebd18802ad24298e145f327372f8b8a5b6ae513671ef0fb5c26c82d8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1111013",
+      "record_group_key": "skill_data|skill_id=1111013",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を大アップ、魔法クリティカルを中アップ、魔法クリティカルダメージを小アップ、行動速度を大アップさせる。",
+      "source_sha256": "c7a185d56118bf386827ce44343a3217a98253f191d8fc9e223257781792c5c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1111013,
+        "name": "マジカルトリート+",
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ（ハロウィン）",
+        "unit_name_en": "Kyouka (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

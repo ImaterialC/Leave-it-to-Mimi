@@ -1,0 +1,317 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Pecorine_(New_Year)_111801_p01_g0002_d1cf7be63084",
+  "generation_id": "g0002",
+  "binding_sha256": "d1cf7be63084a8ef33f8938805074d9c6be627c447fed5283c76ee06ec6dddd5",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 111801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "55b81e5efcc654b49dc1083198dd54001a26457eba2d31df79d48c51f8360191",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118001",
+      "record_group_key": "skill_data|skill_id=1118001",
+      "field_path": "name",
+      "jp": "ニューイヤーストライク",
+      "source_sha256": "a05a9776a8bca8c1d7b5aa5cff34cc4b0ce6d5f404f1f60658db3b4a4abbc65f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "67e4f90ecf58192169ba0991ecfd7d4259496a30c4781ae537c8a81b3bd003fe",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118001",
+      "record_group_key": "skill_data|skill_id=1118001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。自分のＨＰが80％以上の場合、さらに追加で物理大ダメ―ジを与える。自分のＨＰが90％以上の場合、さらに味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。自分のＨＰが最大の場合、さらに味方全体の物理クリティカルダメージを小アップさせる。自分のＨＰ割合が高いほど、ダメージ倍率が最大２倍まで増加する。",
+      "source_sha256": "fbac44846a06d5c98d75a3cf47fc59c1aaa2e953ed36e8f27f6960f8680ae552",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118001,
+        "name": "ニューイヤーストライク",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76503d7ccf8f29628a1b43ad431847b76e0c425e7f4d112dd79213c602311c0d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118002",
+      "record_group_key": "skill_data|skill_id=1118002",
+      "field_path": "name",
+      "jp": "ダイフクタイム",
+      "source_sha256": "6b9074f676e4376824473cc71f7cc0d988b2f5e8dd0df71ed2d25de18498c85b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118002,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "766df3c835f0d9776d0214853360cda9264111d266ae63d5cde3b1a8a43242b7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118002",
+      "record_group_key": "skill_data|skill_id=1118002",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を小アップする。自分のＨＰが80％以上の場合、さらに味方全体の物理攻撃力を中アップさせる。自分のＨＰが高いほど、効果量が増加する。",
+      "source_sha256": "dd3316134feee3deb84e7e8a061267ed90eb3f97ee2ddf1575927c5fdc207128",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118002,
+        "name": "ダイフクタイム",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3821b82675fbda507c0c63ccd3a4486f6cf1ca378c186e03230622666317e9e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118003",
+      "record_group_key": "skill_data|skill_id=1118003",
+      "field_path": "name",
+      "jp": "ライジングサン",
+      "source_sha256": "00d3e4beb06ec4f164c1cfbaf168285f50a8e0a441dbcad3290b6d80e1efca8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118003,
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7750ecbeacdf82bee8eb447bb886ff914bb2ba574549012e0ee922ac2f7d12d9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118003",
+      "record_group_key": "skill_data|skill_id=1118003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。自分のＨＰが80％以上の場合、さらに物理防御力を小ダウンさせる。自分のＨＰが高いほど、ダメージが増加する。",
+      "source_sha256": "25171eaa94035b66eb00adc34da472b94b28094a0a6b64e550116e86193690a9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118003,
+        "name": "ライジングサン",
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1071546ae54e4b41a0b4b5ec02611fe65fd8c95f60af5781aeab7f5b4323fb9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118012",
+      "record_group_key": "skill_data|skill_id=1118012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップする。自分のＨＰが80％以上の場合、さらに味方全体の物理攻撃力を大アップさせる。自分のＨＰが90％以上の場合、さらに自分のＴＰを大回復する。自分のＨＰが最大の場合、さらに追加で自分のＴＰを大回復する。自分のＨＰ割合が高いほど、物理攻撃力のアップ量が最大２倍まで増加する。",
+      "source_sha256": "6e075da0d4242999babfba232bc3695cb863cd547f720e49f3dfda7ea247e90d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118012,
+        "name": "ダイフクタイム+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ebeb8ffbc82a72aace36fdfbfa5b87626f6fea6cdb7dec9bc24dd07a295bbdd5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118013",
+      "record_group_key": "skill_data|skill_id=1118013",
+      "field_path": "name",
+      "jp": "ライジングサン+",
+      "source_sha256": "45df3f634d88fb84757dadc55d60acf32fc40c600688360bc389412d762d0b05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118013,
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4578b3de658a68ecc694df9af44775526278fcf9fb5a37675ee8d766348d1264",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118013",
+      "record_group_key": "skill_data|skill_id=1118013",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。自分のＨＰが80％以上の場合、さらに物理防御力を小ダウンさせる。自分のＨＰが90％以上の場合、さらに受けるクリティカルダメージを小アップさせる。自分のＨＰが最大の場合、さらに味方全体のＴＰを小回復させる。自分のＨＰ割合が高いほど、ダメージ倍率が最大２倍まで増加する。",
+      "source_sha256": "7b918b246c16f6c6f51651c74ac0684595e12dc633840432af1ce183eb87fc92",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118013,
+        "name": "ライジングサン+",
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ac712a69333c33ab73893ab833c095c3279862cbb2728506bd0c7c2b4248f8e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118501",
+      "record_group_key": "skill_data|skill_id=1118501",
+      "field_path": "name",
+      "jp": "新春美食パワー",
+      "source_sha256": "b6e911fb3fb1d39aed3af300ffb836debafe4e8c86429d75c4b023c10a470c5b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b82e6c478779a8a46d88ad6eae4decbea89e9d6df2c846712cfa40209bc72b97",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118511",
+      "record_group_key": "skill_data|skill_id=1118511",
+      "field_path": "name",
+      "jp": "新春美食パワー+",
+      "source_sha256": "dcc476c3dbc6e5d1e416aceca4e33146a9152cb6662b903818a2a5dc11674b73",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

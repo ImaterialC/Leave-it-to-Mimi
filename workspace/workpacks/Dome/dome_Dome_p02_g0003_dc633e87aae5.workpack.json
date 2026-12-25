@@ -1,0 +1,480 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dome_Dome_p02_g0003_dc633e87aae5",
+  "generation_id": "g0003",
+  "binding_sha256": "dc633e87aae52d50c5f9df027d1acbaba41c15667ddb06fec4ff8475b338650b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Dome",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "974cc2c3fdcc8e263ed88bfcd235c5ada6340691054fdad832bd000dc8d8744b",
+      "source_table": "dome_battle_effect",
+      "record_key": "battle_effect_id=27",
+      "record_group_key": "dome_battle_effect|27",
+      "field_path": "effect_name",
+      "jp": "火傷確定付与",
+      "source_sha256": "648f5c3c0d64520f54c1fa19071c7340dbfda8cb69d0d1537d65837f631d9288",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "battle_effect_id": 27
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c77235bd8a1cf48e509c522f6f9eb7436a170b130c8e82bde5d9a426f5c905c",
+      "source_table": "dome_battle_effect",
+      "record_key": "battle_effect_id=27",
+      "record_group_key": "dome_battle_effect|27",
+      "field_path": "description",
+      "jp": "バトル中、「火傷」を必ず付与できる状態になる。",
+      "source_sha256": "bf533395a460abc455209a48191a304283e4425f925d411e8339d3560b902aa7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "battle_effect_id": 27,
+        "effect_name": "火傷確定付与"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "78381478cc85558b82c34fbf428fa920c2e595301167ad337c9eab71113014a2",
+      "source_table": "dome_battle_effect",
+      "record_key": "battle_effect_id=28",
+      "record_group_key": "dome_battle_effect|28",
+      "field_path": "effect_name",
+      "jp": "呪い/呪詛確定付与",
+      "source_sha256": "a2df7dbbc322e5986c9ed055c6de7e94ef39c5326bdc9894459c2a0cf61c2f70",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "battle_effect_id": 28
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "20657f4b6c28176cf38bc1d39b49ed7f1691823ce808fb1d9213bdd37f3d5a0a",
+      "source_table": "dome_battle_effect",
+      "record_key": "battle_effect_id=28",
+      "record_group_key": "dome_battle_effect|28",
+      "field_path": "description",
+      "jp": "バトル中、「呪い」「呪詛」を必ず付与できる状態になる。",
+      "source_sha256": "27fc8f89751193003b69c95ab45dd48b78a33bc889d143eac8d2554170f796e1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "battle_effect_id": 28,
+        "effect_name": "呪い/呪詛確定付与"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "435b0c8ff8bee01b43e55754259bd4a941df00e55ca1dc6ea514de724d616539",
+      "source_table": "dome_battle_effect",
+      "record_key": "battle_effect_id=29",
+      "record_group_key": "dome_battle_effect|29",
+      "field_path": "effect_name",
+      "jp": "誘惑確定付与",
+      "source_sha256": "e72bae79442ed2c2bbad658be916958514cb54903014adc8fcddf1f9ee23619c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "battle_effect_id": 29
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e8ed8f92785fa1d968529d49bd956dcc36c8b5e141a76467626c533cc78aeda0",
+      "source_table": "dome_battle_effect",
+      "record_key": "battle_effect_id=29",
+      "record_group_key": "dome_battle_effect|29",
+      "field_path": "description",
+      "jp": "バトル中、「誘惑」を必ず付与できる状態になる。",
+      "source_sha256": "00d95ccc20b14806370e5570be53452316fca25339d34fb09d48e45e2a32a91e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "battle_effect_id": 29,
+        "effect_name": "誘惑確定付与"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7492017e4c60cef87cd498bf3cf68c9582b9dac83c7ee0ff35fe4ac59666b7d8",
+      "source_table": "dome_battle_effect",
+      "record_key": "battle_effect_id=30",
+      "record_group_key": "dome_battle_effect|30",
+      "field_path": "effect_name",
+      "jp": "混乱確定付与",
+      "source_sha256": "0850f5d7d339cf796a7c65bc86106326127224b1013cb6aa1724431df08637b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "battle_effect_id": 30
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b92bbd8e0fc0a438709ca2ffa7398e85ad3968d79e739c452954da15680ca883",
+      "source_table": "dome_battle_effect",
+      "record_key": "battle_effect_id=30",
+      "record_group_key": "dome_battle_effect|30",
+      "field_path": "description",
+      "jp": "バトル中、「混乱」を必ず付与できる状態になる。",
+      "source_sha256": "977add6984d510cb534efb62042fdd8fd6d59ea67c37517c519196f28c7af96f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "battle_effect_id": 30,
+        "effect_name": "混乱確定付与"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d57757ea76737aeb3ac831a1b5ba838794d9c9ae05bab48ab609211b9ae7e1f9",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100101",
+      "record_group_key": "dome_quest_challenge_data|100101",
+      "field_path": "description",
+      "jp": "戦闘不能になったキャラが0人以下で勝利",
+      "source_sha256": "3c0d74756edf824fe412519526fdc02beb1bafb58e69cbd41a87e19aa90cbafb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3bd4c24a71d17de6c276d70993aac68e3836bed5f44902adfd6a34671e8009b2",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100102",
+      "record_group_key": "dome_quest_challenge_data|100102",
+      "field_path": "description",
+      "jp": "戦闘不能になったキャラが1人以下で勝利",
+      "source_sha256": "233e69686b2c98db7331fe4ab4d279df948f805c8a58864bfab0cc711fca164a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "924c7f1bd2a7c242f49a62c041330619faa4220f186c338c4448e9a2c54ed2e3",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100103",
+      "record_group_key": "dome_quest_challenge_data|100103",
+      "field_path": "description",
+      "jp": "戦闘不能になったキャラが2人以下で勝利",
+      "source_sha256": "8b2b933353c9902183a97d7d0991df5c655573321ce90aa8ac20a0595bb1282e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d0056239a9549f3251de8db8735f79703ba9647b6847bdf04e2e548e78e67988",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100201",
+      "record_group_key": "dome_quest_challenge_data|100201",
+      "field_path": "description",
+      "jp": "バトルの残り時間が1:15以上で勝利",
+      "source_sha256": "fc6d6a01c5ce2abc115c21d9a28828d7a5123801733a162657a1e99f293a691e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "425ec67b2b6afbbc0f7f6e2a4272e13e2faaaabbd983c2f56008a4fc2edd7f49",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100202",
+      "record_group_key": "dome_quest_challenge_data|100202",
+      "field_path": "description",
+      "jp": "バトルの残り時間が1:10以上で勝利",
+      "source_sha256": "53b3a9c92b82f560122a8d748c4ddb03bc73272a12696505ea0607d33fd7f32a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09bed79e62e313b51f8b8c3e1b026c0f65c969d9bb8f3ab95d7b1b3b8480d823",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100203",
+      "record_group_key": "dome_quest_challenge_data|100203",
+      "field_path": "description",
+      "jp": "バトルの残り時間が1:00以上で勝利",
+      "source_sha256": "15e62fa4aaf33237c4352cde2adf4a2e9890d7e41a8c3ae3cb8f6db235b08317",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d2a2d43bc71550c1b75caa24b395b753f088b3dafb08f469ac54e87d4b92bade",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100204",
+      "record_group_key": "dome_quest_challenge_data|100204",
+      "field_path": "description",
+      "jp": "バトルの残り時間が0:50以上で勝利",
+      "source_sha256": "f7c564f04471c84803dba80854a049c2032a402ec041aaae6354e8f8a1648b4a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe7b9e48388253f6e0de69ca245d0021bfd9e1434a2eb8e13c59c4cc85502312",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100205",
+      "record_group_key": "dome_quest_challenge_data|100205",
+      "field_path": "description",
+      "jp": "バトルの残り時間が0:45以上で勝利",
+      "source_sha256": "97fa5dbcfd93c39a6602423fdd922544f70ba2cc8426d2292f7e15e6595655c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100205
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84f5196fc00bad2c8f99915f448543f9a55def1bcbae895268f6df5f713ca19b",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100206",
+      "record_group_key": "dome_quest_challenge_data|100206",
+      "field_path": "description",
+      "jp": "バトルの残り時間が0:40以上で勝利",
+      "source_sha256": "db66a33b4dcfb258e21b11149662273ce37921a1d8aa39202b1d144ab74d4f19",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100206
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e36dbf8741d8f4e222e5dbb08206b7d359645e3c8f5f0f0b4c726f7d4b99af4",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100207",
+      "record_group_key": "dome_quest_challenge_data|100207",
+      "field_path": "description",
+      "jp": "バトルの残り時間が0:30以上で勝利",
+      "source_sha256": "db49b4c0c7171e154247d147f60b629bff2291f8e2030cd6c12df0b6d9d04e07",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100207
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8fb75f9c7970c1ef885a1f53c0f7aeb4e9496d97880fa53ee3fa0129753e7cd2",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100301",
+      "record_group_key": "dome_quest_challenge_data|100301",
+      "field_path": "description",
+      "jp": "味方のTotal HPが100%以上で勝利",
+      "source_sha256": "bb932fb821982bc74afbfb22be0464cfc0427bba022c18bb618d49440e5dc6ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62de4c8619012bcc45117c800bbf7fc105f782f78469d7bd30ccd9ba9b2a90be",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100302",
+      "record_group_key": "dome_quest_challenge_data|100302",
+      "field_path": "description",
+      "jp": "味方のTotal HPが90%以上で勝利",
+      "source_sha256": "73815132095ac0bece5a9d2384bbf55e28b65973839d67696b3e5b5b4bcd7121",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6527c4e3aad0f6bbf510e32f16ca0cae1bc3a5f95ba22decbbc5d08bbf7a9b89",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100303",
+      "record_group_key": "dome_quest_challenge_data|100303",
+      "field_path": "description",
+      "jp": "味方のTotal HPが80%以上で勝利",
+      "source_sha256": "0e7a40af804537596a240f2db4280a06c35e6cfb7227dedeebd6552c01cd7e95",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04f127dc6fa6e5710b7414a8c5e69f4f92f15bd39eda01a053153a42dbbe3d72",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100304",
+      "record_group_key": "dome_quest_challenge_data|100304",
+      "field_path": "description",
+      "jp": "味方のTotal HPが70%以上で勝利",
+      "source_sha256": "8c7153eface3ce5d1d4863225bf4436d343b2b1cd5e5b733df7c6bacdaf6f8c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100304
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2848e46620d08a1e4db5a11cc919495a840342115200dcba0a0fb808628c242f",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100305",
+      "record_group_key": "dome_quest_challenge_data|100305",
+      "field_path": "description",
+      "jp": "味方のTotal HPが60%以上で勝利",
+      "source_sha256": "895fd317884c756ace076ca551e6dbfff13c58ad5ba22fb263ed9297883685bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100305
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04c4124fc1b6c446fe2f9f21acd41ebc8baac5d92d3fc39076d7ab92658480e9",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100306",
+      "record_group_key": "dome_quest_challenge_data|100306",
+      "field_path": "description",
+      "jp": "味方のTotal HPが50%以上で勝利",
+      "source_sha256": "c500b8bdcf4df12e16dead78af849dafe438b8697a1938387bac138bf6269d73",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100306
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9805b70540b08c60c395c718ddc300224dd3431d1c4fca408ae2a5c428591eec",
+      "source_table": "dome_quest_challenge_data",
+      "record_key": "challenge_id=100307",
+      "record_group_key": "dome_quest_challenge_data|100307",
+      "field_path": "description",
+      "jp": "味方のTotal HPが99%以上で勝利",
+      "source_sha256": "6635280b603b71e3d73dab199091ba926b8268dc479ad0a823533a1d4e4e0875",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "challenge_id": 100307
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

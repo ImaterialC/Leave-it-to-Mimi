@@ -1,0 +1,1267 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Skills_p02_g0003_db6dbd064578",
+  "generation_id": "g0003",
+  "binding_sha256": "db6dbd0645788adea4553f7d68f4766a90078d159b087c897b630ed31f5cc96e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": null,
+  "owner_scope": "SHARED",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "9b968efc26036aa1c8d126c2e0593cb093fa5b37e1e4fbe242e8f1eff801e3ba",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3018024",
+      "record_group_key": "skill_data|skill_id=3018024",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・前から敵１体に物理ダメージ（召喚体無視）",
+      "source_sha256": "fc6ec59bb22d419adb35dfa7e8fc8422879ddcfa62dfc7692a7bdbe50e006e30",
+      "linked_entry_count": 3,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3018024,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_3"
+        ],
+        "enemy_unit_ids": [
+          301802
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "75d6512a43f529fec28ffa90cd8863c660508ac2728c581e4d1bdd1628047a2d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3018025",
+      "record_group_key": "skill_data|skill_id=3018025",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・敵全体にバリア解除（飛行効果無視・必中）\n・敵全体に魔法ダメージ（飛行効果無視）\n・周囲の敵全体に魔法ダメージ（飛行効果無視）\n・自身に物理無効バリア\n・自身に魔法無効バリア\n・自身の【黒星】の数が多いほど：バリア耐久量アップ",
+      "source_sha256": "84c01a799e7ee87a9af49f00f242a5fb9d232d1a9a667816f6ef612d836f2f8f",
+      "linked_entry_count": 3,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3018025,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_4"
+        ],
+        "enemy_unit_ids": [
+          301802
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90ddb836ca5a51f6b6245acb3f4aedc163433f9eb3076c64c8f3409ae1f4d3ee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3020051",
+      "record_group_key": "skill_data|skill_id=3020051",
+      "field_path": "description",
+      "jp": "【ユニオンバースト】\n・前から敵５体に魔法ダメージ\n・前から敵５体をノックバック（必中）\n・前から敵５体にスタン（必中）",
+      "source_sha256": "b20045d51e92ca98ddd6e3b2b4b645aab8234c54b547c700b81b34a14abae10a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 3020051,
+        "skill_type": 1,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          302005
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57f06588c59683e4a67dd662a4cda98e19faa486aa196743c6b38c3bfa5e91f5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3020054",
+      "record_group_key": "skill_data|skill_id=3020054",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・前から敵５体に魔法ダメージ\n・前から敵５体に魔法防御力ダウン（必中）\n・前から敵５体に物理／魔法クリティカルダメー\n　ジダウン（必中）",
+      "source_sha256": "4834e149e994a5be064b7ec8e093a25a6881efbfc4e2f2f2956d2a7fa81d4e71",
+      "linked_entry_count": 1,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3020054,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_3"
+        ],
+        "enemy_unit_ids": [
+          302005
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95322eb5a6fd1df65ff6c99879d600b799ec3cfea08e24c49b34c1d66e514a17",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3072011",
+      "record_group_key": "skill_data|skill_id=3072011",
+      "field_path": "description",
+      "jp": "【ユニオンバースト】\n・行動不能状態でない敵全体に魔法ダメージ\n・行動不能状態でない敵全体に石化（必中）\n・行動不能状態の敵全体に魔法割合ダメージ",
+      "source_sha256": "05dd14e5be00f937b7acf4971dd10108f5dfc58ab70d9b3ee63f7fefc3cddfbc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 3072011,
+        "skill_type": 1,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          307201
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4dfdd449595360d156084e711693a35bcd2a4b61c5deb04da14100065c537303",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3072012",
+      "record_group_key": "skill_data|skill_id=3072012",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・敵全体に物理ダメージ\n・敵全体に石化\n・周囲の敵全体に石化（必中）",
+      "source_sha256": "5b7671f69341fe2d33334fef9e8f94f10155325e1db15a4e81ab4762cffbc584",
+      "linked_entry_count": 2,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3072012,
+        "skill_type": 1,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          307201
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c616940f99626ea7ed344efdcbfd65bf90decd35ff8c1cfcd635661ac52b5d16",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3072013",
+      "record_group_key": "skill_data|skill_id=3072013",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・敵全体に魔法ダメージ\n・敵全体に毒",
+      "source_sha256": "68118f0ba600ba4eaf554043f2a7c25d0114813b7f9bdd3fcff65f7dccc83101",
+      "linked_entry_count": 1,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3072013,
+        "skill_type": 1,
+        "skill_cast_time": 1.8,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_2"
+        ],
+        "enemy_unit_ids": [
+          307201
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c55af0f541c43fa34740df70c997bd3178f46309b84cf00922c86beae52c1cce",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3072014",
+      "record_group_key": "skill_data|skill_id=3072014",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "6d22e227fd0c1247cbd8e5618bee697727ba46a18126e003413bd8c7e85e1480",
+      "linked_entry_count": 3,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3072014,
+        "skill_type": 1,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_3"
+        ],
+        "enemy_unit_ids": [
+          307201
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13f53aa8d56f8a992fce45d0116653518e09b3dfaca82b4a062e4a994e019d55",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3072031",
+      "record_group_key": "skill_data|skill_id=3072031",
+      "field_path": "description",
+      "jp": "【ユニオンバースト】\n・行動不能状態でない敵全体に魔法ダメージ（飛行効果無視）\n・行動不能状態でない敵全体に石化（飛行効果無視・必中）\n・行動不能状態の敵全体に魔法割合ダメージ（飛行効果無視）\n・敵全体に物理／魔法クリダメダウン（飛行効果無視・必中）",
+      "source_sha256": "1264cbb83e39dfe9440c99e79d1e6639a45adc501208e1826e34faa49d8fe3cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 3072031,
+        "skill_type": 1,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          307203
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2abc83f10e80da63b072d405489beaacca0ec35a736f906f85e1822b16ef87c5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3072033",
+      "record_group_key": "skill_data|skill_id=3072033",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・敵全体に魔法ダメージ\n・敵全体に毒（必中）",
+      "source_sha256": "49552f40d43f372c30d6b72fdf4a3152e5f364783fa2d3b88fd7cb34ac933045",
+      "linked_entry_count": 2,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3072033,
+        "skill_type": 1,
+        "skill_cast_time": 1.8,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_2"
+        ],
+        "enemy_unit_ids": [
+          307203
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac8a7a837d5e40665d51be3bcf828f6d89333feabdf6475ce4187ee16d3f45fe",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3072041",
+      "record_group_key": "skill_data|skill_id=3072041",
+      "field_path": "description",
+      "jp": "【ユニオンバースト】\n・行動不能状態でない敵全体に魔法ダメージ\n・行動不能状態でない敵全体に石化（必中）\n・行動不能状態の敵全体に魔法割合ダメージ\n・敵全体に物理／魔法クリダメダウン（必中）",
+      "source_sha256": "d0ef627950bb14743b365de9d15780cffecd5799764d17d89a8ca336d051399c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 3072041,
+        "skill_type": 1,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          307204
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7143bdd7473e6757a37874918c77761b72f8804995cadf4c0a780c380a2fc0ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3072042",
+      "record_group_key": "skill_data|skill_id=3072042",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・周囲に魔法ダメージ\n・周囲に石化（必中）",
+      "source_sha256": "adffd05e89989613bacf813b89e10388a967b8003d4bc3e3a2454578d093489c",
+      "linked_entry_count": 1,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3072042,
+        "skill_type": 1,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          307204
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c807fb9abaaf380fa821f7b138ff7f698fec6dff5eeab874193b5b440017376",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3166001",
+      "record_group_key": "skill_data|skill_id=3166001",
+      "field_path": "description",
+      "jp": "【ユニオンバースト】\n・後ろから敵３体に物理ダメージ\n・後ろから敵３体にスタン（必中）",
+      "source_sha256": "703a83b2d51a8d4a71f444be25c9ff67414b5c08af66b383989291ae96fa767e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 3166001,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          316600
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cbcb84f0e2e91faff08799c98f2a9f195ff5d9132f19cc3aeab3b9f6a00e3396",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3166002",
+      "record_group_key": "skill_data|skill_id=3166002",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・後ろから敵２体に物理ダメージ\n・後ろから敵２体に物理防御力ダウン（必中）",
+      "source_sha256": "965cd4b1496cda152df8f16be01dd9f3844c2818b6e384c0f85310888b0d34ce",
+      "linked_entry_count": 1,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3166002,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          316600
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a24bec58a660777263326e0ecd5536597fcf772494878bfa0cc3b4c03d372fc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3166003",
+      "record_group_key": "skill_data|skill_id=3166003",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・後ろから敵１体に物理ダメージ（挑発無視）",
+      "source_sha256": "45dc1b92429c725698dbea379c92dbd54981eb5c87a18101f66ca9c1f8cd2194",
+      "linked_entry_count": 2,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3166003,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_2"
+        ],
+        "enemy_unit_ids": [
+          316600
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe389b86a156b61c12369e68f30b7e418928c56de7d7266a402711943bf26e81",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3166011",
+      "record_group_key": "skill_data|skill_id=3166011",
+      "field_path": "description",
+      "jp": "【ユニオンバースト】\n・後ろから敵３体に物理ダメージ\n・後ろから敵３体にスタン（必中）\n・後ろから敵３体に物理／魔法攻撃力ダウン（必中）",
+      "source_sha256": "fefa1dca87cdfe755cf7670944c3efdd8f5b97121099b4c7cb027fb9cf33c4a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 3166011,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          316601
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "410f2a34489f9b2e69150bb6261d676fe954a6983a391f9ff1c7c3585a6457ae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3166012",
+      "record_group_key": "skill_data|skill_id=3166012",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・後ろから敵２体に物理ダメージ\n・後ろから敵２体に物理防御力ダウン（必中）\n・後ろから敵２体にＴＰダウン（必中）\n・後ろから敵２体にＴＰ上昇ダウン（必中）",
+      "source_sha256": "1a171657ef6519d9a015cdf69b85d3539f3e6237a9bbb0c3ce88c6101585852f",
+      "linked_entry_count": 1,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3166012,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          316601
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3f547a46b7a2ff0d51527236644feee9607782a547f1a22a23f25778cf3958b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3264001",
+      "record_group_key": "skill_data|skill_id=3264001",
+      "field_path": "description",
+      "jp": "【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法与ダメダウン（必中）",
+      "source_sha256": "fca909a13d56094f81ea754d6d69b1982a0efede2b2670b0862bcf4f89207ecb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 3264001,
+        "skill_type": 1,
+        "skill_cast_time": 0.5,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          326400
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50da778dcb9883e795501dad668298ea503b4107f2da9a578b1f98c376ea2828",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3264002",
+      "record_group_key": "skill_data|skill_id=3264002",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・敵全体に物理ダメージ\n・敵全体に重複可能の行動速度ダウン（必中）",
+      "source_sha256": "bf14ab61629ba05bb455026844b8216c350ab945f858a36d524a9f0af30e7a12",
+      "linked_entry_count": 2,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3264002,
+        "skill_type": 1,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          326400
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d0436aa5f7b367e2488c25e9e6cc27faaaf848966b85d105bc2eca65b10e41c0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3264011",
+      "record_group_key": "skill_data|skill_id=3264011",
+      "field_path": "description",
+      "jp": "【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法与ダメダウン（必中）\n・対象が凍結状態：ダウン量上昇",
+      "source_sha256": "d4f6db0c5ed642594f08c6cd8104d877dec348bbbdbbbe98de0bb8b4f40db9c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 3264011,
+        "skill_type": 1,
+        "skill_cast_time": 0.5,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          326401
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1acabfba567fbf9001dc89644fe6ca8e710ad8f845684938fe4ac8e522f8cce9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4008012",
+      "record_group_key": "skill_data|skill_id=4008012",
+      "field_path": "description",
+      "jp": "岩を投げて近くの敵にダメージを与える。",
+      "source_sha256": "baa632111bc8f3141babe2e86b99729bb01bb7f2b046c62359bd48c7d14b7549",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4008012,
+        "skill_type": 0,
+        "skill_cast_time": 3.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62dd14bcf55fcfc3c73205fbdf5d5a340b3bfc6f2938890372a990e88b114c90",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4042032",
+      "record_group_key": "skill_data|skill_id=4042032",
+      "field_path": "description",
+      "jp": "味方のＴＰを回復する。",
+      "source_sha256": "32c9a158c7efd95628a99c1d034907949d3ce1a7427bb4d65faf78e52930e9c9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4042032,
+        "name": "エナジーヒール",
+        "skill_type": 0,
+        "skill_cast_time": 3.0,
+        "skill_area_width": 0,
+        "sibling_en": {
+          "name": "Energy Heal"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "adf9a31944db462ed523217e5dd3267e6ee227de3b6d886f1cb9518c3aa8471d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4042042",
+      "record_group_key": "skill_data|skill_id=4042042",
+      "field_path": "description",
+      "jp": "味方のＨＰを回復する。",
+      "source_sha256": "e02d05540c90c85866a430e0c16df19bc1d2bcc61cd3eaf18470fcf6eb9d5e24",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4042042,
+        "name": "キュア",
+        "skill_type": 0,
+        "skill_cast_time": 3.0,
+        "skill_area_width": 0,
+        "sibling_en": {
+          "name": "Cure"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe3632eda0233368cddd9767739b470fba3ba199fb8fa1d4e62a4d633e1b9866",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4092001",
+      "record_group_key": "skill_data|skill_id=4092001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵すべてに魔法大ダメージを与える。【フィールド展開中】さらに、追加の魔法大ダメージを与える。",
+      "source_sha256": "966ba65dbde47b79341e4861b0f93d5c586abc19d8dc14f943a17047eedfa3c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4092001,
+        "name": "マッドネスクリーヴ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "sibling_en": {
+          "name": "Cleaving Madness"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee9076a5b9987d1326f074ac00a8cfbf9e0a6419b67180c82dda6ce392e3071a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4092002",
+      "record_group_key": "skill_data|skill_id=4092002",
+      "field_path": "name",
+      "jp": "ドラグインフェルノ++",
+      "source_sha256": "12da8d5db1fcf3f2c0ec0bb371bc2c92ca2e52c8bfc2923e08f89e239f2f089e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4092002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "base_en": "Dragon Inferno+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe323a6dc897ea1935e5fb415bf7bd1f0166642f29804d700591c166b485fd08",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4092002",
+      "record_group_key": "skill_data|skill_id=4092002",
+      "field_path": "description",
+      "jp": "【召喚】最も魔法防御力の低い敵１キャラの所まで無敵状態で突進し、魔法大ダメージを与え、その周囲の敵すべてに魔法大ダメージを与える。さらに、自分のＴＰを中回復する。",
+      "source_sha256": "30dc3de1c2427192f309e977373f45b6d7f0335fe8c6c8be64b23771e716c482",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4092002,
+        "name": "ドラグインフェルノ++",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "99a6948cfaea13b9deb572c668ddcd2e9c20bf7045c89f1681a65bcb0c2ff0fc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4092003",
+      "record_group_key": "skill_data|skill_id=4092003",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い敵を中心として、魔法ダメージフィールドを展開する。",
+      "source_sha256": "bf243fb37991df61f5d1ec57a292628c8240c24a3e153e3940bcf868cf69444f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4092003,
+        "name": "ドラグアグニ",
+        "skill_type": 1,
+        "skill_cast_time": 0.92,
+        "skill_area_width": 0,
+        "sibling_en": {
+          "name": "Dragon Agni"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f1182bd09e27f61595f9a40adcec47a2a9b1d3df8419793a6ba16d4de4b8c43",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4094001",
+      "record_group_key": "skill_data|skill_id=4094001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵すべてに魔法大ダメージを与え、味方全体の魔法攻撃力を大アップさせる。",
+      "source_sha256": "73097a1c8b3e3b3845d730b8edd484dd18614887a67a8b74d7c973fb8e13c519",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4094001,
+        "name": "ディターレントスラスト",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "sibling_en": {
+          "name": "Deterrent Thrust"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f404168b9cf27ce75ec13e6d0330fb687a2e9906fb8b14b0e819bee58f99020d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4094002",
+      "record_group_key": "skill_data|skill_id=4094002",
+      "field_path": "name",
+      "jp": "コリジョンスペル++",
+      "source_sha256": "8b1c7fc432b20ac6ff73b6aa2be33071567b5cf574fcae7f91d8fd2b709bf09b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4094002,
+        "skill_type": 1,
+        "skill_cast_time": 0.925,
+        "base_en": "Collision Spell+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5743f8c4c2a4b36edc450be1ec5aa5c5a8a84b547969d081d8ad10ac2ac12ec9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4094002",
+      "record_group_key": "skill_data|skill_id=4094002",
+      "field_path": "description",
+      "jp": "【召喚】目の前の敵１キャラを中心とした範囲内の敵すべてに魔法大ダメージを与え、自分が英霊の加護を受けている場合、味方全体のＴＰを小回復する。",
+      "source_sha256": "a5e04312627d6950f462f2db2e6180755f3327952b0e686fc5bee6ba82ed20f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4094002,
+        "name": "コリジョンスペル++",
+        "skill_type": 1,
+        "skill_cast_time": 0.925,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "393cb93048350e29e1086ea7e4a5fc949ad2ef669e9b395dc10ee96833d42699",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4094003",
+      "record_group_key": "skill_data|skill_id=4094003",
+      "field_path": "description",
+      "jp": "味方全体に【英霊の加護】を３つ付与し、魔法攻撃力を大アップ、行動速度を小アップさせる。さらに、発動時既に【英霊の加護】が付与されていた味方の魔法攻撃力と行動速度を大アップさせる。【英霊の加護】は１回ダメージを受けると１つ減少する。【英霊の加護】は最大３つまで追加される。",
+      "source_sha256": "886f9025581fe8b890034cd0a616739927cc13c79dd229168030283a1bf9f1b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4094003,
+        "name": "プリンセスコーリング",
+        "skill_type": 1,
+        "skill_cast_time": 1.065,
+        "skill_area_width": 0,
+        "sibling_en": {
+          "name": "Princess Calling"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a04fc235e5a47d5be3bcba1b7bdc33032285dbae4952d8c28551d06f4002b9e7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101301",
+      "record_group_key": "skill_data|skill_id=4101301",
+      "field_path": "name",
+      "jp": "バトル中攻撃力小アップ",
+      "source_sha256": "cab43fa710b1943852b15193fdb8202a77fa5aa0892df76a4200e431d270bdfa",
+      "linked_entry_count": 37,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101301,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e6caa3228f88aaa3655f0570d88f1debc5ba16e3a0390f5b81783ef051fb3402",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101301",
+      "record_group_key": "skill_data|skill_id=4101301",
+      "field_path": "description",
+      "jp": "バトル開始後90秒間自分の物理攻撃力を３％アップさせる。",
+      "source_sha256": "2e98c2cc5c098e027899e1d44eaead1f6fc114ecccfd4d7dc64c2a75dac87187",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101301,
+        "name": "バトル中攻撃力小アップ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4847e0a384a1e4e83e617428b1f197b17fe9f26e7a34c45a6d162ddfb6304759",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101302",
+      "record_group_key": "skill_data|skill_id=4101302",
+      "field_path": "name",
+      "jp": "開始時攻撃力中アップ",
+      "source_sha256": "5c31be673f615030daad85cf571c48323d4ae67162d6bd24130f78ad7c1522b1",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101302,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cfba1852befb8e14241f0ecf073fb135fb2a85d6d8dc83b8d5faccd85bd672bb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101302",
+      "record_group_key": "skill_data|skill_id=4101302",
+      "field_path": "description",
+      "jp": "バトル開始後24秒間自分の物理攻撃力を５％アップさせる。",
+      "source_sha256": "67c61cd21da8da31d9405c64eaeb6a5859fd95cea73cf2a815765387d8099dea",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101302,
+        "name": "開始時攻撃力中アップ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc71e550af520256788dd3f8d6cc0c255fd52e5ded5da92f4fdb9f8d2278b9ba",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101402",
+      "record_group_key": "skill_data|skill_id=4101402",
+      "field_path": "name",
+      "jp": "開始時防御力中アップ",
+      "source_sha256": "840726fee6e17a4a1969b90abc4458e8fa5dd4364ed9224bf0b794c9f9107ffb",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101402,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b229d5d257735a5712804065c8c2bd412d47637a8d3d1edef3ffa7b36d434d3f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101402",
+      "record_group_key": "skill_data|skill_id=4101402",
+      "field_path": "description",
+      "jp": "バトル開始後24秒間自分の物理防御力を５％アップさせる。",
+      "source_sha256": "8c8bda9184e9e3d49d63667d8c4c4f8a0abb9f69b7a65bc244b1b2ebcd0e905d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101402,
+        "name": "開始時防御力中アップ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e63339d74fc5324e7bca37143f5d22d4bff0750394abf750e6da98840b4ad24",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101403",
+      "record_group_key": "skill_data|skill_id=4101403",
+      "field_path": "name",
+      "jp": "開始時クリダメ中アップ",
+      "source_sha256": "4bdcc33aea6b706e2a2a678d410041d5d9c0211f8f50cb65949f6caaeb7dbb59",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101403,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bbf2ce7ded35e33ac48b709ba53914f70f03c58d6ad28c07419f98118b2c26ee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101403",
+      "record_group_key": "skill_data|skill_id=4101403",
+      "field_path": "description",
+      "jp": "バトル開始後24秒間自分の物理攻撃クリティカル時のダメージを５％アップさせる。",
+      "source_sha256": "30c285c783e9b37a395ffa88a4752d289a127d00b308744a5a38863f43bb5091",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101403,
+        "name": "開始時クリダメ中アップ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "974b525c8b3a7e2317be4aa2d2f6566dbdd220d6502b07f13baba20a7e304eb6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101404",
+      "record_group_key": "skill_data|skill_id=4101404",
+      "field_path": "name",
+      "jp": "バトル中盤クリティカル中アップ",
+      "source_sha256": "8b5017c14dea3ebca87655ff242ab90cc54c706b508dd7548b5be6b50e896049",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101404,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "469eca19f24c4edcb9943d0a991d42d69a5ad9d8be4870d48ec73045e3664e2c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101404",
+      "record_group_key": "skill_data|skill_id=4101404",
+      "field_path": "description",
+      "jp": "バトルの残り時間が45秒を切ると自分の物理クリティカルを５%アップさせる。",
+      "source_sha256": "841575e3f5ed999301f32d5ac082bbdee3beb73482bce74e063473ad69c2b801",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101404,
+        "name": "バトル中盤クリティカル中アップ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "621e51c6769d3d54122b4c0f33ea9da0d3ad4c305c66ac1201a638bf8ba7974b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101501",
+      "record_group_key": "skill_data|skill_id=4101501",
+      "field_path": "name",
+      "jp": "バトル中物理強化",
+      "source_sha256": "7f4eefff126d246d5d89ea045d35010a1b5f934c44364e609665134661cb89eb",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8fb01d539a356d2e957818a47e0371db33fa23c6ad7db834df306517b30fa730",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101501",
+      "record_group_key": "skill_data|skill_id=4101501",
+      "field_path": "description",
+      "jp": "バトル開始後90秒間自分の物理攻撃力と物理クリティカルを３％アップさせる。",
+      "source_sha256": "ad4153edae24321bce5252778d5a8ba6f52728d20af8f593447ee142670fddfa",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101501,
+        "name": "バトル中物理強化",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30b1216eb2e9744902817d910156b0a8011812fe43db1ed3dd7f2a295695371f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4101511",
+      "record_group_key": "skill_data|skill_id=4101511",
+      "field_path": "description",
+      "jp": "バトル開始後90秒間味方全体の物理攻撃力を10％アップさせる。",
+      "source_sha256": "e78101b1abeacf1d7ca398c9f021d6832a5b8edbba2a384b35a57f1bf90076f8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4101511,
+        "name": "バトル中攻撃力小アップ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05a0a3c91b87bd73f250fd2a280907d5a7aa808844d0a63d27aa726d7378744d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4102302",
+      "record_group_key": "skill_data|skill_id=4102302",
+      "field_path": "name",
+      "jp": "開始時クリティカル中アップ",
+      "source_sha256": "636f006c2b399022c5a558e91f92d72e2e0be841f45fc56df2b511068188ef01",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4102302,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9888b2868582ecb0df7d3c9eb17935c166fda7b3b689bb2805bd78101473a3a2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4102302",
+      "record_group_key": "skill_data|skill_id=4102302",
+      "field_path": "description",
+      "jp": "バトル開始後24秒間自分の物理クリティカルを５％アップさせる。",
+      "source_sha256": "a32290dd3f730d8aaea5e8a3a6c7677bd073c3326ef4502ad04b3154f28453e7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4102302,
+        "name": "開始時クリティカル中アップ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71ec9f417670311697bd822147a50e6a477e6ad094f5a0232e67f238b1e8ad86",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4102303",
+      "record_group_key": "skill_data|skill_id=4102303",
+      "field_path": "name",
+      "jp": "開始時物/魔ダメカット付与",
+      "source_sha256": "8fdb9b651c70470eab5755b68fbf94efd599958e3a2efc94275b8ea7187c61c0",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4102303,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89f61da8c19f560b3d57259e0ff67c8e33be2b308d1e291e043001c2644ac7c3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4102303",
+      "record_group_key": "skill_data|skill_id=4102303",
+      "field_path": "description",
+      "jp": "バトル開始後24秒間自分に５％の物理/魔法ダメージカット効果を付与する。",
+      "source_sha256": "09759e92edf61160b6566dd4e953d597190e3597d9e6a7592780b0075bdd30f5",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4102303,
+        "name": "開始時物/魔ダメカット付与",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d942ba0d9ddbbc2a224589ae5df3c4ee60e5509ddc31ef50a972f70e06621654",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4102402",
+      "record_group_key": "skill_data|skill_id=4102402",
+      "field_path": "name",
+      "jp": "バトル中敵防御中ダウン",
+      "source_sha256": "3cbdd4a2eb186af049e79746971f0eea7b64b16a2d41a310c5e9c7891bd38dad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4102402,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df984b424f45395547a8574dc8afb9683cdfd231d190f1fc796643525a674c51",
+      "source_table": "skill_data",
+      "record_key": "skill_id=4102402",
+      "record_group_key": "skill_data|skill_id=4102402",
+      "field_path": "description",
+      "jp": "バトル開始後90秒間敵全体の物理防御力を５％ダウンさせる。",
+      "source_sha256": "51169b54364c294c067fe4202724cad5b028e4f502daf48cd13b6dfeff84e995",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 4102402,
+        "name": "バトル中敵防御中ダウン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

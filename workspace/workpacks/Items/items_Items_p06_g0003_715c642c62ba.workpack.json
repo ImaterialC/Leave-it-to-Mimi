@@ -1,0 +1,957 @@
+{
+  "schema_version": 4,
+  "workpack_id": "items_Items_p06_g0003_715c642c62ba",
+  "generation_id": "g0003",
+  "binding_sha256": "715c642c62baff35730039c4e93f00b07124579bcf5e2a3d54fd9013179ae78d",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Items",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8bfc730be2ff70d237a654ba5dfdbe0f8c7c6616db1ea29c213fb449d011b1d2",
+      "source_table": "item_data",
+      "record_key": "item_id=72001",
+      "record_group_key": "item_data|72001",
+      "field_path": "item_name",
+      "jp": "討伐報酬券",
+      "source_sha256": "83265fae5591c33f332a11e4c155dcf2493b7f1587fe2bc885f57c6d760a09c6",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 72001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a7ac0a4030851269de5e1a7809ca4fd1d89b214be835b0bb19aa3aef08ed457",
+      "source_table": "item_data",
+      "record_key": "item_id=72001",
+      "record_group_key": "item_data|72001",
+      "field_path": "description",
+      "jp": "ギルド管理協会によって発行された報酬交換用のチケット。ボス討伐に貢献することで獲得できる。",
+      "source_sha256": "6966acc772129cbacfce718c47e6736fe1a5f9da639ffa66826248cb9f0b6859",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 72001,
+        "item_name": "討伐報酬券"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf4ac9d308d7ecc8e74f66e93f79c621245625e8c270f477c449354271200f09",
+      "source_table": "item_data",
+      "record_key": "item_id=73001",
+      "record_group_key": "item_data|73001",
+      "field_path": "item_name",
+      "jp": "討伐チケット",
+      "source_sha256": "d208f5606e90564ee7cf404a076f229d31333a3df317dac3c82455cee7f527d6",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 73001,
+        "sibling_en": {
+          "description": "A ticket that you can obtain during the event. Spend them to participate in boss battles."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "67a70f97f2a90c74b63fd89ee08ab64978d2882666fc19797b98d8ac77164079",
+      "source_table": "item_data",
+      "record_key": "item_id=79001",
+      "record_group_key": "item_data|79001",
+      "field_path": "item_name",
+      "jp": "魔蜘の金糸",
+      "source_sha256": "2bbfa67c0b1b1c7c6b8d776e777a6ad6ff47a07b7ba6875f88e714c1ba2bae70",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 79001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3db279a423565636e8f6c3fa2337b01f1772b3f8eca84f0eaa4177cda62948a9",
+      "source_table": "item_data",
+      "record_key": "item_id=79001",
+      "record_group_key": "item_data|79001",
+      "field_path": "description",
+      "jp": "煉獄のリベリオンで入手できる魔蜘の金糸。消費してボスバトルに挑戦できる。",
+      "source_sha256": "9f65cbd23dff7bb8eddb7c7fb26815434fc9b0226049158de43ea6946055186e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 79001,
+        "item_name": "魔蜘の金糸"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a5fc30987964ea032622a5ca48e546187c2e8e8257b44e71ebb4bb97231b9923",
+      "source_table": "item_data",
+      "record_key": "item_id=80001",
+      "record_group_key": "item_data|80001",
+      "field_path": "description",
+      "jp": "マスタリー強化用素材。全てのロールの強化に使用できる。",
+      "source_sha256": "69b811b36a034e34725c7a53f782cc02460b5b56e911018907a855dbaa5268d1",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 80001,
+        "item_name": "オールマスタリーLv1",
+        "sibling_en": {
+          "item_name": "All Mastery Lv. 1"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64f58592cafaf2cfe629fd904f973636ec35b07c21f86f6ba336020501208178",
+      "source_table": "item_data",
+      "record_key": "item_id=90009",
+      "record_group_key": "item_data|90009",
+      "field_path": "item_name",
+      "jp": "EX武器コイン",
+      "source_sha256": "a41bc1b0f71f15c88d1b659b20e9f9ed03ce7097634bfd198b3a7f36db2f1f42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 90009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "92fb32790e5d1334cfd08422f15634b46c1359517c6120b7dd9962fab84e1ab7",
+      "source_table": "item_data",
+      "record_key": "item_id=90009",
+      "record_group_key": "item_data|90009",
+      "field_path": "description",
+      "jp": "EX装備(武器)を分解することで獲得できる特別な通貨。EX装備ショップで買い物ができる。",
+      "source_sha256": "199417f817bef2e74ddb1c81452329932981f4d45cdb541626c7a8e1f41feec6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 90009,
+        "item_name": "EX武器コイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8a1b70715e92070ceab570a659865d310868706b0630fc377f3a80d07220508",
+      "source_table": "item_data",
+      "record_key": "item_id=90010",
+      "record_group_key": "item_data|90010",
+      "field_path": "item_name",
+      "jp": "EX防具コイン",
+      "source_sha256": "9ad59dda69f941ae3ad279a879115dea8eaf1f78128c47d6ab9ae7916d1163c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 90010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7b0452fac9ea71c522f5c93caeca47bc1f1ce0f9f5ce972b9ac05d56688a732e",
+      "source_table": "item_data",
+      "record_key": "item_id=90010",
+      "record_group_key": "item_data|90010",
+      "field_path": "description",
+      "jp": "EX装備(防具)を分解することで獲得できる特別な通貨。EX装備ショップで買い物ができる。",
+      "source_sha256": "d714ab9a1591463c9ebe193d6e10d37deb279e2392411138a99b300bc5310a6f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 90010,
+        "item_name": "EX防具コイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b28ce62bd8543cdba1a77bdf5279dab9c37b285d43bc44105f221eae0dfd5306",
+      "source_table": "item_data",
+      "record_key": "item_id=90011",
+      "record_group_key": "item_data|90011",
+      "field_path": "item_name",
+      "jp": "EXアクセサリーコイン",
+      "source_sha256": "7477b514e9ade3bf9f5668cb4c74c3ef8fd2a1acdaa33ae643d55f16a605b06c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 90011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4affc554b05e36b95058252788f1316224dc446c4f30f6d8680446edc674253",
+      "source_table": "item_data",
+      "record_key": "item_id=90011",
+      "record_group_key": "item_data|90011",
+      "field_path": "description",
+      "jp": "EX装備(アクセサリー)を分解することで獲得できる特別な通貨。EX装備ショップで買い物ができる。",
+      "source_sha256": "b0295572608d2516c8bbb3142f93feaa2f1221d353cfe174864ef8162303e40b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 90011,
+        "item_name": "EXアクセサリーコイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f060a51b6c968b8a1fba44a25e8d5541749238da1fae107fd601bea02c5c949",
+      "source_table": "item_data",
+      "record_key": "item_id=90012",
+      "record_group_key": "item_data|90012",
+      "field_path": "item_name",
+      "jp": "コネクトコイン",
+      "source_sha256": "7eff615ee013bcfad7461c157afac65a744014c1fcd5b3ca42f19d3d2ce4b36e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 90012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ea6a50f62339b455eb6a1182f8a9e9f1db8455ff9546b1b7bc69816f6717db30",
+      "source_table": "item_data",
+      "record_key": "item_id=90012",
+      "record_group_key": "item_data|90012",
+      "field_path": "description",
+      "jp": "ガチャを引くことで獲得できる特別な通貨。コネクトショップで買い物ができる。",
+      "source_sha256": "27f0edb58097682661f8245e6d7703d16d0cc4b91e1eac1593104a044d30bb2d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 90012,
+        "item_name": "コネクトコイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "158d8eb99bfc3485fa561bd5329e6be932b260b04b93c28c7b14df50cfeffaa3",
+      "source_table": "item_data",
+      "record_key": "item_id=90013",
+      "record_group_key": "item_data|90013",
+      "field_path": "item_name",
+      "jp": "アルケスコイン",
+      "source_sha256": "3ed6505e686570be444f7443e6cee5fcb565f7643fea22b730f3fa6f290b120f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 90013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "425c6b1cf3ff8190632d767dec5ba24d99c93e0263bd2b641a5a6aa48513da9c",
+      "source_table": "item_data",
+      "record_key": "item_id=90013",
+      "record_group_key": "item_data|90013",
+      "field_path": "description",
+      "jp": "EX★5装備を分解することで獲得できる特別な通貨。EX装備ショップでEX★5装備と交換ができる。",
+      "source_sha256": "8a9c86767fa28706395fe00c61743fa8a576e66966115540be028a787dec5345",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 90013,
+        "item_name": "アルケスコイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e01342e1422e1d6d2787121508a59be6c24e81a3d3894233d0d8701b43d5689",
+      "source_table": "item_data",
+      "record_key": "item_id=96001",
+      "record_group_key": "item_data|96001",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン",
+      "source_sha256": "648f8e313419f85ce7a846a1fddb88f46abdf032511a5a499d1cf96569c21e18",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "405fea35c240069a50b8cca56b51453dda753acbf4da8ec8f72b48f785fa9fb2",
+      "source_table": "item_data",
+      "record_key": "item_id=96001",
+      "record_group_key": "item_data|96001",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップで買い物ができる。",
+      "source_sha256": "01c03d20b18733bcaed4ef2cae9064e569a2d314d8d75874a4b5ad26647c67f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96001,
+        "item_name": "キャラバンコイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95ec3427eef7e53641a1c582639df87ced431f3041bf7833040909b904f82dd6",
+      "source_table": "item_data",
+      "record_key": "item_id=96002",
+      "record_group_key": "item_data|96002",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン2）",
+      "source_sha256": "b290305b0fe49f32a0da3781dca521e735f8b18b3c1aada22433088255592d4b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad0f89f6978c1f41aacbcf35f38160c6808c9ba335e32af9aef78906300bf36b",
+      "source_table": "item_data",
+      "record_key": "item_id=96002",
+      "record_group_key": "item_data|96002",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン2」タブで買い物ができる。",
+      "source_sha256": "ca5e6c164a11aefaf7d217ba757fad9025a966c99bec2435c1650e1c86c1fb34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96002,
+        "item_name": "キャラバンコイン（シーズン2）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d005f0e0ff8bcb659c627cb82e4af21bb681de94077b040de36b9f54d6ddde5e",
+      "source_table": "item_data",
+      "record_key": "item_id=96003",
+      "record_group_key": "item_data|96003",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン3）",
+      "source_sha256": "0918afe3cf507247284c37aabe8f0969f136eae9633d6ebfe01804e834334441",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90b547474f967ede491dea1734ef705f4407fb61e4c7629b5757bccef9dc37e6",
+      "source_table": "item_data",
+      "record_key": "item_id=96003",
+      "record_group_key": "item_data|96003",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン3」タブで買い物ができる。",
+      "source_sha256": "387d23a08261fd7ed1f344303daf216ecf98dbf79b560a78eb02e41f80abcb87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96003,
+        "item_name": "キャラバンコイン（シーズン3）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "531776f820db099fcce6ffbcf11fdf8f0d5004a608b64e07c814d11abfe178c7",
+      "source_table": "item_data",
+      "record_key": "item_id=96004",
+      "record_group_key": "item_data|96004",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン4）",
+      "source_sha256": "5ae9688825b160c0f21a008b652cfa49f5214ecba64493301a47bc77a5500323",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97f9a226ea858dc9f03aa63fb80ca2ae9a7bad459c2f984562af9794cec5e1a3",
+      "source_table": "item_data",
+      "record_key": "item_id=96004",
+      "record_group_key": "item_data|96004",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン4」タブで買い物ができる。",
+      "source_sha256": "bf0cd6deec9e23330f8a43557fd699af50a337fcd48cb6fed989d0b076d6b0a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96004,
+        "item_name": "キャラバンコイン（シーズン4）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7bef7ab8e9e219176d1a99064113672df40b30717603923befbdb6fb074d9163",
+      "source_table": "item_data",
+      "record_key": "item_id=96005",
+      "record_group_key": "item_data|96005",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン5）",
+      "source_sha256": "92ecc71aad1b704f42840d2ad5e0105eddeacc1faecd15449d0e4c3bf64433c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f774050467c752dd67e443629281ecea7d896f2705b6959214b1b45e94225865",
+      "source_table": "item_data",
+      "record_key": "item_id=96005",
+      "record_group_key": "item_data|96005",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン5」タブで買い物ができる。",
+      "source_sha256": "898dcd9bc550f8f0f847617913bcb6d25296fba2339e3ff09741795adcc4ee5e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96005,
+        "item_name": "キャラバンコイン（シーズン5）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e1faa21e38e578d4d86986f5b0ee436ba76edcc7072a8d70588af005c24f91ca",
+      "source_table": "item_data",
+      "record_key": "item_id=96006",
+      "record_group_key": "item_data|96006",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン6）",
+      "source_sha256": "fed2b60103dfcec5bed34a3bdc374236fff9c7b43edb9e542465ea0b7a6a05a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27a5d56f4a4da3183b70814ca5d356449a87778e9fda086a783a33d108777df3",
+      "source_table": "item_data",
+      "record_key": "item_id=96006",
+      "record_group_key": "item_data|96006",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン6」タブで買い物ができる。",
+      "source_sha256": "523d181922f40ffe6b499465215e1ad2fac61906f6fbe61156f9fe067a49ed35",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96006,
+        "item_name": "キャラバンコイン（シーズン6）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f40e51627fc7add71cb66ff7e815936ad50977d94714ca145026e4180362e127",
+      "source_table": "item_data",
+      "record_key": "item_id=96007",
+      "record_group_key": "item_data|96007",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン7）",
+      "source_sha256": "55fcec99030c4bc2a5b471979893dc6608d29c7eb7f781b976a1cb88764c6e28",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b02756942e3041ddcec3ab6d3001ef969b9ce11183e8288a94d029aa0b05ee82",
+      "source_table": "item_data",
+      "record_key": "item_id=96007",
+      "record_group_key": "item_data|96007",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン7」タブで買い物ができる。",
+      "source_sha256": "ae3e14ecf1cd62a6ca3ee07e420368ad40081dd0bf947abc398710aa0327d7a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96007,
+        "item_name": "キャラバンコイン（シーズン7）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c2ade7fa7d6600790102e31efbc37b2bb30b8d4412d8b1f076dcb724132f0b3",
+      "source_table": "item_data",
+      "record_key": "item_id=96008",
+      "record_group_key": "item_data|96008",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン8）",
+      "source_sha256": "9e07d16de7b8632cb5ab82d6d8cd64cc365602b929b64548580a4cff7dc9375f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96b33a06ff93d814bbfe15fae312a4fa27d3091a6e56f726e35a4fdb0ab91553",
+      "source_table": "item_data",
+      "record_key": "item_id=96008",
+      "record_group_key": "item_data|96008",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン8」タブで買い物ができる。",
+      "source_sha256": "a09d25ab712f099f05a96db4a6e18cb10babdf63cb1f9605e6099ef6112849dc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96008,
+        "item_name": "キャラバンコイン（シーズン8）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc7424fe91aa2f38a20d57062c2ac7aac3314edae676134f47b2b4184ce5f73f",
+      "source_table": "item_data",
+      "record_key": "item_id=96009",
+      "record_group_key": "item_data|96009",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン9）",
+      "source_sha256": "8038348c09860f4f411f35d2a0ac2be0af8360c9a3f10095b1fbc4322ff05c59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d203919ce650645500914151317272a275f044b7a0d196ac9ea3fd8ef26c359",
+      "source_table": "item_data",
+      "record_key": "item_id=96009",
+      "record_group_key": "item_data|96009",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン9」タブで買い物ができる。",
+      "source_sha256": "7b22dc345a2fc2f1731b28533f2d6c4a5abdf9ff14c69546b6dab41313a048da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96009,
+        "item_name": "キャラバンコイン（シーズン9）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e03f1b1bcd262d91825b11573434ce72ac893957dfb5628b39e7f8c0fece117",
+      "source_table": "item_data",
+      "record_key": "item_id=96010",
+      "record_group_key": "item_data|96010",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン10）",
+      "source_sha256": "28aeaecd64178f7c5a90ed2e3c66023b7f2e0921b453a9f7437c8de35e28327c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "32275e506710afe515e7ee8a308a429346b968714f672b7ff3b1edd4eec8f27b",
+      "source_table": "item_data",
+      "record_key": "item_id=96010",
+      "record_group_key": "item_data|96010",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン10」タブで買い物ができる。",
+      "source_sha256": "78c08b5ed658cd9494cddc6d6e9b256aac826c7f0c6c839bded75da9b9bf16ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96010,
+        "item_name": "キャラバンコイン（シーズン10）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa001d6e2f43039c353b67ab320f304eb88681ee75006a15ca19a63687e990fe",
+      "source_table": "item_data",
+      "record_key": "item_id=96011",
+      "record_group_key": "item_data|96011",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン11）",
+      "source_sha256": "c0ca7f9a4a79ea5afe486ce756556923345fcfa099d91d2c55cc988e14c02580",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e7bb1b7928a9f914cae0ef329a470c1e7d8f00d46946b049a6aea1511c6e4c92",
+      "source_table": "item_data",
+      "record_key": "item_id=96011",
+      "record_group_key": "item_data|96011",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン11」タブで買い物ができる。",
+      "source_sha256": "08d1729a26b14b18bec88942963bad7bcd52fa19dc662d5fed0e75799d215570",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96011,
+        "item_name": "キャラバンコイン（シーズン11）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9dc86cec6d320250541de4ede6801f5eba5b28c97e6fada48d0d678424f01e49",
+      "source_table": "item_data",
+      "record_key": "item_id=96012",
+      "record_group_key": "item_data|96012",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン12）",
+      "source_sha256": "b1e414b68746d77f0164ef8b1e517ef1ea5176a5115be59531fa42fe307e88dd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c6539977179aa61f78317e6fee548210798177c556e45dda953bbc90d9485e4b",
+      "source_table": "item_data",
+      "record_key": "item_id=96012",
+      "record_group_key": "item_data|96012",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン12」タブで買い物ができる。",
+      "source_sha256": "80ebbe5af423d1bee7a23acab0b1fc791844cb16b07e3748f6cf9945b3885501",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96012,
+        "item_name": "キャラバンコイン（シーズン12）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95479913774148677d59ea88e6b602e4c24b1756b5f0ca0679c355648bc8365e",
+      "source_table": "item_data",
+      "record_key": "item_id=96013",
+      "record_group_key": "item_data|96013",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン13）",
+      "source_sha256": "94bf4f7c3b6084bbb7e209f704a025b0f61f9de1019659317f61a8a8da55900f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0513cd5a51bb1a6603c5f9e4d510cf2a57553b8e474cf0f8d8ae87433d8a80f3",
+      "source_table": "item_data",
+      "record_key": "item_id=96013",
+      "record_group_key": "item_data|96013",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン13」タブで買い物ができる。",
+      "source_sha256": "9df6da26bf91e12f968268aa91176fa9b513a2231d4655f5d4fc331e72367caa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96013,
+        "item_name": "キャラバンコイン（シーズン13）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9adb6c1905e661f659142ee033736215ccfe0d2cbe51fef26c81462c745d4119",
+      "source_table": "item_data",
+      "record_key": "item_id=96014",
+      "record_group_key": "item_data|96014",
+      "field_path": "item_name",
+      "jp": "キャラバンコイン（シーズン14）",
+      "source_sha256": "2799c80e3f1ecaadcb214e779b2366df99548814785a10adfc94a9d3b0c08648",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "485570ff5c1e1d75d6d06e41eae8cf702d531d9f1b42bd2a158ad90da77684e7",
+      "source_table": "item_data",
+      "record_key": "item_id=96014",
+      "record_group_key": "item_data|96014",
+      "field_path": "description",
+      "jp": "トレジャーの清算で獲得できる特別な通貨。キャラバンショップの「シーズン14」タブで買い物ができる。",
+      "source_sha256": "ab36399e2ecb99c0eaac237b53f524439a7ab292cd6df8c06de2ba30fb975074",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 96014,
+        "item_name": "キャラバンコイン（シーズン14）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00c332b3ba935de3796e470010ccc38f2b88e59aa8f0d5f0792481e69c7371be",
+      "source_table": "item_data",
+      "record_key": "item_id=97001",
+      "record_group_key": "item_data|97001",
+      "field_path": "item_name",
+      "jp": "キャンペーンコイン",
+      "source_sha256": "1e13ab27256cadd77951e46574134f48817194ea660404a6944adf9af07b937a",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 97001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa496c014664a2c0fe67ae468ca9c9572b11155ab3ff081a3c489c02851412a0",
+      "source_table": "item_data",
+      "record_key": "item_id=97001",
+      "record_group_key": "item_data|97001",
+      "field_path": "description",
+      "jp": "期間限定で獲得できる特別な通貨。専用のショップで買い物ができる。",
+      "source_sha256": "168386886ad50dbcb8d1141560092eb4654c93ac2ef4c3ab7f36df70cba93907",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 97001,
+        "item_name": "キャンペーンコイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a4f472e98a418d037a8a268c38684f39d1a1b6b6c5dbf1a42ec745ec093351b",
+      "source_table": "item_data",
+      "record_key": "item_id=99009",
+      "record_group_key": "item_data|99009",
+      "field_path": "item_name",
+      "jp": "ダイス",
+      "source_sha256": "a1bb6e7a908108a5a72ab000f6a5c3be49d44e89afa3a81a7211135facf3c359",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 99009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aaa7f7829044d752c72c1fbd86f81871da7466cb63d954bf73b4b92407e4607d",
+      "source_table": "item_data",
+      "record_key": "item_id=99009",
+      "record_group_key": "item_data|99009",
+      "field_path": "description",
+      "jp": "キャラバンで使用するダイス。振って出た目の数だけマスを進むことができる。",
+      "source_sha256": "7d0148dbfb7980d536fc1f6d0f8acced78ad6c4cf6bd56cc699e0e69cfa43d4d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 99009,
+        "item_name": "ダイス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5f9ca5c80212a741823d3e83947cc65acc80d00af3eea9e6c7c9aa3321e7582",
+      "source_table": "item_data",
+      "record_key": "item_id=99010",
+      "record_group_key": "item_data|99010",
+      "field_path": "item_name",
+      "jp": "アストラルスフィアBOX",
+      "source_sha256": "8721726fcbc8d8b70ee4deb9a8d356a324d7517925e8e8e9060af5e13b3eedce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 99010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff77355f44ddf30e95ac764682fa73de0ff92a340e18096640390b329feedf69",
+      "source_table": "item_data",
+      "record_key": "item_id=99010",
+      "record_group_key": "item_data|99010",
+      "field_path": "description",
+      "jp": "各属性のアストラルスフィアが獲得できる。",
+      "source_sha256": "dbc2b88211aed66a3b9bd7c595e33b6db1be2d0a33a07147a2bfdda093a5e628",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 99010,
+        "item_name": "アストラルスフィアBOX"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

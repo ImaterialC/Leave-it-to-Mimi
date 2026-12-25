@@ -1,0 +1,963 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dawnlabyrinth_DawnLabyrinth_p03_g0003_53998dfedfc8",
+  "generation_id": "g0003",
+  "binding_sha256": "53998dfedfc83a4493c3a2b4eded73e0f2b065bed6553c603115fecfe1ce41e4",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "DawnLabyrinth",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "34c4a96a79147f6799037cc1985ad9db068294b26be6962f1543b7fc991ddb7d",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=61",
+      "record_group_key": "labyrinth_enhance_information|61",
+      "field_path": "title",
+      "jp": "挑戦開始時のコネクトサイン追加",
+      "source_sha256": "4afe729a3a136abc382e6062e0e2473ba2dff5aafef2ab16ec550ead5ca82f8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "information_id": 61
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fed8894f619f3917fac89d99d6fec34a1bdba59007aa25139931bfb32e4421d8",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=61",
+      "record_group_key": "labyrinth_enhance_information|61",
+      "field_path": "description",
+      "jp": "[3C404E]挑戦開始時、選択したギルドに応じた[-][FFBB00,CE4F00]コネクトサイン[-][3C404E]を追加獲得できる[-]",
+      "source_sha256": "81fe4e158d5a66febe60d32450942373d8bf68a9dda8bdae7130baa067e6bb97",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 61,
+        "title": "挑戦開始時のコネクトサイン追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ca2487dd15d7a384950ceee2241b838563ca712ff088dffeb9ff2724dad2bc1",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=65",
+      "record_group_key": "labyrinth_mission|65",
+      "field_path": "description",
+      "jp": "難易度6以上で1回クリアしよう",
+      "source_sha256": "7d4bbe06cf51ac2d2dab38e5ae0b8cc48014645d705c522bf95ff6298e571ee5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 65
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e6ac722bb456c1b8a5d2f4a0ad1b1914929814457c593938381e53e46b0ba0ad",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=66",
+      "record_group_key": "labyrinth_mission|66",
+      "field_path": "description",
+      "jp": "難易度7以上で1回クリアしよう",
+      "source_sha256": "9e627c9a57d2dbe294601163a95cba250ffa5729677787b78d4a938ced933cbd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 66
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c74c895f83504654ef4156b44c53552cadaa98bbc0c187a94c098ed7a1df274f",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=67",
+      "record_group_key": "labyrinth_mission|67",
+      "field_path": "description",
+      "jp": "難易度8以上で1回クリアしよう",
+      "source_sha256": "529673e96c8de46da4529bdb9e58b0c4b7920f7bbef158071c34dfa77c9742c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 67
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45fe9e066950b536344c28e690d038c629afd2c4e631d5c26921c16bd2f1b6a3",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=68",
+      "record_group_key": "labyrinth_mission|68",
+      "field_path": "description",
+      "jp": "難易度9以上で1回クリアしよう",
+      "source_sha256": "debf493ceb472b9e1645321e60eb6236c214e71b4fced40ab2d6565657208054",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 68
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "804537879d58add6479286d615b35e7fd8f53b77a6fdf9be055d4acebff41798",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=69",
+      "record_group_key": "labyrinth_enhance_information|69",
+      "field_path": "description",
+      "jp": "[3C404E]全キャラの状態異常命中ステータスが[-][FFBB00,CE4F00]20[-][3C404E]アップ[-]",
+      "source_sha256": "e8020153995d802983530d98a317c7dafcfe47b4266700af250aab4fb460496b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 69,
+        "title": "全キャラ 状態異常命中強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35d47a3dec1fb4c131cf124f0eb8ec9348f2603e652820b3bed832734abc2abe",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=69",
+      "record_group_key": "labyrinth_mission|69",
+      "field_path": "description",
+      "jp": "難易度10で1回クリアしよう",
+      "source_sha256": "0fc1b3ec95319e2a367a6ee0ec37eb41717752a560980215b20a5d4d244b73c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 69
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bbb915e46feee2340613c068ebeb52de082941b46cec9444bc416ea7faaf8a92",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=70",
+      "record_group_key": "labyrinth_mission|70",
+      "field_path": "description",
+      "jp": "アルファ強化でノードを45個解放しよう",
+      "source_sha256": "4deb47617dd9fc95c28e816c30f0d2f1548726d4581a7cc89c3c74cf037c4d40",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 70
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c2d7baa3541686196e845271d56c52be19d8474b4e0cf837981c0f7228b379c0",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=71",
+      "record_group_key": "labyrinth_mission|71",
+      "field_path": "description",
+      "jp": "アルファ強化でノードを50個解放しよう",
+      "source_sha256": "3e9ec2ba59b7cd930a36b289c10bb16fde7797eb8be455273c14fa6883d1dbb1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 71
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d823682b7a80862ce8dc1bf060019d0414ed8f1c8c087f4caafe7726719bed2e",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=72",
+      "record_group_key": "labyrinth_mission|72",
+      "field_path": "description",
+      "jp": "アルファ強化でノードを55個解放しよう",
+      "source_sha256": "521e4e14f9bf671f5a9475a76079243e9d90f006ba82d501ea087c672c2540df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 72
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1373be73d124014405f08697c6822772a0c1b019a583e3a5c76a0623c4682ca7",
+      "source_table": "labyrinth_mission",
+      "record_key": "mission_id=73",
+      "record_group_key": "labyrinth_mission|73",
+      "field_path": "description",
+      "jp": "アルファ強化でノードを60個解放しよう",
+      "source_sha256": "4831e6a34601eac7377a9e02d6662579664600c0d227e5fd7e1e4cf3a67418c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 73
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d5852fa0eb5867e52b7760864b4f73bbc7c0d7d50946f724a37702740976190",
+      "source_table": "labyrinth_enhance_information",
+      "record_key": "information_id=81",
+      "record_group_key": "labyrinth_enhance_information|81",
+      "field_path": "description",
+      "jp": "[3C404E]挑戦開始時、アルファルピを[-][FFBB00,CE4F00]2000[-][3C404E]多く所持して出発できる[-]",
+      "source_sha256": "b55c8875652458200099539497e2c4822daff9e51e2fe2a6d8b5c255a6e4e809",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [
+        "[3C404E]",
+        "[-]",
+        "[FFBB00,CE4F00]",
+        "[-]",
+        "[3C404E]",
+        "[-]"
+      ],
+      "context": {
+        "information_id": 81,
+        "title": "挑戦開始時のアルファルピ増加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4ba5b620d8d72b2817093d599e78e0b30e1b9f6bdae55d52eb7c2dec5cf03d5",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=1101",
+      "record_group_key": "labyrinth_event|1101",
+      "field_path": "event_text",
+      "jp": "ギルド管理協会です！どんなお仲間をお探しですか？",
+      "source_sha256": "9cf96f16fbfd53a534b65898a31f22b3225d2559cd4abf72ff389ace281f55f5",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 1101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f13acee1f4c57f2b86a5b08d0be58c7c0391f5f48b97db32da01bcc9021425a",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=1105",
+      "record_group_key": "labyrinth_event|1105",
+      "field_path": "event_text",
+      "jp": "魔物たちが集まる闘技場を見つけた！",
+      "source_sha256": "8ca3eede8e65ea36a2ca9c0d0b3f1e539932934fb97249a6f4f62ee2049db71f",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 1105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "350f512d9ba82847988611f2167cea95d3d8bd26624ee75d329189013bdd3edf",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=1107",
+      "record_group_key": "labyrinth_event|1107",
+      "field_path": "event_text",
+      "jp": "不思議な石板を発見！どうする？",
+      "source_sha256": "1f60b3a2374e426d8d662dd05e7067194a3c4f3575fbceb77ac480cfe6c1b85b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 1107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23b75a7dc0375d028be19960f6a59fe8952005b88bbe028dcb958feac4b986ae",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=1108",
+      "record_group_key": "labyrinth_event|1108",
+      "field_path": "event_text",
+      "jp": "ダンジョンで迷った！どっちに進む？",
+      "source_sha256": "72e049319756813d3994ffa1b563071a7d32540f5554b1aea3e49a2235f3edab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 1108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21bbb90b414a1fabe407a1dfa5941e5b593be14425d5be9fda838a05001bf644",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=1110",
+      "record_group_key": "labyrinth_event|1110",
+      "field_path": "event_text",
+      "jp": "じゃんけん……ぽん！",
+      "source_sha256": "8b6a7a761b69c4ac8561a4129944ded8f7e376aa15f4f1e2d4e0f019589148ff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 1110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9eae3856fb115b43d3ba2902071f097fff24033c95e19a0b67eb0934ba7fef6b",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=1111",
+      "record_group_key": "labyrinth_event|1111",
+      "field_path": "event_text",
+      "jp": "箱の中から声が聞こえる……",
+      "source_sha256": "63e68fd6867a81312e42635f85a97fb162ebd3c747b38ec79e5d9e50ec9839e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 1111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce2a2ab6d010c2eb3c35039b05f0735863467917d8708692f6e4578707d20dbf",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=1112",
+      "record_group_key": "labyrinth_event|1112",
+      "field_path": "event_text",
+      "jp": "イベント会場に魔物が現れた！",
+      "source_sha256": "a4199091058cb13942a47e965a1c6b9a6941790c91a2e6343f245137febdd3a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 1112
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c963a16103b56efb50397d691586eb276ba3387d5cd49632d16d33019886fee7",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=1314",
+      "record_group_key": "labyrinth_event|1314",
+      "field_path": "event_text",
+      "jp": "釣りスポットを発見！",
+      "source_sha256": "38bd5c760e1ad59753c94ef4bad3d76a5bb57abd8e1d37d72d00eced0b53b71f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 1314
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd2fbf0e81db7ba2f03b003a9f4bbccecdcc7d049993ebe25b0b8ae24ae66113",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=1315",
+      "record_group_key": "labyrinth_event|1315",
+      "field_path": "event_text",
+      "jp": "絶好のピクニック日和だ！",
+      "source_sha256": "669c30df4d7fe0161c5ad97fe6f94546d3b3092cc5562cd4ea97b3d0c8c7bcc4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 1315
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5fb7332ef2c1f0963089867adc3ee4a3b6c42d361a458eea15e96a7f4ae1e795",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=1316",
+      "record_group_key": "labyrinth_event|1316",
+      "field_path": "event_text",
+      "jp": "スロットマシンだ！挑戦する？",
+      "source_sha256": "ddcaf3b1b4ef908c56dd84cc655ef36c3a501b981ed2c66e7b16dd330184eccd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 1316
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ce66dcb21fdaca5899a534610de4be21c7e473419a457a15526d58b5d953534",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=2314",
+      "record_group_key": "labyrinth_event|2314",
+      "field_path": "event_text",
+      "jp": "ラッキー！もう一回釣れるぞ！",
+      "source_sha256": "f8eee72678bc05d73673eb38f70f783a92c7164c982a39381fcbfc2165b14191",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 2314
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb4b5b5f70c88335584fb18d0a570e8e1f42f20ce75741428e170e8dcc493220",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=2315",
+      "record_group_key": "labyrinth_event|2315",
+      "field_path": "event_text",
+      "jp": "料理ができた！でも、まだ材料はあるぞ！",
+      "source_sha256": "e796594cbb4b80b3aefbf174a26bf9601bc70f189e481da6ebebbc5e38bc94df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 2315
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa97e63209d71009c1ee7fa9efe24ac38228a7fc52f7a98e6c33f5fbe2e8f3b8",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=2316",
+      "record_group_key": "labyrinth_event|2316",
+      "field_path": "event_text",
+      "jp": "もう一勝負だ！",
+      "source_sha256": "2e382ed287a047c7d200aeb8c87b8ccd27e837a351b2928d751dbd6e4390072a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 2316
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aeacbdda2f9b5ab3b3b3f8ee5f10fa13e2c1b34a59a577937d6503f80bb32280",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=3314",
+      "record_group_key": "labyrinth_event|3314",
+      "field_path": "event_text",
+      "jp": "ラストもう一回！",
+      "source_sha256": "67dbc20c399543b84f036737a53f1ed38640fd531d5689d477283085b8843969",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 3314
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98ea25d4b846b815b74680ed56880ba4caf6858de76b808ae7427fce5a2dad48",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=3315",
+      "record_group_key": "labyrinth_event|3315",
+      "field_path": "event_text",
+      "jp": "完璧！でも、まだまだ材料はあるぞ！",
+      "source_sha256": "b8ea80ffec203488a9d078daf701dbe15e836c6844b8b0327284cca2bdf738cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 3315
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3546ad36ec22c214bea7debaa3055bf3080a03db73fa3514e81ada824bedffdc",
+      "source_table": "labyrinth_event",
+      "record_key": "event_id=3316",
+      "record_group_key": "labyrinth_event|3316",
+      "field_path": "event_text",
+      "jp": "ラスト一発！",
+      "source_sha256": "d12989a8ac049d929c4ae47e45c3dee43f27a9888e1ae9b69c5883a4e6e99834",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "event_id": 3316
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad55c44533f28ba3903963ea7b5d3603ce7fc518ce25a2436cdd9ae7aab9f2aa",
+      "source_table": "labyrinth_difficulty_effect",
+      "record_key": "id=10501",
+      "record_group_key": "labyrinth_difficulty_effect|10501",
+      "field_path": "effect_name",
+      "jp": "HELLマス出現",
+      "source_sha256": "effea5071d8ff55b5aa707d4bb461ddc2207defae84b6133c5a7d7e088ac75de",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dda644aea9f619059341cc0004b42e41a74c14f7505e451ccb60f6f3be8dcd44",
+      "source_table": "labyrinth_difficulty_effect",
+      "record_key": "id=10501",
+      "record_group_key": "labyrinth_difficulty_effect|10501",
+      "field_path": "description",
+      "jp": "バトルマス（HELL）が出現する。",
+      "source_sha256": "26fc015598ebf03aaf94198003848875bf9908244b8cc305a7784386df9ef0a3",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10501,
+        "effect_name": "HELLマス出現"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dae1b2781e51587342eab0fa1148e31c426246973da7ceb2504eb0faecaf7265",
+      "source_table": "labyrinth_difficulty_effect",
+      "record_key": "id=10711",
+      "record_group_key": "labyrinth_difficulty_effect|10711",
+      "field_path": "effect_name",
+      "jp": "アルファルピ獲得量ダウン",
+      "source_sha256": "24c38cdf6548e7c7382b12eb9a1d883a3c59dddeef1fdc32283d9b996a7fd7aa",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10711
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ffe5f327d7a702745356c11040dc27eee41c1d50e51c9a0beeb3513508189b3",
+      "source_table": "labyrinth_difficulty_effect",
+      "record_key": "id=10711",
+      "record_group_key": "labyrinth_difficulty_effect|10711",
+      "field_path": "description",
+      "jp": "バトル勝利時のアルファルピ獲得量がダウンする。",
+      "source_sha256": "d39e5e063f5b0bb2a8b532699b74d77e84f9de05f7d28bf39d8c6ac36835c161",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10711,
+        "effect_name": "アルファルピ獲得量ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73997e8ae7ca8dba5d15fcb9221b35a1c27b11fd48d7f47d82cd14061a8a6e9f",
+      "source_table": "labyrinth_difficulty_effect",
+      "record_key": "id=10812",
+      "record_group_key": "labyrinth_difficulty_effect|10812",
+      "field_path": "effect_name",
+      "jp": "継続ダメージ発生間隔/効果時間延長",
+      "source_sha256": "b5774c1a1b917ddeb1763cf8a583422cd45339f54948e522e8f17ca57a98bff9",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10812
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f083482e2e8a9c01e48069107229bced5b2d2c7877f11183526d1cdfdecc7c44",
+      "source_table": "labyrinth_difficulty_effect",
+      "record_key": "id=10812",
+      "record_group_key": "labyrinth_difficulty_effect|10812",
+      "field_path": "description",
+      "jp": "すべてのモンスターが受ける継続ダメージの発生間隔と効果時間が延長される。",
+      "source_sha256": "47b51f262cdc2daa982e79f01bc1d6d342135e17f814518c7d757a34b4936954",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10812,
+        "effect_name": "継続ダメージ発生間隔/効果時間延長"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45781d3064ef4154702453b0e38df0336901220e93ad05a1b5e207e1901877b0",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11001",
+      "record_group_key": "labyrinth_relic|11001",
+      "field_path": "name",
+      "jp": "加速の玉飾り",
+      "source_sha256": "9009fd55fc48f115ba3f8e86f0068bcb29c9788d15c94731af89340ce2e6cc6e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a51c230d94e561e44c7e68c66bf7b167d56d6da8d4722b0e4e17446781a56ca",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11001",
+      "record_group_key": "labyrinth_relic|11001",
+      "field_path": "description",
+      "jp": "迷宮内で見つかったイヤリング。\n装備者に活力加速を与える。",
+      "source_sha256": "6edae0a636196e8d21d48d7d7add82ee66ec0ebcd245f513aaefbac450847af5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11001,
+        "name": "加速の玉飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0b092e80250904ec6b0bd78813b1e30bee4742090b440da6e07d76d516e25f1",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11001",
+      "record_group_key": "labyrinth_relic|11001",
+      "field_path": "effect_description",
+      "jp": "ＴＰ上昇＋5",
+      "source_sha256": "300ecce8ed34363e445802fff61d1cb179c17a5594efdb6f8b81f6a1dcbb2437",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11001,
+        "name": "加速の玉飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81d40112402589e65cda101678e015f91dbf749687def85efa4d9ce810697e4b",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11002",
+      "record_group_key": "labyrinth_relic|11002",
+      "field_path": "name",
+      "jp": "水蓮の盾",
+      "source_sha256": "152a9d00b19bbfe4fd0384355f496800ea3bdc2c19963c8351f0144d205112dd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e962f185c76c08bfa39625ef9d201ce1a365b0b0ba00c439c0d1b585b44fb425",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11002",
+      "record_group_key": "labyrinth_relic|11002",
+      "field_path": "description",
+      "jp": "迷宮内で見つかった円盾。受けた\n攻撃をエネルギーに変換できる。",
+      "source_sha256": "20e47d7a59b3633ae4de303aca13f7716d9bdbe18516f320e35b7ad9a1989222",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11002,
+        "name": "水蓮の盾"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de74ff94bc9a4a6a91d644f91967f4b9cfd7f7b9a80019e21ce944dce24692ee",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11002",
+      "record_group_key": "labyrinth_relic|11002",
+      "field_path": "effect_description",
+      "jp": "ダメージを受けるたびＴＰ100回復（最大１回）",
+      "source_sha256": "102328f9338e56087d01fa28416398862a03ca94ea3f445fd5035d3d60d2bcad",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11002,
+        "name": "水蓮の盾"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c9bf5ecfd8e1b17c6a218dd1c1dc3663c7d98b96803c458df7b704a5ba58cab",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11003",
+      "record_group_key": "labyrinth_relic|11003",
+      "field_path": "name",
+      "jp": "青輝の環",
+      "source_sha256": "6a01a39ed90a737ac96e35156db333466e988ac5608567d2c38fb75bcdf46a71",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19a3560e2bf1b8be72eed5dc0d0ae65e0fb512489b273190b695ed3c8e89c5ca",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11003",
+      "record_group_key": "labyrinth_relic|11003",
+      "field_path": "description",
+      "jp": "迷宮内で見つかった腕輪。戦いの\n始まりとともに、装備者にエネル\nギーを与える。",
+      "source_sha256": "7d86b5d436eb3dad75131285188f54d5673a949537200d16c51a037a9454d241",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11003,
+        "name": "青輝の環"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd8719e94a5746b0c488a9aecafed0b1e9916d4cbf3fc9bc5920208d7f5d74a4",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11003",
+      "record_group_key": "labyrinth_relic|11003",
+      "field_path": "effect_description",
+      "jp": "バトル開始時ＴＰ100回復",
+      "source_sha256": "461d35a4a177ced2aa5f11550133758f0cf6afddaae261830fd0fbcf79216de0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11003,
+        "name": "青輝の環"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "108b5b734cd551a6c39dc0cbbc351dfad7c34ed37c84bfb306ab9c02712b84c0",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11004",
+      "record_group_key": "labyrinth_relic|11004",
+      "field_path": "name",
+      "jp": "冷玉の杖",
+      "source_sha256": "a5e6680d618898c91eca1367f177a1c1efe25c2ca5132a253913ed409b6fb032",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d013a23493f354cb97054603d5b67790e21ffccceda941906e9176953939062",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11004",
+      "record_group_key": "labyrinth_relic|11004",
+      "field_path": "description",
+      "jp": "迷宮内で⾒つかった杖。装備者に\n力を温存させる効果をもたらす。",
+      "source_sha256": "ec00ec90b4106006e2b5f7975041d22dc8db01b2bcc7cd9425b0daa2e56ff885",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11004,
+        "name": "冷玉の杖"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b14d2509bb281eb83cca224ba7bae0b9e38dd0a652d54c76a34df7ac92d0baee",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11004",
+      "record_group_key": "labyrinth_relic|11004",
+      "field_path": "effect_description",
+      "jp": "ＴＰ消費軽減＋2",
+      "source_sha256": "bad8140c96ddb88095d6344624f8b1a6e03a824dd76f78042073c77dd954d6a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11004,
+        "name": "冷玉の杖"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ffce29162f4ae4331f5a68fabb6fa18c02069485120fa05d2416526c7edc3b2d",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11005",
+      "record_group_key": "labyrinth_relic|11005",
+      "field_path": "name",
+      "jp": "風渡りの靴",
+      "source_sha256": "1efd33dab0d6e6692818e22ab5064020382e08af83424f532bc2896cf5389ab8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57159b3912ac3a6405ec45d92b08aa0a85c382ee662612fd3cafd7df46d3eddf",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11005",
+      "record_group_key": "labyrinth_relic|11005",
+      "field_path": "description",
+      "jp": "迷宮内で⾒つかった靴。装備した\n者は迅速に動くことができる。",
+      "source_sha256": "3e0452b98d25f28f426f4b15138b6064708994d85337ab7ecd68b958d80e4d24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11005,
+        "name": "風渡りの靴"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c0ac90d191606676448bf117559f2d9e06e7edc9de88e48105bf663d3e41ebf7",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=11005",
+      "record_group_key": "labyrinth_relic|11005",
+      "field_path": "effect_description",
+      "jp": "重複可能の行動速度＋10％",
+      "source_sha256": "354802f7d9a8f40776a8efa13dec2b1f7b9190ae21cfbda74c7db1ea90e3a2c1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11005,
+        "name": "風渡りの靴"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

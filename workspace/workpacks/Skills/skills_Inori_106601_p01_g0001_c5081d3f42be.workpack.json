@@ -1,0 +1,282 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Inori_106601_p01_g0001_c5081d3f42be",
+  "generation_id": "g0001",
+  "binding_sha256": "c5081d3f42be209b015bcf27f5f5d5cb5117aff51e75a4828755bd4855641af8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 106601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "4976a7ce891cbe165a6d6ec971cc4fdef3fcfb4c9cb681933f17c02fa75faada",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1066001",
+      "record_group_key": "skill_data|skill_id=1066001",
+      "field_path": "name",
+      "jp": "ドラゴンズロアー",
+      "source_sha256": "64d41bf468f31d64a4725f24f2b2d98ba479f5177fbc3ccf758b04250a00bce4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1066001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イノリ",
+        "unit_name_en": "Inori",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb9029fa7c10fc3d43b3f91c7fb93bf10f4b5cbb60be1be02d7416d22c19a1c5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1066001",
+      "record_group_key": "skill_data|skill_id=1066001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、火傷状態にし、大きく吹き飛ばす。",
+      "source_sha256": "0f1096f953b4e67dcf9f725b4c8e6cdde0aeb75246af429c210276e9d2722ba3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1066001,
+        "name": "ドラゴンズロアー",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イノリ",
+        "unit_name_en": "Inori",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6ea0d98f959af4a49a71a93dd8eafb0eea291c84612b5e1062af950c33d3a43",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1066002",
+      "record_group_key": "skill_data|skill_id=1066002",
+      "field_path": "name",
+      "jp": "ドラゴニックピコハン",
+      "source_sha256": "7e00bd7f12f8da52c1cc941aedcafd633ada0d11d450839922f57c1cb8a92432",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1066002,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "イノリ",
+        "unit_name_en": "Inori",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71efa47b71b2576875aa0a917ec35db253896b961c825d6259a008abd64bafee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1066003",
+      "record_group_key": "skill_data|skill_id=1066003",
+      "field_path": "name",
+      "jp": "ドラゴンファイア",
+      "source_sha256": "9cc0ebaa40c29bce69692231e309c9abc6f9f6f080842421c49144634ccf80e4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1066003,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "イノリ",
+        "unit_name_en": "Inori",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87c95d1444372875afb8593086f9800a36e886572e19b7807418b4d760bb46ef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1066011",
+      "record_group_key": "skill_data|skill_id=1066011",
+      "field_path": "name",
+      "jp": "アウェイキングロアー",
+      "source_sha256": "55bdb2e12c668ae71abc512deacfb28a675ee336d9e59c9528da991313bd26e6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1066011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イノリ",
+        "unit_name_en": "Inori",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dee44c3ed3a055b228396b2d0eede81d19195162cbe3c1f4dfcb9296d9266855",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1066011",
+      "record_group_key": "skill_data|skill_id=1066011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、火傷状態にし、大きく吹き飛ばす。自分の物理攻撃力を特大アップ、物理クリティカルを大アップする。自分の物理攻撃力に応じて、火傷のダメージが増加する。",
+      "source_sha256": "d19521c31b50848816b0faee90c83d539a6fab6b6a67c2194dc776b7c35ec742",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1066011,
+        "name": "アウェイキングロアー",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イノリ",
+        "unit_name_en": "Inori",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "396db62407af5a48e0388a0bea9fe27ffb9c66ad38b7d35e25fb65aa78789f53",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1066012",
+      "record_group_key": "skill_data|skill_id=1066012",
+      "field_path": "name",
+      "jp": "ドラゴニックピコハン+",
+      "source_sha256": "bef543f6c34f4fc1752c019b9ae7fc2d0b5b96ecce9300e2c3d01b27290bd2bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1066012,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "イノリ",
+        "unit_name_en": "Inori",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2e99eb44a73a7b7f15a216252a710f2aa14f40baa6a90d05a4b9f31b3303018",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1066012",
+      "record_group_key": "skill_data|skill_id=1066012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、スタンさせて小さく吹き飛ばす。",
+      "source_sha256": "c40a2d56af646c5c0f0431fb0433d3f230750c4913bb81414a87da810d1f2591",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1066012,
+        "name": "ドラゴニックピコハン+",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "イノリ",
+        "unit_name_en": "Inori",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "07c9b3a5edd67ab5989bb1a3dfb2c5c0ba7544e71b0ff9f7895622ce28d20bea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1066501",
+      "record_group_key": "skill_data|skill_id=1066501",
+      "field_path": "name",
+      "jp": "やってやるですよ",
+      "source_sha256": "4e6bd0ba1594e11fda8d831b82acc63f8845d6398cbafc09d26058509096fc36",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1066501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イノリ",
+        "unit_name_en": "Inori",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a10bf86d53dd70cd231b9244a94b89bbc85d1a48ca9ab4117423196d387d49d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1066511",
+      "record_group_key": "skill_data|skill_id=1066511",
+      "field_path": "name",
+      "jp": "やってやるですよ+",
+      "source_sha256": "dfb5db411198d8cec944b08474e1face0c88f2916d4e3279737f0c98ff9bfa3b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1066511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イノリ",
+        "unit_name_en": "Inori",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

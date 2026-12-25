@@ -1,0 +1,951 @@
+{
+  "schema_version": 4,
+  "workpack_id": "equipment_Equipment_p29_g0003_71640779f1c1",
+  "generation_id": "g0003",
+  "binding_sha256": "71640779f1c1c90351fd2f526f658bf86df586ce568cfef83a2eef715733ba17",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Equipment",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "005dbac6929f9061ba8689b83d1dd1f5eee02156380c657caedd97e7daaa5e05",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10040033",
+      "record_group_key": "equipment_data|10040033",
+      "field_path": "equipment_name",
+      "jp": "麝香猫果の薫盾",
+      "source_sha256": "15440cf4a1b67d384af91e70868efafe5de1d95d4d24a28227e6fec5636d1ab3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10040033
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b533cbe263cc13b8924c59f2f9ff4c2a98265f6650b63acd75014fb68b5df3d2",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10040033",
+      "record_group_key": "equipment_data|10040033",
+      "field_path": "description",
+      "jp": "ジオ・テオゴニアに自生する巨大な\nフルーツから作られた重盾。独特の\n香気があらゆる攻撃を阻むが装備に\nは相応の覚悟と勇気が求められる。",
+      "source_sha256": "d2f5ef56767368a534d3796d345011574d3f8f007e1eb8dc4756dab40811ae98",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10040033,
+        "equipment_name": "麝香猫果の薫盾"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "992cc408e4c3f4083733fc5b448ccb3629d854c2129a731c1093fd020e24dc1e",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10040035",
+      "record_group_key": "equipment_data|10040035",
+      "field_path": "equipment_name",
+      "jp": "激突重盾トライセラ",
+      "source_sha256": "ae6f4fde899980abd9601a0b029eaa35b87f1a82f4ffbb09cfe6ea1d1affc1e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10040035
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ba69118479311d4b7dec8282d52748105cf6f84eb111a7725794fd189ff8cf5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10040035",
+      "record_group_key": "equipment_data|10040035",
+      "field_path": "description",
+      "jp": "ジオ・ゲヘナに生息する謎の魔物の\n甲皮を使用した盾。恐るべき頑健さ\nを誇る上に、武器にもなる強固なる\n角を有した攻防一体の業物である。",
+      "source_sha256": "01e641d53e483cbc5e3207e0334295aeb37393c8cd994945971793eec7daeb13",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10040035,
+        "equipment_name": "激突重盾トライセラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3225645e278792b79c77087a77d3ade7c99c0fd2235d6d3f1b1efc9c8903ec05",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10040036",
+      "record_group_key": "equipment_data|10040036",
+      "field_path": "equipment_name",
+      "jp": "ガーディアンシールドＲ",
+      "source_sha256": "43a2a747d83fcd979deb32be768a8697344df68e0cb4a76e9f93801439e15dd4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10040036
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5f2b952cc9539500994a915ec7b724adb6faba8bf641abbfd506184f3e58401",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10040036",
+      "record_group_key": "equipment_data|10040036",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\nガーディアンシールド。\nその魔力は頑強さを増幅し、\n装備者の潜在能力を高めてくれる。\n",
+      "source_sha256": "3fbe317227acd41a218c7b8cecf1d0a1ca2413802fa87b65db22737f9eeec159",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10040036,
+        "equipment_name": "ガーディアンシールドＲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3dbbc489ab76d170330086135e9f55f252c1bfaad52d2bef5d8818e0dbe98228",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10040042",
+      "record_group_key": "equipment_data|10040042",
+      "field_path": "equipment_name",
+      "jp": "熾白銀の鏡盾Ｒ",
+      "source_sha256": "82215e3a2e91f70caa1ec013f118428d437b99644626379a555248838d1055d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10040042
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d3845b501af08a68e5a0bdd2482a7bc584e566cfc05af407a8e6cfdb44c5b9c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10040042",
+      "record_group_key": "equipment_data|10040042",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\n熾白銀の鏡盾。\nその魔力は頑強さを増幅し、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "0816ab66e8a85ea0a2afdbb8c926b2077f01153429ff9f51b82d99f0044cb994",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10040042,
+        "equipment_name": "熾白銀の鏡盾Ｒ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ed782411ef24903d8d8bd98cd4c26f45947ccde085f564499e8051528c03050",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10043033",
+      "record_group_key": "equipment_data|10043033",
+      "field_path": "equipment_name",
+      "jp": "翠華西瓜の海水駄",
+      "source_sha256": "e14c31b7b596e081d6f5e976e26da4cdbfe08a8a9148336de8ef700bbbf0acca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10043033
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c871248da1df1f8074475f069ec8fa6efa569870df68f474091a4f7708bedb5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10043033",
+      "record_group_key": "equipment_data|10043033",
+      "field_path": "description",
+      "jp": "ジオ・テオゴニアに自生する巨大な\nフルーツから作られたサンダル。\n抜群の履き心地が装備者に攻守共に\n隙のない安定した重心を与える。",
+      "source_sha256": "ae4db34f6f6f113e1625492ef8cc2f297d4061fce079300af9edf3c0032c0fff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10043033,
+        "equipment_name": "翠華西瓜の海水駄"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4dcffd124821c818152fe45ca18bda87ed0db6f6ac2fbe5340e52af6f4250cd",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10043035",
+      "record_group_key": "equipment_data|10043035",
+      "field_path": "equipment_name",
+      "jp": "餓竜疾靴デュアルラプター",
+      "source_sha256": "b3b689b0a40729e377360dc2f51f514487f31ef7df8615d575d23ed16dba73bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10043035
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e62470db03f3488a50daa0ec6af768e8f99c29afa125e93f111fc734b17edbe",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10043035",
+      "record_group_key": "equipment_data|10043035",
+      "field_path": "description",
+      "jp": "ジオ・ゲヘナに生息する謎の魔物の\n革を使用した靴。大地に喰らいつく\nような独特の接地感が、稲妻の如く\n機敏で鋭い足捌きを可能にする。",
+      "source_sha256": "f6f817581e5d14a94043445b7aeb1587b63dbcad574351b017866e940dd7bcb5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10043035,
+        "equipment_name": "餓竜疾靴デュアルラプター"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "154ea0bbd058a3c2a13e5ad599ef4221f9be60cfb9d734cad27102bf45955547",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10043038",
+      "record_group_key": "equipment_data|10043038",
+      "field_path": "equipment_name",
+      "jp": "インファナルグリーブＲ",
+      "source_sha256": "4e871d09ddfa9146ec86f58ccbdb2a4fd29cc044ec4f3c0f86076a1f1f322ab9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10043038
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4947ed602ac2f6f3f970ebc51bdabf097bb176fe0197ab259670bf2b1ccd118e",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10043038",
+      "record_group_key": "equipment_data|10043038",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\nインファナルグリーブ。\nその魔力は機動性を増幅し、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "7c1d863da27ae795ac1b5d2879f50e457cb0e4d8cd60eeb73c28c1b8cc3a70f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10043038,
+        "equipment_name": "インファナルグリーブＲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c946b38c1bb9ef863cbaa09d4eb180075f2325c33023438b5fc6ae5f467e6690",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10043039",
+      "record_group_key": "equipment_data|10043039",
+      "field_path": "equipment_name",
+      "jp": "フェアリアルブーツＲ",
+      "source_sha256": "b9d18294c4b8b15ab3e7b5397c036ad6c5872aad26c1aa056f89beee3e20084f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10043039
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d34a5c78d8f02cfb74be49ca893ebbd4a44bac14a2aea5666520b47bc674ea94",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10043039",
+      "record_group_key": "equipment_data|10043039",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\nフェアリアルブーツ。\nその魔力は機動性を増幅し、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "1f921cdff90192d9497c4d48d005223caef03f0cc906607c643a3af9c588a812",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10043039,
+        "equipment_name": "フェアリアルブーツＲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "034a11bdaf440e35e6fe14e696b50f3125508c238934a39d9f45977790db02eb",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10043041",
+      "record_group_key": "equipment_data|10043041",
+      "field_path": "equipment_name",
+      "jp": "天翔の金靴Ｒ",
+      "source_sha256": "7f40781572b5ba7d6cb05787052650daf53c81d7db79b38c1eb80298e1c70c94",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10043041
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab5a6b114d82c8efd004c1cd23718eec04ae135b1a28e12df7edf79d631cf5d3",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10043041",
+      "record_group_key": "equipment_data|10043041",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\n天翔の金靴。\nその魔力は機動性を増幅し、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "d9e55b957230c2c19421aed7f5309ca673abc04bb0c19868198496eb50fa6ebb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10043041,
+        "equipment_name": "天翔の金靴Ｒ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9e8f2e74da6a14832a5a55218209c6d1cc4ff061850d870916cba555e6dcc23",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10046032",
+      "record_group_key": "equipment_data|10046032",
+      "field_path": "equipment_name",
+      "jp": "妖精舞沓シルキー",
+      "source_sha256": "b7f6515521fd07f7674f98cc796723340241673037915588d20003c04b53f6df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10046032
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e6bd6689e894ed5aeea714a929da723baa581e2e0cea7029b8fc7956adc93be",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10046032",
+      "record_group_key": "equipment_data|10046032",
+      "field_path": "description",
+      "jp": "現世とは異なる次元にある妖精界の\n踊子のために作られた靴。ステップ\nを踏むことで出現する妖精の輪が\n異界から強大な魔力を引き出す。",
+      "source_sha256": "047fbd96d4dd598fe9e78c6fcb8c7101a719fde0a4a45d0395c87c066716d68d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10046032,
+        "equipment_name": "妖精舞沓シルキー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e16d1de28bf11a217925206095a7cf79278995759e400ed87b15ae7bdde0bf1",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10046033",
+      "record_group_key": "equipment_data|10046033",
+      "field_path": "equipment_name",
+      "jp": "紅玉苺の短靴",
+      "source_sha256": "e67c1e8e066d786cba9742cbd69872282224f8a41d17ab66ee591407e8bf30d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10046033
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7226f796fd9140b5cbe883baa92be82fcdcc1893f467ce537d36aace637c0b0f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10046033",
+      "record_group_key": "equipment_data|10046033",
+      "field_path": "description",
+      "jp": "ジオ・テオゴニアに自生する巨大な\nフルーツから作られた靴。瑞々しい\n香がインスピレーションをもたらし\n戦況を先読みする力を与える。",
+      "source_sha256": "688a8776d44eeb2c0354e7469ce6b84a543387c4cf1f85299844a49d9f03a242",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10046033,
+        "equipment_name": "紅玉苺の短靴"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe10028fdadd40382fabbbd88afcc4dc92958c08a239a518640860e69b97eac4",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10046036",
+      "record_group_key": "equipment_data|10046036",
+      "field_path": "equipment_name",
+      "jp": "ネクロマンサーブーツＲ",
+      "source_sha256": "6b7117832abc45f47a02a87c33a3401890fbf5191cd607be4d6e0bb13a58344b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10046036
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d022d0f2c327399e970c865449b718ebe25de168634601c79e220b33f6637dab",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10046036",
+      "record_group_key": "equipment_data|10046036",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\nネクロマンサーブーツ。\nその魔力は機動性を増幅し、\n装備者の潜在能力を高めてくれる。\n",
+      "source_sha256": "fa0bbb4930871a86c621e3e77e7bdadf7fbb5a75c8ca31196bf31834f3e49acb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10046036,
+        "equipment_name": "ネクロマンサーブーツＲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3189dc5cf156e605b95149e9cb212b0673e944093e36aa648b245f454027b148",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10046037",
+      "record_group_key": "equipment_data|10046037",
+      "field_path": "equipment_name",
+      "jp": "アクエリアスブーツＲ",
+      "source_sha256": "ec6e0856eaab14627e8e3a7c6c4138f012fc1e6f0e81db4a2ef075830911e58f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10046037
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "74c310b37d2f49ef50febb037c822a33f33ef21b27af55e48e6ff889f1fd325d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10046037",
+      "record_group_key": "equipment_data|10046037",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\nアクエリアスブーツ。\nその魔力は機動性を増幅し、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "5032bc505ccd3739d5828087a8b46876e3508325f54a256ddf7e463fe60752be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10046037,
+        "equipment_name": "アクエリアスブーツＲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16f2e4c7c0b53dd4938fcc9032e3b31ba02f689c76237b18e2982533a2d0c866",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10046040",
+      "record_group_key": "equipment_data|10046040",
+      "field_path": "equipment_name",
+      "jp": "ブラッドルビーヒールＲ",
+      "source_sha256": "38bcd1e35510ec7f31d057114201b9e8c3881b82561ff27b418532e32e110aa6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10046040
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1118ef200e04bd7b6e03c006b0e81ef51d6487a6816e2991743a007bf9a320bb",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10046040",
+      "record_group_key": "equipment_data|10046040",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\nブラッドルビーヒール。\nその魔力は機動性を増幅し、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "ddc99b319db2f289fb60a6b1ec25819ce538476cea834183d10ee787d9bcfefd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10046040,
+        "equipment_name": "ブラッドルビーヒールＲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6809b4ea3a321b6b96b101a080b3954ac5ae578745dc2ae6d8c20d26e2056130",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10046042",
+      "record_group_key": "equipment_data|10046042",
+      "field_path": "equipment_name",
+      "jp": "熾白銀の鏡脚Ｒ",
+      "source_sha256": "ea5a311c06577ce59afc64a925e448142f394ccccd114d3da9dc95ae4cd6477d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10046042
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a1256a73c07ee159ca681aa25bd131fb5791ab3be836c34519370d8fe6206053",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10046042",
+      "record_group_key": "equipment_data|10046042",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\n熾白銀の鏡脚。\nその魔力は機動性を増幅し、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "7f9d8c1320cb0ec200bf2ecd2742675c3e8c9d047d0a0b7d3687634d49296e40",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10046042,
+        "equipment_name": "熾白銀の鏡脚Ｒ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fb64da5513de4bd8b77b60e5b1ee52cb5bf885809eea0d4bd41941b4b2196af",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10049034",
+      "record_group_key": "equipment_data|10049034",
+      "field_path": "equipment_name",
+      "jp": "オートマトンバイザー",
+      "source_sha256": "3d1f96e20c83e1e2511dfa0be6607b53889d8fc3e83c3d69401f86137a5556f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10049034
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c767460bb12fed4a2948b6d93b85aac0f68ec139a210dc6be341afdcf8518a2",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10049034",
+      "record_group_key": "equipment_data|10049034",
+      "field_path": "description",
+      "jp": "機械人族の性能を底上げするための\n感覚拡張兵装。他種族も装着可能に\n改修されており、未来予測を投影し\n攻撃精度と生存率を劇的に高める。",
+      "source_sha256": "e104c5161c1e8caa65edf3f61522d0c49782b6ccb509a2f4a6b2f260cf16b619",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10049034,
+        "equipment_name": "オートマトンバイザー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3501fe36a8624f46563767b6252a403d4072c2d66b9d215d616c5b6a77dd70c3",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10049037",
+      "record_group_key": "equipment_data|10049037",
+      "field_path": "equipment_name",
+      "jp": "ドラゴンヘッドＲ",
+      "source_sha256": "72ae750939a5492066978fa5ebe0d26cbb1671288de3f3154dc12097044bfc03",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10049037
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6004eef1ab90b03f0fc2269340b98a8cd1ae99c58b0a69467206896d0a444e6",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10049037",
+      "record_group_key": "equipment_data|10049037",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\nドラゴンヘッド。\nその加護は邪悪を遠ざけ、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "c3f39c82bef14e1a49545ef037101329284bf598c4f77bb587ff70ae8f9a4404",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10049037,
+        "equipment_name": "ドラゴンヘッドＲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09b6650417bb03b834c925005e407c0070c7551d0201242d9d63ac98c0ffad02",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10049038",
+      "record_group_key": "equipment_data|10049038",
+      "field_path": "equipment_name",
+      "jp": "フェザーワルツＲ",
+      "source_sha256": "36e40e10d59199bc18825429f50defe24f91b2a6a6a6520b941f8e6456461764",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10049038
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b6074dac95d47bb703fd2f02408aeca9f3090f8a0388ca98ae3f93016f31319",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10049038",
+      "record_group_key": "equipment_data|10049038",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\nフェザーワルツ。\nその加護は邪悪を遠ざけ、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "942a3769a2a51f6c9aec425a846df0f0b3fb4c9c135029b4d41079d7b1e9729b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10049038,
+        "equipment_name": "フェザーワルツＲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5f9374e1ddac44f6cfdfbde587264aac12f635695a23771b1356f98ec69fe62",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10049040",
+      "record_group_key": "equipment_data|10049040",
+      "field_path": "equipment_name",
+      "jp": "ロイヤルガードハットＲ",
+      "source_sha256": "38420a865fba0b716609e24be994f44f59759bddb674ed2d3fdd5b24f2b51be3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10049040
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40b5d197c0b0f8c9b550dfcf124826ac63996c8ac0abf578db675e86ad0df7cc",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10049040",
+      "record_group_key": "equipment_data|10049040",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\nロイヤルガードハット。\nその加護は邪悪を遠ざけ、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "8c5a93c3c950353007fd11c2d6169b1d475a2d58e79a77e9c8359c4e531ba598",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10049040,
+        "equipment_name": "ロイヤルガードハットＲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6664dfdba1b1daa553c87c567b39ad199501128d3588e2b7f0c3bfa0a0bf96c6",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10052034",
+      "record_group_key": "equipment_data|10052034",
+      "field_path": "equipment_name",
+      "jp": "オートマトンフルフェイス",
+      "source_sha256": "050582eb39d95ae1a580b3635c31727126ca4e33962e4481a03ec8739b79933f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10052034
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "afefbaf1310c1ecbc71c1e52cd85ef32e0d7b946d66fe18bf645d93a3ec43b1c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10052034",
+      "record_group_key": "equipment_data|10052034",
+      "field_path": "description",
+      "jp": "機械人族の性能を底上げするための\n感覚拡張兵装。他種族も装着可能に\n改修されており、魔力を可視化し\n運用精度を劇的に向上させる。",
+      "source_sha256": "8b4caa423f8dfe07eeb26ec307cf4fb9e196826d2c74586bc38052ab1bfd862d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10052034,
+        "equipment_name": "オートマトンフルフェイス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9fe83657b905104eff19926d911a299374e5bf9e713edef73ed3abc243b4369e",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10052035",
+      "record_group_key": "equipment_data|10052035",
+      "field_path": "equipment_name",
+      "jp": "翼竜額冠ロンギケプス",
+      "source_sha256": "b09b0c7f31b3ee0125b4378137961760d5d72f45d3d47bdde2d9cab1bbb88d1b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10052035
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31eda6fd82045b6da32c73982855348338887f10934500648707c7e83355ac39",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10052035",
+      "record_group_key": "equipment_data|10052035",
+      "field_path": "description",
+      "jp": "ジオ・ゲヘナに生息する謎の魔物の\n骨から削り出した冠。飛竜に酷似し\nながらもより速度に特化した骨格が\n風刃結界の加護を装備者に与える。\n",
+      "source_sha256": "e6a2a846bce30f4402171bde7976287b70c68fb119088f407621c38ad20b7d75",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10052035,
+        "equipment_name": "翼竜額冠ロンギケプス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6995bfa714d6539125ea78b6400e98ce8d7bc648da01e124376f2fea6a8c741c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10052038",
+      "record_group_key": "equipment_data|10052038",
+      "field_path": "equipment_name",
+      "jp": "忘哭の冠Ｒ",
+      "source_sha256": "5196768642a932bd7d22632423e599fbe92e4a54078e027a475bec1aba7e878e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10052038
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "18e045718f10ff08c29262f914333ab7e98d7c8c84c2ce96ad007946ba8ad825",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10052038",
+      "record_group_key": "equipment_data|10052038",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\n忘哭の冠。\nその加護は邪悪を遠ざけ、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "c5560eeb8b155aa5a3540c045574a08e1557f57b58bdda0019dc418218011e4f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10052038,
+        "equipment_name": "忘哭の冠Ｒ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e32a60a4a4adae9b37a22e6f60c3f1a416a9762c564899d8828aff93c886f2b0",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10052039",
+      "record_group_key": "equipment_data|10052039",
+      "field_path": "equipment_name",
+      "jp": "白祈の聖冠Ｒ",
+      "source_sha256": "69b6608cfc66607e52b9fd4a7861da24282d45bec48b6779e50e8e5e965a2bf6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10052039
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04ab97490527cc165effcabc12739bc6a9379bd191787492eb4c7e9e00cbb548",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10052039",
+      "record_group_key": "equipment_data|10052039",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\n白祈の聖冠。\nその加護は邪悪を遠ざけ、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "6e90f93d3f6f21f3cd408968288ac079fa60c5d89f2bfd83f791dc4d46946664",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10052039,
+        "equipment_name": "白祈の聖冠Ｒ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f26ba610ae47b72fd77ca60569a87aa5553222712fc0bc1d0d222f266ed944d6",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10052041",
+      "record_group_key": "equipment_data|10052041",
+      "field_path": "equipment_name",
+      "jp": "プロスペリティベールＲ",
+      "source_sha256": "337815b812dac32bd3f9db01e03922186692df28999b13971dcdd760c4ce6464",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10052041
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "333aa867db8de8e16a90ceeacd8a432f34a6306799784f08de72291ffbd1b116",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10052041",
+      "record_group_key": "equipment_data|10052041",
+      "field_path": "description",
+      "jp": "莫大なマナで更なる強化を施された\nプロスペリティベール。\nその加護は邪悪を遠ざけ、\n装備者の潜在能力を高めてくれる。",
+      "source_sha256": "6507b97158922c3d3e8d6a6e94b93fd3bb87841897d21bf9e63bd2a4dc085bf0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10052041,
+        "equipment_name": "プロスペリティベールＲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ba4b7c4076ae2e6fa6651b51e55fd8b7834b8889857380c5614b0c590f933a67",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10055032",
+      "record_group_key": "equipment_data|10055032",
+      "field_path": "equipment_name",
+      "jp": "リングオブメタトロン",
+      "source_sha256": "a08c24ccae0da62d0b6cceaed29ec820f247b5f809ed08540b4e6b5b46126439",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10055032
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13d3394f1305f569540d6e8ad716851ad65de05519f5928757386cf35a403226",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=10055032",
+      "record_group_key": "equipment_data|10055032",
+      "field_path": "description",
+      "jp": "天界より遣わされた戦士たちが身に\n付けていた紅玉の指輪。白き双翼の\n加護が邪悪に対するあらゆる攻撃を\n必滅の天の裁きへと昇華させる。",
+      "source_sha256": "9a6b46e7d34a8c1949cbf88a8ebf7b16d9035b167087ab54312a9adb85f53b6b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 10055032,
+        "equipment_name": "リングオブメタトロン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

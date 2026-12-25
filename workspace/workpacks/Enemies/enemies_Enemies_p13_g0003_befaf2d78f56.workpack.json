@@ -1,0 +1,350 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p13_g0003_befaf2d78f56",
+  "generation_id": "g0003",
+  "binding_sha256": "befaf2d78f56e1f72a158ecf8ded45a4734f0ff05df2dde7b8bd9b52d6fc2257",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "de69b92d52b69b7ac785b3aea12a5c4c937047b9dd69a952657dcd61336dc32e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303303",
+      "record_group_key": "unit_enemy_data|303303",
+      "field_path": "comment",
+      "jp": "【物理】塔の魔力を帯び命を宿した砂岩像の魔物。\n砂塵舞う地で敵を待ち、灼炎を吐いて襲い掛かる。\n\n・前方範囲内に魔法大ダメージを与え、火傷状態\n　にする。さらに、魔法防御力を中ダウンさせる。\n・前方３キャラに魔法中ダメージを与え、敵全体\n　を暗闇状態にする。\n・目の前の敵１キャラに物理大ダメージを与える。\n　さらに、敵全体のうち火傷状態の敵には魔法\n　大ダメージを与える。",
+      "source_sha256": "9bd8922990b111d9992f0eb39ebba7cbff70cb3ac540c5a4f45381a263cff2a1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303303,
+        "unit_name": "サンドガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd505b2d8b86ecfbef837dc0bb677b87b604046b79e7bf53cd42a71e86294256",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303304",
+      "record_group_key": "unit_enemy_data|303304",
+      "field_path": "comment",
+      "jp": "【物理】砂の大地を守護する漆黒\nの悪魔像。広大な砂漠一面を焼き\n尽くすブレスを吐き、灼熱の地を\n進む冒険者の行手を阻む。\n\n・ユニオンバーストは、敵全体に\n　魔法中ダメージを与え、火傷状\n　態にし、さらに魔法防御力を小\n　ダウンさせる。\n　このスキルによるダメージ\n　では、敵のＴＰが回復しない。\n\n・前方の敵１キャラに魔法中\n　ダメージを与える。\n　さらに敵全体に魔法中ダメージ\n　を与え、物理攻撃力と魔法攻撃\n　力を中ダウンさせる。",
+      "source_sha256": "4f75a1fa7026fa10e95812473df415161fc00315ba7accc1d33b07c556650788",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303304,
+        "unit_name": "アウスグス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f73965f8e540038030c3efe4adc93fd5a3a4e81c8b7e108b34130ae7a325d382",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303305",
+      "record_group_key": "unit_enemy_data|303305",
+      "field_path": "comment",
+      "jp": "【物理】暴食の君主に仕える、近衛の黒鉄像。\n冥府を彷徨いし魂を巧みに操り、主に捧げる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・物理攻撃をする敵全体に火傷（飛行効果無視・\n　ＴＰ回復不可）\n・自身の物理防御力が高いほど：ダメージアップ\n・魔法攻撃をする敵全体に火傷（飛行効果無視・\n　ＴＰ回復不可）\n・自身の魔法防御力が高いほど：ダメージアップ\n・敵全体にＨＰ吸収ダウン（飛行効果無視）\n【スキル１】\n・敵全体に物理ダメージ（ＴＰ回復不可）\n・敵全体をノックバック（必中）\n・前から敵１体に魔法固定ダメージ（ＴＰ回復不\n　可）\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "c3d6a210754659eaafeb9ef78c16fc0fce6f639b933c8db02dacc25808f96ba2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303305,
+        "unit_name": "ダークガーゴイル",
+        "sibling_en": {
+          "unit_name": "Dark Gargoyle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1325c3758cacd452ef610210c41218b67215e828ac2f9823651d1948b3cc6190",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303306",
+      "record_group_key": "unit_enemy_data|303306",
+      "field_path": "comment",
+      "jp": "【物理】暴食の君主に仕える、近衛の黒鉄像。\n冥府を彷徨いし魂を巧みに操り、主に捧げる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・物理攻撃をする敵全体に火傷\n・自身の物理防御力が高いほど：ダメージアップ\n・魔法攻撃をする敵全体に火傷\n・自身の魔法防御力が高いほど：ダメージアップ\n・敵全体にＨＰ吸収ダウン\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体をノックバック（必中）\n・前から敵１体に魔法固定ダメージ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "9552497afbe26fb821966f7218a0b4ef17bbfad1d68ccbd65e392561d6fa74f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303306,
+        "unit_name": "ダークガーゴイル",
+        "sibling_en": {
+          "unit_name": "Dark Gargoyle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d624d59105c51a80390c01d3c8358c9ac82204b244fc21dede466a0566130d95",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303403",
+      "record_group_key": "unit_enemy_data|303403",
+      "field_path": "comment",
+      "jp": "【物理】過酷な環境に棲み変異した巨大トカゲ。\n硬い棘状のうろこが、敵の体力と鎧を削り落とす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に物理ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・前から１番目の敵を中心に物理／魔法与ダメ\n　ダウンフィールド\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に物理防御力ダウン（必中）",
+      "source_sha256": "05cde7744df7193ed13d38a7edbb0b4e812b52365b35181533b13a2b7262aac8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303403,
+        "unit_name": "イワノヅチ",
+        "sibling_en": {
+          "unit_name": "Rock Hammer"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "908a1b04723f9ab6a7998231aab5b6d7a5a4e75e16f9577ac97cc41df9d1f7ef",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303404",
+      "record_group_key": "unit_enemy_data|303404",
+      "field_path": "comment",
+      "jp": "【物理】過酷な環境に棲み変異した巨大トカゲ。\n硬い棘状のうろこが、敵の体力と鎧を削り落とす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に物理ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・前から１番目の敵を中心に物理／魔法与ダメ\n　ダウンフィールド\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に物理防御力ダウン（必中）\n【通常攻撃】\n・前から敵１体に物理ダメージ\n・前から敵１体に物理／魔法与ダメダウン（必\n　中）",
+      "source_sha256": "b02d02f5393c00456f4eb5bf3822b481e7a756d32ae59f5d168a44b2cf810279",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303404,
+        "unit_name": "イワノヅチ",
+        "sibling_en": {
+          "unit_name": "Rock Hammer"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af0b10277db1007144a6bcf4c8e2d087ca67dff5e6c14b73c372163b9f08a1a7",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303405",
+      "record_group_key": "unit_enemy_data|303405",
+      "field_path": "comment",
+      "jp": "【物理】深域の魔力を帯び変異した巨大トカゲ。\n硬い棘状のうろこが、敵の体力と鎧を削り落とす。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に物理ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に物理防御力ダウン（必中）\n【スキル２】\n・前から敵１体に物理ダメージ\n・前から敵１体に物理／魔法与ダメージダウン\n　（必中）",
+      "source_sha256": "d946edd8ea75904e0ec210fd6fc7dc5ae094f7f37fba09bb5db76c3168e555b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303405,
+        "unit_name": "イワノヅチ",
+        "sibling_en": {
+          "unit_name": "Rock Hammer"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f10cc8bbd165308c73bf3cb24da8fa9303cc7068f7a86784632d9980ba649f0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303406",
+      "record_group_key": "unit_enemy_data|303406",
+      "field_path": "comment",
+      "jp": "【物理】過酷な環境に棲み変異した巨大トカゲ。\n硬い棘状のうろこが、敵の体力と鎧を削り落とす。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に物理ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・前から１番目の敵を中心に物理／魔法与ダメ\n　ダウンフィールド\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に物理／魔法防御力ダウン（必中）\n・敵全体にＴＰダウン（必中）\n【スキル２】\n・前から敵１体に物理ダメージ\n・前から敵１体に物理／魔法与ダメダウン（必\n　中）",
+      "source_sha256": "2a394de78fef6ff7e3cb244349f528888ecac19475d907d85b0a0837241aea8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303406,
+        "unit_name": "イワノヅチ",
+        "sibling_en": {
+          "unit_name": "Rock Hammer"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54d91680d243e78053de20f010403dd85311b3d12b71ea86b55beabf7a7199bd",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303501",
+      "record_group_key": "unit_enemy_data|303501",
+      "field_path": "comment",
+      "jp": "【物理】吸い続けた他者の魔力で妖術を得た魔物。\n敵に付けた傷から魔力を奪いさらなる力を求める。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ムシュフシュから受けるすべてのダメージで発\n　生する、パーティキャラのＴＰ回復量を中ダウ\n　ンさせる。\n・ムシュフシュから受けるすべての状態異常とス\n　テータスダウン効果は、ダメージを無効化して\n　も付与される。\n・ユニオンバーストは、飛行状態のキャラを含む\n　敵全体に魔法中ダメージを与え、毒状態を付与\n　し、物理攻撃力と魔法攻撃力を特大ダウンさせ\n　る。このスキルによるダメージと付与された毒\n　のダメージでは、ＴＰが回復しない。\n・前方中範囲内の敵すべてに物理特大ダメージを\n　与え、ＨＰ回復量を中ダウンさせ、スタン状態\n　を付与する。",
+      "source_sha256": "9d0135f9c6a942ec8af88643b11ae917107687a83fb15141728f77dd7baf0414",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303501,
+        "unit_name": "ムシュフシュ",
+        "sibling_en": {
+          "unit_name": "Mushussu"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82a8f1b583e58cac5be1d1790a52197af0f9a7a6db742e4daceac084ba370cef",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303502",
+      "record_group_key": "unit_enemy_data|303502",
+      "field_path": "comment",
+      "jp": "【物理】吸い続けた他者の魔力で妖術を得た魔物。\n敵に付けた傷から魔力を奪いさらなる力を求める。\n\n・バトル開始時、自身の物理防御力を中アップさ\n　せ、魔法防御力を大アップさせる。この防御力\n　アップ効果で上昇した防御力は、バトル中に受\n　ける防御力ダウンスキルの影響を受けない。\n・バトル開始時、自身にＴＰダウン100%カッ\n　ト効果を付与する。\n・バトル開始時、敵全体のＨＰ吸収を特大ダウン\n　させ、ＴＰ上昇を小ダウンさせる。\n・ムシュフシュから受けるすべてのダメージで発\n　生する、パーティキャラのＴＰ回復量を特大ダ\n　ウンさせる。\n・ムシュフシュから受けるすべての状態異常とス\n　テータスダウン効果は、ダメージを無効化して\n　も付与される。\n・ユニオンバーストは、飛行状態のキャラを含む\n　敵全体に魔法中ダメージを与え、毒状態を付与\n　し、物理攻撃力と魔法攻撃力とＨＰ吸収を特大\n　ダウンさせる。このスキルによるダメージと付\n　与された毒のダメージでは、ＴＰが回復しない。\n・前方中範囲内の敵すべてに物理特大ダメージを\n　与え、ＨＰ回復量を特大ダウンさせ、スタン状\n　態を付与する。",
+      "source_sha256": "154080ce70fb4d7bc24d4d34703c406cc93bd7acecd3da8d6f2d197d0a2e5c97",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303502,
+        "unit_name": "ムシュフシュ",
+        "sibling_en": {
+          "unit_name": "Mushussu"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "20219303763b951bd4a462d17c2ef8963f2b221dceffdf766a582e907775fae9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303503",
+      "record_group_key": "unit_enemy_data|303503",
+      "field_path": "comment",
+      "jp": "【物理】吸い続けた他者の魔力で妖術を得た魔物。\n敵に付けた傷から魔力を奪いさらなる力を求める。\n\n・ムシュフシュから受けるすべてのダメージで発\n　生する、パーティキャラのＴＰ回復量を小ダウ\n　ンさせる。\n・ユニオンバーストは、最も近い敵１キャラを中\n　心にした小範囲に毒状態を付与する。さらに敵\n　全体に物理攻撃力中ダウンと魔法攻撃力大ダウ\n　ンを付与する。このスキルにより付与された毒\n　のダメージでは、ＴＰが回復しない。\n・最も近い敵１キャラを中心にした小範囲に物理\n　大ダメージを与える。",
+      "source_sha256": "c6d5bf74a958c854d3a37cf9be0ffa5a6fe86a4fe6dfdc82e0625087a66b4536",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303503,
+        "unit_name": "ムシュフシュ",
+        "sibling_en": {
+          "unit_name": "Mushussu"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "526709b82e66832ef6c2fc5ec00fa7b85979dcabf14da8c18ed162798426f417",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303504",
+      "record_group_key": "unit_enemy_data|303504",
+      "field_path": "comment",
+      "jp": "【物理】吸い続けた他者の魔力で妖術を得た魔物。\n敵に付けた傷から魔力を奪いさらなる力を求める。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前から１番目の敵と周囲に毒（ＴＰ回復不可）\n・敵全体に物理／魔法攻撃力ダウン\n・敵全体にＨＰ吸収ダウン\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "e946ba5fe081ab6f7900ff8e65eac6145c19836747022b1870599457674e8086",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303504,
+        "unit_name": "ムシュフシュ",
+        "sibling_en": {
+          "unit_name": "Mushussu"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3951d6d7eb0e3d7a7e8b0559e693a828f31fbee0650aa975e134d8f3cfff7c1f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303505",
+      "record_group_key": "unit_enemy_data|303505",
+      "field_path": "comment",
+      "jp": "【物理】吸い続けた他者の魔力で妖術を得た魔物。\n敵に付けた傷から魔力を奪いさらなる力を求める。\n\n・ムシュフシュから受けるすべてのダメージで発\n　生する、パーティキャラのＴＰ回復量を特大ダ\n　ウンさせる。\n・ムシュフシュから受けるすべての状態異常とス\n　テータスダウン効果は、ダメージを無効化して\n　も付与される。\n・ユニオンバーストは、飛行状態のキャラを含む\n　敵全体に魔法中ダメージを与え、毒状態を付与\n　し、物理攻撃力と魔法攻撃力とＨＰ吸収を特大\n　ダウンさせる。このスキルによるダメージと付\n　与された毒のダメージでは、ＴＰが回復しない。\n・前方中範囲内の敵すべてに物理特大ダメージを\n　与え、ＨＰ回復量を特大ダウンさせ、スタン状\n　態を付与する。",
+      "source_sha256": "2b08f7fe19c90fd7bdbd3eb11aad761fa9beb3b1991329b66b21dddbe0125904",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303505,
+        "unit_name": "ムシュフシュ",
+        "sibling_en": {
+          "unit_name": "Mushussu"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "febc4a1ef0d80a058b6b60c3a1623fe33fd480ae10ab87b28b27dc406cfcaf0a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303601",
+      "record_group_key": "unit_enemy_data|303601",
+      "field_path": "comment",
+      "jp": "【物理】強靭な脚と鋭利なツメを操る獰猛な恐竜。\n滅びた大地でマグマを喰らい生きる孤高の存在。\n\n・バトル開始時、自身にダメージ上限スキルを使\n　用し、一度の行動で受けるダメージの値が一定\n　を超えた場合、ダメージ量を減少させる。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ユニオンバーストは、敵全体に物理中ダメージ\n　を与え、自身の行動速度を大アップさせる。こ\n　のスキルによるダメージでは、敵のＴＰが回復\n　しない。\n・前方３キャラに物理中ダメージを与え、行動速\n　度を中ダウン。\n・前方１キャラに物理特大ダメージ。\n　このスキルによるダメージでは、ＴＰ回復量は\n　減少する。",
+      "source_sha256": "da8cb8db4912ac94bbfa44d7f9f5966ec87feb594ca8a63504e9b4df4e7f8ed2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303601,
+        "unit_name": "バーンサウルス",
+        "sibling_en": {
+          "unit_name": "Smoldersaurus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "131f991832d62cd24525ad0edd89f46bbf73346f3249678dc3bd3cc18ff4e23d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303602",
+      "record_group_key": "unit_enemy_data|303602",
+      "field_path": "comment",
+      "jp": "【物理】強靭な脚と鋭利なツメを操る獰猛な恐竜。\n滅びた大地でマグマを喰らい生きる孤高の存在。\n\n・バトル開始時、自身にダメージ上限スキルを使\n　用し、一度の行動で受けるダメージの値が一定\n　を超えた場合、ダメージ量を減少させる。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、自身の物理攻撃力を大アップ。\n・ユニオンバーストは、敵全体に物理中ダメージ\n　を与え、自身の行動速度を大アップさせる。こ\n　のスキルによるダメージでは、敵のＴＰが回復\n　しない。\n・前方３キャラに物理中ダメージを与え、行動速\n　度を中ダウン。\n・前方１キャラに物理特大ダメージ。\n　このスキルによるダメージでは、ＴＰ回復量は\n　減少する。",
+      "source_sha256": "4f2fd9b5a991d280a97c6f2a69cf5ade9bc9e523261bd520b5d25fc91eaf55b2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303602,
+        "unit_name": "バーンサウルス",
+        "sibling_en": {
+          "unit_name": "Smoldersaurus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

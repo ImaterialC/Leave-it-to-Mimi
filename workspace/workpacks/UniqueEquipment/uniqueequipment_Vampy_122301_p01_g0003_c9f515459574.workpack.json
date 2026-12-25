@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Vampy_122301_p01_g0003_c9f515459574",
+  "generation_id": "g0003",
+  "binding_sha256": "c9f5154595744c4ce1918deb2f3bda493c5986a97caf1b2840ef3b2e0d562ab6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 122301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "09902a151b128b5046b849f5f025b71c64b92907e659e4198fbaf68b017d0efc",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132231",
+      "record_group_key": "unique_equipment_data|equipment_id=132231",
+      "field_path": "equipment_name",
+      "jp": "ベスちゃん",
+      "source_sha256": "edf7e8476104027e995a666c89132e142c9ace158d5d8496f535ab18a7ca257b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132231,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "296bbc2142e5b076863a0f7f78c3137b2ad14937ec688566fbc509dacd3c4bf2",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132231",
+      "record_group_key": "unique_equipment_data|equipment_id=132231",
+      "field_path": "description",
+      "jp": "ヴァンピィの大切な友だち。果物が\n大好きなプニプニのおでぶさんだが\n実はドラゴンの幼体で、二人は種族\nを超えた固い絆で結ばれている。",
+      "source_sha256": "d40fa0a343bf330a7a8130d9e7a9dabcaf173a4cd530b9bd9ff2a4dfc26d3ec6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132231,
+        "equipment_name": "ベスちゃん",
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

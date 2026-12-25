@@ -1,0 +1,77 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Inori_(Phantom_Thief)_121601_p01_g0003_b64c249c4894",
+  "generation_id": "g0003",
+  "binding_sha256": "b64c249c4894a78246c1ba299908d89cb8a67de35158777c49f7c9921d28abcf",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 121601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "349ad73b1381498f1deee3e20d498c01d3f02644668bfc613f735180dc25b7d2",
+      "source_table": "unit_background",
+      "record_key": "unit_id=121601",
+      "record_group_key": "unit_background|unit_id=121601",
+      "field_path": "bg_name",
+      "jp": "路地裏_夜",
+      "source_sha256": "e43a8be439e802e879f009722ca88a87c576391840467002b80524f3cee85ce8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 121601,
+        "bg_id": 500892,
+        "unit_name": "イノリ（怪盗）",
+        "unit_name_jp": "イノリ（怪盗）",
+        "unit_name_en": "Inori (Phantom Thief)",
+        "sibling_en": {
+          "unit_name": "Inori (Phantom Thief)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2c3fbc8eadeaea03505b9200a1db48fb677d4bc8050541451f2780159ee09f6f",
+      "source_table": "unit_data",
+      "record_key": "unit_id=121601",
+      "record_group_key": "unit_data|unit_id=121601",
+      "field_path": "comment",
+      "jp": "【物理】前衛で闇に紛れ会心の一撃を放つ怪盗ドラゴン。\n隠密効果中、ダメージが大アップし必ずクリティカルする\nＵＢとスキルを駆使し安定したダメージを敵に叩き込む。",
+      "source_sha256": "63b00fc35636a0b9cb1c8e984e40635007ffc4f92954b4480e55dde4336263c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 121601,
+        "unit_name": "イノリ（怪盗）",
+        "atk_type": 1,
+        "rarity": 3,
+        "unit_name_jp": "イノリ（怪盗）",
+        "unit_name_en": "Inori (Phantom Thief)",
+        "sibling_en": {
+          "unit_name": "Inori (Phantom Thief)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

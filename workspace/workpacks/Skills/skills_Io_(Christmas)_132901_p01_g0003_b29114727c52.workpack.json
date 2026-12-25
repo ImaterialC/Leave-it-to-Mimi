@@ -1,0 +1,317 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Io_(Christmas)_132901_p01_g0003_b29114727c52",
+  "generation_id": "g0003",
+  "binding_sha256": "b29114727c52efeeb30b943d331a45202ee37811860003af7a0b06d3edc3b3bf",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 132901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "7cb8b4f649d593eb243e545199e45297862cadd28d407bd303c4aaef8a0d068e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1329001",
+      "record_group_key": "skill_data|skill_id=1329001",
+      "field_path": "name",
+      "jp": "ラブリーデビルダイブ",
+      "source_sha256": "053721ef3e385966852a6848bee951b7304f58c176fb10f2b5b126ef33273de6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1329001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イオ（クリスマス）",
+        "unit_name_en": "Io (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8978ec7a30bd23a6567576736d4e30f50d43805d593dde766ebc821798e9078e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1329001",
+      "record_group_key": "skill_data|skill_id=1329001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を中ダウンさせる。自分を中心とした範囲内の味方のＨＰを中回復させ、物理/魔法吸収バリアを展開し、魔法防御力を大アップさせる。",
+      "source_sha256": "da2a2a19c00ed40dc4bacfa1169898d166f134d6e95b395c7d75c4ff97c07683",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1329001,
+        "name": "ラブリーデビルダイブ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（クリスマス）",
+        "unit_name_en": "Io (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb82b56d1231ce15ca32a13c2376da19a014608c736a2cb43e57e221b3a99739",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1329002",
+      "record_group_key": "skill_data|skill_id=1329002",
+      "field_path": "name",
+      "jp": "スウィートハートプレゼント",
+      "source_sha256": "d886dd27f92d691d98616e1c4b11560823300d5b74591be979a97be9e6ea7c2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1329002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "イオ（クリスマス）",
+        "unit_name_en": "Io (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f61ce61e9af71f33c97265110cd977a7a36048791aed34dbd665966df9d5141b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1329002",
+      "record_group_key": "skill_data|skill_id=1329002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの魔法防御力を小ダウン、魔法攻撃力を大ダウンさせる。【悪魔の口づけ】付与中の味方の魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップさせ、その味方を中心とした範囲内の味方の魔法攻撃力を大アップ、魔法クリティカルダメージを小アップさせる。",
+      "source_sha256": "eb38077c8017a2f4250ad8d726a224bc37e378b13f6d32dd160cf95411d6e057",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1329002,
+        "name": "スウィートハートプレゼント",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（クリスマス）",
+        "unit_name_en": "Io (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4ba24303bd9f9e74613b5283dc9c3cc93bca4959628c198bcd9ca75fffe192f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1329003",
+      "record_group_key": "skill_data|skill_id=1329003",
+      "field_path": "name",
+      "jp": "ハートフルキス",
+      "source_sha256": "9b2425641bbe70de1315eca643bff363581e7fd8128a48c02407402fabe2672b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1329003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "イオ（クリスマス）",
+        "unit_name_en": "Io (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b80a095086df91a35391250689607911aa45151ac6653809b7557cbc079be532",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1329003",
+      "record_group_key": "skill_data|skill_id=1329003",
+      "field_path": "description",
+      "jp": "【悪魔の口づけ】付与中の味方のＨＰとＴＰを小回復させる。その味方を中心とした範囲内の味方のＨＰとＴＰを小回復させる。",
+      "source_sha256": "d10a11bd545c427c3c1d2a1d33b5f04c08957a932f3f3bd103358d3b51301206",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1329003,
+        "name": "ハートフルキス",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（クリスマス）",
+        "unit_name_en": "Io (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "44acfd1b724b0fdbde341b47cf3d5d0d48f7344901435828b6cb0786db2be41a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1329012",
+      "record_group_key": "skill_data|skill_id=1329012",
+      "field_path": "name",
+      "jp": "スウィートハートプレゼント+",
+      "source_sha256": "216a829c3952a1b5606b71665b47869c679880dc757af36e47318a5f41f7a2d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1329012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "イオ（クリスマス）",
+        "unit_name_en": "Io (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6538a504503ae737c44f37809346ae4af4856724b43a9e827b7694fda3c61824",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1329012",
+      "record_group_key": "skill_data|skill_id=1329012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの魔法防御力を小ダウン、魔法攻撃力を特大ダウンさせる。【悪魔の口づけ】付与中の味方の魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップ、ＴＰを小回復させ、その味方を中心とした範囲内の味方の魔法攻撃力を大アップ、魔法クリティカルダメージを小アップさせる。",
+      "source_sha256": "4d24e1a9c834ea90e55c06c3e5188ac1dca6efd455168e72f5d7013b5a7758b5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1329012,
+        "name": "スウィートハートプレゼント+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（クリスマス）",
+        "unit_name_en": "Io (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a948c47da21b78e3fad1916924ee1f463a85f13dd2ff89f3a0fd383f757de9b0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1329101",
+      "record_group_key": "skill_data|skill_id=1329101",
+      "field_path": "description",
+      "jp": "自分以外の最も魔法攻撃力が高い味方に【悪魔の口づけ】を付与し、ＨＰとＴＰを小回復させる。その味方を中心とした範囲内の味方のＨＰとＴＰを小回復させる。",
+      "source_sha256": "5d9c9785834ea38efde276cbee59337cc7f4b2067b7b990bd4bc84a962709990",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1329101,
+        "name": "ハートフルキス",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（クリスマス）",
+        "unit_name_en": "Io (Christmas)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e19f407463dbf4ac64559a194551c2a5862e17000af2b67f2b23ab23a457efc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1329501",
+      "record_group_key": "skill_data|skill_id=1329501",
+      "field_path": "name",
+      "jp": "シークレットレッスン",
+      "source_sha256": "07371ffcceaf776eccaf1b1765b37db88c83f007b66e8be13a09f05aa2e24caf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1329501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イオ（クリスマス）",
+        "unit_name_en": "Io (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0085d6e644b5eca140e7f8d8f40b8ce8cf36328a3571d1345e6a81dbc2414c2d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1329511",
+      "record_group_key": "skill_data|skill_id=1329511",
+      "field_path": "name",
+      "jp": "シークレットレッスン+",
+      "source_sha256": "76862838c99116cada2a64dba7a017b7db5b6c237837c414194a7027bc746645",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1329511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イオ（クリスマス）",
+        "unit_name_en": "Io (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

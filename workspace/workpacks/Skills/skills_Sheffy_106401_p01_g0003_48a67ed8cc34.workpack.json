@@ -1,0 +1,118 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Sheffy_106401_p01_g0003_48a67ed8cc34",
+  "generation_id": "g0003",
+  "binding_sha256": "48a67ed8cc34f0b61ce5ad87a64e33409f58eabf31895795a6e740a73c6fe304",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 106401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "879133aada52c4881397188aa81bfb55621145081fa76a834f07fd61149dffa7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064002",
+      "record_group_key": "skill_data|skill_id=1064002",
+      "field_path": "name",
+      "jp": "雪沓",
+      "source_sha256": "5e0395358c1d0453487063a6a1924d471d70f5850cf4bbc49a44f8f913e01fd2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064002,
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "description": "Deals slight physical damage to 1 enemy in front and slightly reduces their Physical Defense. Damage increases based on the number of Ice Dragon's Marks. Consumes 1 Ice Dragon's Mark."
+        }
+      },
+      "prior_en": "Snowstep",
+      "validation_errors": [
+        "Review ambiguous reference: Yuki"
+      ],
+      "en": ""
+    },
+    {
+      "entry_id": "7807467d2429fc041f826df230405c290da8c6c9c814633b22eb168d815dd148",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064012",
+      "record_group_key": "skill_data|skill_id=1064012",
+      "field_path": "name",
+      "jp": "雪沓+",
+      "source_sha256": "cad3c70889157a4b97cde43e86c164c1fcf6caff0127568f6db3bb8341dc781d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064012,
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Snowstep",
+        "sibling_en": {
+          "description": "Deals slight physical damage to 1 enemy in front, moderately reduces their Physical Defense, and slightly increases own Physical Attack. Damage and the increase to Physical Attack grow based on the number of Ice Dragon's Marks. Consumes 1 Ice Dragon's Mark."
+        }
+      },
+      "prior_en": "Snowstep+",
+      "validation_errors": [
+        "Review ambiguous reference: Yuki"
+      ],
+      "en": ""
+    },
+    {
+      "entry_id": "fc1eb7b6d87c94cc7493ed67f284ad497037f9c3fca8adf375457393e1506dd7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064022",
+      "record_group_key": "skill_data|skill_id=1064022",
+      "field_path": "name",
+      "jp": "雪沓++",
+      "source_sha256": "6e012e77e9501ce24a9b887d563653d4034cb9015590be5a689fda34edc28132",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064022,
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Snowstep+",
+        "sibling_en": {
+          "description": "Deals slight physical damage to 1 enemy in front, greatly reduces their Magic Attack, and moderately reduces their Physical Defense. Slightly increases own Physical Attack and slightly restores own TP. Damage and the increase to Physical Attack grow based on the number of Ice Dragon's Marks. Consumes 1 Ice Dragon's Mark. If she has 10 or more Ice Dragon's Marks when the skill activates, consumes 1 Ice Dragon's Mark and additionally deals massive physical damage to 1 enemy in front."
+        }
+      },
+      "prior_en": "Snowstep++",
+      "validation_errors": [
+        "Review ambiguous reference: Yuki"
+      ],
+      "en": ""
+    }
+  ]
+}

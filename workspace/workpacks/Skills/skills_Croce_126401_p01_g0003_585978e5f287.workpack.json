@@ -1,0 +1,498 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Croce_126401_p01_g0003_585978e5f287",
+  "generation_id": "g0003",
+  "binding_sha256": "585978e5f28766730eea7eb7d566587addc6c9d230459e5255ca89e879230d56",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 126401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "070a78fea2db887c241a6bc90910338e651a50dc382102cc1f29ba1105987be0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264001",
+      "record_group_key": "skill_data|skill_id=1264001",
+      "field_path": "name",
+      "jp": "ギガンティックアームパンチ",
+      "source_sha256": "fc9fada234dc48e6a233d06422595d246a5cb1b6009fc4729a772cfbf196cde3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d09aa6bb5614884fc79a2a320a5c6c407bd9d6fa947b1d8e40fc1610808208c5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264001",
+      "record_group_key": "skill_data|skill_id=1264001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、【フルチャージ】状態になり【バッテリー】（上限７）を７個充填し、１ヒットは必ずクリティカルする。【バッテリー】が１個以上の場合、このスキルのクリティカルダメージは３倍になる。そうでない場合、自分の物理攻撃力と加算行動速度を特大アップさせる。",
+      "source_sha256": "d316972b59b781626dba33a677da5746b430cd08cb25525ae2c2ff91f998acde",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264001,
+        "name": "ギガンティックアームパンチ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6aca69dcbdccd2ba78d54e3c77cc7b6e6fbdd6b4dc4c33fbe9fd70d34f25fc4d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264002",
+      "record_group_key": "skill_data|skill_id=1264002",
+      "field_path": "name",
+      "jp": "ジャンピングロケットパンチ",
+      "source_sha256": "2ab14ae06cd666a614c463a472ccb0c1932b845ff04721c6bac261c9103281c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264002,
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04042e6f1620b0ec1f46608a2bd9473b9e65a43e2958228273aaf468573ed4cf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264002",
+      "record_group_key": "skill_data|skill_id=1264002",
+      "field_path": "description",
+      "jp": "最も後ろの敵に物理大ダメージを与え、受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "4581c23102e452810c43fc385d43b5ee91f58d418f33f00b81fdf8bf129426d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264002,
+        "name": "ジャンピングロケットパンチ",
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "skill_area_width": 0,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00f3390c4b1d8350b670d192dc9ed853dba9431416632c4ce0e0200588c1aff3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264003",
+      "record_group_key": "skill_data|skill_id=1264003",
+      "field_path": "name",
+      "jp": "イグニッション！",
+      "source_sha256": "14970f1a770ee129c36b987cbd8136edc577d3a8fe10361fd3a3d63e9c1017c7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264003,
+        "skill_type": 0,
+        "skill_cast_time": 2.78,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d64b468c587081516529e80d9e8c8cb370ad677eb81ae146c17c6c35d68b86f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264003",
+      "record_group_key": "skill_data|skill_id=1264003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを中アップさせる。",
+      "source_sha256": "4055c73caf8ef75261f6a47b0ec514ce88889f5a84448cc527ce6c6f0f9c126d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264003,
+        "name": "イグニッション！",
+        "skill_type": 0,
+        "skill_cast_time": 2.78,
+        "skill_area_width": 0,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62b1878c84acbe7388537c28389bcd046ecd2fb09958ac40b7aa5fc273ef2777",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264012",
+      "record_group_key": "skill_data|skill_id=1264012",
+      "field_path": "name",
+      "jp": "ジャンピングロケットパンチ+",
+      "source_sha256": "9a08b1967b62f4136dedeeb1b1a8c388df7b1bda5ed97672a5e64868fa132fb3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264012,
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1911a1d424d35204ba9f8df772760122e72854b0b27f93abbe7965ddaac786a2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264012",
+      "record_group_key": "skill_data|skill_id=1264012",
+      "field_path": "description",
+      "jp": "最も後ろの敵に物理大ダメージを与え、受けるクリティカルダメージを小アップさせる。初回発動時、その敵の物理防御力を小ダウンさせ、自分の物理攻撃力と物理クリティカルを特大アップ、【スーパーギガンティックアーム】を付与し、ＴＰを特大回復する。【スーパーギガンティックアーム】付与中かつ【フルチャージ】状態中のスキル（オーバーヒートを除く）のクリティカルダメージは【バッテリー】の数に応じて最大４倍まで上昇する。【スーパーギガンティックアーム】は【システムダウン】状態になると失われる。",
+      "source_sha256": "57e8d33d359688693f179a19d12faa21486715b13e9a4ca23938330f2cbd1752",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264012,
+        "name": "ジャンピングロケットパンチ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "skill_area_width": 0,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c8f424393cb66bd5143c71dcb261b868d181390c9e62a1d1dc862ddb5068b03",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264101",
+      "record_group_key": "skill_data|skill_id=1264101",
+      "field_path": "name",
+      "jp": "ブーステッドロケットパンチ",
+      "source_sha256": "0277ed8ced20254b922853e3401fd9c6cf8852e918b5735450bbc8a118999335",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264101,
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f0b7b2fc6389ac2a61ab45afa4a98bf2eaad50e9fb4ff4109e8c4554290190ce",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264101",
+      "record_group_key": "skill_data|skill_id=1264101",
+      "field_path": "description",
+      "jp": "【バッテリー】を１個消費する。最も後ろの敵に物理大ダメージを与え、受けるクリティカルダメージを小アップさせる。このスキルは１ヒットは必ずクリティカルし、クリティカルダメージは３倍になる。",
+      "source_sha256": "7349acbe58b9244260d411a8b3dad4c996f0401afbbecc1edc7e8a4b462f406b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264101,
+        "name": "ブーステッドロケットパンチ",
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "skill_area_width": 0,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "606b4d064ba8355771174ef90977bbec25e87aa7b28db56befd08899ac32d3cc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264102",
+      "record_group_key": "skill_data|skill_id=1264102",
+      "field_path": "name",
+      "jp": "サマーソルトソニック",
+      "source_sha256": "3dfe66ad18aaeea2307731a796457aa715a8dfbe7d32b4c3604f5ef0d0f39cc4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264102,
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc3189c20329ab974c7df8b50112156cce79e6c842a04a6277a0a9d85aa68a3d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264102",
+      "record_group_key": "skill_data|skill_id=1264102",
+      "field_path": "description",
+      "jp": "【バッテリー】を１個消費する。自分の物理攻撃力と物理クリティカルを中アップし、前方範囲内の敵に物理大ダメージを与える。このスキルは１ヒットは必ずクリティカルし、クリティカルダメージは３倍になる。",
+      "source_sha256": "c64c7a8fd3331f4755adf81fa4dbae7a1770e8b2bdcaefe5156b21b4912e776b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264102,
+        "name": "サマーソルトソニック",
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "skill_area_width": 0,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db0fcd693918f5888699808e90794ee162788748a6679e947986a04cbe1c9d17",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264103",
+      "record_group_key": "skill_data|skill_id=1264103",
+      "field_path": "name",
+      "jp": "オーバーヒート",
+      "source_sha256": "b3784c2be7cd1b882ecae7b5bec0101ff32ca46cc02b21789060b562cfbd901a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264103,
+        "skill_type": 0,
+        "skill_cast_time": 3.0,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "sp_skill_3"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "efc6de5bb06c1bce39be0093fea91e2996e6a5e838b08e0c6912070efd305f0f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264103",
+      "record_group_key": "skill_data|skill_id=1264103",
+      "field_path": "description",
+      "jp": "ＵＢを発動してから一定回数行動後に発動し、前方範囲内の敵に物理大ダメージを与え、自分のＴＰを1000消費し、【フルチャージ】状態を解除する。【システムダウン】状態になり、自分のステータスアップ効果をすべて解除し、加算行動速度を特大ダウンさせる。【バッテリー】をすべて消費する。",
+      "source_sha256": "8859a91c1bbb6949750bbb43b1718a1b8fda34895bc5a16200abfedcf6632a47",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264103,
+        "name": "オーバーヒート",
+        "skill_type": 0,
+        "skill_cast_time": 3.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "sp_skill_3"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3276269e42a7cbb9c1261174de09581745519321de55ab9d81cead1f9072dcbf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264111",
+      "record_group_key": "skill_data|skill_id=1264111",
+      "field_path": "name",
+      "jp": "ブーステッドロケットパンチ+",
+      "source_sha256": "df7d897fe68418c897b6c67d35213f5976481e0e7a917743e8ffcc427621ba37",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264111,
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e30bd4e3c0e2f014b1419cc4a6bd94ed410ecc4982960e7204426b0a447c184",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264111",
+      "record_group_key": "skill_data|skill_id=1264111",
+      "field_path": "description",
+      "jp": "【バッテリー】を１個消費する。自分の物理攻撃力を中アップし、最も後ろの敵に物理大ダメージを与え、受けるクリティカルダメージを小アップさせる。このスキルは１ヒットは必ずクリティカルし、クリティカルダメージは３倍になる。",
+      "source_sha256": "3c4dd4e26c1910062ba9e0e28edf75dcb48bea048002e8993ab26ff37cde4bee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264111,
+        "name": "ブーステッドロケットパンチ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "skill_area_width": 0,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8a64e7962e9610b723ce87fd5fa6590f4cc201323c7e575ad5be260d035ba16",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264501",
+      "record_group_key": "skill_data|skill_id=1264501",
+      "field_path": "name",
+      "jp": "フルブースト",
+      "source_sha256": "e6baa2cb8410af4ba5fe742c995c565568ebd3363e82d502b36dcfbfd9b87d3d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "49c7d43f3cb714f1477e4e9ea2aba137dc6f6152906760a21343339fea990ef6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1264511",
+      "record_group_key": "skill_data|skill_id=1264511",
+      "field_path": "name",
+      "jp": "フルブースト+",
+      "source_sha256": "96e1cd5c46e840ff012ed29c1adc539ff90b39f1d3e2bed626de8bf64713ac21",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1264511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クローチェ",
+        "unit_name_en": "Croce",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

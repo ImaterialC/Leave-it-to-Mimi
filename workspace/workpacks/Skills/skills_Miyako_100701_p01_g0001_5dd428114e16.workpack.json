@@ -1,0 +1,281 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Miyako_100701_p01_g0001_5dd428114e16",
+  "generation_id": "g0001",
+  "binding_sha256": "5dd428114e16ebece732b4f7cc69ce22aa0b226c7c7f2f5ae9ccf12db21af7df",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 100701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "95e281b117e5b4cee60537f2eb6fca9a833d8d6523d25d233772f7dcabd4235c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1007001",
+      "record_group_key": "skill_data|skill_id=1007001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分のＨＰを中回復する。",
+      "source_sha256": "75ad5afec7008105d4e7730594eab6ed6791d45458f1b6699246e23247ebbf93",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1007001,
+        "name": "プリンにしてやるの",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミヤコ",
+        "unit_name_en": "Miyako",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "You're Pudding Now!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f087c4d59787809a75ded71780d3d476ad252ca706079df719be9622ac892ff8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1007002",
+      "record_group_key": "skill_data|skill_id=1007002",
+      "field_path": "description",
+      "jp": "【変身】幽霊に変身し、一定時間無敵状態になり、自分の物理防御力を小アップする。",
+      "source_sha256": "e00b6edf74f2582d4ae24da16cf824fc43ffa3241c2ffecbf470247a09a680a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1007002,
+        "name": "う～ら～め～し～や～なの",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミヤコ",
+        "unit_name_en": "Miyako",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "BOO!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e230778837f8b9abbd1282e5831fc7fde43ef588c35f4467039608ebb6fb41f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1007003",
+      "record_group_key": "skill_data|skill_id=1007003",
+      "field_path": "description",
+      "jp": "自分のＨＰを中回復する。",
+      "source_sha256": "e429d46fe041a18cc815e6051d5bb01406ccbd2092635d9367d5c67dbf6d2825",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1007003,
+        "name": "おやつの時間なの",
+        "skill_type": 1,
+        "skill_cast_time": 0.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミヤコ",
+        "unit_name_en": "Miyako",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Snack Time!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d1f5fe392bfff619c73d880cffe8840addeac6a3f13ef721526e79fcd5836bc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1007011",
+      "record_group_key": "skill_data|skill_id=1007011",
+      "field_path": "name",
+      "jp": "ぜ～んぶプリンにしてやるの",
+      "source_sha256": "e21fc1de3c313bb024bdc65af1e1e9a877b908d16f0b752472989312be9d6051",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1007011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミヤコ",
+        "unit_name_en": "Miyako",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b5792571d45748ee6823ca92eb67b164dc505727686dd19c464373553c117c3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1007011",
+      "record_group_key": "skill_data|skill_id=1007011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、物理防御力を大ダウンさせる。自分のＨＰを中回復、回避を特大アップする。",
+      "source_sha256": "5f75f39d903f8c025b418af1809961d8641434a86336afeffbb762a636d9b571",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1007011,
+        "name": "ぜ～んぶプリンにしてやるの",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミヤコ",
+        "unit_name_en": "Miyako",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e361338700e1c30b61bfbefd1f1d3f838c0fde59c43b0fc6c3e19e577ebf063d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1007012",
+      "record_group_key": "skill_data|skill_id=1007012",
+      "field_path": "description",
+      "jp": "【変身】幽霊に変身し、一定時間無敵状態になり、自分の回避を特大アップ、物理防御力を大アップする。",
+      "source_sha256": "b87d3b85fad06808051f696df7193d1db7360d4ea04fd7f8dbb7e465ada0bb92",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1007012,
+        "name": "う～ら～め～し～や～なの+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミヤコ",
+        "unit_name_en": "Miyako",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "BOO!+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "468af603125e785718cb191ce3d90360a67f619c6bffaceb3ce4a10e13894379",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1007022",
+      "record_group_key": "skill_data|skill_id=1007022",
+      "field_path": "name",
+      "jp": "う～ら～め～し～や～なの++",
+      "source_sha256": "e0496b07a395119ae392c77bcbb58afad361f6f7d9b4fc02a29aa33ac16f7e31",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1007022,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミヤコ",
+        "unit_name_en": "Miyako",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "BOO!+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3cb7663543e2474d6e2732a2ed82d53a18913f87f52ae30059891ed6f1b141db",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1007022",
+      "record_group_key": "skill_data|skill_id=1007022",
+      "field_path": "description",
+      "jp": "【変身】幽霊に変身し、一定時間無敵状態になり、自分の回避を特大アップ、物理防御力を大アップする。目の前の敵１キャラが呪い状態でない場合、さらに呪い状態にし、呪い状態であり呪詛状態でない場合、呪詛状態にする。",
+      "source_sha256": "62df15e4e922182093663f7cf55c0e2a95c1cb030dfc667a515c50ef9538b1c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1007022,
+        "name": "う～ら～め～し～や～なの++",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミヤコ",
+        "unit_name_en": "Miyako",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12641fb7e8e5cf24accb79b5e5441582f48565e91ff84ecfb5b88bcd56d2c7b6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1007511",
+      "record_group_key": "skill_data|skill_id=1007511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の物理防御力を大アップする。",
+      "source_sha256": "35bea6980ce811d96cd84dac9abcd84ecb1e16a95405dacf1a47633b932a010a",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1007511,
+        "name": "すけすけおばけなの～+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミヤコ",
+        "unit_name_en": "Miyako",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Floaty Wispy Ghosty!+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

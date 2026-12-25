@@ -1,0 +1,292 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p34_g0003_ec9252b2f579",
+  "generation_id": "g0003",
+  "binding_sha256": "ec9252b2f579ae6fd49bfadb1476fc239350813e39070ee3b49c23b53cebf5b9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "4977969d67b892a82e5540f784c2003933fe16f724da92fa82881bb348255b08",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313203",
+      "record_group_key": "unit_enemy_data|313203",
+      "field_path": "comment",
+      "jp": "【物理】制作者の深淵が表出した？異形の芸術\n作品の魔物。その風貌は常人の尺度では到底理解\n不能で、分かる人には分かる、とは制作者の談。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた魔法割合ダメージを与える。\n　さらに、キャラのＨＰが50％未満の場合、\n　火傷状態にする。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n　このスキルにより付与された火傷のダメージ\n　では、ＴＰがアップしない。\n・前から３番目のキャラを中心とした範囲に、\n　最大ＨＰに応じた物理割合ダメージを与える。\n　さらに、火傷状態のキャラには追加で最大\n　ＨＰに応じた物理割合ダメージを与える。\n・残り時間が30秒を切ると、自分のＴＰを\n　小アップさせ、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "b921ad80df7d6f6db0e94b5342c53d036c0c7930c13471c685f04cc1e8c249d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313203,
+        "unit_name": "名もなき芸術"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "460a4306612776be80c742226fba3ead3f8d4f90b7e3738eab4358b3e6db298e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313204",
+      "record_group_key": "unit_enemy_data|313204",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】命を宿した粘土人形は止まらない。\n内なる異形の魔力を放出し、繰り出される光線に\n少女たちは、レジスト済みの校舎は耐えられるか？\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた魔法割合ダメージを与える。\n　さらに、キャラのＨＰが50％未満の場合、\n　火傷状態にする。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n　このスキルにより付与された火傷のダメージ\n　では、ＴＰがアップしない。\n・前方範囲内の敵のバリアを解除し、最大ＨＰに\n　応じた魔法割合ダメージを与える。\n　さらに、束縛状態にする。\n　ただし、名もなき芸術が毒、猛毒、呪い、火傷、\n　呪詛の効果を受けている場合、束縛は付与\n　されない。\n・自分が毒、猛毒、呪い、火傷、呪詛の効果を\n　受けると、自分の物理・魔法防御力が特大\n　ダウンする。",
+      "source_sha256": "d660cf59d3029f2cdaafaa5ee761d5481a21f67c3745002277c3312a4a995a17",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313204,
+        "unit_name": "名もなき芸術"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22f1e883e46b3f87b3f9bb1ac5e55a8c47b4aeedd7fb9a5eb73ac57e742a2ede",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313205",
+      "record_group_key": "unit_enemy_data|313205",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】粘土人形が描くはこれまた独創的\nなデザインの魔法陣。そのビジュアルに騙される\nことなかれ、気を抜けば一瞬にしてぺしゃんこに。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた魔法割合ダメージを与える。\n　さらに、キャラのＨＰが50％未満の場合、\n　火傷状態にする。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n　このスキルにより付与された火傷のダメージ\n　では、ＴＰがアップしない。\n・通常攻撃は、前方１キャラに物理中ダメージを\n　与える。\n　名もなき芸術が保持している【せんす】の数が\n　多いほどダメージがアップする。\n・前から３番目のキャラを中心とした範囲に\n　物理中ダメージを与える。\n　名もなき芸術が保持している【せんす】の数が\n　多いほどダメージがアップする。\n・バトル開始時、魔法陣を展開する。\n\n【魔法陣効果】\n・名もなき芸術に毎秒【せんす】を３つ追加する。\n・名もなき芸術がダメージを受けるたびに\n　名もなき芸術の【せんす】を１つ減少させる。",
+      "source_sha256": "028f03f18fb0e2c9f23c2cb24eba848b89659edeb80d173eb4c47c135b1b309e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313205,
+        "unit_name": "名もなき芸術"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95477d8a4f2635e28e7072e7a63fb1a547d6bc1e99dfd03fcfba2aba4fcf5cd9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313206",
+      "record_group_key": "unit_enemy_data|313206",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】残された力を振り絞り、最期の狂\n気をまき散らす粘土人形。彼女らの輝かしい学生\n生活は守れるのか。立ち向かえ、なかよし部！\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた魔法割合ダメージを与える。\n　さらに、キャラのＨＰが50％未満の場合、\n　火傷状態にする。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n　このスキルにより付与された火傷のダメージ\n　では、ＴＰがアップしない。\n・前から３番目のキャラを中心とした範囲に、\n　最大ＨＰに応じた物理割合ダメージを与える。\n　さらに、火傷状態のキャラには追加で最大\n　ＨＰに応じた物理割合ダメージを与える。\n・残り時間が30秒を切ると、自分のＴＰを\n　大アップさせ、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "3b37641a1b6b70d4e68a0678a928c4c835befde1e62a6f5a74ecc9a18e4aaa07",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313206,
+        "unit_name": "名もなき芸術"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eefc92085674685dc67c63c3d2b13f14ca2d23ca9f38a67b8e8e2afc7ee2a696",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313301",
+      "record_group_key": "unit_enemy_data|313301",
+      "field_path": "comment",
+      "jp": "【物理】忘れられ暴走する悲しき玩具の王さま。\n三度、子供たちに忘れられる、恐怖と悲しみに\n震える。さぁ！今こそＢＢ団の立ち上がるとき！\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、最も\n　近い敵１キャラの物理攻撃力と魔法攻撃力を\n　特大ダウン。このスキルの効果はダメージを\n　無効化しても付与される。\n・最も近い敵１キャラにキャラの最大ＨＰに\n　応じた物理割合ダメージを与える。\n・物理攻撃力、魔法攻撃力いずれかで、攻撃力\n　が高い２キャラにキャラの最大ＨＰに応じた\n　物理割合ダメージを与える。",
+      "source_sha256": "9747ba44204a22f0622734c3b15d6bb8172aa94a45d013df772ba80e5974de5e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313301,
+        "unit_name": "究極玩具王 メガトイキング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "987933296b0319fdf085ec4e44c0300748337743cd4ac7bab0ef0a2dc8d61ccc",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313303",
+      "record_group_key": "unit_enemy_data|313303",
+      "field_path": "comment",
+      "jp": "【物理】忘れられ暴走する悲しき玩具の王さま。\n三度、子供たちに忘れられる、恐怖と悲しみに\n震える。さぁ！今こそＢＢ団の立ち上がるとき！\n\n・究極玩具王 メガトイキング自身のＨＰが40％\n　を切ると両腕が輝き出し、攻撃が激しく凶暴\n　になる。\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、最も\n　近い敵１キャラの物理攻撃力と魔法攻撃力を\n　特大ダウン。このスキルの効果はダメージを\n　無効化しても付与される。両腕が輝いている\n　場合、ダメージがアップし、さらに最も近い\n　敵１キャラに物理大ダメージを与える。\n・最も近い敵１キャラにキャラの最大ＨＰに応\n　じた物理割合ダメージを与える。両腕が輝い\n　ている場合、ダメージがアップし、このスキ\n　ルによるダメージではＴＰが回復しない。\n・物理攻撃力、魔法攻撃力いずれかで、攻撃力\n　が高い２キャラにキャラの最大ＨＰに応じた\n　物理割合ダメージを与える。両腕が輝いてい\n　る場合、このスキルによるダメージではＴＰ\n　が回復しない。",
+      "source_sha256": "014cb43134a984fd828b85eb4ab5ba63b3b6776c09156731e141b68987474166",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313303,
+        "unit_name": "究極玩具王 メガトイキング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7359cd5cb69c71508e18cfd703270a9f9dd74ea2df0ef83cde795613e2858f70",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313304",
+      "record_group_key": "unit_enemy_data|313304",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】暴走する友の前に小さきヒーロー\nが立ちはだかる。彼を悲しみから救い出せるか？\nマイフレくんと共にさぁ立ち向かえ、ＢＢ団！\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、目の\n　前の敵１キャラの物理攻撃力と魔法攻撃力を\n　特大ダウン。\n　このスキルの効果はダメージを無効化しても\n　付与される。\n・目の前の敵１キャラにキャラの最大ＨＰに\n　応じた物理割合ダメージを与える。\n・物理攻撃力、魔法攻撃力いずれかで、攻撃力\n　が高い２キャラに最大ＨＰに応じた物理割合\n　ダメージを与える。\n・マイフレンドくんがキャラの味方として一定\n　時間現れ、究極玩具王 メガトイキングが行動\n　不能になる。\n　さらにマイフレンドくんを中心に、範囲内の\n　キャラの物理攻撃力と物理クリティカルと\n　ＴＰ上昇を特大アップさせるフィールドを\n　展開する。",
+      "source_sha256": "eec6c2225917d5d7293865122538f4b2a55eacb42502349bdc47443fcfaf36ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313304,
+        "unit_name": "究極玩具王 メガトイキング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a93605ff692f6bbd414c7334e4e315dd3b3424db3983245f2365cf0bd5f94f58",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313305",
+      "record_group_key": "unit_enemy_data|313305",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】悲しき玩具王がみせる虚像。自分\n自身と向き合うのは怖いもの。一人じゃない！\nそんな強い思いを胸に、負けるな、ＢＢ団！\n\n・アオイ、ミフユ、タマキのシャドウを召喚。\n・目の前の敵１キャラにキャラの最大ＨＰに\n　応じた物理割合ダメージを与える。",
+      "source_sha256": "2077ca5ebe727b6325ff6af35a2d8a4753cf9448d0acd1c64b3278b2c957d366",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313305,
+        "unit_name": "究極玩具王 メガトイキング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa802dc35840453b56c2ddd14f512289389fe089dd50ff315ef4317d14f24576",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313306",
+      "record_group_key": "unit_enemy_data|313306",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】悲しき玩具王の最後の抵抗。\n忘却の寂しさに支配された力は破滅的で強大。\n友を思う気持ちを力に変え、救い出せ、ＢＢ団！\n\n・究極玩具王 メガトイキング自身のＨＰが15％\n　を切ると両腕が輝き出す。物理防御力と魔法\n　防御力が特大ダウンし、攻撃が激しく凶暴に\n　なる。\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、目の\n　前の敵１キャラの物理攻撃力と魔法攻撃力を\n　特大ダウン。\n　このスキルの効果はダメージを無効化しても\n　付与される。\n　両腕が輝いている場合、ダメージがアップし、\n　さらに目の前の敵１キャラに物理大ダメージ\n　を与える。\n・目の前の敵１キャラにキャラの最大ＨＰに\n　応じた物理割合ダメージを与える。\n　両腕が輝いている場合、ダメージがアップし、\n　このスキルによるダメージではＴＰが回復し\n　ない。\n・物理攻撃力、魔法攻撃力いずれかで、攻撃力\n　が高い２キャラに最大ＨＰに応じた物理割合\n　ダメージを与える。\n　両腕が輝いている場合、このスキルによる\n　ダメージではＴＰが回復しない。",
+      "source_sha256": "ce6b33af2bad78bc6ef3c62a2c74a6fff1c6a1bc86675e6cc18b880b2b4050d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313306,
+        "unit_name": "究極玩具王 メガトイキング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ace2282716e8a46ae09923cd4bff50b44624504e49178ae5fbfb5a02b45268e2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313400",
+      "record_group_key": "unit_enemy_data|313400",
+      "field_path": "comment",
+      "jp": "【物理】紅き邪剣を尾に宿す、凶暴な大毒蛇。\n獲物を毒息で弱らせ、一撃必殺の剣で葬り去る。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・ランダムな敵１体に物理固定ダメージ\n・対象が毒状態：物理固定追加ダメージ\n・対象が猛毒状態：物理固定追加ダメージ\n・敵全体にＨＰ吸収ダウン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・対象が毒状態でない：対象に毒\n・対象が毒状態：対象に猛毒\n【通常攻撃】\n・前から敵１体に物理ダメージ\n・前から敵１体に毒",
+      "source_sha256": "f25c35604d25132bc2774b6a4d5fd78653cc027afa94c863f5f38b3ebb3f5f82",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313400,
+        "unit_name": "ソードコブラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d44fcb2845b037819afa06f10c8423c6947dece0080be7c57ec26d39ccbb0246",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313401",
+      "record_group_key": "unit_enemy_data|313401",
+      "field_path": "comment",
+      "jp": "【物理】紅き邪剣を尾に宿す、凶暴な大毒蛇。\n獲物を毒息で弱らせ、一撃必殺の剣で葬り去る。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・ランダムな敵１体に物理固定ダメージ\n・対象が毒状態：物理固定追加ダメージ\n・対象が猛毒状態：物理固定追加ダメージ\n・上記対象に物理／魔法攻撃力ダウン\n・敵全体にＨＰ吸収ダウン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・対象が毒状態でない：対象に毒\n・対象が毒状態：対象に猛毒\n【通常攻撃】\n・前から敵１体に物理ダメージ\n・前から敵１体に毒",
+      "source_sha256": "5c965e4139751694831f7f63ba39b6231c5b6eb4fa6103dd7c1dc4840ebf0163",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313401,
+        "unit_name": "ソードコブラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8f8e9cb918798cd602824c8b787955da870737f3547b9768faf80f81152d3b19",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313402",
+      "record_group_key": "unit_enemy_data|313402",
+      "field_path": "comment",
+      "jp": "【物理】紅き邪剣を尾に宿す、凶暴な大毒蛇。\n獲物を毒息で弱らせ、一撃必殺の剣で葬り去る。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・物理か魔法攻撃力が最も高い敵１体に物理固定\n　ダメージ\n・対象が毒：対象に物理固定追加ダメージ\n・対象が猛毒：対象に物理固定追加ダメージ\n・敵全体にＨＰ吸収ダウン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・対象が毒ではない：対象に毒（ＴＰ回復不可）\n・対象が毒：対象に猛毒（ＴＰ回復不可）\n【スキル２】\n・前から敵１体に物理ダメージ\n・前から敵１体に毒（ＴＰ回復不可）",
+      "source_sha256": "7ae08eec471c7b74a3d984ab29da627758b3481a7cc35d51de861f1721aa578c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313402,
+        "unit_name": "ソードコブラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a18fb065455b4563690aa8f2fccae57a342e9604e81575e67361cb6f84cc2c9d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313500",
+      "record_group_key": "unit_enemy_data|313500",
+      "field_path": "comment",
+      "jp": "魔物を意のままに操り、強化する辣鞭の少年。\n赤青黄のスライムを従え、機敏なる猛攻を行う。\n\n・ユニオンバーストは、前方範囲内の敵にカリザ\n　の物理攻撃力に応じた物理割合ダメージを与え\n　る。\n・カリザの物理攻撃力を大アップ。\n・前から１番目のキャラにカリザの物理攻撃力に\n　応じた物理割合ダメージを与える。",
+      "source_sha256": "6136f1c268ba07642a62d9b7df687c2f3ba209ac0a35c8285463cbb9f12e2cc8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313500,
+        "unit_name": "カリザ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ecd1e2f633c750b253be5d42c0843a9350bc30bae4f1594c38a7b929fb024c4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313502",
+      "record_group_key": "unit_enemy_data|313502",
+      "field_path": "comment",
+      "jp": "【物理】魔物を意のままに操り、強化する辣鞭の\n少年。赤青黄のスライムを従え、機敏なる猛攻を\n行う。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前方範囲に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n・自身に物理攻撃力アップ\n【スキル１】\n・自身に物理攻撃力アップ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "0852e2be709649ec2a882efa7a5dab8703edf5e1f45852d87a402bb4e90c878e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313502,
+        "unit_name": "カリザ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

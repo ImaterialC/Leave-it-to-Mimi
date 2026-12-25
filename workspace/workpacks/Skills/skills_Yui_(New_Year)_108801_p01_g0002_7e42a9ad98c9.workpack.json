@@ -1,0 +1,251 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Yui_(New_Year)_108801_p01_g0002_7e42a9ad98c9",
+  "generation_id": "g0002",
+  "binding_sha256": "7e42a9ad98c92076f749bfe1c33a596d67b76d9915e30e90f2c491dcfea0b670",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 108801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "3570eedf976983eb5dc2d48935b85d0166933b2da1b2b765bcfdd96e45546b29",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1088001",
+      "record_group_key": "skill_data|skill_id=1088001",
+      "field_path": "description",
+      "jp": "味方全体に物理/魔法無効バリアを展開し、継続ＨＰ回復状態を付与するが、自分の魔法攻撃力を特大ダウンする。",
+      "source_sha256": "deca8f8efa838bf4216bcf799946b0d08815f0f05302a95ace6339ab69fd8160",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1088001,
+        "name": "サンライズプロテクション",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（ニューイヤー）",
+        "unit_name_en": "Yui (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Sunrise Protection"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d0cec47cb2fd31c159125baad0440355fe0280c1a69254dd671487bde8c759e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1088002",
+      "record_group_key": "skill_data|skill_id=1088002",
+      "field_path": "description",
+      "jp": "前から２番目の敵の物理・魔法攻撃力を中ダウンさせる。",
+      "source_sha256": "24a5e4fc129df7919f4938edd09721c9abd2ccc4839527bcf094674aa57a659e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1088002,
+        "name": "ウィークネスペタル",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（ニューイヤー）",
+        "unit_name_en": "Yui (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Weakening Petals"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9962b7e20b3b5d824f86738ccab71a2080571f8ea7b6a43407f723b46768fe48",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1088003",
+      "record_group_key": "skill_data|skill_id=1088003",
+      "field_path": "description",
+      "jp": "魔法攻撃を行う味方の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップさせる。自分が魔法攻撃力ダウン状態の場合、さらに魔法攻撃を行う味方のＴＰを小回復させる。",
+      "source_sha256": "7bb64fdcf5aadb32a0d70f5b264b047797f45458b769e7c8a2623205bc078346",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1088003,
+        "name": "ブルーミングチアーズ",
+        "skill_type": 1,
+        "skill_cast_time": 1.19,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（ニューイヤー）",
+        "unit_name_en": "Yui (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Cheerful Bloom"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c32b8dd0e77d5c190fa5c73b44aabfde857bc45aa1e284e658b0e2af8a5d6b73",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1088011",
+      "record_group_key": "skill_data|skill_id=1088011",
+      "field_path": "name",
+      "jp": "フォーチュンプロテクション",
+      "source_sha256": "412df91c90f2e38f6e8d49c540de2689d938fe0349fce210e36ca19e45faa249",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1088011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユイ（ニューイヤー）",
+        "unit_name_en": "Yui (New Year)",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad7ff95c499b42250ee2786f9a11d4a38aa6d6e6fb8d3a56422ca0acc5ae14fd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1088011",
+      "record_group_key": "skill_data|skill_id=1088011",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開し、味方全体に物理/魔法吸収バリアを展開し、物理・魔法ダメージカット効果を付与、行動速度を大アップ、受けるダメージを減少させるが、自分の魔法攻撃力を特大ダウンする。発動時の自分の魔法攻撃力に応じて、受けるダメージの減少量が最大４倍まで増加する。",
+      "source_sha256": "a7a11378a5416620bbac68d07b9f322e4e586b5f3c4e6735e2d62060a97c3a02",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1088011,
+        "name": "フォーチュンプロテクション",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（ニューイヤー）",
+        "unit_name_en": "Yui (New Year)",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e859b80fa35aaf4adb9227732601bee15249e0fb6cea7b2c0817514213e191b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1088012",
+      "record_group_key": "skill_data|skill_id=1088012",
+      "field_path": "description",
+      "jp": "前から２番目の敵の物理・魔法攻撃力と魔法防御力とＴＰ上昇を中ダウンさせる。",
+      "source_sha256": "4e5bc248a03e8834a17fb345ad750729c6fca6a76b102145410f203251bc3798",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1088012,
+        "name": "ウィークネスペタル+",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（ニューイヤー）",
+        "unit_name_en": "Yui (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Weakening Petals+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8ad4470d140feeaf4ce338e229618edad26fdf74b182921b84420671734cf4c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1088022",
+      "record_group_key": "skill_data|skill_id=1088022",
+      "field_path": "name",
+      "jp": "ウィークネスペタル++",
+      "source_sha256": "daa7e3e983d0b355d077caa7b0eec21b9db6ca6c5842a7679d874b0b9758d486",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1088022,
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ユイ（ニューイヤー）",
+        "unit_name_en": "Yui (New Year)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Weakening Petals+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "599eca562fc3db3103ae6307877d9c45153f086648ad9d23b0a6b1b581e8c79e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1088022",
+      "record_group_key": "skill_data|skill_id=1088022",
+      "field_path": "description",
+      "jp": "前から２番目の敵の物理・魔法攻撃力を大ダウン、魔法防御力とＴＰ上昇を中ダウンさせる。自分が魔法攻撃力ダウン状態の場合、さらに前から２番目の敵のＴＰを小ダウンさせ、自分のＴＰを小回復する。初回発動時、さらに自分のＴＰを大回復する。",
+      "source_sha256": "f86aec4d48d21a3a909af7e03c066182d517d62a64329dc9147039feb2b7f8ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1088022,
+        "name": "ウィークネスペタル++",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（ニューイヤー）",
+        "unit_name_en": "Yui (New Year)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

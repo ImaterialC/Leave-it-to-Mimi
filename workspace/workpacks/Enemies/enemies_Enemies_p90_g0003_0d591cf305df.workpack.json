@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p90_g0003_0d591cf305df",
+  "generation_id": "g0003",
+  "binding_sha256": "0d591cf305df3e651d7a7e651ad64a526f2e96ebf60b26a54eac8d00192dea16",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "b0a885264791808e3ecbd4332041c650adfcd278656c7064ae62431f69bb8711",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610150403",
+      "record_group_key": "enemy_m_parts|610150403",
+      "field_path": "name",
+      "jp": "カオス・ジェネレーター SP3",
+      "source_sha256": "71ab8e2bf4748df967cb0af0b1246830a9c510c37f6556ce580569296f55c897",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610150403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a57f37d0535df549868bc7dbdd20fa50d55d8744131ffe2ac5b755d09b028c9b",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610150501",
+      "record_group_key": "enemy_m_parts|610150501",
+      "field_path": "name",
+      "jp": "カオス・ジェネレーター EX+1",
+      "source_sha256": "5bd9d89122723994d16790e16a79d0f70fdfdc644000927280fcfdc8966fb4a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610150501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "deb39180e5d5c1317505149ce6ea54bb14e98e5c992fe2cf44d87e5eb2136f3e",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610150502",
+      "record_group_key": "enemy_m_parts|610150502",
+      "field_path": "name",
+      "jp": "カオス・ジェネレーター EX+2",
+      "source_sha256": "e8957654b53e852b5c122f88cc975da1c4a8ffbb5828a1046b54db9bc72fc784",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610150502
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb360a18d0f167f7f0ab231e715531d76ee0d137617121db165f2148c533f435",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610150503",
+      "record_group_key": "enemy_m_parts|610150503",
+      "field_path": "name",
+      "jp": "カオス・ジェネレーター EX+3",
+      "source_sha256": "17a639e60050d6fe92fe557a2f2387fa3a71ca83b15f17a7959d0a11ffa0ecff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610150503
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9dc912828f3850c3edf001873c053f6e4e75415df6a2cf221b014a3a9e360ed0",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610150602",
+      "record_group_key": "enemy_parameter|610150602",
+      "field_path": "name_jp",
+      "jp": "環境効果_暴風",
+      "source_sha256": "9f96ec550af8855afcbc18f0f56b5b30c1a855822abc04f0f8c9fc8420e9ca7f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610150602
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "445a1e1c73205ad0323056e8ee7ca4f2a0b1498560a5e2c21b61976144c89678",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610150603",
+      "record_group_key": "enemy_parameter|610150603",
+      "field_path": "name_jp",
+      "jp": "環境効果_豪雨",
+      "source_sha256": "8981db99b6e11cdd0b4307907bf6470b476e9d297d5e52d42db2389526a10679",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610150603
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd74d36a20d23d093f67e52ac21f1fa332725d97b59a64490d96107c2c44efd2",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610152101",
+      "record_group_key": "enemy_parameter|610152101",
+      "field_path": "name_jp",
+      "jp": "記憶喰い・シロクジラ",
+      "source_sha256": "7a4a050abc7ccc3d709f4c6fb7ecf93338163043bdadc9aceb44b370f5b8bb9f",
+      "linked_entry_count": 18,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610152101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7bd9f9c3f19e59a13eb2d15d581916241243a9298f621ec388a7c1886be2046",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610154101",
+      "record_group_key": "enemy_m_parts|610154101",
+      "field_path": "name",
+      "jp": "ヴェノム・ヒュドラ NORMAL",
+      "source_sha256": "c6e28d315ac0ffa14a609c7720214a4acfe6f90f9c4e33e7ea8c7b31b72d7852",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee8afa0982c687525a6644df585f10e2ef569dcfb3228c3f96504af0b493bd7e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610154101",
+      "record_group_key": "enemy_parameter|610154101",
+      "field_path": "name_jp",
+      "jp": "ヴェノム・ヒュドラ",
+      "source_sha256": "92c0dd847633197608df7278126564b163453df506b1acff4bbdf8097f9ddb1b",
+      "linked_entry_count": 23,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a6d5952441fbecebebffdf8e2a8f51f46adaa51f257fad10d392f74676b775d",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610154102",
+      "record_group_key": "enemy_parameter|610154102",
+      "field_path": "name_jp",
+      "jp": "ヴェノム・ヒュドラA",
+      "source_sha256": "391c30078b19dbcf09d73ca66e0266d9dc56cdd77d0098e7c0b946142da20128",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6da5711bcd480c80279b7328945aad29421e593fb89d802c856502532554c84",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610154103",
+      "record_group_key": "enemy_parameter|610154103",
+      "field_path": "name_jp",
+      "jp": "ヴェノム・ヒュドラB",
+      "source_sha256": "7c49bdb6beb851b9eef425216f68d8b6a47ee4fe3229aeec08ecf4fa7019dc20",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c90832372ef8bb543c0620c7f9e4ecb617c86505210187708bd6e759f86c9ef",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610154104",
+      "record_group_key": "enemy_parameter|610154104",
+      "field_path": "name_jp",
+      "jp": "ヴェノム・ヒュドラC",
+      "source_sha256": "3ebe7e61694f2804bb3e538c7a87d209255fc84c730127c1ed902c29a126cb98",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ecd6b432c407d51bdc08c14eb19939bbea5810905b6e954328246a179de0cb93",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610154201",
+      "record_group_key": "enemy_m_parts|610154201",
+      "field_path": "name",
+      "jp": "ヴェノム・ヒュドラ HARD",
+      "source_sha256": "70c321f59efe6ed55cb6bb7dfe661b33c51d9be5b62d10152f805701a101204b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "755f28fff2238b5ae57d515609af6cd445898be298a0c4a98ac472d17377f3bf",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610154301",
+      "record_group_key": "enemy_m_parts|610154301",
+      "field_path": "name",
+      "jp": "ヴェノム・ヒュドラ VERY HARD",
+      "source_sha256": "fb922a5e9c8992b455e2fe7fc024f9b5ccdbd8a26796286e49069b85d8cdde31",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81d598fb187025e4972f298e8ca91de9fe10f52b989d789b7451783f6156a585",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610154401",
+      "record_group_key": "enemy_m_parts|610154401",
+      "field_path": "name",
+      "jp": "ヴェノム・ヒュドラ SP1",
+      "source_sha256": "fd65098300021515081dc2cfcf10075fd1f0b724fffdc3e1e71c1d0c0ff56b3a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40be03ab4dabec523c13fea9d71f2494448fb530c278ed88a29ef49b66822e44",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610154402",
+      "record_group_key": "enemy_m_parts|610154402",
+      "field_path": "name",
+      "jp": "ヴェノム・ヒュドラ SP2",
+      "source_sha256": "1f83eea4e30b72b300503f81d3f3e4f7cff87cfef8b48225eee6be2158e28979",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154402
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73bbb50bbf0a87feafca8d80f1e835d46dac94056e277e1d73ad67d60b5d3274",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610154403",
+      "record_group_key": "enemy_m_parts|610154403",
+      "field_path": "name",
+      "jp": "ヴェノム・ヒュドラ SP3",
+      "source_sha256": "7678cb1201790e807f56ad68d0742d613c7f8abbfb25eeeb27d515fcb3e52418",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fbe43bda397ca4dcf72328f0bfd396b2bf4e5e6bbec9144aac2f09838d30c716",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610154501",
+      "record_group_key": "enemy_m_parts|610154501",
+      "field_path": "name",
+      "jp": "ヴェノム・ヒュドラ EX+1",
+      "source_sha256": "973cf0f370359040a9d7f48e650052ab6b2580a0a3712fec471dce97695b411e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9c80b7c445dade89637adaa823ff842534a3587fe8230ef7ce4246dc8eb10da",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610154502",
+      "record_group_key": "enemy_m_parts|610154502",
+      "field_path": "name",
+      "jp": "ヴェノム・ヒュドラ EX+2",
+      "source_sha256": "d9557e1ebc0a5517dc4a3d5fbb3491c76e4b0509c24209fc3cb0a77aa5a70017",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154502
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3fb8bcb04dcee9ea4d00e9e9650397d360c0e206070b23d3cb537698918a885",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610154503",
+      "record_group_key": "enemy_m_parts|610154503",
+      "field_path": "name",
+      "jp": "ヴェノム・ヒュドラ EX+3",
+      "source_sha256": "0a5f72028b2f9880f5e80e62a366a1b93926c2903690ed26120a98a2555051b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610154503
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6815fb11968fbeba243497a7d0ce30ede362bd46f2fc19d28a9014f48caf945e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610156101",
+      "record_group_key": "enemy_parameter|610156101",
+      "field_path": "name_jp",
+      "jp": "ハイパー・ダッシュジョー",
+      "source_sha256": "0a494740e728f0ef7f2ce6d0193d83a38be1a7ce502268d780d8ee76b6125bd1",
+      "linked_entry_count": 23,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610156101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9afa4e3fbe811751a60eadee15d64843fa020224833791629f6279706aeb0a7c",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610158101",
+      "record_group_key": "enemy_m_parts|610158101",
+      "field_path": "name",
+      "jp": "ゴーストキッド・ベロリー NORMAL",
+      "source_sha256": "de67c4361fe5fb68e5a3acefd931c949f67b460de1ce13ec1985348fb518dea2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5c0653187b9aab2b2db6aa339cb93ba9dbf641c05ebb28f551e192fd6d53e9a2",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610158101",
+      "record_group_key": "enemy_parameter|610158101",
+      "field_path": "name_jp",
+      "jp": "ゴーストキッド・ベロリー",
+      "source_sha256": "6d0f459e6314519360420c2a8a0e8d2dcfd80eb70cddcc257bb684a39883f7bd",
+      "linked_entry_count": 23,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4a358a085b49cf07622c6cc287b944b3c3b0ad219b9b820ca5d4acb4ed47943",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610158102",
+      "record_group_key": "enemy_parameter|610158102",
+      "field_path": "name_jp",
+      "jp": "ゴーストキッド・ベロリーA",
+      "source_sha256": "11a6dd4eb35092b600c76af690d1326f58b47551ad98f79fa765bfd1a394a125",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04423dd9d482f86ab620cf8f31b50c0fcfca57801c569015c66aa78614b24461",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610158103",
+      "record_group_key": "enemy_parameter|610158103",
+      "field_path": "name_jp",
+      "jp": "ゴーストキッド・ベロリーB",
+      "source_sha256": "7417c5796e708dc7dc9b3a0f23ba23c6708848bda30b4a242dd31dec5b6e8970",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6925baca474595cd33a9fa267b183c565bb453b5d4eaed32c67c4ddab633aee1",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610158104",
+      "record_group_key": "enemy_parameter|610158104",
+      "field_path": "name_jp",
+      "jp": "ゴーストキッド・ベロリーC",
+      "source_sha256": "78d2bd77cf6bfd527a73e846bb1ca306800b5ff628ed8873117ae108d78ea1cf",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9e0cd77dfd43da024c46ae94fee6edad2ec958d2ac45e74d95fce1c26482b4f",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610158201",
+      "record_group_key": "enemy_m_parts|610158201",
+      "field_path": "name",
+      "jp": "ゴーストキッド・ベロリー HARD",
+      "source_sha256": "804e42458966dbaf16369e3996672347cc6d9367a31876da07b68feafb55986c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70bdd1a9d2c1704edd3c27a10d907158ccb705d67e52f742a55764510a30a267",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610158301",
+      "record_group_key": "enemy_m_parts|610158301",
+      "field_path": "name",
+      "jp": "ゴーストキッド・ベロリー VERY HARD",
+      "source_sha256": "c3f47ccb094615cfbe5304340b82eeb8cbb87b3cf996d229ea720896acd0d286",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a74361913fd846df8e10250f8ee0f4d6e63aa8bf1fbac745abba373414778afd",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610158401",
+      "record_group_key": "enemy_m_parts|610158401",
+      "field_path": "name",
+      "jp": "ゴーストキッド・ベロリー SP1",
+      "source_sha256": "dd9d4e1e42be46edeb71e1d706e5927fb656b2b95279a6b0aa4c87d12c7381d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "724f396863f1ca756f8d03cb479e2f8573c017073d5727eabe517638caea478a",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610158402",
+      "record_group_key": "enemy_m_parts|610158402",
+      "field_path": "name",
+      "jp": "ゴーストキッド・ベロリー SP2",
+      "source_sha256": "bc2be68e3d63f253951e8e328ff71a22a7dd166988135fdef9781e151bf85fdc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158402
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0026454acec8ac0ecc99fbe38eccf0223fd8fe879ab4186b5ad8fbc05b643db5",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610158403",
+      "record_group_key": "enemy_m_parts|610158403",
+      "field_path": "name",
+      "jp": "ゴーストキッド・ベロリー SP3",
+      "source_sha256": "7ca02f0a343e9872910add1603c8f1f518c10750b8d69f242e553d73dbed4cdf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "613ad4862d8ce76931460f594fb7ce4d5395b4fc3d7297aa2ff7708b54471d67",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610158501",
+      "record_group_key": "enemy_m_parts|610158501",
+      "field_path": "name",
+      "jp": "ゴーストキッド・ベロリー EX+1",
+      "source_sha256": "f684344756103cba5e59c08dd449be4c1993543d1a6aa473df69f67c8fa5bf30",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5214e993854fd5fad252fdedd30d9b36eacce36746317967d42c0574f90aa33",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610158502",
+      "record_group_key": "enemy_m_parts|610158502",
+      "field_path": "name",
+      "jp": "ゴーストキッド・ベロリー EX+2",
+      "source_sha256": "51b675dcfedf7589de8740ae0689068d91d4edccf863e9c06aa8db54017cd446",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158502
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84d22ebff96e8e2f92c5296211ae644851052eb2bdd24b885067e4b1654bfa2a",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610158503",
+      "record_group_key": "enemy_m_parts|610158503",
+      "field_path": "name",
+      "jp": "ゴーストキッド・ベロリー EX+3",
+      "source_sha256": "2c5577791dfc0d3d08134753fe4757f23ac44c23cf640b703e244f57f3fb6a07",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610158503
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9777399522b54ef1a93b0a60057747c578df6c811cf822b09b892009fb4bc6e6",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610160101",
+      "record_group_key": "enemy_parameter|610160101",
+      "field_path": "name_jp",
+      "jp": "呪縛の大蛇・メドゥシアナ",
+      "source_sha256": "29751d133e08b8a040af7435acb823507186c1326ceb3f3b57f9c43d32743b2a",
+      "linked_entry_count": 23,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610160101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8eb5cf737e7c2ba138a7c97ccb4853bfb46535e697323184901447ce693ce713",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610201101",
+      "record_group_key": "seven_enemy_parameter|610201101",
+      "field_path": "name",
+      "jp": "妖狐カムラヲ・始原",
+      "source_sha256": "19dd72036232967305d94ab77b5ff9422a7e8d65f567308645c13811ee846c74",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610201101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0fa22cf723d3c3f9dcf70708ff1328fff8c93e9b92d78070ddec8c121dee869",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610201151",
+      "record_group_key": "seven_enemy_parameter|610201151",
+      "field_path": "name",
+      "jp": "アルファ・レガリアス",
+      "source_sha256": "93d0c04d3c623dcb9c8947eae93b3231fbd10205449e29bd4b6b9bb9a55ed114",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610201151
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6cee492af4641db5b57265acfb6d8d892df407b99ceb359a3373008f5244e056",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610203101",
+      "record_group_key": "seven_enemy_parameter|610203101",
+      "field_path": "name",
+      "jp": "巨鋼機獣・改造ゲドン",
+      "source_sha256": "718fa9e4a6cdc61632405cd9a2d6320ffa38a69caf9087e71aa24b76f72f95b1",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610203101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c4a9d2144f4915ccb42dfad8ecb960fb7a24dfe2b776eb92a1a8fde96013163",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610204101",
+      "record_group_key": "seven_enemy_parameter|610204101",
+      "field_path": "name",
+      "jp": "恋する錬僕・ホムンホムン",
+      "source_sha256": "c10507f90d8fab7fc13bad334769ff46030722a547e6437e532c856db643b57e",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610204101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0fbabdb3d4eaca61a992a7e5558849c9b406e4f33000fc6aaa6bf417cfc52b98",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610205101",
+      "record_group_key": "seven_enemy_parameter|610205101",
+      "field_path": "name",
+      "jp": "灼麗の剣奴 ゴブリンレディ",
+      "source_sha256": "aacb03419fcb9765e0af7b6a3ae9872badf919ab8e18aea191c93b7e59c6b0d1",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610205101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4b09efff725f171c942f4f01aeb4be99106979eb65b144ee005cf7ecf5b67c0",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610207101",
+      "record_group_key": "seven_enemy_parameter|610207101",
+      "field_path": "name",
+      "jp": "ペンギャッチョ",
+      "source_sha256": "0df451fe67598d30d8de919d3f9d15952299b92d71e9c6d94381899a0a6f3521",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610207101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "010485cce66fa86c5f8cc2ec9d863af1cf842bc98b077f632891e0dfacacf113",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610208101",
+      "record_group_key": "seven_enemy_parameter|610208101",
+      "field_path": "name",
+      "jp": "覇瞳皇帝'",
+      "source_sha256": "31b61a7753ed6e80de9472c4b5d1687026ab2eb0a5ce811b7cbe371ace3ca420",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610208101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7c752510117fad1c4e6716bd0eebd3c92b0ac677b6091839639ec47b7b68bde",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610208103",
+      "record_group_key": "seven_enemy_parameter|610208103",
+      "field_path": "name",
+      "jp": "環境効果_マナ",
+      "source_sha256": "402497d04ee787291c6d8e415b91e79a99b1f5614d6425dc4ff9fbedf9e9c7bb",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610208103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a832ed9cae27df0676e10bc9ca886e857c5a41d584006a16d20c3e31a16bc34e",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610209101",
+      "record_group_key": "seven_enemy_parameter|610209101",
+      "field_path": "name",
+      "jp": "氷獄入道",
+      "source_sha256": "555c69edf953564f910a92a39d9e213cbfbbce42e02e256095d16902e66762be",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610209101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3f5e3fb9c10811a47e3a94da7ef819d8fa6821e98fc840ad48f13abd0c626f6",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610210101",
+      "record_group_key": "seven_enemy_parameter|610210101",
+      "field_path": "name",
+      "jp": "宿業のサイバンチュラ",
+      "source_sha256": "460144285999a75248ff9596d2005b3ab352663af2b52eabcd126c183090585d",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610210101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be6a7ea17b5384ee71509383a0812b81ccf33e59e1967ff42930e233ea7d4ae3",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610210401",
+      "record_group_key": "seven_enemy_parameter|610210401",
+      "field_path": "name",
+      "jp": "無彩の宝石蜘蛛",
+      "source_sha256": "5bd4480c2521b1d09df6ce94a2f068c04bf35dbebed1164c99b72caf402ee707",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610210401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ec7cf00a2d671a413d38e23c08ad603a734a129fddb78023581d849ddf2d226",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610211101",
+      "record_group_key": "seven_enemy_parameter|610211101",
+      "field_path": "name",
+      "jp": "アルトリクス",
+      "source_sha256": "3302cb5964fe279ccdedfbd046f8ef8dd2a3d08ff7d472c2ed8889fb30b4a871",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610211101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7820758933abcdb801cbda3e9578be08cd59d5ab0b2d848f97b89c7354d98ca6",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610212101",
+      "record_group_key": "seven_enemy_parameter|610212101",
+      "field_path": "name",
+      "jp": "デアム",
+      "source_sha256": "5f642b832c4fd63321670dcf4e4783943d4dd4a8142db2988e0d95684bf9b237",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610212101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f09bf7c053cbbc00a6c781cffac6d0207abfa3d547f0c6975a487864a2a43371",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610213101",
+      "record_group_key": "enemy_m_parts|610213101",
+      "field_path": "name",
+      "jp": "ラストドラゴン_1末イベント",
+      "source_sha256": "1031d39e36c45223ae6ef7795a4c7daa75ea41cc02ea62226778619349109cfa",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610213101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d296773b06eb21e89472b48e47e6b5699d3830565f4519d23f5807bf5798b979",
+      "source_table": "seven_enemy_parameter",
+      "record_key": "enemy_id=610213101",
+      "record_group_key": "seven_enemy_parameter|610213101",
+      "field_path": "name",
+      "jp": "ラストドラゴン・スレイヴ",
+      "source_sha256": "f5783fc5f57b6e38170d4242723914dfa774f40c397cf3de8f579e2f1afe5829",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610213101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

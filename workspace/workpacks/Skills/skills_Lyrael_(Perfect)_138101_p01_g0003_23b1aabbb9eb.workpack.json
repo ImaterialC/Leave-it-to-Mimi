@@ -1,0 +1,292 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Lyrael_(Perfect)_138101_p01_g0003_23b1aabbb9eb",
+  "generation_id": "g0003",
+  "binding_sha256": "23b1aabbb9eb3fba8618e295aa86ea7246cd6c90b320ab27f42524d31f87082c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 138101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "f1669aad013264007a81f0ced4113637102cc07f098e06090c4e6a5115dc0e77",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1381001",
+      "record_group_key": "skill_data|skill_id=1381001",
+      "field_path": "name",
+      "jp": "箭雷夜天",
+      "source_sha256": "afd389fab1e337cc21e83acadece8e61e3c8540efd4f8e937c12fe0b5fe2d19d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1381001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ライラエル（パルフェクト）",
+        "unit_name_en": "Lyrael (Perfect)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fa904b8aa0f943c58d8c5303023c3efd6b3eacadeee052a5206259ea5f95f40",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1381001",
+      "record_group_key": "skill_data|skill_id=1381001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを２回与え、魔法防御力を中ダウンさせる。",
+      "source_sha256": "9694ee99ebe0b7aa8876f5501c7f4150cf556e664ed6686848d73d83158b1a1b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1381001,
+        "name": "箭雷夜天",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル（パルフェクト）",
+        "unit_name_en": "Lyrael (Perfect)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae4eb53cc8b58f5185d1c0b5d81fdafbfa982fb8a3f28aef121bf8e2f9de954a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1381002",
+      "record_group_key": "skill_data|skill_id=1381002",
+      "field_path": "name",
+      "jp": "神聖なる機翼",
+      "source_sha256": "26cee8fb90f6064fe5ca41ddd85a344170860b4c6c6c6eab76ff97e5cb6d3ed5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1381002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ライラエル（パルフェクト）",
+        "unit_name_en": "Lyrael (Perfect)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d392ff685282384ad54c32dbff65850a7362b27207e208581cef5dffc5e486d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1381002",
+      "record_group_key": "skill_data|skill_id=1381002",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップさせる。発動時既に【エクスマキナ】が最大だった場合、行動パターンが変化する。初回発動時、自分がステータスアップ効果を受けるたびに、【エクスマキナ】（上限60）が１個付与される状態になる。",
+      "source_sha256": "47e8a23b38d9622700e3da7a6ea563e9b042e5cef24a7cde42c8cf28d13a521c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1381002,
+        "name": "神聖なる機翼",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル（パルフェクト）",
+        "unit_name_en": "Lyrael (Perfect)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "20e1fdf1adb8316896a8856f9bd7466e1d3bd009edd27252541eddc1a8c9d94d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1381003",
+      "record_group_key": "skill_data|skill_id=1381003",
+      "field_path": "name",
+      "jp": "天鳴の疾奏",
+      "source_sha256": "026027c800cb12fc50f34be1813451bb00d588675749fc2aeb72c82c3e4ebc21",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1381003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ライラエル（パルフェクト）",
+        "unit_name_en": "Lyrael (Perfect)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04273b42939a684537c500a10db9ec376a0c148eae47b5dd75ad3fce1e93c408",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1381003",
+      "record_group_key": "skill_data|skill_id=1381003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを２回与え、魔法防御力を小ダウンさせる。【エクスマキナ】が60個の場合、行動パターンが変化する。",
+      "source_sha256": "b41c230f5e5345c237ff1cd68a0e6fddc4055c6fad44f11868996bcb8194e72c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1381003,
+        "name": "天鳴の疾奏",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル（パルフェクト）",
+        "unit_name_en": "Lyrael (Perfect)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b6e52700c60f00696819a0f34522173d7f90c16bedacf5dd2f8bd87b5ef4e76",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1381101",
+      "record_group_key": "skill_data|skill_id=1381101",
+      "field_path": "description",
+      "jp": "【エクスマキナ】を10個消費するが、味方全体の魔法クリティカルダメージと与える魔法ダメージを小アップさせ、自分の魔法攻撃力を大アップ、ＴＰを小回復する。【エクスマキナ】が10個以下の場合、行動パターン変化を解除する。",
+      "source_sha256": "fe93c24c426d3b300caa66241621ef3024c149d2047b5786e70bb204e9696b20",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1381101,
+        "name": "神聖なる機翼",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル（パルフェクト）",
+        "unit_name_en": "Lyrael (Perfect)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1bd6db149700b2e73c59fd6dadff7ce4ff38cb77eb2b42706376e810e91009b8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1381102",
+      "record_group_key": "skill_data|skill_id=1381102",
+      "field_path": "description",
+      "jp": "【エクスマキナ】を10個消費するが、目の前の敵１キャラに魔法大ダメージを２回与え、魔法防御力を小ダウンさせ、自分の魔法攻撃力を大アップ、ＴＰを小回復する。【エクスマキナ】が10個以下の場合、行動パターン変化を解除する。",
+      "source_sha256": "81a0b9bd9f09b76b83876feeb7e0bf9256eb88c584328fcddb73a7d198167df5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1381102,
+        "name": "天鳴の疾奏",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル（パルフェクト）",
+        "unit_name_en": "Lyrael (Perfect)",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "99c0faa4e9d2e406181d975d1c8fbecf1d9b50a2dd4d174c98ca82621ed62bf7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1381501",
+      "record_group_key": "skill_data|skill_id=1381501",
+      "field_path": "name",
+      "jp": "聖装、起動",
+      "source_sha256": "1636a8e916b70ad33ca37fa7082ea50cf7fe0a959b6e204b42240ae0e40caef4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1381501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ライラエル（パルフェクト）",
+        "unit_name_en": "Lyrael (Perfect)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dac85982491ff5037a2ddf8785f31a066737a0b017752abbe653ae8fe4168adf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1381511",
+      "record_group_key": "skill_data|skill_id=1381511",
+      "field_path": "name",
+      "jp": "聖装、起動+",
+      "source_sha256": "dd6dba4a4709535552ae011258f5eaf378b55f5d2ab3b7a5bc9f5a80f414cdeb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1381511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ライラエル（パルフェクト）",
+        "unit_name_en": "Lyrael (Perfect)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

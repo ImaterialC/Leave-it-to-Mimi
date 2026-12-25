@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Misogi_(Summer)_122801_p01_g0003_2e3095311b35",
+  "generation_id": "g0003",
+  "binding_sha256": "2e3095311b35b61a2b3bea7a74b2fc272789e80a1dd29c52d31d43b07ce40804",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 122801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "2dcf77b90f496ba623e5cd99d42ebb967b47373201e65b11ba896e18d605ebfe",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1228001",
+      "record_group_key": "skill_data|skill_id=1228001",
+      "field_path": "name",
+      "jp": "ビックリ・ファイヤーワーク",
+      "source_sha256": "1d41d3051c6ae30ace120594207b5ae23d711e5f979a851f19cbe08c55abed99",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1228001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミソギ（サマー）",
+        "unit_name_en": "Misogi (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8bbe1d7816d98f92d7baad64eda88982b054b618fa011e422cae619a35478dc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1228001",
+      "record_group_key": "skill_data|skill_id=1228001",
+      "field_path": "description",
+      "jp": "前方の最も遠い敵を中心とした範囲内の敵に物理大ダメージを与え、自分の目の前まで引き寄せる。",
+      "source_sha256": "dae4876fd5612b15a9a3bb0246a0ed1199c15c795d6c798bd81904715daa4d2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1228001,
+        "name": "ビックリ・ファイヤーワーク",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ（サマー）",
+        "unit_name_en": "Misogi (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95e25769601aefe98326c2ad87ae3ffc24c8fed7a04bda6e1fbda0e903a8b520",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1228002",
+      "record_group_key": "skill_data|skill_id=1228002",
+      "field_path": "name",
+      "jp": "サマースプラッシュボム",
+      "source_sha256": "5836704a2033a92a04662e7a9c5c9e11496ab2e98b8b11396732b8150d862c02",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1228002,
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "unit_name_jp": "ミソギ（サマー）",
+        "unit_name_en": "Misogi (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5bc8ea9bbd808574e1c21830bb056afc53a6fe41a6730c94f3de8f5a224a4f9a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1228002",
+      "record_group_key": "skill_data|skill_id=1228002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、ＴＰを中ダウンさせる。",
+      "source_sha256": "f8e59499433c5022eee3e2ea9c84341505ef87f14cbd34fc5958bf0d8b80e0ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1228002,
+        "name": "サマースプラッシュボム",
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ（サマー）",
+        "unit_name_en": "Misogi (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f6d6137ee6dfa91313f4aa43f753e2c11f36bc24876d708f2a6ad5a141821fe",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1228003",
+      "record_group_key": "skill_data|skill_id=1228003",
+      "field_path": "name",
+      "jp": "トロピカルサンシャイン",
+      "source_sha256": "81f646f7eb41777f2f38183dba70b28d8fc778e75b20f975a014db67756a4c9a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1228003,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "ミソギ（サマー）",
+        "unit_name_en": "Misogi (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00ceb36c91f1175ffd77fce4be312dac5eff38c4dfe45c35c90356208f3ce648",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1228003",
+      "record_group_key": "skill_data|skill_id=1228003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、スタンさせ、物理防御力を小ダウンさせる。",
+      "source_sha256": "1472f1d831a53f382c377fb40fa34b3aa43533a0fd189ce6151fffacb8179354",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1228003,
+        "name": "トロピカルサンシャイン",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ（サマー）",
+        "unit_name_en": "Misogi (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a881be5fe68a5511826870b7fc60448a1ef7e6c9177bf538d5465b8bcdaa8a88",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1228012",
+      "record_group_key": "skill_data|skill_id=1228012",
+      "field_path": "name",
+      "jp": "サマースプラッシュボム+",
+      "source_sha256": "30a636ff24910fee2ff08820b2d7494a1c869c9105c0f2cb9321d9c164763456",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1228012,
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "unit_name_jp": "ミソギ（サマー）",
+        "unit_name_en": "Misogi (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "abc14b46b98b640f1617b916e4ac8026557fd3026aa58fed1ca0fc6454f504c7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1228012",
+      "record_group_key": "skill_data|skill_id=1228012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、ＴＰを中ダウン、行動速度を小ダウンさせる。",
+      "source_sha256": "cb446f4f07a11889e39255eec60358ed05dea40d5cd8e6ee8b7a507b567e6171",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1228012,
+        "name": "サマースプラッシュボム+",
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ（サマー）",
+        "unit_name_en": "Misogi (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f54c5971e1ab2b9eefa37902be4da766d79ef7bfb5b1eee24ef7d51209738f98",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1228501",
+      "record_group_key": "skill_data|skill_id=1228501",
+      "field_path": "name",
+      "jp": "サマートリック",
+      "source_sha256": "420c95bce6c10fc038e5d8ab0404c51cee7d3e892bbff931b54bdfd4e6c92f30",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1228501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミソギ（サマー）",
+        "unit_name_en": "Misogi (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8bd5a7a98ffe5f900c91f71d3225283656076e4dc6894138b5c0f5709dd4da89",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1228511",
+      "record_group_key": "skill_data|skill_id=1228511",
+      "field_path": "name",
+      "jp": "サマートリック+",
+      "source_sha256": "2b58d91c66c1511f416383a32b705b083a8b2f8ecacb51b51e7c690d4f169d83",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1228511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミソギ（サマー）",
+        "unit_name_en": "Misogi (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

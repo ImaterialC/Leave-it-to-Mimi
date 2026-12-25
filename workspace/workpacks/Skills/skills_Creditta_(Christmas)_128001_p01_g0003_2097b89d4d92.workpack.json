@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Creditta_(Christmas)_128001_p01_g0003_2097b89d4d92",
+  "generation_id": "g0003",
+  "binding_sha256": "2097b89d4d925eceea0ed7bbd829260cf5c8462e0b7e0f0065f548431a94a11b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 128001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "644e1be73433cd07fbe5fb98c475e84ca6524b475a7b3978317f0445f44d6013",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1280001",
+      "record_group_key": "skill_data|skill_id=1280001",
+      "field_path": "name",
+      "jp": "スパークリングドロップ",
+      "source_sha256": "89be0e6b0a517a714e12a961e290817bcd9e59464b0c1e0ec3711421e93db9c9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1280001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クレジッタ（クリスマス）",
+        "unit_name_en": "Creditta (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b6fe81ce6ed6f4bfc17b3b10d12d0814e709cbb77b7ea6f6710ad34a307af23",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1280001",
+      "record_group_key": "skill_data|skill_id=1280001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、物理防御力を中ダウンさせる。初回発動時、さらに追加で物理防御力を小ダウンさせる。",
+      "source_sha256": "446a1aff1d7638d3899fdfa86b04f575d54127b07deefd5326962158bc3033c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1280001,
+        "name": "スパークリングドロップ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クレジッタ（クリスマス）",
+        "unit_name_en": "Creditta (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df0ff05103799fd9b532555480e381652e47921d3660ee0cc5ac52c6ed30aabf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1280002",
+      "record_group_key": "skill_data|skill_id=1280002",
+      "field_path": "name",
+      "jp": "ゴージャスグリッター",
+      "source_sha256": "7fa461b10760cd4a2de85986e351e7d9995af627342df9ce074713778cd2d5a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1280002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クレジッタ（クリスマス）",
+        "unit_name_en": "Creditta (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e416bab3484c6e97bd7d10e589ea9e80a65cf300c8599d9f4af6259b3e392271",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1280002",
+      "record_group_key": "skill_data|skill_id=1280002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理攻撃力を中ダウン、物理防御力を小ダウンさせる。初回発動時、さらに自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理防御力を中アップさせる。",
+      "source_sha256": "3108c430c2ecd93fac93e00e33bbeff7be6e7c20944ab217177d37e9d339fd06",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1280002,
+        "name": "ゴージャスグリッター",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クレジッタ（クリスマス）",
+        "unit_name_en": "Creditta (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4039b5fdf0bb4ff1626c0e90499ca944afd1debe8bc06fa63eab32c9396471b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1280003",
+      "record_group_key": "skill_data|skill_id=1280003",
+      "field_path": "name",
+      "jp": "ラッピングキャロル",
+      "source_sha256": "1ff2859e70ebb3ca998b9192967d7218150d40ee32af564e40de75db3cd55cb4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1280003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クレジッタ（クリスマス）",
+        "unit_name_en": "Creditta (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3b68df7a922977b26a8058eeab4445991b4799b9dac184bcf92f66a638a5bda",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1280003",
+      "record_group_key": "skill_data|skill_id=1280003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を大アップさせ、継続ＴＰ回復状態を付与する。最も遠くの味方のＴＰを小回復させる。",
+      "source_sha256": "e30f3a4b4630d2c6b6c49a729deb0e022eb89427dced69e410a9d6f6d1930b98",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1280003,
+        "name": "ラッピングキャロル",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クレジッタ（クリスマス）",
+        "unit_name_en": "Creditta (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4959e5b61a9d574b9143ac0dfd0083edbe65151b47e0b6c0c7a5c66520de7349",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1280012",
+      "record_group_key": "skill_data|skill_id=1280012",
+      "field_path": "name",
+      "jp": "ゴージャスグリッター+",
+      "source_sha256": "90c7a8325d4475dd32d3b6ed5f1310cb5d3dd3901a68b6525bc5c4f44609aee0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1280012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クレジッタ（クリスマス）",
+        "unit_name_en": "Creditta (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0651e16fef8d9c4b360455ce785b2db1ef3a34a9cddc83fe948941feb497555c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1280012",
+      "record_group_key": "skill_data|skill_id=1280012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理攻撃力と物理防御力を中ダウンさせ、最も遠くの味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。初回発動時、さらに自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理防御力を中アップさせる。",
+      "source_sha256": "3e013f9da1d3a1a8442bc1ec132e64d05928b9beffc982b373ab25930afb81d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1280012,
+        "name": "ゴージャスグリッター+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クレジッタ（クリスマス）",
+        "unit_name_en": "Creditta (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4001fddb97a9c81d41c7b664e3ee6a3ba388f6e9a9a9be02fc3c670cde1cbebb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1280501",
+      "record_group_key": "skill_data|skill_id=1280501",
+      "field_path": "name",
+      "jp": "聖夜のデラックスコース",
+      "source_sha256": "453b8c8f7ef25b804f61d668e51e7617908794d82e5c05acfa9b13dfeb84368d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1280501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クレジッタ（クリスマス）",
+        "unit_name_en": "Creditta (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96aab6836935c431c8dfb25240104ced49720a689648e5347a2bf2ba26e05e6a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1280511",
+      "record_group_key": "skill_data|skill_id=1280511",
+      "field_path": "name",
+      "jp": "聖夜のデラックスコース+",
+      "source_sha256": "721209efe27e272e39b3fe06e7dbbdf4725769c9910e803ba55ff798c1ef48fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1280511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クレジッタ（クリスマス）",
+        "unit_name_en": "Creditta (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

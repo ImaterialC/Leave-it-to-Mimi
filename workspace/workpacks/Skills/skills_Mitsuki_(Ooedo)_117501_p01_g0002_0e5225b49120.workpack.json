@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Mitsuki_(Ooedo)_117501_p01_g0002_0e5225b49120",
+  "generation_id": "g0002",
+  "binding_sha256": "0e5225b491208aafd8274b0ac393b99ab8c93fb5b8da5d1800366f53a1091f83",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 117501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "c3535c329e968c642414934246bb42aaf5ba42f331bf0babc3a3f45b7127ccaf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1175001",
+      "record_group_key": "skill_data|skill_id=1175001",
+      "field_path": "name",
+      "jp": "ローズデストラクション",
+      "source_sha256": "1a13b755423b9275ccaa8e3bddf81da7385521244374ec5bf0636715666e9120",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1175001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミツキ（オーエド）",
+        "unit_name_en": "Mitsuki (Ooedo)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91cf47e5425f11d33a8da6176d5d651f405161e71b2c3614100639d27ef244b2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1175001",
+      "record_group_key": "skill_data|skill_id=1175001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、呪い状態にする。発動時既に範囲内の敵が呪い状態だった場合、さらに呪詛状態にする。",
+      "source_sha256": "08cf3cfa2354ee845b03ea9c3e5710a37e89ad3013479f4163216b179e807a0c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1175001,
+        "name": "ローズデストラクション",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミツキ（オーエド）",
+        "unit_name_en": "Mitsuki (Ooedo)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2028586f09897daf20685b261a1451f913e9837a52f2daccabd2ec155a19173b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1175002",
+      "record_group_key": "skill_data|skill_id=1175002",
+      "field_path": "name",
+      "jp": "ローズカルテ",
+      "source_sha256": "48a71dbdafa83df9c9bc154ad45e7fabc3eefd06208879c7da27d2ac5ffe0c2a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1175002,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "ミツキ（オーエド）",
+        "unit_name_en": "Mitsuki (Ooedo)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8196c734c9a41fdb80e2524721eb6aff27565c665f7c25bc028c44e7d00bebe8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1175002",
+      "record_group_key": "skill_data|skill_id=1175002",
+      "field_path": "description",
+      "jp": "最もＨＰの割合が低い敵に物理中ダメージを与え、物理・魔法防御力を小ダウンさせ、束縛する。",
+      "source_sha256": "cb3ff9208d6a29b4554e8a09c915b077a66dacef3b4d8af181effe438bbc73f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1175002,
+        "name": "ローズカルテ",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミツキ（オーエド）",
+        "unit_name_en": "Mitsuki (Ooedo)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12b23ab8f77442d2cb7480af9d0c06f4210a21be40e1b5be97bf169dce24f6b0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1175003",
+      "record_group_key": "skill_data|skill_id=1175003",
+      "field_path": "name",
+      "jp": "アポトーシスエンハンサー",
+      "source_sha256": "f70d5d1c8c3fd1ebaa51e63e542478f02c54b3ebec3d0171fb25690a51a36c60",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1175003,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "ミツキ（オーエド）",
+        "unit_name_en": "Mitsuki (Ooedo)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a8ef550d9f77fa4377c90fcf6d0a4cba6793fd4499592cdce811b0174472792a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1175003",
+      "record_group_key": "skill_data|skill_id=1175003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵を呪い状態にし、物理・魔法防御力を小ダウンさせる。",
+      "source_sha256": "2914240615514cb01e80e46ab8fe51b293e5ec99856054e2d6c28d322f32f5b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1175003,
+        "name": "アポトーシスエンハンサー",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミツキ（オーエド）",
+        "unit_name_en": "Mitsuki (Ooedo)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91adb9b4f15c57c04bcea6002d5f44414cefd9e4cff1a1cda759a790ea8a8ce4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1175012",
+      "record_group_key": "skill_data|skill_id=1175012",
+      "field_path": "name",
+      "jp": "ローズカルテ+",
+      "source_sha256": "1584db37fca7239b4334e18be56bd5f8faa34a7f93fe44566ddd091fb50e463e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1175012,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "ミツキ（オーエド）",
+        "unit_name_en": "Mitsuki (Ooedo)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a28581b5131500dcbdb9330bd4aa055a30d5bf6aab81a2a2920b86a520a0804e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1175012",
+      "record_group_key": "skill_data|skill_id=1175012",
+      "field_path": "description",
+      "jp": "最もＨＰの割合が低い敵に物理大ダメージを与え、物理・魔法防御力を中ダウン、物理・魔法攻撃力を中ダウンさせ、束縛する。",
+      "source_sha256": "bdc3cd9cfcb7bce066a7ed7d23f9adbe54eb6091f0c2be0fc7ab29f0bba878a5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1175012,
+        "name": "ローズカルテ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミツキ（オーエド）",
+        "unit_name_en": "Mitsuki (Ooedo)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "823bd53d57adff472a6015358bb20456c3510d6ed69c503333f8cef2ecdbecf2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1175501",
+      "record_group_key": "skill_data|skill_id=1175501",
+      "field_path": "name",
+      "jp": "ブラックメディカルケア",
+      "source_sha256": "77fcd2d4022ac7ea515a43e1b7021350443d83bb16bb5b9498fc778f8dd6b939",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1175501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミツキ（オーエド）",
+        "unit_name_en": "Mitsuki (Ooedo)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e81ef6dd12405d41debbff2dc2c88351b4bc8c2be3ccdadf7f11e0fc5b6db6e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1175511",
+      "record_group_key": "skill_data|skill_id=1175511",
+      "field_path": "name",
+      "jp": "ブラックメディカルケア+",
+      "source_sha256": "e3b43022bfb79f4b7a36b073665c516296e74ce65fafe82b7af8261a851d0345",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1175511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミツキ（オーエド）",
+        "unit_name_en": "Mitsuki (Ooedo)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

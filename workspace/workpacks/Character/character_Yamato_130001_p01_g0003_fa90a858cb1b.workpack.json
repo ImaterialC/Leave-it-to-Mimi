@@ -1,0 +1,178 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Yamato_130001_p01_g0003_fa90a858cb1b",
+  "generation_id": "g0003",
+  "binding_sha256": "fa90a858cb1b9c6a5f225a1a978637e5bd0d549f01d9c6864c3f6a9f2035be0a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 130001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "6b557f4f63d68efa020d8a5aa17ed3535c11ee4c6c5cd834770e5bd9cfbcfe92",
+      "source_table": "unit_background",
+      "record_key": "unit_id=130001",
+      "record_group_key": "unit_background|unit_id=130001",
+      "field_path": "bg_name",
+      "jp": "バンディシャーク号_室内_居住部",
+      "source_sha256": "b81948a4b094a0b739564087e859f7dafb65e80321cc232341e5b07caf242396",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 130001,
+        "bg_id": 501760,
+        "unit_name": "ヤマト",
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "sibling_en": {
+          "unit_name": "Yamato"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "840d5b54139263eea32ec98871e00cab11db57a3fdf5fcd989852b77019ed081",
+      "source_table": "unit_data",
+      "record_key": "unit_id=130001",
+      "record_group_key": "unit_data|unit_id=130001",
+      "field_path": "comment",
+      "jp": "【物理】前衛で、豪胆にスリルを嗜む盗賊ギルドの長女。\n最前線で命を張りながら、獲得した【バンディダイス】の\n消費によって自らを大幅強化し、有象無象を地に伏せる。",
+      "source_sha256": "c7088eae7dd7dd448cd4b73f9d7069729f0d343f7c61a2c2911ca379e86241d1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 130001,
+        "unit_name": "ヤマト",
+        "atk_type": 1,
+        "rarity": 3,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "sibling_en": {
+          "unit_name": "Yamato"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee79b1b039884c48a6dfb82cd48ef8c8466699694ecb91a6088cdc3ca47a1fbe",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=130001",
+      "record_group_key": "unit_profile|unit_id=130001",
+      "field_path": "catch_copy",
+      "jp": "悪運に愛された、盗賊ギルドの頭領長女",
+      "source_sha256": "334c5a986f535459469fcf37a5ea0c291b4081cbc9b390452e959abb50a5ab1c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 130001,
+        "unit_name": "ヤマト",
+        "guild": "バンディ・シスターズ",
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "sibling_en": {
+          "unit_name": "Yamato",
+          "race": "elvenfolk"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf05c861ef717427091cede1973d8eacf524e113e140109e924503b245a33f25",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=130001",
+      "record_group_key": "unit_profile|unit_id=130001",
+      "field_path": "favorite",
+      "jp": "妹たちを躾ける",
+      "source_sha256": "25273bf4a64488c8fc5bdb46d4605e36367dff798a2b351b2c771ceefff99bd6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 130001,
+        "unit_name": "ヤマト",
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "sibling_en": {
+          "unit_name": "Yamato",
+          "race": "elvenfolk"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b82c3f5720b81b2a0080886b51cdb92805309736e3c52d418b38ec081d8e491",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=130001",
+      "record_group_key": "unit_profile|unit_id=130001",
+      "field_path": "guild",
+      "jp": "バンディ・シスターズ",
+      "source_sha256": "5cbb34c8ca987284ea84c1cddcc5f755fb668ba3dce7598d071b7268dd6eb60d",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 130001,
+        "unit_name": "ヤマト",
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "sibling_en": {
+          "unit_name": "Yamato",
+          "race": "elvenfolk"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "804d5e56b9c2ec0d2e271282d9b75890a75d35f43a972295217196faeb6faa0f",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=130001",
+      "record_group_key": "unit_profile|unit_id=130001",
+      "field_path": "voice",
+      "jp": "ファイルーズあい",
+      "source_sha256": "0009c32597e8672a959ec9fa9b51f4f7fb556da66ef326a0519ba659431dadc4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 130001,
+        "unit_name": "ヤマト",
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "sibling_en": {
+          "unit_name": "Yamato",
+          "race": "elvenfolk"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

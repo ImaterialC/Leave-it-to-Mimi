@@ -1,0 +1,222 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Aoi_(Student)_110701_p01_g0002_4e3a5751845c",
+  "generation_id": "g0002",
+  "binding_sha256": "4e3a5751845c0c81e2fd3019ae4ef98570de02d16d57a9927ef8ce700fec81a1",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 110701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "f6fe54dac6c5f37211ae1d5025f2d8f7ede15e2da28aba8c3ac2a50b62759a5b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1107001",
+      "record_group_key": "skill_data|skill_id=1107001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、毒状態にし、物理防御力を大ダウンさせる。",
+      "source_sha256": "e1f22780b44bdad94e9e3392914c94b85b0628754559906ffcc3f09f7e77a2f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1107001,
+        "name": "ヴェノムブラスト",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（編入生）",
+        "unit_name_en": "Aoi (Student)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Venom Blast"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae4fd24b06a68dd0348e13a0ec9bcc238f004b97e954f895c98856b52a54b36c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1107002",
+      "record_group_key": "skill_data|skill_id=1107002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心に物理ダメージフィールドを展開する。対象が毒か猛毒状態の場合、フィールドのダメージが増加する。",
+      "source_sha256": "757012d1b277de6ef2cdd3365f24fea578338197eb71bbfded09e282c2ebe363",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1107002,
+        "name": "スパイクサークル",
+        "skill_type": 0,
+        "skill_cast_time": 0.9,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（編入生）",
+        "unit_name_en": "Aoi (Student)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Spiky Circle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e564f13151ac190e35faa50607481dfdd6e877ea39ad149faa7ec1198f279112",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1107003",
+      "record_group_key": "skill_data|skill_id=1107003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの物理防御力を中ダウンさせる。対象が毒か猛毒状態の場合、さらに物理中ダメージを与える。",
+      "source_sha256": "9bdeae9b86f602fd22056b4db3ca632c6f385cace2f8fa3193609f98acb92164",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1107003,
+        "name": "アシッドヴァイン",
+        "skill_type": 1,
+        "skill_cast_time": 1.14,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（編入生）",
+        "unit_name_en": "Aoi (Student)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Acid Vines"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc70e09935a1cc226ee74189234590eeaa721aff8bc284ee94bae328d4975ae4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1107012",
+      "record_group_key": "skill_data|skill_id=1107012",
+      "field_path": "name",
+      "jp": "スパイクサークル+",
+      "source_sha256": "25c790eb8b115ada87e1824ca4081c99b6e7a2c9ced86a3c00295e445480f67e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1107012,
+        "skill_type": 0,
+        "skill_cast_time": 0.9,
+        "unit_name_jp": "アオイ（編入生）",
+        "unit_name_en": "Aoi (Student)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Spiky Circle"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b16096bb94e3794dec5fb5ccda60eebe2959f69e49c05aa8b1a3767ed1135cc5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1107012",
+      "record_group_key": "skill_data|skill_id=1107012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心に物理ダメージフィールドと物理防御力を小ダウンさせるフィールドを展開する。中心の敵が毒か猛毒状態の場合、フィールドのダメージが増加する。",
+      "source_sha256": "b1f8db3b258da73c0bd19517feacedeb26ae90e4c176f55c43aa36fcc597c1f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1107012,
+        "name": "スパイクサークル+",
+        "skill_type": 0,
+        "skill_cast_time": 0.9,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（編入生）",
+        "unit_name_en": "Aoi (Student)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00766afa310d7a3da7e80fbc4ac937463adc70cc678c057adbe6a5d4e7d8fae5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1107013",
+      "record_group_key": "skill_data|skill_id=1107013",
+      "field_path": "name",
+      "jp": "アシッドヴァイン+",
+      "source_sha256": "29f1abb82a9e5039b0838da11ac79f898784c5fab41f8ed89c2bf8dd9e6dcfb3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1107013,
+        "skill_type": 1,
+        "skill_cast_time": 1.14,
+        "unit_name_jp": "アオイ（編入生）",
+        "unit_name_en": "Aoi (Student)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Acid Vines"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1585b148498a300d28491c1d8c00098d48e132912f81ef064c410ee524dfb8d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1107013",
+      "record_group_key": "skill_data|skill_id=1107013",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの物理防御力を大ダウンさせ、物理大ダメージを与え、自分のＴＰを大回復する。対象が毒か猛毒状態の場合、さらに追加で物理大ダメージを与える。",
+      "source_sha256": "b8c1d9d27e65512373286070a5bd2bac1a1eb126df5c57304baf7dc77ee5e26e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1107013,
+        "name": "アシッドヴァイン+",
+        "skill_type": 1,
+        "skill_cast_time": 1.14,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（編入生）",
+        "unit_name_en": "Aoi (Student)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

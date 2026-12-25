@@ -1,0 +1,339 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p69_g0003_9cd871a2b158",
+  "generation_id": "g0003",
+  "binding_sha256": "9cd871a2b15814f4bcd0c4ec6b02d038e00fbf35a21f500915076aa646267219",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "e0769e0f53797e2e46845861cc1a3e0d7887b8b4b696e1f81dd37807fa5aae13",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323000",
+      "record_group_key": "unit_enemy_data|323000",
+      "field_path": "comment",
+      "jp": "【物理】並行世界より連れ込まれた半機半生の怪\n獣。身に纏う鋼鉄の装甲はあらゆる攻撃を遮断し、\n放たれる灼熱の光線は万物を灰燼に帰す。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ\n・敵全体にＴＰダウン\n・敵全体に行動速度ダウン\n・敵全体にＨＰ吸収ダウン（必中）\n・自身のＨＰ50％未満：ダメージと効果量アッ\n　プ\n【スキル１】\n・敵全体に物理ダメージ\n・対象のＨＰ70％未満：スタン（必中）\n【スキル２】\n・敵全体に物理ダメージ\n【スキル３】\n・自身のＨＰ50％未満：強化状態に変更\n【強化状態：スキル１】\n・敵全体に物理ダメージ\n・敵全体に魔法ダメージ\n・対象のＨＰ90％未満：スタン（必中）\n【強化状態：スキル２】\n・敵全体に物理ダメージ\n・敵全体に魔法ダメージ",
+      "source_sha256": "906ca60b8a59587779d9fc472dc743fdb3611b821e543dae6b0c446b74e3e273",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323000,
+        "unit_name": "巨鋼機獣・改造ゲドン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30a07c3d3f686e9fd9fa38068ac00e982d24f2b6d9057e06aeb661a468eb1ca6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323001",
+      "record_group_key": "unit_enemy_data|323001",
+      "field_path": "comment",
+      "jp": "【物理】並行世界より連れ込まれた半機半生の怪\n獣。身に纏う鋼鉄の装甲はあらゆる攻撃を遮断し、\n放たれる灼熱の光線は万物を灰燼に帰す。\n\n【特殊効果】\n・割合ダメージ無効\n・自身に物理／魔法防御力アップ（ダウン不可）\n【スキル１】\n・敵全体に物理ダメージ",
+      "source_sha256": "1344baff1d4cbc9b5c170a03800f7c87c8944ea16b092cfdbd5685ea85b1d376",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323001,
+        "unit_name": "巨鋼機獣・改造ゲドン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c315003b6155d3bd5a536ee944f8c841d87bb962ad08f17b9a2d8479e8a079e6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323002",
+      "record_group_key": "unit_enemy_data|323002",
+      "field_path": "comment",
+      "jp": "【物理】並行世界より連れ込まれた半機半生の怪\n獣。身に纏う鋼鉄の装甲はあらゆる攻撃を遮断し、\n放たれる灼熱の光線は万物を灰燼に帰す。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に魔法固定ダメージ\n・敵全体にＴＰダウン（必中）\n・敵全体に行動速度ダウン（必中）\n・自身がバリア状態：ダメージアップ\n【スキル１】\n・敵全体に物理ダメージ\n・対象のＨＰ70％未満：スタン（必中）\n【スキル２】\n・敵全体に物理ダメージ\n【スキル３】\n・自身に物理無効バリア展開\n・自身に魔法無効バリア展開",
+      "source_sha256": "0ec3e25599afc8d12882ee2f5fd507d0fe5b512f459bda32d5bb4fe005f6f2c8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323002,
+        "unit_name": "巨鋼機獣・改造ゲドン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca46e368c9d9db33ae22110574330e250c2fc3b5aa1bef3a0506fc077c2fe743",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323100",
+      "record_group_key": "unit_enemy_data|323100",
+      "field_path": "comment",
+      "jp": "【物理】超天才錬金術師・マリステラが生み出し\nたムキムキマッチョな錬成生物。ほの字の主を脅\nかす不届者を、おったまげーな腕力でねじ伏せる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・自身への継続ダメージ量アップ\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体にスタン（必中）\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に物理防御力ダウン（必中）\n・自身に物理防御力アップ\n・自身に魔法防御力アップ\n・自身にＴＰ回復\n・自身が継続ダメージ状態：ＴＰ回復量ダウン\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "951baa8399b85426bb4faabc42fa4846c1ba29aff24a1b5f65b918a483cc45f5",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323100,
+        "unit_name": "恋する錬僕・ホムンホムン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5164d9edd743a4b51dbdefac9bba7c844a9fe57512216630baa186d888982820",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323101",
+      "record_group_key": "unit_enemy_data|323101",
+      "field_path": "comment",
+      "jp": "【物理】超天才錬金術師・マリステラが生み出し\nたムキムキマッチョな錬成生物。ほの字の主を脅\nかす不届者を、おったまげーな腕力でねじ伏せる。\n\n【特殊効果】\n・割合ダメージ無効\n・自身に物理／魔法防御力アップ（ダウン不可）\n【スキル１】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "5d4a191499c70a7617512d26eac169e71f2a27c993e92f1cf5e158ec4bdcc339",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323101,
+        "unit_name": "恋する錬僕・ホムンホムン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30acbb1527615b670aa74b1b54f707385b678cc7c4b2afe039c48dd9e927d551",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323102",
+      "record_group_key": "unit_enemy_data|323102",
+      "field_path": "comment",
+      "jp": "【物理】超天才錬金術師・マリステラが生み出し\nたムキムキマッチョな錬成生物。ほの字の主を脅\nかす不届者を、おったまげーな腕力でねじ伏せる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・自身への継続ダメージ量アップ\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体にスタン（必中）\n【スキル１】\n・自身に物理ダメージカット\n・自身に魔法ダメージカット\n・自身に物理攻撃力アップ\n・自身に行動速度アップ\n・自身に継続ダメージ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "3538e75586e7f66fd5cf987ef0c4981fb67bdd871ef1ff1234df01e0cf14cc6e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323102,
+        "unit_name": "恋する錬僕・ホムンホムン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86d9fce1b04accb0885ec9c47c4ed28105482c4f8b2012b5e0dc140f3274bf95",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323107",
+      "record_group_key": "unit_enemy_data|323107",
+      "field_path": "comment",
+      "jp": "【物理】薬品の力で際限なく強化される錬成生物。\n注入液は繊細で、高温や不純物に狂わされやすい。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体にスタン（必中）\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に物理防御力ダウン（必中）\n・自身に物理／魔法防御力アップ\n・自身にＴＰ回復\n・自身が継続ダメージ状態：ＴＰ回復量ダウン\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "1f3f09d534e7984fc0b906ff2cf7a5aa0ceb8c26b393e5456d0f448c4701f03e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323107,
+        "unit_name": "バイオドーザー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9f71ea5eaa3b0bb66aa55ec94775c242834907ab6f4713d17efcc5299ba405e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323108",
+      "record_group_key": "unit_enemy_data|323108",
+      "field_path": "comment",
+      "jp": "【物理】薬品の力で際限なく強化される錬成生物。\n注入液は繊細で、高温や不純物に狂わされやすい。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身への継続ダメージ量アップ\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体にスタン（必中）\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に物理防御力ダウン（必中）\n・自身が継続ダメージ状態：ダウン量減少\n・自身にＴＰ回復\n・自身が継続ダメージ状態：ＴＰ回復量ダウン\n・自身に物理／魔法防御力アップ",
+      "source_sha256": "28e2a1138b3645d72dfefc37ad73a22054b04ddb9be2a638134392da0a995190",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323108,
+        "unit_name": "バイオドーザー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0451c180c82f5d489e73b275b746e99eaf2ce009a825be5894299ed4d6383e82",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323200",
+      "record_group_key": "unit_enemy_data|323200",
+      "field_path": "comment",
+      "jp": "【魔法】はるか古に作られし防衛兵器。\n全身から放たれる光の束で侵入者を灼き尽くす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に魔法ダメージ（飛行効果無視）\n・敵全体に物理／魔法クリダメダウン（飛行効果\n　無視・必中）\n【スキル１】\n・前から１番目の敵と周囲に魔法ダメージ\n・前から１番目の敵と周囲に魔法防御力ダウン\n　（必中）\n【通常攻撃】\n・前から１番目の敵と周囲に魔法ダメージ",
+      "source_sha256": "7eadf503d3b177aa505e9d06655bde5a02322b8469d008960726762ffccd156b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323200,
+        "unit_name": "デミ・カリド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6146a4fbcdc57d04c373b4c07411f759fd65c98714047fee3594a323d4a2a263",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323201",
+      "record_group_key": "unit_enemy_data|323201",
+      "field_path": "comment",
+      "jp": "【魔法】はるか古に作られし防衛兵器。\n全身から放たれる光の束で侵入者を灼き尽くす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に魔法ダメージ（飛行効果無視）\n・敵全体に物理／魔法クリダメダウン（飛行効果\n　無視・必中）\n【スキル１】\n・前から１番目の敵と周囲に魔法ダメージ\n・前から１番目の敵と周囲に魔法防御力ダウン\n　（必中）\n・対象が２体以上：魔法割合追加ダメージ\n【通常攻撃】\n・前から１番目の敵と周囲に魔法ダメージ",
+      "source_sha256": "5cc5ece86cc37757a4c706a3c689f4211788d0149a59737095f31ca903735bb0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323201,
+        "unit_name": "デミ・カリド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c2e16f9700bad0908af8b882dcd4c579d32de95b3ecb1498775dcdf8e2e06411",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323300",
+      "record_group_key": "unit_enemy_data|323300",
+      "field_path": "comment",
+      "jp": "【物理】元剣奴として歴戦を誇るゴブリン族のレ\nディ。恩人にして最愛のマスターを煉獄の覇者と\nすべく、灼熱の竜を駆りて自慢の鋭槍を揮わせる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に魔法ダメージ\n・敵全体に火傷（ＴＰ回復不可・必中）\n【スキル１】\n・前から敵２体に魔法ダメージ\n・前から敵２体に火傷（ＴＰ回復不可・必中）\n【スキル２】\n・残り時間が30秒になった時：覚醒状態に移行\n・自身に魔法攻撃力アップ\n・自身に行動速度アップ\n・自身の行動パターン変更\n【スキル３】\n・前から敵１体に物理ダメージ\n【覚醒状態：スキル３】\n・前から敵１体に物理ダメージ\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "a0d8e7ae1116b06e245849fe5b2c057f46d58a73973f7696edeb85c1265b652f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323300,
+        "unit_name": "灼麗の剣奴 ゴブリンレディ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "805a1eefb6e1eac9e3833e06c9597d3c9ad3c12f86d0ebb5d8ddd4b15db49abd",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323301",
+      "record_group_key": "unit_enemy_data|323301",
+      "field_path": "comment",
+      "jp": "【物理】元剣奴として歴戦を誇るゴブリン族のレ\nディ。恩人にして最愛のマスターを煉獄の覇者と\nすべく、灼熱の竜を駆りて自慢の鋭槍を揮わせる。\n\n【特殊効果】\n・割合ダメージ無効\n・自身に物理／魔法防御力アップ（ダウン不可）\n【スキル１】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "261ed4f5d2ff9d20d6f11587a9e5cee63d318e49c99ee7f8339dad8bf87c2631",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323301,
+        "unit_name": "灼麗の剣奴 ゴブリンレディ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d083c95b471170e64751ffdf28dffbf838e185b0e64000c3da1a34a23de2f018",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323302",
+      "record_group_key": "unit_enemy_data|323302",
+      "field_path": "comment",
+      "jp": "【物理】元剣奴として歴戦を誇るゴブリン族のレ\nディ。恩人にして最愛のマスターを煉獄の覇者と\nすべく、灼熱の竜を駆りて自慢の鋭槍を揮わせる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n【ユニオンバースト】\n・物理か魔法攻撃力が３／４／５番目に高い敵に\n　9999999の物理固定ダメージ\n　（挑発／召喚体無視）\n・物理か魔法攻撃力が３／４／５番目に高い敵に\n　9999999の魔法固定ダメージ\n　（挑発／召喚体無視）\n・このスキルの発動時２キャラ以下の場合、物理\n　か魔法攻撃力が最も低い敵を対象にする\n・自身にＵＢ封印\n【スキル１】\n・前から敵２体に魔法ダメージ\n・前から敵２体に火傷（ＴＰ回復不可・必中）\n【スキル２】\n・バトル開始時：覚醒状態に移行\n・自身にＴＰ回復\n・自身に物理／魔法攻撃力アップ\n・自身に行動速度アップ\n・自身の行動パターン変更\n・物理か魔法攻撃力が最も高い敵２体に\n　物理／魔法攻撃力アップ\n・物理か魔法攻撃力が最も高い敵２体に\n　行動速度アップ\n【スキル３】\n・前から敵１体に物理ダメージ\n【覚醒状態：スキル３】\n・前から敵１体に物理ダメージ\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "eb110fa0730dcf82a09a3cf0a8d4a8446645acb4955cd6710c5affa6a97a1ff3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323302,
+        "unit_name": "灼麗の剣奴 ゴブリンレディ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76ebdab968150642bf8146c734fce78450a526a939fcee2189ee39487558e4f5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323400",
+      "record_group_key": "unit_enemy_data|323400",
+      "field_path": "comment",
+      "jp": "【魔法】かつて追い求めた理想郷への未練から\n生まれた夢の残影。褪せし黒薔薇は夢境で咲乱\nれる。今度こそ、二人だけの永遠を築くために。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・自身がバリア状態：ダメージアップ\n【スキル１】\n・自身に物理無効バリア展開\n・自身に魔法無効バリア展開\n・自身に物理／魔法攻撃力アップ\n・自身に物理／魔法防御力アップ\n・自身にＴＰ回復\n・自身に行動速度アップ\n【スキル２】\n・物理か魔法攻撃力が最も高い敵１体に束縛\n・物理か魔法攻撃力が最も高い敵１体にＴＰダウ\n　ン\n・物理か魔法攻撃力が最も高い敵１体に挑発\n【スキル３】\n・前から１番目の敵に魔法ダメージ",
+      "source_sha256": "cfb69a2f0d2063f1a24a9b2203c54ccfc9c3a21eb7c832b7958e6bd051469d05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323400,
+        "unit_name": "エリスのシャドウ",
+        "sibling_en": {
+          "unit_name": "Eris's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fff6c43008f101aede5efa9d4ea6694141e5b66cff8955cc9fdc6d02b1e4390a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323401",
+      "record_group_key": "unit_enemy_data|323401",
+      "field_path": "comment",
+      "jp": "【魔法】かつて追い求めた理想郷への未練から\n生まれた夢の残影。褪せし黒薔薇は夢境で咲乱\nれる。今度こそ、二人だけの永遠を築くために。\n\n【特殊効果】\n・割合ダメージ無効\n・自身に物理／魔法防御力アップ（ダウン不可）\n【スキル１】\n・味方全体に物理無効バリア展開\n・味方全体に魔法無効バリア展開\n・味方全体に物理／魔法攻撃力アップ\n・味方全体に物理／魔法防御力アップ\n・味方全体にＴＰ回復\n・味方全体に行動速度アップ\n【スキル２】\n・物理か魔法攻撃力が最も高い敵１体に束縛\n・物理か魔法攻撃力が最も高い敵１体にＴＰダウ\n　ン\n・物理か魔法攻撃力が最も高い敵１体に挑発",
+      "source_sha256": "7a1b2d7f62f7457a5cebfac15b4b73b312a696ce1f58000ad41645a9f2f75f1d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323401,
+        "unit_name": "エリスのシャドウ",
+        "sibling_en": {
+          "unit_name": "Eris's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "78403a10d2111fb67c1e5775bd8c71e96203935a05bd7157e4152251fa5f7017",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=323402",
+      "record_group_key": "unit_enemy_data|323402",
+      "field_path": "comment",
+      "jp": "【魔法】かつて追い求めた理想郷への未練から\n生まれた夢の残影。褪せし黒薔薇は夢境で咲乱\nれる。今度こそ、二人だけの永遠を築くために。\n\n【特殊効果】\n・割合ダメージ無効\n・自身に物理／魔法防御力アップ（ダウン不可）\n【スキル１】\n・味方全体に物理無効バリア展開\n・味方全体に魔法無効バリア展開\n・味方全体に物理／魔法攻撃力アップ\n・味方全体に物理／魔法防御力アップ\n・味方全体にＴＰ回復\n・味方全体に行動速度アップ\n【スキル２】\n・前から１番目の敵に魔法ダメージ\n【スキル３】\n・対象のＨＰ51％以上：自身以外の味方全体に\n　【回帰の薔薇】\n【回帰の薔薇】\n・対象のＨＰが０になった時：【回帰の薔薇】を\n　消費してＨＰ回復",
+      "source_sha256": "0e675fa36b8e81984f13c221e1dc30985cbc14de185a98c90b7af6f666a22636",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 323402,
+        "unit_name": "エリスのシャドウ",
+        "sibling_en": {
+          "unit_name": "Eris's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

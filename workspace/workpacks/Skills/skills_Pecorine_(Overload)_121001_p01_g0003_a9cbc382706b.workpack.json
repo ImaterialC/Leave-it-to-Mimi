@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Pecorine_(Overload)_121001_p01_g0003_a9cbc382706b",
+  "generation_id": "g0003",
+  "binding_sha256": "a9cbc382706b2a3fde27f0913ecaed33e6d2a44bb98ac2f1cf852dc5788ab238",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 121001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "695ce465c3ceab77c11d3f2a12856c0c65f44f45f363e225c4f7e08840befb12",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1210001",
+      "record_group_key": "skill_data|skill_id=1210001",
+      "field_path": "name",
+      "jp": "オーバーロードストライク",
+      "source_sha256": "9ace3e2dbd253d66841ddf78ed62a9757c1b550f73658fd69d7115b5650c3eee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1210001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（オーバーロード）",
+        "unit_name_en": "Pecorine (Overload)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af78ff375ee52b40c824f0f4cd79d261abd1e9fd73f44e081b2b763c6906ed39",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1210001",
+      "record_group_key": "skill_data|skill_id=1210001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。対象のＨＰが最大ＨＰの50％以上の場合、さらに味方全体のＴＰ上昇を小アップさせ、そうでない場合、ダメージが増加する。",
+      "source_sha256": "d91a5cc142bae2360a33ba6a905a4da8b2b094551751e7128af107de5c2d3f5b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1210001,
+        "name": "オーバーロードストライク",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（オーバーロード）",
+        "unit_name_en": "Pecorine (Overload)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84c137d6db2010b1db84b8e9373919c9dcae1ae76c590087a6ee2f16eaf54d51",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1210002",
+      "record_group_key": "skill_data|skill_id=1210002",
+      "field_path": "name",
+      "jp": "リミッターオーバーライト",
+      "source_sha256": "acf057271eec4f40f4f7b84b6770b3ff74d034caf6b78849fb7fae61d7da0640",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1210002,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "ペコリーヌ（オーバーロード）",
+        "unit_name_en": "Pecorine (Overload)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19973ce7481099d25a86a2de42fb0c919b2ee3859a2d34222c4ab5ec141296fb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1210002",
+      "record_group_key": "skill_data|skill_id=1210002",
+      "field_path": "description",
+      "jp": "自分に継続ＨＰ回復状態を付与する。ＨＰが最も高い敵のＨＰが最大ＨＰの50％以上の場合、さらに味方全体の物理攻撃力を大アップ、物理クリティカルを中アップさせ、そうでない場合、味方全体の物理攻撃力を特大アップさせる。",
+      "source_sha256": "4d6a864ad87adb86fe2d37e9f7591ccda16f4d4520d74af2dd1ab5f1cbbe0254",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1210002,
+        "name": "リミッターオーバーライト",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（オーバーロード）",
+        "unit_name_en": "Pecorine (Overload)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27882ce198f9d0f71219a7cb8e5fca2e1504e79f1b2b6930edeae5b9d9321bdc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1210003",
+      "record_group_key": "skill_data|skill_id=1210003",
+      "field_path": "name",
+      "jp": "イノーマスクリーヴ",
+      "source_sha256": "1f69e5c1a32a3bf035cbc886c61e7696273eb43df051ed6df4920222ec73aee6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1210003,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "ペコリーヌ（オーバーロード）",
+        "unit_name_en": "Pecorine (Overload)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71269170053dcfde60e72ec37de89a7b8b44fbc974a14ac85c1d17cf25347956",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1210003",
+      "record_group_key": "skill_data|skill_id=1210003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせる。対象のＨＰが最大ＨＰの50％以上の場合、さらに自分の物理攻撃力を大アップし、そうでない場合、自分のＴＰを大回復する。",
+      "source_sha256": "93a259abdbebb2b5d718fcfc614dc3566830c4768b52aff7e07e852460ed9c51",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1210003,
+        "name": "イノーマスクリーヴ",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（オーバーロード）",
+        "unit_name_en": "Pecorine (Overload)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4497c953558014a584c4f7dc84566aef64bd5fea92de9d853f06f0c5a723b0f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1210012",
+      "record_group_key": "skill_data|skill_id=1210012",
+      "field_path": "name",
+      "jp": "リミッターオーバーライト+",
+      "source_sha256": "a9af243deee1c09ba4741ecda6307e66d21ad2aae95bb9799c52b73aa82de12c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1210012,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "ペコリーヌ（オーバーロード）",
+        "unit_name_en": "Pecorine (Overload)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ffe53b3d95e813e600692a66f5298db58d281b0b17533f7e059a9d6ed2221f9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1210012",
+      "record_group_key": "skill_data|skill_id=1210012",
+      "field_path": "description",
+      "jp": "自分に継続ＨＰ回復状態を付与し、ＴＰを小回復する。ＨＰが最も高い敵のＨＰが最大ＨＰの50％以上の場合、さらに味方全体の物理攻撃力を特大アップ、物理クリティカルを中アップさせ、そうでない場合、味方全体の物理攻撃力を特大アップさせる。",
+      "source_sha256": "37b75a2a072a46b98e157243b5015c975695b9625fa44245e412ebdab9bd6ff6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1210012,
+        "name": "リミッターオーバーライト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（オーバーロード）",
+        "unit_name_en": "Pecorine (Overload)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cea33aacd5cf3ccb6a0d85ed14563aa0157c36d1c9ee67b36d66a02b3936de73",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1210501",
+      "record_group_key": "skill_data|skill_id=1210501",
+      "field_path": "name",
+      "jp": "インビジブルエナジー",
+      "source_sha256": "0560199cf86027999ab46600862b3a7aefea6bfe78a7b38cafd03e7601032d7e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1210501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（オーバーロード）",
+        "unit_name_en": "Pecorine (Overload)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11f546d002cc31cf2238878ab74b1d4bc7f5448d58a9e2e5b1af063ade21ece2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1210511",
+      "record_group_key": "skill_data|skill_id=1210511",
+      "field_path": "name",
+      "jp": "インビジブルエナジー+",
+      "source_sha256": "e546191ae9ee0f49f5c87940a8e04e4f006ddadd83addca0170a7d148d4f990c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1210511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（オーバーロード）",
+        "unit_name_en": "Pecorine (Overload)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

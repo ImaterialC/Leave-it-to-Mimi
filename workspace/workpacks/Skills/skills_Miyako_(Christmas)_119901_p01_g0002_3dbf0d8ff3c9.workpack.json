@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Miyako_(Christmas)_119901_p01_g0002_3dbf0d8ff3c9",
+  "generation_id": "g0002",
+  "binding_sha256": "3dbf0d8ff3c921afdb5ba159e4c16dbdb0916a392d6aa7fef7d326010e28d960",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 119901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "bf91662fbbf4b3a12ff1307bfb119f7ab8cd587d6d3279547276024a7d392114",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1199001",
+      "record_group_key": "skill_data|skill_id=1199001",
+      "field_path": "name",
+      "jp": "ミヤコとくせいプリンなの",
+      "source_sha256": "89152f428d6fbfa085a00ac11b825a59e60078e2991b45d393397d44051d57ad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1199001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c4ad511fd6787965b80991be33f112d1e41e43347fdac2040d43a84d71ffcc5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1199001",
+      "record_group_key": "skill_data|skill_id=1199001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、物理防御力を小ダウンさせる。【フィールド展開中】ダメージが増加する。",
+      "source_sha256": "5e4d17170349a9c9b2e0e4a94139ba6a9686c4749d5e7b547604cd6b7bf73506",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1199001,
+        "name": "ミヤコとくせいプリンなの",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dae672880a0b5c912f35bb99264c21bbb7e7671879c7f2b3cc5bf57e5d5caba2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1199002",
+      "record_group_key": "skill_data|skill_id=1199002",
+      "field_path": "name",
+      "jp": "ゆきだるまにしてやるの",
+      "source_sha256": "4ecfcb4eb7006c310f2d96a609c11996768cf93e44e38a22a65dc729767f1c25",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1199002,
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6936d99aaa7a875d4e085162d42759c40d7bfd6b7f448252fed328191eb4a2d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1199002",
+      "record_group_key": "skill_data|skill_id=1199002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を大アップする。【フィールド展開中】ダメージが増加し、物理攻撃力アップの対象が自分を中心とした範囲内の味方になる。",
+      "source_sha256": "67e455774b96ea3c11835aa6c5c878f220e145859687454c847f5d26136e71b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1199002,
+        "name": "ゆきだるまにしてやるの",
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6a68737b4a9c40d686249a948d828a91ba8f821dadea51b8ee6c635f95d2d87",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1199003",
+      "record_group_key": "skill_data|skill_id=1199003",
+      "field_path": "name",
+      "jp": "ひとくちだけなの",
+      "source_sha256": "d515dd20ecb92d23f7ae5cd22f2ef125dcf4d13ba905056ed60a4ee9f3a94784",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1199003,
+        "skill_type": 0,
+        "skill_cast_time": 0.6,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a71224f884ebe8d3922e7faada79ddf6059f104785f0af6f99760ba1a8648cf7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1199003",
+      "record_group_key": "skill_data|skill_id=1199003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力と物理クリティカルを大アップさせるフィールドを展開する。自分を中心とした範囲内の味方の物理クリティカルダメージを小アップさせ、自分のＴＰ上昇を中アップする。",
+      "source_sha256": "971b802b8750dd64de19afbc77a4009102ad73207757136509bd54bfe3a35c6c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1199003,
+        "name": "ひとくちだけなの",
+        "skill_type": 0,
+        "skill_cast_time": 0.6,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fabcaf86550b64ead5d7799d7fac29e6fce5a21dac6478f5c8fe637469679a2e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1199012",
+      "record_group_key": "skill_data|skill_id=1199012",
+      "field_path": "name",
+      "jp": "ゆきだるまにしてやるの+",
+      "source_sha256": "8e93c8eac00bcc6e6400c8d82c285f04c6a3d93a1d51dc320773c5fde8370ce6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1199012,
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05d5eb997166523782d1861941647c16a5936f1d59938597bee03890d3e3ee59",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1199012",
+      "record_group_key": "skill_data|skill_id=1199012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を大アップし、自分を中心とした範囲内の味方のＴＰを小回復させる。【フィールド展開中】ダメージが増加し、物理攻撃力アップの対象が自分を中心とした範囲内の味方になる。",
+      "source_sha256": "8024134595c7ac5d29352fc803f9805592aba8ecc1969cdcb7fd8c3d2dc7f3ee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1199012,
+        "name": "ゆきだるまにしてやるの+",
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "799b979bc1131749a9953f76aeada9057afbcfe896fc7001facb71d44a4a3031",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1199013",
+      "record_group_key": "skill_data|skill_id=1199013",
+      "field_path": "name",
+      "jp": "ひとくちだけなの+",
+      "source_sha256": "e28a08c66d0281fae3b0884cdec00bb1d27631d0d4474f86b1814e66af02fd95",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1199013,
+        "skill_type": 0,
+        "skill_cast_time": 0.6,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ea741c08a4774fd9fd9cde79b061f0e395f8caae05144ce357a9bcf46704eae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1199013",
+      "record_group_key": "skill_data|skill_id=1199013",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージを小アップさせるフィールドを展開する。自分のＴＰ上昇を中アップし、ＴＰを中回復する。初回発動時、自分に【ひえひえホイップ】を付与する。【ひえひえホイップ】付与中、ＵＢ発動時に目の前の敵１キャラを凍傷状態にし、発動時既に凍傷状態であり凍蝕状態でない場合、凍蝕状態にする。",
+      "source_sha256": "2574af70ac0421e800ddc16f9585726da0017a58a2b55d83c99f0a3985792d44",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1199013,
+        "name": "ひとくちだけなの+",
+        "skill_type": 0,
+        "skill_cast_time": 0.6,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e8414d379f2104c6668b97579fa934d0524cc3bee67595bbd617cf8d78fc6df",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1199501",
+      "record_group_key": "skill_data|skill_id=1199501",
+      "field_path": "name",
+      "jp": "プレゼントしてやるの～",
+      "source_sha256": "5bf8f3c6fa64efdfd7999b5259824da4a144b81a56299fce342f8c804e25822f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1199501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16a99faa13016854478be70155b342fc2d484c5a5781c36185682c68d5c282cb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1199511",
+      "record_group_key": "skill_data|skill_id=1199511",
+      "field_path": "name",
+      "jp": "プレゼントしてやるの～+",
+      "source_sha256": "29dd7bff2c9d7f4473034f17d72dedbb4a689cf9146b3656fe1e3fc64e3fcc01",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1199511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

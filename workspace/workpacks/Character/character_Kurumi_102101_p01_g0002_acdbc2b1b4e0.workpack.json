@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Kurumi_102101_p01_g0002_acdbc2b1b4e0",
+  "generation_id": "g0002",
+  "binding_sha256": "acdbc2b1b4e068aba13283dd826dc31743050fe421b19ca4d691e9a59c6c32b7",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 102101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "fcca319cfeb39c34661e19383cede917d157633378496904968223e2436b0685",
+      "source_table": "unit_background",
+      "record_key": "unit_id=102101",
+      "record_group_key": "unit_background|unit_id=102101",
+      "field_path": "unit_name",
+      "jp": "栗林 くるみ",
+      "source_sha256": "b401d41dec5118569da167ed63e09fb8bdfccf21242d1c3f48e849f23abea9d4",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102101,
+        "bg_id": 500110,
+        "unit_name_jp": "クルミ",
+        "unit_name_en": "Kurumi",
+        "sibling_en": {
+          "bg_name": "Sarendia Orphanage - Main Hall"
+        }
+      },
+      "prior_en": "Kurumi Kuribayashi",
+      "validation_errors": [
+        "fix_name: ambiguous or unknown name"
+      ],
+      "en": ""
+    }
+  ]
+}

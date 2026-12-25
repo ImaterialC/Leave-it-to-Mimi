@@ -1,0 +1,105 @@
+{
+  "schema_version": 4,
+  "workpack_id": "homescreen_Tsumugi_105401_p01_g0002_a5311f99063a",
+  "generation_id": "g0002",
+  "binding_sha256": "a5311f99063a8ac25d2e3b6be0a6179e09dcc190a83d54da93ff6e714b087377",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "HomeScreen",
+  "unit_id": 105401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "7bb89c23697ae88bc33229d771c15f05d260474f627a3afb136a1b3074fb20e1",
+      "source_table": "unit_comments",
+      "record_key": "id=1054013",
+      "record_group_key": "unit_comments|id=1054013",
+      "field_path": "description",
+      "jp": "騎士さんとの絆が強くなるほどに\n私の力も強くなります！\n…って、いいですけど\nちょっと近くないですか？",
+      "source_sha256": "00ba0590ceb6e2d551b5c107c414253938cc7772eab43d0c99214ff7722f6daa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1054013,
+        "unit_id": 105461,
+        "target_unit_id": 0,
+        "use_type": 1,
+        "voice_id": 1,
+        "unit_name_jp": "ツムギ",
+        "unit_name_en": "Tsumugi"
+      },
+      "prior_en": "The stronger my bond with Kishi-san gets, the stronger I become, too! ...That's fine, but aren't you a little too close?",
+      "validation_errors": [
+        "2nd/3rd-person token drop for [[G_M_2003]]: input=1, output=0"
+      ],
+      "en": ""
+    },
+    {
+      "entry_id": "dd75ace03e5ec67feb185b25f7c8531a15c6b69fe8c883053ac84b87440e2183",
+      "source_table": "unit_comments",
+      "record_key": "id=1054016",
+      "record_group_key": "unit_comments|id=1054016",
+      "field_path": "description",
+      "jp": "いつもお世話になってますから\n今度は私がお手伝いしますね？\nべ、別に騎士さんと一緒に\n居たいわけじゃないです…からっ",
+      "source_sha256": "2d6f8c232dfa1c77082753e8f8c021240c95156a8f2a5e7c46f77a8b450f0811",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1054016,
+        "unit_id": 105461,
+        "target_unit_id": 0,
+        "use_type": 1,
+        "voice_id": 4,
+        "unit_name_jp": "ツムギ",
+        "unit_name_en": "Tsumugi"
+      },
+      "prior_en": "You've always been so kind to me, so let me help you this time, okay? I-It's not like I want to spend time with you or anything...",
+      "validation_errors": [
+        "2nd/3rd-person token drop for [[G_M_2003]]: input=1, output=0"
+      ],
+      "en": ""
+    },
+    {
+      "entry_id": "09438461c06ec2db8dd16d040f0acd669031913a50842a98a265677685ae0a1a",
+      "source_table": "unit_comments",
+      "record_key": "id=1054017",
+      "record_group_key": "unit_comments|id=1054017",
+      "field_path": "description",
+      "jp": "もしかして、私の運命の赤い糸は\nレイ様じゃなくて騎士さんと\nつながってたり…して…？\nやだ、私なにを考えてるんだか！",
+      "source_sha256": "aa3982cde24f772b43b5c576ddf0ab845b402e2c8234a8749da53039c95b6e09",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1054017,
+        "unit_id": 105461,
+        "target_unit_id": 0,
+        "use_type": 1,
+        "voice_id": 5,
+        "unit_name_jp": "ツムギ",
+        "unit_name_en": "Tsumugi"
+      },
+      "prior_en": "Could it be that my red string of fate is connected to you instead of Rei-sama...? No, what am I thinking!?",
+      "validation_errors": [
+        "2nd/3rd-person token drop for [[G_F_1040:sama]]: input=1, output=0",
+        "2nd/3rd-person token drop for [[G_M_2003]]: input=1, output=0"
+      ],
+      "en": ""
+    }
+  ]
+}

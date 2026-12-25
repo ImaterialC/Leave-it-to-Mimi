@@ -1,0 +1,975 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Skills_p09_g0003_98c2f593f2dc",
+  "generation_id": "g0003",
+  "binding_sha256": "98c2f593f2dc95eb36916527523bd2bb7ccf541a80e1bf2ed9d81d66069eaa9b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": null,
+  "owner_scope": "SHARED",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "800cce57f105890bda330b7183124f5806ba7f217391889c35eed969854487e1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=5000088",
+      "record_group_key": "skill_data|skill_id=5000088",
+      "field_path": "name",
+      "jp": "闇属性クリダメアップⅢ",
+      "source_sha256": "db6f6796c3abaf59f4f1fac9bb9cbf8c5032c91b24e2deb27b517de3eabb524a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 5000088,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6be60300950620f3a4803b5d4baa6907440443b14a970e302a371e7469020a6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=5000088",
+      "record_group_key": "skill_data|skill_id=5000088",
+      "field_path": "description",
+      "jp": "闇属性の味方が５キャラの場合、自分の物理/魔法攻撃クリティカル時のダメージを６％アップさせる。",
+      "source_sha256": "29bcc461b1116e740cdfd129e67e96551fcf55edf435c5e818598ccc19c1028f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 5000088,
+        "name": "闇属性クリダメアップⅢ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dfaa842544a9bbf35305326a01e4c6f45f99aa4d3e33daf31c332555dc10e942",
+      "source_table": "skill_data",
+      "record_key": "skill_id=5000089",
+      "record_group_key": "skill_data|skill_id=5000089",
+      "field_path": "name",
+      "jp": "闇属性クリダメアップⅣ",
+      "source_sha256": "49cd2d3288bbcc2e7543dbfa97ca1421262f0df3b953a602b83e87e0c5c0ae72",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 5000089,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9eb54330773196a5a963890043e0f3fa0df3391acc58b0236cf23a457e48e0f8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=5000089",
+      "record_group_key": "skill_data|skill_id=5000089",
+      "field_path": "description",
+      "jp": "闇属性の味方が５キャラの場合、自分の物理/魔法攻撃クリティカル時のダメージを９％アップさせる。",
+      "source_sha256": "27978cf460e753198f0b1d102cdfaf4c86e82408b8e8b44117d2abe0c11dd154",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 5000089,
+        "name": "闇属性クリダメアップⅣ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f332c178d768e96dbf5c562bd2da53e7d02882e817ebd9d5e78a3c013d35dcd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=5000090",
+      "record_group_key": "skill_data|skill_id=5000090",
+      "field_path": "name",
+      "jp": "闇属性クリダメアップⅤ",
+      "source_sha256": "2128b927ca029a99aaf5df29dd0c73017c750e79804b3abd4bc94d6baf087ded",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 5000090,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9817d32fac98512d13dbdd45a214d410bffdc309309e2d230b27099f6b62edd4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=5000090",
+      "record_group_key": "skill_data|skill_id=5000090",
+      "field_path": "description",
+      "jp": "闇属性の味方が５キャラの場合、自分の物理/魔法攻撃クリティカル時のダメージを12％アップさせる。",
+      "source_sha256": "b3ff1ac9d42af300ff791248e6d2eff6558ecd204bfac28a1ce40935b08a607c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 5000090,
+        "name": "闇属性クリダメアップⅤ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "37947c5d4348667bc787ec260f777724ceebc750764c842e8f1fd7c1c6e82ad3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=9010004",
+      "record_group_key": "skill_data|skill_id=9010004",
+      "field_path": "description",
+      "jp": "最も近くの味方１キャラのＴＰを小回復する。",
+      "source_sha256": "66120420431772d671ec39dd91ab3676a67eee07ec6354b8f69adf6caeb77911",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 9010004,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "daea501cce6b904f1450857fb21c54ad471dfa42ae037dd8fc7c1eaf67b453da",
+      "source_table": "skill_data",
+      "record_key": "skill_id=9028001",
+      "record_group_key": "skill_data|skill_id=9028001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵すべてに物理大ダメージを与える。サレンのＨＰが低いほど、ダメージがアップする。",
+      "source_sha256": "1bdcf7399ebd53d2aaec98144dadea0bdde01aa628f86e61f84c8409d96e56b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 9028001,
+        "name": "ソードオブフェニックス",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          902801
+        ],
+        "is_enemy_only_skill": true,
+        "sibling_en": {
+          "name": "Phoenix Sword"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61824f4eca269263f325f6af7bd070fd77161b36f2f3ac9f2e3db19d1caa58ba",
+      "source_table": "skill_data",
+      "record_key": "skill_id=9028002",
+      "record_group_key": "skill_data|skill_id=9028002",
+      "field_path": "description",
+      "jp": "味方全体の魔法防御力を小アップさせる。",
+      "source_sha256": "b11a6040cf172206d62b78e5ce9da7cbf3ee292314d6bcbdc6233dc419a85b7f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 9028002,
+        "name": "ノーブルガード",
+        "skill_type": 1,
+        "skill_cast_time": 1.25,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          902801
+        ],
+        "is_enemy_only_skill": true,
+        "sibling_en": {
+          "name": "Noble Guard"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb5be9c376e9e8d587c88f2a4fc98f3289a74e77c7bf1b5554f5918d70aa1d31",
+      "source_table": "param_type",
+      "record_key": "parameter_type=1",
+      "record_group_key": "param_type|1",
+      "field_path": "parameter_name",
+      "jp": "ＨＰ",
+      "source_sha256": "40d4ffff0f30d58f9a1a0f65e7e47f232ad06fe5a14523cb56384bcd1ef5794c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c035a9c5220067a16258b394e2266ab639a66dc8bdbda9f1559058e150ed56c0",
+      "source_table": "quest_guide_skill_description",
+      "record_key": "id=1",
+      "record_group_key": "quest_guide_skill_description|1",
+      "field_path": "description",
+      "jp": "味方全体の物攻/魔攻[#up:+500％]",
+      "source_sha256": "cc3f3701a8539a0dbb172ee902f5d8862b1e237bb627a5011be46e3b7a30afc1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a267590441ac029dcb292e1cec0683c2a89002fbb763b0e7a7a79cc8ff242b6",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=1",
+      "record_group_key": "talent_skill_title|1",
+      "field_path": "title_text",
+      "jp": "ＨＰ強化",
+      "source_sha256": "63cee8f21d55102ae11ca823ef94c3a515ce61f32a4ccf64ff1d10c5334245e5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6cf710777459d5ee6f993d07b47d565289dbbf48beeda1aaa5fbfba6febab3eb",
+      "source_table": "param_type",
+      "record_key": "parameter_type=2",
+      "record_group_key": "param_type|2",
+      "field_path": "parameter_name",
+      "jp": "物理攻撃力",
+      "source_sha256": "6eea682a93919435b78ec09850ba9ee4df52f801f8e3b40f91bbd448cce96d1a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b560d5d1c452a9e8cbe90b95b16d893bbd527c846222fad9eccf0407e29cd97",
+      "source_table": "quest_guide_skill_description",
+      "record_key": "id=2",
+      "record_group_key": "quest_guide_skill_description|2",
+      "field_path": "description",
+      "jp": "味方全体の物防/魔防[#up:+250％]",
+      "source_sha256": "8e3ac15566467f90b6cd0ae113649a1152d84ece9b615f1630640016293cb348",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c06ed71746d04c075f50cfd6b530872e734fabd07f0bb78a8ee674eef937751",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=2",
+      "record_group_key": "talent_skill_title|2",
+      "field_path": "title_text",
+      "jp": "物理攻撃力強化",
+      "source_sha256": "89b2c84d16670c7acdfb00de1ea2eb0511582bfdd1dc071d8b4183230d28461a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab0e82c06ec4a7d2cc3a4380d1bb923b36192ae3209708221ce44fd6eb821ee2",
+      "source_table": "param_type",
+      "record_key": "parameter_type=3",
+      "record_group_key": "param_type|3",
+      "field_path": "parameter_name",
+      "jp": "物理防御力",
+      "source_sha256": "4b3cbdbb68cd8df4ed06442cd2a2c4a3577da661303b6343fbcc178f6935ed96",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "907812cb1d25046692c924d3a4e5370715671eecb4f3ba4b98724586ba16dd35",
+      "source_table": "quest_guide_skill_description",
+      "record_key": "id=3",
+      "record_group_key": "quest_guide_skill_description|3",
+      "field_path": "description",
+      "jp": "味方全体の物理/魔法与ダメ[#up:+100％]",
+      "source_sha256": "0db8c4cdba4aa799138147ecfc46eca40af2605d12d68c25255d7f708fad72cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1b4e42e56b6d64e437601782739744b687bab5a71b609c0a95740ec8c57a441",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=3",
+      "record_group_key": "talent_skill_title|3",
+      "field_path": "title_text",
+      "jp": "物理防御力強化",
+      "source_sha256": "243a91dc3c169e3fcdfe26a5afdfd2f150de6f9a3cc66843475c7340b99bfe02",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0540eea5ac5878e5471ae6e329886aa2c19e19661a7936f7a462d68172723d66",
+      "source_table": "param_type",
+      "record_key": "parameter_type=4",
+      "record_group_key": "param_type|4",
+      "field_path": "parameter_name",
+      "jp": "魔法攻撃力",
+      "source_sha256": "8ce34545c62aa0ea54eee9d36ee9c3a37ee8832e651bcf2490379fcce3a246fb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8fd87bd386b26e5607b3380b097a7daac27aa310f8ad7ffa55fb37e319869e84",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=4",
+      "record_group_key": "talent_skill_title|4",
+      "field_path": "title_text",
+      "jp": "魔法攻撃力強化",
+      "source_sha256": "c634478f6035930dc50381ac11f2b9a54db5732dd4e19fda3f6de1501650a030",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bef0c389f9c83e4021b22e5b38172bfc7f942306ff332633665f1b4b47dc696c",
+      "source_table": "param_type",
+      "record_key": "parameter_type=5",
+      "record_group_key": "param_type|5",
+      "field_path": "parameter_name",
+      "jp": "魔法防御力",
+      "source_sha256": "0311b29dbdc0b0c1f1158b908ec5aa9f6f1d87e61d853a10ca2c2188d5b8cbdc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "38a9539509fc8383a2ce6109627935753645577882b281d826f5ce1f2e975a6b",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=5",
+      "record_group_key": "talent_skill_title|5",
+      "field_path": "title_text",
+      "jp": "魔法防御力強化",
+      "source_sha256": "2d3ccab137962fd5eecdb42779592cd77944cc468e0fd40d6d4c825e0c1d20c2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aea69d8db2e8ae79e4a75167e22e14dec7b58dbc58f99e2269820f290d3e79f1",
+      "source_table": "param_type",
+      "record_key": "parameter_type=6",
+      "record_group_key": "param_type|6",
+      "field_path": "parameter_name",
+      "jp": "物理クリティカル",
+      "source_sha256": "551971e0330f3bd2a3c7a320cc65c26fe69b480bf1f2d37d5ccb6a53724ff6b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf7683a6bcb03a8fc0b5fb1bb4a726d704a7a7d18604b8443a08fdc68f328ae9",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=6",
+      "record_group_key": "talent_skill_title|6",
+      "field_path": "title_text",
+      "jp": "物理クリティカル強化",
+      "source_sha256": "c5c8acefef48bfc4a89eb231830892c7983e3776845eeae51cc6b18f7f1687a7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e8f6c72e57d512ef5bcb59c69cab5ea13d0d9867bc2ecff4c96d987f6e100c68",
+      "source_table": "param_type",
+      "record_key": "parameter_type=7",
+      "record_group_key": "param_type|7",
+      "field_path": "parameter_name",
+      "jp": "魔法クリティカル",
+      "source_sha256": "7d0ccebd89add19ad3ff45e0891de9a7ea41297a1552754f85fd2e369e8debd3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46578b136536779e779640cdae0c4d5f30590a97df709ccd56fd43b8aeed6c0e",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=7",
+      "record_group_key": "talent_skill_title|7",
+      "field_path": "title_text",
+      "jp": "魔法クリティカル強化",
+      "source_sha256": "b054b76b0250cc554aaaaeb351f93fad16f1830dc794a8517d1185ff098719d7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98db8f86efd2b5cdf791ab1ed4711a24ccda73ac16ac25b22915661b911e116f",
+      "source_table": "param_type",
+      "record_key": "parameter_type=8",
+      "record_group_key": "param_type|8",
+      "field_path": "parameter_name",
+      "jp": "回避",
+      "source_sha256": "3e8d0ff0d13deb3acdd01554d924e3f1b19d8f4f7cf5a5a122d6856fae18aef8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa8ebec1f6381ca939dcbe98a3071ddd06a445d9b45c8c69348ac97f77b4a059",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=8",
+      "record_group_key": "talent_skill_title|8",
+      "field_path": "title_text",
+      "jp": "回避強化",
+      "source_sha256": "21b26954115a09f1f05a0bf70e86802d31ab0aac9e99a69e93dee91f091c8051",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4f38d727ecf5f73e7800fb4a5666a484a62a3fd0a882f85447657041b1f7872",
+      "source_table": "param_type",
+      "record_key": "parameter_type=9",
+      "record_group_key": "param_type|9",
+      "field_path": "parameter_name",
+      "jp": "ＨＰ吸収",
+      "source_sha256": "1c000c438b73130827225fbb891ebb838cf09bb1bb090bb2756b4cfb356ec0e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 9
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e2245b67f7e8fc8ace33a4099eefdb903435d564cdaa971f92354e99bd266135",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=9",
+      "record_group_key": "talent_skill_title|9",
+      "field_path": "title_text",
+      "jp": "ＨＰ吸収強化",
+      "source_sha256": "278aeaf67be6761257f69932261126d831852d6c62213a459eac0ac7111c2709",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 9
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f24be54627d73c7883d471c5be5a2428f703a31307cd3dc986db59c96acc2b58",
+      "source_table": "param_type",
+      "record_key": "parameter_type=10",
+      "record_group_key": "param_type|10",
+      "field_path": "parameter_name",
+      "jp": "ＨＰ自動回復",
+      "source_sha256": "6fa970683a9a6fd072ce3f327e334087bd51e48b752b111b2ec729c8d291c7db",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 10
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9959fae22f7a2ac2e3c713ec7e2bcb62cbb6d545525f523ff7a7d028d62b793",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=10",
+      "record_group_key": "talent_skill_title|10",
+      "field_path": "title_text",
+      "jp": "ＨＰ自動回復強化",
+      "source_sha256": "a11b6f74c0cc8bd825c2819dd911f9916ae5539c006e3a21f0e8c0dfd3b7d731",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 10
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "740081b72730085938872bf8a08fdd850d465fe24c2e113963fa94a9afc0fc3c",
+      "source_table": "param_type",
+      "record_key": "parameter_type=11",
+      "record_group_key": "param_type|11",
+      "field_path": "parameter_name",
+      "jp": "ＴＰ自動回復",
+      "source_sha256": "6443b8f4601597497a0533a99c4a61842e4fc7baec8680bff1c94a50fda5f5ee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 11
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90ff9ff8756f8235c965f7619db47575375766a8ab178e83029dce06d3ae8d5c",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=11",
+      "record_group_key": "talent_skill_title|11",
+      "field_path": "title_text",
+      "jp": "ＴＰ自動回復強化",
+      "source_sha256": "5f56ea12080b5af0cf12d1276cf197941f27cd9eac480c36faaceb1fa9afffc2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 11
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a124816942a83014862843954ceccc9b70cbe6bffcbbb7d989e2d48ad00386de",
+      "source_table": "param_type",
+      "record_key": "parameter_type=12",
+      "record_group_key": "param_type|12",
+      "field_path": "parameter_name",
+      "jp": "物理貫通ダメージ",
+      "source_sha256": "0ab567b1b724ea613015c2a426f84ee37fa8712d0aafb58247aa68223583cf1e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 12
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3167ddd4bfe503a9f73b95908c99a698b53e25b9473c6290667b11f3fb8432c",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=12",
+      "record_group_key": "talent_skill_title|12",
+      "field_path": "title_text",
+      "jp": "物理貫通ダメージ強化",
+      "source_sha256": "d758318fae34bac4c28736864ac2f5745315c2267c7d3839982499e9b0f5034e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 12
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "618bf8234736bcfe73439e55bcbb7648344da8389d76af5a937564298fac07be",
+      "source_table": "param_type",
+      "record_key": "parameter_type=13",
+      "record_group_key": "param_type|13",
+      "field_path": "parameter_name",
+      "jp": "魔法貫通ダメージ",
+      "source_sha256": "68caf6aa211ac429cf07021928adea19eeb4b252a0feb364991a8f681e7e97a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 13
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b8a9107933cd4c8ff829ba604b78cefc4ded555721776b63052f590308dcd696",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=13",
+      "record_group_key": "talent_skill_title|13",
+      "field_path": "title_text",
+      "jp": "魔法貫通ダメージ強化",
+      "source_sha256": "d6ccc9482607bbf5b0a3fe3c9a79a139c0b3ec2ab209d5c4221fbaae6a011fc7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 13
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c366ec4377250b3fe8502877989025aa0ec10357bd4679a3ce42768d5c0c140f",
+      "source_table": "param_type",
+      "record_key": "parameter_type=14",
+      "record_group_key": "param_type|14",
+      "field_path": "parameter_name",
+      "jp": "ＴＰ上昇",
+      "source_sha256": "d1fbe4719dd4008e9f5f44b8941012e1ee60089cf3a9ff1882549efafbd9c67d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 14
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12f1da4a68ecb08286e9a5f90034f28b0c088159d4dec0e4f5cfe8a6a71a97af",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=14",
+      "record_group_key": "talent_skill_title|14",
+      "field_path": "title_text",
+      "jp": "ＴＰ上昇強化",
+      "source_sha256": "75c0d0647da82af700c3e75cfd621b5fe8fd1bbe1e3a9e419dc55800e207ee63",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 14
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb738c1dcf6b2172cb92511b4fb3ad6eed7f4fa99f3ceb0a7841b21979100ad2",
+      "source_table": "param_type",
+      "record_key": "parameter_type=15",
+      "record_group_key": "param_type|15",
+      "field_path": "parameter_name",
+      "jp": "回復量上昇",
+      "source_sha256": "975c556b92810fa7c83af269260cf8d5968f730d5bff6543ebd5f305ef1cf3e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e519f184ace5a8f29e7cc98a15175c48a6320e462cb39cc92a4518000fed5e8",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=15",
+      "record_group_key": "talent_skill_title|15",
+      "field_path": "title_text",
+      "jp": "回復量上昇強化",
+      "source_sha256": "ca9c73bb7b7f11bc5558dda9d181e9ec8ee2b3f5e39999faf7b0323dd6cd1a9c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6d68ae2b72c0e5224a0a0ed86a14cd9d39764756ded21ce32c74b1c595f958e4",
+      "source_table": "param_type",
+      "record_key": "parameter_type=16",
+      "record_group_key": "param_type|16",
+      "field_path": "parameter_name",
+      "jp": "ＴＰ消費軽減",
+      "source_sha256": "9356ef4eeda09246f473cced6b1653c1bd70a815c1b9b86e1eac7baa75471419",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 16
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6dd2dcd51e869ffd5a8cf94270c6369155632db517902f079b8b487d4875e5b4",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=16",
+      "record_group_key": "talent_skill_title|16",
+      "field_path": "title_text",
+      "jp": "ＴＰ消費軽減強化",
+      "source_sha256": "67ac84aabecf24a872c0e794338276a8dd948234939a47d161088b6d28c7e3f1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 16
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ddd275216754e73f49df45319961ec3d69b9607b572a93c426a7ecbdb75f8afc",
+      "source_table": "param_type",
+      "record_key": "parameter_type=17",
+      "record_group_key": "param_type|17",
+      "field_path": "parameter_name",
+      "jp": "命中",
+      "source_sha256": "393df9bb13ea4900352dc3e57d54ab4c734201384bfff92cbf4b9812a45bd5d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "parameter_type": 17
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c088d0586d665103e06eaaef4cb8779a9636ea677612cf5cf9812267e601fbea",
+      "source_table": "talent_skill_title",
+      "record_key": "title_id=17",
+      "record_group_key": "talent_skill_title|17",
+      "field_path": "title_text",
+      "jp": "命中強化",
+      "source_sha256": "22d11215aeff4f71f542e5229062e4330c706510e55fac37792dca9e967d01bb",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "title_id": 17
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2521be48e8e5568ed1feca2fabd75047e9d74e0df097fdaf117d7d45935fb400",
+      "source_table": "ailment_data",
+      "record_key": "ailment_id=30",
+      "record_group_key": "ailment_data|30",
+      "field_path": "unknown_3",
+      "jp": "時間停止",
+      "source_sha256": "df142d95fb08164eafb764ae142d20724c086923d1778d4c926aed182b15d17e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ailment_id": 30
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "707359a8557f173b4ec564578446bd1660fc4e49399db056ed9086bdf2290667",
+      "source_table": "ailment_data",
+      "record_key": "ailment_id=31",
+      "record_group_key": "ailment_data|31",
+      "field_path": "unknown_3",
+      "jp": "ＨＰ回復量減少",
+      "source_sha256": "2be66eea4f30594bf5246b0abe9c7ebeb3863751fbef8068cdff30cf1857f427",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ailment_id": 31
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e64ec608aa5ea959afc4948c7ff1d719e442c504ef38b9217f563e914ccb0c97",
+      "source_table": "ailment_data",
+      "record_key": "ailment_id=32",
+      "record_group_key": "ailment_data|32",
+      "field_path": "unknown_3",
+      "jp": "被ダメージアップ（弱体効果数）",
+      "source_sha256": "4cbd27ea30de5399ca37d7b490f715fc76d40f66b6692f1a7fc6a96eccd4160c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ailment_id": 32
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eab4501b053bec47525a76563199d56b6aa6379261dc54babd520d266f628fe6",
+      "source_table": "ailment_data",
+      "record_key": "ailment_id=38",
+      "record_group_key": "ailment_data|38",
+      "field_path": "unknown_3",
+      "jp": "結晶化",
+      "source_sha256": "4ce106aba708fc8859f18a243e330a6329145129d819dba8979383570c7ace3c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ailment_id": 38
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

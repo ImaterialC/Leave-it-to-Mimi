@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p88_g0003_1b0aede51221",
+  "generation_id": "g0003",
+  "binding_sha256": "1b0aede512217258aabb386d80d2be52977f5f0a661b3989b9ad8b6ccac68f0a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "5cb10b6aa146b7a900d1a359617b7fd85bda4ae2d4a8904ff404f29f7919e080",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610059101",
+      "record_group_key": "enemy_parameter|610059101",
+      "field_path": "name_jp",
+      "jp": "黒風の精霊",
+      "source_sha256": "a2ef4f20a7c6c8e4c4cef59f8032f02dcfc655e2c8588dbb81749807cfb7130b",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610059101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "484ed8c833fcc2b79241b36e65e097cc406bfa65380867adeff89294fd68871d",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610061101",
+      "record_group_key": "enemy_parameter|610061101",
+      "field_path": "name_jp",
+      "jp": "魔物の姫",
+      "source_sha256": "5b8d966b54b7e3763c47d1826d7e00a219b745dad016774bd4f7b824f5dd3501",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610061101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2be392335890fdb43ce47ab8141888e9c142c90456b530987dafc050f9c07748",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610064101",
+      "record_group_key": "enemy_parameter|610064101",
+      "field_path": "name_jp",
+      "jp": "名もなき芸術",
+      "source_sha256": "bb1194aea2a0358d6624d97f3e6767e8b68f15cbf10ccaec7e8a74d1e1b30926",
+      "linked_entry_count": 28,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610064101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8491be6ff47395f01ea1229d0ac849859cdd878c757f0f130066c9f021c208ac",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610064410",
+      "record_group_key": "enemy_parameter|610064410",
+      "field_path": "name_jp",
+      "jp": "魔法陣効果用",
+      "source_sha256": "1937821816819ad1e17f315afadb21cd895957fc2f4b923eb86f974fb1998354",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610064410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f77666496d9655e6fc5e44baf0d338cb4c7ab2e16fabb3b68931a5a45f364a52",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610066101",
+      "record_group_key": "enemy_m_parts|610066101",
+      "field_path": "name",
+      "jp": "バースト・タイムラーベ NORMAL",
+      "source_sha256": "324909804d6f34aca58380fe16847515be335a224e33d303a01d5554f51fb0a5",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610066101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a7be29f32dd2b0329aaf70e19c9db20de3d97439ef21328c834506e8af29cee5",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610066101",
+      "record_group_key": "enemy_parameter|610066101",
+      "field_path": "name_jp",
+      "jp": "バースト・タイムラーベ",
+      "source_sha256": "3120d8800daa0fb55992245ded5b0074ceabae714af8461fade3762581cb71b2",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610066101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "426a9a871fd48e0a847cc04451a2c67674d6ddc9cc719c37b261215cb3ceee0f",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610066102",
+      "record_group_key": "enemy_parameter|610066102",
+      "field_path": "name_jp",
+      "jp": "左腕",
+      "source_sha256": "00da7cbe13ff32155a78004af52ce9358e14f81acc8bbc53621e869be0addf84",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610066102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73ce05578c34fe4efce835098fd98a7324166848a096b4851e9bc603b3790e10",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610066103",
+      "record_group_key": "enemy_parameter|610066103",
+      "field_path": "name_jp",
+      "jp": "コア",
+      "source_sha256": "85e83bde2d78a4857f45766df0f4c62b2eb43a6b5dd3b5bd85f78a4287f55be1",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610066103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6156f34c4d665765529b470ac3e71a03434028f1090fad29de0048575ee7ddf8",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610066104",
+      "record_group_key": "enemy_parameter|610066104",
+      "field_path": "name_jp",
+      "jp": "胸部",
+      "source_sha256": "c46177f4680a1e88428985a28d05e86dfeb536c1a7fba8218df87b552cc4c8ac",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610066104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c591637cd322febcf6166e9443828a1805aadfa5839a3946f1c9b1de6266cbc",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610066105",
+      "record_group_key": "enemy_parameter|610066105",
+      "field_path": "name_jp",
+      "jp": "右腕",
+      "source_sha256": "8bde89d9cfa1060d05ea3ef40a002029f4e1572e6cf933d3ec0f7f82ec2f9153",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610066105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9287a377bcbe0c48f2e3e7a56fca3ec81d8ca5f0dd66c0f8aba2d320a3f44c59",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610066201",
+      "record_group_key": "enemy_m_parts|610066201",
+      "field_path": "name",
+      "jp": "バースト・タイムラーベ HARD",
+      "source_sha256": "0260a5e757d44f2a190898721321e14985823d639d0b6974dcc2eae73b8f7a9b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610066201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "88d4823b9310bac7a50508a8d7be87aa1c502cabc9f0750052a4c95becff9504",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610066301",
+      "record_group_key": "enemy_m_parts|610066301",
+      "field_path": "name",
+      "jp": "バースト・タイムラーベ VERY HARD",
+      "source_sha256": "040bb438947654a9998167fdab40bf1570444498f3dc2ab356231e1eb3a8d6fc",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610066301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b86f5f9d89aa4ebf3681b64834425641b14bc46272e056ca4e52ae8526dad6a8",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610066401",
+      "record_group_key": "enemy_m_parts|610066401",
+      "field_path": "name",
+      "jp": "バースト・タイムラーベ SP1",
+      "source_sha256": "37b38e9f4954bcd0edf199fd5550f39732e806720c2a8a0e450169b572e8c5d1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610066401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "378581a87e770f9cdb4b75b25af1468641f07111f95d046ca5a3505b74893525",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610066401",
+      "record_group_key": "enemy_parameter|610066401",
+      "field_path": "name_jp",
+      "jp": "バースト・タイムラーべ",
+      "source_sha256": "979fd6a583182220a212b24354aa08061d9fe449e3701580e35cd7c6496fa2d0",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610066401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f62f3e5ac17c7c677e49d0a7b43f06ea9c04aa14b23fa0dbc2eadf5900ac8917",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610066402",
+      "record_group_key": "enemy_m_parts|610066402",
+      "field_path": "name",
+      "jp": "バースト・タイムラーベ SP2",
+      "source_sha256": "c6d46eece8902b786e81dad02ac5bcff2dead78845bba74e52f3d79b6c7fce5b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610066402
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee342f16d68e39ab9141b8187dd438d049b34739dd492999e8da8451876654aa",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610066403",
+      "record_group_key": "enemy_m_parts|610066403",
+      "field_path": "name",
+      "jp": "バースト・タイムラーベ SP3",
+      "source_sha256": "17f3f5a7b0f195963fd04d7b5073dc601620b5c20bdf6d5028238714e72f5465",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610066403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "44d0cd6d1d92de7506ade11cba254969b3bbb853d04a21c9545cf3324657b35f",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610068101",
+      "record_group_key": "enemy_parameter|610068101",
+      "field_path": "name_jp",
+      "jp": "究極玩具王 メガトイキング",
+      "source_sha256": "b721bdabdacde1e1e51c1a9b9414870015ef8af03fdf93200287f3c038ec1415",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610068101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "110c05ca99defe00d14a9c7b0af468431dc567df80226f0bc06006275865264a",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610070101",
+      "record_group_key": "enemy_parameter|610070101",
+      "field_path": "name_jp",
+      "jp": "得意な宿題",
+      "source_sha256": "81c0c0cd77e3384fedc8eb98e65139a32ecfd4c62563154b324dafb2166e18fd",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610070101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "993015d21f83a1ddf45db682bb7f7fe909fdfb35e3b9ecd22c3a73ab217ae18a",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610070201",
+      "record_group_key": "enemy_parameter|610070201",
+      "field_path": "name_jp",
+      "jp": "ちょっと苦手な宿題",
+      "source_sha256": "754c3a90bf642ed6bc8e3e65ec588490cb61c860215ec61134d2e0a101c8f80e",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610070201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b2017fc7fae0f6f0a4a7e7cf811e4ddaf5e441cf037caa7eae00e3d84af5324",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610070301",
+      "record_group_key": "enemy_parameter|610070301",
+      "field_path": "name_jp",
+      "jp": "すごく苦手な宿題",
+      "source_sha256": "a968a798fb69e0f9e6d5a6ee34e429d01bd3969d69bac2ed6ae9bcece6940166",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610070301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "805f48ff5b06936f6b914c54d6641abcd2959439d4e9529b58a00aa523fbf839",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610070401",
+      "record_group_key": "enemy_parameter|610070401",
+      "field_path": "name_jp",
+      "jp": "夏休み最後まで残りし宿題",
+      "source_sha256": "6b1dd5df2b879be97d20dec723fd462661115a2c12b1dc42254d40a54301bcf2",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610070401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5000a5e9f812078fa4617108c94177a1e28f54ca222ea6fa40a2af86fc5a3d8e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610070901",
+      "record_group_key": "enemy_parameter|610070901",
+      "field_path": "name_jp",
+      "jp": "主人公",
+      "source_sha256": "16140def874dc433f8481577e677a80f14e200691bcc69da25a97083647720c2",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610070901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9603ef8517041189842489398b3539e359ae88207f1d083428ee832c3532fa46",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610072101",
+      "record_group_key": "enemy_parameter|610072101",
+      "field_path": "name_jp",
+      "jp": "クイーンウタクラゲ",
+      "source_sha256": "fecba4cfc5ac9af75a034754cd3f1638e8bb9df415f7c921bc50c76af0eb9f64",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610072101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d64e8d2232327b23ab71c1f8919375ed68816ca65943ee6a57998f1becc50536",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610072501",
+      "record_group_key": "enemy_parameter|610072501",
+      "field_path": "name_jp",
+      "jp": "ウタクラゲ",
+      "source_sha256": "c0ae2e308cc04cfc4ca58c3e6742121ea603d8d74db03b9d4c8f5e00e83a41f6",
+      "linked_entry_count": 18,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610072501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7dd82eb2bb58ad7b30ec4a9e44241a421d570ffa02ad42f0a273565082a22a3",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610074101",
+      "record_group_key": "enemy_parameter|610074101",
+      "field_path": "name_jp",
+      "jp": "ドクターギグル",
+      "source_sha256": "250771b366943cd9ae37dee00ab66fd1c25491bcb50d00de8973f8bba5ed89de",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610074101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a8048a8f1f3c02015f6cd2988e0a36785379de7ede78395b41f13326511e323",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610074701",
+      "record_group_key": "enemy_parameter|610074701",
+      "field_path": "name_jp",
+      "jp": "デモンフラスコ",
+      "source_sha256": "4b3c9b62e1eb86e03fc0c87792012a907d7d88bf847d393abb6b4fc76ce46331",
+      "linked_entry_count": 35,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610074701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2177055723df87c562e52672b8e48a07d64d67eec684a5c39269296437bc557e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610076101",
+      "record_group_key": "enemy_parameter|610076101",
+      "field_path": "name_jp",
+      "jp": "哀暴のわたあめちゃん",
+      "source_sha256": "cc3749fa7c0f4ce55779955af4488cf963bc62ceff946f18d402dcd6b7f10eac",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610076101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5922c72491b437ba4940cd74311ea87675f44866b5d5fc93037b0dcb4209fae2",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610078101",
+      "record_group_key": "enemy_parameter|610078101",
+      "field_path": "name_jp",
+      "jp": "アンチビースト・トリニティ",
+      "source_sha256": "0cf308ec02cef5b422e7ced4e9010f5edda32d0fc72b31dda2231d5d16e18d9b",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610078101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "26fff740ec6a52bc086b89c1576d954f1fb7713832b8173418d2e0a98d00951b",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610078501",
+      "record_group_key": "enemy_parameter|610078501",
+      "field_path": "name_jp",
+      "jp": "アンチビーストの下僕",
+      "source_sha256": "c44483186a0ea670de68cbe146784c8379d0b382b3e251509bf1c9cdc3523242",
+      "linked_entry_count": 27,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610078501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3dd435cc30097fc213a07a59f8a253296f0f2785999bcd4d795d625d5c1e7d9",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610080101",
+      "record_group_key": "enemy_parameter|610080101",
+      "field_path": "name_jp",
+      "jp": "ひとりぼっちの聖夜の妖精",
+      "source_sha256": "06c2429303a39b231ce89d3f67b31aaf152f9f7405dc9746eb3c9d8678c115f6",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610080101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41b730a74d4f39c82f0344cca7ff14aaba0f01d0eab41ff39adc876a0b8e54a0",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610082101",
+      "record_group_key": "enemy_parameter|610082101",
+      "field_path": "name_jp",
+      "jp": "邪牛神モーモン",
+      "source_sha256": "7eb3dd79a72c6d3875dbdfaa060e03889fcfe9aa028cc089d83a9e4b243bc454",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610082101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e5a116a5306171c9b48e72c49a9ed9d9e6fab9b187d3c250bd8b6e048b58b92",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610085101",
+      "record_group_key": "enemy_m_parts|610085101",
+      "field_path": "name",
+      "jp": "オーバーロードフォース",
+      "source_sha256": "14b5b45ffa3ff78e13b89f68bcb7e252f4e7f8ca5f3d707bd216a0b8261640f6",
+      "linked_entry_count": 39,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610085101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5de7ddb9d0dac019030ab1cb7f85fc252fce708e274871e6aa32cb70586b6177",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610085103",
+      "record_group_key": "enemy_parameter|610085103",
+      "field_path": "name_jp",
+      "jp": "オーバーロードスフィア",
+      "source_sha256": "714962ffdc9b91128c5047f0ae94b15109ce852b3a682633c8c3cef12506412c",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610085103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64d9bdff3f7000a30771817eca28f098e5201b6966d3124987b40aee12280921",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610088101",
+      "record_group_key": "enemy_parameter|610088101",
+      "field_path": "name_jp",
+      "jp": "讐鼠・怒髪天のチュウジ",
+      "source_sha256": "74bf323aea623ab35e7c0b181433a9d0a6315b745629f51554a72d0f75c00d17",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610088101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35af0df53bcec72844ffd36a1b347750abf08287e02388e5958c756675486bf6",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610088102",
+      "record_group_key": "enemy_parameter|610088102",
+      "field_path": "name_jp",
+      "jp": "讐鼠・ステゴロのチュウザ",
+      "source_sha256": "a5c42ac375aa1f6148a9bdf7dd02da6322e0797770265c530f4f3caaf7a63918",
+      "linked_entry_count": 22,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610088102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dfb434a058624bc1ae5f39bebd59aecbc1738bd1cb5486ec6b58f05ddc13b959",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610088404",
+      "record_group_key": "enemy_parameter|610088404",
+      "field_path": "name_jp",
+      "jp": "舎弟ネズミ",
+      "source_sha256": "4533ea0f2c4ba51988d9df429e73ca0db045a6d014e8b989f4c4fc3cdfde8489",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610088404
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dad88d26449f7059b5c873adc87a388c884a2e4c849a6e92ccc967be52b10600",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610090101",
+      "record_group_key": "enemy_parameter|610090101",
+      "field_path": "name_jp",
+      "jp": "大慾暴君・カジノ王",
+      "source_sha256": "959b9f9af28e873f0dd991228639ca13c0b47ec4b45196140400b8f9d4b9750b",
+      "linked_entry_count": 32,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610090101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aed16a36514b5107cdfac1261d16498ef5b82cf021fa3d96939ce4fc0f304b79",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610090501",
+      "record_group_key": "enemy_parameter|610090501",
+      "field_path": "name_jp",
+      "jp": "アーティファクト",
+      "source_sha256": "2ab0403946331cf22e90ff21fbd9b06eaa5fc43ba8efaf8a14257afd1101bd15",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610090501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "18e218760a4fe2666c20439479f060750c32c3b5f30fa47850577a807ef2978e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610091410",
+      "record_group_key": "enemy_parameter|610091410",
+      "field_path": "name_jp",
+      "jp": "魔法陣効果",
+      "source_sha256": "4a51bad415cdada0f221631b3eec76c71b66e9d35be06f5025ab5d5c73da7cec",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610091410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "18bf1be9f2794a62d2d6464432ec37f2c240bb3ca24fe501bbe9d127ffa6cd93",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610092101",
+      "record_group_key": "enemy_parameter|610092101",
+      "field_path": "name_jp",
+      "jp": "解放されし財宝の守護者",
+      "source_sha256": "e371f6caed523932eff3ded50b2faecd8b9da719709e8ecffd78354020cdfb58",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610092101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "244e56d62c1231312ede6bd817acd5f33a4ff4cabd852189df01172ec371c778",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610094101",
+      "record_group_key": "enemy_parameter|610094101",
+      "field_path": "name_jp",
+      "jp": "アストライアタケモドキ",
+      "source_sha256": "a52234aa18423b88a906f108fe4a969119dfc0a1d7fe988fc38c16b0db0e0a02",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610094101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "58f12233cccaae6d3993834ac340d436ddf4bc95bb469c970dfe7e3ad78f706f",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610096101",
+      "record_group_key": "enemy_parameter|610096101",
+      "field_path": "name_jp",
+      "jp": "海将タツノココマンダー",
+      "source_sha256": "dd782a6d55c32afd659ef73e2362266616466953477ecb03f3e5cd8b54737935",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610096101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a3df51afc14f3c11e0df20f5ae05b6a656ab84de0f58ac96f087d6d0159740e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610098101",
+      "record_group_key": "enemy_parameter|610098101",
+      "field_path": "name_jp",
+      "jp": "ムーンレイゲート",
+      "source_sha256": "7d7dedebb141de0e628b79e82877ff644042ccbf7ac4a7701583dfb0a54d64c9",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610098101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03b6b34a2553153f11b2d6bff884a79854794e5586d02a3b8253d68480e3e14d",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610100101",
+      "record_group_key": "enemy_parameter|610100101",
+      "field_path": "name_jp",
+      "jp": "哀執のバロメッツ",
+      "source_sha256": "54ed37eb374c41c98848dcca7a49a8992266785c588629db85ea36dd36ef2172",
+      "linked_entry_count": 26,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610100101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "201d1fafbe65a6ab78751e8132a828a3112d2ede2a51b92edd6cf18d4c13b36d",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610100110",
+      "record_group_key": "enemy_parameter|610100110",
+      "field_path": "name_jp",
+      "jp": "哀執のバロメッツの棘",
+      "source_sha256": "c752408a97879149bc97ab4eb83c210d34f90b20cb8dd88589c88aa0861ef90b",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610100110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "42b4ad63fce49b6c30105122ca6109db20ceeddf05c962ba8887210d7e61e110",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610102101",
+      "record_group_key": "enemy_parameter|610102101",
+      "field_path": "name_jp",
+      "jp": "狂乱の配信者・カガミ",
+      "source_sha256": "f905649ea2b1fb9098419a85150f940215e3439e6a9d90e419be25e713dbd8b2",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610102101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "022be2498b66b9ebeae3b3e300bcd4167c187cadd44890ddb2b9fcf198de464e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610104101",
+      "record_group_key": "enemy_parameter|610104101",
+      "field_path": "name_jp",
+      "jp": "オブシダンゴーレム",
+      "source_sha256": "db66d27cb9e9e86e64338a8822872eb22f835fa4ee77ea9047e1d831f23eff9b",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610104101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e11b7df291b6ed34a4b973b6fa7281293abb1f25561b74ea32a674fbc737d3c4",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610106101",
+      "record_group_key": "enemy_parameter|610106101",
+      "field_path": "name_jp",
+      "jp": "アンハッピートレント",
+      "source_sha256": "5d1ce7121b27117a71b2029c9509b91f239f7fbd03153b497c1ce5fc4a76f986",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610106101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dcf2fb4edbe61267d2459ac409f7e38b6cde906f6ec856d24b2c26206b32b7f4",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=610108101",
+      "record_group_key": "enemy_parameter|610108101",
+      "field_path": "name_jp",
+      "jp": "穢れし湯ノ神・陽卵",
+      "source_sha256": "452705c9e0d4e904c321f4528b65ab45dc83eae2cd74b374aa0234287cebd03d",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610108101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "633f229bc9cac99c9ee0b8a83a74dc42d2431c256440204cc4f21fdf23d04804",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=610110101",
+      "record_group_key": "enemy_m_parts|610110101",
+      "field_path": "name",
+      "jp": "楽園の守護者 NORMAL",
+      "source_sha256": "ae8e246b03f526d16bb3f8e40f94989c9b64e027df54d5a9eb3a723f7531adc3",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 610110101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ruka_(New_Year)_120801_p01_g0002_88ad13188dac",
+  "generation_id": "g0002",
+  "binding_sha256": "88ad13188dac035458bd3383357706428f4e8d7778807919ce63004802e0aaf1",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 120801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "830fa1597b65b49af0b05bb69cfa40d9f3458e67a2e9a8341091ac6cafe461a8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1208001",
+      "record_group_key": "skill_data|skill_id=1208001",
+      "field_path": "name",
+      "jp": "雪の太刀・冬帝　細雪",
+      "source_sha256": "5b7ca2db9095da916bef61179b4f0ae4ee4679a5e88c87db7ca7cfaf3fabca05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1208001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ルカ（ニューイヤー）",
+        "unit_name_en": "Ruka (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "688b7cf245b3b618da2c8730c83e99bd8a743f83853247b10392ef565a1e2470",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1208001",
+      "record_group_key": "skill_data|skill_id=1208001",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを大アップし、目の前の敵１キャラに物理大ダメージを与える。【剣の刻印】の数に応じて、ダメージが増加する。",
+      "source_sha256": "4a7c3a91558e6f3807bb8990efdacc01043e51ae657905a777bd2343b9e14109",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1208001,
+        "name": "雪の太刀・冬帝　細雪",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルカ（ニューイヤー）",
+        "unit_name_en": "Ruka (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac4211d84befa438c8cfa7babc589d337ed22c95875a274672fc560650b850dd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1208002",
+      "record_group_key": "skill_data|skill_id=1208002",
+      "field_path": "name",
+      "jp": "月の太刀・寒月",
+      "source_sha256": "3c49f5fb96f0070e30dabf255cfac70ed3a9c185eb4fc82ce1ae166ffcdc044e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1208002,
+        "skill_type": 0,
+        "skill_cast_time": 0.275,
+        "unit_name_jp": "ルカ（ニューイヤー）",
+        "unit_name_en": "Ruka (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad121109b81f7b93baa0dd68968d764465c683500e7bcfbe3cccbb5c29904f7c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1208002",
+      "record_group_key": "skill_data|skill_id=1208002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。【剣の刻印】が最大の場合、すべて消費し、目の前の敵１キャラに物理特大ダメージを与え、自分の物理攻撃力を特大アップする。",
+      "source_sha256": "7f7f95ad36fdf4267f827c8db248f4d4c0658740e92ea81137a062e445edd580",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1208002,
+        "name": "月の太刀・寒月",
+        "skill_type": 0,
+        "skill_cast_time": 0.275,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルカ（ニューイヤー）",
+        "unit_name_en": "Ruka (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91b6c054a87a3b6bf7c1bc4b6fd144dccbfedd5f368c5e19bcee7af3c8166065",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1208003",
+      "record_group_key": "skill_data|skill_id=1208003",
+      "field_path": "name",
+      "jp": "花の太刀・冬残花",
+      "source_sha256": "8a90c490f3fa704a72d5a7461124fc5eb86498aff82db8cffdd2968f3d78c2dc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1208003,
+        "skill_type": 0,
+        "skill_cast_time": 0.425,
+        "unit_name_jp": "ルカ（ニューイヤー）",
+        "unit_name_en": "Ruka (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e192b0fba5e4d2f827cfeff857ece0215c565029930ebf5a6c8d6559c7c43b42",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1208003",
+      "record_group_key": "skill_data|skill_id=1208003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を中アップする。【剣の刻印】の数に応じて、ダメージが増加する。",
+      "source_sha256": "8827cc16375ecb72a173e2b595d6d4f8f79ecbcdc595c9e5f0c1e528e06fe437",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1208003,
+        "name": "花の太刀・冬残花",
+        "skill_type": 0,
+        "skill_cast_time": 0.425,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルカ（ニューイヤー）",
+        "unit_name_en": "Ruka (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "998039a3fcfa1260cbb4e3d21cedd9f2ffdd31f3691a26933fb13130115d984f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1208012",
+      "record_group_key": "skill_data|skill_id=1208012",
+      "field_path": "name",
+      "jp": "月の太刀・寒月+",
+      "source_sha256": "d7f4824e624e6d4c92a6a3dfd2e6f751453052281964dddb45a0999173e0d0c9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1208012,
+        "skill_type": 0,
+        "skill_cast_time": 0.275,
+        "unit_name_jp": "ルカ（ニューイヤー）",
+        "unit_name_en": "Ruka (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09a9e651d22083c101492220d5af51387c898bdee3a6fa400567c6426b693fc1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1208012",
+      "record_group_key": "skill_data|skill_id=1208012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与える。【剣の刻印】が最大の場合、すべて消費し、目の前の敵１キャラに物理特大ダメージを与え、自分の物理攻撃力を特大アップする。",
+      "source_sha256": "5efc4276df30c0c804871f8a1307fb2a7b7c57b66b4eeb39da6f5209e86dd02f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1208012,
+        "name": "月の太刀・寒月+",
+        "skill_type": 0,
+        "skill_cast_time": 0.275,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルカ（ニューイヤー）",
+        "unit_name_en": "Ruka (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b22d57674113c4f8cda8c1c7fea640753e39489ca5dec4702eb39fd9b7c4d69",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1208101",
+      "record_group_key": "skill_data|skill_id=1208101",
+      "field_path": "description",
+      "jp": "自分の攻撃が敵に当たるたびに、自分に【剣の刻印】（上限35）が１個付与される状態になる。自分に【剣の刻印】を10個付与し、目の前の敵１キャラに物理中ダメージを与える。自分の物理攻撃力を特大アップする。",
+      "source_sha256": "926e080b06449b0a79ccc4cf151ec8ab3234beadd328ead20383953ab47e69c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1208101,
+        "name": "月の太刀・寒月",
+        "skill_type": 0,
+        "skill_cast_time": 0.275,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルカ（ニューイヤー）",
+        "unit_name_en": "Ruka (New Year)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3b44a8c601d634c9d824ffc101ec16aafffa8fcfe8507332a4734fd341c1628",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1208111",
+      "record_group_key": "skill_data|skill_id=1208111",
+      "field_path": "description",
+      "jp": "自分の攻撃が敵に当たるたびに、自分に【剣の刻印】（上限35）が１個付与される状態になる。自分に【剣の刻印】を10個付与し、目の前の敵１キャラに物理大ダメージを与える。自分の物理攻撃力を特大アップする。",
+      "source_sha256": "ba6332f5e87ca02c0a6d776082aed983baf8e7406550f2bef6f80c0083c4d2c8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1208111,
+        "name": "月の太刀・寒月+",
+        "skill_type": 0,
+        "skill_cast_time": 0.275,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルカ（ニューイヤー）",
+        "unit_name_en": "Ruka (New Year)",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb0cde1734b3a1f2ccb380b011fb58df54c4b3d19161e9e502882e93f4b2a9cc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1208501",
+      "record_group_key": "skill_data|skill_id=1208501",
+      "field_path": "name",
+      "jp": "極月の到り",
+      "source_sha256": "8005104ce03dc7776ecae98758935ff6afc318da3f9691c1ab49acb7ddd59a99",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1208501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ルカ（ニューイヤー）",
+        "unit_name_en": "Ruka (New Year)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0304fc61079e0b345ebff0b56a8b2f5a13a7c8bc95bd35af1846fc310e5e62b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1208511",
+      "record_group_key": "skill_data|skill_id=1208511",
+      "field_path": "name",
+      "jp": "極月の到り+",
+      "source_sha256": "056e760374ca0230d6a3eb5100fcc36fb00f1b89f32b2e37c86339b1101c8e71",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1208511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ルカ（ニューイヤー）",
+        "unit_name_en": "Ruka (New Year)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

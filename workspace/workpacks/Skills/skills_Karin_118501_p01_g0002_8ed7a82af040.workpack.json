@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Karin_118501_p01_g0002_8ed7a82af040",
+  "generation_id": "g0002",
+  "binding_sha256": "8ed7a82af040ed4263f7611b3a96eba4988f6990cf5f2a8d1022963ba86c84ff",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 118501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "fc88e9ea6093e1aade7ea512722866764fff74ac4e73c2c614b72b8cddc24730",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1185001",
+      "record_group_key": "skill_data|skill_id=1185001",
+      "field_path": "name",
+      "jp": "コールオブギルド",
+      "source_sha256": "d7fd96d2acfe47818d1394e4a99d465398a5c51b70986a2aacbc6ba6878a22cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1185001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4a7b7466ae19ad0a815c0e3361d47590e1f7ff2356f57e93e7c616d11faf6ac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1185001",
+      "record_group_key": "skill_data|skill_id=1185001",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法クリティカルダメージを小アップさせ、敵全体の物理・魔法クリティカルダメージを中ダウンさせる。味方全体に物理/魔法無効バリアを展開する。風属性の味方の物理・魔法攻撃力を大アップ、物理・魔法クリティカルダメージを小アップさせる。",
+      "source_sha256": "96fa54e5fe4766c73597be8ae67ca7542ac0c6cb4e4359b9aaa459db6a5ca9cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1185001,
+        "name": "コールオブギルド",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a887494d1ff55e2e68fed99320e75760b11b4e755479642a8b8568120630c798",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1185002",
+      "record_group_key": "skill_data|skill_id=1185002",
+      "field_path": "name",
+      "jp": "ギルドオブストレングス",
+      "source_sha256": "c368f6fe72e422b620c18a531c6bbbd07ba699544caf144618b093734fbf1643",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1185002,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66c3f8eef10729ab3e4461c5b83ae155e84c47b235f8b221c269cda8ff278bac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1185002",
+      "record_group_key": "skill_data|skill_id=1185002",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を大アップさせ、【力の魔字】を刻む。【力の魔字】が刻まれている間、味方の加算行動速度を大アップさせる。",
+      "source_sha256": "6151388437254194097a35db62beaf758a59b81f5e3c8ce5ae3e4877b90fe6f7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1185002,
+        "name": "ギルドオブストレングス",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "387478dfb7f276f9fbd67490c7472e0af8715dc7ccc0a8bb775b87920e36eaff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1185003",
+      "record_group_key": "skill_data|skill_id=1185003",
+      "field_path": "name",
+      "jp": "ギルドオブデトネーション",
+      "source_sha256": "5f2c71e8775b10e55f33d94a80d2aa26ddcc2fe54f54d6dc6c2d860d37cd98c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1185003,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d9025e24615d5da9931d8bed5140bd43f01fa1eab2548b3b0adaf8d9158a3cc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1185003",
+      "record_group_key": "skill_data|skill_id=1185003",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与え、大きく吹き飛ばす。【管理協会の羽ペン】が最大の場合、すべて消費し、さらに追加で敵全体に魔法大ダメージを与える。初回発動時、自分がステータスアップ効果を受けるたびに、【管理協会の羽ペン】（上限60）が１個付与される状態になる。",
+      "source_sha256": "065c8697096b03e6d23c5ff9d57026a3d2d694fdbda2ad3621cd6c446ed21772",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1185003,
+        "name": "ギルドオブデトネーション",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "061f336ad26c679352dd58db0adca4d08c096a685ed1f7447a86a5c694b6239c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1185012",
+      "record_group_key": "skill_data|skill_id=1185012",
+      "field_path": "name",
+      "jp": "ギルドオブストレングス+",
+      "source_sha256": "23478571b3f60f48874cdb198e39c2d86b4f150d4332787a21d634ee31b05a63",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1185012,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51b7d5dac4017e0bd1da7473c4043b5ec3f0fe986fb6b6e053ce06866afcff23",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1185012",
+      "record_group_key": "skill_data|skill_id=1185012",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を大アップさせ、【力の魔字】を刻む。【力の魔字】が刻まれている間、味方の加算行動速度を大アップさせる。風属性の味方の物理・魔法クリティカルを大アップ、物理・魔法クリティカルダメージを小アップ、ＴＰを小回復させる。",
+      "source_sha256": "4fa81f0fd6357a20c1810e56860fe81c2c0a7e75ff6222e96f5693b30a0a9bb8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1185012,
+        "name": "ギルドオブストレングス+",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "307cd94d04630e6d71420f23b740f600272511ac163113d41a859ebd5fdfcbdd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1185101",
+      "record_group_key": "skill_data|skill_id=1185101",
+      "field_path": "name",
+      "jp": "エグゼクティブサポート",
+      "source_sha256": "1d7f92acdb0085383ba58f5aea0578e619444e92787de2d93e6297ba77319420",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1185101,
+        "skill_type": 1,
+        "skill_cast_time": 1.75,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91fe656cd9b7eb4269fd1806561563077b21c2b16b80f5a34dce9b57b8ad64fb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1185101",
+      "record_group_key": "skill_data|skill_id=1185101",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力と物理・魔法防御力を中アップさせる。風属性の味方の物理・魔法攻撃力と物理・魔法防御力を小アップさせる。",
+      "source_sha256": "76c041d7e151c2d0e862a4df4ff219ad07885129c03c1014c78a8331d50489cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1185101,
+        "name": "エグゼクティブサポート",
+        "skill_type": 1,
+        "skill_cast_time": 1.75,
+        "skill_area_width": 0,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8f32b6a0774efa3cb2378771303e00bf1f40a5b4db1d2c010a5c461a07d055c6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1185501",
+      "record_group_key": "skill_data|skill_id=1185501",
+      "field_path": "name",
+      "jp": "ペンオブハーモニー",
+      "source_sha256": "4083e2b45368e9486b81f233e55d894be4166be5bbbb89e8c6675e96e78a4d4e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1185501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa3758a533fb1fcbbc0481f693b3365640d27a6f419de633cbb46b73db0987cf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1185511",
+      "record_group_key": "skill_data|skill_id=1185511",
+      "field_path": "name",
+      "jp": "ペンオブハーモニー+",
+      "source_sha256": "d32237e7cd6db2044415715f09da6aa0409a944f3d880b5116bb685a944dcca5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1185511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カリン",
+        "unit_name_en": "Karin",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

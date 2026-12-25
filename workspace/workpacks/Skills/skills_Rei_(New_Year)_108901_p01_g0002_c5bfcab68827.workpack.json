@@ -1,0 +1,251 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rei_(New_Year)_108901_p01_g0002_c5bfcab68827",
+  "generation_id": "g0002",
+  "binding_sha256": "c5bfcab6882706f1f7fb017c6ac78235d368f8b8dadf47e81cf8245088dd6ba8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 108901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "845955d94e802362e6bc2593b4bd838d6816d51622393b1a9e97091343b31eb4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1089001",
+      "record_group_key": "skill_data|skill_id=1089001",
+      "field_path": "description",
+      "jp": "敵全体に物理中ダメージを与え、スタンさせる。",
+      "source_sha256": "25612cea61da066eb35f3ff6f3261b918976f47af2543663ab7033babf516e53",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1089001,
+        "name": "細氷剣・雪華",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（ニューイヤー）",
+        "unit_name_en": "Rei (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Icy Edge: Snowbloom"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa9aea38dc2773c94025aec033d8fcb1b245f166bc6792be598d020957b00540",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1089002",
+      "record_group_key": "skill_data|skill_id=1089002",
+      "field_path": "description",
+      "jp": "【挑発】敵全体を挑発する。挑発後のモーション中に攻撃を受けた場合、前方範囲内の敵に物理小ダメージを与え、物理防御力を小ダウンさせる。",
+      "source_sha256": "6e1625e69e1fd43d54108d0996c4378b991612aa016c08b4aa73aeb8742030c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1089002,
+        "name": "雪崩返し",
+        "skill_type": 1,
+        "skill_cast_time": 1.7325,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（ニューイヤー）",
+        "unit_name_en": "Rei (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Avalanche Reversal"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "afcbda060b440a14eb973eba3dba1ea70fa921b287ec7b546442ddd5e41c8c0a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1089003",
+      "record_group_key": "skill_data|skill_id=1089003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方に魔法無効バリアを展開し、自分の魔法防御力を中アップ、ＴＰを小回復する。発動時既に自分にバリア展開中の場合、さらに自分のＨＰを中回復し、ＴＰの回復量が増加する。",
+      "source_sha256": "17257352f52369d7defc4411fa51355bfdf8c6ad2250c09b9eec343b116c383d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1089003,
+        "name": "白銀冬仕度",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（ニューイヤー）",
+        "unit_name_en": "Rei (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Silvery Wintertime"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c9a65b433d820750ed66e1878408b1a14b880e4d4aaf09caf54c1ee35b371c60",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1089011",
+      "record_group_key": "skill_data|skill_id=1089011",
+      "field_path": "name",
+      "jp": "細氷零剣・雪華絢爛",
+      "source_sha256": "ee1fbb4fdf348cc3675ac3fca4bc76469e9171e94f17ce07ebf01794ec845f86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1089011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（ニューイヤー）",
+        "unit_name_en": "Rei (New Year)",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b1e1fb078e85ca854d4bff058b79f8e9bc1c4de63aad8df3eab476356799ba8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1089011",
+      "record_group_key": "skill_data|skill_id=1089011",
+      "field_path": "description",
+      "jp": "敵全体の物理防御力を中ダウンさせ、物理特大ダメージを与え、スタンさせる。自分に魔法吸収バリアを展開する。発動時既に自分にバリア展開中の場合、このスキルは必ずクリティカルする。対象の敵の数に応じて、ダメージが減少する。",
+      "source_sha256": "642da0bef4b7318db3e54b5bb4fb0ec811b52e5bff04ba7ded6b66994d685c6a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1089011,
+        "name": "細氷零剣・雪華絢爛",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（ニューイヤー）",
+        "unit_name_en": "Rei (New Year)",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e3157adef4d640960338809ad2dd31c6b70a2d7c43c1e9fe023d92791cbd51d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1089012",
+      "record_group_key": "skill_data|skill_id=1089012",
+      "field_path": "description",
+      "jp": "【挑発】敵全体を挑発し、自分の魔法防御力を特大アップする。挑発後のモーション中に攻撃を受けた場合、前方範囲内の敵に物理中ダメージを与え、物理防御力を小ダウンさせ、スタンさせる。",
+      "source_sha256": "0a2c24714fac9ba4048a98a22f4042f35f6c4213c5ce8e894cbe7ebf2f03e90c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1089012,
+        "name": "雪崩返し+",
+        "skill_type": 1,
+        "skill_cast_time": 1.7325,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（ニューイヤー）",
+        "unit_name_en": "Rei (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Avalanche Reversal+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47f26afaec1745464aae4da8065a628272d76a6979596c99c07df083d55a030c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1089022",
+      "record_group_key": "skill_data|skill_id=1089022",
+      "field_path": "name",
+      "jp": "雪崩返し++",
+      "source_sha256": "10aa9648107d8e6945db93e2952ba8ee64564a8ecd810174e138a72a86dd4809",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1089022,
+        "skill_type": 1,
+        "skill_cast_time": 1.7325,
+        "unit_name_jp": "レイ（ニューイヤー）",
+        "unit_name_en": "Rei (New Year)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Avalanche Reversal+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89c54143497fd87fe74d4979acbee68c2557c66321ab213fa096173f9a8df7f0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1089022",
+      "record_group_key": "skill_data|skill_id=1089022",
+      "field_path": "description",
+      "jp": "【挑発】敵全体を挑発し、自分の魔法防御力を特大アップする。挑発後のモーション中に攻撃を受けた場合、前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせ、スタンさせる。初回発動後、敵から攻撃を受けるたびに、その敵に物理中ダメージを与え、魔法攻撃力を中ダウンさせる状態になる。",
+      "source_sha256": "83c592c132306870290d66e92bcf43e4dbd82f186f8a9522f65a2a6bdaf00c06",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1089022,
+        "name": "雪崩返し++",
+        "skill_type": 1,
+        "skill_cast_time": 1.7325,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（ニューイヤー）",
+        "unit_name_en": "Rei (New Year)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

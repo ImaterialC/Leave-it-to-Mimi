@@ -1,0 +1,461 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p06_g0003_99cb27a920b1",
+  "generation_id": "g0003",
+  "binding_sha256": "99cb27a920b18d446fff06897c77d215826decd02f5fede6b73c88edc88420af",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8755d2c55a409f747c3ce2f4e8f04c640129e2596b2d8da43589d2d88098c83b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=259300",
+      "record_group_key": "unit_enemy_data|259300",
+      "field_path": "comment",
+      "jp": "【魔法】【遠距離】\n地獄から呼び寄せた炎で魔法を飛ばす上級悪魔。\n\n・後ろから２番目攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "08ea48d7d69b564ad53113b575ea25f7537ec9fa084ec9f949cc36b58ae448d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 259300,
+        "unit_name": "ファイヤーメイジ",
+        "sibling_en": {
+          "unit_name": "Fire Mage"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "681f367a121e7289eb2e69d86a82a5301b39c4d6b7a54a8c6efd3b08f15ec0da",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=259400",
+      "record_group_key": "unit_enemy_data|259400",
+      "field_path": "comment",
+      "jp": "【物理】\n長年使われるうちに\n悪魔の魂が宿った、命ある砲台。\n\n・近接攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "fe5a6d38a645102dd7dc71136b363dae89fd276978ed92e3cd8990ec993997d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 259400,
+        "unit_name": "イビルキャノン",
+        "sibling_en": {
+          "unit_name": "Evil Cannon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6332115f895c1076613fd5f608ec63c2c1e4e5e42d7f55b493bd761877a21a6b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=259500",
+      "record_group_key": "unit_enemy_data|259500",
+      "field_path": "comment",
+      "jp": "【魔法】【範囲】\n頭部の石から発する超音波で\n巧みに狩りをするエイの魔物。\n\n・近接２体攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "0a5296c2007b307a0cb42750a9db31e04be2cd521bbb32deff1279a2ea06bfc4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 259500,
+        "unit_name": "マジックレイ",
+        "sibling_en": {
+          "unit_name": "Magic Manta"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fcdc54e409b4ab38f8ea44a52aa9f61945b73f6d94b14b54a47ca5475a55eac2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=259600",
+      "record_group_key": "unit_enemy_data|259600",
+      "field_path": "comment",
+      "jp": "【魔法】【妨害】\n浴びれば凍える冷気の魔法で、\n戦意を奪うオウムガイ型の魔物。\n\n・ＨＰの高いキャラを攻撃、攻撃力ダウン\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "fe727c6f515a6d2569e0f55fe52c9d591e525c0608e7f08ca43caf16dad5efc3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 259600,
+        "unit_name": "ワイズワンド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f7bc779de80a66c049ff9526d2bd975bfeec1b2fc2f89fed72a521661473cdc",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=259700",
+      "record_group_key": "unit_enemy_data|259700",
+      "field_path": "comment",
+      "jp": "【物理】【範囲】\nどこからか確保した髑髏を被りし砲\n台。より洒落た骸を求めて彷徨う。\n\n・前から１番目中心範囲攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "015da5016f352c446fedd733e8176c80098e5356345ff3c21a7bd1f921fef8e2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 259700,
+        "unit_name": "ボーンキャノン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83cc8d0745c2207d2de31dd86890fb7381d276c15a74ede8c55fb689af15fbb6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=259800",
+      "record_group_key": "unit_enemy_data|259800",
+      "field_path": "comment",
+      "jp": "【物理】【範囲】\n対をなして行動する魂の宿った砲台。\n二門なだけあり砲撃頻度も通常の倍。\n\n・前から１番目中心範囲攻撃\n・与えるダメージによるＴＰ回復量80％ダウン",
+      "source_sha256": "26fa5fb150530bf91f0bc1be244c1eab3153e52cf57964dd6bd21817f45d5e76",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 259800,
+        "unit_name": "イビルキャノンズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2213caf07130e8511684f5e86b14993a12e3f47f381077c0af88a23309590bdb",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=260101",
+      "record_group_key": "unit_enemy_data|260101",
+      "field_path": "comment",
+      "jp": "ペコリーヌ（プリンセス）の姿をした特殊な魔物\n\n・全スキルダメージＴＰ回復不可\n・ノックバック無効\n・目の前の敵１キャラに物理特大ダメージを与え\n　る。ぺコリーヌのＨＰが高い程ダメージがアッ\n　プ。残りＨＰが50％未満で自分に騎士の加護\n　を付与する。騎士の加護付与時にＨＰが0にな\n　ると、倒れずに加護を消費してＨＰを回復する。\n・自分の物理攻撃力を特大アップし、継続ＨＰ回\n　復状態を付与する。ぺコリーヌのＨＰが高い程\n　攻撃力の上昇量がアップする。残りＨＰが\n　50％未満で自分に物理/魔法吸収バリアを展\n　開する。\n・前方範囲内の敵すべてに物理中ダメージを与え\n　る。ぺコリーヌのＨＰが高い程ダメージがアッ\n　プ。残りＨＰが50％以上でダメージの合計に\n　応じて自分の物理攻撃力をアップさせ、50％\n　未満でダメージの合計に応じて自分のＨＰを回\n　復させる。",
+      "source_sha256": "d2ca9585f3b530cbecebf16b51cf3dbe33bdc5e62d88bd6c7aa9be8fecc56d1c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 260101,
+        "unit_name": "ペコリーヌ（プリンセス）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Pecorine (Princess)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ec345223ddc1edb94376f0f54c782de342b53a13475a98c690b0c5df0116ec0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=260201",
+      "record_group_key": "unit_enemy_data|260201",
+      "field_path": "comment",
+      "jp": "コッコロ（プリンセス）の姿をした特殊な魔物\n\n・全スキルダメージＴＰ回復不可\n・ノックバック無効\n・自分を中心に、範囲内の味方すべてのＨＰを小\n　回復し、ＴＰ上昇を小アップさせるフィールド\n　を展開する。さらに味方全体の物理・魔法攻撃\n　クリティカル時のダメージを小アップさせ、敵\n　全体の物理・魔法防御力を小ダウンさせる。\n・味方全体のＨＰを小回復する。さらに、味方全\n　体の物理攻撃力と魔法攻撃力を特大アップさせ、\n　物理クリティカルと魔法クリティカルを大アッ\n　プし、物理・魔法攻撃クリティカル時のダメー\n　ジを小アップさせる。\n・味方全体の物理攻撃力と魔法攻撃力を大アップ\n　させ、さらにＴＰを小回復する。",
+      "source_sha256": "20387f2ce56d36a1b8dfa8124753d6791f19b47a8c9b5aac405dcaff6a525902",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 260201,
+        "unit_name": "コッコロ（プリンセス）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Kokkoro (Princess)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30ddc59032ebe50955a4e443b41f9f5db285b420f4dddcd79c29224d30952a10",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=260301",
+      "record_group_key": "unit_enemy_data|260301",
+      "field_path": "comment",
+      "jp": "キャル（プリンセス）の姿をした特殊な魔物\n\n・全スキルダメージＴＰ回復不可\n・ノックバック無効\n・目の前の敵１キャラに魔法極大ダメージを与え\n　る。\n・目の前の敵１キャラに魔法中ダメージを与え、\n　魔法防御力を大ダウンさせ、クリティカルを受\n　けた際のダメージを小アップさせる。さらに、\n　自分の魔法攻撃力を小アップさせ、ＴＰを大回\n　復する。このスキルで与えたダメージ量に応じ\n　て、攻撃力の上昇量がアップする。\n・目の前の敵１キャラに魔法中ダメージを与え、\n　さらに最もＨＰが低い味方１キャラのＨＰを小\n　回復させる。このスキルで与えたダメージ量に\n　応じて、ＨＰの回復量が増加する。",
+      "source_sha256": "5fd2737a3ff7dcaedb329284ca9302733298d44b9e620707a9c1626d50a520db",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 260301,
+        "unit_name": "キャル（プリンセス）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Kyaru (Princess)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55b702e4233a9a65cf159f56c8c921ec8e24e4db8bd2217ddf5f39b4613eb444",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=260401",
+      "record_group_key": "unit_enemy_data|260401",
+      "field_path": "comment",
+      "jp": "シェフィ（プリンセス）の姿をした特殊な魔物\n\n・全スキルダメージＴＰ回復不可\n・ノックバック無効\n・目の前の敵１キャラに物理特大ダメージを２回\n　与える。【絶氷】中、このスキルのダメージが\n　アップし、物理防御力を一定値無視する。\n・目の前の敵１キャラに物理中ダメージを２回与\n　え、物理防御力を小ダウンさせる。【絶氷】中、\n　このスキルの効果量が上昇し、さらにクリティ\n　カルを受けた際のダメージを小アップさせる。\n・味方全体の物理攻撃力と物理クリティカルを大\n　アップ、物理攻撃クリティカル時のダメージを\n　小アップさせる。【絶氷】中、このスキルの効\n　果量が上昇し、さらに自分のＨＰを小回復、\n　ＴＰを特大回復させる。\n・自分のＴＰ上昇を中アップさせ、環境効果【絶\n　氷】を発動する。環境効果【絶氷】の効果は敵、\n　味方すべてに適用される。物理攻撃クリティカ\n　ル時のダメージが小アップする。",
+      "source_sha256": "cb83f85798f1563e18a28d492a90f1a1bd012cc778ead8a0031a1f05f69ef8a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 260401,
+        "unit_name": "シェフィ（プリンセス）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Sheffy (Princess)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff643c0ed08e832392c2682e28b9b366505354f6b87eb5a017ecc9b437e41dd5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=264000",
+      "record_group_key": "unit_enemy_data|264000",
+      "field_path": "comment",
+      "jp": "【魔法】シャドウと共に聖域を守護する、記憶の\n番人。真なる力を欲するものに、相応の試練を与\nえる。\n\n【特殊効果】\n・飛行効果無視\n【スキル１】\n・敵全体に物理固定ダメージ\n・敵全体に魔法固定ダメージ\n・このスキルで物理ダメージを受けた敵に物理攻\n　撃力ダウン\n・このスキルで魔法ダメージを受けた敵に魔法攻\n　撃力ダウン",
+      "source_sha256": "4f622f20e4f6589f2a73c0b63c7ccf86630abc88408005bb46c5ebcf13eaf8b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 264000,
+        "unit_name": "カーズ・レリック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8cb820ff40e30b1426a97eb4e181740cbfcec581f6087d2ffe49073d51783d08",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=265000",
+      "record_group_key": "unit_enemy_data|265000",
+      "field_path": "comment",
+      "jp": "【回復】シャドウと共に聖域を守護する、記憶の\n番人。真なる力を欲するものに、相応の試練を与\nえる。\n\n【スキル１】\n・自身以外の味方全体にHP100％回復",
+      "source_sha256": "26dcfa1abf51bf1985fc31b5ba6134bf8913d2068f268533c5af323a2ba61f59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 265000,
+        "unit_name": "ヒール・レリック",
+        "sibling_en": {
+          "unit_name": "Heal Relic"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8681f1cc0cdc2e8cf843958f8349929d7eccf10122d994fda9615fa9823cf425",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=266000",
+      "record_group_key": "unit_enemy_data|266000",
+      "field_path": "comment",
+      "jp": "【物理】シャドウと共に聖域を守護する、記憶の\n番人。真なる力を欲するものに、相応の試練を与\nえる。\n\n【特殊効果】\n・飛行効果無視\n【スキル１】\n・敵全体に物理割合ダメージ\n・敵全体にHP吸収100％ダウン（永続）",
+      "source_sha256": "8d78d3a0107e0fd60d518c4e577c527f950dc6c58e5b997d22aa37c91e53db24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 266000,
+        "unit_name": "ボム・レリック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ccfe3fade1136025be5b67438f3d7a02789d3fa268f8cce17444ca3126b3a943",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=290100",
+      "record_group_key": "unit_enemy_data|290100",
+      "field_path": "unit_name",
+      "jp": "モンスター一般",
+      "source_sha256": "eee8414b96b5590e4809b7d248c47ef84bbb647d54be43678b2500af0f6f6cba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 290100,
+        "atk_type": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f0387081b0ce899a57d665beef4a514a0f912c6f0168ddd39741bfec2fb4252f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=299800",
+      "record_group_key": "unit_enemy_data|299800",
+      "field_path": "unit_name",
+      "jp": "ラビリンス難易度効果エネミー",
+      "source_sha256": "2512f3e7f74581161bf52c49d14657721df44918ec0218b5085b90a89ce52f23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 299800,
+        "atk_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a1d67243cdb3f1bdaf250ed0770a221cfa01df86fc903e7e1b606381833d755",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300100",
+      "record_group_key": "unit_enemy_data|300100",
+      "field_path": "comment",
+      "jp": "【物理】さらなる力を得た牡牛座の魔星獣。\n力の限界を超えた戦斧の一撃が全てを破砕する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n・敵全体に火傷（必中）\n【スキル１】\n・前から敵１体に物理ダメージ\n・前から敵１体をノックバック（必中）\n・前から敵１体にスタン（必中）\n・自身に物理攻撃力アップ\n・対象のＨＰ割合が低いほど：アップ量上昇\n【スキル２】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法クリティカルダウン（必中）\n・敵全体に麻痺（必中）",
+      "source_sha256": "89c07ec9d27d8590784cabcdd96f65dfd60034a21fae6caecc3946df1d5d0298",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300100,
+        "unit_name": "ミノタウロス",
+        "sibling_en": {
+          "unit_name": "Minotaurus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8669a39bba0ab71e468001d61e79804a3c11c0e05ddd756192baaa8ba2732050",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300101",
+      "record_group_key": "unit_enemy_data|300101",
+      "field_path": "comment",
+      "jp": "【物理】さらなる力を得た牡牛座の魔星獣。\n力の限界を超えた戦斧の一撃が全てを破砕する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n・敵全体に火傷（必中）\n【スキル１】\n・前から敵１体に物理ダメージ\n・前から敵１体をノックバック（必中）\n・前から敵１体にスタン（必中）\n・自身に物理攻撃力アップ\n・対象のＨＰ割合が低いほど：アップ量上昇\n【スキル２】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法クリティカルダウン（必中）\n・敵全体に麻痺（必中）\n【スキル３】\n・前から敵２体に物理ダメージ（召喚体無視）\n・前から敵２体にスタン（召喚体無視・必中）\n・自身に物理攻撃力アップ\n・対象のＨＰ割合が低いほど：アップ量上昇",
+      "source_sha256": "c1c7c12adff368638f3f747728bf172bc263b2c51872023718a72570af41da51",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300101,
+        "unit_name": "ミノタウロス",
+        "sibling_en": {
+          "unit_name": "Minotaurus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3061b2314907a07e454b40961d2ecbb3a7621d227d08aa546dfb78a02de614e5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300102",
+      "record_group_key": "unit_enemy_data|300102",
+      "field_path": "comment",
+      "jp": "【物理】さらなる力を得た牡牛座の魔星獣。\n力の限界を超えた戦斧の一撃が全てを破砕する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n・敵全体に火傷（必中）\n【スキル１】\n・前から敵１体に物理ダメージ\n・前から敵１体をノックバック（必中）\n・前から敵１体にスタン（必中）\n・自身に物理攻撃力アップ\n・対象のＨＰ割合が低いほど：アップ量上昇\n【スキル２】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法クリティカルダウン（必中）\n・敵全体に麻痺（必中）\n【スキル３】\n・前から敵２体に物理ダメージ（召喚体無視）\n・前から敵２体にスタン（召喚体無視・必中）\n・自身に物理攻撃力アップ\n・対象のＨＰ割合が低いほど：アップ量上昇\n【スキル４】\n・飛行効果無視\n・敵味方全体に物理／魔法攻撃力アップ\n・敵味方全体に物理／魔法防御力ダウン\n・敵味方全体に行動速度アップ\n・自身にＴＰ継続回復",
+      "source_sha256": "c7496140afbda929c29c22a308eea14eb3e5ee52da269d78f5fd510bd42b3fcb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300102,
+        "unit_name": "ミノタウロス",
+        "sibling_en": {
+          "unit_name": "Minotaurus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "38c90d798357052a6e6257fbfe55013f17b41a1a41d0ee062089aea1e9bd652c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300103",
+      "record_group_key": "unit_enemy_data|300103",
+      "field_path": "comment",
+      "jp": "【物理】闘争本能に駆られて暴れるサガの牛魔。\n湧き上がる衝動に導かれるのが魔物の性。気骨の\n差が勝敗を分かつ。ブランド魔物牛としても有名。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・すべてのダメージによるＴＰ回復なし\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n・敵全体に火傷（必中）\n【スキル１】\n・前から敵１体に物理ダメージ\n【スキル２】\n・前から敵２体に物理ダメージ\n・対象ＨＰ80％未満：自身に物理攻撃力アップ\n【スキル３】\n・敵味方全体に物理／魔法攻撃力アップ\n・敵味方全体に物理／魔法防御力ダウン\n・敵味方全体に行動速度アップ\n・自身にＴＰ継続回復",
+      "source_sha256": "d77b5dec3f08f6f70ed5ce651f4f1f2e673b0c50f87df165ad62138e7e53e353",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300103,
+        "unit_name": "サガタウロス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae49c8a673edb49fb5673891f5a14467b51889548f2edd398d0439c43a123489",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300104",
+      "record_group_key": "unit_enemy_data|300104",
+      "field_path": "comment",
+      "jp": "【物理】闘争本能に駆られて暴れるサガの牛魔。\n湧き上がる衝動に導かれるのが魔物の性。気骨の\n差が勝敗を分かつ。ブランド魔物牛としても有名。\n\n【特殊効果】\n・すべてのダメージによるＴＰ回復なし\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n・敵全体に火傷（必中）\n【スキル１】\n・前から敵１体に物理ダメージ\n【スキル２】\n・前から敵２体に物理ダメージ\n・対象ＨＰ80％未満：自身に物理攻撃力アップ\n【スキル３】\n・敵味方全体に物理／魔法攻撃力アップ\n・敵味方全体に物理／魔法防御力ダウン\n・敵味方全体に行動速度アップ\n・自身にＴＰ継続回復",
+      "source_sha256": "2387551fbbfbf34ebf82aa8e0bf9e4341e61dc1d64058c9b7e13e0bbb0aba3ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300104,
+        "unit_name": "サガタウロス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a5de21d2a1d3ab92e43f4bdf9ad5836a861f3b88125d566f1f7167959bc3d3d9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300201",
+      "record_group_key": "unit_enemy_data|300201",
+      "field_path": "comment",
+      "jp": "【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に継続ダメージ量アップ（必中）\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に毒（必中）\n【スキル２】\n・自身に物理／魔法無効バリア\n【スキル３】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "46bc8c4120cfa650d4a83e6a9aab478131f46f8fefa7baaa2638b4e2a02a4f56",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300201,
+        "unit_name": "レサトパルト",
+        "sibling_en": {
+          "unit_name": "Lesathapult"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

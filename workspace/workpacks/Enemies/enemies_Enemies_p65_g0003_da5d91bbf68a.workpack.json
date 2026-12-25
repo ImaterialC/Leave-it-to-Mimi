@@ -1,0 +1,292 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p65_g0003_da5d91bbf68a",
+  "generation_id": "g0003",
+  "binding_sha256": "da5d91bbf68aa766df96de2d0de8e9639837e771ec3d9fd85b425da16648b161",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "7d7ec702ffd5700ac15c077c8c01e28fc611efda9feccfc01b0bfb3158da4ee4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=321803",
+      "record_group_key": "unit_enemy_data|321803",
+      "field_path": "comment",
+      "jp": "【物理】洞窟の奥深くに潜む凶悪な魔蛇。竦み上\nがるような大口からマヒ性の毒を吐き、根城に迷\nい込んだ獲物たちの自由を奪い去って捕食する。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を大アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ヴェノム・ヒュドラから受けるすべてのダメー\n　ジで発生する、パーティキャラのＴＰ回復量を\n　中ダウンさせる。\n・ユニオンバーストは、敵全体に物理大ダメージ\n　を与える。敵キャラが行動不能状態の場合、物\n　理特大ダメージを与える。このスキルによるダ\n　メージでは、ＴＰ回復量が大ダウンする。\n・敵全体に物理小ダメージを与え、行動速度を大\n　ダウンさせる。さらに自身を中心とした範囲内\n　の敵に物理小ダメージを与え、麻痺状態を付与\n　する。\n・最も近い敵１キャラに物理大ダメージを与え、\n　麻痺状態を付与する。\n・向かって左側のターゲットのブレイク時、\n　自身の物理防御力と魔法防御力が小ダウンする。\n・中央のターゲットのブレイク時、\n　自身の物理防御力と魔法防御力が小ダウンする。\n・向かって右側のターゲットのブレイク時、\n　自身の物理防御力と魔法防御力が小ダウンする。",
+      "source_sha256": "eebd5043da839287b22860c0f212085cf0e12cbf25f3e40f781cde56039a7cef",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 321803,
+        "unit_name": "ヴェノム・ヒュドラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5aed48027490e2f73e49e30ca10326c2aa4e4cd5c33445f9484df3aa0d34c192",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=321804",
+      "record_group_key": "unit_enemy_data|321804",
+      "field_path": "comment",
+      "jp": "【物理】洞窟の奥深くに潜む凶悪な魔蛇。竦み上\nがるような大口からマヒ性の毒を吐き、根城に迷\nい込んだ獲物たちの自由を奪い去って捕食する。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ヴェノム・ヒュドラから受けるすべてのダメー\n　ジで発生する、パーティキャラのＴＰ回復量を\n　中ダウンさせる。\n・ヴェノム・ヒュドラは環境効果によるダメージ\n　を受けない。\n・最も近い敵１キャラに物理特大ダメージを与え\n　る。\n・向かって左側のターゲットのブレイク時、\n　自身の物理防御力と魔法防御力が小ダウンする。\n・中央のターゲットのブレイク時、\n　自身の物理防御力と魔法防御力が小ダウンする。\n・向かって右側のターゲットのブレイク時、\n　自身の物理防御力と魔法防御力が小ダウンする。",
+      "source_sha256": "5b892bd1d9abb5f33cbc572da40e952e02e3c70d7af39dcd864553169bb528ae",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 321804,
+        "unit_name": "ヴェノム・ヒュドラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "74ae924579efcd9e7e4654bc9488c1a3e3d455df09c6c00948b48597ab4b3282",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=321805",
+      "record_group_key": "unit_enemy_data|321805",
+      "field_path": "comment",
+      "jp": "【物理】洞窟の奥深くに潜む凶悪な魔蛇。竦み上\nがるような大口からマヒ性の毒を吐き、根城に迷\nい込んだ獲物たちの自由を奪い去って捕食する。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ヴェノム・ヒュドラから受けるすべてのダメー\n　ジで発生する、パーティキャラのＴＰ回復量を\n　中ダウンさせる。\n・ユニオンバーストは、敵全体に物理大ダメージ\n　を与える。その後敵キャラが行動速度ダウン状\n　態の場合、物理大ダメージを与える。さらに敵\n　キャラが行動不能状態の場合、物理大ダメージ\n　を与える。このスキルによるダメージでは、\n　ＴＰ回復量が大ダウンする。\n・敵全体に物理小ダメージを与え、行動速度を大\n　ダウンさせる。さらに敵キャラのＨＰが80％\n　未満の場合、麻痺状態を付与する。このスキル\n　の状態異常はダメージを無効化しても付与され\n　る。\n・最も近い敵１キャラに物理特大ダメージを与え\n　る。\n・向かって左側のターゲットのブレイク時、\n　自身の物理防御力と魔法防御力が小ダウンする。\n・中央のターゲットのブレイク時、\n　自身の物理防御力と魔法防御力が小ダウンする。\n・向かって右側のターゲットのブレイク時、\n　自身の物理防御力と魔法防御力が小ダウンする。",
+      "source_sha256": "259221e541b9dda6e96e564bd088cd6c432391e1846382bed2a8a440457ec7d4",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 321805,
+        "unit_name": "ヴェノム・ヒュドラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0fdf6b5093738cd4090316302675367217abec0e4afe514315a2b9c0912be3d6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=321900",
+      "record_group_key": "unit_enemy_data|321900",
+      "field_path": "comment",
+      "jp": "【魔法】巨大に変異したバジリスクの亜種。異相\nの巨体を羽ばたかせ、獲物を絶望に突き落とす。\n\n・バジリスク・アロス、スノウゴート、アイス\n　チック、アイスフィッシュ、アイスモールから\n　受けるすべてのダメージで発生する、パーティ\n　キャラのＴＰ回復量を中ダウンさせる。\n・最も近い敵１キャラに魔法中ダメージを与える。",
+      "source_sha256": "da0cfc2ef12990b54d4fde10b677d988634cfaf0a5045b5333bfcf2f52bc374e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 321900,
+        "unit_name": "バジリスク・アロス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "851fe37c57489c903d009185b951e8771bfa79bc64ecb973da4c24b2af6eae6b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=321901",
+      "record_group_key": "unit_enemy_data|321901",
+      "field_path": "comment",
+      "jp": "【魔法】巨大に変異したバジリスクの亜種。異相\nの巨体を羽ばたかせ、獲物を絶望に突き落とす。\n\n・一定時間力を溜め、上空に飛び上がる。\n　空を飛んでいる間、自身に無敵状態を付与する。\n　その後急降下し、最も近い敵１キャラに最大\n　ＨＰに応じた物理割合ダメージを与える。\n　さらに、自身にこのスキルで与えたダメージ量\n　に応じた物理特大ダメージを与え、自身の物理\n　防御力と魔法防御力を特大ダウンさせる。",
+      "source_sha256": "9ffc5d3a6c139c911737caf1ce2c6abddcf29f359a296db4763be06702cde79b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 321901,
+        "unit_name": "バジリスク・アロス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf5fd60d890792f11b87ef9fef8bbfe6153b22ab061e404590d1eff50bc18a6c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=321902",
+      "record_group_key": "unit_enemy_data|321902",
+      "field_path": "comment",
+      "jp": "【魔法】巨大に変異したバジリスクの亜種。異相\nの巨体を羽ばたかせ、獲物を絶望に突き落とす。\n\n・バジリスク・アロスから受けるすべてのダメー\n　ジで発生する、パーティキャラのＴＰ回復量を\n　中ダウンさせる。\n・ユニオンバーストは、最も近い敵１キャラに魔\n　法特大ダメージを与える。さらに敵全体に魔法\n　中ダメージを与え、石化状態を付与する。この\n　スキルの状態異常はダメージを無効化しても付\n　与される。\n・敵全体に魔法中ダメージを与え、石化状態を付\n　与する。このスキルの状態異常はダメージを無\n　効化しても付与される。\n・最も近い敵１キャラに魔法特大ダメージを与え\n　る。\n・自身のＨＰが35％を切ると、行動パターンが\n　変化する。さらに自身の魔法攻撃力を中アップ\n　させる。\n・最も近い敵１キャラに魔法中ダメージを与える。",
+      "source_sha256": "936385a8124941edd024ca1bbd8b13064390421dccf40fc9f9e640026e3dd679",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 321902,
+        "unit_name": "バジリスク・アロス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fbf44223464465011451811791cf113e5dcbb4b9bdaed4dbdffc2962de0f1abd",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=321903",
+      "record_group_key": "unit_enemy_data|321903",
+      "field_path": "comment",
+      "jp": "【魔法】ジオ・ゲヘナを飛び回る巨\n大な怪鳥。石化の魔剣を振り翳し、\n無力な獲物を一方的に殲滅する。\n\n・バトル開始時、味方全体の物理防\n　御力と魔法防御力を小アップ。\n　この防御力アップ効果で上昇した\n　防御力はバトル中に受ける防御力\n　ダウンスキルの影響を受けない。\n・ユニオンバーストは、最も近い敵\n　１キャラに魔法大ダメージを与え\n　る。さらに敵全体に魔法中ダメー\n　ジを与え、石化状態を付与する。\n　このスキルの状態異常はダメージ\n　を無効化しても付与される。\n・敵全体に魔法中ダメージを与え、\n　石化状態を付与する。このスキル\n　の状態異常はダメージを無効化し\n　ても付与される。\n・最も近い敵１キャラに魔法特大ダ\n　メージを与える。",
+      "source_sha256": "593a84d1a809fd0f8743cf24c1ffb343e3d46d8a7803de62bfae55580cd1d411",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 321903,
+        "unit_name": "バジリスク・グランデ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30343f6a05ac8662425158f8f109e5abe0391b1184281bc0b2c91a0195ef42e5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=321904",
+      "record_group_key": "unit_enemy_data|321904",
+      "field_path": "comment",
+      "jp": "【魔法】巨大に変異したバジリスクの亜種。異相\nの巨体を羽ばたかせ、獲物を絶望に突き落とす。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・敵全体に魔法ダメージ\n・敵全体に石化\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に石化\n・敵全体に物理／魔法クリダメダウン（必中） \n【スキル２】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "ea640d04134ef0b6d8336752b3732f37530559e52aa3565af7470c2336ad7d87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 321904,
+        "unit_name": "バジリスク・アロス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29ba79f4e072c4b3dfa3d9dc85f3f4879b4377303526f55645cc518d9c11fb07",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=321905",
+      "record_group_key": "unit_enemy_data|321905",
+      "field_path": "comment",
+      "jp": "【魔法】巨大に変異したバジリスクの亜種。異相\nの巨体を羽ばたかせ、獲物を絶望に突き落とす。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・敵全体に魔法ダメージ\n・敵全体に石化\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に石化\n・敵全体に物理／魔法クリダメダウン（必中）\n【スキル２】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "86cc563a757aa9bf8742e4d21953f226f7620dddb5cf1e12f0a56e3baa043bee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 321905,
+        "unit_name": "バジリスク・アロス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e8e472a3ae9533b1bc1c3942fb5933cb1edd091147f008b4de3d42c9973f1e7",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=321906",
+      "record_group_key": "unit_enemy_data|321906",
+      "field_path": "comment",
+      "jp": "【魔法】巨大に変異したバジリスクの亜種。異相\nの巨体を羽ばたかせ、獲物を絶望に突き落とす。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・このスキルで与えたダメージに応じて：敵全体\n　に魔法ダメージ\n・敵全体に石化\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に石化\n【スキル２】\n・前から敵１体に魔法ダメージ\n・前から敵１体に魔法防御力ダウン（必中）\n【スキル３】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "e937c178ca49d37e0131ae92f8982fb2e88c8f51a8dd9f79eed29fa0bb2c419f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 321906,
+        "unit_name": "バジリスク・アロス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "216324c271a404c217876e7875535c3710efc616d78dd05623e010f89f19bae9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=322000",
+      "record_group_key": "unit_enemy_data|322000",
+      "field_path": "comment",
+      "jp": "【物理】稲妻を角に纏う剛力無双の一角獣。\n筋骨隆々の怪腕が大地を割り、雷角が天空を貫く。\n\n・剛雷獣・ライガホーンから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・ユニオンバーストは、敵全体に物理特大ダメー\n　ジと魔法特大ダメージを与える。\n　さらに【滅却の蛮雷】使用までのカウントダウ\n　ンが進む。\n　【滅却の蛮雷】使用までのカウントダウンが\n　０回になった時、【滅却の蛮雷】を使用する。\n・最も近い敵３キャラに物理大ダメージを与える。\n・最も近い敵１キャラに物理特大ダメージを与え、\n　スタン状態を付与する。このスキルの状態異常\n　はダメージを無効化しても付与される。\n\n【滅却の蛮雷】\n・飛行状態のキャラを含む敵全体に999999\n　×５ヒットの魔法固定ダメージを与える。この\n　スキルで受けるダメージでは、敵のＴＰが回復\n　しない。",
+      "source_sha256": "2a95895bbb97907ea0b3452e38811c9f06f472f4f8f35ee5cd5483cf952d1cf7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 322000,
+        "unit_name": "剛雷獣・ライガホーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a525ecd920e6e4a45e0499bad6253d80e12f0e065c8a940b08aada1da7f68f91",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=322001",
+      "record_group_key": "unit_enemy_data|322001",
+      "field_path": "comment",
+      "jp": "【物理】稲妻を角に纏う剛力無双の一角獣。\n筋骨隆々の怪腕が大地を割り、雷角が天空を貫く。\n\n・剛雷獣・ライガホーンから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・剛雷獣・ライガホーンは環境効果によるダメー\n　ジを受けない。\n・最も近い敵１キャラに物理特大ダメージを与え、\n　スタン状態を付与する。このスキルの状態異常\n　はダメージを無効化しても付与される。",
+      "source_sha256": "c82f60bdc8853621c63dbd279aec6a26c4c1fe0c858d4f61256e2953566e447e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 322001,
+        "unit_name": "剛雷獣・ライガホーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e801977bcb2c468201e49aa1ceeea25c18d72a87051ecfb16d8b461b3bc74f9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=322002",
+      "record_group_key": "unit_enemy_data|322002",
+      "field_path": "comment",
+      "jp": "【物理】稲妻を角に纏う剛力無双の一角獣。\n筋骨隆々の怪腕が大地を割り、雷角が天空を貫く。\n\n・剛雷獣・ライガホーンから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・ユニオンバーストは、敵全体に自身の物理防御\n　力に応じた物理大ダメージと、自身の魔法防御\n　力に応じた魔法大ダメージを与える。\n・最も近い敵３キャラに物理大ダメージを与える。\n・最も近い敵１キャラに物理特大ダメージを与え、\n　スタン状態を付与する。このスキルの状態異常\n　はダメージを無効化しても付与される。\n・自身のＨＰが38％を切ると、自身の物理防御\n　力と魔法防御力が大アップする。さらに自身の\n　行動速度が大アップする。",
+      "source_sha256": "dcd0424fb42394813d1633c1aca52cd1fe48bff74bee612e2950540ea33eac08",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 322002,
+        "unit_name": "剛雷獣・ライガホーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e92c26b9ea5a07db89625337e7af12e822fcc7ba03f5d86a696ea68bb8051bf",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=322100",
+      "record_group_key": "unit_enemy_data|322100",
+      "field_path": "comment",
+      "jp": "【物理】ジオ・ゲヘナに名を轟かせる大盗賊『グ\nロゴ団』の頭領。最新型の戦闘車輛と融合し、脅\n威的な機動力を以って裏切り者へと天誅を下す。\n\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　と物理大ダメージを与える。\n・最も近い敵１キャラに魔法特大ダメージを与え\n　る。さらに敵全体に魔法大ダメージを与え、火\n　傷状態を付与する。このスキルにより付与され\n　た火傷のダメージでは、ＴＰが回復しない。\n・敵全体に物理大ダメージを与え、ＴＰを小ダウ\n　ンさせる。\n・最も近い敵１キャラに物理特大ダメージを与え\n　る。",
+      "source_sha256": "af649b74667f6eb969279d7e1f3f5b384c7230e3464a4f192ea8f2acd70b6854",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 322100,
+        "unit_name": "ハイパー・ダッシュジョー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

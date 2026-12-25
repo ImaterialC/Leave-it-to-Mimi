@@ -1,0 +1,371 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p73_g0003_9642c67834da",
+  "generation_id": "g0003",
+  "binding_sha256": "9642c67834da5280062b7612b8098d91d532a9bc6d4466ec1bd781f6fb38d3b7",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8fe98a793a9bfcfe7a493c2b0f676f03c63aa561bdb64d34fc979abe55a502a5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325101",
+      "record_group_key": "unit_enemy_data|325101",
+      "field_path": "comment",
+      "jp": "【魔法】旧支配者の眷属を自称する、高笑いとマ\nウンティングが十八番の傲慢令嬢。冥界で眠りに\nついていた女神を依り代として信者拡大を謀る。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身に割合ダメージ無効\n【スキル１】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "fff861d0c799b13173b4a36c46a01c7d76d71fc2d26afa588e95507c5c0f706b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325101,
+        "unit_name": "幻夢郷の狂信者"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11626b7e17e4646e34e43c60087c8060daae7b248c7bfbb03ff24187171f5de4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325102",
+      "record_group_key": "unit_enemy_data|325102",
+      "field_path": "comment",
+      "jp": "【魔法】旧支配者の眷属を自称する、高笑いとマ\nウンティングが十八番の傲慢令嬢。冥界で眠りに\nついていた女神を依り代として信者拡大を謀る。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・自身に割合ダメージ無効\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体に魔法防御力ダウン（必中）\n【スキル１】\n・前から敵１体に魔法ダメージ\n",
+      "source_sha256": "7a8c56e3b802203fd828acd5c60ed03cf3737ced34afe63ceaf7389097951b76",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325102,
+        "unit_name": "幻夢郷の狂信者"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8049cb3297c897e7b84adb6b65d8ccc6f0842eb4e20950b9e73740179a6c5698",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325200",
+      "record_group_key": "unit_enemy_data|325200",
+      "field_path": "comment",
+      "jp": "【物理】己が「正義」のため修羅の道を邁進する\n国際警察特殊機関の長。怨禍を纏う太刀を猛らせ、\n世に蔓延る不義不正の因子を撲滅せんとす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・全継続ダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・対象が毒状態：物理追加ダメージ\n・対象が呪い状態：魔法追加ダメージ\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体にバリア解除（必中）\n・自身に重複可能の行動速度アップ\n【スキル２】\n・敵全体に魔法割合ダメージ\n・敵全体に毒\n・対象が呪い状態：行動速度ダウン\n【スキル３】\n・敵全体に魔法ダメージ\n・敵全体に呪い\n・対象が毒状態：物理／魔法防御力ダウン",
+      "source_sha256": "f155e9357335ff1384c1e4bfd1a14ca799f15b30163c86e953cfebc0f0517e74",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325200,
+        "unit_name": "ウォーロック局長 ヤトガミ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "085439d7f268a989c8c5f5ed68b3511e40175d7c13a1f32859acabeedff23556",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325201",
+      "record_group_key": "unit_enemy_data|325201",
+      "field_path": "comment",
+      "jp": "【物理】己が「正義」のため修羅の道を邁進する\n国際警察特殊機関の長。怨禍を纏う太刀を猛らせ、\n世に蔓延る不義不正の因子を撲滅せんとす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体にバリア解除（必中）\n・自身に重複可能の行動速度アップ",
+      "source_sha256": "5d14b4888cd8095c23c54c624afa36239a9deb0e22d2e940898d186b1094b33a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325201,
+        "unit_name": "ウォーロック局長 ヤトガミ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d929a361eba3ccd1033e9362da5a3d74c321552cced4fbf4ac6cf293cba169be",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325202",
+      "record_group_key": "unit_enemy_data|325202",
+      "field_path": "comment",
+      "jp": "【物理】己が「正義」のため修羅の道を邁進する\n国際警察特殊機関の長。怨禍を纏う太刀を猛らせ、\n世に蔓延る不義不正の因子を撲滅せんとす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・全継続ダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・対象が毒状態：物理追加ダメージ\n・対象が呪い状態：魔法追加ダメージ\n【スキル１】\n・敵全体に魔法割合ダメージ\n・敵全体に毒\n・対象が呪い状態：行動速度ダウン\n【スキル２】\n・敵全体に魔法ダメージ\n・敵全体に呪い\n・対象が毒状態：物理／魔法防御力ダウン",
+      "source_sha256": "f2d4034776bbda62f6577405b443d3ae5cc2df8d4f57c6107bf8bb465df75423",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325202,
+        "unit_name": "ウォーロック局長 ヤトガミ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31f60a04456a931a6f410a40097f7330d6b0b6bb214f5412ebabcfc5fed9ca8a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325203",
+      "record_group_key": "unit_enemy_data|325203",
+      "field_path": "comment",
+      "jp": "【物理】己が「正義」のため修羅の道を邁進する\n国際警察特殊機関の長。怨禍を纏う太刀を猛らせ、\n世に蔓延る不義不正の因子を撲滅せんとす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・全継続ダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理／魔法ダメージ\n・対象が毒状態：物理追加ダメージ\n・対象が呪い状態：魔法追加ダメージ\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体にバリア解除（必中）\n・自身に重複可能の行動速度アップ\n【スキル２】\n・敵全体に魔法割合ダメージ\n・敵全体に毒\n・対象が呪い状態：行動速度ダウン\n【スキル３】\n・敵全体に魔法ダメージ\n・敵全体に呪い\n・対象が毒状態：物理／魔法防御力ダウン",
+      "source_sha256": "6bf8ab4af2bfec4214cff90c2a7bd8c9384a590cebb6808a9e8ed0befee49042",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325203,
+        "unit_name": "ウォーロック局長 ヤトガミ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5dbc70764c974ab7f34c758680e3cf6348cb3d447393a7440963d20f348a43c2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325300",
+      "record_group_key": "unit_enemy_data|325300",
+      "field_path": "comment",
+      "jp": "【魔法】武具に取り憑き、手足のように操る魔物。\n堅牢な装甲と巨大な魔剣で冒険者を苦しめる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・前から敵１体にスタン（必中）\n・自身に魔法攻撃力アップ\n・自身に物理防御力アップ\n【スキル１】\n・前から敵１体に魔法ダメージ\n・前から敵１体にスタン（必中）\n・前から敵１体にＨＰ回復量ダウン（必中）",
+      "source_sha256": "fffb2389f7460889bc07f6dbcbb80d7e652523b67e60f892e71a92a0fb19e845",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325300,
+        "unit_name": "リビングメイル",
+        "sibling_en": {
+          "unit_name": "Living Mail"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1fb66dd04f4d973d0c4fb215bf8a644a8ac03d98259edbd0481c22d99acdee1c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325400",
+      "record_group_key": "unit_enemy_data|325400",
+      "field_path": "comment",
+      "jp": "【物理】恋の連敗街道をひた走る、自分本位な海\nの荒くれ者。脅威的な大口から見初めた相手への\n愛を囁き、恋路を邪魔する者は海の藻屑にする。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・自身の物理防御力が高いほど：ダメージアップ\n・敵全体に物理防御力ダウン（必中）\n【スキル１】\n・前から敵１体に物理ダメージ\n【スキル２】\n・敵全体をノックバック（必中）\n・自身に物理／魔法防御力アップ\n【ＨＰ20％以下時発動】\n・敵全体に物理割合ダメージ（ＴＰ回復不可）\n・敵全体に魔法攻撃力ダウン（必中）\n・敵全体にＵＢ封印（必中）\n・自身に物理攻撃力アップ",
+      "source_sha256": "f7cc5ccf062f31c8a8236df71e40cf678c9243f72f40a4af60bc4e1bc1e7faab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325400,
+        "unit_name": "鮫肌牙之丞"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d331bccf5500366bf420f61397c6bb4bad1af100f36249fe4183ef812b02abcf",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325401",
+      "record_group_key": "unit_enemy_data|325401",
+      "field_path": "comment",
+      "jp": "【物理】恋の連敗街道をひた走る、自分本位な海\nの荒くれ者。脅威的な大口から見初めた相手への\n愛を囁き、恋路を邪魔する者は海の藻屑にする。\n\n【特殊効果】\n・自身に無敵\n【スキル１】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "6c4a76457e00ff802d452cee6cf03a48a3aaa00f065536b9985f54145300ed97",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325401,
+        "unit_name": "鮫肌牙之丞"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "58cd315bd07187e32c4c9adc64b1dcaaa7d8fbba6bf02ac99238deded2a0448f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325402",
+      "record_group_key": "unit_enemy_data|325402",
+      "field_path": "comment",
+      "jp": "【物理】恋の連敗街道をひた走る、自分本位な海\nの荒くれ者。脅威的な大口から見初めた相手への\n愛を囁き、恋路を邪魔する者は海の藻屑にする。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n【ユニオンバースト】\n・敵全体に物理ダメージ（飛行効果無視）\n・自身の物理防御力が高いほど：ダメージアップ\n・敵全体に物理防御力ダウン（飛行効果無視・必\n　中）\n【スキル１】\n・前から敵１体に物理ダメージ\n【スキル２】\n・前方範囲に物理ダメージ\n・前方範囲に物理防御力ダウン（必中）\n【スキル３】\n・敵全体に物理ダメージ\n・自身に物理ダメージ\n・自身に物理／魔法防御力ダウン",
+      "source_sha256": "04a6f2cb53b13ccccf3f37e591851b12946d35e4f4d636f3ffb96b1c9922207a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325402,
+        "unit_name": "鮫肌牙之丞"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "287ad8f05b7182a8ec9b094c8f835078c6ae7bab0ce9b6deb957535e5503814d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325403",
+      "record_group_key": "unit_enemy_data|325403",
+      "field_path": "comment",
+      "jp": "【物理】恋の連敗街道をひた走る、自分本位な海\nの荒くれ者。脅威的な大口から見初めた相手への\n愛を囁き、恋路を邪魔する者は海の藻屑にする。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・自身の物理防御力が高いほど：ダメージアップ\n・敵全体に物理防御力ダウン（必中）\n【スキル１】\n・前から敵１体に物理ダメージ\n【スキル２】\n・敵全体をノックバック（必中）\n・自身に物理／魔法防御力アップ\n【ＨＰ50％以下時発動】\n・敵全体に物理割合ダメージ（ＴＰ回復不可）\n・敵全体に魔法攻撃力ダウン（必中）\n・敵全体にＵＢ封印（必中）\n・自身に物理攻撃力アップ",
+      "source_sha256": "24b9c3683e8a2301e48f6d0e1d04c3efe0588fb8e5408d86218af926221ac342",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325403,
+        "unit_name": "鮫肌牙之丞"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fc96204318a50d0790a71c6bb09818028f99498f4ab9702c73c40a0eefa89dc",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325500",
+      "record_group_key": "unit_enemy_data|325500",
+      "field_path": "unit_name",
+      "jp": "星獣姫・ルクバト",
+      "source_sha256": "2e52b061b1957a6aea649f3f7331d4c5a3a326baaf0a8767a18b72653fd15260",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325500,
+        "atk_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aaf14eafc46ce1a4bea39d9cc06a38f9ba8dd67d7bd46439ee929bfdda99ec6b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325500",
+      "record_group_key": "unit_enemy_data|325500",
+      "field_path": "comment",
+      "jp": "【物理】外宇宙から襲来せし、射手座の星獣姫。\n神出鬼没な動きで死角を消し去り、終焉を告げる\n銃声が響くとき獲物は既に死を刻まれている。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n・物理攻撃をする敵と魔法攻撃をする敵の数に\n　応じて行動パターン変化\n・【キルストリーク】の数が多いほど：自身の\n　物理／魔法クリダメアップ\n【クリティカルダメージを与えた時発動】\n・自身に【キルストリーク】を10個追加\n【クリティカルダメージを受けた時発動】\n・自身の【キルストリーク】を１個減少\n【ユニオンバースト】\n・前から敵１体に魔法クリティカルダメージ\n・敵全体に魔法クリティカルダメージ\n・前から敵１体に与えたダメージが高いほど：\n　ダメージアップ\n【スキル１】\n・ランダムな敵１体に物理ダメージ\n・対象を倒した場合：自身に【キルストリーク】\n　を20個追加\n【スキル２】\n・残りＨＰが最も低い敵１体に挑発\n・残りＨＰが最も低い敵１体に被クリダメアップ\n【スキル３】\n・敵全体に物理／魔法クリティカルダウン\n・自身に物理回避\n【スキル４】\n・敵全体に物理／魔法クリティカルダウン\n・自身に魔法回避",
+      "source_sha256": "e63e095d8bf8c2dc425aa1f789f0632abd5b0c34038639019475b98dd00e4e38",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325500,
+        "unit_name": "星獣姫・ルクバト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fe3d3c48d1ab35c7b53271ea88b78ad07fdc0365fae663a37c3167a3a501a08",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325600",
+      "record_group_key": "unit_enemy_data|325600",
+      "field_path": "comment",
+      "jp": "【魔法】行楽地の近海より漂着した厄介者。捕食\n前に触手でねっとり獲物を撫で回す習性を持つ。\nリゾート側は体よく客を遣わして討つ策に出た。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体に最大ＨＰダウン（必中）\n・対象の残りＨＰが少ないほど：ダウン量上昇\n・敵全体に猛毒（必中）\n・敵全体に物理／魔法攻撃力ダウン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体にＨＰ吸収ダウン（必中）\n・敵全体にＴＰ上昇ダウン（必中）\n・敵全体に毒（必中）\n・敵全体をノックバック（必中）\n【スキル２】\n・前から敵１体に魔法ダメージ\n【ＨＰ50％以下時発動】\n・自身に行動速度アップ\n・敵全体への継続ダメージ量アップ",
+      "source_sha256": "2f4a08fcc20c3fd181bb9b381bd137219027d3729d881865e77430d322c23ae3",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325600,
+        "unit_name": "リゾートウタクラゲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "def44858e0b88f88cf8e7bbc71df71c083387b9fa813ffc973a53fea08f53916",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325601",
+      "record_group_key": "unit_enemy_data|325601",
+      "field_path": "comment",
+      "jp": "【魔法】行楽地の近海より漂着した厄介者。捕食\n前に触手でねっとり獲物を撫で回す習性を持つ。\nリゾート側は体よく客を遣わして討つ策に出た。\n\n【特殊効果】\n・自身に無敵\n【スキル１】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "d362034ecff6cc1fd8a253f115b8d332b8acaf36a0e98809ea9fdad575a3bfbb",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325601,
+        "unit_name": "リゾートウタクラゲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f48368fbfd56698207aff3e902cec319686cdf40bf3f3f8e60bc1763327398f6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325602",
+      "record_group_key": "unit_enemy_data|325602",
+      "field_path": "comment",
+      "jp": "【魔法】行楽地の近海より漂着した厄介者。捕食\n前に触手でねっとり獲物を撫で回す習性を持つ。\nリゾート側は体よく客を遣わして討つ策に出た。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体にＨＰ吸収ダウン（必中）\n・敵全体にＴＰ上昇ダウン（必中）\n・敵全体に毒（必中）\n・敵全体をノックバック（必中）\n【スキル２】\n・ウタクラゲ３体召喚\n【スキル３】\n・前から敵１体に魔法ダメージ\n【召喚体スキル１】\n・前から敵１体に魔法ダメージ\n・前から敵１体に麻痺（必中）",
+      "source_sha256": "166efed1761b26465f0b6893013c7750c55c1f498325b5ce308e7ee9bc9139df",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325602,
+        "unit_name": "リゾートウタクラゲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1e0dae100f01d4f01ccd9f217bdda0a47a7e7bb4539b1865ca108d22fb92b46",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325700",
+      "record_group_key": "unit_enemy_data|325700",
+      "field_path": "comment",
+      "jp": "【魔法】魔力を帯びた霧が実体化した魔物。\n怨嗟を振りまいては、冒険者の生気を徐々に蝕む。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に最大ＨＰダウン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・敵全体にＴＰダウン（必中）\n・自身の魔法攻撃力が高いほど：ダウン量上昇",
+      "source_sha256": "4d91eb8cfd66a60d07db2f586290ecd5fe907541878dd68e07547cb39d299446",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325700,
+        "unit_name": "ミストシーカー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "744ecf903d325b8b37fd4b25fc5bb10ab0753c00d447d02014408028d83946f5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=325800",
+      "record_group_key": "unit_enemy_data|325800",
+      "field_path": "comment",
+      "jp": "【魔法】より妖しく、より淫らに。さらなる力を\n得た色欲の魔女が操る山羊頭の魔物。邪悪な魔術\nで世を混沌で満たし、人々が抱く希望を葬り去る。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン上限\n【ユニオンバースト】\n・敵全体に物理／魔法攻撃力ダウン\n・敵全体に行動速度ダウン\n・敵全体に重複可能の行動速度ダウン\n・敵全体にＴＰ上昇ダウン\n【スキル１】\n・前から敵１体に魔法ダメージ\n・前から敵１体に暗闇（必中）\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法与ダメダウン（必中）\n【スキル２】\n・敵全体に魔法ダメージ\n・敵全体に沈黙（必中）\n・対象が行動速度ダウン状態：沈黙時間アップ\n【スキル３】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "a8185a287cfde43b3d56d9ae6352f9cc93cce4ef7ecf7ff829ad98f70c0180b4",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 325800,
+        "unit_name": "凶星・アルゲティ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

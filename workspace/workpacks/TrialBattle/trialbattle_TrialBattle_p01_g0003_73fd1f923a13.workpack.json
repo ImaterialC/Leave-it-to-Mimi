@@ -1,0 +1,672 @@
+{
+  "schema_version": 4,
+  "workpack_id": "trialbattle_TrialBattle_p01_g0003_73fd1f923a13",
+  "generation_id": "g0003",
+  "binding_sha256": "73fd1f923a138e26e514b238c9328e231dd5b59432ea0439b0eeff077ec03d7f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "TrialBattle",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "ebba8eebbd29ff1d8ba73474c6342823b076158713c4da26a72edf3034063e33",
+      "source_table": "trial_battle_category",
+      "record_key": "category_id=1",
+      "record_group_key": "trial_battle_category|1",
+      "field_path": "description",
+      "jp": "剛力なる鳥像",
+      "source_sha256": "c1bfa52246c90f6a32ba97c52141448733d1fad44d081f1a3f40c5acf05345cd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 1,
+        "category_name": "ガーゴイル",
+        "sibling_en": {
+          "category_name": "Gargoyle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0bb3cc82a4b577fd07596460c46a69de7d28f03bf6901a37cfba0a1381454eec",
+      "source_table": "trial_battle_category",
+      "record_key": "category_id=1",
+      "record_group_key": "trial_battle_category|1",
+      "field_path": "description_detail",
+      "jp": "高い物理攻撃力を宿し、強力な範囲攻撃を行うよう\nプログラムされたボスが現れる。",
+      "source_sha256": "5dab0ebe3c581b285618cf252ae6805e82fc8b79eb457f16e470742271bdd677",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 1,
+        "category_name": "ガーゴイル",
+        "sibling_en": {
+          "category_name": "Gargoyle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b806d99f3eb7226ba7180e9cae52a050de294336a7834faa53746aa3a0bcef5",
+      "source_table": "trial_battle_category",
+      "record_key": "category_id=2",
+      "record_group_key": "trial_battle_category|2",
+      "field_path": "description",
+      "jp": "魔業なる鳥像",
+      "source_sha256": "1edf17844d394a5fbd749de74d3d7ad3167e66f54a859b365ea2c161f38291c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 2,
+        "category_name": "マグスガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "edd4a22072b69e87bceb6e6923b13721176ef90e4c223e243c1ff002d74665e7",
+      "source_table": "trial_battle_category",
+      "record_key": "category_id=2",
+      "record_group_key": "trial_battle_category|2",
+      "field_path": "description_detail",
+      "jp": "高い魔法攻撃力を宿し、強力な範囲攻撃を行うよう\nプログラムされたボスが現れる。",
+      "source_sha256": "990a8669f6bc4e16dc1c07d93be6329d9e4a5ab38836b1497ff6b76a80517136",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 2,
+        "category_name": "マグスガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a74f519f78838f8d52ab61739d6d3b20556cb1ad873020a4333324d87fa0772c",
+      "source_table": "trial_battle_category",
+      "record_key": "category_id=3",
+      "record_group_key": "trial_battle_category|3",
+      "field_path": "description",
+      "jp": "堅固なる鳥像",
+      "source_sha256": "f08d93da41962d2d97e1e31b820ddcd14c92e0c0053e92ce33745c1b1ba708a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 3,
+        "category_name": "ガードガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "674604904432cdf2a6b7c549cb769152b1e49ca33198cc45b8d34ae017e6be07",
+      "source_table": "trial_battle_category",
+      "record_key": "category_id=3",
+      "record_group_key": "trial_battle_category|3",
+      "field_path": "description_detail",
+      "jp": "防御力アップスキルで高い耐久力を誇り、相手の攻撃\nを凌ぐようプログラムされたボスが現れる。",
+      "source_sha256": "959ab4e07f7b6d6c08cdee04a3e8b677debbb1f9d9f174d36fb15d27233261f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 3,
+        "category_name": "ガードガーゴイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ccbda28492cdbb437c2e101bba728b18d8d50191ebcdc200c38ad4f3941ed15",
+      "source_table": "trial_battle_category",
+      "record_key": "category_id=4",
+      "record_group_key": "trial_battle_category|4",
+      "field_path": "description",
+      "jp": "剛力の浮石を従えし鳥像",
+      "source_sha256": "36a0d85c4a97b414f68ff481141a620dbd27c39528c3593ba5693dccdf957162",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 4,
+        "category_name": "ガーゴイル・バースト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a78458ecac2cc665f764bc428be6d549e40bfcf8f1ab5408bf04638a5d92857",
+      "source_table": "trial_battle_category",
+      "record_key": "category_id=4",
+      "record_group_key": "trial_battle_category|4",
+      "field_path": "description_detail",
+      "jp": "高い物理攻撃力を宿し、強力な範囲攻撃を行うよう\nプログラムされたマルチターゲットのボスが現れる。",
+      "source_sha256": "62d144309634102cd4dd4f7f2ef0da2fe6ade09a3d69be1b64d371b6a7e08f89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 4,
+        "category_name": "ガーゴイル・バースト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d4d6c7c1deb9c350ebd49d392631d9f8afbdefb35b6a5fd202b46ab08383f7b",
+      "source_table": "trial_battle_category",
+      "record_key": "category_id=5",
+      "record_group_key": "trial_battle_category|5",
+      "field_path": "description",
+      "jp": "魔業の浮石を従えし鳥像",
+      "source_sha256": "44734f1152356501d21253bc506524a2c10e2c1087a5ffaaa00adcb437de384d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 5,
+        "category_name": "ガーゴイル・マギ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5b28b6ddbd92246f471830049b4270e92ec4aac7d3c6dcee1fd36a057b88d1f0",
+      "source_table": "trial_battle_category",
+      "record_key": "category_id=5",
+      "record_group_key": "trial_battle_category|5",
+      "field_path": "description_detail",
+      "jp": "高い魔法攻撃力を宿し、強力な範囲攻撃を行うよう\nプログラムされたマルチターゲットのボスが現れる。",
+      "source_sha256": "a8b946c0ce7c4f1b9f02197b13b1422a4dd0d3cda064bde440a8c5f4bc75c2e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 5,
+        "category_name": "ガーゴイル・マギ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4d752a733535f8637a4c84fef9b4c2f6848d8322b27ca906968827bf4edf1f1",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=110001",
+      "record_group_key": "trial_battle_mission_data|110001",
+      "field_path": "description",
+      "jp": "ガーゴイル（EASY）をクリアしよう",
+      "source_sha256": "b7be7cdcdd1f5eed374a4e4180bc51593be2e8ab2265d87a097e1cf5fe8bdeab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 110001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb943a035b840a13a3f04aaba2f60826dacf14b9716a4b8d3ef9d95a9e320d3b",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=110002",
+      "record_group_key": "trial_battle_mission_data|110002",
+      "field_path": "description",
+      "jp": "ガーゴイル（NORMAL）をクリアしよう",
+      "source_sha256": "b0a0bfde240ed23909b399521c597478492f4fb6a97c03d087ecec7139abb496",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 110002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0465990fd7907c4f37307a61bba6886f4c737e1b279499a01e4ce33afc386730",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=110003",
+      "record_group_key": "trial_battle_mission_data|110003",
+      "field_path": "description",
+      "jp": "ガーゴイル（HARD）をクリアしよう",
+      "source_sha256": "bcbdffc84e97e2e67e839f2cb78b8bd8270965e3d2f335fabcc4a453a74a507e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 110003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bfbf01209d7fa12079cee4f67416b44b54b7e3b1d260809e7e675a2103e3ba39",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=110004",
+      "record_group_key": "trial_battle_mission_data|110004",
+      "field_path": "description",
+      "jp": "ガーゴイル（VERY HARD）をクリアしよう",
+      "source_sha256": "f0b31020687e30dbb990f639edf4a4d77fbb66e9ba5611966fc41253bb38ce11",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 110004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "409a2eb32cef74376d63ba79036fdc82c723cefcae0fa519061702185cf73054",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=110005",
+      "record_group_key": "trial_battle_mission_data|110005",
+      "field_path": "description",
+      "jp": "ガーゴイル（EXTREME）をクリアしよう",
+      "source_sha256": "6a13539507a0cdc2bdfe150c3193b2d39f86af4570247114f33914d549a93a3d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 110005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f766e7397837a2440b5fc79f3c8053e235eff12e89cfb29dc91a35ed41c6a5bc",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=120001",
+      "record_group_key": "trial_battle_mission_data|120001",
+      "field_path": "description",
+      "jp": "マグスガーゴイル（EASY）をクリアしよう",
+      "source_sha256": "aa93e8f22de0760dc3a0bf92a9f55bc844c26ebd16a5eba9107671b86a329e56",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 120001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8333eb7c273144066e8ff8235d9282be24e7f0e76f1648accd80740e89d56f0c",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=120002",
+      "record_group_key": "trial_battle_mission_data|120002",
+      "field_path": "description",
+      "jp": "マグスガーゴイル（NORMAL）をクリアしよう",
+      "source_sha256": "44731478e540621b8cb2645963ecb71f7c12f21c4b7b083e72858c8dcf1b33fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 120002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8575fd4645d2ef1a603664e854c4f6f6efe93f766eb9be90a9ba5fe6280f4adf",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=120003",
+      "record_group_key": "trial_battle_mission_data|120003",
+      "field_path": "description",
+      "jp": "マグスガーゴイル（HARD）をクリアしよう",
+      "source_sha256": "02978e3d572634918db7eeeb5ae6af3491cac272c25788811d890818f81b4be5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 120003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34d401d0c8f22573f1d47c48dad709fe496488002d1ac7f4ab898b73d773f15a",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=120004",
+      "record_group_key": "trial_battle_mission_data|120004",
+      "field_path": "description",
+      "jp": "マグスガーゴイル（VERY HARD）をクリアしよう",
+      "source_sha256": "03d06e969387aa90429a66dbe271b4097f08117cf659dda932bcf2689cb3cd31",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 120004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d7811ca71fb431952a63c0259aaa2492a1bacab4427297702bcc8ddf8994f78c",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=120005",
+      "record_group_key": "trial_battle_mission_data|120005",
+      "field_path": "description",
+      "jp": "マグスガーゴイル（EXTREME）をクリアしよう",
+      "source_sha256": "16024c81ed3cb183089d8136489a369c746ac14d4843ab8e449ad68763d5d490",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 120005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "72d2ef90e7cc5b8a0e85d27b7574802635578313b7cf9ba572fbb11b3de782ad",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=130001",
+      "record_group_key": "trial_battle_mission_data|130001",
+      "field_path": "description",
+      "jp": "ガードガーゴイル（EASY）をクリアしよう",
+      "source_sha256": "a08f11198cf88f314499b704a70a71efd2c719422f5482da1036d127e151c861",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 130001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4a8ea5ab27f78fa75fcd9418d03a483b2f7fa43a7d571cc8a7469d77c5cce2f",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=130002",
+      "record_group_key": "trial_battle_mission_data|130002",
+      "field_path": "description",
+      "jp": "ガードガーゴイル（NORMAL）をクリアしよう",
+      "source_sha256": "af395f9198aa1ec76fdc92ac8d847291e211dbadc0c0115821606a94f1f21fcd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 130002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9d5d76b99ca24ff498aa840f03167a3172a96d2f356bb007cbdedd034a9d6fb",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=130003",
+      "record_group_key": "trial_battle_mission_data|130003",
+      "field_path": "description",
+      "jp": "ガードガーゴイル（HARD）をクリアしよう",
+      "source_sha256": "5c10c235a93e1f243695c6c9ec2336f565cb7b21f3f716422725ff0f4bcf88bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 130003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e2060d431e49e524728181bee76811d2e937ae617948fad293928af6d0db7f1",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=130004",
+      "record_group_key": "trial_battle_mission_data|130004",
+      "field_path": "description",
+      "jp": "ガードガーゴイル（VERY HARD）をクリアしよう",
+      "source_sha256": "0ba2d7d42f5e4fab0c6849b0b1680768cf27a1485e0f3c6c21dc3be5b0acbb43",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 130004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3123c5fb6b1f1eaffb54dc81952c90e7652431c2b11643d099af30d8859c60c0",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=130005",
+      "record_group_key": "trial_battle_mission_data|130005",
+      "field_path": "description",
+      "jp": "ガードガーゴイル（EXTREME）をクリアしよう",
+      "source_sha256": "33f91b16b92190cb6a58e6728d02e04b043c99a948cdbe3d253b32d5e90ca351",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 130005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc4ca844d2eb6b9405d199f1655a83fa74f2af8367772c4282c7f201b2b53243",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=140001",
+      "record_group_key": "trial_battle_mission_data|140001",
+      "field_path": "description",
+      "jp": "ガーゴイル・バースト（EASY）をクリアしよう",
+      "source_sha256": "336215224a8e1a6cdec8cc99d0c8d4e24a71942e1feef155ec07e5bb5ca710ad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 140001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30c133dbab9417fdd3bd41de18b0efd96beed3e4f4662b9f923152a0bf211492",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=140002",
+      "record_group_key": "trial_battle_mission_data|140002",
+      "field_path": "description",
+      "jp": "ガーゴイル・バースト（NORMAL）をクリアしよう",
+      "source_sha256": "5e141f9a8c4462370c2be70b4f23ecaf83af3515ce442d50f7a2bf221cb5dc04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 140002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d2d168935810d4dbdc151a33b6314fd418c0af062b9c84255926ff4e9f90273",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=140003",
+      "record_group_key": "trial_battle_mission_data|140003",
+      "field_path": "description",
+      "jp": "ガーゴイル・バースト（HARD）をクリアしよう",
+      "source_sha256": "3f7dcf032d2ee4fdf6e7db39da0c50f65d6b97c8938fd0ace4f7b8a66d21e813",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 140003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24764a96df83f71f92846612b29a94bf93237fee00ca4adb45755189604af18f",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=140004",
+      "record_group_key": "trial_battle_mission_data|140004",
+      "field_path": "description",
+      "jp": "ガーゴイル・バースト（VERY HARD）をクリアしよう",
+      "source_sha256": "edbde1080ec9734c570a49e561fa18c530ebaa2cb429ea09515bc90c305a1239",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 140004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d12771250ea445fda1e40f019e9f2f986d41d43353612a79680b8670867e5461",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=140005",
+      "record_group_key": "trial_battle_mission_data|140005",
+      "field_path": "description",
+      "jp": "ガーゴイル・バースト（EXTREME）をクリアしよう",
+      "source_sha256": "5c55a9e65b696a2ea0d6d3c0d7e35b8a1248f7727cfe38147cc59d02e02e40f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 140005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2ca020239fb8ddde6837822ca205aafdb31d46c8eb022d66ec05f9c86ea3814",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=150001",
+      "record_group_key": "trial_battle_mission_data|150001",
+      "field_path": "description",
+      "jp": "ガーゴイル・マギ（EASY）をクリアしよう",
+      "source_sha256": "f32e9f1e5e60c8a79b29b1c96445792c05fc857915f451ee885fa477fbe05953",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 150001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "14cac649ca5ca048a2b8b7ad9b3d7fcf8021aaac3af79b4eb158b4ee02d488f8",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=150002",
+      "record_group_key": "trial_battle_mission_data|150002",
+      "field_path": "description",
+      "jp": "ガーゴイル・マギ（NORMAL）をクリアしよう",
+      "source_sha256": "8849a7d58ed5187272b0153c2d8a733199d077ea6cc316f55988529bd9be1aa5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 150002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d28cb66a6ae05c872e2965227852fcf37c3c8c5fbf2241a9ca6dafb597e7cfde",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=150003",
+      "record_group_key": "trial_battle_mission_data|150003",
+      "field_path": "description",
+      "jp": "ガーゴイル・マギ（HARD）をクリアしよう",
+      "source_sha256": "f5852fe7de1627546a0ef48951bf92b6d8c6f2e40189b518e0df6d26f385e9cd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 150003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c6cd9e6b94a9c2882397b6b528d3bd01f54f17b3f03bdc8727c12a2d7a618a84",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=150004",
+      "record_group_key": "trial_battle_mission_data|150004",
+      "field_path": "description",
+      "jp": "ガーゴイル・マギ（VERY HARD）をクリアしよう",
+      "source_sha256": "c10dd899a4e8d4de42bab726323f9496664c7855f2b455a0ff1d9156640fdf85",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 150004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "498298b1eb3763164a1e2a8522e832a179c981a106fd9e78e17c2781ae4b77a0",
+      "source_table": "trial_battle_mission_data",
+      "record_key": "trial_mission_id=150005",
+      "record_group_key": "trial_battle_mission_data|150005",
+      "field_path": "description",
+      "jp": "ガーゴイル・マギ（EXTREME）をクリアしよう",
+      "source_sha256": "ace14b52006e9a32a49ae11dfc6ffa3c1875c49f7c9bfba0e509dd13d4b970d7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "trial_mission_id": 150005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

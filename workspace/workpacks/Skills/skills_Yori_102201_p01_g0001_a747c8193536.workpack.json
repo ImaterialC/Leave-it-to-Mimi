@@ -1,0 +1,251 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Yori_102201_p01_g0001_a747c8193536",
+  "generation_id": "g0001",
+  "binding_sha256": "a747c81935368671668b09c87a5b9184b7281b725f255f30ac4ad0fa1e293a8e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 102201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "cd6c324eca4d152f0928ec0f0f32784d25a9d0e8a8c69305a9ec1687ca6b705d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1022001",
+      "record_group_key": "skill_data|skill_id=1022001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法中ダメージを与える。",
+      "source_sha256": "d740ad57f40461d07fe8b93995855cd5b6c7511f7f9425918c51a73a087bb580",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1022001,
+        "name": "ライトニングジャベリン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヨリ",
+        "unit_name_en": "Yori",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Lightning Javelin"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a61e653f1736874dce80687bad86ec53f66a6aca0c76fff1b2de8d29e910c62f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1022002",
+      "record_group_key": "skill_data|skill_id=1022002",
+      "field_path": "description",
+      "jp": "自分のＨＰの90％を消費して、自分の魔法攻撃力を大アップする。消費したＨＰ量に応じて、魔法攻撃力のアップ量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。",
+      "source_sha256": "2ba860230b951c2985ccd25256225fbede8cea0a6657e0030e75ce450c1230f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1022002,
+        "name": "オーバーチャージ",
+        "skill_type": 0,
+        "skill_cast_time": 1.25,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヨリ",
+        "unit_name_en": "Yori",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Overcharge"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6336422b681a66f928b124d179cae6177cf0f6d4832c32e8997983f98f45db9f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1022003",
+      "record_group_key": "skill_data|skill_id=1022003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法大ダメージを与える。",
+      "source_sha256": "83469cc41c61c175b5bf646b2d20c607e077e0b7b9145c8b84b3101363e82baf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1022003,
+        "name": "シャドウブラスト",
+        "skill_type": 1,
+        "skill_cast_time": 0.98,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヨリ",
+        "unit_name_en": "Yori",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Shadow Blast"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23186304d858ac8f6f32e9844a7e59c69222d545bf27add3a8f15c4000920d98",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1022011",
+      "record_group_key": "skill_data|skill_id=1022011",
+      "field_path": "name",
+      "jp": "ジャッジメントジャベリン",
+      "source_sha256": "d148c680c782f750527f7f6dcf0fc7c543f996de72efee9f10354372c763013a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1022011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヨリ",
+        "unit_name_en": "Yori",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94385070a858ebd1e877486f72325857b54a93237367d2825deeefe2b7ee4d20",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1022011",
+      "record_group_key": "skill_data|skill_id=1022011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法中ダメージを２回与え、自分がバリア展開中の場合、さらに追加で魔法中ダメージを与える。自分のＨＰ割合が低いほど、ダメージ倍率が最大1.5倍まで増加する。",
+      "source_sha256": "39f3a3aa2ee7400e2c4ab6cb7118407b7c283480266d590f4dd9556820f11460",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1022011,
+        "name": "ジャッジメントジャベリン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヨリ",
+        "unit_name_en": "Yori",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40a1096afc96234e704d48049a3c72910ee822d520686a8de6f8bbd8e57e370d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1022012",
+      "record_group_key": "skill_data|skill_id=1022012",
+      "field_path": "description",
+      "jp": "自分のＨＰの90％を消費して、自分の魔法攻撃力を特大アップ、ＴＰを大回復する。消費したＨＰ量に応じて、魔法攻撃力のアップ量とＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。",
+      "source_sha256": "a1e46119c17de2c63bfa9d6219dfb11b98a82869e8a3068229a729015bf5c36c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1022012,
+        "name": "オーバーチャージ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.25,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヨリ",
+        "unit_name_en": "Yori",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Overcharge+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9bf7a716c299676ed306a34e6d1adf33ea603934ed99b07c941a372c9e94c37a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1022022",
+      "record_group_key": "skill_data|skill_id=1022022",
+      "field_path": "name",
+      "jp": "オーバーチャージ++",
+      "source_sha256": "d49d18c4457dcac47e504f5906732aa7c0428c48ee0dd288a358ce08125f3a9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1022022,
+        "skill_type": 0,
+        "skill_cast_time": 1.25,
+        "unit_name_jp": "ヨリ",
+        "unit_name_en": "Yori",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Overcharge+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3f31a6e9a49b11e36b25deaa531a94ff0f6952dcfc129a9e4ce4bbc0a1c29d3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1022022",
+      "record_group_key": "skill_data|skill_id=1022022",
+      "field_path": "description",
+      "jp": "自分のＨＰの90％を消費して、自分の魔法攻撃力を特大アップし、前方の自分以外の最も近くの味方と自分のＴＰを大回復させる。消費したＨＰ量に応じて、魔法攻撃力のアップ量とＴＰの回復量が最大３倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。",
+      "source_sha256": "7f41a4c086b38a2b315fcb7df6c1655b4cc5fb4cbd1cb3940fc6b0e1dbdca851",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1022022,
+        "name": "オーバーチャージ++",
+        "skill_type": 0,
+        "skill_cast_time": 1.25,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヨリ",
+        "unit_name_en": "Yori",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p36_g0003_3eb49746c080",
+  "generation_id": "g0003",
+  "binding_sha256": "3eb49746c08063cf62dae4abafa91a359b27d8e4ab1fc13470b5831cba65edf6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "29a68ec2e93b18da6c15b2e1f117818684b0ce5ace0f3d2cc05c30bfd764bed2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314003",
+      "record_group_key": "unit_enemy_data|314003",
+      "field_path": "comment",
+      "jp": "眺めているだけで眩暈のするいや～な宿題。\nペンを置いて外に飛び出したくなる衝動を耐え、\nコツコツ進めていくことが攻略のカギ！\n\n・バトル開始後、大量の宿題が降り注ぎ、\n　敵全体に物理中ダメージ。このスキル\n　によるダメージでは、キャラのＴＰが\n　回復しない。\n・バトル中、一定時間が経過するごとに\n　モンスターが押し寄せてくる。",
+      "source_sha256": "d11975ad2e37142fe40589076573844dc7f5969c2171c0c6bba88c6c87232820",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314003,
+        "unit_name": "すごく苦手な宿題"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9c077c6dbaa2beced20e16840ac97d3b3618e37aa6e62e9aec6b78963a9fcd0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314006",
+      "record_group_key": "unit_enemy_data|314006",
+      "field_path": "comment",
+      "jp": "夏休みの間ずっと、目を背けてきた最後の宿題。\nここまで放置してきた後悔が一気に襲い掛かる。\nすべてやり遂げて笑顔で登校できるか！？\n\n・バトル開始後、大量の宿題が降り注ぎ、\n　敵全体に物理中ダメージ。\n・バトル中、一定時間が経過するごとに\n　モンスターが押し寄せてくる。",
+      "source_sha256": "06dfd76dd398c367e6dc9183d77271aa54b451260c7325e2221f7fcb3567c752",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314006,
+        "unit_name": "夏休み最後まで残りし宿題"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e3da9e31a2b1eeb417465a273952e53f8436e404cb930a79f5ffd277de6929b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314101",
+      "record_group_key": "unit_enemy_data|314101",
+      "field_path": "comment",
+      "jp": "【魔法】華のように大海をゆらめき、歌声を奏で\nるウタクラゲの女王。美しく飾られたその姿の内\nには猛毒の体液を隠し持つ。\n\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与える。猛毒状\n　態の敵には追加で最大ＨＰに応じた魔法割合ダ\n　メージを与える。さらに敵全体に毒状態を付与\n　し、既に毒か猛毒状態の敵には猛毒状態を付与\n　する。\n・最も近い敵１キャラに魔法大ダメージを与える。\n・敵全体に魔法小ダメージを与え、毒状態を付与\n　する。敵が猛毒状態の場合、スタンさせる。\n・クイーンウタクラゲの付与する毒および猛毒の\n　ダメージでは、キャラのＴＰが回復しない。",
+      "source_sha256": "b20468fe79f150c45de699c551b931f65923b355f062be980014e9b4c7fbce12",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314101,
+        "unit_name": "クイーンウタクラゲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "439e0eb2a3b4471ebe2194913e2c9db221ef98883691e740c3a2ed821ed6315c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314103",
+      "record_group_key": "unit_enemy_data|314103",
+      "field_path": "comment",
+      "jp": "【魔法】華のように大海をゆらめき、歌声を奏で\nるウタクラゲの女王。美しく飾られたその姿の内\nには猛毒の体液を隠し持つ。\n\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与える。猛毒状\n　態の敵には追加で最大ＨＰに応じた魔法割合ダ\n　メージを与える。さらに敵全体に毒状態を付与\n　し、既に毒か猛毒状態の敵には猛毒状態を付与\n　する。\n・最も近い敵１キャラに魔法大ダメージを与える。\n・敵全体に魔法小ダメージを与え、毒状態を付与\n　する。敵が猛毒状態の場合、スタンさせる。\n・クイーンウタクラゲの付与する毒および猛毒の\n　ダメージでは、キャラのＴＰが回復しない。\n・残り時間が25秒を切ると、さらに攻撃が激し\n　く凶暴になる。",
+      "source_sha256": "f238880d80eae2a07dcfa3049e42331bb22518e3883b4cfb349f76b843593045",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314103,
+        "unit_name": "クイーンウタクラゲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3ba48a62512d65a384ff8430d5bd0fba498288e7b50794260e8a25d22cac41e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314104",
+      "record_group_key": "unit_enemy_data|314104",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】襲い来る無数の魔物たち。その歌\n声は轟然とこだまし舞台を脅かす。ファンの笑顔\nを守るため、少女たちは歌い踊り、そして戦う。\n\n・バトル開始時に、ウタクラゲを３体召喚し\n　敵全体をノックバックさせる。\n・ウタクラゲを１体倒すたびに、残りウタクラゲ\n　数が１減少する。\n　その後、ウタクラゲが再度召喚され、敵全体を\n　ノックバックさせる。\n・ウタクラゲは、残りＨＰが最も高い敵１キャラ\n　に魔法中ダメージを与え、毒状態を付与する。\n・ユニオンバーストは、敵全体にキャラのＨＰに\n　応じた魔法割合ダメージを与える。\n　猛毒状態の敵にはダメージがアップする。\n　さらに敵に毒状態を付与し、既に毒か猛毒状態\n　の敵には猛毒状態を付与する。\n・目の前の敵１キャラに魔法大ダメージを与える。\n・クイーンウタクラゲとウタクラゲの付与する毒\n　および猛毒のダメージでは、キャラのＴＰが回\n　復しない。",
+      "source_sha256": "eec60babddc1256234b69bca3b45c5b86d9da80efa499bdf7e443594f9788cee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314104,
+        "unit_name": "クイーンウタクラゲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bfc496f0d4d667d6812241406d42409750a8ddca116ef5152ae9d12ec8c31afb",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314105",
+      "record_group_key": "unit_enemy_data|314105",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】目の前に現れたのは、過去の\n自分たち。成長の果て、少女たちは過去を越え、\nその一瞬一瞬の輝きを歌声に乗せる。\n\n・カルミナのシャドウを召喚。\n・目の前の敵１キャラに魔法大ダメージを与える。",
+      "source_sha256": "fb2b5cf65370b6eda2f3c805012a4ff06c9ea97fb91b6c7b41af9b52ae897977",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314105,
+        "unit_name": "クイーンウタクラゲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6802c91f1e79ffa5700adb7f86079f83acec031939ffe8d52fc1f4b1336728c6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314106",
+      "record_group_key": "unit_enemy_data|314106",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】優艶なる華は乱れ、内なる魔性\nを解き放つ。劇毒の雨音をメロディーに、\n歌姫は歌う――最期の歌を。\n\n・ユニオンバーストは、敵全体にキャラのＨＰに\n　応じた魔法割合ダメージを与える。\n　猛毒状態の敵にはダメージがアップする。\n　さらに敵に毒状態を付与し、既に毒か猛毒状態\n　の敵には猛毒状態を付与する。\n・目の前の敵１キャラに魔法大ダメージを与える。\n・敵全体に魔法小ダメージを与え、毒状態を付与\n　する。\n　敵が猛毒状態の場合、スタンさせる。\n・クイーンウタクラゲの付与する毒および猛毒の\n　ダメージでは、キャラのＴＰが回復しない。\n・残り時間が25秒を切ると、さらに攻撃が激し\n　く凶暴になる。",
+      "source_sha256": "5f9ad0c174f1b559919805f996d6b199b2c5037adfa889626b662b27b537f909",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314106,
+        "unit_name": "クイーンウタクラゲ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9ba18f17dc3ac22ce0f336062274e17d7370ad235d894259af1fae455b247fb",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314201",
+      "record_group_key": "unit_enemy_data|314201",
+      "field_path": "comment",
+      "jp": "【物理】卑劣なる本性を現したオーエドの怪医。\n研究で手にした究極の肉体で、世界への復讐を\n果たさんとする。\n\n・ユニオンバーストは、敵全体にドクターギグル\n　の物理攻撃力に応じた物理割合ダメージを与え、\n　毒状態にする。\n・デモンフラスコを召喚し敵全体をノックバック\n　させる。\n・デモンフラスコは、一定時間経過するとドク\n　ターギグルの物理攻撃力を中アップさせ、ＴＰ\n　を特大回復させたあと、消滅する。ただしデモ\n　ンフラスコのＨＰが一定値以下になった場合は、\n　敵全体の物理攻撃力と魔法攻撃力を特大アップ\n　させ、ＴＰを特大回復させたあと、消滅する。\n　またその時に、次にドクターギグルが召喚する\n　デモンフラスコが１段階強化される。\n・物理攻撃力、魔法攻撃力いずれかで、攻撃力が\n　最も高い敵１キャラに物理小ダメージを与え、\n　さらに行動速度を中ダウンさせる。このスキル\n　の状態異常はダメージを無効化しても付与され\n　る。",
+      "source_sha256": "29c22f13b42abcf77c6f9fc6bf565224c6b259c171422efad555ec48670c02dd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314201,
+        "unit_name": "ドクターギグル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec81ad403160c220fe80a745486e2b7600d8f9c8361d5bda2b349cfa1026bd6f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314203",
+      "record_group_key": "unit_enemy_data|314203",
+      "field_path": "comment",
+      "jp": "【物理】卑劣なる本性を現したオーエドの怪医。\n研究で手にした究極の肉体で、世界への復讐を\n果たさんとする。\n\n・ユニオンバーストは、敵全体にドクターギグル\n　の物理攻撃力に応じた物理割合ダメージを与え、\n　毒状態にする。\n・デモンフラスコを召喚し敵全体をノックバック\n　させる。\n・デモンフラスコは、一定時間経過するとドク\n　ターギグルの物理攻撃力を特大アップさせ、Ｔ\n　Ｐを特大回復させたあと、消滅する。ただしデ\n　モンフラスコのＨＰが一定値以下になった場合\n　は、敵全体の物理攻撃力と魔法攻撃力を特大\n　アップさせ、ＴＰを特大回復させたあと、消滅\n　する。またその時に、次にドクターギグルが召\n　喚するデモンフラスコが１段階強化される。\n・物理攻撃力、魔法攻撃力いずれかで、攻撃力が\n　最も高い敵１キャラに物理小ダメージを与え、\n　さらに行動速度を中ダウンさせる。このスキル\n　の状態異常はダメージを無効化しても付与され\n　る。\n・ドクターギグル自身のＨＰが30％を切ると、\n　さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "d1d12a07bab4db90e11090246f2ef649d48b2cc758e3698be3766fb822f18dfe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314203,
+        "unit_name": "ドクターギグル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c386b6d193d0754d7d60a94172d080beb00492ca3c93a97728da58c1325f9eb9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314204",
+      "record_group_key": "unit_enemy_data|314204",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】幻薬により見せられるは己の虚像。\n眼前に立ち塞がる邪道の具現を、誠なる医道を\n以って打ち崩せ。\n\n・ミツキとユキのシャドウと魔物を召喚。\n・目の前の敵１キャラに物理中ダメージを与える。",
+      "source_sha256": "cb02fa917829afe77602868ba13573df4b4493ccea331b0c801a94b64dacdba6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314204,
+        "unit_name": "ドクターギグル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9aef6fdc704a0435f01d162e1e1a193aae7c36fea2dab91e08c3f8ef1e8c508",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314205",
+      "record_group_key": "unit_enemy_data|314205",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】魔腕から放たれる妖光が地を駆け\nる。その魔性に呑まれし実験体たちは、我を忘れ\nて猛り狂う。\n\n・魔物を召喚し、敵全体をノックバックさせる。\n・召喚された魔物を１体倒すたびに、\n　残りターゲット数が１減少する。\n　その後、魔物が再度召喚され、敵全体をノック\n　バックさせる。\n・ドクターギグルを除く味方全体の物理防御力と\n　魔法防御力を特大アップ。\n　ドクターギグルのＨＰが、バトル開始から\n　2000以上と4000以上減少すると、ド\n　クターギグルの姿が変化し、このスキルの効果\n　がダウン。",
+      "source_sha256": "1f7efab07073361249cb8aeb1d40e3d07ccb73d7ee863fc603b991169eac60f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314205,
+        "unit_name": "ドクターギグル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16fd09b793c1f380d05fc649dc25add1f2e6c6bbb86a2e014873c084bfa8dba7",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314206",
+      "record_group_key": "unit_enemy_data|314206",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】肉体の進化は極限へと昇華する。\n進化の果て、野望の果て、この魔腕で世界を掴ま\nんと、怪医の激憤が轟く。\n\n・ユニオンバーストは、敵全体にドクターギグル\n　の物理攻撃力に応じた物理割合ダメージを与え、\n　毒状態にする。\n・デモンフラスコを召喚し敵全体をノックバック\n　させる。\n・デモンフラスコは、一定時間経過すると\n　ドクターギグルの物理攻撃力と物理防御力と魔\n　法防御力を特大アップさせ、ＴＰを特大回復さ\n　せたあと、消滅する。\n　ただしデモンフラスコのＨＰが一定値以下に\n　なった場合は、パーティ全体の物理攻撃力と魔\n　法攻撃力をバトル終了まで中アップさせ、\n　ＴＰを特大回復させたあと、消滅する。\n　またその時に、次にドクターギグルが召喚する\n　デモンフラスコが1段階強化される。\n・物理攻撃力、魔法攻撃力いずれかで、攻撃力が\n　最も高い敵１キャラに物理特大ダメージを与え、\n　さらに行動速度を中ダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・ドクターギグル自身のＨＰが30％を切ると、\n　さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "f8afb65a0bb05ff9a29d4e395477ca9f7b2a3e25a652befadbb45cd1ae332af4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314206,
+        "unit_name": "ドクターギグル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29bf290065e6b37ebcf28ce08a19b601293fe4aa6cebd91aa65879aa8e17bbb8",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314301",
+      "record_group_key": "unit_enemy_data|314301",
+      "field_path": "comment",
+      "jp": "【物理】独り心細いなか、金儲けの道具にされ\n悲哀の感情が暴走し、真の力を解き放った魔犬。\nその暴走は全てを押し潰すまで止まらない。\n\n・ユニオンバーストは、敵全体のバリアを解除し、\n　物理大ダメージを与える。さらに自身の物理攻\n　撃力を小アップさせる。\n・目の前の敵１キャラに物理小ダメージを与える。\n・最も近い３キャラの物理/魔法攻撃力を大ダウ\n　ンさせ、さらにバトル終了まで物理防御力を大\n　ダウンさせる。\n・自身の物理攻撃力を小アップさせる。",
+      "source_sha256": "8ad8612fc460948a7f52cf0ce810adf444e597b6cf83b799e7981f46ff9f8584",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314301,
+        "unit_name": "哀暴のわたあめちゃん"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9ee8b179385f6dcf7327836be4f5939b297b489480f2ba1463bdfb596dbf1b5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314303",
+      "record_group_key": "unit_enemy_data|314303",
+      "field_path": "comment",
+      "jp": "【物理】独り心細いなか、金儲けの道具にされ\n悲哀の感情が暴走し、真の力を解き放った魔犬。\nその暴走は全てを押し潰すまで止まらない。\n\n・ユニオンバーストは、敵全体のバリアを解除し、\n　物理中ダメージを与える。さらに自身の物理攻\n　撃力を小アップさせる。この攻撃は物理攻撃力\n　アップ・ダウン効果の影響を受けやすい。\n・目の前の敵１キャラに物理中ダメージを与える。\n　この攻撃は物理攻撃力アップ・ダウン効果の\n　影響を受けやすい。\n・最も近い３キャラの物理/魔法攻撃力を大ダウ\n　ンさせ、さらにバトル終了まで物理防御力を大\n　ダウンさせる。\n・自身の物理攻撃力を中アップさせる。\n・残り時間が30秒を切ると、敵全体の物理防御\n　力を大ダウン、自身の物理/魔法防御力を大\n　アップさせ、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "b0aab1034de7fed1a9a05b69df58bb1435126e1c9f685f496f0211bffa7bfa20",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314303,
+        "unit_name": "哀暴のわたあめちゃん"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6bbe2d3b6877db4eabdd8a3ebc9187e8ce20b26184db264b50ea60332f98e508",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314304",
+      "record_group_key": "unit_enemy_data|314304",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】異界から迷い込んだ霊が写し鏡\nの如く皆に化け立ちはだかる。見事勝利をおさ\nめ世界を救えるか、ハロウィンセイバーズ。\n\n・ユニオンバーストは、敵全体のバリアを解除し、\n　物理大ダメージを与える。さらに自身の物理攻\n　撃力を小アップさせる。この攻撃は物理攻撃力\n　アップ・ダウン効果の影響を受けやすい。\n・目の前の敵１キャラに物理中ダメージを与える。",
+      "source_sha256": "5253a25f2440658b3549cfaa3e1b7f8da33b154eb038ed87fd2c8790bbcd2bda",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314304,
+        "unit_name": "哀暴のわたあめちゃん"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ba624ee77c9026eda80b5bca559778463eefcef5c1244bd21df833bc3f8ec18",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=314305",
+      "record_group_key": "unit_enemy_data|314305",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】暴走から一転、球体のように丸\nまってあらゆる攻撃を遮断する。全力を賭した\n一撃も、この姿の前では一撫でに等しいだろう。\n\n・バトル開始時、自身の物理/魔法防御力を極大\n　アップさせる。\n・バトル中、哀暴のわたあめちゃんは行動しない。",
+      "source_sha256": "aa80ff0cc67ab70b3a68f17a9eb331e25a28dc862184fea6278f4312647773cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 314305,
+        "unit_name": "哀暴のわたあめちゃん"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p07_g0003_4e3d63c54788",
+  "generation_id": "g0003",
+  "binding_sha256": "4e3d63c547884007544efeeb19eb2fca85b2bdb9d40c036caccd11d02ba25661",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "7999a0b61eb797ad00c72c8f7cb0e53403726965e2e2e290fbbaaed6193a4229",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300202",
+      "record_group_key": "unit_enemy_data|300202",
+      "field_path": "comment",
+      "jp": "【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に継続ダメージ量アップ（必中）\n・行動パターン変化\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に毒（必中）\n【スキル２】\n・自身に物理／魔法無効バリア\n・レサトガードの数が多いほど：効果量アップ\n【スキル３】\n・前から敵１体に物理ダメージ\n【スキル４】\n・レサトガードを１体召喚\n・自身に挑発\n【召喚体特殊効果】\n・死亡時：レサトパルトに魔法割合ダメージ\n・死亡時：レサトパルトに物理攻撃力ダウン\n【レサトガードが３体揃った時発動】\n・敵全体にバリア解除（飛行効果無視）\n・敵全体に魔法割合ダメージ（飛行効果無視）\n・敵全体にスタン（飛行効果無視・必中）",
+      "source_sha256": "684eab8bdd03c68163bc2e6d7b1642f6b7ac059df127f9cc1730f840567fcd5c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300202,
+        "unit_name": "レサトパルト",
+        "sibling_en": {
+          "unit_name": "Lesathapult"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a52caff5ffa3d34ad6d63c747365feaa59f43c0bf78b501702f620013aadf57d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300203",
+      "record_group_key": "unit_enemy_data|300203",
+      "field_path": "comment",
+      "jp": "【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に継続ダメージ量アップ（必中）\n・行動パターン変化\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に毒（必中）\n【スキル２】\n・自身に物理／魔法無効バリア\n・レサトガードの数が多いほど：効果量アップ\n【スキル３】\n・前から敵１体に物理ダメージ\n【スキル４】\n・レサトガードを１体召喚\n・自身に挑発\n【召喚体特殊効果】\n・死亡時：レサトパルトに魔法割合ダメージ\n・死亡時：レサトパルトに物理攻撃力ダウン\n・行動不能状態：自身の行動不能状態を解除し、\n　自身に魔法割合ダメージ\n【召喚体スキル１】\n・敵全体に魔法割合ダメージ\n・敵全体に継続ＴＰダウン（必中）\n・敵全体に重複可能の行動速度ダウン（必中）\n【召喚体スキル２】\n・レサトパルトに物理／魔法防御力アップ\n【レサトガードが３体揃った時発動】\n・敵全体にバリア解除（飛行効果無視）\n・敵全体に魔法割合ダメージ（飛行効果無視）\n・敵全体にスタン（飛行効果無視・必中）",
+      "source_sha256": "4c20f3282b360b8fa347dfc702b4ffce44ced780964270ab718e1a61f7f9b276",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300203,
+        "unit_name": "レサトパルト",
+        "sibling_en": {
+          "unit_name": "Lesathapult"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "431dda16204d027cb8c3504f6a36293a9486b0a90ceb302d1098ee04b17ebeef",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300300",
+      "record_group_key": "unit_enemy_data|300300",
+      "field_path": "comment",
+      "jp": "【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・ＴＰ増加不可無視\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ\n・対象が行動不能状態：魔法追加ダメージ\n・対象が行動不能状態：ＴＰダウン\n【スキル１】\n・前方範囲に魔法割合ダメージ\n【スキル２】\n・残りＨＰ割合が最も低い敵１体に束縛\n　（挑発／召喚体無視）\n・対象のＨＰ60％未満：対象周囲に束縛",
+      "source_sha256": "a89145f377a254de2de82fa7aa2a682fa7b63701705f633694f5982970e0a388",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300300,
+        "unit_name": "メサルティム",
+        "sibling_en": {
+          "unit_name": "Mesarthim"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25503d272c837cca73dfbc2aa643e6e216fdc778ff946ab16ff6780d95cc2833",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300301",
+      "record_group_key": "unit_enemy_data|300301",
+      "field_path": "comment",
+      "jp": "【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・ＴＰ増加不可無視\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ\n・対象が行動不能状態：魔法追加ダメージ\n・対象が行動不能状態：ＴＰダウン\n【スキル１】\n・前方範囲に魔法割合ダメージ\n【スキル２】\n・残りＨＰ割合が最も低い敵１体に束縛\n　（挑発／召喚体無視）\n・対象のＨＰ60％未満：対象周囲に束縛\n【スキル３】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ\n・敵全体に束縛\n・対象のＨＰ60％未満：束縛時間アップ",
+      "source_sha256": "113f3fa4f43de24ad3e0838d85fb4d56a5ee235caed0657625fb2d94df289123",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300301,
+        "unit_name": "メサルティム",
+        "sibling_en": {
+          "unit_name": "Mesarthim"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a718c5a3eac7adeed50c1ae289c902f9fa997198d1fee54258a5ead0c2475b9b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300302",
+      "record_group_key": "unit_enemy_data|300302",
+      "field_path": "comment",
+      "jp": "【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n・ＴＰ増加不可無視\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ\n・対象が行動不能状態：魔法追加ダメージ\n・対象が行動不能状態：ＴＰダウン\n【スキル１】\n・前方範囲に魔法割合ダメージ\n【スキル２】\n・残りＨＰ割合が最も低い敵１体に束縛\n　（挑発／召喚体無視）\n・対象のＨＰ70％未満：対象周囲に束縛\n【スキル３】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ\n・敵全体に束縛\n・対象のＨＰ70％未満：束縛時間アップ\n【スキル４】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ \n・敵全体にＨＰ回復量ダウン（必中）\n・敵全体にＨＰ吸収ダウン（必中）\n・敵全体に物理／魔法クリダメダウン（必中） ",
+      "source_sha256": "12ae839251704a99fdd077d17a404bf56592f52a53f7ebab998acd7288c6b779",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300302,
+        "unit_name": "メサルティム",
+        "sibling_en": {
+          "unit_name": "Mesarthim"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ca2c12675cecbdbf3463a49130669d5ceb3655c3b1200bcc055b5f7d87da768",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300401",
+      "record_group_key": "unit_enemy_data|300401",
+      "field_path": "comment",
+      "jp": "【魔法】邪教の秘術を極めし、山羊座の魔星獣。\n膨大な魔力を自在に操り、全ての自由を剥奪する。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・物理攻撃をする敵全体に物理攻撃力ダウン\n・魔法攻撃をする敵全体に魔法攻撃力ダウン\n・敵全体に魔法防御力ダウン解除\n・敵全体に魔法防御力ダウン\n【スキル１】\n・前から敵１体に魔法割合ダメージ\n・前から敵１体にＵＢ封印（必中）\n・敵全体に魔法割合ダメージ\n【スキル２】\n・前から敵１体に魔法ダメージ\n・前から敵１体にＴＰダウン（必中）\n・自身にＴＰ回復",
+      "source_sha256": "15c844081c41ccde0a7b8d86fbd34661172fc04e5f7760438644eca95e48af3f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300401,
+        "unit_name": "アルゲティ",
+        "sibling_en": {
+          "unit_name": "Algedi"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "222423296fedadd331386592c2ab2d91ffccf21011bd4994e13862aeecd88ef9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300402",
+      "record_group_key": "unit_enemy_data|300402",
+      "field_path": "comment",
+      "jp": "【魔法】邪教の秘術を極めし、山羊座の魔星獣。\n膨大な魔力を自在に操り、全ての自由を剥奪する。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・物理攻撃をする敵全体に物理攻撃力ダウン\n・魔法攻撃をする敵全体に魔法攻撃力ダウン\n・敵全体に魔法防御力ダウン解除\n・敵全体に魔法防御力ダウン\n【スキル１】\n・前から敵１体に魔法割合ダメージ\n・前から敵１体にＵＢ封印（必中）\n・敵全体に魔法割合ダメージ\n【スキル２】\n・前から敵１体に魔法ダメージ\n・前から敵１体にＴＰダウン（必中）\n・自身にＴＰ回復\n【スキル３】\n・敵全体に魔法ダメージ\n・敵全体に沈黙",
+      "source_sha256": "168b841b21e4067b6e22e2b19e0fbd75c41ad7550383c868a63b99545e74f2bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300402,
+        "unit_name": "アルゲティ",
+        "sibling_en": {
+          "unit_name": "Algedi"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f7d9acd2b4e7b16fab941a71282ae49e556b852c7780df674ed909f1e59ac2d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300404",
+      "record_group_key": "unit_enemy_data|300404",
+      "field_path": "comment",
+      "jp": "【魔法】邪教の秘術を極めし、山羊座の魔星獣。\n膨大な魔力を自在に操り、全ての自由を剥奪する。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・物理攻撃をする敵全体に物理攻撃力ダウン\n・魔法攻撃をする敵全体に魔法攻撃力ダウン\n・敵全体に魔法防御力ダウン解除\n・敵全体に魔法防御力ダウン\n・敵全体にＴＰ上昇ダウン\n【スキル１】\n・前から敵１体に魔法割合ダメージ\n・前から敵１体にＵＢ封印（必中）\n・敵全体に魔法割合ダメージ\n【スキル２】\n・前から敵１体に魔法ダメージ\n・前から敵１体にＴＰダウン（必中）\n・自身にＴＰ回復\n【スキル３】\n・敵全体に魔法ダメージ\n・敵全体に沈黙",
+      "source_sha256": "10a1fcbafd5d2f0dd02f32c10fe45685e0547406d5115bbc3ed2fa5e6093f8b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300404,
+        "unit_name": "アルゲティ",
+        "sibling_en": {
+          "unit_name": "Algedi"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "39d6504cd12de15940b92c0037e63c291a69c8a845c2c4f0bcd58b04f80a1577",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300602",
+      "record_group_key": "unit_enemy_data|300602",
+      "field_path": "comment",
+      "jp": "【物理】特異な力で変質したクリーパー。\n無数のトゲを持つ蔓を巻き付け、動きを奪う。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・前から敵２体に物理ダメージ（召喚体無視）\n・前から敵２体に束縛（召喚体無視・必中）\n・前から敵２体にＴＰダウン（召喚体無視・必\n　中）\n・前から敵２体に最大ＨＰダウン（召喚体無視・\n　必中）\n【スキル１】\n・前から敵３体に物理防御力ダウン（召喚体無\n　視）\n・前から敵３体に毒（召喚体無視）",
+      "source_sha256": "879352209a9e69674bcaee1d3a7264d3c3974d4ea9ebee14db1231d78b93bbeb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300602,
+        "unit_name": "ニードルクリーパー",
+        "sibling_en": {
+          "unit_name": "Needle Creeper"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1e600fd2ce044575ec3132a5e9f290a4fece22af744b8c4d4f420d76efdd183",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300603",
+      "record_group_key": "unit_enemy_data|300603",
+      "field_path": "comment",
+      "jp": "【物理】特異な力で変質したクリーパー。\n無数のトゲを持つ蔓を巻き付け、動きを奪う。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・前から敵２体に物理ダメージ（召喚体無視）\n・前から敵２体に束縛（召喚体無視・必中）\n・前から敵２体にＴＰダウン（召喚体無視・必\n　中）\n・前から敵２体に最大ＨＰダウン（召喚体無視・\n　必中）\n【スキル１】\n・前から敵３体に物理防御力ダウン（召喚体無\n　視）\n・前から敵３体に毒（召喚体無視）\n・前から敵３体に物理／魔法クリダメダウン（召\n　喚体無視）",
+      "source_sha256": "3f88720c0d70c9e9c76d35f0b0ba45fd5e095a75776319c01020c2a39a47841d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300603,
+        "unit_name": "ニードルクリーパー",
+        "sibling_en": {
+          "unit_name": "Needle Creeper"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bcd582cf3cc854d87a990fa550d301fc669bfde0f794c78b24ded8f595fb238d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300604",
+      "record_group_key": "unit_enemy_data|300604",
+      "field_path": "comment",
+      "jp": "【物理】広大な砂海に棲む巨大な\n食人植物の魔物。凶悪なトゲの蔓\nで動きを封じ、冒険者を捕食する。\n\n・ユニオンバーストは、前から２\n　キャラに物理中ダメージを与え、\n　拘束状態にする。\n\n・前から３キャラの敵の物理防御\n　力を下げ、毒状態にする。",
+      "source_sha256": "b86d457fce3abed071717dbc3e98517799c28de67f5dc9a1c704cd648a5f28d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300604,
+        "unit_name": "サンドクリーパー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9526c4b9690ddaac50ccf67c4ef8d19032c6d3a20e66da3f274ca39a351b571",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300605",
+      "record_group_key": "unit_enemy_data|300605",
+      "field_path": "comment",
+      "jp": "【物理】特異な力で変質したクリーパー。\n無数のトゲを持つ蔓を巻き付け、動きを奪う。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・ニードルクリーパーから受けるすべてのダメー\n　ジで発生する、パーティキャラのＴＰ回復量を\n　中ダウンさせる。\n・ユニオンバーストは、最も近い２キャラに物理\n　中ダメージを与える。\n　さらに拘束状態を付与し、ＴＰを大ダウン。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・最も近い３キャラの物理防御力を中ダウンし、\n　毒状態を付与する。\n　このスキルにより付与された毒のダメージでは、\n　ＴＰが回復しない。",
+      "source_sha256": "4cabf7d4366daed0da4d2383f44eda0ff2e3564cd800c38d5a012603643d4730",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300605,
+        "unit_name": "ニードルクリーパー",
+        "sibling_en": {
+          "unit_name": "Needle Creeper"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a55e5500779fcd24e9c7c79ada979fba1dc8844287dd8cdde66eb63ebabb87e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=300606",
+      "record_group_key": "unit_enemy_data|300606",
+      "field_path": "comment",
+      "jp": "【物理】特異な力で変質したクリーパー。\n無数のトゲを持つ蔓を巻き付け、動きを奪う。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前から敵２体に物理ダメージ\n・前から敵２体に拘束（必中）\n・前から敵２体にＴＰダウン（必中）\n【スキル１】\n・前から敵３体に物理防御力ダウン\n・前から敵３体に毒（ＴＰ回復不可）\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "56e4f7903edfc86ed3d6d870c19ba07e557ccc20f5194d6b5f0d6234915179d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 300606,
+        "unit_name": "ニードルクリーパー",
+        "sibling_en": {
+          "unit_name": "Needle Creeper"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

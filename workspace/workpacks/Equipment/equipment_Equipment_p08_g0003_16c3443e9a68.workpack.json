@@ -1,0 +1,951 @@
+{
+  "schema_version": 4,
+  "workpack_id": "equipment_Equipment_p08_g0003_16c3443e9a68",
+  "generation_id": "g0003",
+  "binding_sha256": "16c3443e9a68e85d267907b76681f069759d5def53985afb7deb85474a940bf0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Equipment",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d32fffd9b74d56bbbc39bb4013844467016e006c203bb819c6d9c0425a13f05a",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108374",
+      "record_group_key": "equipment_data|108374",
+      "field_path": "equipment_name",
+      "jp": "カースドデモンズローブ",
+      "source_sha256": "d9b9c448fa6405c8db79c0ce93f0ccf44f68823a9836f3dcff9d6eefe316ef3c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108374
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76e110f899ebcf116a6476c958a927644df7f98fc92e2b628055c9f70adb37a9",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108374",
+      "record_group_key": "equipment_data|108374",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\nローブ。こちらの世界では解析不能\nな製法で作られており、装備したが\n最後、永遠に魔力を放ち続ける。",
+      "source_sha256": "25dcb230ff50c6a99932feed54a4e27011969f900cb205a03da64480aab0aa7e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108374,
+        "equipment_name": "カースドデモンズローブ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "529b80fc3c92e5ba59c3cc14b2687f10cf31eb51f7bd64769cdf5efeec3feb8e",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108401",
+      "record_group_key": "equipment_data|108401",
+      "field_path": "equipment_name",
+      "jp": "重円奏ホプロンシンバル",
+      "source_sha256": "9ef22c95536ba5dd8f17026b11ac6b0e5f70810ae7f89c4880832904e9933770",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fab8957afcc6da2f6be6b34ae879f004f08a9425578021c4d2a254204c6140cb",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108401",
+      "record_group_key": "equipment_data|108401",
+      "field_path": "description",
+      "jp": "高名な演奏家でもあった戦士愛用の\n円盾。攻撃を受け止めるたびに鳴り\n響く壮麗な音色が装備者を鼓舞し、\nその秘めたる力を解放させる。",
+      "source_sha256": "7ba513c99c75cc2f5593b41e1138794302e97f02d4a769e7de8582a09439742d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108401,
+        "equipment_name": "重円奏ホプロンシンバル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30652d6f553ffe235953e019372e5cba9ff943d2365fef39a5eb3d0f44da7556",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108403",
+      "record_group_key": "equipment_data|108403",
+      "field_path": "equipment_name",
+      "jp": "ブルーローズシールド",
+      "source_sha256": "65bee7ab2e6e0ee0c951bce53ffc7d98a027a5341fb8438dd6b6825beaf89376",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f36b3ad5e10bf6ec9f62f8901b16f4deebef810025866bfce6ea92c058daa50f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108403",
+      "record_group_key": "equipment_data|108403",
+      "field_path": "description",
+      "jp": "ある帝国の神話に魅入られた職人が\n神器を再現すべく作成した不壊の\n大盾。青薔薇の紋章が示す通り奇跡\nの如き硬度であらゆる攻撃を弾く。",
+      "source_sha256": "ed5475f9924d9254bac519d28df996a787b68160d9b7a110cee0f3b2a4e23490",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108403,
+        "equipment_name": "ブルーローズシールド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "77ced0c4a05b2e7231d69d5738ce7bfc46586c1618e667f6833ae2faa0149079",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108431",
+      "record_group_key": "equipment_data|108431",
+      "field_path": "equipment_name",
+      "jp": "舞奉奏アルパンプス",
+      "source_sha256": "b953dfb311be77f7037d3c3e0d6f1a4c887101f44625d4ddd42522e1cedd086b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108431
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5990b75629b2bc0a43d07cebdaf64fe3a5b8cd31f908a5aaf5a8b5fd57a6f98a",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108431",
+      "record_group_key": "equipment_data|108431",
+      "field_path": "description",
+      "jp": "神々に剣舞を奉納する戦士のために\n作られた踵の高い靴。動く度に弦が\n鳴り響くことで勇猛な音色を奏で、\n装備者の戦意を高揚させるという。",
+      "source_sha256": "dc7a4ac4ac1a2e53583bc7155d259a86b20b80ecc84a86e67dbd0de383effd05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108431,
+        "equipment_name": "舞奉奏アルパンプス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f569bad475fd6e9da3eb6675ee337b0c518b533bcd26a2d7f2fce25727a8451",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108434",
+      "record_group_key": "equipment_data|108434",
+      "field_path": "equipment_name",
+      "jp": "ディアブロスカルペ",
+      "source_sha256": "f9dcb34d2591ceeffee47caa9d3310b470cd8a3b0e2915e709278461e552a310",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108434
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f97cf8f822448fd0298f58677b89302ab9b61b63828e559163afb79e14a493c1",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108434",
+      "record_group_key": "equipment_data|108434",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n具足。こちらの世界では再現不能な\nほど精密に作られており装備者の\n制御を超える脚力を与えてしまう。",
+      "source_sha256": "20d05a1ca115f14066c3e1f8c3195e49aceedd318702e65dbef206af078f455c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108434,
+        "equipment_name": "ディアブロスカルペ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f867196dfe2e8201d3463548874b5d59172cd1cff9fdb03108e7c11cb5840a3",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108462",
+      "record_group_key": "equipment_data|108462",
+      "field_path": "equipment_name",
+      "jp": "オアシスアハルディア",
+      "source_sha256": "00d385b0bd17c01f57735216d8130ec028da3f646740a3940cc2b796c489100c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108462
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04244c7f8e95704c48f4f8bdc58beac15f517682c1f477a79c5bb466c4332691",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108462",
+      "record_group_key": "equipment_data|108462",
+      "field_path": "description",
+      "jp": "砂漠の遺都で発見された幻の靴。\n失われた技術で作られており靴底に\n刻まれた文様が地脈の力を集めて、\n装備者に膨大な魔力を与える。",
+      "source_sha256": "8e8a47e1c29bda4d63b1fb4247c7e14b71cd3a11ce167379926bbc8e3f239bbe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108462,
+        "equipment_name": "オアシスアハルディア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ac02dce29791206c499f1e13d2cb8398c793795d18289886d8f55aab5ba0a0c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108492",
+      "record_group_key": "equipment_data|108492",
+      "field_path": "equipment_name",
+      "jp": "デザートウィンドターバン",
+      "source_sha256": "a98eec3349c0d24b09feae245976c66d1d54aa5bd4a70f0b6ae7030b15201ff8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108492
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e89721d42680bf1a6c509ef562dc12a62ccef8fb18abc219a29cf4034792f233",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108492",
+      "record_group_key": "equipment_data|108492",
+      "field_path": "description",
+      "jp": "砂漠の遺都で発見された幻の巻布。\n失われた技術で作られており大気中\nに漂う自然のエネルギーを集積し、\n装備者の生命力へと変換する。",
+      "source_sha256": "4c7e80c099569425e9df120e53802196ca09d27b17003515c79573b0e127b70f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108492,
+        "equipment_name": "デザートウィンドターバン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "922159be5b37c5513427ef47eec7fd49fee63a23a13714adc6b70d98a11eba69",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108494",
+      "record_group_key": "equipment_data|108494",
+      "field_path": "equipment_name",
+      "jp": "バリアントデモンズホーン",
+      "source_sha256": "65b43b177c384376a54527a458eb477e30453daf469f34e645e456e5a6d9511e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108494
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a631286edb9b8d2563cf18bf941f0ae69487cda3d929313b84a4ef216872021",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108494",
+      "record_group_key": "equipment_data|108494",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n額冠。こちらの世界では存在しない\n生物の素材を使用しており装備者は\n内なる獣性を引き出されてしまう。",
+      "source_sha256": "0743324916000e28fdc29c58c3ce55c6abc411e698ad9896b7e210f73b298541",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108494,
+        "equipment_name": "バリアントデモンズホーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e0cf27faaba590c243d506cf2e7425f45bbfb61bd7f12bd64da4d4c4a372335",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108521",
+      "record_group_key": "equipment_data|108521",
+      "field_path": "equipment_name",
+      "jp": "魔奏帽タンバリンキャスケット",
+      "source_sha256": "b6d09813aac99e5193f2aa591e250412ed70bf4bd9737c031ac214a570749a0f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108521
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3367f045b875886cc7164663ba3de9e94d729b38cc00394ad6de0dc7c71093f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108521",
+      "record_group_key": "equipment_data|108521",
+      "field_path": "description",
+      "jp": "数百年に渡り受け継がれ奏でられ続\nけたタンバリンから作られた帽子。\n叩かれる度に防御力と共に装着者の\nボルテージと魔力も高まってゆく。",
+      "source_sha256": "778bcb9eb273f12fb7aa1336f8922b731392703cbed999e400b116a5c1420755",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108521,
+        "equipment_name": "魔奏帽タンバリンキャスケット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "345d4dcca470f48efcac85ad1dffc81734434b5b50f39b97ee9fa2ab862e0b5e",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108523",
+      "record_group_key": "equipment_data|108523",
+      "field_path": "equipment_name",
+      "jp": "薔薇術士の魔宴帽",
+      "source_sha256": "c75d75b5c0b9542a71eedefb090a825e921241e1cbec244593e711bec743e674",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108523
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6580bef89f60d97858cafc2bb3109ffe8f8e34a67a86ab94cc38935ff08715c9",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108523",
+      "record_group_key": "equipment_data|108523",
+      "field_path": "description",
+      "jp": "ある帝国の神話に魅入られた職人が\n神器を再現すべく作成した魔装の\n帽子。波打つ花弁の如きブリムが\n装備者を護り集中力を研ぎ澄ます。",
+      "source_sha256": "75993912eea9707b9a82140630e6ee9b6df983fada8ebdaff0e8b7f4e9499ccb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108523,
+        "equipment_name": "薔薇術士の魔宴帽"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66a46b8dd887d48adf3c713d2fd2412071182d5f263b130db4a589122286cc1a",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108524",
+      "record_group_key": "equipment_data|108524",
+      "field_path": "equipment_name",
+      "jp": "エンヴィデモンズホーン",
+      "source_sha256": "5d42bbc4d780622172445f000d23c15bfbf60c0bed332b15cceff9d567c3eab4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108524
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c530b84a509e7a77d85a9be9b304aa5a490673f7ca98b8627552c0f42f9d5e8",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108524",
+      "record_group_key": "equipment_data|108524",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n帽子。こちらの世界で未発見の術式\nが組み込まれており装備者の魔力を\n限界を超えるまで高めてしまう。",
+      "source_sha256": "160f9cfbf497000b1e961237258c898358b657663c2f96e33c50be4dc37f11db",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108524,
+        "equipment_name": "エンヴィデモンズホーン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23695456b93a082ff2ea4c6e75c9c0115514eb8cf9ad3b92e5a51f4ddb28c397",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108551",
+      "record_group_key": "equipment_data|108551",
+      "field_path": "equipment_name",
+      "jp": "アイスピラーリング",
+      "source_sha256": "01416c380f599985ec8816f136c3474b663d0e17a7082fda503fb123dd069b6b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108551
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bcfdf24c3d1a116453ae5292842e31d0007162662e8eb89fa555ee6565e6cbad",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108551",
+      "record_group_key": "equipment_data|108551",
+      "field_path": "description",
+      "jp": "大雪原の最奥に佇む氷狼の顎と呼ば\nれる大洞窟の入り口にできた氷柱か\nら生成された指輪。猛々しい狼の如\nき攻撃衝動を呼び覚ます。",
+      "source_sha256": "5ffa3fe0115469a9aef6aab094ac5e951c9d7f0f0ba90588b1f55f47cc8ac61e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108551,
+        "equipment_name": "アイスピラーリング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "999695ec5b208dccefd61a01e47377091b889fed1e2cc74b0d03eedb0c878999",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108552",
+      "record_group_key": "equipment_data|108552",
+      "field_path": "equipment_name",
+      "jp": "琴樹奏シロフォニア",
+      "source_sha256": "1bf949defc370c71a424a7f6284f39669ef1e0d7d18f441263bb55ac7c67d0c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108552
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eec6f5078e6c0e8a3c1ff480560ce112389ed626f70ea7655fab9e43c7422dc0",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108552",
+      "record_group_key": "equipment_data|108552",
+      "field_path": "description",
+      "jp": "楽神の啓示を受け作られた木製の耳\n飾り。装備者の動きに合わせて鳴り\n響く木の音色が、内なる野生を呼び\n覚まし闘争本能を高めるという。",
+      "source_sha256": "dbcffcde2883dc5f5197a6f3dc202dde21a268d54df3087bcd5346b994864fd1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108552,
+        "equipment_name": "琴樹奏シロフォニア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "607ea928de011fd79e1deaa4f952e6face0abb5a093bf64a457418fc9d5c2cdc",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108553",
+      "record_group_key": "equipment_data|108553",
+      "field_path": "equipment_name",
+      "jp": "エンシェントルビー",
+      "source_sha256": "a475ec7754faaf8ae9fc0e034ab809c2ba18230dbb7a5efbb3c2d5e3d5d5a546",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108553
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf1fcffa01097056e04a3b03aa9f807a4787edab96a49a7e128d85c92d9bf7fa",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108553",
+      "record_group_key": "equipment_data|108553",
+      "field_path": "description",
+      "jp": "砂漠の遺都で発見された峻烈たる\n腕輪。失われた技術で作られており\n砂漠を灼く烈日の加護が装備者の\n生存本能と闘争心を掻き立てる。",
+      "source_sha256": "194ad591ab9cb2a9922ad6e3d0e53430d62758aafdb78c144dca18f71c723007",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108553,
+        "equipment_name": "エンシェントルビー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "383aae052910f253ab8d74f6a109738d932a47d676a78d44343bbb5e71e3a673",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108554",
+      "record_group_key": "equipment_data|108554",
+      "field_path": "equipment_name",
+      "jp": "ローズルージュペンダント",
+      "source_sha256": "c1e0ecbd322c0259a3fe26128e73a088685d1122de7ae57f0aeeb20f6a24430a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108554
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46e02faa85cae116b5c9ef45629f7afc10f0b73bfe9deaaf8214727c3d855ab5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108554",
+      "record_group_key": "equipment_data|108554",
+      "field_path": "description",
+      "jp": "ある帝国の神話に魅入られた職人が\n神器を再現すべく作成した紅薔薇の\nペンダント。情熱の赤き花が装備者\nの胸に尽きない闘争心を咲かせる。",
+      "source_sha256": "a39f80df22aecdbb074afce99c7a05081c351bdeeb50648805b4f4f96729361f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108554,
+        "equipment_name": "ローズルージュペンダント"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d18a64a00d9f50b1a4880fdde267f5da906763fde7465cf44b31fbdb6308877",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108581",
+      "record_group_key": "equipment_data|108581",
+      "field_path": "equipment_name",
+      "jp": "グリーンオーロラリング",
+      "source_sha256": "b2fbd87f49f7b776ec8d0ece0c049e5d6975b8eee4693aa30724069bdf428a4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108581
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c455923fc1bd7c6375a00ce431cc5f2a6e5fbf037377a48be2b5c563fd49989",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108581",
+      "record_group_key": "equipment_data|108581",
+      "field_path": "description",
+      "jp": "極点の夜空を彩るオーロラの淡光を\n結晶化させた指輪。大自然の雄威は\n装備者の生命力を高め如何なる天災\nからも生還させると言われている。",
+      "source_sha256": "a0929f572d7f868f732d807fc343d9ec20c0c8111b4c6c67cb5de3817287e554",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108581,
+        "equipment_name": "グリーンオーロラリング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24d522741725f3ba588653d4fdcc0030992520873ed71c83d998e3819944cea3",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108582",
+      "record_group_key": "equipment_data|108582",
+      "field_path": "equipment_name",
+      "jp": "仙撞鼓ティンパニア",
+      "source_sha256": "a49177fe0847eebbc219bce93a2e915e57ad808be36c7a83a841a1f2afd3b8ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108582
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "58026fc565723597e44d9e77c234b18815a5a9377abf46f6d9bbef9a9f226fde",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108582",
+      "record_group_key": "equipment_data|108582",
+      "field_path": "description",
+      "jp": "楽神の啓示を受け作られた金属製の\n小さな太鼓の耳飾り。絶えず鳴り続\nける太鼓の音色が装備者を鼓舞し、\n強き生命力と不壊の加護を与える。",
+      "source_sha256": "5a261676052349a769f482c4e03ffc484967bdfbb9efe9594d4adbf3506e6486",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108582,
+        "equipment_name": "仙撞鼓ティンパニア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6e35cd494c07be62fd970f1546897d5423f8d2af97111091e9dd520c0da7a32",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108583",
+      "record_group_key": "equipment_data|108583",
+      "field_path": "equipment_name",
+      "jp": "エンシェントエメラルド",
+      "source_sha256": "a72b395c3e667036b38b97f46c973047b8d5cbeb186e2a8b18083886e0fd644e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108583
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70ffc66d6a3307a0a4d567be15ba0570a4e80d5d7cdb6185a44ef7d6066ae187",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108583",
+      "record_group_key": "equipment_data|108583",
+      "field_path": "description",
+      "jp": "砂漠の遺都で発見された荘厳なる\n腕輪。失われた技術で作られており\nかつて大地を覆っていた雄大な緑の\n生命力を今なお装備者に与える。",
+      "source_sha256": "bcf48df6acc9d33eb81703eff2fcfca730c4429610eb931493d1effb076e94de",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108583,
+        "equipment_name": "エンシェントエメラルド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "42de0a5818969193884276b24458cb31540b15d9ec600c241f4cce3356531f02",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108584",
+      "record_group_key": "equipment_data|108584",
+      "field_path": "equipment_name",
+      "jp": "ローズベルテペンダント",
+      "source_sha256": "b53475274407b2173fa42df4587e5c08c326b43fee32bbcd8404f3d5345a0641",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108584
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9348ab245056d4f3270f48eb2cd0e17f008db23e83ff5cb3b785fdc1a3f9cbc5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108584",
+      "record_group_key": "equipment_data|108584",
+      "field_path": "description",
+      "jp": "ある帝国の神話に魅入られた職人が\n神器を再現すべく作成した翠薔薇の\nペンダント。壮麗な緑の花が装備者\nの生命力を育み、その身を護る。",
+      "source_sha256": "7b2cf507996eb9dfbf4c3c4007ad2ba103e4cbb671bd4e870eb4e004743b36ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108584,
+        "equipment_name": "ローズベルテペンダント"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19efd820d37a843f0c781be4ef5cfec25d970a369c84c2ea4fcd130c5c384c91",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108611",
+      "record_group_key": "equipment_data|108611",
+      "field_path": "equipment_name",
+      "jp": "雪華晶の指輪",
+      "source_sha256": "785e56125c4203a109a706bbfea686ccdc1d90e1ba844d477977e297cec7bcba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108611
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9fca04db118931a580be8515ef66cc8226dea83b3507bb4edd91c5eabb470b7",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108611",
+      "record_group_key": "equipment_data|108611",
+      "field_path": "description",
+      "jp": "万年に一度、花咲くといわれる氷華\nの花を元に作成された指輪。特殊な\n結晶配列により繊細な扱いを要する\nが装備者の魔力を極限まで高める。",
+      "source_sha256": "f7ea0d2b27c88cb248e728f63b102bc46c99010f5c9fc93273cc9dbca9afcdb0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108611,
+        "equipment_name": "雪華晶の指輪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84152c0bf4bb428a87e03edcfc99b2539d067c18c29b1c758428b1bf1fe8477b",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108612",
+      "record_group_key": "equipment_data|108612",
+      "field_path": "equipment_name",
+      "jp": "神謡譜デミスコア",
+      "source_sha256": "300e55bb1c4ca63bd8be2c3fbae476fb4dc9584f4d7984c60579cfb029b57f38",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108612
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de711aabfe8af0216c538533afabbb209860362e2c1b955fd55b62fa28dae0ad",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108612",
+      "record_group_key": "equipment_data|108612",
+      "field_path": "description",
+      "jp": "楽神の啓示を受け作られた超小型の\n譜面帖。天上の神々の音曲が記され\nており装備者に溢れんばかりの霊感\nと尽きることのない魔力を与える。",
+      "source_sha256": "5bfe7bde189544b46c9021165a915f2cfd4c79538d9fb9570975c2c9a4edddb8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108612,
+        "equipment_name": "神謡譜デミスコア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4cc4e987e1787dc128de0965fd7c8d193a869e60839c62327b3bce0937527de",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108613",
+      "record_group_key": "equipment_data|108613",
+      "field_path": "equipment_name",
+      "jp": "エンシェントサファイア",
+      "source_sha256": "dc9663a5dc2f7b6bfb187369395de8f2a108c6c8bb4e20bb216dca997a9b299d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108613
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71a594a239f114353319a20bf9a93fee7ba851ff5686de6578f64b279366cf60",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108613",
+      "record_group_key": "equipment_data|108613",
+      "field_path": "description",
+      "jp": "砂漠の遺都で発見された清凛たる\n腕輪。失われた技術で作られており\n涼やかな霊水の加護がいかなる環境\n下でも安定した魔力を供給する。",
+      "source_sha256": "8dcaab4edb49259114f66a22609e435d45b0d61d2eeb520485e04f36b6e1ca9f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108613,
+        "equipment_name": "エンシェントサファイア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb4085e54fff5ab8139a12995d128623bc17a447062d9fafc822a3c570ddd387",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108614",
+      "record_group_key": "equipment_data|108614",
+      "field_path": "equipment_name",
+      "jp": "ラピスローズペンダント",
+      "source_sha256": "32e9482ba3f3a4f3034d758fa63a9bda3455807368d0d813da4a653c204029c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108614
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e587b39cbc8f9d45df3533e63ee2af98cd1ad29e764092df066f499de0a4cffd",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=108614",
+      "record_group_key": "equipment_data|108614",
+      "field_path": "description",
+      "jp": "ある帝国の神話に魅入られた職人が\n神器を再現すべく作成した蒼薔薇の\nペンダント。怜悧な青き花が装備者\nの魔法の才を強制的に開花させる。",
+      "source_sha256": "4be2f51cfa96019272c27358cff1cf0c414d366ffae4a130a06bbbb449af68f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 108614,
+        "equipment_name": "ラピスローズペンダント"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "babc7035e42e881ba0c969718b0130893af91c24ee6aea00f2e7df1a5b5e4536",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109011",
+      "record_group_key": "equipment_data|109011",
+      "field_path": "equipment_name",
+      "jp": "デモンヴィクティムソード",
+      "source_sha256": "a7b24ebe6ce7401ff8c6c70f82d33d8e0b636eaae8a4ebed9bac91b3d16eaeea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce1bea82a67581a83efd6d6562df908c9e11eb2f81130a9d61afd5f6a99f48b7",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109011",
+      "record_group_key": "equipment_data|109011",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n剣。こちらの世界の物理法則を無視\nするように、軽く振っただけの攻撃\nを必殺の一撃へ変えてしまう。",
+      "source_sha256": "0c926966c3268b337a8f67512e77e110a44abc00c0cf9369b193ab817ceb3dbe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109011,
+        "equipment_name": "デモンヴィクティムソード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fa0c72f56efa29d63b4d985e08a391f721fd15d33b721c740584132b6a1c991",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109012",
+      "record_group_key": "equipment_data|109012",
+      "field_path": "equipment_name",
+      "jp": "秘剣訃雷返し",
+      "source_sha256": "cf875f7da3dd8832ac65a8feaf3e4a809caaf2c0757a0460862fb9f9b499c4cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "087f1c2c7fba94e7fffaa103614d165ebdbf05718b0b8d4bb3e3ed6e4c0f53c5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109012",
+      "record_group_key": "equipment_data|109012",
+      "field_path": "description",
+      "jp": "伝説と謳われた調理師旅団で使用\nされていた剣。フライ返しのような\nスリットにより如何なる物体も張り\n付くことなく華麗に切り分ける。",
+      "source_sha256": "7277a7f3fe048dd6d0286a23f1dcec7a4c8b2456c9c8d17d34c8a45d69667fb7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109012,
+        "equipment_name": "秘剣訃雷返し"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

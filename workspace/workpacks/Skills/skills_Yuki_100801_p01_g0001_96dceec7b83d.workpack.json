@@ -1,0 +1,255 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Yuki_100801_p01_g0001_96dceec7b83d",
+  "generation_id": "g0001",
+  "binding_sha256": "96dceec7b83dbce2df5e15f925b9b3db0e1b9c93bed35386e99f47e91df659ee",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 100801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "92b4936407792367a58b69b23a83a5f98d57cf4ef37f1fe87c2007a68d5bcd43",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1008001",
+      "record_group_key": "skill_data|skill_id=1008001",
+      "field_path": "description",
+      "jp": "敵全体に魔法小ダメージを与え、物理防御力を小ダウンさせる。",
+      "source_sha256": "390a4311c717ba75b2df79bdf002fb2fb5a5ba526f431f01b80fba1ae011d661",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1008001,
+        "name": "ボクの美にひれ伏すがいい！",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユキ",
+        "unit_name_en": "Yuki",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Bow to My Beauty!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "74480604fa2dbc9cb45caf6e06e06e93f5304cdb5fb8111c6a00a62b3ef4e4da",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1008002",
+      "record_group_key": "skill_data|skill_id=1008002",
+      "field_path": "description",
+      "jp": "２番目に近い敵に魔法中ダメージを与え、暗闇状態にする。",
+      "source_sha256": "589245b8574ab3f7539e9fd6f2c208b592a6824d4c8aeb262f8013e728fdf617",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1008002,
+        "name": "ボクの目が眩む程の美しさ♪",
+        "skill_type": 1,
+        "skill_cast_time": 1.93,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユキ",
+        "unit_name_en": "Yuki",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "My Beauty Is Blinding ♪"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a04e26266900c151e711f524041d193b982cefee6da45515b28a1af3c6cea35d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1008003",
+      "record_group_key": "skill_data|skill_id=1008003",
+      "field_path": "description",
+      "jp": "最もＴＰが多い味方のＴＰを中回復させる。",
+      "source_sha256": "f25aa82279bd81d23b3e0f8c59a7824c0ef1200e5c2d98d72e0be03b3918505a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1008003,
+        "name": "可愛いボクが応援するよ♪",
+        "skill_type": 1,
+        "skill_cast_time": 1.6,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユキ",
+        "unit_name_en": "Yuki",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "The Cutest Supporter ♪"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d741738794416056a85acd8f49ef82daa065b821b942ca8bc8bfa02cd3579e41",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1008011",
+      "record_group_key": "skill_data|skill_id=1008011",
+      "field_path": "name",
+      "jp": "美の神の降臨をご覧よ！",
+      "source_sha256": "0f74bc9ba67908b993468625d1b5148dedb81b732c4791c4cbc23fa98f383016",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1008011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユキ",
+        "unit_name_en": "Yuki",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c79c53380972d1afae803a1c9b6d9924e82cdba17ac8ceb925e0534beca6ea53",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1008011",
+      "record_group_key": "skill_data|skill_id=1008011",
+      "field_path": "description",
+      "jp": "敵全体に対象の物理防御力が魔法防御力より低い場合、物理ダメージ扱いになる魔法中ダメージを与え、物理防御力を中ダウンさせ、誘惑状態にする。",
+      "source_sha256": "ab4c28867a375c4e2f8983b78040ba0a24fd2b890cf713e9572b8a12fdcf5765",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1008011,
+        "name": "美の神の降臨をご覧よ！",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユキ",
+        "unit_name_en": "Yuki",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "423d8f9e44fe7e6c668946ac872e44e7f8e5d8d82a691ab99bdfcf2605c84d8f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1008012",
+      "record_group_key": "skill_data|skill_id=1008012",
+      "field_path": "description",
+      "jp": "２番目に近い敵に魔法中ダメージを与え、暗闇状態と誘惑状態にする。",
+      "source_sha256": "6382f8a43e18e05e11b1668eebd620078d704893ff813dbd8309eeccce7bfae1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1008012,
+        "name": "ボクの目が眩む程の美しさ♪+",
+        "skill_type": 1,
+        "skill_cast_time": 1.93,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユキ",
+        "unit_name_en": "Yuki",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "My Beauty Is Blinding ♪+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19e82a45bfdd9b862c67780ae11881a8c89168eaa336492d1e27d428755893f6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1008203",
+      "record_group_key": "skill_data|skill_id=1008203",
+      "field_path": "description",
+      "jp": "最もＴＰが多い味方のＴＰを中回復、物理攻撃力を小アップさせる。",
+      "source_sha256": "ca741156a2ff33ac89be7eaf7f3b97b743875a180f20153371fce61f80ba431f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1008203,
+        "name": "可愛いボクが応援するよ♪",
+        "skill_type": 1,
+        "skill_cast_time": 1.6,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユキ",
+        "unit_name_en": "Yuki",
+        "sibling_en": {
+          "name": "The Cutest Supporter ♪"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b36a0c0a10c8ba6d52ebebd49cf2f67c78ce50c16762fb2ab2c77a65514782e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1008511",
+      "record_group_key": "skill_data|skill_id=1008511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の魔法攻撃力を中アップ、物理防御力を小アップする。",
+      "source_sha256": "e6a893777ab0bce42c30cb920e4864dc2cee887e434691006f20965c5b8d63ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1008511,
+        "name": "可愛いボクががんばるよ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユキ",
+        "unit_name_en": "Yuki",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "The Cutest Hard Worker+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

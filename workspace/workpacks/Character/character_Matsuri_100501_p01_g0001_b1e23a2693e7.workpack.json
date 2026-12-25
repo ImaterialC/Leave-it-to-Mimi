@@ -1,0 +1,108 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Matsuri_100501_p01_g0001_b1e23a2693e7",
+  "generation_id": "g0001",
+  "binding_sha256": "b1e23a2693e7d0e89d859be11961fae711b135f8009f18cb0653bde1815b9f2c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 100501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "df078f3ebb1551306e84f9e5dde2463e2368cba2bebb3220ebcf8e14170dd0fc",
+      "source_table": "unit_background",
+      "record_key": "unit_id=100501",
+      "record_group_key": "unit_background|unit_id=100501",
+      "field_path": "unit_name",
+      "jp": "織原 茉莉",
+      "source_sha256": "d12a911e6b305810dc82a29d4b7e7ec3b3c3965803dda503befec30e9709f34c",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100501,
+        "bg_id": 500090,
+        "unit_name_jp": "マツリ",
+        "unit_name_en": "Matsuri",
+        "sibling_en": {
+          "bg_name": "Landosol - Palace Entrance"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d27c041d8cc19a77f79139133c3ba945e7bcc16db5136ffab5ef2a5545269e7a",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=100501",
+      "record_group_key": "unit_profile|unit_id=100501",
+      "field_path": "self_text",
+      "jp": "？？？",
+      "source_sha256": "3fe3a9d5ff5031b4a1a9f594cb565c8f7ef7186527690676d3e3ef2f40304c71",
+      "linked_entry_count": 100,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100501,
+        "unit_name": "マツリ",
+        "guild": "王宮騎士団（NIGHTMARE）",
+        "catch_copy": "ヒーローに憧れる騎士見習いの少女",
+        "unit_name_jp": "マツリ",
+        "unit_name_en": "Matsuri",
+        "sibling_en": {
+          "unit_name": "Matsuri",
+          "catch_copy": "A knight-in-training who idolizes heroes",
+          "voice": "Asami Shimoda",
+          "favorite": "playing hero",
+          "race": "beastfolk"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b96e12fa2a6b9d6a7a9594627a9c8f04a56b27ab483562054eda2243b1da2c0",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=100501",
+      "record_group_key": "unit_profile|unit_id=100501",
+      "field_path": "guild",
+      "jp": "王宮騎士団（NIGHTMARE）",
+      "source_sha256": "d14e79ddcdce86e81ca6d5ec31e4994bd7a6132a2dd77d9b1d238c117bf933c3",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100501,
+        "unit_name": "マツリ",
+        "unit_name_jp": "マツリ",
+        "unit_name_en": "Matsuri",
+        "sibling_en": {
+          "unit_name": "Matsuri",
+          "catch_copy": "A knight-in-training who idolizes heroes",
+          "voice": "Asami Shimoda",
+          "favorite": "playing hero",
+          "race": "beastfolk"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

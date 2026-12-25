@@ -1,0 +1,77 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Misaki_(Stage)_121401_p01_g0003_e6671520c680",
+  "generation_id": "g0003",
+  "binding_sha256": "e6671520c680735ada1e94138983043b17ce435fcebd71b4216d96bb9bc9a882",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 121401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1f31c8a25e7d22556a8422ed49d2e5174d5693387666b1accc20fcd4c04dc67e",
+      "source_table": "unit_background",
+      "record_key": "unit_id=121401",
+      "record_group_key": "unit_background|unit_id=121401",
+      "field_path": "bg_name",
+      "jp": "サレンディア救護院_物産展",
+      "source_sha256": "a4a95a6cfa0d65d93b8396d8f91fcff8ded955bbab0b4ec8077b06f60d499446",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 121401,
+        "bg_id": 500354,
+        "unit_name": "ミサキ（ステージ）",
+        "unit_name_jp": "ミサキ（ステージ）",
+        "unit_name_en": "Misaki (Stage)",
+        "sibling_en": {
+          "unit_name": "Misaki (Stage)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5fdc83f2b68f487311cdb73db565f62abebdd3e75dd2de34134810290e0285c",
+      "source_table": "unit_data",
+      "record_key": "unit_id=121401",
+      "record_group_key": "unit_data|unit_id=121401",
+      "field_path": "comment",
+      "jp": "【魔法】後衛で後ろの味方を強化する魔法少女の看板娘。\n後衛の味方をバリアとＴＰ継続回復で支援し、自分の魔法\n攻撃力に応じ強化される攻撃力アップスキルで鼓舞する。",
+      "source_sha256": "314278f9ad0c828873550765a259e3145f6968685202428a543b78cc22010b78",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 121401,
+        "unit_name": "ミサキ（ステージ）",
+        "atk_type": 2,
+        "rarity": 3,
+        "unit_name_jp": "ミサキ（ステージ）",
+        "unit_name_en": "Misaki (Stage)",
+        "sibling_en": {
+          "unit_name": "Misaki (Stage)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

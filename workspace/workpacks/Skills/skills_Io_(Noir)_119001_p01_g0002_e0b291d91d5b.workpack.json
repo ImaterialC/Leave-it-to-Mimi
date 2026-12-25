@@ -1,0 +1,314 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Io_(Noir)_119001_p01_g0002_e0b291d91d5b",
+  "generation_id": "g0002",
+  "binding_sha256": "e0b291d91d5bcbd82b34021285cb846108cfc717ab036b9b85e33eab4fb44464",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 119001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "80ecd4c3d7f136c9c000f00709d5ed469633d2ea579c000f70480eceed6029f5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1190001",
+      "record_group_key": "skill_data|skill_id=1190001",
+      "field_path": "name",
+      "jp": "マジカル・ラブガイダンス",
+      "source_sha256": "ac34eb68b8d96bd6d40636e31fe6fc4ecf77d32e41b9a9fb7ffbb040f5326611",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1190001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イオ（ノワール）",
+        "unit_name_en": "Io (Noir)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57731ff78b1a08ec192139a9643f9eebefcb8049da549a5d91b5c8eeaa6853ca",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1190001",
+      "record_group_key": "skill_data|skill_id=1190001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法中ダメージを与え、味方全体のＨＰを小回復させる。与えたダメージに応じて、ＨＰの回復量が増加する。",
+      "source_sha256": "a803c1b11a020998e1fb27945079290b1e0f320e23821077d5e22f3c1a0edf3b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1190001,
+        "name": "マジカル・ラブガイダンス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（ノワール）",
+        "unit_name_en": "Io (Noir)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13c369fdfb07fab785cc43744ed48d5849c68b1dc6ee2d6f292fb4f14df6e8ec",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1190002",
+      "record_group_key": "skill_data|skill_id=1190002",
+      "field_path": "name",
+      "jp": "ロマンティックハート",
+      "source_sha256": "527c3eefa6d58f8eb538f4d75091fe628548190297014f07ae70f49e84eed731",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1190002,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "イオ（ノワール）",
+        "unit_name_en": "Io (Noir)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f9350883f65ba8ed3e26c0125171c3a8a0f16856cdeaf22f5606566bce21652",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1190002",
+      "record_group_key": "skill_data|skill_id=1190002",
+      "field_path": "description",
+      "jp": "前方の最も魔法攻撃力が高い敵に魔法小ダメージを与え、誘惑状態にする。",
+      "source_sha256": "3624fbb196293cf083c6ca6858ed5b02366c162bae7969baa155c7b5d2800dd4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1190002,
+        "name": "ロマンティックハート",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（ノワール）",
+        "unit_name_en": "Io (Noir)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "590613181ba2ab6c4a67fef17a7ab91403db3e9f8f6e04494e5ce0b0be9e9245",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1190003",
+      "record_group_key": "skill_data|skill_id=1190003",
+      "field_path": "name",
+      "jp": "マジックラブビーム",
+      "source_sha256": "c696dc1e5079898908173c639736bf77a9bcbcdab8de4254550e261ccc9ae054",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1190003,
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "unit_name_jp": "イオ（ノワール）",
+        "unit_name_en": "Io (Noir)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "174f13ff5788fb1dc7cf17077ce2c0b8b90b338be55377f57cb640b81d8f0456",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1190003",
+      "record_group_key": "skill_data|skill_id=1190003",
+      "field_path": "description",
+      "jp": "前方の最も魔法攻撃力が高い敵のＴＰを中ダウンさせ、最も魔法攻撃力が高い味方のＴＰを中回復させる。",
+      "source_sha256": "c7c3e56863f8fcc7de83fe436e63d0ec8685efcd728549e9bb2e8a47b1caa093",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1190003,
+        "name": "マジックラブビーム",
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（ノワール）",
+        "unit_name_en": "Io (Noir)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36ee8024863b8ef5e30b3994a0b2a8bdc823d480ccf174ed3efeb920677a360e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1190012",
+      "record_group_key": "skill_data|skill_id=1190012",
+      "field_path": "name",
+      "jp": "ロマンティックハート+",
+      "source_sha256": "2effdc56fb7ecd4c61256036fa579beccdbe9bc005ca32f2d54908ab93f914fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1190012,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "イオ（ノワール）",
+        "unit_name_en": "Io (Noir)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54ad3884e0db395547a8bdc9ef8f58e73b95387737c16f6fd7f3576d74fae08b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1190012",
+      "record_group_key": "skill_data|skill_id=1190012",
+      "field_path": "description",
+      "jp": "前方の最も魔法攻撃力が高い敵に魔法大ダメージを与え、誘惑状態にし、ＴＰを中ダウンさせる。",
+      "source_sha256": "18f7f1029ffd90c65de3e942775319a874272de2f7a97de90dc4e23575fe1486",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1190012,
+        "name": "ロマンティックハート+",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（ノワール）",
+        "unit_name_en": "Io (Noir)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3158d6dce9589dbb087594fb7a9f34138916a82a9c77d6889f7f64dae0f13bc4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1190203",
+      "record_group_key": "skill_data|skill_id=1190203",
+      "field_path": "description",
+      "jp": "前方の最も魔法攻撃力が高い敵のＴＰを中ダウンさせ、最も魔法攻撃力が高い味方のＴＰを中回復、魔法攻撃力を小アップさせる。",
+      "source_sha256": "4d3a6e3c25fb6ec793c96168217e44d32a7f5376854ce0a30ee5c1064b4a2824",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1190203,
+        "name": "マジックラブビーム",
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ（ノワール）",
+        "unit_name_en": "Io (Noir)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "529ddab815e23fc4724d389fac6b8303d1dc062e6cd3c0b1c57973d228718005",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1190501",
+      "record_group_key": "skill_data|skill_id=1190501",
+      "field_path": "name",
+      "jp": "シークレットエトセトララブ",
+      "source_sha256": "03fec2efbb58afe4f2a608e4edae4e78fa0e524bd4ac75d9f69eb3208c57e834",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1190501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イオ（ノワール）",
+        "unit_name_en": "Io (Noir)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a4ed9456e3d89c670b880cd896e24cb3b43eca1efaced05fdd1ce1ef1ffbfa1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1190511",
+      "record_group_key": "skill_data|skill_id=1190511",
+      "field_path": "name",
+      "jp": "シークレットエトセトララブ+",
+      "source_sha256": "8ea9a638924857b1442d1e888a748b74cfadc3169e2b50ac3ad1ff8410ebc1ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1190511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イオ（ノワール）",
+        "unit_name_en": "Io (Noir)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shizuru_104901_p01_g0001_be677945ca8d",
+  "generation_id": "g0001",
+  "binding_sha256": "be677945ca8dcdbb2fb56b78280db9c5a5decdede3387dee3a8a315f344e58ec",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 104901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "7e2281a5727910f9d8ae18ff1eaf0a6fbd257c3b43d44259c06477c0bf9d468c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1049001",
+      "record_group_key": "skill_data|skill_id=1049001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分に物理吸収バリアを展開する。",
+      "source_sha256": "c0ca350849bc75ecbb7e27066f4804a13bfd0c5981f0dcdadd72bc42a0acf286",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1049001,
+        "name": "セイクリッドパニッシュ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル",
+        "unit_name_en": "Shizuru",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Sacred Punishment"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "215bf37e659539820c8c9a1dcd4ed6ce2f690d25624009741f65b390c1560c6e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1049002",
+      "record_group_key": "skill_data|skill_id=1049002",
+      "field_path": "description",
+      "jp": "最もＨＰの割合が低い味方のＨＰを中回復させる。",
+      "source_sha256": "e60260aaa2ae384339a3cc4316e3f4571f7f25ae22f8bf5834e976dadbfc7b98",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1049002,
+        "name": "セイントヒール",
+        "skill_type": 1,
+        "skill_cast_time": 1.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル",
+        "unit_name_en": "Shizuru",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Saintly Succor"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e2ad404af4d6a2a3dba920d9b8ec71db63569d893f8e5b0355c288e5943ee4a7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1049003",
+      "record_group_key": "skill_data|skill_id=1049003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方に物理無効バリアを展開する。",
+      "source_sha256": "21ae4e4328dc4ed2a78f20c32167e31ea88b4c96f71d73fe6d6bc2f5dca2caee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1049003,
+        "name": "プロテクション",
+        "skill_type": 1,
+        "skill_cast_time": 1.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル",
+        "unit_name_en": "Shizuru",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Protection"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a161281b386d98a433c64500383bbed1ff69f45591b599e29e4d0d402cce3ba",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1049011",
+      "record_group_key": "skill_data|skill_id=1049011",
+      "field_path": "name",
+      "jp": "セイクリッドビヨンド",
+      "source_sha256": "ff5175c76619df5e4da85447c940cfd654c0a98675f78ccc284a574430891f0d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1049011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル",
+        "unit_name_en": "Shizuru",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ab2c52edb3a0b515525d7a663caed22954be4b325bc1e17285495dcae183956",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1049011",
+      "record_group_key": "skill_data|skill_id=1049011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。自分を中心とした範囲内の味方の物理防御力を特大アップさせ、物理吸収バリアを展開し、継続ＨＰ回復状態を付与する。",
+      "source_sha256": "d3da272026397b29eabf93856df2c6c582d35102def1a56f9222bae4961309a5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1049011,
+        "name": "セイクリッドビヨンド",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル",
+        "unit_name_en": "Shizuru",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48a471822fb92182f5963968d150cb11f2232e2c88a89be6e1c272f692d896c3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1049012",
+      "record_group_key": "skill_data|skill_id=1049012",
+      "field_path": "description",
+      "jp": "最もＨＰの割合が低い味方のＨＰを中回復、物理防御力を中アップさせる。",
+      "source_sha256": "5ef731b8ae01f0264145a1588eaf7b9d516b839958d5ced092de99bfbd73243f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1049012,
+        "name": "セイントヒール+",
+        "skill_type": 1,
+        "skill_cast_time": 1.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル",
+        "unit_name_en": "Shizuru",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Saintly Succor+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3cd1d8c5f9d710318704123618f7fb4bc7ce2a4eea281b4db7bef562c1a9cb5d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1049013",
+      "record_group_key": "skill_data|skill_id=1049013",
+      "field_path": "name",
+      "jp": "プロテクション+",
+      "source_sha256": "62940151f3312ae430f937d823e3951adaf5ffcf7af7a7944c191a3d9e8ec96c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1049013,
+        "skill_type": 1,
+        "skill_cast_time": 1.375,
+        "unit_name_jp": "シズル",
+        "unit_name_en": "Shizuru",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Protection"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55b029488ad20d6d36b68e24db89f7eea15705abea4eb7ddb1e9ade549b26427",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1049013",
+      "record_group_key": "skill_data|skill_id=1049013",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方に物理無効バリアを展開し、物理攻撃力を特大アップ、物理クリティカルを大アップさせる。自分のＨＰを中回復、ＴＰを大回復する。",
+      "source_sha256": "a40e1779002ea8766fb728ae8e291ff2436a7be127fb4cb35f2cd5ddf0d91033",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1049013,
+        "name": "プロテクション+",
+        "skill_type": 1,
+        "skill_cast_time": 1.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル",
+        "unit_name_en": "Shizuru",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

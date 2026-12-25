@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Karin_(Alchemist)_125701_p01_g0003_5e4019c6b060",
+  "generation_id": "g0003",
+  "binding_sha256": "5e4019c6b0609b27d891ca10c11122cfb5eb0dbfd8357f7c8cd2a19995f02b01",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 125701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1663eabcd2152bc961e9bdd239cad1f3ca879632ac06b718aa384f2f2d03f2a1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1257001",
+      "record_group_key": "skill_data|skill_id=1257001",
+      "field_path": "name",
+      "jp": "鬼神の丸薬",
+      "source_sha256": "9c4cc85834913c561ab5edbbf27a659b9a303c093609c732412a348f67daa19b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1257001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カリン（アルケミスト）",
+        "unit_name_en": "Karin (Alchemist)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b83e0e303c3d4ab51a3ec4e611ed4264066efa2204cf4ac670968250c2cd63b6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1257001",
+      "record_group_key": "skill_data|skill_id=1257001",
+      "field_path": "description",
+      "jp": "前方の味方の物理・魔法攻撃力を特大アップさせ、継続ＨＰ回復状態を付与する。",
+      "source_sha256": "e98b102fddfe8240ed98ad377c54eba6b6ca484004166ebd079bc778dec21f24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1257001,
+        "name": "鬼神の丸薬",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カリン（アルケミスト）",
+        "unit_name_en": "Karin (Alchemist)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53f029e34516b1ae8296a6b1eb597533ad59c7b4b910ad53ec576724609f688b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1257002",
+      "record_group_key": "skill_data|skill_id=1257002",
+      "field_path": "name",
+      "jp": "ミゼラブルミスト",
+      "source_sha256": "6061e040a080cdad16ff89f18b21530818b36d78b5b033aa0d570347966e3410",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1257002,
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "unit_name_jp": "カリン（アルケミスト）",
+        "unit_name_en": "Karin (Alchemist)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e5f4cd72e8ab9dd724c69ccb32eb6be5b8c880c7dc3a265fcd29ab34c555b237",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1257002",
+      "record_group_key": "skill_data|skill_id=1257002",
+      "field_path": "description",
+      "jp": "前方の敵の物理・魔法攻撃力を大ダウン、物理・魔法防御力を小ダウンさせる。",
+      "source_sha256": "67da95230ae9c19038ad9b3beac3848c2f50d10372b1f8cac628a2b39d9dcfa2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1257002,
+        "name": "ミゼラブルミスト",
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "skill_area_width": 0,
+        "unit_name_jp": "カリン（アルケミスト）",
+        "unit_name_en": "Karin (Alchemist)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "238b54d039c2e66a402a4e6513a063726988c094167753ae009396df74800953",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1257003",
+      "record_group_key": "skill_data|skill_id=1257003",
+      "field_path": "name",
+      "jp": "メディク",
+      "source_sha256": "2764d6c69d4f556485e399bcd7e9f7d4c419267928cb971014fe5ea816cbebae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1257003,
+        "skill_type": 0,
+        "skill_cast_time": 0.435,
+        "unit_name_jp": "カリン（アルケミスト）",
+        "unit_name_en": "Karin (Alchemist)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82af65460bea0f9aac44d8490e37e2eced12e978d7d3e27bce2fdda2088a8462",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1257003",
+      "record_group_key": "skill_data|skill_id=1257003",
+      "field_path": "description",
+      "jp": "前方の味方のＨＰを中回復、物理・魔法防御力を中アップさせる。",
+      "source_sha256": "3022e07281db8b7b3256c1bfb1435366e924d78d557c5010cb8f7feb0a692717",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1257003,
+        "name": "メディク",
+        "skill_type": 0,
+        "skill_cast_time": 0.435,
+        "skill_area_width": 0,
+        "unit_name_jp": "カリン（アルケミスト）",
+        "unit_name_en": "Karin (Alchemist)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9069593ee25aa38d3204ea7328b0d07fa9ce25e689ab2fc463953e562cd71213",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1257012",
+      "record_group_key": "skill_data|skill_id=1257012",
+      "field_path": "name",
+      "jp": "ミゼラブルミスト+",
+      "source_sha256": "a88f2055026d159e9bc54ad659d56cefd569c22aa2fae2fb22f6b1c5ed481027",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1257012,
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "unit_name_jp": "カリン（アルケミスト）",
+        "unit_name_en": "Karin (Alchemist)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fe122a09ce6532ce46eb1a3fa88bb414d767388d1335af88857f2b39491f753",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1257012",
+      "record_group_key": "skill_data|skill_id=1257012",
+      "field_path": "description",
+      "jp": "前方の敵の物理・魔法攻撃力を大ダウン、物理・魔法防御力と行動速度を小ダウンさせる。",
+      "source_sha256": "89024a5603d2aac0bbeadacffd6700a1a85655404b96bb86cad9100f959e0ffd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1257012,
+        "name": "ミゼラブルミスト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.795,
+        "skill_area_width": 0,
+        "unit_name_jp": "カリン（アルケミスト）",
+        "unit_name_en": "Karin (Alchemist)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a82f5c8c05fcee4e0fdd74c155b7f689c739963b0ead7c205352e0612c06a9cc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1257501",
+      "record_group_key": "skill_data|skill_id=1257501",
+      "field_path": "name",
+      "jp": "アルケミックハーモニー",
+      "source_sha256": "c3863577cecf40d8efd9cf72633eab79f3eeef50f7a5a135763cac409ee28878",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1257501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カリン（アルケミスト）",
+        "unit_name_en": "Karin (Alchemist)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6f80205a7d375d23ef622910ea48b62d634253328861f5044f5bca1f3dc910c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1257511",
+      "record_group_key": "skill_data|skill_id=1257511",
+      "field_path": "name",
+      "jp": "アルケミックハーモニー+",
+      "source_sha256": "41fd6e322386af7ae424c20248fdc88a0df710b05cb32d9801da3ddf8ef6eef4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1257511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カリン（アルケミスト）",
+        "unit_name_en": "Karin (Alchemist)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Grace_133001_p01_g0003_5131830f3c39",
+  "generation_id": "g0003",
+  "binding_sha256": "5131830f3c39a0374de1287d8b683c50dd258ec04750b542badeac36c151971c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 133001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a1fe24d83ad652dca8b7235ce64464f8f37f95ba27b0aa150ec46e121b4d2ec3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1330001",
+      "record_group_key": "skill_data|skill_id=1330001",
+      "field_path": "name",
+      "jp": "グレイテスト・スラスト",
+      "source_sha256": "dc83e7f36fc8e0d21c0794cf18cae366957f5f68b28aca0ccb348d3ba404ebd4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1330001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "グレイス",
+        "unit_name_en": "Grace",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7c1cb92a5f6ff15b0c0467b452fb20c9cf757db14521b252bd7876533aadb3dd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1330001",
+      "record_group_key": "skill_data|skill_id=1330001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分を中心とした範囲内の味方の物理攻撃力を特大アップ、行動速度を大アップさせる。自分に【レイスボディ】（上限３）を３個付与する。【レイスボディ】付与中は敵からの攻撃の対象にならない。",
+      "source_sha256": "7ec54bea635613774ec0558b6e9965c3ca68574f0f05bbf7130a38e055e62a1e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1330001,
+        "name": "グレイテスト・スラスト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "グレイス",
+        "unit_name_en": "Grace",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b367c4551018e2115c4c330ff954ff5f4cc8f7396979511e8142bd83f7ba495f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1330002",
+      "record_group_key": "skill_data|skill_id=1330002",
+      "field_path": "name",
+      "jp": "レイスドロップ",
+      "source_sha256": "89da4373b6b3ef3b22f5eb55dcd7a6aa205b8e12338cf76569516e63509ac737",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1330002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "グレイス",
+        "unit_name_en": "Grace",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7b9f18448465d0cf8a72669b40e9e7015a5f2e39fa6d801be51cf34769043393",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1330002",
+      "record_group_key": "skill_data|skill_id=1330002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。【レイスボディ】付与中、【レイスボディ】を１個消費し、さらに追加で目の前の敵１キャラに物理防御力を一定値無視する物理大ダメージを与える。",
+      "source_sha256": "a12e0aa943c85263166da9e024f45678e590494de728ec5a99b5e4972dd2c870",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1330002,
+        "name": "レイスドロップ",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "グレイス",
+        "unit_name_en": "Grace",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d52b2df8406f29dfba8c4b472f65b2affe3799a25cba35779035960d3c641dcb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1330003",
+      "record_group_key": "skill_data|skill_id=1330003",
+      "field_path": "name",
+      "jp": "ファントム大車輪",
+      "source_sha256": "fc2156c4d4003b8d9b3dcb247abec2f9b65df251413bf2e317a96e5664a0eb45",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1330003,
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "unit_name_jp": "グレイス",
+        "unit_name_en": "Grace",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa7d5843791e9874b0be5efae925c5cc8a3f007d880b2d0153b94b46c5be459f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1330003",
+      "record_group_key": "skill_data|skill_id=1330003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップ、ＴＰを特大回復し、自分以外の味方のＴＰを中回復させる。【レイスボディ】付与中、【レイスボディ】をすべて消費し、消費した【レイスボディ】の数に応じて物理攻撃力のアップ量が増加する。",
+      "source_sha256": "1928a50e92eb389aacafb1bf73ec6cc010e9e8b8cbc8a66fa9c6e6c47694c586",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1330003,
+        "name": "ファントム大車輪",
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "skill_area_width": 0,
+        "unit_name_jp": "グレイス",
+        "unit_name_en": "Grace",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e4fe56561f410e4c541e2fc8f1a7a061b975968711fe5d0b5523a92af46aa7b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1330501",
+      "record_group_key": "skill_data|skill_id=1330501",
+      "field_path": "name",
+      "jp": "丑三つ時オーラ",
+      "source_sha256": "a9041440f50be15de33c794c1e0e6caca9e455a00f6758981262efee710a88a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1330501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "グレイス",
+        "unit_name_en": "Grace",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81a25ec1d67adeb20fb86f24e983527c5508fa5ab8723f29805ecd748b60038a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1330511",
+      "record_group_key": "skill_data|skill_id=1330511",
+      "field_path": "name",
+      "jp": "丑三つ時オーラ+",
+      "source_sha256": "fbb0ed3a6ef24e61bd15d485f87747b3a4b18879b7f1c22df25b7313ab5123e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1330511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "グレイス",
+        "unit_name_en": "Grace",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

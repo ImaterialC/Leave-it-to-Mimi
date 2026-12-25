@@ -1,0 +1,356 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Muimi_106101_p01_g0001_fe3cc5c7ed1d",
+  "generation_id": "g0001",
+  "binding_sha256": "fe3cc5c7ed1dd186b99799216961b0c22667672f1f6b069ebc71d8eb201c85c2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 106101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "9127390927273afde9052912ae621187e7189f75d9e696581729381342100a39",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1061001",
+      "record_group_key": "skill_data|skill_id=1061001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、天楼覇断剣を装備する。装備中はＴＰが減少し続け、ＴＰが無くなると装備が解除される。",
+      "source_sha256": "e3e7d7e4df20bef110cc94243bca9f0ab266a571c77092d9892f41ad14f80e83",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1061001,
+        "name": "天楼覇断剣",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ",
+        "unit_name_en": "Muimi",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Spiresbane Blade"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ed72a5dc26ed155add413aec66fa9a29c237bb9536ae5da2f24845843ae2e8f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1061002",
+      "record_group_key": "skill_data|skill_id=1061002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理小ダメージを２回与え、スタンさせ、小さく吹き飛ばす。",
+      "source_sha256": "175792526b63f4af97a4cc64623322ea6c0434e303ebb44590ea22fc5e2dd237",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1061002,
+        "name": "ビビらせてやる！",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ",
+        "unit_name_en": "Muimi",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Feeling Scared Yet?!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80db3bdb7f7dcac8c0eb5a480c688f876578a6cc9d40d962b3f27c110c03a7ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1061003",
+      "record_group_key": "skill_data|skill_id=1061003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵の物理防御力を小ダウンさせる。",
+      "source_sha256": "d3a9ccd8c7fb362c4712b83e8233383dd6d73af7bb1257f860d94d9b181b5a12",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1061003,
+        "name": "こっちだこっち！",
+        "skill_type": 1,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ",
+        "unit_name_en": "Muimi",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Right This Way!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "222a1295cd548c38c5ae6fcb19b229a6e6ff6adb1d2e35029242fd807da13c7d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1061011",
+      "record_group_key": "skill_data|skill_id=1061011",
+      "field_path": "name",
+      "jp": "真破・天楼覇断剣",
+      "source_sha256": "a8fd8208029eab886df41b29dd8bde14c1c539579cb09def082c4b43754de69e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1061011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ムイミ",
+        "unit_name_en": "Muimi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8bf71ae0449da6c039b0354f940bbf3187a787122047b5c7bdee37ef62a37e01",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1061011",
+      "record_group_key": "skill_data|skill_id=1061011",
+      "field_path": "description",
+      "jp": "前方の敵に物理特大ダメージを与え、真破・天楼覇断剣を装備する。装備中はＴＰが減少し続け、ＴＰが無くなると装備が解除されるが、スキル発動時追加で物理大ダメージを与える。初回発動時、バトル終了まで自分の物理・魔法防御力を大アップし、敵から受ける行動不能を無効化し、受けるダメージを50％軽減する状態になる。自分より前に味方がいない場合、ダメージ軽減状態は解除される。",
+      "source_sha256": "cf29552dc71343d65fc309da93e48bb65693b98564c9b996a3d196c0617372d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1061011,
+        "name": "真破・天楼覇断剣",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ",
+        "unit_name_en": "Muimi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d58cc145c3df7d6cc4e479a8613dd375cc8488a0cf8e5cc767368acc262f6c40",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1061012",
+      "record_group_key": "skill_data|skill_id=1061012",
+      "field_path": "name",
+      "jp": "ビビらせてやる！+",
+      "source_sha256": "0ce7935afc990bd848e01a1e53797891f675b5d99f5baba744eb63bd65775720",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1061012,
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "unit_name_jp": "ムイミ",
+        "unit_name_en": "Muimi",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Feeling Scared Yet?!"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c164c448c4f14bca714b7795777a4fb07a71475d34955e9ebc7ea74009733386",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1061022",
+      "record_group_key": "skill_data|skill_id=1061022",
+      "field_path": "name",
+      "jp": "ビビらせてやる！++",
+      "source_sha256": "c3536c371d40e0d4eca8a10f111b1aea39f154f4d20fc8e5f552f5ccf20a3042",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1061022,
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "unit_name_jp": "ムイミ",
+        "unit_name_en": "Muimi",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Feeling Scared Yet?!"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d2fac0d4d3ea8bd522d9f7266963a4b0b9c04925216332a0707d544858869478",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1061022",
+      "record_group_key": "skill_data|skill_id=1061022",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを２回与え、スタンさせ、小さく吹き飛ばす。敵の数が１キャラの場合、さらに自分のＴＰを大回復する。",
+      "source_sha256": "6481b1de3d706a05fed3fe73542b0c6dd120ea4e9887c37c91e407771107e08c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1061022,
+        "name": "ビビらせてやる！++",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ",
+        "unit_name_en": "Muimi",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04c2bde7bb153dc2d819c728920e31c10ce869ab1627216e545a92f6056ce69f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1061102",
+      "record_group_key": "skill_data|skill_id=1061102",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の敵に物理大ダメージを与える。",
+      "source_sha256": "ac36d2b98f46402389e75880e15d2d9e435a36994399cde831e32e7e024378d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1061102,
+        "name": "天楼閃薙斬",
+        "skill_type": 1,
+        "skill_cast_time": 0.25,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ",
+        "unit_name_en": "Muimi",
+        "skill_slots": [
+          "sp_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Spiresplitter Sweep"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eae79475f16d39a72eadb80e1b2d9a20f24bf8bc61f493866998c6966645f1cb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1061111",
+      "record_group_key": "skill_data|skill_id=1061111",
+      "field_path": "name",
+      "jp": "天楼廻刃斬+",
+      "source_sha256": "7b39794d0c2abe57d956e839ab33eae8e9ebd0a3b2bb79e8bb8167c473b68387",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1061111,
+        "skill_type": 1,
+        "skill_cast_time": 0.25,
+        "unit_name_jp": "ムイミ",
+        "unit_name_en": "Muimi",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ],
+        "base_en": "Spirespin Slice"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66aaea16c8d5d0640de1be1f70f5b348f63e795fce00b362a3f0f5d112cfc9c2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1061121",
+      "record_group_key": "skill_data|skill_id=1061121",
+      "field_path": "name",
+      "jp": "天楼廻刃斬++",
+      "source_sha256": "cebb4eef42092305898bf4c8411ce903fcf1595113cabf97f4133a75649f3d51",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1061121,
+        "skill_type": 1,
+        "skill_cast_time": 0.25,
+        "unit_name_jp": "ムイミ",
+        "unit_name_en": "Muimi",
+        "skill_slots": [
+          "sp_skill_revolution_1"
+        ],
+        "base_en": "Spirespin Slice"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15f7d4bd9e7ad182a760c973ac0185c151af956eb8ff2c13190b6428082863dc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1061121",
+      "record_group_key": "skill_data|skill_id=1061121",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。発動時の自分の残りＴＰに応じて、ダメージが増加する。敵の数が１キャラの場合、さらに自分のＴＰを大回復する。",
+      "source_sha256": "0338410ca43a138afcdfea23b463da9d33748774c4f759cd80a3cfcdcd09267f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1061121,
+        "name": "天楼廻刃斬++",
+        "skill_type": 1,
+        "skill_cast_time": 0.25,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ",
+        "unit_name_en": "Muimi",
+        "skill_slots": [
+          "sp_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

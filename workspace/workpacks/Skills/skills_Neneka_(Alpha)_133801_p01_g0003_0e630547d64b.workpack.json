@@ -1,0 +1,338 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Neneka_(Alpha)_133801_p01_g0003_0e630547d64b",
+  "generation_id": "g0003",
+  "binding_sha256": "0e630547d64bdb70521c57809b20eedd93212cc7649c9f9bf1e9b16c3d6527e2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 133801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "e7ef738952172f20fbf831e69af783c907f448ba37f19d14e830058fd8378047",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1338001",
+      "record_group_key": "skill_data|skill_id=1338001",
+      "field_path": "name",
+      "jp": "ティル・ナ・ノーグ",
+      "source_sha256": "b076965727aac89acb9582ed68d6fe13c471971aed7e8636d4fbc1e5a6a4795f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1338001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネネカ（アルファ）",
+        "unit_name_en": "Neneka (Alpha)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d0a4a8f1a1a6e124bf20581693a91c347b7d17c7a3288cd1c71f1ea4a2d38dbb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1338001",
+      "record_group_key": "skill_data|skill_id=1338001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。自分が召喚したグレゴールが味方にいる場合、グレゴールの魔法攻撃力に応じてダメージが増加し、さらに追加で敵全体の魔法防御力を小ダウンさせる。",
+      "source_sha256": "de9b0729915e1a824ba7bc1f6d6a8de1711fad8a61f122e7b2b1d7b89b6a9ad5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1338001,
+        "name": "ティル・ナ・ノーグ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（アルファ）",
+        "unit_name_en": "Neneka (Alpha)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62bebc0da65b6ff313416a7f2e445a3161400cfe21c8ba57f3aaf55b03cb0137",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1338002",
+      "record_group_key": "skill_data|skill_id=1338002",
+      "field_path": "name",
+      "jp": "ティターニアブライト",
+      "source_sha256": "c1e13f7a7690a50bac3d23cdae07552cbc4b723af71ca07bf205c4d66bfbbb67",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1338002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ネネカ（アルファ）",
+        "unit_name_en": "Neneka (Alpha)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6cf42fc3cba4ddc08b5e2d8058ecd5a8b26f9504f4fd474321699e830d27ac4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1338002",
+      "record_group_key": "skill_data|skill_id=1338002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法中ダメージを与え、魔法防御力を小ダウン、物理・魔法攻撃力を大ダウンさせる。自分が召喚したグレゴールが味方にいる場合、グレゴールの魔法攻撃力に応じてダメージが増加し、さらに追加で敵全体の魔法防御力を小ダウンさせる。",
+      "source_sha256": "507b2146a6528d6d301c9b063677f136dbb6d713d7899580a8c056a16d7a66d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1338002,
+        "name": "ティターニアブライト",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（アルファ）",
+        "unit_name_en": "Neneka (Alpha)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "adacb96f8013b28c61a726ec8d6a4a8c82c1a3953664b2fba3dc2ce3cad563d4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1338003",
+      "record_group_key": "skill_data|skill_id=1338003",
+      "field_path": "name",
+      "jp": "フォスフォレセント",
+      "source_sha256": "579740d3665a4d09481de1ce5130104cebc1ac4ef80729136acf59365428956a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1338003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ネネカ（アルファ）",
+        "unit_name_en": "Neneka (Alpha)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e25a61e0f5b525f5eaeb3c149ea1d9e6a5b6a8f9b3adaa15af4d3b21661ceb04",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1338003",
+      "record_group_key": "skill_data|skill_id=1338003",
+      "field_path": "description",
+      "jp": "【召喚】自分を中心とした範囲内の味方の魔法攻撃力と魔法クリティカルを大アップ、魔法クリティカルダメージを小アップさせる。闇属性の味方に対してはこの効果が２回発動する。自分が召喚したグレゴールが味方にいる場合、さらにグレゴールのＴＰを小回復させ、そうでない場合、召喚する。",
+      "source_sha256": "abea2a9b6229be722e49131e2fb437d8423d794ce36ec08bcd0821dc0e2da639",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1338003,
+        "name": "フォスフォレセント",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（アルファ）",
+        "unit_name_en": "Neneka (Alpha)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f58fbbbdc9ffc268a1511de6d327c853e074f20c7a098d33c504acaa245de2b5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1338012",
+      "record_group_key": "skill_data|skill_id=1338012",
+      "field_path": "name",
+      "jp": "ティターニアブライト+",
+      "source_sha256": "187e29d275dcf30b169d6df354f90e1efbde14337ee5bf1e1f4416f2fd00eea9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1338012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ネネカ（アルファ）",
+        "unit_name_en": "Neneka (Alpha)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ce925bf801bb9cc61bd2e026b93071a72f06d1fcd6c606208c97900cdd9627a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1338012",
+      "record_group_key": "skill_data|skill_id=1338012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウン、物理・魔法攻撃力を大ダウンさせる。自分が召喚したグレゴールが味方にいる場合、グレゴールの魔法攻撃力に応じてダメージが増加し、さらに追加で敵全体の魔法防御力を小ダウンさせる。",
+      "source_sha256": "b91f71634c03c43b54925abbff7af5db765c642230332735b0760d40bd34fa03",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1338012,
+        "name": "ティターニアブライト+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（アルファ）",
+        "unit_name_en": "Neneka (Alpha)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "336675c32c767b6fa9b3aadcfdbfb06af3dfebd8faf235d7895a420df6fabc4c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1338101",
+      "record_group_key": "skill_data|skill_id=1338101",
+      "field_path": "description",
+      "jp": "グレゴール以外の味方のＴＰ上昇を小アップ、ＴＰを小回復させる。グレゴールのＴＰをすべて消費し、消費した量に応じてグレゴール以外の闇属性の味方のＴＰを回復する。",
+      "source_sha256": "8a03064cbffc5af28d59053536dd418f17808f9424c299648f05405bf0c3fb8b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1338101,
+        "name": "グレゴリアライト",
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（アルファ）",
+        "unit_name_en": "Neneka (Alpha)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de3598eb2138e8433cda2c4c4a9dba6c78ed96dc53bf6c82ebc3d770c5152fc0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1338102",
+      "record_group_key": "skill_data|skill_id=1338102",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、ＴＰを小ダウンさせ、グレゴールのＨＰとＴＰを小回復させる。グレゴール以外の味方の魔法攻撃力と魔法クリティカルを大アップさせ、グレゴール以外の闇属性の味方に対してはこの効果が２回発動する。",
+      "source_sha256": "515f26936e2a52bc066321bfd249f6832bf011579e0e99f2cbb56150e2762ecf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1338102,
+        "name": "妖精の羽ばたき",
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ（アルファ）",
+        "unit_name_en": "Neneka (Alpha)",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6269f3e37fcec4084f473a4368ad69341be79b922b8d4eb6ff576e7ddab909a3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1338501",
+      "record_group_key": "skill_data|skill_id=1338501",
+      "field_path": "name",
+      "jp": "フェアリーサークル",
+      "source_sha256": "ed2c32e5f714167d2bf560f0aefd5dc36995723f4b0109025044811de3cf5203",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1338501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネネカ（アルファ）",
+        "unit_name_en": "Neneka (Alpha)",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a24b6057d04ddce5ea9fb7a175ae9be08db7818e998134c786b53e472f6824e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1338511",
+      "record_group_key": "skill_data|skill_id=1338511",
+      "field_path": "name",
+      "jp": "フェアリーサークル+",
+      "source_sha256": "9ca8185dd9c6f6aa333b8994559d91775467444bac594f6740c6cb585ca97f4e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1338511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネネカ（アルファ）",
+        "unit_name_en": "Neneka (Alpha)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

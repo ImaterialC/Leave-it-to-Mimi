@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Rei_100301_p01_g0001_38a9b39d67c6",
+  "generation_id": "g0001",
+  "binding_sha256": "38a9b39d67c62f7ef1e7d55d1817534fc5254762ff998da3011b4e200b5d0678",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 100301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "04dbd544f801028f1ca4868c534d6d47df2143cf3b19e2862fb0043fc808a93d",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130032",
+      "record_group_key": "unique_equipment_data|equipment_id=130032",
+      "field_path": "equipment_name",
+      "jp": "ソードオブゲイル",
+      "source_sha256": "e2e3e712ffdbf05b9d772327edfbfecf59554ddaf81bfee3c65f7e1fac644674",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130032,
+        "unit_name_jp": "レイ",
+        "unit_name_en": "Rei"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97a8091fe782d5ec52db39b0b0ff7f84290793dbe1c246985c68569d0d82b609",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130032",
+      "record_group_key": "unique_equipment_data|equipment_id=130032",
+      "field_path": "description",
+      "jp": "レイが愛用している剣。レイと共に\n数多くの戦いとフォームチェンジを\n経た結果、身体の一部かそれ以上の\n速さと正確さで扱うことができる。",
+      "source_sha256": "8b61be4883daaba285b3ce2154fcd29f31218d097a59b8f73fcb3592f6f4cedd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130032,
+        "equipment_name": "ソードオブゲイル",
+        "unit_name_jp": "レイ",
+        "unit_name_en": "Rei"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

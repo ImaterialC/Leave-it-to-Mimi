@@ -1,0 +1,391 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p21_g0003_09342ccfa7ba",
+  "generation_id": "g0003",
+  "binding_sha256": "09342ccfa7ba42d19444c7cdb494c4bccabdd5f3e3a5634a563b92369a8a2974",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "2ffdcd2974d485af893aef1e7d5da4b805aaf3c365eef598ca1adb826d1ccb91",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307501",
+      "record_group_key": "unit_enemy_data|307501",
+      "field_path": "comment",
+      "jp": "【物理】猛り狂う暴風を纏いし大怪鳥。\n魔物図鑑を抜け出し、破壊の限りを尽くす。\n\n・敵全体にキャラの最大ＨＰに応じた\n　物理大ダメージを与える。\n・最も近い敵を中心とした範囲内の\n　敵２キャラに物理中ダメージを与え、\n　さらにスタンさせる。",
+      "source_sha256": "82289fa55901370de225a60b244e7267d9609d6b9e6c19f2b3eda3358fa13536",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307501,
+        "unit_name": "ジズ",
+        "sibling_en": {
+          "unit_name": "Ziz"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86655fcd0b5f138d7e3817712b5f242df06e2b6a33accce78a2a8217e03ab0af",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307502",
+      "record_group_key": "unit_enemy_data|307502",
+      "field_path": "comment",
+      "jp": "【物理】猛り狂う暴風を纏いし大怪鳥。\n魔物図鑑を抜け出し、破壊の限りを尽くす。\n\n・敵全体にキャラの最大ＨＰに応じた\n　物理大ダメージを与える。\n・最も近い敵を中心とした範囲内の\n　敵２キャラに物理中ダメージを与え、\n　さらにスタンさせる。\n・前方範囲内の敵にキャラの最大ＨＰに応じた\n　物理中ダメージを与える。\n・ジズ自身のＨＰが５０％を切ると、さらに\n　攻撃が激しく凶暴になる。",
+      "source_sha256": "0f54c3d9b29e5010cda78f8cb5d133941b8f9813234342b3280aee78d0f12ae9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307502,
+        "unit_name": "ジズ",
+        "sibling_en": {
+          "unit_name": "Ziz"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e633863c1266bcfe8378c489daa2c544533d420444b3be5bd77e50c1b1cf7ce0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307504",
+      "record_group_key": "unit_enemy_data|307504",
+      "field_path": "comment",
+      "jp": "【物理】塔の魔力を喰らい、暴れ回る巨大魔鳥。\n迂闊に近づくものは、暴風と雷豪が身を引き裂く。\n\n・ユニオンバーストは、敵全体に物理大ダメージ\n　を与える。\n・前から２番目のキャラを中心にした小範囲に物\n　理小ダメージを与え、スタンさせる。\n・前方範囲内の敵に物理中ダメージを与える。",
+      "source_sha256": "17230c6b02f0c71944b7226f2bf7bf1762e9cd15674576bc2b09e45b9c8d16c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307504,
+        "unit_name": "紅極鳥",
+        "sibling_en": {
+          "unit_name": "Thunorfugol"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1150df80106ddab306581a6d3338c7bdef673e7c64017fd6ff783491f012fc2f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307506",
+      "record_group_key": "unit_enemy_data|307506",
+      "field_path": "comment",
+      "jp": "【物理】深域にのさばる獰猛な大怪鳥。紫電を\n纏い嵐を巻き起こすさまは、天災と恐れられる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に魔法ダメージ（ＴＰ回復不可）\n・敵全体に魔法防御力ダウン（必中）\n【スキル１】\n・前から敵２体に物理ダメージ\n・前から敵２体にスタン（必中）\n【スキル２】\n・前から敵２体に物理ダメージ\n・前から敵２体に物理防御力ダウン（必中）\n【スキル３】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "8c61eaddb5a29b263f6c0cc0ef05c2f7f87086a7bf7c576e82d5cfb0743fa4bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307506,
+        "unit_name": "ストーム・ジズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50927bac4dd99e2e272665f98b0a21c500f0a31ebb927c61debb1ba217db9e1a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307507",
+      "record_group_key": "unit_enemy_data|307507",
+      "field_path": "comment",
+      "jp": "【物理】砂地にのさばる獰猛な大怪鳥。紫電を\n纏い嵐を巻き起こすさまは、天災と恐れられる。\n\n・飛行状態の敵を攻撃対象にできる。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ストーム・ジズから受けるすべてのダメージで\n　発生する、パーティキャラのＴＰ回復量を中ダ\n　ウンさせる。\n・ストーム・ジズから受けるすべての状態異常と\n　ステータスダウン効果はダメージを無効化して\n　も付与される。\n・ユニオンバーストは、敵全体に魔法中ダメージ\n　を与え、魔法防御力を中ダウンさせる。このス\n　キルによるダメージでは、ＴＰが回復しない。\n・最も近い敵２キャラに物理中ダメージを与え、\n　スタン状態を付与する。\n・最も近い敵２キャラに物理中ダメージを与え、\n　物理防御力を中ダウンさせる。",
+      "source_sha256": "f5bb4d394dc873eac74ca0bd98a70ed17775b5bd3af9702663eec3a695732817",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307507,
+        "unit_name": "ストーム・ジズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cdb903c4c70413cb79c8697a541c37b5c17c31b515bc2d6f897649c4a0fb0f8a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307508",
+      "record_group_key": "unit_enemy_data|307508",
+      "field_path": "comment",
+      "jp": "【物理】砂地にのさばる獰猛な大怪鳥。紫電を\n纏い嵐を巻き起こすさまは、天災と恐れられる。\n\n・飛行状態の敵を攻撃対象にできる。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、自身にＴＰダウン100％カッ\n　ト効果を付与する。\n・バトル開始時、敵全体のＨＰ吸収を特大ダウン\n　させ、ＴＰ上昇を小ダウンさせる。\n・ストーム・ジズから受けるすべてのダメージで\n　発生する、パーティキャラのＴＰ回復量を特大\n　ダウンさせる。\n・ストーム・ジズから受けるすべての状態異常と\n　ステータスダウン効果はダメージを無効化して\n　も付与される。\n・ユニオンバーストは、敵全体に魔法中ダメージ\n　を与え、魔法防御力を中ダウンさせる。このス\n　キルによるダメージでは、ＴＰが回復しない。\n・最も近い敵２キャラに物理中ダメージを与え、\n　スタン状態を付与する。\n・最も近い敵２キャラに物理中ダメージを与え、\n　物理防御力を中ダウンさせる。",
+      "source_sha256": "30b8f6b04bafd892d2f5b349b3960a4b89b9a172d0ef567a044c9b6ba0c400a5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307508,
+        "unit_name": "ストーム・ジズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a8bb9f0ce0d9c870099bd2772dc10300a1feac99c7deab9e352b2bd7ea55fc0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307700",
+      "record_group_key": "unit_enemy_data|307700",
+      "field_path": "comment",
+      "jp": "【物理】はるか古より迷宮を守護する防衛兵器。すべての罠を超えた最奥で侵入者を静かに待つ。\n\n・敵全体にキャラの最大ＨＰに応じた\n　魔法特大ダメージを与える。\n・最も近い敵を中心とした近い敵\n　３体に、物理中ダメージを与える。",
+      "source_sha256": "39ec870292790bf391b0b9db1ced6f17bdebdedd0317c47e9587d1bf56a31b73",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307700,
+        "unit_name": "アルマ",
+        "sibling_en": {
+          "unit_name": "Alma"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "458838a0f52c60eed4812cd961339100e80bff14410b7cb8d7f87fc79d8c86c4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307701",
+      "record_group_key": "unit_enemy_data|307701",
+      "field_path": "comment",
+      "jp": "【物理】はるか古より迷宮を守護する防衛兵器。すべての罠を超えた最奥で侵入者を静かに待つ。\n\n・敵全体にキャラの最大ＨＰに応じた\n　魔法特大ダメージを与える。\n・最も近い敵を中心とした敵３キャラ\n　に、物理中ダメージを与える。",
+      "source_sha256": "e2a7821a44f1940530a821c2afb98ef51a2fe9dd97dffb0d43c98589acb0a55b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307701,
+        "unit_name": "アルマ",
+        "sibling_en": {
+          "unit_name": "Alma"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "52821f1f566ff86eb368a610bc6009c67c290454c23f5365a777f37b5a5f6dbb",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307702",
+      "record_group_key": "unit_enemy_data|307702",
+      "field_path": "comment",
+      "jp": "【物理】はるか古より迷宮を守護する防衛兵器。すべての罠を超えた最奥で侵入者を静かに待つ。\n\n・敵全体にキャラの最大ＨＰに応じた\n　魔法特大ダメージを与える。\n・最も近い敵を中心とした敵３キャラ\n　に、物理中ダメージを与える。\n・残りＨＰの高い敵に対して最大ＨＰに応じた\n　魔法中ダメージを与えさらに麻痺させる。\n・アルマ自身のＨＰが５０％を切ると、さらに\n　攻撃が激しく凶暴になる。",
+      "source_sha256": "9b691fd753e1082dd02da050c46e89659982a2a1fa8999ee40580906fa9325f1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307702,
+        "unit_name": "アルマ",
+        "sibling_en": {
+          "unit_name": "Alma"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7c1b52f4d5cffd560f134a7338c1fa69573e30351247b0c2fccf62f2a80e20b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307801",
+      "record_group_key": "unit_enemy_data|307801",
+      "field_path": "comment",
+      "jp": "【魔法】古より島の天候を見守ってきた守り神。\n友の心を求め憂うあまり、禍禍しき姿に変貌する。\nすべての大地を哀哭の雨で飲み込む。\n\n・ユニオンバーストは、敵全体にキャラの\n　最大ＨＰに応じた魔法割合ダメージを\n　与えて吹き飛ばす。\n　さらに、最も近い敵を中心とした範囲内の\n　敵すべてにキャラの最大ＨＰに応じた\n　追加の魔法割合ダメージを与える。\n・一番遠くの敵１キャラに魔法中ダメージを与え、\n　さらに小さく引き寄せる。",
+      "source_sha256": "947a4253adc08145665bd0bc60a8e69f7294c386dc2b0313e8054df31ded2e96",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307801,
+        "unit_name": "雨神様",
+        "sibling_en": {
+          "unit_name": "Great Rain God"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "92361c6531ce8e38b91402ca22743f2fb87837a7dd6734c99476bd9ed18665aa",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307802",
+      "record_group_key": "unit_enemy_data|307802",
+      "field_path": "comment",
+      "jp": "【魔法】古より島の天候を見守ってきた守り神。\n友の心を求め憂うあまり、禍禍しき姿に変貌する。\nすべての大地を哀哭の雨で飲み込む。\n\n・ユニオンバーストは、敵全体にキャラの\n　最大ＨＰに応じた魔法割合ダメージを\n　与えて吹き飛ばす。\n　さらに、最も近い敵を中心とした範囲内の\n　敵すべてにキャラの最大ＨＰに応じた\n　追加の魔法割合ダメージを与える。\n・前方範囲内の敵すべてに魔法中ダメージを与え、\n　小さく吹き飛ばす。さらに最も近い敵１キャラ\n　に追加の魔法中ダメージを与える。\n・一番遠くの敵１キャラに魔法中ダメージを与え、\n　さらに小さく引き寄せる。\n・雨神様自身のＨＰが40%を切ると、\n　さらに攻撃が激しく狂暴になる。",
+      "source_sha256": "add72c295f7ccdad326afa1fae02757b512720fb58fea9387fa94b6447121774",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307802,
+        "unit_name": "雨神様",
+        "sibling_en": {
+          "unit_name": "Great Rain God"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc0efb8041d281f7a2d06265e8763ab602b66631490cab71111cc1c5849e52d1",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307807",
+      "record_group_key": "unit_enemy_data|307807",
+      "field_path": "comment",
+      "jp": "【魔法】古より島の天候を見守ってきた守り神。\n友の心を求め憂うあまり、禍禍しき姿に変貌する。\nすべての大地を哀哭の雨で飲み込む。\n\n・ユニオンバーストは、敵全体にキャラの\n　最大ＨＰに応じた魔法割合ダメージを\n　与えて吹き飛ばす。\n　さらに、前方範囲内の敵すべてにキャラの\n　最大ＨＰに応じた追加の魔法割合ダメージを\n　与える。\n・一番遠くの敵１キャラに魔法中ダメージを与え、\n　さらに小さく引き寄せる。",
+      "source_sha256": "f85a7789ba03fd8fefd28f9578ce073d18ea016f5368d2e9fa0b4fae9d82d836",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307807,
+        "unit_name": "雨神様",
+        "sibling_en": {
+          "unit_name": "Great Rain God"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b29e6ae834d573a2e5b7256d6bf16d3f7d90aedd99c17891caeb4b9d6f8e6fa8",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307809",
+      "record_group_key": "unit_enemy_data|307809",
+      "field_path": "comment",
+      "jp": "【魔法】古より島の天候を見守ってきた守り神。\n友の心を求め憂うあまり、禍禍しき姿に変貌する。\nすべての大地を哀哭の雨で飲み込む。\n\n・ユニオンバーストは、敵全体にキャラの\n　最大ＨＰに応じた魔法割合ダメージを\n　与えて吹き飛ばす。\n　さらに、前方範囲内の敵すべてにキャラの\n　最大ＨＰに応じた追加の魔法割合ダメージを\n　与える。\n・前方範囲内の敵すべてに魔法中ダメージを与え、\n　小さく吹き飛ばす。さらに最も近い敵１キャラ\n　に追加の魔法中ダメージを与える。\n・一番遠くの敵１キャラに魔法中ダメージを与え、\n　さらに小さく引き寄せる。\n・雨神様自身のＨＰが40%を切ると、\n　さらに攻撃が激しく狂暴になる。",
+      "source_sha256": "c258085ddf5ad0d60b8ae785a5bee89138adad352d1c5c7c93973074cf0cf701",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307809,
+        "unit_name": "雨神様",
+        "sibling_en": {
+          "unit_name": "Great Rain God"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae74b0fb2f492e2e6f164bdacb6d01d66d37b5fbacd8b02b9761aa0f3dbd9137",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307811",
+      "record_group_key": "unit_enemy_data|307811",
+      "field_path": "comment",
+      "jp": "【MODE1】悲嘆に暮れるアメきちは\nみんなの想いを拒絶し、心焦がれるほどに\n求めたハレきちの声すら今のアメきちには\n届かない。\n\n・バリアを張り、敵の攻撃を受け付けなくなる。\n　バリアはダメージ量に関係なく、攻撃を\n　命中させるたびに徐々に耐久性を失っていき、\n　200回攻撃を命中させるとバリアは破壊\n　される。\n・ユニオンバーストは、敵全体にキャラの\n　最大ＨＰに応じた魔法割合ダメージを\n　与えて吹き飛ばす。\n　さらに、前方範囲内の敵すべてにキャラの\n　最大ＨＰに応じた追加の魔法割合ダメージを\n　与える。\n・前方範囲内の敵すべてに\n　魔法中ダメージを与える。\n",
+      "source_sha256": "0ffb0e6a78d44119779d07725adbbaba8f4a804aa8257c3987da813124bb5a16",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307811,
+        "unit_name": "雨神様",
+        "sibling_en": {
+          "unit_name": "Great Rain God"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "786b7b22c97aa4d06ec26f070ad65692f998dc78b30219c1e362717389231423",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307812",
+      "record_group_key": "unit_enemy_data|307812",
+      "field_path": "comment",
+      "jp": "【MODE2】哀哭の雨が、哀しみとともに\n降り注ぐ。その漆黒の雫は、悲哀の渇きで\n人々の心身を蝕む。\n\n・バトル開始時に呪いのクリスタルを呼び出す。\n　呪いのクリスタルがバトル中に存在している間、\n　敵全体に継続魔法ダメージを与える。さらに、\n　何らかの効果でＨＰを回復しようとした場合、\n　その回復を無効にし、本来の回復量の10%の\n　ダメージを与える。\n・ユニオンバーストは、敵全体にキャラの\n　最大ＨＰに応じた魔法割合ダメージを\n　与えて吹き飛ばす。\n　さらに、前方範囲内の敵すべてにキャラの\n　最大ＨＰに応じた追加の魔法割合ダメージを\n　与える。\n・前方範囲内の敵すべてに魔法中ダメージを与え、\n　小さく吹き飛ばす。さらに最も近い敵１キャラ\n　に追加の魔法中ダメージを与える。\n・一番遠くの敵１キャラに魔法中ダメージを与え、\n　さらに小さく引き寄せる。",
+      "source_sha256": "90ec567f681de5f171e506ec0c983e164fce517daa06b55c6ef17d5186e5c79d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307812,
+        "unit_name": "雨神様",
+        "sibling_en": {
+          "unit_name": "Great Rain God"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ead6059c53ee9fdefeeedc04fda4eae8eafa9f1c1f24858dd57de3e79185b28e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=307813",
+      "record_group_key": "unit_enemy_data|307813",
+      "field_path": "comment",
+      "jp": "【MODE3】ハレきちへの贖罪を乞う\n慟哭の奔流が、対峙する者の心を引き裂く。\n愛、友情、全ての感情が塵芥へと帰す。\n\n・ユニオンバーストは、敵全体にキャラの\n　最大ＨＰに応じた魔法割合ダメージを\n　与えて吹き飛ばす。\n　さらに、前方範囲内の敵すべてにキャラの\n　最大ＨＰに応じた追加の魔法割合ダメージを\n　与える。\n・前方範囲内の敵すべてに魔法中ダメージを与え、\n　小さく吹き飛ばす。さらに最も近い敵１キャラ\n　に追加の魔法中ダメージを与える。\n・一番遠くの敵１キャラに魔法中ダメージを与え、\n　さらに小さく引き寄せる。\n・雨神様自身のＨＰが40%を切ると、\n　さらに攻撃が激しく狂暴になる。",
+      "source_sha256": "d958b7c5bfe769bd1e67fce7700f6d149a03eb8bd249d9c2bc5202a2ab2f2916",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 307813,
+        "unit_name": "雨神様",
+        "sibling_en": {
+          "unit_name": "Great Rain God"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f35a1e68ead84c002b8c9c961dd3ca72883684944aec4dae36b77ce4b8116fd",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=308006",
+      "record_group_key": "unit_enemy_data|308006",
+      "field_path": "comment",
+      "jp": "【物理】善良なる魂を餌食とする、凶々しき悪霊。\nより良き贄を求め、体躯を幾多にも分かち蠢く。\n\n・マジムンが保持している【吸魂】ステータス\n　の数に応じて、通常攻撃と各スキルの効果\n　が強化される。\n・通常攻撃のたびに【吸魂】を６つ追加する。\n・ユニオンバーストは、敵全体にキャラの\n　最大ＨＰに応じた魔法割合ダメージを与え、\n　さらに【吸魂】を５つ追加する。\n・敵全体に魔法小ダメージを与えＴＰを減少させ、\n　さらにＴＰ上昇をダウンさせるフィールドを\n　展開する。ＴＰの減少量とフィールドの\n　効果値は、マジムンが保持している【吸魂】\n　の数が多い程強化される。\n・攻撃するたびにマジムンに【吸魂】を１つ\n　追加する分身体を３体召喚し、さらに敵全体を\n　小さく吹き飛ばす。\n・マジムンがクリティカルダメージを受ける\n　たびに、マジムンの【吸魂】が２つ減少する。\n・分身体がクリティカルダメージを受ける\n　たびに、マジムンの【吸魂】が１つ減少する。\n・マジムンのＨＰが30%を切ると、さらに\n　攻撃が激しく狂暴になる。\n　さらに【吸魂】を20追加する。",
+      "source_sha256": "6368a680b4141fcaf16fb8aaea48f5d7df1d3653881447c23d1ea7354baa4c10",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 308006,
+        "unit_name": "マジムン",
+        "sibling_en": {
+          "unit_name": "Majimun"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

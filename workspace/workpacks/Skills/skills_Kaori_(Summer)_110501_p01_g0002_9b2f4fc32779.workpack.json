@@ -1,0 +1,192 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kaori_(Summer)_110501_p01_g0002_9b2f4fc32779",
+  "generation_id": "g0002",
+  "binding_sha256": "9b2f4fc3277972443d2a0fe0074675abe16d7a8c73c4ebc98834f3af8ffdba86",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 110501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "3a9c52513cfd8d0dc102f5c97842d7b6d3e01f5d271a016db463387d2cb78797",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1105001",
+      "record_group_key": "skill_data|skill_id=1105001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与える。対象の敵の数が多いほど、ダメージが増加する。",
+      "source_sha256": "352794a7355b24069f2db9571f5e27eff4642d163a82ae685d27d42f7496c199",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1105001,
+        "name": "琉球犬アラウンドシュート",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カオリ（サマー）",
+        "unit_name_en": "Kaori (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Ryukyu-Ken Spiral Shot"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c86135add7fd20fc9bf418dc6c833a324d9991f7b0c15cd2016656220a36203c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1105003",
+      "record_group_key": "skill_data|skill_id=1105003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、自分を中心とした範囲内の味方の行動速度を中アップさせる。",
+      "source_sha256": "99d325ffda4f44fdd5322608410e790169ec52390654cb372e300a8550fbad2f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1105003,
+        "name": "琉球犬唄",
+        "skill_type": 1,
+        "skill_cast_time": 0.84,
+        "skill_area_width": 0,
+        "unit_name_jp": "カオリ（サマー）",
+        "unit_name_en": "Kaori (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Ryukyu Calypso"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6106556738a1afbedd663efff980fdd4629000f00394558ea98bb2716ac97f45",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1105012",
+      "record_group_key": "skill_data|skill_id=1105012",
+      "field_path": "name",
+      "jp": "円心裂波+",
+      "source_sha256": "adc20de62ee3b49935c4a5eba4dccb5a029cf5fffcebf6eab5a2bbd8198f3bc0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1105012,
+        "skill_type": 0,
+        "skill_cast_time": 0.89,
+        "unit_name_jp": "カオリ（サマー）",
+        "unit_name_en": "Kaori (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Cyclone Smash"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4753041af79ac8205c47540c51fa4a661d0e450ed494b3d424a1b99ce2da82c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1105012",
+      "record_group_key": "skill_data|skill_id=1105012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、スタンさせ、目の前の敵１キャラを大きく吹き飛ばす。",
+      "source_sha256": "67200ab15c8577e1c6be9c9617f7e5e249a753ef436f8b6f2233e85a1804eb24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1105012,
+        "name": "円心裂波+",
+        "skill_type": 0,
+        "skill_cast_time": 0.89,
+        "skill_area_width": 0,
+        "unit_name_jp": "カオリ（サマー）",
+        "unit_name_en": "Kaori (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "56e620d8873bb8d9f5951b477a7ae43383af44961339eb4de4bb8530f1a5782f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1105013",
+      "record_group_key": "skill_data|skill_id=1105013",
+      "field_path": "name",
+      "jp": "琉球犬唄+",
+      "source_sha256": "4d9c252cc48587ba95d1a1cb9f509d431758983ff913a18d4dd4128c4a82751c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1105013,
+        "skill_type": 1,
+        "skill_cast_time": 0.84,
+        "unit_name_jp": "カオリ（サマー）",
+        "unit_name_en": "Kaori (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Ryukyu Calypso"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6050eb50619846e28b4eb057dd780a0df94a70f519f0eb79560c3ce5ff1f203c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1105013",
+      "record_group_key": "skill_data|skill_id=1105013",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の行動速度を大アップさせる。自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。",
+      "source_sha256": "e99e3c309d9b40f65ca7d7f595bf3b96d796c1aab6d7fe1bcdf28a57e48048ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1105013,
+        "name": "琉球犬唄+",
+        "skill_type": 1,
+        "skill_cast_time": 0.84,
+        "skill_area_width": 0,
+        "unit_name_jp": "カオリ（サマー）",
+        "unit_name_en": "Kaori (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

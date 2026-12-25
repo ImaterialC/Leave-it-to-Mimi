@@ -1,0 +1,1015 @@
+{
+  "schema_version": 4,
+  "workpack_id": "minigames_Minigames_p22_g0003_64c71c4fe396",
+  "generation_id": "g0003",
+  "binding_sha256": "64c71c4fe396864a8cd32250465ea598c33113e3dade330d02b56fdc6e352fe1",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Minigames",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "13e50f53c5aa2ed763bc92338af736e437448d41151674bf2944938b2f7222ed",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201020",
+      "record_group_key": "bsm_chara|201020",
+      "field_path": "effect_title",
+      "jp": "敵の移動速度をダウン",
+      "source_sha256": "0a5a5d7176d0ac303f0690f3499a7a096d500ec36fe4f0d899c2795e1a7c16c9",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201020,
+        "name": "キャル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e25ed04197b7a5257d829f0a571a7293eabfaa705bdb9c88e13f8e30ccdccb6",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201020",
+      "record_group_key": "bsm_chara|201020",
+      "field_path": "effect_description",
+      "jp": "バトル開始から３秒間、敵の移動速度を15％\nダウンさせる。",
+      "source_sha256": "81c70eb88d0b1f71b79c9f7cc2daaca4edcfddf7bc40bc072efd096df4590160",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201020,
+        "name": "キャル",
+        "effect_title": "敵の移動速度をダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4becccfeb583bd65cbb77201f401d99bfa15ac56323d60624325e1483814e6d",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201030",
+      "record_group_key": "bsm_chara|201030",
+      "field_path": "effect_title",
+      "jp": "コスト上限をアップ",
+      "source_sha256": "9e5d946d6d5ee10bb4f2d360f576cc8eebcf0eeb36304f2e04968f27d6e6f1a0",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201030,
+        "name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bac11ceb4fa0fb612039eab2bce412158c0a42de3a6ebad8074e9bcb4e597c5b",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201040",
+      "record_group_key": "bsm_chara|201040",
+      "field_path": "effect_title",
+      "jp": "移動速度をアップ",
+      "source_sha256": "db720bb6283744add4421a57a812b3ffa9024b28ee36cba6c676c2e6fdc0998b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201040,
+        "name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "938c9ceeff6ef7168586c0f51ccba996e643833e7df741c9d2c9a3e2b9e9127f",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201040",
+      "record_group_key": "bsm_chara|201040",
+      "field_path": "effect_description",
+      "jp": "移動速度を15％アップさせる。",
+      "source_sha256": "f35a2c68d936e97934ceeac9715785e8e624e1a69e0e68d57fb9c59c4b8cd00e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201040,
+        "name": "シェフィ",
+        "effect_title": "移動速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "812701d7a7356bcfe458dc063b3185a6b5017a99e866b7a108ec1d4e83dc983c",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201050",
+      "record_group_key": "bsm_chara|201050",
+      "field_path": "effect_title",
+      "jp": "攻撃力と移動速度をアップ",
+      "source_sha256": "62975a43eecf26b48f06d8e07e0620ae715e686b7b5b6857c68329b4cb040c8b",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201050,
+        "name": "リリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ece62464484eddb117fbb897ce7e01c95ebe8d28bb833ab0f96f22ac1cd5ca0c",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201050",
+      "record_group_key": "bsm_chara|201050",
+      "field_path": "effect_description",
+      "jp": "攻撃力を25％アップさせ、移動速度を10％\nアップさせる。",
+      "source_sha256": "afc0d98308cd8f23583046abd2c9a755abdc9f3afe87824a2dd8cdb0c9b41446",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201050,
+        "name": "リリ",
+        "effect_title": "攻撃力と移動速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7fd9b7416df5cfe4e07b8791b84835e6998d72776743c7d555d3e8c5dc6964ec",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201060",
+      "record_group_key": "bsm_chara|201060",
+      "field_path": "effect_title",
+      "jp": "最大HPと移動速度をアップ",
+      "source_sha256": "eb17fff49aed6e57bec2aacce6a9abda046753698dbb7df1a952bb14a6d84a4c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201060,
+        "name": "クリア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a00e41c5ed75d9acf2eda20dee46af9dc64e283282230718bf1597ebd90824cc",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201060",
+      "record_group_key": "bsm_chara|201060",
+      "field_path": "effect_description",
+      "jp": "最大HPを25％アップさせ、移動速度を10％\nアップさせる。",
+      "source_sha256": "c1f18a8afcb110bb2b59d770f6c03133b9ef70ec7d0c3d34acf4b324c26550fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201060,
+        "name": "クリア",
+        "effect_title": "最大HPと移動速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2918b0d67c7b0f683bbae53a0ebdeacee66155e76a8d0c953d1f748eb0bd82d0",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201070",
+      "record_group_key": "bsm_chara|201070",
+      "field_path": "effect_title",
+      "jp": "コスト上限と移動速度をアップ",
+      "source_sha256": "ae7cacc630c3a89a3c200d1742f906f7fc65a7e22a5ff26d4ffcc467995b5272",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201070,
+        "name": "プレシア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b57181dc2446dc1c37ac7d5a552b8e34c802ae1b63422e88a860012698cf9417",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201080",
+      "record_group_key": "bsm_chara|201080",
+      "field_path": "effect_title",
+      "jp": "攻撃力と攻撃速度をアップ",
+      "source_sha256": "c7c19e0afebfeb61fb945f596f0adf9eae0ed3baea75af44cc0a0661cae0b6c9",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201080,
+        "name": "クローチェ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad409e0bdb4c4ea5d8a4b6ab82fbed2a0fb6d8c60ef5f8ed4da88b94562d1391",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201080",
+      "record_group_key": "bsm_chara|201080",
+      "field_path": "effect_description",
+      "jp": "攻撃力を25％アップさせ、バトル開始から\n３秒間、攻撃速度を15％アップさせる。",
+      "source_sha256": "c149c9b73acaf2bd2e27cedbc97fc9d33cda00b3b1abcd935e1d42f4cd699930",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201080,
+        "name": "クローチェ",
+        "effect_title": "攻撃力と攻撃速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "436b032138a1b87efe7f851ab040fa7455807a7f4db2e54b1cdcd4932ba4490d",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201090",
+      "record_group_key": "bsm_chara|201090",
+      "field_path": "effect_title",
+      "jp": "攻撃力をアップ",
+      "source_sha256": "9a612b0d48ce0b3ce075fe7875975afcea4defa03fc641491740ad9fd5454082",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201090,
+        "name": "ライラエル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5528cad170683458bf7c972bdb89ff7a76877b85fc14a86bfff29a3bd935e921",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201100",
+      "record_group_key": "bsm_chara|201100",
+      "field_path": "effect_description",
+      "jp": "バトル開始から３秒間、攻撃速度を10％アッ\nプさせ、その後、攻撃力を15％アップさせる。",
+      "source_sha256": "7199716e72781835013d1d66a9379b5bc38a57a653e71b99d9a437dced1f6123",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201100,
+        "name": "リンド",
+        "effect_title": "攻撃速度と攻撃力をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d7229441c1bf345d5cbabe1702c5544b4f3eac2019a5b283e44564427303299",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201110",
+      "record_group_key": "bsm_chara|201110",
+      "field_path": "effect_description",
+      "jp": "バトル開始から３秒間、自分の攻撃速度を10\n％ダウンさせ、その後、敵の攻撃力を15％ダ\nウンさせる。",
+      "source_sha256": "179b55acd5892ab203c5d022fe581c9b96b1372092bed1cf6ad0140705877ff3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201110,
+        "name": "ヴルム",
+        "effect_title": "自分の攻撃速度と敵の攻撃力をダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b1c7ca9dca22226522de8588b4278fe11aad81b55c2f87f7d3485cbfbc295aa",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201120",
+      "record_group_key": "bsm_chara|201120",
+      "field_path": "effect_title",
+      "jp": "コスト上限とHPをアップ",
+      "source_sha256": "f28e636503012c655d00ec7c78c98e76fba818e208af740354193d50731814de",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201120,
+        "name": "クルル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7dca346f01126c72e0faa2f6b4c4fa90dd34a97d81f7672efe307fd63de7bfde",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201120",
+      "record_group_key": "bsm_chara|201120",
+      "field_path": "effect_description",
+      "jp": "コスト上限を25％アップさせ、HPを50％\nアップさせる。",
+      "source_sha256": "f4d26050e70e066a2e80ca37c3db2c368a92f828405f929b7e9bfb79bdced2cd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201120,
+        "name": "クルル",
+        "effect_title": "コスト上限とHPをアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1ac889bc054a3b9180276e08fa7a24f8f98c9e7200d0a8f927d5da02100509e",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201130",
+      "record_group_key": "bsm_chara|201130",
+      "field_path": "effect_title",
+      "jp": "相手の攻撃力と攻撃速度をダウン",
+      "source_sha256": "f57d23cd83fcf9e942a3b8f44fb272eb2c54e7c9949fffacd50764e4644c271f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201130,
+        "name": "アネモネ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc79e15d3b43fcb448ee978ce3e2b41490aa24c134966a987c944044e1a29c30",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201140",
+      "record_group_key": "bsm_chara|201140",
+      "field_path": "effect_title",
+      "jp": "相手の移動速度をダウン",
+      "source_sha256": "7522cf53b265ec55af39d800784c476919b606b9daa7814593e35da8136b5963",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201140,
+        "name": "ネフィ＝ネラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7588a51211714b7fc7975f403b10edd956a448f2187f7024f44cc35f9305b198",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201140",
+      "record_group_key": "bsm_chara|201140",
+      "field_path": "effect_description",
+      "jp": "バトル開始から1.5秒間、敵の移動速度を\n25％ダウンさせる。",
+      "source_sha256": "df2aec47e93fe583a615051495ad04574367c32855ffae78a6260d81ce762f34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201140,
+        "name": "ネフィ＝ネラ",
+        "effect_title": "相手の移動速度をダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4f39758fec3f1848162c5922b6cc0fc6240010d05c32a831dd6b8dc5cefb0c8",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201150",
+      "record_group_key": "bsm_chara|201150",
+      "field_path": "effect_description",
+      "jp": "最大HPを30％アップさせる。",
+      "source_sha256": "df046b6dd852c8efa5c66a2bc95bbe7321660a9d7da30e1a1288b298ed265edd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201150,
+        "name": "ペコリーヌ",
+        "effect_title": "最大HPをアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a075b47e83a9a87e2fbead45392be6922430cc26ed71f81e7da3c18c2f2739e",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201160",
+      "record_group_key": "bsm_chara|201160",
+      "field_path": "effect_description",
+      "jp": "バトル開始から３秒間、敵の移動速度を20％\nダウンさせる。",
+      "source_sha256": "82a640c152f74b5ba31b7a28b2c969734c5e0abac9b69ea41734048e95d2353c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201160,
+        "name": "キャル",
+        "effect_title": "敵の移動速度をダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b03d22f1ea2f0ec399d32d4f9681b98b98227227549af2d386d915d1532664ee",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201170",
+      "record_group_key": "bsm_chara|201170",
+      "field_path": "effect_description",
+      "jp": "コスト上限を75％アップさせる。",
+      "source_sha256": "936aba2714d3edc0c115d8dd4a9802463a9ad77508257fbffe95319aeadfe5e1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201170,
+        "name": "コッコロ",
+        "effect_title": "コスト上限をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "378651fa117d138229b0a1fa4aafd8b04871a573482ede95af89ac8d97889bff",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201180",
+      "record_group_key": "bsm_chara|201180",
+      "field_path": "effect_description",
+      "jp": "移動速度を20％アップさせる。",
+      "source_sha256": "5e43498476c2e9a70a2d3054643a3078d495a5df5a7f684ae48eb3f602001ee1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201180,
+        "name": "シェフィ",
+        "effect_title": "移動速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b3926e58083f6e5ff76cb5d7f3dd5940fa24caafeb108ec82cbc508f03cac6f",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201190",
+      "record_group_key": "bsm_chara|201190",
+      "field_path": "effect_description",
+      "jp": "攻撃力を50％アップさせ、移動速度を15％\nアップさせる。",
+      "source_sha256": "2c5adb07be46c932fd8b937e04057322e10b29b75364bbb0a126707ddc4dd973",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201190,
+        "name": "リリ",
+        "effect_title": "攻撃力と移動速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a64926c159ead251ff1a15afa6acdd7e10aff0bda6af725faf134cdfe607f650",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201200",
+      "record_group_key": "bsm_chara|201200",
+      "field_path": "effect_description",
+      "jp": "最大HPを50％アップさせ、移動速度を15％\nアップさせる。",
+      "source_sha256": "935caa5d0c4392a904dbf12b0930e95f76b37302b02f6a71ae8b180f0e2b57f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201200,
+        "name": "クリア",
+        "effect_title": "最大HPと移動速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ed89c423c5860110c82dccc34bb925975f79b362cc1ee3d70af8cba95a476dd",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201210",
+      "record_group_key": "bsm_chara|201210",
+      "field_path": "effect_description",
+      "jp": "コスト上限を30％アップさせ、移動速度を\n15％アップさせる。",
+      "source_sha256": "adfada2b99eba84246993e8556182ac3b65c9cfbc94f16145c0e35d8e375bb63",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201210,
+        "name": "プレシア",
+        "effect_title": "コスト上限と移動速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4af3599699cc9f793bc579674178fc8c11f4fb929eda33cde84badfcc5a6e5d",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201220",
+      "record_group_key": "bsm_chara|201220",
+      "field_path": "effect_description",
+      "jp": "攻撃力を50％アップさせ、バトル開始から\n３秒間、攻撃速度を20％アップさせる。",
+      "source_sha256": "a80e11a09fa3209c94a68af2b53f1ff4cc0fa86feb9bbbad92ce0d7839a1de49",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201220,
+        "name": "クローチェ",
+        "effect_title": "攻撃力と攻撃速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5c21cb65792981bcb405a98dcad55a4593f0129aa3fed728d9ff853a6e30247a",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201230",
+      "record_group_key": "bsm_chara|201230",
+      "field_path": "effect_description",
+      "jp": "バトル開始から３秒間、攻撃力を30％アップ\nさせる。",
+      "source_sha256": "bb1c92bed3a6daf25e621a13c97f5341f1246a959e142f5083dce5855ec68753",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201230,
+        "name": "ライラエル",
+        "effect_title": "攻撃力をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1f7147991fbc30f3fd646920b2eb751bf9fb57ac90f473a73225bb9a5b4953a",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201240",
+      "record_group_key": "bsm_chara|201240",
+      "field_path": "effect_description",
+      "jp": "バトル開始から３秒間、攻撃速度を15％アッ\nプさせ、その後、攻撃力を20％アップさせる。",
+      "source_sha256": "65016a3efd63ec9a0d0cc4a9b41620d3f68952d7371b65d88f7cfe13b522ece9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201240,
+        "name": "リンド",
+        "effect_title": "攻撃速度と攻撃力をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bacfa71c2442a7218bcb0c6da7dd1ee7ccb98f1d0b73983cd11749320789c422",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201250",
+      "record_group_key": "bsm_chara|201250",
+      "field_path": "effect_description",
+      "jp": "バトル開始から３秒間、自分の攻撃速度を10\n％ダウンさせ、その後、敵の攻撃力を20％ダ\nウンさせる。",
+      "source_sha256": "299a8a3bd136fa641ad809e51651bd1b9a4f0d4a3800700d619fe8e09301d9c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201250,
+        "name": "ヴルム",
+        "effect_title": "自分の攻撃速度と敵の攻撃力をダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6acaf0ccbde349933349bfb4da03caa3fdeefe7bd7533f56e0afde325fdfa4ee",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201260",
+      "record_group_key": "bsm_chara|201260",
+      "field_path": "effect_description",
+      "jp": "コスト上限を30％アップさせ、HPを50％\nアップさせる。",
+      "source_sha256": "f4b7e8e31c884654d412af87266eeae85818a90007910a6044a91bf6df0116f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201260,
+        "name": "クルル",
+        "effect_title": "コスト上限とHPをアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e8b790d944244b9d3076186a8dc995bdc83ee0d1446d56caecc7dbf29a103506",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201270",
+      "record_group_key": "bsm_chara|201270",
+      "field_path": "effect_description",
+      "jp": "敵の攻撃力と攻撃速度を15％ダウンさせる。",
+      "source_sha256": "75466550268b1d71ebba47635b690a7b240cc2a5117e9e5ce0e8e3722b89f7f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201270,
+        "name": "アネモネ",
+        "effect_title": "相手の攻撃力と攻撃速度をダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f2fba133169655c0d8c95f644aaf641f2492c85f3d813c0565556f2b60446ba",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201280",
+      "record_group_key": "bsm_chara|201280",
+      "field_path": "effect_description",
+      "jp": "バトル開始から1.5秒間、敵の移動速度を\n35％ダウンさせる。",
+      "source_sha256": "fc3f209be7dfd0d53653d2044b9ad712b14020e049e62567690473155a8a7d1c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201280,
+        "name": "ネフィ＝ネラ",
+        "effect_title": "相手の移動速度をダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a82641ee5811b9c6094e09254fe1b31530283918f2eed8a24769a7ac89469bd",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201290",
+      "record_group_key": "bsm_chara|201290",
+      "field_path": "effect_description",
+      "jp": "攻撃力を50％アップさせ、移動速度を20％\nアップさせる。",
+      "source_sha256": "15feab072a8e82db89be10aada1119266fac285229bed6adae88fd0dfadb4bfc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201290,
+        "name": "リリ",
+        "effect_title": "攻撃力と移動速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "035957acbc2441af1bf65d36438523bd9589f42c40134709116a3495ef40926c",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201300",
+      "record_group_key": "bsm_chara|201300",
+      "field_path": "effect_description",
+      "jp": "バトル開始から３秒間、攻撃速度を20％アッ\nプさせ、その後、攻撃力を50％アップさせる。",
+      "source_sha256": "753241aae28ac71f1361467f9db61e9cfc481687713cf347b215e16701aa3888",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201300,
+        "name": "リンド",
+        "effect_title": "攻撃速度と攻撃力をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9bde9310f94aead60d78fb2b1975ed66ae42d4dc2b97e034bb1f00f1b8bc7cf3",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201310",
+      "record_group_key": "bsm_chara|201310",
+      "field_path": "effect_description",
+      "jp": "最大HPを50％アップさせる。",
+      "source_sha256": "8a68f0fcc05f4c31fe3e5cb7fbba3031d7a32667c7d4a780eee8d40035b51f1e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201310,
+        "name": "ペコリーヌ",
+        "effect_title": "最大HPをアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "401d0bde7365a5fa2530ca66ee16261a4daa154cc97b1294a6ef1fba9a933bff",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201330",
+      "record_group_key": "bsm_chara|201330",
+      "field_path": "effect_description",
+      "jp": "コスト上限を100％アップさせる。",
+      "source_sha256": "3f6c8585fba4019ab45f8588869f7820b6e8a6380fb64dc4822ba54def83a19a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201330,
+        "name": "コッコロ",
+        "effect_title": "コスト上限をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a286cde8b3dffcfbf0c108548296191325fc363ba4862a6a9343fd6ad15ac2f3",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201360",
+      "record_group_key": "bsm_chara|201360",
+      "field_path": "effect_description",
+      "jp": "最大HPを50％アップさせ、移動速度を20％\nアップさせる。",
+      "source_sha256": "bc1852dfabd9cad3ee284ea58f313cd4ebfe105021a6c9ff033aa55c9ad8d6eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201360,
+        "name": "クリア",
+        "effect_title": "最大HPと移動速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e71c1786e48671d140d00a8e13d6034474a47db1ffc58bab607f57013cbe6bdb",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201370",
+      "record_group_key": "bsm_chara|201370",
+      "field_path": "effect_description",
+      "jp": "コスト上限を50％アップさせ、移動速度を\n20％アップさせる。",
+      "source_sha256": "9118e3ba6fbc5f25ba407d55bac092e3ebe835253f4208ada9965394578b8e2e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201370,
+        "name": "プレシア",
+        "effect_title": "コスト上限と移動速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7fe5e1cf766723fd3edfa8b4b594e785ed70206864ffd262a7cd74ff0f5447b6",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201380",
+      "record_group_key": "bsm_chara|201380",
+      "field_path": "effect_description",
+      "jp": "攻撃力を50％アップさせ、バトル開始から\n３秒間、攻撃速度を25％アップさせる。",
+      "source_sha256": "ef831bfd46689de64d34fcc5501fe1c20adf7da3c33361997addb65e7c202a4f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201380,
+        "name": "クローチェ",
+        "effect_title": "攻撃力と攻撃速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6bdc50fb2f645425399ad3bda247eb8e66460df884fa1ff125e141b48be3ff9c",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201390",
+      "record_group_key": "bsm_chara|201390",
+      "field_path": "effect_description",
+      "jp": "バトル開始から３秒間、攻撃力を35％アップ\nさせる。",
+      "source_sha256": "d1f5f8aa2c3a62c436ddd3ad93ded78851014ada477ff6df3dc7e006491c9188",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201390,
+        "name": "ライラエル",
+        "effect_title": "攻撃力をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "38685a48cb36c85d6e5cc4e77e9ccf0a7b47d281a80d4311f19d37bbd3b283ef",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201400",
+      "record_group_key": "bsm_chara|201400",
+      "field_path": "effect_description",
+      "jp": "バトル開始から３秒間、攻撃速度を20％アッ\nプさせ、その後、攻撃力を25％アップさせる。",
+      "source_sha256": "5322ca1959ce8998d66ce3fdff2d8e15dbdbe5cd269ec1870f9cebab1568f02e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201400,
+        "name": "リンド",
+        "effect_title": "攻撃速度と攻撃力をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "162eef8493e10fda5ad48f4d425ca9e16702715318751a0239ed3e5018e1508d",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201420",
+      "record_group_key": "bsm_chara|201420",
+      "field_path": "effect_description",
+      "jp": "コスト上限を50％アップさせ、HPを50％\nアップさせる。",
+      "source_sha256": "dd5bac3fb72b88567b727720d25af17e1a1aa8d4431957201f0ca43ca7b9da96",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201420,
+        "name": "クルル",
+        "effect_title": "コスト上限とHPをアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf97990ced98f6fafbff297409ba4b9cd2da3327bfce86672516bf84b63ebf00",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201430",
+      "record_group_key": "bsm_chara|201430",
+      "field_path": "effect_description",
+      "jp": "敵の攻撃力と攻撃速度を20％ダウンさせる。",
+      "source_sha256": "16d933edb1906ce3373c9635b4d6a3734ad9df5cbd2e4d18146bb9ec55cf7745",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201430,
+        "name": "アネモネ",
+        "effect_title": "相手の攻撃力と攻撃速度をダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28237115863da71417d328d6898ef4448e89c717995a03f09507d604575c87d3",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201440",
+      "record_group_key": "bsm_chara|201440",
+      "field_path": "effect_description",
+      "jp": "バトル開始から1.5秒間、敵の移動速度を\n75％ダウンさせる。",
+      "source_sha256": "76de2031ed3bdc6fe0e7f5a111740ee80181387c6111b14a4cbfbca150dcda74",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201440,
+        "name": "ネフィ＝ネラ",
+        "effect_title": "相手の移動速度をダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03e81e957c9ffd45198d1190baf1dbb498732919199dceec3eb6b85f92522be7",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201450",
+      "record_group_key": "bsm_chara|201450",
+      "field_path": "effect_description",
+      "jp": "最大HPを100％アップさせる。",
+      "source_sha256": "2b288d6489478b581c4a085a481f7cddb490c45e8691868dfe8745847976fa32",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201450,
+        "name": "ペコリーヌ",
+        "effect_title": "最大HPをアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a78fb4d6a92cb484e6488bfe89d5aa76727324868d9472ac1bd59248bdea478",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201470",
+      "record_group_key": "bsm_chara|201470",
+      "field_path": "effect_description",
+      "jp": "攻撃力を75％アップさせ、移動速度を30％\nアップさせる。",
+      "source_sha256": "235412316f2f0de3f4036bf1cfa8aecc4f65527a58fff744c4f32191f01be1e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201470,
+        "name": "リリ",
+        "effect_title": "攻撃力と移動速度をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "913afd8a5488315cdadb894b85c075fe867565b8e48f35fdfc7c9f3c539f13be",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201480",
+      "record_group_key": "bsm_chara|201480",
+      "field_path": "effect_description",
+      "jp": "バトル開始から３秒間、攻撃力を75％アップ\nさせる。",
+      "source_sha256": "f10593bf1f70c1233368e88512b76a8604ae994928a02d33c0165a277c794d05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201480,
+        "name": "ライラエル",
+        "effect_title": "攻撃力をアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d048f254b28dc6ff1fe65ac4f25150e63bd2b3ab80c364e7bb02d3fb6952ede8",
+      "source_table": "bsm_chara",
+      "record_key": "bsm_chara_id=201490",
+      "record_group_key": "bsm_chara|201490",
+      "field_path": "effect_description",
+      "jp": "バトル開始から1.5秒間、敵の移動速度を\n90％ダウンさせる。",
+      "source_sha256": "e89de3d253e00cfe530cddc46693d5f612a2c4d0325e880fba371d5ba20ec7fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "bsm_chara_id": 201490,
+        "name": "ネフィ＝ネラ",
+        "effect_title": "相手の移動速度をダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

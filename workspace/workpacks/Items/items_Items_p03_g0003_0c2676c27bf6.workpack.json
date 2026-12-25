@@ -1,0 +1,903 @@
+{
+  "schema_version": 4,
+  "workpack_id": "items_Items_p03_g0003_0c2676c27bf6",
+  "generation_id": "g0003",
+  "binding_sha256": "0c2676c27bf693d58b0306066b8b7eedf50842d6423faa52480a0708d8e58fcf",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Items",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "14899cb2a2a62becd77605ac5c2d96dd7f4887eead328cdd2967cd67b9a82c08",
+      "source_table": "item_data",
+      "record_key": "item_id=27035",
+      "record_group_key": "item_data|27035",
+      "field_path": "item_name",
+      "jp": "Re:Dive記念スペシャル交換チケット",
+      "source_sha256": "dfe62f99cf26b44b344c102b7a588f67e6d213aa17e3d1002eab069ee0c9b84b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 27035,
+        "sibling_en": {
+          "description": "A ticket that can be exchanged for a specific character."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e47f9b61d7259c72f245a994186f89398b1dbc84c30c0455bbfb2763d637fd9c",
+      "source_table": "item_data",
+      "record_key": "item_id=28001",
+      "record_group_key": "item_data|28001",
+      "field_path": "description",
+      "jp": "特定のキャラのメモリーピースを交換できるチケット。",
+      "source_sha256": "6413ea0708aeb1c93ec0226f845266cd1df3bc85bf81c9479a805e870b89d200",
+      "linked_entry_count": 32,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28001,
+        "item_name": "ペコリーヌのメモリーピース交換チケット",
+        "sibling_en": {
+          "item_name": "Pecorine Memory Shard Exchange Ticket"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5134da946c342d2f2ae398d25688a7bafd29956037299d0e2f342a52f0e10b34",
+      "source_table": "item_data",
+      "record_key": "item_id=28022",
+      "record_group_key": "item_data|28022",
+      "field_path": "item_name",
+      "jp": "プリンセスフェス限定メモリーピース交換チケット2023",
+      "source_sha256": "c7197dac2767c9b2b5c5cacbd97af17334f727be2943bbe5d6e4be1bc483e714",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28022
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7721ac7888b78a236b4eec1587b43a2a67c7cb39f292557dec7d594de3b6da36",
+      "source_table": "item_data",
+      "record_key": "item_id=28023",
+      "record_group_key": "item_data|28023",
+      "field_path": "item_name",
+      "jp": "限定メモリーピース交換チケット2023",
+      "source_sha256": "3e7bdd1c7f635a113a612e0776f3356eef5c64b01b67ee0c544012ec1ad4dc3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28023
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e95df1a86a51595ed94d308fa4ace3ad7b6ebd20140c2e1a996074429ed4942b",
+      "source_table": "item_data",
+      "record_key": "item_id=28024",
+      "record_group_key": "item_data|28024",
+      "field_path": "item_name",
+      "jp": "メモリーピース交換チケット2023",
+      "source_sha256": "a653b749b95a5e2a58ed8095092feae520ea7850f91fede8330fb83a83ee3837",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28024
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b076d90d8299a1dc3df0ead316eec4ca67025c69a7d223fce529e56c51739935",
+      "source_table": "item_data",
+      "record_key": "item_id=28025",
+      "record_group_key": "item_data|28025",
+      "field_path": "item_name",
+      "jp": "GWメモリーピース交換チケット2024",
+      "source_sha256": "84b7848554f756d027d5bfa44bbb62910889085af824afa55af0c2da04fe22d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28025
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d19d127ccc2edd35f9c9aa9f34e8ba951ce1504ee046f08a2102c5cfe29d1209",
+      "source_table": "item_data",
+      "record_key": "item_id=28026",
+      "record_group_key": "item_data|28026",
+      "field_path": "item_name",
+      "jp": "GWピュアメモリーピース交換チケット2024",
+      "source_sha256": "cbb3f53866848c344bbc4695e65da4037962d83c2ec295dbbd6aed397a6f8de9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28026
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51d048bd6efeffd8926693fa907751f85105901f6a7f46f5ae11c48fc7445cda",
+      "source_table": "item_data",
+      "record_key": "item_id=28026",
+      "record_group_key": "item_data|28026",
+      "field_path": "description",
+      "jp": "特定のキャラのピュアメモリーピースを交換できるチケット。",
+      "source_sha256": "5eb0200bd71a3b2f007404dd6bc84eb033ed1fcb1c6bf53be350aa51d971df5d",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28026,
+        "item_name": "GWピュアメモリーピース交換チケット2024"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9bf0d53d206796a3e68453538d429fc7ceaeed4e02c4aea5d08e2f793427c66",
+      "source_table": "item_data",
+      "record_key": "item_id=28027",
+      "record_group_key": "item_data|28027",
+      "field_path": "item_name",
+      "jp": "6.5周年メモリーピース交換チケット",
+      "source_sha256": "2e2db292ebae2a9b4f2548365d0fa8e608f9079cb54230bbea49ee3b490ca4a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28027
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2f0a429adae4471be19b96fd4495f7e482b6b137c0cb9f6f412cc4e4b828387",
+      "source_table": "item_data",
+      "record_key": "item_id=28028",
+      "record_group_key": "item_data|28028",
+      "field_path": "item_name",
+      "jp": "6.5周年ピュアメモリーピース交換チケット",
+      "source_sha256": "ce0976981d30863205f97a2cac1d222b36b33a5082a84c1ff24864e06ac7e588",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28028
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33f1fa8c7a63f3000dc2bc0bd9876b5235ab410ea50940c75190a73a61fae97b",
+      "source_table": "item_data",
+      "record_key": "item_id=28029",
+      "record_group_key": "item_data|28029",
+      "field_path": "item_name",
+      "jp": "2024 年末年始メモリーピース交換チケット",
+      "source_sha256": "04fe88e18ee0b84cbea822e09b8535fcddb005080328bc52be792b7558a91da8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28029
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "449f38d8c94bf46bfb59802f6f85068994db7c7147ec888f29a49600f8e96371",
+      "source_table": "item_data",
+      "record_key": "item_id=28030",
+      "record_group_key": "item_data|28030",
+      "field_path": "item_name",
+      "jp": "2024 年末年始ピュアメモリーピース交換チケット",
+      "source_sha256": "3603fcfe724fa92f961a82b11699d7ce13759a0260531e2747434cdc1c65beea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28030
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad4523e9f0297b369f4ce96a5d57024adfd2850279d5580ec749340901111a8a",
+      "source_table": "item_data",
+      "record_key": "item_id=28031",
+      "record_group_key": "item_data|28031",
+      "field_path": "item_name",
+      "jp": "7周年 メモリーピース交換チケット",
+      "source_sha256": "6d2cb97a89e1c74e4a9e4ec8ceb69b60075c5dfd520887dc04986fc67ceb30d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28031
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "056f18fb81e92b2bf3685cc0b3955daa93cc43fb94139a0dbb138e894e0d8bde",
+      "source_table": "item_data",
+      "record_key": "item_id=28032",
+      "record_group_key": "item_data|28032",
+      "field_path": "item_name",
+      "jp": "7周年 ピュアメモリーピース交換チケット",
+      "source_sha256": "169683587f636a7a18ebf9e646a24d0dc4b77dd684541ce596a799f199484fc9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28032
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "286ed970c5248404ae33baab60ef273343767b4787ebbcbdf27ff6f28f80188b",
+      "source_table": "item_data",
+      "record_key": "item_id=28033",
+      "record_group_key": "item_data|28033",
+      "field_path": "item_name",
+      "jp": "GWメモリーピース交換チケット2025",
+      "source_sha256": "b6eca5865072073c10cccfc4b9fdfef39665318bb1917bbf778c453a565a951e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28033
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "18d5beabfb8933cb4bff1c12d6a1344dea9c2c18bd16b860832281ca9451c160",
+      "source_table": "item_data",
+      "record_key": "item_id=28034",
+      "record_group_key": "item_data|28034",
+      "field_path": "item_name",
+      "jp": "GWピュアメモリーピース交換チケット2025",
+      "source_sha256": "23826f012c4c39016fc44c9c8fdd69b382d1ddee9421c1cbe21a94dbeb2c6b66",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28034
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d2b30acc791ebfb5b1c79bc4e3ae061a6a0ccc5b10251850369620022e80bd0",
+      "source_table": "item_data",
+      "record_key": "item_id=28035",
+      "record_group_key": "item_data|28035",
+      "field_path": "item_name",
+      "jp": "カムバックピュアメモリーピース交換チケット",
+      "source_sha256": "35310d39c490063eff754b80f5c896ea3d61fc9e90536b5269c57ede54950dc0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28035
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ba2fc6eeacb22042dcbc58d87733517304047931e00670f04b870852629777a",
+      "source_table": "item_data",
+      "record_key": "item_id=28036",
+      "record_group_key": "item_data|28036",
+      "field_path": "item_name",
+      "jp": "7.5th Anniv. メモリーピース交換チケット",
+      "source_sha256": "0d9bf55e53793732279650bd8faa28e70fdb25f2252ae12a36aaf452d8fab9e1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28036
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b1b43d3a187e35e9e8c0ec71128de2b616b67c28806f8508815b7978d42c532",
+      "source_table": "item_data",
+      "record_key": "item_id=28037",
+      "record_group_key": "item_data|28037",
+      "field_path": "item_name",
+      "jp": "7.5th Anniv. ピュアメモリーピース交換チケット",
+      "source_sha256": "c5541d3b5fd6f5aa05b850bda351cb5202c4dda66a37a45a4046b501fa98880f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28037
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2575f661a88de1081ec0b3804d2cc357e761b9c0dc12fc6bb4e0c0c8d67da603",
+      "source_table": "item_data",
+      "record_key": "item_id=28038",
+      "record_group_key": "item_data|28038",
+      "field_path": "item_name",
+      "jp": "2026 新春記念メモリーピース交換チケット",
+      "source_sha256": "1f5b2fbeca58870d1f6c9ccfe6f85ec12f066184103f7dce640f734c1c3b5722",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28038
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ed692a0987ef5a533ae4eccfcb4fb918843b69a4a972bf4d429a6d1a037a939",
+      "source_table": "item_data",
+      "record_key": "item_id=28039",
+      "record_group_key": "item_data|28039",
+      "field_path": "item_name",
+      "jp": "2026 新春記念ピュアメモリーピース交換チケット",
+      "source_sha256": "bd6518c2fa9441361064250b4d11e8a689721c8da34d948d4d5a9021dde498e6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28039
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09c58457d1103fe1c74cbebfddc83a730b85a1336344b1814ef3314179c594bf",
+      "source_table": "item_data",
+      "record_key": "item_id=28040",
+      "record_group_key": "item_data|28040",
+      "field_path": "item_name",
+      "jp": "2026年メモリーピース交換チケット",
+      "source_sha256": "8457329fb86542bcb72e9e1c239f785994717ddd3fd8c2d8b2636ebc3a3a8495",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28040
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1fef09b429a14eedd870ccb35f0eeb35d3847c374525f5fec004bfed63e2ef1c",
+      "source_table": "item_data",
+      "record_key": "item_id=28041",
+      "record_group_key": "item_data|28041",
+      "field_path": "item_name",
+      "jp": "2026年ピュアメモリーピース交換チケット",
+      "source_sha256": "ded4643794d24bb180204c0873e0ec82576d215af83535c7ded6fa7be2709898",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28041
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63882534ba026f0f9297d82a68993d81c85dcb5243748577396000a89aae8a7e",
+      "source_table": "item_data",
+      "record_key": "item_id=28501",
+      "record_group_key": "item_data|28501",
+      "field_path": "item_name",
+      "jp": "EX★5武器交換チケット",
+      "source_sha256": "ffefef296a96576e11e3ea49ed0590cbd641e87a11bf27ca64e0f7ef5c8e9fcd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6220a6f120ff7e6e40f073f742c55abfa017de34c65d13d98e855739bc9f2115",
+      "source_table": "item_data",
+      "record_key": "item_id=28501",
+      "record_group_key": "item_data|28501",
+      "field_path": "description",
+      "jp": "特定のEX★5武器と交換できるチケット。",
+      "source_sha256": "185ecb84d398a8f79678c8de9e146b349e48848d3f87dcc3e7f5fed146d618a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28501,
+        "item_name": "EX★5武器交換チケット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e2ce0a11b7f4734097d0c65a9f95676fcef75c4124ac376e627eb9837ef4334",
+      "source_table": "item_data",
+      "record_key": "item_id=28502",
+      "record_group_key": "item_data|28502",
+      "field_path": "item_name",
+      "jp": "EX★5ラビリンスアクセサリー交換チケット",
+      "source_sha256": "0bee7977fb8909a4864065a01ac7f96d9fdfb9122d40fc5f3d4698533a6d755c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28502
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87f46681f9498add1c31b2e40f5d407424792465088b006af1c6b0a048577536",
+      "source_table": "item_data",
+      "record_key": "item_id=28502",
+      "record_group_key": "item_data|28502",
+      "field_path": "description",
+      "jp": "特定のEX★5アクセサリーと交換できるチケット。",
+      "source_sha256": "6339a64e4120c104794497ca9ffbcaa5ad285cbf59904c8d9c5a636766858fdc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28502,
+        "item_name": "EX★5ラビリンスアクセサリー交換チケット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62cecff9ee844bb6ae5c3e8c18aa00a0df011061dd08a3196da05280fe788b65",
+      "source_table": "item_data",
+      "record_key": "item_id=28503",
+      "record_group_key": "item_data|28503",
+      "field_path": "item_name",
+      "jp": "EX★5防具交換チケット",
+      "source_sha256": "0d18f903e1e372cb04269507cc342caef5a5221427a1f69ee4d8450df4bfa064",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28503
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de794b0f334f15aa078f720bee61cd1baeb260ed7e8bf660f3d992ae84c55bfe",
+      "source_table": "item_data",
+      "record_key": "item_id=28503",
+      "record_group_key": "item_data|28503",
+      "field_path": "description",
+      "jp": "特定のEX★5防具と交換できるチケット。",
+      "source_sha256": "47f1747e08a06987e66a680172d26eb6c560924f70f5d6fe4cedb9ff3d19022b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28503,
+        "item_name": "EX★5防具交換チケット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d90ed4f32a04e4c930ed15945a5ff9c13519d0e159f2ff72f38c22be5c2939d1",
+      "source_table": "item_data",
+      "record_key": "item_id=28504",
+      "record_group_key": "item_data|28504",
+      "field_path": "item_name",
+      "jp": "EX★5アクセサリー交換チケット",
+      "source_sha256": "0f1f81c5fc8b88e901a391815f74a9a240a998c13d22ad34d48d6cc4edf996a5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 28504
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "361dd8bb28d99159b0f0ff22855ff76e1f7bc04f9dc9ac326c004f5fa5efc475",
+      "source_table": "item_data",
+      "record_key": "item_id=29001",
+      "record_group_key": "item_data|29001",
+      "field_path": "item_name",
+      "jp": "マホ（ガルパン）ピックアップガチャ専用10回ガチャチケット",
+      "source_sha256": "a23652339d3ac45f2d1fa5bdfe3bb4695de2c00007464be17271822deff6b387",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 29001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95d7cb368368e44efcc355cd3b03841281c96e989eb0ce60594ba2e6af33596c",
+      "source_table": "item_data",
+      "record_key": "item_id=29001",
+      "record_group_key": "item_data|29001",
+      "field_path": "description",
+      "jp": "マホ（ガルパン）ピックアップガチャを10回引くことができるガチャチケット。",
+      "source_sha256": "d76892e38cf70651850ea48fc546e4df8c338939b000440f8a5e1ed8e4cb45c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 29001,
+        "item_name": "マホ（ガルパン）ピックアップガチャ専用10回ガチャチケット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e6b68ee3572d1e60ed9dcbec29ebe6cbc92f3e024ce39e6376f914e0b5f1bcf",
+      "source_table": "item_data",
+      "record_key": "item_id=29002",
+      "record_group_key": "item_data|29002",
+      "field_path": "item_name",
+      "jp": "エリカ（ガルパン）ピックアップガチャ専用10回ガチャチケット",
+      "source_sha256": "df22690a33bc0bdfa10691d42e2be7837284ab41998167531fb1d584fd8ef7e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 29002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9510136007a63b6dec16a2d7eba04516bcd2eed795219d2e3b1f55cfcbc8e0df",
+      "source_table": "item_data",
+      "record_key": "item_id=29002",
+      "record_group_key": "item_data|29002",
+      "field_path": "description",
+      "jp": "エリカ（ガルパン）ピックアップガチャを10回引くことができるガチャチケット。",
+      "source_sha256": "91da55b97fda7c94e73c859871310ecaaa39766a1f4a3c75ceed32e5134e18ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 29002,
+        "item_name": "エリカ（ガルパン）ピックアップガチャ専用10回ガチャチケット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76b7bde04d200aa8780af1093dabee4d1cfbd65c0f7abcf615fe6a1ccf15b9e1",
+      "source_table": "item_data",
+      "record_key": "item_id=31000",
+      "record_group_key": "item_data|31000",
+      "field_path": "item_name",
+      "jp": "メモリーピース",
+      "source_sha256": "b6dd3ab47a60196c491f58c1fa7165cdc19a749d740d717a129e68700963adcc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce3f53a3af9b0f4dc39ab681547907703fabdd8e5ff2c059acd6a7a1c3b7a1f3",
+      "source_table": "item_data",
+      "record_key": "item_id=31000",
+      "record_group_key": "item_data|31000",
+      "field_path": "description",
+      "jp": "記憶の欠片が封印されたアイテム。一定数集めると、キャラの秘められた力を解き放つ。",
+      "source_sha256": "ee7c38e5513b23260e3160b6e74c2720053f93e927e8875d33146932f11f04b3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31000,
+        "item_name": "メモリーピース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c515d8509bad72740682afae6defd917db3422103385f7ff626a6499067ebd3",
+      "source_table": "item_data",
+      "record_key": "item_id=31328",
+      "record_group_key": "item_data|31328",
+      "field_path": "item_name",
+      "jp": "ライラエル （クリスマス）のメモリーピース",
+      "source_sha256": "5b2ee42fb53e06f8261ef6836bddbdde019be3358061ccc2b08be885832109dd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31328,
+        "sibling_en": {
+          "description": "Contains a fragment of Lyrael (Christmas)'s memories. Collect enough to unlock the character's hidden power."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "612cb15e607c2b501c77e7a0ace1294200fe3b938e5c9723926f31ca15dad325",
+      "source_table": "item_data",
+      "record_key": "item_id=41000",
+      "record_group_key": "item_data|41000",
+      "field_path": "item_name",
+      "jp": "アストライアリング",
+      "source_sha256": "4fd063c3376a36ca913eed88906e9eb6aaeb3e73cd8abb2d3a147e8075ed417f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 41000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8791a61aed6d14c1bf09c859ef6c217ff6edef2118b95dc3a7c355ce189d1ea6",
+      "source_table": "item_data",
+      "record_key": "item_id=41000",
+      "record_group_key": "item_data|41000",
+      "field_path": "description",
+      "jp": "古より伝わる、装備者の力の極限を超えて引き上げるとされる指輪。装備するとプレイヤーLvを超えてキャラLv限界突破が可能。",
+      "source_sha256": "dabc5b182791279e9c4ca24688e4fa4d5dd741cbff589118716a5c704b441c87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 41000,
+        "item_name": "アストライアリング"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8dd271bf4c2f9cdcdd3b2ce293d06056c86a27464947babefe48553e034199a0",
+      "source_table": "item_data",
+      "record_key": "item_id=50001",
+      "record_group_key": "item_data|50001",
+      "field_path": "description",
+      "jp": "ギルドハウスやキャラの強化画面で使用すると、キャラの絆Ptが10加算される。",
+      "source_sha256": "a3a8f2e4c90d56f6eb930b1edd452c6b408119e84e7823f7fee9b33143460265",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 50001,
+        "item_name": "ハートチュロ",
+        "sibling_en": {
+          "item_name": "Churro Heart"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "870eef8965e1ed86a8a24217f7293c8f73dbed4fdf1a304f0d763f94420f15df",
+      "source_table": "item_data",
+      "record_key": "item_id=50002",
+      "record_group_key": "item_data|50002",
+      "field_path": "description",
+      "jp": "ギルドハウスやキャラの強化画面で使用すると、キャラの絆Ptが20加算される。",
+      "source_sha256": "ead7929c5083283fef9bbaa6fea21b0786dc2423aa0d941e633c2bfa5221f3da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 50002,
+        "item_name": "アップルパイ",
+        "sibling_en": {
+          "item_name": "Apple Pie"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9f313a8599c362d5b6e8a15c37255b0e0e626af1922df0103946081f7938353",
+      "source_table": "item_data",
+      "record_key": "item_id=50003",
+      "record_group_key": "item_data|50003",
+      "field_path": "description",
+      "jp": "ギルドハウスやキャラの強化画面で使用すると、キャラの絆Ptが30加算される。",
+      "source_sha256": "43e548b6b137b5860906678874475c1b93facb3634469ac348f765c03e160bd8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 50003,
+        "item_name": "ミックスベリーケーキ",
+        "sibling_en": {
+          "item_name": "Mixed Berry Cake"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "478d31fc873b2c7c1a4d1750d93b62643d334554d089e84015209665deb09238",
+      "source_table": "item_data",
+      "record_key": "item_id=50010",
+      "record_group_key": "item_data|50010",
+      "field_path": "item_name",
+      "jp": "ランドソル王室御用達『サガ牛』",
+      "source_sha256": "252b912a734330c6d4e27eecde5cc0602c9dbe93c953ab2d1615a6c50a1f4074",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 50010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cca666629c4afec855764dfb9d425536a15bf637a348a1e5bda488f9072ee55a",
+      "source_table": "item_data",
+      "record_key": "item_id=50010",
+      "record_group_key": "item_data|50010",
+      "field_path": "description",
+      "jp": "ギルドハウスやキャラの強化画面で使用すると、キャラの絆Ptが50加算される。",
+      "source_sha256": "c817b6e5704954138bb32ca318754c40ff6c1179bfc8d7e547673a9ea8e40bc7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 50010,
+        "item_name": "ランドソル王室御用達『サガ牛』"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "500205ebdb0428e0a26f8d18ad0dbaafd7209d53353e490e8b817a7fca4ab2cc",
+      "source_table": "item_data",
+      "record_key": "item_id=50011",
+      "record_group_key": "item_data|50011",
+      "field_path": "item_name",
+      "jp": "銘米サガびよりとサガ海苔の極上おにぎり",
+      "source_sha256": "3091e7401233a5489a6bcb0699183910fbc848f77856f34917f573a999c5360b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 50011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b25dad1c4983218082cef49f6c86ee1603bec616faa603f0fa064dcf67891a3c",
+      "source_table": "item_data",
+      "record_key": "item_id=51001",
+      "record_group_key": "item_data|51001",
+      "field_path": "item_name",
+      "jp": "ペコリーヌの満腹ツインおにぎりのレシピ",
+      "source_sha256": "dace7d1926729ca4c1a17f5f76d3c026ea1ef60538bd630535f06b2cf1587879",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 51001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c786ac0e2abc1de995d6ab1c6e48b721ae1ba5e74100ea4047b68894f4963115",
+      "source_table": "item_data",
+      "record_key": "item_id=51002",
+      "record_group_key": "item_data|51002",
+      "field_path": "item_name",
+      "jp": "コッコロのゆるりと休憩サラダのレシピ",
+      "source_sha256": "fb1d546cec75f7d26cd9ebf976c8bcb8c9b6994343f9055e090ff30c7a28ef35",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 51002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

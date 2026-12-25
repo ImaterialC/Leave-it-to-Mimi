@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Hatsune_101201_p01_g0002_26d6e4c49920",
+  "generation_id": "g0002",
+  "binding_sha256": "26d6e4c4992061001c8cb93061f3306929235696b83248cf70dd4ee01f8e3934",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 101201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "862569b88785c79549c59eab272f587bb31a3c48554a6361dc2d3d899facc423",
+      "source_table": "unit_background",
+      "record_key": "unit_id=101201",
+      "record_group_key": "unit_background|unit_id=101201",
+      "field_path": "unit_name",
+      "jp": "柏崎 初音",
+      "source_sha256": "25791e43bb6afa5ab8572c4f66a77a097a9557b42744b1d9480d59b4ca78a473",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101201,
+        "bg_id": 500180,
+        "unit_name_jp": "ハツネ",
+        "unit_name_en": "Hatsune",
+        "sibling_en": {
+          "bg_name": "Elven Forest"
+        }
+      },
+      "prior_en": "Hatsune Kashiwazaki",
+      "validation_errors": [
+        "fix_name: ambiguous or unknown name"
+      ],
+      "en": ""
+    }
+  ]
+}

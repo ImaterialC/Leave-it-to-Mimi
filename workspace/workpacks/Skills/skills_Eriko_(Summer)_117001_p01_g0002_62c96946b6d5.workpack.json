@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Eriko_(Summer)_117001_p01_g0002_62c96946b6d5",
+  "generation_id": "g0002",
+  "binding_sha256": "62c96946b6d549a349b75fcc284cbb4db7f473c030961390f8f94b76437129a5",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 117001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "92575769dd756916fff5b6ec116d3966fe8e7f6aeaea191e54295c52ed8aa96e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1170001",
+      "record_group_key": "skill_data|skill_id=1170001",
+      "field_path": "name",
+      "jp": "デッドリーサマーサンセット",
+      "source_sha256": "4bf87b80315d7a97f923cae4ea5b81d4693630c98d8da44e5868addb62e94ed9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1170001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エリコ（サマー）",
+        "unit_name_en": "Eriko (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ed7b9caa74a94df50327c14d83a720f8d11da97e240cb20ee4bffbe82051331",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1170001",
+      "record_group_key": "skill_data|skill_id=1170001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分の物理クリティカルを大アップする。与えたダメージに応じて、クリティカルアップの効果時間が増加する。",
+      "source_sha256": "8ba7855cb3407fe33f93e7cea4eb88798bf5a153a3fbac9e9281a3c002da0ff6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1170001,
+        "name": "デッドリーサマーサンセット",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（サマー）",
+        "unit_name_en": "Eriko (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6de007c409946ffd5bd48b89c4f557794dd208f7e1319ab9e3334914f5db9e87",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1170002",
+      "record_group_key": "skill_data|skill_id=1170002",
+      "field_path": "name",
+      "jp": "ミッドサマーブラスト",
+      "source_sha256": "e6337699013f91a8de6fe2316749fee166c65666a7b1575682b8f80b048d6b54",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1170002,
+        "skill_type": 0,
+        "skill_cast_time": 0.695,
+        "unit_name_jp": "エリコ（サマー）",
+        "unit_name_en": "Eriko (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "description": "Deals medium physical damage to 1 enemy in front and slightly decreases their Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65f611452f1ae743466775d643bd7f81c3f53a9b00d15d71e4c84f1751fabe1d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1170003",
+      "record_group_key": "skill_data|skill_id=1170003",
+      "field_path": "name",
+      "jp": "アルケミックサマー",
+      "source_sha256": "70b200698fb34bd3b7a428233ee5ab88948c9c3541063df0342bfc56e65ad455",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1170003,
+        "skill_type": 0,
+        "skill_cast_time": 0.125,
+        "unit_name_jp": "エリコ（サマー）",
+        "unit_name_en": "Eriko (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a26a438afa832557b2ff2e48d6ea5905caacd79de2794b58c7fd87acc54d9190",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1170003",
+      "record_group_key": "skill_data|skill_id=1170003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの物理防御力を中ダウンさせる。自分のＴＰを小回復する。",
+      "source_sha256": "c80b2ee0e577b86246c43f9c8ddcd18db945640ecf22b0cd53d011ca9c03f5a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1170003,
+        "name": "アルケミックサマー",
+        "skill_type": 0,
+        "skill_cast_time": 0.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（サマー）",
+        "unit_name_en": "Eriko (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe9ffe99bcc4e1614781164ef7a44c2d3bd24618e09ae8e713c7c330a9b0fd09",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1170012",
+      "record_group_key": "skill_data|skill_id=1170012",
+      "field_path": "name",
+      "jp": "ミッドサマーブラスト+",
+      "source_sha256": "c9c9a4f6040b6a9ebe3614d07575d991cdddc306bd53cbd1c0de55286ac58e05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1170012,
+        "skill_type": 0,
+        "skill_cast_time": 0.695,
+        "unit_name_jp": "エリコ（サマー）",
+        "unit_name_en": "Eriko (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33970f7f5b42e51f62c5198144418791879b2de738b41c9f8552d59015d16106",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1170012",
+      "record_group_key": "skill_data|skill_id=1170012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を中ダウンさせ、自分の物理攻撃力を大アップする。",
+      "source_sha256": "060a8ed7f34fa7a1cbfea06ef683fd63f34fb85e02c7656d3de48495961f980d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1170012,
+        "name": "ミッドサマーブラスト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.695,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（サマー）",
+        "unit_name_en": "Eriko (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d04c7ba7708560778efd4416544e88447853871f7edc2409ddc2584a94569380",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1170013",
+      "record_group_key": "skill_data|skill_id=1170013",
+      "field_path": "name",
+      "jp": "アルケミックサマー+",
+      "source_sha256": "4edabec99aed2d2fbcfc2cfefabe1adf099ae81205259c6c107cf5c021ba94e8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1170013,
+        "skill_type": 0,
+        "skill_cast_time": 0.125,
+        "unit_name_jp": "エリコ（サマー）",
+        "unit_name_en": "Eriko (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd5de683474724a7da3a9ccaad4eb9e79db9e6f9ded3f346a74d10af3be3c325",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1170013",
+      "record_group_key": "skill_data|skill_id=1170013",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの受けるクリティカルダメージを小アップさせ、毒状態と猛毒状態にし、物理防御力を大ダウンさせる。自分のＴＰを中回復する。発動時既に対象の敵が毒状態だった場合、毒のダメージが増加し、猛毒状態だった場合、猛毒のダメージが増加する。",
+      "source_sha256": "76f2adef21f94b0f3fcb18a73a1aaf801a541f5cb30150336527de0a641a9702",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1170013,
+        "name": "アルケミックサマー+",
+        "skill_type": 0,
+        "skill_cast_time": 0.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（サマー）",
+        "unit_name_en": "Eriko (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7971795297f61053c9596d78f5f54b7e2fdc7be8b79a6f884427e15033c29d94",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1170203",
+      "record_group_key": "skill_data|skill_id=1170203",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの物理防御力を大ダウンさせる。自分のＴＰを小回復する。",
+      "source_sha256": "b63859bc72c8e4a91c06c98897ba7d4c49147a975f812c3897aff0c05beefb8b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1170203,
+        "name": "アルケミックサマー",
+        "skill_type": 0,
+        "skill_cast_time": 0.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（サマー）",
+        "unit_name_en": "Eriko (Summer)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "051d2f72236f4bd96e65e73f5644d09bef05ddd9e5e6e51f6048cf3251cf32fe",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1170501",
+      "record_group_key": "skill_data|skill_id=1170501",
+      "field_path": "name",
+      "jp": "ネバーエンディングサマー",
+      "source_sha256": "4d079a29e02f868e3ce9ed7c13ddfdaadf1a36d5409e4e4789ee064a52a00db0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1170501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エリコ（サマー）",
+        "unit_name_en": "Eriko (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae7f461991e791c68817f9058d58af68540469930e1ed71ad1a59f0243f973cc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1170511",
+      "record_group_key": "skill_data|skill_id=1170511",
+      "field_path": "name",
+      "jp": "ネバーエンディングサマー+",
+      "source_sha256": "99e04716c11f91c5b81e9b66bae020b86cc931dc564aec90c2d8d67f02e61b86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1170511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エリコ（サマー）",
+        "unit_name_en": "Eriko (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Quria_(Summer)_135301_p01_g0003_62f590d8b5a9",
+  "generation_id": "g0003",
+  "binding_sha256": "62f590d8b5a9c95eb9534de81bd8d79c89af0142c481ba0d14e3709054cd53d2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 135301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "81fdc0e25ee327788beabcb604364da4e2ef2ad41f7fa7753cd0520cae4924c1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1353001",
+      "record_group_key": "skill_data|skill_id=1353001",
+      "field_path": "name",
+      "jp": "プルメリア☆スプラッシュ",
+      "source_sha256": "f117ee4c49c2c3cffaf6a4b15f2902f4b0968b3959ff7a6eb1915bd9213d6ed2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1353001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリア（サマー）",
+        "unit_name_en": "Quria (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b46e5121b0d300343a92c502941dc35c7289ade88042e0e2dfeaaf834f1762ea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1353001",
+      "record_group_key": "skill_data|skill_id=1353001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、物理防御力を小ダウンさせる。さらに追加で物理特大ダメージを与え、受けるクリティカルダメージを小アップさせ、味方全体に魔法無効バリアを展開する。味方の数に応じて、効果量が変化する。",
+      "source_sha256": "e51fd66a5025b9fe8923ab71829c1a3dcbdb201fe7636c2a6c47c6a9d27a8254",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1353001,
+        "name": "プルメリア☆スプラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリア（サマー）",
+        "unit_name_en": "Quria (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a853d2f761a4150b9723ea84b1db610891b14b567e0fc8009c4bd8fa191803e3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1353002",
+      "record_group_key": "skill_data|skill_id=1353002",
+      "field_path": "name",
+      "jp": "水やりショット",
+      "source_sha256": "9c2cf41eb52847eaf5a3bf0f55922cc69f343555491face82d93438a82a6a7d7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1353002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クリア（サマー）",
+        "unit_name_en": "Quria (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36ca557250735e79bdd173bbf366b06baa68ff3425480782b84bfe6e3a61ce06",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1353002",
+      "record_group_key": "skill_data|skill_id=1353002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせる。さらに追加で物理中ダメージを与え、味方全体の魔法防御力を小アップさせる。味方の数に応じて、効果量が変化する。",
+      "source_sha256": "9f4197e6ea29cb71e3188771f744bb8773ef4d4295b4b5135d66e17d2dd2ad60",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1353002,
+        "name": "水やりショット",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリア（サマー）",
+        "unit_name_en": "Quria (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "490af124c92a4b481c2fb79f11ba867e4c0fb99df0be53808b1ef27260db5174",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1353003",
+      "record_group_key": "skill_data|skill_id=1353003",
+      "field_path": "name",
+      "jp": "夏バテ防止です",
+      "source_sha256": "8dafd5865783a3b4cdced627a8cac6877875e8a25069a290a6165ec206eb2ecc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1353003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クリア（サマー）",
+        "unit_name_en": "Quria (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76a026c0b333dc9917fce3dc1a9cbf71d6bcf33bdb9589b0fad94abfd5e1d576",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1353003",
+      "record_group_key": "skill_data|skill_id=1353003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップさせ、最も前の味方に【プルメリアのお守り】（上限２）を２個付与し、自分のＴＰを中回復する。【プルメリアのお守り】付与中に１回ダメージを受けると【プルメリアのお守り】を１個消費してダメージを無効化し、同時に敵に物理中ダメージを与える。味方の数に応じて、物理攻撃力と物理クリティカルのアップ量とダメージとＴＰの回復量が変化する。",
+      "source_sha256": "f4274962d8870fc155f3e879fede1b4181f6d81cc82b9b5709599319b86f8523",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1353003,
+        "name": "夏バテ防止です",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリア（サマー）",
+        "unit_name_en": "Quria (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de3c3704f2a4b62454f800a933df9909565b1705423194f9a8b54b6fba82ff41",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1353012",
+      "record_group_key": "skill_data|skill_id=1353012",
+      "field_path": "name",
+      "jp": "水やりショット+",
+      "source_sha256": "7dd752b6278521259e6caa5632ae621c39a5a95c41de6fe9bd04c21e712e3caf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1353012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クリア（サマー）",
+        "unit_name_en": "Quria (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "866b1a0062525c3546ec4e9021bd68c26c0f0231b6d3d22961da79ac764557ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1353012",
+      "record_group_key": "skill_data|skill_id=1353012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせる。さらに追加で物理大ダメージを与え、味方全体の物理攻撃力を大アップ、魔法防御力を小アップさせる。味方の数に応じて、効果量が変化する。",
+      "source_sha256": "1505352a725352ee2bd98ec52e8e21db0bb3105d474ea9a0e0f489c29a2b7a95",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1353012,
+        "name": "水やりショット+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリア（サマー）",
+        "unit_name_en": "Quria (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d89aa43ebb05939b88f096775ee03456d95e3514e11c6e2e64518d6dce8691b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1353501",
+      "record_group_key": "skill_data|skill_id=1353501",
+      "field_path": "name",
+      "jp": "水浴びしませんか？",
+      "source_sha256": "59d78581ceae64a1c999ed3a58c8a6a880135fe7f3d49fb56f1454bdde3f7839",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1353501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリア（サマー）",
+        "unit_name_en": "Quria (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25d5cf8798c3de101974ee6a48b37c8ca895b06b6e0000242243aa1567662f55",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1353511",
+      "record_group_key": "skill_data|skill_id=1353511",
+      "field_path": "name",
+      "jp": "水浴びしませんか？+",
+      "source_sha256": "50cab5069289374bd94cecb2e61d30dc52e975ed9609145a2cd5532e1e69c185",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1353511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリア（サマー）",
+        "unit_name_en": "Quria (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

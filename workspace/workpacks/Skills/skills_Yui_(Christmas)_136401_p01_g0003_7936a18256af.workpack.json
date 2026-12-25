@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Yui_(Christmas)_136401_p01_g0003_7936a18256af",
+  "generation_id": "g0003",
+  "binding_sha256": "7936a18256af365ca1ecf7d1e2d0f3171d0ef8207d3b284d27ba186bde1e57e2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 136401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "524e8cd78b3b8ec8d3e80311fec4b0fbb449d1c3dee52b6916463f347b33d81f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1364001",
+      "record_group_key": "skill_data|skill_id=1364001",
+      "field_path": "name",
+      "jp": "ルミナリィギフト",
+      "source_sha256": "dd530d51acc1f3955fa18b213f53c3b8bbd58da41fefc16af6b1b7cf0e19d2cd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1364001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユイ（クリスマス）",
+        "unit_name_en": "Yui (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ed152daffd8ef8747833424c14e2b7beb0ccc2895ffebaa73af97e6a3ce517f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1364001",
+      "record_group_key": "skill_data|skill_id=1364001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を中ダウンさせる。味方全体のＨＰを中回復し、物理無効バリアを展開する。【聖夜の愛慕】の数に応じて、バリアの無効ダメージ量が増加する。【聖夜の愛慕】が最大の場合、さらに味方全体に物理・魔法ダメージカット効果を付与し、魔法クリティカルダメージを小アップさせる。",
+      "source_sha256": "0e771e783c550974933a5576f118c8b46f296b4b689fd050f672ac3ad084cb5e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1364001,
+        "name": "ルミナリィギフト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（クリスマス）",
+        "unit_name_en": "Yui (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23ca1028bce5ac67283979c6b6cd1980a1100be1cbe85ac27472053f1a84644a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1364002",
+      "record_group_key": "skill_data|skill_id=1364002",
+      "field_path": "name",
+      "jp": "ハートフルスター",
+      "source_sha256": "84756cbebb860b88ed5049d603032a28f269bf624841871c8d36c471de683ead",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1364002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ユイ（クリスマス）",
+        "unit_name_en": "Yui (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f2b5a0f0f2958034bc0374dd1a1d048e3cef19d29fc5841f540e168ebb08909",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1364002",
+      "record_group_key": "skill_data|skill_id=1364002",
+      "field_path": "description",
+      "jp": "【挑発】味方全体に継続ＨＰ回復状態を付与、物理・魔法防御力を中アップさせ、自分が敵全体を挑発する。【聖夜の愛慕】の数に応じて、物理・魔法防御力のアップ量が増加する。【聖夜の愛慕】が最大の場合、さらに味方全体に継続ＴＰ回復状態を付与する。初回発動時、自分がステータスアップ効果を受けるたびに【聖夜の愛慕】（上限40）が１個付与される状態になる。",
+      "source_sha256": "0d68ad8d7208258bbc4899a5bc0017581bb141553bffc5d1518e185e028cef78",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1364002,
+        "name": "ハートフルスター",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（クリスマス）",
+        "unit_name_en": "Yui (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "099686911b638201449312bbee36fc9a1321a9e441584ab90027412a2ef5453a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1364003",
+      "record_group_key": "skill_data|skill_id=1364003",
+      "field_path": "name",
+      "jp": "ホワイトプロミス",
+      "source_sha256": "1cda87cde293fe2f433c1a149f3f0853d00305e1207eaffe3e1a377384a07a93",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1364003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ユイ（クリスマス）",
+        "unit_name_en": "Yui (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7df03cb07ea42c2aa080103a3edf13f877eeaf2289df63e875139ecd8a42d59b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1364003",
+      "record_group_key": "skill_data|skill_id=1364003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの魔法防御力を小ダウン、物理攻撃力を大ダウンさせ、味方全体の魔法攻撃力を大アップ、物理・魔法防御力を小アップさせる。【聖夜の愛慕】の数に応じて、魔法攻撃力と物理・魔法防御力のアップ量が増加する。【聖夜の愛慕】が最大の場合、さらに味方全体に魔法無効バリアを展開する。",
+      "source_sha256": "a08e6ad32072abe834baaa70a4ec2f327976ee6a3d65b2a45cf9960abfa9cc21",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1364003,
+        "name": "ホワイトプロミス",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（クリスマス）",
+        "unit_name_en": "Yui (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf507bcb063ef9882b55c684219060a242326fc99d30e7e97a6be1f458722533",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1364012",
+      "record_group_key": "skill_data|skill_id=1364012",
+      "field_path": "name",
+      "jp": "ハートフルスター+",
+      "source_sha256": "116e4a2f8e4dfded670318d202f6412ecc615903b302efce3f0502313bbfb3d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1364012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ユイ（クリスマス）",
+        "unit_name_en": "Yui (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be91b9c4123ecad2bda1cbef625f94a4eab6e5af0c3fb4636eed5ea6afde76a1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1364012",
+      "record_group_key": "skill_data|skill_id=1364012",
+      "field_path": "description",
+      "jp": "【挑発】味方全体に継続ＨＰ回復状態を付与、物理・魔法防御力を中アップさせ、自分が敵全体を挑発する。【聖夜の愛慕】の数に応じて、物理・魔法防御力のアップ量が増加する。【聖夜の愛慕】が最大の場合、さらに味方全体の魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップさせ、継続ＴＰ回復状態を付与する。初回発動時、自分がステータスアップ効果を受けるたびに【聖夜の愛慕】（上限40）が１個付与される状態になる。",
+      "source_sha256": "e3c50a0bd14cd9eb60c8722c914588bc6ef361d284374fc3d12eb538d0726a8b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1364012,
+        "name": "ハートフルスター+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユイ（クリスマス）",
+        "unit_name_en": "Yui (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91c5ecd4205017c53032f843c8842fa6e371e939306c1fea81fca13a7b15a2ba",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1364501",
+      "record_group_key": "skill_data|skill_id=1364501",
+      "field_path": "name",
+      "jp": "ブレッシングスノー",
+      "source_sha256": "03d43158e807b580a0e967b0513326a2c3b0026cc0d50525f085a27aadc6d5ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1364501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユイ（クリスマス）",
+        "unit_name_en": "Yui (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f0543e5627de8652067b6e241d7f33fb573c8e52e596b0bedc6a96ecac3e9d9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1364511",
+      "record_group_key": "skill_data|skill_id=1364511",
+      "field_path": "name",
+      "jp": "ブレッシングスノー+",
+      "source_sha256": "bc85cef024adc133c8f477a717073af87ff8334fa8c5c1fa8e3468edb53e925d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1364511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユイ（クリスマス）",
+        "unit_name_en": "Yui (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

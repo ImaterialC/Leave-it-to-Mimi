@@ -1,0 +1,942 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p01_g0003_e8827b8c314e",
+  "generation_id": "g0003",
+  "binding_sha256": "e8827b8c314ee0aa7fd67124b4b77ff2c5a50c7657e9656712ea1eb537a40ce8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "37239c82a72dd424d657563841acbfa320c26f5555ebe7c7a82e60d07a252a8c",
+      "source_table": "secret_dungeon_enemy_info",
+      "record_key": "floor_num=10, dungeon_area_id=32001",
+      "record_group_key": "secret_dungeon_enemy_info|floor_num=10, dungeon_area_id=32001",
+      "field_path": "enemy_name",
+      "jp": "白陽・黒月の守護像",
+      "source_sha256": "80d5684548de472da32dc7b61bea1053ac8ba965a2505da5960fdbf3a698b7d6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "floor_num": 10,
+        "dungeon_area_id": 32001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "031a1840620ad556f6c9c55fe39328c677712708df2363b85fe66a75a6337a38",
+      "source_table": "secret_dungeon_enemy_info",
+      "record_key": "floor_num=10, dungeon_area_id=32003",
+      "record_group_key": "secret_dungeon_enemy_info|floor_num=10, dungeon_area_id=32003",
+      "field_path": "enemy_name",
+      "jp": "黒月・白陽の守護像",
+      "source_sha256": "ee024693a37cb9b138c524f4fe2e78fd5f8560e2091e998d032ca44b331530b1",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "floor_num": 10,
+        "dungeon_area_id": 32003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "048cd55a938454afc2db4ef4fa420f86b20b3c4427d4dec3249143dccf3c7658",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=1",
+      "record_group_key": "enemy_tag_setting|1",
+      "field_path": "name",
+      "jp": "物理",
+      "source_sha256": "a454f17872a14b8ae11e9a7f6ffd9b09075e748ae4fb27700dc99328be039e42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8cdd8e094ad62ccf155a1801a3229562fd85400e92e8686c29b80a2a0f50333",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=1",
+      "record_group_key": "hatsune_boss_extra_effect|1",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間物理攻撃力極大\nアップ",
+      "source_sha256": "c838bb27e175cad3a4518e2eff2ed456760c55add5834fa28b0272afd146f9bd",
+      "linked_entry_count": 80,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68ac81229c1d1f2b34e71702e2d22ab69065e3d23b4fec770835b98033e92b94",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=2",
+      "record_group_key": "enemy_tag_setting|2",
+      "field_path": "name",
+      "jp": "魔法",
+      "source_sha256": "f92fd0c0b8c950fc1ebd32e54d847084b070af5ec9252059ba0dcac0fbc2a63b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9520b22ef0ec6568c19199549a0d71cac49c5bdf8bc8f00d0297fa58c90f31c",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10",
+      "record_group_key": "hatsune_boss_extra_effect|10",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間物理攻撃力絶大\nアップ",
+      "source_sha256": "96d04c959e08123c4eae24e55ccb3cb9771888f95a18e63230c9d446142d4778",
+      "linked_entry_count": 40,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "88f12750b7ed67a13e70891221903ad9c29cd0e253145f264d061146957db464",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=11",
+      "record_group_key": "hatsune_boss_extra_effect|11",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間魔法防御力極大\nアップ、行動不能無効",
+      "source_sha256": "fc8251706b69357810113e4d7ea1fa26370bdfe6f5af12101e67c362339499c9",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55fac3c7d2376749f5e777a734b1b69c6da67d58923f1f55ee5f831fc0d1d10a",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=18",
+      "record_group_key": "hatsune_boss_extra_effect|18",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間ＨＰが０になると\n倒れずにHP回復（１回のみ）",
+      "source_sha256": "6da2fdb466e3f0187337154ff54b3ddc3341f58adbeeae1ea50db1f0af39ac16",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 18
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d40e94d25399be5934bbbb2dfe0b692118f8baa52338b24613f9cb5b0def95b",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=22",
+      "record_group_key": "hatsune_boss_extra_effect|22",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間物理/魔法無効バ\nリア",
+      "source_sha256": "388654bf3bb27699d6966ea5ca8328646d0cdb3d2a61c63c0deac112eee1291e",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 22
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a32f1f4e5b9a069917da4f29f7ea971923677a2cd0d173c5b9de13ec4facacf4",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=45",
+      "record_group_key": "hatsune_boss_extra_effect|45",
+      "field_path": "detail",
+      "jp": "攻撃力吸収無効",
+      "source_sha256": "57573519e93f58ff6bb1de0ae3d4aff51880a9b472c1598acdc693032dad331a",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 45
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0de4f4667a79473bd4450fe4f7cadc9a632fee63ed7137fca80dbedc5398dac9",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=100",
+      "record_group_key": "enemy_tag_setting|100",
+      "field_path": "name",
+      "jp": "アタッカー",
+      "source_sha256": "37d7ae1a8c10b9cc728734ed2af9ea4af0ff94e828c02db4557f18a7514431fa",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 100
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee3306abd13a9aaddd4d326c94b2ffbc1ecae0a9940820d7ae8761f5c9b0909d",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=100",
+      "record_group_key": "hatsune_boss_extra_effect|100",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間物理防御力極大\nアップ、行動不能無効",
+      "source_sha256": "a452a708839e597496f50789da68693fa5781814383a1da54e5530e7ad56476f",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eaa4e9435b00d0a8e884c62073eb75a33d5ab097758e862e3345b878666df45f",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=101",
+      "record_group_key": "enemy_tag_setting|101",
+      "field_path": "name",
+      "jp": "ブレイカー",
+      "source_sha256": "ef1cd6d46c4cd19ded57ba4e8407d55ec7a88b3e83cd78e8dcb5ffe252981590",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a02ccc7756adb6ad0967dca02ea2b0a0003d6e02bf368187d9d5e42042c63208",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=101",
+      "record_group_key": "hatsune_boss_extra_effect|101",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間魔法攻撃力絶大\nアップ",
+      "source_sha256": "bc57654b384fae07cc1d5b33f4b3d8ba201826c6bee1bb76b3758c135499cbfe",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "349f7aa956e11aa608b43727e45ebc08d0f273e799d4385029239bf87d90f500",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=102",
+      "record_group_key": "enemy_tag_setting|102",
+      "field_path": "name",
+      "jp": "バッファー",
+      "source_sha256": "61224cd727f87ae8a7a52749e9c921125ca5ad09f36130dee6075d724b2e2be4",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62b6c553da7fdad2e215d37c9177c97e03411fff1f952dbd7b78436edcd11b56",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=103",
+      "record_group_key": "enemy_tag_setting|103",
+      "field_path": "name",
+      "jp": "デバッファー",
+      "source_sha256": "304fc3e3289fef5e7b27c2339b13cc722b7ba32e0a5978c0ce73a2fcba07edb0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b45aee201b8f3de4d14fbe1d945d084cebb01f52589b8c1ed1629ebe18192f6",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=104",
+      "record_group_key": "enemy_tag_setting|104",
+      "field_path": "name",
+      "jp": "ブースター",
+      "source_sha256": "d6c9dd762cff68edeaa96a48cc5a15bf48c9975c2ba9aabc50c9bf5ac262ef39",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa21adc714762358d28a5ab3e5a275031887ea352e652e21c0a4417d20b8e088",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=105",
+      "record_group_key": "enemy_tag_setting|105",
+      "field_path": "name",
+      "jp": "ヒーラー",
+      "source_sha256": "38dbb72ad136539fce0ce7b3518e560d2093f5428d76f42bac6349b1c9a60382",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1ba79a3d77aabc9f10a0735d8651157eceed535335a9c9617edd0ced9e59bf4",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=107",
+      "record_group_key": "enemy_tag_setting|107",
+      "field_path": "name",
+      "jp": "ジャマー",
+      "source_sha256": "5eff32cc5ffa92b26fc92f95838e4d44d94ac3ba234d89e7cb6dc342ea2bb113",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47a9e2dc16a6ed382e3e5a9be890e3bfb59c435362387666e948f69984f2b03a",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=137",
+      "record_group_key": "environment_skill_detail|137",
+      "field_path": "name",
+      "jp": "界雷",
+      "source_sha256": "047c302270e6e2906bdd21961efde473335652b434167cd13c4d08ca2998d9bd",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 137
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f11b852bb30889953852823b9b537d888cf8abcb29f95b6ac2e01bf1a87bb3a",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=137",
+      "record_group_key": "environment_skill_detail|137",
+      "field_path": "description",
+      "jp": "魔法攻撃のダメージが小アップし、物理攻撃を行うキャラが行動する度にそのキャラの最大ＨＰに応じて最大99999の割合ダメージを与える。",
+      "source_sha256": "8a12196714eccb0d3963ff89166e948e988300e2948b1b50fa4903ca41fb9e3c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 137,
+        "name": "界雷"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e4e59e428c7ad48edac2bd806cef1c18c9af44d7359a1c5c285092f1c7dd4b8",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=146",
+      "record_group_key": "environment_skill_detail|146",
+      "field_path": "name",
+      "jp": "百花繚乱",
+      "source_sha256": "4bc80fa53eaaf788fd82a69a98346cbab2efdfb86a9cbf17672e5ba65617532a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 146
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4b707706451ba4707a6b62908758bf4d1e1d59fc0838a4656ec3337716204b3",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=146",
+      "record_group_key": "environment_skill_detail|146",
+      "field_path": "description",
+      "jp": "一定時間が経過するごとに、敵、味方全体のＴＰを中回復させる。",
+      "source_sha256": "c40c3a274abafab8519a397ff2b3c6eb6976a8bf1a0102cb50aeb5c2565ac1f7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 146,
+        "name": "百花繚乱"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7df63100dccd40f24028e556b527e2652ac32065d85b80d0a7e02045d7fe663e",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=147",
+      "record_group_key": "environment_skill_detail|147",
+      "field_path": "name",
+      "jp": "炎天烈日",
+      "source_sha256": "74e4a55d3f127ea3168780ef939365123df0742ecf3e4833b3142a76f07c8b57",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 147
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0de2a7aa839268a7ff833038fc2b696dbf363e14dd506bf6d5373f2fbad6d740",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=147",
+      "record_group_key": "environment_skill_detail|147",
+      "field_path": "description",
+      "jp": "一定時間が経過するごとに、敵、味方全体に最大ＨＰに応じた最大20万の割合ダメージを与える。さらに、付与される継続ダメージが上昇する。",
+      "source_sha256": "dfb001f63417258bab68c439769cb8ee9e86004de3abb082c4c8b7c6e161ad1c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 147,
+        "name": "炎天烈日"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40fad0c2de43578b68c8144fd7fbf8782971f572da7e30fbcff8073252365fe3",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=148",
+      "record_group_key": "environment_skill_detail|148",
+      "field_path": "name",
+      "jp": "秋高馬肥",
+      "source_sha256": "bae9f9d3cbc88a875f795de16e5e140e31db9b2acc982bcc2621f92b008bdd5c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 148
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6dadacbc3bbcecd9154e5a942f6ecea4b3382a6bf22f0d40f560c9ee52c500e3",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=148",
+      "record_group_key": "environment_skill_detail|148",
+      "field_path": "description",
+      "jp": "一定時間が経過するごとに、敵、味方全体の物理攻撃力、魔法攻撃力、物理防御力、魔法防御力をアップさせる。この効果の効果量は敵、味方を合わせた数に応じて増加する。",
+      "source_sha256": "d69cca32ed0491c90fd181621bb8e3856038720769c5828ea2216e0f4dd5479d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 148,
+        "name": "秋高馬肥"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb0a56e1a84f205df4eae8a5c7f0cdef19734e8348ddad6b672b7aa3bde1e36a",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=149",
+      "record_group_key": "environment_skill_detail|149",
+      "field_path": "name",
+      "jp": "寒気凛冽",
+      "source_sha256": "5f5786e4f34d148eea87a2856dcbe3a1d87a42e656edfd68a4983fc4e4b35398",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 149
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f084f41f6f45040a16538fd19eea6e45b6b46dfe6ee6cce9b73f2e3cb0ad361",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=149",
+      "record_group_key": "environment_skill_detail|149",
+      "field_path": "description",
+      "jp": "敵、味方全体の行動速度を小ダウンさせる。このスキルの効果は他の行動速度変化スキルと重複する。さらに一定時間が経過するごとに、初期値より行動速度が低い状態のキャラに凍結状態を付与する。",
+      "source_sha256": "8b30f8e43fea544fa96fdf2db6fe4cd7450c7aa3cae1e5807f3f4c1df065e282",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 149,
+        "name": "寒気凛冽"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec2e2e766d96e56e01643c3fd69cf333e0e656ae223968c1f3ffbb933713f97d",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=162",
+      "record_group_key": "environment_skill_detail|162",
+      "field_path": "name",
+      "jp": "妨魔塵",
+      "source_sha256": "7d20e85169fc6918c036139b78dec99abc82b1eb25e837ef3cfb7f53f847c91e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 162
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f5a1b7e4e1cf0b14be65c716b43c98ffdbf234bc88ca52888386dc9e7ee10e37",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=162",
+      "record_group_key": "environment_skill_detail|162",
+      "field_path": "description",
+      "jp": "魔法攻撃のダメージが小ダウンする。",
+      "source_sha256": "ec468d4058c04d438764ec160c34d2a735d523be35f780b742ee3f0994fe0109",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 162,
+        "name": "妨魔塵"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2047864582c2a912972775498a92e1ed133a881e83a219d6b17c426d0f2e932f",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=164",
+      "record_group_key": "environment_skill_detail|164",
+      "field_path": "name",
+      "jp": "雷雲",
+      "source_sha256": "ef5086d410d68793779ade24793e8a04890f8f9e2d9be12b0a4c01ed3b6a2fed",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 164
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "085144b0b9c70c041159972fb00a08f8097cfbc4690661fdcc29451ce3768785",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=164",
+      "record_group_key": "environment_skill_detail|164",
+      "field_path": "description",
+      "jp": "一定時間が経過するごとに、敵全体に最大ＨＰに応じた魔法割合ダメージを与える。さらに、キャラのＨＰが50％未満の場合、麻痺状態を付与する。この効果によるダメージでは、ＴＰが回復しない。この効果の状態異常はダメージを無効化しても付与される。",
+      "source_sha256": "22fdbb6eae2670bcac13f3df5821c8e45c79438f6375625fe00979dac9767765",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 164,
+        "name": "雷雲"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2338a14b359b692d75066d95543b33f357ba2d6303781496470af6e27aa43d48",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=169",
+      "record_group_key": "environment_skill_detail|169",
+      "field_path": "name",
+      "jp": "暴風",
+      "source_sha256": "d57c16091030d7b5d79c3fd2b670026fad4a7dbac56d5583f89adb312de83a66",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 169
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b1acb34c81cf0fe48c25f4046cf35a38a2c1653edf303b57d6bb8da32ef967a",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=169",
+      "record_group_key": "environment_skill_detail|169",
+      "field_path": "description",
+      "jp": "一定時間が経過するごとに、敵全体をノックバックさせる。",
+      "source_sha256": "11535b782a400a496331ded8ef33d782833635ef1b2fb44239850cf334dd1f07",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 169,
+        "name": "暴風"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6fb4987a75f6c1a9ee780dc6bda584ae6409f5ca8b06f76342f14b4d6483187",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=170",
+      "record_group_key": "environment_skill_detail|170",
+      "field_path": "name",
+      "jp": "豪雨",
+      "source_sha256": "2ad0e2eee9805ee9ef0779b32b72a5e30d47b7aea9ff77a40fa852cbc94e674f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 170
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24557aa67139733837b5c3a04cfd55019e65ccbe7fc8ebed2346955a7387a37e",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=170",
+      "record_group_key": "environment_skill_detail|170",
+      "field_path": "description",
+      "jp": "一定時間が経過するごとに、敵全体の行動速度をバトル終了まで小ダウンさせる。さらに、物理攻撃力と魔法攻撃力をバトル終了まで小ダウンさせる。",
+      "source_sha256": "f570dc04562b2490e6adcd319958edc20a6c851e2799527b6931b2782c0a0a51",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 170,
+        "name": "豪雨"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "252887cc46128c5a321ee6c43d24c37572ce270e08119e8b1a99f6f9cbb73289",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=175",
+      "record_group_key": "environment_skill_detail|175",
+      "field_path": "name",
+      "jp": "絶氷",
+      "source_sha256": "9a972e7d7ad267afb69d12ce9ccdd25185afa187c7584d4da03de1c173d8344b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 175
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "282a4c2ee048cb3c5c4e2b8d1d7679a0df84c17f7a15f2e278a5a6b5cb8a22ae",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=175",
+      "record_group_key": "environment_skill_detail|175",
+      "field_path": "description",
+      "jp": "物理攻撃クリティカル時のダメージが小アップする。",
+      "source_sha256": "f6bf29ee16fe30a35e9cce5e2094bce9b1fe45ca379ee0b4996b94fe90a99d99",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 175,
+        "name": "絶氷"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8eeb158d7ba69d61e5c028675b47e48616ec660a3549049240aa30b06c2a404",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=186",
+      "record_group_key": "environment_skill_detail|186",
+      "field_path": "description",
+      "jp": "一定時間が経過するごとに、敵全体に最大ＨＰに応じた魔法割合ダメージを与える。この効果によるダメージでは、ＴＰが回復しない。",
+      "source_sha256": "96e7034734c88833161d737093238bf1ec366f308c6e1b90afb6d07b52648971",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 186,
+        "name": "雷雲"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a737939f513c7e5a0b2bd3b93c4e61644918c80756a2552b2beeafd246eb6235",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=200",
+      "record_group_key": "enemy_tag_setting|200",
+      "field_path": "name",
+      "jp": "単体",
+      "source_sha256": "643046b318f18707558fdc301ee9bd9f97086c298f330434dad7690998ed4755",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 200
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d04a96871d561e6a9d40c39b7343786027f1895856614a6a870591355f85d60d",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=201",
+      "record_group_key": "enemy_tag_setting|201",
+      "field_path": "name",
+      "jp": "範囲",
+      "source_sha256": "0d603e6d0a7ee9251292e08af7a6424025bffa1ef28938797e2d2a595da8a188",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c34165d1bffaaf2ce695677e2d4ed43da4341cae1b781f50b7998cb739956f9",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=207",
+      "record_group_key": "environment_skill_detail|207",
+      "field_path": "name",
+      "jp": "忌火",
+      "source_sha256": "901901d63bdaa2743a5f38e6625546afd7413669da358e6656a7673ec0d625b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 207
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dfc35bd5f8cc8ff11be1812b73342fd7dc14911e6325e0a6072bdc3fd00011aa",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=207",
+      "record_group_key": "environment_skill_detail|207",
+      "field_path": "description",
+      "jp": "継続ダメージを与える状態異常のダメージの発生間隔と効果時間が延長される。",
+      "source_sha256": "948fdfe1286d29794e5abf63385a15910fb606434133b30f2303cce898121a6e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 207,
+        "name": "忌火"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55791ddafebe11da58872344d6d6360fad581044274016f902ec105464d3ca17",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=228",
+      "record_group_key": "environment_skill_detail|228",
+      "field_path": "name",
+      "jp": "マナの流脈",
+      "source_sha256": "0abc2adb01af98fb6acaa5245d3dcaa28eb2f9235edbc4eb529fea1e0651f333",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 228
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "320b756ee68c46157d05f3217a9ee4f86506f464052badd2ac3ee2cc452f8944",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=228",
+      "record_group_key": "environment_skill_detail|228",
+      "field_path": "description",
+      "jp": "一定時間が経過するごとに、敵、味方全体の物理攻撃力、魔法攻撃力をアップさせる。この効果の効果量は現在の対象の物理攻撃力、魔法攻撃力に応じて増加する。",
+      "source_sha256": "54b34cf4834e95ac91f344357adc61f881113e933cc03d0c8e59dbb5a03929a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 228,
+        "name": "マナの流脈"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "827dba6226a06270ae86d917c5ba23d86c58acd94fb40bb737678ab65537fda3",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=278",
+      "record_group_key": "environment_skill_detail|278",
+      "field_path": "name",
+      "jp": "眩境",
+      "source_sha256": "2e328fb3708d157a22d79d40d6074fd4b8450f8e860c49d467fccf5c24779f10",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 278
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "645aaf3cbfe5550c8f3ed5d79142d0955eb210bfd4d443ba7722bb009f88a7fd",
+      "source_table": "environment_skill_detail",
+      "record_key": "id=278",
+      "record_group_key": "environment_skill_detail|278",
+      "field_path": "description",
+      "jp": "一定時間が経過するごとに、敵、味方全体のＴＰを小回復させる。",
+      "source_sha256": "16d3a15e677537292b2ff5efb289e526ac1bfa62ab115ed0e9e7b017f75336c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 278,
+        "name": "眩境"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "761c423dd43ee27d077f30b595395e281358c5e2703257d95cb672d2b8a96684",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=321",
+      "record_group_key": "enemy_tag_setting|321",
+      "field_path": "name",
+      "jp": "速度ダウン",
+      "source_sha256": "d6d6f44d580e357db1f662007f101418f6e6bf6cee1f1830b38e328b8d8273a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 321
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a75c44fd1a71d13f35675f41d7831f674ac28927a15481a8a3c2cee87721b00c",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=332",
+      "record_group_key": "enemy_tag_setting|332",
+      "field_path": "name",
+      "jp": "ＴＰダウン",
+      "source_sha256": "422a0345751dde00510d1095512c46981afe71b0e9755c072072ec7d60f88dcb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 332
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

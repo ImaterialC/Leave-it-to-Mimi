@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p127_g0003_15e17c0365d1",
+  "generation_id": "g0003",
+  "binding_sha256": "15e17c0365d16db2f974f5fadcd1e98856a16ed56752473b03b83be6b5deca73",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Minigames_Quiz",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "7b69e46a382057e814526452ce1b12e6dd910afff75b6ccd44858af94ee0882a",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3520006",
+      "record_group_key": "asm_data|3520006",
+      "field_path": "detail",
+      "jp": "次のうち、日本の伝統芸能をすべて選べ",
+      "source_sha256": "ea17bc45d1a8e5f1ea846e977048564bf1e92445c884b842178f076d7013e49c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55169da066c2e876f2a99f63f657d64af31e6ae90b3533c9860a3019fe0887d7",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3520006",
+      "record_group_key": "asm_many_answers_data|3520006",
+      "field_path": "choice_1",
+      "jp": "歌舞伎",
+      "source_sha256": "164fe72b5df857b6c285048a4b1a2e7b2a35e2f6eeb312bd095e2867469c3ef0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8cc18954a409488c07a34e569a98339321305d1c55af1afb202d424cff00f82b",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3520006",
+      "record_group_key": "asm_many_answers_data|3520006",
+      "field_path": "choice_3",
+      "jp": "狂言",
+      "source_sha256": "9c04b6f438099f7980b36872720c8aeba0f1f3b7e976ffc6a9a01fc6fa9eaf51",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ba56917704d389d39f0d39f87b8d73e5552aca0a113be503e872241e472dbbc",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3520006",
+      "record_group_key": "asm_many_answers_data|3520006",
+      "field_path": "choice_4",
+      "jp": "京劇",
+      "source_sha256": "4c535afd061936aeda843fed336987ddacf411140257ba5a2263967e25ec8ac0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "533131270c7dc2223354450ceb819105dd010a55a6c72359cbc65b41f02ec4f7",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3520009",
+      "record_group_key": "asm_data|3520009",
+      "field_path": "detail",
+      "jp": "将棋のハンディキャップで「二枚落ち」のとき、使えない駒をすべて選べ",
+      "source_sha256": "043a533a66a30c8b60f1eba963a449ac77b5217730a2a7c3c3376dd9a920dd01",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dcfa8055390843301b15c2ea7c06a1a4e838a2b936c72aabaa184bc5b617be3c",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3520010",
+      "record_group_key": "asm_data|3520010",
+      "field_path": "detail",
+      "jp": "次のうち、ピアノの種類として正しいものをすべて選べ",
+      "source_sha256": "2f1084149b710968639ddff37ad9db4c6ddc704621ab78b91e902c734d6aef69",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6924a8c44112dbb640622d13d19c76a8ae291c10dbf5d4724a2c02ce8d03e1d",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3520010",
+      "record_group_key": "asm_many_answers_data|3520010",
+      "field_path": "choice_1",
+      "jp": "アップライト",
+      "source_sha256": "321ea157ad7a898d6865f745dae6f0f1f29ec52ff13b0ed3f891b4851423e414",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef0065f8cdf1d889f0ca56d01d16b49cff14bab7a92bb0f41ae3cbefc16ad069",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3520010",
+      "record_group_key": "asm_many_answers_data|3520010",
+      "field_path": "choice_2",
+      "jp": "グランド",
+      "source_sha256": "03f8a2732981e838d26d069dafe0b4a86aa549c210e4b53dc5b7975b1512616d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e6aac24ac46c2ac08b922121c3a3bb9df34b1aeb950dbb1d503ca9d875ccb1c9",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3520010",
+      "record_group_key": "asm_many_answers_data|3520010",
+      "field_path": "choice_3",
+      "jp": "エレクトリック",
+      "source_sha256": "36ded72a7fa09b0008fb9000c60770c9757316408a528fae9ab0460d51036220",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ebde2aacd59b944b3e3a740d8497fc017b4d1ead9a7c7d0d4308a83ae02f2ef5",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3520011",
+      "record_group_key": "asm_data|3520011",
+      "field_path": "detail",
+      "jp": "次のうち、花札に登場する花をすべて選べ",
+      "source_sha256": "1ad8f41b578322a48607d69aa5452fffb59c3613da28b4d4c6129c9db9c6b43f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0100162d815a2c6d1d42dea11e94ebfd49323b1dc9e4b69423923224627773a6",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3520012",
+      "record_group_key": "asm_data|3520012",
+      "field_path": "detail",
+      "jp": "音楽記号で「ダ・カーポ」を表すとき、使われるアルファベットをすべて選べ",
+      "source_sha256": "b695c468b105eb97e25fcea055772fc277abd2f98c9a9556ce9a07b77662da28",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d8bc9049fbbab2b65dd17aa253884acb4dae94c4d8aa333c18f69bcf3186e84d",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3520015",
+      "record_group_key": "asm_data|3520015",
+      "field_path": "detail",
+      "jp": "次のうち、ファッションなどでモノトーンカラーに当たるものをすべて選べ",
+      "source_sha256": "09fc3506d61ab334ba28fd6f1c55b333bbfb5051d0da80becb42f6b70a4c3504",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520015
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f70d80b215a9bfde4b81c73bc1b6da5dfcb061f1bc0c2df32df98d560483f00",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3520015",
+      "record_group_key": "asm_many_answers_data|3520015",
+      "field_path": "choice_3",
+      "jp": "灰色",
+      "source_sha256": "051e67d913f4a72ed2c58b25acecf2a27a4796c98b7b1c6f740783a4c3e0ff40",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520015
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6bbf9b7ddbf95c457ab7b8d090ca508e04fc89f8b580d6a618af333f34a34641",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3520016",
+      "record_group_key": "asm_data|3520016",
+      "field_path": "detail",
+      "jp": "「スポーツ用多目的車」を略したときに使われるアルファベットをすべて選べ",
+      "source_sha256": "fbdf4336833d9d342d15d7ffe59d93772ab537a661c17652bd578fa7068aad98",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3520016
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0fca2fa1e71cf43b755f80b5e50bee2c0032cce8f5f45c5e510c5a0674e30700",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3521001",
+      "record_group_key": "asm_data|3521001",
+      "field_path": "detail",
+      "jp": "シェフィがギルドハウスで作ろうとしているアイスクリームのフレーバーとして正しいものをすべて選べ",
+      "source_sha256": "b3b8063b58ed7cd84833be537ffdc7684c950582776ea6e545d1a4737af095b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3521001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66c67cccce29358ff58b21aac82f8bbc5a54a12736ddb3f76fd23d132c0e9ce1",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3521001",
+      "record_group_key": "asm_many_answers_data|3521001",
+      "field_path": "choice_1",
+      "jp": "バニラ",
+      "source_sha256": "978751bebc539da9ce9239799d48d5b34742853a288935b2805be87028b975d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3521001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6a4f738c26236843ae3f4bc8e4f0ba006a60f2d5f78251c489361199d4f27e5",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3521001",
+      "record_group_key": "asm_many_answers_data|3521001",
+      "field_path": "choice_2",
+      "jp": "ミント",
+      "source_sha256": "bd56c56b7d1bf41fa8543cbabc45fe8a436f8b65a8f34e0f0d525bfeefd4ebf1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3521001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6d2ff18bb4773c5cbc3f747b742e45b3470b63edf083bf063277990c09cfe296",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3521001",
+      "record_group_key": "asm_many_answers_data|3521001",
+      "field_path": "choice_3",
+      "jp": "チョコ",
+      "source_sha256": "73aa4ca05df474766472cdab28f06e5fa800269034f4062dcfb5591c2ce4a4fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3521001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fe0571853343bc61a265615f244abc642a6b2646c8883fa2af98f8fe6851339",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3521002",
+      "record_group_key": "asm_data|3521002",
+      "field_path": "detail",
+      "jp": "次のうち、ミニゲーム「お兄ちゃん争奪！　どっちのチョコがおいしいでSHOW」に登場する果物をすべて選べ",
+      "source_sha256": "82c2536960c3a4287390838bf5eec9874f125cc126cb2306b0074959a90fef04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3521002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96a8a57c828d7f35f3d39ddf33ada7d7cb97bfc79fd2ea550e2be76b84799b64",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3521002",
+      "record_group_key": "asm_many_answers_data|3521002",
+      "field_path": "choice_2",
+      "jp": "ブドウ",
+      "source_sha256": "190867f66c369315ae588a9ab7ef8857208dfc6601b64ac0dd33e9cc8278afc3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3521002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a0f49fd163ce31b83dace351d8e0ae43c5d8d582d9d1e3cb37380ad8ae3ffdaf",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3521002",
+      "record_group_key": "asm_many_answers_data|3521002",
+      "field_path": "choice_3",
+      "jp": "キウイ",
+      "source_sha256": "6f9e8b6bfca944821de1e7271491eade59515cb39dc9c0c1e05eafc808dea32b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3521002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "adc19c4f4805812ee9500d45ea083f05bb24ccaaa32b3799c457a35b6ebec660",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3530001",
+      "record_group_key": "asm_data|3530001",
+      "field_path": "detail",
+      "jp": "次のうち、カジノのルーレットで賭け方に実在するものをすべて選べ",
+      "source_sha256": "da66bdf46ad6d62541b7193ab95f368b40c83c37a3fd984ec4eb6c7b6f7b2141",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "edc90678d75ecffb87b728379388a963e22228a2af1adcf8a048b74b8cbe900d",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530001",
+      "record_group_key": "asm_many_answers_data|3530001",
+      "field_path": "choice_1",
+      "jp": "奇数",
+      "source_sha256": "dcf03afe38bec6ea3ba4c1e59c22d5590078a0fb89b4d5c3967cc19bc805cd97",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c6fdbfc3702ed88f224c7b53193c92d5e0a662438f4057e96c5e1d6c2891eef",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530001",
+      "record_group_key": "asm_many_answers_data|3530001",
+      "field_path": "choice_3",
+      "jp": "1～12",
+      "source_sha256": "c0bfdc4e35144837b7939c6d331412c3791018fa4a4bc4b77e968279445d7b57",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e926f54402981a1bf3c8039d487fc34cdee822371b90dc59312b77e324fae712",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3530002",
+      "record_group_key": "asm_data|3530002",
+      "field_path": "detail",
+      "jp": "次のうち、障子の種類として存在するものをすべて選べ",
+      "source_sha256": "65682886951f0367d110c698b5fe6f8cd2c5bffc5e905ce8e484654cdbd0510e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9bcfa2155a823994588092c527ea9891d846d5966c96c5f6567a029600bb69b2",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530002",
+      "record_group_key": "asm_many_answers_data|3530002",
+      "field_path": "choice_1",
+      "jp": "水腰",
+      "source_sha256": "5d2ce459e125510d53bbbc21ca7796009c6322adac540f08d29c69a61b4ff93e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "159430f2dbbeb9b8e2598bdd97937a8fb4a5b053844641e14b10bc56a737004a",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530002",
+      "record_group_key": "asm_many_answers_data|3530002",
+      "field_path": "choice_2",
+      "jp": "腰板",
+      "source_sha256": "37f13e7ad60d6a445932d6fe18ee7dcef029622f5f2f8c8b3dd2dacaa6ae979e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7514bd03038d8c9581f3bd4bf192922b1614a43f3713bc74c2a4c1acd5407f96",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530002",
+      "record_group_key": "asm_many_answers_data|3530002",
+      "field_path": "choice_3",
+      "jp": "猫間",
+      "source_sha256": "d1b321cfdbab0015b3d82ef69556b8d9132ba8fdc6a5a204533c0c9f8574eb78",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e623d8ab05404f3e01bc0244ff07a87c207bdc67feaa4dac34aafa23966fad92",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530002",
+      "record_group_key": "asm_many_answers_data|3530002",
+      "field_path": "choice_4",
+      "jp": "犬間",
+      "source_sha256": "976bbb0b53a9330959022fdc4c870428a255ba0f7b986756ae77af8af36e1508",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9be5d8b249d064fcc9f638657ddb76fa8d8823b5d28e339cecac4a3155c4a32e",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3530003",
+      "record_group_key": "asm_data|3530003",
+      "field_path": "detail",
+      "jp": "次のうち、一般的に弦の数が同じ組み合わせを選べ",
+      "source_sha256": "bbd0053fc5d99ac14a86b45bb0cd230e859af5a2ee99b18e670d98c3e348f437",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2554028ded501c743ed0651dbb5c93339296297b3db2a29d4e2a41878ff8fd75",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530003",
+      "record_group_key": "asm_many_answers_data|3530003",
+      "field_path": "choice_2",
+      "jp": "バラライカ",
+      "source_sha256": "6894b85762bec9666658ffa4545607865f466630a9221f86037f079267f0f40f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d9d32c7465ae79c6d6c2dd9b36c85d76e8d3d6043b49f4f168f4453f8528c56",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3530005",
+      "record_group_key": "asm_data|3530005",
+      "field_path": "detail",
+      "jp": "次のうち、ポーカーの「ロイヤルストレートフラッシュ」に使われるカードをすべて選べ",
+      "source_sha256": "8e1a8b20bdf92d97153b77bab49285a6264739dfaf540446280833de7f3858a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8f2c1f3a67f6ac244878555aa2c40ef61f938210ae3b7b2932782ef0a9fe58d4",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3530006",
+      "record_group_key": "asm_data|3530006",
+      "field_path": "detail",
+      "jp": "電子メールで本来の宛先以外に送りたいときに使う「CC」。Cの意味として正しいものをすべて選べ",
+      "source_sha256": "917fd75c1c79d25f792f97ce6b6407315050f12f5d11904c5d2cdd795d5bab47",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6da55741903060fd5197de38357c12a38089b930a39bab7bd2826f5f44b7576",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3530007",
+      "record_group_key": "asm_data|3530007",
+      "field_path": "detail",
+      "jp": "次のうち、落語の階級として正しいものをすべて選べ",
+      "source_sha256": "e1fe47b5594c6f136ac1cdcfec0d6a80abeb5dd41ad924186a526640ecedfc78",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6063e547893057d9fb4c1736e94054e84c6f62656789aa68bb33a81cb8a10990",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530007",
+      "record_group_key": "asm_many_answers_data|3530007",
+      "field_path": "choice_1",
+      "jp": "前座",
+      "source_sha256": "38e89a7204633642f0757ac11d25adad57a6bdf7d60f0789c26b134a79322380",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c14bfdcf158b47a1ae7eaaa2ce1910e9ed090c1ad5931ae49bb1d54f2ada610a",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530007",
+      "record_group_key": "asm_many_answers_data|3530007",
+      "field_path": "choice_2",
+      "jp": "二ツ目",
+      "source_sha256": "ebfdfb5fdecee7f82459d42ed363906e85944c7028f9e79e21609354d9652c86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a20e0410772788fcdc14d93941ba21e94cea9d162a803a5363535ab131fd711",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530007",
+      "record_group_key": "asm_many_answers_data|3530007",
+      "field_path": "choice_3",
+      "jp": "真打",
+      "source_sha256": "6c92c1bbe21571152b4ca4eef4c392a6869429b01494defea67205842f5605a1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eaa22ae973ff6f299110a3c5bcf10f00377249b8d060c2089901dbe93baf6439",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530007",
+      "record_group_key": "asm_many_answers_data|3530007",
+      "field_path": "choice_4",
+      "jp": "一ツ目",
+      "source_sha256": "4535e500b46c0bc96d25bc6878254283f9f0cc463ccf729edb73735083ce4e3a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "32fe05dc368bd1d85bde50c20b78c3a63ed6a268458a955195c269090df2449d",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3530008",
+      "record_group_key": "asm_data|3530008",
+      "field_path": "detail",
+      "jp": "次のうち、ダイヤモンドの価値を査定する「4C」に入るものをすべて選べ",
+      "source_sha256": "0a5d50bf272a47a605b0e94184b236b8bbce0dc21c28b9afa8f4f685802faa3b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4f3dada4f4e0fbd84606136b6a62d4268b44829a4cfe25352e786e6c3175147",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530008",
+      "record_group_key": "asm_many_answers_data|3530008",
+      "field_path": "choice_1",
+      "jp": "カット",
+      "source_sha256": "41155f0df3d54b6a06cd2865d7e524f77e67aa20abfe97cc6e71b0ece3e6e3fb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8884895df8471529d612bb5583ee4e8551e49b59b5439d5d74f5b9b73745c5f",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530008",
+      "record_group_key": "asm_many_answers_data|3530008",
+      "field_path": "choice_2",
+      "jp": "カラー",
+      "source_sha256": "5601d6abe559425fc7e35e5a39bc52e597ecac843d84138083e93bbd2a03d743",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f1726a616864f54f64de616c4cf67879b7aa909ca1358240c2b1387e28e5b1f",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530008",
+      "record_group_key": "asm_many_answers_data|3530008",
+      "field_path": "choice_3",
+      "jp": "カラット",
+      "source_sha256": "d90762901dc976c77a326a33222a9265747360959fa2074b44439967209c398d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "efc5d9c66429b136e94df3724bb55896cdfc7ad53596d8a7b2023c992695d640",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530008",
+      "record_group_key": "asm_many_answers_data|3530008",
+      "field_path": "choice_4",
+      "jp": "カーボン",
+      "source_sha256": "d46938c2e23b83189c325ba40003ac9482753656e59252d4165c1b4c29a6a6fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc65a90719c9d8b8e580d99c6c7235f87bef663afb7352058ba151bdae521b9c",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3530010",
+      "record_group_key": "asm_data|3530010",
+      "field_path": "detail",
+      "jp": "次のうち、麻雀の点棒に存在するものをすべて選べ",
+      "source_sha256": "44094461576df2cc69f1bddad2026d8ef648c922a5f67d88b0e64fb98bcd66a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7b4aabe2f859373973e12ea0e62b755cc0ce4210934e715430bf13ee4537141a",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3530011",
+      "record_group_key": "asm_data|3530011",
+      "field_path": "detail",
+      "jp": "次のうち、横向きに構えて演奏する楽器をすべて選べ",
+      "source_sha256": "8177f054ce694aa54cefd830c0becd3eaad875852b47da05994f22e49699c977",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d50f3f0086e61831dbec70f5d0e7897cb20233ce2d0f7e341b4f59f8e905c24d",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530011",
+      "record_group_key": "asm_many_answers_data|3530011",
+      "field_path": "choice_2",
+      "jp": "ピッコロ",
+      "source_sha256": "e1e8537c5dbb9f43ecd0b0778adc54f0601ef84d56d66524083e182fca56c431",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3de77f99a411fe0098528bda4e8cdafec920b13d5bbf51ef233222609f7299d2",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530011",
+      "record_group_key": "asm_many_answers_data|3530011",
+      "field_path": "choice_3",
+      "jp": "オーボエ",
+      "source_sha256": "ec5ebc44fff853d6fd3c7c5b76bad7fec47a94a4444cda993996ccda954620a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61dc7d9be7799e68e35ac29297c542cec3c1724090caecebf2fa8ef35733f10e",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3530012",
+      "record_group_key": "asm_data|3530012",
+      "field_path": "detail",
+      "jp": "次のうち、ポーカーの役にあるものをすべて選べ",
+      "source_sha256": "db04e99fd2727b6527f5496387a98bfc13223a87b7c7a02a951e2d3a12f7ae46",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4386d0fc0a9b4c50852f08058a127364a31507b8318e098bf062236f6f5841bd",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3530012",
+      "record_group_key": "asm_many_answers_data|3530012",
+      "field_path": "choice_4",
+      "jp": "スリーペア",
+      "source_sha256": "0da0a4001642128f1c89d571a45faad322d1fc55dff7ae449d457195c99c8c66",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e8da99809de999cf649090188fe91ed58431064fd10a39bebffef5a00ca1fafe",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3530013",
+      "record_group_key": "asm_data|3530013",
+      "field_path": "detail",
+      "jp": "次のうち、トランプを使うゲームをすべて選べ",
+      "source_sha256": "ae03774ae8e1626853f6bf2cb6b553ecfc8cd68acc1c6521ff4e3d2a42b6c1a5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3530013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

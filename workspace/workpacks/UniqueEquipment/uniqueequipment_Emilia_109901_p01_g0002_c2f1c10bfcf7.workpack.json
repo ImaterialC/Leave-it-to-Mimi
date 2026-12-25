@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Emilia_109901_p01_g0002_c2f1c10bfcf7",
+  "generation_id": "g0002",
+  "binding_sha256": "c2f1c10bfcf70be4583c80ffe06ddb2bdc3d42fded9dd8b2fa8185d90ba6f17e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 109901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "2b64d1f1d7041a4a58791c850a0da98b9477915757327b738a5eaf23038431e9",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130991",
+      "record_group_key": "unique_equipment_data|equipment_id=130991",
+      "field_path": "equipment_name",
+      "jp": "約束の花束",
+      "source_sha256": "cf03c9ecbf1e9454b1ffe153bb2a6ba521956c3f43b1a9c7f7f61c6d966e3b24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130991,
+        "unit_name_jp": "エミリア",
+        "unit_name_en": "Emilia"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15ce75e7d2af869d58585d69935120b37827ad827bf538c1c86c1e0c62bc4718",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130991",
+      "record_group_key": "unique_equipment_data|equipment_id=130991",
+      "field_path": "description",
+      "jp": "エミリアが大切にしている花束。舞\nい散る雪のように儚くきらめく花弁\nはマナに満ち溢れており、精霊たち\nに愛寵されている。",
+      "source_sha256": "8c35914e55404cb9dd0691b28990324f6ca7b220dc0a13a6ab2ce7be07ef56b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130991,
+        "equipment_name": "約束の花束",
+        "unit_name_jp": "エミリア",
+        "unit_name_en": "Emilia"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

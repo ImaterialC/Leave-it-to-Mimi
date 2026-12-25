@@ -1,0 +1,968 @@
+{
+  "schema_version": 4,
+  "workpack_id": "talent_Talent_p02_g0003_dbbb28eca6c0",
+  "generation_id": "g0003",
+  "binding_sha256": "dbbb28eca6c07560713f462418aa43481616f231d6d38cab7b798537d9c4b855",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Talent",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "04fcea35afca31d964e378b8c3f30d328e5263b0dc7a7e7b1114b7bcdeffd4cd",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200103609",
+      "record_group_key": "talent_quest_battle_effect|200103609",
+      "field_path": "effect_name",
+      "jp": "魔法クリティカルダメージダウン",
+      "source_sha256": "cc2cc5925827fb1af5cf33763832cd15839080afb8b24e1c06ccce8ef1e252d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200103609
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f31156b47446a3454d424a4bbae2fd4f28ace6525f529c748639877c9c8a902f",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200103609",
+      "record_group_key": "talent_quest_battle_effect|200103609",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの魔法クリティカルダメージを絶大ダウンさせる。",
+      "source_sha256": "4124d22c1330922bf9a2650a5e43d74c4c882bf7970a39ac139774c6dc704d6e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200103609,
+        "effect_name": "魔法クリティカルダメージダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ff1e70dc64feb41957b1d247e1d3a4c469616cf9c6ba317115548146fdbf8c7",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200103610",
+      "record_group_key": "talent_quest_battle_effect|200103610",
+      "field_path": "effect_name",
+      "jp": "魔法クリティカルダメージアップ",
+      "source_sha256": "09de00dad217d7ae41d38e8f756df99f39e162d2857b8a7dd33bef1bbad6ff4a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200103610
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c50e5ba5700b56dc1e3e37541a9f87dbbd2461e138e093cd641d3accd9913a71",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200103610",
+      "record_group_key": "talent_quest_battle_effect|200103610",
+      "field_path": "description",
+      "jp": "バトル開始時、最も遠いキャラ２体の魔法クリティカルダメージを絶大アップさせる。",
+      "source_sha256": "a3d7ec01c6b47a9668a6c9027effc7eddf93c268e5effb60ce5bb262337c409b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200103610,
+        "effect_name": "魔法クリティカルダメージアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65942cbe4c2b5215b7e7d26d047e28973f51469acb2d93566125721ab189dced",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200104008",
+      "record_group_key": "talent_quest_battle_effect|200104008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの魔法防御力を大ダウンさせる。",
+      "source_sha256": "bc780f68b111cc03667ed1f94f543e40fd548bdad57b2f42e4d30ac9db823b7e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200104008,
+        "effect_name": "魔法防御力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "465effa5d3d5e79d5315b6657ab3154e7cec1daf54809f7f13f67f812f418ba6",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200104608",
+      "record_group_key": "talent_quest_battle_effect|200104608",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターに攻撃してきたキャラに20000ダメージを与える反撃バリアを５つ付与する。",
+      "source_sha256": "ea9cf9842670e2ae477c07c7b7920928e599c828ab04a8ffbf37098bd1dbafa2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200104608,
+        "effect_name": "反撃バリア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b472f0d8456b3b6206fcbdb58c7237596fbb9c1d64fcbb4b8aa69714915d40b",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200105601",
+      "record_group_key": "talent_quest_battle_effect|200105601",
+      "field_path": "description",
+      "jp": "バトル中、「毒付与」効果が発動する。",
+      "source_sha256": "1b3d9c8e0b453d2648184c9657cc5784fc19c88cbf6a6f316dde223db7f3107a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200105601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af0165eff407c31d1144f16324838a4085911db5a83af2b58b6950cc9398a956",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200105608",
+      "record_group_key": "talent_quest_battle_effect|200105608",
+      "field_path": "effect_name",
+      "jp": "毒付与",
+      "source_sha256": "a56c5872bad0ba063fd50a2f80bff450b39244912d11e06a83eda101df04cb09",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200105608
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b850c5fa57bb4fd7a88dba29d8bd9c7372fb827387090c5bf105d7fef63b8869",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200105608",
+      "record_group_key": "talent_quest_battle_effect|200105608",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラに毒状態を付与する。",
+      "source_sha256": "163255bbe49c326f4be94d29c50ca90b4603819afb834eb584492cd1a3b99f54",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200105608,
+        "effect_name": "毒付与"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "72b06f0391dfa9441515bd8b09c139105d268d6ca6648c0caac3870f13d1d888",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200106601",
+      "record_group_key": "talent_quest_battle_effect|200106601",
+      "field_path": "description",
+      "jp": "バトル中、「物理攻撃力ダウン」効果が発動する。",
+      "source_sha256": "b7bdd4597de081a232ee8a4af2389f6a71b53fb14160dc3ed178c9a45c07b589",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200106601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d410e75e3590577fbe734922a222b863e818214134a0c292643eeab74bf667bd",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200106608",
+      "record_group_key": "talent_quest_battle_effect|200106608",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの物理攻撃力を絶大ダウンさせる。",
+      "source_sha256": "536bec5393e85dd29011c1cf3f988925c2c75a332dcceee9565e810fd625a90d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200106608,
+        "effect_name": "物理攻撃力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30105eb864e4633541a9c29911d7e7228871ebd443ac21dd2ae318a9fa4cfcc5",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200107008",
+      "record_group_key": "talent_quest_battle_effect|200107008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの魔法防御力を中ダウンさせる。",
+      "source_sha256": "69725b53dee50ef1244d8748d11f37b9aebc9e6b6732bc7656559a2316bddf85",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200107008,
+        "effect_name": "魔法防御力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "17babba9ee567b1a91ea157af3b065be8682842a3c697178ce9744f618d49928",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200107601",
+      "record_group_key": "talent_quest_battle_effect|200107601",
+      "field_path": "description",
+      "jp": "バトル中、「物理防御力アップ」、「魔法防御力アップ」効果が発動する。",
+      "source_sha256": "2a894af87d980f2e3b2caed3b943120b3621580ff81a60fef7e32601b6429aef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200107601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a00bb24566c386311f79a9457f68f4bf8146c04c30475e34adea58e0133a7fe8",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200107610",
+      "record_group_key": "talent_quest_battle_effect|200107610",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの物理防御力を大アップさせる。",
+      "source_sha256": "d566b36f52da28efa99733448e3aed98abdaad64d56a9dd5d4fe9b5d0d820088",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200107610,
+        "effect_name": "物理防御力アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15a49846a66c19483cec5f74b1e86cfe0e61383a38615cd5782233bf7833f016",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200107611",
+      "record_group_key": "talent_quest_battle_effect|200107611",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの魔法防御力を大アップさせる。",
+      "source_sha256": "3373c28d34f29be8466be4d6716783d00823f02d714db9f65b3170584495f530",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200107611,
+        "effect_name": "魔法防御力アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ddae62cadf578f1998bf652d667a02f60837da0f8ea0ab6d5c3949750578cd39",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200108601",
+      "record_group_key": "talent_quest_battle_effect|200108601",
+      "field_path": "description",
+      "jp": "バトル中、「物理防御力ダウン」効果が発動する。",
+      "source_sha256": "d64645fd169daca9b59081c53215fbc06d53a17028c5338783227601521554a9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200108601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "900288d809af91be9253094dafb510f4407db0e9cde1588a1327ec1379d6c53e",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200108610",
+      "record_group_key": "talent_quest_battle_effect|200108610",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの物理防御力を特大ダウンさせる。",
+      "source_sha256": "2590d4c47544a1a1c674bb151c6af53cd9a078ab349b67f02d5330ceb9a5aefc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200108610,
+        "effect_name": "物理防御力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2676f985a71472b35afe4bb2bd791650bea50b9254ade9534f3bd716f483154d",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200109010",
+      "record_group_key": "talent_quest_battle_effect|200109010",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの魔法攻撃力を特大ダウンさせる。",
+      "source_sha256": "a39d4bdb448fec728e2278f304aca61e87b459e5d2af934ca327724bf32f20ab",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200109010,
+        "effect_name": "魔法攻撃力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f133fd492c3a2daebf47e7e930c30796ac12bfcca9304a7e9eec87f36f9bf51d",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200109601",
+      "record_group_key": "talent_quest_battle_effect|200109601",
+      "field_path": "description",
+      "jp": "バトル中、「物理攻撃力ダウン」、「魔法攻撃力ダウン」効果が発動する。",
+      "source_sha256": "980a50e69a53f3da2b4f520ee3f4b9d6b7fa8594f5efdae5d566b71b7a79da4a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200109601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "32e70ef78271e38d72459e1c0a44948f85d12c81ee6d439d001445388d45833b",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200109610",
+      "record_group_key": "talent_quest_battle_effect|200109610",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの物理攻撃力を特大ダウンさせる。",
+      "source_sha256": "e8e51e2905143b0c752e5e6766e85713315fdc5f90e8ffb26c24172266371be5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200109610,
+        "effect_name": "物理攻撃力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87c219585728cb2ba5fbf604efb8c9ed6bc28da7c22893854115802e47263c2a",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=300104008",
+      "record_group_key": "talent_quest_battle_effect|300104008",
+      "field_path": "effect_name",
+      "jp": "バトル中物理攻撃力アップ",
+      "source_sha256": "a22e9b8e3504f54c190d7bc5f735072ffb35cea36d8b21a898edea86961831ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 300104008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eff5320cca21ea5e599a35bb2a393c0b01522ec3acaab7e50b551b5244bc8b6b",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=300104008",
+      "record_group_key": "talent_quest_battle_effect|300104008",
+      "field_path": "description",
+      "jp": "バトル開始45秒後、すべてのモンスターの物理攻撃力を特大アップさせる。",
+      "source_sha256": "19580b6a8db0e0593115f22127e1a30bdcccc66a7dc13fcb35769f3a2917f1fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 300104008,
+        "effect_name": "バトル中物理攻撃力アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c6ced08639c93301fccaee23c6dfb88bdb2255404e35630d8b2451fe31881897",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=300104601",
+      "record_group_key": "talent_quest_battle_effect|300104601",
+      "field_path": "description",
+      "jp": "バトル中、「ダメージカット」、「毒・猛毒継続ダメージアップ」効果が発動する。",
+      "source_sha256": "2f469d62d742629b815889215ff23fbfcca398c62023d62a52f4ce4fa30dd57a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 300104601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91ccb3b519bee28732f3aadfde2f7df520f2fe183bfa5b7731256eab30f722c7",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=300104609",
+      "record_group_key": "talent_quest_battle_effect|300104609",
+      "field_path": "effect_name",
+      "jp": "毒・猛毒継続ダメージアップ",
+      "source_sha256": "8be054804d0bf1137d9c496ab6abd2c95c1823f5bb937dc4e6952da8b0c46697",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 300104609
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30560b8d7777d819d026b4733d75c19069f9200c8ceff8ecc3e3885321414e68",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=300104609",
+      "record_group_key": "talent_quest_battle_effect|300104609",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが受ける毒、猛毒状態の継続ダメージをアップさせる。",
+      "source_sha256": "9178ab232bb7eb8766b985edffc2e907eaab125c513ef56506582e8571bd28ce",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 300104609,
+        "effect_name": "毒・猛毒継続ダメージアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30a63f01484512986128330b465bde268c7e71b53a59e4f380b7d3cfd5fcb645",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=300105601",
+      "record_group_key": "talent_quest_battle_effect|300105601",
+      "field_path": "description",
+      "jp": "バトル中、「魔法攻撃力アップ」効果が発動する。",
+      "source_sha256": "2d56591e99be92c781476a82535e162ae60b72bfe2549b85743109a3c5c91221",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 300105601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9018bcd3e5dfe9dd2b5968b220e4c543b6148333ab32f26c1f39c39c90748de",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=300105608",
+      "record_group_key": "talent_quest_battle_effect|300105608",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの魔法攻撃力を特大アップさせる。",
+      "source_sha256": "f956f3d41c7f38cadda65dfb7709ae9015b9a59c030dd37fde353724732091f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 300105608,
+        "effect_name": "魔法攻撃力アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90ba98a1b789b989fdb6ac6a97b02ebded487ef10de58787860926ba4b998ed1",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=300106008",
+      "record_group_key": "talent_quest_battle_effect|300106008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの物理防御力を中ダウンさせる。",
+      "source_sha256": "d61713fdd0c0290b2922bf3bc16b3be923f666fd680c95c9fa3f3a8b867b59b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 300106008,
+        "effect_name": "物理防御力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "56d57a8f523ee452c7c3324da2c5ce93b0c3c20f61fb59691d7866f7384c4838",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=300109601",
+      "record_group_key": "talent_quest_battle_effect|300109601",
+      "field_path": "description",
+      "jp": "バトル中、「魔法ダメージカット」効果が発動する。",
+      "source_sha256": "af1598f221ff5ba77645dcdf776068d5d90fb9679823ae37bcef1f4aa5822b7e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 300109601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca1b38402bc85ca83f3e627cd2e3ca9ed7ede5dde5874150f146e864440e5c39",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=300110010",
+      "record_group_key": "talent_quest_battle_effect|300110010",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの最大ＨＰを50％ダウンさせる。",
+      "source_sha256": "0c922ba5ac0c5c51e365ef2dd45864c59f74029bb462eb2d85680c2e20f36031",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 300110010,
+        "effect_name": "最大ＨＰダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9620a1dd97d3e502e8e18b2e322aa51d547c65a0a6fb11d65a9a8f6604edb60",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=400103601",
+      "record_group_key": "talent_quest_battle_effect|400103601",
+      "field_path": "description",
+      "jp": "バトル中、「全状態異常無効・ステータスアップ効果解除無効・行動速度ダウン無効」、「反撃バリア」効果が発動する。",
+      "source_sha256": "e24ef70a5ecbd763ddd592c7cd81cf503862e133db41018439a24beb15e19925",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400103601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "771317f7688a3cdcedd9eb15357d1f29bfb5b1ad930fdd446dddcb557102e627",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=400104008",
+      "record_group_key": "talent_quest_battle_effect|400104008",
+      "field_path": "effect_name",
+      "jp": "バトル中物理防御力アップ",
+      "source_sha256": "e994576f8a67d4cc42526305f98699e6d9748b1db9c2489ed4c687e4e2277ebb",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400104008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "44aeca1cb8f862615cfc8d5845fc0877c5cae0df2813e9fe95742411b0986a8a",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=400104008",
+      "record_group_key": "talent_quest_battle_effect|400104008",
+      "field_path": "description",
+      "jp": "バトル開始45秒後、すべてのモンスターの物理防御力を大アップさせる。",
+      "source_sha256": "20723994bf9da1c1512204913e3eaeeea57b732a510b002d768770813597c6c6",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400104008,
+        "effect_name": "バトル中物理防御力アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9f684072d3f0eac99cd4c0ad83991b3f69594577a73fd0af6eb0eb71e6c1619",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=400104009",
+      "record_group_key": "talent_quest_battle_effect|400104009",
+      "field_path": "effect_name",
+      "jp": "バトル中魔法防御力アップ",
+      "source_sha256": "638661e79ddc0d8465dc7bb31e8a22f4b35e907ba301385b328525d65adffef1",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400104009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "01963050323aa03b49d57266d17bfdbf4bceecfa3a742d37dfb2217ed158ce72",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=400104009",
+      "record_group_key": "talent_quest_battle_effect|400104009",
+      "field_path": "description",
+      "jp": "バトル開始45秒後、すべてのモンスターの魔法防御力を大アップさせる。",
+      "source_sha256": "781496ba3770fed555b2a17b95153fbd64134b393b65438e78423fbdd428631c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400104009,
+        "effect_name": "バトル中魔法防御力アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c07659c0006ee32291a67573c60698c449cd0e9e2b63f4d10d2afa114da29a3",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=400104601",
+      "record_group_key": "talent_quest_battle_effect|400104601",
+      "field_path": "description",
+      "jp": "バトル中、「ダメージカット」、「物理防御力ダウン」、「魔法防御力ダウン」効果が発動する。",
+      "source_sha256": "cc2db718036de0fe557f1baedebdd48f07f6c3b2fec6410a70fe4dd267b19627",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400104601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a695fcf1cae0022cc9a1b99b22ffcf832b251625ea7d668db27eb8276f4e5368",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=400104608",
+      "record_group_key": "talent_quest_battle_effect|400104608",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが60秒間ダメージ99％カット状態になる。",
+      "source_sha256": "a830d4486ead27059250f36fd10e2532c9d1466cafafb51f7a9b2de9e1bd0bab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400104608,
+        "effect_name": "ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4405f60ffe2eaccfac8d06c2c3a8f8547ce3f50c592a869e9af07996b4afe08",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=400104609",
+      "record_group_key": "talent_quest_battle_effect|400104609",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの物理防御力を特大ダウンさせる。",
+      "source_sha256": "4b710b0bd04f89cdf30777dc074e12d7813d5ad39666f164ea73a8dd6575fc35",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400104609,
+        "effect_name": "物理防御力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5dacb6bb03a21a97e7925074712c2282b4d7a819d67cafa09fe104597ef38e8b",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=400104610",
+      "record_group_key": "talent_quest_battle_effect|400104610",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの魔法防御力を特大ダウンさせる。",
+      "source_sha256": "615ac877b831df32a80037b3bafcb114e2cfa1aea8774413df2ef0b2c6c0265b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400104610,
+        "effect_name": "魔法防御力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7dc15d5cc9bf5e23589c68259d6f0b90c81443698cec3c04de4708826e9b6354",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=400105601",
+      "record_group_key": "talent_quest_battle_effect|400105601",
+      "field_path": "description",
+      "jp": "バトル中、「バトル中物理防御力アップ」、「バトル中魔法防御力アップ」効果が発動する。",
+      "source_sha256": "a3b5981f247719e885def765c2b6259440035c22a642365e46906e3ba3eb7910",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400105601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62f7f23f76b4db5c11f05f84f6b022a1882c90d3be1b68f333596bbc03f4a7fa",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=400106601",
+      "record_group_key": "talent_quest_battle_effect|400106601",
+      "field_path": "description",
+      "jp": "バトル中、「魔法攻撃力ダウン」効果が発動する。",
+      "source_sha256": "5ff350a198e3d94e67c51d02db4ec821bfd0e8f9514e18d85f51f07ca4e8888a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400106601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7229ca1d143269452df90bc3cff60a25fb1fa919fd5d737cfbb868e6d05175cf",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=400108601",
+      "record_group_key": "talent_quest_battle_effect|400108601",
+      "field_path": "description",
+      "jp": "バトル中、「物理防御力ダウン」、「魔法防御力ダウン」効果が発動する。",
+      "source_sha256": "24ec7850987fed92854cbb7599727b8be3df11025e6d0fbee30c994333f09fcc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 400108601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c27b1cd832f4787ebda6ac344d185aa65df729f979cfe09e81799cf73780848",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=500104008",
+      "record_group_key": "talent_quest_battle_effect|500104008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターに継続ＴＰ中回復状態を付与する。",
+      "source_sha256": "012e1a6b96f575f420c75ed61d0927ad9f0cb4f484bdd02aaac413c43f70d577",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 500104008,
+        "effect_name": "継続ＴＰ回復"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e54c75e3a9c39cecad445e95c79acc4b6c47ada64ea50c05138b5b64a98341d",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=500104601",
+      "record_group_key": "talent_quest_battle_effect|500104601",
+      "field_path": "description",
+      "jp": "バトル中、「ダメージカット」、「呪い・呪詛継続ダメージアップ」効果が発動する。",
+      "source_sha256": "3f11b83222b21e50559d639758e00dc51b590610ca1017c8e5d45c92cb4cd9f8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 500104601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b4b65fb4e35de1cff6b4d37e2de417ee8203d712a8da5be6f78de51345d1a08",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=500104609",
+      "record_group_key": "talent_quest_battle_effect|500104609",
+      "field_path": "effect_name",
+      "jp": "呪い・呪詛継続ダメージアップ",
+      "source_sha256": "0bb5d75925113067aff701439e4f1bb3e6587fe8ec4f97b65edab0523e73d80c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 500104609
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "177df71e336d26f6d5cb1fc707fb12967e3e4b8852f67cf705b4d28bcf438da3",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=500104609",
+      "record_group_key": "talent_quest_battle_effect|500104609",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが受ける呪い、呪詛状態の継続ダメージをアップさせる。",
+      "source_sha256": "f04c25b6ecd82ccd77f5c93f67344494167215268d91985cbd1edb6a293d1346",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 500104609,
+        "effect_name": "呪い・呪詛継続ダメージアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b371af62968b04ce42e6b69e3dd19b49e2da4933a5860b878371b451c1788c3c",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=500106601",
+      "record_group_key": "talent_quest_battle_effect|500106601",
+      "field_path": "description",
+      "jp": "バトル中、「物理攻撃力アップ」効果が発動する。",
+      "source_sha256": "8af52482e39fa4bee8d8cf844ac3828fabf2369ce1c3317f6365fe1a145e6a57",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 500106601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3698d7964498c2de04acb56311eca41102f9d4d3bf6cbb9f8a0e7a7e55052923",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=500106608",
+      "record_group_key": "talent_quest_battle_effect|500106608",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの物理攻撃力を特大アップさせる。",
+      "source_sha256": "23958073560d14c148b0c917500d8618b5fc77881e5ffa36f469641df7ef9aa4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 500106608,
+        "effect_name": "物理攻撃力アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c6d9e5badf682a0aced1339d97d8602c4216d233099c53bfe48e1d50396a99cd",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=500109601",
+      "record_group_key": "talent_quest_battle_effect|500109601",
+      "field_path": "description",
+      "jp": "バトル中、「調和」効果が発動する。",
+      "source_sha256": "369f5f6cf91196efdb0de612434a6c841b98afd650ae3aced99a6da970c13230",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 500109601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b866ac961dfcdad6349811d70843e007585a75077061785e8fe8bd3b1975aabd",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=500109610",
+      "record_group_key": "talent_quest_battle_effect|500109610",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターを調和状態にする。",
+      "source_sha256": "78fb88ec41762cd9a056243bb4d16458ab14095c3aa1243d62f7cfd9b99f2344",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 500109610,
+        "effect_name": "調和"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

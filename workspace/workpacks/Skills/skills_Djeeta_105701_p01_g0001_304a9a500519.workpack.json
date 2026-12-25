@@ -1,0 +1,139 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Djeeta_105701_p01_g0001_304a9a500519",
+  "generation_id": "g0001",
+  "binding_sha256": "304a9a50051975ed922be7caf667ae4d0d60bb3e6b78d17774f1a3586bbf2351",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 105701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "6d7d0ab11a30d421cf30b5e1a6fa182f5d85b9007f693f3b3be3e340987b42bd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1057003",
+      "record_group_key": "skill_data|skill_id=1057003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を小アップし、ＴＰを特大回復する。",
+      "source_sha256": "ae7f91e0237f11cfa3c9ea49b023b53e8a804fbf9af624a3983268f4168390fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1057003,
+        "name": "ウェポンバースト",
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジータ",
+        "unit_name_en": "Djeeta",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Weapon Burst"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f8d19d7c9450a6e62e1e7b64073a5277559036cec56910dab08c2b7af59f90e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1057012",
+      "record_group_key": "skill_data|skill_id=1057012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与える。自分以外の味方のＴＰを小回復させ、自分のＴＰを中回復する。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。",
+      "source_sha256": "dabc3b550c80ed3f66b0116d956d482bc988c105384881675a10618abe8e6ed4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1057012,
+        "name": "ワイドブレード+",
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジータ",
+        "unit_name_en": "Djeeta",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Wide Blade+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1167509ecba307642a60d3abc2e561fd00d81c0f1a9e9920cc5160f81d62b492",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1057022",
+      "record_group_key": "skill_data|skill_id=1057022",
+      "field_path": "name",
+      "jp": "ワイドブレード++",
+      "source_sha256": "cac15a8a7f32e1217261b9567ad798930067f5b9ebe4cdfb6e3b6be5ad44a9f7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1057022,
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "unit_name_jp": "ジータ",
+        "unit_name_en": "Djeeta",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Wide Blade+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b88379786e06a3ea0725151bbc8d850b3b995c724fa59876350f755be65da322",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1057022",
+      "record_group_key": "skill_data|skill_id=1057022",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与える。自分以外の味方のＴＰを中回復させ、自分の物理攻撃力と物理クリティカルを大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。",
+      "source_sha256": "7f5b87767f103f038aff5bb50fb8012646528428077eee80004c95a113f7e958",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1057022,
+        "name": "ワイドブレード++",
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジータ",
+        "unit_name_en": "Djeeta",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Rin_(Deremas)_112501_p01_g0003_a253f78b8c49",
+  "generation_id": "g0003",
+  "binding_sha256": "a253f78b8c49b243d5b009c3c15fb96a68c24ccc70ba1c3b98919d47b807c74e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 112501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a67c8049aa78ea7be96800465b1d41aa8e9758f517f40d2f3104bd74a22f12de",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=131251",
+      "record_group_key": "unique_equipment_data|equipment_id=131251",
+      "field_path": "description",
+      "jp": "リンの操る蒼く美しき剣。クールに\n燃えるリンの熱い心に呼応して蒼い\n輝きを放ち、どこまでも高みを目指\nし走り続ける彼女の旅路を照らす。",
+      "source_sha256": "461506fa35ba09d815a8475e0a24d2e296989aad6adb5e049033342b02dbdd17",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 131251,
+        "equipment_name": "ステージオブクール",
+        "unit_name_jp": "リン（デレマス）",
+        "unit_name_en": "Rin (Deremas)",
+        "sibling_en": {
+          "equipment_name": "Stage of Cool"
+        }
+      },
+      "prior_en": "The beautiful blue sword wielded by Rin. It responds to the passion burning beneath her cool exterior, shining blue to light her journey as she strives ever higher.",
+      "validation_errors": [
+        "Review ambiguous reference: Rin"
+      ],
+      "en": ""
+    },
+    {
+      "entry_id": "bf1eb36f4f1c6decab481801a73283a4365e5731502ea56b0e3fe63abb10b4a2",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=131252",
+      "record_group_key": "unique_equipment_data|equipment_id=131252",
+      "field_path": "equipment_name",
+      "jp": "スターライトドレス・リン",
+      "source_sha256": "5dc3aa582047db0bc9b80e698e5216f7412ca5f3add220f6011b63e4eea6768e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 131252,
+        "unit_name_jp": "リン（デレマス）",
+        "unit_name_en": "Rin (Deremas)",
+        "sibling_en": {
+          "description": "A dress of glory bestowed on a girl who has won the cheers of many as an idol. Beyond its gleam, she runs on in pursuit of still greater dreams."
+        }
+      },
+      "prior_en": "Starlight Dress: Rin",
+      "validation_errors": [
+        "Review ambiguous reference: Rin"
+      ],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Sheffy_(Princess)_181201_p01_g0003_0c228bdf4b39",
+  "generation_id": "g0003",
+  "binding_sha256": "0c228bdf4b3903bc6b7b9068c6d4f208e4587ac1f8774857e5985f91a945c0d2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 181201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "86fb5dae5bf0b47dc98476ef43827ddc399df365b31da9e4e998e25bbc2e4f02",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1812001",
+      "record_group_key": "skill_data|skill_id=1812001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを２回与える。【絶氷】中、ダメージが増加し、物理防御力を一定値無視する。",
+      "source_sha256": "eba30703bb1c474f9c2aad8719ca98d407e8390f07b5b9be747eb1bd83027167",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1812001,
+        "name": "廻舞・姫銀氷竜",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ（プリンセス）",
+        "unit_name_en": "Sheffy (Princess)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40dd8d125f602ac8f689e3f31557d5bfe55d3ebb666eeb9463354df53b6063e6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1812002",
+      "record_group_key": "skill_data|skill_id=1812002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを２回与え、物理防御力を小ダウンさせる。【絶氷】中、効果量が増加し、さらに受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "b0f1f25ed3b46a2ab20bd1689601b41dbbc02ae27306ce1341046da64772e9ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1812002,
+        "name": "剣踏",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ（プリンセス）",
+        "unit_name_en": "Sheffy (Princess)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cebb550f46cf3ad5a5e1570315af6673c58155ac5b21d13898f239df3c761829",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1812003",
+      "record_group_key": "skill_data|skill_id=1812003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力と物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。【絶氷】中、効果量が増加し、さらに自分のＨＰを小回復、ＴＰを特大回復する。",
+      "source_sha256": "a250afc6fcf2cd9e923de6fb586a1c9f54f757d7540c1995bfabe2f23d2e5023",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1812003,
+        "name": "銀雪の舞",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ（プリンセス）",
+        "unit_name_en": "Sheffy (Princess)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5545baae61d7419652cef1edc77618e0d9ca05d68736f80d8a95c43a8484bb73",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1812101",
+      "record_group_key": "skill_data|skill_id=1812101",
+      "field_path": "description",
+      "jp": "自分のＴＰ上昇を中アップし、環境効果【絶氷】を発動する。環境効果【絶氷】の効果は敵、味方に適用される。物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "257ee82eb7f85cb7011d13a80ef8a56ee7933e0194d6e4eaf9301c7dc9712b15",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1812101,
+        "name": "絶氷世界",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ（プリンセス）",
+        "unit_name_en": "Sheffy (Princess)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e6f4dd9982424c19b8d54ff394af46e9e7a258a4e97ab8b81701574649762950",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1812501",
+      "record_group_key": "skill_data|skill_id=1812501",
+      "field_path": "name",
+      "jp": "ラディアントルッツ",
+      "source_sha256": "460820615cbfc563b4a891b03a028f84bc0453032169de3e0f49dedef608a40b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1812501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シェフィ（プリンセス）",
+        "unit_name_en": "Sheffy (Princess)",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12fc2c9bf3bbfa02795a043d1f316ceff4d5ccf5db50ee261b3188607d6a46ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1812511",
+      "record_group_key": "skill_data|skill_id=1812511",
+      "field_path": "name",
+      "jp": "ラディアントルッツ+",
+      "source_sha256": "00bad37835a4136c8293c03e3c30004e39e196f6fe197c81634e6ab3fc033a99",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1812511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シェフィ（プリンセス）",
+        "unit_name_en": "Sheffy (Princess)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

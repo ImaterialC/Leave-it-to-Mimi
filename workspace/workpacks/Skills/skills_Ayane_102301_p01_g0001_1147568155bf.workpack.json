@@ -1,0 +1,281 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ayane_102301_p01_g0001_1147568155bf",
+  "generation_id": "g0001",
+  "binding_sha256": "1147568155bf1003e4aff4dc2bbbe29997ded35003f4944ca2bd44a4098372ee",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 102301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "32155c094c0cd905e271ac5b8bb2d0c8daa4ad1dedd3794fab4d4ea0cf6624be",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1023001",
+      "record_group_key": "skill_data|skill_id=1023001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、大きく吹き飛ばし、スタンさせる。",
+      "source_sha256": "0ef9daf7923afef47dd73dc5b1f0fe1651a096a741873b0d8bcd0f49fe0f75b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1023001,
+        "name": "ぷうきちフルスイング",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アヤネ",
+        "unit_name_en": "Ayane",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Puukichi Fullswing"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0c93aa08043fd16a303876a81072adde576de52242b6fb43d386b5f87ba11f8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1023002",
+      "record_group_key": "skill_data|skill_id=1023002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理小ダメージを与え、スタンさせる。",
+      "source_sha256": "e7c0f8a328176e7a0bcc6ee12ea07853defe0e708b40510871e6fde4e24d4ec0",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1023002,
+        "name": "ぷうきちブレイク",
+        "skill_type": 0,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "アヤネ",
+        "unit_name_en": "Ayane",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Puukichi Pummel"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "978da666b4636db64f10d9dd757ff57e8a12172b34fd9bb469ca45fddecf9878",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1023003",
+      "record_group_key": "skill_data|skill_id=1023003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせる。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルする。",
+      "source_sha256": "990a9083022b4e4f0e3b089cfe314f53f74264a4cb88af2ed076249da5e534b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1023003,
+        "name": "ぷうきちハリケーン",
+        "skill_type": 0,
+        "skill_cast_time": 0.855,
+        "skill_area_width": 0,
+        "unit_name_jp": "アヤネ",
+        "unit_name_en": "Ayane",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Puukichi Hurricane"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "17e3d304e30a345b01ee1bb896b720e5a57c9f44e4c2146cdbadc0644beb49c2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1023011",
+      "record_group_key": "skill_data|skill_id=1023011",
+      "field_path": "name",
+      "jp": "ぷうきちサイクロンアーチ",
+      "source_sha256": "b3eb0e6fc16cefcffbfd1fb2daf38e4077d0bf59f0e638e126d600f56b6632c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1023011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アヤネ",
+        "unit_name_en": "Ayane",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4bc2ecbc2eedd7815f5cfd93090373ef0736ade0e0ff4996cc16ccf88582d713",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1023011",
+      "record_group_key": "skill_data|skill_id=1023011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理特大ダメージを与え、物理防御力を小ダウンさせ、大きく吹き飛ばし、スタンさせる。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルする。",
+      "source_sha256": "76b4eec5fda89ce07fb8e88256d8e0809ee45b62fa21a85077e36005cbc3fcf0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1023011,
+        "name": "ぷうきちサイクロンアーチ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アヤネ",
+        "unit_name_en": "Ayane",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9adc3d9c6de0a88be3b598dc19f3ecdac863f27ec825f6b1b6de53c325aa417c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1023012",
+      "record_group_key": "skill_data|skill_id=1023012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、スタンさせる。目の前の敵１キャラに物理小ダメージを与え、行動速度を小ダウンさせる。",
+      "source_sha256": "f94b3a6d896a6f1dcee91f8cd42dbf196c4fa73b842848b7b6048ec90095eed3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1023012,
+        "name": "ぷうきちブレイク+",
+        "skill_type": 0,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "アヤネ",
+        "unit_name_en": "Ayane",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Puukichi Pummel+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2acf8e73eb2243234b7f60e7b6a4ccc08d0e53b3eaa11ca2ab0d38f7fc6755a0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1023022",
+      "record_group_key": "skill_data|skill_id=1023022",
+      "field_path": "name",
+      "jp": "ぷうきちブレイク++",
+      "source_sha256": "cdf359b478532a6bc881a5b33983c0b45cb36320bfc69ec3ee3f261ce0809235",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1023022,
+        "skill_type": 0,
+        "skill_cast_time": 1.125,
+        "unit_name_jp": "アヤネ",
+        "unit_name_en": "Ayane",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Puukichi Pummel+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2d4eaeefa2a98e5c25519da3a3da68a7812aa06afb0828b4c9b2626fc76fc33",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1023022",
+      "record_group_key": "skill_data|skill_id=1023022",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、前方範囲内の敵に物理中ダメージを与え、物理防御力を小ダウンさせ、スタンさせる。さらに追加で前方範囲内の敵に物理中ダメージを与え、行動速度を小ダウンさせる。目の前の敵が魔法防御力ダウン状態の場合、このスキルは必ずクリティカルし、自分のＴＰを大回復する。",
+      "source_sha256": "a24afb4a250851443abacba3480f01eb15cce938e3775dceafa6fa8285a866ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1023022,
+        "name": "ぷうきちブレイク++",
+        "skill_type": 0,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "アヤネ",
+        "unit_name_en": "Ayane",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "afa42a91948be3bcf60a0a8366c08bbc72b168d69f83fc71314df94885998af5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1023511",
+      "record_group_key": "skill_data|skill_id=1023511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の物理攻撃力を中アップ、魔法防御力を小アップする。",
+      "source_sha256": "e9b862edf278589c1a2bf2a645f85535bb33c8ced624868c26b02391ebd2223e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1023511,
+        "name": "プリティスラッガー+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アヤネ",
+        "unit_name_en": "Ayane",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Pretty Pulverizer+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

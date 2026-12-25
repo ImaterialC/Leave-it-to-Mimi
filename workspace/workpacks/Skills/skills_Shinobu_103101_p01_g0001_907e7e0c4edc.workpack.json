@@ -1,0 +1,198 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shinobu_103101_p01_g0001_907e7e0c4edc",
+  "generation_id": "g0001",
+  "binding_sha256": "907e7e0c4edced0d02a5fc11d6c10a5074cc3f2143ca9fc94612de80a5e754d3",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 103101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "1f474a292c3569bd0b6f93184262e2255e427c00a4dffaa8bd1000108438d495",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1031001",
+      "record_group_key": "skill_data|skill_id=1031001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、物理防御力を小ダウンさせる。",
+      "source_sha256": "5140a95d079fa3ae849aa2fa36c95b4a14599cb3226ffd02309b63b1c5a38767",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1031001,
+        "name": "ファントムテラー",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ",
+        "unit_name_en": "Shinobu",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Phantom Terror"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "141a6db88d6cf6a03f07c1b92633565669376d852cc7a1b2fea0cd67505c9268",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1031002",
+      "record_group_key": "skill_data|skill_id=1031002",
+      "field_path": "description",
+      "jp": "【召喚】自分の前に、目の前の敵１キャラを攻撃するドクロを召喚する。",
+      "source_sha256": "9f521fbb95dc01f7059a13fc41e46ac7165239396f8216cf819e87c9360d5a4a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1031002,
+        "name": "ファントムコール",
+        "skill_type": 1,
+        "skill_cast_time": 1.38,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ",
+        "unit_name_en": "Shinobu",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Otherworldly Beckoning"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "941b6fd45a7f6ab5ef7be5b5018f5ddae40b1dd6e7fc265c9f6530847cd1570f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1031003",
+      "record_group_key": "skill_data|skill_id=1031003",
+      "field_path": "description",
+      "jp": "敵全体の物理防御力を小ダウンさせる。",
+      "source_sha256": "c3695adb4a9ee78e722ad5486835d3f58373e1d49d7798f9c196c3ab36e2f7bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1031003,
+        "name": "ウィークレイス",
+        "skill_type": 1,
+        "skill_cast_time": 2.01,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ",
+        "unit_name_en": "Shinobu",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Hungry Wraith"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71216f48543c83aaadb2ac546800c96248bec1ec5669fff97fdd5837078bf431",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1031011",
+      "record_group_key": "skill_data|skill_id=1031011",
+      "field_path": "name",
+      "jp": "ファントムインフェルノ",
+      "source_sha256": "b3eb6a14bff308d78d4f7d6859f7c52a657176c61b734f6239af1138d33694b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1031011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シノブ",
+        "unit_name_en": "Shinobu",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03e5c6d3a894405ca736677d4fbcaa61e61be2bb58b5382eaf23886ab9c521c9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1031011",
+      "record_group_key": "skill_data|skill_id=1031011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、物理防御力を中ダウン、行動速度を大ダウンさせ、恐慌状態にする。【霊力】を解放する。【霊力】解放中、召喚するドクロ親父の各種ステータスがアップする。",
+      "source_sha256": "5545e0782d3935c68f8adc7a6c23d08d9c5adfb3cf2e4465deead9f76c92a9f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1031011,
+        "name": "ファントムインフェルノ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ",
+        "unit_name_en": "Shinobu",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ccb35b9a9139298a4110a612525627279be3be0d5e950390523130e2366fa1b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1031012",
+      "record_group_key": "skill_data|skill_id=1031012",
+      "field_path": "description",
+      "jp": "【召喚】自分の前に、目の前の敵１キャラを攻撃するドクロを召喚し、自分を中心とした範囲内の味方の物理攻撃力と物理クリティカルを中アップさせる。",
+      "source_sha256": "2b641b60e465d9ae8c56e17e05bfddd8e1eb43fdae32499958c26d0f69d82256",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1031012,
+        "name": "ファントムコール+",
+        "skill_type": 1,
+        "skill_cast_time": 1.38,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ",
+        "unit_name_en": "Shinobu",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Otherworldly Beckoning+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

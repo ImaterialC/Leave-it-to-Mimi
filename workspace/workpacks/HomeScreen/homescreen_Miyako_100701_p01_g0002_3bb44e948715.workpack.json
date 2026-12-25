@@ -1,0 +1,78 @@
+{
+  "schema_version": 4,
+  "workpack_id": "homescreen_Miyako_100701_p01_g0002_3bb44e948715",
+  "generation_id": "g0002",
+  "binding_sha256": "3bb44e948715e4c062794ba2643bdc8ff620d101d98fe5779f201e2610c8761c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "HomeScreen",
+  "unit_id": 100701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "fd588e71f3d2418760275a3727dbee7c1991640cdc70eaf09c114aa7ba9e2b15",
+      "source_table": "unit_comments",
+      "record_key": "id=1007016",
+      "record_group_key": "unit_comments|id=1007016",
+      "field_path": "description",
+      "jp": "ミヤコのものはミヤコのものなの\nミヤコがほしいと思ったから\nオマエはもうミヤコのものなの！\nじょーしきなの！",
+      "source_sha256": "5976b6a93cf877a9bd767c70de132ae441efa0318b69f89d68a6753071e84487",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1007016,
+        "unit_id": 100761,
+        "target_unit_id": 0,
+        "use_type": 1,
+        "voice_id": 4,
+        "unit_name_jp": "ミヤコ",
+        "unit_name_en": "Miyako"
+      },
+      "prior_en": "What's Miyako's is Miyako's. Miyako wanted you, so now you're Miyako's! That's common sense!",
+      "validation_errors": [
+        "Self-reference drop for [[G_F_1118]] (self_ref_style='third_person_name'): input=4, output=0"
+      ],
+      "en": ""
+    },
+    {
+      "entry_id": "908402bb57437dacf9e7085b6c2b4c619939fdbf67c9d41f125134af7bfbe1f0",
+      "source_table": "unit_comments",
+      "record_key": "id=1007017",
+      "record_group_key": "unit_comments|id=1007017",
+      "field_path": "description",
+      "jp": "オマエが幽霊でも\n幽霊じゃなくても、関係ないの\nオマエがオマエなら\nミヤコはそれでいいの！",
+      "source_sha256": "8ccc310b1f0893f391ea3a4565ad3c4d37d94e1d44fc6659de9f43b987e10c5b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1007017,
+        "unit_id": 100761,
+        "target_unit_id": 0,
+        "use_type": 1,
+        "voice_id": 5,
+        "unit_name_jp": "ミヤコ",
+        "unit_name_en": "Miyako"
+      },
+      "prior_en": "Whether you're a ghost or not doesn't matter. As long as you're you, Miyako's happy!",
+      "validation_errors": [
+        "Self-reference drop for [[G_F_1118]] (self_ref_style='third_person_name'): input=1, output=0"
+      ],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Aoi_(Camp)_122101_p01_g0003_1f8e1013067d",
+  "generation_id": "g0003",
+  "binding_sha256": "1f8e1013067d6b67651292b1433b0c0a9287d01e58b2166102d5ba45648d07ce",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 122101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "612291db61ef92f6f309c0456a5d1b825f9b7626a44ef82dd15205cd4a6f8241",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1221001",
+      "record_group_key": "skill_data|skill_id=1221001",
+      "field_path": "name",
+      "jp": "キャンピングブラスト",
+      "source_sha256": "9cf98406c0469869e1d6428ab641f56d28a43b50eef1867a5334f9f980f9ed68",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1221001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アオイ（キャンプ）",
+        "unit_name_en": "Aoi (Camp)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f0ed7e4c92a2ab39afa274c3c10b04fb891cac2d7a94886e2feeda9f754ad2a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1221001",
+      "record_group_key": "skill_data|skill_id=1221001",
+      "field_path": "description",
+      "jp": "敵全体に物理中ダメージを与え、前方範囲内の敵に物理大ダメージを与える。",
+      "source_sha256": "9c08fc14aedf5c8668b759483647b5dd4a679305bbd3806c253e434a7361699f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1221001,
+        "name": "キャンピングブラスト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（キャンプ）",
+        "unit_name_en": "Aoi (Camp)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0687574698b48d154458d6a901b8e78194d319c2bb296ff38033253e2c03b356",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1221002",
+      "record_group_key": "skill_data|skill_id=1221002",
+      "field_path": "name",
+      "jp": "ブッシュショット",
+      "source_sha256": "f142d0de0a1e2d8aa722f5f6f5ac127fc4676b5a6d7fca925e7085dd66c383d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1221002,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "アオイ（キャンプ）",
+        "unit_name_en": "Aoi (Camp)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "02b664899d2533d3a14fd71471eb6898d17558ad3ccf67845f6bc8ff79eb6ad4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1221002",
+      "record_group_key": "skill_data|skill_id=1221002",
+      "field_path": "description",
+      "jp": "敵全体に物理小ダメージを与え、前方範囲内の敵に物理中ダメージを与える。",
+      "source_sha256": "660e43092c27ec59221b6bac327f8d389409f08321746150c7b3165e8dfe655e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1221002,
+        "name": "ブッシュショット",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（キャンプ）",
+        "unit_name_en": "Aoi (Camp)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fea1607f420b80822d346fc812acf04bb7cadb81b6f0de602e5ee56b91f8b4f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1221003",
+      "record_group_key": "skill_data|skill_id=1221003",
+      "field_path": "name",
+      "jp": "プレシャスコーヒー",
+      "source_sha256": "dadf1695d27cc7f44c097a0d2923593405ad0c69c00a3d359e70e9dfcb876711",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1221003,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "アオイ（キャンプ）",
+        "unit_name_en": "Aoi (Camp)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6d538ca23f7ee23371930487c1ba1517bfdab2adf81da5313b7dcf357cd8338",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1221003",
+      "record_group_key": "skill_data|skill_id=1221003",
+      "field_path": "description",
+      "jp": "自分に物理/魔法無効バリアを展開し、ＴＰ上昇を小アップする。",
+      "source_sha256": "d5886b3166c0ce573b7ed9d69f27da267730164eebbcf6518b3826431b9d52bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1221003,
+        "name": "プレシャスコーヒー",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（キャンプ）",
+        "unit_name_en": "Aoi (Camp)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e31d14491c1ce3322e00129cfe081cc4937866445f76534036db97c7f68b941",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1221012",
+      "record_group_key": "skill_data|skill_id=1221012",
+      "field_path": "name",
+      "jp": "ブッシュショット+",
+      "source_sha256": "5c556bcc1ac85c3744e07930cb78b079bb9af014c24f2acb905a42c4fb70e2cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1221012,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "アオイ（キャンプ）",
+        "unit_name_en": "Aoi (Camp)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f06246e7ae52896a83b04531dc5b2aee0fc6d513e1b009e071ef595351312af2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1221012",
+      "record_group_key": "skill_data|skill_id=1221012",
+      "field_path": "description",
+      "jp": "敵全体に物理中ダメージを与える。前方範囲内の敵に物理大ダメージを与え、スタンさせる。",
+      "source_sha256": "727b88df16438afed9e763f2f521c5b005315b4ea7ba42a90aaccefbd4e3db23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1221012,
+        "name": "ブッシュショット+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（キャンプ）",
+        "unit_name_en": "Aoi (Camp)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f68fbf46f06f665908c2b9fd6f39286dd826f45286b286eac8e81198e78d8241",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1221501",
+      "record_group_key": "skill_data|skill_id=1221501",
+      "field_path": "name",
+      "jp": "ぼっちキャンパーの流儀",
+      "source_sha256": "593ae7f350b8070c4b0dcd583e65d17c4098d134101c4a9512500c94156e9b15",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1221501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アオイ（キャンプ）",
+        "unit_name_en": "Aoi (Camp)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9a59cbc1c672d7a0d612d98e190d762325c4ed161b4f2f477162927ce602a02",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1221511",
+      "record_group_key": "skill_data|skill_id=1221511",
+      "field_path": "name",
+      "jp": "ぼっちキャンパーの流儀+",
+      "source_sha256": "ad2eb3c8586a9a99d5c46349c31107dd7211474b2e8cc4ffcbb6966d9aa41dc4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1221511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アオイ（キャンプ）",
+        "unit_name_en": "Aoi (Camp)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

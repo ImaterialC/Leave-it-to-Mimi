@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Maho_(Explorer)_123101_p01_g0003_250cdbcc6c25",
+  "generation_id": "g0003",
+  "binding_sha256": "250cdbcc6c25c6fe57af3f69a03013832bcac8a0a9f4c3699c446ed74155fc7a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 123101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "e0b0aa2423ae419e0abc6c4e0cdccfa57ed449cb27454551fb955a4cccaa4e1c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1231001",
+      "record_group_key": "skill_data|skill_id=1231001",
+      "field_path": "name",
+      "jp": "メルヘンエクスプロール",
+      "source_sha256": "87ad9aeeb32dcbd5f5e440319d4d006c3ae88693d07ecc77e34734be7dca8977",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1231001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マホ（エクスプローラー）",
+        "unit_name_en": "Maho (Explorer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ca4aa5b4458a05edefbcbc09add1add8a3fb1b6fceab7805ca993650d1a4dfd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1231001",
+      "record_group_key": "skill_data|skill_id=1231001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法大ダメージを与え、味方全体の魔法攻撃力を大アップさせる。",
+      "source_sha256": "a60e6d9b3ecf8662a280b302723ad2b7085ba50719960eb33b38e1d1ea4a9a50",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1231001,
+        "name": "メルヘンエクスプロール",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（エクスプローラー）",
+        "unit_name_en": "Maho (Explorer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "254a8753ca700d9a8533d83e23527cb2618367754a6e354890095611047cd137",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1231002",
+      "record_group_key": "skill_data|skill_id=1231002",
+      "field_path": "name",
+      "jp": "マホマホユニコーンスタンプ",
+      "source_sha256": "823fd42a5023c50077c5191f060f9845d10ae48eddedf56df5cbe26f39347de9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1231002,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "マホ（エクスプローラー）",
+        "unit_name_en": "Maho (Explorer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ffe36abb0fe7d12c351deceefe097b7ed590d68ff013b83b0cc2dd5588fcc71",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1231002",
+      "record_group_key": "skill_data|skill_id=1231002",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力と魔法クリティカルを大アップさせ、前方範囲内の敵に魔法中ダメージを与える。",
+      "source_sha256": "8f9c81ac99bce4f04732a6d53fde8b8da9e2bc2ac9fd7902449e8db662a7af5a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1231002,
+        "name": "マホマホユニコーンスタンプ",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（エクスプローラー）",
+        "unit_name_en": "Maho (Explorer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24f494369b3c02d0d9c1d6b8a5ce2baf19937dcacc8b1d5416121d324d7b796b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1231003",
+      "record_group_key": "skill_data|skill_id=1231003",
+      "field_path": "name",
+      "jp": "マホマホフェルトエール",
+      "source_sha256": "22456cb68d5aa7a7cfe8ccb7351e33401407dc7b914d3c5786fd487d075f362e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1231003,
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "unit_name_jp": "マホ（エクスプローラー）",
+        "unit_name_en": "Maho (Explorer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "58bc0c896cf1d5050824bb15b59ea33bd8cfacfdd97d6d4ca7b67062f27350ae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1231003",
+      "record_group_key": "skill_data|skill_id=1231003",
+      "field_path": "description",
+      "jp": "味方全体に【ふわふわウール】（上限２）を１個付与し、ＨＰを中回復させる。自分のＴＰを中回復する。【ふわふわウール】はダメージを受けるたびに消費され、ＴＰを小回復させる。",
+      "source_sha256": "4946f9f5c2e5f990969edf70a11d7906c15af0cf0d60edc39b42ace3f819821f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1231003,
+        "name": "マホマホフェルトエール",
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（エクスプローラー）",
+        "unit_name_en": "Maho (Explorer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb276dde4af7677856e0990d8fc7146229095ff5d0f614b2ee97a5a503dc18e0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1231012",
+      "record_group_key": "skill_data|skill_id=1231012",
+      "field_path": "name",
+      "jp": "マホマホユニコーンスタンプ+",
+      "source_sha256": "527766bdfd81f98444c93a4ec0b85e2a3909737b31f8f3cd98a18a4b896d19be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1231012,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "マホ（エクスプローラー）",
+        "unit_name_en": "Maho (Explorer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6844feb26f2341a1ba2c6d6034337982e11af0ba00a21d56f3528d90b9ed2aa8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1231012",
+      "record_group_key": "skill_data|skill_id=1231012",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップさせ、魔法クリティカルダメージを小アップさせる。前方範囲内の敵に魔法大ダメージを与える。",
+      "source_sha256": "b7f2ba22f434fa574bb77515921ffd76b51620e832f5893f387bca29b08f659f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1231012,
+        "name": "マホマホユニコーンスタンプ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（エクスプローラー）",
+        "unit_name_en": "Maho (Explorer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad2b3925e0f80485733b15e80ac8ded0ba39038aeef78fc8fb772dbe83dd521e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1231501",
+      "record_group_key": "skill_data|skill_id=1231501",
+      "field_path": "name",
+      "jp": "メルヘンハートビート",
+      "source_sha256": "2110d11df7e90c42cc7d25c1cf087eb35d5c1a55022d424ef399ffcd2f8f08a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1231501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マホ（エクスプローラー）",
+        "unit_name_en": "Maho (Explorer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d477244a85ad96dfc307ad6fe5872db6f19b54a5a09c5162fd0c35f17f25a60",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1231511",
+      "record_group_key": "skill_data|skill_id=1231511",
+      "field_path": "name",
+      "jp": "メルヘンハートビート+",
+      "source_sha256": "6c650664b576da47c8a2237cc729d26b11a2c517e7378967fb1e1160e897bfc8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1231511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マホ（エクスプローラー）",
+        "unit_name_en": "Maho (Explorer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

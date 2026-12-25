@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Shizuru_(Noir)_120001_p01_g0003_4c8382a2dc49",
+  "generation_id": "g0003",
+  "binding_sha256": "4c8382a2dc4990dabea6cbc0e8da7644a6bea35455d952105259dcf9a92540bf",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 120001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "74417817efaa0c96bda42536938adf20ae60d2fc6ad12f90e132e1352e4f653c",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132001",
+      "record_group_key": "unique_equipment_data|equipment_id=132001",
+      "field_path": "equipment_name",
+      "jp": "キング弟くん",
+      "source_sha256": "daf03bb53441f3292f5956daec516bc3eda3813adbff5199677ed73f9edb903f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132001,
+        "unit_name_jp": "シズル（ノワール）",
+        "unit_name_en": "Shizuru (Noir)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ac94a4a4a6588a899d04169ef6d38d19df5535ae62428a0d32ae808bd43c4ef",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132001",
+      "record_group_key": "unique_equipment_data|equipment_id=132001",
+      "field_path": "description",
+      "jp": "闇のお姉ちゃんとしての一面が分裂\nしたシズルが己自身と対峙するため\n召喚したミニ弟くんたちの集合体。\n原理や効果は一切不明だが超強力。",
+      "source_sha256": "b9a91aebe7c69dfb4985c0de4650a98acb77f5f47e2473d8c644a2c206e38619",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132001,
+        "equipment_name": "キング弟くん",
+        "unit_name_jp": "シズル（ノワール）",
+        "unit_name_en": "Shizuru (Noir)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

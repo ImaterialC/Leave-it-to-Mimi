@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Fubuki_(Summer)_140101_p01_g0003_b2d79577ae3c",
+  "generation_id": "g0003",
+  "binding_sha256": "b2d79577ae3c93cd2575f8562de288688b54ebb6f800b1c217932ad8628b3933",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 140101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "0bca4406f27999b8150012ec80206d68cb55518210d8b240d999669104a391cc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1401001",
+      "record_group_key": "skill_data|skill_id=1401001",
+      "field_path": "name",
+      "jp": "どちゃラヴ♡サマーダイヴ",
+      "source_sha256": "7849e46c9f809c9dafeef7f3d5cc2b0b4d2118b663c892cd7636b795402a4075",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1401001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "フブキ（サマー）",
+        "unit_name_en": "Fubuki (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c0767ddd4e0de7915c00d212b6f6a04aa4ec8e1b3affad15e1d8e5e5d3dc4ae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1401001",
+      "record_group_key": "skill_data|skill_id=1401001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせ、火傷状態にする。目の前の敵１キャラが毒状態の場合、物理ダメージが増加し、さらに追加で最も物理防御力が低い敵に物理大ダメージを与え、受けるクリティカルダメージを小アップさせる。発動時既に目の前の敵１キャラが毒状態かつ火傷状態だった場合、さらに自分と最も前の味方の物理攻撃力と物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "c304f4391704882748af240b266ec781ad1341920cbcb2fe47715127ff27e21b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1401001,
+        "name": "どちゃラヴ♡サマーダイヴ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "フブキ（サマー）",
+        "unit_name_en": "Fubuki (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bec8eec3c043042f16fe159af4363267eb1dc2c8d96fcdadf6e53b0a165d7466",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1401002",
+      "record_group_key": "skill_data|skill_id=1401002",
+      "field_path": "name",
+      "jp": "ぎゅいーん♡フロート",
+      "source_sha256": "de56a86f1cbfc2907f0dfcbc0e687f1245863bc9f6c5c7aa0592d636fcb7e0ee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1401002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "フブキ（サマー）",
+        "unit_name_en": "Fubuki (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5146d13c3cdbdbac6493202cf0e61aaf698b8c228a3424d9f09f53b41efb19a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1401002",
+      "record_group_key": "skill_data|skill_id=1401002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理中ダメージを与え、物理防御力を小ダウンさせる。目の前の敵１キャラが毒状態の場合、ダメージが増加し、さらに追加で最も物理防御力が低い敵に物理中ダメージを与える。目の前の敵１キャラが毒状態かつ火傷状態の場合、さらに自分と前方の自分以外で最も前の味方が敵から受ける行動不能を１回無効化し、自分と最も前の味方のＴＰを小回復させる。",
+      "source_sha256": "99447ae50f32257e4ffc9688aa54a0b6a1f2b5a9730a2b02e4f028f2d010235c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1401002,
+        "name": "ぎゅいーん♡フロート",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "フブキ（サマー）",
+        "unit_name_en": "Fubuki (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff8ee8db02b57cb10dbe797e6d23f6f1d2adec6f5e0acab4f2bb1a65dd919545",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1401003",
+      "record_group_key": "skill_data|skill_id=1401003",
+      "field_path": "name",
+      "jp": "かくさん♡どくぎりボム",
+      "source_sha256": "7b084eaf7bfaedb2f11e20e9e7a6524a8fa962336182ff7e76972530bfe52b6c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1401003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "フブキ（サマー）",
+        "unit_name_en": "Fubuki (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4960507bfd92cf192dd6ffdc3b9a2c3b4e7921fd962ccf4163324a1f555c504d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1401003",
+      "record_group_key": "skill_data|skill_id=1401003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵を毒状態と暗闇状態にする。発動時既に目の前の敵１キャラが毒状態だった場合、毒のダメージが増加し、さらに最も物理防御力が低い敵に物理大ダメージを与える。発動時既に目の前の敵１キャラが毒状態かつ火傷状態だった場合、さらに毒のダメージが増加する。",
+      "source_sha256": "45eb51233119ecc9050d0d88a8f53a8ae5348726979ee901964ab00ca9356bb2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1401003,
+        "name": "かくさん♡どくぎりボム",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "フブキ（サマー）",
+        "unit_name_en": "Fubuki (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f569445d3728c256d952ecde0e964679a8ee6235f1d90b49e534cf1b41b40f5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1401501",
+      "record_group_key": "skill_data|skill_id=1401501",
+      "field_path": "name",
+      "jp": "てんさい♡サマーギア",
+      "source_sha256": "0e41efc9e2ea9757981e5b5c656919f16b644a013f50a4f82971b14da57b9249",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1401501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "フブキ（サマー）",
+        "unit_name_en": "Fubuki (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d61938b1e8694662096a87acece3827791f2353fb484e76073c3eab58a60cea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1401511",
+      "record_group_key": "skill_data|skill_id=1401511",
+      "field_path": "name",
+      "jp": "てんさい♡サマーギア+",
+      "source_sha256": "83666f7a75de5dc8833448243780fdb077f541054232151bb6866fe6ab12ab27",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1401511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "フブキ（サマー）",
+        "unit_name_en": "Fubuki (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

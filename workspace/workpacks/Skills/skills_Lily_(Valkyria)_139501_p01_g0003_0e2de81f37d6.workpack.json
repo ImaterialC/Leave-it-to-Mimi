@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Lily_(Valkyria)_139501_p01_g0003_0e2de81f37d6",
+  "generation_id": "g0003",
+  "binding_sha256": "0e2de81f37d608e6196c79602c2498a395cda50885b9ffd2452025e6ba6cf0d3",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 139501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "7ba445ae5a26a7969b543119e5782bb6e003dcdc7811e3b844c790116e82c38d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1395001",
+      "record_group_key": "skill_data|skill_id=1395001",
+      "field_path": "name",
+      "jp": "シャイン・エンゲージ -希鎌-",
+      "source_sha256": "c79318ba592a3408ccbde26255563376a20a9345ef260ee2f6f2105e530d5bc7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1395001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リリ（ヴァルキュリア）",
+        "unit_name_en": "Lily (Valkyria)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df62ad019cb6960cbb057337d6db2a24366ebd563e4e7c70881ee76923ed6307",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1395001",
+      "record_group_key": "skill_data|skill_id=1395001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を小ダウンさせ、聖浄の光状態にする。発動時既に、目の前の敵１キャラが継続ダメージ状態だった場合、さらに追加で魔法大ダメージを与え、受けるクリティカルダメージを小アップさせ、このスキルのダメージは必ずクリティカルする。",
+      "source_sha256": "b96d5114e40182f5ce1a63ae16dbbe74afc3a50c8a626790fda4a03bf78656ef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1395001,
+        "name": "シャイン・エンゲージ -希鎌-",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "リリ（ヴァルキュリア）",
+        "unit_name_en": "Lily (Valkyria)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84a378ffb59d89f9800451fb60e95f322c3b216151e51b6eee29ffa563d8a284",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1395002",
+      "record_group_key": "skill_data|skill_id=1395002",
+      "field_path": "name",
+      "jp": "聖輪斬光",
+      "source_sha256": "85171f9a85f685e598fe6c8293ba0d1859fbb6f8447c79d53abdfbfb3ca52b89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1395002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "リリ（ヴァルキュリア）",
+        "unit_name_en": "Lily (Valkyria)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "843cb0299a1821bbfffc76ae960162606a051944090d95179b180a63f6a1fe6c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1395002",
+      "record_group_key": "skill_data|skill_id=1395002",
+      "field_path": "description",
+      "jp": "自分に【戦乙女の聖槍・祓】（上限６）を１個付与する。目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を小ダウンさせる。目の前の敵１キャラが継続ダメージ状態だった場合、さらに追加で魔法大ダメージを与え、受けるクリティカルダメージを小アップさせ、このスキルのダメージは必ずクリティカルする。",
+      "source_sha256": "33592eaaf9a6bdb46a6f20ff7b1127396a36902d363262548fdc704db2d74271",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1395002,
+        "name": "聖輪斬光",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "リリ（ヴァルキュリア）",
+        "unit_name_en": "Lily (Valkyria)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e93ace8fb153da4af52ca78be6610102be0b2e5ede60cbfbe08c09a71159fcea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1395003",
+      "record_group_key": "skill_data|skill_id=1395003",
+      "field_path": "name",
+      "jp": "槍翼天恵",
+      "source_sha256": "3ed5e407fdbab44cf85c90af81df0b51970e79511c83649cf7093542b7dffa05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1395003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "リリ（ヴァルキュリア）",
+        "unit_name_en": "Lily (Valkyria)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "938f69774f94ba3b70e5052fb097931474f87035218095dd5bc8cc0271b8e9c9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1395003",
+      "record_group_key": "skill_data|skill_id=1395003",
+      "field_path": "description",
+      "jp": "光属性の味方の数に応じて、自分に【戦乙女の聖槍・祓】を付与する。自分の残りＨＰの25％を消費するが、味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップさせる。自分のＨＰが高いほど、魔法攻撃力と魔法クリティカルのアップ量が最大２倍まで増加する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。",
+      "source_sha256": "97aadb5eeee5634bb71e1e0658e5224bb9d476b7e06b016ce31170da0118d77a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1395003,
+        "name": "槍翼天恵",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "リリ（ヴァルキュリア）",
+        "unit_name_en": "Lily (Valkyria)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "20b648030e6cef7678cc6acf6742049e112eb7af0a297bf35dd1e604da50fd2d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1395101",
+      "record_group_key": "skill_data|skill_id=1395101",
+      "field_path": "name",
+      "jp": "清廉の戦乙女",
+      "source_sha256": "68a5cc792760350aa43c7c56dd06432e8e684bb437771ad29121929aeca2b91c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1395101,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "リリ（ヴァルキュリア）",
+        "unit_name_en": "Lily (Valkyria)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d17577f4461324d283032ca6a44741e75c449a86970528eec53f4bf06c86710d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1395101",
+      "record_group_key": "skill_data|skill_id=1395101",
+      "field_path": "description",
+      "jp": "【戦乙女の聖槍・祓】が２個以上の場合、目の前の敵１キャラが継続ダメージ状態になるたびに、その敵に魔法大ダメージを与え、魔法防御力を小ダウンさせ、【戦乙女の聖槍・祓】を２個消費する。このスキルのダメージは必ずクリティカルする。",
+      "source_sha256": "03a28b6f7b1377876040a511c5c60f31a8a0313d4791e6740fb08dd6c3c28eb8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1395101,
+        "name": "清廉の戦乙女",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "リリ（ヴァルキュリア）",
+        "unit_name_en": "Lily (Valkyria)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f969482742c450413a7bcec5a0df2f33163f1e1f14f6e5b02f5016e2beddbfce",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1395501",
+      "record_group_key": "skill_data|skill_id=1395501",
+      "field_path": "name",
+      "jp": "ヴァルキュリアモード（R）",
+      "source_sha256": "a7da2dc984ee1c16eaeb2407802c0a90785160353d6bd1552a8b0d9a7a841a9e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1395501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リリ（ヴァルキュリア）",
+        "unit_name_en": "Lily (Valkyria)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da4c557a8631f0f9a502341ee31e48ba62579933efc405d55176009ed69b98a4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1395511",
+      "record_group_key": "skill_data|skill_id=1395511",
+      "field_path": "name",
+      "jp": "ヴァルキュリアモード（R）+",
+      "source_sha256": "d3de075078b9c0dc0c4d4bdcb2ec506e994880a4db8f554220246e2cbefa4d86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1395511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リリ（ヴァルキュリア）",
+        "unit_name_en": "Lily (Valkyria)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

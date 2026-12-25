@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "homescreen_Miyako_(Christmas)_119901_p01_g0003_b4b6a84b1420",
+  "generation_id": "g0003",
+  "binding_sha256": "b4b6a84b14201bfa192dd018aad981b63e90ce05d61ae673a12fe0bd86f57126",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "HomeScreen",
+  "unit_id": 119901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "5ffbc78223ac43109b24723971bf65aa487b51f247da94d6b580c7f15e97c516",
+      "source_table": "unit_comments",
+      "record_key": "id=1199001",
+      "record_group_key": "unit_comments|id=1199001",
+      "field_path": "description",
+      "jp": "オマエのクリスマスプレゼントは\nミヤコが用意してやるの！\nさあ、ほしいものを言えなの！\nプリン以外ならくれてやるの～！",
+      "source_sha256": "89ad7156854590be960958f8f4d6cb73d126a08cbd70c20428cd8b60f9d451c9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1199001,
+        "unit_id": 119901,
+        "target_unit_id": 0,
+        "use_type": 1,
+        "voice_id": 1,
+        "unit_name_jp": "ミヤコ（クリスマス）",
+        "unit_name_en": "Miyako (Christmas)"
+      },
+      "prior_en": "Miyako will prepare your Christmas present! Come on, tell me what you want! I'll give you anything except pudding~!",
+      "validation_errors": [
+        "Self-reference drop for [[G_F_1118]] (self_ref_style='third_person_name'): input=1, output=0"
+      ],
+      "en": ""
+    }
+  ]
+}

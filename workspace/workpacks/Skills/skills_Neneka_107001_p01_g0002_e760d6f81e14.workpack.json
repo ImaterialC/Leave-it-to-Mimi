@@ -1,0 +1,139 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Neneka_107001_p01_g0002_e760d6f81e14",
+  "generation_id": "g0002",
+  "binding_sha256": "e760d6f81e144ad8d50a29f8084ea716e74016e6f5345b065beb2cc84f7bbcc2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 107001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "52ca9fa230687111d4239d923af0a786c9a39e7bf4b84d2690bc42b9feb6c08c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1070001",
+      "record_group_key": "skill_data|skill_id=1070001",
+      "field_path": "description",
+      "jp": "【召喚】ＵＢを発動しない、自分の分身を生成する。自分を中心とした範囲内の味方の魔法攻撃力を特大アップ、ＴＰ上昇を小アップさせるフィールドを展開する。",
+      "source_sha256": "fea54a61c3bfa689e56261512b1c236bc307274960b21189db83246d437e405b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1070001,
+        "name": "ミラーミラー",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ",
+        "unit_name_en": "Neneka",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Mirror Mirror"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb00a40f938d216b5bfb7e7f497e84b6f38b265799f44fe27be10239ea714af0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1070002",
+      "record_group_key": "skill_data|skill_id=1070002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法中ダメージを与え、短時間スタンさせる。",
+      "source_sha256": "5292732ba6fbbfee576c5194371bd1c23e86043ec2b1a2756db66f74ba75dcf6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1070002,
+        "name": "サテュレイト・レイ",
+        "skill_type": 1,
+        "skill_cast_time": 0.75,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ",
+        "unit_name_en": "Neneka",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Saturation Ray"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "288c537eea034a33cb0795485c5393e8c8f369a53583a93712c7e2c637293bf4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1070012",
+      "record_group_key": "skill_data|skill_id=1070012",
+      "field_path": "name",
+      "jp": "サテュレイト・レイ+",
+      "source_sha256": "f69cacc0d666d02ff7b4938041fc78d514de0e526dab8d52412a6dd0c7297e3c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1070012,
+        "skill_type": 1,
+        "skill_cast_time": 0.75,
+        "unit_name_jp": "ネネカ",
+        "unit_name_en": "Neneka",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Saturation Ray"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73a9ce3fd31ba89a17f6f59e998643f7e785964b611c398c765bad9bc508bca5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1070012",
+      "record_group_key": "skill_data|skill_id=1070012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせ、スタンさせる。",
+      "source_sha256": "640ead51538cff66051de6ea8f36a9243671a4968c7b1de019186ca7bcab3b28",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1070012,
+        "name": "サテュレイト・レイ+",
+        "skill_type": 1,
+        "skill_cast_time": 0.75,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネネカ",
+        "unit_name_en": "Neneka",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

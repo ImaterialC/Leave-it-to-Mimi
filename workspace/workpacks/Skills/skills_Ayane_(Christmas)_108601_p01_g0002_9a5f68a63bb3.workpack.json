@@ -1,0 +1,222 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ayane_(Christmas)_108601_p01_g0002_9a5f68a63bb3",
+  "generation_id": "g0002",
+  "binding_sha256": "9a5f68a63bb3cf1e970d69ec848f512dc548dad4c8a2333280240df1abea2413",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 108601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "227f65ce32bc81ce05beacf0182e19bc143d4942366214cedcf08a382c5c7b85",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1086001",
+      "record_group_key": "skill_data|skill_id=1086001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分のＴＰを固定量で中回復するが、自分の残りＨＰの80％を消費し、【ぐるぐる】（上限20）を１個付与する。発動時既に【ぐるぐる】が最大の場合、このスキルによるダメージで自分のＴＰは回復せず、さらに自分がスタンする。",
+      "source_sha256": "cff19f0aca0cb0c9dd4a0a12df89423ace1154fb2c4e8236c4ab1ce1eaa67123",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1086001,
+        "name": "ぷうきちサンタ・ストーム",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アヤネ（クリスマス）",
+        "unit_name_en": "Ayane (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Puukichi Santa Storm"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a471cb924a9ebc21567e1057f7b035bece3639e33041510b6ffcda8c4eed993a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1086003",
+      "record_group_key": "skill_data|skill_id=1086003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、小さく吹き飛ばす。",
+      "source_sha256": "66def5a584e63893f18e56da23e7422abf1a170b81995f8b19e4459c621f6fd7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1086003,
+        "name": "ぷうきちラッシュ",
+        "skill_type": 1,
+        "skill_cast_time": 1.19,
+        "skill_area_width": 0,
+        "unit_name_jp": "アヤネ（クリスマス）",
+        "unit_name_en": "Ayane (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Puukichi Rush"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e29cbda060ee5e46f1fb929a559f28f75cb680c8ad504cf51d62f0b53eef32d8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1086012",
+      "record_group_key": "skill_data|skill_id=1086012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップ、行動速度を大アップする。",
+      "source_sha256": "e8f475a8111cefc3f3a2fe21a896b365e71688bdec989e3a69dbc2f1f61c4225",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1086012,
+        "name": "ぷうきちエール+",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アヤネ（クリスマス）",
+        "unit_name_en": "Ayane (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Puukichi Cheering+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "badbdde1c906df8746fe616e0e831c392ae38cfb870284985dcd62db67ab49bd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1086013",
+      "record_group_key": "skill_data|skill_id=1086013",
+      "field_path": "name",
+      "jp": "ぷうきちラッシュ+",
+      "source_sha256": "76c9420f0b76b506214c2b07592a7b8cda362da45abdcc7890ac946e0f84f503",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1086013,
+        "skill_type": 1,
+        "skill_cast_time": 1.19,
+        "unit_name_jp": "アヤネ（クリスマス）",
+        "unit_name_en": "Ayane (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Puukichi Rush"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc1769f1fea18cd344c881c9d1a88ce666d9d7893874d987741d67a99d024284",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1086013",
+      "record_group_key": "skill_data|skill_id=1086013",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを２回与え、物理防御力を短時間小ダウンさせ、小さく吹き飛ばす。自分の物理攻撃力を特大アップ、ＴＰを大回復する。",
+      "source_sha256": "ddc164c469eef81b7518d9fecdc4defdec1c3f78726969cc43c183817f8e0fca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1086013,
+        "name": "ぷうきちラッシュ+",
+        "skill_type": 1,
+        "skill_cast_time": 1.19,
+        "skill_area_width": 0,
+        "unit_name_jp": "アヤネ（クリスマス）",
+        "unit_name_en": "Ayane (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "039e76b24a7df98fa60e38c8dec40124aa55f6a970630005f7abbece1b1f5070",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1086022",
+      "record_group_key": "skill_data|skill_id=1086022",
+      "field_path": "name",
+      "jp": "ぷうきちエール++",
+      "source_sha256": "8760d6678ea4acfd2296b5906b4e75862b2bae359978eb1a0edcba088bbfe42e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1086022,
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アヤネ（クリスマス）",
+        "unit_name_en": "Ayane (Christmas)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Puukichi Cheering+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae34cc0d0b98ad5686a8dc7c94da2c00a61ba222afb0774a55866fc89533c64e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1086022",
+      "record_group_key": "skill_data|skill_id=1086022",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップ、行動速度を大アップする。【ぐるぐる】が最大の場合、【ぐるぐる】を２個消費する。",
+      "source_sha256": "65af7f2b075ddb0d27e4631e09abffbfb1c86601c8e6e477869731a54f879bdd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1086022,
+        "name": "ぷうきちエール++",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アヤネ（クリスマス）",
+        "unit_name_en": "Ayane (Christmas)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

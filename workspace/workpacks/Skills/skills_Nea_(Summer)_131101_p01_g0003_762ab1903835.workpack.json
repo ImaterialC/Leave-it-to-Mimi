@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Nea_(Summer)_131101_p01_g0003_762ab1903835",
+  "generation_id": "g0003",
+  "binding_sha256": "762ab190383595cb996d918115b8f3ffbc10e29b26488b92cbf1d8a7707d9a5a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 131101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "2104fcd1238e964dc359164e62a9209172e777ef87b8a0863d13cd06fbd3f0ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1311001",
+      "record_group_key": "skill_data|skill_id=1311001",
+      "field_path": "name",
+      "jp": "スライミィサービス",
+      "source_sha256": "4fc789ae50a0de5ef2e04ad93d74c9ea3299a5dea7ce2783c294a84f0974c698",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1311001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネア（サマー）",
+        "unit_name_en": "Nea (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a668c4bc0c0a6242a0bdca5a3ee0d3ee0b626efac4035bb56bd67f068f57fa08",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1311001",
+      "record_group_key": "skill_data|skill_id=1311001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、物理防御力を中ダウンさせ、【ネバネバ】（上限６）を２個付与する。【ネバネバ】の数に応じて敵の攻撃力はダウンする。自分のＨＰを中回復する。対象の【ネバネバ】が４個以上の場合、さらに自分に物理/魔法無効バリアを展開する。",
+      "source_sha256": "b81133c58ac9c6d457bd7442f429afab4cb5758e9c7f72fcf573369f1c4f4be6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1311001,
+        "name": "スライミィサービス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネア（サマー）",
+        "unit_name_en": "Nea (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ff3d8357f4ffefd93d99aa9be78b2ade6fe4ff2aaa93fa40a595096f3b20163",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1311002",
+      "record_group_key": "skill_data|skill_id=1311002",
+      "field_path": "name",
+      "jp": "ホットヒップドロップ",
+      "source_sha256": "4659c1d6907b31eb088334e15d03bc236c0089f5cc87b92f039e2363c8e2d406",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1311002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ネア（サマー）",
+        "unit_name_en": "Nea (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e7cf14af9669d8db3a24dcaf11a2e2faa9d681e51d17a662e0bff5ae20d2cbc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1311002",
+      "record_group_key": "skill_data|skill_id=1311002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせる。味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。対象の【ネバネバ】が４個以上の場合、さらに味方全体のＴＰを小回復させる。",
+      "source_sha256": "9f34ec055cc530ff8b7b20daa55a87e0574fb3c423a765813b1296fd2ce54d66",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1311002,
+        "name": "ホットヒップドロップ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネア（サマー）",
+        "unit_name_en": "Nea (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a08b97e72656400e3644f8a60f5d7ecf8223476bb8e2a8184e20e87e536b1526",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1311003",
+      "record_group_key": "skill_data|skill_id=1311003",
+      "field_path": "name",
+      "jp": "ハグハグスライム",
+      "source_sha256": "100e4be2da4f2ebf2b9995fc794f2aa2d9d67c73574d3c173212c0c35f868a33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1311003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ネア（サマー）",
+        "unit_name_en": "Nea (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "01a6c54d6a65428140e7a0f5f5000684d919988f854f5fde629f2165e025655b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1311003",
+      "record_group_key": "skill_data|skill_id=1311003",
+      "field_path": "description",
+      "jp": "敵から攻撃を受けるたびに、その敵に【ネバネバ】（上限６）を１個付与する状態になる。【ネバネバ】の数に応じて敵の攻撃力はダウンする。【ネバネバ】が６個の敵から攻撃を受けた場合、その敵の【ネバネバ】を２個消費し、物理中ダメージを与え、束縛し、自分のＨＰを中回復する。",
+      "source_sha256": "f20f91b5f217e78804570a1e6f060514953820781cc7a527971741d72dd93749",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1311003,
+        "name": "ハグハグスライム",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネア（サマー）",
+        "unit_name_en": "Nea (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2582fc009e0a6372ff831a12da2e8079915b7668496e5147dc3557aadfc8ed25",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1311012",
+      "record_group_key": "skill_data|skill_id=1311012",
+      "field_path": "name",
+      "jp": "ホットヒップドロップ+",
+      "source_sha256": "a144b66740ea6b48820e953b812db77b13877317c7e290bdaeb8debf27b6cedb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1311012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ネア（サマー）",
+        "unit_name_en": "Nea (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61762026fe17614795eafa6e476ecc7d09e7e94f171cd023d1136bba7a7e1693",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1311012",
+      "record_group_key": "skill_data|skill_id=1311012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせる。味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。対象の【ネバネバ】が２個以上の場合、さらに味方全体の物理クリティカルダメージを小アップさせ、４個以上の場合、さらに味方全体のＴＰを小回復させる。",
+      "source_sha256": "ec3387fede9db48f09b2603eb7919bc98704f360f912d3356e52caacd7f46acb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1311012,
+        "name": "ホットヒップドロップ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネア（サマー）",
+        "unit_name_en": "Nea (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f2935c3bd0bbfeb070d29306ccd4c10c04ded112249eed984e1e1b12635d8dd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1311501",
+      "record_group_key": "skill_data|skill_id=1311501",
+      "field_path": "name",
+      "jp": "ぷるぷるサンスクリーン",
+      "source_sha256": "09b90d1f4a4b46baa508be7a8ae11959ee074f76b6fcebd05b3c5ace25f04fbd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1311501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネア（サマー）",
+        "unit_name_en": "Nea (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ef8b879bb83d4e08ea302d5c18bb09b3ba2856afdae662329ec1b545195749b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1311511",
+      "record_group_key": "skill_data|skill_id=1311511",
+      "field_path": "name",
+      "jp": "ぷるぷるサンスクリーン+",
+      "source_sha256": "dafd086706a3a082d039aab6c1e2892a6f0689faf2f8d573da526c1fe25006a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1311511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネア（サマー）",
+        "unit_name_en": "Nea (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

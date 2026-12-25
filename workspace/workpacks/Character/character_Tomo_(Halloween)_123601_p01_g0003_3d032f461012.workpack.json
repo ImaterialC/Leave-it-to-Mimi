@@ -1,0 +1,77 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Tomo_(Halloween)_123601_p01_g0003_3d032f461012",
+  "generation_id": "g0003",
+  "binding_sha256": "3d032f461012a8b30a3e64d17cee542bd3067d82b6be199355fa5d34234abd5f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 123601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "c47437a54bee74a084f106f7014a9320e9516b3a914feb2393fee5b68ab4519b",
+      "source_table": "unit_background",
+      "record_key": "unit_id=123601",
+      "record_group_key": "unit_background|unit_id=123601",
+      "field_path": "bg_name",
+      "jp": "ランドソル_繁華街_ハロウィン_フェス",
+      "source_sha256": "26e57010479e4bf07c95148ac27128aecdf76d8e3eb4af61c39cf0dc1c2d56de",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 123601,
+        "bg_id": 501860,
+        "unit_name": "トモ（ハロウィン）",
+        "unit_name_jp": "トモ（ハロウィン）",
+        "unit_name_en": "Tomo (Halloween)",
+        "sibling_en": {
+          "unit_name": "Tomo (Halloween)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28d5e432bca4eb8d249322e3c61daac3512e2a051e70efe6fae05c05af56e7e2",
+      "source_table": "unit_data",
+      "record_key": "unit_id=123601",
+      "record_group_key": "unit_data|unit_id=123601",
+      "field_path": "comment",
+      "jp": "【物理】前衛で、同志と力を合わせ共に戦う夜廻り剣士。\n自分と物理攻撃力が最も高い味方１キャラの攻撃力を大幅\nに上昇させ、目にもとまらぬ剣技で不届き者を成敗する。",
+      "source_sha256": "7821dadc3284d5c85ae5cad87b07faadffe35a65ee2fd53d891b9b47017f72d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 123601,
+        "unit_name": "トモ（ハロウィン）",
+        "atk_type": 1,
+        "rarity": 3,
+        "unit_name_jp": "トモ（ハロウィン）",
+        "unit_name_en": "Tomo (Halloween)",
+        "sibling_en": {
+          "unit_name": "Tomo (Halloween)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

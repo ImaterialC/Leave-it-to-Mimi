@@ -1,0 +1,192 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Nozomi_(Christmas)_111601_p01_g0002_db6b716312e4",
+  "generation_id": "g0002",
+  "binding_sha256": "db6b716312e4b49b025564df0abd3c58918872ef6e6385c7bcbb68f628b55035",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 111601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "ff4ce2df100b6a91fcafb214a8a00ba86f32dfd0ad43ccecba542e47581d0e04",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1116001",
+      "record_group_key": "skill_data|skill_id=1116001",
+      "field_path": "description",
+      "jp": "味方全体の物理防御力を小アップさせる。自分より後方にいる味方の数に応じて、効果量が増加する。",
+      "source_sha256": "04be59d16e012515a54381060ceaa55d75f3db16315ec9bcb9056e0baac98aed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1116001,
+        "name": "ライド・オン・クリスマス",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（クリスマス）",
+        "unit_name_en": "Nozomi (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Ride On, Santa!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe1ee2b356345f17446a2228cdbfa504f0f57a50f0d566221836e5b0ad7f1e82",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1116002",
+      "record_group_key": "skill_data|skill_id=1116002",
+      "field_path": "description",
+      "jp": "味方全体に物理無効バリアを展開する。",
+      "source_sha256": "6d345300793927b49a3a41ee8fb720884296a273e6d9724851563d8d882562ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1116002,
+        "name": "クリスマスエール",
+        "skill_type": 0,
+        "skill_cast_time": 1.07,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（クリスマス）",
+        "unit_name_en": "Nozomi (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Festive Cheer"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b8659479fd7a31ad8ec523e86522a0b0d46ac3b7230880521a010f5480da473",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1116012",
+      "record_group_key": "skill_data|skill_id=1116012",
+      "field_path": "name",
+      "jp": "クリスマスエール+",
+      "source_sha256": "43868df8e4fdaaaa9ffd22dbd1b3be43c5f33b98c72cf2db8849947376db719a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1116012,
+        "skill_type": 0,
+        "skill_cast_time": 1.07,
+        "unit_name_jp": "ノゾミ（クリスマス）",
+        "unit_name_en": "Nozomi (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Festive Cheer"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0cae3ee49418a8b5692e7f8d3f9569ea285ce023a26685434193cd79f80eaf3f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1116012",
+      "record_group_key": "skill_data|skill_id=1116012",
+      "field_path": "description",
+      "jp": "自分のＨＰを小回復する。味方全体に物理無効バリアを展開し、物理防御力を小アップさせ、継続ＨＰ回復状態を付与する。自分より後方にいる味方の数に応じて、ＨＰの回復量と物理防御力のアップ量と継続ＨＰ回復量が増加する。",
+      "source_sha256": "4df81fa5eadd0c8443d123b84bbd1b89641ef7d2efe281a8af3ce4261f572c87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1116012,
+        "name": "クリスマスエール+",
+        "skill_type": 0,
+        "skill_cast_time": 1.07,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（クリスマス）",
+        "unit_name_en": "Nozomi (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b8eecfd796bb77168232a33beac4cca395b0301cf7b71013157bb491413ffa4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1116013",
+      "record_group_key": "skill_data|skill_id=1116013",
+      "field_path": "name",
+      "jp": "フロストスラッシュ+",
+      "source_sha256": "af33a4434dc664057b85794c21674255cc43714702670c2a9123a92cce33f180",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1116013,
+        "skill_type": 1,
+        "skill_cast_time": 0.77,
+        "unit_name_jp": "ノゾミ（クリスマス）",
+        "unit_name_en": "Nozomi (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Frost Slash"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "542c414de023547d6350b4eac239472f70b71c4a9d84f296c044e49218a86dde",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1116013",
+      "record_group_key": "skill_data|skill_id=1116013",
+      "field_path": "description",
+      "jp": "味方全体に物理/魔法無効バリアを展開する。目の前の敵１キャラを中心とした範囲内の敵に物理大ダメージを与え、長時間凍結させ、大きく吹き飛ばす。",
+      "source_sha256": "fd9ff47e83aa51c0a1fef76060e9b3e0430956e78cace5e5b36b97dbba385d3d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1116013,
+        "name": "フロストスラッシュ+",
+        "skill_type": 1,
+        "skill_cast_time": 0.77,
+        "skill_area_width": 0,
+        "unit_name_jp": "ノゾミ（クリスマス）",
+        "unit_name_en": "Nozomi (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Mahiru_(Ranger)_112801_p01_g0002_59c79c7f66ff",
+  "generation_id": "g0002",
+  "binding_sha256": "59c79c7f66ffa04012db10ea97769ce2493ef2b4c659a8d270e9bf49fe9512b9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 112801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "2ed0233b47aff33bcc30b6067799164450b53144c4b4e0acb6f0e2c93955aa80",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1128001",
+      "record_group_key": "skill_data|skill_id=1128001",
+      "field_path": "name",
+      "jp": "エリザベスカーニバル",
+      "source_sha256": "410e032ba68e6cb322dfa08e95f603cf667ad0bbb619cfdb999c6c6e3f1264ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1128001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マヒル（レンジャー）",
+        "unit_name_en": "Mahiru (Ranger)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "387f369b33d5f13fe5db533b3dc80b2ccb6340c86936cbffb758ba776ad7ac7f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1128001",
+      "record_group_key": "skill_data|skill_id=1128001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、混乱状態にする。",
+      "source_sha256": "9047abea2fd0224fe450ec840914dfed0d49398b14ba88683b5ba866997f207f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1128001,
+        "name": "エリザベスカーニバル",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マヒル（レンジャー）",
+        "unit_name_en": "Mahiru (Ranger)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1b31f9f23be814513f55336f0989b83af283113bf9b9660c620a0b1573379d4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1128002",
+      "record_group_key": "skill_data|skill_id=1128002",
+      "field_path": "name",
+      "jp": "ノーミルクノーライフ",
+      "source_sha256": "a33b2384881c54d6e2b765b3ef6c6e592a3a2d63ae00ed70b022f31c7d278954",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1128002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "マヒル（レンジャー）",
+        "unit_name_en": "Mahiru (Ranger)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a70e3931f3744d1f0f06cde0561693f4e2980b4a22f9d261356955b0b4877766",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1128002",
+      "record_group_key": "skill_data|skill_id=1128002",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を中アップし、継続ＴＰ回復状態を付与する。",
+      "source_sha256": "7a3f2ca64ef1e1c4adff88d965f9ea52b5832046f553400b94cc8cfab2b03656",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1128002,
+        "name": "ノーミルクノーライフ",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "マヒル（レンジャー）",
+        "unit_name_en": "Mahiru (Ranger)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7517c3e4f3974268019e3e7c3ecefbbb3b138e5b15c2ee9570aa24e8bab9ea0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1128003",
+      "record_group_key": "skill_data|skill_id=1128003",
+      "field_path": "name",
+      "jp": "ファーマーズラッシュ",
+      "source_sha256": "6549ebaf65834ef61c6f80afca3e2bb1aaf844b86bb34c143a9f6527fd3efe6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1128003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "マヒル（レンジャー）",
+        "unit_name_en": "Mahiru (Ranger)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "baac5f033b89331dbd133c3850ecea6937bf646aca0b50a36d8045548b831292",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1128003",
+      "record_group_key": "skill_data|skill_id=1128003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与える。対象の敵の数に応じて、ダメージが増加する。目の前の敵１キャラを大きく吹き飛ばす。",
+      "source_sha256": "424d7262c8fdedd0e22f8502e136bf96f2a17fbac7ef63a82cbf044980de6fd8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1128003,
+        "name": "ファーマーズラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "マヒル（レンジャー）",
+        "unit_name_en": "Mahiru (Ranger)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47db7b4e12fdaf98b866c8ce9a70475aeabfe4237bef38fa9331b792568bf60e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1128012",
+      "record_group_key": "skill_data|skill_id=1128012",
+      "field_path": "name",
+      "jp": "ノーミルクノーライフ+",
+      "source_sha256": "2aec1ccdaa790ad857f2ebb5905601c0701e5f97d4c7bbed7547a70e81a7a4e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1128012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "マヒル（レンジャー）",
+        "unit_name_en": "Mahiru (Ranger)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91d9bbedb6971a5160074721646626aea6fd55ef3f5e80d4fd2e9eeed2d11ccd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1128012",
+      "record_group_key": "skill_data|skill_id=1128012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップ、物理クリティカルを中アップ、継続ＴＰ回復状態を付与する。敵の数に応じて、物理攻撃力と物理クリティカルのアップ量が増加する。",
+      "source_sha256": "37e4e4719d6cc735ef033114e3dad5c04f918f6bb300f10d412a2cab32ba6cd6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1128012,
+        "name": "ノーミルクノーライフ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "マヒル（レンジャー）",
+        "unit_name_en": "Mahiru (Ranger)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94217da50321dbee34401921a3cf949be1569159d66a1d4b3d974ed33fcce4d8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1128501",
+      "record_group_key": "skill_data|skill_id=1128501",
+      "field_path": "name",
+      "jp": "オールフォーエリザベス",
+      "source_sha256": "b1a456c4d09927ca2df8df0306a703e4ac92820927786381fa2a6c9bafd26ad6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1128501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マヒル（レンジャー）",
+        "unit_name_en": "Mahiru (Ranger)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d153f454ebab2168fd2fdfc1d3d715a4f069887421b1d97fe0ab49ad75b045a8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1128511",
+      "record_group_key": "skill_data|skill_id=1128511",
+      "field_path": "name",
+      "jp": "オールフォーエリザベス+",
+      "source_sha256": "6f3f5fab56a1b798f70e7a8d948584a2f11dfa34bcac743a9c5f249bb02faa27",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1128511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マヒル（レンジャー）",
+        "unit_name_en": "Mahiru (Ranger)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

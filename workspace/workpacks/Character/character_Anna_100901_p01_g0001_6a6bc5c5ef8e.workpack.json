@@ -1,0 +1,80 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Anna_100901_p01_g0001_6a6bc5c5ef8e",
+  "generation_id": "g0001",
+  "binding_sha256": "6a6bc5c5ef8ef25172822ae4362db52c597cf00baef6616b57973a0423ebdcfe",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 100901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "527b05173233e1a2c14c19221c311b3a7c170731b5aa7ddf7201721a30c24a45",
+      "source_table": "unit_background",
+      "record_key": "unit_id=100901",
+      "record_group_key": "unit_background|unit_id=100901",
+      "field_path": "unit_name",
+      "jp": "柊杏奈",
+      "source_sha256": "95c605aba0a03d3c3ae215511282a557d12d59626f3ba841854ead892ee33363",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100901,
+        "bg_id": 500050,
+        "unit_name_jp": "アンナ",
+        "unit_name_en": "Anna",
+        "sibling_en": {
+          "bg_name": "Landosol - Restaurant"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f258023d0204953f016a957d345073b3ebf95788bc2fa8c5ae8205c6bfbaedc",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=100901",
+      "record_group_key": "unit_profile|unit_id=100901",
+      "field_path": "self_text",
+      "jp": "いいか、絶対に私を真名で呼ぶなよ？\n常に「機関」の眼や耳の存在を疑え\nそれが、生きのびるための術だ…！",
+      "source_sha256": "687256f0bbbaac2759f53f4175d220d0c1c401bb9e65370d50bdc358cca766c8",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100901,
+        "unit_name": "アンナ",
+        "guild": "トワイライトキャラバン",
+        "catch_copy": "前世を信じる中二病患者、「疾風の冥姫」",
+        "unit_name_jp": "アンナ",
+        "unit_name_en": "Anna",
+        "sibling_en": {
+          "unit_name": "Anna",
+          "voice": "Asami Takano",
+          "favorite": "writing novels",
+          "catch_copy": "A delusional girl who believes she was a hero in a previous life, \"Hecate of the Gale\"",
+          "guild": "Twilight Caravan"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Jun_104701_p01_g0001_90b481bb3355",
+  "generation_id": "g0001",
+  "binding_sha256": "90b481bb3355109f1ddc418a01c017637b3178f7af89b87ae454a82374159a77",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 104701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "6542e38b445997b946db50da3508538b053325e16b0f5dadf929b2e2725cdd88",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1047001",
+      "record_group_key": "skill_data|skill_id=1047001",
+      "field_path": "description",
+      "jp": "自分に物理/魔法吸収バリアを展開する。",
+      "source_sha256": "53abcffd6e844ad96c51f4c468328b4b27577ff417fbc853a9b1fb3df7e41504",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1047001,
+        "name": "インフェルノシールド",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジュン",
+        "unit_name_en": "Jun",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Inferno Shield"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf5200db4d106fb09d6276fe3e766d06b005acac6702e51beedff8aab7e55b3e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1047002",
+      "record_group_key": "skill_data|skill_id=1047002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のうち、最もＨＰの割合が低い味方のＨＰを中回復させる。",
+      "source_sha256": "f743f75e24d551b70ee25ef289ab96365cb8931a69f9ab9f659cbec25d96da44",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1047002,
+        "name": "ブレイブリカバリー",
+        "skill_type": 0,
+        "skill_cast_time": 0.475,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジュン",
+        "unit_name_en": "Jun",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Inspiring Courage"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0dd7852e787ada17d69ffe7bb710897ec0ab793bfd80d157aab501856685b704",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1047003",
+      "record_group_key": "skill_data|skill_id=1047003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理小ダメージを与え、物理防御力を小ダウンさせる。",
+      "source_sha256": "696c3f8f3562ff0d9ec447c1d41cb5686ab5794e269ff8965557748c7827b730",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1047003,
+        "name": "アーマーブレイク",
+        "skill_type": 0,
+        "skill_cast_time": 0.875,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジュン",
+        "unit_name_en": "Jun",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Armor Breaker"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9066ff24e8d1168c34d5c31c2aee045358fb85aaa75878a8471c6f4a49b6acea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1047011",
+      "record_group_key": "skill_data|skill_id=1047011",
+      "field_path": "name",
+      "jp": "インフェルノランパート",
+      "source_sha256": "cf7508fbb8851b34e067b6ef4f3624fde63c9e674701bf38a3905cadb5a0a21a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1047011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ジュン",
+        "unit_name_en": "Jun",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e7e4ebbc82222abf3a993ee0d5c650a82aaff3173eb9800513439e0c66e411f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1047011",
+      "record_group_key": "skill_data|skill_id=1047011",
+      "field_path": "description",
+      "jp": "自分に物理/魔法吸収バリアを展開し、自分を中心とした範囲内の味方の物理攻撃力を特大アップ、行動速度を大アップさせるフィールドを展開する。",
+      "source_sha256": "9c95e3a338520d3476a19b777d96fc2f357c698e59c479d7f05f5aa34b7b2957",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1047011,
+        "name": "インフェルノランパート",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジュン",
+        "unit_name_en": "Jun",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "acc900d3634fd052749ddae0a824b850d5ae7185721bf8651ba566facb5c7333",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1047012",
+      "record_group_key": "skill_data|skill_id=1047012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のうち、最もＨＰの割合が低い味方のＨＰを中回復、物理攻撃力を中アップ、行動速度を小アップさせる。",
+      "source_sha256": "2693b8bfd52db45e6a2521a5161222aa6f6ffb3a2db8de53acffd42351618b87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1047012,
+        "name": "ブレイブリカバリー+",
+        "skill_type": 0,
+        "skill_cast_time": 0.475,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジュン",
+        "unit_name_en": "Jun",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Inspiring Courage+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

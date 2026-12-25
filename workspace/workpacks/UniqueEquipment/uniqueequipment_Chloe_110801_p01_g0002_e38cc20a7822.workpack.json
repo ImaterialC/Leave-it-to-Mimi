@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Chloe_110801_p01_g0002_e38cc20a7822",
+  "generation_id": "g0002",
+  "binding_sha256": "e38cc20a7822776b467402e4d0de6deef0f1d2ecabe6103db22ee44209171bcc",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 110801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "6564cbbae7ee0bd27849b8e1206510e6291090dcdc3c6d0b7151c6518b098a7e",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=131081",
+      "record_group_key": "unique_equipment_data|equipment_id=131081",
+      "field_path": "equipment_name",
+      "jp": "フロムダスク・ティルドーン",
+      "source_sha256": "70d1ef9e229d10282d9837afd77fe1945a458ec70ee51576f6ebd8c19c600578",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 131081,
+        "unit_name_jp": "クロエ",
+        "unit_name_en": "Chloe"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e81d323b438ea2b846eb468b692305e9dbbdf00bdfbd1d57fcc247fa241df0b",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=131081",
+      "record_group_key": "unique_equipment_data|equipment_id=131081",
+      "field_path": "description",
+      "jp": "調理・裁縫・弟たちの図画工作など\n用途多彩なクロエの万能日用道具。\nと言い張ることで教務主任の所持品\n検査に対し絶大な防御力をふるう。",
+      "source_sha256": "2b11a0bbf26b12cfc5bc00ec568671d43ff49f9e83a83f0e3c9a9e06767e7bdc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 131081,
+        "equipment_name": "フロムダスク・ティルドーン",
+        "unit_name_jp": "クロエ",
+        "unit_name_en": "Chloe"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

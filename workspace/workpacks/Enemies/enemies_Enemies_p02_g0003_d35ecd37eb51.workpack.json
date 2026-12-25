@@ -1,0 +1,950 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p02_g0003_d35ecd37eb51",
+  "generation_id": "g0003",
+  "binding_sha256": "d35ecd37eb51a582ab81ced08762afe6729a78f031494903172cb84eb9acf495",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "5e1e22bb0952772e58739043b2c6870bc01c93f24b30e70be5074de38da4755a",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=401",
+      "record_group_key": "enemy_tag_setting|401",
+      "field_path": "name",
+      "jp": "物理無効",
+      "source_sha256": "1cee0719da4aea25f703d9c223d958e724d46cce2f1ced622f22b092fa40061b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "74786d370519a6896d32e789e454c15547532dc94058b0d62b2a17701c65fa73",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=402",
+      "record_group_key": "enemy_tag_setting|402",
+      "field_path": "name",
+      "jp": "魔法無効",
+      "source_sha256": "36fe4506cd6a876650c00e7b4ec78761fd749c8356083e2cfcaf689f1f99f4b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 402
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a5195c4669e4129f1a68fc39931b9a18d1f722c3f0af121e3dab8f9e748cecc7",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=403",
+      "record_group_key": "enemy_tag_setting|403",
+      "field_path": "name",
+      "jp": "物理吸収",
+      "source_sha256": "bbcb90f7197f94fd544238561245b7c207a4a33d60265942e1186fa6b02e4022",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3789fe035b60c9319eb74de32eab08c4de0763f4bec155e3a7d4f269242b7c7",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=404",
+      "record_group_key": "enemy_tag_setting|404",
+      "field_path": "name",
+      "jp": "魔法吸収",
+      "source_sha256": "0a3df7b3f5cc4b179a6c01dee793053f9507a8a5789bb774223a73333037cc1e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 404
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6d2c426b36f8a571fe0d0ad1fdd8eafde878ea5e536dab740ac6f38e77ab1e4b",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=405",
+      "record_group_key": "enemy_tag_setting|405",
+      "field_path": "name",
+      "jp": "物理魔法無効",
+      "source_sha256": "9d710579c25466b3fc9b7b7e13976f514eb21b175313142b9a1f4b4253aad02f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 405
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b26a932bee5d190e5018e4aa37cb952d0a89fa303a0ba6729fbc26663a6e40dd",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=406",
+      "record_group_key": "enemy_tag_setting|406",
+      "field_path": "name",
+      "jp": "物理魔法吸収",
+      "source_sha256": "d7a2f1c50d3b97306abb35978dbe235583f044ab9cc17eb7cb326d3b5a6532ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 406
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "707696a86c867e7a8a09075eb10013f5d2fc6081524fc3b918656345b902abc0",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=501",
+      "record_group_key": "enemy_tag_setting|501",
+      "field_path": "name",
+      "jp": "物攻アップ",
+      "source_sha256": "bf3fcad17a2d79f1d15834307cf48c461ac9493186aaaa86fe2c41f89851f564",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "491d03752878dbed00043711fbbd588340a37a852b58fe0de78b2ee659baf355",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=502",
+      "record_group_key": "enemy_tag_setting|502",
+      "field_path": "name",
+      "jp": "魔攻アップ",
+      "source_sha256": "4bbc58fcbbcde0943564595d4cdcd8bc9734ce873f4e51218a082068e26323fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 502
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a7bfa08f52c379f2241f2f765f90286aabee8bfa60f544dcd40c9c4147fcc202",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=521",
+      "record_group_key": "enemy_tag_setting|521",
+      "field_path": "name",
+      "jp": "速度アップ",
+      "source_sha256": "1530a275bd88c8972d71e191e889bb1170d1430ed17d3082d848e83af083924e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 521
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "412b17d1bd251b4db3ef1ee5e3a89e4eaa8aa078bd5635011af69b44cadf93f4",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=522",
+      "record_group_key": "enemy_tag_setting|522",
+      "field_path": "name",
+      "jp": "加算速度アップ",
+      "source_sha256": "548ff3842ed0eb516507f2bcbc7f7bcbbcc504ccd7938657b238753ea077fc5f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 522
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a140a55f57a767a26418f65fd554ef6262fdad666f63a5ce51b561903d0e8796",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=531",
+      "record_group_key": "enemy_tag_setting|531",
+      "field_path": "name",
+      "jp": "物クリアップ",
+      "source_sha256": "c05bebc476e4ab5ccf3ae48446eef2a5287db4199c1d3497c21c16df35b4bb86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 531
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa57373afa70666c9577b6c907c5c3f6093e9caa32e262fd14408baa7d3304b6",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=532",
+      "record_group_key": "enemy_tag_setting|532",
+      "field_path": "name",
+      "jp": "魔クリアップ",
+      "source_sha256": "6772dd3de08ed8a7e06e3da44ebde1035c8737e30bbaeddcdff7e315ebbce49f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 532
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "efeedb0f4dcdb695f18dfe9ff92cdc7cd47ae98e5714e3c2b832d88156643622",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=533",
+      "record_group_key": "enemy_tag_setting|533",
+      "field_path": "name",
+      "jp": "物クリダメアップ",
+      "source_sha256": "06531a06a77d797d52c1026042d784b943c2b4542715646a635afd7374b9291c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 533
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d7ab644361801b807350de165ebeb97f010db535d866881866c5d3cc499737f",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=534",
+      "record_group_key": "enemy_tag_setting|534",
+      "field_path": "name",
+      "jp": "魔クリダメアップ",
+      "source_sha256": "35d5f1bee8bd0238965b1c4f00914ccdd4b1cfe5ba7d3700ffba31387b96bb72",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 534
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "702a4ee3a1335392f37eab4afff61a1d13752d9943ee2158b1b8ad0b4ae1437b",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=800",
+      "record_group_key": "enemy_tag_setting|800",
+      "field_path": "name",
+      "jp": "ＨＰ回復",
+      "source_sha256": "cfa0a89cd385fbab9b2af0e52bc071bd2bf3ae3d2f38a17c8e3126f70b9b75ea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 800
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d59a6b961cebfe72c7a008f9f500f2e858577861da7922a236ff447c590f165",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=802",
+      "record_group_key": "enemy_tag_setting|802",
+      "field_path": "name",
+      "jp": "継続ＨＰ回復",
+      "source_sha256": "a6922e1453a0c833ac9e0e21ed9fe0ed5627f3818e1233a3677b0cc1a085509d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 802
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4be56ca186eb55ad2f3f786c6cf91aa3d18039e3e6fe249fb31fda829eab5223",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=803",
+      "record_group_key": "enemy_tag_setting|803",
+      "field_path": "name",
+      "jp": "継続ＴＰ回復",
+      "source_sha256": "95743448332ae33a37a6e751ec4a6b0ad2554df9f43628b1930894cfd2045201",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 803
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fadf2eb02428e6702da504ca7ee868380f3dc4ab5b205f5687acbd1572fdca1e",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=902",
+      "record_group_key": "enemy_tag_setting|902",
+      "field_path": "name",
+      "jp": "魅了・混乱",
+      "source_sha256": "0f942dcd5343c35701e7c93476d1a4b0e84b381795d36e43b6bc1d91ea1d239f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 902
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "054d40a3f4f1fe2e85e847d0697a9e4af7948bc56fc5f42f4e3a4a7f6c402f00",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=904",
+      "record_group_key": "enemy_tag_setting|904",
+      "field_path": "name",
+      "jp": "飛行",
+      "source_sha256": "865fd2c004195c59c66edcaac38d450c13dc7d0d1e9046fc690cc80c91a2cab1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 904
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4160026f1cf3462b01ff538c9e74d06564cc575e753deed3bd2e0693b387732f",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=905",
+      "record_group_key": "enemy_tag_setting|905",
+      "field_path": "name",
+      "jp": "調和",
+      "source_sha256": "3b30f819265fdb64e3b1594745d7e2ebb64b2a11fc10540ec1f7d7c57b4c34c1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 905
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "721f45adafd624f35f2ca40e3a9cc869b254a33c63fa92d4d9fedeb9f54a04e4",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=907",
+      "record_group_key": "enemy_tag_setting|907",
+      "field_path": "name",
+      "jp": "行動不能無効",
+      "source_sha256": "365c02c30d8c985506ab9876bec4b556c7e5e0a49d3595d93ebcd8163e7ed2a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 907
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c6352a796113ca32b51f6c0943492a9c2d3e627bb1d2d1ff4c8839621c7a0747",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10001",
+      "record_group_key": "enemy_tag_setting|10001",
+      "field_path": "name",
+      "jp": "タンク",
+      "source_sha256": "93e5de68cd9df457c4707c95df803e13f30a62b8fb86a181424912d8fea829bc",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b65807e80081746f2833b1a134dc1376b9302fbf3395125674121dfdbdfe02e9",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10005",
+      "record_group_key": "enemy_tag_setting|10005",
+      "field_path": "name",
+      "jp": "物理攻撃",
+      "source_sha256": "34bfc76995397762e3eabfcc462467c7a11785e47173451f097e7c66b15f263f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "75e04ddbf5bd25775ac436b816d1bb333c3d28f24fff731b42874d3610da0579",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10006",
+      "record_group_key": "enemy_tag_setting|10006",
+      "field_path": "name",
+      "jp": "魔法攻撃",
+      "source_sha256": "ad10a1a770c3785f16e082b120881b4f5aea72b5ec78db1057bb268e9b29dd14",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a26dfe44f610edac4c4ef7568deec5a55746ab9e94577423183a27a51e9e30a2",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10007",
+      "record_group_key": "enemy_tag_setting|10007",
+      "field_path": "name",
+      "jp": "範囲攻撃",
+      "source_sha256": "0b83cdfd1c8d86c97f03891a5e8450737a5f92d2f9d02af57b65c960af4f79c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a0cfbb4f22d70827e2c0e260e9f4239ef5713767d959b93947542b259c46ad6a",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10008",
+      "record_group_key": "enemy_tag_setting|10008",
+      "field_path": "name",
+      "jp": "継続ダメージ",
+      "source_sha256": "cdb25afdb22cf0d11c3bc3e6a6125416e5d084955c928818ba70de3bc3c5880c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ba7e63609798a362c363bbf1f07f9a4bf3b6f3fab4278c961aa5e848e8bfc83",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10009",
+      "record_group_key": "enemy_tag_setting|10009",
+      "field_path": "name",
+      "jp": "物防ダウン",
+      "source_sha256": "41273e21afd179aa9baccdc9fe422adb0de3479200e63e03140069b7c4c79e06",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df50a5327f93bfacf393dc9905c118a5ecf55a39c955d125c3d1bf0197bbee8e",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10010",
+      "record_group_key": "enemy_tag_setting|10010",
+      "field_path": "name",
+      "jp": "魔防ダウン",
+      "source_sha256": "4dedd4d1e161f603d445d24ee9ac78779dc3487907d3ce65d21f2acabdd916f3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aae4aca1bcbf692f0cd82c8ac7811d7d173481cde1304a91b4ea76adb7af8cd0",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10011",
+      "record_group_key": "enemy_tag_setting|10011",
+      "field_path": "name",
+      "jp": "物攻ダウン",
+      "source_sha256": "e5a42083a0d629e6fc73837eac4cc9c3b77824f840f3fb3a788c45c989b24677",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6b799abfffaff5a3f097d85543fe3548f8719b8c5268d49cdb65237763280dc",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10012",
+      "record_group_key": "enemy_tag_setting|10012",
+      "field_path": "name",
+      "jp": "魔攻ダウン",
+      "source_sha256": "ec6d69a6b7e434d86b37db5a6ace0177de8e02def847a4f755c3e360fcf92c7f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "776be96e5136ad495cc86b5b0c3ab6906e2c670486e703904450dea6e2cb7687",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10013",
+      "record_group_key": "enemy_tag_setting|10013",
+      "field_path": "name",
+      "jp": "物防アップ",
+      "source_sha256": "8ed03c44d606185583a40965d1b10dc740a395a095553eee25ad66bd907c3207",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31647cf3058f156619754b90bcb8213d13aa629bc6117087573f1062bac6629a",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10014",
+      "record_group_key": "enemy_tag_setting|10014",
+      "field_path": "name",
+      "jp": "魔防アップ",
+      "source_sha256": "dfb91f5f663566871fa1f78562c15afadc2fc0a9e9105fd5f7c6efbcdccf73bd",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc112d8fcf2cd6477d787269f4d2aa7ab4da4a4fe21832b3fd2a15fd7d5c00e9",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10015",
+      "record_group_key": "enemy_tag_setting|10015",
+      "field_path": "name",
+      "jp": "TPダウン",
+      "source_sha256": "6ea10ccc5c32489f57a4b1fa7b8e51a05143f8e070bef8ddabae9508847eb223",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10015
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fcd9b7befa4bd9d5015a83fc639e5556e3c40a2d34ef836a0704c1b00b0e84b",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10016",
+      "record_group_key": "enemy_tag_setting|10016",
+      "field_path": "name",
+      "jp": "回復",
+      "source_sha256": "5e6594bd1b7b3c75f3816157d52714261a244a7cfd4955e774e75ab5dab0b7b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10016
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a9858c97615c3f73c24577024e957007574353130c7ed5e7acf529f9322d7efa",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10017",
+      "record_group_key": "enemy_tag_setting|10017",
+      "field_path": "name",
+      "jp": "バリア",
+      "source_sha256": "b56060ed03bce38cc0d8b6d92bdac3f3ab4513b0c4bbb1121317307988843266",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10017
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b6ae99dfeb0fc584156b18ea382916c11d6b5ec736aae00a14820ac6eec3b23",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10018",
+      "record_group_key": "enemy_tag_setting|10018",
+      "field_path": "name",
+      "jp": "挑発",
+      "source_sha256": "ac0b7c317fe38879b541caff54e27fc17be57a5214205ad139a47de19a47a6ce",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10018
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6eea0b8aba4b8e9f5e46a4e927f5b64dcea6c50a73bf33dd6f77720d6cf459bc",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10019",
+      "record_group_key": "enemy_tag_setting|10019",
+      "field_path": "name",
+      "jp": "行動不能",
+      "source_sha256": "bf5774ab467c38bc2c7157b93b9db6126b1668b66c8f9a8a3f7fe110b37abdea",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10019
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90a3ecd4f642eb06a741d51c88da4700be30cb97c7cd631880971d84e00ff9c0",
+      "source_table": "enemy_tag_setting",
+      "record_key": "tag_id=10020",
+      "record_group_key": "enemy_tag_setting|10020",
+      "field_path": "name",
+      "jp": "召喚",
+      "source_sha256": "bb2c3b24123d5809041970a09afa72d90136fdb925511952c10bf729b8881153",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "tag_id": 10020
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ef32a4034064d88a1b37ddd76a394491e5cd4bcb42df4dd372440f5135ab0fe",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=200803",
+      "record_group_key": "unit_enemy_data|200803",
+      "field_path": "comment",
+      "jp": "【物理】遠距離攻撃\n氷の塊を武器にも食料にもする雪山の精霊。\n\n・ムックルから受けるすべてのダメージで発生す\n　る、パーティキャラのＴＰ回復量を特大ダウン\n　させる。\n・最も魔法攻撃力が低い敵１キャラに物理固定\n　ダメージを与える。\n",
+      "source_sha256": "96244c5ea632b1837118e872ad56591e76d96797c2381c8a390e7a647eff4951",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 200803,
+        "unit_name": "ムックル",
+        "sibling_en": {
+          "unit_name": "Mookle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "683c709e635f3acbaaa712019dd53cc8d292b44dfb00f06d2a28b92c98e6286a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=201601",
+      "record_group_key": "unit_enemy_data|201601",
+      "field_path": "comment",
+      "jp": "【魔法】中距離攻撃\n風を自在に操り、冒険者を\n翻弄する花の精霊。",
+      "source_sha256": "4c1ba93adbf9752ba4f9cbf85188c7f38cf182a08ebcd6a0608694884ee6eee5",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 201601,
+        "unit_name": "フェアリー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "efc6d436d61eae437196123b7b2a9620aee0fa0b8b29c2822925b9a58a8a2023",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=201605",
+      "record_group_key": "unit_enemy_data|201605",
+      "field_path": "comment",
+      "jp": "【魔法】遠距離攻撃\n風を自在に操り、冒険者を\n翻弄する花の精霊。",
+      "source_sha256": "f48427bdc7c1b60cccd6deb2ad8a4129ca7b66dcbbcb1e21dc58dfa66ad3b9c7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 201605,
+        "unit_name": "フェアリー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ed8bfff1c478354ee0ffcb705d513682eeb7f8d5bbeb28cd1c1e743c83b5859",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=202302",
+      "record_group_key": "unit_enemy_data|202302",
+      "field_path": "comment",
+      "jp": "【魔法】遠距離攻撃\n地獄から呼び寄せた炎で魔法を飛ばす上級悪魔。\n\n・ファイヤーメイジから受けるすべてのダメージ\n　で発生する、パーティキャラのＴＰ回復量を\n　特大ダウンさせる。\n・最も魔法攻撃力が低い敵１キャラに魔法固定\n　ダメージを与える。\n",
+      "source_sha256": "f03647ac8ca5a246bfe2696cdfa7fd9298e50c5d8a68d2a1db75180d699e37ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 202302,
+        "unit_name": "ファイヤーメイジ",
+        "sibling_en": {
+          "unit_name": "Fire Mage"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "904e3b3890abc04305055d7dabbebdfe3a1cf9c163c031305c3e347b3a7f0886",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=202907",
+      "record_group_key": "unit_enemy_data|202907",
+      "field_path": "comment",
+      "jp": "【物理】近接攻撃\n堅牢な鉱石の表皮を持つ岩トカゲ。",
+      "source_sha256": "84f9e77215ac3f2c706824e9657494bbe9bbd8d61f360553805de2f9beaab97f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 202907,
+        "unit_name": "マインリザード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa9e392114ca19da0f02ffa94b6d727fbb1278a93c6902a02e42341089fd55ad",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=203401",
+      "record_group_key": "unit_enemy_data|203401",
+      "field_path": "comment",
+      "jp": "【回復】単体継続回復\nお尻の花から鱗粉を振りまき、\n魔物を癒す、不思議なホタル。",
+      "source_sha256": "7e0e97c8aae5dac491a5ea16fb0c1652cc4be02596c2fa4d21bbeb3c239a75ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 203401,
+        "unit_name": "スズランムシ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "378e8150ea0c81842dac00ec1d0ec48283e1fafff1747bfb7b5fdd4c19842477",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=203901",
+      "record_group_key": "unit_enemy_data|203901",
+      "field_path": "comment",
+      "jp": "【物理】近接攻撃\nどこからか確保した髑髏を被りし砲\n台。より洒落た骸を求めて彷徨う。",
+      "source_sha256": "537242b4db9586134f03d1fd8ad8e4a73628a4fac97e641b280fc3c195b97f45",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 203901,
+        "unit_name": "ボーンキャノン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2356db10927b5542afd7cf9a5bb79ba3bb972a5c5b50fc89c47d125dfd7be820",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=203903",
+      "record_group_key": "unit_enemy_data|203903",
+      "field_path": "comment",
+      "jp": "【物理】範囲攻撃\nどこからか確保した髑髏を被りし砲\n台。より洒落た骸を求めて彷徨う。",
+      "source_sha256": "ec7c3a26c58ed60637e9314b5f6b2b64cf184800e3ae54718ddfe24c13728d1e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 203903,
+        "unit_name": "ボーンキャノン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf8c9cf246735324a3e5e3733b8f3805b9a0621c707c314bbd2bee525962fcbc",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=203904",
+      "record_group_key": "unit_enemy_data|203904",
+      "field_path": "comment",
+      "jp": "【物理】範囲攻撃\n対をなして行動する魂の宿った砲台。\n二門なだけあり砲撃頻度も通常の倍。",
+      "source_sha256": "80f1a73165cb68750e92e6dce0f0f5328959896ee040cc9f3a3a61d715986f85",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 203904,
+        "unit_name": "イビルキャノンズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83a04c5e889786a9e15ae8bc6e88e301e2b26342323e51c34c64025841989e99",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=204100",
+      "record_group_key": "unit_enemy_data|204100",
+      "field_path": "comment",
+      "jp": "【魔法】範囲攻撃\n花畑に棲み、特殊な光線で獲物を\n弱らせる、花つぼみの魔物。",
+      "source_sha256": "98240573504b4c7667332fa10a68b2cfdd759f468cc6b966c39b3eca0ca641c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 204100,
+        "unit_name": "ポーチカ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0310870752a9477d89f6b4ba51730fc7c393dc28d256900c527dca6cf949085f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=205800",
+      "record_group_key": "unit_enemy_data|205800",
+      "field_path": "unit_name",
+      "jp": "分身体（紫）",
+      "source_sha256": "9f43d37ae60cd17bb9690f27ee83447ae2becc25e6e30cb77416447842b75d87",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 205800,
+        "atk_type": 1,
+        "sibling_en": {
+          "comment": "Foggy summon monster (weak)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a679dc6a876624506ea2b4223483ba331af31a33f7fe89ce982a6783b9185262",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=205801",
+      "record_group_key": "unit_enemy_data|205801",
+      "field_path": "unit_name",
+      "jp": "分身体（青）",
+      "source_sha256": "0d35857c782e84a69b410378b522523acce435c8e9eb213174d33efc2d5b327a",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 205801,
+        "atk_type": 1,
+        "sibling_en": {
+          "comment": "Foggy summon monster (weak)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

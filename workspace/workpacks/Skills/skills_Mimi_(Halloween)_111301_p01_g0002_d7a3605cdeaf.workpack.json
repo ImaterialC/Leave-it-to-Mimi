@@ -1,0 +1,138 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Mimi_(Halloween)_111301_p01_g0002_d7a3605cdeaf",
+  "generation_id": "g0002",
+  "binding_sha256": "d7a3605cdeafb0a2e9024e51cbfaea6769c04558b5e34782df6fea79683c6ead",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 111301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "741fd5ba5a2bb7841eaa1e2ed29babea89700df3e790ab353ff7ba1f19908cb1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1113003",
+      "record_group_key": "skill_data|skill_id=1113003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップさせるが、味方全体の物理・魔法防御力を小ダウンさせる。",
+      "source_sha256": "184b60726d122198e62ca790ce0b10ff3f23e6ac7662809ad5bd3f6eed203de7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1113003,
+        "name": "ぐるぐるうさぎさんエール",
+        "skill_type": 1,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミミ（ハロウィン）",
+        "unit_name_en": "Mimi (Halloween)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Bunny Mummy Happy Dance"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c0bb3270dd377abe7346cbc89edce405b0369ea67d435bb10ab19e19084f7bc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1113012",
+      "record_group_key": "skill_data|skill_id=1113012",
+      "field_path": "name",
+      "jp": "ぐるぐるアタック+",
+      "source_sha256": "c58d2e403d95407ba417119a1f44ed8636a0a1c4d525efa8a9d78c43105acfe1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1113012,
+        "skill_type": 0,
+        "skill_cast_time": 1.33,
+        "unit_name_jp": "ミミ（ハロウィン）",
+        "unit_name_en": "Mimi (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Bandagey Bash",
+        "sibling_en": {
+          "description": "Deals major physical damage to enemies in front."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "efafb7335fd9487d966bf1c570d58bb799cea7e4e6d6986971b9ba5f7ad5778c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1113013",
+      "record_group_key": "skill_data|skill_id=1113013",
+      "field_path": "name",
+      "jp": "ぐるぐるうさぎさんエール+",
+      "source_sha256": "9000947ed4f9495081ff420281da36065ad3599ceb6d71fa55498a3a15c4063c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1113013,
+        "skill_type": 1,
+        "skill_cast_time": 2.0,
+        "unit_name_jp": "ミミ（ハロウィン）",
+        "unit_name_en": "Mimi (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Bunny Mummy Happy Dance"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fee5664236375739fe97b20bf424ef05a1a776530cb530910be13dd0467076b0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1113013",
+      "record_group_key": "skill_data|skill_id=1113013",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。自分へのこの効果はバトル終了まで継続する。自分のＴＰを中回復し、自分以外の味方のＴＰを小回復させるが、味方全体の物理・魔法防御力を小ダウンさせる。",
+      "source_sha256": "3708b05ce00ceda6cdd316f589555b2b391aac8c172d499bc157440a4a513f00",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1113013,
+        "name": "ぐるぐるうさぎさんエール+",
+        "skill_type": 1,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミミ（ハロウィン）",
+        "unit_name_en": "Mimi (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

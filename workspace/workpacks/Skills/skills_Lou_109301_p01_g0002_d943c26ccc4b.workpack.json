@@ -1,0 +1,264 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Lou_109301_p01_g0002_d943c26ccc4b",
+  "generation_id": "g0002",
+  "binding_sha256": "d943c26ccc4b34d444c59468bc2dade743c72c1cffa10631a91ea5e273a3150b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 109301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "f1b75ae8cc1d1f9782f20027d9f2bb88346d9133243380497c3ac1945110eea2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1093001",
+      "record_group_key": "skill_data|skill_id=1093001",
+      "field_path": "name",
+      "jp": "オメメちゃんアタック！",
+      "source_sha256": "aaa7fb7d3e73591d3b0368e5f9a3de7a2cc03fa55f93bfaacef35009762f57f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1093001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ルゥ",
+        "unit_name_en": "Lou",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "20efcff18e1c468b8f15a622e8e3cff7930fed1a27045195db16460c8983f92b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1093001",
+      "record_group_key": "skill_data|skill_id=1093001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法小ダメージを５回与える。オメメちゃんの数に応じて、ダメージが増加する。",
+      "source_sha256": "c8c296b6e2a7d2cdcd457a466c01858dc6fc0bfde820cf52cd7e344f06d37d16",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1093001,
+        "name": "オメメちゃんアタック！",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルゥ",
+        "unit_name_en": "Lou",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "452800152b4e87973469d331153225bf5ecb680764e64def1804f0e062eec230",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1093002",
+      "record_group_key": "skill_data|skill_id=1093002",
+      "field_path": "name",
+      "jp": "オメメちゃん出番ですぅ！",
+      "source_sha256": "c5b8ea1b7d825861b9e4e9c081e5c659ce9877a6415d5d814abdec93537ba32c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1093002,
+        "skill_type": 0,
+        "skill_cast_time": 1.7325,
+        "unit_name_jp": "ルゥ",
+        "unit_name_en": "Lou",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "85573c98f28ace6684f5ab0e0926eb75f516089371a054fa5e5b38b5e275c843",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1093002",
+      "record_group_key": "skill_data|skill_id=1093002",
+      "field_path": "description",
+      "jp": "オメメちゃんを１体呼び出す。オメメちゃんは自分がダメージを受けるたびに１体逃げてしまうがダメージを無効化し、同時に敵にダメージを与える。",
+      "source_sha256": "4ecd352b789853e6b0a4d47607634b5d737dbe239dca6ca1605dbd7a5616bae6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1093002,
+        "name": "オメメちゃん出番ですぅ！",
+        "skill_type": 0,
+        "skill_cast_time": 1.7325,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルゥ",
+        "unit_name_en": "Lou",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "344d64ac481f2ae33bbeafa7e861fcc85f57a1788a4e0cddbe91291eaaa01b0a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1093003",
+      "record_group_key": "skill_data|skill_id=1093003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法小ダメージを与え、自分のＴＰを中回復する。オメメちゃんの数に応じて、効果量が増加する。",
+      "source_sha256": "706ad78aa2b5138cd0392025878b09734fabcf9ee800e03892ff4814d95c2899",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1093003,
+        "name": "ビギナーズラック",
+        "skill_type": 1,
+        "skill_cast_time": 1.19,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルゥ",
+        "unit_name_en": "Lou",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Beginner's Luck"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc0f2dc8a0d244e8ef8ed105e16170b8395643e682ad85d7b2ef76b08f1c7a1a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1093012",
+      "record_group_key": "skill_data|skill_id=1093012",
+      "field_path": "name",
+      "jp": "オメメちゃん出番ですぅ！+",
+      "source_sha256": "23b62efc8c3288597aa7fc814ed319736be3f1fd3d116b57b52713b734d18500",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1093012,
+        "skill_type": 0,
+        "skill_cast_time": 1.7325,
+        "unit_name_jp": "ルゥ",
+        "unit_name_en": "Lou",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b55c51060498ae4ad1499365ed8aae5609db31be38a86d3e009c0772726afe3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1093012",
+      "record_group_key": "skill_data|skill_id=1093012",
+      "field_path": "description",
+      "jp": "オメメちゃんを２体呼び出し、自分の魔法攻撃力を中アップする。オメメちゃんは自分がダメージを受けるたびに１体逃げてしまうがダメージを無効化し、同時に敵にダメージを与える。",
+      "source_sha256": "120d91a0e594a1f5f5020cf6655016b3cd0dddfa779691d3caa7e2564dc24b48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1093012,
+        "name": "オメメちゃん出番ですぅ！+",
+        "skill_type": 0,
+        "skill_cast_time": 1.7325,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルゥ",
+        "unit_name_en": "Lou",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55ea6e3f7cda2a4e9e414241204715bdc2ee151318bacb5cbbf8917233255a2a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1093022",
+      "record_group_key": "skill_data|skill_id=1093022",
+      "field_path": "name",
+      "jp": "オメメちゃん出番ですぅ！++",
+      "source_sha256": "0afc59e6c4db581f79940efb24b89567f1d9283ea03c93444dee2be0f746a8be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1093022,
+        "skill_type": 0,
+        "skill_cast_time": 1.7325,
+        "unit_name_jp": "ルゥ",
+        "unit_name_en": "Lou",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d2118b408077fb01e39a8ad3093481a6b62a2d9361d5e08a404a4c5935da6c4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1093022",
+      "record_group_key": "skill_data|skill_id=1093022",
+      "field_path": "description",
+      "jp": "オメメちゃんを５体呼び出し、自分の魔法攻撃力を大アップする。オメメちゃんは自分がダメージを受けるたびに１体逃げてしまうがダメージを無効化し、同時に敵に魔法大ダメージを与える。このダメージでは敵のＴＰは回復しない。",
+      "source_sha256": "91844d8916f1a4ac584ff1643f33e093689a4f977e9204f1331562cd9751569f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1093022,
+        "name": "オメメちゃん出番ですぅ！++",
+        "skill_type": 0,
+        "skill_cast_time": 1.7325,
+        "skill_area_width": 0,
+        "unit_name_jp": "ルゥ",
+        "unit_name_en": "Lou",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

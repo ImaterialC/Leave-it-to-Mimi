@@ -1,0 +1,198 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kuuka_104501_p01_g0001_745d614eaffb",
+  "generation_id": "g0001",
+  "binding_sha256": "745d614eaffb6f6fed766d1d23db82050d2c3e20a15641f3f0f8fbf4a24ea79c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 104501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "d2a1ba2d849ac799621485b3726b50d020abf1c50623438b73fd19a8e1c76940",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1045001",
+      "record_group_key": "skill_data|skill_id=1045001",
+      "field_path": "description",
+      "jp": "自分に魔法吸収バリアを展開し、ＨＰを中回復する。",
+      "source_sha256": "58c0bce3944cf77025af9b9934abb05783794bcbcf833fd590d20f9dcbb1a99c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1045001,
+        "name": "エクスタシートリップ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ",
+        "unit_name_en": "Kuuka",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Throes of Ecstasy"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b16985e34e4d484c982caee912c76bd58aea4f9638cd6ee719789e3b9acbaa84",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1045002",
+      "record_group_key": "skill_data|skill_id=1045002",
+      "field_path": "description",
+      "jp": "【挑発】敵全体を挑発し、自分の物理防御力を大アップする。",
+      "source_sha256": "ce346c44cd152a02ad3e6bf77fac19e4d233922e7993ba28f3c122ec49896cd0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1045002,
+        "name": "狙うならクウカを！",
+        "skill_type": 1,
+        "skill_cast_time": 0.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ",
+        "unit_name_en": "Kuuka",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Play with Me Instead!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "664bbd5d952f9201a528e3f193b64c5b4401880fc8fbd6426233a29a7ed37d20",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1045003",
+      "record_group_key": "skill_data|skill_id=1045003",
+      "field_path": "description",
+      "jp": "自分の魔法防御力を大アップする。",
+      "source_sha256": "d4acef000e58d2114036c7968dda3808bac6f7b747e8d9a52829c37b604ebcd3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1045003,
+        "name": "激しいの歓迎ですう！",
+        "skill_type": 1,
+        "skill_cast_time": 1.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ",
+        "unit_name_en": "Kuuka",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "I Like It Rough!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62da6ec90c9d3256cbf8f08f93be85a6207222448750d005cd0700ce087218b7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1045011",
+      "record_group_key": "skill_data|skill_id=1045011",
+      "field_path": "name",
+      "jp": "エクスタシートランス",
+      "source_sha256": "47477c080ad1678100859e585d05e22ea6a97ce067fa025935af35e3285313c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1045011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クウカ",
+        "unit_name_en": "Kuuka",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d210fa2a4747c230eab855404551030c4e4709e7b73c0dde935c43c92acfdce",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1045011",
+      "record_group_key": "skill_data|skill_id=1045011",
+      "field_path": "description",
+      "jp": "自分に魔法吸収バリアを展開し、ＨＰを中回復し、魔法ダメージカット効果を付与する。",
+      "source_sha256": "c608ca4f8507ac63f6b0ff7e4434fa813b79cef4327d4f43caf8f5e27c06f076",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1045011,
+        "name": "エクスタシートランス",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ",
+        "unit_name_en": "Kuuka",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6031b7d15d580300075790b41b80aa37d4f53c6f9bd416eb9128cccb12eff28",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1045012",
+      "record_group_key": "skill_data|skill_id=1045012",
+      "field_path": "description",
+      "jp": "【挑発】敵全体を挑発し、自分の物理防御力を大アップ、ＨＰを中回復する。",
+      "source_sha256": "56a9e9a97b2aab65f4d15c33d8c882d1b830566cdb21db0a66a9dffac155c1a6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1045012,
+        "name": "狙うならクウカを！+",
+        "skill_type": 1,
+        "skill_cast_time": 0.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ",
+        "unit_name_en": "Kuuka",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Play with Me Instead!+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rei_(Halloween)_114001_p01_g0002_f58ff87f253d",
+  "generation_id": "g0002",
+  "binding_sha256": "f58ff87f253d72a9e8e508e7f67c8cd07eb3d6417d3e7b98a308bb162c43f74b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 114001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "1f04bd7a5915efcb6847abb0997ec60d2155157afb7b659abee5aea95bd4ae42",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1140001",
+      "record_group_key": "skill_data|skill_id=1140001",
+      "field_path": "name",
+      "jp": "トリニティファントム",
+      "source_sha256": "bee230d99760cff006b3d9b2dc2cab57976464498df00ecd3c3ad4e9e6c8b88d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1140001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（ハロウィン）",
+        "unit_name_en": "Rei (Halloween)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ad86845ae2b1690f8cc9a71a3a1f72c7abe5b0045fcd443a53f680ee733c27a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1140001",
+      "record_group_key": "skill_data|skill_id=1140001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与える。対象のＨＰが最大ＨＰの50%未満の場合、ダメージが増加する。",
+      "source_sha256": "f7a67e594d626b083a724bf0235d3d58151b05cca14ecfadc6caebe43960d42f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1140001,
+        "name": "トリニティファントム",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（ハロウィン）",
+        "unit_name_en": "Rei (Halloween)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3196e3a318f54d64fefafdbc34db935f105b2c50ed6b4bb2500fe178a074d8c6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1140002",
+      "record_group_key": "skill_data|skill_id=1140002",
+      "field_path": "name",
+      "jp": "ホロウスラスト",
+      "source_sha256": "22cba14c1aebd36ce73312a7516c5a9411ffcfdbcb8d134367bd32db25566899",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1140002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "レイ（ハロウィン）",
+        "unit_name_en": "Rei (Halloween)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "059e54df528772b2d3b67964b182c29a3f3a0d63c7fd4019d909e3566df9d6de",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1140002",
+      "record_group_key": "skill_data|skill_id=1140002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理小ダメージを与える。対象のＨＰが最大ＨＰの50%未満の場合、ダメージが増加し、さらに物理防御力を中ダウンさせる。",
+      "source_sha256": "90e911ae08b73fdcc80d3e42147f8e28f3e51196674e3a7375e72c2929109def",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1140002,
+        "name": "ホロウスラスト",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（ハロウィン）",
+        "unit_name_en": "Rei (Halloween)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "44e4593503da13a8839312fe14a9ee83930c1295bbe76e58d9a823335004b481",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1140003",
+      "record_group_key": "skill_data|skill_id=1140003",
+      "field_path": "name",
+      "jp": "コールオブゴースト",
+      "source_sha256": "f0baa04ca5e35e50d5c1693889894d934db8210d265b5e60908b4040b81b55b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1140003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "レイ（ハロウィン）",
+        "unit_name_en": "Rei (Halloween)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ecb8bad466335857eb4a5c73881d1c8cc2f0dd5b56af50a1401d5c0f8943eef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1140003",
+      "record_group_key": "skill_data|skill_id=1140003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップする。",
+      "source_sha256": "2edc60535f7f3bbf9131102dd657e1d84775b3a684eca434a763e82344549cc2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1140003,
+        "name": "コールオブゴースト",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（ハロウィン）",
+        "unit_name_en": "Rei (Halloween)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae13232a1f86e468cf422db3e8c249399739a8e7adbf39d920683cdbaaa0f7f9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1140012",
+      "record_group_key": "skill_data|skill_id=1140012",
+      "field_path": "name",
+      "jp": "ホロウスラスト+",
+      "source_sha256": "929c702ed84a94c6c7e3a1990de2ef9b9e5d362420c790904c54c8ea046cc1b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1140012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "レイ（ハロウィン）",
+        "unit_name_en": "Rei (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51e99e51119a337d31a3c2a8208b6d336d910ffa6cda0a7d4286c8aabb970317",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1140012",
+      "record_group_key": "skill_data|skill_id=1140012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理小ダメージを与える。対象のＨＰが最大ＨＰの50%未満の場合、ダメージが増加し、さらに物理防御力を大ダウンさせる。",
+      "source_sha256": "2724a216589e6e2d3bfbe0f3b0d01586c5c830c37bdc892bcb5120b7c5cd2f62",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1140012,
+        "name": "ホロウスラスト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（ハロウィン）",
+        "unit_name_en": "Rei (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46a845cd4452855baaaac4d8c1b179347be8af6e478094f3a4a0cdcebc1d129e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1140501",
+      "record_group_key": "skill_data|skill_id=1140501",
+      "field_path": "name",
+      "jp": "ハロウィンフェンサー",
+      "source_sha256": "f2ac6a4c0ce56de45e149a71b4103441fa5c5f0f9249e064c15d081a538f069e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1140501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（ハロウィン）",
+        "unit_name_en": "Rei (Halloween)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21ff0d7aa1d7b78fa07063c9802020c264b27bd13b3990dfbac37ba070d08bfb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1140511",
+      "record_group_key": "skill_data|skill_id=1140511",
+      "field_path": "name",
+      "jp": "ハロウィンフェンサー+",
+      "source_sha256": "97084f6badbd8e52927db5aeade533b054661f2aa265e6270ea72e49c5fdf9da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1140511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（ハロウィン）",
+        "unit_name_en": "Rei (Halloween)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

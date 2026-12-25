@@ -1,0 +1,87 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rei_(New_Year)_108901_p01_g0003_4bc3456a6063",
+  "generation_id": "g0003",
+  "binding_sha256": "4bc3456a6063e9b30e2a6e5b4c3061d35b4da6662471193a691647629ede8319",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 108901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "c9a65b433d820750ed66e1878408b1a14b880e4d4aaf09caf54c1ee35b371c60",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1089011",
+      "record_group_key": "skill_data|skill_id=1089011",
+      "field_path": "name",
+      "jp": "細氷零剣・雪華絢爛",
+      "source_sha256": "ee1fbb4fdf348cc3675ac3fca4bc76469e9171e94f17ce07ebf01794ec845f86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1089011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（ニューイヤー）",
+        "unit_name_en": "Rei (New Year)",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "description": "Moderately reduces the Physical Defense of all enemies, deals massive physical damage, and stuns them. Deploys a magic absorption barrier on self. If a barrier is already active on self when used, this skill always deals critical damage. Damage decreases based on the number of enemies targeted."
+        }
+      },
+      "prior_en": "Fine Ice Zero Blade: Snowflower Splendor",
+      "validation_errors": [
+        "Review ambiguous reference: Yuki"
+      ],
+      "en": ""
+    },
+    {
+      "entry_id": "47f26afaec1745464aae4da8065a628272d76a6979596c99c07df083d55a030c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1089022",
+      "record_group_key": "skill_data|skill_id=1089022",
+      "field_path": "name",
+      "jp": "雪崩返し++",
+      "source_sha256": "10aa9648107d8e6945db93e2952ba8ee64564a8ecd810174e138a72a86dd4809",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1089022,
+        "skill_type": 1,
+        "skill_cast_time": 1.7325,
+        "unit_name_jp": "レイ（ニューイヤー）",
+        "unit_name_en": "Rei (New Year)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Avalanche Reversal+",
+        "sibling_en": {
+          "description": "[Taunt] Taunts all enemies and massively increases own Magic Defense. If hit during the motion after taunting, deals large physical damage to enemies in front, slightly reduces their Physical Defense, and stuns them. After first activation, each time self is hit, deals medium physical damage to the attacker and moderately reduces their Magic Attack."
+        }
+      },
+      "prior_en": "Avalanche Reversal++",
+      "validation_errors": [
+        "Review ambiguous reference: Yuki"
+      ],
+      "en": ""
+    }
+  ]
+}

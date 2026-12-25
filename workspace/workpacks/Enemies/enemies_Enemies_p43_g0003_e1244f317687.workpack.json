@@ -1,0 +1,235 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p43_g0003_e1244f317687",
+  "generation_id": "g0003",
+  "binding_sha256": "e1244f3176874d1ba5d1c298aa48f7cdd4424a48b2d6a3c86927adf8f6262bae",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "75a104e6c79a265aaa872746d1024ffd125d572367cb97181fd13129bebf30ba",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=316204",
+      "record_group_key": "unit_enemy_data|316204",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】林林総総たるしもべ共を従え、\n化け茸は攻勢を層一層強める。捕食者となった\n異類異形たちの反撃が今、幕を開ける。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・子分から受けるすべてのダメージで発生する、\n　パーティキャラのＴＰ回復量を中ダウンさせ\n　る。\n・バトル開始時に、子分を４体召喚し敵全体を\n　ノックバックさせる。\n　子分は前から１番目のキャラに物理中ダメージ\n　を与える。\n　子分を１体倒すたびに、のこり子分数が１減少\n　する。その後、子分が再度召喚され、敵全体を\n　ノックバックさせる。",
+      "source_sha256": "911c150c4d141f3dc3dac992080735ee174a2e74c452a11d8e47618821f65111",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 316204,
+        "unit_name": "アストライアタケモドキ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed58615dbfc58cb4d20df0aeee1c232e176c953cb68819f6f141c1448e6efb27",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=316205",
+      "record_group_key": "unit_enemy_data|316205",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】大自然の猛威は幻覚のみに留まら\nず、しもべは強烈な麻痺攻撃を繰り出す。その威\n力に、獲物は指先一つ動かすことすら許されない。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・アストライアタケモドキから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・ユニオンバーストは、敵全体に自身の物理攻撃\n　力とキャラの最大ＨＰに応じた物理割合ダメー\n　ジを与える。\n・前から１番目のキャラに物理大ダメージ。\n・子分が胞子を集めている間、アストライアタケ\n　モドキの物理防御力と魔法防御力が特大ダウン\n　する。その後、子分が胞子を放ち前方３キャラ\n　を麻痺状態にする。\n　子分が胞子を集めている間にアストライアタケ\n　モドキが700000以上のダメージを受ける\n　と、アストライアタケモドキと子分が気絶し、\n　物理防御力と魔法防御力が特大ダウンする。",
+      "source_sha256": "46105effe97f3fb9c09b9faa0e2e7b47e8c76c58b312e5c4ac3f154161af048f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 316205,
+        "unit_name": "アストライアタケモドキ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac8452cc5d7f26abf7b6947d351897f2f1cbc580755f796402a7688a8eb57fc4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=316206",
+      "record_group_key": "unit_enemy_data|316206",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】互いの身命が懸かった狩りの時間\nは終盤を迎える。狩るか、それとも狩られるか。\n万緑の戦野に、最後の胞子が撒き散らされる。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・アストライアタケモドキから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・ユニオンバーストは、敵全体に自身の物理攻撃\n　力とキャラの最大ＨＰに応じた物理割合ダメー\n　ジを与え、ＨＰが40％未満のキャラを誘惑状\n　態にする。このスキルの状態異常はダメージを\n　無効化しても付与される。\n・自身を中心とした範囲内の敵を誘惑状態にし、\n　物理攻撃力と魔法攻撃力をバトル終了まで\n　大アップさせる。\n・自身のＨＰが50％以下になるとさらに攻撃が\n　激しく凶暴になる。\n・前から１番目のキャラに物理大ダメージ。",
+      "source_sha256": "cdfa6e4579f339ee3b1e23846bf6e0ac1c76b785c7d613b040e850b107cd7b9e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 316206,
+        "unit_name": "アストライアタケモドキ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b53579e93c1f8e184f88da238884484fd7b0f0aa2805dda19413d0208f26124a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=316207",
+      "record_group_key": "unit_enemy_data|316207",
+      "field_path": "comment",
+      "jp": "【物理】化け茸を統べる気高きキノコの貴族。\n幻覚性の胞子をまき散らし、敵の精神を侵食する。\n\n・環境効果【秋高馬肥】を発動する。このスキル\n　の効果は敵、味方すべてに適用される。一定時\n　間が経過するごとに、敵、味方全体の物理攻撃\n　力、魔法攻撃力、物理防御力、魔法防御力を\n　アップさせる。この効果の効果量は敵、味方を\n　合わせた数に応じて増加する。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、自身にＴＰダウン50％カット\n　効果を付与する。\n・バトル開始時、敵全体のＨＰ吸収を特大ダウン\n　させる。\n・自身が一度の行動で受けるダメージ値を減衰さ\n　せる。ダメージ値が上昇するほど減衰率も上昇\n　する。\n・バトル開始時、敵全体にＴＰ上昇上限効果を付\n　与する。\n・バロン・ファンガスから受けるすべてのダメー\n　ジで発生する、パーティキャラのＴＰ回復量を\n　中ダウンさせる。\n・ユニオンバーストは、敵全体に自身の物理攻撃\n　力に応じた物理割合ダメージを与える。さらに、\n　キャラのＨＰが40％未満のキャラを混乱状態\n　にする。このスキルによるダメージでは、ＴＰ\n　が回復しない。このスキルの状態異常はダメー\n　ジを無効化しても付与される。\n・前方範囲内の敵に混乱状態を付与し、味方全体\n　の物理防御力と魔法防御力をバトル終了まで大\n　アップさせる。\n・子分を４体召喚し、敵全体をノックバックさせ\n　る。子分は前から１番目の敵キャラに物理中ダ\n　メージを与える。",
+      "source_sha256": "d9e5056824e9798867f9bb92dfcbea0662722466f6e5b7e99f2418fd8696e0c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 316207,
+        "unit_name": "バロン・ファンガス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5cb3acd2fc314194d506d31c43e2ea899f9f0f975224e6337ac298aa1a8770d6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=316208",
+      "record_group_key": "unit_enemy_data|316208",
+      "field_path": "comment",
+      "jp": "【物理】化け茸を統べる気高きキノコの貴族。\n幻覚性の胞子をまき散らし、敵の精神を侵食する。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ（飛行効果無視）\n・対象のＨＰ70％未満：混乱（飛行効果無視・\n　必中）\n【スキル１】\n・前から敵３体に物理ダメージ（召喚体無視）\n・味方全体に物理攻撃力アップ\n・味方全体に行動速度アップ\n【スキル２】\n・自身にＨＰ回復\n・子分の数が多いほど：回復量アップ\n・子分を４体召喚\n・敵全体をノックバック\n・自身を中心に物理／魔法防御力アップフィー\n　ルド\n【スキル３】\n・前から敵１体に物理ダメージ\n【召喚体通常攻撃】\n・前から敵１体に物理ダメージ\n・対象のＨＰ50％未満：ノックバック（必中）",
+      "source_sha256": "79c201c51e35d525ebb44d070c8e62230153c9c56400e2d57ef734d8a34b989a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 316208,
+        "unit_name": "バロン・ファンガス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11e7d008509d0b868fe814c40c7f55acd958b4314c7591f7b7d9008f2fa60932",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=316209",
+      "record_group_key": "unit_enemy_data|316209",
+      "field_path": "comment",
+      "jp": "【物理】化け茸を統べる気高きキノコの貴族。\n幻覚性の胞子をまき散らし、敵の精神を侵食する。\n \n 【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ（飛行効果無視）\n・対象のＨＰ70％未満：混乱（飛行効果無視・\n　必中）\n【スキル１】\n・前から敵３体に物理ダメージ（召喚体無視）\n・味方全体に物理攻撃力アップ\n・味方全体に行動速度アップ\n【スキル２】\n・子分を４体召喚\n・敵全体をノックバック\n・自身を中心に物理攻撃力アップフィールド、\n　物理／魔法防御力アップフィールド\n【スキル３】\n・前から敵１体に物理ダメージ\n【召喚体特殊効果】\n・全スキルダメージＴＰ回復不可\n【召喚体スキル１】\n・前から敵１体に物理ダメージ\n・対象のＨＰ50％未満：ノックバック（必中）",
+      "source_sha256": "0c92ce98fe71af00fe8be48ae50a90e269ec5b00ba92eed558f1d5d9ae30accf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 316209,
+        "unit_name": "バロン・ファンガス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50af9221894cacf766a4ae5e6913996afc5a84f10f4328a706810146dd96e378",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=316301",
+      "record_group_key": "unit_enemy_data|316301",
+      "field_path": "comment",
+      "jp": "【物理】強靭な肉体で三叉槍を操る海獣。人間に\n捕われた怒りで暴れ回り、ビーチを恐怖に染める。\n\n・ユニオンバーストは、前から３番目のキャラに\n　魔法大ダメージを与え、前から３番目のキャラ\n　を中心にした小範囲の敵を気絶させる。このス\n　キルの状態異常はダメージを無効化しても付与\n　される。\n・自身の魔法攻撃力を大アップさせ、さらにＴＰ\n　を中回復する。\n・前から３番目のキャラに物理中ダメージを与え\n　る。",
+      "source_sha256": "24b8eb6e480e836158b812d2ef93d411825c50fab515a2e4297c3156eb4c15a9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 316301,
+        "unit_name": "海将タツノココマンダー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86ecdcc02cfdd5266af734aaffa0e35ed7bc123120e1b8cd8607c875d72816a3",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=316303",
+      "record_group_key": "unit_enemy_data|316303",
+      "field_path": "comment",
+      "jp": "【物理】強靭な肉体で三叉槍を操る海獣。人間に\n捕われた怒りで暴れ回り、ビーチを恐怖に染める。\n\n・ユニオンバーストは、前から３番目のキャラに\n　魔法大ダメージを与え、前から３番目のキャラ\n　を中心にした小範囲の敵を気絶させる。このス\n　キルの状態異常はダメージを無効化しても付与\n　される。\n・自身の魔法攻撃力を大アップさせ、さらにＴＰ\n　を中回復する。\n・前から３番目のキャラに物理中ダメージを与え\n　る。\n・海将タツノココマンダーのＨＰが50％以下に\n　なると攻撃が激しく凶暴になる代わりに物理防\n　御力が大ダウンする。",
+      "source_sha256": "13328d51fbdc67dbff71d3c273b632a57747d92584da7b349e8aa4a063448f74",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 316303,
+        "unit_name": "海将タツノココマンダー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d068e48a1aa029b737a39b37579fd8647759230895b1d323154d9b37888836e7",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=316304",
+      "record_group_key": "unit_enemy_data|316304",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】海将の圧倒的な力は、三叉槍を\n一振りすれば忽ちに激流を生み、人々を襲う。\n勇気を奮い立たせ、猛然たる水流に立ち向かえ！\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・海将タツノココマンダーから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・ユニオンバーストは、挑発を無視して、前から\n　３番目のキャラに魔法大ダメージを与え、前か\n　ら３番目のキャラを中心にした小範囲の敵を気\n　絶させる。このスキルの状態異常はダメージを\n　無効化しても付与される。\n・敵全体に魔法中ダメージを与え、さらに魔法防\n　御力を大ダウンさせて大きく吹き飛ばす。その\n　後、自身のＴＰを大回復する。\n・挑発を無視して、前から３番目のキャラに物理\n　中ダメージを与える。",
+      "source_sha256": "d8535d6ea5c80ca3199c1a66fa11be448e4118d7f4945a845ac1c8f6ccab2122",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 316304,
+        "unit_name": "海将タツノココマンダー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86cf078f50d35e3068c61225ce89068ba6523f29926da42e783afa361294e8e2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=316305",
+      "record_group_key": "unit_enemy_data|316305",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】海将の怒りで渚に沸き立つ蜃気楼\nより、少女たちの幻影が襲い来る。ひと夏に賭け\nた想いを貫くため、いざ試練を乗り越えん！\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・海将タツノココマンダーから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・ヒヨリ、レイ、ユイのシャドウを召喚。\n・前から３番目のキャラに物理中ダメージを与え\n　る。",
+      "source_sha256": "df8361fe4ddab128bbe9721b6ddc4323223a5035b9aad9062116396a4a877e00",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 316305,
+        "unit_name": "海将タツノココマンダー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2abeed53a92703b388042f87e3b910e8afced826461aa64fc2efa65528195c07",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=316306",
+      "record_group_key": "unit_enemy_data|316306",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】憤怒は最高潮を迎え、海将は全身\n全霊を賭した猛攻を見せる。平穏を取り戻すため\n秘めたる愛と友情を力に変えて強敵を打ち破れ！\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・海将タツノココマンダーから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・ユニオンバーストは、前から３番目のキャラに\n　魔法大ダメージを与え、前から３番目のキャラ\n　を中心にした小範囲の敵を気絶させる。このス\n　キルの状態異常はダメージを無効化しても付与\n　される。\n・自身の魔法攻撃力を大アップさせ、さらにＴＰ\n　を中回復する。\n・前から３番目のキャラに物理中ダメージを与え\n　る。\n・海将タツノココマンダーのＨＰが50％以下に\n　なると攻撃が激しく凶暴になる代わりに物理防\n　御力が大ダウンする。",
+      "source_sha256": "3b3d4f152dc57b938cc496b34a6de22a9c09a31c02cb04a42a401468ebe3ddb7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 316306,
+        "unit_name": "海将タツノココマンダー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

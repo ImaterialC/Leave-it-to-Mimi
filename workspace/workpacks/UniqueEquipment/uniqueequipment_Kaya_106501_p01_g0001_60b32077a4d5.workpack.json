@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Kaya_106501_p01_g0001_60b32077a4d5",
+  "generation_id": "g0001",
+  "binding_sha256": "60b32077a4d5db4a25640b76e82f0af482ed4a57169b34af7d0919f1949dc499",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 106501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "b7872297a9b4fe495550d837bb6af19ded9c3a25d6823c6ec4bf82b63459510f",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130651",
+      "record_group_key": "unique_equipment_data|equipment_id=130651",
+      "field_path": "equipment_name",
+      "jp": "ドラゴンズフィスト",
+      "source_sha256": "758828f051d36f9ee2fdf4ad20eaecc8feda3e70dbfb8eb1c5d7f0ff79c7534a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130651,
+        "unit_name_jp": "カヤ",
+        "unit_name_en": "Kaya"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ac7b657b026ff656ed604c8a8e8f63f3b02093d5874e1df92569626228e84c5",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130651",
+      "record_group_key": "unique_equipment_data|equipment_id=130651",
+      "field_path": "description",
+      "jp": "カヤが身につける、巨大な竜の腕の\n如き篭手。装着者の激情に応じ噴き\n出す業火は、相対する者全てを焼き\n尽くすと伝えられている。",
+      "source_sha256": "db5566db32cec8ece16bde35a7f15b6509321d71e7abf0651354cc499d477fb1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130651,
+        "equipment_name": "ドラゴンズフィスト",
+        "unit_name_jp": "カヤ",
+        "unit_name_en": "Kaya"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Kyaru_106001_p01_g0001_3e5243092abd",
+  "generation_id": "g0001",
+  "binding_sha256": "3e5243092abdba2a3fbbe4dcda9b1a9e3d3f86370490826e3db87e6c6dc5ba13",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 106001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "b34fac8b930050f6d032c32e5869aac1b65fbbc6a03a5b3a6c251ec496589d1a",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130602",
+      "record_group_key": "unique_equipment_data|equipment_id=130602",
+      "field_path": "equipment_name",
+      "jp": "ケイオススフィア",
+      "source_sha256": "2ca6fbb342f5caa496718ed69e60ebea1d3833161d7e209b5b36fea610903b42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130602,
+        "unit_name_jp": "キャル",
+        "unit_name_en": "Kyaru"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4ef7a823504fcbdd3c496514a3a285b9c5e79e411e590a7c772cfc8698e7e97",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130602",
+      "record_group_key": "unique_equipment_data|equipment_id=130602",
+      "field_path": "description",
+      "jp": "キャルの持つグリモワールから溢れ\n出た純粋なる魔力が形を成した物。\n混沌の性質を帯びており、触れた者\nに重篤かつ様々な不利益を与える。",
+      "source_sha256": "ed04df98e33934b5641b390c36c2e5f3a8a9ea57a7d8048a04643c211d4ef2d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130602,
+        "equipment_name": "ケイオススフィア",
+        "unit_name_jp": "キャル",
+        "unit_name_en": "Kyaru"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

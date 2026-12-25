@@ -1,0 +1,284 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p25_g0003_2ee8fb9f7b10",
+  "generation_id": "g0003",
+  "binding_sha256": "2ee8fb9f7b10912931001085ec0af0e0f6f5379bb6ee5414ea16a6251c543bb4",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8728e40dca4ed562a8ce5542e332092fdc3ceb7a513fb37e066bbe5a2c8d62c8",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310101",
+      "record_group_key": "unit_enemy_data|310101",
+      "field_path": "comment",
+      "jp": "【物理】忘却の秘境に、住まう若き巨竜。\n禁忌に踏み入る冒険者を灼熱の業火で焼き払う。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ラースドラゴンから受けるすべてのダメージで\n　発生する、パーティキャラのＴＰ回復量を中ダ\n　ウンさせる。\n・ユニオンバーストは、敵全体のバリアを解除\n　し、敵全体にキャラの最大ＨＰに応じた物理割\n　合ダメージを与え、さらにＴＰを小ダウンさせ\n　る。\n・最も近い敵を中心にした範囲内の敵すべてに\n　キャラの最大ＨＰに応じた物理割合ダメージを\n　与え、さらに物理防御力を大ダウンさせる。\n　このスキルの効果はダメージを無効化しても付\n　与される。\n・敵全体に物理中ダメージを与え、さらに火傷状\n　態にする。\n　このスキルにより付与された火傷のダメージで\n　は、ＴＰが回復しない。\n・敵全体のバリアを解除し、敵全体に物理中ダ\n　メージを与え、ノックバックさせる、さらに、\n　ステータスアップ効果を打ち消す。\n　このスキルの状態異常と効果はダメージを無効\n　化しても付与される。\n・向かって左側のターゲットのブレイク時、自身\n　の物理防御力と魔法防御力が大ダウン。\n・中央のターゲットのブレイク時、自身の物理防\n　御力と魔法防御力が大ダウン。\n・向かって右側のターゲットのブレイク時、自身\n　の物理防御力と魔法防御力が大ダウン。\n・全ターゲットがブレイクされると、自身のＴＰ\n　を特大ダウン。\n・ラースドラゴン自身の残りＨＰが30％を切る\n　とさらに攻撃が激しく強暴になり、ブレイク\n　されなくなるが、自身の物理防御力と魔法防御\n　力が大ダウンする。\n・最も近い敵１キャラに物理大ダメージを与える。",
+      "source_sha256": "55caf702e60be2ca5ca8f5f63ee257e73259eecd9626d317bac4b543c1532d42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310101,
+        "unit_name": "ラースドラゴン",
+        "sibling_en": {
+          "unit_name": "Wrath Dragon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "580bb4c05d6798b82de6a10dbf27f9090c2885ec837c9f888460cc82269ce83e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310103",
+      "record_group_key": "unit_enemy_data|310103",
+      "field_path": "comment",
+      "jp": "【物理】忘却の秘境に、住まう若き巨竜。\n禁忌に踏み入る冒険者を灼熱の業火で焼き払う。\n\n【特殊効果】\n・マルチターゲット\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に物理割合ダメージ\n・敵全体にＴＰダウン（必中）\n【スキル１】\n・前から１番目の敵と周囲に魔法割合ダメージ\n・前から１番目の敵と周囲に物理防御力ダウン\n　（必中）\n【スキル２】\n・敵全体にバリア解除\n・敵全体に物理ダメージ\n・敵全体をノックバック（必中）\n・敵全体にステータスアップ解除\n【スキル３】\n・敵全体に物理ダメージ\n・敵全体に火傷（必中）\n【スキル４】\n・前から敵１体に物理ダメージ\n【全ターゲットブレイク時発動】\n・自身にＴＰダウン\n【ＨＰ40％未満時発動】\n・自身に物理／魔法防御力ダウン\n・自身に行動速度アップ\n・自身にブレイク無効化\n・行動パターン変化",
+      "source_sha256": "a8aaf0bcfc872cfe01d8c7790221dbc064c7b9d85c0b79086e90ef854e630b59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310103,
+        "unit_name": "ラースドラゴン",
+        "sibling_en": {
+          "unit_name": "Wrath Dragon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cbc2925d67c8b358d29f25b589887f908070671b15c4f1fee4eb3b2e14f30ce7",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310201",
+      "record_group_key": "unit_enemy_data|310201",
+      "field_path": "comment",
+      "jp": "【物理】塔の魔力を吸収した、暴食の巨大鮫鱏。\n音波で感覚を狂わせ、鈍った獲物を喰らい尽くす。\n\n・敵全体に物理特大ダメージを与え、物理防御力\n　と魔法攻撃力をダウンさせる。\n・最もＴＰの高い敵１キャラに魔法中ダメージを\n　与え、麻痺させる。\n　さらに挑発状態にする。\n・挑発を無視して、最もＨＰの高い敵１キャラに\n　毎秒増加する継続ダメージを与える。",
+      "source_sha256": "144513e1d9b8c16b3c3a2b83afd10409f7afed680f4d1c0a7bb6ed1359236ac8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310201,
+        "unit_name": "シャークグリード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a149e1b9d7324bab28916ce2589230b9d97cde08bcec662b15a2eaea3ef24eef",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310301",
+      "record_group_key": "unit_enemy_data|310301",
+      "field_path": "comment",
+      "jp": "【物理】愛の力を求め顕現した、負の魔法生物。\n皆の心の中の愛の力を歪め世界に災いをもたらす。\n\n・ユニオンバーストは、異次元より取り出した\n　アイテムで攻撃を仕掛ける。アイテムによって\n　効果が変化する。\n　ハンマーの場合、敵全体にキャラの最大ＨＰに\n　応じた物理割合ダメージを与え、物理攻撃力を\n　大幅にダウンさせる。\n　シンバルの場合、敵全体にキャラの最大ＨＰに\n　応じた物理割合ダメージを与え、魔法攻撃力を\n　大幅にダウンさせる。\n　ボムの場合、敵全体にキャラの最大ＨＰに\n　応じた物理割合ダメージを与え、\n　呪い状態にする。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・一番前の敵を中心に、範囲内の敵すべてに\n　物理中ダメージを与え、さらにノックバック\n　させる。\n・一定範囲内の敵すべてに物理大ダメージを\n　与える。",
+      "source_sha256": "e102cf531bd0d040f49be74473c2ab127027b547295499e10bf5dbfcbda26b0e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310301,
+        "unit_name": "アンチビースト",
+        "sibling_en": {
+          "unit_name": "Antibeast"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4402de998bc2f2db8c9e8c7d04e1be5a562953cef2d5f84c8e643b32af15b937",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310303",
+      "record_group_key": "unit_enemy_data|310303",
+      "field_path": "comment",
+      "jp": "【物理】愛の力を求め顕現した、負の魔法生物。\n皆の心の中の愛の力を歪め世界に災いをもたらす。\n\n・ユニオンバーストは、異次元より取り出した\n　アイテムで攻撃を仕掛ける。アイテムによって\n　効果が変化する。\n　ハンマーの場合、敵全体にキャラの最大ＨＰに\n　応じた物理割合ダメージを与え、物理攻撃力を\n　大幅にダウンさせる。\n　シンバルの場合、敵全体にキャラの最大ＨＰに\n　応じた物理割合ダメージを与え、魔法攻撃力を\n　大幅にダウンさせる。\n　ボムの場合、敵全体にキャラの最大ＨＰに\n　応じた物理割合ダメージを与え、\n　呪い状態にする。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・一番前の敵を中心に、範囲内の敵すべてに\n　物理中ダメージを与え、さらにノックバック\n　させる。\n・一定範囲内の敵すべてに物理大ダメージを\n　与える。\n・アンチビースト自身のＨＰが50％を切ると、\n　さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "03f770d99986a2bca4163c0439c67e9e2e672521a5f3ec7fc14a82ed5d3497f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310303,
+        "unit_name": "アンチビースト",
+        "sibling_en": {
+          "unit_name": "Antibeast"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "099c719867289c671e74d2ce1a6d2cee3a1e984bab5586c18f63926d4a1f5e8c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310307",
+      "record_group_key": "unit_enemy_data|310307",
+      "field_path": "comment",
+      "jp": "【物理】塔の魔力に導かれた無邪気な奇術師。\n披露する手品は楽しめたものではなく凶悪な兵器。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。\n　この防御力アップ効果で上昇した防御力は、バ\n　トル中に受ける防御力ダウンスキルの影響を受\n　けない。\n・イノセントマジシャンから受けるすべての\n　ダメージで発生する、パーティキャラのＴＰ\n　回復量を中ダウンさせる。\n・ユニオンバーストは、異次元より取り出した\n　アイテムで攻撃を仕掛ける。アイテムによって\n　効果が変化する。\n　ハンマーの場合、敵全体にキャラの最大ＨＰに\n　応じた物理割合ダメージを与え、物理攻撃力を\n　大幅にダウンさせる。\n　シンバルの場合、敵全体にキャラの最大ＨＰに\n　応じた物理割合ダメージを与え、魔法攻撃力を\n　大幅にダウンさせる。\n　ボムの場合、敵全体にキャラの最大ＨＰに\n　応じた物理割合ダメージを与え、\n　スタン状態にする。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・一番前の敵を中心に、範囲内の敵すべてに\n　物理中ダメージを与え、さらにノックバック\n　させる。\n・一定範囲内の敵すべてに物理中ダメージを\n　与える。\n・イノセントマジシャン自身のＨＰが50％を\n　切ると、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "d16b1a6b0c9759bcdac4ffdab687bf4c5253ecbace73cb47e385d016ba61b30b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310307,
+        "unit_name": "イノセントマジシャン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f017472b81cc5c728e7f813b6a19e9028215eb943c66f6f9ceb61f784deaca2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310308",
+      "record_group_key": "unit_enemy_data|310308",
+      "field_path": "comment",
+      "jp": "【物理】愛の力を求め顕現した、負の魔法生物。\n皆の心の中の愛の力を歪め世界に災いをもたらす。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・敵全体に下記いずれかの効果\n・ハンマーの場合：物理攻撃力ダウン（必中）\n・シンバルの場合：魔法攻撃力ダウン（必中）\n・ボムの場合：スタン（必中）\n【スキル１】\n・前から敵１体と周囲に物理ダメージ\n・前から敵１体と周囲をノックバック（必中）\n【スキル２】\n・前方範囲に物理ダメージ\n【スキル３】\n・前から敵１体に物理ダメージ\n【ＨＰ50％未満時発動】\n・自身に行動速度アップ",
+      "source_sha256": "b7bb854ca1051abf613b6966f0f3c10c2d7a81c266c23327bbff9019f2261fa1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310308,
+        "unit_name": "アンチビースト",
+        "sibling_en": {
+          "unit_name": "Antibeast"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fdf7b40360175dc7fd027e7e3152d7dff79f3399830fdc87fc993c45831fd109",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310501",
+      "record_group_key": "unit_enemy_data|310501",
+      "field_path": "comment",
+      "jp": "【物理】ポップな体色をした大ウサギの魔物。\n見た目とは裏腹に迷惑極まりないその歌声は、\n大地を震わせ冒険者の心をも折る。\n\n・ラウドラパーンから受けるすべてのダメージで\n　発生する、パーティキャラのＴＰ回復量を特大\n　ダウンさせる。\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、ノック\n　バックさせる。その後、目を回している間、自\n　身の物理・魔法防御力が大幅にダウンする。\n・最も近い敵１キャラを中心にした中範囲内の敵\n　すべてに物理中ダメージを与え、さらに行動速\n　度を大ダウンさせる。",
+      "source_sha256": "54093741e0a35a5755cc36e991601169a91c9d570133dc8efcb7280f6b13bd93",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310501,
+        "unit_name": "ラウドラパーン",
+        "sibling_en": {
+          "unit_name": "Loud Lapahn"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28d4da56664a4fe694e2def5deea2e2149375bafda125883f5cbc666151c6b66",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310502",
+      "record_group_key": "unit_enemy_data|310502",
+      "field_path": "comment",
+      "jp": "【物理】ポップな体色をした大ウサギの魔物。\n見た目とは裏腹に迷惑極まりないその歌声は、\n大地を震わせ冒険者の心をも折る。\n\n・ラウドラパーンから受けるすべてのダメージで\n　発生する、パーティキャラのＴＰ回復量を特大\n　ダウンさせる。\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、ノック\n　バックさせる。その後、目を回している間、自\n　身の物理・魔法防御力が大幅にダウンする。\n・最も近い敵１キャラを中心にした中範囲内の敵\n　すべてに物理中ダメージを与え、さらに行動速\n　度を大ダウンさせる。\n・最も近い敵３キャラに物理小ダメージを与え、\n　さらに物理防御力を大ダウンさせる。",
+      "source_sha256": "ffac5dec88ba4135418a201e3f8acdb49fe39164eefa2e0a2a9195f2e2f55558",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310502,
+        "unit_name": "ラウドラパーン",
+        "sibling_en": {
+          "unit_name": "Loud Lapahn"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68a956a32943b4f964965bf371d4e316af2a53708bf018e25c0b702e58c62485",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310503",
+      "record_group_key": "unit_enemy_data|310503",
+      "field_path": "comment",
+      "jp": "【物理】ポップな体色をした大ウサギの魔物。\n見た目とは裏腹に迷惑極まりないその歌声は、\n大地を震わせ冒険者の心をも折る。\n\n・ラウドラパーンから受けるすべてのダメージで\n　発生する、パーティキャラのＴＰ回復量を特大\n　ダウンさせる。\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、ノック\n　バックさせる。その後、目を回している間、自\n　身の物理・魔法防御力が大幅にダウンする。\n・最も近い敵１キャラを中心にした中範囲内の敵\n　すべてに物理中ダメージを与え、さらに行動速\n　度を大ダウンさせる。\n・最も近い敵３キャラに物理小ダメージを与え、\n　さらに物理防御力を大ダウンさせる。\n・ラウドラパーン自身のＨＰが40％を切ると、\n　さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "3c68d20e139f9c963752378199322e8a4362d315b2f346b631d946ba994a8d8e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310503,
+        "unit_name": "ラウドラパーン",
+        "sibling_en": {
+          "unit_name": "Loud Lapahn"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fed24a24215088b1ed312f6f902eac52e9184af6db588103fa16dcb2ab991a11",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310504",
+      "record_group_key": "unit_enemy_data|310504",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】ニュージェネレーションズの\nシャドウを召喚。森で出会った大ウサギ。\n３人は夢をあきらめない心を貫き通せるか、\n大ウサギは各個の弱さを見せつける。\n\n・割合ダメージ無効。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ラウドラパーンから受けるすべてのダメージで\n　発生する、パーティキャラのＴＰ回復量を特大\n　ダウンさせる。\n・最も近い敵１キャラに物理大ダメージを与える。",
+      "source_sha256": "46cf793b9e53dd88926d489e23e42acd3bedb22dbc8cb25a43f2cc34d9fe64fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310504,
+        "unit_name": "ラウドラパーン",
+        "sibling_en": {
+          "unit_name": "Loud Lapahn"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf97cb931c079a4fa579e15041d9c2ba5f07230202962204efe4cc8a520cf509",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=310505",
+      "record_group_key": "unit_enemy_data|310505",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】森の人気者の歌声に魔物たちが大\n挙する。血沸き肉躍る野生の宴会が今、開幕する。\n\n・割合ダメージ無効。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ラウドラパーンから受けるすべてのダメージで\n　発生する、パーティキャラのＴＰ回復量を特大\n　ダウンさせる。\n・最も近い敵１キャラに物理大ダメージを与える。",
+      "source_sha256": "5b22f4e138dce032e4723cbfe8b9f6a9fbc44734e052087ab0ed2e29495a2f67",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 310505,
+        "unit_name": "ラウドラパーン",
+        "sibling_en": {
+          "unit_name": "Loud Lapahn"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

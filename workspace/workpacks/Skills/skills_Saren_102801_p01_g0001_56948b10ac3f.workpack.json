@@ -1,0 +1,251 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Saren_102801_p01_g0001_56948b10ac3f",
+  "generation_id": "g0001",
+  "binding_sha256": "56948b10ac3f74d16072943eb24001b411dca5865333a60d0055383bdedb11f6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 102801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "0750a23010732026a250cd114114e0b96e111610af68d6f88b153d034a862e6a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1028001",
+      "record_group_key": "skill_data|skill_id=1028001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与える。自分のＨＰが低いほど、ダメージが増加する。",
+      "source_sha256": "bed9225d16bc303b80f6656b6e0ecf1e0cc815f681bb98624dfd8a01fb91c583",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1028001,
+        "name": "ソードオブフェニックス",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン",
+        "unit_name_en": "Saren",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Phoenix Sword"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee30ad3a067510c53e9d6178eb097e3e782532e918697e5f16f50c4d43fbd3fc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1028002",
+      "record_group_key": "skill_data|skill_id=1028002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理小ダメージを与える。",
+      "source_sha256": "8d590b7cfe24ffa6ba2e6fd0a5c7c718b41a33b6b26befa2e6bf4610c6354215",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1028002,
+        "name": "ファイアスラッシュ",
+        "skill_type": 1,
+        "skill_cast_time": 1.45,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン",
+        "unit_name_en": "Saren",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Fiery Slash"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e334b817a1f5d09598958e926dc259c75688243093b9bbdcf5350e4ba355380",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1028003",
+      "record_group_key": "skill_data|skill_id=1028003",
+      "field_path": "description",
+      "jp": "アキノ（同名キャラを除く）が味方にいる場合、前方の火属性の味方の物理・魔法攻撃力を特大アップ、ＴＰを特大回復させる。そうでない場合、最も近くの味方の物理・魔法攻撃力を大アップ、ＴＰを特大回復させる。",
+      "source_sha256": "49d2ed642ddc6c89b68f4a475f1337ec4c52df5ec007528d8ab52f8804bbe8d1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1028003,
+        "name": "エレガンスエール",
+        "skill_type": 0,
+        "skill_cast_time": 1.25,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン",
+        "unit_name_en": "Saren",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Elegant Ovation"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8cbb236385b077989fbf8d2bf6f7296109b0f124206db9a55a2e24cb2a8cd493",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1028011",
+      "record_group_key": "skill_data|skill_id=1028011",
+      "field_path": "name",
+      "jp": "エンドオブフェニックス",
+      "source_sha256": "5d202aa44d3447ccb4a361068d4b8df099e23e120338cff5203bf25e8240b13e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1028011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン",
+        "unit_name_en": "Saren",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d2908d9119b79502c0958d8fb9731bfb83da00856c97f70a96d6d77fe63a7dc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1028011",
+      "record_group_key": "skill_data|skill_id=1028011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、味方全体の物理・魔法攻撃力を特大アップさせる。アキノ（同名キャラを除く）が味方にいる場合、さらに前方範囲内の敵の物理防御力を小ダウンさせる。自分のＨＰ割合が低いほど、ダメージ倍率と攻撃力のアップ量が最大２倍まで増加する。",
+      "source_sha256": "5ae09561dc5ca6f4136be2dc6bb887e03339692c23d957dba27a502913c82e7e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1028011,
+        "name": "エンドオブフェニックス",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン",
+        "unit_name_en": "Saren",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22d6692f5ffe4501b5c2cd0c762c21044f480b1e6239682341f4f0f4f9528490",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1028012",
+      "record_group_key": "skill_data|skill_id=1028012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与える。自分のＨＰ割合が低いほど、ダメージが増加する。",
+      "source_sha256": "e96912ecdfc244774554bf211d77a1526b5c0e4cf65a3d9466c768cae811d29a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1028012,
+        "name": "ファイアスラッシュ+",
+        "skill_type": 1,
+        "skill_cast_time": 1.45,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン",
+        "unit_name_en": "Saren",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Fiery Slash+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3c9eaf9a955da4b613ea6d33524dfb48314af205a858f28285bc44dd1f72aef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1028022",
+      "record_group_key": "skill_data|skill_id=1028022",
+      "field_path": "name",
+      "jp": "ファイアスラッシュ++",
+      "source_sha256": "6bb02b836372fefcaf2956372a0ff11023cbbbe13e3721994f1249d858a9374d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1028022,
+        "skill_type": 1,
+        "skill_cast_time": 1.45,
+        "unit_name_jp": "サレン",
+        "unit_name_en": "Saren",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Fiery Slash+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a0022c7453bcbbafae2348794cb116aa6db7b3bbc7b7614f2517366bfd9ac584",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1028022",
+      "record_group_key": "skill_data|skill_id=1028022",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせる。自分のＨＰ割合が低いほど、ダメージ倍率が最大２倍まで増加する。アキノ（同名キャラを除く）が味方にいる場合、自分のＨＰ回復量が特大ダウン、物理・魔法防御力が大ダウンするが、自分に【競争心】を付与し、前方の火属性の味方の物理攻撃力を特大アップさせる。【競争心】付与時にＨＰが０になるダメージを受けると、ＨＰ１で耐える。",
+      "source_sha256": "ccdac5053d749999ae047e9ed5cbbea8a9e54d579d0dcb5963bb0473816ad21d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1028022,
+        "name": "ファイアスラッシュ++",
+        "skill_type": 1,
+        "skill_cast_time": 1.45,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン",
+        "unit_name_en": "Saren",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

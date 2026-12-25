@@ -1,0 +1,139 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Chloe_110801_p01_g0002_f8a0c1d4da6e",
+  "generation_id": "g0002",
+  "binding_sha256": "f8a0c1d4da6e0f323db22a0ec70c1c7ddd3ff73526ab46466ded0426ceb67261",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 110801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "627cb064ab499fd70c8fcb8df428cc187c797b69c0488eaec5db8a83767c7097",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1108002",
+      "record_group_key": "skill_data|skill_id=1108002",
+      "field_path": "description",
+      "jp": "自分の攻撃が敵に当たるたびに、敵に【畏縮】（上限66）を１個付与する状態になる。自分の物理攻撃力を中アップする。",
+      "source_sha256": "e7f58869e566ab5c6802ea7758e3b4dc941bb4d044b30538ac6743140126459d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1108002,
+        "name": "紫紺の黄昏",
+        "skill_type": 0,
+        "skill_cast_time": 0.73,
+        "skill_area_width": 0,
+        "unit_name_jp": "クロエ",
+        "unit_name_en": "Chloe",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Violet Dusk"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a15dec7527ea19112cda666175958b955beacdd0d3da9d10d95aa0970c89bb8f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1108003",
+      "record_group_key": "skill_data|skill_id=1108003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせる。対象の【畏縮】の数に応じて、効果量が増加する。",
+      "source_sha256": "77a806731ccc216715c3c0e61bd6768cdee485182f5cb4ba9034f012259c22b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1108003,
+        "name": "白銀の月影",
+        "skill_type": 1,
+        "skill_cast_time": 0.57,
+        "skill_area_width": 0,
+        "unit_name_jp": "クロエ",
+        "unit_name_en": "Chloe",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Silvery Moonlight"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55e565b71b6304d217c4e76638c0f73c08b9c7d30bab4ff570d4806ac6631f69",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1108012",
+      "record_group_key": "skill_data|skill_id=1108012",
+      "field_path": "name",
+      "jp": "紫紺の黄昏+",
+      "source_sha256": "aead283c57076aa6f7f4cadcaf9e90ed3a2dbd6db70a2cad7a6b56c6d84200ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1108012,
+        "skill_type": 0,
+        "skill_cast_time": 0.73,
+        "unit_name_jp": "クロエ",
+        "unit_name_en": "Chloe",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Violet Dusk"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1929d754f146ba87ad8d13a09891436110ff7fb2807c40cb511973b383644359",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1108012",
+      "record_group_key": "skill_data|skill_id=1108012",
+      "field_path": "description",
+      "jp": "自分の攻撃が敵に当たるたびに、敵に【畏縮】（上限99）を１個付与する状態になる。自分の物理攻撃力を大アップする。",
+      "source_sha256": "b510c278e3379053dbe2c49da518e2c6682cd18afdd39b1aa8594b46fcdd6eca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1108012,
+        "name": "紫紺の黄昏+",
+        "skill_type": 0,
+        "skill_cast_time": 0.73,
+        "skill_area_width": 0,
+        "unit_name_jp": "クロエ",
+        "unit_name_en": "Chloe",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

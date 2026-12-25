@@ -1,0 +1,932 @@
+{
+  "schema_version": 4,
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p50_g0003_c33ccc924915",
+  "generation_id": "g0003",
+  "binding_sha256": "c33ccc9249151ac4748dc85fb6db6cf8931f1708c5aca167cf46fb93c801ac9b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Minigames_Quiz",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d5fba6b8772627d144a51dd5cc85983515bd1c0e875b16a0e7ed2a11fd8e0f98",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130016",
+      "record_group_key": "asm_4_choice_data|2130016",
+      "field_path": "choice_1",
+      "jp": "三味線",
+      "source_sha256": "a6706be318d6a513dacb54dc6cf4f2419ce2ed1ee98e28b9874250d5930436b7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130016,
+        "sibling_en": {
+          "choice_4": "piano"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a2b7af2f9b495a884333ea2e4b20c915544556607784cfc0a9fa7abad29a49c",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130016",
+      "record_group_key": "asm_4_choice_data|2130016",
+      "field_path": "choice_3",
+      "jp": "ギター",
+      "source_sha256": "ed8e01f621c2ea721040a614c9309ee3e115371b9a4a0b20a955db319f64898e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130016,
+        "sibling_en": {
+          "choice_4": "piano"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c08ae4472734a131e2cf0f126df42b16a1a9a6921a7aa7424d222e06d6229106",
+      "source_table": "asm_data",
+      "record_key": "asm_id=2130016",
+      "record_group_key": "asm_data|2130016",
+      "field_path": "detail",
+      "jp": "相手を惑わせる発言をすること、「何を弾く」？",
+      "source_sha256": "3de420ca50b4e97de34e35bdaac19d76254610efc954d0e2a7be9c8b8c2b77c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130016
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b08bce23c6576a11a317e70464cb0e53ea9bb5446ea8208611ffaaaa509f151b",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130018",
+      "record_group_key": "asm_4_choice_data|2130018",
+      "field_path": "choice_1",
+      "jp": "天衣無法",
+      "source_sha256": "61b4817650ca62fc94ea5085e255f76a9b2a658091e25de82c2f240cb7fe8f5b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130018
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df8db7b38f9b90095a30f253abe1e1cca4082a228ad7e269a80384ba1a61dbb8",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130018",
+      "record_group_key": "asm_4_choice_data|2130018",
+      "field_path": "choice_2",
+      "jp": "再三再四",
+      "source_sha256": "1e0c55ad38bad57b32855c836c58c41cb96083c1cac0dff7f21f6da69ef572da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130018
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95e10124acbc8c1473628a351ce51c13e1118cca80c3be306b41254c254a5979",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130018",
+      "record_group_key": "asm_4_choice_data|2130018",
+      "field_path": "choice_3",
+      "jp": "千変万化",
+      "source_sha256": "adf66f6672d808a77283f4cb3bce9131903e225b3a0ad52ec4da57befc31074e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130018
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8adb1606ec9bc3aa1053ff648201e183bfa58f55bc893dec9015bdbab1caaec0",
+      "source_table": "asm_data",
+      "record_key": "asm_id=2130018",
+      "record_group_key": "asm_data|2130018",
+      "field_path": "detail",
+      "jp": "次の四字熟語で、間違っているものはどれ？",
+      "source_sha256": "f8a29a9a85ec47cf69025f9635ff3b9be4cfef386846816416b5efef739a27c6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130018
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7154f5fa1d7cb6f6c27cb3ae2abd4098a077aeb321a346c7b1db9a376ba9479",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130019",
+      "record_group_key": "asm_4_choice_data|2130019",
+      "field_path": "choice_1",
+      "jp": "格下",
+      "source_sha256": "57855fb46d610fbdab326c3d8f1124b934e957e743f1730b3eab2f0031ecd43b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130019
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1088c611546683091644bd90a9d000f4692111df6d8fa4ecf89161fdf9fa4004",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130019",
+      "record_group_key": "asm_4_choice_data|2130019",
+      "field_path": "choice_2",
+      "jp": "貢献",
+      "source_sha256": "82549f8096e98693ff7b0bcc2a8a59538595b11a807887c28f1c5d5d8128e114",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130019
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "482e811a8ce2867be81412b19045426cabe14b027c7b3b0faaa42917b9d3fa10",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130019",
+      "record_group_key": "asm_4_choice_data|2130019",
+      "field_path": "choice_3",
+      "jp": "貴重",
+      "source_sha256": "eb7a503278afeea6176ff2f989cdac8443bdab3d3e2744d7df2d53adfce07a30",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130019
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c5df6f91968d7b2cbd45eecd6a322732e250960a77f9c6471279f9fd0e3a9435",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130019",
+      "record_group_key": "asm_4_choice_data|2130019",
+      "field_path": "choice_4",
+      "jp": "穀物",
+      "source_sha256": "573825d77bb01eefc376041e6a8c024b8b577601098799f1098ae76429da4ce3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130019
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5faf62dee36ab169077aaec74c7d4936e41a530cbea478799a1ee9157aed71c1",
+      "source_table": "asm_data",
+      "record_key": "asm_id=2130019",
+      "record_group_key": "asm_data|2130019",
+      "field_path": "detail",
+      "jp": "次のうち、重箱読みの熟語はどれ？",
+      "source_sha256": "31569c185eee10758d3941446f990cf713b3f64175cc8804f1fc9ca55fadef09",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130019
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "200235a7e279d53c67fe1d024c9e23afeae43ded615f4263bce3a9aa36072529",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130020",
+      "record_group_key": "asm_4_choice_data|2130020",
+      "field_path": "choice_1",
+      "jp": "掛軸",
+      "source_sha256": "6b859d682d3746e7799cecaba5530c06448f6bf0dfd42a7fdbf4512c319bc267",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130020
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45a2aa48873624afc09c64c45cc430aa8aa8148f015867bbd4ee17d745d8d95a",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130020",
+      "record_group_key": "asm_4_choice_data|2130020",
+      "field_path": "choice_2",
+      "jp": "貝殻",
+      "source_sha256": "5ab3b0b1722b0c81b369f7f9e5743641a87c9eaeb3938fda507e9460f1c886e5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130020
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "494b06bf40265e8bf4b789d0205a3a6416ac2ded863e8f23486661d4f0f1b326",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130020",
+      "record_group_key": "asm_4_choice_data|2130020",
+      "field_path": "choice_3",
+      "jp": "金券",
+      "source_sha256": "7651b5918dc599c2815d71fad8c0cc8b88b4a0265eb603a690aed6526d5ceeb4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130020
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e747e1cef05f8a7cca0d90ca7dfe5f254870cd914b3f9c9c3d4596e936b3e374",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130020",
+      "record_group_key": "asm_4_choice_data|2130020",
+      "field_path": "choice_4",
+      "jp": "木刀",
+      "source_sha256": "32daffde81d5454bc6c0129bd0b64ee68c99d716a2326ec17737d736bc1f1bba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130020
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2242ed6573aecfe693dc57b056fd91a25e7713eeb3a2473f624eb6ada517e63e",
+      "source_table": "asm_data",
+      "record_key": "asm_id=2130020",
+      "record_group_key": "asm_data|2130020",
+      "field_path": "detail",
+      "jp": "次のうち、湯桶読みの熟語はどれ？",
+      "source_sha256": "85f47fde1c184790cc4c8ed4d72b3653fc88a1e0f67ecbbf78c2bb7d7b02386e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130020
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62bb343bc10045ebd4e36baaf2649a80837733b4087803e28543b0a1acf3452b",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130021",
+      "record_group_key": "asm_4_choice_data|2130021",
+      "field_path": "choice_1",
+      "jp": "羊頭苦肉",
+      "source_sha256": "d1cda13b77da61d464453fec8dfa0315dba7541de3cef420f5a8502b62ff7099",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130021
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d39cf83c5bdfa63222f67e5600a7de4ca443bd5ad15a190af1ffe8c30e78134",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130021",
+      "record_group_key": "asm_4_choice_data|2130021",
+      "field_path": "choice_2",
+      "jp": "器用貧乏",
+      "source_sha256": "d7f18c6927079106d3edf58deb799da309ade13797d18c702b15d894d8e43785",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130021
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9bf400ae9c371451e861705c8ee5d9965c8240ef3cb2d6cdf19deb9cb4abef6",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130021",
+      "record_group_key": "asm_4_choice_data|2130021",
+      "field_path": "choice_3",
+      "jp": "無芸大食",
+      "source_sha256": "4c226cefef6bd142691f846ee52d33d673715e567b40934e5fd24bb02d5e7a17",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130021
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c649925bd83d1d2a68f0d99cff0a36187a0e66d126e1c4c8b9a1ba4d03b647cf",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130021",
+      "record_group_key": "asm_4_choice_data|2130021",
+      "field_path": "choice_4",
+      "jp": "汚名返上",
+      "source_sha256": "807f40cced5744e4c9fbb5f3b757e985bc05be19edf395113697994f08c70094",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130021
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60e4955b8c38cc42c59a6b7fd70ab06b13427d870752d9139f9a1fe4bb99d0dd",
+      "source_table": "asm_data",
+      "record_key": "asm_id=2130022",
+      "record_group_key": "asm_data|2130022",
+      "field_path": "detail",
+      "jp": "次の漢字で、魚偏をつけると「かじか」と読むのはどれ？",
+      "source_sha256": "c23cd7e6a7c3ba7c50c38b27c828cd7b276c05c35972c647d8ef203207aea3e2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130022
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e795e2fd534fca25dfe3ff472dcef1e4937832fcd1a7f668fd891d10a960b1f3",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130023",
+      "record_group_key": "asm_4_choice_data|2130023",
+      "field_path": "choice_1",
+      "jp": "ハン",
+      "source_sha256": "ea76b26a3d5353e68c65f669931ea0410dc40e2cf05df38b611e7146f81bee62",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130023
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53e67c2f6061da31ee65c9fa8f218f0f04b42216400afab6f7dcb7ac10621756",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130023",
+      "record_group_key": "asm_4_choice_data|2130023",
+      "field_path": "choice_2",
+      "jp": "ホン",
+      "source_sha256": "cb709c685d925e604dabff88f0a9d28cc116ad3fc1f4cb5131eb49b1633c0b58",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130023
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2389f3e1ca2a2724ee3f73b0aa09eb33527c41db8262f562752e57e07b70ab0c",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130023",
+      "record_group_key": "asm_4_choice_data|2130023",
+      "field_path": "choice_3",
+      "jp": "チュウ",
+      "source_sha256": "bffb6fa8f05099d3ccd4a2d68fd9a8d9e9bdc42d4cfbe57f27ac82b5f3e801d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130023
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94c1d2263174a3a27970fe32ea766ce150d77750705b391dbc9b07393022f8ef",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130023",
+      "record_group_key": "asm_4_choice_data|2130023",
+      "field_path": "choice_4",
+      "jp": "タン",
+      "source_sha256": "486dd24150abada1e723e971374cc38f34b1d7ca3ed17fb876d9c97e4e07161e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130023
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b1b50b6178bf30711a66625a3b2bd179f8edf9ae541778bf11b350b01e7a1d5",
+      "source_table": "asm_data",
+      "record_key": "asm_id=2130023",
+      "record_group_key": "asm_data|2130023",
+      "field_path": "detail",
+      "jp": "訓読みで「ともなう」「なかば」「そる」この漢字に共通する音読みは何？",
+      "source_sha256": "d69143ecd8566286d7340fe8cc1a62471eaf0f922dfdac5032d272b3e4832732",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130023
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c0d887a1f12c5a122bf64d89f3473bc65e06003f9b06d1eac804b7f5a208721f",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130024",
+      "record_group_key": "asm_4_choice_data|2130024",
+      "field_path": "choice_2",
+      "jp": "イツ",
+      "source_sha256": "22953c19dca6a09a4a26a7031484e4e7f934c0f2bf9dd73d1f8b13231f4626ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130024
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a305d8e872c3d58c4cb4ee9639c3cee18fb19abe566d7a29475b3de1e190ddc",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130024",
+      "record_group_key": "asm_4_choice_data|2130024",
+      "field_path": "choice_3",
+      "jp": "サン",
+      "source_sha256": "d0b19367592cb6139b014739a4d23dd2a96c84d1ad1452fb86d422b5aba57cdb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130024
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0918d534d8f2a31936e0293347120916ef64ab47c01a47b4ef5f165c86985255",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130024",
+      "record_group_key": "asm_4_choice_data|2130024",
+      "field_path": "choice_4",
+      "jp": "コン",
+      "source_sha256": "1ee094b79173260d7e3ce532c8532858c9dd897c21e529068ae63f8a3f89dc4d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130024
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95d60dbd59462ceec7770625698b342a1c0e0becbd87d38dd5c22fd21c82f93f",
+      "source_table": "asm_data",
+      "record_key": "asm_id=2130024",
+      "record_group_key": "asm_data|2130024",
+      "field_path": "detail",
+      "jp": "訓読みで「たたえる」「なげく」「ひとえ」この漢字に共通する音読みは何？",
+      "source_sha256": "738f8aff3c29028822766ece5860782692abef2ad1e1dc1e40a3552ac2902e67",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130024
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2aa0f4ae4c327200a69d9ffd2e97319f315a277f2c0544844c87542f4dfcffd3",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130025",
+      "record_group_key": "asm_4_choice_data|2130025",
+      "field_path": "choice_1",
+      "jp": "シン",
+      "source_sha256": "fc7931c25e37b8b170dced5d7d48995dd0fb0a34946fbea7c5f3298dafcf5423",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130025
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5b253c4ecd91e025b5a4d088e567b8cb548b6e8ce450ec29de7c65c04d1d523a",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130025",
+      "record_group_key": "asm_4_choice_data|2130025",
+      "field_path": "choice_2",
+      "jp": "イン",
+      "source_sha256": "4ca44c01cf056732a8ef118612eb41cedbb973c1aae5e98a883cf4adf5fb4711",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130025
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c250a04af0617f0c2380b08af1d210a464776af5854456cc166f4ba9c25cef7",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130025",
+      "record_group_key": "asm_4_choice_data|2130025",
+      "field_path": "choice_3",
+      "jp": "キン",
+      "source_sha256": "3bd6482eed4ade2fe23d0d2afb0cb8e9fae8932c7bb177c23c600d89cd1496c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130025
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "06f8984614b45f3ce1683d742366189513b91e249be2013f71043574af78f1e2",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130025",
+      "record_group_key": "asm_4_choice_data|2130025",
+      "field_path": "choice_4",
+      "jp": "テン",
+      "source_sha256": "b5f32ec36bdfe3b59e345f8afc5ff659414145fb8b15651eb233b7b8406e9ad2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130025
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ee168c226026aee2fe250be5991e03956f54ddb6c912bcb482802e69670b89d",
+      "source_table": "asm_data",
+      "record_key": "asm_id=2130025",
+      "record_group_key": "asm_data|2130025",
+      "field_path": "detail",
+      "jp": "読みで「はり」「おみ」「くちびる」この漢字に共通する音読みは何？",
+      "source_sha256": "35f94cd3e462670def919b21d84962090a61bc46573451d5396c89f4d60e4a8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130025
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f480463fae5166cb3146cec4fbd738cfe077b07a734c1cf4f5901c22611e0be",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130026",
+      "record_group_key": "asm_4_choice_data|2130026",
+      "field_path": "choice_1",
+      "jp": "木乃伊",
+      "source_sha256": "c8590eeb8fae7364be886b31e4705655f254faec0fa0b2623a799ef36a1ea919",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130026
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e2eebe30495f62c1a9460f083ce8bc9cf23b2800492a1c37fc0a9e3a236b1f6a",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130026",
+      "record_group_key": "asm_4_choice_data|2130026",
+      "field_path": "choice_2",
+      "jp": "伊乃木",
+      "source_sha256": "0cdf2afdf9abc63c160e464344f442e63df85eeb6f7344de2947e1afa05c1437",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130026
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9e1ae1f7d62350dbc65c0d93454c1a82e092f29f06c24b498e2b4489d9afbd5",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130026",
+      "record_group_key": "asm_4_choice_data|2130026",
+      "field_path": "choice_3",
+      "jp": "木伊乃",
+      "source_sha256": "1e32d63e3048e04f9e52178a3559f6ce856f441b5fe2572a3e41301e5968207b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130026
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "111324704a2e80f63c40847ffc207f090e13e69ec1257d3ff8e9a42cc52edb87",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130026",
+      "record_group_key": "asm_4_choice_data|2130026",
+      "field_path": "choice_4",
+      "jp": "乃伊木",
+      "source_sha256": "8700085b84d81807f6a5d0d8f4a2fdc4219a749d9a0330268576e081ab557033",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130026
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61c10e0d6ad4e1c2a3163092e18e71516f3841c5e09919efcdf65cde0967ebbc",
+      "source_table": "asm_data",
+      "record_key": "asm_id=2130026",
+      "record_group_key": "asm_data|2130026",
+      "field_path": "detail",
+      "jp": "「ミイラ」を漢字で書くと正しいのはどれ？",
+      "source_sha256": "7a9ff79309f4c3fd04f0d881d506c822d02a0f1316799636041998a51ce18195",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130026
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6334675d8d41ffadff6ac34b281766f7708bff16f20cb2c89c9cc6be3b48ff7",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130027",
+      "record_group_key": "asm_4_choice_data|2130027",
+      "field_path": "choice_1",
+      "jp": "ぬるまゆ",
+      "source_sha256": "39955bfb55437c7dd93d6c875fb6f5c1a8bf2f32aad114f423f4cb8c0d022b40",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130027
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be8f83483476975c4514969893765c1ebd3a70ff1995822ee467931b67ce5872",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130027",
+      "record_group_key": "asm_4_choice_data|2130027",
+      "field_path": "choice_2",
+      "jp": "さらゆ",
+      "source_sha256": "6f2223def1d0ebcff2b15449b820ffa55598c785f9d474900f4016516e759b2f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130027
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e844e59e8fba4c660b58d499bc3120b13075752382401c59b090305da1ca66a4",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130027",
+      "record_group_key": "asm_4_choice_data|2130027",
+      "field_path": "choice_3",
+      "jp": "ちょうおんとう",
+      "source_sha256": "0e4bfaa905aaf7f73bd87fcf6a16b9788cfdf24cd94461bd85bc8fcb0ab5a4d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130027
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d864b68686e321a3f36e2ab2c0b66e22057f53462e4a40c2ff563b0c3a4baa3",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130027",
+      "record_group_key": "asm_4_choice_data|2130027",
+      "field_path": "choice_4",
+      "jp": "ねっとう",
+      "source_sha256": "d6b884bde51f63a0dde69033588b02dd47bf90ae61d8eea5c0315a53acfb14ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130027
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c15eda9dccf31e51d1cacd378f52b1cf486915b8b6f1fa6759a7800f8f29922d",
+      "source_table": "asm_data",
+      "record_key": "asm_id=2130027",
+      "record_group_key": "asm_data|2130027",
+      "field_path": "detail",
+      "jp": "「微温湯」、この熟語は何と読む？",
+      "source_sha256": "34683ed16310d4d2566e1a0d42183e55796c21bb1d6761ed1fd602a5f1b749c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130027
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "240a807a96dd44cfda4d208a6af3f25e8623b44b152e162bfd742a9426ce1606",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130028",
+      "record_group_key": "asm_4_choice_data|2130028",
+      "field_path": "choice_1",
+      "jp": "自鳴琴",
+      "source_sha256": "f59e72a2fd6ad8db898b9045364dc25eb72d694b7987d69c0b6f2a2bdddf34e5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130028
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "820aae500c398bb6782a3b588b081d5925271f1c34226bc16aef82e23d7acd2b",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130028",
+      "record_group_key": "asm_4_choice_data|2130028",
+      "field_path": "choice_2",
+      "jp": "手風琴",
+      "source_sha256": "236e2ba8e06805014a0a939a24de01b559b22410aa56dacd991c2c0a7d8240f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130028
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d12db9e59bb71a0f29214491018998f897b475f38dd9be97601aea721f9718e7",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130028",
+      "record_group_key": "asm_4_choice_data|2130028",
+      "field_path": "choice_3",
+      "jp": "口風琴",
+      "source_sha256": "f9b3cabb2e6a36a888fec93d377878f9adb369172dd7a44db2be896482091d1d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130028
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ab0350ae14b412058707d6e139443a3db66edfa443b4cbe9983f85238b12759",
+      "source_table": "asm_4_choice_data",
+      "record_key": "asm_id=2130028",
+      "record_group_key": "asm_4_choice_data|2130028",
+      "field_path": "choice_4",
+      "jp": "鉄琴",
+      "source_sha256": "e866c6ab6a5ef8c82cb6c36dfcceefbb64c396949e0f5dd1ddff66f132d6f7e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 2130028
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

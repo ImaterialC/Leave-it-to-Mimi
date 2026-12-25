@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Chika_(Ceremonial)_134401_p01_g0003_42f43ea45769",
+  "generation_id": "g0003",
+  "binding_sha256": "42f43ea45769eab0f468ddcfc7e99d7eb70767ea06e6d86519c57f365c51f7bf",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 134401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8bcc7e9f9c8b07b140fe8d8856c651d696851efae951df4ce301ecd85e404626",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1344001",
+      "record_group_key": "skill_data|skill_id=1344001",
+      "field_path": "name",
+      "jp": "エメラルドシンフォニー",
+      "source_sha256": "1eeebde1f55f9f9f5b0a88d6fd1dcb371d00a1b105e1dd74ce716cee245a312b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1344001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "チカ（儀装束）",
+        "unit_name_en": "Chika (Ceremonial)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bff9e3ee6167f680400d0125bf0af3d05fa5c2a13ff6d48a4675ee2655a81ca6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1344001",
+      "record_group_key": "skill_data|skill_id=1344001",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップさせる。自分と最も近くの味方の魔法攻撃力と魔法クリティカルを特大アップ、魔法クリティカルダメージを小アップさせ、敵全体に魔法大ダメージを与え、味方全体のＨＰを小回復させる。",
+      "source_sha256": "24f14c166beb87954724c783701bf152edc9a7d0a575681b5b2c1566e713dc6b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1344001,
+        "name": "エメラルドシンフォニー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "チカ（儀装束）",
+        "unit_name_en": "Chika (Ceremonial)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b4075a133639335bae5994b2d7da917467f0fd66f6c7baf532925a8ff75c61d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1344002",
+      "record_group_key": "skill_data|skill_id=1344002",
+      "field_path": "name",
+      "jp": "サンクトゥスコーラス",
+      "source_sha256": "5baceb01415853a3178117ed470c1c8579eb29cde24a828aee838208275332e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1344002,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "チカ（儀装束）",
+        "unit_name_en": "Chika (Ceremonial)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f8667c28f9c773fb6811d187bf2c9fd46f945b6d1041170fee003bd3254fa4c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1344002",
+      "record_group_key": "skill_data|skill_id=1344002",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップさせ、物理無効バリアを展開する。自分と最も近くの味方の魔法攻撃力を特大アップさせ、ＴＰを中回復させる。",
+      "source_sha256": "a948111a8a44c9846865e4cc954f728e78fd4b2218a65b71821d098682d686da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1344002,
+        "name": "サンクトゥスコーラス",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "チカ（儀装束）",
+        "unit_name_en": "Chika (Ceremonial)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d7024b5e35763791971a42b98ac58ae2a158c712e2ca5aa618da691c0bcbf89",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1344003",
+      "record_group_key": "skill_data|skill_id=1344003",
+      "field_path": "name",
+      "jp": "シルフェンカンタービレ",
+      "source_sha256": "ace0066f91f07cac7611326c48fb667a66a83edb2eeca5077efdc3e445936d89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1344003,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "チカ（儀装束）",
+        "unit_name_en": "Chika (Ceremonial)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87e3f9f482884b683359001f05f05c46464d937e0fe1314f7a3cfb3c3736f2fc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1344003",
+      "record_group_key": "skill_data|skill_id=1344003",
+      "field_path": "description",
+      "jp": "味方全体の物理防御力を大アップさせる。自分と最も近くの味方の魔法攻撃力と魔法クリティカルを特大アップ、魔法クリティカルダメージを小アップ、ＴＰ上昇を小アップさせる。",
+      "source_sha256": "e2cd4d6fc59d6c7a0d78e08f67cb95f6a24399bfc13da59f006a5ef123626a48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1344003,
+        "name": "シルフェンカンタービレ",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "チカ（儀装束）",
+        "unit_name_en": "Chika (Ceremonial)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ab0f09f03fa287b4943dbd023bddc4463294c33fb7f302a9b5bc737dbb93dc5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1344012",
+      "record_group_key": "skill_data|skill_id=1344012",
+      "field_path": "name",
+      "jp": "サンクトゥスコーラス+",
+      "source_sha256": "03277439314add0ce9d070ce94eb8be07c7fbe45552f34ee82461eb2bcff9373",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1344012,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "チカ（儀装束）",
+        "unit_name_en": "Chika (Ceremonial)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f67d015f20095334ff059b6849554a9571566a4d83e7e08a36c89fbdedb2b630",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1344012",
+      "record_group_key": "skill_data|skill_id=1344012",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップさせ、物理無効バリアを展開する。自分と最も近くの味方の魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップさせ、ＴＰを中回復させる。",
+      "source_sha256": "49715a85fec3d7333b206cfddfb59315fd4e5a7d00d145a37c06b1bd6c8482e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1344012,
+        "name": "サンクトゥスコーラス+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "チカ（儀装束）",
+        "unit_name_en": "Chika (Ceremonial)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e3cb2da680057271f06130905baf3d16d1b8633835f5fcd466b03a9de6f7bae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1344501",
+      "record_group_key": "skill_data|skill_id=1344501",
+      "field_path": "name",
+      "jp": "フェアリーズディーヴァ",
+      "source_sha256": "8226c2b9ea6e03c2a4fd40f148759585e3dc9c4ac7a9c0837ac35c9dd625d5c8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1344501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "チカ（儀装束）",
+        "unit_name_en": "Chika (Ceremonial)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf7dac53d8650df15dff1bc26e435a90652bce111615ba44b223cd6ef2dd8fb6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1344511",
+      "record_group_key": "skill_data|skill_id=1344511",
+      "field_path": "name",
+      "jp": "フェアリーズディーヴァ+",
+      "source_sha256": "c36e51a1f08f1909519425fdd5ad9d106fc370def906e7da69336018fb659d14",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1344511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "チカ（儀装束）",
+        "unit_name_en": "Chika (Ceremonial)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

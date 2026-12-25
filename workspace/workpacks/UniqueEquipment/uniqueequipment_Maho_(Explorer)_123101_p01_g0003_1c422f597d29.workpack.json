@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Maho_(Explorer)_123101_p01_g0003_1c422f597d29",
+  "generation_id": "g0003",
+  "binding_sha256": "1c422f597d292458d0dfdb3982b8da92e10ea2d6c448cd4b1fe6688cbcccc539",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 123101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "0074eb1314927dd6f7cd2bb76411c9ed163fde29e13429529f1839bf3cd70ef6",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132311",
+      "record_group_key": "unique_equipment_data|equipment_id=132311",
+      "field_path": "equipment_name",
+      "jp": "マホマホトラベラースーツ",
+      "source_sha256": "3bdee5872dde4b1d37a3b0b96fd46344c0eadb29e6caaa8ab400d77d1202cd45",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132311,
+        "unit_name_jp": "マホ（エクスプローラー）",
+        "unit_name_en": "Maho (Explorer)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22c5d7fe634bc4c7abe7a198b2cee93c725f43d5206cdc8b980812998b812479",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132311",
+      "record_group_key": "unique_equipment_data|equipment_id=132311",
+      "field_path": "description",
+      "jp": "冒険に備え、マホが救護院の広間で\n夜なべして作った服。各部に様々な\n工夫が施されており、未知の冒険へ\nのやる気と期待を高めてくれる。",
+      "source_sha256": "e81794a6ade6f1f4158911d53c8c27284bb952d519b8196d1fe7bca8f5593782",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132311,
+        "equipment_name": "マホマホトラベラースーツ",
+        "unit_name_jp": "マホ（エクスプローラー）",
+        "unit_name_en": "Maho (Explorer)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

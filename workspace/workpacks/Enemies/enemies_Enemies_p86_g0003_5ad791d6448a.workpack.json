@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p86_g0003_5ad791d6448a",
+  "generation_id": "g0003",
+  "binding_sha256": "5ad791d6448a184d399b697eb36a949abd5c2b9daa292e92a34f73c8e88a7d03",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "e105d2d4afacb970f8e521cac2b41b166f60d106079e8088804d917e2432bb49",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502008211",
+      "record_group_key": "enemy_m_parts|502008211",
+      "field_path": "name",
+      "jp": "ゴブリンライダー SPダンジョン2段階目",
+      "source_sha256": "1301e70455dcec246dd90bd7af7b6da2ba22fad7ee80b98ed15c4eb6c2c1024f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502008211
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d885efae7a86191385a1b91328e0750a8e6a2a5d9566129d6c3b50cfb87383b3",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502008214",
+      "record_group_key": "enemy_m_parts|502008214",
+      "field_path": "name",
+      "jp": "ライデン SPダンジョン2段階目",
+      "source_sha256": "ca635c198ec1a54472c61a53fa02fe5c086b7a89d1bd6449102d22f4ca542bfe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502008214
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35033ddc409567b4f2fa9f975240b299c7be4e5d19d4f630396cec999c7fae0e",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502008311",
+      "record_group_key": "enemy_m_parts|502008311",
+      "field_path": "name",
+      "jp": "ゴブリンライダー SPダンジョン3段階目",
+      "source_sha256": "2a3ffeb8488df3c2ddd87d226f50434ed36dd3a7f181e442da6ac362916769bc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502008311
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "75d3544a34761ac02bffcc150dcdcf80e8ec3ddfad93e4e65dad391094811f59",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502008314",
+      "record_group_key": "enemy_m_parts|502008314",
+      "field_path": "name",
+      "jp": "ライデン SPダンジョン3段階目",
+      "source_sha256": "2a1049a70e85801efb7081ffa3b7c56b0edbd04fb51e057da7ecb1d23a67512c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502008314
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3516ced8b702a98a34a2cd2a09fa0faf71d98e98fb0a12a6c977da54e7adb327",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502008411",
+      "record_group_key": "enemy_m_parts|502008411",
+      "field_path": "name",
+      "jp": "ゴブリンライダー SPダンジョン4段階目",
+      "source_sha256": "102f01ccf018591f4f7459aa0915f14fc4a4870c9cbd29e656bc39807aedfee5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502008411
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "667b500e5b173963eb2a8141e07e32d9aab1dfdef7c6ccc0751c50311217ffe3",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502008414",
+      "record_group_key": "enemy_m_parts|502008414",
+      "field_path": "name",
+      "jp": "ライデン SPダンジョン4段階目",
+      "source_sha256": "57a934773907031d46552df54a1bd3c032f8a0aa6117f9c2be64c63ad004de70",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502008414
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0af7f6023e71799f3abe6edd4923fc6cf305195041cc3b8ec4b0c29eff9b7a56",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502008511",
+      "record_group_key": "enemy_m_parts|502008511",
+      "field_path": "name",
+      "jp": "ゴブリンライダー SPダンジョン5段階目",
+      "source_sha256": "40935b12e09c9535a2ea3d5d702d4f5bd6d80ac4545a79a424f6d7e11fc3fdc2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502008511
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "137b051b172bcbb80871b90eb27b9764711ed688d851c9cf0549bf34375f26a5",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502008514",
+      "record_group_key": "enemy_m_parts|502008514",
+      "field_path": "name",
+      "jp": "ライデン SPダンジョン5段階目",
+      "source_sha256": "932365577c6966db7403a98435b40f204196a84b4cb8f5e21d3e7fdc2a9c2b53",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502008514
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a8ef27cd58c62c2af358d896e0ab6ee57675683530c28e79f1d91c91778df6a",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502010111",
+      "record_group_key": "enemy_m_parts|502010111",
+      "field_path": "name",
+      "jp": "SPダンジョンフロストハウンド 1段階目",
+      "source_sha256": "eee8b96b8e7459473e4e15e63bfaa7e9d60b253651e43788d064b38027e6a010",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502010111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3517475630728f811b48cf4d0d3c0c521467ba7e5b69531c7488701f362d276a",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502010211",
+      "record_group_key": "enemy_m_parts|502010211",
+      "field_path": "name",
+      "jp": "SPダンジョンフロストハウンド 2段階目",
+      "source_sha256": "b128d8a904d361172597c1252e5a4d36a549f93fd1127c91e1b964ba0755b257",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502010211
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "baa3e1b97ec6979f56a2b6f1d88d65a8f64f7556632fec88bd09abebb7be906d",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502010311",
+      "record_group_key": "enemy_m_parts|502010311",
+      "field_path": "name",
+      "jp": "SPダンジョンフロストハウンド 3段階目",
+      "source_sha256": "f2b0aba2f4bbf99489d42814b5fd9bbd778c2322d341903462325853cd8e9b4a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502010311
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41e917bd720b58c64290bd1dd260e02f854d31f6de6bf5c198d40894dd598699",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502010411",
+      "record_group_key": "enemy_m_parts|502010411",
+      "field_path": "name",
+      "jp": "SPダンジョンフロストハウンド 4段階目",
+      "source_sha256": "28f1cc8ec0189b2e4a396338b28f63f4872116fa7e288a09310a27c06f08745c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502010411
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6c0b5325e4d401c263d6f3561274199fc6d4a8c681825b2d276cfe842c4ed4f",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502010511",
+      "record_group_key": "enemy_m_parts|502010511",
+      "field_path": "name",
+      "jp": "SPダンジョンフロストハウンド 5段階目",
+      "source_sha256": "642122ba856422708dd683543d4f07c3a3d87b2143a6ab0fae4c9b3cacbcfa60",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502010511
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e484323094a92bad944d52b4ec30bff984f68131551c1cbc00282b601a2980ec",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=502011108",
+      "record_group_key": "enemy_parameter|502011108",
+      "field_path": "name_jp",
+      "jp": "オクタスキッド",
+      "source_sha256": "b77d528d66a595b27b0c30a94edd92e5c469052eb016a6de036cd329b32a8f07",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502011108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c6932829ee624c621325db74a369a734c9b41bcf11dfa05efd2e89b34d7eb10",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502011113",
+      "record_group_key": "enemy_m_parts|502011113",
+      "field_path": "name",
+      "jp": "SPティタノタートル 1段階目",
+      "source_sha256": "33226bc2bd3ac1f4a52b43f9e7c5b54bd323737a6a18fff18bdeb1dd1902868d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502011113
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87b300a46402314043ebb361d09bd8f6f8a9d796d5f890cf086cf24ef65c454f",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502011213",
+      "record_group_key": "enemy_m_parts|502011213",
+      "field_path": "name",
+      "jp": "SPティタノタートル 2段階目",
+      "source_sha256": "d9f3dfd6fbe2e034fedffa6c9d74197bbb136eda6096fe3cc6992dda01c2d193",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502011213
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d2b0ca5a34a6a152a1adec48b58c5e9047af846970537ded8f4159e32297fd7",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502011313",
+      "record_group_key": "enemy_m_parts|502011313",
+      "field_path": "name",
+      "jp": "SPティタノタートル 3段階目",
+      "source_sha256": "570bbecb50673735dbb8c68a68b78f41df4aeed31f5b6f7e5a0bbaebd51a9d2f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502011313
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d4e3bba72ae8e2a411c752697b5a958e388f7eace52503d5b38c34b29c05ceb",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502011413",
+      "record_group_key": "enemy_m_parts|502011413",
+      "field_path": "name",
+      "jp": "SPティタノタートル 4段階目",
+      "source_sha256": "e45b1f7a39e0da1831d8fe167caa2eafaeddf5ab92f97691f7b0bc6b4c1cbfdb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502011413
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "962bc4f0a38eddd26fb4937e214d037f99815ee88211cff4efcde8908f44c639",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502011513",
+      "record_group_key": "enemy_m_parts|502011513",
+      "field_path": "name",
+      "jp": "SPティタノタートル 5段階目",
+      "source_sha256": "13a547dcb0494f046777f8c40a049c1ab607bb03345edeb292843be570e189f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502011513
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae83b2001a7bfc98a969654df46659faeadc05260f1c05b8e3545fe4cda5b520",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502012113",
+      "record_group_key": "enemy_m_parts|502012113",
+      "field_path": "name",
+      "jp": "SPオブシダンワイバーン 1段階目",
+      "source_sha256": "fa4b6fcbb65e1975c281cc7a73f9f160f52df904d59f9660294558dd444b318d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502012113
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94882fd3df5cc23845b9fcf3ad4539f877526b80dde5ae5b3ed1cf72a9a55094",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502012213",
+      "record_group_key": "enemy_m_parts|502012213",
+      "field_path": "name",
+      "jp": "SPオブシダンワイバーン 2段階目",
+      "source_sha256": "f993f891e1723adea2417036ccf9b23771ed7addea4b1766a1ed47dcb5226863",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502012213
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "901b21ef8b0e5c953afcfed5fa2421b5a0d7701b38f966f0e9e02ccc17fd0dd4",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502012313",
+      "record_group_key": "enemy_m_parts|502012313",
+      "field_path": "name",
+      "jp": "SPオブシダンワイバーン 3段階目",
+      "source_sha256": "c2d74e99d37fb6b5f859085cce2f28ae979ac2ab9b8b1da8361043f2565c2a5b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502012313
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76f99525a8e06de8765c94b54f27bc4af9e1528243eaae559af653507183ae22",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502012413",
+      "record_group_key": "enemy_m_parts|502012413",
+      "field_path": "name",
+      "jp": "SPオブシダンワイバーン 4段階目",
+      "source_sha256": "f9c337a5db55497f240b7284a502fbab205e3a90978a69bb0aecd41f50c99858",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502012413
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5b3cd5d1470be74ec18eb50327608d7a45675a513a9d634ecf734bb482c78c89",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502012513",
+      "record_group_key": "enemy_m_parts|502012513",
+      "field_path": "name",
+      "jp": "SPオブシダンワイバーン 5段階目",
+      "source_sha256": "eb6aaf96c4cf5b4ed625effac7b3cdaca79c4d9a6112672c980e832f07d159cc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502012513
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "367f90e57ba261b6f978d7bb1ae410e789f47c6517ebe02b2c1a1fab780c9575",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502013111",
+      "record_group_key": "enemy_m_parts|502013111",
+      "field_path": "name",
+      "jp": "SPタフガイスト 1段階目",
+      "source_sha256": "895d7561ae7b0937f86c67658176a42eafae7b2eb4b69329acf95b7299690136",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502013111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d8d5c3dbea6f6c9d7edbf3ff3e13c57f69c6084ee1fb3563572036db20f77ce8",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502013211",
+      "record_group_key": "enemy_m_parts|502013211",
+      "field_path": "name",
+      "jp": "SPタフガイスト 2段階目",
+      "source_sha256": "2f50135e986dfc3c15a59fe68e0c797f2cdfec356ddd7eba6aa818b2345b4657",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502013211
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e2d5eee0da913554a27e5bf33d4b0cec74b8239e9639817af47c083f23de23f",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502013311",
+      "record_group_key": "enemy_m_parts|502013311",
+      "field_path": "name",
+      "jp": "SPタフガイスト 3段階目",
+      "source_sha256": "21e2a79dc3896ba34103caa80c05bdaae9cbdcba055e64ef7917cd5034816f19",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502013311
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96e089053c7f12fb8053104e319477b0382b26d2b8d292e6002aa6beae7c6328",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502013411",
+      "record_group_key": "enemy_m_parts|502013411",
+      "field_path": "name",
+      "jp": "SPタフガイスト 4段階目",
+      "source_sha256": "c6bed72156a1562cfa43677751203e956cac40d3828e99a49f01751c7ca3fa58",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502013411
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a2d52918e307f7ddad1b05e1955ea6648a901d09b85860d96b7e611fe246263f",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502013511",
+      "record_group_key": "enemy_m_parts|502013511",
+      "field_path": "name",
+      "jp": "SPタフガイスト 5段階目",
+      "source_sha256": "051144d418ac828771331c929e5cafd54997fb27fa096a4f6ea7a8f0f2e5d444",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502013511
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "121b47bfc258934411c0c09b59a865f5663636225f63971ca83248ea395fed57",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502014113",
+      "record_group_key": "enemy_m_parts|502014113",
+      "field_path": "name",
+      "jp": "SPソードコブラ 1段階目",
+      "source_sha256": "7eceb225782900a34d98ba03694f7f1b87581e8a1056c4c7f38467d2e6683eff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502014113
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab88279cc47de9fa2e3fb0b985b85a0506d49d0b6ba69fc23f51c53977e0b630",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502014213",
+      "record_group_key": "enemy_m_parts|502014213",
+      "field_path": "name",
+      "jp": "SPソードコブラ 2段階目",
+      "source_sha256": "5c3ca0f861b77a19fed30b8e582906fd8d0728a4dac48bbb646752b839dfcf0e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502014213
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d7de4fd788a07c2a13db3123e5c091449a5b3e21573cf8ad72b143e717dc7d2",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502014313",
+      "record_group_key": "enemy_m_parts|502014313",
+      "field_path": "name",
+      "jp": "SPソードコブラ 3段階目",
+      "source_sha256": "7a08e3225c45dae3a5c2d43f6a8eb1af6e738d7e5b7a8b4e5531440d2d2a3ef7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502014313
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24fa2a03319ac461b94c0ced06b4defa553b71beb68d8bc406756471ce57103d",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502014413",
+      "record_group_key": "enemy_m_parts|502014413",
+      "field_path": "name",
+      "jp": "SPソードコブラ 4段階目",
+      "source_sha256": "63ef5682afb50652a03c8a2477cadc72c9c7695c23839bd74babf6aff4e6c66a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502014413
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "838d4d323f739f914019144b0858f383c391ad1427a0c37fa9bbf0b541a6a6a7",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502014513",
+      "record_group_key": "enemy_m_parts|502014513",
+      "field_path": "name",
+      "jp": "SPソードコブラ 5段階目",
+      "source_sha256": "257d19ada13715f5f835e9510eb9af23fefbad957050af967cdb46e2b169e076",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502014513
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2452dc20052f3e04a15127ef24993136f287edea1c46ab736c315fa0e32e9df",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502015121",
+      "record_group_key": "enemy_m_parts|502015121",
+      "field_path": "name",
+      "jp": "SP黒月の守護像",
+      "source_sha256": "9e1a412f0a9542db2898b5729437d04e7bcea7e7dd4e05f040be2a628b0be826",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502015121
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a96ef42fca0b89d6c0be261d427c350f4c70cbb77500355f485578c609f38d7c",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=502015125",
+      "record_group_key": "enemy_m_parts|502015125",
+      "field_path": "name",
+      "jp": "SP白陽の守護像",
+      "source_sha256": "9cda7533ec7486d72adfa6b323224faf464f91db86a4c9867476aced62ade481",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502015125
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af7547c528409a38117b9561d71e4bf599a38873f15eaf6efdbe5fc9e717f725",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=502016103",
+      "record_group_key": "enemy_comment_override|502016103",
+      "field_path": "comment",
+      "jp": "【物理】ルナの魔力で目覚めた、巨腕の改造人間。\n小型リアクターの最大出力は自身が感電するほど。\n\n【ユニオンバースト】\n・前から敵３体に物理ダメージ\n・前から敵２体に麻痺（必中）\n・自身にステータスアップ解除\n・自身に物理／魔法防御力ダウン\n【スキル１】\n・敵全体に魔法ダメージ\n・自身に物理攻撃力アップ\n【スキル２】\n・味方全体に行動速度アップ\n【スキル３】\n・前から敵２体に物理ダメージ\n【ＨＰ40％未満時発動】\n・自身に行動速度アップ\n・自身に物理攻撃力アップ",
+      "source_sha256": "cfa2d8ebb07feff5af94ee084935f60c2152d7cbe8edb312c68d68fee664d72d",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502016103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4377b921cdbe472d3d9578d97fe832a7f809050b8cbe139604caf6861b4f981",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=502016108",
+      "record_group_key": "enemy_comment_override|502016108",
+      "field_path": "comment",
+      "jp": "【物理】ルナの塔の魔力で暴走する、古代兵器。\n古き守護の力は、呪いを振りまく大禍と化した。\n\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・自身に物理／魔法防御力ダウン\n【スキル１】\n・前から敵１体と周囲に物理ダメージ\n・前から敵１体と周囲に物理防御力ダウン\n・前から敵１体と周囲にスタン\n【スキル２】\n・敵全体に物理ダメージ\n・敵全体に呪い\n・対象のＨＰが40％未満：呪いのダメージ上昇\n【ＨＰ60％未満時発動】\n・自身に行動速度アップ\n・自身に物理攻撃力アップ\n・行動パターン変化",
+      "source_sha256": "4fb19b542108e4764c33486fa8197a8d4065a15a8945beba177d64fb7a6fcd6f",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502016108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d93b059db57d6a989ff39409238081c50036ec4912cdd16ddfa09b6b6673e56",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=502016111",
+      "record_group_key": "enemy_comment_override|502016111",
+      "field_path": "comment",
+      "jp": "【物理】無数の残骸で再構築された巨大ゴーレム。\n巨岩の腕を振り下ろし、地盤ごと敵を粉砕する。\n\n【特殊効果】\n・自身にダメージ減衰\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・自身がバリア状態：ダメージアップ\n【スキル１】\n・自身に物理無効バリア\n・自身に魔法無効バリア\n【通常攻撃】\n・前から敵２体に物理ダメージ",
+      "source_sha256": "b52387dbe8af9919cff4f8123dd6f8658cea8e32bb9b80614d7ec7721bf0ff93",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502016111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b74c85c75fbbde892d35e762079a7bbc2c857b17a73c18c07a9ab4e8f0a1c22f",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=502016113",
+      "record_group_key": "enemy_comment_override|502016113",
+      "field_path": "comment",
+      "jp": "【魔法】魔力の雨が集まり形を成した冷酷な水霊。\n吹き荒れる暴雨は、無慈悲に冒険者を飲み込む。\n\n【特殊効果】\n・飛行効果無視\n・自身にダメージ減衰\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体にスタン（必中）\n・前方範囲ＨＰ70％未満：ノックバック（必中）\n・後方範囲ＨＰ70％未満：引き寄せ（必中）\n【スキル１】\n・後ろから敵１体に魔法ダメージ（挑発無視）\n・後ろから敵１体を引き寄せる（挑発無視・必中）\n・後ろから敵１体に行動速度ダウン（挑発無視・\n　必中）\n【通常攻撃】\n・前から１番目の敵と周囲に魔法ダメージ\n・前から１番目の敵と周囲に物理／魔法攻撃力ダ\n　ウン（必中）",
+      "source_sha256": "78116c78dc685f383425156d19d7512cf7250eda1e1aa50763d5346379d09a6e",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502016113
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57bdb1315172c74d023ff98d35eda7407c37dab855efca95cc9a2adaa86479ee",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=502017103",
+      "record_group_key": "enemy_comment_override|502017103",
+      "field_path": "comment",
+      "jp": "【物理】ルナの魔力欲しさに現れた異界の魔物。\n魔眼と従えた兵で、ルナの塔の征服を目論む。\n\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に魔法防御力ダウン（必中）\n【スキル１】\n・ランダムな敵１体に魔法ダメージ×６回\n【スキル２】\n・敵全体に魔法ダメージ\n・後ろから３番目の敵に魔法ダメージ\n・後ろから３番目の敵に束縛（必中）\n【ＨＰ80％以下時発動】\n・自身に魔法攻撃力アップ\n・行動パターン変化",
+      "source_sha256": "8b5b5fee68ede22bed7955fd2918e69bc44b2dc1786e23384a4bbf89c3286216",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502017103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50213455493f178dfed453b41269b28443a1db3cd61812f3bbdd226cf345f82b",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=502017108",
+      "record_group_key": "enemy_comment_override|502017108",
+      "field_path": "comment",
+      "jp": "【物理】ルナの魔力の結晶でその身を覆う巨大\nゴーレム。身に纏う結晶は堅牢な盾であり、全\nてを穿つ矛となる。\n\n【特殊効果】\n・継続ダメージ状態になった時：自身に行動速度\n　ダウン\n【ユニオンバースト】\n・自身にステータスダウン解除\n・自身に物理／魔法防御力アップ\n・自身以外の味方全体に物理／魔法防御力アップ\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体にスタン\n【スキル２】\n・前方範囲に物理ダメージ\n・自身にＴＰ回復\n・味方全体に物理／魔法攻撃力アップ\n【ＨＰ40％以下時発動】\n・自身に物理攻撃力アップ\n・自身に行動速度アップ\n・行動パターン変化",
+      "source_sha256": "599c328caccd45fe4ea9f64c2fc0cbf46c20a597c06701e595c2aba5924d7a4f",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502017108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "535b12b4cdfe0ee96e340e6220ffcd37c7674b28246745414815d55327feacb0",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=502017111",
+      "record_group_key": "enemy_comment_override|502017111",
+      "field_path": "comment",
+      "jp": "【物理】人竜一体となって戦うゴブリン騎手。\n敏速に空を駆け巡り、地上の敵に襲いかかる。\n\n【特殊効果】\n・自身にダメージ減衰\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・後ろから敵３体に物理ダメージ\n・後ろから敵３体にスタン（必中）\n【スキル１】\n・後ろから敵２体に物理ダメージ\n・後ろから敵２体に物理防御力ダウン（必中）\n・後ろから敵２体にＴＰダウン（必中）\n・後ろから敵２体にＴＰ上昇ダウン（必中）\n【通常攻撃】\n・後ろから敵１体に物理ダメージ（挑発無視）",
+      "source_sha256": "5aa6d8142d2b932f53d005834024f4a762550ebc342710b20459a7d9d145effc",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502017111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c845c4df0ed2cca14ad7214338900d71892a87cb93285a3478869cf1afc089d",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=502017115",
+      "record_group_key": "enemy_comment_override|502017115",
+      "field_path": "comment",
+      "jp": "【魔法】巨大に変異したバジリスクの亜種。異相\nの巨体を羽ばたかせ、獲物を絶望に突き落とす。\n\n【特殊効果】\n・飛行効果無視\n・自身にダメージ減衰\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・敵全体に魔法ダメージ\n・敵全体に石化\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に石化\n・敵全体に物理／魔法クリダメダウン（必中）\n【スキル２】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "ab87fea3f02912455889962542160b1cb28be206aa5be0adb0c45300f6696b90",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 502017115
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c83ad78231b94c645e87f689a297b7314555e0f2feffcfaa3663ec6614bcd8d5",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=550101999",
+      "record_group_key": "enemy_parameter|550101999",
+      "field_path": "name_jp",
+      "jp": "リッチゴーレム",
+      "source_sha256": "f89496842c64333923bce0a879ebf658c5e718a2de00f06065904dfa574027dc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 550101999
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f914f02dc555179188ca9977deeab2b3f30903fefbdb04b64f0146b6c0e3385",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=550103114",
+      "record_group_key": "enemy_m_parts|550103114",
+      "field_path": "name",
+      "jp": "オブシダンワイバーン 1段階目（次元断層）",
+      "source_sha256": "be0777d4c8814b351c7aca7898f5ec743b12b964068b867591b96247a293cf26",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 550103114
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "790cac5d05bff599a0e27d6958cf6f820a001e1ed4d223ebacb8e4399ccde693",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=550103216",
+      "record_group_key": "enemy_m_parts|550103216",
+      "field_path": "name",
+      "jp": "オブシダンワイバーン 2段階目（次元断層）",
+      "source_sha256": "f3aab007dbe3e6599107d9f70ec42d43c221f60e21541768f6dd8e36f30abd8c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 550103216
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c562cd2bf903a3ddf21d7490b32222414e6d297aebf74b3d969fefb4a39ae393",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=550103317",
+      "record_group_key": "enemy_m_parts|550103317",
+      "field_path": "name",
+      "jp": "オブシダンワイバーン 3段階目（次元断層）",
+      "source_sha256": "a7c643eb2884e93bc2daa8f342a8102982ba195996318aa4fb3eeffd7cb4afb5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 550103317
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec09653ba1a4a8bdce775e9682a626f43894ebbea925f68e2a0e9454ab5d9a91",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=550103417",
+      "record_group_key": "enemy_m_parts|550103417",
+      "field_path": "name",
+      "jp": "オブシダンワイバーン 4段階目（次元断層）",
+      "source_sha256": "8d938af38aadfd1741199c9dc5f44b97f5dfb5f27dd292c1a3d39916d6674373",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 550103417
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "900348a722e95463adfb6818603939a5fabbce3b0bfe6b39f6b4d891fa7fbf71",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=550103517",
+      "record_group_key": "enemy_m_parts|550103517",
+      "field_path": "name",
+      "jp": "オブシダンワイバーン 5段階目（次元断層）",
+      "source_sha256": "390d203a10acfadadfc6b137d1392c687082809d1ba3aab1cb6d988fff354128",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 550103517
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,908 @@
+{
+  "schema_version": 4,
+  "workpack_id": "missions_Missions_p03_g0003_d13418cd0629",
+  "generation_id": "g0003",
+  "binding_sha256": "d13418cd0629316d7d4635194d9489d9ac3fd268b2f97f95a8d755f52e269bee",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Missions",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "4353dd36f048e204eaa35d05c962b7c6998b9e4ab6a0df980c49a3c33d5118ab",
+      "source_table": "emblem_condition_description",
+      "record_key": "emblem_id=11001359",
+      "record_group_key": "emblem_condition_description|11001359",
+      "field_path": "condition_description",
+      "jp": "ニノン、オーオクを作るのコンテンツを全て閲覧する",
+      "source_sha256": "a05b0ba317b67a7afddf1305271326cf3b62c20fc49b5a849e9a055b57d2f333",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "emblem_id": 11001359
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a1d4e9181642b7266d963db17a1512ed47cf56cdc5cf5821890f43e8a328b63",
+      "source_table": "emblem_condition_description",
+      "record_key": "emblem_id=11001361",
+      "record_group_key": "emblem_condition_description|11001361",
+      "field_path": "condition_description",
+      "jp": "複製世界メモリーズのコンテンツを全て閲覧する",
+      "source_sha256": "e8f4246bf92913f0536b52757ae6a23eb34cff27fd068b4b5b8b6b15c8730d0b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "emblem_id": 11001361
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff33f56b19880a370d9da4f6fdf5ac2403791d9104c4dd0709ba445fd379edbf",
+      "source_table": "emblem_condition_description",
+      "record_key": "emblem_id=11001368",
+      "record_group_key": "emblem_condition_description|11001368",
+      "field_path": "condition_description",
+      "jp": "福弾ける出張ビストロのコンテンツを全て閲覧する",
+      "source_sha256": "21620063d4986179fd260640abe8376f18480345bf32aa36434d3b99d6f870ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "emblem_id": 11001368
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "334e53d440f5a8ab31fae135f881e443b43eb6e9cc766dbe8126b483f5734110",
+      "source_table": "daily_mission_data",
+      "record_key": "daily_mission_id=11003003",
+      "record_group_key": "daily_mission_data|11003003",
+      "field_path": "description",
+      "jp": "メイン・4部メイン・イベント・サイドのH・VHを合計3回クリアしよう",
+      "source_sha256": "a0849ee4d85242055cb2cd85f847911f08b7d9befc0c50659bc738cf4373010d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "daily_mission_id": 11003003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d3379ee9ce09a6959612cb90694f871672bd1608cc5f8ef277f45bd3d52e9e3",
+      "source_table": "daily_mission_data",
+      "record_key": "daily_mission_id=11005002",
+      "record_group_key": "daily_mission_data|11005002",
+      "field_path": "description",
+      "jp": "ダンジョンに1回挑戦しよう",
+      "source_sha256": "f0d3c0d1708b43b2e94881d3c9347f9f6d3dd7f6e18e9cda0fab6f4881bbfca7",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "daily_mission_id": 11005002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82c367759d53de090e100cd4643c38b289d11bac635ef3d6347fc0ed907aa181",
+      "source_table": "daily_mission_data",
+      "record_key": "daily_mission_id=11006001",
+      "record_group_key": "daily_mission_data|11006001",
+      "field_path": "description",
+      "jp": "共闘を1回クリアしよう",
+      "source_sha256": "96cc5f4037752ac0012ff47ea87060f6568602bc0b4d98e2889a552c0e6cebd5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "daily_mission_id": 11006001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f362fb1e3e0c96f79f90220088e5c1c53df9454ee1f2d21ce7b0ef6eb677209a",
+      "source_table": "emblem_condition_description",
+      "record_key": "emblem_id=11100000",
+      "record_group_key": "emblem_condition_description|11100000",
+      "field_path": "condition_description",
+      "jp": "サガタウロスの完全討伐を達成する",
+      "source_sha256": "760e7fa90616d5624e7a9d7bd790cc13589861b43fd7545ded07db7ec277163b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "emblem_id": 11100000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f90d2045debba6dfb5eea7b71a3cb1be30a270af83a66f15116d48003689dfab",
+      "source_table": "emblem_condition_description",
+      "record_key": "emblem_id=11150001",
+      "record_group_key": "emblem_condition_description|11150001",
+      "field_path": "condition_description",
+      "jp": "バースデー称号を受け取る",
+      "source_sha256": "f4762a73a658b122cb65011b38c95c2f9e4ce5df9f6f2df5ceed7665e24247f9",
+      "linked_entry_count": 87,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "emblem_id": 11150001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "efd859dd5e4460ed64f8a71cb41c9a6ecb33dd7b5b77110be8d6c0add0acf76c",
+      "source_table": "daily_mission_data",
+      "record_key": "daily_mission_id=11701001",
+      "record_group_key": "daily_mission_data|11701001",
+      "field_path": "description",
+      "jp": "深淵討伐戦の前哨クエストを1回クリアしよう",
+      "source_sha256": "ceea3386636ab31e0855acd9dd5fd7e508bf01e2266f07ef7012e400959eed58",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "daily_mission_id": 11701001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1cb02f92f6cf6a1f9bc9f42a423c1bd84873ca9a8569613ee80384423b02e17",
+      "source_table": "daily_mission_data",
+      "record_key": "daily_mission_id=16008001",
+      "record_group_key": "daily_mission_data|16008001",
+      "field_path": "description",
+      "jp": "キャラのスキル強化・装備の★を1つ増やす強化・プリンセスナイト強化のどれか1回行おう",
+      "source_sha256": "ae8865bc85ecd2a0f2d4439d1ce1a3ec606a24a0c9e0f4ecb2fe476a27149ee4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "daily_mission_id": 16008001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed55fa361775055994e1cb7a1a33252036e46b734a1e7610e3a97b43c1469ae0",
+      "source_table": "daily_mission_data",
+      "record_key": "daily_mission_id=16008002",
+      "record_group_key": "daily_mission_data|16008002",
+      "field_path": "description",
+      "jp": "キャラのスキル・装備の★・コネクトRANK・プリンセスナイト強化のどれか1回を行おう",
+      "source_sha256": "eb8faf73921284fe7f819c248eddb16752c42a6e96421910772b01639f799e64",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "daily_mission_id": 16008002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4769ba9d145ba5fca7685619cd1d981385bedf2abc072e0fc936b3b715a21d03",
+      "source_table": "daily_mission_data",
+      "record_key": "daily_mission_id=18001001",
+      "record_group_key": "daily_mission_data|18001001",
+      "field_path": "description",
+      "jp": "12:00～翌朝04:59の間にゲームにログインしよう",
+      "source_sha256": "5f6aafbd0d5cd7c2276b0742061ac2e3c3ca59e75743b2c3e781d86750a7c4b0",
+      "linked_entry_count": 59,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "daily_mission_id": 18001001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28983c04dd0d7eb45dd92ed5deb2e843671040c1ca06320a16b5a825aa7bd6a3",
+      "source_table": "daily_mission_data",
+      "record_key": "daily_mission_id=18001002",
+      "record_group_key": "daily_mission_data|18001002",
+      "field_path": "description",
+      "jp": "18:00～翌朝04:59の間にゲームにログインしよう",
+      "source_sha256": "ddcf5563fa0f16ba6112f33abc66c1b8dd6bb7f734e056176b30fe58149bc247",
+      "linked_entry_count": 59,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "daily_mission_id": 18001002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b4c17dc8e7fbfe7b158856626613450d0f6c7ffb0602e492616c336e93cfc31",
+      "source_table": "daily_mission_data",
+      "record_key": "daily_mission_id=18001119",
+      "record_group_key": "daily_mission_data|18001119",
+      "field_path": "description",
+      "jp": "ゲームにログインしよう",
+      "source_sha256": "455c93b75b073a809f4ae595da3e30a553bb5a3b14eef61c0479767d895355b8",
+      "linked_entry_count": 20,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "daily_mission_id": 18001119
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "01aa84cb63c651a4cf43d8c6442f2b69e24e037ed6ba5f6cba9726603822a1cd",
+      "source_table": "daily_mission_data",
+      "record_key": "daily_mission_id=18002001",
+      "record_group_key": "daily_mission_data|18002001",
+      "field_path": "description",
+      "jp": "05:00～翌朝04:59の間にゲームにログインしよう",
+      "source_sha256": "77cdcc603683c3f459f919cb87ee45376ed8b024f3e730e5222a3081e775dd4e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "daily_mission_id": 18002001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe39bb01dd26667c036601a7122d0810da4e38e9ab523231c36b7a8b67592863",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20101001",
+      "record_group_key": "limited_mission_detail|20101001",
+      "field_path": "description",
+      "jp": "1回ログインしよう",
+      "source_sha256": "654dd15b093eda7e694ba7397f6b66fc98d29bad9696ea582cf5d9013eb2e6d3",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20101001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65b3fa051b02badd98044ed9ac34e5133686f94abc9515a4f21d4b5accaaa34e",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20101002",
+      "record_group_key": "limited_mission_detail|20101002",
+      "field_path": "description",
+      "jp": "2回ログインしよう",
+      "source_sha256": "28d38b7c99f9371677fd9d5201d956f119ca25a887432757fc8f584b7a3561ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20101002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5baaeeb18698bba17f7e3ff4418cbeb57c8c0b85bb8469318c341bac6bf1c325",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20101003",
+      "record_group_key": "limited_mission_detail|20101003",
+      "field_path": "description",
+      "jp": "3回ログインしよう",
+      "source_sha256": "8a2a05ca2ee252322dbc2a427c2ac558c48fdf293cc25a36da4172e92e18b59a",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20101003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5d918901aa18542c76de5718b432029b9e8ccdbca475a780077744157d9d4b7",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20101005",
+      "record_group_key": "limited_mission_detail|20101005",
+      "field_path": "description",
+      "jp": "スタミナを1000消費しよう",
+      "source_sha256": "12bc38deb4adbf411b7fe38b1208a422446eb49cc30a31e606a0ccc8f1d149d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20101005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee040de96e53cc1ee7e37730a45ef68880e88ac28e693b4d548107adc45fafb0",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20101006",
+      "record_group_key": "limited_mission_detail|20101006",
+      "field_path": "description",
+      "jp": "スタミナを1500消費しよう",
+      "source_sha256": "3210586adad21a1a26fa1300786b8f702a9b5c0416ad6c1f42ea05aca913394a",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20101006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ea2b4bb43ff87b977440e7a42a3e9199d064702cebb36081c530664990bf630",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20101007",
+      "record_group_key": "limited_mission_detail|20101007",
+      "field_path": "description",
+      "jp": "キャラのスキルLvを合計で100回上げよう",
+      "source_sha256": "f21e046faccb76eceb708887687fe52e7b4bb58ecaa515322432d71ba8609156",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20101007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40559d2d1b5a471cbd2ff375f03a985db2225f9e658cafbd63560ce58f1e02f1",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20101009",
+      "record_group_key": "limited_mission_detail|20101009",
+      "field_path": "description",
+      "jp": "究極錬成を1回行おう",
+      "source_sha256": "b81cc551b3d04e148a15df3dd50f0bc392cb681f509b954682dc75d15e7ad378",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20101009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d65291f4ef8c96fee5ea9a55110842537b542a87975abdd77a3721119a5f51f",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20101010",
+      "record_group_key": "limited_mission_detail|20101010",
+      "field_path": "description",
+      "jp": "マスタリーガチャを1回引こう",
+      "source_sha256": "adb75e72a8ca68d15aa00ce013e1556f2a75a7ee634cb3e7864eae5835e739ad",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20101010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cfc33de7ee8067e939e37f20492ab71175f677cbdf99e5297c7c8473225e7d99",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20101011",
+      "record_group_key": "limited_mission_detail|20101011",
+      "field_path": "description",
+      "jp": "メインストーリー第3部第1章第1話を閲覧しよう",
+      "source_sha256": "3d50452b4cbcee218fbf2c4defdf5723efc175ac8dc0e2e5f268c8cc974db553",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20101011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7fed3bd099f8ee2d4d2221cc701b0f83a9f230d721f7a549933ac226738e5571",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20101012",
+      "record_group_key": "limited_mission_detail|20101012",
+      "field_path": "description",
+      "jp": "ダンジョン「紺碧の王砦」を制覇しよう",
+      "source_sha256": "0d0eae4888e153a112c66100fd68dceec518441b9a31f727c8ed2d2cc4aa904b",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20101012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "870951365b84629296eac1dfc8716a286475a2d59f2959a35902b0d1782d4586",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20101014",
+      "record_group_key": "limited_mission_detail|20101014",
+      "field_path": "description",
+      "jp": "黎明界ラビリンスを1回クリアしよう",
+      "source_sha256": "cae9dc34798338e4773b34326179d63c32f105ff587bf513763343959a3d3b87",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20101014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64b775b0640f8b97b850a25e934310d8f2c57189a12d4f3cb05dd1cc39f721fe",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20101018",
+      "record_group_key": "limited_mission_detail|20101018",
+      "field_path": "description",
+      "jp": "すべてのミッションを達成しよう",
+      "source_sha256": "81351a13096c1aa73843d12517f8ccdd5f52ac0f2abd52557763575e7d2c0477",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20101018
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "85e9d250b4dee06f3f9b632f802ba86e1913f8006e9bf22872dfe1f305873586",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20201003",
+      "record_group_key": "limited_mission_detail|20201003",
+      "field_path": "description",
+      "jp": "5回ログインしよう",
+      "source_sha256": "7d39285ba27a6a532a100cbb7001ed7fd144eabbd2051397a84b10d3bafe9032",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20201003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4699f43112cccffd6351d94806736ebd1dbe036acc7cc04acea52b3f268c959",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20201004",
+      "record_group_key": "limited_mission_detail|20201004",
+      "field_path": "description",
+      "jp": "10回ログインしよう",
+      "source_sha256": "14ebb20e4a7812a1bfb563c10f7a9d168c0701beeb79eaed8e24238c3d0d960c",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20201004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d934049d0c0aacf19084966da032839fe6e70f0acba210d1d004ba01c1b4f0a7",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20201005",
+      "record_group_key": "limited_mission_detail|20201005",
+      "field_path": "description",
+      "jp": "15回ログインしよう",
+      "source_sha256": "8f2f8c14fa6d343d5af60e4024461ead832844eee12f146206ac49247a41ae99",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20201005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a9dd3afc8e6b956cdc34af6f579dfa29e156f0994e70bf36422d684cb267cb4",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20201014",
+      "record_group_key": "limited_mission_detail|20201014",
+      "field_path": "description",
+      "jp": "深域クエストでいずれかの属性の4-1をクリアしよう",
+      "source_sha256": "1d9dc4f507d89d24879315d884a60a09d559ce29fd5da1a72a4ff84d8ec6e48d",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20201014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03f62a26db29d6094b7f26968e75c8459b416476bc56dea2d19625da8bfa5bcb",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=20201016",
+      "record_group_key": "limited_mission_detail|20201016",
+      "field_path": "description",
+      "jp": "記憶領域5層をクリアしよう",
+      "source_sha256": "25ea0738fc7b6352572f572829036c5cd88de8ada69b2db1fc576d6732d2cc9a",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 20201016
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db2837879c6f784d93fba755b2fb891083afb6b2a624eabb69f23263604c65f5",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=21005017",
+      "record_group_key": "stationary_mission_data|21005017",
+      "field_path": "description",
+      "jp": "ダンジョン「天上の浮城」を制覇しよう（追加）",
+      "source_sha256": "79a62ef8c1eda4ed9a2c8b1660aa79fcd0a6417f1a4980613205e5a25dcc61c7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 21005017
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b81e80a75597426e0e728afeda0d9b4c8c5f4ca3f162b7731d81b140c1f9641d",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=21005018",
+      "record_group_key": "stationary_mission_data|21005018",
+      "field_path": "description",
+      "jp": "ダンジョンEXVボスバトルでMODE1に勝利しよう",
+      "source_sha256": "cdb1665c1b71bec1b8e87d1b84ec38db93b6629450ebb38a2ee7d2364ac0f53a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 21005018
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1fe1cc26ed5a00b4de87806493e109da1406bedcc3dc31e2fb5fae1f9055c104",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=21005028",
+      "record_group_key": "stationary_mission_data|21005028",
+      "field_path": "description",
+      "jp": "ダンジョンEXVボスバトルでMODE2に勝利しよう",
+      "source_sha256": "c9ebf84030275c5f1cc18a31a1cd1d5b4bf7970f26ba1276a8f50df55314e808",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 21005028
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60fb4220ee79960005817850dac9b6adee5c6635c47e029c672cb4bde1b0a0ed",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=21007001",
+      "record_group_key": "stationary_mission_data|21007001",
+      "field_path": "description",
+      "jp": "1人のプレイヤーと共闘をクリアしよう",
+      "source_sha256": "6b85c2e93cffa7da1aa8d6b022c70179ab7ca6c38c0d53a90a53d68c15984e4d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 21007001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63d5e4f3d963804fdae3fb6b2b8c5641f60e1eefe3863128907654573387c50b",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=21082001",
+      "record_group_key": "stationary_mission_data|21082001",
+      "field_path": "description",
+      "jp": "記憶領域4層をクリアしよう",
+      "source_sha256": "a5fa28473873102b0dd6b87bd7f1df2d9a7819739974aeca4a1f5d8ab7d3f17c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 21082001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66084f64535fee52f74b453fea35a0cb9ee92b3863dce0cf56e92909e390c8c4",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=21082002",
+      "record_group_key": "stationary_mission_data|21082002",
+      "field_path": "description",
+      "jp": "記憶領域8層をクリアしよう",
+      "source_sha256": "b5b360e4a598b353107abe836b260dcacc77e1d2b67d80206069c68e254e5105",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 21082002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13b71c57998fb4e0293b6e2879ac6fe845b01187973cc91947c10f57fbfd1f19",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=21082003",
+      "record_group_key": "stationary_mission_data|21082003",
+      "field_path": "description",
+      "jp": "記憶領域10層をクリアしよう",
+      "source_sha256": "55901c6e5b52d0d10a5c58e896812cae062c5704434708770f5389f5e42cfacb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 21082003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4fc01034f339dc10cd13db162099881bf938be4ccaf7e24c57a54d538c4e5688",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=21082004",
+      "record_group_key": "stationary_mission_data|21082004",
+      "field_path": "description",
+      "jp": "記憶領域12層をクリアしよう",
+      "source_sha256": "1cf36ebbf28123e7a8fb6bc5020ef5b85c8f4e302b3cb9a049db9722b27c1127",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 21082004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c2c33f774517f03ad11508a75191a6d53f4f2aa4cb2b7c296303d4fbf3c56d92",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=21083001",
+      "record_group_key": "stationary_mission_data|21083001",
+      "field_path": "description",
+      "jp": "ミロクの領域1層をクリアしよう",
+      "source_sha256": "f3efecb649efc2b8bb10c651771a7a8175cf67b649a045b885202bb40e4b3c5c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 21083001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80a4eed1d41bf21fd48e24b52bfe87fc238dd77f92ffbad7750b3be3906aa501",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=21084001",
+      "record_group_key": "stationary_mission_data|21084001",
+      "field_path": "description",
+      "jp": "アラクネの領域1層をクリアしよう",
+      "source_sha256": "f0fcb5d615e07fd2326452ec39e28b329428ff6ccbf8b11624f3c836e57647b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 21084001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd654cfa135816ac355f5487acf6849f4101a1bcec913fd771a39f60cf115cc0",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=21102078",
+      "record_group_key": "stationary_mission_data|21102078",
+      "field_path": "description",
+      "jp": "ルナの塔頂上をクリアしよう",
+      "source_sha256": "a7fba2d12a6c1e630dd227b2632019cf1f10b1a6a5ddfc72720e87afc89eed33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 21102078
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1978b80757a4f809ce46e5e9def764d87250eef351f189eeb1c428748dddeef7",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=21103057",
+      "record_group_key": "stationary_mission_data|21103057",
+      "field_path": "description",
+      "jp": "ルナの塔頂上EXクエストをクリアしよう",
+      "source_sha256": "329b44235c1f0be308684be0349d0781fbfd5f6d0b8e02e4af62c1c904c2b870",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 21103057
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60aa3f97a83428558d898d9938e7f55afab0c9d5551cb021d3f26760f164b2b6",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=25019071",
+      "record_group_key": "stationary_mission_data|25019071",
+      "field_path": "description",
+      "jp": "7月クランバトル (クランモード)で3段階目に到達しよう",
+      "source_sha256": "161bce9bd66d9171ff2aa7d843e7f42e2c01672848bf195801e6b31bd7c86ad7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 25019071
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2bfbf542ef1b27d937564fb0d3a6ee792dab065b7f620c1b4b17fb9d9484ed6",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=25019072",
+      "record_group_key": "stationary_mission_data|25019072",
+      "field_path": "description",
+      "jp": "7月クランバトル (クランモード)で4段階目に到達しよう",
+      "source_sha256": "269fecca5dbb4b854074bed666d4e6e1acbef24fe3724bd9490e6f6c8ab2f642",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 25019072
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82509093b76a211739c59a587ef5acfef1f62bc7c65aaca9a19e15c46f654e7b",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=25019081",
+      "record_group_key": "stationary_mission_data|25019081",
+      "field_path": "description",
+      "jp": "8月クランバトル (クランモード)で3段階目に到達しよう",
+      "source_sha256": "3eed8f8b52bb95196b97e091aae2461e293f9d58c277c9362efa6de9fa91c843",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 25019081
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b46820c3016d1ef35dc093b7cd364c91f881e3d3ddee81ca472fb36c3155e1d4",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=25019082",
+      "record_group_key": "stationary_mission_data|25019082",
+      "field_path": "description",
+      "jp": "8月クランバトル (クランモード)で4段階目に到達しよう",
+      "source_sha256": "0c0667c486add4f854dacedac3bab10d10918f7d54930786e5d95f32b8b8cf28",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 25019082
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7af00943dd7174e5eddb68ecd80ebc9a7d10463605bc2fab6249449179274db1",
+      "source_table": "stationary_mission_data",
+      "record_key": "stationary_mission_id=25019091",
+      "record_group_key": "stationary_mission_data|25019091",
+      "field_path": "description",
+      "jp": "9月クランバトル (クランモード)で3段階目に到達しよう",
+      "source_sha256": "6c33684593e92aa2df9d52906b2ecc93832868639c30c6d9af344afc0a8181af",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "stationary_mission_id": 25019091
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "minigames_Minigames_p04_g0003_bb56bbed9164",
+  "generation_id": "g0003",
+  "binding_sha256": "bb56bbed916462933ad0a0127737df7e6aa27a65cb4add8dd255a24b1f377cd6",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Minigames",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "70de00d723c2c981e8081bf9d91a3a5c837b2e587006886ea08c2f1f78d5c2aa",
+      "source_table": "sjr_name_former",
+      "record_key": "id=12",
+      "record_group_key": "sjr_name_former|12",
+      "field_path": "name",
+      "jp": "天下無双の",
+      "source_sha256": "b76705db01c06faeb307e2463b12e837222bd6a8f356db68f2e578b24bea02ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 12
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64a2c2526ef603c3e25beed7feaacd2e17868d26bc03c6cd784edcbab97af90d",
+      "source_table": "sjr_name_later",
+      "record_key": "id=12",
+      "record_group_key": "sjr_name_later|12",
+      "field_path": "name",
+      "jp": "エンジョイランナー",
+      "source_sha256": "28a8536706e7765f4ab48e34dab90b034fe47d1c3e878b131132a3b65c93f3fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 12
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b6a744c036f89f80143ade18dda46880ad7f5983de8330d3a7b17a74a14c055",
+      "source_table": "arcade_description",
+      "record_key": "id=13",
+      "record_group_key": "arcade_description|13",
+      "field_path": "description",
+      "jp": "え～なに～？　ザコお兄さん、マシンのパーツが欲しいんだ～？\nそ・れ・な・ら～、必死におねだりできたら考えたげちゃおっかな～♡\nジョジに頭下げてモノを恵んでもらうとか～、ダッサダサだけど～ｗ",
+      "source_sha256": "0feb21f711a4353d3f87953b7fb8a61682d67a1f429e0de62f192483bab7ec21",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ea90e7ba5ab2a568ec0ca974ddb9b9f25901e5d92a5f009701ef193ed9135fd0",
+      "source_table": "bsm_solo_mode",
+      "record_key": "solo_mode_id=13",
+      "record_group_key": "bsm_solo_mode|13",
+      "field_path": "machine_name",
+      "jp": "カルティベーターα",
+      "source_sha256": "f422568f33b5e12fe8b61f7f36df351e7819b1c3ade6b4e0be53b984512baa2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "solo_mode_id": 13
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "012312aa4a86ecbcc9db803618617742e36e8fc9f8dc58439c058d16d00d743d",
+      "source_table": "nbb_face_icon_action_data",
+      "record_key": "id=13",
+      "record_group_key": "nbb_face_icon_action_data|13",
+      "field_path": "text_1",
+      "jp": "ナナカちゃんに\nお任せあれ",
+      "source_sha256": "39689c8c6087f2380793b56fa081f23c81a1cade6f07f0c0fe7d44793b6d4ba9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b8ad7a178f760a56629d9e8f587f56ac3d175d3433664a710e1357131ba6c9cc",
+      "source_table": "nbb_face_icon_action_data",
+      "record_key": "id=13",
+      "record_group_key": "nbb_face_icon_action_data|13",
+      "field_path": "text_2",
+      "jp": "みんなに力を！",
+      "source_sha256": "719ec0fbfbbf06ee7bc370a3a525b10bef211b7897c89b2fb2bc4daff478535f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c4938ab9d59bd164f764109d95c464f037d6eb38fe7d58b67e60f7072169fce",
+      "source_table": "sjr_chara",
+      "record_key": "sjr_chara_id=13",
+      "record_group_key": "sjr_chara|13",
+      "field_path": "description",
+      "jp": "バカンスも効率第一な、海の傭兵。レースでも最高効率を求め、どんな状況でも隙のない走りを見せる。",
+      "source_sha256": "1b491812e6a28140819e7d7baa73aaef37f988982bf64d6e3aebad3f61ab949d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sjr_chara_id": 13
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "093563a19a3d2b45385f45ebe0ef9bd1dacfddd65bada1ceb72a1d6e83b28380",
+      "source_table": "sjr_name_former",
+      "record_key": "id=13",
+      "record_group_key": "sjr_name_former|13",
+      "field_path": "name",
+      "jp": "泰然自若の",
+      "source_sha256": "7da4c268f814e2c2be583784888f2bbbcecabdead01cf32f6c0a9bb71eab571b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1bbc0c954b9a9ac4362734e704067ed11af37af121734f9e3c58b4e9a73cea0c",
+      "source_table": "sjr_name_later",
+      "record_key": "id=13",
+      "record_group_key": "sjr_name_later|13",
+      "field_path": "name",
+      "jp": "若輩者",
+      "source_sha256": "d37b198059248e14345c15a89baef01fbf4a1405ed9aa4d3912d6fc828942da6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fef2ca5030a04be1bbc7040b5545c1327e5eb05369d0e2af2c05c3724f7039af",
+      "source_table": "arcade_description",
+      "record_key": "id=14",
+      "record_group_key": "arcade_description|14",
+      "field_path": "description",
+      "jp": "ゆっとくけど～、いくらプライドのないザコお兄さんでも無限に媚び媚び\nってのはダ・メ♡　ちゃ～んとぼくの気が向くまでハウスしててよね♪\nあ、でもいらないパーツとか分解させてくれたら気が向いちゃうかも♡",
+      "source_sha256": "f95c97b0ff18d743654e4656852e2a7c54e2454b2206401a899d8cb359360e8c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 14
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4fe99a7c7cb4e7d216691013c5d99ff0cd4677bd96ec9658630f919ea90a5bdb",
+      "source_table": "bsm_solo_mode",
+      "record_key": "solo_mode_id=14",
+      "record_group_key": "bsm_solo_mode|14",
+      "field_path": "machine_name",
+      "jp": "万化黒鉄・壱式",
+      "source_sha256": "8320a8e63820eded3d4c94ee477d484b1cc0bb1c756276c56a221d704badae4d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "solo_mode_id": 14
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0cfc9de05274a27121640e1979eb23e87b262bca664e7562e0c38696c5b5f467",
+      "source_table": "nbb_face_icon_action_data",
+      "record_key": "id=14",
+      "record_group_key": "nbb_face_icon_action_data|14",
+      "field_path": "text_1",
+      "jp": "はっはっは！\n任せろ！",
+      "source_sha256": "0b4533973ad5175054c483baf0c18d98882755c1779b12cb329ac162e60bbf0d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 14
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca8a63ff4626ab45c4781250cb0f3b5838caab372182d140953acc38a8d1108f",
+      "source_table": "nbb_face_icon_action_data",
+      "record_key": "id=14",
+      "record_group_key": "nbb_face_icon_action_data|14",
+      "field_path": "text_2",
+      "jp": "任せてくれたまえ",
+      "source_sha256": "7a62d352b61726e9b48a38a523e010e9e29cefe85e173af17c5dc69d68bb9e24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 14
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50111e255db6471c6f4aab3cb4f0853310a5df7f61bd443036ffbd0e16dfbd98",
+      "source_table": "sjr_chara",
+      "record_key": "sjr_chara_id=14",
+      "record_group_key": "sjr_chara|14",
+      "field_path": "description",
+      "jp": "真夏の太陽が良く似合う、海辺の　サレンママ。多才で器用、どんな　障害物もエレガントに越えていく。",
+      "source_sha256": "2f74ff7600b68c53f31c1806415e940a9163f408bb31e4c4707c13963eb8146c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sjr_chara_id": 14
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d386fe535d8d99fcc9210da2bb25daa2c154f713ff2be972755f434822a320ce",
+      "source_table": "sjr_name_former",
+      "record_key": "id=14",
+      "record_group_key": "sjr_name_former|14",
+      "field_path": "name",
+      "jp": "ハイパー",
+      "source_sha256": "d3a763a7686719249f972b557c815650a09cd002d75a1f9cbdefd7b201aca847",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 14
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe7d1a6e6125c415716c86e161a9db8ee70d4793294baffe6bfcad91d6a87483",
+      "source_table": "sjr_name_later",
+      "record_key": "id=14",
+      "record_group_key": "sjr_name_later|14",
+      "field_path": "name",
+      "jp": "ルーキー",
+      "source_sha256": "65a943ad904d0b6081676caca9bfedcc0b1ac078b4bd82276b135abdd4e7407d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 14
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a1d48db3e3a2b3ffeb1b945423d4dec89a9298200f4ef2b560aa3d522c3b622",
+      "source_table": "arcade_description",
+      "record_key": "id=15",
+      "record_group_key": "arcade_description|15",
+      "field_path": "description",
+      "jp": "ここでは～、持ってるパーツを組み合わせてマシンをカスタムできるって\nよ～？　ってことで、ザコお兄さんなりのザコザコ号を作ってみれば～？\nせーぜーカッコいいザコザコ号になるよーに、がんばれ♡　がんばれ♡",
+      "source_sha256": "19b551acbdad4caab65c7a85919957e66173b40f7d40573b5944e217a023497a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7aeefd966383681d94b54252f6e8e139e80379cb34c1ed547c1348be11c7f94e",
+      "source_table": "bsm_solo_mode",
+      "record_key": "solo_mode_id=15",
+      "record_group_key": "bsm_solo_mode|15",
+      "field_path": "machine_name",
+      "jp": "プリンセス・ストライカー２号",
+      "source_sha256": "deacdfc8dfcf83129ac961d3ae387c70918475650646bf4cf806288de0ae85b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "solo_mode_id": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82fd0e4207dfd02aadeca6dd629655292988c72ba7637fb1c89cdff4c85a3483",
+      "source_table": "nbb_face_icon_action_data",
+      "record_key": "id=15",
+      "record_group_key": "nbb_face_icon_action_data|15",
+      "field_path": "text_1",
+      "jp": "どんどんいくわよ",
+      "source_sha256": "ba27966b7a957bdc42cc51d5d17fc73524f9eb510d0bb6fee9b8c8fed5177bed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4cda59e299efac62fb84575b0fb3e50fc881ef89e875f87ec4a008906342e048",
+      "source_table": "nbb_face_icon_action_data",
+      "record_key": "id=15",
+      "record_group_key": "nbb_face_icon_action_data|15",
+      "field_path": "text_2",
+      "jp": "ほな、いきまひょか",
+      "source_sha256": "88ecf55f176d7d43e18889d19b1901ae867eadecc61cb92dbcae0ef8b8ec0957",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31d2ac611232c5f6102f7c2091ced894c4bcf3c81577410d55f55cb72c9f967c",
+      "source_table": "sjr_chara",
+      "record_key": "sjr_chara_id=15",
+      "record_group_key": "sjr_chara|15",
+      "field_path": "description",
+      "jp": "海に嵐を呼ぶ夏のドジっ娘メイド。日頃から災難に慣れており、多少　のトラブルには動じたりしない。",
+      "source_sha256": "b17f31827c09716e46b6527e4af1808026668da4f67eb1d7733b67b9edddec9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sjr_chara_id": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4d5cf438e7375c1518d7d285a2410fbb62f5110505e5bd83f20d2b44749c5e3",
+      "source_table": "sjr_name_former",
+      "record_key": "id=15",
+      "record_group_key": "sjr_name_former|15",
+      "field_path": "name",
+      "jp": "光速の",
+      "source_sha256": "73b7272a23ccf67b60e96b0fcc292da95144467e72ca7933aae7a001c61f5b7c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e7f5afa4ed6ba6ac14efb2f5fa3deeff3183a64058e9d72c0e335649fe0907c",
+      "source_table": "sjr_name_later",
+      "record_key": "id=15",
+      "record_group_key": "sjr_name_later|15",
+      "field_path": "name",
+      "jp": "ガール",
+      "source_sha256": "63ddd370a244dbd0a4c79c15e746c285d0e05a4a19c0e7f3bfbfb449c54eacec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b8028a3944d5ebfb0fe17c76722e239c73762d5eb4be26856d4ee40f8aefb61f",
+      "source_table": "arcade_description",
+      "record_key": "id=16",
+      "record_group_key": "arcade_description|16",
+      "field_path": "description",
+      "jp": "マシンってのは、ベースのボディに他のパーツを装着して完成するワケ。\nパーツが付けられる場所はボディごとに違うから、まずはそれぞれの\nボディに設定された装着可能位置を確認するといーんじゃなーい？",
+      "source_sha256": "a3b3160a88a7c548ca11bdd7fe3c4a9012dbcc44e2b8b5799418ae2df853c40d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 16
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46785ca52b4ea0fd573a729f10016ddc84a5d2698f0d6b6c665b03ca9f54bbb9",
+      "source_table": "bsm_solo_mode",
+      "record_key": "solo_mode_id=16",
+      "record_group_key": "bsm_solo_mode|16",
+      "field_path": "machine_name",
+      "jp": "アビス・パンツァーMk－２",
+      "source_sha256": "95bb15bac99ee578817cab18b70a9845a0e7043c3c061e36d7b313e4fd3675bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "solo_mode_id": 16
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a0bd8e163f6ff25b07aa141aa717beb40d9ef3cb9ef8fbfca2caaaea34db72af",
+      "source_table": "sjr_chara",
+      "record_key": "sjr_chara_id=16",
+      "record_group_key": "sjr_chara|16",
+      "field_path": "description",
+      "jp": "粋な夏を愉しむ、若夏の姉御。　　流麗な身体捌きで、始・継・終と、UBを重ねるごとに、加速する。",
+      "source_sha256": "92363b26fcab38575ce624c91b4935214a27029eed6c60e6e83c4a129a68732a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sjr_chara_id": 16
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61c5bf92089a43731c68a04cae37be137a1db0e1d6552b7a610ebb2a88cce887",
+      "source_table": "sjr_name_former",
+      "record_key": "id=16",
+      "record_group_key": "sjr_name_former|16",
+      "field_path": "name",
+      "jp": "稀代の",
+      "source_sha256": "641bbb9e45662db07604b092d28e9fa684b8d0281cd39d0ec1e6d49d8322f992",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 16
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4bbe57a67830270c4e389c7addd4bfff006f62ad5b296a05831f5e13b0a98a27",
+      "source_table": "sjr_name_later",
+      "record_key": "id=16",
+      "record_group_key": "sjr_name_later|16",
+      "field_path": "name",
+      "jp": "注目株",
+      "source_sha256": "447cf7ccf049d5f15f93f4763759d1cdfa1acafc34bc3732aa6035b594af04d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 16
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5c0c860054a7c2f5b51a28bf5347f9612f70c30975f3e67debd1ec1068b4f2f",
+      "source_table": "arcade_description",
+      "record_key": "id=17",
+      "record_group_key": "arcade_description|17",
+      "field_path": "description",
+      "jp": "あ、そ～そ～。ボディには装着できるパーツのコスト上限があって～、\nそれを超えるようなウェポンやガジェットは付けらんないからね～？\nってザコお兄さんに計算なんてムリか～♡　ぼくが手伝ったげよっか？",
+      "source_sha256": "66e6194e091a2b969480b3b2ec6fb86b1e44ea9225b831ec2453b77f7973aa46",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 17
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1cbd528a1d6791ddcc380d850e034120eb54751eb11c0a52038d9358671d172d",
+      "source_table": "bsm_solo_mode",
+      "record_key": "solo_mode_id=17",
+      "record_group_key": "bsm_solo_mode|17",
+      "field_path": "machine_name",
+      "jp": "第二コッコロ丸",
+      "source_sha256": "1e6ce6a35277b228c2f14b4657bbf9e14d422d1ca52d0775948cf9e4247c03fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "solo_mode_id": 17
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dfca59d6214a4551e1cac83c212be75e03ff28a1f00b6dd148b6db04b1ad475c",
+      "source_table": "sjr_chara",
+      "record_key": "sjr_chara_id=17",
+      "record_group_key": "sjr_chara|17",
+      "field_path": "description",
+      "jp": "夏のトキメキに触れた、オタク魔法少女。多彩な魔法を操り、少しずつ他の走者の速度を落とし続ける。",
+      "source_sha256": "d55d9073623c451cb29bd607502442409b30c773287cd874a4b906c2e1ac64da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sjr_chara_id": 17
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "455e42dfd6a2cc48a592b585971e8e9f16088cba4647111d4e7d23af263dd995",
+      "source_table": "sjr_name_former",
+      "record_key": "id=17",
+      "record_group_key": "sjr_name_former|17",
+      "field_path": "name",
+      "jp": "極限の",
+      "source_sha256": "03774947c98bdb31c6515ac902cfd981a5a68d4213deb7c7f86c65dc0a2f7653",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 17
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a404d1e268925a8795519d40208d2d206c40671d306a7ad575303fe7613487e2",
+      "source_table": "sjr_name_later",
+      "record_key": "id=17",
+      "record_group_key": "sjr_name_later|17",
+      "field_path": "name",
+      "jp": "原石",
+      "source_sha256": "761ab59423f58990fb06c6d5a60bccca1c2e2e64f15b5341114194e4de16c1f4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 17
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "196da9b29abe35c50c820a3528cd2c9283cdf44f249c689a3a3493a2ab772dcd",
+      "source_table": "arcade_description",
+      "record_key": "id=18",
+      "record_group_key": "arcade_description|18",
+      "field_path": "description",
+      "jp": "マシンには～、リーダー１人とメンバー２人、合計３人まで乗せられるん\nだって。誰が乗るかによってマシンの力も変わるから、ちゃーんと\n選んだ方がいいっぽいよ～？　お兄さんは、ぼくを選んでくれるよね～？",
+      "source_sha256": "58051de14a3faf52c1491580ce205d981aa0933f111ea02ffc23396ec350a2dc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 18
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86907ed6b4f4c6106b27be98b1a661d752fbeaffdc1541094c07cb0866c8204d",
+      "source_table": "bsm_solo_mode",
+      "record_key": "solo_mode_id=18",
+      "record_group_key": "bsm_solo_mode|18",
+      "field_path": "machine_name",
+      "jp": "フロストアクセル・ダブル",
+      "source_sha256": "834a6eaff569222ebf167a900380c9c36abddb96f73f498b4f50b9c7116ccce9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "solo_mode_id": 18
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f77f0c179dbb4768838a28efcf8b1b77ba6efe4921329bc305b8fef176be271a",
+      "source_table": "sjr_chara",
+      "record_key": "sjr_chara_id=18",
+      "record_group_key": "sjr_chara|18",
+      "field_path": "description",
+      "jp": "海獄に降臨せし、真夏の冥姫。　　レース後半に魔力を全解放し、　　蒼き疾風と成りて浜を駆け抜ける。",
+      "source_sha256": "5af19e6ea8df3484b6b1b8704989e479224f6690e90cc459d10834e953d82d1e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sjr_chara_id": 18
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "983c7a632e7fb7e4168e90d113b2555a311698063fc8dab6737167319dcce299",
+      "source_table": "sjr_name_former",
+      "record_key": "id=18",
+      "record_group_key": "sjr_name_former|18",
+      "field_path": "name",
+      "jp": "至高の",
+      "source_sha256": "36fa33b35f3c3fa080cc6b39de6ad7127a3584849623553758605eead2e1097b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 18
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fe400e842f4c13e3ffc9a8604d4c10fb28650cd0838d505a87b095348cd1031",
+      "source_table": "sjr_name_later",
+      "record_key": "id=18",
+      "record_group_key": "sjr_name_later|18",
+      "field_path": "name",
+      "jp": "ニューホープ",
+      "source_sha256": "b2da49c014d74c450c65e4b7cef325322fa2ef10c497462bc97aa51c7c3d2aac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 18
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5635235a2175df5e535acb622a6accc8a6ebd8f767806aa2df1034152ee94b05",
+      "source_table": "arcade_description",
+      "record_key": "id=19",
+      "record_group_key": "arcade_description|19",
+      "field_path": "description",
+      "jp": "『ライバルバトル』では、いろんな方のマシンに勝負を挑むことできる\nみたいです。たくさん勝ってポイントを集めると、ミッションから報酬を\nもらえるので、頑張らなきゃ……お夕飯のおかずのためにも……！",
+      "source_sha256": "76a8f26b7f613015b99b839359ecf9f06e7a898f6ca738f487acb75ce14e517e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 19
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51a6bf70c73105314070abab88d86fa8c39e94df8cc3b32658b3dc96f6d3c7fc",
+      "source_table": "bsm_solo_mode",
+      "record_key": "solo_mode_id=19",
+      "record_group_key": "bsm_solo_mode|19",
+      "field_path": "machine_name",
+      "jp": "勇往邁進号・弐式",
+      "source_sha256": "7096e3e2f471799cd1b4d8eaf2c799148657eab614caad537f9c831353832ce5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "solo_mode_id": 19
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a1f2f20a8d0294348149c8fcfae931668d232cc0c9a60dcc71824fb6f13832f",
+      "source_table": "sjr_chara",
+      "record_key": "sjr_chara_id=19",
+      "record_group_key": "sjr_chara|19",
+      "field_path": "description",
+      "jp": "夏の夕を火花で彩る、渚の壊し屋。『壊し屋』の異名と過激な愛情は、対戦相手にプレッシャーを与える。",
+      "source_sha256": "e99c398b0d1bcd7c7d1a95c67839809208ff4fb464d447abbf4039c9198c34be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sjr_chara_id": 19
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3fefc1795a45cab23a4c5d87a88b2376e2409806903d6aac1ac5234a6ccdfe0",
+      "source_table": "sjr_name_former",
+      "record_key": "id=19",
+      "record_group_key": "sjr_name_former|19",
+      "field_path": "name",
+      "jp": "煌めく",
+      "source_sha256": "869a15a2a2d063a34aecf7f3179886b1fc8b163978f7fdfc5ec90ec89845f1e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 19
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7469d2242a7b5ed65312fc5a70792e52495ba5e32a9d34b3b228e37e295875ec",
+      "source_table": "sjr_name_later",
+      "record_key": "id=19",
+      "record_group_key": "sjr_name_later|19",
+      "field_path": "name",
+      "jp": "探究者",
+      "source_sha256": "9e495511f52540d41e60c478d1cbda2ab3200c5ef1244c048522c84a56cd1fd4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 19
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2be4a56f3fe56f3e76a13cdc04721256e5c561b63c0868f29587c539c6c3af2",
+      "source_table": "arcade_description",
+      "record_key": "id=20",
+      "record_group_key": "arcade_description|20",
+      "field_path": "description",
+      "jp": "『仲間とバトル』では、フレンドやクランメンバーのみなさんと\n対戦できるそうです。お、お手柔らかにお願いしますね……\n……ってぇ～！？　フブキちゃん、わたしのこと狙わないで～っ！？",
+      "source_sha256": "99c19601303f39fb0cc01068f99ed2ea6a50879441e8659592722023f6438b9a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f73900b90d883b72fcb4260dcd3fa1f6780194b2d5aeafbea5a7cbc4feeb3df4",
+      "source_table": "bsm_solo_mode",
+      "record_key": "solo_mode_id=20",
+      "record_group_key": "bsm_solo_mode|20",
+      "field_path": "machine_name",
+      "jp": "ぶんぶんトンカチちゃん２号",
+      "source_sha256": "1c180dc47209364c25f8773506b6f3946acd9f80e39fbe5060dce8c75db9864c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "solo_mode_id": 20
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e5e25c392579963e39848460bed2b62d6ca879288bae0cede84486e8c6ec960a",
+      "source_table": "sjr_chara",
+      "record_key": "sjr_chara_id=20",
+      "record_group_key": "sjr_chara|20",
+      "field_path": "description",
+      "jp": "青春に生きる者を導く、夏の先生。夢へと邁進する聖母の加護が、その身をあらゆる困難から守る。",
+      "source_sha256": "4fdafdae37324400a23ee271a41c6545b7723822709e5e2b90ca1292d900358e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sjr_chara_id": 20
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c3b39b7c6514369d6e87dcda18e732f34847ab2f4c2820af73747379b569ce4",
+      "source_table": "sjr_name_former",
+      "record_key": "id=20",
+      "record_group_key": "sjr_name_former|20",
+      "field_path": "name",
+      "jp": "百戦錬磨の",
+      "source_sha256": "4937f66669571dcc6f8f53b4c35a5bd2990de9189be4c0c25684b7682e105206",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d457045a48b1c4a641752a6dc11ee057779d8d7ff056cc299eff7637bc0eff4",
+      "source_table": "sjr_name_later",
+      "record_key": "id=20",
+      "record_group_key": "sjr_name_later|20",
+      "field_path": "name",
+      "jp": "暴れん坊",
+      "source_sha256": "021b66a9cd853648c3fc03d31d5b6f6d79d382914038df341140e24c9d65944b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd4d47278cb23999d5fadb3ee22f3832591ecf6aa6fe44525e758e7bfe5f9fdc",
+      "source_table": "bsm_solo_mode",
+      "record_key": "solo_mode_id=21",
+      "record_group_key": "bsm_solo_mode|21",
+      "field_path": "machine_name",
+      "jp": "びっぐたこやき丸・べーた",
+      "source_sha256": "9e0439d07de3795954c3dda7167dd517103adaf682eff977a5bdf5f88df665a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "solo_mode_id": 21
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91c581e7fbcfcd253b122e8e3a3c3e16a2e2ae69d9446cf8940c52439b0251df",
+      "source_table": "sjr_chara",
+      "record_key": "sjr_chara_id=21",
+      "record_group_key": "sjr_chara|21",
+      "field_path": "description",
+      "jp": "笑顔の応援が眩しい、夏の超能力　ガール。超能力を駆使して、どんな障害物もひとっ飛びで乗り越える。",
+      "source_sha256": "e421cbb5f3ca6aa3a8e38a58a49b4cb33fb2ed1ab0bbaf2492932a168d542510",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sjr_chara_id": 21
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Arisa_106301_p01_g0001_f080446c7b79",
+  "generation_id": "g0001",
+  "binding_sha256": "f080446c7b792272e18291d520a88297d5af6101de4a8f35ba1061b208d7b678",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 106301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "6e4830f06a04c3b95d23a56bb8bf021ca026a174e0923607929bf0e30bea9851",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1063001",
+      "record_group_key": "skill_data|skill_id=1063001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。【妖精の導き】の数に応じて、ダメージが増加する。",
+      "source_sha256": "438847c539aac81920344e5a2156dc24c7d7deba1887cec2dc38b84411bf9b64",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1063001,
+        "name": "私の矢があなたを貫く！",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アリサ",
+        "unit_name_en": "Arisa",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "I'll Fill You With Arrows!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c3d21fc0f96a7a9f2add45165c4d4a53a18a6b1844552fdba4008c6f33ae9de",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1063002",
+      "record_group_key": "skill_data|skill_id=1063002",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い敵１キャラに物理小ダメージを与え、行動速度を小ダウンさせる。初回発動時、自分がステータスアップ効果を受けるたびに、【妖精の導き】（上限３）が１個付与される状態になる。",
+      "source_sha256": "35effd4b7c3d9aad124921bf35792e83bbfbead63e9140a13124cd6b422871be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1063002,
+        "name": "絡みつく蔦",
+        "skill_type": 1,
+        "skill_cast_time": 0.75,
+        "skill_area_width": 0,
+        "unit_name_jp": "アリサ",
+        "unit_name_en": "Arisa",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Clinging Vines"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4098fcd87e382499f529e35854f918468433756bcd785ebefa662307305f1936",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1063003",
+      "record_group_key": "skill_data|skill_id=1063003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を小アップ、ＴＰを大回復する。既にＵＢを発動していた場合、ＴＰの回復量が増加する。",
+      "source_sha256": "cc0fec424f98c4af51c3132acca144091337905a32ba9375a4fd3fbafaa3b5fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1063003,
+        "name": "翅の輝き",
+        "skill_type": 1,
+        "skill_cast_time": 1.35,
+        "skill_area_width": 0,
+        "unit_name_jp": "アリサ",
+        "unit_name_en": "Arisa",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Shimmering Wings"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1062914b211ac24edb5c95452beb0022b8af37fe9658c4c7318ecb7e2ebe8252",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1063011",
+      "record_group_key": "skill_data|skill_id=1063011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。【妖精の導き】が３個以上の場合、さらに追加で物理中ダメージを２回与える。【妖精の導き】の数に応じて、ダメージが増加する。",
+      "source_sha256": "c1b0e09ab4fc440ae358c8841195be34e5d08b07822762ecda76b13d3416906e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1063011,
+        "name": "この矢に未来を乗せて！",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アリサ",
+        "unit_name_en": "Arisa",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ba20b08eb7fdad9c0c383eb1d1fa2cb92d7cf49959f54af5bbf7b6da46147153",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1063012",
+      "record_group_key": "skill_data|skill_id=1063012",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い敵１キャラに物理中ダメージを与え、魔法攻撃力と行動速度を小ダウンさせる。初回発動時、自分がステータスアップ効果を受けるたびに、【妖精の導き】（上限５）が１個付与される状態になる。",
+      "source_sha256": "8a1d73c089787de9dd0069b24c8b4352abd0b87f3e9a7e784ce9476b574cec89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1063012,
+        "name": "絡みつく蔦+",
+        "skill_type": 1,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "アリサ",
+        "unit_name_en": "Arisa",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Clinging Vines+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24ccbce5904bd447cf9cc05862d439f3ff03d0f693f3d02c984622720b26f77e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1063022",
+      "record_group_key": "skill_data|skill_id=1063022",
+      "field_path": "name",
+      "jp": "絡みつく蔦++",
+      "source_sha256": "8462b272944cf914a9a3a080da519d4a200f6a8e01f509b5eab57290235492dd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1063022,
+        "skill_type": 1,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "アリサ",
+        "unit_name_en": "Arisa",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Clinging Vines+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a548561faf39ecba4937dd09ebfe2f676e7ae6920e78bec9e5ccf54bbdd1970",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1063022",
+      "record_group_key": "skill_data|skill_id=1063022",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い敵１キャラに物理大ダメージを与え、魔法攻撃力と行動速度を大ダウンさせる。初回発動時、自分がステータスアップ効果を受けるたびに、【妖精の導き】（上限10）が１個付与される状態になる。",
+      "source_sha256": "6002b20ccb9c56677eb2a749be6a80702d8a8374219dff219a9ce62c628f6724",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1063022,
+        "name": "絡みつく蔦++",
+        "skill_type": 1,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "アリサ",
+        "unit_name_en": "Arisa",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

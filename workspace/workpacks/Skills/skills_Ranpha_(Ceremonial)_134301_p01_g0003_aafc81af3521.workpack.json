@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ranpha_(Ceremonial)_134301_p01_g0003_aafc81af3521",
+  "generation_id": "g0003",
+  "binding_sha256": "aafc81af3521bca5f2e5a23fc8e3a114c009e74abc7d8cdc95ad2f12d682c04f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 134301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "0181e0a704f73a8e080f0826d1734f21179b3ec0225f4ef5b37694bdb948fd3a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1343001",
+      "record_group_key": "skill_data|skill_id=1343001",
+      "field_path": "name",
+      "jp": "ルベライトシンフォニー",
+      "source_sha256": "b6c0b0cf8f2a43469cf23087f64868d0212f715de9b886595805d582974fd19d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1343001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ランファ（儀装束）",
+        "unit_name_en": "Ranpha (Ceremonial)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb8fe797eb13dde218a8b825cd952ebf258acbffd9b10ccef83a7472d70b2521",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1343001",
+      "record_group_key": "skill_data|skill_id=1343001",
+      "field_path": "description",
+      "jp": "最も魔法防御力が低い敵を中心とした範囲内の敵に魔法特大ダメージを与え、魔法防御力を中ダウンさせる。さらに追加で魔法特大ダメージを与える。範囲内の敵の数に応じて、ダメージが減少する。",
+      "source_sha256": "77b423d88655d4e73b685f12703b454d0f6f100ac6cfcd78b4072d20dc29cb77",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1343001,
+        "name": "ルベライトシンフォニー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ランファ（儀装束）",
+        "unit_name_en": "Ranpha (Ceremonial)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b753870ca6844f91581e0893917936b12fb127bdb6180d0fb22069848661e4d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1343002",
+      "record_group_key": "skill_data|skill_id=1343002",
+      "field_path": "name",
+      "jp": "メロディックブリーズ",
+      "source_sha256": "07aeb5a0a45b6fb9188d68034525f821db3946e345e818ff91870acc05f4d24c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1343002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ランファ（儀装束）",
+        "unit_name_en": "Ranpha (Ceremonial)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a3cd631b8f0e20d2136ce8865bf9c9703ad6a608e4396bfd7aea332ca06d767",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1343002",
+      "record_group_key": "skill_data|skill_id=1343002",
+      "field_path": "description",
+      "jp": "最も魔法防御力が低い敵を中心とした範囲内の敵に魔法大ダメージを与え、魔法攻撃力を中ダウン、魔法防御力を小ダウンさせ、受けるクリティカルダメージを小アップさせる。さらに追加で魔法大ダメージを与える。範囲内の敵の数に応じて、ダメージが減少する。",
+      "source_sha256": "138e1eb9cc79dba0b903f437f42737b6effc354fbd2af0eef8d1ab938c99787b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1343002,
+        "name": "メロディックブリーズ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ランファ（儀装束）",
+        "unit_name_en": "Ranpha (Ceremonial)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0cf72d162472e57c37a1b1ce5e0e8fd3ad4f06f223addab8ec9b204ee4750600",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1343003",
+      "record_group_key": "skill_data|skill_id=1343003",
+      "field_path": "name",
+      "jp": "ハーモニックサークル",
+      "source_sha256": "68812d2d99b3c7b3b51c4fa5833506eba7b4c407615c3c2c148abff25b61a99c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1343003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ランファ（儀装束）",
+        "unit_name_en": "Ranpha (Ceremonial)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3e3d7f8bdbe643f6d32ca826c798cd7e8e1bf0aaf385af15ce01ae2aed6d6fb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1343003",
+      "record_group_key": "skill_data|skill_id=1343003",
+      "field_path": "description",
+      "jp": "味方全体の魔法防御力を大アップさせる。自分を中心とした範囲内の味方の魔法攻撃力を特大アップさせ、魔法無効バリアを展開する。自分以外の最も近くの味方の魔法攻撃力に応じて、魔法攻撃力のアップ量とバリアの無効ダメージ量が最大２倍まで増加する。",
+      "source_sha256": "f12da3b3502a7028b66840b63c3814242d24d079edd568d4b8c7a3171d353fa2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1343003,
+        "name": "ハーモニックサークル",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ランファ（儀装束）",
+        "unit_name_en": "Ranpha (Ceremonial)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c792462ccc640f00b7128b213fa57c109112278344ef8da83c60af4e252b7fb7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1343012",
+      "record_group_key": "skill_data|skill_id=1343012",
+      "field_path": "name",
+      "jp": "メロディックブリーズ+",
+      "source_sha256": "5274d0e8d8bbbdee97c5283d108660b8723553a6bd2b65624a5acd8efeb1376f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1343012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ランファ（儀装束）",
+        "unit_name_en": "Ranpha (Ceremonial)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "684b0e91930aacf27009ef68e3799c0870e3fa9b77389885034b8240f2f59309",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1343012",
+      "record_group_key": "skill_data|skill_id=1343012",
+      "field_path": "description",
+      "jp": "最も魔法防御力が低い敵を中心とした範囲内の敵に魔法大ダメージを与え、魔法攻撃力を中ダウン、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。さらに追加で魔法大ダメージを与える。範囲内の敵の数が２キャラ以上の場合、ダメージが最大３キャラ分まで減少する。",
+      "source_sha256": "ab86e3f943a5d813f4d542d54d8e35a3bb38ba63ebf5ecb12c453d4846074d79",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1343012,
+        "name": "メロディックブリーズ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ランファ（儀装束）",
+        "unit_name_en": "Ranpha (Ceremonial)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e68baed61b3df2a8d8ee30b9a211b922b6e48b5e505dc4d17224fa6c3b9e46ac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1343501",
+      "record_group_key": "skill_data|skill_id=1343501",
+      "field_path": "name",
+      "jp": "リチュアルボイス",
+      "source_sha256": "b7832d84a34308c1f2961f69a693143619f0c4a1235c7ed6b1442ddd95b211e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1343501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ランファ（儀装束）",
+        "unit_name_en": "Ranpha (Ceremonial)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "967c42cb3879595bf6a2e413dc44931f50bc2c26b9cbaa5fbb85efc7e30a88ae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1343511",
+      "record_group_key": "skill_data|skill_id=1343511",
+      "field_path": "name",
+      "jp": "リチュアルボイス+",
+      "source_sha256": "9089833b5ed807de5c7764494c35dd32961fbf5347b74aec4ac85db0adcc76c7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1343511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ランファ（儀装束）",
+        "unit_name_en": "Ranpha (Ceremonial)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

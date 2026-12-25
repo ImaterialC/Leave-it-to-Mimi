@@ -1,0 +1,962 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dawnlabyrinth_DawnLabyrinth_p11_g0003_4ae6c0c27f1d",
+  "generation_id": "g0003",
+  "binding_sha256": "4ae6c0c27f1d1227b9fa409e20faf1f2998ee006b687c47a6aeef1d7e01a54d2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "DawnLabyrinth",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8ed629ba1d128500e4e03ca3d585fa3977fd3bb316e7c31f23de843366c9ce73",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=40014",
+      "record_group_key": "labyrinth_relic|40014",
+      "field_path": "name",
+      "jp": "チャームファタール",
+      "source_sha256": "3cab5aeca8d0491b228597e8f3a4a847a2714a9c2b45f283f9da1c58ef185198",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 40014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c34776968218e6dd36977b7fa1b3f3322bb9a92e545b799cd4b0fbb51e8be43",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=40014",
+      "record_group_key": "labyrinth_relic|40014",
+      "field_path": "description",
+      "jp": "【ルーセント学院】と共に迷宮を\n冒険するための遺物。誘惑した相\n手の生気を少しずつ削ぎ、気付か\nぬ間に甘い終焉を迎えさせる。",
+      "source_sha256": "6a1144ffcd056c35380009581b82f34625ce1d66493c1e901fc0afdb45d4387b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 40014,
+        "name": "チャームファタール"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed0cf1d4d87de3e3a4288dd23e5f7655e2e1e5e3efaabd39969346f0f64264a1",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=40014",
+      "record_group_key": "labyrinth_relic|40014",
+      "field_path": "effect_description",
+      "jp": "1秒ごとに誘惑状態の敵に最大ＨＰの5％の魔法割合ダメージ（最大50万ダメージ）",
+      "source_sha256": "d1c25453abb8ee9416499b4ce28cd898c235574246788e2aff577f8d5524823b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 40014,
+        "name": "チャームファタール"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0aba8f92a8dafbe6933136258474f576ee450ac46aa3678beb2b07d2055f6f56",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50001",
+      "record_group_key": "labyrinth_relic|50001",
+      "field_path": "name",
+      "jp": "プリンセスエンチャント",
+      "source_sha256": "2065ec22b97da1e7a886c866fb6e1d7041d60d082215bc097997df6d2a70d203",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9662f5c5cff8eff80930cd2894838c0f23091cb53dfa05f2f295657e8ed91a33",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50001",
+      "record_group_key": "labyrinth_relic|50001",
+      "field_path": "description",
+      "jp": "【美⾷殿】と共に迷宮を冒険する\nための遺物。冒険の道中で絆を結\nべば結ぶほどに、味⽅の攻撃⼒を\n⾼めてくれる。",
+      "source_sha256": "43b6cb6ea3b703e62d5e793853550f92b3d711036c9a832dedb10d3a390f6ca2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50001,
+        "name": "プリンセスエンチャント"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bde9f6908e1c5dbbbd92b691556aeedb281b765f6aabe19d08194dfffcc7ea56",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50001",
+      "record_group_key": "labyrinth_relic|50001",
+      "field_path": "effect_description",
+      "jp": "物理/魔法攻撃力アップ（加入キャラ数×4％、最大100％）",
+      "source_sha256": "347fb96a04f20e5504a2e312232c04df01bae2be07bfd9940d28a38e2e7d7ed5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50001,
+        "name": "プリンセスエンチャント"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55cf7ef665a5883bd2c61b38a81d74358ac46a81789e8533023e7dd72b54008f",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50002",
+      "record_group_key": "labyrinth_relic|50002",
+      "field_path": "name",
+      "jp": "トゥインクルブレス",
+      "source_sha256": "6f0a26e5134e340ec7d439b7d8dc279ac7ea9ef7070cb17fd912e607afa3b915",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de7098b855441181f8f9580da1c6b010b895fff1d73861d9050c87a9e8722e78",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50002",
+      "record_group_key": "labyrinth_relic|50002",
+      "field_path": "description",
+      "jp": "【トゥインクルウィッシュ】と共\nに迷宮を冒険するための遺物。ギ\nルドマスターの諦めない心が、味\n方を一度だけ敗北から守る。",
+      "source_sha256": "6b1c355b11ba4468a0a04eaac06bdc2daf74eeb5f323422f9b9f0224f844f84c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50002,
+        "name": "トゥインクルブレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "619f3dc7923eec8606421026567cc266876b2ddf721dc362eee05db408037fda",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50002",
+      "record_group_key": "labyrinth_relic|50002",
+      "field_path": "effect_description",
+      "jp": "ボスバトルを除いて一度だけバトル敗北を免除",
+      "source_sha256": "b3316ad6f2e87ba0188d866a32f8ddc7a82d3ac9aaeaf6ddcb037cf2cf06ebbe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50002,
+        "name": "トゥインクルブレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e3d9f2930c6b1d10b7ff38eb1ccde6063d0f71e6347ceed664bb7cd30725b33",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50003",
+      "record_group_key": "labyrinth_relic|50003",
+      "field_path": "name",
+      "jp": "サレンディアノーブル",
+      "source_sha256": "d425ef76c83194ddeff16ff916ae33fc0c7baa657b013169b6b454ecf4cd5a08",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47efcd4abdf0288736db48623e072e77a20e3b5ce9a130455c56af8f2d5d5f37",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50003",
+      "record_group_key": "labyrinth_relic|50003",
+      "field_path": "description",
+      "jp": "【サレンディア救護院】と共に迷\n宮を冒険するための遺物。主人の\n気品を漂わせる剣は、築いた富を\n⼒に変転させる効果を持つ。",
+      "source_sha256": "96ffd50bbdd90fa2255eb1e49a3b86f98366548fe528012a0ce53f87d60dc74a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50003,
+        "name": "サレンディアノーブル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8bab7f8be8437bb2224cff5ca6898aa9170a43977c7a580a2950e71f86a88a1",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50003",
+      "record_group_key": "labyrinth_relic|50003",
+      "field_path": "effect_description",
+      "jp": "通常攻撃強化アップ（アルファルピ所持数×0.01、最大100）",
+      "source_sha256": "d5222743f8e2a433c2447ab9d1b3ac8157e91185f686fec7b8937b4954e59db0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50003,
+        "name": "サレンディアノーブル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d286366399ef3b2b2df4c83df9f4ccc71b3dfa49fd9c70291b29d8649f89959",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50004",
+      "record_group_key": "labyrinth_relic|50004",
+      "field_path": "name",
+      "jp": "レジーナガーラ",
+      "source_sha256": "3e51481564bf6a29fa3b746ef85e6135242f95a72d7fd5cc13b2c5701c1b0457",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0502ca03307d2f25703c3762116450170e543eb09e62bf34230e641b40809680",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50004",
+      "record_group_key": "labyrinth_relic|50004",
+      "field_path": "description",
+      "jp": "【王宮騎士団】と共に迷宮を冒険\nするための遺物。副団長の催す闘\n争の宴は、敵味⽅が受けるダメー\nジをみな悉く増加させる。",
+      "source_sha256": "35bd67346e621460c9a030230f100cc6f14042c254da8e52442cd984a382093a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50004,
+        "name": "レジーナガーラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68df3a0cbd8c73187f554ae5f168067537f44ee7c78030bcc7903e3c80cec453",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50004",
+      "record_group_key": "labyrinth_relic|50004",
+      "field_path": "effect_description",
+      "jp": "敵の物理/魔法被ダメ＋25％\n味方の物理/魔法被ダメ＋25％",
+      "source_sha256": "593228a893cf95a9f333c907900806989ecaf6201867a5711f40c4dbe777d8a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50004,
+        "name": "レジーナガーラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4af5205615b365dd042a71d5fa6940d82c48a1de5d22c8b6e71eb8efa1a007d4",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50005",
+      "record_group_key": "labyrinth_relic|50005",
+      "field_path": "name",
+      "jp": "マスターオブラビリンス",
+      "source_sha256": "1ef1e2b1404f55d28032cfdccac0c86fede820ca8ea805f0a32237cc52a1f92d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3203de0e1d0a089f4c890def0253cee37d040fdaf240600a9e853132d5e638ab",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50005",
+      "record_group_key": "labyrinth_relic|50005",
+      "field_path": "description",
+      "jp": "【ラビリンス】と共に迷宮を冒険\nするための遺物。マスターの⼒を\n冠した剣は、開発者権限の⼀部を\n解放し、遺物を即座に獲得する。",
+      "source_sha256": "0e661a3a0e1963963091ed3a4d3187ece46e501a5ac5d175382a2f403802e1d7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50005,
+        "name": "マスターオブラビリンス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61616338702c2964703d5275e269944822c16cdab871d18360a8c86bd04741f8",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50005",
+      "record_group_key": "labyrinth_relic|50005",
+      "field_path": "effect_description",
+      "jp": "挑戦開始時にランダムな★1の迷宮遺物を１個獲得",
+      "source_sha256": "de2dc31289ff02557583a4418316a4aa2b420be0bafe93c45c50644051e6a7ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50005,
+        "name": "マスターオブラビリンス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d88ccb81cacb0a50e7584aaa116ff4016b73ae11f52db395587b479ae7fb8326",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50006",
+      "record_group_key": "labyrinth_relic|50006",
+      "field_path": "name",
+      "jp": "ヴォイスフォーユー",
+      "source_sha256": "4aeda991a581f9f1d332c91aed3171b40a351df25c31160dd5a6a3f6cfe4eafe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "477c57905e4ee79fb2064f9f768cf97040c13e27910dcd06b8f7c67269f47fb4",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50006",
+      "record_group_key": "labyrinth_relic|50006",
+      "field_path": "description",
+      "jp": "【カルミナ】と共に迷宮を冒険す\nるための遺物。ハンドマイクを通\nじて拡がっていく歌声は、味方の\n疲労をふき飛ばす。",
+      "source_sha256": "66f850d7d6deda11e9e27b6cb0a81623632734d67507fcdd80ebcd5e6cbd48bd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50006,
+        "name": "ヴォイスフォーユー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13af48addc262d5faa47e88aeab2f6cd2177e8a2ae72d18b1513838a03b1371d",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50006",
+      "record_group_key": "labyrinth_relic|50006",
+      "field_path": "effect_description",
+      "jp": "30秒ごとに物理/魔法攻撃力ダウン解除",
+      "source_sha256": "0c4002cde78e59b3acbeadc7a028c75e79acd6ebfe4921a1263a6572051664e4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50006,
+        "name": "ヴォイスフォーユー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f84f9ef5c1d49fefdf54e42f6c2e20d880e17e277746b30d22e8a610d99ff176",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50007",
+      "record_group_key": "labyrinth_relic|50007",
+      "field_path": "name",
+      "jp": "ディアボロスフィアー",
+      "source_sha256": "ed928f9565055149f8e369f40480001d447bded8a63e73bc775c6869d9d16033",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dfa214aec2bf8ab565529c921e78752fd82ab64e2dce5baff5e6a548a1078be6",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50007",
+      "record_group_key": "labyrinth_relic|50007",
+      "field_path": "description",
+      "jp": "【悪魔偽王国軍】と共に迷宮を冒\n険するための遺物。重く振りかざ\nす一撃は、斬り裂いた獲物の生気\nを我が物とする。",
+      "source_sha256": "81e0ae6ef00ed7fced265063c217e9b61ad28fa7d498bd0cf8ad67763cd482cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50007,
+        "name": "ディアボロスフィアー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aea57c8841ca7c0c357b922e51ec31cbbce9196fd2cfbac0c527f8da9e8383fe",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50007",
+      "record_group_key": "labyrinth_relic|50007",
+      "field_path": "effect_description",
+      "jp": "15秒ごとにＴＰ固定量100回復\n敵のＴＰ100ダウン",
+      "source_sha256": "c73c1a63a2b2218198cd8d5cf97d02fda44baeee098c84239f2047c574685151",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50007,
+        "name": "ディアボロスフィアー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c585446235f9ed79199b47b35a2bd9adff1249befaa4065fec55a47c58f34bdb",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50008",
+      "record_group_key": "labyrinth_relic|50008",
+      "field_path": "name",
+      "jp": "ドングリースピリット",
+      "source_sha256": "c2802d4b131053ca3eeb60964900f76a370667e862f5670cd68da54613131186",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "26e8ee9b2f1507e65bbd788f1d9ab0f175ace3eaa8cf03d6a6992cbcaac778be",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50008",
+      "record_group_key": "labyrinth_relic|50008",
+      "field_path": "description",
+      "jp": "【牧場】と共に迷宮を冒険するた\nめの遺物。持ち主のやる気を呼び\n起こし、ぐうたらさを１回だけ無\n効化できる。あくまで１回だけ。",
+      "source_sha256": "943951e9be8e73e9603c903cd3357cbd66e33fb808b54feaa89c34f66e54e2be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50008,
+        "name": "ドングリースピリット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c9f46490a1ca405e1e0853696af7116226a0d9e2af077e063cf6c5446d21ed7",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50008",
+      "record_group_key": "labyrinth_relic|50008",
+      "field_path": "effect_description",
+      "jp": "行動不能無効１回",
+      "source_sha256": "97044f9c2a7f76e848cafef05bb011e1430344368d17b4bae82ea38bee36c916",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50008,
+        "name": "ドングリースピリット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48fc6178f2e41574a65f827e95a3f1504206be957f118f3dae8517df484da3c0",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50009",
+      "record_group_key": "labyrinth_relic|50009",
+      "field_path": "name",
+      "jp": "リヴァイアサンコール",
+      "source_sha256": "ac76d4d070931ffd3b7e527464541e4569d684f353ee74a47900827539a8b01a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ecd404075ba684cb177a29a50b82d9f3816232fde381e88d50e525d99ceffb99",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50009",
+      "record_group_key": "labyrinth_relic|50009",
+      "field_path": "description",
+      "jp": "【メルクリウス財団】と共に迷宮\nを冒険するための遺物。富を積め\nば積むほど精神を集中させ、必殺\nの一突きを敵に見舞う。",
+      "source_sha256": "72ba22e2dd68606fac1c8c7ee08cde056ba1775bf066aa9a83f359cb0d26f084",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50009,
+        "name": "リヴァイアサンコール"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70f77dbcb4f3142d647bad5869e9dd441a4e2acecb6a327b0df2cd9f1a9a7e55",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50009",
+      "record_group_key": "labyrinth_relic|50009",
+      "field_path": "effect_description",
+      "jp": "物理/魔法クリダメアップ（アルファルピ所持数×0.01%、最大100%）",
+      "source_sha256": "d217bc77a7c1abcf5aa31fd3f653775a39a84d0140497490e84efd04da72f51a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50009,
+        "name": "リヴァイアサンコール"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64300a1226878c5ba026e13765240a6fa667638cf7d00cb17dd018f9303f656b",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50010",
+      "record_group_key": "labyrinth_relic|50010",
+      "field_path": "name",
+      "jp": "バインディングローズ",
+      "source_sha256": "23c2779ce3a58037fd0dbd70ac139de0484101c73e80046714caff50d5363d79",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "795b9d001dda0d15b62a0a6786ed19127ded2c58fb898798a304eb395c6deff8",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50010",
+      "record_group_key": "labyrinth_relic|50010",
+      "field_path": "description",
+      "jp": "【トワイライトキャラバン】と共\nに迷宮を冒険するための遺物。さ\nまざまな者たちの個性を学習し、\n敵を苦しめる術に転化する。",
+      "source_sha256": "d27f1704dff51a400f76e85404528abb9062e01ef6e6512d2639a56fdeaff900",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50010,
+        "name": "バインディングローズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d163b0b29174647f15f986f9b3b118207bc1a5d49c8c504e23ae93d9c6b092d7",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50010",
+      "record_group_key": "labyrinth_relic|50010",
+      "field_path": "effect_description",
+      "jp": "敵への継続ダメージアップ（加入キャラ数×10％、最大50万ダメージ）",
+      "source_sha256": "d5a2a871191c92fd4c8e75dae911e00cc99a06ee3a149b3b9466b029b9c7955b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50010,
+        "name": "バインディングローズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34d39d5125736711710e9b6ceed8ab52badfdcaca165612242299e5c7b042d49",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50011",
+      "record_group_key": "labyrinth_relic|50011",
+      "field_path": "name",
+      "jp": "トリックランナー",
+      "source_sha256": "e5c92aca3a4966d6de9d3d662f5e2e36ffbe79c94909648e123bb881efacf2b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b5cb13b56a4c36d28c812cc606504db6d085dba78d92b63bff70684c1d55ee4",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50011",
+      "record_group_key": "labyrinth_relic|50011",
+      "field_path": "description",
+      "jp": "【リトルリリカル】と共に迷宮を\n冒険するための遺物。履くと元気\nが溢れ出し、走り回ってより多く\nの仲間を勧誘できる。",
+      "source_sha256": "4f8923e687f073fc4d758f9c6f0f972c29153f8bd086883b4a964a26c166654c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50011,
+        "name": "トリックランナー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4657184b61439a65b52354bed27a52728f8ef9c3584b6df2d2c2f7388133a3e2",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50011",
+      "record_group_key": "labyrinth_relic|50011",
+      "field_path": "effect_description",
+      "jp": "コネクトサインマスの抽選回数+1（1回）",
+      "source_sha256": "bcd8a350898cd4cd4c688a9e0f4edb12b50f475fac62c500164001ae3a292a21",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50011,
+        "name": "トリックランナー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d1df6bff7b3ad76df4a610b37dcf8a233c6ad9960434968e77743ec324143caa",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50012",
+      "record_group_key": "labyrinth_relic|50012",
+      "field_path": "name",
+      "jp": "姫さま親衛隊勧誘係",
+      "source_sha256": "663d0e10193808f568ed2dded8f6f909128238b63f1399f61243daba489398eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae059ff24a6c39bd05936431137ed42f5853f8cbf39e356d60ab049ded2aeab6",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50012",
+      "record_group_key": "labyrinth_relic|50012",
+      "field_path": "description",
+      "jp": "【自警団】と共に迷宮を冒険する\nための遺物。姫さま親衛隊の精鋭\n隊員たちで、仲間をより増やすた\nめに日夜勤しんでいる。",
+      "source_sha256": "643363e73f5522d5a8436e53217d6014b9ad17dc82342e9d59db591f33d9cd43",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50012,
+        "name": "姫さま親衛隊勧誘係"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f5f27b1d661f81c93464580eed7487b4796691a8ee37bf994f76f5983f837c1b",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50012",
+      "record_group_key": "labyrinth_relic|50012",
+      "field_path": "effect_description",
+      "jp": "バトル勝利後時の仲間キャラ加入数+1（3回）",
+      "source_sha256": "6dcd43ffed89b1697e1f54c7cba95fd09b2af3d08db96a57df22374276aaf2d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50012,
+        "name": "姫さま親衛隊勧誘係"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65950ffb9929137f242973d03862cc9885fe4bb8a63a9523d839246913ed7f0d",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50013",
+      "record_group_key": "labyrinth_relic|50013",
+      "field_path": "name",
+      "jp": "フォーチュンミーティア",
+      "source_sha256": "cd60fef0f08303913512b17f9d2e3ca4a9d9e06ce8c4efcb8690b6fba847d188",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ccf8e207974fd55e5c147c048ffa4e3cb324f031f47d7f8144b2a7b0ee6282b",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50013",
+      "record_group_key": "labyrinth_relic|50013",
+      "field_path": "description",
+      "jp": "【フォレスティエ】と共に迷宮を\n冒険するための遺物。きらりと輝\nく流れ星が、多くのアイテムを手\nに入れる幸運を呼び寄せる。",
+      "source_sha256": "92de2d134c2739c1650d0343afc6a4de67c35ff044d4227acace6a1ef72c757f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50013,
+        "name": "フォーチュンミーティア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "746d632d99c737308b2bac803bc2eab4b49a415890f3b45df2b912d97e1331de",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50013",
+      "record_group_key": "labyrinth_relic|50013",
+      "field_path": "effect_description",
+      "jp": "迷宮遺物マスの抽選回数+1（1回）",
+      "source_sha256": "cb6c0a90c6009f39c4559d8e50f06d60c351b52a93b0f3fd1ad71bd465546e48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50013,
+        "name": "フォーチュンミーティア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0bea6c9281c40acc058b2a23a5f2651b0a493498a844ead14107d6c7c175ec16",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50014",
+      "record_group_key": "labyrinth_relic|50014",
+      "field_path": "name",
+      "jp": "ベルベットルージュ",
+      "source_sha256": "7b9a56b2305ce860207bc928cb84eaa16a92077182ad20ff3fe58720f5657472",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9e17dcbff0f44afe03cd4b8398213a8060c13c4fb20be55ed3c60823a8dc4bd",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50014",
+      "record_group_key": "labyrinth_relic|50014",
+      "field_path": "description",
+      "jp": "【ルーセント学院】と共に迷宮を\n冒険するための遺物。悪魔的なほ\nどに真紅の艶めきは、見た者の目\nを釘付けにし、二度と逃さない。",
+      "source_sha256": "cb002f70390fc1696e5e74cf7706c56dec87bf8340dabb2bee08a8cd580540ec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50014,
+        "name": "ベルベットルージュ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce668a88bf22e98d9723d7d19a7be356117107905e85adfb444201d3a81ad562",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=50014",
+      "record_group_key": "labyrinth_relic|50014",
+      "field_path": "effect_description",
+      "jp": "敵の誘惑時間+50％",
+      "source_sha256": "907483e5d2368b74fcc2c0cb3e89c452327311e59ee447bc4db02299850f2089",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 50014,
+        "name": "ベルベットルージュ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ba5a395476284e704729402b908f7e8a6413b55be6d51296e385b25d730f2ae3",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=11000000",
+      "record_group_key": "labyrinth_summon_unit|11000000",
+      "field_path": "name",
+      "jp": "全対象のセレクトサイン",
+      "source_sha256": "afd15b7f3cd5e4a34f2da8226ede213dae89fa6a814370d28f73305f9cb4d4da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 11000000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec269c829a1a5e46c9164fa814bd943900b64a7e50823f200eeda58157e21565",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=11000000",
+      "record_group_key": "labyrinth_summon_unit|11000000",
+      "field_path": "description",
+      "jp": "全対象のキャラから1人選んで仲間にできる。",
+      "source_sha256": "94c0dbcb4f8d141563d29b65972f85bcb20924907815453a43cd107ac5eb4590",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 11000000,
+        "name": "全対象のセレクトサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28893bea418f5de6443c96cb2c5500dd9d401ca553deb03a59aa44bcf7bef288",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=11000999",
+      "record_group_key": "labyrinth_summon_unit|11000999",
+      "field_path": "name",
+      "jp": "プリンセスフェスのセレクトサイン",
+      "source_sha256": "4d1833b14627d35221873dd95803072d462258cea478278dad1d5f1020680feb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 11000999
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3dbf55ceb4d248eef396ac33c5739cc5d409bbce43c34d3bfd2236eb5aa43d0b",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=11000999",
+      "record_group_key": "labyrinth_summon_unit|11000999",
+      "field_path": "description",
+      "jp": "プリンセスフェスのキャラから1人選んで仲間にできる。",
+      "source_sha256": "290fc5c4228a423baa19618b468b2a1f72018e05ac2b3610d26b93dfae1de799",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 11000999,
+        "name": "プリンセスフェスのセレクトサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0307fcc9c31643eb02b12b34ee24dac5a7d031f6fb5131b2e111bb5686e93580",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=11001000",
+      "record_group_key": "labyrinth_summon_unit|11001000",
+      "field_path": "description",
+      "jp": "アタッカーロールのキャラから1人選んで仲間にできる。",
+      "source_sha256": "a45e9b9d625ef1735e1f631d242a9bbd71b11d99791b0b55cf8520611349b4ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 11001000,
+        "name": "アタッカーロールのセレクトサイン",
+        "sibling_en": {
+          "name": "Attacker Select Sign"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

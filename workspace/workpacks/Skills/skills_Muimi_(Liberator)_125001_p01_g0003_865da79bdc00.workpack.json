@@ -1,0 +1,347 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Muimi_(Liberator)_125001_p01_g0003_865da79bdc00",
+  "generation_id": "g0003",
+  "binding_sha256": "865da79bdc001a4012d415124a26d0702c315449caaba03e6430202922ce16cc",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 125001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "eecc67cecdabcf966a5706499cc5590e1e8f1fb1840a3455b324f52ef0d63d9a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1250001",
+      "record_group_key": "skill_data|skill_id=1250001",
+      "field_path": "name",
+      "jp": "真輝・天楼双迅撃",
+      "source_sha256": "8263665d57773cbe91ea77141de6953eef09b2b916de335645f5c8879a6ee437",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1250001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ムイミ（リベレイター）",
+        "unit_name_en": "Muimi (Liberator)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a2363feb129ea9e850aa4bd97afd56976d8169a17cc526f065dd3fc798c6056e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1250001",
+      "record_group_key": "skill_data|skill_id=1250001",
+      "field_path": "description",
+      "jp": "【絆の証】を解放してオクトーと共闘状態になる。【絆の証】解放中、ＵＢを発動できないが、自分の物理クリティカルダメージを小アップ、加算行動速度を大アップする。目の前の敵１キャラに物理特大ダメージを与える。",
+      "source_sha256": "4b305314d132719dac0e7a87c1e08e4cab87b6d73400f9cfb9822225f0dc2e2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1250001,
+        "name": "真輝・天楼双迅撃",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ（リベレイター）",
+        "unit_name_en": "Muimi (Liberator)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a993e7c3db3425782f3cfb1df96e4aa596a9bec302ba7bf9a5442f408d1c34f0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1250002",
+      "record_group_key": "skill_data|skill_id=1250002",
+      "field_path": "name",
+      "jp": "天楼月空閃",
+      "source_sha256": "9c40f1d1fb55fc2602db2adb5deff0d61eb216744b4886a7f635bd325c66ceb3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1250002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ムイミ（リベレイター）",
+        "unit_name_en": "Muimi (Liberator)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "description": "Deals large physical damage to 1 enemy in front and slightly reduces their Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "efc8c2a88ec75a4e44ced16d51e1e41372289fcc42a5683970a8e0350b382108",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1250003",
+      "record_group_key": "skill_data|skill_id=1250003",
+      "field_path": "name",
+      "jp": "天楼轟破刃",
+      "source_sha256": "9959c28d1d6a7e97d62ff81a4469b772e43936b9b88f837a96556a9b88b6715c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1250003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ムイミ（リベレイター）",
+        "unit_name_en": "Muimi (Liberator)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9faed767cf35bbcc3b68678ae399bcdb87a26bd7bebe5300e5faf33b0d9d7dc0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1250003",
+      "record_group_key": "skill_data|skill_id=1250003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを大アップし、目の前の敵１キャラに物理大ダメージを与える。",
+      "source_sha256": "2248efa59ea938f93053467c1c16c292f5f71fe6494bc58992ff78fc84d99e2d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1250003,
+        "name": "天楼轟破刃",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ（リベレイター）",
+        "unit_name_en": "Muimi (Liberator)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2038f63a8884a5093061c669411bfb6eac33cd9adb9949ff42d4fbfec1c72e80",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1250012",
+      "record_group_key": "skill_data|skill_id=1250012",
+      "field_path": "name",
+      "jp": "天楼月空閃+",
+      "source_sha256": "7004ee769b8a1c7214eedab3f74a7a3239c9351e23f55fdb28b3c202c3d3108f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1250012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ムイミ（リベレイター）",
+        "unit_name_en": "Muimi (Liberator)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db18e4e8c34092b16f3d54aca90c5440f8bd3e5b58baaba7b05c84e3bf1b3d1d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1250012",
+      "record_group_key": "skill_data|skill_id=1250012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、物理防御力を小ダウンさせる。",
+      "source_sha256": "78ee80281a60653d3e3aad50f32f74779e9222c7d802a71cf1950733e6fa3409",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1250012,
+        "name": "天楼月空閃+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ（リベレイター）",
+        "unit_name_en": "Muimi (Liberator)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d712a23ecc81b82348d2f221603c1f4c5c855454ecf9205ba6074c73b1338ec",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1250101",
+      "record_group_key": "skill_data|skill_id=1250101",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を中ダウンさせ、さらに追加で物理特大ダメージを与える。",
+      "source_sha256": "e2115e3ad05f5628b412f8661d1c2fe66257d29b003a176df5a5e225beec5b4d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1250101,
+        "name": "天楼月空閃",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ（リベレイター）",
+        "unit_name_en": "Muimi (Liberator)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d466379e4083ad21a98f8fecdc9da30557f17ff432b848519cae05add29eec60",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1250102",
+      "record_group_key": "skill_data|skill_id=1250102",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを特大アップし、目の前の敵１キャラに物理大ダメージを与え、さらに追加で物理特大ダメージを与える。",
+      "source_sha256": "9daa6214c46e8986b022b59e5c20081903b57f703c0145296f72e82d1f5931b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1250102,
+        "name": "天楼轟破刃",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ（リベレイター）",
+        "unit_name_en": "Muimi (Liberator)",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4abc8196e3bff454e43e67b589fb6cb6f516bdd6855a258999baf2f278397daf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1250111",
+      "record_group_key": "skill_data|skill_id=1250111",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、物理防御力を中ダウンさせ、さらに追加で物理特大ダメージを与え、物理防御力を小ダウンさせる。",
+      "source_sha256": "4d7b14e46c3d0af56990be562bae2b93f5d00235657fc6288c3e344bfbfc77bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1250111,
+        "name": "天楼月空閃+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ムイミ（リベレイター）",
+        "unit_name_en": "Muimi (Liberator)",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95af14b032d71ce6b58ab936fcb982771df2e30ce7bc9b1272bfef7ac984aaaa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1250501",
+      "record_group_key": "skill_data|skill_id=1250501",
+      "field_path": "name",
+      "jp": "フューチャーズフォース",
+      "source_sha256": "dc980b54ccdc94925bd400cb190a410a72e8aff82b719bfbf0ab0b755e3e9804",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1250501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ムイミ（リベレイター）",
+        "unit_name_en": "Muimi (Liberator)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ef79563402ef8861200cd23ce9c557bcc92e3b7c23db526d160ceb384233f56",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1250511",
+      "record_group_key": "skill_data|skill_id=1250511",
+      "field_path": "name",
+      "jp": "フューチャーズフォース+",
+      "source_sha256": "258626ea9d628d8e10fdf126d38e18b795d60fee843948a6452b5ad08b3f122d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1250511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ムイミ（リベレイター）",
+        "unit_name_en": "Muimi (Liberator)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

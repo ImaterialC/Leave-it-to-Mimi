@@ -1,0 +1,225 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shiori_103801_p01_g0001_8dca5ed4ee0e",
+  "generation_id": "g0001",
+  "binding_sha256": "8dca5ed4ee0e58b4757eade6ab08fa5fe3be0464e3d719252b015cbbd97680b0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 103801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "7bac91224ca5b230cd00f5d8dcbf40837e057013bbbe07cf336bf9a470e223b6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1038001",
+      "record_group_key": "skill_data|skill_id=1038001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分の物理攻撃力を大アップする。",
+      "source_sha256": "e22390edcd96bd5240f67ea3532714d44bddf7ba63032c10e803e2341829c3b9",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1038001,
+        "name": "エンチャントアロー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ",
+        "unit_name_en": "Shiori",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Enchanted Arrow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "054f9fc7fb0444849bad2e5d20c1bf894b55d26e373db4f9159b1f7d067618e3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1038002",
+      "record_group_key": "skill_data|skill_id=1038002",
+      "field_path": "description",
+      "jp": "目の前の最大３キャラまでの敵に物理小ダメージを与え、自分のＴＰを小回復する。",
+      "source_sha256": "1ae19d3bb34fd807675eb0e5551270043d19e1d318500f5f60cabe6e083d6757",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1038002,
+        "name": "トライアロー",
+        "skill_type": 0,
+        "skill_cast_time": 0.76,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ",
+        "unit_name_en": "Shiori",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Triple Shot"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81a8f7de7401b23c288e314a2b5a59e37aca06ae6593a4ce74922ca4596e6d76",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1038003",
+      "record_group_key": "skill_data|skill_id=1038003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分のＴＰを小回復する。",
+      "source_sha256": "63f8e0a93c0b5ad9586c506bf6a04fe302f63cc721afa7717397daba38f6ae8b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1038003,
+        "name": "ウィンドアロー",
+        "skill_type": 0,
+        "skill_cast_time": 1.5,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ",
+        "unit_name_en": "Shiori",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Wind Arrow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4047006e28496c136cba2b40b55164da996d67f979a91fc8be6e84e60e5f48c1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1038011",
+      "record_group_key": "skill_data|skill_id=1038011",
+      "field_path": "name",
+      "jp": "エングロスアロー",
+      "source_sha256": "b3f68f14416aa005a3e8c2516df6193ff77d0aa476f191f9f40311b4d2643665",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1038011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シオリ",
+        "unit_name_en": "Shiori",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a497c5eb9e9e6a21ff09df61254ffa978ad6d01e93693a4ae01291f4af580ab9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1038011",
+      "record_group_key": "skill_data|skill_id=1038011",
+      "field_path": "description",
+      "jp": "目の前の最大２キャラまでの敵に物理特大ダメージを与え、物理防御力を小ダウンさせる。自分の物理攻撃力を特大アップする。",
+      "source_sha256": "af6d03d92bcdc27e61b91e8a59b11a84e330ba1d804c52d693d5d3965d4da7f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1038011,
+        "name": "エングロスアロー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ",
+        "unit_name_en": "Shiori",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ee33219370682b5c196b5a72cefabc17cdf7b3352f2ca6dfbd765f94c5e3e9c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1038012",
+      "record_group_key": "skill_data|skill_id=1038012",
+      "field_path": "description",
+      "jp": "目の前の最大３キャラまでの敵に物理小～中ダメージを与える。自分のＴＰを小回復する。",
+      "source_sha256": "2d5fed220c33fde27f67cc5bc6943cd2af4047d5ebc3d1c87f7ff7a02f0fadab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1038012,
+        "name": "トライアロー+",
+        "skill_type": 0,
+        "skill_cast_time": 0.76,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ",
+        "unit_name_en": "Shiori",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Triple Shot+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aac2f75b2c7dd0a7c021a01d6ee851850bb52cc915f0d33a26c365d02a4498de",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1038212",
+      "record_group_key": "skill_data|skill_id=1038212",
+      "field_path": "description",
+      "jp": "目の前の最大３キャラまでの敵に物理中ダメージを与える。自分のＴＰを小回復する。",
+      "source_sha256": "7d3d720aabe696477e88d95ce265c809f7270fee87a982b592f9587fc8832e40",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1038212,
+        "name": "トライアロー+",
+        "skill_type": 0,
+        "skill_cast_time": 0.76,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ",
+        "unit_name_en": "Shiori",
+        "sibling_en": {
+          "name": "Triple Shot+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

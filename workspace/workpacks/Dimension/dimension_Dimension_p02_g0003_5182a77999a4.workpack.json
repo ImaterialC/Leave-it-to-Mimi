@@ -1,0 +1,952 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dimension_Dimension_p02_g0003_5182a77999a4",
+  "generation_id": "g0003",
+  "binding_sha256": "5182a77999a42379fe3ca7bae9a97496f9ea363a7fb9fb9caf73b487c022bed5",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Dimension",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "58ebb30f77234e10409b1d44245dc678ce199c795637f5c15164216d35bc79f2",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10525",
+      "record_group_key": "invasion_mission_data|10525",
+      "field_path": "description",
+      "jp": "難易度HARDのジャバウォックを0:30秒以上残してクリアしよう",
+      "source_sha256": "d629e8474e403c7f807095d097bf2da97af4cf328e39d2d7a36bba828684fe85",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10525
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "326a512ca2ba10f36ec4ca36f212239180181dc1cd3d3fe182207c23ec16e8ef",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10538",
+      "record_group_key": "invasion_mission_data|10538",
+      "field_path": "description",
+      "jp": "風属性か闇属性だけを編成して難易度VERY HARDのジャバウォックをパーティ1までにクリアしよう",
+      "source_sha256": "6af853fcdb662f2efd8f051f0837343c1ce0901b4fed0f13aec827c31f6cd11d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10538
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e365707eaa6b8f8ac7f5b99185414c3b37ea87e99b37a072390726890548ecd5",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10638",
+      "record_group_key": "invasion_mission_data|10638",
+      "field_path": "description",
+      "jp": "火属性か光属性だけを編成して難易度VERY HARDのジャバウォックをパーティ1までにクリアしよう",
+      "source_sha256": "d993fc5def07da8128bfd14250f860813ebf9fc47dd98d9e74e45493bd4cdd2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10638
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "091dc14363b1657fd3dc051aac111da5334624a7dd0f37b3526847d9b07d8ab2",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10721",
+      "record_group_key": "invasion_mission_data|10721",
+      "field_path": "description",
+      "jp": "難易度HARDのゴブリンランサーを0:30秒以上残してクリアしよう",
+      "source_sha256": "55635ddb19d9511a9dd35944fe2dc909894a3cced6e991a506cc6df7214c245f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10721
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ff3e7b4aeee6ee1eab47a822d14a17fc0abf131fae62af90e3648c232389abe",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10722",
+      "record_group_key": "invasion_mission_data|10722",
+      "field_path": "description",
+      "jp": "難易度HARDのライデンを0:30秒以上残してクリアしよう",
+      "source_sha256": "5433de1c98882d631837671b9b77bfb0d131a91a1519570179d9c75ddc03d0c1",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10722
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1731824bcad541751c93f65cb81b4db71f933c46b6757f71d1ee42ebcef5b7c9",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10723",
+      "record_group_key": "invasion_mission_data|10723",
+      "field_path": "description",
+      "jp": "難易度HARDのイワノヅチを0:30秒以上残してクリアしよう",
+      "source_sha256": "82bce7f7c432d91c186431465dd914f6129c8b4620770670014d90ed4c982d07",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10723
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b726d0c401b00eba04d5f564872c455591b5d53cac6a2cbd47b1c11a9e1d41fe",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10724",
+      "record_group_key": "invasion_mission_data|10724",
+      "field_path": "description",
+      "jp": "難易度HARDのゴブリンソーサラーを0:30秒以上残してクリアしよう",
+      "source_sha256": "24bfa59c9e924d9c106e53495dc9c546d8c518abc5814866db0abdb213a8bff6",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10724
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a7ced43711cc52d828e9bab4d0bcc47e1ea817b126446e8f8856e0483d8522a",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10725",
+      "record_group_key": "invasion_mission_data|10725",
+      "field_path": "description",
+      "jp": "難易度HARDのキマイラを0:30秒以上残してクリアしよう",
+      "source_sha256": "6a7d73558afcc35d4771098fd7bf7d29f8f25a922e0671dae5146248c1d79669",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10725
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1a7052efab67ad6a9e116e5c5c04e917927ff78936751ce76c4f6971454adc4",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10731",
+      "record_group_key": "invasion_mission_data|10731",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのゴブリンランサーを0:30秒以上残してクリアしよう",
+      "source_sha256": "364edd3b0fa656e06c1712c9106d9653af512f03c389b18fa003117c043ce807",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10731
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4bf772ce20ad1bab50ed4cbad249898a758719c65f458224b5e3f819e31bb67",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10732",
+      "record_group_key": "invasion_mission_data|10732",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのライデンを0:30秒以上残してクリアしよう",
+      "source_sha256": "4dee01c07fc412af4a3bd4a1cf361d9a1872ae554fe4b783e445f7ede9fc58c4",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10732
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41a74577d0cb616be4027be238a4ff644a5a3720a43e53ce8d0404c4658c1c9b",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10733",
+      "record_group_key": "invasion_mission_data|10733",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのイワノヅチを0:30秒以上残してクリアしよう",
+      "source_sha256": "7ade37d8c1e11f978d0f820a5d196883b8724fb20e841efd9455d462b3dfe24e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10733
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05c9157dffe761b8d06158a918311b6f2c379772289d61dd191e18ee1af880f9",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10734",
+      "record_group_key": "invasion_mission_data|10734",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのゴブリンソーサラーを0:30秒以上残してクリアしよう",
+      "source_sha256": "8949de1b7b3693c35601d431a285195c0980d1a5c8d510b32b8540fec79eec54",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10734
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8f74b3f8c84608392a62073251d344e70cbffc01617b9fd9464c5ec054280a8a",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10735",
+      "record_group_key": "invasion_mission_data|10735",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのキマイラを0:30秒以上残してクリアしよう",
+      "source_sha256": "919108cc3de9daba54eab946fc8a0976cea0c539655480bf5822f1909c1f8fc1",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10735
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "217c5b62737c9ca7a8fd0fba64c277fa381e348876491562212b8494d3b07220",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10736",
+      "record_group_key": "invasion_mission_data|10736",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのキマイラをパーティ2までにクリアしよう",
+      "source_sha256": "e3ef76a7c22864cf34112645717611dad73f32b6a3b025c65bc09bb26edd2a8f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10736
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23554fd2bc751689743afe66151f3e77ccd297c8ffeecf166669f0d709131dc7",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10737",
+      "record_group_key": "invasion_mission_data|10737",
+      "field_path": "description",
+      "jp": "難易度VERY HARDのキマイラをパーティ1までにクリアしよう",
+      "source_sha256": "23ddae761e83c9226884b51cd640812a7df9a94ff02f92ae4e9793e78295ca43",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10737
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d9ebb779efc1252e00af4526f1e0b7da76e84157fb6e7ed3d348aaed6864512",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10738",
+      "record_group_key": "invasion_mission_data|10738",
+      "field_path": "description",
+      "jp": "水属性か風属性だけを編成して難易度VERY HARDのキマイラをパーティ1までにクリアしよう",
+      "source_sha256": "da91c564818e6c4b87ae69a979e3172dd131fcd11f0a0290b5b6e8c57b1b04ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10738
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b49f4f3c1a5077d41b909ee5cfd22d752acdc36d22449b08f741f2cece9fad9",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10741",
+      "record_group_key": "invasion_mission_data|10741",
+      "field_path": "description",
+      "jp": "難易度EXTREMEのゴブリンランサーをクリアしよう",
+      "source_sha256": "84a459582a7f3c171466b9b70ec41c8cf479e6066110fff49f17af1463e074e1",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10741
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d3f0298a5c79d3746ef66330ec1dd1b57110823e83511687638a1837513211d",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10742",
+      "record_group_key": "invasion_mission_data|10742",
+      "field_path": "description",
+      "jp": "難易度EXTREMEのライデンをクリアしよう",
+      "source_sha256": "1e87b1708a905b3866a7da682c5f69cd52376879597696b0e953b84981ca6b2e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10742
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a813806b934a845b831a55d06643ae25ccd76c6cd7ed35f128c7fcd8142ff53b",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10743",
+      "record_group_key": "invasion_mission_data|10743",
+      "field_path": "description",
+      "jp": "難易度EXTREMEのイワノヅチをクリアしよう",
+      "source_sha256": "fe4396065452008100cdb46266688a8bd3a4274d508278121bd9cf8239586975",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10743
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed5284d9021ce0b4f5c3117bf41505c941443f446806ce223ef739f0d511d1cd",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10744",
+      "record_group_key": "invasion_mission_data|10744",
+      "field_path": "description",
+      "jp": "難易度EXTREMEのゴブリンソーサラーをクリアしよう",
+      "source_sha256": "280c152a0b90c5dc2e62823a76950399749265fd84dc0f701c780bff4fca7ee6",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10744
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dbdfb0a9a54dbffaf510359a619fe2dc3251a42f042e0ca1a9b1963f9a14cd65",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10745",
+      "record_group_key": "invasion_mission_data|10745",
+      "field_path": "description",
+      "jp": "難易度EXTREMEのキマイラをクリアしよう",
+      "source_sha256": "73442dad895ff5629f8dccc00b281702b91bc81921c2188cf553e318df149379",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10745
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "042e0cb97ed6b79bdf44a287da781c5983238e6d23ddc7a0645f431d2de6b630",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10838",
+      "record_group_key": "invasion_mission_data|10838",
+      "field_path": "description",
+      "jp": "光属性か闇属性だけを編成して難易度VERY HARDのキマイラをパーティ1までにクリアしよう",
+      "source_sha256": "065929d336c9be10c64fbdeba219554a05cee16ea77712c060314e5e13b89c29",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10838
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68eca7fc4524bdf96a9d15951266e839458e991c412c2c087c53ddd099b94baf",
+      "source_table": "invasion_mission_data",
+      "record_key": "mission_id=10938",
+      "record_group_key": "invasion_mission_data|10938",
+      "field_path": "description",
+      "jp": "火属性か風属性だけを編成して難易度VERY HARDのキマイラをパーティ1までにクリアしよう",
+      "source_sha256": "d0c64089fa48871f643474cbef6604f02ac1dd67ab9779f789ddb989940bf457",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10938
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b81eeea2e6f066f070e3a4c472487ce45ef92e55678f0b29bbc59dccb9dd2d7",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=11001",
+      "record_group_key": "invasion_relic|11001",
+      "field_path": "description",
+      "jp": "不思議な効果を持つイヤリング。\n装備者に活力加速を与える。",
+      "source_sha256": "1e9917ff3b75cefe21e6d98e6c77336c162dc9aff1a32e25091844cecab54487",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11001,
+        "name": "加速の玉飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ae841b0529351e60e3e1766d54facea2be0680c5ed394d28813b715c8f68324",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=11002",
+      "record_group_key": "invasion_relic|11002",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ円盾。受けた\n攻撃をエネルギーに変換できる。",
+      "source_sha256": "9c2704ad1fa7a0e4106325022136947fc88e4f2c0e197e05788c1c7b277bb372",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11002,
+        "name": "水蓮の盾"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0d66a46816d56d78cc95c6ae0fa804847ca6f7e60a5185870e243cd7a12da3a",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=11003",
+      "record_group_key": "invasion_relic|11003",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ腕輪。戦いの\n始まりとともに、装備者にエネル\nギーを与える。",
+      "source_sha256": "71e2ac78eb310207a7b2a859503a649d86a9c0cbf6ca7d1941178df1c2ca2d5f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11003,
+        "name": "青輝の環"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "714c2817dd50397b00303383116d2421d52a46f0e5d05c4a2812ebd355269f0e",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=11004",
+      "record_group_key": "invasion_relic|11004",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ杖。装備者に\n力を温存させる効果をもたらす。",
+      "source_sha256": "4bae3f37bcacdf7902b813cdfcae4e22ea8e4b11013bc5079d27caf358d5cfda",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11004,
+        "name": "冷玉の杖"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "56fe982737bf627c7b18f65db17c99edc0da5c5eaa8182bbcd4f69de5efc625a",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=11004",
+      "record_group_key": "invasion_relic|11004",
+      "field_path": "effect_description",
+      "jp": "ＴＰ消費軽減＋1",
+      "source_sha256": "1d1c853f5c4cab4bb4b39a08d3769cb1566b49845bfa0534866aca9601d511e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11004,
+        "name": "冷玉の杖"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0da8e8fda53de3bfb97a18efa6405ebd8c970be5e1d379ec0cc8709eb8779ca2",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=11005",
+      "record_group_key": "invasion_relic|11005",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ靴。装備した\n者は迅速に動くことができる。",
+      "source_sha256": "1ff6f598e74849d7017935fef04ad9d3a84152f34b180d71e1554fc68f7e9f8a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 11005,
+        "name": "風渡りの靴"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d708e43397352444fa757d864cabd7358c875ed5f2cd3215cd06dcb7f1bbaef",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=12001",
+      "record_group_key": "invasion_relic|12001",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ首飾り。\n敵に異常を与えやすくなる。",
+      "source_sha256": "24709064e6e515f6a1e7c4f4c216a69575c89cbe74217bfbdf142b941c3c211c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 12001,
+        "name": "紫晶ビザリオ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b43d02f58b677ba820838c2383ed442d70f129946bc3462504171cf864017d6",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=12001",
+      "record_group_key": "invasion_relic|12001",
+      "field_path": "effect_description",
+      "jp": "デバフ強化＋10",
+      "source_sha256": "10036a928e465599c4278bc7c2e3f1f892e1ee0072c43ff07660d132eac1b685",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 12001,
+        "name": "紫晶ビザリオ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2aa5c2adddf3d92a5336480b7eb28bdb96a7ca7b0fe57ffe71c42703a2f403d9",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=12002",
+      "record_group_key": "invasion_relic|12002",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ杖。所持する\nだけで敵を呪うことができる。",
+      "source_sha256": "3b1e50b2f32f5730466a4ef834bab92dfb7c095daeb2fa4cd4ccf5fb1228f2ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 12002,
+        "name": "魔杖メジナエ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dbfdc8a7ce78284a8f139c357ee08111be76f79c3937dda6c6146b43016d3eee",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=12002",
+      "record_group_key": "invasion_relic|12002",
+      "field_path": "effect_description",
+      "jp": "敵全体に呪い付与（毎秒【弱体】数×300ダメージ）",
+      "source_sha256": "62021541c0ff147f89e98edafb96a46222056a3b2fc78e48d3d409d60641efa4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 12002,
+        "name": "魔杖メジナエ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e014772a46338c6f41d5e694465733abae8276afed95b59d70ef90abc52a2fac",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=12003",
+      "record_group_key": "invasion_relic|12003",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ短剣。持つだ\nけで敵を毒にすることができる。",
+      "source_sha256": "b33d215e5ec6bd5a9936adb44a28d40a855902e3d6eb5f261d3ce546538de970",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 12003,
+        "name": "暗剣ポワゾン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0622f19a85f9c00d4f223225b92c3a894eddfadaa4b76c5b7a9f47d241416984",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=12003",
+      "record_group_key": "invasion_relic|12003",
+      "field_path": "effect_description",
+      "jp": "敵全体に毒付与（毎秒【弱体】数×300ダメージ）",
+      "source_sha256": "9bc5215663a51e2be73bd8b9d5506fdfc8d85c30d1e751f160cd0a8c525d8a89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 12003,
+        "name": "暗剣ポワゾン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5bda876b45bbae3e96ecbf9355d171cf28e5471e9933c59ed13132417109e1a",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=12004",
+      "record_group_key": "invasion_relic|12004",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ帽子。装備す\nると敵の攻撃を弱体させる。",
+      "source_sha256": "4874b55dbd4a84aeda011cb05f32793b31162b34829da0f93d36f937f5705fa0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 12004,
+        "name": "破守帽ディスペル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81b9609f815df8a8b409bbb385743b06be2237a540715a0c3086f020544357b7",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=12005",
+      "record_group_key": "invasion_relic|12005",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ刀。\n敵の守りを断ち崩す力がある。",
+      "source_sha256": "df269129ea2d0ed21e4dee20fc83699015b16ffa9ecb1c8faade06e091c93aaf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 12005,
+        "name": "崩刀ヤマツキ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ddc327b2a0518c18c683008fe2d2d5dbfea931143a5848dcb965021c19ffac02",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=13001",
+      "record_group_key": "invasion_relic|13001",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ槍。鋭い一撃\nで敵に深い傷を負わせる。",
+      "source_sha256": "6178986a087f1bcac97d2a52579ee497084cb189c8e3122f44981cdab249cc6c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 13001,
+        "name": "キラースピア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41ef4bc4d6cf5f50f0ebb4a517ed2be908c3fdb772a3cdbe31e3562f613b5617",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=13002",
+      "record_group_key": "invasion_relic|13002",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ刀。致命の攻\n撃を与えたときの威力を高める。",
+      "source_sha256": "b252387a033dedb0cf890197872636bcff20206d84ef0c7c91154a0d03ecfbad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 13002,
+        "name": "ハナミノカタナ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e35c8c7e21e22ff2ce67cdd35f303c661c5737be88edf606a47970a5f1c45d0",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=13003",
+      "record_group_key": "invasion_relic|13003",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ籠手。強化\nされた一撃を放つことができる。",
+      "source_sha256": "d03532a1c6ba6ae1d05b3bac9eb1a5799dfc1982138e2db47dce55c78bd9133d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 13003,
+        "name": "クリーヴフィスト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98e4c159d2e3bb68896a9e7e794662e8299f20ee085958e7a1cd9bc446f84e81",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=13004",
+      "record_group_key": "invasion_relic|13004",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ⼸。装備する\nと致命の一射を与えやすくなる。",
+      "source_sha256": "1a8c1aee3d662bdae697c643b7597c69965e7e42548f3d3283ec5389516504b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 13004,
+        "name": "クリティカルアーク"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d12f3f9de2677485a52dfc0b7074cb8ec703afb52bb68a48f847c3a671abb5b9",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=13005",
+      "record_group_key": "invasion_relic|13005",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ斧。攻撃と共\nに敵の体力を吸い取る力を宿す。",
+      "source_sha256": "5677610368c417b4f1cb00d3d8d49bc670627fefd92c85b4e61d39871fde3631",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 13005,
+        "name": "アブゾーブハチェット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "49f7cc4f0fd8af6e517d8b18577fb160e93ef32441a5f11d419e71613f53c91a",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=14001",
+      "record_group_key": "invasion_relic|14001",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ耳飾り。装備\n者の強化効果を高める。",
+      "source_sha256": "6fd3ddc5bbaf6cf61b5240644ab1b2a3ae2446f47442ede09cba7348ce61290d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 14001,
+        "name": "強化のジェム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f1bc3fb5d4e00f339e85a8c402fcbd90ce3ddc0b7daf5efb8c82e0c869c54e3",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=14001",
+      "record_group_key": "invasion_relic|14001",
+      "field_path": "effect_description",
+      "jp": "バフ強化＋10",
+      "source_sha256": "cff97c311a6afa93e288a009f3aeebb4ea4f7c699befae38609adeab64a57b94",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 14001,
+        "name": "強化のジェム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f5b1e3b8ef4b1771b3795b572b7dcc3a44f40a22e23180209bef4ca9c9ac7607",
+      "source_table": "zodiac_area_setting",
+      "record_key": "area_id=14001",
+      "record_group_key": "zodiac_area_setting|14001",
+      "field_path": "chapter_name",
+      "jp": "第4部第1章",
+      "source_sha256": "18bc777334f32f1fd8b024fa6c3d63b0d476d863b01ffe1b0303373fc7064a67",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 14001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22a56f0d3ea56de2b53c411046771ff1f36bb9f1f11e2363b83e3466cf62a713",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=14002",
+      "record_group_key": "invasion_relic|14002",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ鎧。同朋の\n強靭を、自身の攻撃に変換する。",
+      "source_sha256": "17578e8c154409b0e3522c5de904b302b67422e8ce303b049c8fde625eda0bfa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 14002,
+        "name": "抗鉄のプレート"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "117b785fe43e427e857426ed4767616f944ce31cb885ddfcf9be5a33fa82cd5c",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=14003",
+      "record_group_key": "invasion_relic|14003",
+      "field_path": "description",
+      "jp": "不思議な効果を持つドレス。装備\n者の抗魔の才を攻撃⼒に換える。",
+      "source_sha256": "50de7b10656fef2c11e9f0d4cc09acc8ce661df37d8f4b2467b417357fcbaa6a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 14003,
+        "name": "抗魔のドレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3276cf9565ba1d1cd926631660d6bcfe8a9003f72003860440912ec98b6e8b7d",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=14004",
+      "record_group_key": "invasion_relic|14004",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ大剣。装備者\nの攻撃力を強化する。",
+      "source_sha256": "f744d1bb4a4b3caf3599f49dcf18e803f1b41c956e0cee19197eb563a1aa3992",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 14004,
+        "name": "蛇紋のツルギ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7951fe011731f88a33f8e7100caa8f433079efacbc8d12a774da832baabd261a",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=14004",
+      "record_group_key": "invasion_relic|14004",
+      "field_path": "effect_description",
+      "jp": "物理/魔法攻撃力＋10％",
+      "source_sha256": "b422a0d1f45887be3a9989eb2d2aa2390f52a68e86ade56e3739d75236ec8fde",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 14004,
+        "name": "蛇紋のツルギ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21eb9741cbed6d2c299f63b0cbd125014e45ae68f56dc24459da87ff2973b061",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=14005",
+      "record_group_key": "invasion_relic|14005",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ鎧。装備者の\n守りの力を高めることができる。",
+      "source_sha256": "173505ce177c7db21eadd815455dae2b398e4be1bc8f31f883f47a7056b0a152",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 14005,
+        "name": "防守のメイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

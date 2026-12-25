@@ -1,0 +1,918 @@
+{
+  "schema_version": 4,
+  "workpack_id": "items_Items_p01_g0003_6222840daf6d",
+  "generation_id": "g0003",
+  "binding_sha256": "6222840daf6dd2fda1b9f2c7aba9916f605f429cffed082982e184347ed4cc42",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Items",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "98f95159978f77b68bcb6e42d3518a3d4969398bca996321e01899d7df5f5812",
+      "source_table": "item_data",
+      "record_key": "item_id=20000",
+      "record_group_key": "item_data|20000",
+      "field_path": "item_name",
+      "jp": "ランダムEXPポーションBOX",
+      "source_sha256": "5d6f35d3ad201aecc1f67c35733e8a7a15adc839c186b1a83cd90771f3baa9fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 20000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ba747467583a9702a07bc8c8e363e28bc200459bfa64e58550334416c839444",
+      "source_table": "item_data",
+      "record_key": "item_id=20000",
+      "record_group_key": "item_data|20000",
+      "field_path": "description",
+      "jp": "ランダムなEXPポーションが獲得できる。",
+      "source_sha256": "ef42cd2ef3642a7784a0ef1c8aa1f19d9b1d7a650a7d7f02b22842accb16a59a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 20000,
+        "item_name": "ランダムEXPポーションBOX"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64e0a4204fad8edefa77c962af184341e7f3d020c0aea0fb7a094b5e1e8a9a19",
+      "source_table": "item_data",
+      "record_key": "item_id=20005",
+      "record_group_key": "item_data|20005",
+      "field_path": "item_name",
+      "jp": "EXPギガポーション",
+      "source_sha256": "19c2f67bb092338d91782fbf6d39bc6e62cb8d88294ae2300078d9a4882fe45e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 20005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da697fd0de70e0b3185e364cd8afec28fdaf792e8baead12d9d0611b8129eeb0",
+      "source_table": "item_data",
+      "record_key": "item_id=20005",
+      "record_group_key": "item_data|20005",
+      "field_path": "description",
+      "jp": "キャラのLv強化に使用すると、キャラEXPが37500加算される。",
+      "source_sha256": "1959f4664b9b59bfc16b36c175787f02601c6b30b7808711eeada296d9615023",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 20005,
+        "item_name": "EXPギガポーション"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dac8f58173d7127e1b81c3cbaf90092109a10e5e9d33468a1832b68349f3734c",
+      "source_table": "item_data",
+      "record_key": "item_id=21900",
+      "record_group_key": "item_data|21900",
+      "field_path": "item_name",
+      "jp": "グロウスフィア / Lv180",
+      "source_sha256": "0386cacbe21dd1d9d2bc34496a36c9f3496be4865b1f2bdf777534095a8bc46e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21900
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dad12d79b00a7c84b48df36fe5ba0a57e9495eaee8a2b7ab427f981b08b66a5a",
+      "source_table": "item_data",
+      "record_key": "item_id=21900",
+      "record_group_key": "item_data|21900",
+      "field_path": "description",
+      "jp": "すべてのキャラに使用できるグロウスフィア。キャラのステータスをLv180/RANK19まで強化できる。",
+      "source_sha256": "91cd733dbff6d391a639001496b7b9db720f91c3c19c84b5ccf6d407a52fbac8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21900,
+        "item_name": "グロウスフィア / Lv180"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2047ea0036372d44067a9d09ad380c3eff9913a474310b18de6a48c849e17694",
+      "source_table": "item_data",
+      "record_key": "item_id=21901",
+      "record_group_key": "item_data|21901",
+      "field_path": "item_name",
+      "jp": "グロウスフィア / Lv215",
+      "source_sha256": "26827d13d94a422bb0a4cc105a959e5e9a5c297a4dc769b2607cf1c466bae65d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3b97053baf0ca52416876c506b59a329de1eb87dc9fba98f3351b0b3527dfed",
+      "source_table": "item_data",
+      "record_key": "item_id=21901",
+      "record_group_key": "item_data|21901",
+      "field_path": "description",
+      "jp": "すべてのキャラに使用できるグロウスフィア。キャラのステータスをLv215/RANK23まで強化できる。",
+      "source_sha256": "c12b4499af0ff7632e2f1143726c68a30092d0aba6d9b4e399701b2cbfcbef09",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21901,
+        "item_name": "グロウスフィア / Lv215"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e8d86a1502808c6a2dbf733f5ffc7f2b288363b492023af3983529efb8b588b2",
+      "source_table": "item_data",
+      "record_key": "item_id=21902",
+      "record_group_key": "item_data|21902",
+      "field_path": "item_name",
+      "jp": "グロウスフィア / Lv250",
+      "source_sha256": "a4fbf02ce6339ca3ab143e90e66fbbf77ca28f34abb6494faa2f87a397f1e851",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21902
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "754114e8587c0e1dd7072823980abf5279266a3154206b4ca78249fccc5f5271",
+      "source_table": "item_data",
+      "record_key": "item_id=21902",
+      "record_group_key": "item_data|21902",
+      "field_path": "description",
+      "jp": "すべてのキャラに使用できるグロウスフィア。キャラのステータスをLv250/RANK26まで強化できる。",
+      "source_sha256": "c67010daa391671cff9e9d2e2e701eba8e3520d13049e31a3e7a9c4ceaba9adb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21902,
+        "item_name": "グロウスフィア / Lv250"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48c0bf5c30f6b93d07c4a6c5c2b8cfab47f78482f62ca3871ee54783e54ac10b",
+      "source_table": "item_data",
+      "record_key": "item_id=21903",
+      "record_group_key": "item_data|21903",
+      "field_path": "item_name",
+      "jp": "グロウスフィア / Lv100",
+      "source_sha256": "831289834439023689b21d402e35f55482f4dc0925f42f1c3f44215e556f089e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21903
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ad66e6acfce30377e360f5e446a9fa5c743053d3e07d787bff2b900124b10e9",
+      "source_table": "item_data",
+      "record_key": "item_id=21903",
+      "record_group_key": "item_data|21903",
+      "field_path": "description",
+      "jp": "すべてのキャラに使用できるグロウスフィア。キャラのステータスをLv100/RANK12まで強化できる。",
+      "source_sha256": "5b60d0f61c9c86d45898d49a7b5a6279e328ef4f10048489c507e3c090f21760",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21903,
+        "item_name": "グロウスフィア / Lv100"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c92ffaa24f67aa72ac8a29e9984ca6062a6a07d2b0581bba656aa20dcf3e3f2",
+      "source_table": "item_data",
+      "record_key": "item_id=21904",
+      "record_group_key": "item_data|21904",
+      "field_path": "item_name",
+      "jp": "グロウスフィア / Lv260",
+      "source_sha256": "e4704b6a5f8f1aefe791f0044760339f73e2946fdbcf5c5f1f9a87c12b94ec87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21904
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69d512b9833ed6252f8d8488866566176585336af8c08d2c8aff648687378f94",
+      "source_table": "item_data",
+      "record_key": "item_id=21904",
+      "record_group_key": "item_data|21904",
+      "field_path": "description",
+      "jp": "すべてのキャラに使用できるグロウスフィア。キャラのステータスをLv260/RANK28まで強化できる。",
+      "source_sha256": "fe1e3e58c2ffc2e8389b93fbbc83b2abd8e94ed61d04817460199982c2920c3d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21904,
+        "item_name": "グロウスフィア / Lv260"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d12ce908ec5ed93ae21fbad8ab73660e89c4a981d9d7b738854e64e9f706e5d4",
+      "source_table": "item_data",
+      "record_key": "item_id=21905",
+      "record_group_key": "item_data|21905",
+      "field_path": "item_name",
+      "jp": "グロウスフィア / Lv280",
+      "source_sha256": "4eb060693bc9dcd0dd7d7b272c7f0e0d8fc2c332b5d06adad065d8584ff39e25",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21905
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3cf28413703c81b6d1690074254ffb65b7b9f7f30db0bbf371ba0e9a090d9de5",
+      "source_table": "item_data",
+      "record_key": "item_id=21905",
+      "record_group_key": "item_data|21905",
+      "field_path": "description",
+      "jp": "すべてのキャラに使用できるグロウスフィア。キャラのステータスをLv280/RANK29まで強化できる。",
+      "source_sha256": "8043e5bb64e9dbb69db54f1ac106901a7e6dee100cd790cc3f29f1b317f5ecf1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21905,
+        "item_name": "グロウスフィア / Lv280"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "faecacab489bc9760ea2a630a01fb300603ec5f9d4c7c7759605c4624fe63deb",
+      "source_table": "item_data",
+      "record_key": "item_id=21951",
+      "record_group_key": "item_data|21951",
+      "field_path": "item_name",
+      "jp": "専用装備１グロウスフィア / Lv240",
+      "source_sha256": "c597e973f94e97588007b30b581c555aed1fa71dc899ed55be33f4791de41a5e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21951
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e35052cb2c0eceac027883006ade4b7ad3480ab460d40d79818834afa69d1541",
+      "source_table": "item_data",
+      "record_key": "item_id=21951",
+      "record_group_key": "item_data|21951",
+      "field_path": "description",
+      "jp": "すべてのキャラに使用できる専用装備１のグロウスフィア。専用装備１を作成し、Lv240まで強化できる。",
+      "source_sha256": "92144af3d11c04e5e2ec4a17dbdc69e1612878bee6fa6946c9b25082fc099d1b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21951,
+        "item_name": "専用装備１グロウスフィア / Lv240"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a5573ee481c577160829561c5d8c821de1aa284447c2b5d119d54c9b47c251c7",
+      "source_table": "item_data",
+      "record_key": "item_id=21952",
+      "record_group_key": "item_data|21952",
+      "field_path": "item_name",
+      "jp": "専用装備１グロウスフィア / Lv270",
+      "source_sha256": "a0e4910d790418aae7914b5a819fa56b96d21520d69482d515cb2fd17fe7f3e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21952
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b2db38effecd60fe1a417116c9babaebf2d850a448c5f81862e718725202a82",
+      "source_table": "item_data",
+      "record_key": "item_id=21952",
+      "record_group_key": "item_data|21952",
+      "field_path": "description",
+      "jp": "すべてのキャラに使用できる専用装備１のグロウスフィア。専用装備１を作成し、Lv270まで強化できる。",
+      "source_sha256": "1f79e4950d275d962032c8600156ce15fc7e18ba283974deb2290847dd820ba9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21952,
+        "item_name": "専用装備１グロウスフィア / Lv270"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff8b24c4cadd37631dbc9bcb20cdd94b2100521920a3552e6dc737a77866296e",
+      "source_table": "item_data",
+      "record_key": "item_id=21953",
+      "record_group_key": "item_data|21953",
+      "field_path": "item_name",
+      "jp": "専用装備１グロウスフィア / Lv290",
+      "source_sha256": "be142436d0aedb7609afa08f9624965f8d7e663423e2e6743962af5c987cd59b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21953
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "734f765ffbfea82244807a82d307d0964657629d571f01c09e225e9c22db9e98",
+      "source_table": "item_data",
+      "record_key": "item_id=21953",
+      "record_group_key": "item_data|21953",
+      "field_path": "description",
+      "jp": "すべてのキャラに使用できる専用装備１のグロウスフィア。専用装備１を作成し、Lv290まで強化できる。",
+      "source_sha256": "3827329757dddcd7866905e64dac49574d09970599c960b810b75ad80a76f066",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21953,
+        "item_name": "専用装備１グロウスフィア / Lv290"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "129f8d6d531e35e696fd2f49704bf6811e43146ec52dc40150611a005baa429e",
+      "source_table": "item_data",
+      "record_key": "item_id=21954",
+      "record_group_key": "item_data|21954",
+      "field_path": "item_name",
+      "jp": "専用装備１グロウスフィア / Lv340",
+      "source_sha256": "2dd5d604f6c10721b1dcacc7a4af012b417ee76a9ee1b3a391bf1dffa5869f8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21954
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66804ef214eadf15e80480e82c3b6d7f78a0be726dbea7cbf8f3435fbc42d702",
+      "source_table": "item_data",
+      "record_key": "item_id=21954",
+      "record_group_key": "item_data|21954",
+      "field_path": "description",
+      "jp": "すべてのキャラに使用できる専用装備１のグロウスフィア。専用装備１を作成し、Lv340まで強化できる。",
+      "source_sha256": "0cf9efd2bc47a4ec22710f21308adf2eb443fb82d2b256e53b7d3027dd48cad9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 21954,
+        "item_name": "専用装備１グロウスフィア / Lv340"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f24f9c95798ed9e5579484f55ee026459b3a83c8ece28c854dc6fda0c20d5998",
+      "source_table": "item_data",
+      "record_key": "item_id=23002",
+      "record_group_key": "item_data|23002",
+      "field_path": "item_name",
+      "jp": "ファストチケット",
+      "source_sha256": "4d5b32d298fd0c613537c5b8ac9b7c541c299b521df53aff8362dc5667dac3f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 23002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2cdd4c2878fdda7fc8c61e6e3948a7ed2958898cc164fa6989f457900723b3bf",
+      "source_table": "item_data",
+      "record_key": "item_id=23002",
+      "record_group_key": "item_data|23002",
+      "field_path": "description",
+      "jp": "アドベンチャーのクエストにかかる時間を短縮することができるチケット。",
+      "source_sha256": "447786a30840dba951c85b501a6d34f18cb21ad130483ad804fc602b2355163d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 23002,
+        "item_name": "ファストチケット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b18ce10ead3787279ccfc61155bbde253f20717c9125a53e5ed1ca4b6dfe7f70",
+      "source_table": "item_data",
+      "record_key": "item_id=23003",
+      "record_group_key": "item_data|23003",
+      "field_path": "item_name",
+      "jp": "マスタリーチケット",
+      "source_sha256": "ae00a475caf6c8d90ca132f3849501a73718c8dc379634571d2b12e5491b981a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 23003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a8bb9b73f2d10e7258b156cc5710559681961fb6a5a5bc771d1e3feed65e7145",
+      "source_table": "item_data",
+      "record_key": "item_id=23003",
+      "record_group_key": "item_data|23003",
+      "field_path": "description",
+      "jp": "マスタリーガチャを1回引くことができるチケット。",
+      "source_sha256": "bb8b870d5be82756256f8ce716d19deb46306f416413c7e40dd848e0c2d7bdee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 23003,
+        "item_name": "マスタリーチケット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec97d931f03d49761cecddf6d396bdfce9e515cd2c527d13477bd5b713a02a70",
+      "source_table": "item_data",
+      "record_key": "item_id=23004",
+      "record_group_key": "item_data|23004",
+      "field_path": "item_name",
+      "jp": "ゾディアックチケット",
+      "source_sha256": "2a4fc7c5e8109eb5a92a46bbf0fe3b404e9cad01b229863759efb965449049a9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 23004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95b460c3f77f635d9943a9f9e18be1feb6a1df7ee9ac51fd13c4cb2b57d95479",
+      "source_table": "item_data",
+      "record_key": "item_id=23004",
+      "record_group_key": "item_data|23004",
+      "field_path": "description",
+      "jp": "クリアランク★3を獲得したクエストの、プレイ時間をスタミナ消費なくスキップするチケット。",
+      "source_sha256": "53cafc097577531866d564bdfbfad750978f18a3f1903e4e94ee557d527b0eff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 23004,
+        "item_name": "ゾディアックチケット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29ce994ae1086e8f82548ca557699c478bb3c9610bc6c9fa9aca0427c75fe46d",
+      "source_table": "item_data",
+      "record_key": "item_id=24016",
+      "record_group_key": "item_data|24016",
+      "field_path": "item_name",
+      "jp": "★3確定 Sダッシュガチャチケット",
+      "source_sha256": "7b530fda1b6a08d419c4b75fdd41dd9609f509ce2b264e0cbca2f8a4ff496ca5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 24016,
+        "sibling_en": {
+          "description": "A gacha ticket that can be used to obtain one of the featured 3★ characters at random."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6efff0dc4e7d8cdd6cb194adf8585a181901cd760b559cf45c679f7ee11fa0f",
+      "source_table": "item_data",
+      "record_key": "item_id=24028",
+      "record_group_key": "item_data|24028",
+      "field_path": "description",
+      "jp": "専用のガチャを10回引くことができるガチャチケット。10キャラ目は★3キャラ確定。",
+      "source_sha256": "33f5cacca1f0d36c7276b8545f50cac487d571b36326899738e64e93e04eb671",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 24028,
+        "item_name": "カムバック10連ガチャチケット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ba5f85111ff21d0fe2114191af069d131c0aa331d470500cedd9c534da8470da",
+      "source_table": "item_data",
+      "record_key": "item_id=24030",
+      "record_group_key": "item_data|24030",
+      "field_path": "description",
+      "jp": "専用のガチャを10回引くことができるガチャチケット。",
+      "source_sha256": "b6996d4a11ab7b10dd920b4af80738d2b56f61ed141c4fe3a9f93f9c35ac1a63",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 24030,
+        "item_name": "ゾンビランドサガコラボ記念 10回ガチャチケット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f662a112a0170000c1f71433665f1722ce78ced71eff236fc997a99df918669c",
+      "source_table": "item_data",
+      "record_key": "item_id=25011",
+      "record_group_key": "item_data|25011",
+      "field_path": "item_name",
+      "jp": "アストラルスフィア（火）",
+      "source_sha256": "5dfb28f0af02cac9ce02a0868579658d07bc3b602d79b7fb8f1149280b7c1833",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bcb2c46aeaf1b97d0fb69ee459324508b8522fcfd48d4bf5ae6f7c271f8e4e13",
+      "source_table": "item_data",
+      "record_key": "item_id=25011",
+      "record_group_key": "item_data|25011",
+      "field_path": "description",
+      "jp": "世界を構成している属性の力であるアストラルのうち火の属性が結晶化した宝玉。使用することで対応する属性を活性化させることができる。",
+      "source_sha256": "58a5e7ec95a7e9bf79eab01865695fb9ab5728e542435e8eabda7ed1cff7a923",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25011,
+        "item_name": "アストラルスフィア（火）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb0d9a7b6bc34d77873cd79f6e30bed83d8da7e6980e39245e441ac68bbc016a",
+      "source_table": "item_data",
+      "record_key": "item_id=25012",
+      "record_group_key": "item_data|25012",
+      "field_path": "item_name",
+      "jp": "アストラルスフィア（水）",
+      "source_sha256": "1781618e59c08d1e3c94529b2d09a4b9022210dadd233cc6592708fbd7a87386",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad877165132825177b37c8c2ea20586a27b0cf3db1aed6bc942086cfeeb9cd3f",
+      "source_table": "item_data",
+      "record_key": "item_id=25012",
+      "record_group_key": "item_data|25012",
+      "field_path": "description",
+      "jp": "世界を構成している属性の力であるアストラルのうち水の属性が結晶化した宝玉。使用することで対応する属性を活性化させることができる。",
+      "source_sha256": "e841a35d00736daa5170ba65d6f2cd67eab3a2e12ad882664c4807c09c1aa4a1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25012,
+        "item_name": "アストラルスフィア（水）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be113dcbf4eac0391d211d848fb2cd54d2f7d813577209e03a5a79b079d59133",
+      "source_table": "item_data",
+      "record_key": "item_id=25013",
+      "record_group_key": "item_data|25013",
+      "field_path": "item_name",
+      "jp": "アストラルスフィア（風）",
+      "source_sha256": "c12cc3aea481ae34b6814982aa1e73e2206e37fef337f416ba01b820a4fbadd6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7c7ed15528689ca36f4ed548480efccd101ff54c35378d554ba87604e34155f",
+      "source_table": "item_data",
+      "record_key": "item_id=25013",
+      "record_group_key": "item_data|25013",
+      "field_path": "description",
+      "jp": "世界を構成している属性の力であるアストラルのうち風の属性が結晶化した宝玉。使用することで対応する属性を活性化させることができる。",
+      "source_sha256": "85ced38fb41012c31efd5b5d5aa4bc43311528370e5997203ca1ab7f33b9e4ad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25013,
+        "item_name": "アストラルスフィア（風）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25a3f2bfa3a82b340e0e258d5e847791fd1638801a6bc84ff1cf460a17c37387",
+      "source_table": "item_data",
+      "record_key": "item_id=25014",
+      "record_group_key": "item_data|25014",
+      "field_path": "item_name",
+      "jp": "アストラルスフィア（光）",
+      "source_sha256": "69eb1836f831ec445715d4c6195fa5e5fbbaf3560b4efb3d48ce240b26c4fe0e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e133d6b1d78360c1fdded3d89f19fee5e798b35f89d4ae72c474b21c6dfd55d",
+      "source_table": "item_data",
+      "record_key": "item_id=25014",
+      "record_group_key": "item_data|25014",
+      "field_path": "description",
+      "jp": "世界を構成している属性の力であるアストラルのうち光の属性が結晶化した宝玉。使用することで対応する属性を活性化させることができる。",
+      "source_sha256": "51b8a8365fbb872a7c02873bea5f248eec9cd3aef7733ccd9f2364af56fe8c8e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25014,
+        "item_name": "アストラルスフィア（光）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "528559730e0e33110ebab635bdb6554a394f4b70d809300e5422e40e5b324833",
+      "source_table": "item_data",
+      "record_key": "item_id=25015",
+      "record_group_key": "item_data|25015",
+      "field_path": "item_name",
+      "jp": "アストラルスフィア（闇）",
+      "source_sha256": "0540e9c9c9b62280f5987b63f26bde8402df182f80d60c90d468adfd11e53d6c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25015
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "828004471084d611d6fd06aba5f017bd258102cba886b2ae333954ddffcc7e93",
+      "source_table": "item_data",
+      "record_key": "item_id=25015",
+      "record_group_key": "item_data|25015",
+      "field_path": "description",
+      "jp": "世界を構成している属性の力であるアストラルのうち闇の属性が結晶化した宝玉。使用することで対応する属性を活性化させることができる。",
+      "source_sha256": "f71cfb8fc08f52f84f6d9d41a19756312b5e626b1ac732ed20970f12ec9cf1f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25015,
+        "item_name": "アストラルスフィア（闇）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6bf2c1b3637b646e8a1fd52b651eba21b9390c72f4c142aae2f76391885285ff",
+      "source_table": "item_data",
+      "record_key": "item_id=25021",
+      "record_group_key": "item_data|25021",
+      "field_path": "item_name",
+      "jp": "アストラルシャード",
+      "source_sha256": "26b59aa58a51c42542a868822fe5c3ef2b885f4346fd458d27d60363762dd634",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25021
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b998ad4da7abbb22940d8b9daaa1ba655b60b7021ae3b4889d4aa807cb3041f",
+      "source_table": "item_data",
+      "record_key": "item_id=25021",
+      "record_group_key": "item_data|25021",
+      "field_path": "description",
+      "jp": "世界を構成している属性の力であるアストラルの結晶。内に秘めた属性が未分化の不安定な状態ゆえに励起されると莫大な属性の力を放つ。",
+      "source_sha256": "2f9189eec6cf166ec600ef16f59771ce4e26f1f1b65b9b512b24c76c146adff1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25021,
+        "item_name": "アストラルシャード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a14bf25269f44b253e79ec6d5fac2d658db00fb0fc5d414f87108a8c22f645d",
+      "source_table": "item_data",
+      "record_key": "item_id=25101",
+      "record_group_key": "item_data|25101",
+      "field_path": "item_name",
+      "jp": "マスターピース",
+      "source_sha256": "80a3711360af48cbd76947f72006e5a6b191806a54f508bd774d2b581baf09da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e38c3675394060dee9ca85bd5efe5d33ece6187d1a4c343de9cd6260ab158fae",
+      "source_table": "item_data",
+      "record_key": "item_id=25101",
+      "record_group_key": "item_data|25101",
+      "field_path": "description",
+      "jp": "アストラルの顕在化により発生した宝珠。未確認物質でできており使用するとなぜかプリンセスナイトの　権能を強化拡張することができる。",
+      "source_sha256": "bbfa793f42f6294cf03041b3d869734141059c3bbb8c924fce68379d30d6bfa2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25101,
+        "item_name": "マスターピース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9dbd203878f845985ddfa4185e78210ab33083f3ee2f4ac3fc239642955006b1",
+      "source_table": "item_data",
+      "record_key": "item_id=25102",
+      "record_group_key": "item_data|25102",
+      "field_path": "description",
+      "jp": "アストラルの顕在化により発生したマスターピースの欠片。互いに引きあう性質を持ち複数を集めることで合体し、マスターピースとなる。",
+      "source_sha256": "2defe5e8c951d548cce082a93543092c71fbfbdb6b3f403a0eed26928db09586",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 25102,
+        "item_name": "マスターピース（欠片）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,1290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Skills_p01_g0003_1de3888ec085",
+  "generation_id": "g0003",
+  "binding_sha256": "1de3888ec085858df81b95197ee2521f706653b59ef2a19167e6f0f8fe30d6fb",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": null,
+  "owner_scope": "SHARED",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "0585c6f25f5745ce273d7e8461c95b38ae4025bf78102675141be9dcaf2d5d05",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1057001",
+      "record_group_key": "skill_data|skill_id=1057001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。発動時既に【CHAIN】が付与されていた場合、【CHAIN】をすべて消費し、さらに追加で敵全体に物理中ダメージを与える。消費した【CHAIN】の数に応じて敵全体へのダメージ倍率がアップする。",
+      "source_sha256": "fd84097183a4dc7d580216f4b22c038308d24cfd21d5634d47308e73016e3917",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1057001,
+        "name": "テンペストブレード",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Tempest Blade"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9cf5251e055771c3b7acb9a79475aca8fa80aea3e823b4b828f1fd1b8ec48803",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1057002",
+      "record_group_key": "skill_data|skill_id=1057002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。",
+      "source_sha256": "7804e4f9811f76e8dc16f976bbaaf031b284260404670966e4d097a665f38e55",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1057002,
+        "name": "ワイドブレード",
+        "skill_type": 1,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Wide Blade"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ca98e4e9fe521d60a20dd1ec48cc9b3b39a84da5ba7fc4042679d344eef4308",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118212",
+      "record_group_key": "skill_data|skill_id=1118212",
+      "field_path": "name",
+      "jp": "ダイフクタイム+",
+      "source_sha256": "84bf44fd57bd0d38b246b638a7fd641c1a5a9cd1ceab46ee42b6cecaefaaedd7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118212,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "base_en": "Daifuku Time"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "983d1b703e36911ab1a2fdcf93dea9ac9fa7ba5a7ed387f157df64d06691af1e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1118212",
+      "record_group_key": "skill_data|skill_id=1118212",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を中アップする。自分のＨＰが80％以上の場合、さらに味方全体の物理攻撃力を中アップさせる。自分のＨＰが90％以上の場合、さらに自分のＴＰを中回復する。自分のＨＰが高いほど、物理攻撃力のアップ量が増加する。",
+      "source_sha256": "9a82ad6c621cf59a6e03c845bcb3429498768b0d8b7556376394d2e39b261494",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1118212,
+        "name": "ダイフクタイム+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0d3fd94c0709ad618bff1ff349d0853003fb73e3991bf7023e127ec9ff45126",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1119212",
+      "record_group_key": "skill_data|skill_id=1119212",
+      "field_path": "name",
+      "jp": "スピリットウォール+",
+      "source_sha256": "76c15b8f9a22390d9e11b02af4269b9f4a54118f2b6a02e2060fec4e0cd18639",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1119212,
+        "skill_type": 0,
+        "skill_cast_time": 0.375,
+        "base_en": "Spirit Wall"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "43a62b8b96f1dcf82b1d70c7530c776c0588c571819c0271e50b13261cfffbee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1119212",
+      "record_group_key": "skill_data|skill_id=1119212",
+      "field_path": "description",
+      "jp": "【挑発】自分に物理/魔法吸収バリアを展開し、味方全体の物理攻撃力を大アップさせ、自分が敵全体を挑発する。",
+      "source_sha256": "e581468256e452c4277a1078ff1308ea4fbd609bf3a50c4243f2728a6c174837",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1119212,
+        "name": "スピリットウォール+",
+        "skill_type": 0,
+        "skill_cast_time": 0.375,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86609fd823a41b3ea41260583248207052fb058a229812b96192af3f77aafa77",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1213212",
+      "record_group_key": "skill_data|skill_id=1213212",
+      "field_path": "name",
+      "jp": "タイニーエール+",
+      "source_sha256": "2d90074c9ad35e53bec0be114fda4057b364de24dadef468efb820f699b6cb11",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1213212,
+        "skill_type": 0,
+        "skill_cast_time": 1.27
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae7d4a9725e2300526b89b55ecf357a40427c550eb77db2aab5c933f55d7c86c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1213212",
+      "record_group_key": "skill_data|skill_id=1213212",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方の物理クリティカルを中アップさせ、継続ＨＰ回復状態と継続ＴＰ回復状態を付与する。自分のＨＰが高いほど、継続ＨＰ回復量が増加し、継続ＴＰ回復量が最大1.4倍まで増加する。自分のＴＰを中回復する。",
+      "source_sha256": "f4e0be8fb3db5dab2cfec949a39c88ee1943ca6135fd0f6f562726af2c246b40",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1213212,
+        "name": "タイニーエール+",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a60a741f0ba559370b74d9700c0167423cce5ae9ec61c53b3985f7211560898",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1365101",
+      "record_group_key": "skill_data|skill_id=1365101",
+      "field_path": "name",
+      "jp": "お正月の誓い",
+      "source_sha256": "f3a50640ba82bd380323306eb7af1e721c3ac26097a0434fd4cb1f04d0dd97b5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1365101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98b5aebf48af35af73565ae5a2c20d15eba01e6e12346ef81ceb90762704afd3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1365101",
+      "record_group_key": "skill_data|skill_id=1365101",
+      "field_path": "description",
+      "jp": "【常時発動】自分のＵＢおよびスキルのダメージとＨＰ回復は物理・魔法攻撃力を合わせ、クリティカルは物理・魔法クリティカルの値を合わせる。",
+      "source_sha256": "94408863cc8eb4b5af5e324d88371cc77117fd9fe8bbaa0b5985b7233263ab41",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1365101,
+        "name": "お正月の誓い",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb7a28c8873e9d67e249237d3900b2e1a14889f5ff04747a4cd23bb29b0490a0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1701001",
+      "record_group_key": "skill_data|skill_id=1701001",
+      "field_path": "name",
+      "jp": "星河一天",
+      "source_sha256": "247461ea6d60f68d27a712deb0d8b4ce8f34255713713087a3be7cec2aad0205",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1701001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "88b3b17406134698579cb3531c0c4c2306c9436a8cd4e16fd2cd82f58f41553f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1701001",
+      "record_group_key": "skill_data|skill_id=1701001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分の物理攻撃力を特大アップする。",
+      "source_sha256": "484de330462686e2d45e0fd60b382158bf15e139448d97040474142258cd5a36",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1701001,
+        "name": "星河一天",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b152178f555b528ebdd7d968d822260aba6d5ce405352a84545405000c8a132a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1701002",
+      "record_group_key": "skill_data|skill_id=1701002",
+      "field_path": "name",
+      "jp": "アウレア",
+      "source_sha256": "81aee1df6029ebe174b6fa5ec6b5ae622e3477edd884afed9da6ba9304479d40",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1701002,
+        "skill_type": 0,
+        "skill_cast_time": 0.34
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f4b39881c72c5478bd1f31919890b0278f2d49f16e7d6668dbec35e909148cf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1701002",
+      "record_group_key": "skill_data|skill_id=1701002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。自分のＴＰを中回復し、自分以外の味方のＴＰを小回復させる。",
+      "source_sha256": "07b428495116930be04dd4689587c5676f5b1238d7992c59c8de28742ff2ec9b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1701002,
+        "name": "アウレア",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4a3cb7b203f185f9828c40ede4aebb8081bcc0619ef18cb2828791630602a4b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1701011",
+      "record_group_key": "skill_data|skill_id=1701011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、味方全体の物理攻撃力を特大アップさせる。発動時既に【CHAIN】が付与されていた場合、【CHAIN】をすべて消費し、さらに追加で敵全体に物理中ダメージを与える。消費した【CHAIN】の数に応じて敵全体へのダメージ倍率が増加する。",
+      "source_sha256": "247de26a612e2d1475fe5ef8313de9b7e5538a1affcbdbb82cee242a101d1e41",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1701011,
+        "name": "星河一天",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1914857eb0b1dd05a41479faf0c93d27e712e5de96256a33c0ea6586df7b6210",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1915002",
+      "record_group_key": "skill_data|skill_id=1915002",
+      "field_path": "description",
+      "jp": "このキャラクターはユニオンバーストを発動しない。",
+      "source_sha256": "35104770bf551bb621decbde1e44348ed5da5a7efc31b149142d4e23aaf66c01",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1915002,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ffbddade8fbc9f3a053f768cf6ba2b4dc86730d640b4ef806070042a39424197",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1915003",
+      "record_group_key": "skill_data|skill_id=1915003",
+      "field_path": "description",
+      "jp": "このキャラクターは敵の攻撃対象にならない。",
+      "source_sha256": "8919066214638074b108e40173b6d1d95293289a7c8232cdc139e194b36981d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1915003,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23ab827637f1e5ec28fd585c2fd5e4e05f3fab44e8cf55b7e240e459158615c1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1927001",
+      "record_group_key": "skill_data|skill_id=1927001",
+      "field_path": "name",
+      "jp": "廻舞・姫銀氷竜",
+      "source_sha256": "ca7bcc44baf3f3714787720bb5fdd3723bfc458664f56f054c8614c06d0435a9",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1927001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc3c5f350bb35dd89b4d5feb720161b3687b8cf1ca8a11f4003a8c23136e2117",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1927001",
+      "record_group_key": "skill_data|skill_id=1927001",
+      "field_path": "description",
+      "jp": "※煉獄のリベリオン専用スキル。目の前の敵１キャラに物理防御力を一定値無視する物理極大ダメージを２回与える。",
+      "source_sha256": "3c687379d34bcdbeb70dc0ebffa9b61bf4ef788fd63c1a6078c37c2fa5ae00ff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1927001,
+        "name": "廻舞・姫銀氷竜",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7826011f61b056ea80b86d3ca569af996deb586de666058afb0400f553043a6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1927002",
+      "record_group_key": "skill_data|skill_id=1927002",
+      "field_path": "description",
+      "jp": "※煉獄のリベリオン専用スキル。自身の物理攻撃力、物理防御力、魔法防御力、物理クリティカルを特大アップさせる。さらに、物理攻撃クリティカル時のダメージを中アップさせ、ＴＰを毎秒小回復させる。",
+      "source_sha256": "ac638e66985898f8265326c27643ad8e2ac6459e733130c94adc9afbfd7a33bd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1927002,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "334a8e335e8c80eab9155c5c83874e227a1ec377100010cefa877823b52f961a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2166101",
+      "record_group_key": "skill_data|skill_id=2166101",
+      "field_path": "name",
+      "jp": "シャドウ・スプリット -隠棘-",
+      "source_sha256": "0f443017e425f3fc79b3b902c93f962985facd51e4c233b914c7dd6ed4164a60",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2166101,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          216601,
+          218001
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05e578860520b0cfe28bb2d4bc54b499782ec8d245a098e2a6a8579bfaf1b4ac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2166102",
+      "record_group_key": "skill_data|skill_id=2166102",
+      "field_path": "name",
+      "jp": "ソーンメイデン",
+      "source_sha256": "555cdcd3789838ebf465af08de402af5a74cc0ae85dc1dd527a08c7c72cd9297",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2166102,
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          216601,
+          218001
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27f6a72540fb9ca65c0b256c9c546db2857efe61207df0a19344d30fece58f76",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2166112",
+      "record_group_key": "skill_data|skill_id=2166112",
+      "field_path": "name",
+      "jp": "ソーンメイデン+",
+      "source_sha256": "19c3f7f31becd3629a94fe3a4bb9d4065bc3cd0c1e65332b08c48507fef21d1f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2166112,
+        "skill_type": 0,
+        "skill_cast_time": 0.44,
+        "enemy_skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "enemy_unit_ids": [
+          218001
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7eed84f056da35182bc721c8b434fc1ea43e7afdfde6a2809976bc144630910a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2601012",
+      "record_group_key": "skill_data|skill_id=2601012",
+      "field_path": "name",
+      "jp": "オニギリタイム+",
+      "source_sha256": "a7a58de6a10e42477c0e6c99fbd53183e5defdeb4ae0460109e316abb14da86e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2601012,
+        "skill_type": 0,
+        "skill_cast_time": 0.46,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          260101
+        ],
+        "is_enemy_only_skill": true,
+        "base_en": "Rice Ball Time"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8269ab46dacb9e1091cb309e323d493c651a1c9faea781aaf27a0e7995e5630c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2602003",
+      "record_group_key": "skill_data|skill_id=2602003",
+      "field_path": "name",
+      "jp": "ブライトアテンション",
+      "source_sha256": "0d1ffb0d51cdd3a4757c5a9e790ee1ffc3cd9149d38c7261640a413d5c2bf03a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2602003,
+        "skill_type": 1,
+        "skill_cast_time": 0.66,
+        "enemy_skill_slots": [
+          "main_skill_2"
+        ],
+        "enemy_unit_ids": [
+          260201
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c1b4b1a0ed6ffdbc6234e969f428ac1dc4e3c2b59a0421cced489448cebce1c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2602012",
+      "record_group_key": "skill_data|skill_id=2602012",
+      "field_path": "name",
+      "jp": "エアロヒーリング+",
+      "source_sha256": "80c3c32d8ed4fc14057c0432ee779b023a664cce1fcd59f146b5f6a6a6a7eabe",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2602012,
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          260201
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19165717be53e73107c0bbed813ee0990f359b2b6fc65f8c907ced0300b01a5c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2603003",
+      "record_group_key": "skill_data|skill_id=2603003",
+      "field_path": "name",
+      "jp": "アビスコールエイド",
+      "source_sha256": "b42baf6906fc8a2a94f0f557d030fdec87b66571110d65270ca6e3c2f3d10931",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2603003,
+        "skill_type": 1,
+        "skill_cast_time": 0.66,
+        "enemy_skill_slots": [
+          "main_skill_2"
+        ],
+        "enemy_unit_ids": [
+          260301
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c642ba50b0164b2f27f89d596decff19c487215a2773078c5e05aa8f6fc1fd0d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2603012",
+      "record_group_key": "skill_data|skill_id=2603012",
+      "field_path": "name",
+      "jp": "カラミティサンダー+",
+      "source_sha256": "45679c039f1930d9c7080d4ed52237cc68350fac26c5f76b35bfa0bc1d32bed0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2603012,
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          260301
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f7aa5302a9a665179a339087aedeae22a25ac0ebb7c9cb0d88608349c8efdce",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2604002",
+      "record_group_key": "skill_data|skill_id=2604002",
+      "field_path": "name",
+      "jp": "剣踏",
+      "source_sha256": "ca19ddf0ed2d1a13dff7ce1300e8a0298b1d54724135c19f0b3faadc3b3e339c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2604002,
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          260401
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af3b04c50721bf19bb3972bf509e3f82a1d278054a8269c9db0fdd60fd5ec2d1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2604003",
+      "record_group_key": "skill_data|skill_id=2604003",
+      "field_path": "name",
+      "jp": "銀雪の舞",
+      "source_sha256": "8f6ec59f778ee16d8feb6a02a0ae8da3d5318a663125045afb233ea0b863f5a8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2604003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "enemy_skill_slots": [
+          "main_skill_2"
+        ],
+        "enemy_unit_ids": [
+          260401
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3f48dd291852b5dc788cfada71bb8aab1618350fdc2e20ccb538d295fc163ac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2604101",
+      "record_group_key": "skill_data|skill_id=2604101",
+      "field_path": "name",
+      "jp": "絶氷世界",
+      "source_sha256": "36eb30734584d2162a5d7ef9692b68ebd488168c2bf2017b72e1655e1157af04",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2604101,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "enemy_skill_slots": [
+          "sp_skill_1"
+        ],
+        "enemy_unit_ids": [
+          260401
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e405fbca6cfce65b7d30c046d3ccfc53f0b8062cf45446b2489c2b2be86c4afc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2605001",
+      "record_group_key": "skill_data|skill_id=2605001",
+      "field_path": "name",
+      "jp": "君と出逢い、君にキック",
+      "source_sha256": "8fc87f67a3e72a63ecf75765a9b6593ee0339c8d4a606871e9392e07ac7014fe",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2605001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          260500
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ce03b88d206f48d83d138b3393bf4a692f376e6a1a4941e327b63889306806b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2605002",
+      "record_group_key": "skill_data|skill_id=2605002",
+      "field_path": "name",
+      "jp": "不沈艦抜錨・LoAコース",
+      "source_sha256": "12c77a82ae0dc58db3c4fa97020c472e24d386c8bf90b590bdb1921a0c5fbcb7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2605002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          260500
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac0ddaa2082f1e3644bd0440cd19b66fcb6db86befa11e471147c1de87677936",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2605003",
+      "record_group_key": "skill_data|skill_id=2605003",
+      "field_path": "name",
+      "jp": "マックちゃんのやつ",
+      "source_sha256": "b77a386944baa82aceb9ddf0bfc9712bdca31a57ef480de64b1f70ba8cda3d2f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2605003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "enemy_skill_slots": [
+          "main_skill_2"
+        ],
+        "enemy_unit_ids": [
+          260500
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ae428352162fb5577784eb25ec58636bcf732736228b0cbaed3e257ad167712",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2998002",
+      "record_group_key": "skill_data|skill_id=2998002",
+      "field_path": "name",
+      "jp": "物理・魔法防御下限",
+      "source_sha256": "f835701d4ecb7165ec2fb68396dd5add15c932ead2e74f26602ee57e4a60fe3b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2998002,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "enemy_skill_slots": [
+          "main_skill_2"
+        ],
+        "enemy_unit_ids": [
+          299800
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5150bbe9cb2072d1b5cd257bc0693b200cee22fdbc95366c1677d9723dd92b57",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2998006",
+      "record_group_key": "skill_data|skill_id=2998006",
+      "field_path": "name",
+      "jp": "クリティカルデバフ",
+      "source_sha256": "51940009cf80894982134908f49fb1f15397c08e63ce0a89626c39f1d5e4dfb2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2998006,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "enemy_skill_slots": [
+          "main_skill_6"
+        ],
+        "enemy_unit_ids": [
+          299800
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd1fa63941b20ef0e450625af97ac3a889c54f5021dab86474110d75d5d0357b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2998007",
+      "record_group_key": "skill_data|skill_id=2998007",
+      "field_path": "name",
+      "jp": "継続ダメージ上限ダウン",
+      "source_sha256": "2a4ce5beddfcfc1a116a7c510018ff2e91749c2631e786c08de176804c36f690",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2998007,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "enemy_skill_slots": [
+          "main_skill_7"
+        ],
+        "enemy_unit_ids": [
+          299800
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa55c481b472326a63c4f1d052cd31e23be042d4764b952cb0f6b9d828555738",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2998009",
+      "record_group_key": "skill_data|skill_id=2998009",
+      "field_path": "name",
+      "jp": "ＴＰ上昇アップダウンカット",
+      "source_sha256": "f83de01dc4c79e554ee5dc64f52b22170d77a0a90f3bdf1f775f8ad32301538e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2998009,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "enemy_skill_slots": [
+          "main_skill_9"
+        ],
+        "enemy_unit_ids": [
+          299800
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc7b498ef85a101c74dc79c9914873574fb890c8069b587f731d0d4fa24cc74a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2998010",
+      "record_group_key": "skill_data|skill_id=2998010",
+      "field_path": "name",
+      "jp": "ＨＰ吸収ダウン回復量ダウン",
+      "source_sha256": "75bbe42e2fb4650b951b63c2df2ca3e123332bbd89dce468f928175d64a21f2f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2998010,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "enemy_skill_slots": [
+          "main_skill_10"
+        ],
+        "enemy_unit_ids": [
+          299800
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "85aad256fc2a66104594b24c06126d92d0247d895ad881df6c282d499f4e0e9a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2998106",
+      "record_group_key": "skill_data|skill_id=2998106",
+      "field_path": "name",
+      "jp": "物理クリティカルデバフ",
+      "source_sha256": "a66948cc0c44c04c3d5645ee825eb5d15875e1b3d636db880c103497ab47940e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2998106,
+        "skill_type": 1,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5e78bd3a63a3197ab0e2c4d5df3ae0fff21a5aedad3731becce106852dee9f3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=2998107",
+      "record_group_key": "skill_data|skill_id=2998107",
+      "field_path": "name",
+      "jp": "魔法クリティカルデバフ",
+      "source_sha256": "094bff844f23a4342c67556cadf9da71a0f258fa783f039cb46d52825eab2558",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 2998107,
+        "skill_type": 1,
+        "skill_cast_time": 0.0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b23e21b31038a6267db54825cae5819b552c0df3c06c80e9badd94732d3513cc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3011011",
+      "record_group_key": "skill_data|skill_id=3011011",
+      "field_path": "description",
+      "jp": "【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲にスタン（必中）",
+      "source_sha256": "33dce3fff26263d77949a6692ece6f9391172721486992944d7be83c20546ac4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 3011011,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          301101
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b04ae845c9a84ef9448120f70dda67f0cd5dfa1011b89d1a553bd7a581eb211d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3011012",
+      "record_group_key": "skill_data|skill_id=3011012",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に物理被ダメアップ（必中）",
+      "source_sha256": "910d88ebe2cf483a2767b7393283020c5e5a49373961c3a3576c27a95048eb93",
+      "linked_entry_count": 2,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3011012,
+        "skill_type": 0,
+        "skill_cast_time": 1.5,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          301101
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "59db1e2bccb34ea2cabd71edcb7b9e6a54a2377747209c15c4596ecb33bec9b1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3011013",
+      "record_group_key": "skill_data|skill_id=3011013",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "12a0457a548a6e96de08368b89f96fe2dbce3a1ead4b1d78aefd1f69fcbbeebe",
+      "linked_entry_count": 6,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3011013,
+        "skill_type": 0,
+        "skill_cast_time": 1.5,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_2"
+        ],
+        "enemy_unit_ids": [
+          301101
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04faf7f89304a47b4d4cf9582c05767bcf0d8352b14fb7d34f876759c0f9ea38",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3011021",
+      "record_group_key": "skill_data|skill_id=3011021",
+      "field_path": "description",
+      "jp": "【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲にスタン（必中）\n・自身に全ダメージカット\n・前から１番目の敵のＨＰが低いほど：カット量アップ",
+      "source_sha256": "861184292a5b12aa31a0389ffd521786903e2d747d47b5f3ed46402f25b905fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 3011021,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          301102
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f328b7dd8dc837bd57e934a2906983d8fc38d6c241972936616cc47aaf7abe83",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3018011",
+      "record_group_key": "skill_data|skill_id=3018011",
+      "field_path": "description",
+      "jp": "【ユニオンバースト】\n・敵全体に魔法ダメージ（飛行効果無視）\n・敵全体に魔法割合ダメージ（飛行効果無視）\n・自身の【黒星】の数が多いほど：ダメージアップ",
+      "source_sha256": "41fc15b706adc228f27a85a791b33407441ca2cce664076c5d67539c2c9f5dd6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 3018011,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          301801
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f9d16c823d151a054f11cbb77e5d269505c86293be1d43663bbdd474b6f54a4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3018012",
+      "record_group_key": "skill_data|skill_id=3018012",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・前から１番目の敵と周囲に魔法ダメージ（飛行効果無視）\n・自身に【黒星】を１個追加\n・範囲内の敵が多いほど：追加数アップ",
+      "source_sha256": "f39b19a8809f31e323c2f9f29548e772a359f72f64ed47c8ccbb9bb0a37e67ac",
+      "linked_entry_count": 4,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3018012,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_1"
+        ],
+        "enemy_unit_ids": [
+          301801
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22853455df70be3a4e5aa408228d79474bfa8c3b2570144bc3ec204c5c115f4a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3018013",
+      "record_group_key": "skill_data|skill_id=3018013",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・前から敵２体に物理ダメージ（召喚体無視）\n・前から敵２体に物理防御力ダウン（召喚体無視・必中）",
+      "source_sha256": "0fd9a91f2079ea4a15f7018d4793c3bc7ddaa539c9da95d2c2b1b706b6a22d3d",
+      "linked_entry_count": 1,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3018013,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_2"
+        ],
+        "enemy_unit_ids": [
+          301801
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7c00fc9bb82cbb5950516a656e8c3a32135a3a148c4c41ec296cce6b773a2325",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3018021",
+      "record_group_key": "skill_data|skill_id=3018021",
+      "field_path": "description",
+      "jp": "【ユニオンバースト】\n・敵全体にバリア解除（飛行効果無視・必中）\n・敵全体に魔法ダメージ（飛行効果無視）\n・自身がバリア状態：ダメージアップ\n・敵全体に被クリダメアップ（飛行効果無視・必中）\n・自身の【黒星】の数が多いほど：アップ量上昇",
+      "source_sha256": "de56f73222afdc334cd4a91db6430c133ac7d27ce50096c3d2e834881b639fec",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 3018021,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "union_burst"
+        ],
+        "enemy_unit_ids": [
+          301802
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96ece25878ec8ba669d5f21802ce6d4bb43b4d72f98842943ae0234e4d698880",
+      "source_table": "skill_data",
+      "record_key": "skill_id=3018023",
+      "record_group_key": "skill_data|skill_id=3018023",
+      "field_path": "description",
+      "jp": "【スキル{0}】\n・前から敵２体に物理ダメージ\n・前から敵２体にスタン（必中）\n・敵全体の召喚体か分身を消滅\n・対象が消滅：自身に全ダメージカット\n・自身にＴＰ回復",
+      "source_sha256": "8062ba45daa75a144dcde21fed2978ec2b6d3717508c8211b299b2427530ad0b",
+      "linked_entry_count": 3,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "skill_id": 3018023,
+        "skill_type": 0,
+        "skill_cast_time": 2.0,
+        "skill_area_width": 0,
+        "enemy_skill_slots": [
+          "main_skill_2"
+        ],
+        "enemy_unit_ids": [
+          301802
+        ],
+        "is_enemy_only_skill": true
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Yuki_100801_p01_g0001_286075611eb3",
+  "generation_id": "g0001",
+  "binding_sha256": "286075611eb382c5eb2fd2b66d86ff8ef97a061cad25fedb409a0de268b79bb7",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 100801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "00519ca5311dd4632f4ed5e832c3dba6b2f580ae3b83bc51200ea183ba7494fb",
+      "source_table": "unit_background",
+      "record_key": "unit_id=100801",
+      "record_group_key": "unit_background|unit_id=100801",
+      "field_path": "unit_name",
+      "jp": "虹村 雪",
+      "source_sha256": "c5e616461b68968eb77faa2a80222f4e8ad590cfd2b941f5679b5b8916b0d1c7",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100801,
+        "bg_id": 500140,
+        "unit_name_jp": "ユキ",
+        "unit_name_en": "Yuki",
+        "sibling_en": {
+          "bg_name": "Prano Plains"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ded0b486ee4faea4ca4a63dc1e4b0a530850a62ea949ca2e51a5414ab1d0ca3c",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=100801",
+      "record_group_key": "unit_profile|unit_id=100801",
+      "field_path": "self_text",
+      "jp": "ボクって本当に美しいなあ…\n可愛くて美しいなんて本当に罪だと思うけど\n生まれもったものだから仕方ないんだ♪",
+      "source_sha256": "dee71298af651ed165040ce49f98961a28bd09f890a2a0e8a1608f72840557c7",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 100801,
+        "unit_name": "ユキ",
+        "guild": "ヴァイスフリューゲル　ランドソル支部",
+        "catch_copy": "ボクは誰よりも美しい",
+        "unit_name_jp": "ユキ",
+        "unit_name_en": "Yuki",
+        "sibling_en": {
+          "unit_name": "Yuki",
+          "voice": "Naomi Ozora",
+          "race": "elvenfolk",
+          "guild": "Weissflügel (Landosol Branch)",
+          "favorite": "looking at himself in the mirror",
+          "catch_copy": "Believes himself to be the fairest of them all"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

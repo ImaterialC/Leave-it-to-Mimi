@@ -1,0 +1,77 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Rin_(Ranger)_112701_p01_g0002_fdc168a93454",
+  "generation_id": "g0002",
+  "binding_sha256": "fdc168a934547c16ebfa3810b02485d457c166861a0e7a186a4cb71ceb4aa7e3",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 112701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "34d9744acafa56c1ec457b0814aae4d6d55b85e0c0b8490544be9b8e37391073",
+      "source_table": "unit_background",
+      "record_key": "unit_id=112701",
+      "record_group_key": "unit_background|unit_id=112701",
+      "field_path": "bg_name",
+      "jp": "牧場 昼",
+      "source_sha256": "742b0401b5a20a43a12f4389811b0a36b46b15bde76f155dbb0aa828d63fdff0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 112701,
+        "bg_id": 500995,
+        "unit_name": "リン（レンジャー）",
+        "unit_name_jp": "リン（レンジャー）",
+        "unit_name_en": "Rin (Ranger)",
+        "sibling_en": {
+          "unit_name": "Rin (Ranger)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62fa0482525178231575f389789ebec93c75cf7a48fe5dba210ab811abf127cf",
+      "source_table": "unit_data",
+      "record_key": "unit_id=112701",
+      "record_group_key": "unit_data|unit_id=112701",
+      "field_path": "comment",
+      "jp": "【物理】中衛から、敵の守りを貫くドングリレンジャー。\n戦闘開始と共に範囲内の敵の物理防御力を大幅に下げ、\n序盤から大ダメージを与えられる戦況を作り出す。",
+      "source_sha256": "bf6f69a6c8b3116e033557066a63a829d24a555e7588e61c875335ed311e6d7e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 112701,
+        "unit_name": "リン（レンジャー）",
+        "atk_type": 1,
+        "rarity": 3,
+        "unit_name_jp": "リン（レンジャー）",
+        "unit_name_en": "Rin (Ranger)",
+        "sibling_en": {
+          "unit_name": "Rin (Ranger)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

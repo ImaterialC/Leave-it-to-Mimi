@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Emilia_(Summer)_131901_p01_g0003_9ac4fb341e65",
+  "generation_id": "g0003",
+  "binding_sha256": "9ac4fb341e65726700617c0b52db492e851d3a5f01855b582dab07a28b81ba5c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 131901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "fc48f15ed91c525cdcc8de19719a1f9a3b5178644a086c787f4838a62fdf581b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1319001",
+      "record_group_key": "skill_data|skill_id=1319001",
+      "field_path": "name",
+      "jp": "氷結の海原",
+      "source_sha256": "30157fcb330abe73e5ef0871e9a1dfd79127ecbd26c36e247965966a8d748e9e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1319001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エミリア（サマー）",
+        "unit_name_en": "Emilia (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6dd182726823e5244e741c03c18d1e98c4ab447b176c76f5801d898bbbe7f9c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1319001",
+      "record_group_key": "skill_data|skill_id=1319001",
+      "field_path": "description",
+      "jp": "前から３番目の敵を中心とした範囲内の敵に魔法大ダメージを与え、行動速度を大ダウンさせる。",
+      "source_sha256": "c0682d746a3cd59ac048ed93b3b09d03b07442802b4d7f32e29da1794099fd39",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1319001,
+        "name": "氷結の海原",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "エミリア（サマー）",
+        "unit_name_en": "Emilia (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90450e5a73626afb0ba2c90008e2838281ad96cc6f7fea011e6c955caaa84705",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1319002",
+      "record_group_key": "skill_data|skill_id=1319002",
+      "field_path": "name",
+      "jp": "氷壁の護り",
+      "source_sha256": "a558d64d64cbd28d7f393d316fa4a9855572cec918aed8d6bcc421ab0e15f0f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1319002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "エミリア（サマー）",
+        "unit_name_en": "Emilia (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89d62498c3a6cbd19e5d9545dcf65321af49e26bebc14e693fe58ee519c4e932",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1319002",
+      "record_group_key": "skill_data|skill_id=1319002",
+      "field_path": "description",
+      "jp": "【召喚】前から３番目の敵の後ろに氷の壁を生成し、味方全体に物理/魔法無効バリアを展開する。氷の壁は一定時間後に消滅する。",
+      "source_sha256": "d954ce43b53f8ec3dabc4b2145338d7e6dc9fed4e4be5ba9a9f52e364d9a2f23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1319002,
+        "name": "氷壁の護り",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "エミリア（サマー）",
+        "unit_name_en": "Emilia (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a84496933e79f23da3a0d981cc7715e259bccd052ad6c316eba2d9c9b5f7fdf4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1319003",
+      "record_group_key": "skill_data|skill_id=1319003",
+      "field_path": "name",
+      "jp": "精霊の導き",
+      "source_sha256": "42b1bf3996632ad2837f5712f65071acbb32a430c003adca8bf221c288a7be89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1319003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "エミリア（サマー）",
+        "unit_name_en": "Emilia (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a8fb9275e90f5ebd222c3edabd437b995e070358e93333861beeeb0646d9f4d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1319003",
+      "record_group_key": "skill_data|skill_id=1319003",
+      "field_path": "description",
+      "jp": "前から３番目の敵を中心とした範囲内の敵に魔法大ダメージを与え、味方全体のＨＰを小回復させる。",
+      "source_sha256": "9446f68178130702695d2f58d5dfac36ff56c4df4fe1382ad515182c48a85bfd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1319003,
+        "name": "精霊の導き",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "エミリア（サマー）",
+        "unit_name_en": "Emilia (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5606cb0f675bde0bc6aaecc6f2794f4493befa0280bd6af6d15539dbc748820f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1319012",
+      "record_group_key": "skill_data|skill_id=1319012",
+      "field_path": "name",
+      "jp": "氷壁の護り+",
+      "source_sha256": "b480b101b3aed61bee3bd6b681862e81f1e99e06ba2251b4bd5616166fbbce06",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1319012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "エミリア（サマー）",
+        "unit_name_en": "Emilia (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03240abf475fbc0cb13113b186b1568f596eaa266fd92cfd2f5fb5057b51402f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1319012",
+      "record_group_key": "skill_data|skill_id=1319012",
+      "field_path": "description",
+      "jp": "【召喚】前から３番目の敵の後ろに氷の壁を生成し、その敵を中心とした範囲内の敵を凍結させる。味方全体の物理・魔法防御力を中アップさせ、物理/魔法無効バリアを展開する。氷の壁は一定時間後に消滅する。",
+      "source_sha256": "d214b5148ca600bc24cd220e4e8a0e6928f7aa4306e298a06b7b11ab5674958e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1319012,
+        "name": "氷壁の護り+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "エミリア（サマー）",
+        "unit_name_en": "Emilia (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53ea94ea74944502d1f80df602334831fbc8a580d098ef5d44caa1fa91d6c1fd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1319501",
+      "record_group_key": "skill_data|skill_id=1319501",
+      "field_path": "name",
+      "jp": "大精霊とのばかんす",
+      "source_sha256": "bccbc959ca1a21ffaf5af7375a6fc65ad91ed548051a4147a24965ea09fa6f94",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1319501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エミリア（サマー）",
+        "unit_name_en": "Emilia (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82748293f6681c7fdab0331862aedcc3d53093f7a399fc36b65fb38017a53ee0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1319511",
+      "record_group_key": "skill_data|skill_id=1319511",
+      "field_path": "name",
+      "jp": "大精霊とのばかんす+",
+      "source_sha256": "64c3cab4d4a1891065e7f06c20158fe377d688ef82ba40d240f52342f35cf485",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1319511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エミリア（サマー）",
+        "unit_name_en": "Emilia (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

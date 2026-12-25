@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Aglaia_140901_p01_g0003_efff563a8e20",
+  "generation_id": "g0003",
+  "binding_sha256": "efff563a8e203dee2197b636ca6cb4829ccfa4f8e8c8757d7788e1d9679fbdc7",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 140901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "6a3f9908d07a4537ec716156d59cd37a8b9f0a2d7d9ce524c6a06de99ffcced1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1409001",
+      "record_group_key": "skill_data|skill_id=1409001",
+      "field_path": "name",
+      "jp": "大いなる光矢",
+      "source_sha256": "fd9986fd8ad4dc35227b05fc68b15a92fe7bfdffbf840dd938b0b34ebbfc72c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1409001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アグライア",
+        "unit_name_en": "Aglaia",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b48bd811a1f73e6d9ef0ae5927a4f12fb31092c1fc79de37a61020dbd87c976b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1409001",
+      "record_group_key": "skill_data|skill_id=1409001",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力と魔法クリティカルを特大アップ、物理/魔法無効バリアを展開する。自分に展開中のバリアの数に応じて追加効果が発動する。１つの場合、目の前の敵１キャラに魔法特大ダメージを与える。２つの場合、目の前の最大２キャラまでの敵に魔法特大ダメージを与える。３つ以上の場合、目の前の最大３キャラまでの敵に魔法特大ダメージを与える。",
+      "source_sha256": "60022f5ffe72efdd629e488e7fdb5ff3358cbbc86233ec4de57b0dd16efb4e34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1409001,
+        "name": "大いなる光矢",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アグライア",
+        "unit_name_en": "Aglaia",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f718b9cde7ae5ec00265973a31acacab19d122536db8bc29808774eec98ca4d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1409002",
+      "record_group_key": "skill_data|skill_id=1409002",
+      "field_path": "name",
+      "jp": "聖なる力",
+      "source_sha256": "10a8a51375c2edd0bf2de8fb9738f123522da4e514da1c4d99682408e26eeed7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1409002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アグライア",
+        "unit_name_en": "Aglaia",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09cfb53d2d303049886bf3d4e436cc5575243ea0ded158ce699e9c3abf046a8b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1409002",
+      "record_group_key": "skill_data|skill_id=1409002",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップ、ＴＰを小回復させ、継続ＨＰ回復状態を付与する。自分に展開中のバリアの数に応じて追加効果が発動する。１つ以上の場合、さらに味方全体の魔法クリティカルダメージを小アップさせる。２つ以上の場合、さらに味方全体のＴＰ上昇を小アップさせる。３つ以上の場合、さらに追加で自分のＴＰを特大回復する。",
+      "source_sha256": "1ef424cfbdaf7f85ba8a027a299a4bfc8aee3241b250749f56a53bfeef2bab50",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1409002,
+        "name": "聖なる力",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アグライア",
+        "unit_name_en": "Aglaia",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d0ef26cafaa2c9d66a3805cc5cb10b0afce8d06224359398a9448ffc72da6aac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1409003",
+      "record_group_key": "skill_data|skill_id=1409003",
+      "field_path": "name",
+      "jp": "光の閃霊",
+      "source_sha256": "d16c7c5dad016ab7c957705dd065715dc221f81838dcbe5d72e3c092f123b818",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1409003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アグライア",
+        "unit_name_en": "Aglaia",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6465db62b212699a69e52b66f67c989ea16f5e13cc9fa22b1b5b5463f225849d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1409003",
+      "record_group_key": "skill_data|skill_id=1409003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、スタン状態と暗闇状態にする。自分が物理無効または吸収バリア展開中の場合、さらに自分を一定時間物理回避状態にする。自分が魔法無効または吸収バリア展開中の場合、さらに自分を一定時間魔法回避状態にする。",
+      "source_sha256": "1a5a1c0d5cbee7cabf48914e2dac3d00035dfed79cfa2716c556dd88efed1083",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1409003,
+        "name": "光の閃霊",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アグライア",
+        "unit_name_en": "Aglaia",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aca44d590f4f254157ff6af6de0ff5856c0f44c53be2b3c19913e6c4a635aadf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1409101",
+      "record_group_key": "skill_data|skill_id=1409101",
+      "field_path": "name",
+      "jp": "光の大魔法陣",
+      "source_sha256": "0457b42f4e50a17173a5b007ae647f0d2bd341ffd1bd4e5aa3dad4d25942de14",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1409101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アグライア",
+        "unit_name_en": "Aglaia",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d2c3d27916bb4d8328fd21bfb0486a947e4e28e0d3401575412e6d2aa1f56d07",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1409101",
+      "record_group_key": "skill_data|skill_id=1409101",
+      "field_path": "description",
+      "jp": "味方のＴＰを小回復させるフィールドを展開する。光属性の味方の数が５キャラ以上の場合、この効果はバトル終了まで継続する。",
+      "source_sha256": "785f5c173a3ecdc82f6ff831fb643fb700c28b1a39e9f8b42057182d53707504",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1409101,
+        "name": "光の大魔法陣",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アグライア",
+        "unit_name_en": "Aglaia",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c3f9e093315f5c7556a1477800048c63c0576ead58333d0c271b79ca7123515",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1409501",
+      "record_group_key": "skill_data|skill_id=1409501",
+      "field_path": "name",
+      "jp": "お仕事ですね！？",
+      "source_sha256": "dccfa9e7ea7d6f0482c522ba929b2b46f7b201fb78ee2373c67c8fb3e44f82ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1409501,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アグライア",
+        "unit_name_en": "Aglaia",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e32adcc94d379db6e4d2f42fdb00cac11c1c127b4549bde52b3f49f83a3b4182",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1409511",
+      "record_group_key": "skill_data|skill_id=1409511",
+      "field_path": "name",
+      "jp": "お仕事ですね！？+",
+      "source_sha256": "b46ebfa06399980d8b7ad805bd80514ec1efb3270fbf9d54d139e4636a9b7417",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1409511,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アグライア",
+        "unit_name_en": "Aglaia",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

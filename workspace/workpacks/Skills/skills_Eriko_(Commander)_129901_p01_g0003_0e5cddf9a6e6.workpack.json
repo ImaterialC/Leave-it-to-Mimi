@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Eriko_(Commander)_129901_p01_g0003_0e5cddf9a6e6",
+  "generation_id": "g0003",
+  "binding_sha256": "0e5cddf9a6e6cdeb2d63f42ca445c7db45ae761a6ef21e501fe855101f4cf8d9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 129901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "709404534562e76a11b488cb41bb9d98e8647247447f2a9ae7cf47c502e453c3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1299001",
+      "record_group_key": "skill_data|skill_id=1299001",
+      "field_path": "name",
+      "jp": "命乞いなど聞きませんわ",
+      "source_sha256": "89f9a1ea27acf6da79d9ab0f2ae952be8b1a516810cc2ed2dc00efccc48cc1dc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1299001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エリコ（コマンダー）",
+        "unit_name_en": "Eriko (Commander)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3afa523d6a2d1f29cedaf7345d05e0ca23661ac978638752cc50c8641c28812",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1299001",
+      "record_group_key": "skill_data|skill_id=1299001",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップさせ、目の前の敵１キャラに物理特大ダメージを与える。味方の数に応じて、効果量が最大７キャラ分まで増加する。",
+      "source_sha256": "24d724baba2aaeb6851cb4ed3c1597b3728c91abcf24be04568e4a2607c15b04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1299001,
+        "name": "命乞いなど聞きませんわ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（コマンダー）",
+        "unit_name_en": "Eriko (Commander)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "babf92c1b10a828bdb549ddb681515be08815ab8179881014a3e31d41a0cd760",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1299002",
+      "record_group_key": "skill_data|skill_id=1299002",
+      "field_path": "name",
+      "jp": "サヴェージブラスト",
+      "source_sha256": "db560862fbf7142c4b31919e7d53cf5a16469508d98579decf5e153defef2b78",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1299002,
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "unit_name_jp": "エリコ（コマンダー）",
+        "unit_name_en": "Eriko (Commander)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "77c548ebe2a2fceec546ae38355de17b50511ba9f8c34ae717d37397e1423e82",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1299002",
+      "record_group_key": "skill_data|skill_id=1299002",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を大アップさせ、目の前の敵１キャラに物理大ダメージを与える。味方の数に応じて、効果量が最大７キャラ分まで増加する。",
+      "source_sha256": "6eba008575e677cc5d598275549b5af4fc563b6bbed7e93d8d641ef637fd6bed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1299002,
+        "name": "サヴェージブラスト",
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（コマンダー）",
+        "unit_name_en": "Eriko (Commander)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4c95d71d0f0d937227789566c175109dcafccfd0d91e4db72672a2ed8ed4939",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1299003",
+      "record_group_key": "skill_data|skill_id=1299003",
+      "field_path": "name",
+      "jp": "ヘヴィコマンド",
+      "source_sha256": "a4b600f7e80bce0f484155c2ca200097321fcc720fef4263875bfe7ac18dd06e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1299003,
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "unit_name_jp": "エリコ（コマンダー）",
+        "unit_name_en": "Eriko (Commander)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c365b3b1c5c1546a31a5971f5cabe6d99d78f4e9b17977e3f19b0dde59cfdcf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1299003",
+      "record_group_key": "skill_data|skill_id=1299003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力と物理クリティカルを大アップ、物理・魔法防御力を小アップさせる。自分のＴＰを大回復し、自分以外の味方のＴＰを小回復させる。味方の数に応じて、物理攻撃力と物理クリティカルのアップ量が最大７キャラ分まで増加する。",
+      "source_sha256": "1211099ddcd564181f7430786b302d528579fcb11cd220cab6a9c027daef61cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1299003,
+        "name": "ヘヴィコマンド",
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（コマンダー）",
+        "unit_name_en": "Eriko (Commander)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "14a95e5015d1ef9156e9c07bfb80868f0e961639ecee8106239a5c6995a81ae0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1299012",
+      "record_group_key": "skill_data|skill_id=1299012",
+      "field_path": "name",
+      "jp": "サヴェージブラスト+",
+      "source_sha256": "e2d8c8784b4b0a6663956cbfccaae8aa4d7a6b9e906983ba2a1fcbdf22620e4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1299012,
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "unit_name_jp": "エリコ（コマンダー）",
+        "unit_name_en": "Eriko (Commander)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b70837fde933081b4fcf9f45732351e1cdb4f299aa503ecd22dde05156bdecf1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1299012",
+      "record_group_key": "skill_data|skill_id=1299012",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を大アップ、物理クリティカルダメージを小アップさせ、目の前の敵１キャラに物理大ダメージを与える。味方の数に応じて、効果量が最大７キャラ分まで増加する。",
+      "source_sha256": "95327a5686495f9fde799ef79e83159b3cf906430b7d47c15f62116364c72ced",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1299012,
+        "name": "サヴェージブラスト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ（コマンダー）",
+        "unit_name_en": "Eriko (Commander)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7794d7c840fbf302608a8445ecca6fed05e29b43e03ed48684f2a1f090be942",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1299501",
+      "record_group_key": "skill_data|skill_id=1299501",
+      "field_path": "name",
+      "jp": "ハードコアオーダー",
+      "source_sha256": "1a08c536d564b4645dba1a3db4c11a1a2d1dc8f5cc5ebec12040730106e0ecbd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1299501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エリコ（コマンダー）",
+        "unit_name_en": "Eriko (Commander)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "366084809bcc46e11bbc25a039fed2c65f18bf064934245b9e84e2572799d58f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1299511",
+      "record_group_key": "skill_data|skill_id=1299511",
+      "field_path": "name",
+      "jp": "ハードコアオーダー+",
+      "source_sha256": "426e6fd464ef5de2ee582dea73dd285bde5baadf5227b414ccdeefdfcfaba972",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1299511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エリコ（コマンダー）",
+        "unit_name_en": "Eriko (Commander)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

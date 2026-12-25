@@ -1,0 +1,229 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Io_101801_p01_g0001_3611224cef4a",
+  "generation_id": "g0001",
+  "binding_sha256": "3611224cef4ad8b98bf7ab47e8ffd48ce7bf678da5900b2bc5ba42b0594ea48e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 101801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "8cbc90db548c8de11c4d7f6753921b9567494a9750de98db5a6ed18a35f43db1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1018001",
+      "record_group_key": "skill_data|skill_id=1018001",
+      "field_path": "description",
+      "jp": "敵全体に魔法小ダメージを与え、誘惑状態にする。",
+      "source_sha256": "eecc6687450b4ed7351e4da482eac25d706f5cd9320ddceaa58d26ec587ca079",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1018001,
+        "name": "ハートラブストーム",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ",
+        "unit_name_en": "Io",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Lovely Heart Storm"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d3327adb772bbd164a6e575ed0ca219f863e286fb07bec9b586991ea0b9ab68",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1018002",
+      "record_group_key": "skill_data|skill_id=1018002",
+      "field_path": "description",
+      "jp": "前から２番目の敵を中心とした範囲内の敵に魔法小ダメージを与える。",
+      "source_sha256": "dca64b0b2606aa53d0ee6caef1f02c751c062572f7ce45ebd86978260c8b5e09",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1018002,
+        "name": "テイルウィップ",
+        "skill_type": 1,
+        "skill_cast_time": 1.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ",
+        "unit_name_en": "Io",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Tail Whip"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3642e4d148d9cde7cad6a148f5c63e17b8657392568c885b356e4fec2bcd6111",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1018003",
+      "record_group_key": "skill_data|skill_id=1018003",
+      "field_path": "description",
+      "jp": "ランダムな敵のＴＰと物理・魔法攻撃力を大ダウンさせる。自分のＴＰを大回復する。",
+      "source_sha256": "57b175d77ec27ffaee231ecb9b7755b21bbd22232c7c1850c145c279658e218f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1018003,
+        "name": "ソウルドレイン",
+        "skill_type": 1,
+        "skill_cast_time": 1.33,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ",
+        "unit_name_en": "Io",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Soul Drain"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "52c5513b9647e1194c27c949bcc5c53f39e94a21028d8b7123214e52c26277a6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1018011",
+      "record_group_key": "skill_data|skill_id=1018011",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与え、ＴＰ上昇を小ダウンさせ、誘惑状態にし、ＴＰを中ダウンさせる。",
+      "source_sha256": "6ae3f05cd6a19d657d0d7ad371e14b865948c3234e31f9e563924debbd72f20a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1018011,
+        "name": "ハートラブサイクロン",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ",
+        "unit_name_en": "Io",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "name": "Lovely Heart Cyclone"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97f316ec11fbac734c25af87b16772a092774781c5dad358b794c16b130f24da",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1018012",
+      "record_group_key": "skill_data|skill_id=1018012",
+      "field_path": "description",
+      "jp": "前から２番目の敵を中心とした範囲内の敵に魔法中ダメージを与える。対象が誘惑状態の場合、その敵のＴＰを特大ダウンさせ、そうでない場合、物理・魔法攻撃力を中ダウンさせる。",
+      "source_sha256": "583c122f0dbd39a868bb23fbaae65451ac89fe7484ee10b2c005e78d73a24087",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1018012,
+        "name": "テイルウィップ+",
+        "skill_type": 1,
+        "skill_cast_time": 1.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ",
+        "unit_name_en": "Io",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Tail Whip+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "741270147ccc370690bce9e419a61bc019aacbfd9c405092109ea74ed0b125b6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1018022",
+      "record_group_key": "skill_data|skill_id=1018022",
+      "field_path": "name",
+      "jp": "テイルウィップ++",
+      "source_sha256": "a48b916e71559a0ac80797f72e7067dcff05df05eaa1cbedba8ec07ae7236d21",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1018022,
+        "skill_type": 1,
+        "skill_cast_time": 1.66,
+        "unit_name_jp": "イオ",
+        "unit_name_en": "Io",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Tail Whip+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "729b7c1885f9605428c634101bf4e0992fce6a5a1789232b6680c92bd540d802",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1018022",
+      "record_group_key": "skill_data|skill_id=1018022",
+      "field_path": "description",
+      "jp": "前から２番目の敵を中心とした範囲内の敵に魔法中ダメージを与える。対象が誘惑状態の場合、その敵のＴＰを特大ダウンさせ、そうでない場合、物理・魔法攻撃力を大ダウンさせ、誘惑状態にする。初回発動後、敵から攻撃を受けるたびに、その敵のＴＰを中ダウンさせ、自分のＴＰを中回復する状態になる。",
+      "source_sha256": "6c4dcf1183d3fa327ea727de1dd140c655bfb8c6abc1593286ef6c3834de8292",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1018022,
+        "name": "テイルウィップ++",
+        "skill_type": 1,
+        "skill_cast_time": 1.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "イオ",
+        "unit_name_en": "Io",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

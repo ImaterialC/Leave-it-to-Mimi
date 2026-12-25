@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Nanaka_(Summer)_113301_p01_g0002_f0399163366f",
+  "generation_id": "g0002",
+  "binding_sha256": "f0399163366f67806a03dc35d0f3d0fefa14db54bf2a01475c3c3933993d5821",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 113301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "44fa838ea7b8e51d395555ca8d3f70b816ea9c401f94510d151759565e26dd8a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1133001",
+      "record_group_key": "skill_data|skill_id=1133001",
+      "field_path": "name",
+      "jp": "ナナカ・サマー・カーニバル",
+      "source_sha256": "9ae951b95d7388198ce97e2f4ae898449361a304a376e497fe2b65429ab6faca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1133001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ナナカ（サマー）",
+        "unit_name_en": "Nanaka (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "152352f269115d4222c67497e7e83efdbcc57222952e1f6987dabc78b69bf427",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1133001",
+      "record_group_key": "skill_data|skill_id=1133001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせる。",
+      "source_sha256": "d6062471f5a9bf7458d195c56f2cf5c47657b7202f1d70c01668232933fce87a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1133001,
+        "name": "ナナカ・サマー・カーニバル",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ナナカ（サマー）",
+        "unit_name_en": "Nanaka (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f975cc07390b98e4081f39ae7a1de3e1b0ee61bc23e2591ef81b3d08a574853e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1133002",
+      "record_group_key": "skill_data|skill_id=1133002",
+      "field_path": "name",
+      "jp": "ドルフィンマジック",
+      "source_sha256": "5d5c156681144d8dfd070a6ed29a86b6407f3ed730a96fdad1f172ec5e96ed47",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1133002,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "ナナカ（サマー）",
+        "unit_name_en": "Nanaka (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8dba5811e224704d5efc161b4a5309a321292059aaa0292f968cb5f51ac1bbf0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1133002",
+      "record_group_key": "skill_data|skill_id=1133002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法中ダメージを与え、自分を中心とした範囲内の味方の魔法攻撃力を大アップさせる。",
+      "source_sha256": "9d22bd97fe283a51a4e7d4c7e5e915967eb70606bb3021a2841f87edc2f0b054",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1133002,
+        "name": "ドルフィンマジック",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "ナナカ（サマー）",
+        "unit_name_en": "Nanaka (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27c533175ec097d4f14b65c7b7fb97f4791ff5d874d9f6fc353983291ca41b14",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1133003",
+      "record_group_key": "skill_data|skill_id=1133003",
+      "field_path": "name",
+      "jp": "ブレイクスプラッシュ",
+      "source_sha256": "70f4b1e166a2fe51d449774b132e376d7920316e136f0c86c760810a40a35987",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1133003,
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "unit_name_jp": "ナナカ（サマー）",
+        "unit_name_en": "Nanaka (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1dcbc54deab13dab8dbc4b3d69f65ceb9fddfdfb8ade126fe3e61296e9b8ba76",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1133003",
+      "record_group_key": "skill_data|skill_id=1133003",
+      "field_path": "description",
+      "jp": "敵全体の魔法防御力を小ダウンさせる。敵の数に応じて、効果量が増加する。",
+      "source_sha256": "5be6cef3777ca5092b659760461fdc4791279bbec4ab18d447eb30a966c49da2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1133003,
+        "name": "ブレイクスプラッシュ",
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "ナナカ（サマー）",
+        "unit_name_en": "Nanaka (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce4da7b0e43b98855a93cf5ffd18e6de19105d2abf3f26050fed2d9a2efee4cd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1133012",
+      "record_group_key": "skill_data|skill_id=1133012",
+      "field_path": "name",
+      "jp": "ドルフィンマジック+",
+      "source_sha256": "635bb803e9e7f807ef7b51fc96663679a14afcdef087765a13d50403cdfbc7f4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1133012,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "ナナカ（サマー）",
+        "unit_name_en": "Nanaka (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73585c3155d3c7d44c05c88dfcd6926510a8943a27119b2a06a7325ef39812c9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1133012",
+      "record_group_key": "skill_data|skill_id=1133012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法中ダメージを与え、自分を中心とした範囲内の味方の魔法攻撃力を大アップさせる。対象の敵の数に応じて、効果量が増加する。",
+      "source_sha256": "b1678657b811a6902493c9b58626ce44bdaf7b43e43bad0d3b93c90370e2ab9e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1133012,
+        "name": "ドルフィンマジック+",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "ナナカ（サマー）",
+        "unit_name_en": "Nanaka (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "759e67d9c30ed2256d7b092dce3d83816ebcd3bbeccb12c7d71c16a566249145",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1133013",
+      "record_group_key": "skill_data|skill_id=1133013",
+      "field_path": "name",
+      "jp": "ブレイクスプラッシュ+",
+      "source_sha256": "ebfd67c7b961014559239c80eeb2f4db771ed77b9f77109cfc3f5003ff886bbc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1133013,
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "unit_name_jp": "ナナカ（サマー）",
+        "unit_name_en": "Nanaka (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d176fcc144861eaa1f30ca3e9d5801173ca51021d7cea63672a647ad67933622",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1133013",
+      "record_group_key": "skill_data|skill_id=1133013",
+      "field_path": "description",
+      "jp": "敵全体の物理・魔法攻撃力を大ダウン、魔法防御力を中ダウンさせ、その敵の最大ＨＰに応じて最大200万の魔法割合ダメージを与える。敵の数に応じて、効果量が増加する。",
+      "source_sha256": "fcce01d2f1a610a4acebd9ad8b56edf09eaea5e9196bfabe1784d69044584c47",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1133013,
+        "name": "ブレイクスプラッシュ+",
+        "skill_type": 1,
+        "skill_cast_time": 0.97,
+        "skill_area_width": 0,
+        "unit_name_jp": "ナナカ（サマー）",
+        "unit_name_en": "Nanaka (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c30df6b33c3afb93ea5a6942b222c81631ea7aa8f3ec4e0125276003ec63a183",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1133501",
+      "record_group_key": "skill_data|skill_id=1133501",
+      "field_path": "name",
+      "jp": "サマーホリデー",
+      "source_sha256": "a4af7a4c29cbe1da2accb333c2750ffa93e4bd8a93d93799a3cf1e1f7730a35e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1133501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ナナカ（サマー）",
+        "unit_name_en": "Nanaka (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "921df7e311aeaa72a37f3960a8f865afc88ee597daa426ede109be2566502d46",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1133511",
+      "record_group_key": "skill_data|skill_id=1133511",
+      "field_path": "name",
+      "jp": "サマーホリデー+",
+      "source_sha256": "104ec6572706a45df757a70f2cb145dc04eaead6809400805f70b63fe27c7d34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1133511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ナナカ（サマー）",
+        "unit_name_en": "Nanaka (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

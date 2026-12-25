@@ -1,0 +1,80 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Yori_102201_p01_g0001_ba7e7c4b6bd3",
+  "generation_id": "g0001",
+  "binding_sha256": "ba7e7c4b6bd3c484d14f31d537fba6ec982bc3e695492143a01a64f3c1ef2a6c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 102201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "a94e8dd1bd885b83f0686f1d2192cdca3f48f39b24654e12f6a2dd6dbed0425c",
+      "source_table": "unit_background",
+      "record_key": "unit_id=102201",
+      "record_group_key": "unit_background|unit_id=102201",
+      "field_path": "unit_name",
+      "jp": "風宮 より",
+      "source_sha256": "30209338edd9cf3eccf35bad04466c52607c9285c19556ac1c80ef93bbfa3061",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102201,
+        "bg_id": 500260,
+        "unit_name_jp": "ヨリ",
+        "unit_name_en": "Yori",
+        "sibling_en": {
+          "bg_name": "Ancient Castle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "690fcd73a8b8a2cc9961b64f69aff6e2dd88f2060bc65c94bbe6ae160593a831",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=102201",
+      "record_group_key": "unit_profile|unit_id=102201",
+      "field_path": "self_text",
+      "jp": "え、えっと…こ、こういうときって、\nどういうことを言えばいいんだっけ…\nうう、どうしてちゃんと喋れないの…",
+      "source_sha256": "375f397c90bd2ee8b5b350108c78278d1d55cf85d8c2b2e7753478809076f7fa",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 102201,
+        "unit_name": "ヨリ",
+        "guild": "悪魔偽王国軍（ディアボロス）",
+        "catch_copy": "人見知りであまのじゃくな女の子",
+        "unit_name_jp": "ヨリ",
+        "unit_name_en": "Yori",
+        "sibling_en": {
+          "unit_name": "Yori",
+          "favorite": "all games",
+          "guild": "Diabolos",
+          "voice": "Sayuri Hara",
+          "catch_copy": "A timid girl who's scared of strangers"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

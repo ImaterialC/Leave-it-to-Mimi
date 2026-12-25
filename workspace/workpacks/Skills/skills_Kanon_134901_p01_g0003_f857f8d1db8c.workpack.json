@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kanon_134901_p01_g0003_f857f8d1db8c",
+  "generation_id": "g0003",
+  "binding_sha256": "f857f8d1db8cbf72972f395e1c4ee8b17035d04f4d052880604c10ab0dd218d8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 134901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "b810355f99c41c068b1999d1f3153dc13d7ae0c613491d1be75e652c77a4d0c4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1349001",
+      "record_group_key": "skill_data|skill_id=1349001",
+      "field_path": "name",
+      "jp": "マンティコア流操霊術・ハイドラカノン",
+      "source_sha256": "09ee9daf93ca38ea4c81f212e05f35d9ef70234e93f5d77b5cc23c20cccb34c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1349001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "771cd8a4f9194c935cd94631bca987561c9e6046f6c0ccdc8ab27b1d5a0e75a8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1349001",
+      "record_group_key": "skill_data|skill_id=1349001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理極大ダメージを与え、魔法攻撃力を大ダウン、物理防御力を中ダウンさせる。自分の物理攻撃力と物理クリティカルを特大アップするが、自分の最大ＨＰの10％を消費する。このスキルによる自分へのダメージでは自分のＴＰは回復しない。【お堪忍袋】付与中、【お堪忍袋】を１個消費し、さらに追加で自分の物理攻撃力を特大アップする。",
+      "source_sha256": "5c39bbba479a7e348514a3688587b2feb9c78de021ae3c0f84eaa5f9acda3500",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1349001,
+        "name": "マンティコア流操霊術・ハイドラカノン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f6f2b810deb7ccb17e70034114e9efc06fcd7297c253382328ead8c82e2daa6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1349002",
+      "record_group_key": "skill_data|skill_id=1349002",
+      "field_path": "name",
+      "jp": "毒殺剣術・お滅多突き",
+      "source_sha256": "ccb2927cfed19bdc9aa444bdeb7891184bf524fd148afb959f2b3b900e363707",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1349002,
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29d6bd91375f4a4f53badd78080b11a3d4d344a603b045dfbc1a0178f82e863b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1349002",
+      "record_group_key": "skill_data|skill_id=1349002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、魔法攻撃力を中ダウン、物理防御力を小ダウンさせる。【お堪忍袋】が付与されていない場合、さらに追加で物理大ダメージを与え、自分のＨＰを小回復する。",
+      "source_sha256": "2f9905486428043d88c09277615bb04b50c15a1f7e170e4acc2ea24bc070d310",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1349002,
+        "name": "毒殺剣術・お滅多突き",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "315b7b0e50f3b1c9d5745abf703251b1125e0596d41a02032b3781700ca1b045",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1349003",
+      "record_group_key": "skill_data|skill_id=1349003",
+      "field_path": "name",
+      "jp": "ぶっ飛ばしおスラッシュ",
+      "source_sha256": "3b03ca4f98f469623ec744aa7bed7003b276c69f1bffc7416e131b0088f0815c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1349003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2fe445760731dce74bbfe760f984f705855f27e3d3d5003fcce904593961e5a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1349003",
+      "record_group_key": "skill_data|skill_id=1349003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与える。【お堪忍袋】が付与されていない場合、さらに追加で物理大ダメージを与え、行動パターンが変化し、自分の物理攻撃力を特大アップ、ＨＰを小回復、ＴＰを特大回復する。",
+      "source_sha256": "087338abfe558866b2dd506badc4c6b4ba221c45e50bda78c02a9d16ed8f44d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1349003,
+        "name": "ぶっ飛ばしおスラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3917909ba0f42522c8427f544d6b5b63c92d2290735b295804e126169aef9b5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1349012",
+      "record_group_key": "skill_data|skill_id=1349012",
+      "field_path": "name",
+      "jp": "毒殺剣術・お滅多突き+",
+      "source_sha256": "3da63b19f12f74249eaa7b33a246b466bec28fddab87147dc6e0f5626a515ed3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1349012,
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5c6b530524dc2ed67d9fdea33a153db9156fb5e0c289a16267e0ab0f983f9771",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1349012",
+      "record_group_key": "skill_data|skill_id=1349012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、魔法攻撃力を中ダウン、物理防御力を小ダウンさせる。【お堪忍袋】が付与されていない場合、さらに追加で物理特大ダメージを与え、自分のＨＰを小回復する。",
+      "source_sha256": "3727c211c434e74a676f3a3ed64f22febac6c6e4574ff5d8db80b4580244a69c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1349012,
+        "name": "毒殺剣術・お滅多突き+",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a6f7eeda6aa29a88b7348fceee3880e78e1ccda59280da57ecbfd77628c6182",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1349101",
+      "record_group_key": "skill_data|skill_id=1349101",
+      "field_path": "name",
+      "jp": "ヲ～ッホッホッ♪",
+      "source_sha256": "2637e1fb984f2f0f42f12dc2a91084d86d4447495948e6bf53d3ae6ba0e92ce6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1349101,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a6ddff730c8dd62e12c6a502a79772eac3eaeb9439bd5da1b2e4d497d01334b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1349101",
+      "record_group_key": "skill_data|skill_id=1349101",
+      "field_path": "description",
+      "jp": "自分に【お堪忍袋】（上限２）を２個付与する。【お堪忍袋】は敵から攻撃を受けると１個減少し、自分の物理攻撃力を特大アップする。",
+      "source_sha256": "9a57db0f61ea6705a34aa2d9a43a29944fb722b21e392958ede900d7304de70f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1349101,
+        "name": "ヲ～ッホッホッ♪",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c3e8ac8707a13f130980955f6f6c9e79d5b440286daec51dbfabf29e53ed3b9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1349501",
+      "record_group_key": "skill_data|skill_id=1349501",
+      "field_path": "name",
+      "jp": "マンティコア流生存術",
+      "source_sha256": "c6e4d7b0a0f0aff82fec4d64f03110c6fbdc37fe900ae36e81fd494888cceb1c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1349501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e90f1063bc8cda3f8d39b7da42ed6c2528efca6813281974b80fa7a6bf3a9c8f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1349511",
+      "record_group_key": "skill_data|skill_id=1349511",
+      "field_path": "name",
+      "jp": "マンティコア流生存術+",
+      "source_sha256": "10682ba24d2fc316bb15e49a78b293b2713dbea586a60136d322eb7e12e37989",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1349511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カノン",
+        "unit_name_en": "Kanon",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kasumi_(Sister)_137401_p01_g0003_073b8feb6e4e",
+  "generation_id": "g0003",
+  "binding_sha256": "073b8feb6e4e2122eb80c637b0eb5e3884e266425e2daac9157dbae7d78e083e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 137401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "06fc5fc4b520bd887c30d213085286881cc8aaf9ca8e4b3636131f8d82003cd3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374001",
+      "record_group_key": "skill_data|skill_id=1374001",
+      "field_path": "name",
+      "jp": "ルクス・イン・テネブリス",
+      "source_sha256": "d0fd56fbe0f6d44130a8fbd03d3e91f9dae6e0df0c1d6c8185c53f573f14ed56",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e534c717e80fda9a7121ca27e35ec4395b014a33aff71ae15951765c9fb696fc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374001",
+      "record_group_key": "skill_data|skill_id=1374001",
+      "field_path": "description",
+      "jp": "敵全体の魔法防御力とＴＰを中ダウンさせ、目の前の最大２キャラまでの敵に魔法大ダメージを与える。【真実の導き】が最大の場合、ダメージは最も魔法防御力が低い敵を対象とし、さらに追加で魔法特大ダメージを与える。",
+      "source_sha256": "9eca65abed4535c20d71309bee38c44f5e8d67fac49c6fc326320d34b3628c59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374001,
+        "name": "ルクス・イン・テネブリス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "004891ee74bba67a44b5ef159add76989491ef21e5ad1a723c19eda3a65192ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374002",
+      "record_group_key": "skill_data|skill_id=1374002",
+      "field_path": "name",
+      "jp": "ミラーオブトゥルース",
+      "source_sha256": "dcb7a1d99f8c89cdf78ea43fbd3bea5dccf1c06212016f60b1439583bd67b06b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b44d07679458599245de1fd0cfbda759bf27af1db40e7f3560924c03af810f6d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374002",
+      "record_group_key": "skill_data|skill_id=1374002",
+      "field_path": "description",
+      "jp": "敵全体の魔法防御力を小ダウン、魔法攻撃力を大ダウンさせ、目の前の最大３キャラまでの敵に魔法中ダメージを与える。発動時既に【真実の導き】が最大だった場合、行動パターンが変化する。",
+      "source_sha256": "d7dca9335964a1336709f7ff00b5ea62043163993dc72406e7371e42075ab519",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374002,
+        "name": "ミラーオブトゥルース",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7bca7f6267c770a228b1ea9cefe4cc23ddee537c48d4554ebb204755fa8e6a36",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374003",
+      "record_group_key": "skill_data|skill_id=1374003",
+      "field_path": "name",
+      "jp": "セイントヴェール",
+      "source_sha256": "f7ed5708e97c730d0d0884b77a609beeed13dfda36d7781cd5df38f438e93dbc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51d2f7dc4e5f3237eacb1c800ff482ad285b769ab07d0f0aa0115ebdcc55b39b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374003",
+      "record_group_key": "skill_data|skill_id=1374003",
+      "field_path": "description",
+      "jp": "初回発動時、自分の攻撃が敵に当たるたびに、自分に【真実の導き】（上限40）が１個付与される状態になる。自分に【真実の導き】を６個付与し、味方全体の魔法防御力を中アップ、ＨＰを小回復し、魔法無効バリアを展開する。発動時既に【真実の導き】が最大だった場合、行動パターンが変化する。",
+      "source_sha256": "b7758a72c0f6d67cdaccde82f49afd5343639cc763b27fb4c91f233b00ddd46c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374003,
+        "name": "セイントヴェール",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "171afa1ce821dcece57751b7bfd3a36a3334508e83cab9ca345079183d173da0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374012",
+      "record_group_key": "skill_data|skill_id=1374012",
+      "field_path": "name",
+      "jp": "ミラーオブトゥルース+",
+      "source_sha256": "ece6896cfe072403a99ab6cc900ab3568c6f0cf442a37248bd93f038f16ca0a1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e45a47ed374aec889836bdaa10414890ff041ffd11a516922cfbad3b8cc67feb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374012",
+      "record_group_key": "skill_data|skill_id=1374012",
+      "field_path": "description",
+      "jp": "敵全体の魔法防御力を小ダウン、魔法攻撃力を大ダウンさせ、目の前の最大３キャラまでの敵に魔法中ダメージを２回、魔法大ダメージを１回与える。発動時既に【真実の導き】が最大だった場合、行動パターンが変化する。",
+      "source_sha256": "c93a2752ccc108ade130cd505e77e557f4bca3c0ccb62d4205865cae3161c971",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374012,
+        "name": "ミラーオブトゥルース+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69429c1aff1118a8a0cc9cac86e33a688315ccd376e2e34982456fef9d72bbd2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374101",
+      "record_group_key": "skill_data|skill_id=1374101",
+      "field_path": "description",
+      "jp": "敵全体の魔法防御力を小ダウン、魔法攻撃力を大ダウンさせ、最も魔法防御力が低い敵に魔法中ダメージを３回与える。",
+      "source_sha256": "ef47809352fc834cf317819bdb88e3465442bd070e1fe383065d841b2f954e02",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374101,
+        "name": "ミラーオブトゥルース",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fcddfc33c9663fdcd70d42db149be14683099cde854886e4488a060dd2bbddf4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374102",
+      "record_group_key": "skill_data|skill_id=1374102",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力を大アップ、魔法クリティカルを中アップ、魔法クリティカルダメージを小アップする。味方全体の魔法防御力を中アップ、ＨＰを小回復し、魔法無効バリアを展開する。",
+      "source_sha256": "9763dfdf1be9b4f497e2b1fae39e7790b1333868ea60baca866ba155a159cba8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374102,
+        "name": "セイントヴェール",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0dc848aa5f8ce90f4178756b6f80f48ac6ff8b53409c56fc663cbe0d721c0cac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374111",
+      "record_group_key": "skill_data|skill_id=1374111",
+      "field_path": "description",
+      "jp": "敵全体の魔法防御力を中ダウン、魔法攻撃力を特大ダウンさせ、最も魔法防御力が低い敵に魔法中ダメージを２回、魔法大ダメージを１回与える。",
+      "source_sha256": "297f99835d221b9204ca6c4a1bb328d30bfa203a821d0eb38f6711bcaeb63493",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374111,
+        "name": "ミラーオブトゥルース+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "064514ff49bba7dbf709ffdd78f3c62970139e694038783d15272dcf21385beb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374501",
+      "record_group_key": "skill_data|skill_id=1374501",
+      "field_path": "name",
+      "jp": "オクルス・デイ",
+      "source_sha256": "49453f7b6a1f67649e7567d18f5ec56a6a6a1df4402ce5329b4bedc64a4f6434",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71943a604ce58d44259ce9a9d5ebc7143dcf7e331eee023c987807dde79d9cdf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1374511",
+      "record_group_key": "skill_data|skill_id=1374511",
+      "field_path": "name",
+      "jp": "オクルス・デイ+",
+      "source_sha256": "d63c98db6b8e43a1475635b72939e67fda382e1279b40d7943eda50413dfded2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1374511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

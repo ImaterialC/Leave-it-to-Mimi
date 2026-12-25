@@ -1,0 +1,221 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Akino_103201_p01_g0001_8424d659d73d",
+  "generation_id": "g0001",
+  "binding_sha256": "8424d659d73deaade8878f62da3691e0423289fadfce500f99c03294f449c1b7",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 103201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "34c8ce208ad79bf2cdb4f4979599e5513b8f3cad6f92c3d27974cdfc899a9e7e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1032002",
+      "record_group_key": "skill_data|skill_id=1032002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を小アップする。その後笑っている間に攻撃された場合、前方範囲内の敵に物理小ダメージを与える。",
+      "source_sha256": "a0b8d206c9cc6631fd7e93d0aa02cc63cd0c4cd46b30857ae4a756c15ac0eba0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1032002,
+        "name": "プラウドスラッシュ",
+        "skill_type": 1,
+        "skill_cast_time": 1.3575,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ",
+        "unit_name_en": "Akino",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Haughty Hack"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cbf8ad0fc11048f3a4f639c657b27cf86bfc1bf4e222b56d73089eb454b7bd08",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1032003",
+      "record_group_key": "skill_data|skill_id=1032003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、ＨＰを小回復させるフィールドを展開する。サレン（同名キャラを除く）が味方にいる場合、さらにＴＰを小回復させるフィールドを展開する。",
+      "source_sha256": "b9405c0b327510c6ba6f3aa5de72c8ae89b2ef2e83ef93abd094fa52ffcc67ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1032003,
+        "name": "ヒーリングジュエル",
+        "skill_type": 0,
+        "skill_cast_time": 1.5575,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ",
+        "unit_name_en": "Akino",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Rejuvenating Jewels"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4b87687e5de232c711984faf09b1669096116253ecefe02fb5e0068501a30bc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1032011",
+      "record_group_key": "skill_data|skill_id=1032011",
+      "field_path": "name",
+      "jp": "ノーブルプロミネンス",
+      "source_sha256": "ca1224b07b9764fe402f41e0b5fb030a857db4044bf197c948efc3a5508e63f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1032011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アキノ",
+        "unit_name_en": "Akino",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5932d81492e296732996bb9049e5d35bfacc2cc04c2bf35be4ac0c6cfe7baa7c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1032011",
+      "record_group_key": "skill_data|skill_id=1032011",
+      "field_path": "description",
+      "jp": "サレン（同名キャラを除く）が味方にいる場合、前方範囲内の敵に物理大ダメージを与え、物理防御力を小ダウンさせる。そうでない場合、目の前の敵１キャラに物理特大ダメージを与える。前から２番目の敵を中心に物理ダメージフィールドを展開し、自分の物理攻撃力を特大アップ、ＨＰを小回復し、物理/魔法吸収バリアを展開する。",
+      "source_sha256": "c06864fde892f52fab91c91769ee430c54fe0e65928a3125c2efb8e4e68fd4ff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1032011,
+        "name": "ノーブルプロミネンス",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ",
+        "unit_name_en": "Akino",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8bc59c8986273d2db00e24d3a10a6493ba2aa0f83779c1f5e464dc7fbe1c878d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1032012",
+      "record_group_key": "skill_data|skill_id=1032012",
+      "field_path": "description",
+      "jp": "【挑発】目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を中アップ、ＴＰ上昇を小アップし、挑発する。笑っている間に攻撃された場合、前方範囲内の敵に物理大ダメージを与える。",
+      "source_sha256": "5a989123d12b011653c53b957f8d8227c57ed14bb06202793da84d9ea2e28dd6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1032012,
+        "name": "プラウドスラッシュ+",
+        "skill_type": 1,
+        "skill_cast_time": 1.3575,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ",
+        "unit_name_en": "Akino",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Haughty Hack+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b795873e2a0983a15cccb408e84972c6174eccddca02925207f8ab74d50e778",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1032022",
+      "record_group_key": "skill_data|skill_id=1032022",
+      "field_path": "name",
+      "jp": "プラウドスラッシュ++",
+      "source_sha256": "b907e1ca75478f5fe346a9eebcfef7065bb9b1e85ec995a67af898a48872c367",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1032022,
+        "skill_type": 1,
+        "skill_cast_time": 1.3575,
+        "unit_name_jp": "アキノ",
+        "unit_name_en": "Akino",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Haughty Hack+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2614276babe5f2ed0e44449d4759bc03352285c1a2dc2d8f103c458c4f1f488a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1032022",
+      "record_group_key": "skill_data|skill_id=1032022",
+      "field_path": "description",
+      "jp": "【挑発】自分の物理・魔法防御力を大アップ、物理攻撃力を大アップ、ＴＰ上昇を小アップし、物理・魔法ダメージカット効果を付与する。前方範囲内の敵に物理大ダメージを与え、敵全体を挑発する。笑っている間に攻撃された場合、前方範囲内の敵に物理大ダメージを与え、自分のＴＰを大回復する。",
+      "source_sha256": "bfee4f5d2ccfcac303f86ad3a465f8544fa3741485a5ed3e481f5804defedd42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1032022,
+        "name": "プラウドスラッシュ++",
+        "skill_type": 1,
+        "skill_cast_time": 1.3575,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ",
+        "unit_name_en": "Akino",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

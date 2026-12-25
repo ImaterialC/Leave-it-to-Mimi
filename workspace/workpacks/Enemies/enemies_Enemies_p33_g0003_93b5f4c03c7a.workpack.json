@@ -1,0 +1,254 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p33_g0003_93b5f4c03c7a",
+  "generation_id": "g0003",
+  "binding_sha256": "93b5f4c03c7a252f68514139ac4f60c305dd2478b410dcf9b623442804099188",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d497867b5070dc9ed7d722f72067eaae42180ae86a66d481514f708d6c47a808",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312805",
+      "record_group_key": "unit_enemy_data|312805",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】姫君は更なる力を解き放つ。\n歪曲した強き恋慕で、全てを拒み屠らんとする。\n\n・敵からの攻撃による麻痺、スタン、束縛、凍結、\n　時間停止、行動速度低下効果への耐性を持たな\n　い。\n・ユニオンバーストは、前方２キャラに最大ＨＰ\n　に応じた物理割合ダメージを与える。\n・目の前の敵１キャラに物理ダメージを与える。\n　この攻撃は物理攻撃力アップ・ダウン効果の\n　影響を受けやすい。\n・前方３キャラに最大ＨＰに応じた物理割合\n　ダメージを与える。\n　この攻撃は物理攻撃力アップ・ダウン効果の\n　影響を受けやすい。\n・短時間無敵状態になり、敵全体のステータス\n　アップ効果を解除した後、一定時間バトルフ\n　ィールドを展開する。\n\n【バトルフィールド効果】\n・敵全体の物理攻撃力と魔法攻撃力を100％\n　ダウンした後、物理攻撃力と魔法攻撃力を\n　特大アップ。\n・魔物の姫の物理攻撃力を特大アップ。",
+      "source_sha256": "3a4d6e607eaf5ab177c766b4630638ff3216971480bf17328adb085958a4a709",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312805,
+        "unit_name": "魔物の姫"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7be5a5f8ade2c503917d3aa35cc7567dbeb3a454f91b14df37ad4760dbead1f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312806",
+      "record_group_key": "unit_enemy_data|312806",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】大いなる悲哀に呼応して、姫君の\n進攻は苛烈を極める。乙女の熱情を以て、その\n悲しみに救いをもたらさん。\n\n・ユニオンバーストは、前方２キャラに最大ＨＰ\n　に応じた物理割合ダメージを与える。\n　力を溜めることに成功した場合、ダメージが\n　アップし、敵全体を畏怖状態にする。\n　畏怖状態のキャラは、一定時間攻撃およびＨＰ\n　回復のユニオンバーストとスキルの効果が\n　ダウン。\n・物理防御力と魔法防御力が大幅にダウンした後、\n　一定時間、力を溜める。\n　力が溜まると、ＴＰが特大回復する。\n　力を溜めている間に魔物の姫が600000\n　以上のダメージを受けると、力を溜めることに\n　失敗し、ＴＰが大ダウン。 \n・目の前の敵１キャラに物理ダメージを与える。\n　この攻撃は物理攻撃力アップ・ダウン効果の\n　影響を受けやすい。\n・前方３キャラに最大ＨＰに応じた物理割合\n　ダメージを与える。\n　この攻撃は物理攻撃力アップ・ダウン効果の\n　影響を受けやすい。\n・魔物の姫自身のＨＰが25％を切ると、さらに\n　攻撃が激しく凶暴になる。",
+      "source_sha256": "c7a68636c74223ece09daa5a15c3c13e5ed83ab22e951b2fc894aeba896b65c7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312806,
+        "unit_name": "魔物の姫"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47c0c7263a9dce2f4cb77a4d84029b421d86584890a80da14062cd60e70d6124",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312900",
+      "record_group_key": "unit_enemy_data|312900",
+      "field_path": "comment",
+      "jp": "【物理】天上の聖域を護る、黒月に祝福されし像。\n聖域に踏み入る、冒険者を常世の闇に葬り去る。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与える。\n・敵全体に物理大ダメージを与え、ステータス\n　アップ効果を解除する。このスキルの効果は\n　ダメージを無効化しても付与される。\n・自身の物理攻撃力と魔法攻撃力を大アップさ\n　せる。白陽の守護像が討伐されている場合、\n　このスキルを使用する。\n・黒月の守護像のＨＰが50％を切ると、物理\n　攻撃力を大アップさせ、物理防御力を中アップ\n　する。\n・黒月の守護像のターゲットがブレイクしてい\n　る場合、物理防御力と魔法防御力が小ダウンす\n　る。\n・白陽の守護像が討伐されていた場合、バトルス\n　タートの際、もしくは黒月の守護像が通常攻撃\n　を行った際に、黒月の守護像の攻撃行動を変更\n　する。",
+      "source_sha256": "12cca2da0ad857bcbd97635114d997a0cacf68c2c408f9f465cf6da1bf9ec17e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312900,
+        "unit_name": "黒月の守護像"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d44b8a062938b1d8c1eb51cc5ae582a53153c8a9040a83fd743ab76fed90f734",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312902",
+      "record_group_key": "unit_enemy_data|312902",
+      "field_path": "comment",
+      "jp": "【物理】天上の聖域を護る、黒月に祝福されし像。\n聖域に踏み入る、冒険者を常世の闇に葬り去る。\n\n【特殊効果】\n・自身にダメージ減衰\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・敵全体にＨＰ吸収ダウン\n・全スキルダメージＴＰ回復不可\n【バトル開始時】\n・白陽の守護像が存在しない：行動パターン変化\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体にステータスアップ解除（必中）\n【スキル２】\n・味方全体に物理／魔法攻撃力アップ\n【スキル３】\n・前から敵１体に物理ダメージ\n・白陽の守護像が存在しない：行動パターン変化\n【ＨＰ50％以下時発動】\n・自身に物理攻撃力アップ\n・自身に物理防御力アップ",
+      "source_sha256": "86e4b771b955fad0e11bf170fb46befa13501b0ecdd2922db69a1dbe5286c45e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312902,
+        "unit_name": "黒月の守護像"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ccb034aafff721d72877f849cd141f5b0558d4429256d86053617dd6bef863cc",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313000",
+      "record_group_key": "unit_enemy_data|313000",
+      "field_path": "comment",
+      "jp": "【魔法】天上の聖域を護る、白陽に祝福されし像。\n全てを浄化する白雷で、冒険者に審判を下す。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた魔法割合ダメージを与える。\n・敵全体に魔法大ダメージを与え、ステータス\n　アップ効果を解除する。さらに白陽の守護像の\n　魔法攻撃力を大アップする。このスキルの効果\n　はダメージを無効化しても付与される。黒月の\n　守護像が討伐されている場合、このスキルを使\n　用する。\n・味方全体の物理防御力と魔法防御力を中アップ\n　させる。\n・白陽の守護像のＨＰが50％を切ると、魔法攻\n　撃力を特大アップさせ、魔法防御力を小アップ\n　する。\n・白陽の守護像のターゲットがブレイクしている\n　場合、物理防御力と魔法防御力が小ダウンする。\n・黒月の守護像が討伐されていた場合、バトルス\n　タートの際、もしくは白陽の守護像が通常攻撃\n　を行った際に、白陽の守護像の攻撃行動を変更\n　する。",
+      "source_sha256": "58112f8deac1a23b05aeebda9bf91cca4f2f2dcc80ea0e48f48267f6a7a7e1f9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313000,
+        "unit_name": "白陽の守護像"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a459d3fda25cc2ac4a435c9850f8812fe149f8da78f0974ec8dd701a4388d74",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313002",
+      "record_group_key": "unit_enemy_data|313002",
+      "field_path": "comment",
+      "jp": "【魔法】天上の聖域を護る、白陽に祝福されし像。\n全てを浄化する白雷で、冒険者に審判を下す。\n\n【特殊効果】\n・自身にダメージ減衰\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・敵全体にＨＰ吸収ダウン\n・全スキルダメージＴＰ回復不可\n【バトル開始時】\n・黒月の守護像が存在しない：行動パターン変化\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・自身の魔法攻撃力が高いほど：ダメージアップ\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体にステータスアップ解除（必中）\n・味方全体に魔法攻撃力アップ\n【スキル２】\n・味方全体に物理／魔法防御力アップ\n【スキル３】\n・前から敵１体に魔法ダメージ\n・黒月の守護像が存在しない：行動パターン変化\n【ＨＰ50％以下時発動】\n・自身に魔法攻撃力アップ\n・自身に魔法防御力アップ",
+      "source_sha256": "38ea90cafa7803bd8e4015be2d950d04c63e13eecb0c928032a8252ef71fde43",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313002,
+        "unit_name": "白陽の守護像"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9177fe258851cf597ae226aef9f2ea05758b798221134b2d1972b0dcfe0a3ce5",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313101",
+      "record_group_key": "unit_enemy_data|313101",
+      "field_path": "comment",
+      "jp": "【魔法】ホマレ所蔵の魔道具が、臨界を超え暴走\nした姿。本来の役目も忘れ、冒険者を混沌へと\n導く水先案内人と化す。\n\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、さらに行動速度を中ダウン、魔法防御\n　力を中ダウンさせる。このスキルの状態異常は\n　ダメージを無効化しても付与される。\n・自分の魔法攻撃力を中アップ、行動速度を大\n　アップさせる。\n・向かって左側のターゲットのブレイク時、\n　物理/魔法防御力が中ダウン。\n・中央下部のターゲットのブレイク時、\n　物理/魔法防御力が大ダウン。\n・中央上部のターゲットのブレイク時、\n　物理/魔法防御力が大ダウン。\n・向かって右側のターゲットのブレイク時、\n　物理/魔法防御力が特大ダウン。",
+      "source_sha256": "6137ec3e5f0ca28c9acce6233af765ce5f8ede5b0bbe26ae2337980e4828f2a6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313101,
+        "unit_name": "バースト・タイムラーベ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ad6076285a113eaf567837fec60156a31c3a687752b0c57d2781013d2c5bc47",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313103",
+      "record_group_key": "unit_enemy_data|313103",
+      "field_path": "comment",
+      "jp": "【魔法】ホマレ所蔵の魔道具が、臨界を超え暴走\nした姿。本来の役目も忘れ、冒険者を混沌へと\n導く水先案内人と化す。\n\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、さらに行動速度を中ダウン、魔法防御\n　力を中ダウンさせる。このスキルの状態異常は\n　ダメージを無効化しても付与される。\n・自分の魔法攻撃力を中アップ、行動速度を大\n　アップさせる。\n・残り時間が25秒を切ると、自分のTPを大アッ\n　プさせ、さらに攻撃が激しく凶暴になる。\n・向かって左側のターゲットのブレイク時、\n　物理/魔法防御力が中ダウン。\n・中央下部のターゲットのブレイク時、\n　物理/魔法防御力が大ダウン。\n・中央上部のターゲットのブレイク時、\n　物理/魔法防御力が大ダウン。\n・向かって右側のターゲットのブレイク時、\n　物理/魔法防御力が特大ダウン。",
+      "source_sha256": "b56f465a7d7363ab28bf46ddc12736ae80a375505e99c698c3642c4c1ccd87d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313103,
+        "unit_name": "バースト・タイムラーベ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3e892883ffea5f189ab647ca9f2f57247a80cc5baed2d0df4af0fc9c3b170cb",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313104",
+      "record_group_key": "unit_enemy_data|313104",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】暴走した魔道具は、すべてのもの\nを自身の領域に留めようとする。幾重もの障壁に\nも屈せず、己を信じ未来を切り拓け。\n\n・このバトルでは、全てのターゲットがブレイク\n　無効。\n・バリアを張り、敵の攻撃を受け付けなくなる。\n　バリアはダメージを与えるたびに徐々に耐久性\n　を失っていき、一定量のダメージを与えるとバ\n　リアは破壊される。\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、さらに行動速度を中ダウン、魔法防御\n　力を中ダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・自分の魔法攻撃力を中アップ、行動速度を大\n　アップさせる。",
+      "source_sha256": "9be0efc5fe611ba4f745562c640da4d5e536329739b2d93ff4fefac448b15495",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313104,
+        "unit_name": "バースト・タイムラーベ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e56894c8d7feb0babb523c03ca606aa319acbefe64983def7e702605f6d9f26",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313105",
+      "record_group_key": "unit_enemy_data|313105",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】イノリとカヤのシャドウを召喚。\n自身の「もしも」の姿に二人は何を見るのか。\n虚構を打ち破り己の道筋の正しさを証明する時。\n\n・このバトルでは、全てのターゲットがブレイク\n　無効。\n・自分の魔法攻撃力を中アップ、行動速度を大\n　アップさせる。",
+      "source_sha256": "447ee1ee11163dd68a204b806b3aaa619ec14311bde2eebc092aae046e825845",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313105,
+        "unit_name": "バースト・タイムラーベ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "badbc198548eae260b24617e65364642473db306f499fab12dd9ebceed6d27bd",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313106",
+      "record_group_key": "unit_enemy_data|313106",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】主を失った魔道具はコントロール\nを失い、暴走を続ける。降り注ぐ絶望に抗い続け\nれば、一筋の希望の光の道が開かれん。\n\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、さらに行動速度を中ダウン、魔法防御\n　力を中ダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・自分の魔法攻撃力を中アップ、行動速度を大\n　アップさせる。\n・残り時間が25秒を切ると、自分のTPを大アッ\n　プさせ、さらに攻撃が激しく凶暴になる。\n・向かって左側のターゲットのブレイク時、\n　物理/魔法防御力が中ダウン。\n・中央下部のターゲットのブレイク時、\n　物理/魔法防御力が大ダウン。\n・中央上部のターゲットのブレイク時、\n　物理/魔法防御力が大ダウン。\n・向かって右側のターゲットのブレイク時、\n　物理/魔法防御力が特大ダウン。",
+      "source_sha256": "6db8805650f11e160fa48655478827e31942c1ad7af77ca0d1bed4d9a93daf39",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313106,
+        "unit_name": "バースト・タイムラーベ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc1a69b4c93dfd1d82e6de60819cc8b9fa05ff7d9c5f81e58a99fc2b5372f3c6",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=313201",
+      "record_group_key": "unit_enemy_data|313201",
+      "field_path": "comment",
+      "jp": "【物理】制作者の深淵が表出した？異形の芸術\n作品の魔物。その風貌は常人の尺度では到底理解\n不能で、分かる人には分かる、とは制作者の談。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた魔法割合ダメージを与える。\n　さらに、キャラのＨＰが50％未満の場合、\n　火傷状態にする。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n　このスキルにより付与された火傷のダメージ\n　では、ＴＰがアップしない。\n・前から３番目のキャラを中心とした範囲に、\n　最大ＨＰに応じた物理割合ダメージを与える。\n　さらに、火傷状態のキャラには追加で最大\n　ＨＰに応じた物理割合ダメージを与える。",
+      "source_sha256": "d2cc30e13280b6595adc14d27d2ced8085a6adc0bfb5be9356b7fd1ad47d1768",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 313201,
+        "unit_name": "名もなき芸術"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

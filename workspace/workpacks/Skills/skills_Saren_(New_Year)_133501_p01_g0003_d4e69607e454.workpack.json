@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Saren_(New_Year)_133501_p01_g0003_d4e69607e454",
+  "generation_id": "g0003",
+  "binding_sha256": "d4e69607e454b6c25b2735cdca31271cd30cd2ef49c1be64c47b729e8f51d8ab",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 133501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "45aec33100b0947aa65d107d2194b62355b686ac4ba87c15b7c60d42ce3e833d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1335001",
+      "record_group_key": "skill_data|skill_id=1335001",
+      "field_path": "name",
+      "jp": "ライジングフェニックス",
+      "source_sha256": "6ffe0f698066b7b29de761e64900dd9409496d96ba6fb5c8806ff0256914f8e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1335001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン（ニューイヤー）",
+        "unit_name_en": "Saren (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7886e38bfb716deba635eadc151f3e15ba59dee97e11ca5c4f251213c211a97d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1335001",
+      "record_group_key": "skill_data|skill_id=1335001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを２回与え、自分の魔法攻撃力を特大アップする。【火の鳥】の数に応じて、ダメージが増加する。",
+      "source_sha256": "dc874e5501f02a290e270fed705dc01f411ba7512112c8c67c0047cd599f1225",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1335001,
+        "name": "ライジングフェニックス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（ニューイヤー）",
+        "unit_name_en": "Saren (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e19500dae9698bdfe09a6f8d394fd3d58919cc15e08a937eb0c6b75dfa130478",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1335002",
+      "record_group_key": "skill_data|skill_id=1335002",
+      "field_path": "name",
+      "jp": "コーリングフェザー",
+      "source_sha256": "d7cc2a5cfcfb2f76824f7d0802c7131a7d0f9d3aa3f73982ec496cd5e19b3947",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1335002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "サレン（ニューイヤー）",
+        "unit_name_en": "Saren (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8632c344f96a93d96dd6ce76e1746d56b5714ae4a00e6f0e92f44ad394155e57",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1335002",
+      "record_group_key": "skill_data|skill_id=1335002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を小ダウンさせる。自分のＴＰを中回復する。【火の鳥】が10個以上の場合、さらに追加で目の前の敵１キャラに魔法大ダメージを与え、受けるクリティカルダメージを小アップさせる。【火の鳥】の数に応じて、ダメージが増加する。",
+      "source_sha256": "78d885442d515301acf804c8bf3d36ec37469939fa72d367b79bac3c0264b7e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1335002,
+        "name": "コーリングフェザー",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（ニューイヤー）",
+        "unit_name_en": "Saren (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c499983537b6ed054ff38cb90a4347a952541a0201767427ad523f53f731dd16",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1335003",
+      "record_group_key": "skill_data|skill_id=1335003",
+      "field_path": "name",
+      "jp": "メディテーションダンス",
+      "source_sha256": "e72302944ffe0fb194791eb3cb076499324a6bec44d05742cb2cd3151b20d4a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1335003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "サレン（ニューイヤー）",
+        "unit_name_en": "Saren (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd51745f8aac4592547252c6aead60927e00ab17d3091e66040eb5a4316461e7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1335003",
+      "record_group_key": "skill_data|skill_id=1335003",
+      "field_path": "description",
+      "jp": "初回発動時、味方がＵＢを発動するたびに自分に【火の鳥】（上限20）が１個付与される状態になる。味方全体の魔法攻撃力を特大アップ、魔法クリティカルを中アップ、ＴＰを中回復させる。この効果は自分に対してのみ効果量が増加する。",
+      "source_sha256": "0eb295f39c85f1194e40ca66ba9ecb910826feb0add98853e58a6b16618d863c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1335003,
+        "name": "メディテーションダンス",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（ニューイヤー）",
+        "unit_name_en": "Saren (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d91c18c4d78745498a6c327354d97acc3ad75dd347d87d8625b0bc5f85e2d92",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1335012",
+      "record_group_key": "skill_data|skill_id=1335012",
+      "field_path": "name",
+      "jp": "コーリングフェザー+",
+      "source_sha256": "dcc0bf1faf30d436886d73441a46efcbc1fa5ce812b82d8e339d02871817c42d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1335012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "サレン（ニューイヤー）",
+        "unit_name_en": "Saren (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87f03ef3ff4444ad9ffc4020a6378a9cabff8d16fd81ca0b1f506e1b1a438529",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1335012",
+      "record_group_key": "skill_data|skill_id=1335012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を小ダウンさせる。自分の魔法攻撃力を大アップし、ＴＰを中回復する。【火の鳥】が10個以上の場合、さらに追加で目の前の敵１キャラに魔法大ダメージを与え、受けるクリティカルダメージを小アップさせる。【火の鳥】の数に応じて、ダメージが増加する。",
+      "source_sha256": "0736f9173b9acfcabcf42fb59dfa4e986ca05dae713c30a074da4270ab8e7974",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1335012,
+        "name": "コーリングフェザー+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（ニューイヤー）",
+        "unit_name_en": "Saren (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21736cb16f5af7a4b08b620525650d8dfd6a5dcf51e1b28b5bd4fbd3ea02f390",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1335501",
+      "record_group_key": "skill_data|skill_id=1335501",
+      "field_path": "name",
+      "jp": "ノーブルニューイヤー",
+      "source_sha256": "8c672baabbd3203c9d58a742b1b29a93958894df60b3b0bb34e3a0e5b74e8c43",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1335501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン（ニューイヤー）",
+        "unit_name_en": "Saren (New Year)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac727d825e5e6dad6e40eb3020c67c0adebcbeb167fae1c38b2e722d882004ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1335511",
+      "record_group_key": "skill_data|skill_id=1335511",
+      "field_path": "name",
+      "jp": "ノーブルニューイヤー+",
+      "source_sha256": "c0afdf1923957fb34c5623d679f8089be815975335650a24dff82ffd2df1ddab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1335511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "サレン（ニューイヤー）",
+        "unit_name_en": "Saren (New Year)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

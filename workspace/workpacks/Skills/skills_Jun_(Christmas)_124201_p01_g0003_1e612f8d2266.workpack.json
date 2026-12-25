@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Jun_(Christmas)_124201_p01_g0003_1e612f8d2266",
+  "generation_id": "g0003",
+  "binding_sha256": "1e612f8d2266d1c0fd6fadb20d14216d0a436580d4672095b7c19a58f5764e55",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 124201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "3834f1982d9507302a45a85327517d513196bb5f3e2452c8d061d455ed3f3cca",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1242001",
+      "record_group_key": "skill_data|skill_id=1242001",
+      "field_path": "name",
+      "jp": "ソードオブノエル",
+      "source_sha256": "8e7e4693b8a514ac91c7a2dd7db3b0ca60b0c45d401799f809c60cbab9b46abf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1242001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ジュン（クリスマス）",
+        "unit_name_en": "Jun (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "964dc3a62c2e07ec42b99ccae651ab2e93559c1fef557849bcbe652cb53250d2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1242001",
+      "record_group_key": "skill_data|skill_id=1242001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を大ダウンさせる。自分のＨＰを大回復する。",
+      "source_sha256": "5c5d54e65ea401546e4cb60a6b533c9735beaffe880da12748347b115c8824e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1242001,
+        "name": "ソードオブノエル",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジュン（クリスマス）",
+        "unit_name_en": "Jun (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b559e294db542848c3a4a2e053978042b2139abd50815da9bc551d23d3fe949e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1242002",
+      "record_group_key": "skill_data|skill_id=1242002",
+      "field_path": "name",
+      "jp": "セイントエンハンス",
+      "source_sha256": "076cff4e85bddab2bce0ce7d5181ce1989c17756e02ff2ecb072398709e8dd76",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1242002,
+        "skill_type": 0,
+        "skill_cast_time": 1.795,
+        "unit_name_jp": "ジュン（クリスマス）",
+        "unit_name_en": "Jun (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a660a4de7e521f6587a56ab3699e24372b054e715fcb52ef5c4cf20829cb2d7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1242002",
+      "record_group_key": "skill_data|skill_id=1242002",
+      "field_path": "description",
+      "jp": "最も後ろの味方から前方範囲内の味方の物理攻撃力を大アップ、物理クリティカルを中アップ、ＴＰを小回復させる。",
+      "source_sha256": "b8fcdc21dfb1eb5564585437271bd5cf2a593ebc0a80cddc7d91d1232eadb07a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1242002,
+        "name": "セイントエンハンス",
+        "skill_type": 0,
+        "skill_cast_time": 1.795,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジュン（クリスマス）",
+        "unit_name_en": "Jun (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d47ca48e5621b74e48e50266e304debe128fc6c17301900d18b4dc84be98aa51",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1242003",
+      "record_group_key": "skill_data|skill_id=1242003",
+      "field_path": "name",
+      "jp": "ブレッシングホーン",
+      "source_sha256": "8129d68fa006379561a26faf96a3835d8379fb4395f2180865c759e0ec50e2e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1242003,
+        "skill_type": 0,
+        "skill_cast_time": 1.795,
+        "unit_name_jp": "ジュン（クリスマス）",
+        "unit_name_en": "Jun (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "474ed0729ba7b0b117479c3e0ba0008f79cd1ae42a7934c92779a8ed3437b400",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1242003",
+      "record_group_key": "skill_data|skill_id=1242003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分に物理/魔法吸収バリアを展開する。最も後ろの味方から前方範囲内の味方の物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "307a12b0082f0ee074ef5a729464f0d9635e747618cca581ddd9cf60f049257a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1242003,
+        "name": "ブレッシングホーン",
+        "skill_type": 0,
+        "skill_cast_time": 1.795,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジュン（クリスマス）",
+        "unit_name_en": "Jun (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7a2ee5ce3b7aa91a7543c6e66f838745dedcc19b7a98d4fc8aa22a66d54200e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1242012",
+      "record_group_key": "skill_data|skill_id=1242012",
+      "field_path": "name",
+      "jp": "セイントエンハンス+",
+      "source_sha256": "162c25dd72ce5bd47c5fc9734eed4df1f1272de2e0e489b4204510070d2f3b7d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1242012,
+        "skill_type": 0,
+        "skill_cast_time": 1.795,
+        "unit_name_jp": "ジュン（クリスマス）",
+        "unit_name_en": "Jun (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73c42715bec1e5f46a5368a8a7f3dc6fc98658299c261ca87e5e3ebbac87a620",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1242012",
+      "record_group_key": "skill_data|skill_id=1242012",
+      "field_path": "description",
+      "jp": "最も後ろの味方から前方範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、ＴＰを小回復させる。",
+      "source_sha256": "2a2a01a4e7faa5bc7285978aee05e8b04512ba802da1ecba1c5c2e5aea0987c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1242012,
+        "name": "セイントエンハンス+",
+        "skill_type": 0,
+        "skill_cast_time": 1.795,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジュン（クリスマス）",
+        "unit_name_en": "Jun (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3795505a091b76337467dadb9237a10eff5ce305ac02c53819d0144d61536027",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1242501",
+      "record_group_key": "skill_data|skill_id=1242501",
+      "field_path": "name",
+      "jp": "セイントジャスティス",
+      "source_sha256": "69e5d9a506f7db4346b548324f9e6f2816c5b07fa85745797792a00191025cc2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1242501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ジュン（クリスマス）",
+        "unit_name_en": "Jun (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0474d3b33dbe3c2d9e7459c8724fabce51f0c22528883c52774378560d8bde9c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1242511",
+      "record_group_key": "skill_data|skill_id=1242511",
+      "field_path": "name",
+      "jp": "セイントジャスティス+",
+      "source_sha256": "fea54dd8f4ec3e57288b412900c71717d94c549e978b1d82048e386ff534e1d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1242511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ジュン（クリスマス）",
+        "unit_name_en": "Jun (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

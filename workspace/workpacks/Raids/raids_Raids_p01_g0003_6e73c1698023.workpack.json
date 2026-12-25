@@ -1,0 +1,967 @@
+{
+  "schema_version": 4,
+  "workpack_id": "raids_Raids_p01_g0003_6e73c1698023",
+  "generation_id": "g0003",
+  "binding_sha256": "6e73c16980231151ef940bb945d69f14bf3a464e32000fe6b4b5c005d78b19b9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Raids",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "edc38c4e94bd90acaf9c82adb545b85ea4861c8de489344c57ec99470efe35da",
+      "source_table": "sre_boss_data",
+      "record_key": "sre_boss_id=3006, sre_id=3",
+      "record_group_key": "sre_boss_data|sre_boss_id=3006, sre_id=3",
+      "field_path": "name",
+      "jp": "アルマ＆オラム",
+      "source_sha256": "72e7e935162c63b657e1aeba76abf80915adb185f8ff49366c9b07aedcdabe1f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sre_boss_id": 3006,
+        "sre_id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04de0bd59ac5500227339a86b116ed4c9ff54731eda7adf7c45c00bcc08f7e88",
+      "source_table": "sre_boss_data",
+      "record_key": "sre_boss_id=3007, sre_id=3",
+      "record_group_key": "sre_boss_data|sre_boss_id=3007, sre_id=3",
+      "field_path": "name",
+      "jp": "なかよしX＆名もなき芸術",
+      "source_sha256": "d35373c37f57ea9c587b8e9351a142b77cdf365e375f8340e77ba70cb53a69d7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sre_boss_id": 3007,
+        "sre_id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ca5ea420fc62e6b33df7003f35fb9611c576df2c8d06f60682304538e188132",
+      "source_table": "empress_sfc_navi_comment",
+      "record_key": "comment_id=1",
+      "record_group_key": "empress_sfc_navi_comment|1",
+      "field_path": "description",
+      "jp": "あんたにとって\nプリンセスって誰なの？",
+      "source_sha256": "9c5f998804db13a6d2d9f960a15018aec3e2d659faea2a343610243e19313943",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1,
+        "character_name": "ティア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "347a08d81f9e70f7b68fa3be2815310667383f920feca811119b92e59ea6fe43",
+      "source_table": "sfc_schedule",
+      "record_key": "schedule_id=1",
+      "record_group_key": "sfc_schedule|1",
+      "field_path": "title",
+      "jp": "プリンセス紹介キャンペーン",
+      "source_sha256": "421b419f16822e60b16815bf64ef03a62181ce5e464db51261187cd4078f84dd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "schedule_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7fcb5c50c5eba610e69ae8628cbfd9d61d978bae59dcff0484be68b6301767c0",
+      "source_table": "sre_announce_data",
+      "record_key": "id=1",
+      "record_group_key": "sre_announce_data|1",
+      "field_path": "comment",
+      "jp": "どんなに敵が大勢でも、みんなで\n力を合わせれば絶対大丈夫だよ！\nだから顔を上げてこう！\nごーごー！",
+      "source_sha256": "5db331ee957658fab46dc593daf3b90e8f4e3631bdb21dca04e05507f490c7fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1,
+        "character_name": "ヒヨリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b90ebb7d6cc11b9b55a977a5fd3952cc2d0aa23edf4a3cf7645eb81c4b4a3930",
+      "source_table": "sre_tutorial_data",
+      "record_key": "id=1",
+      "record_group_key": "sre_tutorial_data|1",
+      "field_path": "tutorial_text",
+      "jp": "因縁の強敵たち…更に幻境竜后を倒さねば、未来はありません。\n皆様と力を合わせて全てのボスを完全討伐し、\n全フェーズの攻略を目指しましょう。",
+      "source_sha256": "39aca9786d593e671d6394c09370c87d764fd4c9864fe9175b983107e103c05e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f9ee8a41290440adf140e0c2c532c184b61e05597ccc73417302ce8a06dba37",
+      "source_table": "empress_sfc_navi_comment",
+      "record_key": "comment_id=2",
+      "record_group_key": "empress_sfc_navi_comment|2",
+      "field_path": "description",
+      "jp": "ちょっ……なによ\nセクハラすんじゃないわよ\nほら、早く選びなさいよ",
+      "source_sha256": "2e9dc2896e43e58656f9f792f9cd926b155ee06d4807018b50f7c1c021a7bd24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 2,
+        "character_name": "ティア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "685d126bdaea5e340fbdeea29e6dceddd087f6e080d65be3727904d9e931bb74",
+      "source_table": "sre_announce_data",
+      "record_key": "id=2",
+      "record_group_key": "sre_announce_data|2",
+      "field_path": "comment",
+      "jp": "ううっ、何度も戦う相手もいるけど\nあたし、負けたりなんてしないよ！\n今回だってみんなや騎士くんがいる\nフルパワーでいくよーっ！",
+      "source_sha256": "8d2afe0b75a1b72881bea9531d6299ff99909defcff517a970ea74edbcb9f3fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2,
+        "character_name": "ヒヨリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f792d25ba02de2e9b19b5381fc965d2606a0fd346d4ead09680bd2d9a0f64a92",
+      "source_table": "sre_tutorial_data",
+      "record_key": "id=2",
+      "record_group_key": "sre_tutorial_data|2",
+      "field_path": "tutorial_text",
+      "jp": "皆様で協力して『Total HP』を0にすると完全討伐となります。\nこの戦いに参加した皆様全員が報酬を獲得できるようです。\n受け取りは期間中のみのようなので、注意してくださいませ。",
+      "source_sha256": "c86e89d6bc0ea01ca141a55b58acba2c71fb4863c6102dcd3a49025bc08bbd97",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be1ceb326322b88871abbbcc5359f345bcab1eb21a8b08329be603ab342a40ee",
+      "source_table": "empress_sfc_navi_comment",
+      "record_key": "comment_id=3",
+      "record_group_key": "empress_sfc_navi_comment|3",
+      "field_path": "description",
+      "jp": "……～っ……\nや、やめなさいっての\nくすぐったいんだから……",
+      "source_sha256": "2a493861637297fcd0f0e5850c24a96c71e635185cb0353138c98ba87ac101d1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 3,
+        "character_name": "ティア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eecf6512ad3c313eb9edc499e6fd6af6fb1c5a8cc90c1886439cf1ad368aba77",
+      "source_table": "sre_announce_data",
+      "record_key": "id=3",
+      "record_group_key": "sre_announce_data|3",
+      "field_path": "comment",
+      "jp": "うぅ…すごい力…！\n…でも、なんだか悲しそう\nこの人の気持ちを知りたい\nだからこそ…勝たなきゃ…！",
+      "source_sha256": "8369d92fcb66dbfff9bda0d6d22c4e00024f4b914240a689fc95762fe3e1f4e1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 3,
+        "character_name": "ヒヨリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d1f6691487b0b9b1ff9a5327b5072a61af310e4c02a29ac1d19b3afda99915e",
+      "source_table": "sre_tutorial_data",
+      "record_key": "id=3",
+      "record_group_key": "sre_tutorial_data|3",
+      "field_path": "tutorial_text",
+      "jp": "特定のお仲間は、バトルでより力を発揮しやすいようです。\nもし育成ができていないお仲間がいる場合は、今回はマナを使わずに\nサポートキャラを編成できますので試してみましょう。",
+      "source_sha256": "b3e2acc947a3c69d83869abcf2326a1ea844d943d43c2535cae0e27181370ae1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3db29df70c0d77c672429b219388e6358336ffb9ebfa1ca827e27648b44537a4",
+      "source_table": "empress_sfc_navi_comment",
+      "record_key": "comment_id=4",
+      "record_group_key": "empress_sfc_navi_comment|4",
+      "field_path": "description",
+      "jp": "……あんた。\nあたしをからかってるの？\nそ、それとも……",
+      "source_sha256": "971072b8717acc7f01e95af1262b5d4bed4dde20285410504c55afa387153a88",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 4,
+        "character_name": "ティア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e4e49d0a8c61bd54b8834b8f04db275574662df5607a53f95c889533250d2d8",
+      "source_table": "sre_announce_data",
+      "record_key": "id=4",
+      "record_group_key": "sre_announce_data|4",
+      "field_path": "comment",
+      "jp": "騎士くんの力があれば、\nあたしは絶対負けないよ！\nみんなが笑顔でいられるように\n一緒にがんばろう！",
+      "source_sha256": "5843ed2b9831560b056d9df679970f36a13785146fef29d2d043ef48a0218058",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 4,
+        "character_name": "ヒヨリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc5a4cb958b8c07634d833190a73cb0009d57f8be839a367202227501cbb5a06",
+      "source_table": "sre_schedule",
+      "record_key": "sre_id=4",
+      "record_group_key": "sre_schedule|4",
+      "field_path": "name",
+      "jp": "エンド・ヴィジョン　-幻竜争覇戦-",
+      "source_sha256": "46f806329d9b297a5cefa5cb64f8efadc6befb73a2b6f2110eec1dffbc907394",
+      "linked_entry_count": 26,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sre_id": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb26231e267e0761a2d14ec5b7a66a78f44d9cb895c085e2a2984d77165d08c0",
+      "source_table": "sre_tutorial_data",
+      "record_key": "id=4",
+      "record_group_key": "sre_tutorial_data|4",
+      "field_path": "tutorial_text",
+      "jp": "皆様で力を合わせて『Total HP』を減らすと、バーストダウンが発生\nするようです。一定時間、バトルが有利になる効果が発動するように\nなります。時間経過で特別なバーストダウンも発生するようです。",
+      "source_sha256": "a9ceeeb7c01113d61e2ab059650f533e6add72aae7ae242d1c2fcdd850935ba2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ad191b84420a4004924ccb080a7643f177f6ebf34fe1145fb115d3438a22722",
+      "source_table": "empress_sfc_navi_comment",
+      "record_key": "comment_id=5",
+      "record_group_key": "empress_sfc_navi_comment|5",
+      "field_path": "description",
+      "jp": "あたしを選ぼう、とか……\n言わないわよね……？",
+      "source_sha256": "eea75c27bcbd9c625cf09617b948406bc5bc580f9d43dbab26b3aebead1121e5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 5,
+        "character_name": "ティア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23b6b8c09d22fab6b835f1b0ae697304bd979ee9c37a37c20ec8aa17425a3354",
+      "source_table": "sre_announce_data",
+      "record_key": "id=5",
+      "record_group_key": "sre_announce_data|5",
+      "field_path": "comment",
+      "jp": "わたしたちの世界のためにも\nこの世界のためにも、\n絶対に負けられない…！\nがんばろうね、騎士クン",
+      "source_sha256": "3bb15261eddc93a440094c8f4b62fa50eb62eb14070e2c1eb6d45bffb7938a93",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 5,
+        "character_name": "ユイ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53a7814e64f401cf617a8542ea720b158c68f76ec91ef78adf54abb664551968",
+      "source_table": "sre_tutorial_data",
+      "record_key": "id=5",
+      "record_group_key": "sre_tutorial_data|5",
+      "field_path": "tutorial_text",
+      "jp": "ボスを完全討伐する度に、バーストエンドが発生するようです。\n残りのボスとのバトルが有利になる効果が発動いたしますので、\n苦戦していたボスにももう一度挑戦してみると良いかもしれません。",
+      "source_sha256": "1a72e24db5a40df8f2b358c5c3233b35ea9f4a4ee49f09a3194504891961bd3b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e1df636504cf1388c5113737a677acff85cd8e2a6d6723a87f62a75bcb0b386",
+      "source_table": "sre_announce_data",
+      "record_key": "id=6",
+      "record_group_key": "sre_announce_data|6",
+      "field_path": "comment",
+      "jp": "みんな、怪我したらすぐに教えて！\n…もう誰も失いたくないの\nそのために修行もしたんだから…\n大丈夫、絶対なんとかしてみせる！",
+      "source_sha256": "820b3c38fedc481c8e4ae1c1295ed03682719d245f263b6bd48116bbda79a844",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 6,
+        "character_name": "ユイ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "662b6c734bd7803fe4b5936567f687c0e4092125919b065f8b464d03d4727a8c",
+      "source_table": "sre_tutorial_data",
+      "record_key": "id=6",
+      "record_group_key": "sre_tutorial_data|6",
+      "field_path": "tutorial_text",
+      "jp": "全てのフェーズを攻略すると、いよいよ最終決戦です。\n各ボスは次のフェーズが始まると戦えなくなるので、完全討伐まで\nたくさん撃退して報酬をたくさん獲得いたしましょう。",
+      "source_sha256": "76810dd006b6cb757de8219174f5ea43515bdc677f7af7b67c95bc1b6df9c88e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "093def2e8441c0e190e20360bb459a5a73345138f6b680f7dcf738a87ff6e8ed",
+      "source_table": "sre_announce_data",
+      "record_key": "id=7",
+      "record_group_key": "sre_announce_data|7",
+      "field_path": "comment",
+      "jp": "世界を『書き換え』するなんて…\nそんな未来、寂しいだけだよ…！\nお願い、これ以上みんなを\n傷つけないで…話を聞いて！",
+      "source_sha256": "a1c444dba3e81119f882063733cb21d5907367e2d7983dcd7a278fdeba365a88",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 7,
+        "character_name": "ユイ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fed479faff043b1e613a5483a09848c8f3428fe6f612f41023a2f7b1a75acd0e",
+      "source_table": "sre_tutorial_data",
+      "record_key": "id=7",
+      "record_group_key": "sre_tutorial_data|7",
+      "field_path": "tutorial_text",
+      "jp": "幻境竜后との最終決戦の時がやってまいりました。\n最終決戦には何度でも挑戦が可能でございます。\n失敗しても編成を考え直せるので、焦らずに最終決戦にのぞみましょう。",
+      "source_sha256": "afd8a88e1875bb1d61f554ede1f8162973ff04ea27dc75c706fe3fc5dbf7416e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "896d45e030e3c41d7b28c64d99ac34cd96c18a115e8d16ac279ec18097eb958c",
+      "source_table": "sre_announce_data",
+      "record_key": "id=8",
+      "record_group_key": "sre_announce_data|8",
+      "field_path": "comment",
+      "jp": "感じるよ、騎士クンの気持ち…\n抱きしめられてるみたいに\nあったかい…\nぜんぶ終わらせよう！",
+      "source_sha256": "74f0859d3640f5d331d1b27ad1389da9d025f1085017dce0bd483df2a07f9167",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 8,
+        "character_name": "ユイ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb1138676c030ee937ee8146bfb1ba8429ad9158553429146ce37c82d29d5f5a",
+      "source_table": "sre_tutorial_data",
+      "record_key": "id=8",
+      "record_group_key": "sre_tutorial_data|8",
+      "field_path": "tutorial_text",
+      "jp": "因縁の強敵たち…更に幻境竜后を倒さねば、未来はありません。\n全てのボスを討伐し、全フェーズの攻略を目指しましょう。",
+      "source_sha256": "9dc756abca17300149754f9619147c38a252a028528c0c7e1bca19d47f801928",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed6b94f3ad6d00b851db471885ef0b5b576e5fc08ae17cad6b64212310b09005",
+      "source_table": "sre_announce_data",
+      "record_key": "id=9",
+      "record_group_key": "sre_announce_data|9",
+      "field_path": "comment",
+      "jp": "厳しい戦いになるだろうな\n安心してくれ、何があっても\nキミは守る。…いや、違うな\n一緒に、世界を守ろう",
+      "source_sha256": "4db77caab57c32f1cb7a7c276d8ecb4ba0d68906ded829f52b636cec95fde5a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 9,
+        "character_name": "レイ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e5f81d61bfae71029afb95ba5a468c25998d60eb89a63cd18b4d0b662dab540",
+      "source_table": "sre_tutorial_data",
+      "record_key": "id=9",
+      "record_group_key": "sre_tutorial_data|9",
+      "field_path": "tutorial_text",
+      "jp": "全てのフェーズを攻略すると、いよいよ最終決戦です。\nキャラを育成して、幻境竜后との戦いに臨みましょう。",
+      "source_sha256": "07b690ffef469e6da9826b26c2218e8f44eec8cf5589701327d3b08451cdb9cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 9
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "67480f1c4261fd9a6542faa9d12d3487b8bec80651d9ff43d8cde85c31315a14",
+      "source_table": "sre_announce_data",
+      "record_key": "id=10",
+      "record_group_key": "sre_announce_data|10",
+      "field_path": "comment",
+      "jp": "手ごわい相手ばかりだな…\nだが引き下がるわけにはいかない\nこちらにだって譲れないものが\nあるんだ！",
+      "source_sha256": "caf13e8a2d2a83cab89e4ea5c6362582612a241778720b4bd3c88f222a8fad86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10,
+        "character_name": "レイ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7fada58ce6de3a44c70c8909ea1a6c8eccbb3c48eb22e6bcf64913e284ce68c2",
+      "source_table": "sre_announce_data",
+      "record_key": "id=11",
+      "record_group_key": "sre_announce_data|11",
+      "field_path": "comment",
+      "jp": "くっ…なんて力だ…！\n防ぐだけで精一杯…だが、\n例え剣が折れたとしても、\n私は最後まで戦い続ける！",
+      "source_sha256": "7b657d9fd821b216843b0c36905c0c95887011258eca2ade4467b66f057a116d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11,
+        "character_name": "レイ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f97201de6ea563e28a95098ff803f67b829bec7559a2a850a617fcccec0eaaa1",
+      "source_table": "sre_announce_data",
+      "record_key": "id=12",
+      "record_group_key": "sre_announce_data|12",
+      "field_path": "comment",
+      "jp": "感じるよ、キミからの愛\nこれがあれば、私はどんな\n敵にだって打ち勝てる！\n見せてやろう、一緒に！",
+      "source_sha256": "193790c87ab50c514942aa303514158c1e7d200c62a81b228d072f79cfa612c9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 12,
+        "character_name": "レイ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6fa18c383b6d5d125eb9014c4c0f52f265f0e12837303502c45f97e2b4facf14",
+      "source_table": "sre_announce_data",
+      "record_key": "id=13",
+      "record_group_key": "sre_announce_data|13",
+      "field_path": "comment",
+      "jp": "ミソギとにいちゃんはこれからも\n世界中を冒険して、ワクワクする\nお宝をたくさん見つけるんだ！\nワルモノなんかに邪魔させないよ！",
+      "source_sha256": "51dfc013e3d0379bfa5ba7882131f00f2ecc974a115fb417b5744dceb32b4737",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 13,
+        "character_name": "ミソギ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "153b7b1b1478c16ae1cd737b4a8e0b34cf6918002d1d62797e5ab7495eb4be4c",
+      "source_table": "sre_announce_data",
+      "record_key": "id=14",
+      "record_group_key": "sre_announce_data|14",
+      "field_path": "comment",
+      "jp": "わわ、なんかヤバそうな雰囲気…\nこういう時こそミソギの出番だね！\nとっておきのイタズラ決めて、\nピンチもひっくり返しちゃうよ！",
+      "source_sha256": "c3b88a2d4b46401e2a18619621b9b1964fa10320a83bfd3bf4468ac847a82127",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 14,
+        "character_name": "ミソギ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "560a8a2acf2eed02c156295b604b2f0ea5b6f1428a1d0060eefa26cee38e61f3",
+      "source_table": "sekai_top_data",
+      "record_key": "id=15",
+      "record_group_key": "sekai_top_data|15",
+      "field_path": "description",
+      "jp": "バトル オブ ランドソル 巨影復活　～04/01 23：59",
+      "source_sha256": "9b64abb153a262304b209f2600632b00f61640acea68990ded868692279ebb65",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 15,
+        "name": "巨影復活",
+        "sibling_en": {
+          "name": "Return of the Colossus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d11453cfcb420d7449c4ca13e26cf0d7ab70b96375aa7c578e31719c39c6f5da",
+      "source_table": "sfc_group_name",
+      "record_key": "group_id=15",
+      "record_group_key": "sfc_group_name|15",
+      "field_path": "group_name",
+      "jp": "ヴァイスフリューゲル ランドソル支部",
+      "source_sha256": "bdd989fee7e7514fb0cbef6c640dd049bde09e2d2d494716f4f398598d6293e8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 15
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a190ad9b3f513da32b493fbfb71f484f72411116a14788949dcc7e03dc189580",
+      "source_table": "sre_announce_data",
+      "record_key": "id=15",
+      "record_group_key": "sre_announce_data|15",
+      "field_path": "comment",
+      "jp": "うぅ…あの悪者、すごい迫力だよ…\nもしミソギたちが負けちゃったら、\nミソギもにいちゃんもこの世界も…\n全部おしまい、なんだよね…？",
+      "source_sha256": "b805cc28eb207225e6ce3131c20089060547c37d743460d34ff847870e6b6db3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 15,
+        "character_name": "ミソギ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "58e647199955ee802faca2336bc94e7425deec9759ba44b60675f1f80b2b1709",
+      "source_table": "sre_announce_data",
+      "record_key": "id=16",
+      "record_group_key": "sre_announce_data|16",
+      "field_path": "comment",
+      "jp": "ミソギたちが世界を救っちゃったら\nきっとみんなびっくりするよね！\nどんな顔して驚いてくれるかな…\nにひひ、なんかワクワクしてきた！",
+      "source_sha256": "3f43f65a1f8e6b1f3c0933da7652f06505d9af3981cfd521d1eacbfb03df116e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 16,
+        "character_name": "ミソギ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3014b4115acea18f32fd875c19a153a651bb3c0ee9c0175b0b5ae14132b8f5aa",
+      "source_table": "sre_announce_data",
+      "record_key": "id=17",
+      "record_group_key": "sre_announce_data|17",
+      "field_path": "comment",
+      "jp": "歴代オールヒーロー大進撃ッス～！\n自分は新世代のエースってとこッス\nかね？　さあ、ついてくるッス……\nあれ？　みんなどこ？　待って～",
+      "source_sha256": "d0e1d791a4bf410c2c37989768ffab46eff66d4d80c39063988c68d9b43cce46",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 17,
+        "character_name": "マツリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b1f4117337b4f9c8ef8ba05d9b09182efaf88b5784628d0e56d9f9fb5199922",
+      "source_table": "sre_announce_data",
+      "record_key": "id=18",
+      "record_group_key": "sre_announce_data|18",
+      "field_path": "comment",
+      "jp": "敵は圧倒的な力で、こっちを絶望\nさせる気ッスかね？　だとしたら\n大誤算ッスよ！　むしろ自分の\n正義の魂に火をつけたんスから！",
+      "source_sha256": "3519f776aa63c533e7e39d99d7d14ab547a11539d85c6bdf80c24e3c918edc11",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 18,
+        "character_name": "マツリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "38b46e7e463f5a12b28575b0e9f1a527bbc8bbec3d23d5f87e040f4f4fcbc2e2",
+      "source_table": "sre_announce_data",
+      "record_key": "id=19",
+      "record_group_key": "sre_announce_data|19",
+      "field_path": "comment",
+      "jp": "足が……震えるッス……けど！\nこれは武者震いッス……！　だって\nヒーローは絶対に絶対にっ！\n敗北なんてしないんスから……っ！",
+      "source_sha256": "29b4542b38dc0542fb708dcf0aecb994d59bac2fd234cf37e55bb4a2f10b3e1c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 19,
+        "character_name": "マツリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4eafaedc8e6d3c8401a42d110516ec9215f1fcb28a05610c4ee57bd45ed3085",
+      "source_table": "sre_announce_data",
+      "record_key": "id=20",
+      "record_group_key": "sre_announce_data|20",
+      "field_path": "comment",
+      "jp": "さあ、手と手をつないで、\n二人で教えてやるッスよ！\nどんな物語でも、悪は必ずヒーロー\nに打ち倒されるってことを！",
+      "source_sha256": "9e6d91274df67090957b33c8b6492db7e4ff82bc213bdc326263666b5253e08c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 20,
+        "character_name": "マツリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8fc9bfef823648c17967e46cdd770336182858488f0cfdca5ea38c2a05427590",
+      "source_table": "sre_announce_data",
+      "record_key": "id=21",
+      "record_group_key": "sre_announce_data|21",
+      "field_path": "comment",
+      "jp": "ひゃぁんっ！\nもう、敵さんが脅かしてくるから\nアカリ、ヘンな声出ちゃいました…\nこういうの、よくないですよっ",
+      "source_sha256": "f6a185c0c7211eda1fd32fbef675ac8b50d0560c74763d909e13736e4ae0a743",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 21,
+        "character_name": "アカリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd179a8c9fd33db8dc3cbde5331d84529dccad8acefb2ccce3beffe46f20d5c8",
+      "source_table": "sre_announce_data",
+      "record_key": "id=22",
+      "record_group_key": "sre_announce_data|22",
+      "field_path": "comment",
+      "jp": "アカリ、お兄ちゃんとシタイコトが\nまだまだいっぱいあるんです！\nだから、私たちの大事な世界も…\n本気で守り抜いてみせますっ！",
+      "source_sha256": "1ca73a8a46585aef81329be5bb6ddb827ca4a93fa5b51ab038720dbb1502decf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 22,
+        "character_name": "アカリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a603a55fec1cd301841503a61abd12c0b49a68f4b7b4603e45a961609b6c4bc",
+      "source_table": "sre_announce_data",
+      "record_key": "id=23",
+      "record_group_key": "sre_announce_data|23",
+      "field_path": "comment",
+      "jp": "うぅ…こんなに激しく攻められたら\nアカリ、もう壊れちゃいそうです…\nだけどまだまだ…戦えますっ！\nお兄ちゃんが一緒なんですからっ…",
+      "source_sha256": "6aa6b9fc4ed6305afc5eae9361f90bcd7d49b4148f82fb3297e94b6dedcff95f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 23,
+        "character_name": "アカリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fbfb052337dfc0c733ecf9dc75b1370c4f4476ccf4fbb2dd7c4d6b00ac6195df",
+      "source_table": "sre_announce_data",
+      "record_key": "id=24",
+      "record_group_key": "sre_announce_data|24",
+      "field_path": "comment",
+      "jp": "お兄ちゃんの愛を注いでもらって\nアカリ超絶パワーアップです！\nアカリらしく世界一かわいく、\n世界を救ってみせちゃいますよ！",
+      "source_sha256": "a41287ff650e2d5bb355d023e29a8e84ccf2115a9a2ee03ceb9991cd36deda9f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 24,
+        "character_name": "アカリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb9617640ddeb2c0c0c97d26c650579b1b2a9aa3322c4430512e2dbde6111991",
+      "source_table": "sre_announce_data",
+      "record_key": "id=25",
+      "record_group_key": "sre_announce_data|25",
+      "field_path": "comment",
+      "jp": "アイツらが野放しだと、ミヤコは\n安心してプリンを食べられないの\n今日のプリンと明日のプリンの\nためにも、絶対負けないの！",
+      "source_sha256": "65c96a5b9520d886dd9d4969c0e89c6b464f2a6367199f0badb85e8449c8f81c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 25,
+        "character_name": "ミヤコ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d7c579a79f260695ca703afc785f661934887cf24b1a621317f41ccfa909c67c",
+      "source_table": "sre_announce_data",
+      "record_key": "id=26",
+      "record_group_key": "sre_announce_data|26",
+      "field_path": "comment",
+      "jp": "前はミヤコ、悪いヤツに捕まって\n消されそうになって怖かったの…\nでも今度は全然怖くないの！\nオマエが一緒なら平気なの！",
+      "source_sha256": "9ede29df7448488dfcd0e73d3d273173f0371ddca4d2d2baa50acc5e705678ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 26,
+        "character_name": "ミヤコ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80b536902b70de81961944fe776a51cbacc546ca2341fc8c6b4e7fe22c0282d8",
+      "source_table": "sre_announce_data",
+      "record_key": "id=27",
+      "record_group_key": "sre_announce_data|27",
+      "field_path": "comment",
+      "jp": "むうぅ～っ、アイツしつこいの！\nこうなったら、オマエにも\nミヤコのプリン分けてやるの！\nダブルプリンパワーで頑張るの！",
+      "source_sha256": "2327c302467069335585a02522e364c57ba7b66c2d92cb3335bd2143ce098379",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 27,
+        "character_name": "ミヤコ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3cb2c0b2a8dffa371ee25215d39bc6820bcfbde3ca5422015bb2a50e486e713",
+      "source_table": "sre_announce_data",
+      "record_key": "id=28",
+      "record_group_key": "sre_announce_data|28",
+      "field_path": "comment",
+      "jp": "アイツはどんなに強くたって、\n独りぼっちのさびしいヤツなの\nでもオマエにはミヤコがいるの！\nミヤコたちなら絶対に勝てるの！",
+      "source_sha256": "b5e837f5f48dd52efc8c5a36ecc48b1ec672b8d0aeab2ff3e94e1144f90f909a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 28,
+        "character_name": "ミヤコ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6fd5522e29534e7dbd854278eebf87e49c1bef0de1c62837d43d2e9c81cd0726",
+      "source_table": "sre_announce_data",
+      "record_key": "id=29",
+      "record_group_key": "sre_announce_data|29",
+      "field_path": "comment",
+      "jp": "相手が誰であれ、やることは同じ…\nそう…ボクの美しさを見せてあげる\nことさ！　予言しよう…絶世の美の\n前にはどんな敵もひれ伏すと、ね！",
+      "source_sha256": "f53ac29a0734466a8c123fb09a99dec566527c4b72f544044e20ec11cc4c79d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 29,
+        "character_name": "ユキ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab176515d665c5ac09bbc93eea46d5ee9d53be953e7c8e18174a3c8d0304fe50",
+      "source_table": "sre_announce_data",
+      "record_key": "id=30",
+      "record_group_key": "sre_announce_data|30",
+      "field_path": "comment",
+      "jp": "少し待っていてくれる？　メイクを\n直さないと。避けられない戦いなら\nせめて美しいボクと戦えることを\n彼らには誇りに思ってほしいからね",
+      "source_sha256": "d245505283b4ee840e657a60de618dcea4bcdce96a18880940cb97eb7bc1d41f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 30,
+        "character_name": "ユキ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

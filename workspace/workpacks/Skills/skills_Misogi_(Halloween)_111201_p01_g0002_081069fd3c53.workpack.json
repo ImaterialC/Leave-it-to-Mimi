@@ -1,0 +1,192 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Misogi_(Halloween)_111201_p01_g0002_081069fd3c53",
+  "generation_id": "g0002",
+  "binding_sha256": "081069fd3c53c3e7a80430057d373a43fc9f7a492ff2b73921e0f87cc017d13f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 111201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "6a1897e7b1a50bdba7659986354a2f1063ed3e7269b7f594f30448b1abbed1dc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1112001",
+      "record_group_key": "skill_data|skill_id=1112001",
+      "field_path": "description",
+      "jp": "【カウントダウン】前方の敵に爆弾を設置し、５カウント後に起爆する。爆弾はそれぞれ、起爆時に敵全体に物理中ダメージを与える。",
+      "source_sha256": "1bba947778559fc5d27224ac495a4c3d144cf3719cb0d7f8899db18ac15b20ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1112001,
+        "name": "トリックオアトリック！",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ（ハロウィン）",
+        "unit_name_en": "Misogi (Halloween)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Trick or Trick!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "641942f12e7a818c7010bb34c5beff7bbdaa7078b7d5b748acd58999d0b8151f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1112003",
+      "record_group_key": "skill_data|skill_id=1112003",
+      "field_path": "description",
+      "jp": "前から３番目の敵を中心とした範囲内の敵に物理中ダメージを与える。",
+      "source_sha256": "f7136c6a5652ebd4af7c5923431f9e4f678b3c113f9bf79eca4108adda6c3890",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1112003,
+        "name": "びっくりパンプキン",
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ（ハロウィン）",
+        "unit_name_en": "Misogi (Halloween)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Pumpkin Surprise"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ff2d125d92177a7db42bc74f78866d82f3f87b98a83b6eb647039154bb0915a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1112012",
+      "record_group_key": "skill_data|skill_id=1112012",
+      "field_path": "name",
+      "jp": "ペインティングキック+",
+      "source_sha256": "ee138d392a17b2acd9132e75eb414284e6366365847c48c529ab6af595766a33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1112012,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "ミソギ（ハロウィン）",
+        "unit_name_en": "Misogi (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Painting Kick"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ba0b9823341e78d0a314a8dc4babf51ccdbba8e565895c6ad604c136c88bafd3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1112012",
+      "record_group_key": "skill_data|skill_id=1112012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理中ダメージを与え、物理攻撃力を中ダウンさせる。このスキルのクリティカルダメージは３倍になる。",
+      "source_sha256": "9787d555fe60787243e202f8652572cc7c2fb28c91e6e1902b142f5def7e61f7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1112012,
+        "name": "ペインティングキック+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ（ハロウィン）",
+        "unit_name_en": "Misogi (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9853720ef239bc2da320b39eced46354d382d630e3dc60c9f75679e4a2067f0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1112013",
+      "record_group_key": "skill_data|skill_id=1112013",
+      "field_path": "name",
+      "jp": "びっくりパンプキン+",
+      "source_sha256": "4bbaa728601d65e3becfc3e1b92ede2a9ed0e929268f9d86282c78ecc308551f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1112013,
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "ミソギ（ハロウィン）",
+        "unit_name_en": "Misogi (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Pumpkin Surprise"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "20cc4e4407a0f6553cf11c0c5d393b493b4bab6df1665df9065fb5613e13d035",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1112013",
+      "record_group_key": "skill_data|skill_id=1112013",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップする。前から３番目の敵を中心とした範囲内の敵を長時間スタンさせ、物理大ダメージを与える。",
+      "source_sha256": "1305fda5f5ef6623fdac930c5b998275aa9d5523966d20553d017a6b01ca70b3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1112013,
+        "name": "びっくりパンプキン+",
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソギ（ハロウィン）",
+        "unit_name_en": "Misogi (Halloween)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

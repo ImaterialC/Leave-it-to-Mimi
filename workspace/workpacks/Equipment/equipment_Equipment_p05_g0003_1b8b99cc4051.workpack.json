@@ -1,0 +1,951 @@
+{
+  "schema_version": 4,
+  "workpack_id": "equipment_Equipment_p05_g0003_1b8b99cc4051",
+  "generation_id": "g0003",
+  "binding_sha256": "1b8b99cc4051a155391b6ad3d0021c26861aaa53aebb8abe11c00e69d352d026",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Equipment",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8021525c72a778c26c82a53f768f958e1700e8159f2ca093b5dc652e15dd7af2",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107282",
+      "record_group_key": "equipment_data|107282",
+      "field_path": "equipment_name",
+      "jp": "ゴシックドレープアーマー",
+      "source_sha256": "af54a655f0e87ef9e79a6c9bd649c7805b7058081a8ea32a2bbbc8d6c022073d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107282
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "afac2fa89dfd074eee533c76650555279bcd0eebc38c44bd95f92a33289321bf",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107282",
+      "record_group_key": "equipment_data|107282",
+      "field_path": "description",
+      "jp": "古の戦場で剣を振るい続けた王女が\nまとっていたとされる、戦ドレス。\n荘厳な気品が装備者を加護し、いか\nなる敵をも打ち伏せる力を与える。",
+      "source_sha256": "393381cd3b0dfe551aa58baed86ea5759026d5337f8173fdbcf41e431b3a640f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107282,
+        "equipment_name": "ゴシックドレープアーマー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "344b1cfd65be8b0c59a95908e6b4ffb6202b87980f95382cd8d7c7b1dfe779eb",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107283",
+      "record_group_key": "equipment_data|107283",
+      "field_path": "equipment_name",
+      "jp": "ピュアスノウメイル",
+      "source_sha256": "ccb44817d23cf693cbb24b37de15745151881ac68422427ce7552a0a52881f87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107283
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec63824071ad2f586f2d443d0fef2a5e5e1e0903d81901b70dcc369940432733",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107283",
+      "record_group_key": "equipment_data|107283",
+      "field_path": "description",
+      "jp": "原初の粉雪が積もり、硬結晶化した\n雪を丹念に磨き上げた鎧。神水の如\nき、清涼なる雪の結晶は金属以上の\n硬度と軽さで装備者を守る。",
+      "source_sha256": "a2bc120aa32510e5f71b6b31a654e35240a0de8090107e217008e84f154cac3d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107283,
+        "equipment_name": "ピュアスノウメイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "919c05e78cf520765513ba32396f4ae1426aa54c4bf1f9d663c7ddd6d4cf171e",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107311",
+      "record_group_key": "equipment_data|107311",
+      "field_path": "equipment_name",
+      "jp": "ビーチフローターメイル",
+      "source_sha256": "34db2cb76427e845dc9d5ddda4ed823f3c08c9e9fcf88afa1e6cbfd7e36c3b2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107311
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "decdf6db97060f77d952e8e35ed9a071af320af7b1bee0959fb151dc045a4ad7",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107311",
+      "record_group_key": "equipment_data|107311",
+      "field_path": "description",
+      "jp": "水辺の安全を護る浮輪を、特殊な魔\n法で強化して組み込んだ巨大な鎧。\n剛性と弾性を両立し圧倒的な衝撃吸\n収能力で絶対の防御力を誇る。",
+      "source_sha256": "f488ee0a7eb8ac6c99fffc1294315ea419b2e28daba642b7afec09a559f83d9d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107311,
+        "equipment_name": "ビーチフローターメイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09573627f434e8c323795bae34ec6457c04e10ee7ae190ab956326df0d3d940a",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107312",
+      "record_group_key": "equipment_data|107312",
+      "field_path": "equipment_name",
+      "jp": "ゴシックメイデン",
+      "source_sha256": "2ea11f88fa6069171c1fea0676499d3dcc96613d3496648314fd47a041189558",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107312
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c2d753b35e6bea0d4c71731afd2c05931500817ae2f898bc7997cd61036ef07",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107312",
+      "record_group_key": "equipment_data|107312",
+      "field_path": "description",
+      "jp": "古の戦場で主君を守り続けた女騎士\nがまとっていた鎧。鎧内に宿りし忠\n義心が装備者に鋼鉄の如き頑健さと\n決して倒れぬ不屈の心を与える。",
+      "source_sha256": "a963c4ad00761f492ba0a8da6ebcb54e6429b60e2705517efe8c5c8b368c7160",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107312,
+        "equipment_name": "ゴシックメイデン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b765eec2ffb0f8add010a51dc376430dda596c4b09c4a1b50d01fea21b18192d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107313",
+      "record_group_key": "equipment_data|107313",
+      "field_path": "equipment_name",
+      "jp": "クリスタルアイスメイル",
+      "source_sha256": "c7f8f6759533e32c6dce01ca4277cd1d677ef0289476ba5fdef58cb99d44e9ee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107313
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "77e72a18962f076d2323bfb40f2e512590f4ca44a3dc896982aa51117762d9d3",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107313",
+      "record_group_key": "equipment_data|107313",
+      "field_path": "description",
+      "jp": "極点の大氷原で稀に発見される水晶\n板を贅沢に使用した鎧。絶対零度で\n形成された水晶は熱や衝撃を拒絶し\n装備者に不壊不動の加護を与える。",
+      "source_sha256": "967f24f3e82d3025b2b59f1bc0378dfea07c51647a1bba6e4f0bbb42fcd4fd42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107313,
+        "equipment_name": "クリスタルアイスメイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a350635fffba75b9d3d7a049282cf42fe05353196f2bf5d9bea6beff2b5bcfc",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107341",
+      "record_group_key": "equipment_data|107341",
+      "field_path": "equipment_name",
+      "jp": "朝顔の夏影浴衣",
+      "source_sha256": "2ee29c6851aeaef2fd0d6e42aee550e1971c74af9a3158b6483a2c7d024ef2f9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107341
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd7fa6f4cbdc718935272f08f17574aa611f868839118a87c56b54d3c1327ab8",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107341",
+      "record_group_key": "equipment_data|107341",
+      "field_path": "description",
+      "jp": "盛夏の煌めく記憶を象徴する朝顔の\n柄を織り込んだ特別な浴衣。装備者\nの心身を郷愁と共に、思い出の中に\nある夏の最高の状態へと導く。",
+      "source_sha256": "d30e1e77a398b04d49e930df8d319e8a3dcdbd901e89a821f19209f0bd0ea078",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107341,
+        "equipment_name": "朝顔の夏影浴衣"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b8a3102d3f45d7b7126a0d80e257e8520a43c3248ca2cee92f4fbf22df0ad007",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107342",
+      "record_group_key": "equipment_data|107342",
+      "field_path": "equipment_name",
+      "jp": "パンキッシュガール",
+      "source_sha256": "8c0156a62e7e80caa3c397a86f936ed5386c7d573d05d399face7ad6215729c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107342
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f66e36fc07c11533336efab66d3668537357183848107005252268aac09520e7",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107342",
+      "record_group_key": "equipment_data|107342",
+      "field_path": "description",
+      "jp": "古の戦場で常に最前線に立ち続けた\n女戦士がまとっていた戦衣。宿りし\n叛逆心が、装備者にあらゆる逆境を\nはね除ける圧倒的な武力を与える。",
+      "source_sha256": "c5ae46d95481a76f2bc9442b0c3161b71de541e1695977f1358cb12030b7e833",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107342,
+        "equipment_name": "パンキッシュガール"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f00bab9b6fb0c3fec9a21afdbf52bf5058bfbfb0da15d615b527ad07b2e16b4",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107343",
+      "record_group_key": "equipment_data|107343",
+      "field_path": "equipment_name",
+      "jp": "ホワイトオーロラドレス",
+      "source_sha256": "4b352a9cd2ec342fcf70e81e66dd62898edd1cde38687e79840d34020db281cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107343
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "18c307341584df0582b141c90b38f75e6cb947da1daf2fa2e01dbccd66a7883d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107343",
+      "record_group_key": "equipment_data|107343",
+      "field_path": "description",
+      "jp": "極点の夜に咲き誇るオーロラの微光\nを封じ込めた糸で編まれたドレス。\n揺れ動くたびに零れ出る暖かな光が\n魔力の層を形成し装備者を守る。",
+      "source_sha256": "1afbd163013489ef03daba6b3d06e1717a6ec6ae98945459b7b518440ba54a35",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107343,
+        "equipment_name": "ホワイトオーロラドレス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9a129d8958bd99c7e99ea1affa76916c51927eaf0318a9f58ccf8c97d8a830c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107371",
+      "record_group_key": "equipment_data|107371",
+      "field_path": "equipment_name",
+      "jp": "パラソルワンピース",
+      "source_sha256": "6652283974db930a4b4c1c0723a0f444d23951a0ec9765b22f359efdae97d1d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107371
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd75dc064a44e2e00e88a66e8b1ea421a45f1d3e7b91d9a38fedf8fb460f3714",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107371",
+      "record_group_key": "equipment_data|107371",
+      "field_path": "description",
+      "jp": "夏風に舞う日傘のように宙に浮くこ\nとができる魔法のワンピース。詠唱\nを妨げない適切な速度の浮遊能力で\n敵の死角から必殺の一撃を放つ。",
+      "source_sha256": "0150bff1e90ae72ffad87612912bb2b898f4e33b29cf109ddcf3f7c4e3ad6c2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107371,
+        "equipment_name": "パラソルワンピース"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4450136a8e06ff7c34a1e84f9999e5ec551ac3d2ac4cba3e15f594e0f7332a6b",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107372",
+      "record_group_key": "equipment_data|107372",
+      "field_path": "equipment_name",
+      "jp": "ゴシックブルーローズ",
+      "source_sha256": "c04e5539742eaa0554a882108df3f1de33b90f7819360c906a86ad301bd1fc25",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107372
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60061fe98087ec982375059fc4b94bc35bc50a8118428eee5f922e16652076c6",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107372",
+      "record_group_key": "equipment_data|107372",
+      "field_path": "description",
+      "jp": "古の戦場で伝説となった若き女宮廷\n魔導士がまとっていたドレス。精緻\nな縫製技術により魔力効率と可憐さ\nを見事なレベルで両立している。",
+      "source_sha256": "42f96e3a25d461bdf5da2f4fcedd75f706025d7ad7d91b48e41d6341847e1284",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107372,
+        "equipment_name": "ゴシックブルーローズ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e57006e2c27c9e709c905a9eada196d61b33a516b5a02e283f1bba575465f5d7",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107373",
+      "record_group_key": "equipment_data|107373",
+      "field_path": "equipment_name",
+      "jp": "ダイヤモンドダストローブ",
+      "source_sha256": "f8db06b35d480fba8eaf46bfa414e5f98d845f5160f853a2e873d0fde5b71f8b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107373
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db0f9fb5159e2e43152c8327e719121b331ea9bdebf362cd31a0bdf6b275ecc5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107373",
+      "record_group_key": "equipment_data|107373",
+      "field_path": "description",
+      "jp": "凍てつく月夜の空気を織り込んだ呪\n法衣。金剛石と同硬度の氷の小結晶\nが立体的な天然魔法陣を形成し装備\n者を守護しつつ魔力を増幅させる。",
+      "source_sha256": "d7f0b692b71bd9c152d354398f9e981d90143e328154e31df1ad8e7997cda2bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107373,
+        "equipment_name": "ダイヤモンドダストローブ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc49500d76ee330d7d98610048b2cdee524b6b831c820b1240ae98d3577c908d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107461",
+      "record_group_key": "equipment_data|107461",
+      "field_path": "equipment_name",
+      "jp": "ハイビスカスサンダル",
+      "source_sha256": "3c7c23a1da4102cb2807016eb7c720709e31da8d81daad3fc2febe2a2d770ee2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107461
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89fed789718e4c69e423a09daa982427210c56d711305db1cefe50a1ccb3bd7f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107461",
+      "record_group_key": "equipment_data|107461",
+      "field_path": "description",
+      "jp": "溢れんばかりの真夏の活力を宿した\nビーチサンダル。ハイビスカスの装\n飾は生花のまま咲き誇り、装備者に\n無限の生命力を与えている。",
+      "source_sha256": "f5b477294b4be81447a61f0fcf898ee6586265d7910ebbc9b691fe87e8b7a5d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107461,
+        "equipment_name": "ハイビスカスサンダル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5cb9e29fa56dd07feecf2b75ba1f27b642ecba5f1c04c6c963a386ec0941462b",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107462",
+      "record_group_key": "equipment_data|107462",
+      "field_path": "equipment_name",
+      "jp": "スタッズドブラック",
+      "source_sha256": "99a6e1cbb915d82114ee8e8004e0dbf0c15db84f2c6b1f6bc712c7e0e8972997",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107462
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28b7ef3e50b7e16db52815787e4d260b8e95ca04fb45020ed4699050049e6b00",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107462",
+      "record_group_key": "equipment_data|107462",
+      "field_path": "description",
+      "jp": "数多の戦場を駆けた歴戦の勇士が履\nいていた靴。幾重もの革帯で装備者\nを包み、どんな強敵と対峙しても決\nして折れない反骨心を与える。",
+      "source_sha256": "cf7a19fc88c3fa02e3f453abd1571fa86be22f6521511c57186b076513c2957b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107462,
+        "equipment_name": "スタッズドブラック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b389593c3489aaa9b3bdafc9293ca16878678f8f2b55a7e95db0ea9e611fb1b",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107463",
+      "record_group_key": "equipment_data|107463",
+      "field_path": "equipment_name",
+      "jp": "フロストコラムヒール",
+      "source_sha256": "722764eb67be5aaced9588087d9c805b1a272870b817575b2a93e14ec62341fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107463
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "678f564f6df01c0660ac7433c1d99b7423780b3fff8df8d25db8652d19bff45d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107463",
+      "record_group_key": "equipment_data|107463",
+      "field_path": "description",
+      "jp": "極寒の氷海で育つという特殊な珊瑚\nで作られた靴。各所にあしらわれた\n雪の結晶の護符が装備者の動きを補\n助し体力の消耗を抑えてくれる。",
+      "source_sha256": "ff7fdd0c8f943aaf5e88927c7270a3a8c19981dd9f1e15b3758d6fc526f8bf56",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107463,
+        "equipment_name": "フロストコラムヒール"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3576c8d9696e9b0e6ce2acd51825f0773602b54abf75b330b22266f3b5b2008d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107491",
+      "record_group_key": "equipment_data|107491",
+      "field_path": "equipment_name",
+      "jp": "サンフラワーストローハット",
+      "source_sha256": "26f466c6dc4550561b8751b0c63c458411bb23ed8ed17f19358586122eeb2cf6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107491
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5c19a41532dcb577cc9ecee1df254385239be38d01086eb75fe5506506fa98a5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107491",
+      "record_group_key": "equipment_data|107491",
+      "field_path": "description",
+      "jp": "真夏の太陽の力を存分に蓄えた大輪\nの向日葵を大胆にあしらった麦わら\n帽子。堅固な守りだけではなく攻め\nにおいても格別の加護を得られる。",
+      "source_sha256": "f8bd4bcd06519750a16d93ba427e6d8b24cc7116a9a97ea0a15efdb035341e83",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107491,
+        "equipment_name": "サンフラワーストローハット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c02a7b606f7046ac65ede895689d922a87a995c2e4071fbf89856cca00f27cb1",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107492",
+      "record_group_key": "equipment_data|107492",
+      "field_path": "equipment_name",
+      "jp": "ピアスドブラック",
+      "source_sha256": "de791933d9622345cdaf408ee84eeeb939f925df810f767375b98d4fdbf0c607",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107492
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d38ff9f4f58de0f9cd361dffbf80fa6be080001bdad911253f42aeecbea0efb6",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107492",
+      "record_group_key": "equipment_data|107492",
+      "field_path": "description",
+      "jp": "数多の戦場を駆けた歴戦の勇士が身\nに着けていた戦帽。宿りし孤高の精\n神が装備者の精神を高揚させ、飽く\nなき闘争心と絶大な腕力を与える。",
+      "source_sha256": "16166cb7218d50f786c9f6d1493df1c7648cf4841e42be9d74317aa79a72d4e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107492,
+        "equipment_name": "ピアスドブラック"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f82743197581beac711631fd6030b816ebc41e83cd258500dcc278d141fb159e",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107493",
+      "record_group_key": "equipment_data|107493",
+      "field_path": "equipment_name",
+      "jp": "スノウフレークベレー",
+      "source_sha256": "7c2a2a5e62a5837248c11ab881e3b1ec10c0dba127c19e97fc308096885be803",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107493
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97c0578ac8dccea5af98476aff1db7ca12efdb204176192aab8f77baef99033a",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107493",
+      "record_group_key": "equipment_data|107493",
+      "field_path": "description",
+      "jp": "ふわふわと舞う綿雪を彷彿とさせる\n帽子。氷の結晶の加護が付与されて\nおり、装備者は極寒の中でも動き続\nけられる無限の活力を得るという。",
+      "source_sha256": "7313d92231821b952c33b02b3d48a26ba9e2581bc5db492b4bd824ae31b428df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107493,
+        "equipment_name": "スノウフレークベレー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b190d6c09303acb5d627589d180b297152b1bda14207b6d8f15513b461200c3d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107551",
+      "record_group_key": "equipment_data|107551",
+      "field_path": "equipment_name",
+      "jp": "桜舞の八重簪",
+      "source_sha256": "e754b8b3a93ce8850a9c37c53c55fac48cc537f41b9a2bcb597b273908a9b7b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107551
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "229e85890074adbef9fc969ecadcd94d9227fea9c8f348704847ce1b083590cf",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107551",
+      "record_group_key": "equipment_data|107551",
+      "field_path": "description",
+      "jp": "絢爛に咲き誇る八重桜の枝の生命力\nをそのまま封じ込めた簪。常に満開\nの精気は装備者に、いついかなる時\nでも最高の力を発揮させる。",
+      "source_sha256": "e32708d7c8657c35fc6571b0d7dbce6a40e9e96e472708af2321fcb5336db660",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107551,
+        "equipment_name": "桜舞の八重簪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1b1408bfb981dfa0f611bde881df6f19b3764608995eabf369552ddc8ada261",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107552",
+      "record_group_key": "equipment_data|107552",
+      "field_path": "equipment_name",
+      "jp": "ルビーハイビスカスの髪飾り",
+      "source_sha256": "d1e17be114d6499a3ea0abcc9c0f1f5ffaf39b64d58483f4b2a374fe3ebadea1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107552
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83e86640aa1510c7094848cbdb3892bdd6631ba931909a6e40997029b14f3821",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107552",
+      "record_group_key": "equipment_data|107552",
+      "field_path": "description",
+      "jp": "南国に咲く生命力溢れるハイビスカ\nスの花を植え付けた髪飾り。真紅に\n煌めく花弁に満ちた陽光の加護が、\n装備者に膨大な活力を与えている。",
+      "source_sha256": "4ccb7e409b07edd49f286608c3c8df5bf6379ff3458e816dbc1a9897501bfb2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107552,
+        "equipment_name": "ルビーハイビスカスの髪飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d358d49d3ed95ada89fd6309f0de3053f798ea870d4cef39e8a563983498b2a",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107553",
+      "record_group_key": "equipment_data|107553",
+      "field_path": "equipment_name",
+      "jp": "パンクニードルバングル",
+      "source_sha256": "d62e7313279cafe735981358482ca331a4b286654ad010bfe9378da1355a988b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107553
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d75da97b02bb697cf7c0f6ab07dd931ddd87027d4dc3c7c1b79e0fe4a160b65b",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107553",
+      "record_group_key": "equipment_data|107553",
+      "field_path": "description",
+      "jp": "苛烈な戦場を強大な力で席巻した戦\n士の魂が宿る腕輪。鋭い棘の装飾が\n放つ暴威が、装備者に背水の気迫と\n共に爆発的な攻撃力を与える。",
+      "source_sha256": "bc3bc1c1e25bb2fe3b027f58a7a3ac10f3eee6f1c34b4ff07135e45cc009c086",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107553,
+        "equipment_name": "パンクニードルバングル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7daba76fac17a0b118926e46a553e648f8d789fcdea95e62405f977825f6c364",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107581",
+      "record_group_key": "equipment_data|107581",
+      "field_path": "equipment_name",
+      "jp": "桜花の月夜簪",
+      "source_sha256": "699f09c26e001754f4beb91702408f7d34c3a248c4a848471dedd825e295fc92",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107581
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1880ccb76a386203db9619d989fca7fc52e1a0f070721ee66be9dd1ad761a18f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107581",
+      "record_group_key": "equipment_data|107581",
+      "field_path": "description",
+      "jp": "夜に静謐に咲く桜の枝に降り注ぐ月\n光の力を封じ込めた簪。月の魔力と\n桜の生命力が相互に高めあい装備者\nに無限の生命力を与える。",
+      "source_sha256": "0c0d38c2f7f44fbf77bc2addf88320477c5eac94d50ddac3e37017877f280b90",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107581,
+        "equipment_name": "桜花の月夜簪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05a9693ad1b252d5c36b864bb09ad66dca65191815b6e2a9858197f7aa1eb5f5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107582",
+      "record_group_key": "equipment_data|107582",
+      "field_path": "equipment_name",
+      "jp": "パールココナッツの髪飾り",
+      "source_sha256": "9f8d8e2d495684043b2ab7dda67166ee1638a5d9943010dc35fd263a22cab11e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107582
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ef13627d973c6450403249fe336e17f8c120d9afa30e54afc35d19d25405662",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107582",
+      "record_group_key": "equipment_data|107582",
+      "field_path": "description",
+      "jp": "大海に抱かれた大真珠の輝きを放ち\n生命力を保ち続ける椰子の実を集め\n作られた髪飾り。実を守る殻の加護\nがあらゆる攻撃から装備者を守る。",
+      "source_sha256": "35440483e8de5e977e9cab18650d587eca50d9e85b851d4cc53654b240bac16c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107582,
+        "equipment_name": "パールココナッツの髪飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "317f759154adbc2b4c064d68d15290de825487ab043f3172f2738457cb36afff",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107583",
+      "record_group_key": "equipment_data|107583",
+      "field_path": "equipment_name",
+      "jp": "エメラルドゴシックバングル",
+      "source_sha256": "7c9846a5c98bbebb2afae1e3281fc74d039ba2ae91477df60be72a8894396ef0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107583
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "93e72f4203a4fcc5e3458bebbbdb6aa5bb3372403bf8ebd0089a2417c74d1371",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107583",
+      "record_group_key": "equipment_data|107583",
+      "field_path": "description",
+      "jp": "苛烈な戦場を強固な守りで支えた騎\n士の魂が宿る腕輪。目に見えない程\n細かく刻まれた不壊の魔紋があらゆ\nる攻撃から装備者を守る。",
+      "source_sha256": "5628c88b279ff8045ce77b71dfa38c64c63439beb67b495ed232a8fa4c4907bd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107583,
+        "equipment_name": "エメラルドゴシックバングル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f5f42fcfd39cc256c35e126b437dbf847d5db9d34dd4b8867baa182c710031c0",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107611",
+      "record_group_key": "equipment_data|107611",
+      "field_path": "equipment_name",
+      "jp": "仙桜の祝簪",
+      "source_sha256": "b37b05b919561ec3fbe3d9107f565994e28a5dc0cc843613c5b8b75ef068dd5c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107611
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7c30320dcfbfc2a8bec20f271074aae9a9d05651c4aad5f140262b9122b2f4a",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107611",
+      "record_group_key": "equipment_data|107611",
+      "field_path": "description",
+      "jp": "佳麗に咲き誇る枝垂れ桜に集う地脈\nの力ごと封じ込めた簪。揺れるたび\nに舞い踊る花弁が装備者に大自然の\n大いなる魔力の加護を与える。",
+      "source_sha256": "c48b5959d9877ea99079163cccecb290ca206be2dffb4b4bbcd64cac6d3a9827",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107611,
+        "equipment_name": "仙桜の祝簪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac30efabeb47c88bcf2e273c8e9386bd38b80660de46058b4d2ece1d0d9a4930",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107612",
+      "record_group_key": "equipment_data|107612",
+      "field_path": "equipment_name",
+      "jp": "オパールシェルの髪飾り",
+      "source_sha256": "c9fd1f109a04f086d6d2c1b495b2f06c10576cb30e035e45944b15b68dbfb547",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107612
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3568a88d13e2ed32ed8aa9ef26e92a8991db2fa8d2747d91990a8bd227b3476f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=107612",
+      "record_group_key": "equipment_data|107612",
+      "field_path": "description",
+      "jp": "ゆらめく輝きを纏った二枚貝を集め\n編み込んだ髪飾り。大海の魔力を蓄\nえた貝殻は装備者に尽きぬ魔力と共\nに強固な魔力障壁の加護を与える。",
+      "source_sha256": "5f4fe970538926ae277954403c82d47a5d93d73c90dd0a0ddefdf40f895d1c1d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 107612,
+        "equipment_name": "オパールシェルの髪飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

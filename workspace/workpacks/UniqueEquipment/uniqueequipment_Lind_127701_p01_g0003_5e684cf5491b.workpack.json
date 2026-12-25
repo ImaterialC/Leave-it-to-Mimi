@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Lind_127701_p01_g0003_5e684cf5491b",
+  "generation_id": "g0003",
+  "binding_sha256": "5e684cf5491b259d19b0576704068e1ecbbbacbb8352ad8506a90e610276d875",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 127701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "634610be1e2726ff699b45bd55465da6ae16f74e8c06379d3c4c2e8758aae544",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132771",
+      "record_group_key": "unique_equipment_data|equipment_id=132771",
+      "field_path": "equipment_name",
+      "jp": "ドラゴンメイドモップ",
+      "source_sha256": "e767aff99f816edfea574a22868b62a1abe5d0208c915df77378568d1813b3d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132771,
+        "unit_name_jp": "リンド",
+        "unit_name_en": "Lind"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "868876a935ccda80349f8e66e735727434a5cad42e5691f9595bff44a07f1f8e",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132771",
+      "record_group_key": "unique_equipment_data|equipment_id=132771",
+      "field_path": "description",
+      "jp": "リンド愛用のお掃除モップ。お菓子\nのベタつきに効果的。戦闘訓練中に\n初代を折ってしまい、気落ちし寝込\nんだ際に妹から二代目を贈られた。",
+      "source_sha256": "edd7c44c0499c1cddc27d9a1db282823ad67a2cbcd5109c3eb5c2e1268ae5923",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132771,
+        "equipment_name": "ドラゴンメイドモップ",
+        "unit_name_jp": "リンド",
+        "unit_name_en": "Lind"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

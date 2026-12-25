@@ -1,0 +1,349 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p31_g0003_93892a59fad6",
+  "generation_id": "g0003",
+  "binding_sha256": "93892a59fad6044496ea5c2905d3ed68a5db80ad0a5543d7cf94b4188721e8c9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "92dd49b150540cd1d6c448784ec3a643f667df2da574803ac52ac5a888a7535d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312203",
+      "record_group_key": "unit_enemy_data|312203",
+      "field_path": "comment",
+      "jp": "【物理】でっぷりとした眼光鋭い最恐雪ダルマ。\n狂気をその身に纏いながら聖夜の街中を縷々転々。\n年に一度の特別な夜がブラッククリスマスと化す。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、大きく\n　吹き飛ばす。さらに、自身のターゲットがブレ\n　イクしていない場合、物理防御力を中アップ、\n　魔法防御力を小アップ。このスキルの効果は\n　ダメージを無効化しても付与される。\n・敵全体にキャラの最大ＨＰに応じた物理割合ダ\n　メージを与える。自身のターゲットがブレイク\n　していない場合、追加でスタン状態を付与。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・残り時間が30秒を切ると、さらに攻撃が激し\n　く凶暴になる。\n・残り時間が20秒を切ると、プレゼント型爆弾\n　を取り出し、その後一定時間が経過で、敵全体\n　にキャラの最大ＨＰに応じた物理割合ダメージ\n　を与える。\n　さらに、ドミネイテッドスノーマンにも自身の\n　残りＨＰに応じた物理割合ダメージを与え、\n　ＴＰを特大ダウンさせる。\n・頭部のブレイク時、物理防御力と魔法防御力\n　が小ダウン。\n・胴部のブレイク時、物理防御力と魔法防御力\n　が小ダウン。",
+      "source_sha256": "805e028ce2afbfb647a6abb404f16f55039b6c01d3ad57c48b40574cf03ce489",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312203,
+        "unit_name": "ドミネイテッドスノーマン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "627799549ad525808c3c59976a41be921f510c4b6a793e4337c7c72c5632af8d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312204",
+      "record_group_key": "unit_enemy_data|312204",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】パーティー会場を大混乱の渦に落\nとす巨大雪ダルマ。もとは人々から愛された心優\nしきマスコット。みんなの声援が攻略のカギとなる。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、大きく\n　吹き飛ばす。さらに、自身のターゲットがブレ\n　イクしていない場合、物理防御力を中アップ、\n　魔法防御力を小アップ。\n・敵全体に魔法大ダメージを与え、凍結状態にす\n　る。\n　さらに、行動速度と物理防御力を大ダウンさせ\n　る。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・頭部のブレイク時、物理防御力と魔法防御力が\n　小ダウン。\n・胴部のブレイク時、物理防御力と魔法防御力が\n　小ダウン。\n・バトル中、ドミネイテッドスノーマン自身に付\n　与されている状態異常効果およびステータスダ\n　ウン効果の数に応じて、与えられるダメージの\n　量が大きく上昇する。",
+      "source_sha256": "0e51de20672f1ee3f512e316f42469071aefc461b4ff3e6d705be9b20b734893",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312204,
+        "unit_name": "ドミネイテッドスノーマン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff7cf670804f0c69c690456d56d0d1652043c16e0721d76220b317957e6085ae",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312205",
+      "record_group_key": "unit_enemy_data|312205",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】聖夜に浮かれる３人娘のシャドウ\nを召喚。それは巨大雪ダルマの作った虚像。\n自身の名誉のために、今こそ立ち上がれ乙女たち！\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、大きく\n　吹き飛ばす。さらに、自身のターゲットがブレ\n　イクしていない場合、物理防御力を中アップ、\n　魔法防御力を小アップ。\n・敵全体にキャラの最大ＨＰに応じた物理割合ダ\n　メージを与える。自身のターゲットがブレイク\n　していない場合、追加でスタン状態を付与。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・頭部のブレイク時、物理防御力と魔法防御力が\n　小ダウン。\n・胴部のブレイク時、物理防御力と魔法防御力が\n　小ダウン。",
+      "source_sha256": "a18d48181a18672d7ef518970c9787d57ee80a03c996ac0316007a7953a76f76",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312205,
+        "unit_name": "ドミネイテッドスノーマン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "197032f46f8a1a18c889e306bbb05c93413b0dc2e7b134e381c5b4e9523d0772",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312206",
+      "record_group_key": "unit_enemy_data|312206",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】すべての思いを轢殺せんと転がり\n続ける巨大雪ダルマ。すべての寂しき人々へ、爆\n炎の贈物を優しくプレゼントフォー・ユー♪\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、大きく\n　吹き飛ばす。さらに、自身のターゲットがブレ\n　イクしていない場合、物理防御力を中アップ、\n　魔法防御力を小アップ。\n・敵全体にキャラの最大ＨＰに応じた物理割合\n　ダメージを与える。自身のターゲットがブレ\n　イクしていない場合、追加でスタン状態を付\n　与。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・残り時間が30秒を切ると、さらに攻撃が激し\n　く凶暴になる。\n・残り時間が20秒を切ると、プレゼント型爆弾\n　を取り出し、その後一定時間が経過で、敵全\n　体にキャラの最大ＨＰに応じた物理割合ダメ\n　ージを与える。\n　さらに、ドミネイテッドスノーマンにも自身\n　の残りＨＰに応じた物理割合ダメージを与え、\n　ＴＰを特大ダウンさせる。\n・頭部のブレイク時、物理防御力と魔法防御力\n　が小ダウン。\n・胴部のブレイク時、物理防御力と魔法防御力\n　が小ダウン。",
+      "source_sha256": "115a88899f6102273e20c763e40b99b57c283727bf0786e11e9d83aef4626f09",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312206,
+        "unit_name": "ドミネイテッドスノーマン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95f8ce8c4a6b1f246cc61a2c4c5febdb95f4c78fb4629cf59600cb1fd9274ad9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312301",
+      "record_group_key": "unit_enemy_data|312301",
+      "field_path": "comment",
+      "jp": "【物理】オーマの漁師に古くから伝わる幻の巨魚。\n巨躯超速の突進は、全ての船を海の藻屑と化す。\nしかしその身はこの世のものと思えぬ絶品らしい。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与える。\n　さらにノックバックさせる。\n　このスキルの状態異常はダメージを無効化\n　しても付与される。\n　自身の物理攻撃力に応じて与えるダメージ\n　の割合が増加する。",
+      "source_sha256": "fefcf0709f62b0520800895ab76cf329d14a7502ffd73ae030c8b30ea8fca7db",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312301,
+        "unit_name": "グレートトゥンヌス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e459ea665cd15d859b0b319cf6d267d4a51a3e5e5188964b2b003c978af0639",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312302",
+      "record_group_key": "unit_enemy_data|312302",
+      "field_path": "comment",
+      "jp": "【物理】オーマの漁師に古くから伝わる幻の巨魚。\n巨躯超速の突進は、全ての船を海の藻屑と化す。\nしかしその身はこの世のものと思えぬ絶品らしい。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与える。\n　さらにノックバックさせる。\n　このスキルの状態異常はダメージを無効化\n　しても付与される。\n　自身の物理攻撃力に応じて与えるダメージ\n　の割合が増加する。\n・残り時間が35秒を切ると、さらに攻撃が激し\n　く凶暴になる。",
+      "source_sha256": "07ee86809598362c957230cec1300314b09d3077fd5a609595ad64fd1cfb117e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312302,
+        "unit_name": "グレートトゥンヌス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5c49363801508a4c5af7e8f4a4517b5c793f308841de2505f3c8aa8d4b879dd0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312304",
+      "record_group_key": "unit_enemy_data|312304",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】数多の漁師を波間に沈めた海の王。\n黄金に輝くヒレで大漁船の竜骨をも圧し折る。\nその様はさながら大海原の解体ショー\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与える。\n　さらにノックバックさせる。\n・前方範囲内の敵すべてに物理大ダメージを与え、\n　さらに後ろから２キャラに物理中ダメージを\n　与える。また、自身の物理攻撃力を小アップ\n　させる。",
+      "source_sha256": "abc7c8f566bec033c32e856636a90a52531b638b5fae11acaa56594ba6fb6d2a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312304,
+        "unit_name": "グレートトゥンヌス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d79900552159e7c6c6aea737e1d1df6db3947e25b5a851564481018a7f0c93f9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312305",
+      "record_group_key": "unit_enemy_data|312305",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】海を駆ける怪魚はさらに力を増す。\nひと泳ぎで自身を鼓舞するかのように大渦をおこ\nし大海を分かつ巨大な砲弾となって敵に激突する。\n\n・ユニオンバーストは、前から３キャラに\n　物理特大ダメージを与え\n　さらにノックバックさせる。\n・自身の物理攻撃力を大アップ、行動速度を\n　中アップ、ＴＰを小アップさせる。",
+      "source_sha256": "07b8212caee23790e357d02d7ef26f6fa840b2daba84a1efc6b06877a49c5c7d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312305,
+        "unit_name": "グレートトゥンヌス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9a79a953641ea2573d63d71f4dedbf9990916fc2f86ab1d65f2d1f00e400617",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312306",
+      "record_group_key": "unit_enemy_data|312306",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】幾度もその黒い巨体に銛を受けよ\nうとも、伝説の巨魚の猛進は止められない。\n永きにわたる海の漢たちとの勝負の決着の時。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与える。\n　さらにノックバックさせる。\n・自身の物理攻撃力を大アップ、行動速度を\n　中アップ、ＴＰを大アップさせる。\n・残り時間が35秒を切ると、さらに攻撃が激し\n　く凶暴になる。",
+      "source_sha256": "0e9375e07f6b0ad5a6801aa096e6755f00bf04fd04cf5bc3571727a7e08aad10",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312306,
+        "unit_name": "グレートトゥンヌス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "356feafe833901c3bb7613823b4fb4a87da91489d5a1e487e621766d9b480755",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312307",
+      "record_group_key": "unit_enemy_data|312307",
+      "field_path": "comment",
+      "jp": "【物理】オーマの漁師に古くから伝わる幻の巨魚。\n巨躯超速の突進は、全ての船を海の藻屑と化す。\nしかしその身はこの世のものと思えぬ絶品らしい。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から敵３体に物理割合ダメージ\n・与えたダメージに応じて自身に物理ダメージ\n・前から敵３体にスタン\n【スキル１】\n・自身に物理攻撃力アップ\n・自身に行動速度アップ\n・自身にＴＰ回復\n【スキル２】\n・前から敵３体に物理ダメージ\n【スキル３】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "cd94abe0beb2398e85db76188adfaeb16de70a7b8ef8e314a559494915ed3764",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312307,
+        "unit_name": "グレートトゥンヌス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8e33e8a5772e541ccad14cc018672b0e874c5654fd710c97fbe66786b12f689",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312400",
+      "record_group_key": "unit_enemy_data|312400",
+      "field_path": "comment",
+      "jp": "【物理】氷翼を広げ、冒険者を威嚇\nする大鷲。縄張りに踏み込んだ者\nを、容赦なく氷漬けにし子どもたち\nの贄とする。\n\n・ユニオンバーストは、前方小範囲\n　に物理大ダメージを与え、さらに\n　大きく吹き飛ばし、氷結状態に\n　する。",
+      "source_sha256": "1ab1d0932cd200159787821c41863e57909a7ffd9d0132289e3b01d296cc6aed",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312400,
+        "unit_name": "アイスグリフォン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "491922a8f9b684a5fb7c8405990dcee7dd51ca2150740a9c6541bbf56b129373",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312500",
+      "record_group_key": "unit_enemy_data|312500",
+      "field_path": "comment",
+      "jp": "【魔法】塔の魔力を蓄え雷撃として放電する怪鳥。\n雷雲と共に顕現し、天災の如き雷で敵を葬り去る。\n\n・敵全体に魔法大ダメージを与え、自分の魔法\n　攻撃力と、行動速度を小アップさせる。\n　物理攻撃をする敵にはさらに追加ダメージ。\n・前方範囲内の敵すべてに魔法中ダメージを与え\n　物理防御力と魔法防御力を中ダウンさせる。\n・物理攻撃力が最も高い敵１キャラに魔法大\n　ダメージを与え、長時間麻痺状態にする。\n　自分のＨＰが85％を切ると、魔法攻撃力が\n　最も高い敵にもこの攻撃を行う。",
+      "source_sha256": "38a4b2ad37a3fa9d015a0dac586e513e63bea3e8b9e72c96d31703e1251d6c08",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312500,
+        "unit_name": "マダムエレクトラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8127a0994302b2e6573075a44204a2e7026c552e64c131b382ba74fdbc91e09a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312501",
+      "record_group_key": "unit_enemy_data|312501",
+      "field_path": "comment",
+      "jp": "【魔法】魔力を蓄え雷撃として放電する怪鳥。\n雷雲と共に顕現し、天災の如き雷で敵を葬り去る。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・自身に魔法攻撃力アップ\n・自身に魔法防御力アップ",
+      "source_sha256": "4f90278c36f69d9ba999917fe330d3a8c7b34d8b8e72a8faf368ee109a67569d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312501,
+        "unit_name": "マダムエレクトラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76aadba57e4a694186719bacdf3288049ec4245759c3461eef24e4cb4511128a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312502",
+      "record_group_key": "unit_enemy_data|312502",
+      "field_path": "comment",
+      "jp": "【魔法】魔力を蓄え雷撃として放電する怪鳥。\n雷雲と共に顕現し、天災の如き雷で敵を葬り去る。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・自身にＴＰダウン上限\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・前から敵１体に麻痺（必中）\n・自身に魔法攻撃力アップ\n・自身に魔法防御力アップ\n【スキル１】\n・前から敵１体に魔法ダメージ\n・前から敵１体に麻痺（必中）\n・前から敵１体にＨＰ回復量ダウン（必中）",
+      "source_sha256": "1f49b85989b2c90fefb54e7321c3ded63019a5ac50ff3119d1f75d664f1ff4c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312502,
+        "unit_name": "マダムエレクトラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5090f9d61f7b015574e0879ae784bb878ca5aa7ce3f20be842c57effd6062cf",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312503",
+      "record_group_key": "unit_enemy_data|312503",
+      "field_path": "comment",
+      "jp": "【魔法】魔力を蓄え雷撃として放電する怪鳥。\n雷雲と共に顕現し、天災の如き雷で敵を葬り去る。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、自身にＴＰダウン50％カット\n　効果を付与する。\n・マダムエレクトラから受けるすべてのダメージ\n　で発生する、パーティキャラのＴＰ回復量を中\n　ダウンさせる。\n・ユニオンバーストは、自身の魔法攻撃力と魔法\n　防御力を小アップさせ、最も近い敵１キャラに\n　魔法特大ダメージを与え、麻痺状態を付与する。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・最も近い敵１キャラに魔法特大ダメージを与え、\n　麻痺状態を付与する。このスキルの状態異常は\n　ダメージを無効化しても付与される。",
+      "source_sha256": "4e69404a9549e5671e0142f37e4fa8ff859e644fd166403453030422cf431f6f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312503,
+        "unit_name": "マダムエレクトラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0bfa50ac42cf3901510de24ef45df2c4817f2954dabb26d8b52ce100d719a365",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312504",
+      "record_group_key": "unit_enemy_data|312504",
+      "field_path": "comment",
+      "jp": "【魔法】魔力を蓄え雷撃として放電する怪鳥。\n雷雲と共に顕現し、天災の如き雷で敵を葬り去る。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・前から敵１体に麻痺（必中）\n・自身に魔法攻撃力アップ\n・自身に魔法防御力アップ\n【スキル１】\n・前から敵１体に魔法ダメージ\n・前から敵１体に麻痺（必中）\n【スキル２】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "30b819a4ef8435da9fac4de86b7a516c2b1c4c9470d9ea1392c16d5c99751e78",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312504,
+        "unit_name": "マダムエレクトラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3583440ae5cc16f11f6d7acc2e1db366a0d7387a8640afa807637ed48d92e83b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=312505",
+      "record_group_key": "unit_enemy_data|312505",
+      "field_path": "comment",
+      "jp": "【魔法】魔力を蓄え雷撃として放電する怪鳥。\n雷雲と共に顕現し、天災の如き雷で敵を葬り去る。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・前から敵１体に麻痺（必中）\n・自身に魔法攻撃力アップ\n・自身に魔法防御力アップ\n【スキル１】\n・前から敵１体に魔法ダメージ\n・前から敵１体に麻痺（必中）\n【スキル２】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "4e3101b3cb1974925ceb1197468768e30b5a0036376b05a9645bba6fed7c6fb8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 312505,
+        "unit_name": "マダムエレクトラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

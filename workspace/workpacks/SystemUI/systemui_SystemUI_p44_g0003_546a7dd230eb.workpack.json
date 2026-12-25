@@ -1,0 +1,976 @@
+{
+  "schema_version": 4,
+  "workpack_id": "systemui_SystemUI_p44_g0003_546a7dd230eb",
+  "generation_id": "g0003",
+  "binding_sha256": "546a7dd230eb68738ecc1470b99c2c6514282d000a70250da3654e8502c95971",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "SystemUI",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "99dc620fe5100c5bca36ba1f843eba593a9a9802bd45d34be64f5bd7f04dae9b",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=419",
+      "record_group_key": "login_bonus_message_data|419",
+      "field_path": "message",
+      "jp": "お勉強は大切ですよ！\nキャルちゃんも一緒に\nがんばりましょう！",
+      "source_sha256": "aee1a6556c499595b59065920829d894761ad76834f0690008bcca2cfb8913dd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 419,
+        "character_name": "ペコリーヌ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f68986b2433b0e2c7ef05e0d6ce723610f04799d4de7bd38019ed3d516e1b89",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=420",
+      "record_group_key": "login_bonus_message_data|420",
+      "field_path": "message",
+      "jp": "え～～～～！？",
+      "source_sha256": "4cbd073339071400128e171eed46f293fe4c529ab6ab4a1393b013b39a75306a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 420,
+        "character_name": "キャル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a47a38f758060a37bf46338968732eeb50af454ff2e82fa0fc363a4554f27aa",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=421",
+      "record_group_key": "login_bonus_message_data|421",
+      "field_path": "message",
+      "jp": "3.5周年まであと７日〜♪\nふふ～ん♪\nふんふふ～ん♪",
+      "source_sha256": "406915234f9d7f947196213db7e34b49212264fb18bf622960a574e12bca485a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 421,
+        "character_name": "キャル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c182485370e7e73b51df3719fcfd73ce0b450552d2a15f0ffe6ac724dd5351fa",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=422",
+      "record_group_key": "login_bonus_message_data|422",
+      "field_path": "message",
+      "jp": "…\nねぇコッコロさん\nキャル、どうしちゃったの？",
+      "source_sha256": "644a3096b707e61232ab2252bb9956896ac331aa8c05e5e8b21f45ef15ac4d5e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 422,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9580e32050f83ee2337d7f41632e43203235b3c9be59b52b0f5ed367070e6d55",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=423",
+      "record_group_key": "login_bonus_message_data|423",
+      "field_path": "message",
+      "jp": "とてもご機嫌そうに\n鼻歌を歌ってらっしゃいますね\n耳も尻尾もリズミカルに\n揺れて…ノリノリでございます",
+      "source_sha256": "49a7a8e66b18c35ab240925bf4123ad3a7cfaf8ad039c5b5d2007c06771fb9d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 423,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1883881a9f242352ce20c23a65abe2db2ada92295cde04bf122ea42ea25c90fd",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=424",
+      "record_group_key": "login_bonus_message_data|424",
+      "field_path": "message",
+      "jp": "あれはですね！\nカルミナのみなさんの\nサマーライブのチケットが\n手に入ったからなんですよ♪",
+      "source_sha256": "f3ccb0d2ee5b3fddd1065da52ba0524ad61985ed2bd82f016e31f0ebce8deef5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 424,
+        "character_name": "ペコリーヌ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "42e41f47d45aa37f59e475540346daf8122eb908fd724e2d49c2ef2514b71ee6",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=425",
+      "record_group_key": "login_bonus_message_data|425",
+      "field_path": "message",
+      "jp": "ええっ！？\nあのライブのチケットって確か\n入手困難だったんじゃ…",
+      "source_sha256": "e6486e5e6d7d7a13b1aa409e463212041af9cd462d86d89a94db6ffe6982e9ee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 425,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98da309a1c3e57e86f196d6ce952f9700e9a1b1394bf0151cd6d9da36ac18015",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=426",
+      "record_group_key": "login_bonus_message_data|426",
+      "field_path": "message",
+      "jp": "ふふふふ～ん♪\nしゃいにんぐふゅ～ちゃ～♪",
+      "source_sha256": "5d0ceeb7ad2e062c1abe2b71c8e20214c5e5b25cd625318e7d4489f6c4b3c3b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 426,
+        "character_name": "キャル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "478c7c48fc67381d126ab8a64f00fadebdcaabb41af0aa6458e348592c862ed9",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=427",
+      "record_group_key": "login_bonus_message_data|427",
+      "field_path": "message",
+      "jp": "なるほど…\nキャルさまがあのように\nなってしまうのも頷けますね",
+      "source_sha256": "4a5f7dd0e6fd524d026c9ae0c9893b71d2562dbe627704303251d4e454b81f86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 427,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57c654a3467d90489256fb7fa9d123125e98639b31f7088cffb5d2338fee090c",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=428",
+      "record_group_key": "login_bonus_message_data|428",
+      "field_path": "message",
+      "jp": "…カルミナの\n『Shining Future』\nの中に、シャイニングフューチャー\nって歌詞はなかったはずだけど…",
+      "source_sha256": "f1fb9eb5be60033287fcefb0d9e240e6196b51504420129614902c0645bf3101",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 428,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3d170a9eb5b9bc29ca3d24eddebd52fcc6be49be0bf0164254767167ad99668",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=429",
+      "record_group_key": "login_bonus_message_data|429",
+      "field_path": "message",
+      "jp": "ふんふ…はっ！？\nあっ、あんたたち！\nなに人の鼻歌を\n勝手に聞いてるのよ！？",
+      "source_sha256": "5d676e567a68b7734974b2c85ad720755f698034cd8490b4ce2cdb108eb89b99",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 429,
+        "character_name": "キャル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5dacbac09fbe440e3905c6f8dd2298d3f9921101ae499d5404ef7a103f1b32f9",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=430",
+      "record_group_key": "login_bonus_message_data|430",
+      "field_path": "message",
+      "jp": "こっ、これは別に\nカルミナの曲じゃなくて…\nあたしのオリジナルソングよ！\n聞いたらお金取るわよっ！？",
+      "source_sha256": "6ec31f8e144a1c7e69214508dccb08102496df53f4e96ee7e4c2464b67c9338b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 430,
+        "character_name": "キャル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a2cbcce404db220500f8f83d41f5dc8af5930e11c3098551a32205182bdfd18f",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=431",
+      "record_group_key": "login_bonus_message_data|431",
+      "field_path": "message",
+      "jp": "えへへ、キャルちゃん\nカルミナのサマーライブ\n思いっきり楽しみましょうね☆",
+      "source_sha256": "07fb293e42bbb0b25a05fdc2068cf773a3c06dbf72e7490e8bb5f4dccd0dcd36",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 431,
+        "character_name": "ペコリーヌ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cce222d151735e4bb3bcccaa67434d4b021c466f3620996152b491c38b6aba22",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=432",
+      "record_group_key": "login_bonus_message_data|432",
+      "field_path": "message",
+      "jp": "も～っ！\n生暖かい目で見るな～～！\nぶっ殺すわよ～～～！",
+      "source_sha256": "368f2d9e55ef96d2badb3716b6324629381ae5eb1e4287d1c8ab5237c63d68e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 432,
+        "character_name": "キャル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "44e28655acaf9da76ffdca047dbd47f9635fb45c43bf89ca04c8452f075fad55",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=433",
+      "record_group_key": "login_bonus_message_data|433",
+      "field_path": "message",
+      "jp": "3.5周年まであと６日\n３人も言ってたけど\nあっという間だったわね",
+      "source_sha256": "140f4353316f487e3f0ab356800f5ace325618d146b30f2adb1aa552b9fe4161",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 433,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab1dd0eae303543cc35d9ffd8023325b17dad7b3759cc889f69af108351dbc95",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=434",
+      "record_group_key": "login_bonus_message_data|434",
+      "field_path": "message",
+      "jp": "…えっ？\n生放送の意気込み！？\n突然なに！？",
+      "source_sha256": "17ddd98161eb1bec2b5478a7a33fd54a3185a8daaeaf8b1a16e1ee294d2cb376",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 434,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "992074220401c7e5c9c85fb06b419b1cf0f8d06282bc99e808abffff266b4fe4",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=435",
+      "record_group_key": "login_bonus_message_data|435",
+      "field_path": "message",
+      "jp": "ええと…\nとにかく失敗しないように\n台本たくさん読んで…\nそれから…",
+      "source_sha256": "f1f56ab6fb13c6c51b79b937d05f701f05d01b7114f61c4506066541c3ddcac5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 435,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc3233eec3c2e584aeedf5e1ac57e4fbb29efbcde5e939a5e9082181c0cd5356",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=436",
+      "record_group_key": "login_bonus_message_data|436",
+      "field_path": "message",
+      "jp": "えっ！？\nトラブルがあったら\nどうするのかって！？\nそ、それは…！",
+      "source_sha256": "44dfb2045746c4b3bf3ba6bdff53330f17b9deffb4901d475fa7b1ce89c0afb3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 436,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "127400ba9b9f5bdf05cdb3d8a99caa059ed0e208da2254a80842a93ea9bb192e",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=437",
+      "record_group_key": "login_bonus_message_data|437",
+      "field_path": "message",
+      "jp": "とにかく落ち着いて\nスタッフさんの指示を聞いて…",
+      "source_sha256": "58286f19ecee5da9ef8efb567c227a8475aab78dcc028eb740b8a01e6c34d164",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 437,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "07d12412835ec438ad5986a76ad37c1d9a2d2949b4ef959b46de293578e1d3ba",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=438",
+      "record_group_key": "login_bonus_message_data|438",
+      "field_path": "message",
+      "jp": "それから、それから…！\nぅ、ぅぅっ…！",
+      "source_sha256": "c0866d2902eadb63bc82a659ad9714b7b04ccbb0d2312426d2e24ca3e6a0e2ff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 438,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ce9989c796d37ff99a759128f4aad9f0cff1edf734e8421cc978850c00865be",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=439",
+      "record_group_key": "login_bonus_message_data|439",
+      "field_path": "message",
+      "jp": "―びえぇぇ～んっ！！！",
+      "source_sha256": "6fd1cdc003809d6a9aa8c7582d6c376950632ee8c405bfd0c237a256ceeb3ce9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 439,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "01ebdcaa379007bc61a7cb458b13d28e828676b66205b6d75e12f2aa6875fad3",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=440",
+      "record_group_key": "login_bonus_message_data|440",
+      "field_path": "message",
+      "jp": "どうされましたか、シェフィさま",
+      "source_sha256": "c05535620d0eb108332df14fcdde589e1e501075bede3af1f88a01c93674439e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 440,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "78004162891957b3ec19c929a48760a41bcd3e5d085ab1a62f9528d4ffdf7c93",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=441",
+      "record_group_key": "login_bonus_message_data|441",
+      "field_path": "message",
+      "jp": "ううっ…ひっく…\nママッ…！",
+      "source_sha256": "95471e8f3f598dc5fd18935a74d76a3ac68542ac972fe7aba724ab079b299f13",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 441,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e5d71a18c0b126642ddbb467cc665313d3a0f41149ef629efffdffb9b72d2bd",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=442",
+      "record_group_key": "login_bonus_message_data|442",
+      "field_path": "message",
+      "jp": "よしよし、緊張されてるのですね\nママが傍におりますよ\n主さま、少々お待ちくださいませ",
+      "source_sha256": "f9be51daaaf62374ca95cdc38a892c8d3aa85ce23776a4183476d0d53f1ac6f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 442,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c60709372427fd9c2ce58957f6ff899cce5a42fed9fe8de672e455783f48003",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=443",
+      "record_group_key": "login_bonus_message_data|443",
+      "field_path": "message",
+      "jp": "…ふぅ\nシェフィさま\n生放送への意気込み\nお話しできそうですか？",
+      "source_sha256": "79c415059061a7b915f6fac645df2e018a60492524272cb6ed4d322587185d74",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 443,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "145f21fd774f7f11dc7ab239f8aa6c209ef5a1eab4e14fe3d74d75fbd7e804db",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=444",
+      "record_group_key": "login_bonus_message_data|444",
+      "field_path": "message",
+      "jp": "…ううっ\n恥ずかしすぎて\nもう生放送出られない…",
+      "source_sha256": "0990e161e54bc7b5f83413b61f788cd8332b1758019d2c195c14b0910a9c200e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 444,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87f576f754bf8841389f3c4e01c1c8f6f30c3cf40997c46bef1d06d54dabe1c7",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=445",
+      "record_group_key": "login_bonus_message_data|445",
+      "field_path": "message",
+      "jp": "主さま\n3.5周年まであと５日\nでございます",
+      "source_sha256": "653713fd639473561a0306069213e657eff4049eb6a4335b1e367458789cc8a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 445,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae9861ac824bd41b05bb3134b1cd2a5ce2630e211305ad9c06129bd1986aa78c",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=446",
+      "record_group_key": "login_bonus_message_data|446",
+      "field_path": "message",
+      "jp": "ですがその前に\n生放送がありますね",
+      "source_sha256": "d8b56af00dc232eb4b7d81e6155bbaa4d926ac304888dca5a1ecd9f91979ebee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 446,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62af22921a4863503f671e64ac1fed5db0721918360cc47f79cf7acaf7a7240f",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=447",
+      "record_group_key": "login_bonus_message_data|447",
+      "field_path": "message",
+      "jp": "…生放送に向けた\n意気込みでございますか？",
+      "source_sha256": "b9a40cf4430fac46d1a00b8345b8faedbbf958a372a206414aa6bd4bdf835256",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 447,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3feb7972513f9c3cf437e131aea59bca65667fc79ea3c892e8a64f02180f6145",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=448",
+      "record_group_key": "login_bonus_message_data|448",
+      "field_path": "message",
+      "jp": "もちろんわたくしは\n主さまのために\n全身全霊を込めて\n楽しい時間をご提供いたします",
+      "source_sha256": "882914ce7347c49433d3d952fa06c0680d6047514ffc592bdc0bd089153d9f3a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 448,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "349ee8c437add862e72064d8a47b3c832129aaf941798995f47dc1d5f54a543a",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=449",
+      "record_group_key": "login_bonus_message_data|449",
+      "field_path": "message",
+      "jp": "…と、意気込んでみましたが\nうまくできるか少し不安です\n声が小さくなったり\n間違えてしまったらどうしようと…",
+      "source_sha256": "fc11d84f0d8a161b796be67a2565ee744231b1b5c162a979558d6bfc8bbaded4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 449,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3f982ebbc449c8d9c8e8452a653543c0ad127f796d27bab34ade7fe74442cb5",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=450",
+      "record_group_key": "login_bonus_message_data|450",
+      "field_path": "message",
+      "jp": "ですがわたくしは\n一人ではありません\n【美食殿】のみなさまが\nおります",
+      "source_sha256": "672017caa6bd7292f712fdd847e93be22be670fe93537237ef09835db1355589",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 450,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b254a168f06da5d3b148c044ec510a9c0e45884d4a958021cb6a392e1d70bbba",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=451",
+      "record_group_key": "login_bonus_message_data|451",
+      "field_path": "message",
+      "jp": "どんな困難も\nみなさまと一緒なら\n乗り越えられると\nわたくし、確信しております",
+      "source_sha256": "8f1f0edf11ab2fac59736674f2595fe8145a17c27f30cd5406e0b34da958a281",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 451,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5e5e8dc506b39edde1cc8279923d258efc8e2dc9a28099fbbc0db62b2b49cac",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=452",
+      "record_group_key": "login_bonus_message_data|452",
+      "field_path": "message",
+      "jp": "それに今回はシェフィさまも\nご参加されるわけですし\nママとしてお手本に\nならねばなりませんね",
+      "source_sha256": "c593223bb3a3644dc596ea857fce7af1cde8cee6e0bf6b95029d8d5a1575979e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 452,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5841643fd9920ee956e1675d0a3413a62356fb82dde45ae1e29cb5d6f86ca83b",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=453",
+      "record_group_key": "login_bonus_message_data|453",
+      "field_path": "message",
+      "jp": "主さま。3.5周年も\n食卓を囲んでいる時のような\n楽しい思い出を\n一緒に作りましょうね",
+      "source_sha256": "786d257a2787b38d92a7f7ae21c66a990cb040b5e7cc3b67f45531c07a631eee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 453,
+        "character_name": "コッコロ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be0cc44353fc54ffe75a2333d7c7ca2b4eaaf0d732234a2e7c897123cb981e8b",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=454",
+      "record_group_key": "login_bonus_message_data|454",
+      "field_path": "message",
+      "jp": "3.5周年まであと４日！\nやばいですね☆",
+      "source_sha256": "8876a6a441c5e3abf85ea8e95cdb41ea401c324daccf0aaf39cbd1bd75b6632c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 454,
+        "character_name": "ペコリーヌ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9b68a3d81436a88ebc9dd2bbd7a5f41ac0198996cd3c9ed0286a1a59d4f735b",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=455",
+      "record_group_key": "login_bonus_message_data|455",
+      "field_path": "message",
+      "jp": "はいはい、やばいわね\nというかもうすぐ生放送だけど\nあんた準備はできてるの？",
+      "source_sha256": "7995ddea2bee732093090116380152e11390f50533001dba8c0a9583e1e4608f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 455,
+        "character_name": "キャル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0385a937992b2834f8e40cda03dc42d3531d6b19a8c6c744318208fd95ca06a8",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=456",
+      "record_group_key": "login_bonus_message_data|456",
+      "field_path": "message",
+      "jp": "ばっちりオイッスー☆　ですよ！\n『王家の装備』も全開です！",
+      "source_sha256": "73206be4979d4229396c97d4aeb1a1b753299e6f2dcaec1149326a4c288316ee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 456,
+        "character_name": "ペコリーヌ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "553fc0e7eb380d5afb1f57be60b02ff3e6472d3162be333913f17d59a0b34a31",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=457",
+      "record_group_key": "login_bonus_message_data|457",
+      "field_path": "message",
+      "jp": "あとは前回を超える\n最高のオイッスー☆　を\nお届けできるように\n練習あるのみですかね！",
+      "source_sha256": "70dce5b6ce5660da868bb56f629c4f1ae05f7b834873a76d30ecdf0b4c7b78f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 457,
+        "character_name": "ペコリーヌ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0300e56550ebea9f5819b813bef0d12f592224cd1ae127a3531d1fea2a2c6db1",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=458",
+      "record_group_key": "login_bonus_message_data|458",
+      "field_path": "message",
+      "jp": "キャルちゃんは\nどうなんですか？\nオイッスー☆　を\n毎日ちゃんと練習してますか？",
+      "source_sha256": "b85a7d2463cd6b1b511e4f60eb140ef5119bf392d8e64a1f807772c7c11d2f95",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 458,
+        "character_name": "ペコリーヌ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c62077d840b64fe8a0dc32465f79cb1d7fa13df755d43cad4098b5c458b2849",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=459",
+      "record_group_key": "login_bonus_message_data|459",
+      "field_path": "message",
+      "jp": "はぁ！？　なんであたしまで\nその変なあいさつを練習しないと\nいけないのよ！",
+      "source_sha256": "319a01ea016b9b48cf5d9e377b5a9554f85410bce1d14e9fbacbda8f3e1eb215",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 459,
+        "character_name": "キャル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e36ac75b0b9487d1c9afc04ff274d947c2e1121e243127d751a99d4c2dfab78",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=460",
+      "record_group_key": "login_bonus_message_data|460",
+      "field_path": "message",
+      "jp": "もしかしてやってないんですか？\nダメですよキャルちゃん！\nシェフィちゃんだってちゃんと\n毎日練習してるのに！",
+      "source_sha256": "0fe1b0f8983a76b21ed9dc4325fc0697ec1e28bac5285995c020b0d9d9b8e3bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 460,
+        "character_name": "ペコリーヌ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f322fe8be05c990ee39fa1ea2979f78131d0223cbf6e9e6bb5f2d222f5e641e4",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=461",
+      "record_group_key": "login_bonus_message_data|461",
+      "field_path": "message",
+      "jp": "こうなったらわたしがキャルちゃん\nにオイッスー☆　の『オ』から\nしっかり教えてあげないと！",
+      "source_sha256": "e2b0233d4e5097d9b01a954d8f14ed23278f69e68915738dc88b43823c2c75f9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 461,
+        "character_name": "ペコリーヌ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc9c20f3e4482878041315f63aff53daed56cc4d6de05080bf4d7890020a3a04",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=462",
+      "record_group_key": "login_bonus_message_data|462",
+      "field_path": "message",
+      "jp": "オイッスー☆　の『オ』は\n口を大きく開いて〜\nドラゴンの骨つき肉に\nかぶりつく直前をイメージして〜",
+      "source_sha256": "8612ffa6d8c1dafdf695d6413effb490e2c41442ee2afec68b2812e9a4f15fa0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 462,
+        "character_name": "ペコリーヌ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e895fecdf3330e1b891f98038d4af7daafa95c93e6227e1881b4cc2b7baf690",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=463",
+      "record_group_key": "login_bonus_message_data|463",
+      "field_path": "message",
+      "jp": "だからあたしはやるなんて一言も…",
+      "source_sha256": "795765c06d7e3aedd02738ea8ef02eac4032862bf0ff396d96eb11de62ed7fe7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 463,
+        "character_name": "キャル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b72d2c9e25a1d0b465012bea3f21a36bafc9713a7ddf4ae8113c83801ade9c3e",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=465",
+      "record_group_key": "login_bonus_message_data|465",
+      "field_path": "message",
+      "jp": "聞きなさいっての！！",
+      "source_sha256": "92d117ace8f6b4b781ec53f71083a370a642d8d6718d571344b37ba464adda90",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 465,
+        "character_name": "キャル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ba5750b1cf8ab426703a5dac8b87e947fbb784677b5b8591a8cf0e6fddb7c551",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=466",
+      "record_group_key": "login_bonus_message_data|466",
+      "field_path": "message",
+      "jp": "3.5周年まであと３日…\nそして生放送は、明日…",
+      "source_sha256": "a3079d79beeb16014f5d0dbd8132109ebfd237ecf42826edc4e6e2c7f3a35324",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 466,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b531b34e30ddab44a47a8bc4e74788cee2edde1c1292e3fdf4d8fdaa91ee553",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=467",
+      "record_group_key": "login_bonus_message_data|467",
+      "field_path": "message",
+      "jp": "もっと台本を\n読み込んでおかないと…\nあと発声練習も…",
+      "source_sha256": "3962d24c1dfaaff34e5e7a2b85f1da9e6136fc30fdd8ad3e98f51ae2ff5045a5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 467,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ae4adacd0dce9c7e3ebcca927d305a9a6e93c2f5a34f72d3964cbd3c39f3b76",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=468",
+      "record_group_key": "login_bonus_message_data|468",
+      "field_path": "message",
+      "jp": "おいっす！\n…こうじゃなかったわね\nええと確か…",
+      "source_sha256": "8b5e693033b5159dabb2f8fded82d494b76e3542c5b90e043dd4769286c95faf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 468,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22bb9885aab6e7644abc1ea04c7946db20a3f8bb25b0605196c08a6ee7f4ecac",
+      "source_table": "login_bonus_message_data",
+      "record_key": "id=469",
+      "record_group_key": "login_bonus_message_data|469",
+      "field_path": "message",
+      "jp": "うう…あんなに練習したのに\nこれじゃみんなに迷惑かけちゃう…",
+      "source_sha256": "aed49d5337b014aab848febae2ff71f1c4576c2ecbe499741cca347e1ecc6123",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 469,
+        "character_name": "シェフィ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Yukari_(Camp)_122201_p01_g0003_6e2be6465749",
+  "generation_id": "g0003",
+  "binding_sha256": "6e2be6465749d9a451ec459c0bccc070dab9a414593b7ad30d2eed033e9fdce2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 122201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "989bd1f312c1828a3266b51eee52b349c0aa62024526096d158dae66698717ef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1222001",
+      "record_group_key": "skill_data|skill_id=1222001",
+      "field_path": "name",
+      "jp": "キャンピングライムライト",
+      "source_sha256": "3085718b5d7919c118280c385d7499658e06db1f1fbb7dc574115f2f5638f147",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1222001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユカリ（キャンプ）",
+        "unit_name_en": "Yukari (Camp)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "10157e501c94df57ce566029728e33107ced1db59d8cce34fb1e41e85a516262",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1222001",
+      "record_group_key": "skill_data|skill_id=1222001",
+      "field_path": "description",
+      "jp": "目の前の敵に物理特大ダメージを与える。このスキルのクリティカルダメージは３倍になる。【至福のひと時】が３個以上の場合、さらに味方全体の物理攻撃力を小アップ、物理クリティカルを大アップさせる。【至福のひと時】の数に応じて、クリティカルダメージと物理攻撃力と物理クリティカルのアップ量が増加する。",
+      "source_sha256": "307e3cf64b8ca945a667621defa072863756e2a0cc8e02325d83d35f5e354eee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1222001,
+        "name": "キャンピングライムライト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ（キャンプ）",
+        "unit_name_en": "Yukari (Camp)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa62f0b99c6ed916c6c39275d41fdd91dbf62bf749f0a4e4b943311464cf5903",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1222002",
+      "record_group_key": "skill_data|skill_id=1222002",
+      "field_path": "name",
+      "jp": "ラスティネイル",
+      "source_sha256": "f09699eccd74685b87e89bc9bd0df7138c02385a821272ab293f4f255afac569",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1222002,
+        "skill_type": 0,
+        "skill_cast_time": 0.85,
+        "unit_name_jp": "ユカリ（キャンプ）",
+        "unit_name_en": "Yukari (Camp)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e7477e455bcec13255bedb07e340161e6bed1176eed9041dce74fd2551d6f756",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1222002",
+      "record_group_key": "skill_data|skill_id=1222002",
+      "field_path": "description",
+      "jp": "前方範囲内のランダムな敵に物理小ダメージを与える。【至福のひと時】が３個以上の場合、ダメージが増加し、クリティカルダメージは３倍になり、【至福のひと時】の数に応じてクリティカルダメージが増加する。",
+      "source_sha256": "4830d384ab4244d490b04675b45c8a3af2cb5cfb6b714625b302f187915bc593",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1222002,
+        "name": "ラスティネイル",
+        "skill_type": 0,
+        "skill_cast_time": 0.85,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ（キャンプ）",
+        "unit_name_en": "Yukari (Camp)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8653d7f5a73a3481b25aed71b788527b9a3b0d5137f1db0a2d32a14b6236cada",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1222003",
+      "record_group_key": "skill_data|skill_id=1222003",
+      "field_path": "name",
+      "jp": "グリルパラダイス",
+      "source_sha256": "eb54c95820da2596dac0877e678df1ef5c112d86c74576b74dcef5575e10a51e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1222003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ユカリ（キャンプ）",
+        "unit_name_en": "Yukari (Camp)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8262f8da26d0356baeaa5a8d5cc570a3fb3e8345f1cdceebf6171250efd94a56",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1222003",
+      "record_group_key": "skill_data|skill_id=1222003",
+      "field_path": "description",
+      "jp": "自分に【至福のひと時】（上限７）を１個付与し、ＴＰを中回復、物理攻撃力を中アップする。自分以外のＴＰが低い味方２キャラのＴＰを中回復させ、【至福のひと時】が３以上の場合、代わりに自分以外のＴＰが低い味方３キャラのＴＰを中回復させ、物理攻撃力を中アップする。",
+      "source_sha256": "9ade2981d8e9748572d57892eccfb1c46a91abc89bd68f8b0c4ecd40e8c88406",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1222003,
+        "name": "グリルパラダイス",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ（キャンプ）",
+        "unit_name_en": "Yukari (Camp)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca3e8fdb5799f9ef42a2ba42396ff6624232fa997e3c6137e5f0db66894ac444",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1222012",
+      "record_group_key": "skill_data|skill_id=1222012",
+      "field_path": "name",
+      "jp": "ラスティネイル+",
+      "source_sha256": "b54f0a2a8940972db4e758a523711e7a5c9aad608ee042d025bf4be5d9b8067c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1222012,
+        "skill_type": 0,
+        "skill_cast_time": 0.85,
+        "unit_name_jp": "ユカリ（キャンプ）",
+        "unit_name_en": "Yukari (Camp)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e7a8888f4e3514be78950459d7532d17d64d0a519e6260117a03fb373fdef6e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1222012",
+      "record_group_key": "skill_data|skill_id=1222012",
+      "field_path": "description",
+      "jp": "前方範囲内のランダムな敵に物理中ダメージを与える。【至福のひと時】が３個以上の場合、ダメージが増加し、クリティカルダメージは３倍になり、【至福のひと時】の数に応じてクリティカルダメージが増加する。【至福のひと時】が６個以上の場合、さらに追加で前方範囲内のランダムな敵にクリティカルダメージが４倍になる物理大ダメージを与える。",
+      "source_sha256": "40f4fdafa51ecb6788b5ba09c6e4099bf60e48ab76a5d29a6de1a30aa4609cd9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1222012,
+        "name": "ラスティネイル+",
+        "skill_type": 0,
+        "skill_cast_time": 0.85,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ（キャンプ）",
+        "unit_name_en": "Yukari (Camp)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "28b6c64969d35c166b5b9ba29b7c3421163cc745697aa83cc30cc2f086320844",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1222501",
+      "record_group_key": "skill_data|skill_id=1222501",
+      "field_path": "name",
+      "jp": "ブルームーン",
+      "source_sha256": "2b9a2c9daf1050a69bbd138b88f9db90cd229db313698e74714702c641919627",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1222501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユカリ（キャンプ）",
+        "unit_name_en": "Yukari (Camp)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3bd9ffec3c4971342327ba63becdba53ccc2b5e2c7ddcc36d06eec355a27546",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1222511",
+      "record_group_key": "skill_data|skill_id=1222511",
+      "field_path": "name",
+      "jp": "ブルームーン+",
+      "source_sha256": "8a6be806643ea10b66628a533fb82626eac6c9f047a4485f09d381d9cdf16c3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1222511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ユカリ（キャンプ）",
+        "unit_name_en": "Yukari (Camp)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

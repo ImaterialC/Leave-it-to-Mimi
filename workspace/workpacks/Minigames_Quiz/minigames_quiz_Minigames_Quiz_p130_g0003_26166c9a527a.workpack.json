@@ -1,0 +1,934 @@
+{
+  "schema_version": 4,
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p130_g0003_26166c9a527a",
+  "generation_id": "g0003",
+  "binding_sha256": "26166c9a527a12b514c05f554b3ceb3009e619ceb567d1a4d9d01dee29d42e4e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Minigames_Quiz",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "69acd61ae90daa68136e0caaf742ff2c04d2ccc0c3e1e8a2c074f4592e60f797",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3630005",
+      "record_group_key": "asm_data|3630005",
+      "field_path": "detail",
+      "jp": "大相撲の決まり手の中で、漢数字が含まれるものをすべて選べ",
+      "source_sha256": "02ed53a5ea8e8bbf4d53faff25053d7d3f99f6601701f34e3719883f8622ba73",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ec8d58ff8a99d79001b8163f8b42b61bc7711fbe32096984015a35da7cc77da",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630005",
+      "record_group_key": "asm_many_answers_data|3630005",
+      "field_path": "choice_1",
+      "jp": "一本背負い",
+      "source_sha256": "bd530c3ab815d898c293913d3f74940b82ab3213a1cdc8f856a0f58fbb731c9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3f0909e60e596d6d482a7c90aab595252a292c8e59ccb8194b2fb20de47c1c1",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630005",
+      "record_group_key": "asm_many_answers_data|3630005",
+      "field_path": "choice_2",
+      "jp": "二本背負い",
+      "source_sha256": "b92fca58dc3e756c9d2cb6b9c670c41ec7d5989916d583760cd3d6943c697257",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c4538f92c396609781d6562f4d0c2c4516c9729b25308c150f36a5bd8760373",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630005",
+      "record_group_key": "asm_many_answers_data|3630005",
+      "field_path": "choice_3",
+      "jp": "一丁投げ",
+      "source_sha256": "91f9777f964f595904aeaba33b9bcbbbc777eef7a0d38055ba8d174c532a6682",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "851a0c779b9dc07ffd72d0d0dec7dcf29f1a394ea99526599eb919724217c143",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630005",
+      "record_group_key": "asm_many_answers_data|3630005",
+      "field_path": "choice_4",
+      "jp": "二丁投げ",
+      "source_sha256": "5b859f7b29526fbd038f4d691301cb9518ed9586a96378c5cf701b2d68fcc50c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa4b523e68d9a32f1e1c64cb4e54cc2a4a9bf11ead11b06bb70ec5c1a34b1925",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3630006",
+      "record_group_key": "asm_data|3630006",
+      "field_path": "detail",
+      "jp": "柔道の5対5の団体戦で、出場順ごとの名称に含まれるものをすべて選べ",
+      "source_sha256": "dce557523f34c7392a21cf2a3435145bec9a7975a2f5aaa0738580429fd2959b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62b645ed912bb453aa585c50c7061823931b5b474f566c268ea6b3e0c72258e0",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630006",
+      "record_group_key": "asm_many_answers_data|3630006",
+      "field_path": "choice_1",
+      "jp": "大将",
+      "source_sha256": "0c8b0a3f56f82a251f60227bffb4b901fcf5ebda3233433a5c04483cd63b4f7f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a13bda93c0b3bfe7d4a4717cf5e2bfcd3ce9710c826327dda2c5acc51bb2aaa2",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630006",
+      "record_group_key": "asm_many_answers_data|3630006",
+      "field_path": "choice_2",
+      "jp": "副将",
+      "source_sha256": "a3929aeb2c0c8baaf42f223d9eb340fb8111f70552ddea4146cc5c4ae5c334d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f85f7c944416e875d253c1bfeb465027f6bcb9869574b4b0aa54c294ebbc93b4",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630006",
+      "record_group_key": "asm_many_answers_data|3630006",
+      "field_path": "choice_3",
+      "jp": "准将",
+      "source_sha256": "928f7d5fd6a5b7e69040731e8ee4a121c21e918599b4946c9aee20898679d2ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80c788b2d35d2ab9697ee04dbb5c28a825f74b6a821d4bce5dd24a61773187aa",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630006",
+      "record_group_key": "asm_many_answers_data|3630006",
+      "field_path": "choice_4",
+      "jp": "将軍",
+      "source_sha256": "161c9d0bff0168595633df96011346be65bdf8e35e5d20e3f34e6d440f85f7fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7b514bf31eaddf67280aad78e60dfc74b5ee4c7b603ae59d00dcf95c2eb3323",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3630007",
+      "record_group_key": "asm_data|3630007",
+      "field_path": "detail",
+      "jp": "野球でふつうミットを使うポジションをすべて選べ",
+      "source_sha256": "bd3a8114c11e23c509d7bdd800b55b2b57995bf30afd95d2c1be8c3704cfb2f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f2bf05ae8b263f857d5d1d852f7f1ac8a3d63d5686ebf333b12a5116db58604",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630007",
+      "record_group_key": "asm_many_answers_data|3630007",
+      "field_path": "choice_1",
+      "jp": "キャッチャー",
+      "source_sha256": "5525c9fa22544ec943117e20dd9811a46425d3f76e328ba6f57d641fef5fdf2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e4f9ef7fc95ee0b8d0e0eeca6e80e8ce1e679709fe7c2edc26ed8987fc572fc",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3630008",
+      "record_group_key": "asm_data|3630008",
+      "field_path": "detail",
+      "jp": "大相撲の三役をすべて選べ",
+      "source_sha256": "d2ca4d57b2446a7da8ca0cd7c9fd6816434843191a9fa420d40f0e15e9f22e6c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98ec3aa807804c9ba4d69ff35fe603fa8508176275acf00efa3569b40a8b97c3",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630008",
+      "record_group_key": "asm_many_answers_data|3630008",
+      "field_path": "choice_1",
+      "jp": "大関",
+      "source_sha256": "348127f68f2d00ea2b525f0a82d24f811aaa951d965c6f2adaa92fa3fe255028",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ae8ed943828ae1110a075908dd79cb4618d865bdfdf1cc0be0ca52a433d68dc",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630008",
+      "record_group_key": "asm_many_answers_data|3630008",
+      "field_path": "choice_2",
+      "jp": "関脇",
+      "source_sha256": "03a4f390f53039bb74223c3422b01a6064eb82a090bf086fb168226e18d60a99",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "43cc78358fac8b73bbeed7ccedb47fcc55b2f8550a11b924668f6268ec5b364b",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630008",
+      "record_group_key": "asm_many_answers_data|3630008",
+      "field_path": "choice_3",
+      "jp": "小結",
+      "source_sha256": "392b49673cd46a77ee6be2b841929e6cbd68b6fec1f7790226c38d87f7c6853b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af976135fddade673a26178cac82fee2e7c407e4d99d1e19c89341e47950cc77",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3630010",
+      "record_group_key": "asm_data|3630010",
+      "field_path": "detail",
+      "jp": "体操競技で、男女に共通する種目をすべて選べ",
+      "source_sha256": "6dbf83768b968a93e08b76eb3a01f9c929f1cf908d93914d12a21f09a2d693fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21a6a3dc10af63f394e31c5bfbc73c6fd7b485ff6561d10e1fde3c418dddf274",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630010",
+      "record_group_key": "asm_many_answers_data|3630010",
+      "field_path": "choice_4",
+      "jp": "平行棒",
+      "source_sha256": "d94965d5d1268d2bc3934f128b3f929cd7c1277a13eea7952edadb7fb632b9b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46c2ea895f94d6d26283309eebe37daea70b63e40dcfbb6082b2ee258984dbc8",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3630012",
+      "record_group_key": "asm_data|3630012",
+      "field_path": "detail",
+      "jp": "卓球のラケットの持ち方をすべて選べ",
+      "source_sha256": "c4e936df7d85bf865841125b4d2eae162cbd6eecf2427a2409381ab8c6a8bc82",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "558fd61dca81346bed2083df03d94575f6fd6689f272757348d2d59395c4fd07",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630012",
+      "record_group_key": "asm_many_answers_data|3630012",
+      "field_path": "choice_1",
+      "jp": "シェークハンド",
+      "source_sha256": "3c913dc1ca90b2d9645f7a3be5c6170eed3d7e93f361260cd1b1f7396f5b088a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d561aa34e479a339c22788dee7489eabc1689aeedecdd6869eb463288fd2228a",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630012",
+      "record_group_key": "asm_many_answers_data|3630012",
+      "field_path": "choice_2",
+      "jp": "ペンホルダー",
+      "source_sha256": "f74b2994dad383261a4fcbc9f6e8ee7d0f4f29a624a575984bcf6181d7b0b044",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "530b90f223b3d4ba9c80d3ee918d365c2445cfec0df402ebc10d47915bbd4066",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630012",
+      "record_group_key": "asm_many_answers_data|3630012",
+      "field_path": "choice_3",
+      "jp": "グラップ",
+      "source_sha256": "6eea07ef0742e37fc6c563134d7c94fe30f28fc00741a0eb1bc445b229557c7e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "08fdb8441a505a4cd669451ad483a4dd9f888096b4409bce4265e542bc2c5a49",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630012",
+      "record_group_key": "asm_many_answers_data|3630012",
+      "field_path": "choice_4",
+      "jp": "つまみ持ち",
+      "source_sha256": "052725852d4724ec58ce4a62fb6a2e8d25bef23672dbe20209f8734d7754c37f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2215a6e0864d6d42b43f0bb7e8e998aaf5ab05e2c94c7cbda1e56ec5db0a908d",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3630013",
+      "record_group_key": "asm_data|3630013",
+      "field_path": "detail",
+      "jp": "バスケットボールのポジションをすべて選べ",
+      "source_sha256": "0b319fd67be1e4ee1b6c87149b03202d8df33e572471c056a44d779ea7e6707b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34fb05f7f12d1ae6d5caba233654e6b11567178700ae36969e3b734e8bbd82bb",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630013",
+      "record_group_key": "asm_many_answers_data|3630013",
+      "field_path": "choice_1",
+      "jp": "ポイントガード",
+      "source_sha256": "0f7fed149ffe335d3df3ef4200f2bc7a6a8f9e7c15f36d481d56c4a6bcbf1013",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0bb4694215ee22ba766f30069f8d5fa8fe2b15cfd55f9b69d59229d81d4001f7",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630013",
+      "record_group_key": "asm_many_answers_data|3630013",
+      "field_path": "choice_2",
+      "jp": "パワーフォワード",
+      "source_sha256": "ac76a7c15add5ffb6d0594f2dd706b2b4a25b23d2c82b3c425cb26475bf37ca2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e57bb76d1181bbf22d06ad8e8dbcf37e11ee97aac13a4401ecbf9f8182c9220",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3630014",
+      "record_group_key": "asm_data|3630014",
+      "field_path": "detail",
+      "jp": "アメリカンフットボールのポジションをすべて選べ",
+      "source_sha256": "9877bbef3f0c09f7bf81dc08a7da8fbce451a1f59fe8b8d482ab1dc88a11f999",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ebb0bb869fdd3cf5e8cbcd50ecc21a538af5bc8962f8844613c2dac6de42d01",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630014",
+      "record_group_key": "asm_many_answers_data|3630014",
+      "field_path": "choice_1",
+      "jp": "ランニングバック",
+      "source_sha256": "d8f99dda290beab61999abd32bff360dc2c70e80bb98a17c9a19fdd32ce6d790",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8875fd719ef7a1b9b4ece5c915909c4d165bfc8e90539da2a8ce924d77d92efd",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630014",
+      "record_group_key": "asm_many_answers_data|3630014",
+      "field_path": "choice_2",
+      "jp": "センター",
+      "source_sha256": "4f13cdce8f338768a51100ae34eff85b46893d5cd95fe960a257fae8078d1702",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d0cbeb1e677c3214bccd3f235a30c9398c4b7eca3afde65098358a1ed57b7c9",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630014",
+      "record_group_key": "asm_many_answers_data|3630014",
+      "field_path": "choice_3",
+      "jp": "ラインバッカー",
+      "source_sha256": "346fe262de76bd8bc3d2572f6905f1c0e5b33c78321b83b4fc2fd1513f9bc40a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "762a50fe14318dae8f3d65073ee274008b173b55f7893a79f92790d72d9c55d5",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630014",
+      "record_group_key": "asm_many_answers_data|3630014",
+      "field_path": "choice_4",
+      "jp": "シューティングガード",
+      "source_sha256": "0aa8592aac231851031553760558778ef844c2a06d39e5075423a3f77b54b1f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "433d569e380d3da7310bd218563210eb69120bf03436c0ff9defb26c400301c4",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3630016",
+      "record_group_key": "asm_data|3630016",
+      "field_path": "detail",
+      "jp": "バレーボールの役割を示すポジションをすべて選べ",
+      "source_sha256": "ece603c02eb2ad752e74f4770adc48f71f6eafee915de3dbb4ff44920daabcb1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630016
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7c8d0ba3bade2e06cc0e202e84917ab861ae6e3e2de880ae54b95f24164bc326",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630016",
+      "record_group_key": "asm_many_answers_data|3630016",
+      "field_path": "choice_2",
+      "jp": "セッター",
+      "source_sha256": "577dac333be833785778cdb87e4f40c0d479fcdedb60ac6c02e35b22773e8cfc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630016
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf1b5516d59cd246d7b0954b98f817d2ee9d6fb2469eca79d43b7caa3965659b",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630016",
+      "record_group_key": "asm_many_answers_data|3630016",
+      "field_path": "choice_3",
+      "jp": "スパイカー",
+      "source_sha256": "df4f6f13e44954a1a4d17c1d3d7b9c9648587cf7065008443d901c6a3f0720da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630016
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5cb247e3628fa04f08a29b12ac85efb3821491b996ee59d33d82bb83e5194193",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3630016",
+      "record_group_key": "asm_many_answers_data|3630016",
+      "field_path": "choice_4",
+      "jp": "センターブロッカー",
+      "source_sha256": "f546fc062aa42248f806bdf5a5e78f1e06bc9e3d3e39be0f866b8ef6779bacd6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3630016
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a2105846ae18aae3ce2006c8587210a7c76b6fae8ee22f2270aad95cf0383dc",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3631001",
+      "record_group_key": "asm_data|3631001",
+      "field_path": "detail",
+      "jp": "次の装備のうち、「斧」をすべて選べ",
+      "source_sha256": "3fe4abcb0de2ca448f3ee59790c13ba6ceda2da0b15818603967ae69abd34553",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3631001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b41e5c506387e824162b0d3c493ec049c9492ca8f229c9d4491ed46876825abe",
+      "source_table": "asm_data",
+      "record_key": "asm_id=3631002",
+      "record_group_key": "asm_data|3631002",
+      "field_path": "detail",
+      "jp": "次のうち、サマーバージョンのキャラのUBとして存在するものをすべて選べ",
+      "source_sha256": "bdc9f3a5e9f24a49dc9d0021ff4f45aac651b4970da5fc9f4c77783c2fca706f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3631002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4db97d395d5db23090f25cd2ca0e5aaaf4e6269768be22331ccdf3708f198e7c",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3631002",
+      "record_group_key": "asm_many_answers_data|3631002",
+      "field_path": "choice_1",
+      "jp": "スプレッドアフェクション",
+      "source_sha256": "aca94c489e07c107c6efc8d5fbbf09c9342ec2219446ea0085c93dea2407c913",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3631002,
+        "sibling_en": {
+          "choice_2": "Love Dream Typhoon",
+          "choice_3": "Leviathan Lance"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "583875f308eb848f2ba510a695a589501799de579aec9ccc137eb0548459459e",
+      "source_table": "asm_many_answers_data",
+      "record_key": "asm_id=3631002",
+      "record_group_key": "asm_many_answers_data|3631002",
+      "field_path": "choice_4",
+      "jp": "覇海姫・竜征冥風裂波斬",
+      "source_sha256": "e1a086a81ce4dda0c2f247970ba7ce4ab920e6e1ffbdf3b090f8f83051f56b2a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "asm_id": 3631002,
+        "sibling_en": {
+          "choice_2": "Love Dream Typhoon",
+          "choice_3": "Leviathan Lance"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "097699ea01403ed2d51ba44f9bcc1bf224d86174451c217e93209b075027cb49",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=11120101",
+      "record_group_key": "asm_reaction_data|11120101",
+      "field_path": "message",
+      "jp": "それでいいのよ！",
+      "source_sha256": "cfacb95f98a93223f182def0d5e300fe77ece432d19a0d47a61f826feb7d8121",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11120101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e6c76c84cd1006b2be3319dabfe9706938855cd87582c2350907503fb0daabfd",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=11120102",
+      "record_group_key": "asm_reaction_data|11120102",
+      "field_path": "message",
+      "jp": "うん、OK！",
+      "source_sha256": "e2f4d15060128723ea25f5ba1304695b29b6ef7cec7c7d0e3920c859f677c362",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11120102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ab86955269cc8ecb04e26c61ec6b7451191a9094b352a7a78c9fc11d6ee2a34",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=11120103",
+      "record_group_key": "asm_reaction_data|11120103",
+      "field_path": "message",
+      "jp": "いい調子ね！",
+      "source_sha256": "3004d655f579609f5addc88e3a0aca6a605efa20f5e78c073a215872a503c68d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11120103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "531969cb88cdde0aa4d49d1389aab3cbc1da3df604a95365499b9fb7d350bed0",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=11120201",
+      "record_group_key": "asm_reaction_data|11120201",
+      "field_path": "message",
+      "jp": "じっくりでいいわ！",
+      "source_sha256": "788c4081b00ec95e1589673060e3cc81a3c1822eb349debaf999e50ff6ad1913",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11120201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50cf03f6fb1314ca498e5a29f73a7d5a99797b5dd870593a54af4dd9d291e596",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=11120202",
+      "record_group_key": "asm_reaction_data|11120202",
+      "field_path": "message",
+      "jp": "正解すりゃいいのよ！",
+      "source_sha256": "5549ddb74e85a9f98e6c5556a95b26964272ecbe9c53c354e7885f0132805ef5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11120202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef4c7ab4d43deee4e8bb72dcbcd34c4104cd3fd436374c32f93e0b0c09af0435",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=11120301",
+      "record_group_key": "asm_reaction_data|11120301",
+      "field_path": "message",
+      "jp": "すごいわね！",
+      "source_sha256": "15248ea8c187f3bb4cd060540c19d938929541f7cd5eec102ae23edf62d58f57",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11120301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a72ace7f72fb993609990801a457fc1654d7ff572c790a8f0b6393b93a96fd8e",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=11120302",
+      "record_group_key": "asm_reaction_data|11120302",
+      "field_path": "message",
+      "jp": "これ分かるの！？",
+      "source_sha256": "061bb70acc42a2a40b4f67446e4484639ca5a90569ddc981cb78cbbfd2c93b65",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11120302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "033e2a7477ea475ec40731687080902c2efaa039c8338f4aabb3f56922252f83",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=11120401",
+      "record_group_key": "asm_reaction_data|11120401",
+      "field_path": "message",
+      "jp": "これは大丈夫ね！",
+      "source_sha256": "1be9ee2430e4e8c3a3487ac0fef529604700a9da72452fd30e26f32dd95606d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11120401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b46941cf5547b1daf8032b27a9d4155eca49ddbcfd6bbb98055759ea4c9239d",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=11120501",
+      "record_group_key": "asm_reaction_data|11120501",
+      "field_path": "message",
+      "jp": "復習バッチリね！",
+      "source_sha256": "19c2696df36e6abe5ee691b03c35a44d773389e4b55f2706994c7bc78322f0c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11120501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9aaf5e320a88302e1be91c94acf4e8aa27d7394b9b03cfc3dc56b9b2e4463bb8",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=11120601",
+      "record_group_key": "asm_reaction_data|11120601",
+      "field_path": "message",
+      "jp": "連続で正解よ！",
+      "source_sha256": "1c7537b365bb5d5890b0792ddacd690930580dc276167ac002880ff99235a6d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11120601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2bf29e66d72c91960a70bce49693493e6dd85f18c1e9c8184c2082740e58b313",
+      "source_table": "asm_reaction_data",
+      "record_key": "id=11120701",
+      "record_group_key": "asm_reaction_data|11120701",
+      "field_path": "message",
+      "jp": "巻き返すわよ！",
+      "source_sha256": "7140e31445cf8d4786b0793cb7cf940dcd6a546bc1a994f72be16b03d0e4ec48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11120701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

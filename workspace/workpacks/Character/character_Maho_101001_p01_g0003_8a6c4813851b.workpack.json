@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Maho_101001_p01_g0003_8a6c4813851b",
+  "generation_id": "g0003",
+  "binding_sha256": "8a6c4813851bf9b3af6ca91f8d6639cdc2e1960ac827dfc825d0668cf6a6d198",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 101001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "098f1e08a1eb7933235c0f9e7ee8e7c394f287bbf97b8ec73730acb9478b356b",
+      "source_table": "unit_background",
+      "record_key": "unit_id=101001",
+      "record_group_key": "unit_background|unit_id=101001",
+      "field_path": "unit_name",
+      "jp": "姫宮 真歩",
+      "source_sha256": "1889b67d14259e7cec8bb645c9f88ae40e6e1dda6fec5bb2429e2b8ab50e0a58",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101001,
+        "bg_id": 500060,
+        "unit_name_jp": "マホ",
+        "unit_name_en": "Maho",
+        "sibling_en": {
+          "bg_name": "Caon Headquarters"
+        }
+      },
+      "prior_en": "Maho Himemiya",
+      "validation_errors": [
+        "fix_name: ambiguous or unknown name"
+      ],
+      "en": ""
+    }
+  ]
+}

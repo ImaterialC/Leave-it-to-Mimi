@@ -1,0 +1,199 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kurumi_(Christmas)_108501_p01_g0002_56828432e8eb",
+  "generation_id": "g0002",
+  "binding_sha256": "56828432e8eb8e2f76cd00230749df950f95507e4c0f5f94fcfc8c16967e92be",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 108501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "a51b7d55f8fce20a0556bd0d567d2f226056a36997c4e29b0eb446b9681a3a95",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1085001",
+      "record_group_key": "skill_data|skill_id=1085001",
+      "field_path": "description",
+      "jp": "味方全体の魔法防御力を中アップさせ、自分に魔法吸収バリアを展開する。",
+      "source_sha256": "44f09fa1449ab6cef7251e763686959005fd20b49b96a9dad101775c9e9441e4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1085001,
+        "name": "ウィンターコールベル",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ（クリスマス）",
+        "unit_name_en": "Kurumi (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Winter Chimes"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5f303ec2230d7cf0743e9ba9a83e39b2283a9139dd442b40fd8ec5b7b1e2c9e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1085002",
+      "record_group_key": "skill_data|skill_id=1085002",
+      "field_path": "description",
+      "jp": "攻撃を受けるか一定時間経過するまでの間、ベルを鳴らして自分を中心とした範囲内の味方の物理防御力を特大アップさせる。",
+      "source_sha256": "43d25931bfe90cb5ee3a443a8c409214a751ad2953640c1d72f0d60933939b8e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1085002,
+        "name": "ベルチアリング",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ（クリスマス）",
+        "unit_name_en": "Kurumi (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Jingling Cheer"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "def367fb397795c9a3d8bb4e68f8bf6b02baa4253a5ef0e59537cae150bd2caa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1085003",
+      "record_group_key": "skill_data|skill_id=1085003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開する。",
+      "source_sha256": "1a0491b4ec20f881fe5e46c97f519f4838124aea3c847f24901da414a16fd383",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1085003,
+        "name": "ヒーリングベル",
+        "skill_type": 1,
+        "skill_cast_time": 1.19,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ（クリスマス）",
+        "unit_name_en": "Kurumi (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Healing Bell"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e66ac62faa48f1f154444351fe338d422a0950e2fec1382087345db10ba83278",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1085012",
+      "record_group_key": "skill_data|skill_id=1085012",
+      "field_path": "description",
+      "jp": "５回攻撃を受けるか一定時間経過するまでの間、ベルを鳴らして自分を中心とした範囲内の味方の物理防御力を特大アップさせる。味方全体の物理防御力を中アップさせ、自分のＴＰを小回復する。",
+      "source_sha256": "6e1614b624d97407a73a8d7815f38502ba496d8f30099d14366d1705c063ac1a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1085012,
+        "name": "ベルチアリング+",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ（クリスマス）",
+        "unit_name_en": "Kurumi (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Jingling Cheer+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0602cacefff35bb3f58c0f09483c8e8f951afbb4f819e67474de081ba97bca3a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1085013",
+      "record_group_key": "skill_data|skill_id=1085013",
+      "field_path": "name",
+      "jp": "ヒーリングベル+",
+      "source_sha256": "3ef26cf02d6052c59b0d2543fe5395c5082c06273bfd65585fd004f7bbafe195",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1085013,
+        "skill_type": 1,
+        "skill_cast_time": 1.19,
+        "unit_name_jp": "クルミ（クリスマス）",
+        "unit_name_en": "Kurumi (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Healing Bell"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fdc01946b9f1d3290c53e67c65b27e820615f781c9fa368378bbee436d058096",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1085013",
+      "record_group_key": "skill_data|skill_id=1085013",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理・魔法攻撃力を特大アップし、ＨＰを小回復させるフィールドを展開する。",
+      "source_sha256": "7e29456eb6564be83c6501dfb663bc16c8737dda5240f882a2e7524244f5ad02",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1085013,
+        "name": "ヒーリングベル+",
+        "skill_type": 1,
+        "skill_cast_time": 1.19,
+        "skill_area_width": 0,
+        "unit_name_jp": "クルミ（クリスマス）",
+        "unit_name_en": "Kurumi (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kaori_101701_p01_g0001_19508abc6962",
+  "generation_id": "g0001",
+  "binding_sha256": "19508abc69625efe07f10447d85fc9aeb36a96c2664c639172416476a115c2bf",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 101701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "e274e0085d68e8359144de161507a77e3851ac8cec4ee3fadf7de1293552ca5e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1017003",
+      "record_group_key": "skill_data|skill_id=1017003",
+      "field_path": "description",
+      "jp": "自分が敵を攻撃するたびに、以降その敵に自分が与えるダメージが増加する。この効果は最大５回まで累積する。",
+      "source_sha256": "179072f6a275a5b58f023b28efa1ecca394dc6de3aa12c3ae2fe1da7f1c08029",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1017003,
+        "name": "精神統一",
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カオリ",
+        "unit_name_en": "Kaori",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Mental Focus"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c87c019511480f1152aeac7324b29432f755ae7c260ab9acb8ed92dfc5897df3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1017011",
+      "record_group_key": "skill_data|skill_id=1017011",
+      "field_path": "name",
+      "jp": "真・琉球犬ナックルラッシュ",
+      "source_sha256": "01a8479eade222b6de5d901017ea2faddd366fc9a27f1d31a12bee03c10cc712",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1017011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カオリ",
+        "unit_name_en": "Kaori",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6fa70e762d9fe1b398f47c5a41de456f8fa067f35bce7435ada9be58a131d822",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1017011",
+      "record_group_key": "skill_data|skill_id=1017011",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を中アップし、目の前の敵１キャラに物理極大ダメージを与える。",
+      "source_sha256": "0e7631eebadeb88ee1a7145dfd7afacb9d0e8fa6be9d5e128a8af9662ee8d431",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1017011,
+        "name": "真・琉球犬ナックルラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カオリ",
+        "unit_name_en": "Kaori",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60ea9cb03793f5035a7538f1fc5cc26a77d0f1f9eb9bc34e654e559b51063802",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1017012",
+      "record_group_key": "skill_data|skill_id=1017012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与える。",
+      "source_sha256": "1ff625ba4aa544e7f7b7b5c07cd62d7b855e7186bd56b798b203c7d5654a7035",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1017012,
+        "name": "正中線突き+",
+        "skill_type": 0,
+        "skill_cast_time": 1.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カオリ",
+        "unit_name_en": "Kaori",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Midline Thrust+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

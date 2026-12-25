@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Chloe_(Winter)_129401_p01_g0003_8a3529980839",
+  "generation_id": "g0003",
+  "binding_sha256": "8a3529980839173b43ed8a0272be6961221a810e8cfbdedec91b0ab6ab92177f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 129401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "fd4156c90fc0b7bb34674734798c74e53bcebbb88441ed50e70ed239d5e48f47",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1294001",
+      "record_group_key": "skill_data|skill_id=1294001",
+      "field_path": "name",
+      "jp": "白銀の熱天",
+      "source_sha256": "aa8d534b1b8fbef483e80a35cbacec2361e707dab6500e4bccdf4e256cc60fa8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1294001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クロエ（ウィンター）",
+        "unit_name_en": "Chloe (Winter)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b2b0e466269ba3df73ba56bb7f91cd243a0a223dabc97da04cffdb04291c80a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1294001",
+      "record_group_key": "skill_data|skill_id=1294001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分の物理攻撃力を特大アップする。対象の【水月】が33個以上の場合、ダメージが増加し、66個以上の場合、さらにダメージが増加する。対象の【水月】が最大の場合、【水月】を33個消費し、さらに追加で目の前の敵１キャラに物理特大ダメージを与える。",
+      "source_sha256": "849b6df413169c8b55a4e1e50d14cad3963efe6b495700b007af86d479918b04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1294001,
+        "name": "白銀の熱天",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クロエ（ウィンター）",
+        "unit_name_en": "Chloe (Winter)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f767f03f496774c57a1ad113211646b4160b724f38660c84f9fe6b259226dc1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1294002",
+      "record_group_key": "skill_data|skill_id=1294002",
+      "field_path": "name",
+      "jp": "無風の航路",
+      "source_sha256": "afe32284f8ab133d4a618f1a20122659187018aa3b7ad72b626c0e26d1bd4e07",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1294002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クロエ（ウィンター）",
+        "unit_name_en": "Chloe (Winter)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1063fa6460b618e5efa38492be900062fffedbaf56ec7510a4ce0ba7cac57f24",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1294002",
+      "record_group_key": "skill_data|skill_id=1294002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を中ダウンさせる。対象の【水月】が33個以上の場合、効果量とヒット数が増加し、66個以上の場合、さらに効果量とヒット数が増加する。",
+      "source_sha256": "d81794c58c5a135f793441b284ffd0cc99b98349c31d25def2992734222a394d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1294002,
+        "name": "無風の航路",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クロエ（ウィンター）",
+        "unit_name_en": "Chloe (Winter)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3eb89a88e5583d8e7522687c21eeb2e7704bfbed051ec29275ba2aed004e1543",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1294003",
+      "record_group_key": "skill_data|skill_id=1294003",
+      "field_path": "name",
+      "jp": "行潦の飛沫",
+      "source_sha256": "361a8439197de624bcf6f2a90a56fb5fb961530d4eba5f15d94646f5c11137da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1294003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クロエ（ウィンター）",
+        "unit_name_en": "Chloe (Winter)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a36c6256f09ffb3a006cd32d9caaa7d9a62f21ab7042e6d3643d359592f7692a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1294003",
+      "record_group_key": "skill_data|skill_id=1294003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、味方全体の物理攻撃力を中アップする。対象の【水月】が33個以上の場合、効果量とヒット数が増加し、66個以上の場合、さらに効果量とヒット数が増加する。",
+      "source_sha256": "4e2ecca56596e242e65590cc8bf18edb1a4481189413498f6365ebdbc733193e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1294003,
+        "name": "行潦の飛沫",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クロエ（ウィンター）",
+        "unit_name_en": "Chloe (Winter)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb8b7f2a4638298105cfbee66baf05b51c8362d5b78c39a44eb62eb15a2a8d1a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1294012",
+      "record_group_key": "skill_data|skill_id=1294012",
+      "field_path": "name",
+      "jp": "無風の航路+",
+      "source_sha256": "2a0fb53fedde76b17d1a58f7820a85af02e05a7804ae845b08a809aff08b58b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1294012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クロエ（ウィンター）",
+        "unit_name_en": "Chloe (Winter)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5b077481513e037af3a79083bd643e5d26ef2eaea1fb6e3f985df2e6d91da707",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1294012",
+      "record_group_key": "skill_data|skill_id=1294012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を中ダウンさせる。対象の【水月】が33個以上の場合、効果量とヒット数が増加し、66個以上の場合、さらに効果量とヒット数が増加し、受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "2158cd310346b04e17bdba52908aa525cc3d33d499b9404bb6aa8861ae891f50",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1294012,
+        "name": "無風の航路+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クロエ（ウィンター）",
+        "unit_name_en": "Chloe (Winter)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8d539f29685db568b7928e9b5aeec1308c473767c91d47170c3c16536153fc4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1294101",
+      "record_group_key": "skill_data|skill_id=1294101",
+      "field_path": "name",
+      "jp": "水鏡の淡月",
+      "source_sha256": "06c5133f00f5f720214f3a03f5b80bba4a353ce0553f04c958a800a7e30019e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1294101,
+        "skill_type": 0,
+        "skill_cast_time": 2.04,
+        "unit_name_jp": "クロエ（ウィンター）",
+        "unit_name_en": "Chloe (Winter)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b232f3c3587cc873bef707356ae48e18b9eed8466db6774a00f88daf7e33b001",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1294101",
+      "record_group_key": "skill_data|skill_id=1294101",
+      "field_path": "description",
+      "jp": "敵全体の物理防御力を小ダウンさせる。味方全体が【水月】を敵へ付与できる状態になる。攻撃が敵に当たるたびに【水月】（上限99）を１個付与する。",
+      "source_sha256": "a381acfea46a2b1f1b5050de53acdd44c64f39899e289ba4599a18cb1e809e81",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1294101,
+        "name": "水鏡の淡月",
+        "skill_type": 0,
+        "skill_cast_time": 2.04,
+        "skill_area_width": 0,
+        "unit_name_jp": "クロエ（ウィンター）",
+        "unit_name_en": "Chloe (Winter)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dee92144022f27de389d9a0e283b15c3d91656393b1d4080c6816b8371fce4b5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1294501",
+      "record_group_key": "skill_data|skill_id=1294501",
+      "field_path": "name",
+      "jp": "巻き立つ波",
+      "source_sha256": "ef1db4777d817ad6c4564be9be5550a4a99a18b15f8b688f4ed2352e8caf1aca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1294501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クロエ（ウィンター）",
+        "unit_name_en": "Chloe (Winter)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d6f8462f9309eccd0b22e317941a7f4e38fdf7cfc46d25f1b1065b996f7df03",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1294511",
+      "record_group_key": "skill_data|skill_id=1294511",
+      "field_path": "name",
+      "jp": "巻き立つ波+",
+      "source_sha256": "ea7319d95301d97ebbcd8f1fe7dda29a1b581caf5b40f692284b5111a9812f7f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1294511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クロエ（ウィンター）",
+        "unit_name_en": "Chloe (Winter)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

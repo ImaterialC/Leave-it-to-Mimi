@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Ho-oh_134701_p01_g0003_83255e059d79",
+  "generation_id": "g0003",
+  "binding_sha256": "83255e059d79245926b894d8669e12d8ee0a6c43c6101e79859e772946e04009",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 134701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "00133d98757ada5324e268201ade9bd9b1745cff1bc747ef4ae13e4b7ab0ed98",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133471",
+      "record_group_key": "unique_equipment_data|equipment_id=133471",
+      "field_path": "equipment_name",
+      "jp": "焔鳳紅舞扇",
+      "source_sha256": "486d39524ac6b1df04d9f3f5d306dd18071887f6152aebe8e5ff74c87ea4b729",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133471,
+        "unit_name_jp": "ホウオウ",
+        "unit_name_en": "Ho-oh"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d86b9cb7e103fbcc1a329646d7648e4704d4829b1eccacbe68f6c465f1aaa651",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133471",
+      "record_group_key": "unique_equipment_data|equipment_id=133471",
+      "field_path": "description",
+      "jp": "ホウオウの炎の媒介となる扇。ドヤ\n顔で披露される祝い舞は、毎回手に\nも引火して炎上を辿る。だが民は派\n手な演出と勘違いして喜んでいる。",
+      "source_sha256": "3f6b0395a805d1cba91913cf2b8ea9e5b70d74e443aa825e5391dfc9cdd6bc97",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133471,
+        "equipment_name": "焔鳳紅舞扇",
+        "unit_name_jp": "ホウオウ",
+        "unit_name_en": "Ho-oh"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

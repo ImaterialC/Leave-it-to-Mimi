@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kuuka_(Noir)_119101_p01_g0002_0bdf06737271",
+  "generation_id": "g0002",
+  "binding_sha256": "0bdf067372716b0e96e9e4284bd25e2b301920fde11203d228bea4353ae9ff38",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 119101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "92271fb7c35b5602c70e5143751601ee580debba53f7d13d7f1b61b499865264",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1191001",
+      "record_group_key": "skill_data|skill_id=1191001",
+      "field_path": "name",
+      "jp": "クウカ・ドМ・エクスプロージョン",
+      "source_sha256": "23e03103535c534cea30630ed9736144fe53cc377b89e4426848078f356d48ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1191001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クウカ（ノワール）",
+        "unit_name_en": "Kuuka (Noir)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33b2b53e10e527c7d0771ece85991183704b02bde630c387b1f2eca8b6071609",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1191001",
+      "record_group_key": "skill_data|skill_id=1191001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を大ダウンさせる。",
+      "source_sha256": "6517d7ad3c871077afbe0a434c4fb961fe2e269fd0bdde459db669a6e8d3417e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1191001,
+        "name": "クウカ・ドМ・エクスプロージョン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（ノワール）",
+        "unit_name_en": "Kuuka (Noir)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34a945b2c6353e1756ce80bd550fed55ea81769b04911461f28757e59b2eedec",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1191002",
+      "record_group_key": "skill_data|skill_id=1191002",
+      "field_path": "name",
+      "jp": "ドМ・シェアリング",
+      "source_sha256": "2cdebe31bd0dd6b6bbf5bf3bf09e963ba1e069173777118136aeb84d0e9d2b45",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1191002,
+        "skill_type": 0,
+        "skill_cast_time": 0.715,
+        "unit_name_jp": "クウカ（ノワール）",
+        "unit_name_en": "Kuuka (Noir)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "252f2d2008a7ce00fae2caff8585076ec8cd7f9d3411b3189564cb6280415dd0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1191002",
+      "record_group_key": "skill_data|skill_id=1191002",
+      "field_path": "description",
+      "jp": "自分に物理/魔法無効バリアを展開し、最も魔法攻撃力が高い味方の魔法攻撃力と魔法クリティカルを大アップさせる。",
+      "source_sha256": "1ccf48dcbeea84b8fca98bfcac6a94ff69adf1aba11b290e53778474cd1bc816",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1191002,
+        "name": "ドМ・シェアリング",
+        "skill_type": 0,
+        "skill_cast_time": 0.715,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（ノワール）",
+        "unit_name_en": "Kuuka (Noir)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48e70a7bb87febae2949c8901d5e78cf635a4d6886143b0f0ada3c22c6e10d27",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1191003",
+      "record_group_key": "skill_data|skill_id=1191003",
+      "field_path": "name",
+      "jp": "ドМ・パッション",
+      "source_sha256": "84b6fb8e0a2fe71e042ed5c7649c1617b7cb36cbcc4ef7a0f992854da2cb2be0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1191003,
+        "skill_type": 0,
+        "skill_cast_time": 0.715,
+        "unit_name_jp": "クウカ（ノワール）",
+        "unit_name_en": "Kuuka (Noir)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "148b5fe9115b6d2d69763a695e5026504b64d88a50931ceb14b72e2d5ed92c83",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1191003",
+      "record_group_key": "skill_data|skill_id=1191003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法小ダメージを与え、魔法防御力を小ダウンさせる。自分のＨＰを大回復、物理防御力を大アップする。",
+      "source_sha256": "8a8cb4e347bfbfa4ffaebf56fdad079f734d46ddde3bd23bdc22c0a47a789bec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1191003,
+        "name": "ドМ・パッション",
+        "skill_type": 0,
+        "skill_cast_time": 0.715,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（ノワール）",
+        "unit_name_en": "Kuuka (Noir)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c5cf80cfce911d7492fa24692d7e21dfb1cf5152cd54d3ba320918fc2646b942",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1191012",
+      "record_group_key": "skill_data|skill_id=1191012",
+      "field_path": "name",
+      "jp": "ドМ・シェアリング+",
+      "source_sha256": "f02e800272aaae72f9fccfad9ec9082bc4444a8bd62de4e42bc065d2ca7bb930",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1191012,
+        "skill_type": 0,
+        "skill_cast_time": 0.715,
+        "unit_name_jp": "クウカ（ノワール）",
+        "unit_name_en": "Kuuka (Noir)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "49595745ca11ea0cf99820829424528eff159b44569e9a03427daa7321e2cbd8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1191012",
+      "record_group_key": "skill_data|skill_id=1191012",
+      "field_path": "description",
+      "jp": "自分に物理/魔法吸収バリアを展開し、継続ＨＰ回復状態を付与する。最も魔法攻撃力が高い味方の魔法攻撃力と魔法クリティカルを特大アップ、魔法クリティカルダメージを小アップさせる。",
+      "source_sha256": "3da114f6ebf9e69d7451dfd982bf8ae3eeea040372d62aea53f8364f85375f44",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1191012,
+        "name": "ドМ・シェアリング+",
+        "skill_type": 0,
+        "skill_cast_time": 0.715,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（ノワール）",
+        "unit_name_en": "Kuuka (Noir)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "65a4cf72d459ea9863fa999c0f50763ffc183ead6cba1ab26356f56021b9259b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1191501",
+      "record_group_key": "skill_data|skill_id=1191501",
+      "field_path": "name",
+      "jp": "ドＭ・フィールド",
+      "source_sha256": "8f84ce297abf618236e51504a9b24cf9984f6dd59a22bd114c11bf7075d7ccf2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1191501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クウカ（ノワール）",
+        "unit_name_en": "Kuuka (Noir)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "264de841132e77f845fc2bf8de45696321c94750841c255b2d7fac6367a75d61",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1191511",
+      "record_group_key": "skill_data|skill_id=1191511",
+      "field_path": "name",
+      "jp": "ドＭ・フィールド+",
+      "source_sha256": "6e5f4431c41852c2dbe9503015f6e90b6f9f172262ead87af8032d91c4cd88ee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1191511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クウカ（ノワール）",
+        "unit_name_en": "Kuuka (Noir)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Defense and slightly increases own Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

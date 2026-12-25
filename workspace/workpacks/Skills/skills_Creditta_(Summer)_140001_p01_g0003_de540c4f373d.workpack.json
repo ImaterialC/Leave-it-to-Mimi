@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Creditta_(Summer)_140001_p01_g0003_de540c4f373d",
+  "generation_id": "g0003",
+  "binding_sha256": "de540c4f373d8245df9df5dd92223b8e2cd78fae62c1928bac9d9fdd87e41ae9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 140001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "dba15d409001c9d4d091e9e67b163ae2a26086c147ca118a3710fd32b1d6c846",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1400001",
+      "record_group_key": "skill_data|skill_id=1400001",
+      "field_path": "name",
+      "jp": "ゴージャスセレブサマー",
+      "source_sha256": "97552f790d943ea391cf57bc4115e3e71b282b10e4ea6dac840d136711c7b4a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1400001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クレジッタ（サマー）",
+        "unit_name_en": "Creditta (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc9b6687ff62b23dcb41c670cbbead7bf5c59e57b72218693a450a57080ea1a8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1400001",
+      "record_group_key": "skill_data|skill_id=1400001",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップさせ、敵全体に魔法大ダメージを与える。敵の数に応じて、効果量が最大３キャラ分まで増加する。",
+      "source_sha256": "5eb086646c5312c450094d5f78110e3f2e79a97ddd898cbaeb67c19eaf840f8e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1400001,
+        "name": "ゴージャスセレブサマー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クレジッタ（サマー）",
+        "unit_name_en": "Creditta (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "36ccb7aec813e2dae34d20aec750386a41736a5ced2400a1f9b4e34ce624f9fb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1400002",
+      "record_group_key": "skill_data|skill_id=1400002",
+      "field_path": "name",
+      "jp": "マニーシャワー",
+      "source_sha256": "6d5be6dbe0021ea860e61268139d102643a898b34c20856c3ccb4003aa50c9cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1400002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "クレジッタ（サマー）",
+        "unit_name_en": "Creditta (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "230477a5163aebce20e20c59f1a5bd9208d0501c75e417fce8181ce125d6a47d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1400002",
+      "record_group_key": "skill_data|skill_id=1400002",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップ、物理・魔法防御力を小アップさせ、敵全体に魔法大ダメージを与える。初回発動時、さらに敵全体の魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。敵の数に応じて、効果量が最大３キャラ分まで増加する。",
+      "source_sha256": "615ff69f4ba1848013670d9c7ac31597e80a071f855ef4d7374f9cc5788d9ca3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1400002,
+        "name": "マニーシャワー",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "クレジッタ（サマー）",
+        "unit_name_en": "Creditta (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3eab2d5f60acec564b4e7b7d1d5ef930fb8599e5b96be98548e236094fd1efec",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1400003",
+      "record_group_key": "skill_data|skill_id=1400003",
+      "field_path": "name",
+      "jp": "エレガントドレッサー",
+      "source_sha256": "b9f67dcd194c432fd453ed46492b10b9dd82a66281ea5b561da5c689b64b15dd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1400003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "クレジッタ（サマー）",
+        "unit_name_en": "Creditta (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf08a35cddc539de7b76c185bc4f2ef01c1987998c117f7f4513fccfcc338b94",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1400003",
+      "record_group_key": "skill_data|skill_id=1400003",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップ、ＨＰを中回復、ＴＰを小回復させる。初回発動時、さらに追加で味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップさせ、自分を中心とした範囲内の味方の受ける魔法攻撃力ダウン、物理・魔法防御力ダウンを一定時間無効化する。敵の数に応じて、ステータスアップの効果量が最大３キャラ分まで増加する。",
+      "source_sha256": "bc457b37428083f0212e7aa00e0bf39d68ee9a48eca02c95e14d3109e4e321c9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1400003,
+        "name": "エレガントドレッサー",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "クレジッタ（サマー）",
+        "unit_name_en": "Creditta (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c6a946943f0e428129689cc18d69a26dda948cc67e3b10fa9cbbffc106e53f8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1400501",
+      "record_group_key": "skill_data|skill_id=1400501",
+      "field_path": "name",
+      "jp": "PDCAブースト",
+      "source_sha256": "c857a29de95a1ad9f25035591ddf7c85344e2afd808df3d2544cd7d0ac1dad67",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1400501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クレジッタ（サマー）",
+        "unit_name_en": "Creditta (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e51d3cd3ca230f34b849a639103d950048dcd668d789248a63bc93568739b81",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1400511",
+      "record_group_key": "skill_data|skill_id=1400511",
+      "field_path": "name",
+      "jp": "PDCAブースト+",
+      "source_sha256": "1d4b7557eef7adf04a5356dfb77754feee07a5c94f63a8f85e9d3c5602ba738b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1400511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クレジッタ（サマー）",
+        "unit_name_en": "Creditta (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

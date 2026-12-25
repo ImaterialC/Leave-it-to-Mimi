@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Iroha_132401_p01_g0003_926113f8618a",
+  "generation_id": "g0003",
+  "binding_sha256": "926113f8618acf399770cd39dc5a7c553dcf9b5559bac1375c4cf0528123a55a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 132401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "68774d6292b9fe01347548fa33dbb5321f6ad301aad311256c415baf18f7907a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1324001",
+      "record_group_key": "skill_data|skill_id=1324001",
+      "field_path": "name",
+      "jp": "イスルギ流奥義・いろは歌【琥珀】",
+      "source_sha256": "7588bab759f9f2db21e49f8571fcc83eed9d371100a9689f865d29d8bc77f8f9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1324001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2797978b5854085b7ea2b76cbf4acc6536fa4bb4f93a887baf8dcbc0b34632dc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1324001",
+      "record_group_key": "skill_data|skill_id=1324001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理防御力を一定値無視する物理特大ダメージを３回与える。【剣圧】が最大の時の初回のＵＢは、さらに追加で目の前の敵１キャラに物理防御力を一定値無視する物理特大ダメージを３回与える。",
+      "source_sha256": "6b06dcd74be7375d101409fd1820ea27f805d5ab330cb3b3a474d4c0389b3f7f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1324001,
+        "name": "イスルギ流奥義・いろは歌【琥珀】",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0697e749e491dc3926355dff21d1cfdc4c05a0b5eb1efc31845e2ade96e9f27",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1324002",
+      "record_group_key": "skill_data|skill_id=1324002",
+      "field_path": "name",
+      "jp": "イスルギ流剣術・青嵐",
+      "source_sha256": "b55ac9c401c9b0e3dea4bdc65ec841b4fdf463ff54e350a08849bb13b99e4a6e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1324002,
+        "skill_type": 0,
+        "skill_cast_time": 3.0,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "966397e7fb59cecaccefc4fe1c4fa3df52f030e0848eb967ad04beeda3bf950c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1324002",
+      "record_group_key": "skill_data|skill_id=1324002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを３回与える。【剣圧】が最大の場合、さらに追加で目の前の敵１キャラに物理特大ダメージを与え、ダメージが敵の物理防御力を一定値無視するようになる。",
+      "source_sha256": "c6d97b6ef3291d7c541a45020820c8acdb6736b690ebea9cec22f15bd32bef14",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1324002,
+        "name": "イスルギ流剣術・青嵐",
+        "skill_type": 0,
+        "skill_cast_time": 3.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bcad3dcdccc3996e61e17cca82588a644e22493e511946b33f9956ab31b2ca15",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1324003",
+      "record_group_key": "skill_data|skill_id=1324003",
+      "field_path": "name",
+      "jp": "イスルギ流・銀花の構え",
+      "source_sha256": "3d72af12fb73b8bc89970577dcccbb1600de120f38fe7aa7473e6c79d6d21d95",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1324003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a165e4ddffddc8a0e2eb17ec5b4a1bb6c051a72e2d81a1506027d3f556abb98",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1324003",
+      "record_group_key": "skill_data|skill_id=1324003",
+      "field_path": "description",
+      "jp": "自分に【剣圧】（上限10）を２個付与し、物理攻撃力を特大アップ、物理クリティカルダメージを小アップ、加算行動速度を大アップする。発動するたびに、【剣圧】の付与数と物理攻撃力と物理クリティカルダメージのアップ量が増加する。",
+      "source_sha256": "7b8df07c6d1dfedd084e23b8908b112a2e8a257a563af0ef2132305de653c3be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1324003,
+        "name": "イスルギ流・銀花の構え",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb4856188ec34b1e529c1f3ae71d121414f3e34407af76de944f163a9eebc77c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1324012",
+      "record_group_key": "skill_data|skill_id=1324012",
+      "field_path": "name",
+      "jp": "イスルギ流剣術・青嵐+",
+      "source_sha256": "ae67e6fe1b17f4b8777baeec20c686c2c20f14330c245ca992df2fd549ecf3cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1324012,
+        "skill_type": 0,
+        "skill_cast_time": 3.0,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6198345dac24ad96288c3563744d02fc23be2b8dd76f2cc64ba52972d0b41aa3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1324012",
+      "record_group_key": "skill_data|skill_id=1324012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを３回与える。【剣圧】が最大の場合、この物理ダメージが敵の物理防御力を一定値無視するようになり、さらに追加で目の前の敵１キャラに物理防御力を一定値無視する物理特大ダメージを与える。【剣圧】が最大の時の初回のこのスキルは、さらに追加で目の前の敵１キャラに最大ＨＰに応じて最大9999999の物理割合ダメージを与える。",
+      "source_sha256": "70ba433895c90bcbc73e24f23d71f8b21c7280d50d14a10e869179a9f8b7bbf6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1324012,
+        "name": "イスルギ流剣術・青嵐+",
+        "skill_type": 0,
+        "skill_cast_time": 3.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29fbadeb29a89dc7bd5265f3eec3cba823ceea1e7fb44ee715d295699417cd8d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1324101",
+      "record_group_key": "skill_data|skill_id=1324101",
+      "field_path": "name",
+      "jp": "イスルギ流・銀花の構え…？",
+      "source_sha256": "3a03f84a94645cdaf76a0a07da0728a1dd6251050b466c282c88d554f2e5c197",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1324101,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f67cc1f4277391cd42cdf63c6cc92dfc3a3e1a82b966cdec55ba9e204c954649",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1324101",
+      "record_group_key": "skill_data|skill_id=1324101",
+      "field_path": "description",
+      "jp": "バトル終了まで自分が敵から受ける行動不能を無効化する。自分に【剣圧】（上限10）を１個付与するが、物理クリティカルダメージを中ダウン、与える物理ダメージを大ダウンする。",
+      "source_sha256": "20df1b68c58f10dbb48dc044ebe37639e110ae4b82cf5f95061f38cd09e8253e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1324101,
+        "name": "イスルギ流・銀花の構え…？",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2392aaa95cd32db40f6fcf700baae16f96df7f13046e1d3b16209b316fab65b7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1324501",
+      "record_group_key": "skill_data|skill_id=1324501",
+      "field_path": "name",
+      "jp": "剣のいろは",
+      "source_sha256": "9a2a679c5c95f771ae8a6a7ce676f5adb5a4f7b5a708cc445d61ec4d49a902c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1324501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a585211d034b9edca941c36aae4352556a03bc20d0faa52c3cd9cc454b2468c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1324511",
+      "record_group_key": "skill_data|skill_id=1324511",
+      "field_path": "name",
+      "jp": "剣のいろは+",
+      "source_sha256": "43079d874158098cab7345c95f34355fe36986e8e9da1d6f48a3a0a9415df96b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1324511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イロハ",
+        "unit_name_en": "Iroha",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p11_g0003_04eeb56cfbbf",
+  "generation_id": "g0003",
+  "binding_sha256": "04eeb56cfbbfbadd98281decfb02c4459bd589b048d43ca08e1300bd36c3523c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "6e91d403fee716548c3af988ce7b3025c99ae680cae6c00687704566077a7e54",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302200",
+      "record_group_key": "unit_enemy_data|302200",
+      "field_path": "comment",
+      "jp": "【魔法】ルナの魔力で目覚めた、古代の機械兵器。\n無慈悲に放たれる魔力が、侵入者を阻む。\n\n・敵全体に魔法特大ダメージを与え、魔法防御力\n　を大ダウン。\n・前から３キャラに物理大ダメージを与える。\n・前から２キャラに魔法大ダメージを\n　与え、麻痺状態にする。",
+      "source_sha256": "acce839c01153ab80294fee174f03a78a79759cdd7f65d1c4e55017519fc8c5f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302200,
+        "unit_name": "イクト・ガラディオン",
+        "sibling_en": {
+          "unit_name": "Ikt Galadion"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "003a1e504f28a64c1f51664abb002b7319082f8a9ca45c1b8d7af80f386f27a8",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302501",
+      "record_group_key": "unit_enemy_data|302501",
+      "field_path": "comment",
+      "jp": "【物理】孤塔の頂に座する、暴虐なる混成魔獣。\n千変万化の猛攻は、挑む者数多を屠ってきた。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前方範囲に物理ダメージ\n・敵全体に物理ダメージ\n・敵全体をノックバック（必中）\n【スキル１】\n・前方範囲に物理ダメージ\n・前方範囲に火傷（必中）\n【スキル２】\n・前方範囲に魔法ダメージ\n・前方範囲に行動速度ダウン（必中）\n・前方範囲に物理／魔法防御力ダウン（必中）\n【スキル３】\n・敵全体に魔法割合ダメージ（飛行効果無視）\n・自身の魔法攻撃力が高いほど：ダメージアップ\n・自身にＴＰダウン\n【スキル４】\n・前から敵１体に物理ダメージ\n【ＨＰ40％未満時発動】\n・自身に物理攻撃力アップ\n・自身に行動速度アップ\n・行動パターン変化",
+      "source_sha256": "66f8031a12da4ebbeb7fcc1ea9c175906bc6b350f4f397022c1cf58976304828",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302501,
+        "unit_name": "キマイラ",
+        "sibling_en": {
+          "unit_name": "Chimera"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef19c71e87bd5697958eebdbd263abfc72093bea80f8e17f329f21f7b779b4cc",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302502",
+      "record_group_key": "unit_enemy_data|302502",
+      "field_path": "comment",
+      "jp": "【物理】孤塔の頂に座する、暴虐なる混成魔獣。\n千変万化の猛攻は、挑む者数多を屠ってきた。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・周囲の敵全体に物理ダメージ\n・敵全体をノックバック（必中）\n・敵全体に物理ダメージ\n・敵全体を打ち上げる（必中）\n【スキル１】\n・周囲の敵３体に物理ダメージ\n・周囲の敵３体に火傷（必中）\n【スキル２】\n・周囲の敵全体に魔法ダメージ\n・周囲の敵全体に行動速度、物理／魔法防御力\n　ダウン（必中）\n【スキル３】\n・敵全体に魔法割合ダメージ（飛行効果無視）\n・自身の魔法攻撃力が高いほど：ダメージアップ\n・自身にＴＰダウン\n【スキル４】\n・前から敵１体に物理ダメージ\n【ＨＰ40％以下時発動】\n・自身に行動速度、物理攻撃力アップ\n・行動パターン変化",
+      "source_sha256": "e1e3bbc309c1e82ec5f934c59aa2f71e23f13bd5e5c2db279efb994623226a3a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302502,
+        "unit_name": "キマイラ",
+        "sibling_en": {
+          "unit_name": "Chimera"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9743d41504c1817858ea831921bbb61478d6f65e16b25d86cd535bd102f168e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302600",
+      "record_group_key": "unit_enemy_data|302600",
+      "field_path": "comment",
+      "jp": "【物理】さらなる力を得た双子座の魔星獣。\n前衛で防御しつつ、熟達した技で攻撃を行う。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に物理割合ダメージ（飛行効果無視）\n・前から１番目の敵を中心に物理／魔法攻撃力ダ\n　ウンフィールド\n・前から１番目の敵を中心に物理／魔法クリティ\n　カルダウンフィールド\n【スキル１】\n・後方範囲の敵２体に物理ダメージ（召喚体無視）\n・後方範囲の敵２体にスタン（召喚体無視・必中）\n【スキル２】\n・後方範囲の敵２体に物理ダメージ（召喚体無視）\n・後方範囲の敵２体にＴＰダウン（召喚体無視・\n　必中）\n・左側のツインピッグスが前方へ移動する",
+      "source_sha256": "12e6cf127a1a91b54a49d6e165898bfb40a1e349da170b9e6183f97b2dd4ec07",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302600,
+        "unit_name": "ツインピッグス",
+        "sibling_en": {
+          "unit_name": "Twin Pigs"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4daeb9edaa15610c9cc8687cfea77d2780c5c2745a98afc8071c48357ec32bdc",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302601",
+      "record_group_key": "unit_enemy_data|302601",
+      "field_path": "comment",
+      "jp": "【物理】さらなる力を得た双子座の魔星獣。\n前衛で防御しつつ、熟達した技で攻撃を行う。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に物理割合ダメージ（飛行効果無視）\n・前から１番目の敵を中心に物理／魔法攻撃力ダ\n　ウンフィールド\n・前から１番目の敵を中心に物理／魔法クリティ\n　カルダウンフィールド\n【スキル１】\n・後方範囲の敵２体に物理ダメージ（召喚体無視）\n・後方範囲の敵２体にスタン（召喚体無視・必中）\n【スキル２】\n・後方範囲の敵２体に物理ダメージ（召喚体無視）\n・後方範囲の敵２体にＴＰダウン（召喚体無視・\n　必中）\n・左側のツインピッグスが前方へ移動する\n【スキル３】\n・敵全体に物理ダメージ\n・自身にＴＰ回復\n・自身に行動速度アップ",
+      "source_sha256": "6d76efd1520adbebd0c4eedc0276e38eec096c5ccaa3b4877dce6d42541026f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302601,
+        "unit_name": "ツインピッグス",
+        "sibling_en": {
+          "unit_name": "Twin Pigs"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f8f3931d00a3b02e8610099c4df32dc148ec50602ff45974ac237d98e76342c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302602",
+      "record_group_key": "unit_enemy_data|302602",
+      "field_path": "comment",
+      "jp": "【物理】さらなる力を得た双子座の魔星獣。\n前衛で防御しつつ、熟達した技で攻撃を行う。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に物理割合ダメージ（飛行効果無視）\n・前から１番目の敵を中心に物理／魔法攻撃力ダ\n　ウンフィールド\n・前から１番目の敵を中心に物理／魔法クリティ\n　カルダウンフィールド\n【スキル１】\n・後方範囲の敵２体に物理ダメージ（召喚体無視）\n・後方範囲の敵２体にスタン（召喚体無視・必中）\n【スキル２】\n・後方範囲の敵２体に物理ダメージ（召喚体無視）\n・後方範囲の敵２体にＴＰダウン（召喚体無視・\n　必中）\n・左側のツインピッグスが前方へ移動する\n【スキル３】\n・敵全体に物理ダメージ\n・自身にＴＰ回復\n・自身に行動速度アップ\n【スキル４】\n・敵全体に重複可能の行動速度ダウン\n・敵全体に物理／魔法与ダメージダウン",
+      "source_sha256": "e89f7659f1c23673eb70c7142693a6e1faa511ab3b255a6a805a05fe02315258",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302602,
+        "unit_name": "ツインピッグス",
+        "sibling_en": {
+          "unit_name": "Twin Pigs"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d1b7a78f858836ec87e2b0ab41c6561997aa5d53575aedee88c35e0448c05db",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302701",
+      "record_group_key": "unit_enemy_data|302701",
+      "field_path": "comment",
+      "jp": "【物理】幾多の船を沈めた蟹座の魔星獣。\n大海の覇者は万物を断裁し、圧潰し、殲滅する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に魔法固定ダメージ\n・自身の魔法攻撃力が高いほど：ダメージアップ\n・自身に魔法攻撃力アップ\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n【スキル２】\n・敵全体に物理ダメージ\n・敵全体に行動速度ダウン（必中）",
+      "source_sha256": "d815d62e16075f5ed65faa0656586f1b25bb7767085ded0ffc38b99a574bc998",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302701,
+        "unit_name": "カルキノス",
+        "sibling_en": {
+          "unit_name": "Karkinos"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f265bcf009e2cb7556e6cd53b188762525916247a57f83060a5eaafe6008301",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302702",
+      "record_group_key": "unit_enemy_data|302702",
+      "field_path": "comment",
+      "jp": "【物理】幾多の船を沈めた蟹座の魔星獣。\n大海の覇者は万物を断裁し、圧潰し、殲滅する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に魔法固定ダメージ\n・自身の魔法攻撃力が高いほど：ダメージアップ\n・自身に魔法攻撃力アップ\n【スキル１】\n・変身前：前から１番目の敵と周囲に物理ダメー\n　ジ\n・変身後：前から１番目の敵と周囲に魔法ダメー\n　ジ\n【スキル２】\n・変身前：敵全体に物理ダメージ\n・変身後：敵全体に魔法ダメージ\n・敵全体に行動速度ダウン（必中）\n【スキル３】\n・変身して赤色になる\n・自身に魔法攻撃力アップ\n・自身に行動速度アップ\n【通常攻撃】\n・変身前：前から敵１体に物理ダメージ\n・変身後：前から敵１体に魔法ダメージ",
+      "source_sha256": "cd190f61fcb59960916d3435b66e9c5e938b4f9a420b0a9ba89b994e3c1f87dc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302702,
+        "unit_name": "カルキノス",
+        "sibling_en": {
+          "unit_name": "Karkinos"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "241fcee0ad4589948572005d7c20cb38f56d7f26f303695ece765793649c9b72",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302703",
+      "record_group_key": "unit_enemy_data|302703",
+      "field_path": "comment",
+      "jp": "【物理】幾多の船を沈めた蟹座の魔星獣。\n大海の覇者は万物を断裁し、圧潰し、殲滅する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に魔法固定ダメージ\n・自身の魔法攻撃力が高いほど：ダメージアップ\n・自身に魔法攻撃力アップ\n【スキル１】\n・変身前：前から１番目の敵と周囲に物理ダメー\n　ジ\n・変身後：前から１番目の敵と周囲に魔法ダメー\n　ジ\n【スキル２】\n・変身前：敵全体に物理ダメージ\n・変身後：敵全体に魔法ダメージ\n・敵全体に重複可能の行動速度ダウン（必中）\n【スキル３】\n・変身して金色になる\n・自身に魔法攻撃力アップ\n・自身に行動速度アップ\n・自身に物理／魔法防御力アップ（ダウン不可）\n【通常攻撃】\n・変身前：前から敵１体に物理ダメージ\n・変身後：前から敵１体に魔法ダメージ\n・前から敵１体に物理／魔法与ダメージダウン\n　（必中）",
+      "source_sha256": "493ce0024e522d302dad8aa1e345ecb21d8e1e165cdbb44f1b8c7d02d6948c15",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302703,
+        "unit_name": "カルキノス",
+        "sibling_en": {
+          "unit_name": "Karkinos"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3bdbb2fb2574f2bfc0f50b996df651c87e850333d7ab92ddf6d3ba0d22efa07a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302801",
+      "record_group_key": "unit_enemy_data|302801",
+      "field_path": "comment",
+      "jp": "【物理】荒涼たる原野に君臨する獅子座の魔星獣。\n鋭爪で大気を切裂き、業火の咆哮が大地を焦がす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に火傷（必中）\n・対象のＨＰ70％未満：火傷時間アップ\n【スキル１】\n・前から敵１体に物理ダメージ\n・対象が火傷：物理固定追加ダメージ\n【スキル２】\n・前方範囲に物理ダメージ\n・対象が火傷：物理固定追加ダメージ",
+      "source_sha256": "c8be99020c6480b16bd5ce2e5670aecccd0c2966f19bde65b7f97476ba078bf1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302801,
+        "unit_name": "オルレオン",
+        "sibling_en": {
+          "unit_name": "Orleon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "726425e61c5911bda5a24b868f671c753b972e2ba35795f8f1dc59ed22f1379f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302802",
+      "record_group_key": "unit_enemy_data|302802",
+      "field_path": "comment",
+      "jp": "【物理】荒涼たる原野に君臨する獅子座の魔星獣。\n鋭爪で大気を切裂き、業火の咆哮が大地を焦がす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に火傷（必中）\n・対象のＨＰ70％未満：火傷時間アップ\n【スキル１】\n・前から敵１体に物理ダメージ\n・対象が火傷：物理固定追加ダメージ\n【スキル２】\n・前方範囲に物理ダメージ\n・対象が火傷：物理固定追加ダメージ\n【スキル３】\n・敵全体に魔法割合ダメージ\n・敵全体にスタン（必中）\n・対象のＨＰ70％未満：スタン時間アップ",
+      "source_sha256": "f18102339e32aa340d5ebd02e6fb7614541293f40c3c16253483e92b6221f4b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302802,
+        "unit_name": "オルレオン",
+        "sibling_en": {
+          "unit_name": "Orleon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5bad3abd3c895587af29f1884777ced34f3599b1cd01caef1a96f4a0f6b1727b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302803",
+      "record_group_key": "unit_enemy_data|302803",
+      "field_path": "comment",
+      "jp": "【物理】荒涼たる原野に君臨する獅子座の魔星獣。\n鋭爪で大気を切裂き、業火の咆哮が大地を焦がす。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に火傷（必中）\n・対象のＨＰ70％未満：火傷時間アップ\n・敵全体にＨＰ回復量ダウン（必中）\n【スキル１】\n・前から敵１体に物理ダメージ\n・対象が火傷：物理固定追加ダメージ\n【スキル２】\n・前方範囲に物理ダメージ\n・対象が火傷：物理固定追加ダメージ\n【スキル３】\n・敵全体に魔法割合ダメージ\n・敵全体にスタン（必中）\n・対象のＨＰ70％未満：スタン時間アップ\n【スキル４】\n・前から３番目の敵を中心に魔法ダメージフィー\n　ルド（挑発無視）\n・前から３番目の敵を中心に物理／魔法攻撃力ダ\n　ウンフィールド（挑発無視）",
+      "source_sha256": "f63c2115fc12bff19ae416740cdbffbac87fca106372dcd35e516e07fe4137b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302803,
+        "unit_name": "オルレオン",
+        "sibling_en": {
+          "unit_name": "Orleon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b4451fd49689ece5ca0420b6d92138e90dfc6e9dd15527d09c754a41287277d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302901",
+      "record_group_key": "unit_enemy_data|302901",
+      "field_path": "comment",
+      "jp": "【物理】神瓶に宿る魔力を操る水瓶座の魔星獣。\n激流は全てを飲込み蒼海の支配者として君臨する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体をノックバック（必中）\n・敵全体にスタン（必中）\n・自身の魔攻が高いほど：スタン時間アップ\n【スキル１】\n・自身に物理／魔法防御力アップ\n・自身にＴＰ継続回復\n・敵全体に物理／魔法防御力ダウン\n【スキル２】\n・前から敵３体に物理ダメージ",
+      "source_sha256": "cdfb1102c5eb08f58840738c866df621d4c6bfea4fbc8decddfaccff4b939112",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302901,
+        "unit_name": "アクアリオス",
+        "sibling_en": {
+          "unit_name": "Aquarius"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ee50e78bf087752448c758749101e3e91692fea97119486e32b812ee94b8513",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302902",
+      "record_group_key": "unit_enemy_data|302902",
+      "field_path": "comment",
+      "jp": "【物理】神瓶に宿る魔力を操る水瓶座の魔星獣。\n激流は全てを飲込み蒼海の支配者として君臨する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体をノックバック（必中）\n・敵全体にスタン（必中）\n・自身の魔攻が高いほど：スタン時間アップ\n【スキル１】\n・自身に物理／魔法防御力アップ\n・自身にＴＰ継続回復\n・敵全体に物理／魔法防御力ダウン\n【スキル２】\n・前から敵３体に物理ダメージ\n【バトルフィールド効果】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法防御力アップ解除\n・味方全体に物理／魔法防御力ダウン解除",
+      "source_sha256": "91d271650e7d77e632e03d0c6232ad26aa1645120743a22dd76cba8feee67ce2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302902,
+        "unit_name": "アクアリオス",
+        "sibling_en": {
+          "unit_name": "Aquarius"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

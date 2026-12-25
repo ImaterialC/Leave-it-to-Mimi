@@ -1,0 +1,565 @@
+{
+  "schema_version": 4,
+  "workpack_id": "abyss_Abyss_p04_g0003_ed1e627daaae",
+  "generation_id": "g0003",
+  "binding_sha256": "ed1e627daaaed455e1fb6f67edca88fd83a6a2553a6c2f1547e4cfe92e178e65",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Abyss",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "ddd8035a04ec67aa4c4dbdc4be90ea56b2538f749c609175bc9655db634be788",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1003",
+      "record_group_key": "abyss_battle_effect|1003",
+      "field_path": "effect_name",
+      "jp": "闇属性ボーナス特大アップ",
+      "source_sha256": "11fddcebffd42cf98e7b7d626f06532f05f723aa3a9e139e16d14b9174cd488b",
+      "linked_entry_count": 195,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "711d47c25acabbe1a4a6b05b13ad9a1e0cb4bd3e962325f8ec2ad3a9f885d062",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1003",
+      "record_group_key": "abyss_battle_effect|1003",
+      "field_path": "description",
+      "jp": "闇属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。闇属性以外の属性ボーナスを無効化する。",
+      "source_sha256": "359e3e15997414002d775321a61eaec3ad58d1e6ca43d92e434df206b3211e77",
+      "linked_entry_count": 195,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1003,
+        "effect_name": "闇属性ボーナス特大アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b282ffcfe22c3b9516fac3a721395d04ace63e819421d436303f768c19fb185b",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1004",
+      "record_group_key": "abyss_battle_effect|1004",
+      "field_path": "effect_name",
+      "jp": "物理防御力（ダウン不可）アップ",
+      "source_sha256": "a084bca119143cf48d5c3c692ddeee95a23c473dda771fbd5d8c72b4c58c2f53",
+      "linked_entry_count": 1168,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "330cd2396d46ba9deeab5867793f3d9f9c1bef9979c9e34dddb3d2b5a9c9c45d",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1004",
+      "record_group_key": "abyss_battle_effect|1004",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの物理防御力を中アップさせる。この効果は物理防御力ダウンの影響を受けない。",
+      "source_sha256": "87008c8c551aab11675c59a9bc0762226d917993742733bc4abaf1a283922c6b",
+      "linked_entry_count": 369,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1004,
+        "effect_name": "物理防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54e067d7fee3510e00d0b0bce9d3d892e0f4a4e8121bbf1c03d5ed8f3273f7ea",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1007",
+      "record_group_key": "abyss_battle_effect|1007",
+      "field_path": "effect_name",
+      "jp": "ダメージ減衰",
+      "source_sha256": "740eb5c3e021367151d554a086daffe43d28ca20f2ab44a3992be5ff565d1ebf",
+      "linked_entry_count": 597,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22b00dddd3a0f1b32e31fb938ad5ee9730ae6cd20d1147d62df24365fe138246",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1007",
+      "record_group_key": "abyss_battle_effect|1007",
+      "field_path": "description",
+      "jp": "すべてのモンスターが一度の行動で受けるダメージ値を減衰させる。ダメージ値が上昇するほど減衰率も上昇する。",
+      "source_sha256": "7cd4787d33be76bdd3c78fdc30a185d6b7b2f7ba43fc4fa32a02208e426edbf8",
+      "linked_entry_count": 1080,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1007,
+        "effect_name": "ダメージ減衰"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e8e0d6445c966e02c6227c36fa3dc8bcae43234b31cb5c2635d16eb7e868080",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1011",
+      "record_group_key": "abyss_battle_effect|1011",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの物理防御力を大アップさせる。この効果は物理防御力ダウンの影響を受けない。",
+      "source_sha256": "8e721e33b7e2a644b8416c7c9f9dd5f2d83b418dce412b8271d2c00cf309b179",
+      "linked_entry_count": 457,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1011,
+        "effect_name": "物理防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a7c3c6a7b6ed0fb74764f7f2b08762745a04f2e683d2171e97c651c1d2aa8b49",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1012",
+      "record_group_key": "abyss_battle_effect|1012",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの魔法防御力を大アップさせる。この効果は魔法防御力ダウンの影響を受けない。",
+      "source_sha256": "f12b0efaa3eafb4847f92b2fe36bee27f893ff3a7a6a6fe0ab1c14e33df24716",
+      "linked_entry_count": 457,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1012,
+        "effect_name": "魔法防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2bef34292cb5e61f42795847a8fbcf7d574f292f27876e5babe22e21d82700cc",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1018",
+      "record_group_key": "abyss_battle_effect|1018",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの物理防御力を特大アップさせる。この効果は物理防御力ダウンの影響を受けない。",
+      "source_sha256": "aa71ca3035191a9a1ec47e0ea016cbd041052d0043ec6119d21192e639ff4832",
+      "linked_entry_count": 72,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1018,
+        "effect_name": "物理防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c29546333044c76690bc3254e6ac4fc149e4ef2c3e2887d48e32431dbc8e8882",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1019",
+      "record_group_key": "abyss_battle_effect|1019",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの魔法防御力を特大アップさせる。この効果は魔法防御力ダウンの影響を受けない。",
+      "source_sha256": "9e36f723fa4e7bbdde98b6c09157572ff2e0e90eb04998861f7674f64b416233",
+      "linked_entry_count": 71,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1019,
+        "effect_name": "魔法防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5836603a5d8f0236b155f806a67770ded63f4b33a839ce7dff624f4ed9378121",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1062",
+      "record_group_key": "abyss_battle_effect|1062",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターがＴＰダウン\n50％カット状態になる。",
+      "source_sha256": "1cbd748a6ab20d4bac900e3e84ac1580643034fa9fc19974a0a1d718605e13de",
+      "linked_entry_count": 66,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1062,
+        "effect_name": "ＴＰダウンカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "267c5cb76df1c36765a1ef7c2bfb80b932ed113e1a587202c52bf3ca6fcae07c",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1186",
+      "record_group_key": "abyss_battle_effect|1186",
+      "field_path": "effect_name",
+      "jp": "風属性ボーナス特大アップ",
+      "source_sha256": "07e3bbda8b334c2a6a8160217d642e1390dbe069fc5f702ecddf68efa8db8abf",
+      "linked_entry_count": 210,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1186
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7deba69d4c114d969dfba9728753a34eeb32264fbf9a92988de2bbea796ad1b0",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1186",
+      "record_group_key": "abyss_battle_effect|1186",
+      "field_path": "description",
+      "jp": "風属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。風属性以外の属性ボーナスを無効化する。",
+      "source_sha256": "fccbda5399d7abd765d5fb6c4edea7788000b3a33496213bf964e1b9664f2ac9",
+      "linked_entry_count": 210,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1186,
+        "effect_name": "風属性ボーナス特大アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "932eb67badd5496c3a22f1091bd176c91e491996545381e1f1dccc696468bb6c",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1285",
+      "record_group_key": "abyss_battle_effect|1285",
+      "field_path": "effect_name",
+      "jp": "光属性ボーナス特大アップ",
+      "source_sha256": "ba6b9a916079c1f6e48f880a7410b6188f80b218b9bf87f865d0a81aee66fd28",
+      "linked_entry_count": 210,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1285
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b403add4497ceacddb9beb9102acfcb9603b9dbf0ea40413cd4f4029437897f7",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1285",
+      "record_group_key": "abyss_battle_effect|1285",
+      "field_path": "description",
+      "jp": "光属性のキャラが４体以上編成されているとき、キャラの属性ボーナスが強化される。光属性以外の属性ボーナスを無効化する。",
+      "source_sha256": "b64b30844cb8f3fcefa883bcc2cb46952ea99303eed84a8aadf281cfdcd7282d",
+      "linked_entry_count": 210,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1285,
+        "effect_name": "光属性ボーナス特大アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "261c4f7467ac273f5327a6050fb2c14443eab515aeb787e6d26b71b0100cdb86",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1420",
+      "record_group_key": "abyss_battle_effect|1420",
+      "field_path": "effect_name",
+      "jp": "ダメージカット",
+      "source_sha256": "60c57e82f89368acc2862bad03e627ac2ae67ce1e06a720c5021c92a0bd95c6e",
+      "linked_entry_count": 257,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1420
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "56e59e69cc6461607818b0e4a05faf4e883fa92c3ab441e5c42504636cd802e9",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1420",
+      "record_group_key": "abyss_battle_effect|1420",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターがダメージ\n20％カット状態になる。",
+      "source_sha256": "194b9c79502921fb088e1140dcc1ce510f4398224c2fb4de2d92c5e1adadcdf5",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1420,
+        "effect_name": "ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a99956380b31e9204d41ed1872081b5e03392d886dbfc21e1ef2ce01f03c2d8",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1450",
+      "record_group_key": "abyss_battle_effect|1450",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターがダメージ\n10％カット状態になる。",
+      "source_sha256": "b12fe39e61af379e02db53615d4353511331f375561579cb9b6499cae8408a7a",
+      "linked_entry_count": 210,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1450,
+        "effect_name": "ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c5417850bcafc8743c842f10c36429c76de160fe215832fc6f364ed29464b058",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=1900",
+      "record_group_key": "abyss_battle_effect|1900",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターがダメージ\n30％カット状態になる。",
+      "source_sha256": "e8266d1c1dd27f4ee9f1b9cd91ad6b49aa52cde79a56b717df31628da67ba9d7",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1900,
+        "effect_name": "ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e33fdb7f954faa94df13299990d67c42aad21905fbf41a64b09fce20cf28e37",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=2330",
+      "record_group_key": "abyss_battle_effect|2330",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの物理防御力をアップさせる。この効果は物理防御力ダウンの影響を受けない。",
+      "source_sha256": "fc259288fc81bd4108cf6a070b094f25fbad845bacca4e0d2f8b0bc9dd985a54",
+      "linked_entry_count": 261,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2330,
+        "effect_name": "物理防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc8e5bbc93e9bd1f4550164c13dd72a131723bef6f8e5e6143c5d2863974b072",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=2331",
+      "record_group_key": "abyss_battle_effect|2331",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの魔法防御力をアップさせる。この効果は魔法防御力ダウンの影響を受けない。",
+      "source_sha256": "476251b8e929267121cfd0ab2254f09842561db3c3aaf3630b17131fc3b032ec",
+      "linked_entry_count": 261,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2331,
+        "effect_name": "魔法防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ed84f59e10ced9b20ddd6c0bf4a5e3775be618f32efd634dee2089a6d2ea4f6",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=2333",
+      "record_group_key": "abyss_battle_effect|2333",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラのＨＰ吸収をダウンさせる。",
+      "source_sha256": "93b966a4ffdcf98c60e0f9b5978729edc0d9adac96dc495b8b388d7eda7038ee",
+      "linked_entry_count": 237,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2333,
+        "effect_name": "ＨＰ吸収ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2efd70c38e5537f544adeb2511bccddd66917cd8adda9f0d412fc6597efcde78",
+      "source_table": "abyss_battle_effect",
+      "record_key": "id=2920",
+      "record_group_key": "abyss_battle_effect|2920",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターがダメージ\n15％カット状態になる。",
+      "source_sha256": "8d391878ee1cbe9f9b05c6b6dcb4f42840b6874589c865cab20a1bb83e956c06",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2920,
+        "effect_name": "ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31f2b5890ba80599f35e4412efd7ae5e29c381544784a582abd0d43f4d272539",
+      "source_table": "abyss_schedule",
+      "record_key": "abyss_id=92407",
+      "record_group_key": "abyss_schedule|92407",
+      "field_path": "title",
+      "jp": "朱火の深淵",
+      "source_sha256": "56a9b080d3aeb62c01496be8d2ae9337adfa933aba1d64b387ffe7f25efae5d5",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "abyss_id": 92407
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3397365e5dc6dc6974507550ec74a5710ad9f86db79263cc690d475272bd349e",
+      "source_table": "abyss_schedule",
+      "record_key": "abyss_id=92408",
+      "record_group_key": "abyss_schedule|92408",
+      "field_path": "title",
+      "jp": "轟流の深淵",
+      "source_sha256": "084fa4f9107520c3cb8525fdef20f6f82661b1dc270e4011ab988b52030b0fad",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "abyss_id": 92408
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6348a2ff241f070d9253e535a64019509679e8f065e672b2b09c187a30324e63",
+      "source_table": "abyss_schedule",
+      "record_key": "abyss_id=92409",
+      "record_group_key": "abyss_schedule|92409",
+      "field_path": "title",
+      "jp": "玄闇の深淵",
+      "source_sha256": "ff7f78f4c859fe3e6278aabdecdab64bee129ed9822640398021b524b4b6addb",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "abyss_id": 92409
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab3e8cabc0353e7c710aaeae497f2ddffad4a7f26e18a45712d495134b4bd488",
+      "source_table": "abyss_schedule",
+      "record_key": "abyss_id=92410",
+      "record_group_key": "abyss_schedule|92410",
+      "field_path": "title",
+      "jp": "燦爛の深淵",
+      "source_sha256": "b8c9e855f93a618c336824abeb8f42d3b4f402460eb5fb3a12d71375ed0e49ea",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "abyss_id": 92410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe0dd240da0f77d86d1da7fd5b404a6d07d20913554c3a3da8c79d9d67648a67",
+      "source_table": "abyss_schedule",
+      "record_key": "abyss_id=92412",
+      "record_group_key": "abyss_schedule|92412",
+      "field_path": "title",
+      "jp": "烈風の深淵",
+      "source_sha256": "def22eaa21577363d13a7ccb3211102b6c51c55a4926a977e0f732490c32f515",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "abyss_id": 92412
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "604ba2c19bf9701708d0fc64d40a60155636ec6ad9343dcc4e1217191e63c5f4",
+      "source_table": "abyss_quest_data",
+      "record_key": "quest_id=92407010",
+      "record_group_key": "abyss_quest_data|92407010",
+      "field_path": "quest_name",
+      "jp": "前哨クエスト",
+      "source_sha256": "2c073039460a86333f95001577a79979e6f578b6a3d62c39ad936bcf633ddcd4",
+      "linked_entry_count": 90,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 92407010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

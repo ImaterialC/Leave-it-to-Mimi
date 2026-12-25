@@ -1,0 +1,246 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dawnlabyrinth_DawnLabyrinth_p13_g0003_9bfbb81e3319",
+  "generation_id": "g0003",
+  "binding_sha256": "9bfbb81e3319b5e7897b946867f30ea64cdb32dd2d90eea9048277012d427ca3",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "DawnLabyrinth",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "29d986ad1a373766d72a6addec7265661abdcc6e290f7e8b3547d8ff30c5b4ea",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31200000",
+      "record_group_key": "labyrinth_summon_unit|31200000",
+      "field_path": "name",
+      "jp": "水属性のランダムサイン",
+      "source_sha256": "4fe00fddd62532445b821b8b143d70b495b3f71e5be4dd442f2a2e525ed572b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31200000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1093373a1e07fb6e1e2287e5dc470160a1aa5f62b9511bd87b11fe33b7eee18",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31200000",
+      "record_group_key": "labyrinth_summon_unit|31200000",
+      "field_path": "description",
+      "jp": "水属性のキャラからランダムに1人仲間にできる。",
+      "source_sha256": "d731542a5fae487cdbff03dfde42558d65fde54ff34d24eb01bf54270b027b65",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31200000,
+        "name": "水属性のランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9eedac1933efbb1c7e2048b6628dae49b173bfc7123968410d0fd003fb28b245",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31300000",
+      "record_group_key": "labyrinth_summon_unit|31300000",
+      "field_path": "name",
+      "jp": "風属性のランダムサイン",
+      "source_sha256": "a88a6225eb5a8b2355790a0cc502447c63e7070eacb9231b5b87efef56a05d13",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31300000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa3bd1f5fd89275f2b3467db6f707bd8e6a9b109f08dc3a77532aa2d57dc2983",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31300000",
+      "record_group_key": "labyrinth_summon_unit|31300000",
+      "field_path": "description",
+      "jp": "風属性のキャラからランダムに1人仲間にできる。",
+      "source_sha256": "2607248149d95ee4d625983c32ddedae34416bd55128edc056b79422a70c30b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31300000,
+        "name": "風属性のランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e1a3411aba8a98bef50459262c459be7e55ed4acb7561f75f4a3879168a0a21",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31400000",
+      "record_group_key": "labyrinth_summon_unit|31400000",
+      "field_path": "name",
+      "jp": "光属性のランダムサイン",
+      "source_sha256": "bc0ac2424c90a9fc432b36a532c60af80ec9380b60575570153f34db62b341e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31400000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc7c5e52be5c4e6937db7b92cdc6140aaf5a7b94e18551a082c08539b5d26a46",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31400000",
+      "record_group_key": "labyrinth_summon_unit|31400000",
+      "field_path": "description",
+      "jp": "光属性のキャラからランダムに1人仲間にできる。",
+      "source_sha256": "83b3a6ce4e6e07828c7768536d2f8fba4b4cec8a3002d4869c6fc54020c5f6ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31400000,
+        "name": "光属性のランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb407b22b9eab5dd51776cfa116a60a049a702e7908ca0234c4f7ac494fe35b2",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31500000",
+      "record_group_key": "labyrinth_summon_unit|31500000",
+      "field_path": "name",
+      "jp": "闇属性のランダムサイン",
+      "source_sha256": "73423e9ab09ec0cdb68f98e99313186f5d70a88bd8efd8a2e5a58539a7530f26",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31500000
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d3dcb89c21f6352b3c59635f8f1801fd4c30b753f58c1380dbf7ae01fe75e47",
+      "source_table": "labyrinth_summon_unit",
+      "record_key": "item_id=31500000",
+      "record_group_key": "labyrinth_summon_unit|31500000",
+      "field_path": "description",
+      "jp": "闇属性のキャラからランダムに1人仲間にできる。",
+      "source_sha256": "ad6729a623b10b885e733dbb71460e7243a1e9a5a5cebd0973cd6a1dfd1fa93e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "item_id": 31500000,
+        "name": "闇属性のランダムサイン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f3d33e865750c3be0e1cdfbb1a68ff8f47bbdffbb875218a69ee5e388e83b5f",
+      "source_table": "labyrinth_quest_data_display",
+      "record_key": "quest_id=770110101",
+      "record_group_key": "labyrinth_quest_data_display|770110101",
+      "field_path": "quest_name",
+      "jp": "バトルマス（NORMAL）",
+      "source_sha256": "2e37f1501fd22440ffede7b844d96cf28206429c63e94879d8add8c2758bbec4",
+      "linked_entry_count": 1080,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 770110101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb55ff5166f2e44bad032434fbf95c677d9b87fb60624122705ce130f389c991",
+      "source_table": "labyrinth_quest_data_display",
+      "record_key": "quest_id=770120101",
+      "record_group_key": "labyrinth_quest_data_display|770120101",
+      "field_path": "quest_name",
+      "jp": "バトルマス（EXTREME）",
+      "source_sha256": "95a2f5e50895d6e3dff22bb6c8a2443cd5a87d9fb72e9d4c1edce40af72f2f31",
+      "linked_entry_count": 384,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 770120101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4818667dfd864118ac269ecbf729d05cbe1978ac81751ea901ce014f62d6ec3",
+      "source_table": "labyrinth_ex_quest_data_display",
+      "record_key": "quest_id=770330101",
+      "record_group_key": "labyrinth_ex_quest_data_display|770330101",
+      "field_path": "quest_name",
+      "jp": "ボスバトルマス",
+      "source_sha256": "d8ad99390a8492ec87a0220c339604bb8ebedd25ccb1fafab3ac6e11b33fd845",
+      "linked_entry_count": 95,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 770330101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4bf7452d17498fba96685ec42a775d95d217b32a13a4f2c8bab587cb10c06fce",
+      "source_table": "labyrinth_quest_data_display",
+      "record_key": "quest_id=770421302",
+      "record_group_key": "labyrinth_quest_data_display|770421302",
+      "field_path": "quest_name",
+      "jp": "バトルマス（HELL）",
+      "source_sha256": "90105597f4a344182009b6725e45c7455f31f4f3cc33e7f174b769a0b526124f",
+      "linked_entry_count": 44,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 770421302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,976 @@
+{
+  "schema_version": 4,
+  "workpack_id": "systemui_SystemUI_p24_g0003_00595b81a30a",
+  "generation_id": "g0003",
+  "binding_sha256": "00595b81a30a1d5bfaac80b8308ce77314698e0740f5f21b4416334037de445f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "SystemUI",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "fb85e3759d73370b4fc364c5e7dd9869fc6fa73e4137e68cbb64cd6efc268c8f",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132101, notif_type=3",
+      "record_group_key": "notif_data|unit_id=132101, notif_type=3",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスタミナがいっぱいになっているようです。夏バテ対策に受け取っておきましょう",
+      "source_sha256": "2969261c202b747e5a04b8eb7e2a71403fa2d832e5cdc8fe556c1e5bc02fbb33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132101,
+        "notif_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "67a4b2a0aef75ca6631c4a9882dda8f2a35d209898e7ddba8412f773f5de341b",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132101, notif_type=4",
+      "record_group_key": "notif_data|unit_id=132101, notif_type=4",
+      "field_path": "comment",
+      "jp": "ギルドハウスのEXPポーションがいっぱいのようです。海には不慣れですが、これを飲んで頑張ってみますね",
+      "source_sha256": "8b177e75e322ccd3e49403183d21054337d18f2b9fb41c9d3a5ac5d729bcd30d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132101,
+        "notif_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "725ecbe1de9226772a1351cabe00243a2a85c9117cb33b12793c80d7dc4287fb",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132101, notif_type=5",
+      "record_group_key": "notif_data|unit_id=132101, notif_type=5",
+      "field_path": "comment",
+      "jp": "ギルドハウスのマナがいっぱいのようです。これだけあれば、海の家で楽しむことができますね！",
+      "source_sha256": "e814d9cf769899aa6c64e8e8768402ec3ffb129fdf5ccb3266b0f77c746d055a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132101,
+        "notif_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89ba7f0a60a663a3815a936c7e5713409467215b21a2eff5bdcbbae1e46bbbb8",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132101, notif_type=6",
+      "record_group_key": "notif_data|unit_id=132101, notif_type=6",
+      "field_path": "comment",
+      "jp": "ギルドハウスで受け取れるアイテムが、すべていっぱいみたいです。レムと一緒に、計画的に使いましょう！",
+      "source_sha256": "ada4b0711db8e9f3debf2d8e0b35335bc727cc4cd415870bb19ab26f1f1c94a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132101,
+        "notif_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3020333287b1d8119e106fa4b72084b73227b13cf155ee5d15346088c3472c3",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132201, notif_type=1",
+      "record_group_key": "notif_data|unit_id=132201, notif_type=1",
+      "field_path": "comment",
+      "jp": "スタミナが全回復したよ！これでたくさん錬金術の勉強ができるね。キミも隣にいてほしいな！",
+      "source_sha256": "f344c2212b972bdeeee34ce497726de9ac431812ab8acbfeba9731edbf8dd00e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132201,
+        "notif_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b00bd6cda705f5cc40d6d21605dfe6751b0cd1122cc2ac89ab3d9330be3fca98",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132201, notif_type=2",
+      "record_group_key": "notif_data|unit_id=132201, notif_type=2",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスキップチケットがいっぱいだよ！さあ錬金術の素材を探しに行くよ！キミも一緒に来てね♪",
+      "source_sha256": "3f9a5b447c62a3cb227d9249683d61dc22abc905c039da4dd5826c9aea321113",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132201,
+        "notif_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b8921b26dd1a59a8bdd976591773f60e6ef16dd8e116de5df4909911b47dc3e",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132201, notif_type=3",
+      "record_group_key": "notif_data|unit_id=132201, notif_type=3",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスタミナがいっぱいだよ！私もキミのスタミナを回復できるお薬、作れるようになりたいな♪",
+      "source_sha256": "c78184d0a56a141b59a2d069747bdbc062761a85d9506453a6066787555d4683",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132201,
+        "notif_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e783c591cf16a833b97e43a317028b20fd40d23e52c17e3b0f3998248d529d08",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132201, notif_type=4",
+      "record_group_key": "notif_data|unit_id=132201, notif_type=4",
+      "field_path": "comment",
+      "jp": "ギルドハウスのEXPポーションがいっぱいだよ！歌もダンスも錬金術も、たくさんレベルアップしないとね！",
+      "source_sha256": "2ddd50b935b1495d4de1ab014d928303321a56e82cc15482f3ba9fcb37d2e399",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132201,
+        "notif_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "690ef5c92f7df189bd6623b20da0fea47e77aefdb2d479e1f02cc7ddb4c6719e",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132201, notif_type=5",
+      "record_group_key": "notif_data|unit_id=132201, notif_type=5",
+      "field_path": "comment",
+      "jp": "ギルドハウスのマナがいっぱいになったよ！珍しい錬金術の素材が買えちゃうかも！ね、早く見に行こうよ♪",
+      "source_sha256": "394b3305397c04752cdf77a97baba268119f8e2ad5aa171c9359e663c0f78b11",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132201,
+        "notif_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed0ba201a268b24311bdce446a91a41b4036ad266fa8b5c97b5583d61e0e2864",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132201, notif_type=6",
+      "record_group_key": "notif_data|unit_id=132201, notif_type=6",
+      "field_path": "comment",
+      "jp": "ギルドハウスのアイテムが全部いっぱいだよ～！しまい込んでないで使わないとね！素材もアイテムも！",
+      "source_sha256": "8d266e528519dba9759d444fabf9f99e30466a999fa12d04c1abaab4f6b0f9b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132201,
+        "notif_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "77b2bd7b6e4830b226e586f4a275ed40f585a97ebea0e3be2a688bd17fbf7c94",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132301, notif_type=1",
+      "record_group_key": "notif_data|unit_id=132301, notif_type=1",
+      "field_path": "comment",
+      "jp": "スタミナが全回復なんてたくましくてステキ…♪よ、良かったら一緒にデート行きたいなあ♪",
+      "source_sha256": "0fa3753197b13acd3258fb856534e8219b1fa324cb1d0490369ab6cb08638f31",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132301,
+        "notif_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4c41b9635755617eef818649c6ca24c9d876b34db96625254adfdffe95760f8",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132301, notif_type=2",
+      "record_group_key": "notif_data|unit_id=132301, notif_type=2",
+      "field_path": "comment",
+      "jp": "新居…じゃなくて、ギルドハウスのスキップチケットが溜まったよ♪あなたと花咲く草原をスキップしたいな♪",
+      "source_sha256": "0170966e051384011fe65b9ae976f9ac955d270fd9ec10db152c5a75df7a0d2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132301,
+        "notif_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c82111bb78bf3db681a945fa7ae23e79bee24fc9f33661b94cc6b368e5e46ae",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132301, notif_type=3",
+      "record_group_key": "notif_data|unit_id=132301, notif_type=3",
+      "field_path": "comment",
+      "jp": "私特製エナドリ、あなたのギルドハウスにいっぱい届けたよ♪これでスタミナ全回復して今日も頑張ろ♪",
+      "source_sha256": "95e30b623bf55aca4f59b566f7b5b69693ea16ac0a89618d32abd5dcc7dd8094",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132301,
+        "notif_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d5ab186f2a59fd87e6edba8edac84b9020bb82dc77f1e63ac739eccf7474765",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132301, notif_type=4",
+      "record_group_key": "notif_data|unit_id=132301, notif_type=4",
+      "field_path": "comment",
+      "jp": "ギルドハウスのEXPポーションがいっぱいよ！「経験が積める薬」なんて、私でも知らない錬金術だわ…！",
+      "source_sha256": "13b24f4893d708837ca42937a4eb0631b2340e478369fb623ad60264914ba5d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132301,
+        "notif_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3b6e50f436b36df347aa849c836e41249f1015b806e0a63997692413964a10f",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132301, notif_type=5",
+      "record_group_key": "notif_data|unit_id=132301, notif_type=5",
+      "field_path": "comment",
+      "jp": "ギルドハウスのマナがいっぱいになったよ！…って、これって正真正銘の錬金術…っ！？",
+      "source_sha256": "670e2306de0cb019ed675cad01c19b47a82ff74f0173343f997a8fb44f090ebc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132301,
+        "notif_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "040e2cc7800b055476b0060fc7ebffe04679f763722a11ecf05cd765e7844bda",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132301, notif_type=6",
+      "record_group_key": "notif_data|unit_id=132301, notif_type=6",
+      "field_path": "comment",
+      "jp": "わっ、ギルドハウスのものが溢れかえっちゃってる！お片付け、私も一緒に手伝うね♪だって伴侶ですから…♪",
+      "source_sha256": "6f5f0d11e4fed9538d829a62c3a7d7c71e02d0f2c02f15d29f3b8a614cc40b9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132301,
+        "notif_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3035b6829fe0e8cb4c15a60cc06aeb2adc83ce0508d31c36126b32a2d301fd0f",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132301, notif_type=7",
+      "record_group_key": "notif_data|unit_id=132301, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーから帰ってきたよ♪あなたのためにたくさん報酬手に入れたから、早く会いにきてほしいな…♪",
+      "source_sha256": "028e8379d3e9ae9bb671a67c849c9e1bc6c45670394f2b13179d84767210752a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132301,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d386e8e9f64697f763920389d6a58de471f6f8c20de7fac9bdf2df3fe96caed",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132301, notif_type=8",
+      "record_group_key": "notif_data|unit_id=132301, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーの繰り返し出発完了♪ん、全然元気だよ？目を閉じればいつもあなたが応援してくれたから…♪",
+      "source_sha256": "1161007bee881ea669a903378f1ba39523def77d9e22263d4cab167c3c6f8596",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132301,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb3799f779a78bf2fa8a47326b176c2c495806f8391eb528e151e7488b59c12c",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132401, notif_type=1",
+      "record_group_key": "notif_data|unit_id=132401, notif_type=1",
+      "field_path": "comment",
+      "jp": "おじちゃん、スタミナ全快じゃん♪遊びたくてうずうずしてるんだよね？なら、イロハが一緒に遊んであげる♪",
+      "source_sha256": "fd3ad1665528fc94ecb8142ae0cecc634185aabcf9a0f7bcee20598f121a7f87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132401,
+        "notif_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "514b49dd474b64091c736deaa19dc009f44c02eadeca010bd33bbe503b517124",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132401, notif_type=2",
+      "record_group_key": "notif_data|unit_id=132401, notif_type=2",
+      "field_path": "comment",
+      "jp": "スキップチケットが溜まってるよ！ここは任せて♪何を隠そうイロハは、みんなが認めるスキップ名人なのだ～っ！",
+      "source_sha256": "95a6a7ffd065428dd0f7fb41edce8c86faa35eb7eee63921b84983896e38f097",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132401,
+        "notif_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "06fce14175679673d33fa5f4d2dc7fe0cdb5f32e94da497a144454dfcefba647",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132401, notif_type=3",
+      "record_group_key": "notif_data|unit_id=132401, notif_type=3",
+      "field_path": "comment",
+      "jp": "ギルドハウスで受け取れるスタミナが、もう溢れちゃいそう！溜めとくよりパ～ッと使っちゃった方が楽しいよ♪",
+      "source_sha256": "3cc7fa6bd57a017a3069f16acaa7b423dffa9862b4d0af7d3f44d485b68c1f15",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132401,
+        "notif_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "070904f2fb62093bfbae2244a85d1c8fde3eaaf9762c0733a3bb385f44a86934",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132401, notif_type=4",
+      "record_group_key": "notif_data|unit_id=132401, notif_type=4",
+      "field_path": "comment",
+      "jp": "EXPポーションがいっぱいだよ～！EXPは…経験値？それってもしかして、ルイちゃん的な意味のやつ？ひゃ～っ！",
+      "source_sha256": "0e6158203d398df8f7af5e41c7f4586d02dcbfb33df354230e91ab2944824d48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132401,
+        "notif_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c94b9854fc6803f28aef4046e8cd55c25eee79a55238626dcb0be1e8bc95f5b0",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132401, notif_type=5",
+      "record_group_key": "notif_data|unit_id=132401, notif_type=5",
+      "field_path": "comment",
+      "jp": "ギルドハウスのマナがいっぱいだって！使い道に困ったらイロハに言ってね。お小遣いでお菓子選ぶの、得意だし♪",
+      "source_sha256": "bab752609a07b99bcae53c73cca9a99725cd27319fbdedd748740f99a755e9cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132401,
+        "notif_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "56a610a8c172ea959f8b6abe06dc35467818e52583fdcbe50c9983b946c799ef",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132401, notif_type=6",
+      "record_group_key": "notif_data|unit_id=132401, notif_type=6",
+      "field_path": "comment",
+      "jp": "ギルドハウスのアイテムが溢れちゃう！よ～し、イロハがお片づけしてあげる。こういうの通い妻って言うんだよね♪",
+      "source_sha256": "bb9f3cc50fa2c041a56e11e152321757717c6219e40f31dd8aea5c80d64a20c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132401,
+        "notif_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d5adbdd86bffde458da031f61ecdbfac9f2c9a1b1901667fb739ca254482683",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132401, notif_type=7",
+      "record_group_key": "notif_data|unit_id=132401, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーから帰ってきたよ！でっかいクワガタと遊んできたんだ～♪あ、それとお土産もあるよ！",
+      "source_sha256": "5041c359af5f221e3083f950b57d8196089697fa8a3cc41b40b4930109056414",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132401,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9532b6015c6ccb711a5d4f0b1ee1c609c857416bfd23e3b989ee23ee55db3a52",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132401, notif_type=8",
+      "record_group_key": "notif_data|unit_id=132401, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーの繰り返し予定、全部終わったよ～！お土産話とかいっぱいあるから、会いに来てねっ！",
+      "source_sha256": "c32b282d5b30df4931a19a2bd2c5a94fe34e4c055864dd76ebe93c6c207ed851",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132401,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3c8ab5371479a12338d9e6917c2f61188cc86393e964cf092150c3d0df602d6",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132501, notif_type=1",
+      "record_group_key": "notif_data|unit_id=132501, notif_type=1",
+      "field_path": "comment",
+      "jp": "スタミナが全回復してるんだけど。若さが有り余ってるならウチでバイトしてかない？",
+      "source_sha256": "a88ba9c4e6061068fd0bc57dc33cd5aa93bbbe4397f6cd1b20770edf6200502f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132501,
+        "notif_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e2b7ec1c3bb2e5b7b682157c9ea0e43f5983f3118262b8ae28cf2b7a2ed0371",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132501, notif_type=2",
+      "record_group_key": "notif_data|unit_id=132501, notif_type=2",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスキップチケットがいっぱいじゃん。これ使って効率的にいこー。省エネ省エネ",
+      "source_sha256": "84374b0aa8994e42c0c3e4f87a4eb87bd8e6d7d1af6079d31f45d8ae4a1013ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132501,
+        "notif_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa07ad9ecac3b2fa6425a05d6acf2633df0a263e0b3265756b633705be638dad",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132501, notif_type=3",
+      "record_group_key": "notif_data|unit_id=132501, notif_type=3",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスタミナがいっぱいだね。元気が有り余ってんなら、イロハの相手してやってよ",
+      "source_sha256": "7acdd22b63bc73d64d74ce61e488bc2a4118bedefc5a874ed02214de3b6e3cca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132501,
+        "notif_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e496a769fce640ba69ba26c29f6be21e32c951e2a319e2e0a8da68f79dca82f9",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132501, notif_type=4",
+      "record_group_key": "notif_data|unit_id=132501, notif_type=4",
+      "field_path": "comment",
+      "jp": "ギルドハウスのEXPポーションがいっぱいに…これ、錬金堂で売っちゃダメなやつ？",
+      "source_sha256": "b62d9d193ffc7ceec03713e5fcf103c678caa0240a8cc2503c8db1d3cd48536f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132501,
+        "notif_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "253192745e79a2dc9126bfa99c4720ba4073da481d787133a9cbf897e39053c0",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132501, notif_type=5",
+      "record_group_key": "notif_data|unit_id=132501, notif_type=5",
+      "field_path": "comment",
+      "jp": "ギルドハウスのマナがいっぱいだ。ちゃんと回収しなー？マナと資金は必要な時に限って足りなくなるからさ…",
+      "source_sha256": "8e7b5c90a39307419f2abe66da29de8cf98bc3e0be6b5928ec5debf2cf390d47",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132501,
+        "notif_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "157c7fbb66d51f4fd629371e416614e3277640071e9e4008037d4bb83503fce1",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132501, notif_type=6",
+      "record_group_key": "notif_data|unit_id=132501, notif_type=6",
+      "field_path": "comment",
+      "jp": "ギルドハウスで受け取れるアイテム全部いっぱいになってるんだけど。定時退勤のためにしっかり強化しよ",
+      "source_sha256": "8e893a5cb0c4b36c23a5e7f8291ed465e02dd30c57bc53d784da27189bd16251",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132501,
+        "notif_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f14290f1746c24c5909ea95c4cd8bc8c388695b5a8ab70d355b5d3a5b34c392",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132501, notif_type=7",
+      "record_group_key": "notif_data|unit_id=132501, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーから退勤完了したよ。腰痛にも負けず報酬がっぽり獲ってきたから、回収よろしくね",
+      "source_sha256": "f1cb7dd2fd51730194b26c60ba8f6e27dac1256b914d4093537bf7dfe412fb2a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132501,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a715128cedaf2d8dbd20e87d44904f6c5eeda637fb2ea95a72d8a0a84c93598",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132501, notif_type=8",
+      "record_group_key": "notif_data|unit_id=132501, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定していた繰り返し出発が終わったよ。ふ～…これじゃ『連勤』堂じゃん",
+      "source_sha256": "8ad2e88ca7cd41af4042bdfa0472822ff679c18c43ae348384fc82fd0e7eac57",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132501,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a81e7e476cbcb6b5a91f0ee3d654a1aae67a8a7e36c4fa5bac33051053d83813",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132801, notif_type=1",
+      "record_group_key": "notif_data|unit_id=132801, notif_type=1",
+      "field_path": "comment",
+      "jp": "スタミナが全回復したようですね。騎士、クリスマスの悪魔として見回りに行きましょう♪",
+      "source_sha256": "7e5527ed34de294f68ddff827206cfc56b34588b50cdeb35c1d884d6d06a35d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132801,
+        "notif_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ca08f40cfe67bceef17dbc0d34d1972abadbfec109f4fc17e9b3316f02ed514",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132801, notif_type=2",
+      "record_group_key": "notif_data|unit_id=132801, notif_type=2",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスキップチケットが溢れているようです。サンタクロースからのプレゼントかもしれませんね",
+      "source_sha256": "16adca31b6ad1f678ad33d2de7f379cb318e37c5f4726db356e3e0904f1645d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132801,
+        "notif_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd65d9ba1b3bdba75a04f75a7ed215fc1bbd331f67841fa8988f7c4d3d2b7bde",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132801, notif_type=3",
+      "record_group_key": "notif_data|unit_id=132801, notif_type=3",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスタミナが上限に達しました。異文化交流として、ランドソル料理を共に味わいましょう",
+      "source_sha256": "77c033137dd7392daf73afb970ed2d88a4f63b8b0b15c9e7f41317417c937b70",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132801,
+        "notif_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f730ea6683e5ef2ffce0b64d2681c106a7319739e77871443dcb3f6b1145a90c",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132801, notif_type=4",
+      "record_group_key": "notif_data|unit_id=132801, notif_type=4",
+      "field_path": "comment",
+      "jp": "ギルドハウスのEXPポーションが溢れています。クリスマススイーツのお供には…ならないでしょうか？",
+      "source_sha256": "d7d53b4d1ac5914530b8a3b808b64be260f8117eb940555da4e91c1731657e93",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132801,
+        "notif_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb39d1171786cb52c6d91c2c4427a4cdd18f2b5ea732690fb658de53d936117f",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132801, notif_type=5",
+      "record_group_key": "notif_data|unit_id=132801, notif_type=5",
+      "field_path": "comment",
+      "jp": "ギルドハウスのマナが上限に達したようです。親善を深めるクリスマス会も企画できるかもしれませんね",
+      "source_sha256": "d2fd4c4ea63886dd0fc98bfb428cd89df0a53db18898727c388f0bce1632bc6c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132801,
+        "notif_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d297c9964152dc2732b3412290299aae091a3a394d0616e915e682fa71c42451",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132801, notif_type=6",
+      "record_group_key": "notif_data|unit_id=132801, notif_type=6",
+      "field_path": "comment",
+      "jp": "ギルドハウスで受け取れるアイテムが、全て溢れていますね。騎士、『パイは熱いうちに食え』ですよ♪",
+      "source_sha256": "e8e944723cbed64dd7c3480aee89cd9a113116212cae3573a11b60ac2ed8521b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132801,
+        "notif_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d79659a668e7f42d19769099c5818eaf0a99e575aee14f0485a5026c390f6c74",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132901, notif_type=1",
+      "record_group_key": "notif_data|unit_id=132901, notif_type=1",
+      "field_path": "comment",
+      "jp": "スタミナが全回復したみたい。一緒にクリスマスの街を見て回りましょうよ。きっと楽しいわ♪",
+      "source_sha256": "766a7f394d7723411902df9b2730cd10f11a584eca9bb8ad71ed4d2ed31103ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132901,
+        "notif_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4321d36944228531a101ca280fd4af4b1f7c4dcfe66ccb8b63bb93b2015c3c27",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132901, notif_type=2",
+      "record_group_key": "notif_data|unit_id=132901, notif_type=2",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスキップチケットがいっぱいよ。クリスマスを楽しむためにも、賢く使いましょうね♪",
+      "source_sha256": "039773e11e4ee64562b3cbf52987c4a721484dbd7eebb6f71571d96c4990b798",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132901,
+        "notif_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a5f9e045026cd50a8248a35c5ad8ceff75026c70fc29f548bed8b516de93c3f",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132901, notif_type=3",
+      "record_group_key": "notif_data|unit_id=132901, notif_type=3",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスタミナがいっぱいね。ふふ、元気いっぱい駆け回った後は、いい夢が見られるかもね♪",
+      "source_sha256": "76b1335c8fe42d05cc902099472edf342d26e2d1b48b1613394da1034afa9259",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132901,
+        "notif_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "07492030538444e1d9dd9cfd2276837cfd8fe28f92358aa4f9f58b804c466046",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132901, notif_type=4",
+      "record_group_key": "notif_data|unit_id=132901, notif_type=4",
+      "field_path": "comment",
+      "jp": "ギルドハウスのEXPポーションがいっぱいよ。私も飲めばクリスマスの悪魔として成長できそう♪",
+      "source_sha256": "2804b2d3a06189e689704d69699a4e3b274aed214e850579505ba034e41981bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132901,
+        "notif_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cfaf21c071d9eae61f1f8120e9b0f4b0a2ed46707b052f84eabf217fd3a45322",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132901, notif_type=5",
+      "record_group_key": "notif_data|unit_id=132901, notif_type=5",
+      "field_path": "comment",
+      "jp": "ギルドハウスのマナがいっぱいね。クリスマスプレゼントの予算はしっかり決めて、賢く買いましょうね",
+      "source_sha256": "7abbcd5cc058abf51b237ad11895baf2182e0a0f5ef4181a735d11e50d278887",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132901,
+        "notif_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1720cb8fb8fcabda22fe0838390d0bdb03b59bd1bd25c5a956b08b021dd8b05b",
+      "source_table": "notif_data",
+      "record_key": "unit_id=132901, notif_type=6",
+      "record_group_key": "notif_data|unit_id=132901, notif_type=6",
+      "field_path": "comment",
+      "jp": "ギルドハウスで受け取れるアイテムが、全部いっぱいよ。全部使って素敵なクリスマスにしましょう♪",
+      "source_sha256": "e60dcbd1835c634eada12fc8cb8df43e9658daa69c8e4ffb5e0026fa29472385",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 132901,
+        "notif_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a150e1b83be827122638c0ce8662e409951b9f4d6e24f4a9a7d3c32ba21b019",
+      "source_table": "notif_data",
+      "record_key": "unit_id=133001, notif_type=1",
+      "record_group_key": "notif_data|unit_id=133001, notif_type=1",
+      "field_path": "comment",
+      "jp": "スタミナが全回復しましたよ。さて騎士氏、汗水垂らして冒険しましょうか。私は汗水垂れませんけれど",
+      "source_sha256": "544a601ee915230b89efbd53079b9ae128b51510e39b88ca2afc08d9818f3af8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 133001,
+        "notif_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86b3f21c2c6689cf8c3271dcaaf708383e385a1c8c6eaf088d915d471ec51656",
+      "source_table": "notif_data",
+      "record_key": "unit_id=133001, notif_type=2",
+      "record_group_key": "notif_data|unit_id=133001, notif_type=2",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスキップチケットがいっぱいです。…はて、いかなる理屈でスキップできるのか…教えていただけますか",
+      "source_sha256": "f99f803509e65bb1a13f947ae22cb57554168914939c019e2244b11bb6adbe8b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 133001,
+        "notif_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0fe43b767b8c98332881ea361b4edf4db7ddeea6919fb626823adc58b43a0802",
+      "source_table": "notif_data",
+      "record_key": "unit_id=133001, notif_type=3",
+      "record_group_key": "notif_data|unit_id=133001, notif_type=3",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスタミナがいっぱいになりましたよ。これで深夜まで動き回れますね…フフフ",
+      "source_sha256": "63e36bf5dcb23e7a34ec76516dc4c5470c77c0eb72bbb0170b7b330a58cff4d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 133001,
+        "notif_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84cb82a4938095e147e8a50522f20534e76e09aef4aad806e8e38a674e2b05e2",
+      "source_table": "notif_data",
+      "record_key": "unit_id=133001, notif_type=4",
+      "record_group_key": "notif_data|unit_id=133001, notif_type=4",
+      "field_path": "comment",
+      "jp": "ギルドハウスのEXPポーションがいっぱいです。生きることは成長すること。幽霊が言うと含蓄あるでしょう？",
+      "source_sha256": "5c5b24447104317ea859db9d855a0676c8e0ae2cb0c6f5a742ee5c28251ded23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 133001,
+        "notif_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

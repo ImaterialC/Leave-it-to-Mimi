@@ -1,0 +1,104 @@
+{
+  "schema_version": 4,
+  "workpack_id": "homescreen_Akari_100601_p01_g0002_3301fa91e8bf",
+  "generation_id": "g0002",
+  "binding_sha256": "3301fa91e8bf41b0b7f755c3e576c26333e6d55ab10dc2635dd1b4fe0f5d35d2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "HomeScreen",
+  "unit_id": 100601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "d0366df2c89a4ed90cf5da5c59fee40acbf00b399059c8f8e2cd21aaefbc7ee4",
+      "source_table": "unit_comments",
+      "record_key": "id=1006013",
+      "record_group_key": "unit_comments|id=1006013",
+      "field_path": "description",
+      "jp": "感じます、お兄ちゃんの力…\nあぁ、ドキドキが止まりません！\nいまのアカリなら、きっと\nなんでもできちゃいます♪",
+      "source_sha256": "a7b25d9dc228b18aa876aea892496837835d5f2cb7e44eb2c76d2933e52e09e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1006013,
+        "unit_id": 100661,
+        "target_unit_id": 0,
+        "use_type": 1,
+        "voice_id": 1,
+        "unit_name_jp": "アカリ",
+        "unit_name_en": "Akari"
+      },
+      "prior_en": "I can feel your power, Onii-chan... Ah, my heart won't stop racing! Now, Akari can do anything♪",
+      "validation_errors": [
+        "Self-reference drop for [[G_F_1044]] (self_ref_style='third_person_name'): input=1, output=0"
+      ],
+      "en": ""
+    },
+    {
+      "entry_id": "7f3d9c0ef2087dd764ccd56a2504d09520c21b523aaf8c4782a76815af2be8d1",
+      "source_table": "unit_comments",
+      "record_key": "id=1006014",
+      "record_group_key": "unit_comments|id=1006014",
+      "field_path": "description",
+      "jp": "お兄ちゃんのおかげで、アカリ、\n魔法だってうまくなったんです！\nかわいくて強い、最高の\nアカリになれちゃいました♪",
+      "source_sha256": "ad968cc391e4340167288a9e92b376c94f445f64c4409d98e87bd478c54f5ac9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1006014,
+        "unit_id": 100661,
+        "target_unit_id": 0,
+        "use_type": 1,
+        "voice_id": 2,
+        "unit_name_jp": "アカリ",
+        "unit_name_en": "Akari"
+      },
+      "prior_en": "Thanks to you, Akari's gotten better at magic too! I've become the cutest, strongest, most amazing Akari♪",
+      "validation_errors": [
+        "Self-reference drop for [[G_F_1044]] (self_ref_style='third_person_name'): input=2, output=0"
+      ],
+      "en": ""
+    },
+    {
+      "entry_id": "0c8837815b269cda5b641dfdf099a7973751bf31e1286592b03b1075df9dc26d",
+      "source_table": "unit_comments",
+      "record_key": "id=1006016",
+      "record_group_key": "unit_comments|id=1006016",
+      "field_path": "description",
+      "jp": "お兄ちゃん、今日のアカリも\nかわいいですか？\nもう、恥ずかしがらないで、\nかわいいって褒めてほしいです～",
+      "source_sha256": "bbe1b14a046ca7ecf2528f8a59dccd44b2337113b9e4d1c125ffb4a828ee4e2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1006016,
+        "unit_id": 100661,
+        "target_unit_id": 0,
+        "use_type": 1,
+        "voice_id": 4,
+        "unit_name_jp": "アカリ",
+        "unit_name_en": "Akari"
+      },
+      "prior_en": "Onii-chan, is Akari cute today too? Oh, don't be shy. Tell me I'm cute~",
+      "validation_errors": [
+        "Self-reference drop for [[G_F_1044]] (self_ref_style='third_person_name'): input=1, output=0"
+      ],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,951 @@
+{
+  "schema_version": 4,
+  "workpack_id": "equipment_Equipment_p09_g0003_52ce18af57ab",
+  "generation_id": "g0003",
+  "binding_sha256": "52ce18af57abd2c7d5600553046aded1fcc2e19ad2833fd701110d79f20e5f63",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Equipment",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "cec144ac0bba7d62e2f2cc2d5fac785dc24f8138cf56e67cfbfa517ace92c36e",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109013",
+      "record_group_key": "equipment_data|109013",
+      "field_path": "equipment_name",
+      "jp": "バリアントマスト",
+      "source_sha256": "e242365d8e9d019e35fa8dc948cb2e5519d35f6c7d55f9e61a14a53c0df08f89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3cbe8e6e43a82b8347acc3b202948e18c1e327db3d063ae8975e857285e2db8b",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109013",
+      "record_group_key": "equipment_data|109013",
+      "field_path": "description",
+      "jp": "未知の大陸を目指す調査船団の各船\nに一本ずつ備え付けられた巨剣。\n有事には折れたマストの代わりに\n使われるほどの頑健さを誇る。",
+      "source_sha256": "6bc26515fb09d2ebeb8a78ae3c9bf55c2455b5b7aefbb854b0c0307f52c85ada",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109013,
+        "equipment_name": "バリアントマスト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f762f6699eef61ad4fe94fae73f4d6208a47b5bd706630ce69be20b0ac7c5681",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109014",
+      "record_group_key": "equipment_data|109014",
+      "field_path": "equipment_name",
+      "jp": "皇蓉楓刃",
+      "source_sha256": "0a41a37d2da0b530e54580ac914053d9b923f9be48dc016c41835e8fee180383",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109014
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee1036fb08c212cb9a532f7618e5fcef9026c2a2df7e379c91a4f5466c71d00b",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109014",
+      "record_group_key": "equipment_data|109014",
+      "field_path": "description",
+      "jp": "ランドソルの文化に触れたトーゴク\nの職人が作成した巨大な剣。壁の\n如き幅を誇り一度構えれば根を張る\n大樹の生命力を宿すことができる。",
+      "source_sha256": "fd3da4a2ab48a1af9e29e1da9e909da23eae39a9c2835aed6241aeb4066bca89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109014,
+        "equipment_name": "皇蓉楓刃"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87d3fd8386dabe2fe67542284f931662b217ffb10a4821b36ad7ed3df87e891b",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109041",
+      "record_group_key": "equipment_data|109041",
+      "field_path": "equipment_name",
+      "jp": "デモンズスカーブレード",
+      "source_sha256": "d3dce7fe58eaf757148b46beb8866680b97f5f7ec684f4463c1612a929c27409",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109041
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eba737555b9e7b33bfffa8524656f051a7454a573b22d2355bd9f5d533de80f3",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109041",
+      "record_group_key": "equipment_data|109041",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n刀。こちらの世界では存在しえない\n斬れ味の刀身は、保護するための鞘\nですら容易く切り裂いてしまう。",
+      "source_sha256": "45913820a958e07c5989875b54a99a859fb8afddf31984d43ea3c54bf76de710",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109041,
+        "equipment_name": "デモンズスカーブレード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "734422ed4f4183155c4ea7c9ddfa68d09d49a17a5674580721bb54ef9ace09fb",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109042",
+      "record_group_key": "equipment_data|109042",
+      "field_path": "equipment_name",
+      "jp": "刺身刀・匠八",
+      "source_sha256": "3a6cdc5ffe4552ec14b2b1a91e53694260544c51c7f7cb22b0d40a359600fd1c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109042
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54bd2d6964c323c84b2b807d9b2a27f04203294ecdb0e078ccc9b0f067915718",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109042",
+      "record_group_key": "equipment_data|109042",
+      "field_path": "description",
+      "jp": "伝説と謳われた調理師旅団で使用\nされていた包丁。トーゴクの刀鍛冶\nによる大業物で、巨大なトゥンヌス\nを一瞬で捌くほどの切れ味を誇る。",
+      "source_sha256": "e5c2adeb3a46c4e5915d007633fd3fb2146162f15a6c2e262f428051ef6c27e4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109042,
+        "equipment_name": "刺身刀・匠八"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4be12d9a5362ce17a3491b156df0b3b9a955f226303e18508e7b98d34cc2a052",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109043",
+      "record_group_key": "equipment_data|109043",
+      "field_path": "equipment_name",
+      "jp": "フィッシャーマンズソード",
+      "source_sha256": "0cd02287ea358e56c2faaf82d97920da89cf24cf0b2e503fcdedb35c64b9caf1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109043
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b7a3ba04e2671d3ce463e5919988d1cee9ccab4d1cd1cc3e65444b45242fc8c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109043",
+      "record_group_key": "equipment_data|109043",
+      "field_path": "description",
+      "jp": "未知の大陸を目指す調査船団の船員\nたちが刀を改造してつくった釣竿。\n後付けされた針と糸が思わぬ軌道を\n描き敵の隙を釣りだすという。",
+      "source_sha256": "f2b01e47697b1f7cbbceb03ca0cdc42297b195faced664f5613409fd6d1013d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109043,
+        "equipment_name": "フィッシャーマンズソード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1db0d4ee5732cf00a05a7029e8dba63faafe19b8b40e93f3955a445c5c086c6c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109044",
+      "record_group_key": "equipment_data|109044",
+      "field_path": "equipment_name",
+      "jp": "大業物・紅一文字",
+      "source_sha256": "8dc318e2ea718b26e5998dc3e988e1a8f7ad2951d1e21966b72ff82f412127a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109044
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e03434109f243c611ef250760bda6f8db789c39f3c1d588bdf84a3715233dfc",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109044",
+      "record_group_key": "equipment_data|109044",
+      "field_path": "description",
+      "jp": "ランドソルの文化に触れたトーゴク\nの職人が作成した刀。その鋭い剣閃\nは秋風の如き優美さで立ち塞がる者\n全ての視界を紅に染め上げる。",
+      "source_sha256": "2bede065920513e6b527495c6f6bddf92227962e858a09e42710e98163a268f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109044,
+        "equipment_name": "大業物・紅一文字"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d01dddbcf990c991cb2f6dbf8d6cd0b79b306d4c6772a5ef0516853bff6895d2",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109071",
+      "record_group_key": "equipment_data|109071",
+      "field_path": "equipment_name",
+      "jp": "豪魔ノ爪刃",
+      "source_sha256": "c2fa461c32b17ff3ef4f17b64ddf11c79c9a89f0e4f6145d4512bc8d13fa2248",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109071
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9166ef35c03df768b469ea6ba2edfc8186949ce5eef7e662e31c8d55192959fa",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109071",
+      "record_group_key": "equipment_data|109071",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n短剣。こちらの世界では製造不可能\nな形状の刃でつけた傷は、決して\n癒えることなく相手を苛み続ける。",
+      "source_sha256": "9361eada32150988fe6dcd099b07646f0bac163f124867611bddc9a2088fe8cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109071,
+        "equipment_name": "豪魔ノ爪刃"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8ef130e1bbc9b539e6604f6c3e90bbb1908608b631d10d433daf3ad74533349",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109072",
+      "record_group_key": "equipment_data|109072",
+      "field_path": "equipment_name",
+      "jp": "クト・ドフィス",
+      "source_sha256": "b78dcd6ace8aa3400609b7b388b2633858e5bc2902a435af26b1c2dd3556a401",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109072
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2309d1c97816d3fc81d07e0bfd09d47bb3e8a02a613aa44a23f013fc9444b0e0",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109072",
+      "record_group_key": "equipment_data|109072",
+      "field_path": "description",
+      "jp": "伝説と謳われた調理師旅団で使用\nされていた小型ナイフ。一見すると\n食器のような装飾を施されているが\n硬い鎧もバターのように切り裂く。",
+      "source_sha256": "014df3b296be32b5f32b22b25e4ea0a2e859079ec58d1cbeb71ac05e88633664",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109072,
+        "equipment_name": "クト・ドフィス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c3e73d4f482dc5a75b460b9cf14856d78e5ef3697a6d37be2d2cd7948d9ffaf",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109073",
+      "record_group_key": "equipment_data|109073",
+      "field_path": "equipment_name",
+      "jp": "大灯刃アレキサンドリア",
+      "source_sha256": "49b443732f432d5d748ab3bc6a4372561e0a53588491d367d5e9b6fb51f3ae5b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109073
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "753975ac55c0595a2d78d961a07d1dd63dd7abdf91fd4db5cb503ff0fb6c9e69",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109073",
+      "record_group_key": "equipment_data|109073",
+      "field_path": "description",
+      "jp": "未知の大陸を目指す調査船団の上陸\n部隊に支給された短剣。強力な発光\n機能を有し、信号を送るだけでなく\n戦闘時敵の視界を奪うことも可能。",
+      "source_sha256": "e30aec35f70156dd8f173a9ba60bc3e169d7525ff5873057a33ac621317e888d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109073,
+        "equipment_name": "大灯刃アレキサンドリア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d73143a77e8066ee828865038cd4124aa154d4318755a4b9beb69f05205a97cf",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109074",
+      "record_group_key": "equipment_data|109074",
+      "field_path": "equipment_name",
+      "jp": "襲楓裂爪・葉",
+      "source_sha256": "6598ff4aae77f4d4339983b7d1c2ee63e7ec1b8b18f7c4435997491167dc4208",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109074
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cdda777af902f7c2401f4ac9fb2a2fec04b6fe1fff7f4ed6e7534348ac4540ba",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109074",
+      "record_group_key": "equipment_data|109074",
+      "field_path": "description",
+      "jp": "ランドソルの文化に触れたトーゴク\nの職人が作成した短刀。舞い散る葉\nの如く不規則に踊る斬撃はわずかな\n隙へ秋風のように吹き込んでいく。",
+      "source_sha256": "e7e5bf80b729e7a834e33a276173d1bda8ed131a45d4116f22a633b1f08295fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109074,
+        "equipment_name": "襲楓裂爪・葉"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cfd557c31dbac90d646a6ad8d2bad19b1c73ff30ae50a2ab46e423030b50216f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109101",
+      "record_group_key": "equipment_data|109101",
+      "field_path": "equipment_name",
+      "jp": "デモンパニッシュフィスト",
+      "source_sha256": "98e49ba875f42dff0c099572fef39d98e090fdb66fe4d74c31c77cd243e50ad1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd71676e5900d2b54bc806f652ce86910414508bc15a1a20b19bd6c3109e942b",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109101",
+      "record_group_key": "equipment_data|109101",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n手甲。こちらの世界とは異なる次元\nに存在しており、如何なる防御をも\nすり抜け急所を確実に狙える。",
+      "source_sha256": "af2a43388eeb69f0ba8df367e30e10c7a0186480b7629f7ed0a26569dbddcbcb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109101,
+        "equipment_name": "デモンパニッシュフィスト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da3b17ac4c91cf8ce265b0a8b3d5e5ea7195d79b9f1607099af7a971112b495f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109102",
+      "record_group_key": "equipment_data|109102",
+      "field_path": "equipment_name",
+      "jp": "鉄観音五百薬缶",
+      "source_sha256": "8d5d1436f98bb3cbcdc8fc708976ca80ae14a0f2f25e3926884c4a1e46d7e0f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f657909cb9d19aa7b243e60eca0a0320bce20a817ce4aae2c649f06984c43da",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109102",
+      "record_group_key": "equipment_data|109102",
+      "field_path": "description",
+      "jp": "伝説と謳われた調理師旅団で使用\nされていたヤカン。補充した液体に\nより性能を変化させ、客と味方には\n癒しを、敵には重い一撃を与える。",
+      "source_sha256": "a0d733f45cb31afd5a2fe3b360456b2661dd3ee6c378aeb8548d25861a4ac66e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109102,
+        "equipment_name": "鉄観音五百薬缶"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df0ec8c3b84e7cd87421c71ccdddcf6bfda8f7769dc53d27e4d46066211ed3e2",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109103",
+      "record_group_key": "equipment_data|109103",
+      "field_path": "equipment_name",
+      "jp": "海賊王の義手",
+      "source_sha256": "f0e439d081b54b34aa0c422ac7abd57319a861b218e070763eafd5ed41f5e748",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a2d2cabbfefe9c94b60084a98e46794013d2a7c30e76e4270fe317deb8c1c15",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109103",
+      "record_group_key": "equipment_data|109103",
+      "field_path": "description",
+      "jp": "未知の大陸を目指す調査船団の初代\n船長愛用の鉤爪。荒々しさと獰猛さ\nを宿した見た目は、かつての私掠船\n時代の名残を今に伝えている。",
+      "source_sha256": "2e76ccd4d2fda305f2d73fda3aa42ef3764f8e77a3a60414e6350fe9ad6a9605",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109103,
+        "equipment_name": "海賊王の義手"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0462918bfc40ec1d180c84f426ef05bc50b5d4eb12aae92dadf0eb12def8aaad",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109104",
+      "record_group_key": "equipment_data|109104",
+      "field_path": "equipment_name",
+      "jp": "紅蛙手甲・拳楓",
+      "source_sha256": "26a367907d7af1bb855b22c897fd3f4fb5624605f9c8d8ef95b9bef3013b2f07",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ea5146c82452129bcdf53851fc3ec0d3406837d64c23817e3859efca9d58ee34",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109104",
+      "record_group_key": "equipment_data|109104",
+      "field_path": "description",
+      "jp": "ランドソルの文化に触れたトーゴク\nの職人が作成した籠手。鮮烈な紅は\n装いではなく警戒色であり、触れた\n物全てを等しく砕き、朽ちさせる。",
+      "source_sha256": "ea0812d546034d04adbea60b2594451ea6335e76e23b7ff39a8644cc42da897e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109104,
+        "equipment_name": "紅蛙手甲・拳楓"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "303789400018572168ed096442ed56dda2222455c4252802fcd9d9b593aa45fe",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109131",
+      "record_group_key": "equipment_data|109131",
+      "field_path": "equipment_name",
+      "jp": "ディアブロマッシェーラ",
+      "source_sha256": "311940f2302efb1072fb1f144ca74dc4dc54102a0b4501eafcb58d2a07141aa1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109131
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6d92ac3e03898e18347c88ca5d848da74cf458cd3dedeb34d9cc922de0cd6168",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109131",
+      "record_group_key": "equipment_data|109131",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n弓。こちらの世界では未確認の自在\nに動く素材で作られ、時折装備者を\n捕食するような動きを見せる。",
+      "source_sha256": "3d58944268389a602920a364f633cc2ecde2e807e00b2acd08c176945150ddc8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109131,
+        "equipment_name": "ディアブロマッシェーラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a8468d55394ebf717cb0724eceae943a093f115cb8355704e1b724d39eee17f7",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109132",
+      "record_group_key": "equipment_data|109132",
+      "field_path": "equipment_name",
+      "jp": "スクィーザーボウ",
+      "source_sha256": "74e177a6d3e7494c28d25aec42616bae7466923512f119c61475b798bde0b2d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109132
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9bc93aa74b6700e40885da69e586f31971d8b187dd48574835483079230f7a55",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109132",
+      "record_group_key": "equipment_data|109132",
+      "field_path": "description",
+      "jp": "伝説と謳われた調理師旅団で使用\nされていた弓。シリンジに充填した\n液体を発射することもでき、巨大な\nケーキすらデコレート可能である。",
+      "source_sha256": "0bfe8ba4f554c7d5a6808f71308bbf1fdd0f9f141c8599f8761445323c4e1225",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109132,
+        "equipment_name": "スクィーザーボウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e01fa2ee56e1609b3ffa350cd53043d21f2b93d88f12f350cad48f97301c7858",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109133",
+      "record_group_key": "equipment_data|109133",
+      "field_path": "equipment_name",
+      "jp": "セイリングシューター",
+      "source_sha256": "b0729dc2088ac9c4d1f4b149c3aefccf82f031f47d7ba3b4ebbb145a10bf106c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109133
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0804d5241543efad6100e4d422490ee33ea537015fb81ee47a9a4af3ae87bb50",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109133",
+      "record_group_key": "equipment_data|109133",
+      "field_path": "description",
+      "jp": "未知の大陸を目指す調査船団の射手\nたちが使用する石弓。通常の矢だけ\nでなく漁に使う銛も装填可能で長い\n船上生活での必需品となっている。",
+      "source_sha256": "85e8456f00b52eb0f0f50c0ee09eff01b5b5bccc987e7b3663eb2d87d772bfef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109133,
+        "equipment_name": "セイリングシューター"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa867b30f90ee2528c8c379140e8e5c15561f3fc2689a6a25baa7d1f72538c32",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109134",
+      "record_group_key": "equipment_data|109134",
+      "field_path": "equipment_name",
+      "jp": "錦秋弓蔦紅葉",
+      "source_sha256": "1a50b5146914493b23d879222fab4af51d3c553cfc0322e3307e27c714b04b33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109134
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "07de998c44acb06a237a81e6097b24baa31b52b803bd3fe7fd9957d7e373b4fd",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109134",
+      "record_group_key": "equipment_data|109134",
+      "field_path": "description",
+      "jp": "ランドソルの文化に触れたトーゴク\nの職人が作成した弓。弦に使われる\n蔦の捻じれが矢の軌道を複雑なもの\nへ変えてしまうため熟練を要する。",
+      "source_sha256": "f6c946cf1f36a8571ea55ea23e34b986bf156c910bb028601b85740effc47b36",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109134,
+        "equipment_name": "錦秋弓蔦紅葉"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e4a890eea2731cecad6e17d9e3078f8114f1a5bf1f70f738a5a9e3a8352da25",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109161",
+      "record_group_key": "equipment_data|109161",
+      "field_path": "equipment_name",
+      "jp": "デビルドミニオンランス",
+      "source_sha256": "97692a65a1d17f9d66e606a91f95aec4a3ea4e9b20a48f6eb86467ecb16fce74",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109161
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd2730abbcd6c9846971b5d9e773bf0f25684f8667687a4605fb75eaa163f381",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109161",
+      "record_group_key": "equipment_data|109161",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n槍。こちらの世界では解明不能な\n力場を纏っており、装備者は操られ\nているような感覚に陥るという。",
+      "source_sha256": "c7dd10735f55b44e739163f2d405c1b4035c58fdd27d965c58c5f34148740ce5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109161,
+        "equipment_name": "デビルドミニオンランス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a9588e3bc99fc0b88f0d4f777f7ef7f2c7dceb17917cfa2f087fb8ea83005ceb",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109162",
+      "record_group_key": "equipment_data|109162",
+      "field_path": "equipment_name",
+      "jp": "ランスオブフォルセッタ",
+      "source_sha256": "f6b8904d3522d42a070bc554a3c7270eb018714ef34241a54687e9a56fc407af",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109162
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7a4bca14478f7194cc46e4f7268a610651509963367faa064b748f5334d42a3",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109162",
+      "record_group_key": "equipment_data|109162",
+      "field_path": "description",
+      "jp": "伝説と謳われた調理師旅団で使用\nされていた槍。高級食器の如く手に\nなじみ突く斬る巻き取る等、まるで\n手の延長のように繊細に扱える。",
+      "source_sha256": "e583375fd08022e7e0d5586e6c972e0a91ea1f6efba1da7c772454e4c267e0a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109162,
+        "equipment_name": "ランスオブフォルセッタ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa6963847725fa799089beddd4ae5b1e983154a6d8758ed40ee589958766879c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109163",
+      "record_group_key": "equipment_data|109163",
+      "field_path": "equipment_name",
+      "jp": "ツインオールランス",
+      "source_sha256": "8b94bbbb085061c164fe38dd28265b8c7fe84963d2b70036abb61b581684b8d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109163
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9ca23de7ad8e03ecb1ad8b7b9c2649089915f0af45cdfbe0ed9dfa98e1e48fb",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109163",
+      "record_group_key": "equipment_data|109163",
+      "field_path": "description",
+      "jp": "未知の大陸を目指す調査船団の脱出\n用の小舟に備え付けられたオール。\n鍛えられた船員たちにかかれば取り\n外して槍として使うことも容易い。",
+      "source_sha256": "9231c46eb9135441b1a1c07000d6a733fb7ce82d16a859022e841bfa87a893dc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109163,
+        "equipment_name": "ツインオールランス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b34b2080e79abefe7cba7160c08621239af241dcb06ac8a1085ecfca700f3f8f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109164",
+      "record_group_key": "equipment_data|109164",
+      "field_path": "equipment_name",
+      "jp": "天傘紅槍アキサメ",
+      "source_sha256": "8fd558be50a8df5adb909c903dd07948197dc0fdfe4c45389c8926c4080f2d52",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109164
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98fca2b8ba37b243b2279bd30e6917d897d0cd734870c9a19691034a873c901d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109164",
+      "record_group_key": "equipment_data|109164",
+      "field_path": "description",
+      "jp": "ランドソルの文化に触れたトーゴク\nの職人が作成した槍。傘としての\n機能を持たせた結果開くことで如何\nなる攻撃をも防ぐことができる。",
+      "source_sha256": "25ac6968f8be2af483023426138134f187c294ceee858d63bcbbc8daeb84ec6f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109164,
+        "equipment_name": "天傘紅槍アキサメ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ea1854c5564795aa2eb4e9a28494f2ab682bbf187dafd7f972231fd674ecfc0",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109191",
+      "record_group_key": "equipment_data|109191",
+      "field_path": "equipment_name",
+      "jp": "デモンズデストラクション",
+      "source_sha256": "50f428f4baffcbcc0eeacbd1423472c7b4e54efb49224ee5b231a5140ff556b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109191
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d50c4e1ba1855f3d436ce7d01a53a7ce71f124b2a6996725ce8a87934569c9a6",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109191",
+      "record_group_key": "equipment_data|109191",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n斧。こちらの世界には存在しない超\n高密度素材で非常に重いのだが、\n片手で使用されていた形跡がある。",
+      "source_sha256": "39e78d709ea772d6d93a64b26c8efe0ae28e5862010c168489075ce26a7b8906",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109191,
+        "equipment_name": "デモンズデストラクション"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "874537021972b930a91b38ad1c5377c0c03c92383d6fa67a99c63b5080d83307",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109192",
+      "record_group_key": "equipment_data|109192",
+      "field_path": "equipment_name",
+      "jp": "ミートマレットアクス",
+      "source_sha256": "7fdaacf2e868b530866b40a09b9e19d19023c64f08bf71766f88c5d0ae1e739e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109192
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2900011087bcac5d88544638964d4430343c1695dd7ccc68899b071bcb82c2eb",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109192",
+      "record_group_key": "equipment_data|109192",
+      "field_path": "description",
+      "jp": "伝説と謳われた調理師旅団で使用\nされていた鈍器。巨大な魔物の肉を\n柔らかくする器具だが調理場だけで\nなく戦場でも猛威を振るった。",
+      "source_sha256": "bc5aa37f59536a940967e894b8e5103c87e12386799d1db454eef8ca16672fb7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109192,
+        "equipment_name": "ミートマレットアクス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b048156b457a25c613eecac1de6ccb1d0b6e2b40e7f3193fb5621ab7178e2d3",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109193",
+      "record_group_key": "equipment_data|109193",
+      "field_path": "equipment_name",
+      "jp": "豪斧大抜錨",
+      "source_sha256": "5471866e86715c8999d1f8c4f8d9c683c2666f0286d23d23167c7b18daf83563",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109193
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b15e6cb1724dddf362007075559a6130a7a33804889938c2e7d779e0b5fdbc9c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109193",
+      "record_group_key": "equipment_data|109193",
+      "field_path": "description",
+      "jp": "未知の大陸を目指す調査船団の剛力\n自慢たちが振るう大錨。一度振るわ\nれれば敵だけではなく大嵐でさえも\n抑え込み船団に安寧をもたらす。",
+      "source_sha256": "920670a31caa9cff532edeffb69ce5eacd735752a0c655d60fad584b244133a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109193,
+        "equipment_name": "豪斧大抜錨"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

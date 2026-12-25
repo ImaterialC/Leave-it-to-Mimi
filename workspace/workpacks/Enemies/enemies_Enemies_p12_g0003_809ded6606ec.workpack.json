@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p12_g0003_809ded6606ec",
+  "generation_id": "g0003",
+  "binding_sha256": "809ded6606ecec324a317da629bb7b581fbef0d39d66b8cd51d93a314d1aea44",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "6badeb395f9536c7d7c1b70906226f21e536b4ad2f360ccdcf0e63fca58d19aa",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=302904",
+      "record_group_key": "unit_enemy_data|302904",
+      "field_path": "comment",
+      "jp": "【物理】神瓶に宿る魔力を操る水瓶座の魔星獣。\n激流は全てを飲込み蒼海の支配者として君臨する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体をノックバック（必中）\n・敵全体にスタン（必中）\n・自身の魔攻が高いほど：スタン時間アップ\n【スキル１】\n・自身に物理／魔法防御力アップ\n・自身にＴＰ継続回復\n・敵全体に物理／魔法防御力ダウン\n【スキル２】\n・前から敵３体に物理ダメージ\n【バトルフィールド効果】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法防御力アップ解除\n・味方全体に物理／魔法防御力ダウン解除",
+      "source_sha256": "e32b65ec3a00e2503089e7645a113c28f9486b976a5288a232ca3699d8d750ff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 302904,
+        "unit_name": "アクアリオス",
+        "sibling_en": {
+          "unit_name": "Aquarius"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a269b0a119f4a5f42540f8db2d2b15ee75a83a6a7187b02b9cbd0a267fd8f5f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303001",
+      "record_group_key": "unit_enemy_data|303001",
+      "field_path": "comment",
+      "jp": "【物理】大海を背負って立つ、爆走魚座の魔星獣。\n舎弟に魅せるその背中。共に往くのは覇道の極み。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に物理ダメージ\n・自身に行動速度アップ\n・自身に物理攻撃力アップ\n【スキル１】\n・敵全体に物理固定ダメージ\n【スキル２】\n・前から敵２体に物理ダメージ\n・前から敵２体に物理防御力ダウン（必中）",
+      "source_sha256": "4bc60bb8552bf62b47e1da0702d715ef75f27daf7868526f49c4be0d15a1d348",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303001,
+        "unit_name": "トルペドン",
+        "sibling_en": {
+          "unit_name": "Torpedon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d6aa7cbcf73ff8ca81407e9bc7ee32d87ccfb9db3b3dbbb435505a44233ec02",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303002",
+      "record_group_key": "unit_enemy_data|303002",
+      "field_path": "comment",
+      "jp": "【物理】大海を背負って立つ、爆走魚座の魔星獣。\n舎弟に魅せるその背中。共に往くのは覇道の極み。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に物理ダメージ\n・自身に行動速度アップ\n・自身に物理攻撃力アップ\n【スキル１】\n・敵全体に物理固定ダメージ\n・旗持ち子分の数が多いほど：物理固定追加ダ\n　メージ\n【スキル２】\n・前から敵２体に物理ダメージ\n・前から敵２体に物理防御力ダウン（必中）\n【スキル３】\n・旗持ち子分を２体召喚\n・自身に物理／魔法防御力ダウン解除\n【召喚体死亡時】\n・敵全体に物理／魔法攻撃力アップ\n・トルペドンに物理／魔法防御力ダウン\n【召喚体スキル１】\n・トルペドンにＴＰ回復",
+      "source_sha256": "e8af7302d3d3233ed54d0fc795859a41f47aea92e5ff0fdcb4e3c846a766554f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303002,
+        "unit_name": "トルペドン",
+        "sibling_en": {
+          "unit_name": "Torpedon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d32daab3b1063b389657e5e4cb01bc0c482182e353af5216664e35da4897eac",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303003",
+      "record_group_key": "unit_enemy_data|303003",
+      "field_path": "comment",
+      "jp": "【物理】大海を背負って立つ、爆走魚座の魔星獣。\n舎弟に魅せるその背中。共に往くのは覇道の極み。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に物理ダメージ\n・自身に行動速度アップ\n・自身に物理攻撃力アップ\n【スキル１】\n・敵全体に物理固定ダメージ\n・旗持ち子分の数が多いほど：物理固定追加ダ\n　メージ\n【スキル２】\n・前から敵２体に物理ダメージ\n・前から敵２体に物理防御力ダウン（必中）\n【スキル３】\n・旗持ち子分を３体召喚\n・自身に物理／魔法防御力ダウン解除\n【召喚体死亡時】\n・敵全体に物理／魔法攻撃力アップ\n・トルペドンに物理／魔法防御力ダウン\n【召喚体スキル１】\n・トルペドンにＴＰ回復",
+      "source_sha256": "d78365732d0f75ada075a8129ad4c9b1bbe3530c7999cabeef9566e3baaf98ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303003,
+        "unit_name": "トルペドン",
+        "sibling_en": {
+          "unit_name": "Torpedon"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "238546e05891fdf65eeb10df580c5e91cb930203d247f5ee86aa6b44300ff440",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303101",
+      "record_group_key": "unit_enemy_data|303101",
+      "field_path": "comment",
+      "jp": "【物理】生涯冬眠すると決め、氷穴に篭る巨大熊。\n日々を夢の中で暮し、獲物を狩る一瞬、覚醒する。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、自身に魔法ダメージ20%\n　カット効果を付与する。\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、物理攻撃力と魔法攻撃力を大ダウンさ\n　せる。このスキルの状態異常はダメージを無効\n　化しても付与される。このスキルによるダメー\n　ジでは、敵のＴＰが回復しない。\n・前方３キャラに物理小ダメージを与える。さら\n　に、前方１キャラを吹き飛ばし、凍結状態にし\n　て移動速度を下げる。\n・前方１キャラに物理特大ダメージ。このスキル\n　によるダメージでは、ＴＰ回復量は減少する。",
+      "source_sha256": "04362b5de18bcff80d5016767acda5574c7a4a5f36520eefb48e40d8f6bea276",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303101,
+        "unit_name": "トウミングマ",
+        "sibling_en": {
+          "unit_name": "Slumbear"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc4ce9b20c5a759513acc415ad906a7ba2092a228dd585e4e8a3bee4c0552cfa",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303102",
+      "record_group_key": "unit_enemy_data|303102",
+      "field_path": "comment",
+      "jp": "【物理】生涯冬眠すると決め、氷穴に篭る巨大熊。\n日々を夢の中で暮し、獲物を狩る一瞬、覚醒する。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、自身に魔法ダメージ50%\n　カット効果を付与する。\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、物理攻撃力と魔法攻撃力を大ダウンさ\n　せる。このスキルの状態異常はダメージを無効\n　化しても付与される。このスキルによるダメー\n　ジでは、敵のＴＰが回復しない。\n・前方３キャラに物理小ダメージを与える。さら\n　に、前方１キャラを吹き飛ばし、凍結状態にし\n　て移動速度を下げる。\n・前方１キャラに物理特大ダメージ。このスキル\n　によるダメージでは、ＴＰ回復量は減少する。",
+      "source_sha256": "b7ea43bf277b9ac0a8bd8609d77f8bf1205b5f1faeb8f88012e823a3dab5e9f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303102,
+        "unit_name": "トウミングマ",
+        "sibling_en": {
+          "unit_name": "Slumbear"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b07bf565c805464c7fcc488defb80fc21b5ccdec27fd125452daa1153a93e551",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303103",
+      "record_group_key": "unit_enemy_data|303103",
+      "field_path": "comment",
+      "jp": "【物理】生涯冬眠すると決め、氷穴に篭る巨大熊。\n日々を夢の中で暮し、獲物を狩る一瞬、覚醒する。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、自身に魔法ダメージ50%\n　カット効果を付与する。\n・バトル開始時、味方全体のＴＰを中アップ。\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、物理攻撃力と魔法攻撃力を大ダウンさ\n　せる。このスキルの状態異常はダメージを無効\n　化しても付与される。このスキルによるダメー\n　ジでは、敵のＴＰが回復しない。\n・前方３キャラに物理小ダメージを与える。さら\n　に、前方１キャラを吹き飛ばし、凍結状態にし\n　て移動速度を下げる。\n・前方１キャラに物理特大ダメージ。このスキル\n　によるダメージでは、ＴＰ回復量は減少する。",
+      "source_sha256": "52a611651054d65b013f5f15ab0352fd1c8f88d8be6ce76ad165db08e7f3a8e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303103,
+        "unit_name": "トウミングマ",
+        "sibling_en": {
+          "unit_name": "Slumbear"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "100dcfad2df0f8694474ebd1ac0dccafcbeb07d87615c48b229a5a0bf22f0f86",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303104",
+      "record_group_key": "unit_enemy_data|303104",
+      "field_path": "comment",
+      "jp": "【物理】生涯冬眠すると決め、氷穴に篭る巨大熊。\n日々を夢の中で暮し、獲物を狩る一瞬、覚醒する。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、自身に魔法ダメージ70%\n　カット効果を付与する。\n・バトル開始時、味方全体のＴＰを中アップ。\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、物理攻撃力と魔法攻撃力を大ダウンさ\n　せる。さらに、敵全体をスタンさせる。このス\n　キルの状態異常はダメージを無効化しても付与\n　される。このスキルによるダメージでは、敵の\n　ＴＰが回復しない。\n・前方３キャラに物理小ダメージを与える。さら\n　に、前方１キャラを吹き飛ばし、凍結状態にし\n　て移動速度を下げる。\n・前方１キャラに物理特大ダメージ。このスキル\n　によるダメージでは、ＴＰ回復量は減少する。",
+      "source_sha256": "94af896867b5cd8211898f14d389a8dbf437e7755b72b09c9e59e78956d49adb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303104,
+        "unit_name": "トウミングマ",
+        "sibling_en": {
+          "unit_name": "Slumbear"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ccc7fb564a3bc5a7e724ed7d2b8f1c2215a8373682db146597c8cb590d3da4c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303105",
+      "record_group_key": "unit_enemy_data|303105",
+      "field_path": "comment",
+      "jp": "【物理】生涯冬眠すると決め、氷穴に篭る巨大熊。\n日々を夢の中で暮し、獲物を狩る一瞬、覚醒する。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、自身に魔法ダメージ100%\n　カット効果を付与する。\n・バトル開始時、味方全体のＴＰを中アップ。\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、物理攻撃力と魔法攻撃力を大ダウンさ\n　せる。さらに、敵全体をスタンさせる。このス\n　キルの状態異常はダメージを無効化しても付与\n　される。このスキルによるダメージでは、敵の\n　ＴＰが回復しない。\n・前方３キャラに物理小ダメージを与える。さら\n　に、前方１キャラを吹き飛ばし、凍結状態にし\n　て移動速度を下げる。\n・前方１キャラに物理特大ダメージ。このスキル\n　によるダメージでは、ＴＰ回復量は減少する。",
+      "source_sha256": "08c9019adf8603d6703b54341674a49f21c3ae79b145ba3139cfd9aed5413ff2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303105,
+        "unit_name": "トウミングマ",
+        "sibling_en": {
+          "unit_name": "Slumbear"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af507ab1122b8eba93ebcb1475101b5115e09e183d196eefc9384769c6cbab17",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303106",
+      "record_group_key": "unit_enemy_data|303106",
+      "field_path": "comment",
+      "jp": "【物理】生涯冬眠すると決め、氷穴に篭る巨大熊。\n日々を夢の中で暮し、獲物を狩る一瞬、覚醒する。\n\n・環境効果【寒気凛冽】を発動する。このスキル\n　の効果は敵、味方すべてに適用される。敵、味\n　方全体の行動速度を小ダウンさせる。このスキ\n　ルの効果は他の行動速度変化スキルと重複する。\n　さらに一定時間が経過するごとに、初期値より\n　行動速度が低い状態のキャラに凍結状態を付与\n　する。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、自身にＴＰダウン50％カット\n　効果を付与する。\n・バトル開始時、敵全体のＨＰ吸収を特大ダウン\n　させる。\n・自身が一度の行動で受けるダメージ値を減衰さ\n　せる。ダメージ値が上昇するほど減衰率も上昇\n　する。\n・バトル開始時、敵全体にＴＰ上昇上限効果を付\n　与する。\n・トウミングマから受けるすべてのダメージで発\n　生する、パーティキャラのＴＰ回復量を中ダウ\n　ンさせる。\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与える。さらに、敵全体の物理攻撃力、魔法\n　攻撃力、行動速度を大ダウンさせる。このスキ\n　ルによるダメージでは、敵のＴＰが回復しない。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・前方３キャラに物理小ダメージを与える。さら\n　に、前方１キャラをノックバックし、凍結状態\n　にして移動速度を下げる。このスキルの状態異\n　常はダメージを無効化しても付与される。",
+      "source_sha256": "7f777ee56af7b36cc640c4de1940b47042b90ce20b16085c45e60a008a65a47e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303106,
+        "unit_name": "トウミングマ",
+        "sibling_en": {
+          "unit_name": "Slumbear"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53ffee6eb2c0659f207f9a0bd8a263e88d82c92125597617e6a727bf7700d79c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303301",
+      "record_group_key": "unit_enemy_data|303301",
+      "field_path": "comment",
+      "jp": "【物理】暴食の君主に仕える、近衛の黒鉄像。\n冥府を彷徨いし魂を巧みに操り、主に捧げる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n【ユニオンバースト】\n・物理攻撃をする敵全体に火傷\n・自身の物理防御力が高いほど：ダメージアップ\n・魔法攻撃をする敵全体に火傷\n・自身の魔法防御力が高いほど：ダメージアップ\n・敵全体にＨＰ吸収ダウン\n【スキル１】\n・敵全体に魔法ダメージ（飛行効果無視）\n・敵全体をノックバック（飛行効果無視・必中）",
+      "source_sha256": "660dcd775e1f10dc46a4577b2ec4c769ff2b4d98508a4a112af88bcdc7471537",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303301,
+        "unit_name": "ダークガーゴイル",
+        "sibling_en": {
+          "unit_name": "Dark Gargoyle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4c9e1eb49494ce80af3ae00938e6e1bea457cc9ddeee83ff311211ed38f64b8",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=303302",
+      "record_group_key": "unit_enemy_data|303302",
+      "field_path": "comment",
+      "jp": "【物理】暴食の君主に仕える、近衛の黒鉄像。\n冥府を彷徨いし魂を巧みに操り、主に捧げる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・自身にＴＰダウン上限\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・物理攻撃をする敵全体に火傷\n・自身の物理防御力が高いほど：ダメージアップ\n・魔法攻撃をする敵全体に火傷\n・自身の魔法防御力が高いほど：ダメージアップ\n・敵全体にＨＰ吸収ダウン\n【スキル１】\n・敵全体に魔法ダメージ（飛行効果無視）\n・敵全体をノックバック（飛行効果無視・必中）\n・周囲の敵全体に移動速度ダウン（飛行効果無視・\n　必中）",
+      "source_sha256": "1a2c8f6eef70068023c142ba04fd3bcfff3e15b97b57194a25403c337f181b1b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 303302,
+        "unit_name": "ダークガーゴイル",
+        "sibling_en": {
+          "unit_name": "Dark Gargoyle"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

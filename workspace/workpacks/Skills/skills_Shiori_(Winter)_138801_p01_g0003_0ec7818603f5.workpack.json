@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shiori_(Winter)_138801_p01_g0003_0ec7818603f5",
+  "generation_id": "g0003",
+  "binding_sha256": "0ec7818603f594191ed660d9c523611ba6dd20b7b9c29b58a29402310cfde3d2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 138801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1eb02e0bfbb75c9c5f2b1a8666e0645c07824b38e773de97c7982d902c5896f2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1388001",
+      "record_group_key": "skill_data|skill_id=1388001",
+      "field_path": "name",
+      "jp": "ピーチツイスターアロー",
+      "source_sha256": "5d08ae9453e64a4c33b558482098dd69ddfc77edc440b62788060c39b473f6d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1388001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シオリ（ウィンター）",
+        "unit_name_en": "Shiori (Winter)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8edcb194f5a5b018f7a253e37f0abba94d0873b144045417c1a36b0b15beaee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1388001",
+      "record_group_key": "skill_data|skill_id=1388001",
+      "field_path": "description",
+      "jp": "目の前の最大２キャラまでの敵に物理特大ダメージを与え、物理攻撃力を中ダウン、物理防御力を小ダウン、受けるクリティカルダメージを小アップさせる。自分の物理攻撃力を大アップ、物理クリティカルダメージを小アップする。",
+      "source_sha256": "037fa7ea9f02dc8b98ab6265b2956d5e1c545b40665cfc2e99d3e4a2a8f0a669",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1388001,
+        "name": "ピーチツイスターアロー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ（ウィンター）",
+        "unit_name_en": "Shiori (Winter)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eca94e01d6efa86977f34dcff84d5814add1e0a9e29364cc3e3f57e17430c49c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1388002",
+      "record_group_key": "skill_data|skill_id=1388002",
+      "field_path": "name",
+      "jp": "ウィンターアロー",
+      "source_sha256": "fbee0c14d7ee9be269e5d94bb3d707c4b854ca1647c1f28fd432c64987b2a914",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1388002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "シオリ（ウィンター）",
+        "unit_name_en": "Shiori (Winter)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e7822c9ca557516240fb6e4ea2ca45840583fb714b473081d897f302e0054cd8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1388002",
+      "record_group_key": "skill_data|skill_id=1388002",
+      "field_path": "description",
+      "jp": "目の前の最大２キャラまでの敵に物理大ダメージを与え、物理防御力を小ダウン、物理クリティカルを中ダウン、ＴＰを小ダウンさせる。自分の物理クリティカルを大アップし、ＴＰを中回復する。",
+      "source_sha256": "a7f9dda0f8d2745e37645128b719519bd4a0b3509554ff9d092245eb5c611ed2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1388002,
+        "name": "ウィンターアロー",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ（ウィンター）",
+        "unit_name_en": "Shiori (Winter)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b43ff9eef036444bb27f6fa81f4c24a727e92a460e0885145e3a78afe214d53a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1388003",
+      "record_group_key": "skill_data|skill_id=1388003",
+      "field_path": "name",
+      "jp": "チャーミングチャレンジ",
+      "source_sha256": "79e33bca922bd6c394830183c477072bc399de05bc795a58a2c9052f528addd5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1388003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "シオリ（ウィンター）",
+        "unit_name_en": "Shiori (Winter)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b1f5e5cb57e27f271edb2ce053194f514e6615d3033cfefb219b9c61b5e3711",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1388003",
+      "record_group_key": "skill_data|skill_id=1388003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップ、物理クリティカルを特大アップし、ＴＰを大回復する。敵の【魅惑の矢】が最大の場合、その敵の【魅惑の矢】をすべて消費し、さらにその敵の最大ＨＰに応じて最大200万の物理割合ダメージを与える。初回発動時、敵がステータスダウンを受けるたびに、その敵に【魅惑の矢】（上限20）が１個付与される状態にする。",
+      "source_sha256": "a29dc7c3329295ac68ce4121bfead566b5a525b9fb4ebd58543305a90ac93765",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1388003,
+        "name": "チャーミングチャレンジ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ（ウィンター）",
+        "unit_name_en": "Shiori (Winter)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13cad887f2524468889dc7664041bd91395d6dec4db12ca7971a54fd335d4f86",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1388501",
+      "record_group_key": "skill_data|skill_id=1388501",
+      "field_path": "name",
+      "jp": "明鏡尻水の境地",
+      "source_sha256": "5abb92d36515a1841b96a723a319b38a8eaac00361231c1a7def8bb2160683cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1388501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シオリ（ウィンター）",
+        "unit_name_en": "Shiori (Winter)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "899377a230d42bd82c1e66f5b6fc4ec25fef44d0a3f08f5f012b379bcd540ecd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1388511",
+      "record_group_key": "skill_data|skill_id=1388511",
+      "field_path": "name",
+      "jp": "明鏡尻水の境地+",
+      "source_sha256": "8df8c52c183361483f1d961876b74ee4e29e36bc5a0160280cd54fe8a063ff0b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1388511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シオリ（ウィンター）",
+        "unit_name_en": "Shiori (Winter)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

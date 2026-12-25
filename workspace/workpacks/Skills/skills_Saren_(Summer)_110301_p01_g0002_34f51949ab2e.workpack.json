@@ -1,0 +1,243 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Saren_(Summer)_110301_p01_g0002_34f51949ab2e",
+  "generation_id": "g0002",
+  "binding_sha256": "34f51949ab2ecb32ecfbed03ac02fd4bef4114954884ca97226df6205d4f162a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 110301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "55422271220279d56e3556e9cdf6194377df78573b9a13799d856e16a476efb6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1103002",
+      "record_group_key": "skill_data|skill_id=1103002",
+      "field_path": "description",
+      "jp": "味方全体のＴＰを大回復させる。",
+      "source_sha256": "eb7e9fc4dc8fa2313c3e043cd589982904bbff28da90dc14c9dd4509b3b26f59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1103002,
+        "name": "スプラッシュトワリング",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（サマー）",
+        "unit_name_en": "Saren (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Twirling Splash"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3f9eeb0df9578e7323c52ce64c422671969ac5316b0a58122c8bf64fde52fe7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1103003",
+      "record_group_key": "skill_data|skill_id=1103003",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力と物理・魔法クリティカルを小アップさせる。",
+      "source_sha256": "1c107d6848a51fce80c05768ab930079df45c6206973ae952e5aa34f96c3377a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1103003,
+        "name": "ブライトエール",
+        "skill_type": 1,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（サマー）",
+        "unit_name_en": "Saren (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Sunlight Cheer"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d030cfe5a1ece8f4e663e4adc85f987a2b7fed5105f35adab468a77f81bb162",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1103012",
+      "record_group_key": "skill_data|skill_id=1103012",
+      "field_path": "name",
+      "jp": "スプラッシュトワリング+",
+      "source_sha256": "cb414a9f9a482e96fd56a1488d5b6c6c81b78e8eddb6d20a1299ca4b39e26b2f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1103012,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "サレン（サマー）",
+        "unit_name_en": "Saren (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Twirling Splash"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a8d515ea1a0fc0d51d3beb2353e80ca08e4ae907b772f81a2ddbd4828895116c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1103012",
+      "record_group_key": "skill_data|skill_id=1103012",
+      "field_path": "description",
+      "jp": "味方全体のＴＰを大回復、物理・魔法攻撃力を大アップさせる。",
+      "source_sha256": "7971ccc6e2c280a3b1a7ce49c71e97a3496ea0ce8582e5c909f77162c85e9a5e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1103012,
+        "name": "スプラッシュトワリング+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（サマー）",
+        "unit_name_en": "Saren (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8674b88a7610c80f71e22a90788955dfe9fdfc0968ef0fb9e51818f21a13c9a4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1103013",
+      "record_group_key": "skill_data|skill_id=1103013",
+      "field_path": "name",
+      "jp": "ブライトエール+",
+      "source_sha256": "a710e5a2f0930b14623fa371e3a518bdad879cc5a739e70ba3dba1ec2cdf6f00",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1103013,
+        "skill_type": 1,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "サレン（サマー）",
+        "unit_name_en": "Saren (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Sunlight Cheer"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b00b330dd5c7293dc2d05d6ea9778d9369829e8671302ea282dc57f008a0db1e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1103013",
+      "record_group_key": "skill_data|skill_id=1103013",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を特大アップ、物理・魔法クリティカルを大アップ、物理・魔法防御力を中アップさせる。",
+      "source_sha256": "c1cf7da08f91c8e202b47a4ed94774231b1e3d939899c209513e49ac1bf97dd4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1103013,
+        "name": "ブライトエール+",
+        "skill_type": 1,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（サマー）",
+        "unit_name_en": "Saren (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "530e246e1731a6e3a620610e2173268e052667630abd833e554b584a99401bb8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1103202",
+      "record_group_key": "skill_data|skill_id=1103202",
+      "field_path": "description",
+      "jp": "味方全体のＴＰを大回復、物理・魔法攻撃力を小アップさせる。",
+      "source_sha256": "9082842ab5c3bde0dab38aa27e4fce385f4d6a8adb6c4d5263ca4596e22fb5ef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1103202,
+        "name": "スプラッシュトワリング",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（サマー）",
+        "unit_name_en": "Saren (Summer)",
+        "sibling_en": {
+          "name": "Twirling Splash"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "234cc33f693e620a429867a39f2bfd6c6f95fe4f77097631cb42c9bf98bffd23",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1103212",
+      "record_group_key": "skill_data|skill_id=1103212",
+      "field_path": "description",
+      "jp": "味方全体のＴＰを大回復、物理・魔法攻撃力を特大アップさせる。",
+      "source_sha256": "fc700a3d53ea3e00933b760bf85e3809ce4c35785b4fe6a65d82e9d72743fcb7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1103212,
+        "name": "スプラッシュトワリング+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "サレン（サマー）",
+        "unit_name_en": "Saren (Summer)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

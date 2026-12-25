@@ -1,0 +1,259 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Maho_101001_p01_g0001_37db0275468f",
+  "generation_id": "g0001",
+  "binding_sha256": "37db0275468f29bb2ec4690a31e839aca347d704cf33d021ba70ea8943991d2b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 101001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "16b64446acbfb0f20bcbd9a8a7b3276ff35a9e9704cfa47c653102fd4f42daf8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1010001",
+      "record_group_key": "skill_data|skill_id=1010001",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を大アップ、物理防御力を中アップ、ＴＰを固定量で小回復させる。",
+      "source_sha256": "3c4c57671440a66ba2f9046005c94d10836ef93ae280bcec353074415b2b0b2e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1010001,
+        "name": "メルヘンガーデン",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ",
+        "unit_name_en": "Maho",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Fairy-tale Garden"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80df4f98f3d7e7afc08ec845bcb4b6e92ca6a2eae5384ab66e1afa5a4124978e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1010002",
+      "record_group_key": "skill_data|skill_id=1010002",
+      "field_path": "description",
+      "jp": "最もＨＰの割合が低い味方のＨＰを中回復する。",
+      "source_sha256": "8609a1b2889d106f15aa4452407a491cadc084d8b96825f3702a23853c9716b3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1010002,
+        "name": "マホマホヒール",
+        "skill_type": 1,
+        "skill_cast_time": 1.53,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ",
+        "unit_name_en": "Maho",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Maho-Maho Healing"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0f77c8e935968da9d446571173cb9dc33e1cbc7bbd0b1fb791fd946cbec72bb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1010003",
+      "record_group_key": "skill_data|skill_id=1010003",
+      "field_path": "description",
+      "jp": "前から２番目の敵を暗闇状態にし、物理・魔法攻撃力と物理・魔法クリティカルを大ダウンさせる。",
+      "source_sha256": "99c330f22e6709779f194da132834d022f6ad8c8638fc3066fcf552fb370ac01",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1010003,
+        "name": "マホマホダークネス",
+        "skill_type": 1,
+        "skill_cast_time": 2.13,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ",
+        "unit_name_en": "Maho",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Maho-Maho Darkness"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5674fc60c4a3f90e84462af211a3977f7a6c97479329359a16e80c729b679e9f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1010011",
+      "record_group_key": "skill_data|skill_id=1010011",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップ、物理防御力を大アップ、ＴＰを固定量で中回復させ、継続ＴＰ回復状態を付与する。",
+      "source_sha256": "59426aa9db11c728222036d846dc5b5cf598aa4b23955a9cc41316dd0402c3c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1010011,
+        "name": "メルヘンキングダム",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ",
+        "unit_name_en": "Maho",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "name": "Fairy-tale Kingdom"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fdfcebfdb93c50c96a39b19d5fede8168fa3e306311c30068e7b5ab8ea67a732",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1010012",
+      "record_group_key": "skill_data|skill_id=1010012",
+      "field_path": "description",
+      "jp": "最もＨＰの割合が低い味方のＨＰを大回復、物理防御力を中アップさせ、継続ＨＰ回復状態を付与する。",
+      "source_sha256": "d9b6a9e79d609125eea9dbfb4019abccd0b4c591c806e1e5c4705320bda8a6bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1010012,
+        "name": "マホマホヒール+",
+        "skill_type": 1,
+        "skill_cast_time": 1.53,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ",
+        "unit_name_en": "Maho",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Maho-Maho Healing+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec34afbef6748464cfe7785718363dbbb0871d4046a8a670d11d31c43569d9ca",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1010022",
+      "record_group_key": "skill_data|skill_id=1010022",
+      "field_path": "name",
+      "jp": "マホマホヒール++",
+      "source_sha256": "2bb43059ac7b0cafc9bcdf85788e9ee5123c54e9e6dc7ab3dc2b6649edc6b4de",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1010022,
+        "skill_type": 1,
+        "skill_cast_time": 1.53,
+        "unit_name_jp": "マホ",
+        "unit_name_en": "Maho",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Maho-Maho Healing+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc469d30579120748eeeaec40c2977fe201c8c45b38b34edf9af079c2f435e87",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1010022",
+      "record_group_key": "skill_data|skill_id=1010022",
+      "field_path": "description",
+      "jp": "最もＨＰの割合が低い味方のＨＰを大回復、物理防御力を中アップさせ、継続ＨＰ回復状態を付与する。最も攻撃力が高い味方の物理・魔法攻撃力を特大アップ、物理・魔法クリティカルダメージを小アップ、加算行動速度を大アップ、ＴＰを特大回復させる。",
+      "source_sha256": "13425c85dc11b6d1d982a5d4155aaf10c12437543ae4224a7ce8d642bdf2bb91",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1010022,
+        "name": "マホマホヒール++",
+        "skill_type": 1,
+        "skill_cast_time": 1.53,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ",
+        "unit_name_en": "Maho",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15065d5928a27653641614d4d406b2c8153bb2d384c6fe824fe9cb139eab47be",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1010511",
+      "record_group_key": "skill_data|skill_id=1010511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の物理防御力を中アップ、魔法攻撃力を小アップする。",
+      "source_sha256": "0a65d9d10cd1ebd0d0ef24518de7a933293ae16b9097b98516e16d5c1bfb191c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1010511,
+        "name": "メルヘンチャージ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ",
+        "unit_name_en": "Maho",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Fanciful Furor+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

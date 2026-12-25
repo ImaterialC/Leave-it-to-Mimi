@@ -1,0 +1,80 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Pecorine_(New_Year)_111801_p01_g0003_32966aa7419f",
+  "generation_id": "g0003",
+  "binding_sha256": "32966aa7419f90b6e8e627f7744169a6b5686091692bdfe3ed584c21c31ca58a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 111801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "9776a115e19b2e6d63915c145b6958daa417b6607b7f2c74bb47669923b470af",
+      "source_table": "unit_background",
+      "record_key": "unit_id=111801",
+      "record_group_key": "unit_background|unit_id=111801",
+      "field_path": "unit_name",
+      "jp": "ぺコリーヌ（ニューイヤー）",
+      "source_sha256": "09e6387d2af3cae3d9a4dced16d959b719ed4f6b0d9df3a7dfd757840d8f2c8e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 111801,
+        "bg_id": 500910,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "sibling_en": {
+          "bg_name": "Landosol - Business District (Race)"
+        }
+      },
+      "prior_en": "Pecorine (New Year)",
+      "validation_errors": [
+        "fix_name: ambiguous or unknown name"
+      ],
+      "en": ""
+    },
+    {
+      "entry_id": "11bea41c50b126488737774cc7a6da2c7b6320380a9eb8223f9423b4aa4ae4a7",
+      "source_table": "unit_data",
+      "record_key": "unit_id=111801",
+      "record_group_key": "unit_data|unit_id=111801",
+      "field_path": "comment",
+      "jp": "【物理】前衛で元気いっぱいに新年を祝う腹ペコお姫様。\n物理攻撃力を高めるスキルで味方を強化し、ＨＰが多い\nほどダメージが上昇するユニオンバーストで敵を討つ。",
+      "source_sha256": "43e1613fc103d7c04756728a804d3c84bf58e651cd71d8b2369f6cd300452a7c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 111801,
+        "unit_name": "ペコリーヌ（ニューイヤー）",
+        "atk_type": 1,
+        "rarity": 3,
+        "unit_name_jp": "ペコリーヌ（ニューイヤー）",
+        "unit_name_en": "Pecorine (New Year)",
+        "sibling_en": {
+          "unit_name": "Pecorine (New Year)"
+        }
+      },
+      "prior_en": "[Physical] A ravenous princess who celebrates the New Year with boundless energy on the front lines. She strengthens allies with Physical Attack buffs and strikes down enemies with a Union Burst that deals more damage the higher her HP.",
+      "validation_errors": [
+        "Review ambiguous reference: Peco"
+      ],
+      "en": ""
+    }
+  ]
+}

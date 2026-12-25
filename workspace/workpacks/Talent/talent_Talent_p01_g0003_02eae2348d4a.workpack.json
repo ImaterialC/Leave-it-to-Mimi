@@ -1,0 +1,936 @@
+{
+  "schema_version": 4,
+  "workpack_id": "talent_Talent_p01_g0003_02eae2348d4a",
+  "generation_id": "g0003",
+  "binding_sha256": "02eae2348d4afc1ea7349c59a6bce4de28b91ebef9f068e6b52335e64bd2d389",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Talent",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8e6a6b93080770fff571e7068790a36c998901e91c4b353c16fa8c84e7e9bcd1",
+      "source_table": "talent",
+      "record_key": "talent_id=1",
+      "record_group_key": "talent|1",
+      "field_path": "talent_name",
+      "jp": "火",
+      "source_sha256": "d4cfe8c82c9c3045cd06a6c6985b7c95d209797331a366547028aa8281a27e35",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "talent_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "20ee79e1e57741a7c9c804bccf8bca67799c619c58535e6cd6bc34f777f190f1",
+      "source_table": "talent",
+      "record_key": "talent_id=2",
+      "record_group_key": "talent|2",
+      "field_path": "talent_name",
+      "jp": "水",
+      "source_sha256": "327b54d04f71f2126114d9d61d4c3640ca0fc5b30878ad28416ff634a51a712d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "talent_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6650146e2d08f797e18869177f4adb27690c84048adf3e2411c3177b4f19e008",
+      "source_table": "talent",
+      "record_key": "talent_id=3",
+      "record_group_key": "talent|3",
+      "field_path": "talent_name",
+      "jp": "風",
+      "source_sha256": "b4478e3308e03672709a7d472117d9545824fe554e04bfb6c6c2ad0649ef0860",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "talent_id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c0d8b7d0568cdf70aa858b0a60ae60bfe8c88ae63ca573717f935bed5999b86f",
+      "source_table": "talent",
+      "record_key": "talent_id=4",
+      "record_group_key": "talent|4",
+      "field_path": "talent_name",
+      "jp": "光",
+      "source_sha256": "bf728630db0bf67cd361183d90aa3aba0cbb793961244f2127fe3054a5e2cede",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "talent_id": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4a9694b151fb01467908078a7a770b63d5159c524257a8156538bbc06ed90d1",
+      "source_table": "talent",
+      "record_key": "talent_id=5",
+      "record_group_key": "talent|5",
+      "field_path": "talent_name",
+      "jp": "闇",
+      "source_sha256": "f127dd07e4d9b78767442d487e185a18519eb5a85bc265f2dde6681fe3cfa548",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "talent_id": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6fdc50149f7f0f0fece568a9d3a40d8ff3eb1bd4c5966d05985c294c3e047194",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100100102",
+      "record_group_key": "talent_quest_battle_effect|100100102",
+      "field_path": "effect_name",
+      "jp": "深域モンスター",
+      "source_sha256": "6e16bf85792014b65d00fbbc130f7707717a130aee627b6218051e56ced9f5e1",
+      "linked_entry_count": 500,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100100102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "812ffe4b28da5f2a79fc9c5f98e8010f7f00f404cc55d8bcaa4fcf33b8e2ab35",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100101008",
+      "record_group_key": "talent_quest_battle_effect|100101008",
+      "field_path": "effect_name",
+      "jp": "火傷付与",
+      "source_sha256": "abb7fb1596b2c388eb86c63dcf3ad0943e5255c966c56dbc673be65e3eb0ac30",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100101008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68a8f429cdd17add2c4797c01be35f0a1ddf01c6c4fc1471fad850f66db22173",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100101008",
+      "record_group_key": "talent_quest_battle_effect|100101008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラに火傷状態を付与する。",
+      "source_sha256": "aefde0480b5b9caa51ee7c7ac2d77ff2afb32858e595db85c973b60e812b894c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100101008,
+        "effect_name": "火傷付与"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cfcdc8940a01e50bc880cc34af5df87bd38d9852d18f41ec8ba240bed64bcece",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100102008",
+      "record_group_key": "talent_quest_battle_effect|100102008",
+      "field_path": "effect_name",
+      "jp": "物理防御力ダウン",
+      "source_sha256": "fffbc4cafd7da42897b7e1cf1e7b1819b7bc24ee209fee57148c59d5037f3df9",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100102008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e7159746f34cb28e1c0c6ac7bda1340cffcd0133c843b285b49483fad7319bc3",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100102008",
+      "record_group_key": "talent_quest_battle_effect|100102008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの物理防御力を大ダウンさせる。",
+      "source_sha256": "2291a271c42ca37b6d7b5402f210b16f644a3c520f37a31f4729c41b0a977528",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100102008,
+        "effect_name": "物理防御力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25d543d55b675a56b3d78b21267a2881ab2f90dc78207054e077d7c4c07f0339",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100103008",
+      "record_group_key": "talent_quest_battle_effect|100103008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラのＨＰ回復量を特大ダウンさせる。",
+      "source_sha256": "db48be7507c50c75df5fdf8be91c19a31b9329f6744928e60d5b2e9ccaf73e1d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100103008,
+        "effect_name": "ＨＰ回復量ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d50cdfe2775e8f61a61cf29671ad0595bc7d537171992b109911b191238a4de0",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100103601",
+      "record_group_key": "talent_quest_battle_effect|100103601",
+      "field_path": "description",
+      "jp": "バトル中、「反撃バリア」効果が発動する。",
+      "source_sha256": "ffb204d438b82dfe8803840a09a8580f4f8f9cdbd977854b65a4afc817d0c6c1",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100103601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "39112ef6e5f9b824b57d6597d7195698dda30b152d7307d2ac3e6dfa598f9dda",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100103608",
+      "record_group_key": "talent_quest_battle_effect|100103608",
+      "field_path": "effect_name",
+      "jp": "反撃バリア",
+      "source_sha256": "cfe4206b9b734516126601a151ed2cdb73fa9e5a1eb87e495b8a637c0a431968",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100103608
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e3c6f5c776a4bf722e529bb919e7b0990cddc47e0d9627c55b1ec38e9613c27",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100103608",
+      "record_group_key": "talent_quest_battle_effect|100103608",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターに攻撃してきたキャラに10000ダメージを与える反撃バリアを５つ付与する。",
+      "source_sha256": "984c2a9af45200a2f845d4df690a669fea2cdd5eccde3e5d3da9b257a652e12a",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100103608,
+        "effect_name": "反撃バリア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "246c878fa3df75edbc1292957966b49b896d881bb07a3358add9d7863a2c5969",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100104008",
+      "record_group_key": "talent_quest_battle_effect|100104008",
+      "field_path": "effect_name",
+      "jp": "行動速度アップ",
+      "source_sha256": "57f8de0ac0c02dee0d117a173c82e499685a383cf4fa32ff292eece6b0bfd5b3",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100104008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16c22f90777ed4f1e822e74b019d75c6e17c9887a80c84ec424e2ed913c8ee77",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100104008",
+      "record_group_key": "talent_quest_battle_effect|100104008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターの行動速度を大アップさせる。",
+      "source_sha256": "8d09a8b93ff3701ce745dde11f1d8ddea5e965c94ae0d9fa058363fe47086af6",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100104008,
+        "effect_name": "行動速度アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9abdcde489c013b97534206ae350a71cbab20c4121769be7748ab2d2d9363eeb",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100104601",
+      "record_group_key": "talent_quest_battle_effect|100104601",
+      "field_path": "description",
+      "jp": "バトル中、「全状態異常無効・ステータスアップ効果解除無効・行動速度ダウン無効」、「魔法攻撃力ダウン」効果が発動する。",
+      "source_sha256": "3839457ad4a8282e8bbe00472d66a1579df852a51cc26ced3ece8fc8a58bd3db",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100104601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e235bd8c6858356b000ba0663ca16b9df3ff2dc521d762d06360a8ebaf6c8d8",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100104608",
+      "record_group_key": "talent_quest_battle_effect|100104608",
+      "field_path": "effect_name",
+      "jp": "状態異常・アップ効果解除・速度ダウン無効",
+      "source_sha256": "05ee9bbac8d9fa73fdc1e082338bfa8b2310cfc8facab4c1fcbdd84b925ac393",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100104608
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "255eee072b9c68c8b8792cf1aa1e04d95688b0c701743f2dfe46ae64b8406445",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100104608",
+      "record_group_key": "talent_quest_battle_effect|100104608",
+      "field_path": "description",
+      "jp": "すべてのモンスターが全状態異常無効・ステータスアップ効果解除無効・行動速度ダウン無効になる。",
+      "source_sha256": "78528388cf0c23cc345605415af8b76ed2b1cbfafd68801622672ee671c56e5d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100104608,
+        "effect_name": "状態異常・アップ効果解除・速度ダウン無効"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83132e47368e544ad0c28622e0a9499020560ae7b8f086023cd2178ae96ad072",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100104609",
+      "record_group_key": "talent_quest_battle_effect|100104609",
+      "field_path": "effect_name",
+      "jp": "魔法攻撃力ダウン",
+      "source_sha256": "4ff7d18d8ed4869728eead6b306dc5f199765a4229b728922eacb21d1c9a379b",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100104609
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5bcec042dc7b792440532723a9861c26f7165f84fe9fdbd36c5d63a599bc018e",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100104609",
+      "record_group_key": "talent_quest_battle_effect|100104609",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの魔法攻撃力を絶大ダウンさせる。",
+      "source_sha256": "f4f9758bf0a671e6229ea44f72ba97dc35b42430f7054ff0c44db4964f0337d2",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100104609,
+        "effect_name": "魔法攻撃力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b8e8b414288f79b71141d50aed236ca8fd9a929625bbeabf5de95c5472ac7bb",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100105008",
+      "record_group_key": "talent_quest_battle_effect|100105008",
+      "field_path": "effect_name",
+      "jp": "最大ＨＰダウン",
+      "source_sha256": "13b679aa3f786bad52dd76594292957a3f68f607e6523b9a752c88f4c8c23437",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100105008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5010eed3180ea70613fa57badef366f1003d2d039e3851697e19be15dd5d9313",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100105008",
+      "record_group_key": "talent_quest_battle_effect|100105008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの最大ＨＰを30％ダウンさせる。",
+      "source_sha256": "263e28970269f0af60f87798ccb4249c5333c3dab6a9071b4e9a6ae40b9fcfb1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100105008,
+        "effect_name": "最大ＨＰダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "701cf72cf12597e6fc132148c045fd8269d2c8fc465022dc6ee1221ea377c8fb",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100105601",
+      "record_group_key": "talent_quest_battle_effect|100105601",
+      "field_path": "description",
+      "jp": "バトル中、「ダメージカット」、「火傷継続ダメージアップ」効果が発動する。",
+      "source_sha256": "651e088835b50c8d27494d9fbd9f87a8cb25aa84410165657d04583f6617295d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100105601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83a619a5edb58a8f6ed236c742594257e2385f00360b8a15dc4ab6c03f436e9e",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100105608",
+      "record_group_key": "talent_quest_battle_effect|100105608",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターがダメージ\n50％カット状態になる。",
+      "source_sha256": "11a941d8d989f02299c89b12242516644c4751c8d68e335440034a2571ecd066",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100105608,
+        "effect_name": "ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4a561397d86e38efedf39d9da663aa316e0329966a5e53ca14100150ea913ab",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100105609",
+      "record_group_key": "talent_quest_battle_effect|100105609",
+      "field_path": "effect_name",
+      "jp": "火傷継続ダメージアップ",
+      "source_sha256": "52f9615a4885d2b75eb27ef5009d18f01d749cbb27e9242251dfabf28da91c67",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100105609
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8519132133f8df2f0a39b32d340d4553336a753876875738d76da552e075eeb9",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100105609",
+      "record_group_key": "talent_quest_battle_effect|100105609",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが受ける火傷状態の継続ダメージをアップさせる。",
+      "source_sha256": "594525698993f18c9ecf1e82393b5228ed2d844a4e39c73f48aeccd8fd044a84",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100105609,
+        "effect_name": "火傷継続ダメージアップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "88f8d3f46328d1f6b753d602c5c531c48a43e270a4226d4cb6019d4b90af8384",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100106008",
+      "record_group_key": "talent_quest_battle_effect|100106008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターに継続ＴＰ小回復状態を付与する。",
+      "source_sha256": "c2151875f186e7488afc7cf57dbdba9095aba95db8c3f936d2fb19e691a0c75a",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100106008,
+        "effect_name": "継続ＴＰ回復"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57d87b302fbbc5b58c1a285857e1b8298992a308dcf33a1deaf189eb71005516",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100106601",
+      "record_group_key": "talent_quest_battle_effect|100106601",
+      "field_path": "description",
+      "jp": "バトル中、「物理ダメージカット」効果が発動する。",
+      "source_sha256": "79e33f80df8053ee4214d3dfeeb7ca4d1748d72f791f9c94aab61db42b482bf1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100106601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94783f7c10b69abdbd2bb3fcff919cc9e739a1ddde9fac147540088b6aa5c392",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100107008",
+      "record_group_key": "talent_quest_battle_effect|100107008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラのＨＰ回復量を大ダウンさせる。",
+      "source_sha256": "defe9230a17529e2f75c0f04972b831754b1f69a280cbfc2d6a2c30e632f4a74",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100107008,
+        "effect_name": "ＨＰ回復量ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e56b8c596f1f9a8a639817cd8b63cc4765f686f3d6b84af531f90c51e28b86e7",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100107108",
+      "record_group_key": "talent_quest_battle_effect|100107108",
+      "field_path": "effect_name",
+      "jp": "物理魔法クリティカルダウン",
+      "source_sha256": "e78e6985212bb5bfb121d25fdc96530451ab8e6250e7d8c0ff6ab7125f071f95",
+      "linked_entry_count": 150,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100107108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "675959f399b6e59677762ee629272333a37238d88e80ca6aafe337afb8a3f0b8",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100107108",
+      "record_group_key": "talent_quest_battle_effect|100107108",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの物理と魔法クリティカルを大ダウンさせる。",
+      "source_sha256": "b6cf10b5259465c7f6576490783e1c33baa7999ee9e885269b5192804368aefc",
+      "linked_entry_count": 150,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100107108,
+        "effect_name": "物理魔法クリティカルダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d1f95ca71a14f89ab1024467f80f3828786d20532ed328338b4cf54659f009f",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100107601",
+      "record_group_key": "talent_quest_battle_effect|100107601",
+      "field_path": "description",
+      "jp": "バトル中、「魔法防御力ダウン」効果が発動する。",
+      "source_sha256": "3e4175852984d7749787487c35a759bd9f506a00f93a7a3dd692f7d1abfb835e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100107601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70d706ed81930290f1b56cc606be3149d303f702aabf61a5b4dfb1072eab8b5f",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100107610",
+      "record_group_key": "talent_quest_battle_effect|100107610",
+      "field_path": "effect_name",
+      "jp": "魔法防御力ダウン",
+      "source_sha256": "dc6efd7ef822adb229ac436f6080133aced3f8b6ae7e50db717eec016c4e19af",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100107610
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c53c273a5fd94958a19e811ede13a70f53d8654fbd9f4bdf88e0ee87b281ed6",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100107610",
+      "record_group_key": "talent_quest_battle_effect|100107610",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの魔法防御力を特大ダウンさせる。",
+      "source_sha256": "a1982ca899afc67e79f48052704450f3086381331bbbbc0aa1f89409f29ee7bb",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100107610,
+        "effect_name": "魔法防御力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "556840b185d79d57e7fe2c23c87bf4716d7dd748548777e8ea814a5be46f5313",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100108601",
+      "record_group_key": "talent_quest_battle_effect|100108601",
+      "field_path": "description",
+      "jp": "バトル中、「物理防御力（ダウン不可）特大アップ」、「魔法防御力（ダウン不可）特大アップ」効果が発動する。",
+      "source_sha256": "024dcae1fed407213aeb3ae69754825c346aa4644118e9ee281a3cd3c7b73c72",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100108601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "631fcf45c799319e23332536bffaf6e5ab74038bf538ed05124cea1c2b1cfd34",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100108605",
+      "record_group_key": "talent_quest_battle_effect|100108605",
+      "field_path": "effect_name",
+      "jp": "物理防御力（ダウン不可）特大アップ",
+      "source_sha256": "d74dc92b6fce25c73dd9b9a2ec192a17a48df114197b358588d6448e365433ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100108605
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee458ec9bbbc9f53a4feb7870d81d1c170362714c9777bd503e4ba408a2d0637",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100108606",
+      "record_group_key": "talent_quest_battle_effect|100108606",
+      "field_path": "effect_name",
+      "jp": "魔法防御力（ダウン不可）特大アップ",
+      "source_sha256": "1f907e13c5445147df278cb4b536b52ddb5581e72f5e458d6acfe34e404dfd90",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100108606
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80e5dc0249f624daf92a1e6351481992d879f86c630c4393b1292eef3866f51a",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100109601",
+      "record_group_key": "talent_quest_battle_effect|100109601",
+      "field_path": "description",
+      "jp": "バトル中、「継続ＴＰ回復」効果が発動する。",
+      "source_sha256": "8ab284808da162e821a2a3067e35edd3a53c70e73660a9cc89da38ef5e2318e2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100109601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5daa38a48f043226e92a8eb26bd1e6ea94315a1d5f0417e89415159016221ee1",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=100110010",
+      "record_group_key": "talent_quest_battle_effect|100110010",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラのＨＰ回復量を中ダウンさせる。",
+      "source_sha256": "fd2868757214e36bdbb239aa504d66cae73920c669ae2ad17960588df256256b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 100110010,
+        "effect_name": "ＨＰ回復量ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71a6780dd07fc7997327a6d88ad42aa394940df46170f91984f3277e7df569ae",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200101008",
+      "record_group_key": "talent_quest_battle_effect|200101008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラのＴＰ上昇を特大ダウンさせる。",
+      "source_sha256": "c32bfa8606bd6e06b97c8030bcbcb872030e1029ea12c8b768adafc205e49b22",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200101008,
+        "effect_name": "ＴＰ上昇ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "78baf726d233bd947edbbe5d032c1392fa9a01e71460ad1b2d1916a663d1ceb6",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200102008",
+      "record_group_key": "talent_quest_battle_effect|200102008",
+      "field_path": "effect_name",
+      "jp": "行動速度ダウン",
+      "source_sha256": "d9d249b794d8566b73124b4be2ebfca8d377c067b31b03cf9ab890e09698f915",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200102008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0cd1cbaecfa53c159f53a035e989e6a4e341425b787666eea6b5a6c0ff90e9d8",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200102008",
+      "record_group_key": "talent_quest_battle_effect|200102008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの行動速度を大ダウンさせる。",
+      "source_sha256": "c9907adb2da9cc5b5f898b0a29ee18bd072ce158175de978b468971f69f1be32",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200102008,
+        "effect_name": "行動速度ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00bb41e0a40c08aee2958517445acb07b94275d8b092d16555cd1bdc3fd295ae",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200103008",
+      "record_group_key": "talent_quest_battle_effect|200103008",
+      "field_path": "effect_name",
+      "jp": "物理攻撃力ダウン",
+      "source_sha256": "ca3de2d681bb7f2dc63db9d769d9652ab73e6382e7637346bf6918561253885b",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200103008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "163588430e2484aa5ceb06f14046915ecf43bf590c2c55af6b0077d6256431a8",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200103008",
+      "record_group_key": "talent_quest_battle_effect|200103008",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの物理攻撃力を大ダウンさせる。",
+      "source_sha256": "43946c10fc24b5850a6764f9867598f5c4ae16cc82be6a939e71067311bd08c0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200103008,
+        "effect_name": "物理攻撃力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4e62f9aabc05c29841fc0f7266aed87c1e2a4b8a70327a076861798270a6ecf",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200103009",
+      "record_group_key": "talent_quest_battle_effect|200103009",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの魔法攻撃力を大ダウンさせる。",
+      "source_sha256": "1309602cb57ed41505aecf018ad44689ab5dfe944fcdbd666925f17685c9d538",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200103009,
+        "effect_name": "魔法攻撃力ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5508ce3a2f9aef39cbf7a518a874c13b84b4534e1e60293a0b991de51ca64d2f",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200103601",
+      "record_group_key": "talent_quest_battle_effect|200103601",
+      "field_path": "description",
+      "jp": "バトル中、「物理クリティカルダメージダウン」、「魔法クリティカルダメージダウン」、「魔法クリティカルダメージアップ」効果が発動する。",
+      "source_sha256": "25aae2abb779880fb37a679ff97adb266f2f9d4b67a9d266d48f6b10c0df2078",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200103601,
+        "effect_name": "危険領域"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f751cb5e07b3a9895792dc38e3503ac22c6bab983bc528fb492a8f4c0cb8746",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200103608",
+      "record_group_key": "talent_quest_battle_effect|200103608",
+      "field_path": "effect_name",
+      "jp": "物理クリティカルダメージダウン",
+      "source_sha256": "ab048012b92c191606b5b99f2dca8daa81e6bcae4fff165120cad1cd52783677",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200103608
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ce72b787135f30cbc863272477ba05702f99d49b53d5623e146b8aa39f68900",
+      "source_table": "talent_quest_battle_effect",
+      "record_key": "id=200103608",
+      "record_group_key": "talent_quest_battle_effect|200103608",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラの物理クリティカルダメージを絶大ダウンさせる。",
+      "source_sha256": "6afef61cb37d5b9225762fee6282debfdcc73fdfe5802a9d07d7bc754ff40d18",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 200103608,
+        "effect_name": "物理クリティカルダメージダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

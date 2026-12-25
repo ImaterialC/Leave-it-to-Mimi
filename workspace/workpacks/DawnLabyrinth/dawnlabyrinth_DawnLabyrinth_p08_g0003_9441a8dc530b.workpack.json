@@ -1,0 +1,922 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dawnlabyrinth_DawnLabyrinth_p08_g0003_9441a8dc530b",
+  "generation_id": "g0003",
+  "binding_sha256": "9441a8dc530b44705b137e8de1c5437e146fb9cd83f583d55fb6474051f3d166",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "DawnLabyrinth",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d032d5f284d12d2198ab3b641ef6609b2f0723ef97dbe4c6b189d5a82e04b73c",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25004",
+      "record_group_key": "labyrinth_relic|25004",
+      "field_path": "name",
+      "jp": "魔護霊装",
+      "source_sha256": "dc9a701010944360d84b3832feb6cba6073f87227258afb5084b1e4befe53022",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b350c94bdf339d4a5f36ea3774cee04f293060b50facd4749d74864f68d059b",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25004",
+      "record_group_key": "labyrinth_relic|25004",
+      "field_path": "description",
+      "jp": "迷宮内部で発⾒された、ローブの\n遺物。神樹の蔦が織り込まれ、装\n備者を魔法から護る。",
+      "source_sha256": "e90cf969b1d6eca68a3bd1cae9a9789f7c9eef428e8638cac4e20b6b2f25b0eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25004,
+        "name": "魔護霊装"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e482d7504dd9948b22477139c6950196d40627543f247cb326232ac2123aed86",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25004",
+      "record_group_key": "labyrinth_relic|25004",
+      "field_path": "effect_description",
+      "jp": "15秒ごとに魔法無効バリア展開（【守備】数×1000無効）",
+      "source_sha256": "5f67043aedd22857744b5c34125bd69ab8bcdc51343cb8b82b90f1372c9497b9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25004,
+        "name": "魔護霊装"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0009cb466f2867700029b189351570f60d76315cf383af57f129bebbd7f2391b",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25005",
+      "record_group_key": "labyrinth_relic|25005",
+      "field_path": "name",
+      "jp": "緑護ノ盾輪",
+      "source_sha256": "8cb360d3256d9ea4943bbbc5f1156206e0eed64f1501826ceddf63d4f97d024c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e50f02bf50c7ecc899a4683ea8cfc159b58b4846afb82a226000e782313a5d2d",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25005",
+      "record_group_key": "labyrinth_relic|25005",
+      "field_path": "description",
+      "jp": "迷宮内部で発⾒された、腕輪の遺\n物。溢れ出す⾃然の⼒は装備者に\n生命の息吹をもたらす。",
+      "source_sha256": "f6bbafd4e224a3c538d4e7e609e9361cf6415da3354dc00a76bd072a27a3cbdb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25005,
+        "name": "緑護ノ盾輪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bed2abd5bb1a5cb126a454fdde91b911289330675f97e1bea3c5ea6f449d6a9f",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=25005",
+      "record_group_key": "labyrinth_relic|25005",
+      "field_path": "effect_description",
+      "jp": "継続ＨＰ回復（毎秒【守備】数×1000回復）",
+      "source_sha256": "ccf095eb61233cb458654e1fbec56098ec49bf90561cb46038758a9ef33e7d14",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 25005,
+        "name": "緑護ノ盾輪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a820e9fc52558279a5e8cd372559d41841fd0e905152cb34e139e6a30c3a383f",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=30001",
+      "record_group_key": "labyrinth_relic|30001",
+      "field_path": "name",
+      "jp": "エレメントサージオーブ",
+      "source_sha256": "064f632602298a8f44de9c72e7f56495ee61029280e85e2a4376a8156cbadf55",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 30001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f9905412c963c616038dc5c31788703eadbcbe9a6cc29cc45acc10c08196715",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=30001",
+      "record_group_key": "labyrinth_relic|30001",
+      "field_path": "description",
+      "jp": "迷宮中枢部に隠された黎明の秘宝\nデータ保管のため属性の⼒の断⽚\nが封じられており、内なるアスト\nラルを著しく上昇させる。",
+      "source_sha256": "b5d5678e235344e6cedea3067c9401f096047d2352327788a2f0c1b1cb3fccb7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 30001,
+        "name": "エレメントサージオーブ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8afb3bf7d5e05726f9a485dec7df024255ac7602abf36c7820d6d4c7baa5545c",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=30001",
+      "record_group_key": "labyrinth_relic|30001",
+      "field_path": "effect_description",
+      "jp": "属性ボーナス＋100％",
+      "source_sha256": "b78b824d666a329d33957f9bbd97901bfcf667784423e9991101a2a56fed2fea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 30001,
+        "name": "エレメントサージオーブ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47a343efd2b4c3ae5e7ed0a4d12fbd929e1cacde08a03331f700e88bee2abc59",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31001",
+      "record_group_key": "labyrinth_relic|31001",
+      "field_path": "name",
+      "jp": "瞬閃蝶の月飾り",
+      "source_sha256": "909095eadf5b47b5b259860f4f102ca5dd6a526623936727f827df300944eeca",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f23f0a1dac0c00e23e03479f0d7bc7c169064df4bafe8ea7bcdcac2c1bc6062",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31001",
+      "record_group_key": "labyrinth_relic|31001",
+      "field_path": "description",
+      "jp": "迷宮の奥深くに眠っていた月を象\nる耳飾り。内部から発する魔力は\n装備者に蝶のような瞬麗さを授け\n活力加速を大きく上昇させる。",
+      "source_sha256": "1e981c337b4d00bba35c644204bd11f9560b97f5f2556d870526f95a3743cf78",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31001,
+        "name": "瞬閃蝶の月飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0911375de8188e6664b483ae92490605271a4c84b8337cc365eb2176b1dc862b",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31001",
+      "record_group_key": "labyrinth_relic|31001",
+      "field_path": "effect_description",
+      "jp": "ＴＰ上昇＋15",
+      "source_sha256": "d9dddac3be5a7ef4b8d218f261302f0840d729eb245c51244953ebf5c4f66d87",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31001,
+        "name": "瞬閃蝶の月飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ae4f208f57c3e96a6b31089824312337262530f3d6e519e094e2f73145b90a5",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31002",
+      "record_group_key": "labyrinth_relic|31002",
+      "field_path": "name",
+      "jp": "海宝華の煌盾",
+      "source_sha256": "dc71bfd5b9daaa973b54160d5706139fabfc057520c47aaad56131fc66bda63f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d430b3c121d93624c133bdfc8459249ac42d62c607657e442bde4a4438fbc97",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31002",
+      "record_group_key": "labyrinth_relic|31002",
+      "field_path": "description",
+      "jp": "迷宮の奥深くに眠る宝石を飾った\n円盾。海のような青き魔力は装備\n者に庇護を与え、迫り来る脅威す\nらエネルギーへと昇華させる。",
+      "source_sha256": "b120ab39c093368d77b145916d1b2bfe5276fc294269fe81652a91d75afea858",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31002,
+        "name": "海宝華の煌盾"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47432bcd8289cdc08521379fd0ea2aa48839fe2c1d1459816fbc83843baee953",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31002",
+      "record_group_key": "labyrinth_relic|31002",
+      "field_path": "effect_description",
+      "jp": "ダメージを受けるたびＴＰ100回復（最大３回）",
+      "source_sha256": "5229ce37552fa9d479f56cc7f3c4cd9f94c1e4ad968249e127b85bbd98fad7e4",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31002,
+        "name": "海宝華の煌盾"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3a6313d8ba3a2debcf6046cc437f66d274925191a425b009ea5d223fa808135",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31003",
+      "record_group_key": "labyrinth_relic|31003",
+      "field_path": "name",
+      "jp": "碧貴石の聖輪",
+      "source_sha256": "c0a577a3de2d67880cafbdaed70540e9baa10ef5e6e0d11584a5903b00eadf34",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eaf492d0907f4822044787d0186a5a6e62d7b892cee9fff1166dffba502413cf",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31003",
+      "record_group_key": "labyrinth_relic|31003",
+      "field_path": "description",
+      "jp": "迷宮の奥深くに眠る聖なる腕輪。\n失われた技術で装飾された宝石が\n装備者に加護を齎し、危機が迫る\nと膨大な力を分け与える。",
+      "source_sha256": "fe90ae0d77bc97a8bff9d96fe33c6ccd0920a3efb9c1c5ef63a5bce8a7201be5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31003,
+        "name": "碧貴石の聖輪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c804e2b9a934362e0bc9bb06f9f9e5fe5928711e2c7fa4004784be772efd1aeb",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31003",
+      "record_group_key": "labyrinth_relic|31003",
+      "field_path": "effect_description",
+      "jp": "バトル開始時ＴＰ300回復",
+      "source_sha256": "4c8473f0f873d9bf15f481a52c7a065ac1d3810cd4499c14e7197c56ce58198b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31003,
+        "name": "碧貴石の聖輪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7cfe9d3f22d79a25fae9eaf78fd94e590cfddc41d11fc371784bccf20c676904",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31004",
+      "record_group_key": "labyrinth_relic|31004",
+      "field_path": "name",
+      "jp": "永天鏡の王笏",
+      "source_sha256": "c91717b7ec28fe6c0936305f7573edf990519a966bed0ccab808db489a3b8ec2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d93237ca2d0f8f6cb4ccbf222a10c922148b6e9b97389fd6b893c30772423292",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31004",
+      "record_group_key": "labyrinth_relic|31004",
+      "field_path": "description",
+      "jp": "迷宮の奥深くに眠る、かつて天界\nに伝えられし杖。天にかざすと鏡\n⽟に篭められた祈りが溢れ出して\n尽きることなき力を授ける。",
+      "source_sha256": "fbf7927c0c348445826c8eb20ced893d5886a2d79d31af74f6d2aed57953dbde",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31004,
+        "name": "永天鏡の王笏"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9bb6e18db5778a7cc9b92a076fc3fd4b6b13644a01258f49bdece2698d6e897",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31004",
+      "record_group_key": "labyrinth_relic|31004",
+      "field_path": "effect_description",
+      "jp": "ＴＰ消費軽減＋6",
+      "source_sha256": "80f35c7bd3aa09f659f519a092fc7fd4d0c599a178351a4b2d70f80c6a30522f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31004,
+        "name": "永天鏡の王笏"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e8d2b9f5cd16af76b0027d0cd5602e1abd966706de23af621e86f21db0a6d620",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31005",
+      "record_group_key": "labyrinth_relic|31005",
+      "field_path": "name",
+      "jp": "熾天使の翔靴",
+      "source_sha256": "4483822b1a39cb716e05d9574f55c6e029b4841e8a78e69472cf1b6711ddb632",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5c5e9d0d512b2a319b651805707c88009244c0154787b3a59313401e5ee02e38",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31005",
+      "record_group_key": "labyrinth_relic|31005",
+      "field_path": "description",
+      "jp": "迷宮の奥深くに眠る、天使の加護\nを宿した戦靴。装備するだけで神\n性を授かり、天使のような自在さ\nで空を翔ることができる。",
+      "source_sha256": "e584c90e7adaf5da694a01e4046cdb98d05a6ad61efd51b6cfe84fbeef45f2b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31005,
+        "name": "熾天使の翔靴"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd303127999f2c07d2f9fb93115c1e0364a4d55c110c7746120ca8d5172a6d02",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31005",
+      "record_group_key": "labyrinth_relic|31005",
+      "field_path": "effect_description",
+      "jp": "重複可能の行動速度＋30％",
+      "source_sha256": "433d7c0f47d459f9ffb6d01a4ccfd438a819917e66921b5e0c5e64777e446915",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31005,
+        "name": "熾天使の翔靴"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae68e09887d0507c53aefd179a567d40864148242552bb00e6a1852235729978",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31006",
+      "record_group_key": "labyrinth_relic|31006",
+      "field_path": "name",
+      "jp": "風神の護風恩寵",
+      "source_sha256": "259fcd2f0ae83561112cd54d2cdabc63e4a2c284f6bc4717dd83866b2e9d0da3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54187fbe49fadea534bb29ef81a5e1d8a6ca829da3c6d1116c08baea402568e2",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31006",
+      "record_group_key": "labyrinth_relic|31006",
+      "field_path": "description",
+      "jp": "迷宮最奥部に鎮祀されし神業の遺\n物。風を司る神々の恩寵が宿され\nており、装備者は無尽蔵の活力が\n疾風の如き速さで体を駆け巡る。",
+      "source_sha256": "d57816b21d3aadfe73295e77d207fd3bb3bd6a8d68838ce5c34513f674719b23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31006,
+        "name": "風神の護風恩寵"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "843a0f8d7facefcccce0faf9b8363898478eb6dd34fba0c28edd299911f3a0c1",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=31006",
+      "record_group_key": "labyrinth_relic|31006",
+      "field_path": "effect_description",
+      "jp": "ＴＰ上昇＋100",
+      "source_sha256": "b38981f573cc78b99d3821c9063587e8c9751995e245dbdc6b61681ff439d132",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 31006,
+        "name": "風神の護風恩寵"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c11bbd61ecdfca4a3021d4a728fa406330cbf9c1c1503d560e5a5251ef382a5",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32001",
+      "record_group_key": "labyrinth_relic|32001",
+      "field_path": "name",
+      "jp": "幻獣飾テンタシオン",
+      "source_sha256": "2dc0a0fee36af419912a982eec212112597c8082b1017f69c10c3b4391c9f186",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3331b1d77287477d9dc631fa114c4930790fcd6667b8dd1c6c8f020ae6213a1",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32001",
+      "record_group_key": "labyrinth_relic|32001",
+      "field_path": "description",
+      "jp": "迷宮の奥深くに眠る、幻獣を象る\n首飾り。この宝石の神秘に魅せら\nれた者は、一切の異変や脅威に抗\nうことができなくなってしまう。",
+      "source_sha256": "8661bd33d84afb8396f51f4c4d2bbec9c74c9133e4008a0ceb6e8f5fe404327e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32001,
+        "name": "幻獣飾テンタシオン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ae64d44f3551737577d92dc8c74a63ef5ecdcb00264d3ccd0f12b5f2aa1599a",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32001",
+      "record_group_key": "labyrinth_relic|32001",
+      "field_path": "effect_description",
+      "jp": "状態異常命中＋60",
+      "source_sha256": "1404d4263a77b7b87394af17c04f441d6bdfc2c9e9bc765f5c8d33186dbe0af9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32001,
+        "name": "幻獣飾テンタシオン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc95e0af947b25a313b42a40ea6160fa47a7a703d1aa41a32179bc5b7b808eaa",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32002",
+      "record_group_key": "labyrinth_relic|32002",
+      "field_path": "name",
+      "jp": "深淵蝕杖マリディクト",
+      "source_sha256": "3c50840a81c42f68b1a8075f9df6e5339fc5549eb955623376be4d6bb96a856a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a049f4742a910bff15703ea56b1e184a5c3addfa21c4f2de733696692273e3a1",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32002",
+      "record_group_key": "labyrinth_relic|32002",
+      "field_path": "description",
+      "jp": "迷宮の奥深くに眠る、月を蝕む杖\n存在するだけで、絶えず呪力の奔\n流を溢れさせ、近づく全ての敵を\n呪いで浸食していく。",
+      "source_sha256": "f4a08c978653a006c805b78b08be1cfd83c634b6b48482d1abd737b204f913f9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32002,
+        "name": "深淵蝕杖マリディクト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "930990fdaab285c7ec1be42613f4b821ba159df824b80a0ed0c78b7babca4a69",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32002",
+      "record_group_key": "labyrinth_relic|32002",
+      "field_path": "effect_description",
+      "jp": "敵全体に呪い付与（毎秒【弱体】数×1500ダメージ）",
+      "source_sha256": "b6c7014954135575e555eaa8885ab92ce6dd1ee536f5e50a2293db51ec72db59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32002,
+        "name": "深淵蝕杖マリディクト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05c911af7462e402dbfb35444421919860f67d7be8a742090d0cc529160724ac",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32003",
+      "record_group_key": "labyrinth_relic|32003",
+      "field_path": "name",
+      "jp": "滅刻凶刃ヴェノマス",
+      "source_sha256": "b70b2344bf286baae0d31b2a0024379a80feaec9990f194f09bec1c516f70dce",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f382f2134686d23daebd31f9170f8e04d6eb3b9bab3554ba30171094cb290ef",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32003",
+      "record_group_key": "labyrinth_relic|32003",
+      "field_path": "description",
+      "jp": "迷宮の奥深くに眠る、黒刃の刺剣\n刃に埋め込まれた宝玉が、絶え間\nなく邪毒を撒き散らし、破滅へと\n刻々と時を数える。",
+      "source_sha256": "fd912b2a61ea17e6927a4c037b394c08f74d8c99e125923336c04d8b5fbbeabe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32003,
+        "name": "滅刻凶刃ヴェノマス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d331b866b24e9333f4c571de435b48701f01bfa16900d5d0bc270335bf3800d",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32003",
+      "record_group_key": "labyrinth_relic|32003",
+      "field_path": "effect_description",
+      "jp": "敵全体に毒付与（毎秒【弱体】数×1500ダメージ）",
+      "source_sha256": "7cbc6d4573afa2fa568ce5eae0a09a944ae3a3b95e10ff2fd241b2d32a350975",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32003,
+        "name": "滅刻凶刃ヴェノマス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fdc76040066aa9e724bcd6b7327e463bdae9600ade67bc21ec003df5203b85cb",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32004",
+      "record_group_key": "labyrinth_relic|32004",
+      "field_path": "name",
+      "jp": "燦然御纏アノラ・ベイラ",
+      "source_sha256": "8969f8c69b39cda1855a69703a2db3c71f6be5d19434ec3d65b5a007c811aaeb",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eff07e6a7a3f766f078bf78e37f3f5aad38a1931891d1264452ec3a4cd4ca3fd",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32004",
+      "record_group_key": "labyrinth_relic|32004",
+      "field_path": "description",
+      "jp": "迷宮の奥深くに眠る、宝飾をあし\nらったベール。蔽布の下から滲み\n出るオーラが、相手の敵意を解き\nほぐし、無力化させてしまう。",
+      "source_sha256": "59c5e688408d082abaa6ac0f52efa6dafeb2dcc8e2e8470fa656aaaf78551bdc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32004,
+        "name": "燦然御纏アノラ・ベイラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b792038b7a4112158b03f45ff223e4bfb448cced407f8e994089d7aea2624240",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32004",
+      "record_group_key": "labyrinth_relic|32004",
+      "field_path": "effect_description",
+      "jp": "敵の物理/魔法攻撃力－30％",
+      "source_sha256": "36525876692a08d905462a320e63d32a5521cfded457177c1143b36bc3b5b5a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32004,
+        "name": "燦然御纏アノラ・ベイラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fd0086b3e3df638988d3e2e90b887fad67eeece0c510a4c6ca43531c0b67103",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32005",
+      "record_group_key": "labyrinth_relic|32005",
+      "field_path": "name",
+      "jp": "断壁鎖刃フラグメント",
+      "source_sha256": "11183585375e6c4f1c487768cdcd33ba707107a5bd2eeac5d8cb87d2515ebbc0",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cdea934b97239bb298c0108839a2ae01e0b8ed6ece87fbcadffb8347b44ba97d",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32005",
+      "record_group_key": "labyrinth_relic|32005",
+      "field_path": "description",
+      "jp": "迷宮の奥深くに眠る、⼑⾝に鎖を\n這わせた妖⼑。主の意思に逆らい\n暴れる鎖が怨敵の守りを打ち崩し\n紫黒の凶刃が悉くを断ち斬る。",
+      "source_sha256": "18b3ca314d4dc16ee6f17493044db22f35a710d8b4f8012dfc3c225ae41737cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32005,
+        "name": "断壁鎖刃フラグメント"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e5ec9dc1c2b21cd0c24245f8b551ee7b368b849d13192da056e94ed6aecec249",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32005",
+      "record_group_key": "labyrinth_relic|32005",
+      "field_path": "effect_description",
+      "jp": "敵の物理/魔法防御力－30％",
+      "source_sha256": "2acecfb5b3466a715b75af6c12b42f5f5f290850a7c398fde119cefdab25e1a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32005,
+        "name": "断壁鎖刃フラグメント"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3ca538d29905544c342a37ae654ae31fcfcfb81e090aa55dc8001c3bce08830",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32006",
+      "record_group_key": "labyrinth_relic|32006",
+      "field_path": "name",
+      "jp": "霜影虚装アビスモナーク",
+      "source_sha256": "1627bd73efef5064348b0c64eb815393670a538952f185a9b50d82ff0384d016",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd9c799e402238440249bd26b713170a0765cbf06c254276b646375137565e85",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32006",
+      "record_group_key": "labyrinth_relic|32006",
+      "field_path": "description",
+      "jp": "迷宮深層部に静眠せし虚影の装衣\n深淵から出でし蝕影は、存在全て\nを霜雪の如く凍てつかせ、抗う敵\nの剣盾両翼を虚壊させる。",
+      "source_sha256": "8e5198d6294d07e506161011b9d325738a0eeb6002f438b5e6ab36020f8ab1bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32006,
+        "name": "霜影虚装アビスモナーク"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de78bc85ce7fba3aea50cc87e804b34edd0d26144715fcdc5d26f30a8ff86a31",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=32006",
+      "record_group_key": "labyrinth_relic|32006",
+      "field_path": "effect_description",
+      "jp": "敵の物理/魔法与ダメ－25％\n敵の物理/魔法被ダメ＋25％",
+      "source_sha256": "555e711ac337cd0feb14e62470f7d03f483e6c600c7ecbecc74341641795c9df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32006,
+        "name": "霜影虚装アビスモナーク"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "755302fa72277e616a0002b478712a9e36600cc61d09f5181948521570557b84",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=33001",
+      "record_group_key": "labyrinth_relic|33001",
+      "field_path": "name",
+      "jp": "リーサルハルバード",
+      "source_sha256": "c70b972eab82edbb434b9017f0b1f53f904544b01b2e929a558498fd17bda433",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 33001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "297425fd82eaa4ebf6cc30a140b55c63858c5164cdf962476d2a1514d3930be3",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=33001",
+      "record_group_key": "labyrinth_relic|33001",
+      "field_path": "description",
+      "jp": "迷宮の奥深くに眠る、地神の力を\n宿した烈槍。大地の力を糧に放つ\n無比の一閃は、地に立つすべての\n敵に甚大なダメージを与える。",
+      "source_sha256": "ceddd8e2e0a54ebff8657dedb546ee337117d1460ab79da3f71cf7562ab7ab77",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 33001,
+        "name": "リーサルハルバード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b3e48d643335384377b4e51bddaee76a7770faee3487255ed9e67bd45a23d33",
+      "source_table": "labyrinth_relic",
+      "record_key": "relic_id=33001",
+      "record_group_key": "labyrinth_relic|33001",
+      "field_path": "effect_description",
+      "jp": "敵の物理/魔法被クリダメ＋30％",
+      "source_sha256": "9d85dd6ee09509a99e39c62bad77ea01eebba88011aaaeb22eae5192889d67b6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 33001,
+        "name": "リーサルハルバード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

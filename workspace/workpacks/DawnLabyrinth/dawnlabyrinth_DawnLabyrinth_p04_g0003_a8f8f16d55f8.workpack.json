@@ -1,0 +1,891 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dawnlabyrinth_DawnLabyrinth_p04_g0003_a8f8f16d55f8",
+  "generation_id": "g0003",
+  "binding_sha256": "a8f8f16d55f89551712263f731f2af1d26dd504d1ab6546f6f579645aae75d2d",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "DawnLabyrinth",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "136b51c13b205c872dd0549ab071f68cff67cded9132f0241999e0a48d3e5d30",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11011",
+      "record_group_key": "labyrinth_event_choice|11011",
+      "field_path": "description",
+      "jp": "タンクロールの\nランダムサイン×2\n＋アルファルピ×200",
+      "source_sha256": "acd1a9acedbc0ebc76c6e40ed1fe0ca0d948cae27dda6e64263e54aa12cdb0d7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd50ea4853d0befe1ba746d59f697d313b023128a552f0e2d361e02ba09f27d6",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11011",
+      "record_group_key": "labyrinth_event_choice|11011",
+      "field_path": "unit_comment",
+      "jp": "タンクを\n仲間にしたい！",
+      "source_sha256": "2801a5836706b148070425fab5ffd53046c0ef91d8a2064d860aa9182fe0d65d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b6326eb95ab94c90a6e1cdb1fd24d5011731bf3a383993e87e1cd83e9087358",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11012",
+      "record_group_key": "labyrinth_event_choice|11012",
+      "field_path": "description",
+      "jp": "ヒーラーロールの\nランダムサイン×2\n＋アルファルピ×200",
+      "source_sha256": "fd14254844fdbeb7dd02e98e14601965ba147971f69ba10292a836514af6e95c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da0f664e2269e42811e9f9d3a4f9898b20367f6745b2808f2016ad2a2a3fb742",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11012",
+      "record_group_key": "labyrinth_event_choice|11012",
+      "field_path": "unit_comment",
+      "jp": "ヒーラーを\n仲間にしたい！",
+      "source_sha256": "85bab3a48138e54f4cd88f576a8767f312238c2ba5fcd044a10e3c6c41349c20",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11012
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd992c17cc5b429b761a79ce75e7a02ebdb4186188aef735cdb635a5fdcf76af",
+      "source_table": "labyrinth_difficulty_effect",
+      "record_key": "id=11013",
+      "record_group_key": "labyrinth_difficulty_effect|11013",
+      "field_path": "description",
+      "jp": "バトル時間が85秒になる。",
+      "source_sha256": "4c5589b5af3ad12d3191a9a74c1c6b60cdcf8a2740338eea3e3f1794f7ea47cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 11013,
+        "effect_name": "バトル時間制限"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b870f8fe1026e82e603472518fefdebd21db2f490978869418ff5cdd5a16333",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11021",
+      "record_group_key": "labyrinth_event_choice|11021",
+      "field_path": "description",
+      "jp": "ブースターロールの\nランダムサイン×2\n＋アルファルピ×200",
+      "source_sha256": "19d6e68153cb3d0bdd0c01e265dbbeb992091897f3ace142c3a1a4a7df6ecc17",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11021
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "643145f2a2c116bbbb22ff0764ab0535d6528afb55784728c3bd1579326a6bd7",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11021",
+      "record_group_key": "labyrinth_event_choice|11021",
+      "field_path": "unit_comment",
+      "jp": "ブースターを\n仲間にしたい！",
+      "source_sha256": "fee94cd110d049cc6aa41f3b95aefb1f83dd897f8a3026102190bd62a7e61d08",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11021
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64c27831c5636f7d4a5a60160dcf4f89f312a312ccffee1b7a2b285760c1ab7b",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11022",
+      "record_group_key": "labyrinth_event_choice|11022",
+      "field_path": "description",
+      "jp": "バッファーロールの\nランダムサイン×2\n＋アルファルピ×200",
+      "source_sha256": "6ee3b12a331c1525784801581f47e03a57f39d6845765df610301646eef99aa7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11022
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "788b55fa6552db7123fb21aec8aa2fc0eb9f230fd7913930ebe3e3ae2a45249d",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11022",
+      "record_group_key": "labyrinth_event_choice|11022",
+      "field_path": "unit_comment",
+      "jp": "バッファーを\n仲間にしたい！",
+      "source_sha256": "1d28179d6b2e3e53e539be0630d42ebb57376095c991a110118ee47a4783f88e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11022
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05e79a6fd298bf5ebfe0173d020dfc75c9423f10cde526e78b398b16cfed0ddc",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11031",
+      "record_group_key": "labyrinth_event_choice|11031",
+      "field_path": "description",
+      "jp": "デバッファーロールの\nランダムサイン×2\n＋アルファルピ×200",
+      "source_sha256": "02c3b39ea419683b354cc49000b857f74c65ccf913af69dc557a92dba32ce26a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11031
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94847b0ad37727cc4bd45a0a1359517f7e7e2eb7389b0bff80fe02be977b5396",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11031",
+      "record_group_key": "labyrinth_event_choice|11031",
+      "field_path": "unit_comment",
+      "jp": "デバッファーを\n仲間にしたい！",
+      "source_sha256": "9bad7e7f83afdf8d927aa247806bb419a2d948e3531c2464b250f4184b11e884",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11031
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a6263711b365c176f12931db681eafdfc8885715ca8857cb7ee3c259f70e779",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11032",
+      "record_group_key": "labyrinth_event_choice|11032",
+      "field_path": "description",
+      "jp": "ジャマーロールの\nランダムサイン×2\n＋アルファルピ×200",
+      "source_sha256": "4cbde06a4160365c2432e632a28aa21836414ce659a8ee004f658c68aa19547a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11032
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "658dbb36e8fcd0427f7553779b5ddb4d63699e40e977c9a8a55476d2ae6741b9",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11032",
+      "record_group_key": "labyrinth_event_choice|11032",
+      "field_path": "unit_comment",
+      "jp": "ジャマーを\n仲間にしたい！",
+      "source_sha256": "ec08b2b8b9dda42c4c00663b502201a5ae9921e18347726a3cd59814675b4149",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11032
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8548df253232256f0698faee60cf8937c78a155e5600a42d9044a1611efc9e45",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11041",
+      "record_group_key": "labyrinth_event_choice|11041",
+      "field_path": "description",
+      "jp": "アタッカーロールの\nランダムサイン×2\n＋アルファルピ×200",
+      "source_sha256": "505c3a1258f2c43a2915083c7b0d87a2473096e25856c7124c97f36946d62694",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11041
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16fa5da377ca5253a41f5fd5e181a8c2b5ead86f31b5fed04d7e8b5841b657e6",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11041",
+      "record_group_key": "labyrinth_event_choice|11041",
+      "field_path": "unit_comment",
+      "jp": "アタッカーを\n仲間にしたい！",
+      "source_sha256": "4a1e2725b7a8b2cb1d1200834af23831233c4ca4df8189b8ae85e2a2654f9dcc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11041
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05f7aa67bd8b20f0620c6269ec25a38b1cced59cd131bf2d6de1ac8f1952ae07",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11042",
+      "record_group_key": "labyrinth_event_choice|11042",
+      "field_path": "description",
+      "jp": "ブレイカーロールの\nランダムサイン×2\n＋アルファルピ×200",
+      "source_sha256": "276427fb5d4ed50191497c78c4baf7c661d3a7c0ba30c703c127cd8474512d00",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11042
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f648e2dde2dae349171133639ee876dae6c08abcc2a66fdc71b4b72c8f68316",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11042",
+      "record_group_key": "labyrinth_event_choice|11042",
+      "field_path": "unit_comment",
+      "jp": "ブレイカーを\n仲間にしたい！",
+      "source_sha256": "f2514991c813910cdbe8d507f15d408a2264132321b402fd14a3d78626bcee71",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11042
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5240971dd3148659f8bdca3b8ad2543d8af6fb816514c461df8869c72f80bf9f",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11051",
+      "record_group_key": "labyrinth_event_choice|11051",
+      "field_path": "description",
+      "jp": "バトルマス(NORMAL)の\n敵に挑戦する\n＋アルファルピ×200",
+      "source_sha256": "fff8f91e42375b3e431ccd2d902b6c16b16159c30ca02b00d89eb7a781ae381e",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11051
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a2d9f61c7ac3c1b49e2100eb546922139c859eecb9a37ebc699d21482c753fb",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11051",
+      "record_group_key": "labyrinth_event_choice|11051",
+      "field_path": "unit_comment",
+      "jp": "腕試しッス！",
+      "source_sha256": "26c138ab329882b0968615786355a32351866536406cde0c7399e5be0cf2d200",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11051
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dbd549a7322e0e0ffddb414ae91f44f60d9321069f7c3d3e0c9232f6cd63fcea",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11052",
+      "record_group_key": "labyrinth_event_choice|11052",
+      "field_path": "description",
+      "jp": "バトルマス(EXTREME)の\n敵に挑戦する\n＋アルファルピ×300",
+      "source_sha256": "604032708bd2a2d5edade4247c3b5c360cce6bebd048f81d27f8ef06451471d3",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11052
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "20af77f46dcff97ab67e4e84adb620c6365b86c2cb91627868708139e8cd3dc3",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11052",
+      "record_group_key": "labyrinth_event_choice|11052",
+      "field_path": "unit_comment",
+      "jp": "強敵との戦いは心躍る！",
+      "source_sha256": "cd7201368984401839712a8d66d54f637182f8f9f9e241e1d543dbd0eac64e36",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11052
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9865c781d5939947ed2a60de996a5e4f746afef30664e72a879fe4d7cfa2016a",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11071",
+      "record_group_key": "labyrinth_event_choice|11071",
+      "field_path": "description",
+      "jp": "50％で★2迷宮遺物×1\n50％で★3迷宮遺物×1",
+      "source_sha256": "f568008e58e25aaafa9bcaf95d036ea0e25854c710462a34ce77e4d436a9e368",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11071
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "07eebf21855734f50971fdd764fc625c3f2fbc76120e891470a1ac752936189d",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11071",
+      "record_group_key": "labyrinth_event_choice|11071",
+      "field_path": "unit_comment",
+      "jp": "用心して近づきましょう",
+      "source_sha256": "f235d161c10dc89175695a693f74722eae8c1eeb568838f904234e1abba7bc81",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11071
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "39d55c923a7d05a33f163d40eb8ea75e423dfd444fd42466111ac5744636aed8",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11072",
+      "record_group_key": "labyrinth_event_choice|11072",
+      "field_path": "description",
+      "jp": "50％でランダムなロールの\nセレクトサイン×1\n50％でオールセレクトサイン×1",
+      "source_sha256": "8c6d77e64cadad4e1e17f18ea87e005a37f1c1ebabde4022da8e1e12f97d4425",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11072
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff1f447fa9dbaae50318a31f28d4580597604510075dabc33dfb7c9ab294516d",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11072",
+      "record_group_key": "labyrinth_event_choice|11072",
+      "field_path": "unit_comment",
+      "jp": "ぷうきち\nフルスイ～ング☆",
+      "source_sha256": "8598f40ca33632be733a0140f8ec3cbf7e40f13be6b8a037571ea238f540f3ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11072
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "355bc90053717e71982676bb0004c2f371667ed51196de5859ea303c75690346",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11073",
+      "record_group_key": "labyrinth_event_choice|11073",
+      "field_path": "description",
+      "jp": "50％でアルファルピ×1500\n50％でアルファルピ×2000",
+      "source_sha256": "e39f4fa01dcce888ce4b2781135d8e8b294b8cb096f2fe9763f1ae00026c662a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11073
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be3be6794dac2191b464da428a0ffb708044906f0e4b6ed9068efad83ee9f3d6",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11073",
+      "record_group_key": "labyrinth_event_choice|11073",
+      "field_path": "unit_comment",
+      "jp": "触っても\n大丈夫かな……？",
+      "source_sha256": "7fce905d4fb0c151be961c8ade22a1e2cd276e7b187cc64bc9416858fa6d5b7a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11073
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2794ef507bfd92814a720a0848461dc6440d99238353f8f613bdaace2ee38255",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11081",
+      "record_group_key": "labyrinth_event_choice|11081",
+      "field_path": "description",
+      "jp": "50％で★1迷宮遺物×1\n50％でランダムなロールの\nランダムサイン×2",
+      "source_sha256": "944d1ba64e18f95b2800be9dabbaea0997ee1764dccbc037dddbb8e1b573a9c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11081
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "431a4f1ea2fa185fa51b373e590a83df46540e52ae85381dc7db14bdee5f099f",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11081",
+      "record_group_key": "labyrinth_event_choice|11081",
+      "field_path": "unit_comment",
+      "jp": "右に決まっていますわ！",
+      "source_sha256": "61b1e49d9c59ef5b3c8a12955387980f8c5598e8f5c66c2e970fee6ade7c1c95",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11081
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a5ee49e089b8b15ab0d897b202e83decf21c883c5247f00c4d9bb74487d988ed",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11082",
+      "record_group_key": "labyrinth_event_choice|11082",
+      "field_path": "description",
+      "jp": "アルファルピ×1000",
+      "source_sha256": "a188e2236fb67d8f7fa0780aedb73c849443f8b3a5046c3491d5067b683b8ee9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11082
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "141ef6868288c274ae0d6268596c560d93ecff00ffacaf7aa3eb21d83fcbf49b",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11082",
+      "record_group_key": "labyrinth_event_choice|11082",
+      "field_path": "unit_comment",
+      "jp": "左じゃないかしら？",
+      "source_sha256": "b55edba99ca9f73dd28b09e4ebd2b7d03660a3dc5e13a0c3811231148deaaeed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11082
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "136b00954117d5d9ac72a6f09ca324096bd7acda6289878edf203c1904a94208",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11091",
+      "record_group_key": "labyrinth_event_choice|11091",
+      "field_path": "description",
+      "jp": "バトルマス(NORMAL)の\n敵に挑戦する\n＋アルファルピ×300",
+      "source_sha256": "04d30b8bc20a9dbd67230c8005fff19dbd68e9f7dcbea6a16d5ce5330496d6f5",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11091
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "52180c4e948f88bae49450471d3c483990f00f591057379658159708a175511e",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11092",
+      "record_group_key": "labyrinth_event_choice|11092",
+      "field_path": "description",
+      "jp": "バトルマス(EXTREME)の\n敵に挑戦する\n＋アルファルピ×450",
+      "source_sha256": "43178ca15704a0c084eab0d1b6a1e15b9fc8895e68292d4dbeb57e7cd6f26dbd",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11092
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c8c00a546df9acaf2882c3a0425d1c669bed4eda326833dacbb10a90a66cae6",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11101",
+      "record_group_key": "labyrinth_event_choice|11101",
+      "field_path": "description",
+      "jp": "勝つとアルファルピ×3000\n負けるとアルファルピ×1000",
+      "source_sha256": "cc800de972cf8f7752b0e482a2898607cd28b6b71f302fea6b35cf0763e4dc36",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e848626341c6ec7223a3743a7ef7fb869c3b2cb9634d06f2475d8f570d8d9fd",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11101",
+      "record_group_key": "labyrinth_event_choice|11101",
+      "field_path": "unit_comment",
+      "jp": "グー！！！",
+      "source_sha256": "715c0344fa20ebdcf4e08405adfc900c1290be61571c46ce5e122259b64e808e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e14f7a219636354d083231b25efd978a5730fefa18ea8b63001566d92e2c08b9",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11102",
+      "record_group_key": "labyrinth_event_choice|11102",
+      "field_path": "unit_comment",
+      "jp": "チョキにしよう",
+      "source_sha256": "269c6541b3881c24e8386d2159e712a3978951497956452c6c54d746873bd079",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d3f11dd8de0326f58bfe4e40007b271ef84b1214c9d2fabc0dff06e19d23ba4",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11103",
+      "record_group_key": "labyrinth_event_choice|11103",
+      "field_path": "unit_comment",
+      "jp": "パーにしようかな",
+      "source_sha256": "4cb779fba5fe7d08ac1f22e7c8855d6836d62c9f6f1f45045fc514f16b34b3df",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d323060725e987e6483e61ebf994bab7523c45584847ec914446e9601dfbb68a",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11111",
+      "record_group_key": "labyrinth_event_choice|11111",
+      "field_path": "description",
+      "jp": "アルファルピ×2000",
+      "source_sha256": "26aabcf7c408346dd29cd23e5e136228a6fdc38d5a4064b3cbc8344d9d775daa",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8abeaf722699bc88bbc4f79fcdff2acd32a1d06b433e8131e346176d43d2e46d",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11111",
+      "record_group_key": "labyrinth_event_choice|11111",
+      "field_path": "unit_comment",
+      "jp": "弟くん\nこっちこっち♪",
+      "source_sha256": "027757ffa298e520feca658380d7dfe2c6b59d9a8a573734fc8e16f6d1b18430",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e559017b9d05340ea5975c25407d5d4118c05a75184642bc78bf46176b7a3acf",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11112",
+      "record_group_key": "labyrinth_event_choice|11112",
+      "field_path": "description",
+      "jp": "★1～3迷宮遺物×１",
+      "source_sha256": "da4b6e59d49b332ad91547996906321e829c7aef8d1d357565f557dc162a44ef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11112
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c582e5b2676b5003826fc74e579da53dc6810cc19dfe5e063a2b37e99e201c6",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11112",
+      "record_group_key": "labyrinth_event_choice|11112",
+      "field_path": "unit_comment",
+      "jp": "お兄ちゃん\nこっちですよ♪",
+      "source_sha256": "1e8bb251f4e15b2befea810b6e764f40dbc2a05503c83466fe64903a881a81be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11112
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12212e2bba5871e7d4d571e3f3dab1925b7535fdbbb115d5225fff4ea76aa276",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11121",
+      "record_group_key": "labyrinth_event_choice|11121",
+      "field_path": "unit_comment",
+      "jp": "ミクマ流の\n剣技にかけて！",
+      "source_sha256": "6338b438474fee0d742f845b8157841fbabce2453689a732d72ce4651668efc9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11121
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "899838d63da12427a5697a1dabfa9b8affdabb7783aacfc940f7e984b8900e87",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11122",
+      "record_group_key": "labyrinth_event_choice|11122",
+      "field_path": "description",
+      "jp": "ジュンが仲間になる\n＋オールランダムサイン×2～4",
+      "source_sha256": "57d5ce761e2f32ba02ccb6b1bb709c8b14da6a67d5ba2bb888dc3774e92c8c7f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11122
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c703b99294d52a0aa6f401068e399e59045436a0907e46a17cc58bd4fb8e1cc2",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11122",
+      "record_group_key": "labyrinth_event_choice|11122",
+      "field_path": "unit_comment",
+      "jp": "ここは私たちに\n任せて！",
+      "source_sha256": "5b474f494002b22048c98ef5e9fb16841dfceb577e326effcc4f6debf1a29b2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11122
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c1616fb7c7978f2a150c7cf1e13403c0d596b35c62bcced98e2c304047e510c",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11131",
+      "record_group_key": "labyrinth_event_choice|11131",
+      "field_path": "description",
+      "jp": "バトルマス(NORMAL)の\n敵に挑戦する\n＋アルファルピ×400",
+      "source_sha256": "fb672715cd0dfa5e3ee29363f2fc2c0ef00e37826e15bf66f3148691f670fd55",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11131
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dbdc45749783be07e6b2360decb0168f0d940ff51c802542f62b71d44d29b88b",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11132",
+      "record_group_key": "labyrinth_event_choice|11132",
+      "field_path": "description",
+      "jp": "バトルマス(EXTREME)の\n敵に挑戦する\n＋アルファルピ×600",
+      "source_sha256": "5cc3f8817f02d0a9bcf5b667ceca81e2d1f6e46d75f409c7f3531a0c2152da55",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11132
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da58101ea7d7e8e13ca3ff4b82316470dff7c8f3f1ea5ed6650e6e72e34d0a73",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11171",
+      "record_group_key": "labyrinth_event_choice|11171",
+      "field_path": "description",
+      "jp": "バトルマス(NORMAL)の\n敵に挑戦する\n＋アルファルピ×500",
+      "source_sha256": "9372305f8f64ab9cc9070a64a8bb7e68ca2f8373e66bf9059bcc45a206e6515d",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11171
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "187cc85c792a940d14ac104485d7f6241b4728b1c34f2a0df28b111986c8f9b6",
+      "source_table": "labyrinth_event_choice",
+      "record_key": "choice_id=11172",
+      "record_group_key": "labyrinth_event_choice|11172",
+      "field_path": "description",
+      "jp": "バトルマス(EXTREME)の\n敵に挑戦する\n＋アルファルピ×750",
+      "source_sha256": "c5f814d0ed6edc2e23f3658caf5b1ec5e71ba24126a2793fa895e1256f6c9a47",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "choice_id": 11172
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Kasumi_(Sister)_137401_p01_g0003_21b071933f9c",
+  "generation_id": "g0003",
+  "binding_sha256": "21b071933f9c517aebb9ac224b663e1a28f40e9b60cec0c0898fea2c5af559c7",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 137401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8379bde90abc06f20c0a84c85d6e258d1dd6ed40081b1f2ea147ed1016eeb3eb",
+      "source_table": "unit_background",
+      "record_key": "unit_id=137401",
+      "record_group_key": "unit_background|unit_id=137401",
+      "field_path": "bg_name",
+      "jp": "魔族の街_儀式場_昼",
+      "source_sha256": "8ed3ea3b7a36b63610abee7eed835365fa2b2cbd2dfd50e8dfe2f853c463ea83",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 137401,
+        "bg_id": 501990,
+        "unit_name": "カスミ（シスター）",
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "sibling_en": {
+          "unit_name": "Kasumi (Sister)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "620d9415b09cda0185a60fc55f2fc40b5504eaea5dd16d6385b877c68ea9aa63",
+      "source_table": "unit_data",
+      "record_key": "unit_id=137401",
+      "record_group_key": "unit_data|unit_id=137401",
+      "field_path": "comment",
+      "jp": "【魔法】後衛で、聖なる光に包まれ微笑み祈るシスター。\n攻防デバフを操り【真実の導き】が集まると最大３キャラ\nへの攻撃が最も魔防の低い敵を追及し、真理を照らす。",
+      "source_sha256": "8f48abb12818628ae2974d946fbacd7fdb220433d9ed308a9aedf77b9e1d4c16",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 137401,
+        "unit_name": "カスミ（シスター）",
+        "atk_type": 2,
+        "rarity": 3,
+        "unit_name_jp": "カスミ（シスター）",
+        "unit_name_en": "Kasumi (Sister)",
+        "sibling_en": {
+          "unit_name": "Kasumi (Sister)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

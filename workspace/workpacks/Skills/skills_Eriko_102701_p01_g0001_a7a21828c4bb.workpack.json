@@ -1,0 +1,198 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Eriko_102701_p01_g0001_a7a21828c4bb",
+  "generation_id": "g0001",
+  "binding_sha256": "a7a21828c4bb412fe52f7291de32672eb7a0ec932b59b49c07d53158e0e7ca33",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 102701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "22674acda0257528fbf5233628b213c54592f21fc1fc941e447db525650d71c8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1027001",
+      "record_group_key": "skill_data|skill_id=1027001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。敵を倒した場合、さらに自分の物理攻撃力を大アップする。",
+      "source_sha256": "edd94e2bf52258c7ca6005e0ecfce6be83c27866a31a559a33efc123ece849c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1027001,
+        "name": "デッドリーパニッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ",
+        "unit_name_en": "Eriko",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Deadly Discipline"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b24be1d98f8a77a1b1b53bf19d26e0e9da2491c39163dcdc4269ce0fa8e23b0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1027002",
+      "record_group_key": "skill_data|skill_id=1027002",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を小アップする。",
+      "source_sha256": "93cfff6b787d56d67191502d9002212358dc7eded97773d14a098b71007b543d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1027002,
+        "name": "オブセッション",
+        "skill_type": 0,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ",
+        "unit_name_en": "Eriko",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Obsession"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3179620384a58a0b6411c5970ebcb152228abff768be6fbe2de3264f65abe53d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1027003",
+      "record_group_key": "skill_data|skill_id=1027003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、毒状態にする。",
+      "source_sha256": "33e10216c084343a773de1e944cfdd20b6174dc09cd1b2f3d9eaffb623950a68",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1027003,
+        "name": "ポイズンブロウ",
+        "skill_type": 0,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ",
+        "unit_name_en": "Eriko",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Poison Mist"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d94945859aad581fc419aab54d4e27faf9befa70d3f2381282c286bbb4fa26c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1027011",
+      "record_group_key": "skill_data|skill_id=1027011",
+      "field_path": "name",
+      "jp": "デッドリーエグゼキューション",
+      "source_sha256": "c190d45e9b93a19dad45f66db284e864c0a9e40dfc647cbf797a4aa2010c9580",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1027011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エリコ",
+        "unit_name_en": "Eriko",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7eff5e81808537652767662735f09e45294139284dd2a1e655e69a385db6cea6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1027011",
+      "record_group_key": "skill_data|skill_id=1027011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを２回与え、受けるクリティカルダメージを小アップさせ、自分の物理攻撃力を大アップする。敵を倒せなかった場合、さらに自分の物理クリティカルダメージを大アップする。",
+      "source_sha256": "1ca55be674302bb483d43bae99f8a938a3b5da2d1e92cf9fce85cc5a8be9a416",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1027011,
+        "name": "デッドリーエグゼキューション",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ",
+        "unit_name_en": "Eriko",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82b4f33475ebf4c403d796b125b827ae56590ac3fc16200f291ddf6d1b9156ce",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1027012",
+      "record_group_key": "skill_data|skill_id=1027012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、物理攻撃力と物理クリティカルを短時間特大アップする。",
+      "source_sha256": "0f908189fe574af1d76809a3878712df64b8cde504148e95b94556531759e591",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1027012,
+        "name": "オブセッション+",
+        "skill_type": 0,
+        "skill_cast_time": 1.125,
+        "skill_area_width": 0,
+        "unit_name_jp": "エリコ",
+        "unit_name_en": "Eriko",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Obsession+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kokkoro_(New_Year)_111901_p01_g0002_76226f2fbe0d",
+  "generation_id": "g0002",
+  "binding_sha256": "76226f2fbe0d0b6ee0e1665b9605a63b724e1e19f45faec12b786f1386eac79b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 111901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "fcd98a7c5e068484fc2b3426e600c7a9dec540ffbf6ccbf0f1746989e7b2a55f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1119001",
+      "record_group_key": "skill_data|skill_id=1119001",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせる。自分のＨＰを大回復し、味方全体のＨＰを中回復させ、継続ＨＰ回復状態を付与、物理吸収バリアと魔法吸収バリアを展開する。敵全体の物理防御力を小ダウンさせる。",
+      "source_sha256": "2816a13abe7268a3caea55aadefa6863515cfe445d4fe21755aedfc8e882b604",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1119001,
+        "name": "ニューイヤーズブライト",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（ニューイヤー）",
+        "unit_name_en": "Kokkoro (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "New Year's Light"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a40b8d8bcb4d19bdd2f188611eb8a4d944d7a22f54208579d3cb73292ebef5e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1119002",
+      "record_group_key": "skill_data|skill_id=1119002",
+      "field_path": "description",
+      "jp": "【挑発】自分に物理/魔法吸収バリアを展開し、敵全体を挑発する。",
+      "source_sha256": "a150f7488ba9bfeaab99eba71a2ea58946bd740f12797950596df97c84176a46",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1119002,
+        "name": "スピリットウォール",
+        "skill_type": 0,
+        "skill_cast_time": 0.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（ニューイヤー）",
+        "unit_name_en": "Kokkoro (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Spirit Wall"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1fbe805765f04bb0b75d1aa65b0074062f4ef32815c3c0bd95a6075068491f5a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1119003",
+      "record_group_key": "skill_data|skill_id=1119003",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い味方の物理攻撃力を中アップ、物理クリティカルを大アップ、物理クリティカルダメージを中アップさせる。",
+      "source_sha256": "fd339f58f21ae4b27329a7d03f008979aaf9205efa7feddbbffeb73fc87fd552",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1119003,
+        "name": "ブレッシングスピリット",
+        "skill_type": 1,
+        "skill_cast_time": 0.715,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（ニューイヤー）",
+        "unit_name_en": "Kokkoro (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Spiritual Blessing"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c37e217bc3fc976a454dd70592da9ffe145bc22e1df7d06481f39c7021a7eb38",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1119012",
+      "record_group_key": "skill_data|skill_id=1119012",
+      "field_path": "description",
+      "jp": "【挑発】味方全体に物理/魔法吸収バリアを展開し、物理攻撃力を特大アップ、物理・魔法防御力を中アップさせ、自分が敵全体を挑発する。",
+      "source_sha256": "c2bb5d1815ccbaa6546d5fbd6ca24bee06b7bf810c24f171d5e578cb1630a569",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1119012,
+        "name": "スピリットウォール+",
+        "skill_type": 0,
+        "skill_cast_time": 0.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（ニューイヤー）",
+        "unit_name_en": "Kokkoro (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4bb3a1e906ec7763f5ec29364e6857fb1fa8d03ade99063f58edd6004cb61e4b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1119013",
+      "record_group_key": "skill_data|skill_id=1119013",
+      "field_path": "name",
+      "jp": "ブレッシングスピリット+",
+      "source_sha256": "603e2430739ce6965a57ed90032fd60e20cbe944dc38c36bd3596dd0fe324974",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1119013,
+        "skill_type": 1,
+        "skill_cast_time": 0.715,
+        "unit_name_jp": "コッコロ（ニューイヤー）",
+        "unit_name_en": "Kokkoro (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Spiritual Blessing"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8a40de5f10615fc8d6daa60b98a2a29f8e6f83bab1d9bb0b308fbb169a42a68a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1119013",
+      "record_group_key": "skill_data|skill_id=1119013",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い味方の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージを中アップさせる。バリア展開中の味方のＴＰを小回復させる。",
+      "source_sha256": "16f845ac765da685a9f2e746ae6388bf97c23af085bb07fcfa6abe46652e0b75",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1119013,
+        "name": "ブレッシングスピリット+",
+        "skill_type": 1,
+        "skill_cast_time": 0.715,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（ニューイヤー）",
+        "unit_name_en": "Kokkoro (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9dafc97a32f5f2ef7f1ff3c2600c3b4138300bbe731833eccc0ee049fe46b37",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1119202",
+      "record_group_key": "skill_data|skill_id=1119202",
+      "field_path": "description",
+      "jp": "【挑発】自分に物理/魔法吸収バリアを展開し、味方全体の物理攻撃力を小アップさせ、自分が敵全体を挑発する。",
+      "source_sha256": "198983ec72d4df8b362e3f6238d743a91054329f2603714562e709e8fda3e5e5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1119202,
+        "name": "スピリットウォール",
+        "skill_type": 0,
+        "skill_cast_time": 0.375,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（ニューイヤー）",
+        "unit_name_en": "Kokkoro (New Year)",
+        "sibling_en": {
+          "name": "Spirit Wall"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

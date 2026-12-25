@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ninon_(Summer)_137101_p01_g0003_af1b439333b6",
+  "generation_id": "g0003",
+  "binding_sha256": "af1b439333b68f7c63bc5812b796bbe85d7e6e463e74d82b550e70734fb2c280",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 137101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "149a361e8376abbde62a99b0081234ee69d322f74dfd8c41a4a20ffd00bc477b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1371001",
+      "record_group_key": "skill_data|skill_id=1371001",
+      "field_path": "name",
+      "jp": "常夏忍法・ノウリョウ背水之陣",
+      "source_sha256": "5af2fcc1efa87b4ea6d271cefdfb75d02d9db9b0130b8fd9282ab96d75fa0631",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1371001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ニノン（サマー）",
+        "unit_name_en": "Ninon (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "18ca6dd03a95ef74a6c83d8928f53132dfc5522ec9c6da83a68d903e0b5af280",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1371001",
+      "record_group_key": "skill_data|skill_id=1371001",
+      "field_path": "description",
+      "jp": "前方の最も遠い敵に魔法特大ダメージを与える。【水遁の印】付与中、【水遁の印】を１個消費し、さらに自分の魔法攻撃力を大アップし、追加で前方の最も遠い敵を中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウン、受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "1c690e3a16d201287b5ec3afa170917b51dba7ea6a79f2cfce22d95176f1d9ad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1371001,
+        "name": "常夏忍法・ノウリョウ背水之陣",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ニノン（サマー）",
+        "unit_name_en": "Ninon (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a19a43e0ccbcbbb63b71c54b1fcb2786c6e8ff2dfb012725eba540e3872236d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1371002",
+      "record_group_key": "skill_data|skill_id=1371002",
+      "field_path": "name",
+      "jp": "常夏忍法・まきびし貝の術",
+      "source_sha256": "b0f99409ebe3af471160f00135eb8e5489d64c6b7c96da6eac3707459520a462",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1371002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ニノン（サマー）",
+        "unit_name_en": "Ninon (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31105670da307973a5adb9843e32277042f5bccbcc0c222c0d1611eb5e324847",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1371002",
+      "record_group_key": "skill_data|skill_id=1371002",
+      "field_path": "description",
+      "jp": "前方の最も遠い敵に魔法特大ダメージを与え、その敵を中心とした範囲内の敵を束縛するフィールドを展開する。【水遁の印】付与中、【水遁の印】を１個消費し、さらに自分の魔法攻撃力を大アップし、追加で前方の最も遠い敵を中心とした範囲内の敵に魔法中ダメージを与える。",
+      "source_sha256": "2884b8fdb1dd7dca0e421503b406ca06fa33b01fa2c99e7711709df1cb432ccc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1371002,
+        "name": "常夏忍法・まきびし貝の術",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ニノン（サマー）",
+        "unit_name_en": "Ninon (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "02be57780378908259f7702d6f70a032d56b9fbe180f11ffd6d0c15c5c8ece04",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1371003",
+      "record_group_key": "skill_data|skill_id=1371003",
+      "field_path": "name",
+      "jp": "常夏忍法・水遁印ムスビ",
+      "source_sha256": "10d0a2fec49b12730b7f94a7d3e69c32d6b9690e4747a5075f1913befc89add2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1371003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ニノン（サマー）",
+        "unit_name_en": "Ninon (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ba97314eb685f44bf76fb3c81f8dcb9aaded50d5e8e3a0862b01edef7498570",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1371003",
+      "record_group_key": "skill_data|skill_id=1371003",
+      "field_path": "description",
+      "jp": "自分の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップ、ＴＰを中回復し、【水遁の印】（上限５）を１個付与する。敵の数に応じて、【水遁の印】の付与数が増加する。",
+      "source_sha256": "2be5768b9a4ccab7a97d6e1964ef54fe9b67068b375880d6c59482532a59f10c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1371003,
+        "name": "常夏忍法・水遁印ムスビ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ニノン（サマー）",
+        "unit_name_en": "Ninon (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f802239485daf01d47eb17d1c4a8116304b7e3a1161ce5ac1da45125e2cc5325",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1371012",
+      "record_group_key": "skill_data|skill_id=1371012",
+      "field_path": "name",
+      "jp": "常夏忍法・まきびし貝の術+",
+      "source_sha256": "2b6358dad0972a49ac941eb8e277b7d9c645b8743ba6630bb38aa4935575a77e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1371012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ニノン（サマー）",
+        "unit_name_en": "Ninon (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d03e1e348153667acf9259b7ab24731d3e8d800188cb428c497aef9461f3f2e5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1371012",
+      "record_group_key": "skill_data|skill_id=1371012",
+      "field_path": "description",
+      "jp": "前方の最も遠い敵に魔法特大ダメージを与え、行動速度を大ダウンさせ、その敵を中心とした範囲内の敵を束縛するフィールドを展開する。【水遁の印】付与中、【水遁の印】を１個消費し、さらに自分の魔法攻撃力を大アップし、追加で前方の最も遠い敵を中心とした範囲内の敵に魔法大ダメージを与え、受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "369a348b0301dc6f3dddfc5448580728e7faa8b2704a43579da2f98055cd02ca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1371012,
+        "name": "常夏忍法・まきびし貝の術+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ニノン（サマー）",
+        "unit_name_en": "Ninon (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8ce1b404e8a46d8c428fa7d0fc05734195da9ba7e5b078540912550539d3409",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1371501",
+      "record_group_key": "skill_data|skill_id=1371501",
+      "field_path": "name",
+      "jp": "トトノイサウナの極み",
+      "source_sha256": "2e5e028a03ea62c4029f0b6bc285ed8f4e92c339abaef29ff0b30f73d49ccea7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1371501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ニノン（サマー）",
+        "unit_name_en": "Ninon (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eccceb97eedac96f3cc5e9d3257bb36613fc360b46e4b23d64a1d98b779a6267",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1371511",
+      "record_group_key": "skill_data|skill_id=1371511",
+      "field_path": "name",
+      "jp": "トトノイサウナの極み+",
+      "source_sha256": "502abb73aaff1faaa2e111b4d9a2cb9aa5840ea54c9687610801a698eaa0cd2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1371511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ニノン（サマー）",
+        "unit_name_en": "Ninon (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

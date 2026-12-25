@@ -1,0 +1,77 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Ranpha_(Ceremonial)_134301_p01_g0003_067a7fa01447",
+  "generation_id": "g0003",
+  "binding_sha256": "067a7fa01447b6145aae88209837a9d0f75d248b43d37b4b5280fbcdb2b2ee26",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 134301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a1117ae401ab1b7ed9eefa275debaa034cfe37b59d2cc390d2bac0ffcea6d3af",
+      "source_table": "unit_background",
+      "record_key": "unit_id=134301",
+      "record_group_key": "unit_background|unit_id=134301",
+      "field_path": "bg_name",
+      "jp": "コッコロの里_夜",
+      "source_sha256": "00afd6b4f1931a4f6b0be034db65ac8a68f2de601aa0dab5a1e83c63a8bedf3a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 134301,
+        "bg_id": 501202,
+        "unit_name": "ランファ（儀装束）",
+        "unit_name_jp": "ランファ（儀装束）",
+        "unit_name_en": "Ranpha (Ceremonial)",
+        "sibling_en": {
+          "unit_name": "Ranpha (Ceremonial)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "08be911aad7364075bbe54fa71dedd143129af4e5960bf4c513e5e6abeed3956",
+      "source_table": "unit_data",
+      "record_key": "unit_id=134301",
+      "record_group_key": "unit_data|unit_id=134301",
+      "field_path": "comment",
+      "jp": "【魔法】後衛で儀装束を纏い精霊と心を通わせる唱喚士。\n敵の数に応じてダメージ量が変化する範囲攻撃や、魔法\n無効バリアなどの支援スキルで想いを詩に乗せ響かせる。",
+      "source_sha256": "a72446ed6217a7fe4889a76f79e875329b2a0baeef4f8fb9334d7542a46f4604",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 134301,
+        "unit_name": "ランファ（儀装束）",
+        "atk_type": 2,
+        "rarity": 3,
+        "unit_name_jp": "ランファ（儀装束）",
+        "unit_name_en": "Ranpha (Ceremonial)",
+        "sibling_en": {
+          "unit_name": "Ranpha (Ceremonial)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

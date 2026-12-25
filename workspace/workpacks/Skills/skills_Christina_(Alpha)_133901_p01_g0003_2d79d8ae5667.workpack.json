@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Christina_(Alpha)_133901_p01_g0003_2d79d8ae5667",
+  "generation_id": "g0003",
+  "binding_sha256": "2d79d8ae5667565b75cc0b8475d8e58918058a4f6efb1c149be0467f00406444",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 133901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "f92ba2d9dd8a04eba32fefbfc025846d8d525ace9d2410117dc4bbff4efd3a2a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1339001",
+      "record_group_key": "skill_data|skill_id=1339001",
+      "field_path": "name",
+      "jp": "虚数魔境",
+      "source_sha256": "4f9fdd5ce62dcef5eb3c96daffd7e23d19adaacfb5694dd2cc41878bcc41302e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1339001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリスティーナ（アルファ）",
+        "unit_name_en": "Christina (Alpha)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4542d579c502d2b3195a522da9c79ec3118cb9af35ecd0d25f6b049dc4f1c14a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1339001",
+      "record_group_key": "skill_data|skill_id=1339001",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、敵全体に物理大ダメージを与え、物理防御力を小ダウンさせる。【虚数】付与中、さらに追加で最も物理防御力が低い敵に物理特大ダメージを与える。",
+      "source_sha256": "4ed53be731359a866ba3457be429cbb7d235656749937052961819bd15674fb3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1339001,
+        "name": "虚数魔境",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリスティーナ（アルファ）",
+        "unit_name_en": "Christina (Alpha)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b533d3551cd1142e989fc81defc2b3ac98cc1e21537de66e8f9f0916a119825",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1339002",
+      "record_group_key": "skill_data|skill_id=1339002",
+      "field_path": "name",
+      "jp": "デモニックスラスト",
+      "source_sha256": "cb74ec42c2b97c52918ebacac3fe6b57f5a09f7825a55fff4358a95b9b9fca04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1339002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クリスティーナ（アルファ）",
+        "unit_name_en": "Christina (Alpha)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c9905b79bab4a42551df30cfadeccb68bf800f8875635ad5af17dc4bae03ce90",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1339002",
+      "record_group_key": "skill_data|skill_id=1339002",
+      "field_path": "description",
+      "jp": "前方の敵に物理中ダメージを与える。【虚数】付与中、さらに追加で前方の最も物理防御力が低い敵に物理大ダメージを与え、自分のＴＰを中回復する。",
+      "source_sha256": "382f65a2c4afe8730711bd10701d1d45673184491449829b927d4a3eb1e8e26f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1339002,
+        "name": "デモニックスラスト",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリスティーナ（アルファ）",
+        "unit_name_en": "Christina (Alpha)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1928cb31ddbcba8352559a0f7fd69936d208fd6b875301a32bb46ea9e579ea6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1339003",
+      "record_group_key": "skill_data|skill_id=1339003",
+      "field_path": "name",
+      "jp": "アブソリュート・ワン",
+      "source_sha256": "63872bda7481ada8d7a5310f53602d4536041b72d8feca8567bf99c8cae3487a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1339003,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリスティーナ（アルファ）",
+        "unit_name_en": "Christina (Alpha)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0580feac1e35f60b6d262e64925d376b6d68e1001f9b9033c7a8b35a41bd548d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1339003",
+      "record_group_key": "skill_data|skill_id=1339003",
+      "field_path": "description",
+      "jp": "自分に【虚数】を付与し、物理攻撃力を特大アップ、物理クリティカルダメージとＴＰ上昇を小アップし、物理回避状態にする。闇属性の味方の数に応じて、物理攻撃力と物理クリティカルダメージのアップ量が最大４倍まで増加する。【虚数】付与中、自分のＵＢとスキルのダメージは必ず命中し、クリティカルする。",
+      "source_sha256": "aa518f497fdeb55f535b7e12b0e1c3f977167bdc94e4d7b04b334d88a924ed61",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1339003,
+        "name": "アブソリュート・ワン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリスティーナ（アルファ）",
+        "unit_name_en": "Christina (Alpha)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "92788f43d016ce141a83702bfc7c712493eda255ae24418b0e06ba382345a32e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1339012",
+      "record_group_key": "skill_data|skill_id=1339012",
+      "field_path": "name",
+      "jp": "デモニックスラスト+",
+      "source_sha256": "fed41d14ec3e664b2587379ca0b80ef93b60055e81a22eb101ec27d4b3aadb0f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1339012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クリスティーナ（アルファ）",
+        "unit_name_en": "Christina (Alpha)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f029e488b6885f8209871583470aff7fc22db4e64325d24adadf76d43271f26",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1339012",
+      "record_group_key": "skill_data|skill_id=1339012",
+      "field_path": "description",
+      "jp": "前方の敵に物理大ダメージを与える。【虚数】付与中、ダメージが増加し、さらに追加で前方の敵の中で最も物理防御力が低い敵に物理大ダメージを与え、自分のＴＰを中回復する。",
+      "source_sha256": "992b04579db17d84949723fd951988db48bbf933521de532d12fbe4dd375c732",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1339012,
+        "name": "デモニックスラスト+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリスティーナ（アルファ）",
+        "unit_name_en": "Christina (Alpha)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7f49e26362ce33fe72a87f77edfb14143eb8cef3ebfede4e3de651d79f4d3fa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1339501",
+      "record_group_key": "skill_data|skill_id=1339501",
+      "field_path": "name",
+      "jp": "イニシャライズディアブロ",
+      "source_sha256": "dec59f850da2b4a836dc0dc2079c4407ed972e59bab623a168df86eb59a09162",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1339501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリスティーナ（アルファ）",
+        "unit_name_en": "Christina (Alpha)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef37d42c7a8e1965813aae9cd18fdc71127a86e567b307bae624cbc72a7b44ec",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1339511",
+      "record_group_key": "skill_data|skill_id=1339511",
+      "field_path": "name",
+      "jp": "イニシャライズディアブロ+",
+      "source_sha256": "78a68c960aca257df7859697acfc3edad23198dd82edf83b26f55e085a4d6435",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1339511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリスティーナ（アルファ）",
+        "unit_name_en": "Christina (Alpha)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

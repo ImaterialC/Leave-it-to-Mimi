@@ -1,0 +1,311 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p29_g0003_27bb2dd5ff66",
+  "generation_id": "g0003",
+  "binding_sha256": "27bb2dd5ff66aaea2df69e559928e5fe7f7b342b04037c5589731953359d9fde",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "9ab4f272cf549a427eee094c9f93c334e19234694104649a1e664c30640d1b5d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311405",
+      "record_group_key": "unit_enemy_data|311405",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】圧倒的なカリスマ性と絶望的な暴\n力につき従う、舎弟たちが集結する。海洋族の精\n鋭によるカチコミが、いま幕を開ける。\n\n・鮫吉は目の前の敵１キャラへの物理攻撃を行う。\n・前方３キャラに物理大ダメージを与える。さら\n　に、自身にも物理ダメージを与え、物理防御力\n　と魔法防御力を一定時間極大ダウンさせる。",
+      "source_sha256": "322fa9c37bb81df8d73b2064c556100ffa6bc29b89da9c2f83b14d2708ece2d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311405,
+        "unit_name": "渚の暴君・鮫吉"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4c8177125a33ee7c668f3a6823d7082350eff152efed4b84b56a968b7037610",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311406",
+      "record_group_key": "unit_enemy_data|311406",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】獰猛な雄叫びとともに、暴君は追\n撃を繰り出す。刃向かう者を完膚なきまでに殴り\n潰すまで、降り注ぐ轟拳の嵐は決してやまない。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、物理\n　防御力を大ダウンさせ、物理攻撃力をアップ\n　させる。\n・前方範囲内の敵すべてに物理大ダメージを与え、\n　物理防御力をダウンさせる。\n・敵全体をノックバックさせる。その後一定時間、\n　雷を身にまとい、自身の物理防御力と魔法防御\n　力を極大アップさせる。\n　鮫吉が毒、猛毒、呪い、火傷の効果を受けてい\n　ると、自身の物理防御力と魔法防御力がアップ\n　する時間が短くなる。\n・鮫吉自身のＨＰが10％を切ると、敵全体に\n　キャラの最大ＨＰに応じた物理割合ダメージを\n　与え、一定時間、ユニオンバーストのみ使用で\n　きない状態にし、魔法攻撃力をダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n　さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "736e00a92c8b268cd1a610094a0cafdd0f7f1189d45bc02ba21965db89e33f98",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311406,
+        "unit_name": "渚の暴君・鮫吉"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61fb003da43ec5f47ba0f50fd2450fe4e35a110ae3e534c5279a763a72dc487b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311407",
+      "record_group_key": "unit_enemy_data|311407",
+      "field_path": "comment",
+      "jp": "【物理】塔の魔力で狂化した、海洋族の狂戦士。\n獰猛な雄叫びとともに、猛々しく拳撃を繰り出す。\n\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与え、物理\n　防御力を大ダウンさせ、さらに物理攻撃力を\n　中アップさせる。\n・最も近い１キャラを中心とした小範囲内の敵す\n　べてに物理大ダメージを与え、物理防御力を大\n　ダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・敵全体をノックバックさせる。その後一定時間、\n　雷を身にまとい、自身の物理防御力と魔法防御\n　力を極大アップさせる。\n　レイジングジョーが毒、猛毒、呪い、呪詛、火\n　傷の効果を受けていると、自身の物理防御力と\n　魔法防御力がアップする時間が短くなる。\n・レイジングジョー自身のＨＰが40％を切ると、\n　敵全体にキャラの最大ＨＰに応じた物理割合ダ\n　メージを与え、一定時間、ユニオンバーストの\n　み使用できない状態にする。\n　さらにバトル中、魔法攻撃力を大ダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n　さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "bed38e88c5b98ba5cde4cddc8d42045392520b784aed69ff3034e6e8fab6004c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311407,
+        "unit_name": "レイジングジョー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6cc14653cc9c720301a09923ed38b28fbd961d9d83e7470d686e45efdfa75070",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311408",
+      "record_group_key": "unit_enemy_data|311408",
+      "field_path": "comment",
+      "jp": "【物理】深域の魔力で狂化した、海洋族の狂戦士。\n獰猛な雄叫びとともに、猛々しく拳撃を繰り出す。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前から敵１体に物理ダメージ（召喚体無視）\n・敵全体に物理ダメージ（召喚体無視・ＴＰ回復\n　不可）\n・このスキルで与えたダメージが大きいほど：ダ\n　メージアップ\n【スキル１】\n・前から敵１体に物理ダメージ\n・前から敵１体に物理防御力ダウン（必中）\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "24ed4dbd91b1c9b71c4af866c75f56f75a0f611edbd49196b01434d358d9b1b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311408,
+        "unit_name": "レイジングジョー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "169676fac744bd35af7902f3291e85831d4c73b0d0d7c055cd8fd7d3b9b35fc4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311409",
+      "record_group_key": "unit_enemy_data|311409",
+      "field_path": "comment",
+      "jp": "【物理】ビーチ一帯の近海をシメる海洋族の暴君。\n売られた喧嘩には、ただの一度も背を向けず、\nシマを荒らすヤツは絶対に許さない。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に物理割合ダメージ（ＴＰ回復不可）\n・敵全体に物理防御力ダウン（必中）\n・自身に物理攻撃力アップ\n【スキル１】\n・前方範囲に物理ダメージ\n・前方範囲に物理防御力ダウン（必中）\n【スキル２】\n・前から敵１体に物理ダメージ\n【スキル３】\n・敵全体をノックバック\n・自身の物理／魔法防御力アップ\n・自身が継続ダメージ状態の場合：\n　持続時間ダウン\n【ＨＰ20％以下時発動】\n・敵全体に物理割合ダメージ（ＴＰ回復不可）\n・敵全体に魔法攻撃力ダウン（必中）\n・敵全体にＵＢ封印（必中）\n・自身に物理攻撃力アップ",
+      "source_sha256": "d0d8e36978ba3f82c79f696815afa39157e8d06591f65ca64a324d9a9a95e49f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311409,
+        "unit_name": "渚の暴君・鮫吉"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4424e28e408d48b4b7a36b91cd0ef3f454aaa48e5022d735ed536ea8ccf268a2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311501",
+      "record_group_key": "unit_enemy_data|311501",
+      "field_path": "comment",
+      "jp": "【魔法】過大な無垢なる願いにより暴走した聖弓。\nその矢に貫かれると、非力なエンジェルと化す。\n\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与え、エンジェ\n　ル状態のキャラに呪いを付与する。\n　この効果により付与された呪いのダメージでは、\n　ＴＰが回復しない。\n・ＨＰが低い３キャラに最大ＨＰに応じた魔法\n　割合ダメージを与え、さらにＨＰが60％を\n　切ったキャラを一定時間エンジェル状態にする。\n　エンジェルになったキャラは、通常攻撃しか使\n　用できなくなり、かかっているステータスアッ\n　プ効果を解除される。",
+      "source_sha256": "3f5601a3a172422b8f726ad6e4af1263a05feb602679387701c0843cc3bf67a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311501,
+        "unit_name": "暴走のイノセントボウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa3b5fa122f5a43de5306100bb7404991614fbfbac56e36072e585871b218009",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311502",
+      "record_group_key": "unit_enemy_data|311502",
+      "field_path": "comment",
+      "jp": "【魔法】過大な無垢なる願いにより暴走した聖弓。\nその矢に貫かれると、非力なエンジェルと化す。\n\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与え、エンジェ\n　ル状態のキャラに呪いを付与する。\n　この効果により付与された呪いのダメージでは、\n　ＴＰが回復しない。\n・ＨＰが低い３キャラに最大ＨＰに応じた魔法\n　割合ダメージを与え、さらにＨＰが60％を\n　切ったキャラを一定時間エンジェル状態にする。\n　エンジェルになったキャラは、通常攻撃しか使\n　用できなくなり、かかっているステータスアッ\n　プ効果を解除される。\n・ＨＰが高い２キャラに魔法中ダメージを与え、\n　行動速度を中ダウンさせる。\n・イノセントボウ自身のＨＰが50％を切ると、\n　魔法攻撃力が小アップし、さらに攻撃が激しく\n　凶暴になる。",
+      "source_sha256": "38abd5aabf737968c5736401e4e729a0784dadc5a2baa38cc03f334885921af3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311502,
+        "unit_name": "暴走のイノセントボウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9dca7b8a824b4b789ee41085747f2aa1ad5e8cd003e4b40082c5cddb568c7cce",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311503",
+      "record_group_key": "unit_enemy_data|311503",
+      "field_path": "comment",
+      "jp": "【魔法】過大な無垢なる願いにより暴走した聖弓。\nその矢に貫かれると、非力なエンジェルと化す。\n\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与え、エンジェ\n　ル状態のキャラに呪いを付与する。\n　この効果により付与された呪いのダメージでは、\n　ＴＰが回復しない。\n・ＨＰが低い３キャラに最大ＨＰに応じた魔法\n　割合ダメージを与え、さらにＨＰが60％を\n　切ったキャラを一定時間エンジェル状態にする。\n　エンジェルになったキャラは、通常攻撃しか使\n　用できなくなり、かかっているステータスアッ\n　プ効果を解除される。\n・ＨＰが高い２キャラに魔法中ダメージを与え、\n　行動速度を中ダウンさせる。\n・イノセントボウ自身のＨＰが50％を切ると、\n　魔法攻撃力とＴＰが中アップし、さらに攻撃が\n　激しく凶暴になる。",
+      "source_sha256": "abcf58a65d711b0cb2ed7970505965ffc8e9512336e744ecd935406bb1347f13",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311503,
+        "unit_name": "暴走のイノセントボウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "253a63f5ab4e88acbb8ec545f7c1e47784c90257a8b8896ff4dce25936e705d0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311504",
+      "record_group_key": "unit_enemy_data|311504",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】歪みし願いは結晶となり、人々を\n狂わせる。その結晶はすべての進攻を封殺する。\n\n・バトル開始時に歪願のクリスタルを呼び出す。\n・歪願のクリスタルがバトル中に存在している間、\n　イノセントボウの物理防御力と魔法防御力を大\n　幅にアップさせる。\n・歪願のクリスタルが破壊されると、イノセント\n　ボウの物理防御力と魔法防御力を大幅にダウン\n　させる。\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与える。\n・ＨＰが高い２キャラに魔法中ダメージを与え、\n　行動速度をダウンさせ、さらに魔法防御力を\n　ダウンさせる。",
+      "source_sha256": "8a8f59b5e4fe6aec58329ac4556f0f3672d1198b2d1f28a8d206e7e72b7a4e87",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311504,
+        "unit_name": "暴走のイノセントボウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "becdc44f519b2541a1575ef26e1c6c16c554d8c0332a1c3c9e56956b0df46052",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311505",
+      "record_group_key": "unit_enemy_data|311505",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】ヨリとアカリのシャドウを召喚。\n自分たちの負の姿に、双子の真の絆が試される。\n\n・ＨＰが低い３キャラに最大ＨＰに応じた魔法\n　割合ダメージを与え、さらにＨＰが60％を\n　切ったキャラを一定時間エンジェル状態にする。\n　エンジェルになったキャラは、通常攻撃しか使\n　用できなくなり、かかっているステータスアッ\n　プ効果を解除される。",
+      "source_sha256": "e6fe2866004b0c708aab21bf8e13a7cf1029fd02db1ce861962950f1de0d70c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311505,
+        "unit_name": "暴走のイノセントボウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00bfb5ddb6fd9cbc4c3eebb72d7ca0d6692e76e53a66d44d022078521163a737",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311506",
+      "record_group_key": "unit_enemy_data|311506",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】叶わぬ願いに囚われ、聖弓の権能\nは極致に至る。解放された力は天地を揺るがし、\n一切の邪念を滅却する。\n\n・ユニオンバーストは、敵全体にキャラの最大Ｈ\n　Ｐに応じた魔法割合ダメージを与え、エンジェ\n　ル状態のキャラに呪いを付与する。\n　この効果により付与された呪いのダメージでは、\n　ＴＰが回復しない。\n・ＨＰが低い３キャラに最大ＨＰに応じた魔法\n　割合ダメージを与え、さらにＨＰが60％を\n　切ったキャラを一定時間エンジェル状態にする。\n　エンジェルになったキャラは、通常攻撃しか使\n　用できなくなり、かかっているステータスアッ\n　プ効果を解除される。\n・ＨＰが高い２キャラに魔法中ダメージを与え、\n　行動速度をダウンさせ、さらに魔法防御力を\n　ダウンさせる。\n・残り時間が35秒を切ると、魔法攻撃力とＴＰ\n　がアップし、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "24f1716dc50ad57f50577dd82acb040c387924b5d8d461a61ef58704a85336e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311506,
+        "unit_name": "暴走のイノセントボウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a4297ac410b23280428bd7765a41f83eb217438f86b26851457d3bb91a11464",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311600",
+      "record_group_key": "unit_enemy_data|311600",
+      "field_path": "comment",
+      "jp": "【魔法】人間を恐怖に慄かせるお化けたちの首領。\n手下をけしかけ、シマの拡大を密かに画策する。\n\n・ユニオンバーストは、敵全体にキャラの元々の\n　最大ＨＰに応じた魔法割合ダメージを与える。\n　さらに、敵全体のキャラの最大ＨＰを10％減\n　少させる。減少したＨＰは、バトル終了まで解\n　除できない。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。",
+      "source_sha256": "9cf17c458ac520c3dc836ae3e412b31c2207f2ba1cf04a80a9de40b1c6e6ac30",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311600,
+        "unit_name": "叫怖のゴーストファーザー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "926969dad9f118f4e9315bca84881bdadd5706d9c2d0c92ef1e3e14118a2212f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311602",
+      "record_group_key": "unit_enemy_data|311602",
+      "field_path": "comment",
+      "jp": "【魔法】人間を恐怖に慄かせるお化けたちの首領。\n手下をけしかけ、シマの拡大を密かに画策する。\n\n・ユニオンバーストは、敵全体にキャラの元々の\n　最大ＨＰに応じた魔法割合ダメージを与える。\n　さらに、敵全体のキャラの最大ＨＰを10％減\n　少させる。減少したＨＰは、バトル終了まで解\n　除できない。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・ゴーストファーザー自身のＨＰが40％を切る\n　と、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "be271126faea5f54b20251580737f688a4c8677633a793add6075a266ab60707",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311602,
+        "unit_name": "叫怖のゴーストファーザー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d786bf93d7891f47d03e1b5ebe1e776f054fd1f61aa1ee79b04acb91f6e553c2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311604",
+      "record_group_key": "unit_enemy_data|311604",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】美味な魂を求め、お化けたちの首\n領が再び姿を現す。残虐なファミリーを従え、\n人々を蹂躙することで街を極上の悲鳴で満たす。\n\n・バトル開始時、ゴーストミニオンズを３体召喚\n　する。\n・ゴーストミニオンズを１体倒すたびに、残り\n　ゴーストミニオンズ数が１減少する。\n　その後、ゴーストミニオンズが再度召喚される。\n・ゴーストミニオンズは、目の前の敵１キャラの\n　ＴＰを減少させ、ゴーストファーザーのＴＰを\n　回復させる。\n・ユニオンバーストは、敵全体にキャラの元々の\n　最大ＨＰに応じた魔法割合ダメージを与える。\n　さらに、敵全体のキャラの最大ＨＰを10％減\n　少させる。減少したＨＰは、バトル終了まで解\n　除できない。",
+      "source_sha256": "2d89b4d3f387a7e585173196b1be8542352353b3a42001e4662cad1a5db41f86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311604,
+        "unit_name": "叫怖のゴーストファーザー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9bb55f319f035b2b69cd3785ba201e76f1d1268b42d6492aaca07c77bdf5edb",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=311605",
+      "record_group_key": "unit_enemy_data|311605",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】シマを荒らす、すべてに制裁を\n下す。ひとたび彼のシマに踏み入れば、はびこる\n魍魎が命を蝕み、生きながら地獄の苦しみを\n与える。\n\n・バトル開始時、キャラの最大ＨＰが35％減少\n　する。減少したＨＰは、バトル終了まで解除\n　できない。\n・ユニオンバーストは、敵全体にキャラの元々の\n　最大ＨＰに応じた魔法割合ダメージを与える。\n　さらに、敵全体のキャラの最大ＨＰを10％減\n　少させる。減少したＨＰは、バトル終了まで解\n　除できない。",
+      "source_sha256": "b8c4e48fb687034a6bcd6654dc9a5fb5a56d140db12923eff16bc17177749826",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 311605,
+        "unit_name": "叫怖のゴーストファーザー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

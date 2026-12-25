@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kyouka_(Gothic)_139001_p01_g0003_269c7735eb65",
+  "generation_id": "g0003",
+  "binding_sha256": "269c7735eb6521570ddeefd4990cc05b86a69a3824ee3e1cc00bd74cb1241243",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 139001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "c1f3b24fb30fb151ee7cf204d88cf232434e86113920c5014a97c68e0500ef2b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1390001",
+      "record_group_key": "skill_data|skill_id=1390001",
+      "field_path": "name",
+      "jp": "レディズガーランド",
+      "source_sha256": "70c3e1b0691b8e5b541f7d93d5ab45f8f09e3282e3a1a408be36acccd0878998",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1390001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キョウカ（ゴシック）",
+        "unit_name_en": "Kyouka (Gothic)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "829b7d15acfa9547c4d8bb87cff26c159081346ff156e682156cb52a211aa349",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1390001",
+      "record_group_key": "skill_data|skill_id=1390001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを２回与え、物理・魔法攻撃力を大ダウン、魔法防御力を中ダウン、受けるクリティカルダメージを小アップさせる。このスキルのクリティカルダメージは３倍になる。",
+      "source_sha256": "93406433dddb41a28bdfaaf5ee616860d26afb1d060806dc1339ddd8155e39cd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1390001,
+        "name": "レディズガーランド",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ（ゴシック）",
+        "unit_name_en": "Kyouka (Gothic)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7173d90859c75a9dc464a04d9d52cdad6eb7bc2750acb84463ca7035a7d9ca2d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1390002",
+      "record_group_key": "skill_data|skill_id=1390002",
+      "field_path": "name",
+      "jp": "ヴィラネススマイル",
+      "source_sha256": "2a8484e76e104260bb4158e8e7ba25e5c55d5c5f94c7c8482128b6da9233753f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1390002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "キョウカ（ゴシック）",
+        "unit_name_en": "Kyouka (Gothic)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7c159c0c479f792914d64c2eb78c0c1abafa954d5d296fcfb1e90dfbd084259e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1390002",
+      "record_group_key": "skill_data|skill_id=1390002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを２回与え、魔法防御力を小ダウンさせる。このスキルのクリティカルダメージは３倍になる。自分のＨＰが最大でない場合、さらに自分のＨＰを大回復するが、【呪いの鎖】を１つ消費する。【呪いの鎖】が付与されていない場合、自分を長時間混乱状態にし、このスキルによるダメージではＴＰは回復しなくなる。",
+      "source_sha256": "0bfda9e629e730837d247106c8a7c35d14c88caf81135cac87deaf64fca759b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1390002,
+        "name": "ヴィラネススマイル",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ（ゴシック）",
+        "unit_name_en": "Kyouka (Gothic)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac11a040c4dd29ab95c58b6079df94489f1012d42d73357c8b08d7b5cc82c6c6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1390003",
+      "record_group_key": "skill_data|skill_id=1390003",
+      "field_path": "name",
+      "jp": "パラソルアクト",
+      "source_sha256": "ec9253aedd4200f0d8a8a13bb632e3b8d995cc97fe9ca8e55ee5cedce33d758b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1390003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "キョウカ（ゴシック）",
+        "unit_name_en": "Kyouka (Gothic)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d1d75041dbd55465a6dfe670a5ecf51d6a617056ec5120394cf5433b93cb3b8d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1390003",
+      "record_group_key": "skill_data|skill_id=1390003",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップ、行動速度を大アップ、ＴＰを小回復させる。初回発動時、さらに自分に【呪いの鎖】を３つ付与し、ＨＰ回復量を中ダウンする。",
+      "source_sha256": "ece73f3e18722f9ff09181ee9bd8af68766d7f045d372106792cb0d790b94735",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1390003,
+        "name": "パラソルアクト",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "キョウカ（ゴシック）",
+        "unit_name_en": "Kyouka (Gothic)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e020e7c2a74fb364f6abdb7feb305ab3ff536cf90e4795a8aaf37627bf4225e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1390501",
+      "record_group_key": "skill_data|skill_id=1390501",
+      "field_path": "name",
+      "jp": "エンパワーチェイン",
+      "source_sha256": "07f097ffd1a6218bfcabf1e0616fa5626bf4d4c4e9b9249982122dd6ab4f2517",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1390501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キョウカ（ゴシック）",
+        "unit_name_en": "Kyouka (Gothic)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83341c0e78d922fe34a3200e8afbe0a6e0cf47284a66c54674e7409844a15776",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1390511",
+      "record_group_key": "skill_data|skill_id=1390511",
+      "field_path": "name",
+      "jp": "エンパワーチェイン+",
+      "source_sha256": "9b45bcf3f6f6e5c2db12c4cf341995f02af7fb3765b70ff83f1283fc5fc0e7ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1390511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キョウカ（ゴシック）",
+        "unit_name_en": "Kyouka (Gothic)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

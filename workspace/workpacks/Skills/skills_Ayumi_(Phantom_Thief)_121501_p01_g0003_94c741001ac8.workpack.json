@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ayumi_(Phantom_Thief)_121501_p01_g0003_94c741001ac8",
+  "generation_id": "g0003",
+  "binding_sha256": "94c741001ac821b9914eb296762300e4b7c556fa0786ce7c583cae065c6f726d",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 121501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "001c62609bacc47cedab863205a11768ae72987acb130d9b150be1ff8fb89d47",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1215001",
+      "record_group_key": "skill_data|skill_id=1215001",
+      "field_path": "name",
+      "jp": "ファントムワイヤーイリュージョン",
+      "source_sha256": "0c46525ae0f00235f2237de34b9afe43150a35aa3b4073e9a6944b3eb5b258bd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1215001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アユミ（怪盗）",
+        "unit_name_en": "Ayumi (Phantom Thief)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e5013196f723e0d0be026b366387e3f11d94214c45b7e0b22e7c8946a2dfb68f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1215001",
+      "record_group_key": "skill_data|skill_id=1215001",
+      "field_path": "description",
+      "jp": "最も遠くの敵を中心とした範囲内の敵に物理中ダメージを与え、スタンさせる。",
+      "source_sha256": "0bdb83c1f5aeb888801586c47c1dabfff9f6fd56e73a6403589f289a88a172e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1215001,
+        "name": "ファントムワイヤーイリュージョン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アユミ（怪盗）",
+        "unit_name_en": "Ayumi (Phantom Thief)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c5aa3169c31b0353dfc4cdc1bc47dd72bbc5a8b190fb16767efbfb90bd3293e1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1215002",
+      "record_group_key": "skill_data|skill_id=1215002",
+      "field_path": "name",
+      "jp": "ステルスターン",
+      "source_sha256": "f688f4a2c7f19d240b23375c2749ec26eb6589a470361c7c1401878bef451142",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1215002,
+        "skill_type": 0,
+        "skill_cast_time": 1.33,
+        "unit_name_jp": "アユミ（怪盗）",
+        "unit_name_en": "Ayumi (Phantom Thief)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ace6ea885a8bf0a59adadad11d81d3a2fc21641232f0ed1fd7426cef86920991",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1215002",
+      "record_group_key": "skill_data|skill_id=1215002",
+      "field_path": "description",
+      "jp": "【隠密】自分を隠密状態にする。最も遠くの敵の物理・魔法攻撃力を大ダウンさせ、自分の物理攻撃力を大アップする。対象の敵に物理中ダメージを与える。",
+      "source_sha256": "31c9ad3ddaf000d17ff530d3c88bfc76ac34a6fd3fac34f39a6d909f874a9c0e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1215002,
+        "name": "ステルスターン",
+        "skill_type": 0,
+        "skill_cast_time": 1.33,
+        "skill_area_width": 0,
+        "unit_name_jp": "アユミ（怪盗）",
+        "unit_name_en": "Ayumi (Phantom Thief)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ad5362f9f4efe749091d6ec14433092666adefa668f6490addd8ef5aad56988",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1215003",
+      "record_group_key": "skill_data|skill_id=1215003",
+      "field_path": "name",
+      "jp": "シーフクラッカー",
+      "source_sha256": "f6d549533377c4d132d44e0a319a6bb724006d15f894b8e61896bb47bf2853f3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1215003,
+        "skill_type": 0,
+        "skill_cast_time": 1.33,
+        "unit_name_jp": "アユミ（怪盗）",
+        "unit_name_en": "Ayumi (Phantom Thief)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "927a9cb952476e0db959527ebe1e2c4ece6c21b4ce21817cb919afccdc578c30",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1215003",
+      "record_group_key": "skill_data|skill_id=1215003",
+      "field_path": "description",
+      "jp": "最も遠くの敵を中心とした範囲内の敵に物理中ダメージを与え、ＴＰを小ダウンさせる。",
+      "source_sha256": "75b641756a0d18a2c2ad3c52db2ec880baf9060507386f55c85609fef3f9fb68",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1215003,
+        "name": "シーフクラッカー",
+        "skill_type": 0,
+        "skill_cast_time": 1.33,
+        "skill_area_width": 0,
+        "unit_name_jp": "アユミ（怪盗）",
+        "unit_name_en": "Ayumi (Phantom Thief)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "42337af03ae26aeaeaddde85a964df367d6c024e9b6d4becfebcea9c1b3b1912",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1215012",
+      "record_group_key": "skill_data|skill_id=1215012",
+      "field_path": "name",
+      "jp": "ステルスターン+",
+      "source_sha256": "718d2b9d5de7aff844d765818c11674642018618244452c0c5152df68ee367b3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1215012,
+        "skill_type": 0,
+        "skill_cast_time": 1.33,
+        "unit_name_jp": "アユミ（怪盗）",
+        "unit_name_en": "Ayumi (Phantom Thief)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f45df780f5fafddf3f67721029789665931e58348750f7f602c01fa44635c0aa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1215012",
+      "record_group_key": "skill_data|skill_id=1215012",
+      "field_path": "description",
+      "jp": "【隠密】自分を隠密状態にする。最も遠くの敵の物理・魔法攻撃力を大ダウンさせ、自分の物理攻撃力を特大アップする。対象の敵に物理特大ダメージを与える。このスキルによるダメージでは敵のＴＰは回復しない。",
+      "source_sha256": "54ba4c3c93afa833576863c88dd49ce45403381aeb0d1fa929fcb5f184307111",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1215012,
+        "name": "ステルスターン+",
+        "skill_type": 0,
+        "skill_cast_time": 1.33,
+        "skill_area_width": 0,
+        "unit_name_jp": "アユミ（怪盗）",
+        "unit_name_en": "Ayumi (Phantom Thief)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68377f80b12f77e5fa198fcd0c0a40c46892d22b70b7b085475e2eb0991aa10a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1215501",
+      "record_group_key": "skill_data|skill_id=1215501",
+      "field_path": "name",
+      "jp": "こっそりこっそり…",
+      "source_sha256": "3b903975daec60332d9aa2607be6a6be1cd62f4564627db12dd8d641d5f591ff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1215501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アユミ（怪盗）",
+        "unit_name_en": "Ayumi (Phantom Thief)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2862e6a744ae2bfcb801cebbd0315220426e3a0f872058aa04fcd65b9960ab46",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1215511",
+      "record_group_key": "skill_data|skill_id=1215511",
+      "field_path": "name",
+      "jp": "こっそりこっそり…+",
+      "source_sha256": "0ca821ccce63d7b499334b82621d46448d9e0a7a2fc1b236247d1c2e59f17e53",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1215511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アユミ（怪盗）",
+        "unit_name_en": "Ayumi (Phantom Thief)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

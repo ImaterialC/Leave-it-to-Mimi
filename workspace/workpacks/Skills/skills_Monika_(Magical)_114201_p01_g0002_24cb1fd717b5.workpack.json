@@ -1,0 +1,266 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Monika_(Magical)_114201_p01_g0002_24cb1fd717b5",
+  "generation_id": "g0002",
+  "binding_sha256": "24cb1fd717b5701965449a3f92c39b395973c546ffa7f0174ebd341d9eff9c1c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 114201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "9913b4e555e3ecec38b6351eb53186321c49f7422845288c9f32b5471043a828",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1142001",
+      "record_group_key": "skill_data|skill_id=1142001",
+      "field_path": "name",
+      "jp": "スカイラブリーハリケーン",
+      "source_sha256": "6becaa681fee81b1830182ba80a6d7d6060cb9160478b0cffb237430d5111681",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1142001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "モニカ（マジカル）",
+        "unit_name_en": "Monika (Magical)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "description": "Deals large physical damage to 1 enemy in front and moderately reduces their Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b8f7c89b82a52e18c27f58f2cc3ae11a9b7c23575b19bd13683fd584412f0eb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1142002",
+      "record_group_key": "skill_data|skill_id=1142002",
+      "field_path": "name",
+      "jp": "ラブリーオーダー",
+      "source_sha256": "f1f29f3c45bfc0a47536858f8636e20c2e302c95f0c2809d22c434f3940b385b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1142002,
+        "skill_type": 0,
+        "skill_cast_time": 0.8,
+        "unit_name_jp": "モニカ（マジカル）",
+        "unit_name_en": "Monika (Magical)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb5c7b8425dd84ef71918aec92559b652fc9f7434cd4507d5edf6ae5d76ef5d1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1142002",
+      "record_group_key": "skill_data|skill_id=1142002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を中アップさせる。自分の物理攻撃力に応じて、効果量が増加する。",
+      "source_sha256": "ec4c809bfde8bb03dbfee4c4b7f11e1cf09824cf417a7468d37ae0d8c714d03d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1142002,
+        "name": "ラブリーオーダー",
+        "skill_type": 0,
+        "skill_cast_time": 0.8,
+        "skill_area_width": 0,
+        "unit_name_jp": "モニカ（マジカル）",
+        "unit_name_en": "Monika (Magical)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc37a816f6ed687107dcd89fabb7c89009f92a9c44cb1eaafc70cdb97e6a0e5c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1142003",
+      "record_group_key": "skill_data|skill_id=1142003",
+      "field_path": "name",
+      "jp": "ラブリーインパルス",
+      "source_sha256": "e0b86286e3b36c113e49891ea46075bef3889ae8ed283051ed0b29ea00ea38c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1142003,
+        "skill_type": 0,
+        "skill_cast_time": 0.77,
+        "unit_name_jp": "モニカ（マジカル）",
+        "unit_name_en": "Monika (Magical)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb74dbbe09095bfd109126b128fce7d7cc14e25f361416066c155cfd9508d819",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1142003",
+      "record_group_key": "skill_data|skill_id=1142003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、最もＨＰが低い味方のＨＰを小回復させる。与えたダメージに応じて、ＨＰの回復量が増加する。",
+      "source_sha256": "4aa463f715222528ea3a423f33b7b1c8c5f8ee2363c301d9b80f65f4b1b7b19c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1142003,
+        "name": "ラブリーインパルス",
+        "skill_type": 0,
+        "skill_cast_time": 0.77,
+        "skill_area_width": 0,
+        "unit_name_jp": "モニカ（マジカル）",
+        "unit_name_en": "Monika (Magical)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9b4ac0f89eb3d0f7e9cb19c7a80d63c66260857ae7513206674eaf142c4ae3a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1142012",
+      "record_group_key": "skill_data|skill_id=1142012",
+      "field_path": "name",
+      "jp": "ラブリーオーダー+",
+      "source_sha256": "9b3d0d084276870753954f2826b4cdb87ea048d57b1a99e48c4d47fc4b2e0ceb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1142012,
+        "skill_type": 0,
+        "skill_cast_time": 0.8,
+        "unit_name_jp": "モニカ（マジカル）",
+        "unit_name_en": "Monika (Magical)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df3aee2f3709f59e49e4224b2c0116c6e93180de8d01e2f03dd20763c1a29569",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1142012",
+      "record_group_key": "skill_data|skill_id=1142012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を中アップ、物理クリティカルを大アップさせる。自分の物理攻撃力と対象の数に応じて、物理攻撃力のアップ量が増加する。",
+      "source_sha256": "7d4197a68e190adf8c682a3a5d9c36e37ee9021b5ef351b6ea448cbb87df82a5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1142012,
+        "name": "ラブリーオーダー+",
+        "skill_type": 0,
+        "skill_cast_time": 0.8,
+        "skill_area_width": 0,
+        "unit_name_jp": "モニカ（マジカル）",
+        "unit_name_en": "Monika (Magical)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dcf461759b9b5f0c2494ff3e6bc99ccf1a03a83d41d0df438e2a3bc85c4d7640",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1142501",
+      "record_group_key": "skill_data|skill_id=1142501",
+      "field_path": "name",
+      "jp": "マジカルブレイブ",
+      "source_sha256": "b61f5f1adeb7ec764302763859465cf90d9dec6f57d653245fba8f7cdd4bdac5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1142501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "モニカ（マジカル）",
+        "unit_name_en": "Monika (Magical)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82359e9146e185bcdd016eef0aa998cf79f1fda96c4d88fd9fda4811caf3a179",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1142511",
+      "record_group_key": "skill_data|skill_id=1142511",
+      "field_path": "name",
+      "jp": "マジカルブレイブ+",
+      "source_sha256": "3b93a9a97f6c621ef9f1639f6b229ec120c7ea862fd3c6718a9c2d8828790144",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1142511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "モニカ（マジカル）",
+        "unit_name_en": "Monika (Magical)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

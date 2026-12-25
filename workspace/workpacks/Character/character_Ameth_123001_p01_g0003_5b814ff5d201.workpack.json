@@ -1,0 +1,106 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Ameth_123001_p01_g0003_5b814ff5d201",
+  "generation_id": "g0003",
+  "binding_sha256": "5b814ff5d201530e1fb095187921e6067c92aabdc1af6de5ae1d2677f7fd6107",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 123001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "b967604fee2f0b31b9e80d1fb4b007244fb1c7ac7507ef5c83603d9c68c298b6",
+      "source_table": "unit_background",
+      "record_key": "unit_id=123001",
+      "record_group_key": "unit_background|unit_id=123001",
+      "field_path": "bg_name",
+      "jp": "ソルの塔_庭園",
+      "source_sha256": "9a304211fa075f4ad9e33afa4ac0bbb4fdb9c06aff0801cb50f7f54909e6deca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 123001,
+        "bg_id": 500270,
+        "unit_name": "アメス",
+        "unit_name_jp": "アメス",
+        "unit_name_en": "Ameth",
+        "sibling_en": {
+          "unit_name": "Ameth"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "872dc2e3b1fe7281bc5fe91ad6b50e0a29f401caac3db5856f9130a0151322b2",
+      "source_table": "unit_data",
+      "record_key": "unit_id=123001",
+      "record_group_key": "unit_data|unit_id=123001",
+      "field_path": "comment",
+      "jp": "【魔法】後衛で、新たな姿で騎士の冒険を支える妖精。\nダメージカットや防御力アップ、無効バリアで味方を護り\nバリアを起点とする攻撃力とＴＰの支援で攻勢に転ずる。",
+      "source_sha256": "1425ca9186a298eecb5f54d7dbed602bc35169828917ea3fe1750d8f06289d97",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 123001,
+        "unit_name": "アメス",
+        "atk_type": 2,
+        "rarity": 3,
+        "unit_name_jp": "アメス",
+        "unit_name_en": "Ameth",
+        "sibling_en": {
+          "unit_name": "Ameth"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30ca6c04fd2f60aa13bd315afd78485d375256ac625fb5dfc7733ddfccbfe01a",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=123001",
+      "record_group_key": "unit_profile|unit_id=123001",
+      "field_path": "catch_copy",
+      "jp": "新たな姿で騎士の冒険を支え続ける妖精",
+      "source_sha256": "720435d24997a255b74f86e1452dee6f8ff34fc3ed750e6644eb3611ac4f3eff",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 123001,
+        "unit_name": "アメス",
+        "guild": "？？？",
+        "unit_name_jp": "アメス",
+        "unit_name_en": "Ameth",
+        "sibling_en": {
+          "unit_name": "Ameth",
+          "favorite": "???",
+          "guild": "???",
+          "race": "???",
+          "voice": "Yuka Aisaka"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

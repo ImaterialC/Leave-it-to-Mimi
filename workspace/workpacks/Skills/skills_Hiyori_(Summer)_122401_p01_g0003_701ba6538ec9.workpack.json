@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Hiyori_(Summer)_122401_p01_g0003_701ba6538ec9",
+  "generation_id": "g0003",
+  "binding_sha256": "701ba6538ec9343f3f44e7151e016f189c987a4c81a1e0a9066672e6b9d0ea9f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 122401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "3212c96823ded07e02c7494a8e861e4cf44158a9052bb5e69004c9cb43c94a57",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1224001",
+      "record_group_key": "skill_data|skill_id=1224001",
+      "field_path": "name",
+      "jp": "ヒヨリチアーサンシャイン",
+      "source_sha256": "ecbd885be110ecaba3cf69285516f7fe545ffb48a9d582f0685975927dfa188d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1224001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヒヨリ（サマー）",
+        "unit_name_en": "Hiyori (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e24ece2eee43715e51b3661344f837f17aa05851dbc2460211c5f5a000018e68",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1224001",
+      "record_group_key": "skill_data|skill_id=1224001",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力と物理クリティカルを中アップ、物理クリティカルダメージを小アップさせる。範囲内の味方の数に応じて、物理攻撃力と物理クリティカルのアップ量が増加する。",
+      "source_sha256": "f1d4a4a776dcae9a63b548c2014c6932ced0fc657df974fb4517ea4274f57893",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1224001,
+        "name": "ヒヨリチアーサンシャイン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（サマー）",
+        "unit_name_en": "Hiyori (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc3fd3d098b8b3c2ef7ac18831b7647ec8fc17d34b3d3006cb5517ac8419cc88",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1224002",
+      "record_group_key": "skill_data|skill_id=1224002",
+      "field_path": "name",
+      "jp": "肉球スプラッシュ",
+      "source_sha256": "98a8e3354af32529eebf01d0994e14fdd97b408e1368063fff6613df5a5d6174",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1224002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ヒヨリ（サマー）",
+        "unit_name_en": "Hiyori (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5972b4cb8b4627cead185151b6ac89ab63f90f0a685cebbaf3d3981752a55918",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1224002",
+      "record_group_key": "skill_data|skill_id=1224002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を小アップ、行動速度を大アップさせる。範囲内の味方の数に応じて、物理攻撃力のアップ量が増加する。",
+      "source_sha256": "02e7162a79fcf8bd3779646117ff8becd01c48cd206e29328f8b5fd90c139409",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1224002,
+        "name": "肉球スプラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（サマー）",
+        "unit_name_en": "Hiyori (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b84bf2139b3d932a65c9dee6f7dbee0cd4558fcd47e5f4643a5718aabfa19f64",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1224003",
+      "record_group_key": "skill_data|skill_id=1224003",
+      "field_path": "name",
+      "jp": "ハートリィハイブイ",
+      "source_sha256": "af64699d9838ace771990de551ef36859c45980c0af1b4b6b4f74c4f384e138b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1224003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ヒヨリ（サマー）",
+        "unit_name_en": "Hiyori (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ec80b67b1c413f00782f8776273556c10090be451df19be84ead0b110338e2c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1224003",
+      "record_group_key": "skill_data|skill_id=1224003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のＨＰを小回復させ、継続ＨＰ回復状態を付与する。",
+      "source_sha256": "9d6035f46adedb33c7121baeede25adb9f259bbb4fe13a208c534a7ea29f0fcb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1224003,
+        "name": "ハートリィハイブイ",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（サマー）",
+        "unit_name_en": "Hiyori (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ffe684d03bfcb3c02dd0a30ef589769cf71c7437423f3ad953cc3737b9ea8754",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1224012",
+      "record_group_key": "skill_data|skill_id=1224012",
+      "field_path": "name",
+      "jp": "肉球スプラッシュ+",
+      "source_sha256": "7c1765e6492231b0b68fca749a8945a342099db89540591726841d4ba76c4e48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1224012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ヒヨリ（サマー）",
+        "unit_name_en": "Hiyori (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ba6ec2235886e0e40f69ed377c33a03e28c835d515a6c09213708e21d394c4b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1224012",
+      "record_group_key": "skill_data|skill_id=1224012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルを小アップ、行動速度を大アップさせる。範囲内の味方の数に応じて、物理攻撃力と物理クリティカルのアップ量が増加する。",
+      "source_sha256": "594f4096c8f969c02daa401ebc2dc2bc7f8355bd93f145d586ec16b16db821eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1224012,
+        "name": "肉球スプラッシュ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（サマー）",
+        "unit_name_en": "Hiyori (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "26de9c993671a7010c2f29773e43837b34c9ec9dcad3430916016722f4d1f8c4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1224501",
+      "record_group_key": "skill_data|skill_id=1224501",
+      "field_path": "name",
+      "jp": "ミッドサマーエール",
+      "source_sha256": "95cb8b2c65a8040af59ea5fe06faf14b02b02aad7f908542483eb52b6be6e1d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1224501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヒヨリ（サマー）",
+        "unit_name_en": "Hiyori (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "481a6c0064e41c2fb0ee6691ad7f7f807ccb02775dda49401896d3d3bf6ce389",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1224511",
+      "record_group_key": "skill_data|skill_id=1224511",
+      "field_path": "name",
+      "jp": "ミッドサマーエール+",
+      "source_sha256": "b0416948656e76a3287f5c44cb608150d2da5d9902a71d713bdf3bc1c0e3a286",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1224511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヒヨリ（サマー）",
+        "unit_name_en": "Hiyori (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

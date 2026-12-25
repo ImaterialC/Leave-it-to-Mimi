@@ -1,0 +1,969 @@
+{
+  "schema_version": 4,
+  "workpack_id": "minigames_quiz_Minigames_Quiz_p01_g0003_e1370f0295ea",
+  "generation_id": "g0003",
+  "binding_sha256": "e1370f0295ea53ba081aa1dd5e23a4bc7bfc58578efc4ad1d497436d3874017e",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Minigames_Quiz",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a0c52378774295b484c8c1ae631f019a95db5b3c579aa829683ccb4732912213",
+      "source_table": "taq_genre",
+      "record_key": "genre_id=1",
+      "record_group_key": "taq_genre|1",
+      "field_path": "genre_name",
+      "jp": "バトル・スポーツ",
+      "source_sha256": "29688683fb58f61242f37406ca868968382c87e6b1a9fb15103a5b25df3fe60b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "genre_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55509c14c2fa5e21e3c9d20282fcd950285db47fbcce5a112c0762e3b5bb22fa",
+      "source_table": "taq_genre",
+      "record_key": "genre_id=2",
+      "record_group_key": "taq_genre|2",
+      "field_path": "genre_name",
+      "jp": "ことば・物語",
+      "source_sha256": "43466c2c1826f53b1a3dd4342c84777fc92bcfd93422a4007281c7192560e13d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "genre_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf26b60eebd1bbbbb8b6633bba9e91d3272f4cb2ab03f94ff84ba40c2fd9be1a",
+      "source_table": "taq_genre",
+      "record_key": "genre_id=3",
+      "record_group_key": "taq_genre|3",
+      "field_path": "genre_name",
+      "jp": "カルチャー・雑学",
+      "source_sha256": "608e77fe8b17d543498ca41f223239eb0f4867e77796cd5e6b1dd7b65bc48edd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "genre_id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73567afc9d6a14e9ed849b7483a0249e12a91bab07ce4def5c1a458e6b112bd1",
+      "source_table": "taq_genre",
+      "record_key": "genre_id=4",
+      "record_group_key": "taq_genre|4",
+      "field_path": "genre_name",
+      "jp": "サイエンス・地理・数学",
+      "source_sha256": "ef176668bd5850a8daaed4418af886ff4e0c3cd4be1580c7f1e69c3cb484c9b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "genre_id": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "736123dec12aa745f66da38c8b25b09059d0d0d75666495ba23e6f005ff9d375",
+      "source_table": "taq_genre",
+      "record_key": "genre_id=5",
+      "record_group_key": "taq_genre|5",
+      "field_path": "genre_name",
+      "jp": "グルメ・ライフ",
+      "source_sha256": "485dd235a7c35100c96a0bc832754e3f89e5dc2e47eadb431cc84a7f0d86b87c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "genre_id": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "399fa6309862b8da496ff4565e6fdda4a798dbe866401e4fe67f68bcc27e4181",
+      "source_table": "taq_genre",
+      "record_key": "genre_id=6",
+      "record_group_key": "taq_genre|6",
+      "field_path": "genre_name",
+      "jp": "人・生き物",
+      "source_sha256": "74058848dbd08c52eea998e3879618f10db87e38c37be2c9f60b88e8b2bb9baa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "genre_id": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16edad83eed1fde5006b4fe1baf1749246dbfb186c004fe9017ead11b17140d0",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1001",
+      "record_group_key": "taq_data|1001",
+      "field_path": "detail",
+      "jp": "これ、何と言う？",
+      "source_sha256": "30a466578aa47b5fdfe0cf94fd3c882f123ca85d2ff9719e12d2aa2babb6f392",
+      "linked_entry_count": 939,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b841b35c27710733c8a0918261297e837e3e09363ac749bf9a0a49a51ddff420",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1001",
+      "record_group_key": "taq_data|1001",
+      "field_path": "detail_2",
+      "jp": "『ミヤコ』の口癖であり、ユニオンバースト名にもなっているフレーズ",
+      "source_sha256": "a484a69d6cb56f1e6a21a20b09406340d0e890d0c7b7c3b43d30d2bdfe59051e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1001,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "75081cac72407ee91c9e30239e38bdeb8ab89bf1bd0961d35f50dc802ee716f9",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1008",
+      "record_group_key": "taq_data|1008",
+      "field_path": "detail_2",
+      "jp": "半年に一度開催される障害物競走。4人の走者から、1着のキャラを予想しよう！",
+      "source_sha256": "1b6c279cb99ee134e4f66aab5451f178b9f0a44906d4617f2ec6f491a73fe346",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1008,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0fd38bc2f4ba5bc38782383d990f3fbd827c0b698879ed918485f7db142881a5",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1010",
+      "record_group_key": "taq_data|1010",
+      "field_path": "detail_2",
+      "jp": "『レイ（★6）』のユニオンバースト、その剣捌きはまるで嵐のように",
+      "source_sha256": "486eddadb100852ef5c3d5e151cbf4e2fcb830ca35a6d450e761dd28a87768a9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1010,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2c80ac3bda32dd99c9122584ee271338cac2a26f4d8039962dfccb4a689c9d1",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1011",
+      "record_group_key": "taq_data|1011",
+      "field_path": "detail_2",
+      "jp": "『マホ（★6）』のユニオンバースト。マホマホ王国ここにあり？",
+      "source_sha256": "717e77406cfd48fcb3cae717b3ec983d46618d0e8b441d387c6cf777bce3605e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1011,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b772051e4513903156726182030012769cf42f29db7ca0369bb758272abcf889",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1012",
+      "record_group_key": "taq_data|1012",
+      "field_path": "detail_2",
+      "jp": "『ハツネ（★6）』のユニオンバースト。夜空を照らす、まばゆい流星",
+      "source_sha256": "3c14f60d98387094e3f63602a3f8048dff11408a853a2099e8fd3bb64163b332",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1012,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fdbe27089875a2c4f4177ee5e62a0d11ab5dca31a3f368fb9dd6a1d190b1d7fd",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1013",
+      "record_group_key": "taq_data|1013",
+      "field_path": "detail_2",
+      "jp": "『ナナカ（★6）』のユニオンバースト。唯一無二の魔法の輝き",
+      "source_sha256": "5953a3364d18516b7d88e827efdb2c18da73cac1bbf67b8c0c5f2e078af299de",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1013,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9739057bfc1f9b27676f63bb52c527cf166d4a6b2f8b39ba01b0bb7e1362dae0",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1014",
+      "record_group_key": "taq_data|1014",
+      "field_path": "detail_2",
+      "jp": "『カスミ』のユニオンバースト。悪しき者をとらえる魔法の檻",
+      "source_sha256": "a49f92af3afe2748c7c193af857f243ea41bb16d7b80fe3b998a23ccadd9289f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1014,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b681250c549973a88ca89d530690e84953fbfd3901f16f0ed23a45b294f6b9d",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1015",
+      "record_group_key": "taq_data|1015",
+      "field_path": "detail_2",
+      "jp": "『イオ（★6）』のユニオンバースト。敵すら虜にする魅惑の旋風",
+      "source_sha256": "4a478a466971f20fc98ad6aa3309963ce897d99ba591302bdf71f3e854efffc6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1015,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35ce93240cde1cce3e7d83b2ece58772615a41d151386d6489dd885a0b3a5dbb",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1016",
+      "record_group_key": "taq_data|1016",
+      "field_path": "detail_2",
+      "jp": "『ミミ（★6）』のユニオンバースト。ぴょんぴょん革命を巻き起こせ",
+      "source_sha256": "3dab1c825edea0ae01db4008ce8bb80dce1aaa8d1ca445a0abfa22191aef3708",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1016,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a8b1f965b2fb8e7ab7b83a0ff48f7261e18c6fcb0917577f5ef11480d0bec99",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1017",
+      "record_group_key": "taq_data|1017",
+      "field_path": "detail_2",
+      "jp": "『ヨリ（★6）』のユニオンバースト。裁きの雷槍は空を切り裂く",
+      "source_sha256": "22a99418fbac792083e34c5cc82a149022497df710ccecc6054a18f8893a133d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1017,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6d67fe2e836d8db33d33f190a4a50fe783c87d1d45b6ab9d6e983a0d235fdc09",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1018",
+      "record_group_key": "taq_data|1018",
+      "field_path": "detail_2",
+      "jp": "『サレン（★6）』のユニオンバースト。終焉をもたらす不死鳥の羽ばたき",
+      "source_sha256": "19b9d85ca4f515191bfea2cda3bee5ca28f2c091e2e15141b723fb027503dcef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1018,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91f5a63bdc41ecceeb4ed7cc429e396f15d6b83e82e1f3d60d6fb2f8d21fca06",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1019",
+      "record_group_key": "taq_data|1019",
+      "field_path": "detail_2",
+      "jp": "『マヒル（★6）』のユニオンバースト。相棒と放つ絆の一撃",
+      "source_sha256": "46ba48919aec54faa39d2b2cc5be3927f91691da673e700753956276f741e7e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1019,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2aadfb32d3c16bce759cbd892bbd87ef0870beac7057eca0257b3457e86aa91d",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1020",
+      "record_group_key": "taq_data|1020",
+      "field_path": "detail_2",
+      "jp": "『キョウカ（★6）』のユニオンバースト。全てを飲み込む蒼き小宇宙",
+      "source_sha256": "d6599dd4437d156a56e801c86c5e6b32aaf3646921f9920073fa798fa593b4bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1020,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b238ce8c984f6e591fdaf6af068806dad9e1a5f00b47f3c793cd67a3a2e7cb41",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1021",
+      "record_group_key": "taq_data|1021",
+      "field_path": "detail_2",
+      "jp": "『ミフユ（★6）』のユニオンバースト。敵を穿つ鋭き水流",
+      "source_sha256": "d30e26cc1364a38129ab5882cff0f61a0c883711519524f229be2d07710d87c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1021,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ba2fdf7d46738b4f8052170b7108a4afdc9d2e0f533d07dd186d7e86fc128b7",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1022",
+      "record_group_key": "taq_data|1022",
+      "field_path": "detail_2",
+      "jp": "『ムイミ』のユニオンバースト。「現出せよ、□□□□□！」",
+      "source_sha256": "d2d2c7ccc68269a1fd924c0af7145e1743dbe190d7ba1dfe5d8db06d26dbdf45",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1022,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1fb0f6d7047295694210d8a6d699a14716ac7124485f3d0c1977b4a23758c022",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1023",
+      "record_group_key": "taq_data|1023",
+      "field_path": "detail_2",
+      "jp": "『クリスティーナ』のユニオンバースト。「宴の始まりだ！ナンバーズ□□□□□！」",
+      "source_sha256": "8adaa4fcf58afc7241609090cc56e487e6bdce83557af7db874ade96214bc194",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1023,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd98858195644d899cee6329ef3447389dd39ee762b2064b5c4a19e71cffe929",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1067",
+      "record_group_key": "taq_data|1067",
+      "field_path": "detail_2",
+      "jp": "登山において、予定を変更して下山するためのルートのこと",
+      "source_sha256": "f487032926e8982aacdb50274c568ab4008c0171d96a2890da974faa8cd64ce0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1067,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9bf8cec3062faa4286a9e4766307fda497d766dda9909dfc5913f272098e26f4",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1068",
+      "record_group_key": "taq_data|1068",
+      "field_path": "detail_2",
+      "jp": "登山において、雪や氷の上を歩く際に靴に装備する金属の爪",
+      "source_sha256": "3f0bd14ac91782eecf190d1bc94997d21ebe0226f380114620ba60e653262706",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1068,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e8b7c56f02edd0a8847bd6a2038313781f842691bed88a94f7f6132f727125e",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1070",
+      "record_group_key": "taq_data|1070",
+      "field_path": "detail_2",
+      "jp": "軽微な装備で、自然や景観を楽しみながら歩くアクティビティ",
+      "source_sha256": "285936ec325734194a0fba7f088ed28defd9babad05d5c4f11797ee5b27ba8dc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1070,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f5e2b6b23252ba67f560ea6f84433acc64065643e07319aa7146fa95be3813ea",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1071",
+      "record_group_key": "taq_data|1071",
+      "field_path": "detail_2",
+      "jp": "登山のスタイルの一つで、山頂を目指して登る場合をこう呼ぶ",
+      "source_sha256": "041fff1f8589cef14bb771bd67e11182f2d662e3485b985689f6967751975f08",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1071,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec0d72e173cff6d08aab76ab8472b4c708b0286b0cce7d59774f482e3c2c815e",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1075",
+      "record_group_key": "taq_data|1075",
+      "field_path": "detail_2",
+      "jp": "水泳で両腕を同時に前後に、両足を同時に上下に動かす泳ぎ方。動きがとある生き物に似ている",
+      "source_sha256": "7e4f2114d028c7400a18e26504a5ea8d93ed76a39f7d200d9942c7c966f96812",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1075,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70c118c41efa46c499f349249e77eac3702942ce31a3770057095316354432cd",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1076",
+      "record_group_key": "taq_data|1076",
+      "field_path": "detail_2",
+      "jp": "戦略性の高さから「氷上のチェス」とも呼ばれるウィンタースポーツ",
+      "source_sha256": "089a6821db8bbe7f19ac234f954cadd0650b345da970eef6c2a85eba58c13340",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1076,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35db82919517bc608c7835008f2548a5c8930d2a60488eda4b9eaebc83c74ee0",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1077",
+      "record_group_key": "taq_data|1077",
+      "field_path": "detail_2",
+      "jp": "「10種」の種目を行い、その合計点を競う陸上競技。「10」を意味する言葉が含まれる",
+      "source_sha256": "399b180e2026640e9dd5e540338fb7118d30897fc3e34b73b9e3f3d3484e922e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1077,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd2ea55de20f8df277204554bf28f44d9a6a88b4adad42fbe7cc55352b612339",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1078",
+      "record_group_key": "taq_data|1078",
+      "field_path": "detail_2",
+      "jp": "柔道で、相手の下にもぐりこみ、後方にけり投げる技。その姿勢が、「とある漢字」に似ている",
+      "source_sha256": "44c33001ab3c6d663d6fc074620d8d1052cec4562a0ae240e88fbfd665eabd7c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1078,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94777cb1619a8bf04e1ca6d92443c461c5be94817026c953dc37d23208d100e8",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1079",
+      "record_group_key": "taq_data|1079",
+      "field_path": "detail_2",
+      "jp": "野球の判定の一つ。これが3回宣言されると三振となる",
+      "source_sha256": "3438b6d837e800097ab0bee61dc84d6fa003701e868a0c419a7e307a4f00eeac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1079,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1dda1eefcd6d6fe274fcfea3a0390b6a64c39fbda1a9779cf807dfeb289f6ce1",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1080",
+      "record_group_key": "taq_data|1080",
+      "field_path": "detail_2",
+      "jp": "サッカーで相手陣内での待ち伏せを禁止するために設けられたルール",
+      "source_sha256": "d978aee1e55e5e93928c2b583fe3563a994a2379491d758aec013346749ac38b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1080,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a93cf1418b6fc95a19f9991fa14d06f74862de13f856f90dcd74c83395dc4a7",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1081",
+      "record_group_key": "taq_data|1081",
+      "field_path": "detail_2",
+      "jp": "バスケットボールで空中でパスを受けてそのまま着地せずシュートするプレー",
+      "source_sha256": "08471f8326608a2364441713815c4f162a7813d68175b3f2595de3c011fa694f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1081,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3652fbadc8031c26bb40ad0f47825845978b9515e365afe1a7dda877a4926768",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1082",
+      "record_group_key": "taq_data|1082",
+      "field_path": "detail_2",
+      "jp": "球技において、勝利を決定づける一打のこと",
+      "source_sha256": "da988801f38871a0aa4ecdf2918b22793f09afd7354890685cb835fd9155bfca",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1082,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "650aa921284295eec92727b7830e01d316c740d228697610b93c5f1e38f3263f",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1083",
+      "record_group_key": "taq_data|1083",
+      "field_path": "detail_2",
+      "jp": "スポーツ選手や楽器の演奏者などで、「左利き」のこと",
+      "source_sha256": "b20ad372dacca84a6d71fd1483ac075ab96c0df480cb057a5e34d8fdaa7ae522",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1083,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "02f6dbdaa4de9670262d1ca5d9c342f528b95c9975686bbf3513a8067d4e7b95",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1085",
+      "record_group_key": "taq_data|1085",
+      "field_path": "detail_2",
+      "jp": "陸上競技や水泳で、スタートする際に上体を深くかがませた姿勢からスタートすること",
+      "source_sha256": "4653afe3ad7f5568bfeecd597739ed12c4cc8526eeb4b8f36f6bff8e3c0d3e32",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1085,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61e5b82a2cd047fc27f5c5b998eb0ef1fb2da3ab540e4686f60c8ffbc1653db0",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1086",
+      "record_group_key": "taq_data|1086",
+      "field_path": "detail_2",
+      "jp": "跳び箱などで使う踏切板の正式な名前",
+      "source_sha256": "4d19df8f217c724671ddbeee4e112bdf2de58b5c409caec26f68304e739f7f83",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1086,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a425f134c3ce99bc6d4aba5ca6287773bd2b3257b59b644d05e3936261e6aa06",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1095",
+      "record_group_key": "taq_data|1095",
+      "field_path": "detail_2",
+      "jp": "水泳で足をバラバラに動かさず、左右揃えて力強く水を蹴ること。とある動物の泳ぎ方に似ている",
+      "source_sha256": "ecc0958437a1a1f4c50caa7cd4d64a59166cbaeb9f0771b8092bf627e9a9d5b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1095,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "119db68390b45b4c96c9cb517c2f9f901f82b1e7e64afaaf7ccd66968ec2591b",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1096",
+      "record_group_key": "taq_data|1096",
+      "field_path": "detail_2",
+      "jp": "『ヒヨリ（★6）』のユニオンバースト。燃えさかる拳の連撃",
+      "source_sha256": "a45aad4b1375706cccf22b5c07b3fb0de5949cdeadf72e95c91a3bd12529f54a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1096,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91d0033479586e00dd5e8905cf259353262367057859ec826b925866644aaae2",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1099",
+      "record_group_key": "taq_data|1099",
+      "field_path": "detail_2",
+      "jp": "ミニゲーム『ミサトのホームランドリル』にて投手『ハツネ』が使用する、球が消える魔球",
+      "source_sha256": "efc5e1037b3f08dca315e9a7f689c0b7e6db150e7971c6662fe9eb0cc8129e3c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1099,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6b84be15f554d60b0af987492c7d296aca0b74c23f7787fd30e8ea8fa24e50d",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1100",
+      "record_group_key": "taq_data|1100",
+      "field_path": "detail_2",
+      "jp": "ミニゲーム『ミサトのホームランドリル』にて投手『カヤ』が使用する、球が燃える魔球",
+      "source_sha256": "f8ce373c710081d1a601445a88b5c1322c1dc6de1b194255964257320d4f9ee8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1100,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4db9d05d4e38868303c95254febbad3d32040b08fa2e7f0932e546524575a8c0",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1101",
+      "record_group_key": "taq_data|1101",
+      "field_path": "detail_2",
+      "jp": "ミニゲーム『ミサトのホームランドリル』にて、助っ人『アヤネ』に与えられた役職",
+      "source_sha256": "c62c1bf10cbc62a6946b67b9bf9e5dfb97e4ca24f169e92eed90312f03f76620",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1101,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09fe6f4bec71db6d62b848a6dd4af7ee7c5c7bd8e1f2bbd912ad5e99ebf16fe4",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1102",
+      "record_group_key": "taq_data|1102",
+      "field_path": "detail_2",
+      "jp": "ミニゲーム『ミサトのホームランドリル』にて、助っ人『カヤ』に与えられた役職",
+      "source_sha256": "2d0b212c8a67cf8f6be0df084501c2d3bae7434c6a09e147c9ca8d25ea719e3c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1102,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "357fc235c8d07654ee68b556b2403650c3e97bd5dcf6a6315eaefc8e6272c47a",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1104",
+      "record_group_key": "taq_data|1104",
+      "field_path": "detail_2",
+      "jp": "精神と肉体の強さを同時に競い合う競技。チェスと、とあるスポーツとを交互にプレーする",
+      "source_sha256": "7861afada6bc7b543f4678aa5bd7b3109f05641d47d04835f5e0bc91a2e35915",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1104,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ad7d71d4861440b2fe510d36ea147db86ca39482600c4172d649eedb62d0693",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1105",
+      "record_group_key": "taq_data|1105",
+      "field_path": "detail_2",
+      "jp": "テニスや卓球などで、どちらかが得点を全く取らないまま勝負のついた試合のこと。完封試合",
+      "source_sha256": "f5a73f7f8241c7c60d8607e23d1127e677405652a8486393fbf8ce6250548b86",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1105,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7f73bf74f9ade304c566995fbba2a8dfb8facd3ad3b62143ca42446e411d5c7d",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1106",
+      "record_group_key": "taq_data|1106",
+      "field_path": "detail_2",
+      "jp": "アメフトで目を保護するためにヘルメットのフェイスマスクにつける、プラスチック製のシート",
+      "source_sha256": "e9be0001293ad0ef87a4f717a365c48b9eee9530157a3de7aa5f7c67d58ed5fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1106,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b539d214ec0c2165bbcb28f86b146afe4d4e8c66abfdd386cc363a459f6bbeb5",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1107",
+      "record_group_key": "taq_data|1107",
+      "field_path": "detail_2",
+      "jp": "バスケットボールやアメフトで、一試合を4つの時間帯に区切ったうちの一つ。ピリオドとも",
+      "source_sha256": "2e3221e45dc93cbadfcef61b0c8a8810be0d60f2bf764dca0fbe15dd3ff0f942",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1107,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80955d827ab452302f25342997d07097387c558fe031f7e1efcdc7e987a7fbfb",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1115",
+      "record_group_key": "taq_data|1115",
+      "field_path": "detail_2",
+      "jp": "「絶叫マシーン」の種類のひとつ。高所から一気に垂直落下するスリルを楽しむ",
+      "source_sha256": "6233fb9a93ddf01a71a2a16503f5a86bbaf8351b7822d6cdbacee07310c0d0cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1115,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71d5171c59c5fd2bb063131787a4eaccbe07bc28e17ba3932c0a26d71222e90f",
+      "source_table": "taq_data",
+      "record_key": "taq_no=1116",
+      "record_group_key": "taq_data|1116",
+      "field_path": "detail_2",
+      "jp": "コーナー上からバック転でボディプレスをするプロレス技。軌道が月のような弧を描くことから",
+      "source_sha256": "ae3f37e02afb7240b3faa2aeb306b6b217e355c594e7e9418da9837e7f47a5e4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "taq_no": 1116,
+        "detail": "これ、何と言う？"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

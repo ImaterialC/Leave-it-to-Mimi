@@ -1,0 +1,931 @@
+{
+  "schema_version": 4,
+  "workpack_id": "missions_Missions_p01_g0003_5b1f5f550d0a",
+  "generation_id": "g0003",
+  "binding_sha256": "5b1f5f550d0ac0926a63153ee0cd46870696bfc8da82497755d7ec4cd4b3f444",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Missions",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "5a1fc891044ba78d517dd17830ed7006e88eea217cd2433a4fa28531483acfcc",
+      "source_table": "limited_mission_reminder_unit",
+      "record_key": "id=0",
+      "record_group_key": "limited_mission_reminder_unit|0",
+      "field_path": "unknown_2",
+      "jp": "ミッションに挑戦できますよ！\n早速出かけちゃいましょう☆",
+      "source_sha256": "349464119a7aa179818220f25e3f5f7e7155b61562c191c58de8256dce69e9c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f9df778a2dd5aa480dc780cd4a85f9b81676d3ce693a2bf99036a36303497a5",
+      "source_table": "limited_mission_category",
+      "record_key": "category_id=1",
+      "record_group_key": "limited_mission_category|1",
+      "field_path": "name",
+      "jp": "スタートダッシュミッション",
+      "source_sha256": "93442419aa85245716a4c5a06d9bdae86c092d76bfc9e6bdba4f1927c6ac9b31",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b332ab7ea74202ae762f2c559e44f6498e908cb1ce8140d3e3acb0d10871ed11",
+      "source_table": "limited_mission_category",
+      "record_key": "category_id=1",
+      "record_group_key": "limited_mission_category|1",
+      "field_path": "short_name",
+      "jp": "スタートダッシュ",
+      "source_sha256": "d38ed2796c833ca35f9bb546771493073c129f8f08c64ee7dd4c5f3a5b05544d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 1,
+        "name": "スタートダッシュミッション"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a743cdd08b4f07a7ef9adc69583bc14662050ea25a8e6ecd17f7d3672b102666",
+      "source_table": "limited_mission_category",
+      "record_key": "category_id=1",
+      "record_group_key": "limited_mission_category|1",
+      "field_path": "unknown_14",
+      "jp": "ミッションクリアで報酬をGET！",
+      "source_sha256": "7aeccac6a8439ca8152d5dd2bfaed3e6e897a0d51f87aedffff73924ede55a6b",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 1,
+        "name": "スタートダッシュミッション"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d40bb308ee7e33022474b1995ec567f5fd834905567e3f38acc85885998832f",
+      "source_table": "limited_mission_reminder_unit",
+      "record_key": "id=1",
+      "record_group_key": "limited_mission_reminder_unit|1",
+      "field_path": "unknown_2",
+      "jp": "本日はこちらのミッションに\n挑戦いたしましょう、主さま…♪",
+      "source_sha256": "ced3ae72fa9a9c509f8fa6f4e8f1edcba7ead8fa51a307b5031552a2fe1897ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f614778bb6a23e7662c2e6d43f2704851c356737d48ad87e3aaf5c1b9c34ee1",
+      "source_table": "limited_mission_category",
+      "record_key": "category_id=2",
+      "record_group_key": "limited_mission_category|2",
+      "field_path": "name",
+      "jp": "カムバックミッション",
+      "source_sha256": "3d5caa52122e086c44de2a0544284c36d962830d5009f1d1bbf3a4f657fb4c4b",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24c182b9b5d40d2d8efa489dd9c9f054aeacc49f1e361f6b35e3aad63a2125cd",
+      "source_table": "limited_mission_category",
+      "record_key": "category_id=2",
+      "record_group_key": "limited_mission_category|2",
+      "field_path": "short_name",
+      "jp": "カムバック",
+      "source_sha256": "510c24fdb0d5c2200943b1a59d1066cb1e32c88450dc1fd93d939bf303b91ce3",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 2,
+        "name": "カムバックミッション"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5d4cdf9bc9c372962543fcbb81e417fb9f426344be52dc28c8eb389e9cf7d65",
+      "source_table": "limited_mission_reminder_unit",
+      "record_key": "id=2",
+      "record_group_key": "limited_mission_reminder_unit|2",
+      "field_path": "unknown_2",
+      "jp": "ミッションに挑戦できるわよ！\n早く準備しなさいよね♪",
+      "source_sha256": "a3e0b7e513813ea35cc78bfd89101a50347655a3408d03c22531b91ab3b2e627",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "967788e3f5fa9e8f19d5d132752c55a1066212cf5c160015399e0c91285f1a65",
+      "source_table": "limited_mission_label_setting",
+      "record_key": "label_type=3",
+      "record_group_key": "limited_mission_label_setting|3",
+      "field_path": "label",
+      "jp": "デイリー",
+      "source_sha256": "c3d4bf26822fa6c290bf13df70a5840d3b04d86bd543ada4ac7f6edafcc3aa3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "label_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c76db0e134879d95b79c6da646c9ba02bddce89dcfce30855f6eae0668da42e3",
+      "source_table": "limited_mission_reminder_unit",
+      "record_key": "id=3",
+      "record_group_key": "limited_mission_reminder_unit|3",
+      "field_path": "unknown_2",
+      "jp": "ミッションに挑戦してみない？\nきっとうまくいくわよ。",
+      "source_sha256": "975fcc11dcb470647af3bda62b425db9484105876acc035ffec5d6813b83b522",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4e448de6f6f11e111fff3bdaee9501594365a0a1d90633f033ec4fa1825639c",
+      "source_table": "limited_mission_label_setting",
+      "record_key": "label_type=4",
+      "record_group_key": "limited_mission_label_setting|4",
+      "field_path": "label",
+      "jp": "ウィークリー",
+      "source_sha256": "9dc7ca6cd8c37f33d251acc120083a8e5fafae73b77f0f7374947c0f07118a61",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "label_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b82045331d1453f802fb55820741462a55563ec24b5d35e33328afb907b435d0",
+      "source_table": "limited_mission_label_setting",
+      "record_key": "label_type=5",
+      "record_group_key": "limited_mission_label_setting|5",
+      "field_path": "label",
+      "jp": "シーズン",
+      "source_sha256": "92931c39de023a2c4d98a5a043732fe0e9cf455ecb84580098f4e2d10b61d785",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "label_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e7f9cebbd0a084c55388039fb28a7f179803b3cdc45d760260d79b9fa749687a",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=17",
+      "record_group_key": "limited_mission_move_view|17",
+      "field_path": "notification",
+      "jp": "指定のミッションを達成して下さい。",
+      "source_sha256": "4455dbdd3d3390985b1dd7dcd30930c61f64c9554a86358db9826e56ffffd5a5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 17
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f57cbf6027a12ff561ef7ef2c8f72328277a525e37d7b8e51e751d3c83a20d8",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=18",
+      "record_group_key": "limited_mission_move_view|18",
+      "field_path": "notification",
+      "jp": "Cygames ID連携は無効です。",
+      "source_sha256": "61d7f2539166a79b7abaa2b5a017553594dfda76a96bb24b6d073befebfcd82d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 18
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ba58b08214b56f6ef58fc615266cc5710ed1e9cffafe0cdc96553a34a3010df1",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=19",
+      "record_group_key": "limited_mission_move_view|19",
+      "field_path": "notification",
+      "jp": "メインクエスト63-1（NORMAL）クリアで解放されます。",
+      "source_sha256": "2468703c03fe8c53965613f1b9e90a96140bba6179657be1ace3d61ce59a5056",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 19
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1072833121a0bd71af48d7d0085d323a081a3a86e3a4834c0f666d160e30a572",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=20",
+      "record_group_key": "limited_mission_move_view|20",
+      "field_path": "notification",
+      "jp": "明日5:00以降のログインでミッションが進行します。",
+      "source_sha256": "c5bb56ac57b8c75c4e8cdd692326a242e7a2fdcd3f7f603154de2a127ba28a52",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 20
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6febd1fa65c42ff757811cd9f658f90c30d0b2ea66e050810097246708300054",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=23",
+      "record_group_key": "limited_mission_move_view|23",
+      "field_path": "notification",
+      "jp": "メインクエスト2-6（NORMAL）クリアで解放されます。",
+      "source_sha256": "056714b20efe72409f5748071816aa17d944fbb7a3453d465a4644015fe9d3f2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 23
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "005a433a77f3a6bfa5e147a75c126ad0fb20ffd15b06a794afeaccce1ca9301d",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=24",
+      "record_group_key": "limited_mission_move_view|24",
+      "field_path": "notification",
+      "jp": "メインクエスト65-1（NORMAL）クリアで解放されます。",
+      "source_sha256": "14661011af695d53072eb1220cf357bafe0e75a274557be1038f16760123206d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 24
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04d693a3c1d22bef43d85d02e645757e3adec0861eb0669c0b66684f163341b1",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=25",
+      "record_group_key": "limited_mission_move_view|25",
+      "field_path": "notification",
+      "jp": "メインクエスト72-1（NORMAL）クリアで解放されます。",
+      "source_sha256": "e35a4bdafbcff708b650867e8279d4b1b8bcf5c1000c6be159e5bf2f19915d1e",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 25
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "26d88a40d69ba12083289a384ec13c9b4c0af278f2b2ef19b7b3c8c7179f0ff3",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=34",
+      "record_group_key": "limited_mission_move_view|34",
+      "field_path": "notification",
+      "jp": "メインクエスト19-5（NORMAL）クリアで解放されます。",
+      "source_sha256": "243cdbfdaa72277a12a30caa4160311dbaadb73af49f2cec7a3b351083768a21",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 34
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13ca04563e8a895541bc2dc301b12b5eed78fb30288325956c5c87cb49b6576c",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=57",
+      "record_group_key": "limited_mission_move_view|57",
+      "field_path": "notification",
+      "jp": "メインクエスト10-1（NORMAL）クリアで解放されます。",
+      "source_sha256": "2d6edee56bba8c1261050ed09407890eea9d702b3b25b526988abf16526e3107",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 57
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "267e960aa123f3f9db56356d3ce1f0e41924741e99f8de80cfc8acf6c107581a",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=58",
+      "record_group_key": "limited_mission_move_view|58",
+      "field_path": "notification",
+      "jp": "メインクエスト3-1（NORMAL）クリアで解放されます。",
+      "source_sha256": "a5c225a37a75eb9449909bad749ccacdaa5f06d1f86530ae50b776c19cc6c784",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 58
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "848abb5786dec88ffdd4d225cdcb76f50cca05480ff6081622403cc64577028b",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=59",
+      "record_group_key": "limited_mission_move_view|59",
+      "field_path": "notification",
+      "jp": "メインクエスト64-1（NORMAL）クリアで解放されます。",
+      "source_sha256": "ce556b2921f745a890da85295df70af641088af3af35180dac410556efddd1ba",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 59
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5fafc8aa0e2ce7e49086b396459ba8477b16962d9dba23f8a46435cf59812b24",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=61",
+      "record_group_key": "limited_mission_move_view|61",
+      "field_path": "notification",
+      "jp": "メインクエスト2-12（NORMAL）クリアで解放されます。",
+      "source_sha256": "18b693e24564f48f590ad7fe9fc49c0763d1d27250f5b1946aa6381e78b2a388",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 61
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e2c27f8d8bfe9981ca198390899585ef93f07239e5588127b29b32a89fb02e5",
+      "source_table": "limited_mission_move_view",
+      "record_key": "mission_condition=70",
+      "record_group_key": "limited_mission_move_view|70",
+      "field_path": "notification",
+      "jp": "メインクエスト18-3（NORMAL）クリアで解放されます。",
+      "source_sha256": "61232a6dd7569eb7a989f40fb58f8aa94dc4b0d076a4768ecc15c635d7dea668",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_condition": 70
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4952e20d7165c467cec6b9bcc87f385ac0166ec6fc6aeb6f40fc920fc21ad7a5",
+      "source_table": "limited_mission_group",
+      "record_key": "group_id=101",
+      "record_group_key": "limited_mission_group|101",
+      "field_path": "name",
+      "jp": "初心者カテゴリ1",
+      "source_sha256": "1e018aebe7fab911621b970f90a53a2b8456c5ad4f6575a26424ac190483f8f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69ab3d0dc580f9b00ee7248d74a8267a4684b076caf5aca4e22fe222a51422b3",
+      "source_table": "limited_mission_label_setting",
+      "record_key": "label_type=101",
+      "record_group_key": "limited_mission_label_setting|101",
+      "field_path": "label",
+      "jp": "Sダッシュミッション",
+      "source_sha256": "fc902b4021a98b72e0a10cb43cf703d428c2dd3587c4605a043aaaa923d168ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "label_type": 101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "722cc4150fd5871087466a463eb55e2f11f67751957371817db3c177e4ac35ee",
+      "source_table": "limited_mission_group",
+      "record_key": "group_id=102",
+      "record_group_key": "limited_mission_group|102",
+      "field_path": "name",
+      "jp": "初心者カテゴリ2",
+      "source_sha256": "25572aebc3a29cd56c285a409a10796bd5efe468f0539e9c8cf73aaedf4c48d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c8af2e7b2275d36e8a952fc0f8dafa5564c488b510321fbc7db0bb29f9261b9",
+      "source_table": "limited_mission_group",
+      "record_key": "group_id=102",
+      "record_group_key": "limited_mission_group|102",
+      "field_path": "notification",
+      "jp": "メインストーリー第1部のミッション報酬を全て受け取ると解放。",
+      "source_sha256": "86d0627298f1ffb40da041f1679c666c590b916c02a2dbebb9cc25a822653518",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 102,
+        "name": "初心者カテゴリ2"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fad3616b5ac2ebd3b1ba1c3284a9d1993a7be83257c20ed821e346b64eaf086",
+      "source_table": "limited_mission_group",
+      "record_key": "group_id=103",
+      "record_group_key": "limited_mission_group|103",
+      "field_path": "name",
+      "jp": "初心者カテゴリ3",
+      "source_sha256": "e7b86a8c81df8b42e17cb405e96a503f23c29eda4ed8c33c634415d9018cc1e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e4b2bab1a6af9303cf9417ee4f99b5da551581e6a7183b48a5c22d5d6cb04c5",
+      "source_table": "limited_mission_group",
+      "record_key": "group_id=103",
+      "record_group_key": "limited_mission_group|103",
+      "field_path": "notification",
+      "jp": "メインストーリー第2部のミッション報酬を全て受け取ると解放。",
+      "source_sha256": "1efadb91060128ebb2a781bfe5e92656281b7f9209f25e7a8ee6d585e4e5e724",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 103,
+        "name": "初心者カテゴリ3"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12643d036acfa31fd2598749f802767a6b718b1e66c692a548d053083a24a7ce",
+      "source_table": "limited_mission_group",
+      "record_key": "group_id=201",
+      "record_group_key": "limited_mission_group|201",
+      "field_path": "name",
+      "jp": "復帰者カテゴリ1",
+      "source_sha256": "de02bbd69495e5ddb57cc34ef317f0259dc4a2074322e50eb36298d3ba5a9b82",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "group_id": 201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bf1016a3356a29a357a011ad051cac7f4ad69ecf16ff7d73ad48b7ad21626eda",
+      "source_table": "limited_mission_category",
+      "record_key": "category_id=1017",
+      "record_group_key": "limited_mission_category|1017",
+      "field_path": "name",
+      "jp": "育成ミッション",
+      "source_sha256": "ca54b76b15728c48082210945fce60ec4439eecbe41928684133ff70dab6a793",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "category_id": 1017
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5682b5c3ab45e1e262f2ed39f1dfdd34fadcde88313177889ab9b4eb7071c81c",
+      "source_table": "limited_mission_step",
+      "record_key": "step_id=10101",
+      "record_group_key": "limited_mission_step|10101",
+      "field_path": "name",
+      "jp": "ステップ1",
+      "source_sha256": "e93fe08e7ccbc4c3536f1e40a309957727c2390e68e17ab4e1e7af83654bbc1a",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "step_id": 10101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7eb53e97f4837e6aed24aa54ce381241bb6579040570aeb279045e8e6e6609d7",
+      "source_table": "limited_mission_step",
+      "record_key": "step_id=10102",
+      "record_group_key": "limited_mission_step|10102",
+      "field_path": "name",
+      "jp": "ステップ2",
+      "source_sha256": "8e20d1d4524eac18dd0049c998d71cb63f6799bea0da7f697df3e314c6eb3e8f",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "step_id": 10102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2faaf45c71ffd259f4d3aced4ab22f4d0652a391e6be9784e637b4e11696be83",
+      "source_table": "limited_mission_step",
+      "record_key": "step_id=10103",
+      "record_group_key": "limited_mission_step|10103",
+      "field_path": "name",
+      "jp": "ステップ3",
+      "source_sha256": "3201c4535a225da6767f4168a0dcc1e1993bb69c0dacf3cdf1cbbe8218953237",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "step_id": 10103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12a64011b0a0cd99853b7f3e07433c24819bd72211dcaffa697bb335071b543b",
+      "source_table": "limited_mission_step",
+      "record_key": "step_id=10104",
+      "record_group_key": "limited_mission_step|10104",
+      "field_path": "name",
+      "jp": "ステップ4",
+      "source_sha256": "6d409a808698085894c3bd2b364fab9e7b350f741174f1958f891db93247ab7e",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "step_id": 10104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4adc24df1e541ae710d363b5171eb7a7b35f9ae2ac4a9bb306c08419f5eb0421",
+      "source_table": "limited_mission_step",
+      "record_key": "step_id=10105",
+      "record_group_key": "limited_mission_step|10105",
+      "field_path": "name",
+      "jp": "ステップ5",
+      "source_sha256": "bb21644c2e1bfc0a2a05b13ac42c085dc01953ac15ef29b3953f2914d9da8f23",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "step_id": 10105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0cbdacaff3697b8113e687a96983013466cf0a6ba39037cc0fed13c096fa7882",
+      "source_table": "limited_mission_step",
+      "record_key": "step_id=10106",
+      "record_group_key": "limited_mission_step|10106",
+      "field_path": "name",
+      "jp": "ステップ6",
+      "source_sha256": "f44b31844f5238ae7d4c3db25aaf61db985a33a1927e11214e3dbf13855a6946",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "step_id": 10106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c84628b11126582aec1116c4335f7a76bcc31bf52d9e9f30a1a6de5e1c796db",
+      "source_table": "limited_mission_step",
+      "record_key": "step_id=10107",
+      "record_group_key": "limited_mission_step|10107",
+      "field_path": "name",
+      "jp": "ステップ7",
+      "source_sha256": "82eb3a9e9d118c9eaca1005909913961f89c58436eb41938ac7ec09cc47a6a43",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "step_id": 10107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c5160155c46c2f46c64c5838ce05e0807307fdba65e42671875b6372de08857f",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=10101005",
+      "record_group_key": "limited_mission_detail|10101005",
+      "field_path": "description",
+      "jp": "キャラのスキルLvを合計で50回上げよう",
+      "source_sha256": "ad3dd4df4921b94eb8e89427d383c7d56cbede41b3908759742f4773f208738a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10101005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d6723a9259a876fff27f7b2ba493fe1ebbe097d912cfa062a5f77d155f3d61c",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=10101007",
+      "record_group_key": "limited_mission_detail|10101007",
+      "field_path": "description",
+      "jp": "プリンセスナイト強化を1回行おう",
+      "source_sha256": "c171379d2e0fa863c0ac675bf5f69c8aba996e9eb01e4a8078d562df994adf6b",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10101007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "adb5897c93a9c0c4d2f79799de687725fdb6bf69bcac26b09414fd0742605107",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=10101008",
+      "record_group_key": "limited_mission_detail|10101008",
+      "field_path": "description",
+      "jp": "経験値クエストを1回クリアしよう",
+      "source_sha256": "d759ec0d3ea61a9613cb639e9a756eb4d586efaa2130293fd6971500b38a5513",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10101008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6fe996752f46920cc5e745df08086d55725f7ff3e97f4da624c6a8bf37986bf",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=10101009",
+      "record_group_key": "limited_mission_detail|10101009",
+      "field_path": "description",
+      "jp": "マナクエストを1回クリアしよう",
+      "source_sha256": "a640c7555f9b4d7fd35795fab6b5b0962fbe5d7685ee15fe4c333286a6a046e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10101009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90f54a9f5cb855b43fd42a9547d7ddfa9d8a0782ef9384035450a88ed47d5678",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=10101011",
+      "record_group_key": "limited_mission_detail|10101011",
+      "field_path": "description",
+      "jp": "Cygames IDと連携しよう",
+      "source_sha256": "b590c5148bfb3a830483664cd4ed6a9540b2d7d527aa120bf61860462c8a831c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10101011
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e1b77eec47f720cd51a471d88330d6fe725c0d8e145f4d02770d131120e4de59",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=10101026",
+      "record_group_key": "limited_mission_detail|10101026",
+      "field_path": "description",
+      "jp": "メインストーリー第1部ステップ1のミッションをすべて達成しよう",
+      "source_sha256": "212409bea8749b59c55199ff84cc4f7fc624a00c7688572320ea2f4cb22c28e4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10101026
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2beb12bd5373f19c740d778bb7625d3ba6c671cef15089e0543f40a2786a8084",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=10102003",
+      "record_group_key": "limited_mission_detail|10102003",
+      "field_path": "description",
+      "jp": "聖跡調査クエストを1回クリアしよう",
+      "source_sha256": "a99f0dca94c99b2d8b2017e03888f1e8ae32dc32ac5872ffd3d954699e0198d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10102003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f7afce18a90ce2b61be2cdbcdecbd42509abfea2442f21b3427e2a8747d44ee",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=10102004",
+      "record_group_key": "limited_mission_detail|10102004",
+      "field_path": "description",
+      "jp": "ペコリーヌの専用装備１を装備しよう",
+      "source_sha256": "950356905787d4d54b726d46c4426d86a2287c65118f32b851d68ee7a4836334",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10102004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "208a86feebf1465cc7a3a55a604decc1145903ffd27b2f4b8b10954ec6c66353",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=10102005",
+      "record_group_key": "limited_mission_detail|10102005",
+      "field_path": "description",
+      "jp": "コッコロの専用装備１を装備しよう",
+      "source_sha256": "d6a4c148d01417dc378f6d78cd0329f34322f35da463c330dab14e37a98464c5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10102005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8b0cc38c40a1e07913d56c312ede30ea8e0b80e7c8605b5c52105346e6ad4f6b",
+      "source_table": "limited_mission_detail",
+      "record_key": "mission_id=10102013",
+      "record_group_key": "limited_mission_detail|10102013",
+      "field_path": "description",
+      "jp": "メインストーリー第1部ステップ2のミッションをすべて達成しよう",
+      "source_sha256": "2375592a7b8b267ca3af0d07a4001368ad0352081217bd65f8337f83395ae52d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_id": 10102013
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

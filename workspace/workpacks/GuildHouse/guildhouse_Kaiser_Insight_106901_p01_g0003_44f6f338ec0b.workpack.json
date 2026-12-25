@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "guildhouse_Kaiser_Insight_106901_p01_g0003_44f6f338ec0b",
+  "generation_id": "g0003",
+  "binding_sha256": "44f6f338ec0b4d17242e6fad9c690b105159219dbbd34b7449a78b72f85019e2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "GuildHouse",
+  "unit_id": 106901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "17dc44f17e30c55bbbf8656124533c29d256bcadbc22c5a157b050e4467c2cac",
+      "source_table": "room_unit_comments",
+      "record_key": "unit_id=106901, trigger=3, voice_id=2, time=0",
+      "record_group_key": "room_unit_comments|unit_id=106901, trigger=3, voice_id=2, time=0",
+      "field_path": "description",
+      "jp": "私を満足させるなんて\n大したものね…晶に\n大量生産させるわ",
+      "source_sha256": "29c73f6c60acd4e207c6dd1030bfd9a1916a4cdee31da2416d5d3b790bfb5f18",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106901,
+        "trigger": 3,
+        "voice_id": 2,
+        "time": 0,
+        "face_id": 1,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight"
+      },
+      "prior_en": "To think it could satisfy me... Impressive. I'll have Akira mass-produce it.",
+      "validation_errors": [
+        "Review ambiguous reference: Akira"
+      ],
+      "en": ""
+    }
+  ]
+}

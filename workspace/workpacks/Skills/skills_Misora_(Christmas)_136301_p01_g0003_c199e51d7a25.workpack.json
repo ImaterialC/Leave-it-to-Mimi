@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Misora_(Christmas)_136301_p01_g0003_c199e51d7a25",
+  "generation_id": "g0003",
+  "binding_sha256": "c199e51d7a2576d90f2ef9f5d5554135b93076a9f8364476ffcd2beeeb757432",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 136301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a0409cfa5c1e3f918412deef34bd6c75bbb39d2b0f385a4bd210ff57deebb87a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1363001",
+      "record_group_key": "skill_data|skill_id=1363001",
+      "field_path": "name",
+      "jp": "クラッシュ★クラッカー",
+      "source_sha256": "d9ba156973e5977f67336196c5625311e437bf640ce089b2d1391a887e360bc7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1363001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミソラ（クリスマス）",
+        "unit_name_en": "Misora (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a2e13f9d7ffde2e01c6fa852fb9844c7016ec564feee5098e0055bc5999f329",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1363001",
+      "record_group_key": "skill_data|skill_id=1363001",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップさせ、前方の敵に魔法大ダメージを与える。【イルミネーションバレット】が最大の場合、すべて消費し、さらに自分を中心とした範囲内の味方の与える魔法ダメージを小アップする。発動時既にＵＢで【イルミネーションバレット】を40個以上消費していた場合、さらに追加で前方の敵に魔法特大ダメージを与える。",
+      "source_sha256": "4da8949234f19dbdd5a37fa5913748694a6ece875522919f435adc23b8b61a9e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1363001,
+        "name": "クラッシュ★クラッカー",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソラ（クリスマス）",
+        "unit_name_en": "Misora (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "39eb673709c75031c1ad2dd5e95995f24fa228d5695b10bc12b5eda5178463cc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1363002",
+      "record_group_key": "skill_data|skill_id=1363002",
+      "field_path": "name",
+      "jp": "ゆきだる★ぺんぽこりん",
+      "source_sha256": "4648df13d4fc75d9231b4ab6991446252a327c5c2d9953279acb49fce6ff8d0b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1363002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ミソラ（クリスマス）",
+        "unit_name_en": "Misora (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04fbd00b1fb9fc754f9e87f1b39e547ab929571407b57947cd46e0d9f82d7825",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1363002",
+      "record_group_key": "skill_data|skill_id=1363002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のＨＰを小回復、魔法攻撃力を特大アップさせ、前方の敵に魔法大ダメージを与える。自分に【イルミネーションバレット】（上限10）を３個付与する。クリティカルした場合、【イルミネーションバレット】の付与数が６個になる。ＵＢで【イルミネーションバレット】を40個以上消費している場合、さらに追加で自分を中心とした範囲内の味方の魔法攻撃力を特大アップさせ、前方の敵に魔法大ダメージを与える。",
+      "source_sha256": "4bd43b4d62a34b885f4240f21188a785349edcc1c9cb470f84e77edadf1a5db9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1363002,
+        "name": "ゆきだる★ぺんぽこりん",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソラ（クリスマス）",
+        "unit_name_en": "Misora (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1cf769c53aeac98eb051b548b419ccc7cebcdbc5cfd618f7afb1f931374867d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1363003",
+      "record_group_key": "skill_data|skill_id=1363003",
+      "field_path": "name",
+      "jp": "メリー★ばっきゅん",
+      "source_sha256": "9e7a3eb02729633a4b145675425d8f6d1330641ca4cefecab8aea4ea5f48d1e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1363003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ミソラ（クリスマス）",
+        "unit_name_en": "Misora (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b28de5e01734366cd953602d0b70ed682442404d1bec44afc5a378e58c2244f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1363003",
+      "record_group_key": "skill_data|skill_id=1363003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開し、物理・魔法防御力を中アップ、ＴＰ上昇を小アップ、魔法クリティカルを特大アップさせ、自分のＴＰを小回復し、自分に【イルミネーションバレット】を４個付与する。ＵＢで【イルミネーションバレット】を40個以上消費している場合、さらに追加で【イルミネーションバレット】を６個付与し、自分のＴＰを特大回復する。",
+      "source_sha256": "966814603cd4e252856d4a09685bd2c1261dbca1276ff386978eebf82acaa262",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1363003,
+        "name": "メリー★ばっきゅん",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソラ（クリスマス）",
+        "unit_name_en": "Misora (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7cca6b7130c001bea021db0bfd121d3861c198aec86c692a6172024b29933e9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1363012",
+      "record_group_key": "skill_data|skill_id=1363012",
+      "field_path": "name",
+      "jp": "ゆきだる★ぺんぽこりん+",
+      "source_sha256": "b5de4f0587066bd10559ae78e5216d72c87aa76983f93b0822fe7c59ccd473c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1363012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ミソラ（クリスマス）",
+        "unit_name_en": "Misora (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7b825931902d30f784926df71e67ddc46548c7575bcb61cd43ba4ab5532a9761",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1363012",
+      "record_group_key": "skill_data|skill_id=1363012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のＨＰを小回復、魔法攻撃力を特大アップ、魔法クリティカルダメージを小アップさせ、前方の敵に魔法大ダメージを与える。自分に【イルミネーションバレット】（上限10）を３個付与する。クリティカルした場合、【イルミネーションバレット】の付与数が６個になる。ＵＢで【イルミネーションバレット】を40個以上消費している場合、さらに追加で自分を中心とした範囲内の味方の魔法攻撃力を特大アップ、与える魔法ダメージを小アップさせ、前方の敵に魔法大ダメージを与える。",
+      "source_sha256": "228d4137112ef791d3cf889ad27540c4e83755860c8a7113c25f91b01aa18d0a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1363012,
+        "name": "ゆきだる★ぺんぽこりん+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミソラ（クリスマス）",
+        "unit_name_en": "Misora (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5dbaf6dd58b300b6a4a79c00545ce8695ca4838ec1b6d7976f8b55437507022c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1363501",
+      "record_group_key": "skill_data|skill_id=1363501",
+      "field_path": "name",
+      "jp": "チャーミング★スカイ",
+      "source_sha256": "293240d1f8b3b274f2c42b07fe36c4fe8860d26e0ea975226a64eeca723f894c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1363501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミソラ（クリスマス）",
+        "unit_name_en": "Misora (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "126b7bab7b4cf60d42bc05e0185af25e1dd5f7dcfc46e0f1e3b096fb34647e97",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1363511",
+      "record_group_key": "skill_data|skill_id=1363511",
+      "field_path": "name",
+      "jp": "チャーミング★スカイ+",
+      "source_sha256": "4a5dd0ef97b8baf96cf08d03dff66046e0b8dcb7a31fa7bc516582a1ed8b8cc6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1363511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミソラ（クリスマス）",
+        "unit_name_en": "Misora (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

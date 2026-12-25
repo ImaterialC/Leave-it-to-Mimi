@@ -1,0 +1,238 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Iroha_(Christmas)_142001_p01_g0003_5755d91b75a6",
+  "generation_id": "g0003",
+  "binding_sha256": "5755d91b75a6f0b82caae7c2b719df73d398d69059ddfc68518c81f218d20f26",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 142001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "ce4a2631fe1a4bd8e0cf0d355e4f009ff0b218d58b5080e0d244cce210a9f6cd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1420001",
+      "record_group_key": "skill_data|skill_id=1420001",
+      "field_path": "name",
+      "jp": "イスルギ流秘剣・いろは歌【勿忘】",
+      "source_sha256": "6fef19f25faa82e552417b43ca193506981c8bf3c56fbf513ac1c07d35d7f20d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1420001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イロハ（クリスマス）",
+        "unit_name_en": "Iroha (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fcb81a5d111c3a770268d12198bb4a75e767cde66e12c7b294443300bc0987d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1420001",
+      "record_group_key": "skill_data|skill_id=1420001",
+      "field_path": "description",
+      "jp": "自分の【以呂波十柱】が１個以上の場合、自分と自分以外の最も物理攻撃力が高い味方の物理・魔法攻撃力を小アップさせる。このスキルの物理・魔法攻撃力の上昇量は、自分の【以呂波十柱】の数に応じてアップする。目の前の敵１キャラに物理特大ダメージを与える。発動時既に自分の【以呂波十柱】が168個ある場合、追加で防御力を一定値無視する物理特大ダメージを与え、【以呂波十柱】をすべて消費して、バトル終了まで自分と自分以外の最も物理攻撃力が高い味方が敵から受ける行動不能を無効化する。このスキルのダメージは物理・魔法攻撃力の値を合わせ、対象の魔法防御力が物理防御力より低い場合、魔法ダメージ扱いになる。",
+      "source_sha256": "d489b31aad197053fce2ef4d1143c43abbde0ce5269275b0e3ef988e6189eb73",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1420001,
+        "name": "イスルギ流秘剣・いろは歌【勿忘】",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "イロハ（クリスマス）",
+        "unit_name_en": "Iroha (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97bdb22956ea802f66e8cf7110cf071f223f50bf051ac1c99661f9a1f43247ee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1420002",
+      "record_group_key": "skill_data|skill_id=1420002",
+      "field_path": "name",
+      "jp": "イスルギ流剣術・白嵐",
+      "source_sha256": "b8ee30cb27126698db0919bcc2fabf7686d3b91cc6e01bcf3bbfd62c93d94ae1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1420002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "イロハ（クリスマス）",
+        "unit_name_en": "Iroha (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce716a085c2374976379abf1fe666f2ee571c243839325fa14cec384bc3376d0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1420002",
+      "record_group_key": "skill_data|skill_id=1420002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分と自分以外の最も物理攻撃力が高い味方の与える物理ダメージを小アップさせる。自分が次の状態の場合、さらに効果が発動する。【物理・魔法攻撃力アップ状態】自分と自分以外の最も物理攻撃力が高い味方の物理・魔法攻撃力を中アップ、ＴＰ上昇を小アップさせ、自分のＴＰを中回復する。このスキルのダメージは物理・魔法攻撃力の値を合わせ、対象の魔法防御力が物理防御力より低い場合、魔法ダメージ扱いになる。",
+      "source_sha256": "1cf3ad3536c24001f79a00e4e3f2492bbf0091dbe9afc399b5b30ccfcb6f69e5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1420002,
+        "name": "イスルギ流剣術・白嵐",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "イロハ（クリスマス）",
+        "unit_name_en": "Iroha (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bed21fac45245f7d00aa2370451f3a789c1cdec0ad78a47a70ef374d1fa5137f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1420003",
+      "record_group_key": "skill_data|skill_id=1420003",
+      "field_path": "name",
+      "jp": "イスルギ流・鳳仙花",
+      "source_sha256": "2069b1fead0a8ae08cd4f6658b945367a8fc92baaf12833695013466055ef2c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1420003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "イロハ（クリスマス）",
+        "unit_name_en": "Iroha (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d47ddc62c064633a532692a37bbaba975711682bc8feb0aef857e1b820e96329",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1420003",
+      "record_group_key": "skill_data|skill_id=1420003",
+      "field_path": "description",
+      "jp": "初回発動時、自分がステータスアップ効果を受けるたびに、【以呂波十柱】（上限168）が１個付与される状態になる。自分の【以呂波十柱】の数に応じて、自分の魔法攻撃力がアップする。自分と自分以外の最も物理攻撃力が高い味方の物理・魔法攻撃力と物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。発動時既に自分が次の状態の場合、さらに効果が発動する。【物理・魔法攻撃力アップ状態】自分と自分以外の最も物理攻撃力が高い味方の物理・魔法防御力を小アップさせる。",
+      "source_sha256": "6c7cd197bdfba576ba2bbc488f28f7b95613feff6a1bc5d2aa4b53ef00bf671b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1420003,
+        "name": "イスルギ流・鳳仙花",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "イロハ（クリスマス）",
+        "unit_name_en": "Iroha (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0bcca2eb7a9710f67c518c90cbebcaeb8ea0eaee57a64057ffac44fc82e4afa5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1420501",
+      "record_group_key": "skill_data|skill_id=1420501",
+      "field_path": "name",
+      "jp": "サンタのいろは",
+      "source_sha256": "a4d1d3a09526c582c54afff8f5a4dbb7fa1cc006868b953d25528027eeac5ae7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1420501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イロハ（クリスマス）",
+        "unit_name_en": "Iroha (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d0168322661cd37bc231480074be3e6314a291a6a2b7202ac502ed5a90539a11",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1420511",
+      "record_group_key": "skill_data|skill_id=1420511",
+      "field_path": "name",
+      "jp": "サンタのいろは+",
+      "source_sha256": "bae0f425c64ab7906ce2feefbd355adc3e3a8947b90be2821bc5d5000c0abfc7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1420511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "イロハ（クリスマス）",
+        "unit_name_en": "Iroha (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

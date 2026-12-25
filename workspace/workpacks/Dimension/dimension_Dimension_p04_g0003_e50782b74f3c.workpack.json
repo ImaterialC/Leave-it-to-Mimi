@@ -1,0 +1,948 @@
+{
+  "schema_version": 4,
+  "workpack_id": "dimension_Dimension_p04_g0003_e50782b74f3c",
+  "generation_id": "g0003",
+  "binding_sha256": "e50782b74f3c5d517fd6fbdf55b6ed8f2431557ab7f85153da82894324d69466",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Dimension",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a86c0ff3fba276154ebfbc93d610371b3295350370686605fabe716588fddad7",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=32005",
+      "record_group_key": "invasion_relic|32005",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、⼑⾝に鎖を\n這わせた妖⼑。主の意思に逆らい\n暴れる鎖が怨敵の守りを打ち崩し\n紫黒の凶刃が悉くを断ち斬る。",
+      "source_sha256": "e5b2ddcf41ef602a5fe2809a8d95f638d445d4e6076d223de00a3c52c7b5b5de",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 32005,
+        "name": "断壁鎖刃フラグメント"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60ea36802748acf255cee8ce71d5023ac7f05f3d16a7f5b4d63621350aac6c76",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=33001",
+      "record_group_key": "invasion_relic|33001",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、地神の力を\n宿した烈槍。大地の力を糧に放つ\n無比の一閃は、地に立つすべての\n敵に甚大なダメージを与える。",
+      "source_sha256": "714b3c9a0489e441e3d3474d1bf4c25881daa203e600916967e5973343e927da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 33001,
+        "name": "リーサルハルバード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24aa6cf3f1e9530ca06a34b1e019c1d3528e5736d062432c2d1e3534cac68d13",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=33002",
+      "record_group_key": "invasion_relic|33002",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、伝説に語ら\nれる極みの一振り。鳳凰の力を宿\nした真紅の刃は、焔の如き赫く激\n烈な一撃を与える。",
+      "source_sha256": "8ea0418b744da39bda2b195fe046a27b12bb4b647cc5536e0432cd399f553465",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 33002,
+        "name": "オオトリノカタナ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb8efd309170fa881b8242a6bbc925c45d81a9ee44a1c1cedad111644087ec6a",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=33003",
+      "record_group_key": "invasion_relic|33003",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、地核のエネ\nルギーを封じた籠手。振るう一撃\nは、世界を破壊するかの如く、通\n常攻撃を大きく強化する。",
+      "source_sha256": "be14367418f79a24e292e1c434281830e1174f41972a8fb013d3cc77800268c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 33003,
+        "name": "アースデストラクション"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe126e18e26bdd7b4430382c8f59231a53f3642d1ac51b7e0483c5aa28902249",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=33004",
+      "record_group_key": "invasion_relic|33004",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、咎⼈を裁き\nし聖⼸。この弓に選ばれし装備者\nは神⾵の加護を得て、対象に慈悲\nを与えず一瞬で急所を射貫く。",
+      "source_sha256": "e625a6df1ad526ffa98a9f3946fe10eadd0c411fb39eb21c32184a6de9954455",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 33004,
+        "name": "ジャッジメントアロー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91fb31c0d0078f1d679b5c6b05f721a53fce66136672a10938824cbbeb78e80b",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=33005",
+      "record_group_key": "invasion_relic|33005",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、金色の⼤戦\n斧。刈り取った獲物の魂を糧に、\nその絢爛なる刃は燦燦と輝きを増\nしてゆく。",
+      "source_sha256": "d3d99c0e62454997a39b73da31b3789a93c7cffe5ebc144c6e53d1b0393966b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 33005,
+        "name": "ザ・ハーヴェスト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4bc1d0a62e90e2d9271122dc809df0afc4d57e1bb5e0452eb0d0028c571f9a9a",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=34001",
+      "record_group_key": "invasion_relic|34001",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、炎天の魔力\nを封じた耳飾り。潜在能力を究極\nまで呼び覚まし、強化の力を大幅\nに上昇させる。",
+      "source_sha256": "66fb4197bf9c1c18641da08f73a3b7e3fd058f1ce85990f5fbc5e7c4d3783d39",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 34001,
+        "name": "極醒のアミュレット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0fb2404908355e61b9495e21271b3108fed689dcc7c1cd502a50fee3ba042bb8",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=34002",
+      "record_group_key": "invasion_relic|34002",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、⽩⾦の鎧。\n⽩⻯の鱗を繋ぎ合わせた外装が盟\n友の力を集結させる効果を持ち強\n力無比な一撃を可能にする。",
+      "source_sha256": "99243a9f648e2b4e7a5ed41d17abe7801525ed373ef4f267789d193a45732c09",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 34002,
+        "name": "断刃拒絶のアルギュロス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd926487a6f3fd951df1a72f31814acd62205400fd5ccd26287fe0f1ffeca0d1",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=34003",
+      "record_group_key": "invasion_relic|34003",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、栄華の象徴\nとして仕立てられたドレス。深紅\nに咲き乱れる花の加護は、装備者\nの絶魔の⼒を攻撃⼒へ変換する。",
+      "source_sha256": "6ef93b598ae32d95bb2df3b3c4ee4143853d84b2d7665044957a39e2d68cf923",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 34003,
+        "name": "緋華栄華のグラナート"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d880cd727db6ad627690121ed5c4531dfbb73089f2e8ecde67188ad65d4aeeb2",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=34004",
+      "record_group_key": "invasion_relic|34004",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、光⿓の⼒を\n授かりし⼤剣。その⼀振りはかつ\nての栄光の羽ばたきを想起させ、\n極限の覇気を世界に放つ。",
+      "source_sha256": "3e41cb4c3efcc0a8daedbebfd7fde6120ad3f708f1c5864c9542d0da6d85fb4e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 34004,
+        "name": "覇光帝龍のグローリア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51ba6de893fbb87586dd798956da40b88df574c5af3aed99b9ce97e53b0ee7b2",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=34004",
+      "record_group_key": "invasion_relic|34004",
+      "field_path": "effect_description",
+      "jp": "物理/魔法攻撃力＋30％",
+      "source_sha256": "0dd8610886638124741c53de414a7ee1a278ceb2894e67b2c15b4991821e1a26",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 34004,
+        "name": "覇光帝龍のグローリア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "886f99c1f707695f168f22121839d4e3532a06f1bb7689fb7936b9f1dc082408",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=34005",
+      "record_group_key": "invasion_relic|34005",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、東の国に伝\nわりし聖鎧。玉の様に透き通る輝\nきを放つ鎧は、装備者に華の加護\nを授け、守護の力を高める。",
+      "source_sha256": "7f696f2f057e384a584cfac569ae735b47f3b8fefb298cf341f40705dd96f1f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 34005,
+        "name": "華舞玲瓏のハルナデシコ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f18b7bcc82fc227b1187ccb4f36b7e18038a15cd321337532097d3e6ce9eea1a",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=35001",
+      "record_group_key": "invasion_relic|35001",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、妖精の輝き\nを封じた杖。宝⽟から無限の⽣命\n⼒が溢れ出し、増幅された快癒の\n⼒であらゆる苦しみを取り除く。",
+      "source_sha256": "98c2bdf8ce75c138261a40f7a3753d049d86336cc76449bdfd38cb8fbc2e3c56",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 35001,
+        "name": "妖精霊杖・癒光"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66bbdc1a5612fdfe30eaac5d04fa4b54803ddf08d2f432a746381cec2f9106b5",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=35002",
+      "record_group_key": "invasion_relic|35002",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、翠緑に彩ら\nれた指輪。装備者に、かつて豊穣\nに溢れた楽園の光景を想起させ、\n際限なき⽣命⼒を与える。",
+      "source_sha256": "49fe6ca2d2a27da7820be313ad09f310697d2a801bedbd452ed8f20e17475bb2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 35002,
+        "name": "泉湧命環・豊穣"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e19be66c39592bb44d05f9e5975d6da6c1693968199851d1930b28eee2ec2911",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=35003",
+      "record_group_key": "invasion_relic|35003",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、白金の輝き\nを放つ鎧。顕現する翅は、意思を\n持つかのよう、装備者に呼応して\n物理攻撃を断つ障壁を展開する。",
+      "source_sha256": "4d4f5ae14b3e973a03bfc4b2695fc963746c66b2b4b0097de55e4db6d0ed1ac2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 35003,
+        "name": "白光輝鎧・断壁"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68449238f5bbb447ecafdb25406b159f4a705b79f27c98ff8d12e103d60878d6",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=35004",
+      "record_group_key": "invasion_relic|35004",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、幽庵の煌き\nを宿す鎧。顕現する翅は、意思を\n持つかのよう、装備者に呼応して\n魔法攻撃を絶つ障壁を展開する。",
+      "source_sha256": "73a09100d001b93cf898d5a4b34ad242668c4999b90a2e7808e2d410f7978148",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 35004,
+        "name": "幽玄煌装・絶魔"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57302bf7d527881ab2ba8e5db2b5dac51cfee3ef284b4cd21e7a4e45ca265fdd",
+      "source_table": "invasion_relic",
+      "record_key": "relic_id=35005",
+      "record_group_key": "invasion_relic|35005",
+      "field_path": "description",
+      "jp": "不思議な効果を持つ、翠宝玉をあ\nしらった腕輪。常に滾々とマナが\n湧き出し、生命力を湛え続ける。",
+      "source_sha256": "81461f2af194574bf585908e3a6e187655ef1c7375e5aec01177f5b0eb661a47",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relic_id": 35005,
+        "name": "輪廻ノ翡翠珠輪"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "504d66a1ce6fdadec5c68bfdc7b553e992cb26d2079767112d2cdc2b8301695f",
+      "source_table": "invasion_quest_data",
+      "record_key": "quest_id=100111",
+      "record_group_key": "invasion_quest_data|100111",
+      "field_path": "quest_name",
+      "jp": "１戦目",
+      "source_sha256": "b26fbd64382de56785a5dba53bd3aaf9dd4513c2b5b4d6eb94c9bb95080668ee",
+      "linked_entry_count": 33,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 100111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04f5232b426596e6c62338991cebda8e5d8b942d55472d1b6e27e9d1f6305885",
+      "source_table": "invasion_quest_data",
+      "record_key": "quest_id=100112",
+      "record_group_key": "invasion_quest_data|100112",
+      "field_path": "quest_name",
+      "jp": "２戦目",
+      "source_sha256": "1db8645e73d6ba434ac82adf8fe31daa7c781be100285115124d751ae192a0cb",
+      "linked_entry_count": 33,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 100112
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b2351090c6950dbde3db14cd82da0694492b833082e61864a90b3cb461f1277",
+      "source_table": "invasion_quest_data",
+      "record_key": "quest_id=100113",
+      "record_group_key": "invasion_quest_data|100113",
+      "field_path": "quest_name",
+      "jp": "３戦目",
+      "source_sha256": "912c5f4b3491aec8e0707e8122ebc516b4381f7a14fcd46a6614111e1299040c",
+      "linked_entry_count": 33,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 100113
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c0b857771b84f6374794f0d19637d4cd941bf2b60218819a61039bd7ec84dfb",
+      "source_table": "invasion_quest_data",
+      "record_key": "quest_id=100114",
+      "record_group_key": "invasion_quest_data|100114",
+      "field_path": "quest_name",
+      "jp": "４戦目",
+      "source_sha256": "278324927ebc5ff78adb076b63ccf7c07f552f986a6fcd65e00a467916513500",
+      "linked_entry_count": 33,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 100114
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3337c4b5a626c568f3b5081ba8e315ac0240233e9d8cde7d361a36bfc5946cef",
+      "source_table": "invasion_quest_data",
+      "record_key": "quest_id=100115",
+      "record_group_key": "invasion_quest_data|100115",
+      "field_path": "quest_name",
+      "jp": "５戦目",
+      "source_sha256": "48254536528de901c02a3c346c19c1ec46f8cf1dc7eca49965e89b601ec8fdb3",
+      "linked_entry_count": 33,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 100115
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9111b8ceefaacc5ea4629aee43d57b917d551e7e287dbc3619233a8fff0527da",
+      "source_table": "hunt_quest_data",
+      "record_key": "quest_id=4100101",
+      "record_group_key": "hunt_quest_data|4100101",
+      "field_path": "quest_name",
+      "jp": "ステージ1",
+      "source_sha256": "fd309243e52aea653b37d2ac2517806bf2e1f8c1a1ba8272db30402218099838",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 4100101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03e366064ea6bb36d57c9e2d2626fa4404fc729ad1a06da2438238f9f329a269",
+      "source_table": "hunt_quest_data",
+      "record_key": "quest_id=4100102",
+      "record_group_key": "hunt_quest_data|4100102",
+      "field_path": "quest_name",
+      "jp": "ステージ2",
+      "source_sha256": "b311ff895610cc3fa3458721eb13fcc27ebb23b8eaa11d1cf20057beef753bd3",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 4100102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e657c1a01ac0d5d35b60f5f796b856eb1485e2895d468a3d743c452b975c1e5a",
+      "source_table": "hunt_quest_data",
+      "record_key": "quest_id=4100103",
+      "record_group_key": "hunt_quest_data|4100103",
+      "field_path": "quest_name",
+      "jp": "ステージ3",
+      "source_sha256": "cac3435f34c9529fc207f687223e34908da3afc464a61d7333967ce8a517e2a1",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 4100103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e03e2e07e5e6f938c410ab95c81b9c832e6cc4ce61d014df441ad6945919966c",
+      "source_table": "hunt_quest_data",
+      "record_key": "quest_id=4100104",
+      "record_group_key": "hunt_quest_data|4100104",
+      "field_path": "quest_name",
+      "jp": "ステージ4",
+      "source_sha256": "be869c9fdb56b7c37dac21b4f109612cf77cfa22aac2c435a9160598408e1668",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 4100104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aeb047e00e41b3fe1182cacc56bdcb818e8e8ed988d22776974a0450e01fcdda",
+      "source_table": "hunt_quest_data",
+      "record_key": "quest_id=4100105",
+      "record_group_key": "hunt_quest_data|4100105",
+      "field_path": "quest_name",
+      "jp": "ステージ5",
+      "source_sha256": "1a344c4890fb109a75f2f71688f26ddb5cdc9e5e76ef85402e1613b690ea9bdd",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 4100105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f858002fe3f1b9643520c47a819a3eaf123ebfe53550f6f2fe9ce06117c5244",
+      "source_table": "hunt_quest_data",
+      "record_key": "quest_id=4100106",
+      "record_group_key": "hunt_quest_data|4100106",
+      "field_path": "quest_name",
+      "jp": "ステージ6",
+      "source_sha256": "b5ced0760f0e1682d1c1cbae8b38943643f6f99f0eb695eae7aeeccc7ba8dc85",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 4100106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae94bb3bd876177aa1f0b940130b8c6292713a6933694adcf59fdb3c7ad0bba2",
+      "source_table": "hunt_quest_data",
+      "record_key": "quest_id=4100107",
+      "record_group_key": "hunt_quest_data|4100107",
+      "field_path": "quest_name",
+      "jp": "ステージ7",
+      "source_sha256": "e1214d5aa2d73d0ccddd0b2f01fd2ec8994a9394dedf3c5d957e7e4ded85997b",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 4100107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d0d3e33b4f8ce7536dc960b4f4b7412b2d7a00956db388c3c0179742d72c91c4",
+      "source_table": "hunt_quest_data",
+      "record_key": "quest_id=4100108",
+      "record_group_key": "hunt_quest_data|4100108",
+      "field_path": "quest_name",
+      "jp": "ステージ8",
+      "source_sha256": "076b40566c41ce3973e63483461516df796750e4d1eed1bd8d4e1fabb3d2734f",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 4100108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a0a3a3029e98bca173968fb35234cb298474be67c45ad4f472207ab0dff1d9f7",
+      "source_table": "hunt_quest_data",
+      "record_key": "quest_id=4100109",
+      "record_group_key": "hunt_quest_data|4100109",
+      "field_path": "quest_name",
+      "jp": "ステージ9",
+      "source_sha256": "2157f30e25109334ae5125695f3bec64703a9ad39697811392ed84e7ee309ce7",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 4100109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f7b59667ee736f2d46fda361a1fccdd46eed1b8f2f75551b29357dc60ff6ce3",
+      "source_table": "hunt_quest_data",
+      "record_key": "quest_id=4100110",
+      "record_group_key": "hunt_quest_data|4100110",
+      "field_path": "quest_name",
+      "jp": "ステージ10",
+      "source_sha256": "7d0018e0d38c6e3b56213719659bc1d52040e587a8e1932d38923bcc3c941af2",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 4100110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "976423ec251e4c2b9a5877a9f27b1d841b3fe80e5cca0d2907ccda65fce29fb2",
+      "source_table": "hunt_battle_effect",
+      "record_key": "id=10010306",
+      "record_group_key": "hunt_battle_effect|10010306",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラのＴＰ上昇を小ダウンさせる。",
+      "source_sha256": "bde4d04a60c476768aa5af38920d059bb587ba6d796dc9c33420f7cdd486f264",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10010306,
+        "effect_name": "ＴＰ上昇ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15638b28c1bd8f525fb9577eac96739b7ad3ac8041b32823cd15d55bd3c99607",
+      "source_table": "hunt_battle_effect",
+      "record_key": "id=10011006",
+      "record_group_key": "hunt_battle_effect|10011006",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラのＴＰ上昇を中ダウンさせる。",
+      "source_sha256": "3124d95dfd91304c3cd0e4f9b6df5885bd36620824e8fc86a990d6c7f2b21504",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10011006,
+        "effect_name": "ＴＰ上昇ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fb84163e6bbf1c17064cc0d6539c1ba7ae7a2d092b6d38c77c393bd43fd82cb",
+      "source_table": "hunt_battle_effect",
+      "record_key": "id=10030805",
+      "record_group_key": "hunt_battle_effect|10030805",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターがＴＰダウン\n75％カット状態になる。",
+      "source_sha256": "1e4d81bdb60cc932c109eb40d6e48dd795e06d90c6b4cffc6176dc2d7cd87050",
+      "linked_entry_count": 23,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10030805,
+        "effect_name": "ＴＰダウンカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d7ce70a5ecd6a0c6d5e423839be33c9bbcf816ae2107ecf9466ad33e3537836",
+      "source_table": "hunt_battle_effect",
+      "record_key": "id=10030905",
+      "record_group_key": "hunt_battle_effect|10030905",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターがＴＰダウン\n25％カット状態になる。",
+      "source_sha256": "cf7a807054ab8e3704362d53fbe1e06470493d49a83bde165b1962f4a42a82a8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10030905,
+        "effect_name": "ＴＰダウンカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3965e252f4b810d485632321fe828e7ec88c23a1649ff515c795a161d729be47",
+      "source_table": "hunt_battle_effect",
+      "record_key": "id=10040806",
+      "record_group_key": "hunt_battle_effect|10040806",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラのＴＰ上昇をダウンさせる。",
+      "source_sha256": "33274760b761f1f8221e479288ec09e56655930471e8b5f0ebb7265965fc9865",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10040806,
+        "effect_name": "ＴＰ上昇ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63fd76238ee0d84a65604c07dbb7f3af0745415711f659c10ec182cd2edd4c0a",
+      "source_table": "zodiac_banner",
+      "record_key": "banner_id=14001001",
+      "record_group_key": "zodiac_banner|14001001",
+      "field_path": "button_text",
+      "jp": "期間限定ミッション：09/30～12/31",
+      "source_sha256": "82a71c5f6c0c3ac199f34534fc829b36ce4938b60d8b972a45bf740e1138520f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "banner_id": 14001001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eebe91f5e27242ffa9f214943439bef59577bdd58af31b23e292cfbd4ceb88ae",
+      "source_table": "zodiac_quest",
+      "record_key": "quest_id=14011201",
+      "record_group_key": "zodiac_quest|14011201",
+      "field_path": "quest_name",
+      "jp": "ボスバトル（N）",
+      "source_sha256": "53db26433d54d1e7de14a9ebb25b32c6f9bfb6e41e1221246d3e57329e3953f9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 14011201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f229cce498a71021259c3189c2f66a2afef35724f477e11f4c65e8acfc71a4dc",
+      "source_table": "zodiac_quest",
+      "record_key": "quest_id=14012201",
+      "record_group_key": "zodiac_quest|14012201",
+      "field_path": "quest_name",
+      "jp": "ボスバトル（H）",
+      "source_sha256": "14c76859f1f9dd71e651be78c5533c0a9c2f83d5379b6c3f3ab548e243c7f7c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 14012201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da0acdbc1614c65a2b7d46fe8f76f2f80be68991348a0c651815a8f6a080b7c5",
+      "source_table": "zodiac_quest",
+      "record_key": "quest_id=14013201",
+      "record_group_key": "zodiac_quest|14013201",
+      "field_path": "quest_name",
+      "jp": "ボスバトル（VH）",
+      "source_sha256": "e7af4efd7af8112d82e69ad80ab1f12ac722dd86734ac9c88b8a6cd6553da041",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 14013201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dfe1ea0453bc781574ef2531f3cf0defe154a96e847ce95542cf631302822b46",
+      "source_table": "zodiac_quest",
+      "record_key": "quest_id=14014301",
+      "record_group_key": "zodiac_quest|14014301",
+      "field_path": "quest_name",
+      "jp": "ボスバトル（HELL-1）",
+      "source_sha256": "f2cecdebe7430d34bdc4e7b78cc2ca0572076beb73bb22cbcd7676240b24d11e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 14014301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e1d6c81d06331f6186ddd287945459768d9730e0fbbbe316b9562cc28da05c03",
+      "source_table": "zodiac_quest",
+      "record_key": "quest_id=14014302",
+      "record_group_key": "zodiac_quest|14014302",
+      "field_path": "quest_name",
+      "jp": "ボスバトル（HELL-2）",
+      "source_sha256": "684cde443184180e567bbdf5f8b7519850497c1013a783380599ad3496d600be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 14014302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "371e52f1c22f9b969541175d98663826dcaabc4cf52e97d79efd47bddcb93a63",
+      "source_table": "zodiac_quest",
+      "record_key": "quest_id=14014303",
+      "record_group_key": "zodiac_quest|14014303",
+      "field_path": "quest_name",
+      "jp": "ボスバトル（HELL-3）",
+      "source_sha256": "2dba41af4dcad9fa609051c00308bbdef0b00942d5a74db9476efb6bae7f7cc0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 14014303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "746160b0afa9e553521ed28762453c81693507cd0ea30b5fdcf5a5bcece93fff",
+      "source_table": "mirage_floor_quest_display",
+      "record_key": "quest_id=75000001",
+      "record_group_key": "mirage_floor_quest_display|75000001",
+      "field_path": "quest_name",
+      "jp": "記憶領域1層",
+      "source_sha256": "8aee590a4cfa42d2942d6747c9a79ee05b37f25ca65ea94594fd36569753ee3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 75000001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8118a44cb1bbb9b2443356a8c7561c3d44e6b636980618762b87ff12894784f9",
+      "source_table": "mirage_floor_quest_display",
+      "record_key": "quest_id=75000002",
+      "record_group_key": "mirage_floor_quest_display|75000002",
+      "field_path": "quest_name",
+      "jp": "記憶領域2層",
+      "source_sha256": "a1c185c7bcb5dde4cc50719535ee8ceb5c87f8b4ae3fdb472d2e04d336b973fd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 75000002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff1172ce94ae3d6f96bae5d795840254039eb5dc8df4fdfc7ad5dfa9e05433ce",
+      "source_table": "mirage_floor_quest_display",
+      "record_key": "quest_id=75000003",
+      "record_group_key": "mirage_floor_quest_display|75000003",
+      "field_path": "quest_name",
+      "jp": "記憶領域3層",
+      "source_sha256": "cb092a0e3987f9288860d647b327cc484ec31daa5aeee685d7c83b7383bcd0af",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 75000003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c08592e97183a9648ae2551c872a13fb24a197f46405b1cbede70870e32eae0",
+      "source_table": "mirage_floor_quest_display",
+      "record_key": "quest_id=75000004",
+      "record_group_key": "mirage_floor_quest_display|75000004",
+      "field_path": "quest_name",
+      "jp": "記憶領域4層",
+      "source_sha256": "d8435cf0d8dc686bd4e7215fc0f8382e70b20ee3a630ec8746a7c776070850a5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 75000004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d7396c778eb7d7cd45d05be552e2fd29d34c5309c6352c2267976dde1af665a",
+      "source_table": "mirage_floor_quest_display",
+      "record_key": "quest_id=75000005",
+      "record_group_key": "mirage_floor_quest_display|75000005",
+      "field_path": "quest_name",
+      "jp": "記憶領域5層",
+      "source_sha256": "3e2657b4bc9dca862ffa79bda813b92b717d09c30b5231c059802b1dd239b743",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 75000005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05339a829ad91bb58e30cedd58d1351d990940afe4fda07c00555726f7fab3d7",
+      "source_table": "mirage_floor_quest_display",
+      "record_key": "quest_id=75000006",
+      "record_group_key": "mirage_floor_quest_display|75000006",
+      "field_path": "quest_name",
+      "jp": "記憶領域6層",
+      "source_sha256": "e19bb13a275086c9538c4a738928dd224d828290c502d0fb3d718116a4010a0b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 75000006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

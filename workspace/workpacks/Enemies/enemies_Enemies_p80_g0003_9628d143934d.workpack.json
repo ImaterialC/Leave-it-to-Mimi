@@ -1,0 +1,872 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p80_g0003_9628d143934d",
+  "generation_id": "g0003",
+  "binding_sha256": "9628d143934ddc962243266994f385b47d569edf3018ca636bacf528aebc8534",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "4c43390b0cefa63d1621f575abb270960d1bfd93dfe610d2254f1b2b9a7c435d",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401811703",
+      "record_group_key": "enemy_m_parts|401811703",
+      "field_path": "name",
+      "jp": "トレントキャッスル 3段階目 シングルモード",
+      "source_sha256": "8a178f39cfb9fa128f2d2fabc99cd5d10151a960ce5022606c0cf05133c4a8a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401811703
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16af29c95ce1ea2b41aa02a0445245e64b68ae266f9d2c10d74a1fc7c3118bfe",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401904106",
+      "record_group_key": "enemy_parameter|401904106",
+      "field_path": "name_jp",
+      "jp": "レイスコレクター",
+      "source_sha256": "f6c99e66416b81ae2c6699b18b0dc06d40500ba2e67943741cd21ff7197943da",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401904106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48691e2d03bf738f70b0f26b7287f86eb61b901fe349c2a97705b586a0ad626a",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=401904401",
+      "record_group_key": "enemy_comment_override|401904401",
+      "field_path": "comment",
+      "jp": "【魔法】武具に取り憑き、手足のように操る魔物。\n堅牢な装甲と巨大な魔剣で冒険者を苦しめる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・前から敵１体にスタン（必中）\n・自身に魔法攻撃力アップ\n・自身に物理防御力アップ\n【スキル１】\n・前から敵１体に魔法ダメージ\n・前から敵１体にスタン（必中）\n・前から敵１体にＨＰ回復量ダウン（必中）",
+      "source_sha256": "7b02bcc33b075a7544f122203b8bbc071370c889431df75d811efe756e154303",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401904401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13f09e9a6ef02f00916f501540017efa4a6548c9abcfba8ff51b3fe42e4ef25f",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=401904406",
+      "record_group_key": "enemy_comment_override|401904406",
+      "field_path": "comment",
+      "jp": "【魔法】棄てられたモノの怨念より生まれた悪霊。\n怨む者の心臓を狙い定め、呪いの釘を打ち込む。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・敵全体にＨＰ回復量ダウン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に呪い（必中）\n・敵全体に束縛（必中）\n・最もＨＰ割合が低い敵のＨＰ割合が低いほど：\n　束縛時間アップ\n【スキル２】\n・物理か魔法攻撃力が最も高い敵１体に魔法ダ\n　メージ\n・物理か魔法攻撃力が最も高い敵１体に物理／\n　魔法与ダメージダウン、呪詛（必中）",
+      "source_sha256": "1987799e45c84b7179779c45ca2364c2ec0c6e3e710f0d49de293d28831587ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401904406
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0900250b013718bafaaabe7c84c18979d504baa120d9403d81a63ba4a2e647e1",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=401905401",
+      "record_group_key": "enemy_comment_override|401905401",
+      "field_path": "comment",
+      "jp": "【魔法】魔力を蓄え雷撃として放電する怪鳥。\n雷雲と共に顕現し、天災の如き雷で敵を葬り去る。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・前から敵１体に麻痺（必中）\n・自身に魔法攻撃力アップ\n・自身に魔法防御力アップ\n【スキル１】\n・前から敵１体に魔法ダメージ\n・前から敵１体に麻痺（必中）\n・前から敵１体にＨＰ回復量ダウン（必中）",
+      "source_sha256": "b36df42baf650354f2e3b4c294e7c04dc35691999c749abc3a3c549ec17a0ed1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401905401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9790a289973990eddab01e77e9e8b0a13cc0374bec3a50ba6fb3c0d8da41fd0e",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401906103",
+      "record_group_key": "enemy_m_parts|401906103",
+      "field_path": "name",
+      "jp": "カースドメイル・ロクス（複部位） 1段階目",
+      "source_sha256": "9e87ed7fcda28b5695c4bd4a45a93e2ded751a8e76cfee82d281c77ff1a94d3f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401906103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51021c043aba3f4ac956e00927d1a87f64809c189866c8f7e3948e36801fba37",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401906107",
+      "record_group_key": "enemy_parameter|401906107",
+      "field_path": "name_jp",
+      "jp": "ゴブリンソーサラー",
+      "source_sha256": "391d5bf24daa0649554d0340ada28f5e15e650cf6d4d97b9cf3c5c84aad21df5",
+      "linked_entry_count": 23,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401906107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b554669eb48192e04974efad097e35b19268675163cd36a41a2bf5a79342f1ec",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401906203",
+      "record_group_key": "enemy_m_parts|401906203",
+      "field_path": "name",
+      "jp": "カースドメイル・ロクス（複部位） 2段階目",
+      "source_sha256": "47ec6ea007572eb3d4d3e8a234d847b0a3ea3d5b5cba7226ddaae4d9bc95bc98",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401906203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2650f5e2346f4ee6b7aeb6d6ce3e463d6c17bd4b10c9dba927cc9d7cac7bf25a",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401906303",
+      "record_group_key": "enemy_m_parts|401906303",
+      "field_path": "name",
+      "jp": "カースドメイル・ロクス（複部位） 3段階目",
+      "source_sha256": "813e438dbbd4ed1966fdd024be02034434d3ece4316feb5b949d17c97c241568",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401906303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "295510822f6f03c29aab29db9bfa0a723c25a557e4cc3eefee101583f615cab1",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=401906403",
+      "record_group_key": "enemy_comment_override|401906403",
+      "field_path": "comment",
+      "jp": "【物理】尽き果てぬ動力で、命令を遂行する魔鎧。\n剛毅たる双肩は、領域を侵す者を拒み圧砕する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・自身にＴＰダウン上限\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・前から１番目の敵に物理ダメージ\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲にスタン（必中）\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ",
+      "source_sha256": "694c91b5fbb159c4c5566b63128034c7deb6245c65f72a264e7604ccefdcbddf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401906403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d8f85a66a08638eb90e7a8bea3661ad0ad29cb92bd29a726c6748ada1621d319",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401906403",
+      "record_group_key": "enemy_m_parts|401906403",
+      "field_path": "name",
+      "jp": "カースドメイル・ロクス（複部位） 4段階目",
+      "source_sha256": "9a600b4fc6a2f3c127c133ca12c9228efa4dee7af599b652e81ab9d0053d914d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401906403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94adcd917fab8892073a919948ad148f7e6f4206c5de1a032f2d356d49a710bf",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=401906407",
+      "record_group_key": "enemy_comment_override|401906407",
+      "field_path": "comment",
+      "jp": "【魔法】秘術を用いて支配を目論む小鬼学者。\n禁忌の劇毒を創出し、全ての自由を強奪する。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウンカット\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ\n・敵の数が少ないほど：ダメージアップ\n【スキル１】\n・敵全体に魔法ダメージ\n・物理攻撃をする敵全体に物攻ダウン（必中）\n・敵の数が少ないほど：ダウン量上昇\n・魔法攻撃をする敵全体に魔攻ダウン（必中）\n・敵の数が少ないほど：ダウン量上昇\n【スキル２】\n・前から敵２体に魔法ダメージ\n・前から敵２体に行動速度ダウン・猛毒（必中）",
+      "source_sha256": "7e3cf16b84d3001e6e2231fb7fd1aa669b56fc2a0ae74efe8eed054ee21e2a9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401906407
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0281317814c0cd27cacc7481ab5674d22a93207c1dabf8049be5fbd6da02a808",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401906503",
+      "record_group_key": "enemy_m_parts|401906503",
+      "field_path": "name",
+      "jp": "カースドメイル・ロクス（複部位） 1段階目 シングルモード",
+      "source_sha256": "e7fcfafc6509cad5979840221b5a452a9d10083473517f0ba7a0a4b304977e96",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401906503
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb1e7abfc22393a66a2cecaf7ef6fb0aa1e29e5b83498ad52682f4c3aa0db781",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401906603",
+      "record_group_key": "enemy_m_parts|401906603",
+      "field_path": "name",
+      "jp": "カースドメイル・ロクス（複部位） 2段階目 シングルモード",
+      "source_sha256": "32cdb66c07b0b4b0d54164fd12472ce03fa2f0b79ea74a68d1955ab023fa67e5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401906603
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3d3ed5c922ad1ad53c4d4f162870071f963f0312b48ca55fbbc703a7848dda0",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401906703",
+      "record_group_key": "enemy_m_parts|401906703",
+      "field_path": "name",
+      "jp": "カースドメイル・ロクス（複部位） 3段階目 シングルモード",
+      "source_sha256": "b24abcbab8d4dc41e1945ae29167d746c9aee27a7d5c51a15207a41aa6317650",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401906703
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c93094684f6bed562ae54046af150b0ddcfc37ab69706d29138420b1e546ff1",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401908102",
+      "record_group_key": "enemy_parameter|401908102",
+      "field_path": "name_jp",
+      "jp": "ミストシーカー",
+      "source_sha256": "62f38a0ddfbb6f7ae15632de6e228268e9dad5a1b765c4491a8e4baf04e4bba4",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401908102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6396e57c9724a8a3cfb68f262cb4cd9344bd2e94529d528abacb21d4350a9068",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401908103",
+      "record_group_key": "enemy_parameter|401908103",
+      "field_path": "name_jp",
+      "jp": "バイオドーザー",
+      "source_sha256": "c5ae2d1d19c5f3002d84aac23a641c25cd2fe01f378890f302533ef3c628f078",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401908103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4725021837f7d95f5e97da818d2ce67ecf9da1bec4d1875e80a0987b5a3950f4",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=401908402",
+      "record_group_key": "enemy_comment_override|401908402",
+      "field_path": "comment",
+      "jp": "【魔法】魔力を帯びた霧が実体化した魔物。\n怨嗟を振りまいては、冒険者の生気を徐々に蝕む。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン上限\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に最大ＨＰダウン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・敵全体にＴＰダウン（必中）\n・自身の魔法攻撃力が高いほど：ダウン量上昇",
+      "source_sha256": "0e611d455c1f967a9e3e01472b6a7f8a05a7d97eed4a33e18f839dcd69da1b53",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401908402
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "553c7ddbda8eae34139cbf711a2ba3c4cb10c207cae38b212b0b0b4ca5ecb275",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=401908403",
+      "record_group_key": "enemy_comment_override|401908403",
+      "field_path": "comment",
+      "jp": "【物理】薬品の力で際限なく強化される錬成生物。\n注入液は繊細で、高温や不純物に狂わされやすい。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＴＰ上昇ダウン\n・敵全体にＨＰ吸収ダウン\n・自身への継続ダメージ量アップ\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体にスタン（必中）\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に物理防御力ダウン（必中）\n・自身が継続ダメージ状態：ダウン量減少\n・自身にＴＰ回復\n・自身が継続ダメージ状態：ＴＰ回復量ダウン\n・自身に物理／魔法防御力アップ",
+      "source_sha256": "bcc9dc6128e7a7bbe6b6351c824288669423455f257101577ae5fa9445cea973",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401908403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f71fb97f4408e26a644a42fde5fc052a10ad99efb0d17b15675a262b4b5e4a8",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401910102",
+      "record_group_key": "enemy_parameter|401910102",
+      "field_path": "name_jp",
+      "jp": "ターボファング",
+      "source_sha256": "1f84e0bbcc09f0e7679639b5be16a87e71df886b228649c741daf627bc9e48a7",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401910102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bedf986bf7eabed9afbf51f28b582dcd6f808ccaded71c0149433bfe4b7af4fc",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401910104",
+      "record_group_key": "enemy_m_parts|401910104",
+      "field_path": "name",
+      "jp": "アーク・デアム 1段階目",
+      "source_sha256": "49db136ab201606c939b87442452b383bb8ad31dc084ecc2fb634b2d36244d69",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401910104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b762eb4da82b70aa42219512e05c879a43587020bb5f4214d606d53e03fe968",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401910104",
+      "record_group_key": "enemy_parameter|401910104",
+      "field_path": "name_jp",
+      "jp": "アーク・デアム",
+      "source_sha256": "b39ccd43604aaab7974c948237492d0dc66ce7e36e1ced5c244b969f21affacd",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401910104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "283d81be4274c2754962c02535dd093e51bba8fde2d16f638351095fe2e6db03",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401910105",
+      "record_group_key": "enemy_parameter|401910105",
+      "field_path": "name_jp",
+      "jp": "アーク・デアムA",
+      "source_sha256": "02f2900bbe80bbac38dc35316bd13b882f95ebe7f3764cc831ed044573f9977c",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401910105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9cf4fa8ba0efd52b42d5014810c2b9cca65e3d7a69b410c999216f96d3e02d28",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401910106",
+      "record_group_key": "enemy_parameter|401910106",
+      "field_path": "name_jp",
+      "jp": "アーク・デアムB",
+      "source_sha256": "a59efe2f23fbfb52a781edc52ac44ce7226969f1ab5d62e0fd48b1d384477250",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401910106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dfae7c0bc769df27093c256d18d3184513c55b7b961992f0d72a9d53b00f4dcd",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401910107",
+      "record_group_key": "enemy_parameter|401910107",
+      "field_path": "name_jp",
+      "jp": "アーク・デアムC",
+      "source_sha256": "359719241d1bdde1b728f695860811c092f3667afb6c608af7ecec4a3c69c9a5",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401910107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b55b4cadcb968f183dd107367aba2db0cb32ef29f00fec018002b57db2a8ff7",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401910204",
+      "record_group_key": "enemy_m_parts|401910204",
+      "field_path": "name",
+      "jp": "アーク・デアム 2段階目",
+      "source_sha256": "51ba74b0c42218147a70d2276dc0a0afb1caa6ccb7fe8029979c494b8a661fc1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401910204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95822639726d84e7b45c8beb5273fd3b3701b874cab1fe0233380d23916526be",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401910304",
+      "record_group_key": "enemy_m_parts|401910304",
+      "field_path": "name",
+      "jp": "アーク・デアム 3段階目",
+      "source_sha256": "2a496ae459754766fcd9d5d739c7a970ec75e3ce9212e43ee99c2577af154b48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401910304
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b44fb22687ae0cf7c5378dc32ad7acdbb738371c77e66de4e4da443383c0be3c",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401910404",
+      "record_group_key": "enemy_m_parts|401910404",
+      "field_path": "name",
+      "jp": "アーク・デアム 4段階目",
+      "source_sha256": "465c0fd6819e378afc35eb51e64bcf46e3fd96766b027498bea6c11540251440",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401910404
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ac1064e09c8041ef1dfe37aa1e02586e2766121f5298f7431127c243e99069c",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401910504",
+      "record_group_key": "enemy_m_parts|401910504",
+      "field_path": "name",
+      "jp": "アーク・デアム 1段階目 シングルモード",
+      "source_sha256": "d2dccddf14c1557f401f67e2c018035535994a72da723da54790890e37ab8f93",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401910504
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e824b7386544350ee25d707ecb9b88ea31fed85af55a982d7146faf16569aee7",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401910604",
+      "record_group_key": "enemy_m_parts|401910604",
+      "field_path": "name",
+      "jp": "アーク・デアム 2段階目 シングルモード",
+      "source_sha256": "6853b8073b16b3174194ef953587444bdd11f55794be1c6ed6f946e24038aa90",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401910604
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e8da624958ca401fc588305c4b3551219625c1249f8fc0fda246f465813f234",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=401910704",
+      "record_group_key": "enemy_m_parts|401910704",
+      "field_path": "name",
+      "jp": "アーク・デアム 3段階目 シングルモード",
+      "source_sha256": "00b325a18eab1303686f5c84bfd2fdf8995f2f42aac03f2f7cde28d156b60ad6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401910704
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fbeac205e750cdca62f90ae4fd4283c09a862bf4dfdb91564b03dca5aa329f29",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401911101",
+      "record_group_key": "enemy_parameter|401911101",
+      "field_path": "name_jp",
+      "jp": "マウントペンギン",
+      "source_sha256": "00df4e9a66536c13cd5c73d1af4662c54288ced884ad33aa8459b3ab1ed80f7f",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401911101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9cbc210965a32481dd6fea02cf41c65ea8a73d6dfd5e427918c8b22502364c59",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=401911415",
+      "record_group_key": "enemy_parameter|401911415",
+      "field_path": "name_jp",
+      "jp": "環境効果_冬",
+      "source_sha256": "496da45188cde2cba3359c10f229f8365c0980e9e74bfff04ed3bfa167bb1bcb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 401911415
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51516811d7cebf8e32fcaef7b787d1b130b1648e4e90ca8c59fedafc1084a84e",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410010101",
+      "record_group_key": "enemy_comment_override|410010101",
+      "field_path": "comment",
+      "jp": "【物理】豪快に戦斧を振るう熟練のゴブリン戦士。\n幼き戦士を脇に抱え、魂の技を見せ付ける。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から敵１体に物理ダメージ\n・自身に物理攻撃力アップ\n・自身に物理防御力アップ",
+      "source_sha256": "0ca55c07d87d1bec2b658d2952366d4e241dab9b46e21ee71756faca10a9cb7d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410010101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25f6469e9bbaf32db849d2b9305a42967cc0c6e6667dbc50a607014914094cb8",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410010201",
+      "record_group_key": "enemy_comment_override|410010201",
+      "field_path": "comment",
+      "jp": "【魔法】雷雲を従え、無邪気に暴れるカミナリ娘。\n油断すると、加減知らずの雷撃を見舞われる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ（飛行効果無視）\n【スキル１】\n・後ろから敵３体に魔法ダメージ",
+      "source_sha256": "86e2bf90cc21775146b7d1c5dd1521b5e61309a08c8075e23ecb2c66d0bb1f2e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410010201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a3bc716671374d005b051125be9b041e7aa48ebf3e32be38193bff7fcb4c5ab",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410010301",
+      "record_group_key": "enemy_comment_override|410010301",
+      "field_path": "comment",
+      "jp": "【物理】無数の残骸で再構築された巨大ゴーレム。\n巨岩の腕を振り下ろし、地盤ごと敵を粉砕する。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・自身がバリア状態：ダメージアップ\n【スキル１】\n・自身に物理無効バリア\n・自身に魔法無効バリア\n【通常攻撃】\n・前から敵２体に物理ダメージ",
+      "source_sha256": "47d0c194a80c88d7601858b03ce4697fb80e9a9707026729a0aa8dfb6a3854c9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410010301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "532946eca22466dea5d63dbdec20177dd60af18447bef2f3b707e0142ad2faf9",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410010401",
+      "record_group_key": "enemy_comment_override|410010401",
+      "field_path": "comment",
+      "jp": "【魔法】魔力の雨が集まり形を成した冷酷な水霊。\n吹き荒れる暴雨は、無慈悲に冒険者を飲み込む。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体にスタン（必中）\n・前方範囲ＨＰ70％未満：ノックバック（必中）\n・後方範囲ＨＰ70％未満：引き寄せ（必中）\n【スキル１】\n・後ろから敵１体に魔法ダメージ（挑発無視）\n・後ろから敵１体を引き寄せる（挑発無視・必中）\n・後ろから敵１体に行動速度ダウン（挑発無視・\n　必中）\n【通常攻撃】\n・前から１番目の敵と周囲に魔法ダメージ\n・前から１番目の敵と周囲に物理／魔法攻撃力ダ\n　ウン（必中）",
+      "source_sha256": "4fac1b213ac212a5a6318c5802bf2f3141fb0d9d7831fc397f18d6827f727787",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410010401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "75e7089ef6782e0579a596517b02f1bcbabf4309e4490c8e71978905a0df0a94",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410010501",
+      "record_group_key": "enemy_comment_override|410010501",
+      "field_path": "comment",
+      "jp": "【魔法】魔力を蓄え雷撃として放電する怪鳥。\n雷雲と共に顕現し、天災の如き雷で敵を葬り去る。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から敵１体に魔法ダメージ\n・前から敵１体に麻痺（必中）\n・自身に魔法攻撃力アップ\n・自身に魔法防御力アップ\n【スキル１】\n・前から敵１体に魔法ダメージ\n・前から敵１体に麻痺（必中）\n・前から敵１体にＨＰ回復量ダウン（必中）",
+      "source_sha256": "ec481ac827e065b85f16092b829857e95d2d4a86b9f03047eb41b25c931ae18e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410010501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b8fc2c2a8959c0df62f46d6754bd87f9213aa5a309df606718052f250066da3",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410010601",
+      "record_group_key": "enemy_comment_override|410010601",
+      "field_path": "comment",
+      "jp": "【物理】甲羅に大樹が根ざすほどの老大な陸ガメ。\n敵の攻撃を耐え続け、憤怒の反撃を見舞う。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に物理／魔法クリダメダウン（必中）\n【スキル１】\n・自身に物理／魔法防御力アップ\n・敵全体に物理固定ダメージ（飛行効果無視）\n・自身の物理攻撃力が高いほど：ダメージアップ\n【全ターゲットブレイク時発動】\n・自身にクリティカル被ダメージアップ\n・自身にブレイク無効化",
+      "source_sha256": "c02453f185821f9115d4d83ebbb26c0e1c868d77024d5708c4964e4a3c60d8a1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410010601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d3c4e849ee39b90429027718cafa0438b377e71f6d92ca686230aa95a8fae77",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=410010601",
+      "record_group_key": "enemy_m_parts|410010601",
+      "field_path": "name",
+      "jp": "ティタノタートル_チャレンジクエスト",
+      "source_sha256": "38100f147520f9b5a76f21dd66dddd8479cd5c357a5622ceaaf44d30dec5aab6",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410010601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1322dde4a67d712049c28e345816be1fb1ff1a1bb58b7845fa5da2d1e919f86a",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410010701",
+      "record_group_key": "enemy_comment_override|410010701",
+      "field_path": "comment",
+      "jp": "【物理】特異な力で変質したサベージベア。\n怒りを込めた剛腕は、敵ごと地面を引き裂く。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲にスタン（必中）\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に物理防御力ダウン\n　（必中）",
+      "source_sha256": "eaf3c4187476d28f9d577027b07871acff1751e0e6cf7163650d82852d5ecd1e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410010701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83779cb656b6b9aad873957ffa54a9b3b132215810cafb4aee5d6fcc0028474a",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410010801",
+      "record_group_key": "enemy_comment_override|410010801",
+      "field_path": "comment",
+      "jp": "【物理】夢幻より生まれ、闇を彷徨う魔獣。\n悪夢の牢に獲物を縛り、旨そうに生気を喰う。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・物理か魔法攻撃力が最も高い敵１体にステータ\n　スアップ解除、魔法ダメージ\n・物理か魔法攻撃力が最も高い敵１体にＴＰダウ\n　ン、呪詛（必中）\n・呪詛状態の敵全体にステータスアップ解除、魔\n　法ダメージ（飛行効果無視）\n【スキル１】\n・挑発無視\n・後ろから１番目の敵と周囲に魔法ダメージ\n・後ろから１番目の敵と周囲に魔法防御力ダウン、\n　ＴＰダウン、呪い（必中）\n【通常攻撃】\n・物理か魔法攻撃力が最も高い敵１体に物理ダ\n　メージ",
+      "source_sha256": "f376848b8fa9adda6d30acdb5c4c845a882b30d7fea0083f16c0870b064059f1",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410010801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a06d6ff0c3531628433dad0ea3a0f8c25587291e78c57c9a853757aac78af1b1",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410010901",
+      "record_group_key": "enemy_comment_override|410010901",
+      "field_path": "comment",
+      "jp": "【魔法】海神の使者で、不思議な軟体の魔物。\n身体のほとんどは魔力を帯びた海水だとか。\n\n【特殊効果】\n・挑発無視\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n【スキル１】\n・後ろから２番目の敵を中心に魔法ダメージ\n　フィールド\n【通常攻撃】\n・後ろから２番目の敵に魔法ダメージ\n・後ろから２番目の敵と周囲に行動速度ダウン\n　（必中）",
+      "source_sha256": "1e021fa2eb28d89a484fd2b8de3c28a8b6732f314e71612c57850c17453f3a50",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410010901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "289ac2a9eeabd513b046808993d88bba25729ecfe9dc723884ab2805ed40a6db",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=410010901",
+      "record_group_key": "enemy_m_parts|410010901",
+      "field_path": "name",
+      "jp": "ネプテリオン_チャレンジクエスト",
+      "source_sha256": "422d41cd0edb0909740603089f44e2729a47f3f575c7e4f20c421c0b292a011b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410010901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e918de975cafd9c0e7dbffa90187af88f1ee2f779f15494f18e09fb9d15a68ad",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410011001",
+      "record_group_key": "enemy_comment_override|410011001",
+      "field_path": "comment",
+      "jp": "【物理】神瓶に宿る魔力を操る水瓶座の魔星獣。\n激流は全てを飲込み蒼海の支配者として君臨する。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体をノックバック（必中）\n・敵全体にスタン（必中）\n・自身の魔攻が高いほど：スタン時間アップ\n【スキル１】\n・自身に物理／魔法防御力アップ\n・自身にＴＰ継続回復\n・敵全体に物理／魔法防御力ダウン\n【スキル２】\n・前から敵３体に物理ダメージ\n【バトルフィールド効果】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法防御力アップ解除\n・味方全体に物理／魔法防御力ダウン解除",
+      "source_sha256": "e1ea4f51ab53fb49713f8204e022d6e51f9db8aae7105431f46c802e5e17f369",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410011001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f23548b73404bd31672c8a69686676473c24ce699f2852b480684c6ca29738fe",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=410011001",
+      "record_group_key": "enemy_m_parts|410011001",
+      "field_path": "name",
+      "jp": "アクアリオス_チャレンジクエスト",
+      "source_sha256": "03e0fa00dec312dba5dc180e5c73849f4ac8eb4f735d44f5b8fb0dd6f8e4fdab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410011001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8176abe47cdc44a186b62c61eb8de6aaa35ae2fbfeee01b57f6c1bba2b1ffefb",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410020101",
+      "record_group_key": "enemy_comment_override|410020101",
+      "field_path": "comment",
+      "jp": "【物理】大きな皮翼を使い、空を駆ける翼竜。\n巨大な火球を吐き、侵入者の行く手を阻む。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から１番目の敵と周囲の敵合計４体までに物\n　理ダメージ",
+      "source_sha256": "eb2d0614a648a49c6cacbdec4b540dd94eda8d621dba1a708a2251ccc6c355af",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410020101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

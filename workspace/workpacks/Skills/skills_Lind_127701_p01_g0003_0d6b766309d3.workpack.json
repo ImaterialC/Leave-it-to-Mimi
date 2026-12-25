@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Lind_127701_p01_g0003_0d6b766309d3",
+  "generation_id": "g0003",
+  "binding_sha256": "0d6b766309d37135c9249a0fffd01b35b11f5f426ca143cdc790e1595dcdde78",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 127701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "48df2e2fbbe574048ad3076942cb7e9c3948732c5d61d5a131a834d94b86620b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1277001",
+      "record_group_key": "skill_data|skill_id=1277001",
+      "field_path": "name",
+      "jp": "シンシアリーサービス",
+      "source_sha256": "9c7da165b9f53bb094b7815c89d4340a7a6b9e7898cfb5cad5373251d41c1fdf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1277001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リンド",
+        "unit_name_en": "Lind",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ad6bbbc724a6b53a329a8e761d36167dbb9ff24c6ac5aa7169cb9dbdcbd2915",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1277001",
+      "record_group_key": "skill_data|skill_id=1277001",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、魔法クリティカルダメージを小アップ、ＨＰを中回復させる。自分を中心とした範囲内の味方のＨＰを小回復させるフィールドを展開する。",
+      "source_sha256": "c1dc8ba17a77dddfa17876bd353cfd4ce15279889b76f3c30437299150c74929",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1277001,
+        "name": "シンシアリーサービス",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "リンド",
+        "unit_name_en": "Lind",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd2167c29f683dcbdd7030508bc0a42f1da37e6821f6c83817e15178c143dd2b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1277002",
+      "record_group_key": "skill_data|skill_id=1277002",
+      "field_path": "name",
+      "jp": "お掃除します！",
+      "source_sha256": "4384e3fcf3433e281b1e700f501a6878d0ce10af3da9bf13b46826916fe24ba2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1277002,
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "リンド",
+        "unit_name_en": "Lind",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "393c78d0a5bbf4bc3f0c1675e6a719b59afe7e1ca9cc916207deb069a75d54d2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1277002",
+      "record_group_key": "skill_data|skill_id=1277002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力と魔法クリティカルを中アップ、魔法クリティカルダメージを小アップさせる。【フィールド展開中】このスキルの効果がもう一度発動する。",
+      "source_sha256": "9b4b0fe5a019a6bb51b297ade794bee81f64458a7e5703c2edcf07ee7465e692",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1277002,
+        "name": "お掃除します！",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "リンド",
+        "unit_name_en": "Lind",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7b6c70c5d8151c3438a6ecd429dd028dfdb1338827c6f3ad45c00f0a35efb64c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1277003",
+      "record_group_key": "skill_data|skill_id=1277003",
+      "field_path": "name",
+      "jp": "差し入れですよ♪",
+      "source_sha256": "9a5d1360cf0be44abe2ed3b00d495a3c0b546d35da5d3a9e4a0918e038b6bcaf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1277003,
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "リンド",
+        "unit_name_en": "Lind",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0a52713d97ca63ad0b8dd8df46dd1bb2f0ee8105cec493adf6cc994d60cec28a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1277003",
+      "record_group_key": "skill_data|skill_id=1277003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力と魔法防御力を中アップし、魔法無効バリアを展開し、ＴＰを小回復させる。【フィールド展開中】このスキルの効果がもう一度発動する。",
+      "source_sha256": "c8e28360210794a3b21e2ddcb1a03d8dddaf98234cfe5ffdae3ba8602bc6cec5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1277003,
+        "name": "差し入れですよ♪",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "リンド",
+        "unit_name_en": "Lind",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2176d94cfd540cc734149468d536453be6f79a251c512aceea26034b0fc9632e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1277012",
+      "record_group_key": "skill_data|skill_id=1277012",
+      "field_path": "name",
+      "jp": "お掃除します！+",
+      "source_sha256": "d052fd2d576f28fb3486575862131cbdafc490de41c1f5a1d86d125bec1b106a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1277012,
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "リンド",
+        "unit_name_en": "Lind",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a75c918068c8b00f8a6910bb4d8f8b723cae5b6070264aba4e434d3bb916079c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1277012",
+      "record_group_key": "skill_data|skill_id=1277012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力を大アップ、魔法クリティカルを中アップ、魔法クリティカルダメージを小アップさせる。【フィールド展開中】このスキルの効果がもう一度発動する。",
+      "source_sha256": "3d823440c5b445ac3f179da2e9c6e238b317db6306bf6f1971e8857cdd2f6a03",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1277012,
+        "name": "お掃除します！+",
+        "skill_type": 1,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "リンド",
+        "unit_name_en": "Lind",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "14ee59e6334570f084c32045606bc072d2aa0da1ab10e30c1d2916a92a634163",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1277501",
+      "record_group_key": "skill_data|skill_id=1277501",
+      "field_path": "name",
+      "jp": "お洗濯マイスター",
+      "source_sha256": "5f78cfc07ee6c650115fd4fc67329e8efa6ccbe351a04bed78c5096ef1b44f02",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1277501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リンド",
+        "unit_name_en": "Lind",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83e092568ca5cf7afa7a167a7426657ca28ffad5d20f1d8f08dacb32b99627e3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1277511",
+      "record_group_key": "skill_data|skill_id=1277511",
+      "field_path": "name",
+      "jp": "お洗濯マイスター+",
+      "source_sha256": "95b5fbfdee01454cff44faba4fb955bfe2430f0fdbd99219ef907cd73bebdf72",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1277511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リンド",
+        "unit_name_en": "Lind",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

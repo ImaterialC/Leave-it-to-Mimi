@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Suzume_102501_p01_g0001_bf99f94d3343",
+  "generation_id": "g0001",
+  "binding_sha256": "bf99f94d33434faf922b84280c2ed49f8db3902adb2658122f811d77039dbc08",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 102501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "13f0ce673f7e9acf5aa73bf8bc314a2f87efd7910433c9450997bdd80257171d",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130252",
+      "record_group_key": "unique_equipment_data|equipment_id=130252",
+      "field_path": "equipment_name",
+      "jp": "ロイヤルメイドドロップ",
+      "source_sha256": "317f91a6e1388a4bcb3ad59de6e35ca2ce4ecadc0ef0c8f5da8cd0f2dccbcc14",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130252,
+        "unit_name_jp": "スズメ",
+        "unit_name_en": "Suzume"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d7c3e83b5f2b889c889faa6c5b6ef8089d8528f6a4b587c8b3b2997c8a01d28",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130252",
+      "record_group_key": "unique_equipment_data|equipment_id=130252",
+      "field_path": "description",
+      "jp": "ご奉仕の心がこぼれてしまいそうな\nほどに熱い紅茶。例え戦闘の最中で\nあっても、おもてなしの笑顔と共に\n癒しのティータイムを提供できる。",
+      "source_sha256": "8be589c91a4dc5fe5f113efdc578badcacde344af316270127708b4ed39c1a81",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130252,
+        "equipment_name": "ロイヤルメイドドロップ",
+        "unit_name_jp": "スズメ",
+        "unit_name_en": "Suzume"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

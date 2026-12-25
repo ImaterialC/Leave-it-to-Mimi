@@ -1,0 +1,222 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shiori_(Magical)_112301_p01_g0002_54b471e1e63e",
+  "generation_id": "g0002",
+  "binding_sha256": "54b471e1e63e8da276025b3440b7989684095281859450846505a5e3fcf4fb58",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 112301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "b47a1e9e4de80ac65807c0acd46b53e5d8e950f98c95dada179cf75ff71b0a02",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1123001",
+      "record_group_key": "skill_data|skill_id=1123001",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップさせる。",
+      "source_sha256": "ff1fb0d09aa48f9c095838bb08047064fc0294dd27b90cf0ddbb58e5727b2d08",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1123001,
+        "name": "ピュアリーシャワー",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ（マジカル）",
+        "unit_name_en": "Shiori (Magical)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Purely Shower"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c9205359217b928b43ea97d77f8ff39a42beb999f9ffb1819104f98da00c67ca",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1123002",
+      "record_group_key": "skill_data|skill_id=1123002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力と物理クリティカルを中アップさせる。",
+      "source_sha256": "d9a0f4cce68ad9224b4886786f5ed4ce4003032ddff11c1bd96454570a155486",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1123002,
+        "name": "ピュアリーエイミング",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ（マジカル）",
+        "unit_name_en": "Shiori (Magical)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Purely Aiming"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6afbe743c2b7edaa20ec46f496595123bc768da77315755ca6e554ba4b50bb47",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1123003",
+      "record_group_key": "skill_data|skill_id=1123003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を大アップさせ、目の前の敵１キャラに物理特大ダメージを与える。",
+      "source_sha256": "69bf8a6a85d6cf1880c8674a66f07548468d720fe88091b963ebdadb8e1aaf61",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1123003,
+        "name": "ピュアリースナイプ",
+        "skill_type": 1,
+        "skill_cast_time": 0.77,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ（マジカル）",
+        "unit_name_en": "Shiori (Magical)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Purely Snipe"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b9a19887514a461b648a880b111f7dfd5400b4429acf96560e9bbbe1b8eb85d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1123012",
+      "record_group_key": "skill_data|skill_id=1123012",
+      "field_path": "name",
+      "jp": "ピュアリーエイミング+",
+      "source_sha256": "54ee49915fd609ccd38f8979f2a023c291c026989046d9964404c9e9b7738b31",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1123012,
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "unit_name_jp": "シオリ（マジカル）",
+        "unit_name_en": "Shiori (Magical)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Purely Aiming"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4d4a8d5ec7935c1fe7713f0d516b1ef39e4c62f670414f29c61dfff3839b224",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1123012",
+      "record_group_key": "skill_data|skill_id=1123012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルを中アップ、物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "05f5c49e9363abb29184211e4321a5d4f67db4e87ff14769da20d6d00e8f6ceb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1123012,
+        "name": "ピュアリーエイミング+",
+        "skill_type": 0,
+        "skill_cast_time": 1.27,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ（マジカル）",
+        "unit_name_en": "Shiori (Magical)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db8bc346c10f807eeaabbbf78d57cabc2ebc57be2fa3b7c8fc13baf16f5f4a67",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1123013",
+      "record_group_key": "skill_data|skill_id=1123013",
+      "field_path": "name",
+      "jp": "ピュアリースナイプ+",
+      "source_sha256": "79f7eeec57adf3540651b982bcd6788acf54bf4e97d537e1cdcab3ddd4b026b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1123013,
+        "skill_type": 1,
+        "skill_cast_time": 0.77,
+        "unit_name_jp": "シオリ（マジカル）",
+        "unit_name_en": "Shiori (Magical)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Purely Snipe"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "551753ed7234647d53cff346f2d76701cfb5886cc30ac94cb91aa6338d4aa23c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1123013",
+      "record_group_key": "skill_data|skill_id=1123013",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を特大アップさせ、自分に物理/魔法無効バリアを展開し、目の前の敵１キャラに物理特大ダメージを与え、物理防御力を大ダウンさせる。攻撃時、自分がバリア展開中の場合、さらに自分の物理攻撃力を特大アップし、ダメージは前方の敵が対象になり、物理防御力を一定値無視し、スタンさせる。",
+      "source_sha256": "72f3b748a276bf30037a92e55636facfe206e01bb6878b1112de86fc7cbac603",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1123013,
+        "name": "ピュアリースナイプ+",
+        "skill_type": 1,
+        "skill_cast_time": 0.77,
+        "skill_area_width": 0,
+        "unit_name_jp": "シオリ（マジカル）",
+        "unit_name_en": "Shiori (Magical)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

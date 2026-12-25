@@ -1,0 +1,940 @@
+{
+  "schema_version": 4,
+  "workpack_id": "minigames_Minigames_p13_g0003_f45335cdbd87",
+  "generation_id": "g0003",
+  "binding_sha256": "f45335cdbd873e04d11fcffd3f29a86d6cbf028eb964cf230384396e9ff8ebf4",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Minigames",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "81245c7760c96df6cee32827ee9c2cd016778783635db2f57a150436c427d6d7",
+      "source_table": "sjr_name_former",
+      "record_key": "id=128",
+      "record_group_key": "sjr_name_former|128",
+      "field_path": "name",
+      "jp": "期待の",
+      "source_sha256": "659ef006ba5f4ff492cc9273065810ae07a41134608edca7fb56b9b05c4b0276",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 128
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "082757a0691e1d5a505b0661b1c999a0e0c44787c7ba404d3f5fa6e76a7d9dd9",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=128",
+      "record_group_key": "sjr_ub_data|128",
+      "field_path": "top_description",
+      "jp": "短時間、ジャンプを特大アップ　　（ＴＰ上昇率：大）",
+      "source_sha256": "1413619916c23730310b75f76b8d54db715f49e28bd5ce0f38424121163170e5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 128
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b46fb98d839577094e235b9381a9026d8ec1a0b9e7a580f11c72d383d8de5f3e",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=128",
+      "record_group_key": "sjr_ub_data|128",
+      "field_path": "in_game_description",
+      "jp": "短時間、ジャンプ特大アップ！",
+      "source_sha256": "8b51e70685ac042144590272e1a64cc0dede6e14328f79d4387ceef1885d9ecb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 128,
+        "top_description": "短時間、ジャンプを特大アップ　　（ＴＰ上昇率：大）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a2d44c0a6201bb6188a19af39d7bc6144ebb7b3e26321d1df1cd87d0e7e9ce7",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=129",
+      "record_group_key": "psy_note|129",
+      "field_path": "psy_product_name",
+      "jp": "ヒヨリのプリン",
+      "source_sha256": "09a1bee55539cd6bbd0d4b9617e153d93b0e0283a3f68d739d9ea071e2d3d0e6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 129
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f650cf6a3d436a0cd29cee213d1845721c51c5e7b92933952c5fdf01ee33fdf",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=129",
+      "record_group_key": "psy_note|129",
+      "field_path": "flavor_1",
+      "jp": "プリンのレシピで悩んでたら\n通りすがりのおねーさんが\n一緒に考えてくれたプリンなの\nいいヤツもたまにはいるの～♪",
+      "source_sha256": "0bd9b81b607149785017460da3ddc4a6abc34cd57b9b93138fac0cce162bd584",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 129,
+        "psy_product_name": "ヒヨリのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6eae1bbc691130c32a0f792cb51fc09e55b1cd6fdedf8ba979f4ea44e72abc85",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=129",
+      "record_group_key": "psy_note|129",
+      "field_path": "flavor_2",
+      "jp": "食べたら元気が湧いてくるの\nだからプリンのレシピのお礼に\nミヤコも人助けを手伝って\nやったの。ミヤコはえらいの！",
+      "source_sha256": "88d4ffd955657fbb9ebdbe7fa50f6b47bacea3f89e2738e0a19bc76f756658bd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 129,
+        "psy_product_name": "ヒヨリのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf9e63aa5f9fb26b74bfb3e94c7757bb9b0d8010a054da205a054a2c8476d5ec",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=129",
+      "record_group_key": "psy_note|129",
+      "field_path": "flavor_3",
+      "jp": "困った時はお互いさまさま！\nなの！",
+      "source_sha256": "1e31edd8391c640bca728106d2c8f9870219f99c512749321c85d5ec4c9abe95",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 129,
+        "psy_product_name": "ヒヨリのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d0fa7daa2034c789f043658d9e17ee7a35b012a9f9862edb56c7aa985ebe1f1f",
+      "source_table": "sjr_name_former",
+      "record_key": "id=129",
+      "record_group_key": "sjr_name_former|129",
+      "field_path": "name",
+      "jp": "ジャンピング",
+      "source_sha256": "6116a4bf81a4450813cd3da54c1a9ec9be14f6a47ca026e6a6cf0dcc24243f8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 129
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "808374b41c380ce1053d8cfab3ba2064d4bb9ed741779df55d5a53ec0f146216",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=129",
+      "record_group_key": "sjr_ub_data|129",
+      "field_path": "top_description",
+      "jp": "短時間、対戦相手のスピードを　　特大ダウン（ＴＰ上昇率：大）",
+      "source_sha256": "9884a81727a7883210e674c7bcd699ca2d718f25df67a598d3ae3116d09727d9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 129
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4e6e62d4be0ce4f4ec9751153f087c94ffc43473c02c7103d3e971523bde7eb",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=129",
+      "record_group_key": "sjr_ub_data|129",
+      "field_path": "in_game_description",
+      "jp": "短時間、対戦相手のスピード特大ダウン！",
+      "source_sha256": "4dc90e2c46e593ea626df0dc22e679aa13ab28d87ed30d5a585bd7c698d6b507",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 129,
+        "top_description": "短時間、対戦相手のスピードを　　特大ダウン（ＴＰ上昇率：大）"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8421572acbc0266d26391f3dd0a207af44797715e3c86118f636b3b0986728d5",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=130",
+      "record_group_key": "psy_note|130",
+      "field_path": "psy_product_name",
+      "jp": "ユイのプリン",
+      "source_sha256": "23097ffd26d01b83284e9664218b83b7522e6e2219b20ac4a08be2a7c62c66a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 130
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "019762f45f7e89da1b8f256d7419432320a7ec1dd7ee0cf73c2ae2f369539712",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=130",
+      "record_group_key": "psy_note|130",
+      "field_path": "flavor_1",
+      "jp": "ミヤコががんばって作った\nこだわりのプリンなの～\nプリンは癒しなの。だから優しい\n気持ちで丁寧に作ったの",
+      "source_sha256": "bf587ad2a13acf653b0fb8068b9bc1d9716c4bbbe43b9cc191e73b336ba5b7e2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 130,
+        "psy_product_name": "ユイのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df9d78515fbfb3372347e3b2b1b569a845946a7340ee2afb2a2f3ad50ca8913e",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=130",
+      "record_group_key": "psy_note|130",
+      "field_path": "flavor_2",
+      "jp": "はっ…思わずお花畑が見えたの\n身も心も包まれるような\nとっても優しい味がするの\nこれは…まさに癒しなの～♪",
+      "source_sha256": "65fbe1a0ba41cb711ef934dcfc6ec7cf7b9b43b26e5584ff4d542fda9a111552",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 130,
+        "psy_product_name": "ユイのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d7593f3e140a64d0b00d2358b050700052df43912e9dc3c064026c1a7a66338",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=130",
+      "record_group_key": "psy_note|130",
+      "field_path": "flavor_3",
+      "jp": "フラワリングヒールなの～♪",
+      "source_sha256": "43c907257ee636722e5de9725122d2890b3190545bea468d9aff13fe6b2403ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 130,
+        "psy_product_name": "ユイのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ee51e92f58695bdab00e2fda86253841adae411b9295788c9567d8ad14bb87f",
+      "source_table": "sjr_name_former",
+      "record_key": "id=130",
+      "record_group_key": "sjr_name_former|130",
+      "field_path": "name",
+      "jp": "新時代の",
+      "source_sha256": "b844569e706208e5ed91415a0d1caa66e89302c77e384f51dfe7b94e466e56f0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 130
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d19a787374af026ba8ed78e3f195ed7f9a6275b22f055e1d6875b097b8fdc075",
+      "source_table": "sjr_ub_data",
+      "record_key": "ub_id=130",
+      "record_group_key": "sjr_ub_data|130",
+      "field_path": "top_description",
+      "jp": "短時間、スピードを特大アップ　　（ＴＰ上昇率：大）",
+      "source_sha256": "6a82efa1bbae65bd1a8f9d9eb1b88ed817e244dd40e0d4ccdbcaf0db9ccd767b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ub_id": 130
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "559951c7dfa6db4fe2da11a379e4224126e46e916f5211f73774900d213c5e51",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=131",
+      "record_group_key": "psy_note|131",
+      "field_path": "psy_product_name",
+      "jp": "レイのプリン",
+      "source_sha256": "8cff0cb96d804257efc0e82631ab7a07260186081d09994cc0bf09f5577163f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 131
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db81d8029a8d6a7a5bd4c13a1ec880d7a2b423870cb264da53fee00fcc3f55c6",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=131",
+      "record_group_key": "psy_note|131",
+      "field_path": "flavor_1",
+      "jp": "究極のプリンを作るため\nミヤコは厳しい修行をしたの…\nその結果あって完成した\nクールで完璧なプリンなの！",
+      "source_sha256": "6eb9101d9d73bfea42cc32e7fecdf21c7c89ab3cb32dc667406a3fb0bef77f9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 131,
+        "psy_product_name": "レイのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "920aa4884f56c690a8c2ad65ffb5851cb426848917d66a06cff34aec8b45020f",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=131",
+      "record_group_key": "psy_note|131",
+      "field_path": "flavor_2",
+      "jp": "確かに完璧なプリンなの\nでも究極のプリンと呼ぶには\nまだまだ修行が必要なの…\nプリン作りは奥が深いの…！",
+      "source_sha256": "ad2d1d9aa6f7546d0fcce68e04179e06805e0c9bf4dcc8e11b0fc23adaec7665",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 131,
+        "psy_product_name": "レイのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31785bac4f547bb8f23d48176ad98aa8082dcfc7cfe9b82f28a669c4cbee403c",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=131",
+      "record_group_key": "psy_note|131",
+      "field_path": "flavor_3",
+      "jp": "スラッシュテンペスト！なの。",
+      "source_sha256": "aa936df17039cb35d462eb8377143a1add5102fb1ea31724e0f2f05b6c91dde4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 131,
+        "psy_product_name": "レイのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bbbb13a3d7d95c9a08abfaaf6cfc5077e46e0a81de39fe43f8f5987a57330615",
+      "source_table": "sjr_name_former",
+      "record_key": "id=131",
+      "record_group_key": "sjr_name_former|131",
+      "field_path": "name",
+      "jp": "知る人ぞ知る",
+      "source_sha256": "37aa62c9549679747754c999d27d58584f3a7e4fac4443233d430342722aeaf5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 131
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "34ffad6335f708830073ffbf232405b964c284e958c6c1ee67335ec13271f842",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=132",
+      "record_group_key": "psy_note|132",
+      "field_path": "psy_product_name",
+      "jp": "アキノのプリン",
+      "source_sha256": "3f877fdd01b90bb8b54f1ec123bd7781eb34b288b9b892b434e0c86da2d8b187",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 132
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "01dd77b1b9c2d03827734546c40e497e41b3e653a53be3387106a9be1f32dbdc",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=132",
+      "record_group_key": "psy_note|132",
+      "field_path": "flavor_1",
+      "jp": "豪華で高級な\nお嬢様プリンなの\n中には宝石みたいな\n大きいイチゴを入れるの！",
+      "source_sha256": "07769eab9ee5ad45070f9816f25b7307a4ac1bff7d5617b8b3f9cd51e7694f3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 132,
+        "psy_product_name": "アキノのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4563c11f9327d9b0dc65ca0ce4b87f01f160ea28e5d61b76ade1262d0990355f",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=132",
+      "record_group_key": "psy_note|132",
+      "field_path": "flavor_2",
+      "jp": "味にも素材にもこだわりが\nあるの。一流は妥協しないの\nもっと豪華に、もっとおいしく\nできるはず…",
+      "source_sha256": "25419ac77480262b440a1fb8ecceee1b5b7dd067fce4d6db44e4caed16684beb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 132,
+        "psy_product_name": "アキノのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7bb4075fa2fd878ee8a14a3aabef5c0639b2cf414eabdc67b34403833c7daa08",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=132",
+      "record_group_key": "psy_note|132",
+      "field_path": "flavor_3",
+      "jp": "おーほっほほほ！なの！",
+      "source_sha256": "2e744794c3c5ce2e85a8980f06992e4338f42ffb6accb42e570a461c334fe411",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 132,
+        "psy_product_name": "アキノのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "20dcf8b1ca624dd2786b12be7c6c4d7cd7d8c3d9d0b22ec093ef96ebf4c5cc25",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=133",
+      "record_group_key": "psy_note|133",
+      "field_path": "psy_product_name",
+      "jp": "ユカリのプリン",
+      "source_sha256": "de867b5ba0827dec7dae06103bf62257c969dd8dd377b999101f971a33c31a22",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 133
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e192abcf51a895de4d01c91dc647a3ed9b3400e286745042ea4019670f09fd04",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=133",
+      "record_group_key": "psy_note|133",
+      "field_path": "flavor_1",
+      "jp": "外はしっかり、中はふわとろの\nプリンにするの\n泡みたいなしゅわしゅわの\n生クリームも入れるの♪",
+      "source_sha256": "36f7cf6ab84fe7aecba83baa4e664b5facd300f409af0d9eff3a97e91f3f185f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 133,
+        "psy_product_name": "ユカリのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e67dffbe64f1e0d246e669c04391d23d4f6af3a9f078fc93878ba66031dc0ea",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=133",
+      "record_group_key": "psy_note|133",
+      "field_path": "flavor_2",
+      "jp": "プリンは飲み物とも言うの\nぐいっていってみるの\n…ふわしゅわでとろけるの～！\n体に染みわたるの～",
+      "source_sha256": "aa4b25a885842a1facc37d76676996f0cc39557e61f5f72b0822b9ee8f055f34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 133,
+        "psy_product_name": "ユカリのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16aef7e9632d3e4bff90279d3a54efbf3d4b948e5575eba07fe60ead5c951df7",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=133",
+      "record_group_key": "psy_note|133",
+      "field_path": "flavor_3",
+      "jp": "プリしゅわ最高～！なの！",
+      "source_sha256": "dd449de56e44ac18b991609ad45b3ccf1135e0602b6225ccdd1b73da52ce00a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 133,
+        "psy_product_name": "ユカリのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4573238869704524fbfc1f9005922f0e08bf4599d55f2f326dfdaf2838637342",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=134",
+      "record_group_key": "psy_note|134",
+      "field_path": "psy_product_name",
+      "jp": "タマキのプリン",
+      "source_sha256": "94b59d9c83727054d771de7ae04bea7021bf7bf1346aac1d5af97a741b680b2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 134
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc9d53fc662664d171bd028ce71a7a24d49674249381dbf7032ee59aa930ed3c",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=134",
+      "record_group_key": "psy_note|134",
+      "field_path": "flavor_1",
+      "jp": "餡子を入れて\nオーブンでこんがり焼くの\nたい…焼きプリンなの\n斬新なの！",
+      "source_sha256": "a3c18b8dd5dfb4a277ef6e4afc703a13ce3c32915cf2ab4b65fc4b8b21f171a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 134,
+        "psy_product_name": "タマキのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b41a069e9797a53fbef1a43903a24b8edd5775e73f929604408c14f543acb5c",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=134",
+      "record_group_key": "psy_note|134",
+      "field_path": "flavor_2",
+      "jp": "このプリンは焼きたてのうちに\n食べるのが一番なの…！\n熱いけどおいしくて\nうずうずしてきたの…！",
+      "source_sha256": "f9b944484f6f896c4d25da4cbf42e6a5677cf5d5f0de31244f5ee12a4ab61287",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 134,
+        "psy_product_name": "タマキのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e95bebb976b74f0abe4ebe318fae45b87c58864b4451518d754c67bc062ede1",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=134",
+      "record_group_key": "psy_note|134",
+      "field_path": "flavor_3",
+      "jp": "にゃにゃにゃ！なの！",
+      "source_sha256": "fba126bf581d8b1e2a3b1344bb5d67c8d60d96df6b7b5847704d5c40b1ac7b3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 134,
+        "psy_product_name": "タマキのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "67198623128c4fb6aaff72df7e0a51eaa3253157ca48a4124d7bf212816b183e",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=135",
+      "record_group_key": "psy_note|135",
+      "field_path": "psy_product_name",
+      "jp": "ミフユのプリン",
+      "source_sha256": "f13ab15f5bcd8b5462bbce399f240e009a93eff5ce5f2cef6ad8e3a78360c69f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 135
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "411b494e5492a2b4f9dd15d606e0152570e099989580660d4e53c8a0dccb07eb",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=135",
+      "record_group_key": "psy_note|135",
+      "field_path": "flavor_1",
+      "jp": "栄養バランスを考えて\n木の実をたくさん入れるの\nあれこれ忙しいときでも\n頼りになるプリンなの！",
+      "source_sha256": "62df9bfa6cf55eef974cc07ada49845a208dba6cde07ba9e7962ff58e10a6052",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 135,
+        "psy_product_name": "ミフユのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "14a16d2e2e8f9cad74270b2122cba13edec12df838df9fd870358ff43de21535",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=135",
+      "record_group_key": "psy_note|135",
+      "field_path": "flavor_2",
+      "jp": "プリンはいつでも手軽に\n食べられるのも魅力なの\nこれは食べ応えもあるから一つ\n食べればいっぱい動けるの",
+      "source_sha256": "c3cdfb7c7230dd4da99c0540911d87d70738933b1dcac76e12ce8e279eef992d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 135,
+        "psy_product_name": "ミフユのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c35380049043aaa6eaa7c3d319503e37fae2d5ec4d8044742016bc635fbeb77a",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=135",
+      "record_group_key": "psy_note|135",
+      "field_path": "flavor_3",
+      "jp": "効率全開！なの！",
+      "source_sha256": "82ef2b23972de16742e31be2c18cef1b45ea0b556f50e626fab074776eb4210a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 135,
+        "psy_product_name": "ミフユのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a831d9b2a080e2ee1b704a28fce978fad9a13790e02e81b9d6e4559355447e76",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=136",
+      "record_group_key": "psy_note|136",
+      "field_path": "psy_product_name",
+      "jp": "ミサトのプリン",
+      "source_sha256": "8bd51ff332e7fb8b74f1c46b0fd4ae81b968d9b744a8ab792e31dc589ea63dfa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 136
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0236fd42e9e32671a9e5bd7094187016ce5a1cae6d92f52a4e601abb178d9477",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=136",
+      "record_group_key": "psy_note|136",
+      "field_path": "flavor_1",
+      "jp": "エルフの森で子どもにもらった\n薬草を使って作ったの\nこんな優しい味のプリンは\n初めてなの…",
+      "source_sha256": "3c483889f2b9c4036ecad577900d1b69c3d71a44fe17a7d03eec6303b83c485a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 136,
+        "psy_product_name": "ミサトのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96b822266bfd74ef1d4a6861625709dd0a747abb8fcb968a31b961915efe6c30",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=136",
+      "record_group_key": "psy_note|136",
+      "field_path": "flavor_2",
+      "jp": "このプリンを食べてから\nいい子になった気がするの\n大好きなプリンを泣いてる子に\nあげたの。いい気分なの",
+      "source_sha256": "f218f553b43a8c9183097f3554df1794f6b577716204b67bf2729f5c04735d84",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 136,
+        "psy_product_name": "ミサトのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c296d0e970d31a8f0b27af3d6fc176e4cb82d603e1d2172b36657edb42014280",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=136",
+      "record_group_key": "psy_note|136",
+      "field_path": "flavor_3",
+      "jp": "あらあら～なの～♪",
+      "source_sha256": "cf986c97e3e94d2cf604a906ce887bc021423fd0a138e8928289f093cc8a3f0a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 136,
+        "psy_product_name": "ミサトのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3eb856dd76190681bb7118d5e01b21384753e79df2a26a44ca211432a56603ab",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=137",
+      "record_group_key": "psy_note|137",
+      "field_path": "psy_product_name",
+      "jp": "ハツネのプリン",
+      "source_sha256": "4aaa70c94aa098bebd63d0e838f293f705f90c8f29f16baec40c65170d9d2f2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 137
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae5c54518cfac6a474f4fe58f33e3f950f905bde5cb9a71f088604bf0c692d75",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=137",
+      "record_group_key": "psy_note|137",
+      "field_path": "flavor_1",
+      "jp": "お昼寝でみた夢の中に\nでてきた不思議なプリンを\n作ってみたの。見てたらまた\n眠くなってきたの…",
+      "source_sha256": "ab7337083cce3904f4d8d3a19e0965f764ce705b76b66ebce65f4a900a33a24c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 137,
+        "psy_product_name": "ハツネのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19a7e28f55f3c7f8d13687b7421bfb572b41e82b88e6dfa844be876bf7354932",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=137",
+      "record_group_key": "psy_note|137",
+      "field_path": "flavor_2",
+      "jp": "あまいプリンが口の中で\nぽんぽん弾ける未知の味なの！\n今なら不思議な力で世界も\n救えそうなの！でも眠くなるの…",
+      "source_sha256": "76263f061d009c18609cbec7682a4e8e309bf2aabf8788df44c8bc30e33e859b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 137,
+        "psy_product_name": "ハツネのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ee921acb190311983ae75bb51718f0b6350e46da3c12c90d8d11b4225d7b17f",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=137",
+      "record_group_key": "psy_note|137",
+      "field_path": "flavor_3",
+      "jp": "スヤスヤ～…なの…",
+      "source_sha256": "ec6c7b5233b359d6b963aa240a4e7b29d1a32ad71e51f3b8bed1befaadce2927",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 137,
+        "psy_product_name": "ハツネのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29f91a3ab2ff9b49d9925c25d9022f1d0f893919c25240d4d000a65bb5312c37",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=138",
+      "record_group_key": "psy_note|138",
+      "field_path": "psy_product_name",
+      "jp": "アオイのプリン",
+      "source_sha256": "ea824c84226c26657318ce77caf34d33f033a712754a86856260bc26b7989bee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 138
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73bc724b50ecc6b2d289aa5e453601839e6c0aad4abf80f5503bebbd8638781d",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=138",
+      "record_group_key": "psy_note|138",
+      "field_path": "flavor_1",
+      "jp": "お店のはしっこに一つだけ\n残ったおもちゃを見て思い\nついたの。他のプリンと一緒に\n置いておくと震えだすの",
+      "source_sha256": "2b51e9e4db00e0c2736f5c98870d8cdb3562e4dd9d266c6f105fd31419a34767",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 138,
+        "psy_product_name": "アオイのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9dece03c1d301f8026759480be46bb3af674e4ab6049f11a9f522733711d2fd",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=138",
+      "record_group_key": "psy_note|138",
+      "field_path": "flavor_2",
+      "jp": "知らないうちにはしっこに\n隠れちゃってたの。食べたら\nミヤコ、シノブたちに会いに\nいきたくなってきたの",
+      "source_sha256": "0fbe15721b57490a923affcde768bb8a8bc445409fd33721e40264fbfda1828f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 138,
+        "psy_product_name": "アオイのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c2ba99484ab95bd4f83e9b72d776e1e25de99b3607bb012d2ec6e50878177524",
+      "source_table": "psy_note",
+      "record_key": "psy_product_id=138",
+      "record_group_key": "psy_note|138",
+      "field_path": "flavor_3",
+      "jp": "ぼっちは卒業なの～！",
+      "source_sha256": "5686b33be2749f9e0e1b37ac1c64048fbe9a8e245e0c02a6ed9fb0ac0f86ee78",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "psy_product_id": 138,
+        "psy_product_name": "アオイのプリン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

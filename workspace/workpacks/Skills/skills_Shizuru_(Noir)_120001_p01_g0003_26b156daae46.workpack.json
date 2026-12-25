@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shizuru_(Noir)_120001_p01_g0003_26b156daae46",
+  "generation_id": "g0003",
+  "binding_sha256": "26b156daae46b360a5ebfaf27559647dbd8a7e6fea48abf54db87bcb476c598d",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 120001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "d6cfff4c8e0b88b1c5d1cfc35b38758dbe5a93290b0bdb3e7fc622aa65bb6a5c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1200001",
+      "record_group_key": "skill_data|skill_id=1200001",
+      "field_path": "name",
+      "jp": "ダークネスコンビ姉ーション",
+      "source_sha256": "8555aa6f5ff600f2321074a825f4ec6d266e4401d755e8ca68df1a680c2cf319",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1200001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル（ノワール）",
+        "unit_name_en": "Shizuru (Noir)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f1215f4ea8bc9bfb8a6217a9dcf581b5b6750687885bdc4c76972937909b3d3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1200001",
+      "record_group_key": "skill_data|skill_id=1200001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与える。味方全体の物理攻撃力を大アップさせ、自分のＨＰを中回復する。与えたダメージに応じて、物理攻撃力のアップ量が最大２倍まで増加する。",
+      "source_sha256": "6c167b5a36b8ab3cfb2e92ff094dcebaaa1aa167705a4d4293074219ee558eba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1200001,
+        "name": "ダークネスコンビ姉ーション",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル（ノワール）",
+        "unit_name_en": "Shizuru (Noir)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d7f8b1c43f8888530d04660a629f87fcfa4bd7eb97301d12056851f4079cef2a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1200002",
+      "record_group_key": "skill_data|skill_id=1200002",
+      "field_path": "name",
+      "jp": "闇のお姉ちゃんが守るよ♪",
+      "source_sha256": "54ffcce6cd754500e01e24c9bd6e51304cc3975b0db752ae130f16377ab96a0b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1200002,
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "unit_name_jp": "シズル（ノワール）",
+        "unit_name_en": "Shizuru (Noir)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7c31382d55a6fc2dba9edf99d10786bd286e030a0b33505e74c5d32527a96fb0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1200002",
+      "record_group_key": "skill_data|skill_id=1200002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を大アップさせ、物理無効バリアを展開する。初回発動時、範囲内の味方が敵から受ける行動不能を３回まで無効にする。",
+      "source_sha256": "44e23c10724b6954a02be28168e4b7b8f62ef13eef1b7b28532c53bfdaee6473",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1200002,
+        "name": "闇のお姉ちゃんが守るよ♪",
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル（ノワール）",
+        "unit_name_en": "Shizuru (Noir)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61c58539574e72a73b5972360181ad10e37817f3b4b25d393f5da48df8300bd6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1200003",
+      "record_group_key": "skill_data|skill_id=1200003",
+      "field_path": "name",
+      "jp": "ノワールホールド",
+      "source_sha256": "1e5b5171c0eca60c28ff46e99003dd933bae6ca377c831fbb5da9e9cf713f5d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1200003,
+        "skill_type": 0,
+        "skill_cast_time": 0.6,
+        "unit_name_jp": "シズル（ノワール）",
+        "unit_name_en": "Shizuru (Noir)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fde2c4cf4b7cc07b2f26b474aa40705038a63e0f505a014496b60b227b9d7a4d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1200003",
+      "record_group_key": "skill_data|skill_id=1200003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、束縛する。",
+      "source_sha256": "8c7494c2f6209edaf00e4d59789e6e5c57fd44d247cfbc2f86e4e9f959df69aa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1200003,
+        "name": "ノワールホールド",
+        "skill_type": 0,
+        "skill_cast_time": 0.6,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル（ノワール）",
+        "unit_name_en": "Shizuru (Noir)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35616b9f200361cec2e8ee0bba75255a5710854b9274ef09c087701f670a0e45",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1200012",
+      "record_group_key": "skill_data|skill_id=1200012",
+      "field_path": "name",
+      "jp": "闇のお姉ちゃんが守るよ♪+",
+      "source_sha256": "b8b1ffca1667783ff517ed19a3e9706a08f586d06eb726e8c8653c7060c01781",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1200012,
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "unit_name_jp": "シズル（ノワール）",
+        "unit_name_en": "Shizuru (Noir)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16f2f2a7814902fe9b0a10063b4d2be18bcb2313b0ffa30ecf69688487356cb9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1200012",
+      "record_group_key": "skill_data|skill_id=1200012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせ、物理無効バリアを展開する。初回発動時、範囲内の味方が敵から受ける行動不能を３回まで無効にする。",
+      "source_sha256": "a04ae32511176e355c790dda10b76aa68aa542711dcb49cfd7487f37079ce38b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1200012,
+        "name": "闇のお姉ちゃんが守るよ♪+",
+        "skill_type": 0,
+        "skill_cast_time": 0.94,
+        "skill_area_width": 0,
+        "unit_name_jp": "シズル（ノワール）",
+        "unit_name_en": "Shizuru (Noir)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19a2b82f34175113d039ffa3b77469832d8a771f924bf0b587bc08cb5c92d99b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1200501",
+      "record_group_key": "skill_data|skill_id=1200501",
+      "field_path": "name",
+      "jp": "闇のお姉ちゃんパワー",
+      "source_sha256": "ed6e03050dc0770f10051aa0e5665dbe6d71e725a3c8550e35178b05f5f0ecee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1200501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル（ノワール）",
+        "unit_name_en": "Shizuru (Noir)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d745a72af75405c403ac40d8c7958fa9b468cc8e6d20f0906e19aeca1d0a2b6e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1200511",
+      "record_group_key": "skill_data|skill_id=1200511",
+      "field_path": "name",
+      "jp": "闇のお姉ちゃんパワー+",
+      "source_sha256": "b880a636c04d5f4e4e987476dd39156719a11a6d96bad0abfba71d2f73c58d83",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1200511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シズル（ノワール）",
+        "unit_name_en": "Shizuru (Noir)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

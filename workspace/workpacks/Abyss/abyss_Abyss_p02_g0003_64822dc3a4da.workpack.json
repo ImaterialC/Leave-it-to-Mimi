@@ -1,0 +1,961 @@
+{
+  "schema_version": 4,
+  "workpack_id": "abyss_Abyss_p02_g0003_64822dc3a4da",
+  "generation_id": "g0003",
+  "binding_sha256": "64822dc3a4dae90769ba8729d0e1b0cd3c5c1ed72ed97a30912affd5b1af309a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Abyss",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "9bfe33e596184cb2df1fb8865c4b50f2b0766b039c467771aacdeccc403cf1a2",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=106",
+      "record_group_key": "tdf_battle_effect|106",
+      "field_path": "effect_name",
+      "jp": "編成キャラ数制限",
+      "source_sha256": "ba44f105b869ef7e4edb210f88085805559c7a208ed7b372e3b0bce9b76cee2d",
+      "linked_entry_count": 43,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e7a602f788ed78d41f46ee000e693e108a9ba339bf53fd88b26037b87f729371",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=106",
+      "record_group_key": "tdf_battle_effect|106",
+      "field_path": "description",
+      "jp": "編成可能キャラ数が4キャラになる。",
+      "source_sha256": "a5e176341c0404a07cd63069509668b0e55690ed3d724f1d428a1062e992532a",
+      "linked_entry_count": 43,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 106,
+        "effect_name": "編成キャラ数制限"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "873949150f1eab097ab535efb1c88279ea55b2d0a934e3fba0aba6b9bc3e7704",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=107",
+      "record_group_key": "tdf_battle_effect|107",
+      "field_path": "description",
+      "jp": "ヒール・レリックが追加される。",
+      "source_sha256": "398c91d33ee13e86dfc943bcff0d330e297b27e0c5c4021fa351fd99ea7b01e3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 107,
+        "effect_name": "モンスター1体追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b338181b55a8134469f91820d462f22fd5ccf79be30072f5e0ad758827e1bf8",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=109",
+      "record_group_key": "tdf_battle_effect|109",
+      "field_path": "effect_name",
+      "jp": "開始時物理ダメージカット",
+      "source_sha256": "249c0f1d3d75903bab50f6a6b95e88d0f7178bea41c40b8f75a6d32ccc98c384",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "823661b1bf1fea832128c2f1b51d4451f636e0f86ab604cbe39ecfb99f3e2e7b",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=109",
+      "record_group_key": "tdf_battle_effect|109",
+      "field_path": "description",
+      "jp": "バトル開始時、ヒール・レリックが味方全体を物理ダメージ50%カット状態にさせる。",
+      "source_sha256": "046853f9daa9661d0587ff9c4caa5bde448d1c3a860540c49a9398f4e1b91f08",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 109,
+        "effect_name": "開始時物理ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc75cb6a877efcdf9405ee5dd0a1483cba2fe5bcc76016d9a1496ef257dfbe44",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=110",
+      "record_group_key": "tdf_battle_effect|110",
+      "field_path": "description",
+      "jp": "ヒール・レリックのスキルが強化される。",
+      "source_sha256": "51fb75837ae5aa8ee2a3a66fe8d700b40f46142baed421b6f7ca06bd51a4923f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 110,
+        "effect_name": "モンスター強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc7712bd92aa91c4bbe6cd9809afd18c289527f26ab19fd63e28dfb6ee143d6d",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=111",
+      "record_group_key": "tdf_battle_effect|111",
+      "field_path": "description",
+      "jp": "バトル開始時、ヒール・レリックが味方全体を物理ダメージ75%カット状態にさせる。",
+      "source_sha256": "835171bdcd7efc4acdf1a39a1688c639d17ed93f48065dd16bea6264e0aab409",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 111,
+        "effect_name": "開始時物理ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0fe5f1d3dbacda645ce68a313110d9754c1ca4249ac931de792823addc5a1c79",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=113",
+      "record_group_key": "tdf_battle_effect|113",
+      "field_path": "effect_name",
+      "jp": "ボス物理防御力（ダウン不可）アップ",
+      "source_sha256": "6fc33d4438a14e7a220705dffa2a47151bb2c9eb0d72942bff6e27072f7652d8",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 113
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc3f9d3fe52c5af0763bb7b8de190c7c2a60a5efc87cf5b855d086785de7ccf8",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=113",
+      "record_group_key": "tdf_battle_effect|113",
+      "field_path": "description",
+      "jp": "バトル開始時、ボスモンスターの物理防御力を小アップさせる。この効果は物理防御力ダウンの影響を受けない。",
+      "source_sha256": "a564951c37035e84ba4b4b4661cd7569d07bf8ffeeaf1d5e9f02aa6b524748f5",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 113,
+        "effect_name": "ボス物理防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "68123a96256056ed9f2f6bde5ba0831368c8d78de3c660662aa9821d1ccf007e",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=114",
+      "record_group_key": "tdf_battle_effect|114",
+      "field_path": "effect_name",
+      "jp": "ボス魔法防御力（ダウン不可）アップ",
+      "source_sha256": "2ea9f74addf26bfcb09a8d849a9ef66bbab4f3077cc3280d7ed51acc8dbd5ac6",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 114
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "82059e75ba3a6541626622cdabd06bc974364b47b7e6a407f0001aa924a90d40",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=114",
+      "record_group_key": "tdf_battle_effect|114",
+      "field_path": "description",
+      "jp": "バトル開始時、ボスモンスターの魔法防御力を小アップさせる。この効果は魔法防御力ダウンの影響を受けない。",
+      "source_sha256": "80ea857fd7a273501ecc6630968c489e8d2878437df9ff9d959eed02f4d7963c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 114,
+        "effect_name": "ボス魔法防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8bbb52bebb2a2042d64b892efcdf261ef2670794c1f257eb4954a986c0a41d30",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=115",
+      "record_group_key": "tdf_battle_effect|115",
+      "field_path": "effect_name",
+      "jp": "バトル時間制限",
+      "source_sha256": "15d3dab5c8f73d4c1f3557a1d432a850f6c80910c9dc3a6bf5d50782a972e28a",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 115
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5c9f2d82c94a826f120a825a1cf667f283aaa0b8c76b1f398d03fc59235edb1d",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=115",
+      "record_group_key": "tdf_battle_effect|115",
+      "field_path": "description",
+      "jp": "バトル時間が70秒になる。",
+      "source_sha256": "6529c565290faee2a027b2a6065f9e815efa64e999b7a8690487250c688a8b85",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 115,
+        "effect_name": "バトル時間制限"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70040f4c6f7f147fbdfca1a25019a7a123a80741dc71242a502ef6617d244696",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=119",
+      "record_group_key": "tdf_battle_effect|119",
+      "field_path": "effect_name",
+      "jp": "ボスUB強化",
+      "source_sha256": "9768518b1060ea042ccdd71d989735d4952f5446e3e7639dd95d12d9f9a5ee7d",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 119
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94a3fdc9b3f7299bb479107b9d6ecd03a847adcd8524c4f3335946329ce76925",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=119",
+      "record_group_key": "tdf_battle_effect|119",
+      "field_path": "description",
+      "jp": "ボスモンスターのユニオンバーストが強化される。",
+      "source_sha256": "74e8abf5d425670c74c4511194980537e1a559d3a59316b368262b8c342e9dd5",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 119,
+        "effect_name": "ボスUB強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cbbe873fba64454417965dad2630a888721211b1e7fd26abddd2f987bb86168c",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=120",
+      "record_group_key": "tdf_battle_effect|120",
+      "field_path": "effect_name",
+      "jp": "ボスＴＰダウンカット",
+      "source_sha256": "14ca27dc9660e0278a44993b0d5a614a5cc68b5e821e49744fd9a5fabe0a9608",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 120
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45856d255ab8c4a678e5c77e61a27edba40940408b167f77731b6d378b59791d",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=120",
+      "record_group_key": "tdf_battle_effect|120",
+      "field_path": "description",
+      "jp": "バトル開始時、ボスモンスターがＴＰダウン100％カット状態になる。",
+      "source_sha256": "fb10fddd237398dd2b89e2fb9c8ae1da13198fc5d30b7c2ca5bf9a726fd544e6",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 120,
+        "effect_name": "ボスＴＰダウンカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a61738d5fd44e81b5b04c23aefd81f1541ec63d323d1388bc87fde2020166708",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=121",
+      "record_group_key": "tdf_battle_effect|121",
+      "field_path": "description",
+      "jp": "バトル開始時、ボスモンスターの物理防御力を中アップさせる。この効果は物理防御力ダウンの影響を受けない。",
+      "source_sha256": "33c976c31a407f4086b8b76737dffd8109c0665a846bae42c2e8928e30af9e66",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 121,
+        "effect_name": "ボス物理防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25cf6806db77c13fcdea3a9e82c4a866a331f0b280ee8dbe89f42d9451bfc114",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=122",
+      "record_group_key": "tdf_battle_effect|122",
+      "field_path": "description",
+      "jp": "バトル開始時、ボスモンスターの魔法防御力を中アップさせる。この効果は魔法防御力ダウンの影響を受けない。",
+      "source_sha256": "444abf46e31ed6b39ad343611a23621e9d1edcde2e609b0b218910b0183037a8",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 122,
+        "effect_name": "ボス魔法防御力（ダウン不可）アップ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c2c8eb328fb8c3894ff1f8fc16feace0c3e5a09004ee943cd3b4ee8090a59b7d",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=123",
+      "record_group_key": "tdf_battle_effect|123",
+      "field_path": "description",
+      "jp": "バトル時間が50秒になる。",
+      "source_sha256": "7348a6b49e5b23a777267e4a85b743446ab56908a0aa57853731ce0f5170416f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 123,
+        "effect_name": "バトル時間制限"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4af0a7fdf2775fb83e22836b7cf5a73dfd2de020bac1b2043de91284e49f6842",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=132",
+      "record_group_key": "tdf_battle_effect|132",
+      "field_path": "description",
+      "jp": "ルナポッドが追加される。",
+      "source_sha256": "4f6cbeb25c323ab9b8317c8521c0ea81cf80d2bc32ab7b894d8c44f85afa8b08",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 132,
+        "effect_name": "モンスター1体追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b8db514197fb604ac3da51f83747547e0fc31e2acb56fdd38879fdcc0ec35564",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=144",
+      "record_group_key": "tdf_battle_effect|144",
+      "field_path": "description",
+      "jp": "シールド・レリックが追加される。",
+      "source_sha256": "f90b888b0e5cc0575b2aef48a769d576da151a8eb68573d624d4040a0e4ff807",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 144,
+        "effect_name": "モンスター1体追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d332f6e70692a314f429da5d986f59ee3cd5e19d613bb7a481169d986081b792",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=146",
+      "record_group_key": "tdf_battle_effect|146",
+      "field_path": "description",
+      "jp": "シールド・レリックのスキルが強化される。",
+      "source_sha256": "7b765a5fe93c8d7a2304106c13209a26bbbe291939d3880d7db2fce468b457ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 146,
+        "effect_name": "モンスター強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e36599f3c8fa1c8f4d9a836d29139ca38897aafa421f69adac61d5b2c8ea6d03",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=147",
+      "record_group_key": "tdf_battle_effect|147",
+      "field_path": "effect_name",
+      "jp": "開始時ＨＰ回復",
+      "source_sha256": "71c058d0dcdda1878a83e1b7965c0e783f946f0d247eedf4014865beffefc524",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 147
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b8892f3f5c3d993e63149d2c8b090476609f94b685963801a031b3f57182282",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=147",
+      "record_group_key": "tdf_battle_effect|147",
+      "field_path": "description",
+      "jp": "バトル開始時、シールド・レリックのが味方全体のＨＰを特大回復させる。",
+      "source_sha256": "168f63321ce940017672a49169ed88c7d267ca3f04a0e0fe26a52f2e937a83db",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 147,
+        "effect_name": "開始時ＨＰ回復"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d8bc8cc71179c092caa6dfd0bc07a35f24fee8e1a84ac5702a15761ebda4a58",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=149",
+      "record_group_key": "tdf_battle_effect|149",
+      "field_path": "effect_name",
+      "jp": "開始時ＴＰ継続回復付与",
+      "source_sha256": "dfcc690493b056bfafc49dd6d9475d8d23c0c003a47c391db8f4c6581ad13796",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 149
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de896881b4f92d2ab676cacb36d79814106eec61fb04d42bfd0de48351a4bf93",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=149",
+      "record_group_key": "tdf_battle_effect|149",
+      "field_path": "description",
+      "jp": "バトル開始時、シールド・レリックのが味方全体に継続ＴＰ回復状態を付与する。",
+      "source_sha256": "baa7526df3226aaba8f7b1b2a5ac55f10e7cbfd30a7cc8fb740044e1994c2a9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 149,
+        "effect_name": "開始時ＴＰ継続回復付与"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "75def2c33b6800caee034d80b993d4adfc874d60c17a11721d703302463a603a",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=150",
+      "record_group_key": "tdf_battle_effect|150",
+      "field_path": "description",
+      "jp": "アタック・レリックが追加される。",
+      "source_sha256": "3cd76119cb312f5c50cb7a8d2f70c0407d719cc205de87aaac7746732ffac14e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 150,
+        "effect_name": "モンスター1体追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce4cdb2b23e42d8b02666fbb1c32e139613399f63a5f57a2bf7f1477224c5f9d",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=152",
+      "record_group_key": "tdf_battle_effect|152",
+      "field_path": "description",
+      "jp": "アタック・レリックのスキルが強化される。",
+      "source_sha256": "4832ad165c88b985363f942b8946dc961a14ea4565260777e97a49b6d1718613",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 152,
+        "effect_name": "モンスター強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de2db12cbf65b47564bb688bb684d55e9c2caa56a0a7952df9f58351fc0abe7a",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=153",
+      "record_group_key": "tdf_battle_effect|153",
+      "field_path": "effect_name",
+      "jp": "開始時行動速度アップフィールド",
+      "source_sha256": "d81aea452721f540d6afe771e37468af3832ceccc160acbff60fe327ca62841f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 153
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eff2a3ff7342b47b18cfb74d761fd3e2565c590e37cb571aae15ff9084c8ce3b",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=153",
+      "record_group_key": "tdf_battle_effect|153",
+      "field_path": "description",
+      "jp": "バトル開始時、アタック・レリックが味方全体の行動速度を特大アップさせるフィールドを展開する。",
+      "source_sha256": "5fa678b73bcae7676c600e420acb48999a01052572c51fbb2d554b5fd55496db",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 153,
+        "effect_name": "開始時行動速度アップフィールド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "694471665c6c48b3b67724d949225b6e19a8632174246b5408664cef4411e429",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=154",
+      "record_group_key": "tdf_battle_effect|154",
+      "field_path": "effect_name",
+      "jp": "キャラ最大HPダウン",
+      "source_sha256": "6c97395b4902cdec7f90c75e0d0376ba415f5e2c43ab4667d462b7322cb865c7",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 154
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9fe8d56cc09c1c5bcf70fc0e0e2026e806ef85732dd48c040d4ded7754965998",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=154",
+      "record_group_key": "tdf_battle_effect|154",
+      "field_path": "description",
+      "jp": "パーティキャラの最大HPが20％ダウンする。",
+      "source_sha256": "c640f98fc0a1dd4b467f53e4591cd1889ab3dd5d7d627c7f59fdc509e8919411",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 154,
+        "effect_name": "キャラ最大HPダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84e146b81dab009dd0832c22cf5361061670ac201c1bfb68c5cde7e18cb92987",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=155",
+      "record_group_key": "tdf_battle_effect|155",
+      "field_path": "description",
+      "jp": "バトル時間が75秒になる。",
+      "source_sha256": "282625a01b916d08f0042a222eee87a874cfa88005b2bef14562ea5ca724dd19",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 155,
+        "effect_name": "バトル時間制限"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d1dc5fdb139f3b4cbea47a5c2a8b21b0a41f56e04aedeae820327c9c42ed68cc",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=160",
+      "record_group_key": "tdf_battle_effect|160",
+      "field_path": "description",
+      "jp": "バトル時間が60秒になる。",
+      "source_sha256": "49185844b2780bd19c6be49009d2cf3ecd1ba567a0a9053416c8847cae322151",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 160,
+        "effect_name": "バトル時間制限"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ebba1625f35028ecc61660d8aa2a385f3964cc62f3abe821842a2244c3853773",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=164",
+      "record_group_key": "tdf_battle_effect|164",
+      "field_path": "effect_name",
+      "jp": "ボスUB・スキル強化",
+      "source_sha256": "e01528563c70b1dd785b83030fbba39ecc1294610ccd8c16b22a438b54369985",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 164
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3bc217d3df464e75c8f8c21b16e09dfdb7608ad76e83016d2735495ba164765",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=164",
+      "record_group_key": "tdf_battle_effect|164",
+      "field_path": "description",
+      "jp": "ボスモンスターのユニオンバーストとスキルが強化される。",
+      "source_sha256": "17d000786da53221253f370ca23bb2629373d052e396ba432c39e76e48737952",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 164,
+        "effect_name": "ボスUB・スキル強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c5c294d42c5680015a40817de487a91b5c2ba3c396f1432ad42f047a03644b8",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=165",
+      "record_group_key": "tdf_battle_effect|165",
+      "field_path": "description",
+      "jp": "バトル開始時、ボスモンスターがＴＰダウン50％カット状態になる。",
+      "source_sha256": "729e5b9ea12cd682581d067cbd862d504223909d0009d43735790db912d65cf3",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 165,
+        "effect_name": "ボスＴＰダウンカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33d30104e833c94b2bb00a22fb319c6b46f36bfb6a4e8bd67f0a6fda7d92b4a3",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=175",
+      "record_group_key": "tdf_battle_effect|175",
+      "field_path": "effect_name",
+      "jp": "物理ダメージカット",
+      "source_sha256": "8cde92034647f2f72a1d416d28119437c7fcab9beb071c9748858be6b10b7b56",
+      "linked_entry_count": 25,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 175
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3885a80c9203781ef485562dcf784683ae018aa80d334eff09c774bf49aeabde",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=175",
+      "record_group_key": "tdf_battle_effect|175",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが物理ダメージ50％カット状態になる。",
+      "source_sha256": "0bf9640601892cb33898f0dfee8c7ee6e7d966f29278a5b8b6327bc17e42fbbb",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 175,
+        "effect_name": "物理ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "619c0788e8d7cd7a9cebf6889333cea9c9b010a450b1af3f35b90c9c2054d19a",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=179",
+      "record_group_key": "tdf_battle_effect|179",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが物理ダメージ100％カット状態になる。",
+      "source_sha256": "090adc1c80a733bfcc3c5e87be09745af7d1a2e210c0e28bf81e40a4b14648fb",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 179,
+        "effect_name": "物理ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69091107b89f913042fd131a0793f136b5126c64c4d78092acc532c0bf2d41b3",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=180",
+      "record_group_key": "tdf_battle_effect|180",
+      "field_path": "description",
+      "jp": "ミヤコ、レイ（ニューイヤー）、ユカリ、ハツネ、ミサキ（ハロウィン）のシャドウに専用装備が追加される。",
+      "source_sha256": "36a4b03f6425ddd923c7a129bb61478089466faed5e3356be795c63f3e091f76",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 180,
+        "effect_name": "シャドウ強化"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e0b5b3a229508b78a15f620e14cffc36e662a93ca31f82b1e8fb27c883eefcc",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=182",
+      "record_group_key": "tdf_battle_effect|182",
+      "field_path": "effect_name",
+      "jp": "魔法ダメージカット",
+      "source_sha256": "fb61d9cc7bb736b8481225b200081d1fdc69bc17f2d01b8670ebc1855b50fdb7",
+      "linked_entry_count": 18,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 182
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31397b5d09ab727a8b507e5ff16cb7d4c77f5110bdc440559742782d72b9e12a",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=182",
+      "record_group_key": "tdf_battle_effect|182",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが魔法ダメージ50％カット状態になる。",
+      "source_sha256": "eb2907d6d2dc46e7fb78f237c4109e2ce74d5caa3796cd196dbeb887ab87e045",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 182,
+        "effect_name": "魔法ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6db00a726395c8571e32447959e94d92277052dfe784b42cf566466635fe372c",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=186",
+      "record_group_key": "tdf_battle_effect|186",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのモンスターが魔法ダメージ100％カット状態になる。",
+      "source_sha256": "38ff2535188c0bd34b988c1995415c5ac6d277b882c05b9f944236caf88e667b",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 186,
+        "effect_name": "魔法ダメージカット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7bace2bd6d4f488723dc167c299501f271939b04492caa459cee666d90d2fcb4",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=191",
+      "record_group_key": "tdf_battle_effect|191",
+      "field_path": "description",
+      "jp": "バトル開始時、すべてのキャラのＨＰ吸収を特大ダウンさせる。",
+      "source_sha256": "685cea9b6d9aad954b2c13990d54b6f4262d243a304e3ee2a4140670335e35cc",
+      "linked_entry_count": 72,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 191,
+        "effect_name": "ＨＰ吸収ダウン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6402a768b214e873bdc967668a66e09006af602853e3dfd26e2727d51907bc14",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=192",
+      "record_group_key": "tdf_battle_effect|192",
+      "field_path": "effect_name",
+      "jp": "モンスター追加",
+      "source_sha256": "716c213c3aa9c5b13900459d4d5ef02621849d87e3f2c537b0d29da45167d9e6",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 192
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e8dd736e9217d184b4287cbc333d97ffee8c5601f750d3f25a277a6704ea6d7",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=192",
+      "record_group_key": "tdf_battle_effect|192",
+      "field_path": "description",
+      "jp": "ゼラチナ、エルダークラウドが追加される。",
+      "source_sha256": "69c05508db7c64ba6275f34736c97e0d1c832db3a1ab425e0e93a87ab56f5794",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 192,
+        "effect_name": "モンスター追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5130df0d42ef5f0f7c3024560aba5cca22ac5cde7e0d7213239725d769cc363",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=198",
+      "record_group_key": "tdf_battle_effect|198",
+      "field_path": "description",
+      "jp": "ユカリ、ホマレ（ニューイヤー）が追加される。",
+      "source_sha256": "d1c6db2aaf4d011e80c12524d335c2f8f0ae5e6147ab35421ec4684b38ebb2da",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 198,
+        "effect_name": "モンスター追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "842c0bee0f956053bec30c4aabf8eed7f368182e9b72073de7a3e775626a04aa",
+      "source_table": "tdf_battle_effect",
+      "record_key": "id=221",
+      "record_group_key": "tdf_battle_effect|221",
+      "field_path": "description",
+      "jp": "タートルタイラント、ホオズキムシが追加される。",
+      "source_sha256": "338c3e65f7c540b69ad0388bb53bdcaf520218dbf191337bdaee052ca2e800ef",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 221,
+        "effect_name": "モンスター追加"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

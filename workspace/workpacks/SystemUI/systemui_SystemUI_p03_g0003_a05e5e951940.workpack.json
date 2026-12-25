@@ -1,0 +1,976 @@
+{
+  "schema_version": 4,
+  "workpack_id": "systemui_SystemUI_p03_g0003_a05e5e951940",
+  "generation_id": "g0003",
+  "binding_sha256": "a05e5e9519408e52c7740ec29ed14375f2589eb179e46c5140285087874649ee",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "SystemUI",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "6e55a8f3819b6e23b8dccee5a0aa13372421d16f8e070253f0016d3691c72eb7",
+      "source_table": "notif_data",
+      "record_key": "unit_id=105501, notif_type=8",
+      "record_group_key": "notif_data|unit_id=105501, notif_type=8",
+      "field_path": "comment",
+      "jp": "先輩、アドベンチャーで設定してた繰り返し出発が終わりました…忘れずに報酬を確認しにきてくださいね？",
+      "source_sha256": "08ded5dfa2ac4e0cba2894ab8ae76971f7882b52eefaf0de4e2e0366cabd498d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105501,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b79c278e4331f7a9684df756a2cb4a3ef59a7aaafe4b13cd70132c39d7efa7e2",
+      "source_table": "notif_data",
+      "record_key": "unit_id=105601, notif_type=7",
+      "record_group_key": "notif_data|unit_id=105601, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったよ。さくっと持ち帰ってきた報酬のお披露目会といこうじゃないか",
+      "source_sha256": "44a5d82e335940f71e94497e8e390dec4e7fc324799cd21121c6ba81af0fc958",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105601,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6aa87fb4e7ac7719ab8fd1c0f74d4a6bbc59ca476947b3e4e3e23575d6848b87",
+      "source_table": "notif_data",
+      "record_key": "unit_id=105601, notif_type=8",
+      "record_group_key": "notif_data|unit_id=105601, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったよ。ふう…一息つきながら報酬の確認でもしようか",
+      "source_sha256": "12899ce7cffe5d8981f0374ab149348cc0680cab6211b30d7e2ac5e719d22a77",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105601,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "603b311116478d1c65fda3401c9466bf97ad862786f9ec18a32b321f244f90b3",
+      "source_table": "notif_data",
+      "record_key": "unit_id=105701, notif_type=7",
+      "record_group_key": "notif_data|unit_id=105701, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったよ！報酬もあるし、冒険の思い出もたくさん話したいから、また会いに来てね♪",
+      "source_sha256": "2dcb7da7fb88c29cc5b64d9b5514bc456aa2ceeeebd835cda9c87a3ec06b3ac8",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105701,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e8b1c494837b4a83d4a3d4ef1db2325563e70f84a5a968367432a3c5e1e4b607",
+      "source_table": "notif_data",
+      "record_key": "unit_id=105701, notif_type=8",
+      "record_group_key": "notif_data|unit_id=105701, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったよ！大勢の人たちと冒険して、宝物も手に入れたからね！",
+      "source_sha256": "1c3f480663848ad1c4631553526e895e9603df474a03dca35a3f8fc458583731",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105701,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "84414a364be4a87fbd4c2c0adb42e5f21ceaf171911dac17f2684c986dd780fb",
+      "source_table": "notif_data",
+      "record_key": "unit_id=105801, notif_type=7",
+      "record_group_key": "notif_data|unit_id=105801, notif_type=7",
+      "field_path": "comment",
+      "jp": "おいっす〜☆アドベンチャーが完了しましたよ！お宝も手に入ったので、見に来てくださいね♪",
+      "source_sha256": "2565f534e32cac9ee811ec9590c2da99d85a7fc3ee9bc38a67e94d816e97da2d",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105801,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0b577c8b2d29d63b22d2ad85c08a7316a3133fd86492c469bd87e73d2baed2a",
+      "source_table": "notif_data",
+      "record_key": "unit_id=105801, notif_type=8",
+      "record_group_key": "notif_data|unit_id=105801, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わりました！お腹ペコペコですけど、報酬の確認をしましょう♪",
+      "source_sha256": "dc879495b1319eac95ac92ea195121ffbf6073a91d6b4f18ed956cc2bdde3d96",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105801,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9c9c63a43dcf253947cf58d1c83b4dcd75842080c427611e8e49f74affa13bb",
+      "source_table": "notif_data",
+      "record_key": "unit_id=105901, notif_type=7",
+      "record_group_key": "notif_data|unit_id=105901, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが完了いたしました。主さま、さっそく成果をご確認くださいませ",
+      "source_sha256": "d08f5b92ca7feb258dc2e99164bbfca6022691612ce0f827038b6c116974a9b1",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105901,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a28c4db1f9c06b624a113034e2be7d45d31c9e5e94a67645a56aa87b98dd0da",
+      "source_table": "notif_data",
+      "record_key": "unit_id=105901, notif_type=8",
+      "record_group_key": "notif_data|unit_id=105901, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定していた繰り返し出発が完了いたしました。主さま、どうぞ報酬をお納めくださいまし",
+      "source_sha256": "f4ac75ffb65d90cb91c4387e49a1ca1bb212ae38d59a5834d38c82fd968332c7",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105901,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6848a610d463e97a92209723013484b948cc94cd0932b6175b747597b18652e6",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106001, notif_type=7",
+      "record_group_key": "notif_data|unit_id=106001, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったみたいよ！どんなお宝が手に入ったのか、さっさと確認しましょ？",
+      "source_sha256": "5797d640ef903465ebc72144ff07991c4d940ebd5e5d9670aaaf82c4bc5541bd",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106001,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "777f518f1de043f66608b7841beccea10135edb1b4e5c2ac13dccf84ad714211",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106001, notif_type=8",
+      "record_group_key": "notif_data|unit_id=106001, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったわ！手に入ったお宝をさっさと確認しましょ？",
+      "source_sha256": "824c46b160f195a1bdae3899c7e6db3c83d9f1a5a65b021404a4ae6614ce8eb3",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106001,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5ed1fc812a3e6878bf6271d4caaac953204024b62ea2af470dacb94ef923341",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106101, notif_type=7",
+      "record_group_key": "notif_data|unit_id=106101, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったぞ！はやくお宝を見に来いよ！オマエが喜ぶものばかりだぞ！",
+      "source_sha256": "e57b3dcb79774c8b018f102f636e02d374abd646eb63d37485481ddbe5adca5a",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106101,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d03b610efdce639f13d4fa227858bbe272ad103d7a4e94dd5f7f849aa5c0532f",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106101, notif_type=8",
+      "record_group_key": "notif_data|unit_id=106101, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったぞ！めちゃくちゃ大変だったけど、お宝には期待してくれ！",
+      "source_sha256": "5fb581de276a988d306d3d1a410f95225db9891be98ca32b8baeca43d4400b52",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106101,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15fed1b1bde66458cd0d72dd99003efe99023fa7c4b932e6f3e4f0b679495d86",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106301, notif_type=7",
+      "record_group_key": "notif_data|unit_id=106301, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったよ！どんなものが手に入ったのか、一緒に見てみない？",
+      "source_sha256": "8e6bb58225bd1b1e980c5c1a5af7d52592886e2f09730b7bdd5639177a33131d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106301,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c48ba8aed8f514ce0ceb01bcbc1718957a86c9915b040e7e3755bd021a5ff7b6",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106301, notif_type=8",
+      "record_group_key": "notif_data|unit_id=106301, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったよ！ふふっ、いいもの見つけちゃったかも！",
+      "source_sha256": "cfca39c65a0714e9b35545beff404616f9beb9abaaf2efd4797c6931781d4b43",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106301,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c98c129dc6d6ee8405862d94168fece2545a2da6713c77667522f20519f10df",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106401, notif_type=1",
+      "record_group_key": "notif_data|unit_id=106401, notif_type=1",
+      "field_path": "comment",
+      "jp": "スタミナが全回復したわ。新しい冒険に出るには、良い頃合いじゃないかしら？",
+      "source_sha256": "d00092258529aa0c13a4287384643b442011c3276a188517d69cef9ee4d0e75e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106401,
+        "notif_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21ab58f654e84c483154845bec331eb357f01ea9ea322d635848bd79a45d4100",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106401, notif_type=2",
+      "record_group_key": "notif_data|unit_id=106401, notif_type=2",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスキップチケットがいっぱいになったわ。眼鏡の人、あなたを待っているみたいよ…もちろん私も、ね",
+      "source_sha256": "9ac6150dfec1e85d36cebe914c6aaa4dfce92d747ba18e1188ed250cb4a37d48",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106401,
+        "notif_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "088e1f4b7498450013be7ec6d421362fc6551c4d4be5f883d8612056ca27c15c",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106401, notif_type=3",
+      "record_group_key": "notif_data|unit_id=106401, notif_type=3",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスタミナがいっぱいになったわね。たくさん食べて、栄養を補給しましょ",
+      "source_sha256": "a9c80dcd011364cf0840d9263230e886f7b5edca3a097c524105edda58a9c688",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106401,
+        "notif_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "32404de481d353f14b4ea251872b2e500e1eaed3277e20d97e9eb18771e739c4",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106401, notif_type=4",
+      "record_group_key": "notif_data|unit_id=106401, notif_type=4",
+      "field_path": "comment",
+      "jp": "ギルドハウスのEXPポーションがいっぱいになったわね。取りに来ないと、もらってしまうわよ。…冗談よ？",
+      "source_sha256": "991ac8fd6341c6e33cacde97b55aeafcd4804d174868aaaefb125cffc2876a5e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106401,
+        "notif_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e100291a92203385a960aebb0e2c3f0459532cf7f14e3a832d94200ae6b84d93",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106401, notif_type=5",
+      "record_group_key": "notif_data|unit_id=106401, notif_type=5",
+      "field_path": "comment",
+      "jp": "ギルドハウスのマナがいっぱいになったみたいね。余らせてしまうのは、もったいないわよ？",
+      "source_sha256": "9d69b2e0fc63a8d8e7f9e20a09fc99ae97c74a91603c3d3cbebdf9e0a058aa20",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106401,
+        "notif_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3472618e8dab5d338e8bdb720137b572f2f9317311543b0ef790f4a6c81c0bb4",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106401, notif_type=6",
+      "record_group_key": "notif_data|unit_id=106401, notif_type=6",
+      "field_path": "comment",
+      "jp": "ギルドハウスで受け取れるアイテムが、全部いっぱいになっているわ。…あんまりほったらかしにされていると…その…さびしいのだけど…",
+      "source_sha256": "f495419b429fc9b24c2a2823e3ee8744ac3c0ce81dbbb8182a02fdb912b8b879",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106401,
+        "notif_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4fc5c41d879a4c9b0c623920b81e694bbf1a3dff10fba255d56e06fd66edeeca",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106401, notif_type=7",
+      "record_group_key": "notif_data|unit_id=106401, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったわ。無事に報酬を受け取れたこと、早くペコリーヌさんたちに報告しましょう",
+      "source_sha256": "3311680295c80baa98f43781de36fb6d273ac50af851411ed0cc8478aaabb46d",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106401,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70033d779d2e9a0b9c83e54b7e69ea2ad15fae5d8984158390daa6cb3ff1b261",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106401, notif_type=8",
+      "record_group_key": "notif_data|unit_id=106401, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったわ。【美食殿】の名前で報酬も受け取ったから確認よろしくね",
+      "source_sha256": "962967ace24a5524f41df431fc6b44d5016816a80c08ae3fd6c78cbed9ada734",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106401,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f242554c1aa677b7aacec1eafa0c77b764071abfbfab276046463d2c1eee95b",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106501, notif_type=7",
+      "record_group_key": "notif_data|unit_id=106501, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったぜ。お宝もいくつか拾ってきたから、キミも見てくれないか？",
+      "source_sha256": "15aa071f4fda289db92cfaf4743ee51f143114c39c9a05058d401685c69dfe3c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106501,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b96d21c8dfe29cb3df7393bfcecd21016b6cfe462937b74de1155bacea05fa20",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106501, notif_type=8",
+      "record_group_key": "notif_data|unit_id=106501, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったぜ。賑やかで楽しかったし、お宝も手に入って万々歳だな！",
+      "source_sha256": "b2f91c66fec1fb3ff048be974a9ae5ad86789fccb73717d00bf2263e71341add",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106501,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9680550bcd254e4154f20edea44d63431f407f70e31ad2bbdf422e22c3dc6fc",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106601, notif_type=1",
+      "record_group_key": "notif_data|unit_id=106601, notif_type=1",
+      "field_path": "comment",
+      "jp": "お兄さん、スタミナが全回復してるですよ。これはもう冒険に行くしかないですね！",
+      "source_sha256": "ecdeb4f9f0a58d25755cb37c4e799f64893990fa1b7d486e25f7ac512399b7a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106601,
+        "notif_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a33f7700dac04062645b43d9a68f0a67cd49067dfae59bc94e188906f5e40e66",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106601, notif_type=2",
+      "record_group_key": "notif_data|unit_id=106601, notif_type=2",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスキップチケットがいっぱいですね…一緒に取りに行くですよ！",
+      "source_sha256": "bd9cfce4f599f97c84c8b37830ffca5200dcae0684a67920413d8a1bbdf85011",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106601,
+        "notif_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7326b81e9e20ba5c228749d6d9418c9057032517c0d447ed139956fbefe52fc",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106601, notif_type=3",
+      "record_group_key": "notif_data|unit_id=106601, notif_type=3",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスタミナがいっぱいです！これ以上はあふれちゃうですよ！",
+      "source_sha256": "5011eb3880593795fe3075e1b7c537f05791cf929a4bb5f48421390a1f561c08",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106601,
+        "notif_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c9af9dc0eae8fb6ed43767a1f838fe4632fc71c6d2835c2413974c42883113ee",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106601, notif_type=4",
+      "record_group_key": "notif_data|unit_id=106601, notif_type=4",
+      "field_path": "comment",
+      "jp": "ギルドハウスのEXPポーションが満タンですね…いらないならあたしがもらっちゃうですよ？",
+      "source_sha256": "2d5178507dc46c1df114a4728a744d35f0797bb5e2b60ff8aae87d34249c4e79",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106601,
+        "notif_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b0d460d0928a8164abb4d549d43729b3c5d22202c0fb4e61623558650b5a69d",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106601, notif_type=5",
+      "record_group_key": "notif_data|unit_id=106601, notif_type=5",
+      "field_path": "comment",
+      "jp": "ギルドハウスのマナがいっぱいです！これはいただきに行くしかないですよ！",
+      "source_sha256": "2f8fa5da506ed5114136eb2315570aad406249a1d767202d086593bfc92b4862",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106601,
+        "notif_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce61abc4a68e326b95f26ad62d7ddff4d8c394b2bd42c702cfac0d7f76100ade",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106601, notif_type=6",
+      "record_group_key": "notif_data|unit_id=106601, notif_type=6",
+      "field_path": "comment",
+      "jp": "ギルドハウスで受け取れるアイテムが満杯ですよ！あふれちゃう前にゲットするです！",
+      "source_sha256": "e5c9688eba5363aaff96556f8a0b98a5c0db47d38f2a03372e91859fed3478ad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106601,
+        "notif_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac389b91d88c986cd64f65cfcce57a6c3772fee37eb0d1b34cfade50e1a57e1f",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106601, notif_type=7",
+      "record_group_key": "notif_data|unit_id=106601, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャーが終わったのです！このあたしがお宝を持ち帰ってきたんですから、さっさと見に来るです！",
+      "source_sha256": "a2ae40c9871b70ec54d3f661002a9ed4312383662f410f48a4423d5e10939069",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106601,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c2bfc411ef61f829303000244d3534e6287fbda7bd2f0da48c78fd05e708cb5b",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106601, notif_type=8",
+      "record_group_key": "notif_data|unit_id=106601, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったのです！お宝を見に来ないと、持って帰っちまうですよ？",
+      "source_sha256": "b0e6ccc81bf110f63ea89350b985fca650aaa4c336293f30a2547701af2000c1",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106601,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e63a0c5128146b3fe7e935cc4480b7a72791c21d29b8e02abc6a06b6fde50d92",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106701, notif_type=1",
+      "record_group_key": "notif_data|unit_id=106701, notif_type=1",
+      "field_path": "comment",
+      "jp": "スタミナが全回復したよ～☆元気なら私とおでかけしてほしいな～♪",
+      "source_sha256": "bc6504c527581260ddfdd3c2746cb9db08d5f65467c3a921704e1312a1d12bff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106701,
+        "notif_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03f8ed682aefc4d4e738867ff21b715d5c62c54f0c93cc9ccce36382b01ed74c",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106701, notif_type=2",
+      "record_group_key": "notif_data|unit_id=106701, notif_type=2",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスキップチケットがいっぱいだね♪じゃんじゃん使っちゃおう～☆",
+      "source_sha256": "b72fafebef4a81990301c1482fc979be8886c7c61fe8b969cc2dbd6a16b7f0ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106701,
+        "notif_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "472412778b536550b56740eadc5f8038349b527500d423e2f3e1284d56fbcc37",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106701, notif_type=3",
+      "record_group_key": "notif_data|unit_id=106701, notif_type=3",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスタミナがいっぱいだ～☆これだけあれば、もっと一緒に戦えるね…♪",
+      "source_sha256": "bbc46f500ed48491dbe76e2832576f8fc82b36d9679c408a444eba688086d8b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106701,
+        "notif_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "207219acedbaf8fd9ccf242218d16c950255e51f755098c6fb72b9297996d5ba",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106701, notif_type=4",
+      "record_group_key": "notif_data|unit_id=106701, notif_type=4",
+      "field_path": "comment",
+      "jp": "ギルドハウスのEXPポーションがいっぱいになったね～☆私を強くしてくれるよね～？",
+      "source_sha256": "92dc357b3bc648edc518e51177b6b240e91824422a7199be138118cb5cfe134e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106701,
+        "notif_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9d36cc0fd9613ef8a88957eacda785107d345a8d5804e5870669b0e9b47423d",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106701, notif_type=5",
+      "record_group_key": "notif_data|unit_id=106701, notif_type=5",
+      "field_path": "comment",
+      "jp": "ギルドハウスのマナがいっぱいになったよ～♪使い道は私がちゃ～んと見ておくね…☆",
+      "source_sha256": "fd250ce1f8a86940b44585159aad0cffcfd755cf88701702efd31650d36e5d1c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106701,
+        "notif_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3d1df7163544ef4c96244b74595a675a2f834cb90025b8d38bf29dd329d66bf",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106701, notif_type=6",
+      "record_group_key": "notif_data|unit_id=106701, notif_type=6",
+      "field_path": "comment",
+      "jp": "ギルドハウスで受け取れるアイテムが全部いっぱいだって～☆もっと楽しいことができそう…わくわくしてきちゃった～♪",
+      "source_sha256": "bfe991fdb79d2f0c2b1920c9af459f5ff393385eee38ede18d93db0c18e10936",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106701,
+        "notif_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "645a6c5ee532ca94bf47b83bda534a894c2023849d9f7510f458fc029490eb6f",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106701, notif_type=7",
+      "record_group_key": "notif_data|unit_id=106701, notif_type=7",
+      "field_path": "comment",
+      "jp": "アドベンチャー、終わったよ～☆珍しそうな宝物も手に入ったから、すぐに見に来てほしいな～",
+      "source_sha256": "90ed250b94a19008ca6adf64b539b479f5dd5b8ee1a445b7dcd5a0c26ab4169a",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106701,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "914921f56316e8e34e99dab5dbd8aa7e0cf64c05a0dbf4e2f73ba8f02e581c45",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106701, notif_type=8",
+      "record_group_key": "notif_data|unit_id=106701, notif_type=8",
+      "field_path": "comment",
+      "jp": "アドベンチャーで設定してた繰り返し出発が終わったよ～☆いろんなお宝が手に入ったから、君も見に来てね～",
+      "source_sha256": "41a0350d215b3c97b7734372339af7f9d049b550cded91c4524452a05502f52f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106701,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d55fefe826ca82b9554892439eca1b947dfa40b8b9b9c779ba3cdc1485fe774",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106801, notif_type=1",
+      "record_group_key": "notif_data|unit_id=106801, notif_type=1",
+      "field_path": "comment",
+      "jp": "少年、スタミナが全回復してるよ。元気が余ってるなら冒険といこう！",
+      "source_sha256": "4f834654a0021cf81eed949f68b4dd1931f6436a9ee2c6fddf9c5aef27128ce9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106801,
+        "notif_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "10c4a081ead89e7a084ff0c4b4bfaf2e5f85f41bb24e48b7061d5731a5864cd9",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106801, notif_type=2",
+      "record_group_key": "notif_data|unit_id=106801, notif_type=2",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスキップチケットがいっぱいだね。ためらわないでどんどん楽しちゃおう！時間は有限だからね！",
+      "source_sha256": "9f2598331ee5e77fd2880a58f950e893c173c4e7106e6c7ae00509f2a6cafd6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106801,
+        "notif_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12dcbd1a496fd5f89f9fc26e83c03cbd558a796c4874ba10a48858e044016661",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106801, notif_type=3",
+      "record_group_key": "notif_data|unit_id=106801, notif_type=3",
+      "field_path": "comment",
+      "jp": "ギルドハウスのスタミナがいっぱいだ。体力は運動してこそ上昇するものだよ。暇ならクレープ作り手伝ってよ～！",
+      "source_sha256": "afa5bf60560b108a8da6021aed2816b0a3f1fd78dec77f7a2fd7e50249376315",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106801,
+        "notif_type": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc9c4b279703a7f2f52254526258a37936a0d2bfb79c53af76ab57767e95f66c",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106801, notif_type=4",
+      "record_group_key": "notif_data|unit_id=106801, notif_type=4",
+      "field_path": "comment",
+      "jp": "ギルドハウスのEXPポーションがいっぱいだよ、少年。アタシの能力もこれで向上するのかな…？早速試してみよう！",
+      "source_sha256": "63ddc681259c90a7641e8a3d018a52442957942ce233ac27e87f8cdaef8c00b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106801,
+        "notif_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "85d87bc6d50025a5b58662fb380c1cafa5df09286edbc39c1fdf748c945958c0",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106801, notif_type=5",
+      "record_group_key": "notif_data|unit_id=106801, notif_type=5",
+      "field_path": "comment",
+      "jp": "ギルドハウスのマナがいっぱいだ！使い道は少年に任せるよ。アタシは自主性を重んじる主義だからね",
+      "source_sha256": "c0d2aa3cbdc1d8e70025fa4317ac52aa4f446be5c7b5b4a467d1ffcc1dfac068",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106801,
+        "notif_type": 5
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ed4781edb86c112d2b1129b45cc5af197a575588edc39b78e46bcc0358dcc7c",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106801, notif_type=6",
+      "record_group_key": "notif_data|unit_id=106801, notif_type=6",
+      "field_path": "comment",
+      "jp": "ギルドハウスのアイテムがいっぱいだってさ。ここにあるものは全て、必ず、キミが誰かを助けるための力になってくれるよ",
+      "source_sha256": "98358afac3702c07dd4692e497b1ed955a54f5d908f10670bccd3f5a41c325a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106801,
+        "notif_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4be195ccbbbdaae000fbb039ad214366bb8f31eca1eb6fcd388c2c3d14032817",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106801, notif_type=7",
+      "record_group_key": "notif_data|unit_id=106801, notif_type=7",
+      "field_path": "comment",
+      "jp": "少年、アドベンチャーが終わったよー。もちろん、報酬もバッチリ。これでも七冠だからね",
+      "source_sha256": "ab77b9c12c6e498b15c984383df21ab49d70e05ed74d3d9948a4503aba9f66e8",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106801,
+        "notif_type": 7
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca09ecd3fe46e2fff2cfeea9f302c980e2fd0a85177341b6c84be411be44e635",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106801, notif_type=8",
+      "record_group_key": "notif_data|unit_id=106801, notif_type=8",
+      "field_path": "comment",
+      "jp": "少年、アドベンチャーで設定してた繰り返し出発が終わったよー。今回は頑張ったし、報酬も期待してよね",
+      "source_sha256": "eabdaf1041596e32a65a2b89a95a90465ccb327aab86661cf899310711b251fa",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106801,
+        "notif_type": 8
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa36ba0fd54f74177fa91d12bd2e8c1e41391311e064a4b175c055600ac5d28a",
+      "source_table": "notif_data",
+      "record_key": "unit_id=106901, notif_type=1",
+      "record_group_key": "notif_data|unit_id=106901, notif_type=1",
+      "field_path": "comment",
+      "jp": "スタミナが全回復したわ。体力があり余ってるなら私に奉仕するか、私と戦うか…どちらがお好みかしら？",
+      "source_sha256": "1848619d23aa2311cdf00b54b629b949d15a8bad3e73e9103f634d67be776fb8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 106901,
+        "notif_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

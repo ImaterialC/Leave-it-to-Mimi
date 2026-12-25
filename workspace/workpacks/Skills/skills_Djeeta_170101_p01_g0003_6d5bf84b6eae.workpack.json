@@ -1,0 +1,185 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Djeeta_170101_p01_g0003_6d5bf84b6eae",
+  "generation_id": "g0003",
+  "binding_sha256": "6d5bf84b6eae8843846018bcd585dd85422b1203a93951db44150b5c4ffeb959",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 170101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "879d72bd19ba634f082dd6b74255252acb5ff59cebeda698ac1966643888325f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1701003",
+      "record_group_key": "skill_data|skill_id=1701003",
+      "field_path": "name",
+      "jp": "トリプルアタック",
+      "source_sha256": "0816bb1f8f9c2f75cb1c2d9e233140b0c0e7c36cd8de675519594091aea1a914",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1701003,
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "unit_name_jp": "ジータ",
+        "unit_name_en": "Djeeta",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e15f43ee664f94ef2d67bd821c56273ae6a27d4626d0a387458ea4c9dec36ca3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1701003",
+      "record_group_key": "skill_data|skill_id=1701003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分のＴＰを中回復する。これを３回行う。",
+      "source_sha256": "c9d64007272242893de08f3d988bc91229afa7713b54f5796d5ab2d0fbcfde9a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1701003,
+        "name": "トリプルアタック",
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジータ",
+        "unit_name_en": "Djeeta",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c23cd79d9a4a55131c2aef16775338c31333942bbac7774ca3b197c020fc4b16",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1701012",
+      "record_group_key": "skill_data|skill_id=1701012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。自分以外の味方のＴＰを小回復させ、自分のＴＰを中回復する。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。",
+      "source_sha256": "c350ad953981793990363f916194ef8df5bd732a38bea134bc6934532377bb3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1701012,
+        "name": "アウレア",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジータ",
+        "unit_name_en": "Djeeta",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d92350f36f513f11cf4c48b530d0b3eae5da5b75ed21a66986c889a7d3e1929",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1701022",
+      "record_group_key": "skill_data|skill_id=1701022",
+      "field_path": "name",
+      "jp": "アウレア+",
+      "source_sha256": "5e5b4f5058d6b26375ee34538984e047750750cf5f88197104bf5210377dfa74",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1701022,
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "unit_name_jp": "ジータ",
+        "unit_name_en": "Djeeta",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86f7f99e2bbe55cd081854de16b04e6770355d0819c0750e55da803f9587106a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1701022",
+      "record_group_key": "skill_data|skill_id=1701022",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。自分以外の味方のＴＰを中回復させ、自分の物理攻撃力、物理クリティカルを大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。初回発動時、味方がＵＢを発動するたびに自分に【CHAIN】（上限５）が１個付与される状態になる。",
+      "source_sha256": "12cc07cabd18c090d1652184e48df59f0bdd2c974f91c1f080a51c058b9b4a2b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1701022,
+        "name": "アウレア+",
+        "skill_type": 0,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "ジータ",
+        "unit_name_en": "Djeeta",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a6955bff1aa58ba68e610c9ceb0539c5f35ba65012b62dd6c7f3559496e3932",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1701501",
+      "record_group_key": "skill_data|skill_id=1701501",
+      "field_path": "name",
+      "jp": "剣聖の賦性",
+      "source_sha256": "c7a7ec93acc30cdea022d289d6e8296155e64ef835862ce67128a10e1fa045e7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1701501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ジータ",
+        "unit_name_en": "Djeeta",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

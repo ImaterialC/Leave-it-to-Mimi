@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Anemone_129601_p01_g0003_ac5565e75e5f",
+  "generation_id": "g0003",
+  "binding_sha256": "ac5565e75e5f276958bb377bfb9dc6f785df0d9d4947560fc89b039851982f6c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 129601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "0f77ec9265fd29d16b1fa1ced7e727a72fead5c418f86dbb2e421500cf475150",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1296001",
+      "record_group_key": "skill_data|skill_id=1296001",
+      "field_path": "name",
+      "jp": "ヴィヴィッド・ヴィジランス",
+      "source_sha256": "04d6489bd2051d8ceb5a170a685d6d23e76981cc838cba3864a01f02e2b1614a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1296001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2dc98e39e379522dd50fd64e19a710c43451261c6499794f23c54b1fa641eb5b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1296001",
+      "record_group_key": "skill_data|skill_id=1296001",
+      "field_path": "description",
+      "jp": "【拒絶の花】を展開する。【拒絶の花】展開中、敵の物理・魔法防御力を中ダウンさせ、物理・魔法攻撃力を合わせた継続物理ダメージを与える。対象の魔法防御力が物理防御力より低い場合、魔法ダメージ扱いになる。味方の物理・魔法防御力を中アップさせ、ＨＰを継続回復する。自分の物理・魔法攻撃力に応じて、ＨＰの回復量が増加する。",
+      "source_sha256": "5d81d2ce4d0aa1d1132f5ea4948aa2995fb9cc18dbe2ea3b76a63156fb7acd3a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1296001,
+        "name": "ヴィヴィッド・ヴィジランス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13979c882f078fd109818ea6a332ff33d64e71bbc1ca929fbd1adb07cd1dc966",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1296002",
+      "record_group_key": "skill_data|skill_id=1296002",
+      "field_path": "name",
+      "jp": "アイヴィドレイン",
+      "source_sha256": "46ca777dc410390d12ff4354e693005938d7c0d0fd82cda4493b0d57184dfc5f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1296002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5711d680ca395ae3f6f4a340c9034224d4ceaa272f813200fe032013e10290bf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1296002",
+      "record_group_key": "skill_data|skill_id=1296002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラのＴＰを小ダウンさせ、最もＨＰが低い味方を中心とした範囲内の味方のＨＰとＴＰを小回復させる。自分の物理・魔法攻撃力に応じて、ＨＰの回復量が増加する。",
+      "source_sha256": "7c9e2a39bd77bf79dc73c5377be60852645d28a4b664795163a7ee606dcd3456",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1296002,
+        "name": "アイヴィドレイン",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5444d240e3a9a22e762f3b96d0d551a4e2c04b77c80af991aa02c27c239da3f3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1296003",
+      "record_group_key": "skill_data|skill_id=1296003",
+      "field_path": "name",
+      "jp": "ポイズンフリック",
+      "source_sha256": "b548ccd743fa49a8bc15f5cd6e23c174e3b2440295300e0747b452f2149a07f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1296003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70a5f98994f0d4b15e2f7c62ee06f630bba7a3f5cf06c06c8d30887d7dbdfb3b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1296003",
+      "record_group_key": "skill_data|skill_id=1296003",
+      "field_path": "description",
+      "jp": "敵全体の物理・魔法攻撃力を大ダウン、物理・魔法防御力と与える物理・魔法ダメージを小ダウンさせる。",
+      "source_sha256": "19457654d33f9ce078e8fab182c94af19144d19c4d83d1613d983fba64b6c948",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1296003,
+        "name": "ポイズンフリック",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ddcb84a7c93f15ecae6deb5eaa7830989ca9f968443d60569e0af14576305882",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1296101",
+      "record_group_key": "skill_data|skill_id=1296101",
+      "field_path": "name",
+      "jp": "フラワートリック",
+      "source_sha256": "4aa5fbd40302890f77aff924f40358af07a03f9265d4d5397009068c72094c0a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1296101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f919085f29c3b14a5c3fbc40ce233be2b04919e81dd144c9892aeabd2d8331fd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1296101",
+      "record_group_key": "skill_data|skill_id=1296101",
+      "field_path": "description",
+      "jp": "自分の加算行動速度を大アップし、空蝉状態になり、ＴＰを小回復する。空蝉状態は受けるダメージを１回無効化し、その後解除される。",
+      "source_sha256": "ae4d110d1bcd68164ac46b13dd29863c6ea3476cd8213826c803b181fbd26428",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1296101,
+        "name": "フラワートリック",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "718f1417c75d0549e1fee0326a9447bc47194738c1fc45efdbe446ae9933104b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1296501",
+      "record_group_key": "skill_data|skill_id=1296501",
+      "field_path": "name",
+      "jp": "ワイルドグロース",
+      "source_sha256": "fad20914d9818be9b5476c79b223b98c80dc15b030766b3931554dc9884d86ea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1296501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d52dde40d45cea56a93bfdce02ca12018cc433674578e1c84462bba791eec153",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1296511",
+      "record_group_key": "skill_data|skill_id=1296511",
+      "field_path": "name",
+      "jp": "ワイルドグロース+",
+      "source_sha256": "ce92604b511b1689fbc422efb4780ee4aec619ef5b8cc5d70013ba228e1ce2d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1296511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アネモネ",
+        "unit_name_en": "Anemone",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

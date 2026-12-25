@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Fubuki_130201_p01_g0003_e866b76dae86",
+  "generation_id": "g0003",
+  "binding_sha256": "e866b76dae86dfefd0ceaedf57d92ec9ef948338be072337225757e4cd29ebf9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 130201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "ac131045b5cea408f52061ddae0432805124691bc42fc1661b6c87b8d2f8e01f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1302001",
+      "record_group_key": "skill_data|skill_id=1302001",
+      "field_path": "name",
+      "jp": "しんじゃえ♡フルバースト",
+      "source_sha256": "77413cc420564e66b12033dd4ab814710747796c14038165e0a11a318462cdcb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1302001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "フブキ",
+        "unit_name_en": "Fubuki",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4d6e54e8c0083183f957217c258828f33fe94358f7cbd4c51d5935a5b2f5b80",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1302001",
+      "record_group_key": "skill_data|skill_id=1302001",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップする。目の前の敵１キャラを中心とした範囲内の敵に物理大ダメージを与え、物理防御力を中ダウンさせ、スタンさせる。自分のＨＰが最大の場合、ダメージが増加し、さらに追加で最も物理防御力が低い敵に物理特大ダメージを与える。",
+      "source_sha256": "d9ad91d4e07a1b8687fd8242af8b4e95acdf7083943bdf1ec4d9d249cf23c399",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1302001,
+        "name": "しんじゃえ♡フルバースト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "フブキ",
+        "unit_name_en": "Fubuki",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c7c4e0d41a52248f257fe3318d4db75e05fce7bb28260049e40092b174373b3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1302002",
+      "record_group_key": "skill_data|skill_id=1302002",
+      "field_path": "name",
+      "jp": "かばって♡味方シールド",
+      "source_sha256": "6d31661b0e6451f01cceabcc2f2412db13772f95faa919a20b133f344f92b1a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1302002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "フブキ",
+        "unit_name_en": "Fubuki",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cccd86860137d6d3e38a35a6f6caaa1ff89d59a0cda1666b881c059c8d389fab",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1302002",
+      "record_group_key": "skill_data|skill_id=1302002",
+      "field_path": "description",
+      "jp": "前方の自分以外で最も前の味方に【味方バリアー♡】を付与する。【味方バリアー♡】付与中の味方は、自分への攻撃を代わりに受ける。自分の物理攻撃力と物理クリティカルを大アップ、物理クリティカルダメージを小アップ、ＨＰを中回復、ＴＰを小回復する。",
+      "source_sha256": "db1acc4589275fb7016fed22413a5c4ac832629f4de0da9587f3edc2f04bb1a5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1302002,
+        "name": "かばって♡味方シールド",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "フブキ",
+        "unit_name_en": "Fubuki",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca85140c38cc619a8c24b5828a0b93a620734a8cec18f308c3e17c2f7e80ede1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1302003",
+      "record_group_key": "skill_data|skill_id=1302003",
+      "field_path": "name",
+      "jp": "きゅっ♡イズナランチャー",
+      "source_sha256": "f5b01735035b4039c567de6073727fb90ada4a57ca0dfe5a575089f08ac35177",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1302003,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "フブキ",
+        "unit_name_en": "Fubuki",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8198985a6a4a22c9927000f211f2c4eb2f7b5308b61fc6c19e373fcd82dadf24",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1302003",
+      "record_group_key": "skill_data|skill_id=1302003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理中ダメージを与え、物理防御力を小ダウンさせる。自分のＨＰが最大の場合、ダメージが増加する。",
+      "source_sha256": "aaff11bb04edae4c7f8657ad3b027a906db1d008c834481748b7072a83174b3b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1302003,
+        "name": "きゅっ♡イズナランチャー",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "フブキ",
+        "unit_name_en": "Fubuki",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "43bf271970723a071c96c393e37f2a4e96d298658c56d82af58393fa3ef59277",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1302012",
+      "record_group_key": "skill_data|skill_id=1302012",
+      "field_path": "name",
+      "jp": "かばって♡味方シールド+",
+      "source_sha256": "992778a3763b8af4c805821b531364174f0b7328c45ade6cd0366775234a6484",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1302012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "フブキ",
+        "unit_name_en": "Fubuki",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e1803e6f4125764b074fe3a641117e6befddbb1d7f7d0447688e6dde1b8110ef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1302012",
+      "record_group_key": "skill_data|skill_id=1302012",
+      "field_path": "description",
+      "jp": "前方の自分以外で最も前の味方に【味方バリアー♡】を付与し、ＨＰを小回復させる。【味方バリアー♡】付与中の味方は、自分への攻撃を代わりに受ける。自分の物理攻撃力と物理クリティカルを特大アップ、物理クリティカルダメージを小アップ、ＨＰを中回復、ＴＰを小回復する。自分のＨＰが最大の場合、ＴＰの回復量が増加する。",
+      "source_sha256": "119999c6802742dace7e963be706bae3b9b9d3f2dd0f22282a672cb269875092",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1302012,
+        "name": "かばって♡味方シールド+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "フブキ",
+        "unit_name_en": "Fubuki",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6702d735169956e9b586a4abf26326b9b804967122879a5e48c726672d215692",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1302501",
+      "record_group_key": "skill_data|skill_id=1302501",
+      "field_path": "name",
+      "jp": "ナマイキ♡ジーニアス",
+      "source_sha256": "405d62e45232cbb2854ed72363b3455688ed34fe0df25a1aba1b5739e61b0c6f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1302501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "フブキ",
+        "unit_name_en": "Fubuki",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5f67a2f2d500303b35f759b0db37948c828c30522030a7ea7b193b89880292a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1302511",
+      "record_group_key": "skill_data|skill_id=1302511",
+      "field_path": "name",
+      "jp": "ナマイキ♡ジーニアス+",
+      "source_sha256": "be4fffad169e30b524aa28f9d72cd44d51a43f6f0270aa36e851196c6fb1f8d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1302511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "フブキ",
+        "unit_name_en": "Fubuki",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

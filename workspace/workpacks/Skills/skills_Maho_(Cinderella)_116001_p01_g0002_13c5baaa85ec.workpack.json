@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Maho_(Cinderella)_116001_p01_g0002_13c5baaa85ec",
+  "generation_id": "g0002",
+  "binding_sha256": "13c5baaa85ecf4bddf548b11fa0e3dd41746d74b55568d486db53afb6e794b28",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 116001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "68d81a0dfb0b6480372f10a0d6686a72f1994f7f2a0607b879907b217891c863",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1160001",
+      "record_group_key": "skill_data|skill_id=1160001",
+      "field_path": "name",
+      "jp": "メルヘンダンスステージ",
+      "source_sha256": "505e346c6686ea16c42886550bff172e5e0f573f9db80e8269d0d1670f92506e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1160001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マホ（シンデレラ）",
+        "unit_name_en": "Maho (Cinderella)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3bc4905ae657696324b0187f5d37f881c22eed8289dfb412d7af05b85011965",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1160001",
+      "record_group_key": "skill_data|skill_id=1160001",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方の物理攻撃力を大アップさせ、自分の魔法攻撃力を大アップし、魔法攻撃を行う敵の物理防御力と魔法攻撃力を中ダウンさせる。12回目の発動まで自分の魔法攻撃力に応じて、物理攻撃力のアップ量が最大10倍まで増加し、バトル終了まで継続する。",
+      "source_sha256": "09c94f21cc89056aa647c16a1569f8d4a24a731213be89a6d363dfb8253c9432",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1160001,
+        "name": "メルヘンダンスステージ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（シンデレラ）",
+        "unit_name_en": "Maho (Cinderella)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60e28216df92fdc4a1a8f487f1ef82ba68544d196133287870498db0b47cad5f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1160002",
+      "record_group_key": "skill_data|skill_id=1160002",
+      "field_path": "name",
+      "jp": "マホマホフラワーサークル",
+      "source_sha256": "11800615be8f6093affae96a1a6702269f4c511d7728f453254b6d6ac2673a35",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1160002,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "マホ（シンデレラ）",
+        "unit_name_en": "Maho (Cinderella)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c8ad0c741fc52e376b8b7a77d094abfed7733c9c3f6c4547b84e3c80a8eec55",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1160002",
+      "record_group_key": "skill_data|skill_id=1160002",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い味方の物理攻撃力を中アップさせる。自分の魔法攻撃力に応じて、効果量が最大５倍まで増加する。",
+      "source_sha256": "80e298ddad94696fd33889abd368e8a2b79449f16087589c22d93b0d515cf32e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1160002,
+        "name": "マホマホフラワーサークル",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（シンデレラ）",
+        "unit_name_en": "Maho (Cinderella)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc6c2820c1e5e99d0defb993da3154feb9371921f9dbcf0dfb8701697e07d499",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1160003",
+      "record_group_key": "skill_data|skill_id=1160003",
+      "field_path": "name",
+      "jp": "マホマホハピネスタクト",
+      "source_sha256": "eb809212c7f593780f3600aec8009c12124bb1e8792c8a1ea3d2bdf655e64cb1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1160003,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "マホ（シンデレラ）",
+        "unit_name_en": "Maho (Cinderella)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa8497c54ed79ffac38490d43592014a9840fb0bd6d95e0a705f9515a1642dcd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1160003",
+      "record_group_key": "skill_data|skill_id=1160003",
+      "field_path": "description",
+      "jp": "物理攻撃を行う味方の物理攻撃力を特大アップ、ＴＰを小回復させる。",
+      "source_sha256": "726414a7f6d3e61727b20fefa494befb5782b506bdbf6217bf23004a25a5dfb6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1160003,
+        "name": "マホマホハピネスタクト",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（シンデレラ）",
+        "unit_name_en": "Maho (Cinderella)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "301a9a2ce7940a1833555d2d0e5f2445487671ed487ea0736dc458601608733f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1160012",
+      "record_group_key": "skill_data|skill_id=1160012",
+      "field_path": "name",
+      "jp": "マホマホフラワーサークル+",
+      "source_sha256": "48c7156d3be0afadedbb13a9883237be954f3448be5ea91b19b8bd8938a98810",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1160012,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "マホ（シンデレラ）",
+        "unit_name_en": "Maho (Cinderella)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db6b52518aeddecd873b85e0ef2f1cec7d1da85c307c1e99ea2ee18fada29942",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1160012",
+      "record_group_key": "skill_data|skill_id=1160012",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い味方の物理攻撃力を大アップ、ＴＰ上昇を小アップさせる。自分の魔法攻撃力に応じて、物理攻撃力のアップ量が最大５倍まで増加する。",
+      "source_sha256": "038b5f371bcac68b0edd414b6c90e9fd330964f8095810e9371bcf9432570634",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1160012,
+        "name": "マホマホフラワーサークル+",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "マホ（シンデレラ）",
+        "unit_name_en": "Maho (Cinderella)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5017acdf527a9e07336581cbcef084ccf9915ebade33eae8fe0e3a1c2bdeaa39",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1160501",
+      "record_group_key": "skill_data|skill_id=1160501",
+      "field_path": "name",
+      "jp": "メルヘンプリズム",
+      "source_sha256": "d5d543e01f4c13d5c8714561eb07e5500f9f78a44b87fd336a20b444bd681df1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1160501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マホ（シンデレラ）",
+        "unit_name_en": "Maho (Cinderella)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1beec3c62b8c95a0b6bea772df0fdd20b364e347378235cd1e904a5157b7ed4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1160511",
+      "record_group_key": "skill_data|skill_id=1160511",
+      "field_path": "name",
+      "jp": "メルヘンプリズム+",
+      "source_sha256": "fe823b24a0d3ea64875e18a647c5b80860bea0863736cbb8251699ac6a310168",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1160511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "マホ（シンデレラ）",
+        "unit_name_en": "Maho (Cinderella)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Ram_109801_p01_g0002_f16c196a323a",
+  "generation_id": "g0002",
+  "binding_sha256": "f16c196a323a90e1cd785d75b26c0137cc83bea937f39bc82b72360518a637b5",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 109801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "c363103a322ab68e77c7fe8cf30cc690a246c372d12dd2dcd80fc2030391242b",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130981",
+      "record_group_key": "unique_equipment_data|equipment_id=130981",
+      "field_path": "equipment_name",
+      "jp": "ラムの髪飾り",
+      "source_sha256": "39f025c6476f9e8f0c1ec0ddb92c4207ec3ec58c83d21b2f076f7691ab3e739d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130981,
+        "unit_name_jp": "ラム",
+        "unit_name_en": "Ram"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "72fd6882e585b87e67b771ee2c9640a451d082da3ee3a637de43d4cbe2b6314f",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130981",
+      "record_group_key": "unique_equipment_data|equipment_id=130981",
+      "field_path": "description",
+      "jp": "ラムが常に身に着けている髪飾り。\n彼女にとってメイドとしての証でも\nあり、妹の髪色に合わせた青の紐\n細工が気に入っているらしい。",
+      "source_sha256": "e0d18cb1c0629f46a12283cb6e474894e1dbf206e0c0bceb26e8abe84c9a6df3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130981,
+        "equipment_name": "ラムの髪飾り",
+        "unit_name_jp": "ラム",
+        "unit_name_en": "Ram"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

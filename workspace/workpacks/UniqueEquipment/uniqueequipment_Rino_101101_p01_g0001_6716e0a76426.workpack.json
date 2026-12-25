@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Rino_101101_p01_g0001_6716e0a76426",
+  "generation_id": "g0001",
+  "binding_sha256": "6716e0a7642600b8014055ab8b3a3e815c1cb1d7b8cec3a27e263933dd225947",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 101101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "4ce88790091ab8a32e8de8dbad3273cf719ed499b099a10589a029ee44b79d10",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130112",
+      "record_group_key": "unique_equipment_data|equipment_id=130112",
+      "field_path": "equipment_name",
+      "jp": "チアフルシスターボウ",
+      "source_sha256": "ab8a00272974201effa599c1d515d3f33446bfac55a7c0a0506c050b27b4be38",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130112,
+        "unit_name_jp": "リノ",
+        "unit_name_en": "Rino"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8743c5883f817e7282b631157d74d86e922395342785c67887095296dd40b9d6",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130112",
+      "record_group_key": "unique_equipment_data|equipment_id=130112",
+      "field_path": "description",
+      "jp": "リノが愛用する鮮紅の大弓。軽量で\n非常に取回しが良く、日々の繊細な\n調整の繰り返しにより、身体の一部\nと言っていいほどに馴染んでいる。",
+      "source_sha256": "9fb0145f8167fc906cfa8f5f52bdd746fced5efa45d4ab82da44974715a66429",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130112,
+        "equipment_name": "チアフルシスターボウ",
+        "unit_name_jp": "リノ",
+        "unit_name_en": "Rino"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

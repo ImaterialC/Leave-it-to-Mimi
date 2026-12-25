@@ -1,0 +1,282 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Pecorine_105801_p01_g0001_dbd5115b65c3",
+  "generation_id": "g0001",
+  "binding_sha256": "dbd5115b65c39ae65e2b774273222d9267b2d752b28c895e98e97a92fe4c2b9a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 105801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "72837b2df3953f79bdccd5ebb09c1eb9dc482c7719a1059244145621dcea5877",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1058001",
+      "record_group_key": "skill_data|skill_id=1058001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分の物理・魔法防御力を大アップする。",
+      "source_sha256": "e2b6401d3899c4bbde33ad0e1926a88b1796b3ae6ad2705b249ad3c54de50ee8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1058001,
+        "name": "プリンセスストライク",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ",
+        "unit_name_en": "Pecorine",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Princess Strike"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "139b527554584de1dfbb7e2569b2bf5f3d9ab1933367a6461ec2ea9f4d6703bf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1058002",
+      "record_group_key": "skill_data|skill_id=1058002",
+      "field_path": "description",
+      "jp": "自分の魔法防御力を中アップし、ＨＰを中回復する。",
+      "source_sha256": "9d0612bca1e68391248806719a448045070f35e4c0b1611905b96493b7cb814a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1058002,
+        "name": "ランチタイム",
+        "skill_type": 0,
+        "skill_cast_time": 0.21,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ",
+        "unit_name_en": "Pecorine",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Lunchtime"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa7869fb3f60977a4861c725850a204c87aac0911338c949c571f2b8681d1597",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1058011",
+      "record_group_key": "skill_data|skill_id=1058011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラのバリアを解除し、物理特大ダメージを与え、物理防御力を小ダウンさせ、その敵の最大ＨＰに応じて最大200万の物理割合ダメージを与える。自分の物理・魔法防御力を特大アップ、物理攻撃力を大アップ、ＨＰを小回復する。自分のＨＰが高いほど、物理攻撃力のアップ量が最大２倍まで増加する。",
+      "source_sha256": "490d79ab08770f9045114c95f30124b70aff5c00a2b6d98a94ca296b9f1cfc4a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1058011,
+        "name": "プリンセスヴァリアント",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ",
+        "unit_name_en": "Pecorine",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "name": "Princess Valiant"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a25375087386e96de6aa6d0fdcb6d37c24119fd8d5193cab73473be990eb8803",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1058012",
+      "record_group_key": "skill_data|skill_id=1058012",
+      "field_path": "description",
+      "jp": "自分の魔法防御力を中アップ、ＨＰを大回復し、物理/魔法吸収バリアを展開する。",
+      "source_sha256": "8849124c2c280cbfe4a8f91b3314364c20a29e8f909fc77f212fa518f9b79717",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1058012,
+        "name": "ランチタイム+",
+        "skill_type": 0,
+        "skill_cast_time": 0.21,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ",
+        "unit_name_en": "Pecorine",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Lunchtime+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6d0371d964f7b32cc3dd49429493d233b14e357ed098a27e1de6f4ce403749d3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1058013",
+      "record_group_key": "skill_data|skill_id=1058013",
+      "field_path": "name",
+      "jp": "フォールスラッシュ+",
+      "source_sha256": "0fbe748af722a6cd39015356a82c2c78781fc2cbcdb138c403ce633952be697a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1058013,
+        "skill_type": 0,
+        "skill_cast_time": 1.21,
+        "unit_name_jp": "ペコリーヌ",
+        "unit_name_en": "Pecorine",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Falling Slash"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "39558351ac29dd345cd212a499888978521a2b6c7ad965d1784fa740930307ee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1058013",
+      "record_group_key": "skill_data|skill_id=1058013",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせ、その敵の最大ＨＰに応じて最大200万の物理割合ダメージを与える。自分に継続ＨＰ回復状態を付与する。",
+      "source_sha256": "f3a4217167846a040438a0d59b5a2ac0f92b1d5d2010d02e3ca003389bcbebbb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1058013,
+        "name": "フォールスラッシュ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.21,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ",
+        "unit_name_en": "Pecorine",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "72062532e3741c3f5bb23c8c1f44ffa7238953e07ab605429fe920e26da66911",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1058022",
+      "record_group_key": "skill_data|skill_id=1058022",
+      "field_path": "name",
+      "jp": "ランチタイム++",
+      "source_sha256": "4430940c0aa11ba301a3370aa33129bf007a1fdc28f7d1a87d7e8479cd58f7d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1058022,
+        "skill_type": 0,
+        "skill_cast_time": 0.21,
+        "unit_name_jp": "ペコリーヌ",
+        "unit_name_en": "Pecorine",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Lunchtime+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "823f2797bceee11ad7af76962624688176ec2552f465d32e2ffb57c919e1b047",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1058022",
+      "record_group_key": "skill_data|skill_id=1058022",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップ、物理・魔法防御力を中アップ、ＨＰを大回復し、物理/魔法吸収バリアを展開し、ＴＰを大回復する。",
+      "source_sha256": "3cd48907686c2c3fd966f8d755d5885fdd75ddf38ef828cc9f681691831a40ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1058022,
+        "name": "ランチタイム++",
+        "skill_type": 0,
+        "skill_cast_time": 0.21,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ",
+        "unit_name_en": "Pecorine",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed890310db087f82de532111eef81da4390677b2d9a00783499d8e82c991ffbd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1058511",
+      "record_group_key": "skill_data|skill_id=1058511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の最大ＨＰを大アップする。",
+      "source_sha256": "55e34af3b214056c8b7745ff132fd49098cb1cc990bca6d356d2933b90b5cb9b",
+      "linked_entry_count": 18,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1058511,
+        "name": "プリンセスフォース+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ",
+        "unit_name_en": "Pecorine",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Princess Power+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

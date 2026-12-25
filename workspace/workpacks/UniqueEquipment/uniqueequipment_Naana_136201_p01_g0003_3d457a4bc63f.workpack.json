@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Naana_136201_p01_g0003_3d457a4bc63f",
+  "generation_id": "g0003",
+  "binding_sha256": "3d457a4bc63f11f761ff9948cb4484ac11839590e5496685a9d16a5ee4ff4048",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 136201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "470a6fa597cdfa1b3cb9bfb5b18331ba19e884b9ed03448b1697cacdb0529163",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133621",
+      "record_group_key": "unique_equipment_data|equipment_id=133621",
+      "field_path": "equipment_name",
+      "jp": "ナーナのとっておきドーナツ",
+      "source_sha256": "a502ab24315e3897ed56acbea65a00ceb8b251034e47b0570eb9f54dce1f13ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133621,
+        "unit_name_jp": "ナーナ",
+        "unit_name_en": "Naana"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f43c8952c9bad0c54ffdc86101f1c3354136777b38acd8f98f471bd761d36faa",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133621",
+      "record_group_key": "unique_equipment_data|equipment_id=133621",
+      "field_path": "description",
+      "jp": "ナーナが隠し持っていたドーナツ。\nどこに隠しているかは謎だが、訓練\n中に食べようとするのが見つかり没\n収された。何故か少し湿っている。",
+      "source_sha256": "335ab212a0f8604b744dd4440cc667effe25fc41b0cb55be8622fdc0fb31e8f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133621,
+        "equipment_name": "ナーナのとっておきドーナツ",
+        "unit_name_jp": "ナーナ",
+        "unit_name_en": "Naana"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Akino&Saren_180901_p01_g0003_9d6a65e0a255",
+  "generation_id": "g0003",
+  "binding_sha256": "9d6a65e0a2550ae2c6eaa7b73bde9e55250b7f6ae0aeb77ebae7e64fc9b0d741",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 180901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1e6bbb5a92606d48a7c606bd71d1e26c6ff07fd09187560e3ec14fd9579e880e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1809001",
+      "record_group_key": "skill_data|skill_id=1809001",
+      "field_path": "name",
+      "jp": "ノーブルブレイズ",
+      "source_sha256": "334e1c345e1ee36980f6746b73dac68104908c0bd6ef2dac0525ad5b878bc439",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1809001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アキノ＆サレン",
+        "unit_name_en": "Akino&Saren",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2aaf132c9b8c4fa786f6e7dd00b5a009624ca9c8b65ba42b613c4c7a5febd218",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1809001",
+      "record_group_key": "skill_data|skill_id=1809001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。自分のＨＰが高いほど、このダメージが増加する。その敵を中心に物理ダメージフィールドを展開する。",
+      "source_sha256": "f814e9e92b1541fc5996432a507d37a1707892a219d8b7a6cfb659e731a6514e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1809001,
+        "name": "ノーブルブレイズ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ＆サレン",
+        "unit_name_en": "Akino&Saren",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be33def83a3bca0f5a85679c239f8c7b3cebc07d40584d8551bd85c77c238efa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1809002",
+      "record_group_key": "skill_data|skill_id=1809002",
+      "field_path": "name",
+      "jp": "ファイアエンハンスメント",
+      "source_sha256": "3935471a412f89721e51aabb63478956c23dbfbdd82027f6560006adf6bd288c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1809002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "アキノ＆サレン",
+        "unit_name_en": "Akino&Saren",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "869a304bb9f50fff29caedc14607ba480b769bd699297512470ba7a1e4122380",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1809002",
+      "record_group_key": "skill_data|skill_id=1809002",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルと物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "1e0852111cbb12efdcacfaada17b3fe83f33d3244c3f41108ca30a803434556f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1809002,
+        "name": "ファイアエンハンスメント",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ＆サレン",
+        "unit_name_en": "Akino&Saren",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0399c7a0bbb8ddcf8ff49d4d2378a00c1deb21b04cd9044c381fa4c3513a4479",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1809003",
+      "record_group_key": "skill_data|skill_id=1809003",
+      "field_path": "name",
+      "jp": "グリッターフォース",
+      "source_sha256": "8a961f01f9eb961883396235b08c613cc76f603c118381d7659178ad3262901d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1809003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "アキノ＆サレン",
+        "unit_name_en": "Akino&Saren",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb97517d7d4844c4088e2fbbe10f5b58cf0f2faae843cf666801bf85d3a012bf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1809003",
+      "record_group_key": "skill_data|skill_id=1809003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のＨＰとＴＰを小回復させるフィールドを展開する。自分のＴＰを大回復する。",
+      "source_sha256": "d227b057e01616635fcdbb5dd280e33905fbd2dee6c26e40b05591d2cb7f25bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1809003,
+        "name": "グリッターフォース",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ＆サレン",
+        "unit_name_en": "Akino&Saren",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1adecbc87472a40ec1ac687a35903f5822e477078239333215fc2e6a1c480afc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1809012",
+      "record_group_key": "skill_data|skill_id=1809012",
+      "field_path": "name",
+      "jp": "ファイアエンハンスメント+",
+      "source_sha256": "a270347631018dcff833b52182b4997e592551583959b6768b1e22fb3d635893",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1809012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "アキノ＆サレン",
+        "unit_name_en": "Akino&Saren",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15c5933d5bbcc0236f0ba0883eb877c5ffa38f8ed54f64e2fa4297708c7e20f1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1809012",
+      "record_group_key": "skill_data|skill_id=1809012",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。自分の物理攻撃力と物理クリティカルを特大アップ、物理クリティカルダメージを中アップ、ＨＰを小回復、ＴＰを大回復する。",
+      "source_sha256": "bfde181cab7de915649ae76b35e05613cc7e03047f346837bbab001f78eb6ad7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1809012,
+        "name": "ファイアエンハンスメント+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ＆サレン",
+        "unit_name_en": "Akino&Saren",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47c54e8064a5c862573c9be50ad8d92ffcca3dc74f2a163ec96c2d94671195fb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1809501",
+      "record_group_key": "skill_data|skill_id=1809501",
+      "field_path": "name",
+      "jp": "ノーブルグリッター",
+      "source_sha256": "2e2e8d771b482101bebd0830f16f0e1234e82f29cd38408d32239a947d35180d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1809501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アキノ＆サレン",
+        "unit_name_en": "Akino&Saren",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ab2ef11d2bbd1ff732865ad12e6bddfa75d36d9094809057a5285402acd1753",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1809511",
+      "record_group_key": "skill_data|skill_id=1809511",
+      "field_path": "name",
+      "jp": "ノーブルグリッター+",
+      "source_sha256": "e45ab08015abfe5793d0301e76b09886c2c6f434b0be7589d0f78a2a51ba286d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1809511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アキノ＆サレン",
+        "unit_name_en": "Akino&Saren",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

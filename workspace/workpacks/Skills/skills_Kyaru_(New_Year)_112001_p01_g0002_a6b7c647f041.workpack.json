@@ -1,0 +1,222 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kyaru_(New_Year)_112001_p01_g0002_a6b7c647f041",
+  "generation_id": "g0002",
+  "binding_sha256": "a6b7c647f041e5d246d9968555209d47e4844250b10bbec9963fd65b184199c8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 112001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "b63c6997192a3473b63b384e4f7f26ccffe5df7ef9203b11579001e49c7b07d1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1120001",
+      "record_group_key": "skill_data|skill_id=1120001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、自分の魔法攻撃力を中アップする。与えたダメージに応じて、魔法攻撃力のアップ量が増加する。【謹賀の羽子】が最大の場合、１度だけ自分のダメージブーストを短時間特大アップし、以降【謹賀の羽子】が11個以上の場合、【謹賀の羽子】を11個消費し、自分のＴＰを特大回復する状態になる。",
+      "source_sha256": "3b222c4aca5b6ccc4ffeab142d053e830badbe0906026468af803f2ac012f0b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1120001,
+        "name": "ニューイヤーバースト",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（ニューイヤー）",
+        "unit_name_en": "Kyaru (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "New Year Burst"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "856a6fa9307508f6533c6026101a7189b0a097e21050ba821f0a94864ce97172",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1120002",
+      "record_group_key": "skill_data|skill_id=1120002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与える。【謹賀の羽子】の数に応じて、効果量が増加する。",
+      "source_sha256": "33d9a865c188cd8015cc1b0ec7ccfd56de1d2e8ac42813986154150340fdf936",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1120002,
+        "name": "シャドウバレット",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（ニューイヤー）",
+        "unit_name_en": "Kyaru (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Shadow Bullet"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a040059d3a36bbb9981e80c6a3d3da8e9e7a2675d2b2ea61c07b2b8bc7bf7c70",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1120003",
+      "record_group_key": "skill_data|skill_id=1120003",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を中アップさせ、物理無効バリアを展開する。【謹賀の羽子】の数に応じて、バリアの無効ダメージ量が増加する。自分に【謹賀の羽子】（上限99）を５個付与する。",
+      "source_sha256": "8f744de4cda39ac5ed338fb747512677af7b4a84c8151df96f8104405c6bc68e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1120003,
+        "name": "ウィッシングフィールド",
+        "skill_type": 1,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（ニューイヤー）",
+        "unit_name_en": "Kyaru (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Wishing Field"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce44d1a24056fff1887608e8571511132abb7f16ab594cb72e3f80c069cfd88d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1120012",
+      "record_group_key": "skill_data|skill_id=1120012",
+      "field_path": "name",
+      "jp": "シャドウバレット+",
+      "source_sha256": "53d6b12e4a9cd262b7ae9d1f9dc385944055de2d8be7f625d325d23c33d2a3b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1120012,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "キャル（ニューイヤー）",
+        "unit_name_en": "Kyaru (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Shadow Bullet"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7b4c3a9997c4611d4a7ac37b8855565271184f13460d7d1a9cd9199b8b2b9c8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1120012",
+      "record_group_key": "skill_data|skill_id=1120012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与える。【謹賀の羽子】の数に応じて、効果量が増加する。",
+      "source_sha256": "27170c66a9b9683a3368c4887747feb07678473197e23408d692ddf98a06727c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1120012,
+        "name": "シャドウバレット+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（ニューイヤー）",
+        "unit_name_en": "Kyaru (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a1d6b3bead64324d1def411ea46dbf5f782c2b10755a5aa924e2d36de4dd0ce9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1120013",
+      "record_group_key": "skill_data|skill_id=1120013",
+      "field_path": "name",
+      "jp": "ウィッシングフィールド+",
+      "source_sha256": "1540e60f65eb025b10a085ba5246e3e0bf9362bece01b62cead9b8daf24f9b4b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1120013,
+        "skill_type": 1,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "キャル（ニューイヤー）",
+        "unit_name_en": "Kyaru (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Wishing Field"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5af28aaaceda970ed34d51e0b93c40aeb486d717a3ef43c0d5b46eee331cf5d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1120013",
+      "record_group_key": "skill_data|skill_id=1120013",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップさせ、物理無効バリアを展開する。【謹賀の羽子】の数に応じて、バリアの無効ダメージ量が増加する。自分のＴＰを全て消費し、消費量に応じて【謹賀の羽子】（上限99）を最大で13個付与する。その後、【謹賀の羽子】が最大の場合、自分のＴＰを特大回復する。",
+      "source_sha256": "b4252661790ec5b243edeed8ad280acc1f0593739ba3220b4e090b0fa73716d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1120013,
+        "name": "ウィッシングフィールド+",
+        "skill_type": 1,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（ニューイヤー）",
+        "unit_name_en": "Kyaru (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

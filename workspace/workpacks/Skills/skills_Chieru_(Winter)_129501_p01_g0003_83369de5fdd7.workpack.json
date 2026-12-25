@@ -1,0 +1,317 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Chieru_(Winter)_129501_p01_g0003_83369de5fdd7",
+  "generation_id": "g0003",
+  "binding_sha256": "83369de5fdd706ada24e23f1a1ba5693537250a54f19bba4acef9997dd51155f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 129501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "2a2b00c0446142ca009cf0e8eabd4b5329a21892f7066bc4fab4522b12b0b462",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1295001",
+      "record_group_key": "skill_data|skill_id=1295001",
+      "field_path": "name",
+      "jp": "ちぇるちぇる☆すぷらっしゅ",
+      "source_sha256": "6d100770efcbf68cde6b8ee05bf16df551045205ad6ba5baae492d9f15efe5b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1295001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "チエル（ウィンター）",
+        "unit_name_en": "Chieru (Winter)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e0cbbd9c2f38a8a7a6588aa323a6c0d79dca5cfd79186dc989469225d402cea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1295001",
+      "record_group_key": "skill_data|skill_id=1295001",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理無効バリアと魔法無効バリアを展開し、目の前の敵１キャラに物理特大ダメージを２回与える。【ちぇる】の数に応じて、ダメージが最大30個分まで増加する。【ちぇる】が30個以上の場合、さらに追加で味方全体の物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "03156450b64847c445af6f454368deab51ee5ad80031940c16f139a6ec011db9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1295001,
+        "name": "ちぇるちぇる☆すぷらっしゅ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "チエル（ウィンター）",
+        "unit_name_en": "Chieru (Winter)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e6092da706a9f75691b4000fab6f3751464cd3ea3631129ae38a503f942b9d5a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1295002",
+      "record_group_key": "skill_data|skill_id=1295002",
+      "field_path": "name",
+      "jp": "ちぇるすぺ☆うぃんどみる",
+      "source_sha256": "b4b7393c8e71ad365d6cf491b02851d3fadbe1b7599e2bddca30631201015f92",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1295002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "チエル（ウィンター）",
+        "unit_name_en": "Chieru (Winter)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96cce4cee436698b2ad7d8f91752811c1f7336018a10639697d8ae83b9378eca",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1295002",
+      "record_group_key": "skill_data|skill_id=1295002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、味方全体の物理攻撃力を大アップさせる。【ちぇる】の数に応じて、ダメージが最大30個分まで増加する。【ちぇる】が30個以上の場合、さらに追加で味方全体の物理攻撃力と物理クリティカルを大アップさせる。",
+      "source_sha256": "4d1f26a8836d6dcddb3264dd7a6e8bb02f94454ddf99c1bad0f05b773d10ef56",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1295002,
+        "name": "ちぇるすぺ☆うぃんどみる",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "チエル（ウィンター）",
+        "unit_name_en": "Chieru (Winter)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f18fcd2746aae61fba6928528010374769c91a27b540d1c13f117e8ff51f80ef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1295003",
+      "record_group_key": "skill_data|skill_id=1295003",
+      "field_path": "name",
+      "jp": "ちぇるりぞ☆えくそだす",
+      "source_sha256": "18746ec7446ad34cfe2e627417ba09d39c0454324c7ab75476f69a9cb6a849e3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1295003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "チエル（ウィンター）",
+        "unit_name_en": "Chieru (Winter)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bbe824c9c104f208e048b7635771308886bf1bcb61f47a202ec962da28521e9a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1295003",
+      "record_group_key": "skill_data|skill_id=1295003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を大アップ、ＴＰ上昇を小アップさせる。【ちぇる】が30個以上の場合、さらに味方全体のＴＰを中回復させる。【ちぇる】が60個の場合、【ちぇる】を30個消費し、ＴＰの回復量が大幅に増加する。",
+      "source_sha256": "e1a63c3c401a04e4e8c8be7ad9a2f79c1575b8c50718eb477efa704702a80a9e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1295003,
+        "name": "ちぇるりぞ☆えくそだす",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "チエル（ウィンター）",
+        "unit_name_en": "Chieru (Winter)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b04ad69248c2142703f99f78097826541bfc8393d65315e17078d2b5d9ebf246",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1295012",
+      "record_group_key": "skill_data|skill_id=1295012",
+      "field_path": "name",
+      "jp": "ちぇるすぺ☆うぃんどみる+",
+      "source_sha256": "53af417b2c1c73e784da925e438f01124202c51c57c48112df8f8b03386bc915",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1295012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "チエル（ウィンター）",
+        "unit_name_en": "Chieru (Winter)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6bda4a26363ee0bf074eb5cd56e6ac3a4f954c89530a7124931b4009facabb1d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1295012",
+      "record_group_key": "skill_data|skill_id=1295012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせ、味方全体の物理攻撃力を特大アップさせる。【ちぇる】の数に応じて、ダメージが最大30個分まで増加する。【ちぇる】が30個以上の場合、さらに追加で味方全体の物理攻撃力と物理クリティカルを大アップさせる。",
+      "source_sha256": "d4fa04d8d00c5a3d9714fd6425280d41d14a8735238e25e2db9090e95f22c97d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1295012,
+        "name": "ちぇるすぺ☆うぃんどみる+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "チエル（ウィンター）",
+        "unit_name_en": "Chieru (Winter)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ceb8278b38a12da689f9223cb7ffa03166fc9b69fb0791ecd4f95f6c27f2b7d0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1295101",
+      "record_group_key": "skill_data|skill_id=1295101",
+      "field_path": "description",
+      "jp": "自分がステータスアップ効果を受けるたびに、【ちぇる】（上限60）が１個付与される状態になる。味方全体の物理攻撃力を大アップ、ＴＰ上昇を小アップさせる。",
+      "source_sha256": "3eaae4fc823910c3ebdb5277e64af1b694fd4ca3dc5625cb635503ba5e16d323",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1295101,
+        "name": "ちぇるりぞ☆えくそだす",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "チエル（ウィンター）",
+        "unit_name_en": "Chieru (Winter)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9abeeda2497396dbcb5ea30bdf124f8f25cbf8e24c1ceb9ec4687b3f7cbc9d80",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1295501",
+      "record_group_key": "skill_data|skill_id=1295501",
+      "field_path": "name",
+      "jp": "春夏秋冬☆ちぇるんな子",
+      "source_sha256": "749da605db521b277c4741421e05fbdfdcb80b4e2bc2f3773a69ef2608f00c35",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1295501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "チエル（ウィンター）",
+        "unit_name_en": "Chieru (Winter)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b644f5db7ceeab04c9e15d4422617e288aee86c4af0d2b0d6e7d65f25ddcfe1b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1295511",
+      "record_group_key": "skill_data|skill_id=1295511",
+      "field_path": "name",
+      "jp": "春夏秋冬☆ちぇるんな子+",
+      "source_sha256": "35469a499526c3edfe044cd0a5edaa5f6ac18396231528a23902c6be145801d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1295511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "チエル（ウィンター）",
+        "unit_name_en": "Chieru (Winter)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

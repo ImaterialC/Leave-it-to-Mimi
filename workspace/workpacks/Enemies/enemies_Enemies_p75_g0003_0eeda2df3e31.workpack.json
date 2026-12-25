@@ -1,0 +1,986 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p75_g0003_0eeda2df3e31",
+  "generation_id": "g0003",
+  "binding_sha256": "0eeda2df3e31c35fd3c5727d5e84ecaec5c01a78fad4ca627ac39754f28cf1c3",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8fdf27bd9619a5a58452b2db50e5e296cccc9922122d060a7f4d3b43c0433de9",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=622301",
+      "record_group_key": "unit_enemy_data|622301",
+      "field_path": "comment",
+      "jp": "ヴァンピィの姿をした特殊な魔物\n\n・共闘中は、目の前の敵１キャラに魔法特大ダ\n　メージを与え、さらに魔法防御力を大ダウン\n　させる。\n　目の前の敵１キャラに魔法大ダメージを与え、　さらに自分の魔法攻撃力を大アップさせる。",
+      "source_sha256": "fb5dd7f33fb71f97e5e3c09cd8118d18252bf3d5a940125ec1b99a0568029f4f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 622301,
+        "unit_name": "ヴァンピィのシャドウ",
+        "sibling_en": {
+          "unit_name": "Vampy's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8df952012912adbae16477036df5a83536a4d45a2ac9ecbd0a6a0d72febf825",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=622701",
+      "record_group_key": "unit_enemy_data|622701",
+      "field_path": "comment",
+      "jp": "キョウカ（サマー）の姿をした特殊な魔物\n\n・特殊スキルは、自分の魔法攻撃力を大アップさ\n　せ、【バタフライシール】を敵へ付与できる状\n　態になる。攻撃が敵に当たるたび【バタフライ\n　シール】を１つ付与する。【バタフライシー\n　ル】は最大30まで追加される。",
+      "source_sha256": "a2517eaa361c7d54cf3d12b85db8a297e38ced191672d0ca95126813d76016c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 622701,
+        "unit_name": "キョウカ（サマー）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Kyouka (Summer)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a01fc45677a8172c4935ee96661846532d418decbe933cce9581bf69a8d3134",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=623001",
+      "record_group_key": "unit_enemy_data|623001",
+      "field_path": "comment",
+      "jp": "アメスの姿をした特殊な魔物\n\n・特殊スキルは、味方全体の物理防御力と魔法防\n　御力を小アップさせる。",
+      "source_sha256": "a4c32d98083b48b3f1e2f3ac9a593c7edf2799014d832977346d7d59a4e410d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 623001,
+        "unit_name": "アメスのシャドウ",
+        "sibling_en": {
+          "unit_name": "Ameth's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57ed10762073129575a429f9b89458dcc10071b92b1ba63fed555f5bc61f555e",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=625801",
+      "record_group_key": "unit_enemy_data|625801",
+      "field_path": "comment",
+      "jp": "リリ（フォールン）の姿をした特殊な魔物\n\n・【飛行】自分を飛行状態にする。",
+      "source_sha256": "632a638148ef21eafa4b72a0ac096fffdfacb6e2ddc831079bd5ffb571543df2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 625801,
+        "unit_name": "リリ（フォールン）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Lily (Fallen)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a83ec2abfa7d87808fffd3e2c994e45fe8b1f67bc368b3fd8feb8a5b3cf8b034",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=626001",
+      "record_group_key": "unit_enemy_data|626001",
+      "field_path": "comment",
+      "jp": "クリア（フォールン）の姿をした特殊な魔物\n\n・【飛行】自分を飛行状態にする。",
+      "source_sha256": "714efa09fa0631bf87937d40bdfefd88e691fbd18c59a92a8ca659fd57d4672e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 626001,
+        "unit_name": "クリア（フォールン）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Quria (Fallen)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d56bea488d0d71991206649efaeb27c166d15e7b10cb00abfc948aa888df9f69",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=626101",
+      "record_group_key": "unit_enemy_data|626101",
+      "field_path": "comment",
+      "jp": "プレシア（フォールン）の姿をした特殊な魔物\n\n・【飛行】自分を飛行状態にする。",
+      "source_sha256": "7ca3bde062fb6df7aff2211cb2403f7380e7ca198b977237a23587feea04bc8c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 626101,
+        "unit_name": "プレシア（フォールン）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Precia (Fallen)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3436f0e5659c0f0928f68e74ff647a499c0bf307266d3cb0f7f3ed08ae5ecefb",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=626401",
+      "record_group_key": "unit_enemy_data|626401",
+      "field_path": "comment",
+      "jp": "クローチェの姿をした特殊な魔物\n\n・【フルチャージ】中は、ユニオンバーストを使\n　用してから一定回数行動後に発動し、前方範囲\n　内の敵すべてに物理大ダメージを与え、自分の\n　ＴＰを-1000し、【フルチャージ】状態を\n　解除する。さらに、【システムダウン】状態に\n　なり、自分のステータスアップ効果をすべて解\n　除し、行動速度を特大ダウンさせる。（他の行\n　動速度変化スキルと重複する）【バッテリー】\n　をすべて消費する。\n　最も後ろの敵１キャラに物理大ダメージを与え、\n　クリティカルを受けた際のダメージを小アップ\n　させる。このスキルは１ヒットは必ずクリティ\n　カルし、クリティカルした場合のダメージは、\n　２倍ではなく３倍になる。【バッテリー】を１\n　つ消費する。\n　自分の物理攻撃力と物理クリティカルを中アッ\n　プさせ、前方範囲内の敵すべてに物理大ダメー\n　ジを与える。このスキルは１ヒットは必ずクリ\n　ティカルし、クリティカルした場合のダメージ\n　は、２倍ではなく３倍になる。【バッテリー】\n　を１つ消費する。",
+      "source_sha256": "b85144794afce1cfe84709ba32a895d0834944b7274e01510f702750d5171210",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 626401,
+        "unit_name": "クローチェのシャドウ",
+        "sibling_en": {
+          "unit_name": "Croce's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53e6e499b6aa034dda524965159f2bdf7b1af182166122dacd8b7963969566df",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=626501",
+      "record_group_key": "unit_enemy_data|626501",
+      "field_path": "comment",
+      "jp": "ライラエルの姿をした特殊な魔物\n\n・特殊スキルは、環境効果【界雷】を発動する。\n　このスキルの効果は敵、味方すべてに適用され\n　る。魔法攻撃のダメージが小アップし、物理攻\n　撃を行うキャラが行動する度にそのキャラの最\n　大ＨＰに応じて最大99999の割合ダメージ\n　を与える。",
+      "source_sha256": "fcb2f43490420e2e4568fbec7172cd156fe53a1fcc397befdf93ed7b86d2fb32",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 626501,
+        "unit_name": "ライラエルのシャドウ",
+        "sibling_en": {
+          "unit_name": "Lyrael's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f99931b5ed8e43b319ff9371f68e34e8533848075cb98673fc52fd6eafb8e213",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=629601",
+      "record_group_key": "unit_enemy_data|629601",
+      "field_path": "comment",
+      "jp": "アネモネの姿をした特殊な魔物\n\n・特殊スキルは、自分の行動速度を大アップさせ、\n　空蝉状態になり、ＴＰを小回復する。空蝉状態\n　は受けるダメージを１回無効化し、その後解除\n　される。（このスキルの効果は他の行動速度変\n　化スキルと重複する）",
+      "source_sha256": "08f2bb15daf566514e5c1a313619cbf2534cff741519aa916ab925dbc3f3d7af",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 629601,
+        "unit_name": "アネモネのシャドウ",
+        "sibling_en": {
+          "unit_name": "Anemone's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec7128d57d671730d4414f456f9018f5ca4beab7728c907ede0f241475ace834",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=630001",
+      "record_group_key": "unit_enemy_data|630001",
+      "field_path": "comment",
+      "jp": "ヤマトの姿をした特殊な魔物\n\n・自分の物理防御力と魔法防御力を大アップする。\n　さらに、自分を敵にクリティカルでダメージを\n　与えるたびに【バンディダイス】が１つ追加さ\n　れる状態にし、自分に【バンディダイス】を\n　３つ付与する。【バンディダイス】は最大８つ\n　まで追加される。",
+      "source_sha256": "a88b229ddc0730ff84747fb0fbdc33ef43fff342991bf80b19b09e0c1117ceec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 630001,
+        "unit_name": "ヤマトのシャドウ",
+        "sibling_en": {
+          "unit_name": "Yamato's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5b8803e20f76c1a2023c66256cdeb33c9ac8d18716ca6ef9a618d39e6cebf521",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=630101",
+      "record_group_key": "unit_enemy_data|630101",
+      "field_path": "comment",
+      "jp": "ワカナの姿をした特殊な魔物\n\n・【召喚】ワカナが呼び出したスパイクブラザー\n　ズが味方にいない場合、スパイクブラザーズを\n　１体呼び出す。スパイクブラザーズは召喚後、\n　ワカナに【スパイクガード】を付与し、敵から\n　攻撃を受けるたび、その敵の最大ＨＰに応じて\n　最大99999の割合ダメージを与える状態に\n　なる。さらに次の行動から、スパイクブラザー\n　ズがスキルを発動した後、一定時間【スパイク\n　ガード】が付与されているキャラへの敵の攻撃\n　を代わりに受ける。",
+      "source_sha256": "98316e3357e010bf7e8e7002c3279df305fec4aa1376ccf05503c398e26dfab7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 630101,
+        "unit_name": "ワカナのシャドウ",
+        "sibling_en": {
+          "unit_name": "Wakana's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "581178b8cfa0b19ac42d6927af1e0dda80cd29ac6043e2ca83f58d147c9f02fd",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=632401",
+      "record_group_key": "unit_enemy_data|632401",
+      "field_path": "comment",
+      "jp": "イロハの姿をした特殊な魔物\n\n・バトル終了まで自分が敵から受ける行動不能を\n　無効化する。さらに、【剣圧】を１つ獲得する\n　が、自分の物理クリダメを中ダウン、物理攻撃\n　のダメージを大ダウンする。【剣圧】は最大\n　10まで獲得できる。",
+      "source_sha256": "2c7fca669f9b9a7bca63812612b88289d693469f9511ab32fc2d1ffe557181bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 632401,
+        "unit_name": "イロハのシャドウ",
+        "sibling_en": {
+          "unit_name": "Iroha's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da49c0fa2a2d2a9d65007b90fe200b5401278c86df2b214a9611fb688bd089a0",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=635001",
+      "record_group_key": "unit_enemy_data|635001",
+      "field_path": "comment",
+      "jp": "エリス（サマー）の姿をした特殊な魔物\n\n・ＨＰが０になった時に発動し、倒れずに自分の\n　【いばらの冠】とステータスダウン効果を全て\n　解除してＨＰを大回復させる。さらに、バトル\n　終了時まで味方全体の魔法攻撃力を極大アップ、\n　魔法防御力を大アップ、魔法クリティカルを特\n　大アップ、魔法攻撃クリティカル時のダメージ\n　を中アップ、魔法攻撃のダメージを小アップさ\n　せ、調和状態を付与する。調和状態の間は物理\n　防御力と魔法防御力のうち高い方によって計算\n　されたダメージを受ける。このスキルはバトル\n　中一度しか発動しない。\n・バトル終了時まで自分に【いばらの冠】を付与\n　し、物理防御力と魔法防御力とＴＰ上昇を極大\n　ダウンする。",
+      "source_sha256": "c1b9f1b49bfa50f29c7697f635da1b540969026bd5d8191be03c9296b8adafe8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 635001,
+        "unit_name": "エリス（サマー）のシャドウ",
+        "sibling_en": {
+          "unit_name": "Eris (Summer)'s Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ed3395c8da0f8183a52d0b8e833495131afd313bebf5e71fdb2c4c2323f4138",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=635601",
+      "record_group_key": "unit_enemy_data|635601",
+      "field_path": "comment",
+      "jp": "シナツの姿をした特殊な魔物\n\n・敵から攻撃を受けた時に発動し、その敵に物理\n　中ダメージを与える。",
+      "source_sha256": "e50ebb00f54924152acc8a96f81d8d5d697c8188f3a69d63ab93d8478c4b13f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 635601,
+        "unit_name": "シナツのシャドウ",
+        "sibling_en": {
+          "unit_name": "Shinatsu's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27e2c100655da1652115df9cede2166d20caa1913e4411f501af55a8918dba68",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=636001",
+      "record_group_key": "unit_enemy_data|636001",
+      "field_path": "comment",
+      "jp": "アラクネの姿をした特殊な魔物\n\n・物理攻撃力、魔法攻撃力いずれかで、最も攻撃\n　力が高い敵１キャラを遮絶の操糸状態にする。\n　遮絶の操糸状態の間はＴＰが増加しない。",
+      "source_sha256": "7099cc9ec215462a259908bfea2a472f51fb7e8890d80dd9c3fb98096751afcb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 636001,
+        "unit_name": "アラクネのシャドウ",
+        "sibling_en": {
+          "unit_name": "Arachne's Shadow"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8e4b1d6298731c07a3aa537a0e85a46521f0c29a1edbbec2993d99008bc9499",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10140002",
+      "record_group_key": "hatsune_boss_extra_effect|10140002",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間物理防御力極大\nアップ",
+      "source_sha256": "3a7a8bc6d413d663bc78373470f70167ad7b20108890c9c71d81db68da2d1050",
+      "linked_entry_count": 54,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10140002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3046077b3473dd546b7488d9e0b2fdedc0a138d799b223272b05ecfba1a67ce",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10140003",
+      "record_group_key": "hatsune_boss_extra_effect|10140003",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間継続ＨＰ回復状態\n付与",
+      "source_sha256": "47b719d6599694b05e62ce1b59717b5799e78f960565f96d0ad978c0e2001bab",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10140003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e81d06be15939d293da760bb38ff0c91ba63f853e6a02cc132fc3a0ddb8bce3",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10140004",
+      "record_group_key": "hatsune_boss_extra_effect|10140004",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間ＴＰ上昇特大アッ\nプ",
+      "source_sha256": "bb4a1f6404d0effca0814001fc2bafe9588c1a8542127a37bfdb49987a8e0ecf",
+      "linked_entry_count": 114,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10140004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce17f8fa0279e065e7de84c3456897e4687b61e14b7911ac8e61388c52ff0cd9",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10140006",
+      "record_group_key": "hatsune_boss_extra_effect|10140006",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間ＨＰ吸収極大アッ\nプ、【ちぇる】77付与",
+      "source_sha256": "40b2bd5c7b9d3fedb63aaf66b7bb23b7180a18deef24fc0ac04565886d054cd7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10140006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03edae02767e51434163b940443aee7340107089537d2e7f08d0b0f73bcf5b47",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10140015",
+      "record_group_key": "hatsune_boss_extra_effect|10140015",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間ＨＰ吸収極大アッ\nプ、【ちぇる】40付与",
+      "source_sha256": "4e049ae4a711eaf9978a87848b7aaa873cdb17e6047ddc4ab05b26cd8e9e993f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10140015
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9160c2c8babe283efa593fa34f50576cf101900ef39569882473fa66aa4970e5",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10142002",
+      "record_group_key": "hatsune_boss_extra_effect|10142002",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間物理防御力と魔法\n防御力極大アップ",
+      "source_sha256": "628f18b4de460fa1749b8004b3965a4f4bdb73e9adc373a2a4665176cf2f83e2",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10142002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eed0b001d1df0a109d66cc1992bb2e88fca98b61b0d1f702834b5f093866263d",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10142003",
+      "record_group_key": "hatsune_boss_extra_effect|10142003",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間ＴＰ上昇大アップ",
+      "source_sha256": "7681ff783156de0b0cd4cb939ea4c0c2d504b88f8a7032d075d5546ceb33bed0",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10142003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5f62de93cecf161c0f066a99ec82c2619e29c5fe4f4a0f7cee59be885b21568",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10142006",
+      "record_group_key": "hatsune_boss_extra_effect|10142006",
+      "field_path": "detail",
+      "jp": "【狼牙の咆哮】付与",
+      "source_sha256": "7bbed39074b4b39964182bfe18117d3dafaa9bc5108addd3639ef983d14ec27b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10142006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9613c05d0c1870f4b2cda6f772368d3febab043b055118f60fc498973f680509",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10142009",
+      "record_group_key": "hatsune_boss_extra_effect|10142009",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間物理クリティカル\nダメージ極大アップ",
+      "source_sha256": "b7d31ef27115b635a791f14296a1d64c5ceee2b0c0d92d06a1bb72a38e037bbf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10142009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c79368790ee75db31b8a802b1bea4942a77f781567b0dfa0a35a790df64de73f",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10144001",
+      "record_group_key": "hatsune_boss_extra_effect|10144001",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間魔法攻撃力極大\nアップ",
+      "source_sha256": "5a3696bbd5698c14284033f93ac38c1469ccb8695cc5465cceab4e5ed56e3955",
+      "linked_entry_count": 44,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10144001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94214f540ea099c1678f2f3d75fd1ac9174ac76cb91c2649a7fdf40c304b0b8c",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10144002",
+      "record_group_key": "hatsune_boss_extra_effect|10144002",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間魔法防御力極大\nアップ",
+      "source_sha256": "2e0da39c6f9da0f5a550485c02967761adc45d25555dfebca2cac69929c15390",
+      "linked_entry_count": 20,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10144002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "345ab916e0688e6207c06de23e83ef45dc402fd876469c116811b0cd20b98baf",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10144006",
+      "record_group_key": "hatsune_boss_extra_effect|10144006",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間継続ＴＰ回復状態\n付与",
+      "source_sha256": "2c6764841d7c4c7a946ce3c00b3fc3fc75544582428132db7fb657295e42b57a",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10144006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e01320815f1d0423b9b6f208bdf6d88673a74049308ce3d1dfc1ac28e59a73d",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10146003",
+      "record_group_key": "hatsune_boss_extra_effect|10146003",
+      "field_path": "detail",
+      "jp": "ボスの毒無効",
+      "source_sha256": "49bf3c758a27095aa2766d713f591fd9acc956c7652591260762ca9bd426d0b0",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10146003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c15784a3a2b312de7c4c88e0fd493af3828d169b0824c8ad9304f0a8fe4e7fb",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10148004",
+      "record_group_key": "hatsune_boss_extra_effect|10148004",
+      "field_path": "detail",
+      "jp": "ボスのフィールド効果無効",
+      "source_sha256": "f08873800fd030d7a2d47565b7f0cf0fffa1b8e1297614a26d577ab9cae55864",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10148004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "abe605ca67fd2ded5c50967a8bf1a19b9b20f496aeda7cbcb80705278e9fe843",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10150003",
+      "record_group_key": "hatsune_boss_extra_effect|10150003",
+      "field_path": "detail",
+      "jp": "ボスの環境効果無効",
+      "source_sha256": "73f5e2ecaf2cb27e7f3fcaeae6dc5474c494a7a2245b85d54a7a3dda3f0f9062",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10150003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a18cdf856cf21ef13fe597e9ae354651d63b86386c867f0c637e50331aa77812",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10152004",
+      "record_group_key": "hatsune_boss_extra_effect|10152004",
+      "field_path": "detail",
+      "jp": "ボスの沈黙無効",
+      "source_sha256": "b5447bbeaacd574e2fbc5b5ae36b784cbc0385ce02cee90428ace47d620505b3",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10152004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be79d92412bb4daa3e77ee45092be0e6bc0683ae1e7b4d864bf16b3f21d535f8",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10154001",
+      "record_group_key": "hatsune_boss_extra_effect|10154001",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間物理攻撃力絶大\nアップ、味方全体の物理攻撃力と\n魔法攻撃力極大アップ",
+      "source_sha256": "027a16f93943993523a7c180035706dfc3f5ddf6e02f786f0d253d6df242a486",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10154001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "620f5915961c905c5001959cb1f3f9ed9dcbc22fe106bf4978ade0a97dd50c04",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10154003",
+      "record_group_key": "hatsune_boss_extra_effect|10154003",
+      "field_path": "detail",
+      "jp": "ボスの麻痺無効",
+      "source_sha256": "d066bc14bcb3d13ab1b8ed02180dae3ce0396bff329bbdfda4cba36a93b0a5b8",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10154003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "626e6bd20b6b6d18844a7192104202feb54d12c3f20c238fb56bb69f6c666c44",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10154018",
+      "record_group_key": "hatsune_boss_extra_effect|10154018",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間魔法攻撃力絶大\nアップ、味方全体の物理攻撃力と\n魔法攻撃力極大アップ",
+      "source_sha256": "5d2f57be2bac051a106ee8bc6a8d5aa8c1679868c0f21bad197744c6e39fe687",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10154018
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "06ca9d5f26ba2907ef83a2cbdc43cb66d88bacea0c611e24d9fdcf9c559b22a2",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10156003",
+      "record_group_key": "hatsune_boss_extra_effect|10156003",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間味方全体の物理\n防御力特大アップ",
+      "source_sha256": "6dc4cd6608e5c08a5f0de001943dba4d31cc4d1450f8843bc7a1ff6dd0ade959",
+      "linked_entry_count": 36,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10156003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "acd346654fa0e07e243a10c7d003eec88c509c47588449ba002fa9ee81ec7fe6",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10156004",
+      "record_group_key": "hatsune_boss_extra_effect|10156004",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間味方全体の魔法\n防御力特大アップ",
+      "source_sha256": "059b963f940604877a0c310e4311a06a7d93f7e6223d42510ab56219acb25bd6",
+      "linked_entry_count": 36,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10156004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "504ae0b3250149136b2ca519081ec853ca13c090e8d6011d13b6449976016947",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10156005",
+      "record_group_key": "hatsune_boss_extra_effect|10156005",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間味方全体の物理\n攻撃力特大アップ",
+      "source_sha256": "4eca68639afa692e1558b8eb9d780793e80664da1738229051a480f02838a423",
+      "linked_entry_count": 39,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10156005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc3c59e2271833de0a5540e45ba381cd591f2ae22075dcedaa6ce148acc1c02b",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10156006",
+      "record_group_key": "hatsune_boss_extra_effect|10156006",
+      "field_path": "detail",
+      "jp": "バトル開始後味方全体のＴＰ大回復",
+      "source_sha256": "f31318de9c7abc124ea1240926129f79a998e33f4bca12874774d600c23a7da2",
+      "linked_entry_count": 72,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10156006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "357e74ee706ba2c7210bb6ef43697c75e2ec29f585e47108fa8f32be354d00f8",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10156009",
+      "record_group_key": "hatsune_boss_extra_effect|10156009",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間味方全体の魔法\n攻撃力特大アップ",
+      "source_sha256": "dd2030dfc0c39abc3786473dbdcd8bafc040407f521eed4a55d602ca5e307f0d",
+      "linked_entry_count": 33,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10156009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50d2b6efbe57baa9e9de2a9d56cee0f8bdd9bc02f5172414d4ce4ce5450c5add",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10158001",
+      "record_group_key": "hatsune_boss_extra_effect|10158001",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間敵全体の物理防\n御力特大ダウン",
+      "source_sha256": "c0a6eea033a8fe62c7991a5748a0e2f6dfc1a4746e4e6d3c9f786326ea8d59b2",
+      "linked_entry_count": 37,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10158001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a316d22b468bdcd6eb45af79b8f5e5755d46243725c996489af719111bb8c63",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10158002",
+      "record_group_key": "hatsune_boss_extra_effect|10158002",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間敵全体の魔法防\n御力特大ダウン",
+      "source_sha256": "0deaf2c0dcbee82b669610566467bd295520e1a9177ea50ad6b0dd03318d5454",
+      "linked_entry_count": 37,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10158002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4aefbe9fe6a81dfec93535e1041a59ab594b0a348a797845fb2c131b80b12e0",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10160001",
+      "record_group_key": "hatsune_boss_extra_effect|10160001",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間味方全体のＴＰ\n上昇中アップ",
+      "source_sha256": "220264bfdcf37ccb570cd95c81310c8d7a3a7ed9415f01d96829a0345853f74e",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10160001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6976805d10afcacd88ee5e16624315f390623c4948235e933f902484ea1b21c8",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10160002",
+      "record_group_key": "hatsune_boss_extra_effect|10160002",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間味方全体の行動\n速度大アップ（重複可能）",
+      "source_sha256": "fe0f7f5c0f07fe8ac67d3a815987a9e70361599e5de6f740ebae49aec1194b02",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10160002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc5c19758d47ee3ee16e0f4e120403c96db2335eb8da2ca832b980c29089bac7",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10160009",
+      "record_group_key": "hatsune_boss_extra_effect|10160009",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間味方全体に継続\nＨＰ回復状態付与",
+      "source_sha256": "91abd76befcf06e806fb81302da6331be1d8615f58904c7bda33c3b6e9019aa4",
+      "linked_entry_count": 19,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10160009
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3d8d33698ddb24957d5bada0d181add2c137c3b460c7a71e973a859e4d4cda2",
+      "source_table": "hatsune_boss_extra_effect",
+      "record_key": "id=10160010",
+      "record_group_key": "hatsune_boss_extra_effect|10160010",
+      "field_path": "detail",
+      "jp": "バトル開始後味方全体の行動不能\n2回無効",
+      "source_sha256": "cfde2402ef4b5ab59b02d690cef4bd3c2b204bbb670cfe30074115991c162362",
+      "linked_entry_count": 19,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10160010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d1738ea099876061a4a160f465f69d9e480592e6ffbf8d8f844515cb34342dda",
+      "source_table": "seven_boss_extra_effect",
+      "record_key": "id=10207005",
+      "record_group_key": "seven_boss_extra_effect|10207005",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間敵全体の物理攻\n撃力中ダウン",
+      "source_sha256": "e268daf67a3cd6049b65ed72351cb7dbd0ede4678160d22cd44ede96bdae95aa",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10207005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bbdfc7bf68d78e580091d4dc5df81b1e65256aa2690a8b9eea944576491fd997",
+      "source_table": "seven_boss_extra_effect",
+      "record_key": "id=10207006",
+      "record_group_key": "seven_boss_extra_effect|10207006",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間敵全体の魔法攻\n撃力中ダウン",
+      "source_sha256": "6cf1d5ab3c1782645da4fadfbe4256a4611932857734bfd5690ce2f2947827dd",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10207006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9553aab33ef365d6f3e101a9bc98044aff5ee09d99723bddf650b843f6e9e6fc",
+      "source_table": "seven_boss_extra_effect",
+      "record_key": "id=10213007",
+      "record_group_key": "seven_boss_extra_effect|10213007",
+      "field_path": "detail",
+      "jp": "バトル開始後90秒間敵全体を挑発",
+      "source_sha256": "6a49e33ea233ffa1e22ed4ae297138ff1212ef404b1135583b20b7f1756e40b6",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10213007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a74352d930a60dfef70e5245b78731785bc3400bbac59214853e0868ae75566",
+      "source_table": "seven_boss_extra_effect",
+      "record_key": "id=10222007",
+      "record_group_key": "seven_boss_extra_effect|10222007",
+      "field_path": "detail",
+      "jp": "バトル開始後45秒間味方全体に物理\nダメージ50％カット",
+      "source_sha256": "a1cfb477ccefd447bf14a4036fbdfbf0604661cc63f9f4a0497c5065dceb4a46",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10222007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "264350f3125493601a9644c5ee45c080712e059c7a2cb845e7546c336df70c0d",
+      "source_table": "seven_boss_extra_effect",
+      "record_key": "id=10222008",
+      "record_group_key": "seven_boss_extra_effect|10222008",
+      "field_path": "detail",
+      "jp": "バトル開始後45秒間味方全体に魔法\nダメージ50％カット",
+      "source_sha256": "35dc4e47aa6caff789ab7cbb2b7e5407abfd915c05eb8eda889d45904544486a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 10222008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

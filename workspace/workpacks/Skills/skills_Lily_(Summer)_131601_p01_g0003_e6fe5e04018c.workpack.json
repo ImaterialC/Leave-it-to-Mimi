@@ -1,0 +1,263 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Lily_(Summer)_131601_p01_g0003_e6fe5e04018c",
+  "generation_id": "g0003",
+  "binding_sha256": "e6fe5e04018c93bca3eba18c043efc0810bd23a537992e86c857bb7582e43f08",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 131601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8e0d47dcaf7b25b14e6e9bf0e8dca10d020c432562250a759ba202131d17cac0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1316001",
+      "record_group_key": "skill_data|skill_id=1316001",
+      "field_path": "name",
+      "jp": "秘剣手習い・西瓜断ち",
+      "source_sha256": "2906b429edd60b83dd13299608d63effaae295e97c7afc6f83272f5acd5fb109",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1316001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リリ（サマー）",
+        "unit_name_en": "Lily (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96c3ec8922367447b610f9fb3520e45cb4a468bc84b8eb3764c0f1f16c967ea9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1316001",
+      "record_group_key": "skill_data|skill_id=1316001",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を特大アップさせ、ＨＰを小回復させるフィールドを展開する。目の前の敵１キャラに物理特大ダメージを与え、物理・魔法攻撃力を大ダウンさせる。",
+      "source_sha256": "9279f61e3788d646cdcba8872948eca394895e4dfbd0148f4b6d4960bd4b7f0f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1316001,
+        "name": "秘剣手習い・西瓜断ち",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "リリ（サマー）",
+        "unit_name_en": "Lily (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca39844545b4d7e46e9a4ef30ae3429f76e75bb2ce7c8a77fe9e5e6f5ddee8fb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1316002",
+      "record_group_key": "skill_data|skill_id=1316002",
+      "field_path": "name",
+      "jp": "砂上戯城",
+      "source_sha256": "13d8b9695573f12fdf938d8e5adfa8765c90c245759208db809dc772b92d6da0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1316002,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "リリ（サマー）",
+        "unit_name_en": "Lily (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e6add50d3b30db60e8d4ecbf0ceb10d9c3ad9f462df5da4b8f53b50f99d4199c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1316002",
+      "record_group_key": "skill_data|skill_id=1316002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理・魔法防御力を中アップさせる。【フィールド展開中】効果量が増加し、さらに自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "13a6cc74e6cd68a474ffc6b4cff3e0a1ce4f3b6aa3d7a0e08440c75acf70d750",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1316002,
+        "name": "砂上戯城",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "リリ（サマー）",
+        "unit_name_en": "Lily (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "931c5d040212066e4b6a0b8499378d8282192ffda21dbc58607fc1c2926c1df0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1316003",
+      "record_group_key": "skill_data|skill_id=1316003",
+      "field_path": "name",
+      "jp": "潮騒虹橋",
+      "source_sha256": "b45fedff48488f5553a2507215bf9618c23a1fb96ed28c56d96d5b6d1ae860fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1316003,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "リリ（サマー）",
+        "unit_name_en": "Lily (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f4b00b58623c6be78fa6e0d77362b562e020823accf5846b858b356083044aa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1316003",
+      "record_group_key": "skill_data|skill_id=1316003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方に物理/魔法無効バリアを展開し、ＨＰとＴＰを小回復させる。【フィールド展開中】バリアの無効ダメージ量が増加し、さらに自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "914d622d71c01ff6ac83cac69119187da34e3870b32728928ce1f9ff24988c8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1316003,
+        "name": "潮騒虹橋",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "リリ（サマー）",
+        "unit_name_en": "Lily (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "24b9b07ec934a0cb68e71aa334bf87931c6c2aaf2f4c07919d52321ab8862cde",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1316012",
+      "record_group_key": "skill_data|skill_id=1316012",
+      "field_path": "name",
+      "jp": "砂上戯城+",
+      "source_sha256": "37b2cb931f83d477e0dfd63b07309420a9f803ed8190a7ea817dc5805f4e7fbf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1316012,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "リリ（サマー）",
+        "unit_name_en": "Lily (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7adbd52e7386fbe2bbbbfd594f021e2fac547b9371693710527a84d26f175401",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1316501",
+      "record_group_key": "skill_data|skill_id=1316501",
+      "field_path": "name",
+      "jp": "波打ち際の令嬢",
+      "source_sha256": "83453238c9b2c0098de35066a5c41d8436f36e2e7db006ca12b2244ddf46d952",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1316501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リリ（サマー）",
+        "unit_name_en": "Lily (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f97db91a8f8f738f93da79ceb94914ccc151b8b6bc183b943a5e466d839bfbdc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1316511",
+      "record_group_key": "skill_data|skill_id=1316511",
+      "field_path": "name",
+      "jp": "波打ち際の令嬢+",
+      "source_sha256": "bdd4b9ff67c8f897a11baeb82995b49ea2f0d1ffa7ec9d826503ddf6b8965afc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1316511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "リリ（サマー）",
+        "unit_name_en": "Lily (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

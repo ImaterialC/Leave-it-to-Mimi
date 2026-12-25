@@ -1,0 +1,191 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kaya_106501_p01_g0001_eccda5b5d800",
+  "generation_id": "g0001",
+  "binding_sha256": "eccda5b5d80008b5754054fe776ff0091c59156f8b7bd4e27882c811a6d57ede",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 106501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "0c277ddbc20edce5ee5113472f8bae8ce337058edc371f33d7d147317d5b1218",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1065001",
+      "record_group_key": "skill_data|skill_id=1065001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。初回発動時、ダメージが増加する。",
+      "source_sha256": "8139243c055c8cb7fa249ac2b0f295a61fb4e888adeb6fd1c5a0e944ce513395",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1065001,
+        "name": "ドラゴンズエンドフィスト",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カヤ",
+        "unit_name_en": "Kaya",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Dragon's End Fist"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09299d1cadf36dcb7f9f4358b9ad210ee0affa25890679f4af18f03dddad4754",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1065003",
+      "record_group_key": "skill_data|skill_id=1065003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを大アップさせる。",
+      "source_sha256": "ec49609327a09484f8864748156c367d0cef47c798b441fa1f5a6c9d1f81c880",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1065003,
+        "name": "ドラゴライズスタンス",
+        "skill_type": 1,
+        "skill_cast_time": 0.34,
+        "skill_area_width": 0,
+        "unit_name_jp": "カヤ",
+        "unit_name_en": "Kaya",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Dragolyzer Stance"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ea17fcdcbbd8f03a0df57bad9aa3ec01cd159ae75cec4920395db89bd3290aee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1065011",
+      "record_group_key": "skill_data|skill_id=1065011",
+      "field_path": "name",
+      "jp": "アルティメイタムブラスト",
+      "source_sha256": "67ea7025686a9afc770678c0b77363e8ffe205c7aef77e406d3a16a17b246849",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1065011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カヤ",
+        "unit_name_en": "Kaya",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af6d397afe623a1852df7535059d518e1f712862a2e3848a6de4f083f56865b8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1065011",
+      "record_group_key": "skill_data|skill_id=1065011",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、目の前の最大２キャラまでの敵に物理特大ダメージを与える。初回発動時、ダメージが増加し、物理防御力を一定割合無視する。",
+      "source_sha256": "d38a2105c893018887f79fed07ef69e56b90228bd6a944b0fcb9a45f92f1bb27",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1065011,
+        "name": "アルティメイタムブラスト",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カヤ",
+        "unit_name_en": "Kaya",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "451497c571acf7f052a17fee6bcc6990c0bd23cfdaf4074bdb1a5a4d61d6632d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1065012",
+      "record_group_key": "skill_data|skill_id=1065012",
+      "field_path": "name",
+      "jp": "ドラゴニックスマッシュ+",
+      "source_sha256": "6c83d7402c68462efe0a48ae36ad61352eb7288f646baf37f2c3b339ef442081",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1065012,
+        "skill_type": 1,
+        "skill_cast_time": 0.57,
+        "unit_name_jp": "カヤ",
+        "unit_name_en": "Kaya",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Draconic Smash"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54daf9eefe846810191a0358b5413299ef4c4e1d4fdbe67243ebdb6b029e196c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1065012",
+      "record_group_key": "skill_data|skill_id=1065012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。初回発動時、ダメージが増加し、さらに敵の物理防御力を小ダウンさせ、自分の物理攻撃力を特大アップする。",
+      "source_sha256": "2f1eae7fc1fdfc679b2fd9a0e7df9a1de38fcc3d3551e603eaf9ca28865b0310",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1065012,
+        "name": "ドラゴニックスマッシュ+",
+        "skill_type": 1,
+        "skill_cast_time": 0.57,
+        "skill_area_width": 0,
+        "unit_name_jp": "カヤ",
+        "unit_name_en": "Kaya",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

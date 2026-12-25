@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p95_g0003_d3d723048609",
+  "generation_id": "g0003",
+  "binding_sha256": "d3d72304860994c1ad9393afff379b2be4d7bed2ca0e9f115d41c1e1fa2aed3a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "beb622fd5943cc9f5116919447fe14ed1273b8b306fe264faf4035bca9974059",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924102101",
+      "record_group_key": "abyss_enemy_parameter|924102101",
+      "field_path": "name",
+      "jp": "オブシダンワイバーン",
+      "source_sha256": "6d71d46003b55aaffeb2823b46f437fe6d01ee5b2e3e1497c5c93fa54b5597d4",
+      "linked_entry_count": 90,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924102101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "93e81d782d57a10800e3629c7c77f63f42fca93c3bf917410e77d3d59e74c8b8",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924102101",
+      "record_group_key": "enemy_m_parts|924102101",
+      "field_path": "name",
+      "jp": "10月深淵討伐戦オブシダンワイバーン",
+      "source_sha256": "a55388d9a0cf5ce5ef304ff924e476f0dd3f0907695edd3e441e59ffd834692f",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924102101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46bdf06493d20f10d164be50e5525fb8effc1dc6126637c226fd28de3f4dce62",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924102102",
+      "record_group_key": "abyss_enemy_parameter|924102102",
+      "field_path": "name",
+      "jp": "オブシダンワイバーンＡ",
+      "source_sha256": "ea0f5f942a970d9ca7df637c202762adf927c733f538043862fe9d3f4901a209",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924102102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2bceaec07838623f4bf1a6959095b505a350116811ed9c95a6312ae2d3523ef5",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924102103",
+      "record_group_key": "abyss_enemy_parameter|924102103",
+      "field_path": "name",
+      "jp": "オブシダンワイバーンＢ",
+      "source_sha256": "63395d62cc04ff453f23199985098f13bb95268bacb8bdb65c9ad2f1a76b8afc",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924102103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d3cac8b9d08a5f0821f3b4f9e66dcfcb734045b8c0c414a69ce968204005077",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924102104",
+      "record_group_key": "abyss_enemy_parameter|924102104",
+      "field_path": "name",
+      "jp": "オブシダンワイバーンＣ",
+      "source_sha256": "b8bf3db68ca1bb1aa4f5b17a3c4bfa2f76147fce19db32a7ae7dc574200d098d",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924102104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e17664d3d853b3d0aeeeca620ad92634830a67e49bd0bd88d92448222e3b6949",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924112101",
+      "record_group_key": "enemy_m_parts|924112101",
+      "field_path": "name",
+      "jp": "11月深淵討伐戦ライデン",
+      "source_sha256": "cbd15f50a69d35947dbe44a46c2b8b4645d0ba38c15dc92ebfd48c846c197832",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924112101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4335ae0debb55fb93369eb8ff07da8df8610808978cd903752f5fc2e4e83454f",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924112102",
+      "record_group_key": "abyss_enemy_parameter|924112102",
+      "field_path": "name",
+      "jp": "ライデンＡ",
+      "source_sha256": "f9d5b5723bdce876f8273a1ae422ec2e35327f9916b81c8ae903a1a78d141bf6",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924112102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f3d1d83e430e49f4dd77c52249200599b99c7ad12f61cc4497e0d47c3e41f9a",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924112103",
+      "record_group_key": "abyss_enemy_parameter|924112103",
+      "field_path": "name",
+      "jp": "ライデンＢ",
+      "source_sha256": "966ae8391d3dc6d02d675f34891fe8999dac3a3203dda281edc5df4b791d1844",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924112103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f58b9a147e9b278b37418e9d96cecc72ae19372c1ea051d21ece1ddf500ccd8",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924112104",
+      "record_group_key": "abyss_enemy_parameter|924112104",
+      "field_path": "name",
+      "jp": "ライデンＣ",
+      "source_sha256": "72f75f854a9bfbe607321ab08f4ae927db61648e96d3682eb4fa736b638ccb33",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924112104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9e036a1b7f26009375e8061c39a8441f12860f3285a33bfb6d48effbe483b45",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924113101",
+      "record_group_key": "abyss_enemy_parameter|924113101",
+      "field_path": "name",
+      "jp": "フラワーマドンナ",
+      "source_sha256": "72c4274aa811ddc086ffada0604d1505ac9dbdfcf156442c02f8cac33eb7a785",
+      "linked_entry_count": 20,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924113101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b8376c07fadf49da0a85c8de5f5afc26e61e8f2410a83b9ba9a10665d5402a7",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924122101",
+      "record_group_key": "enemy_m_parts|924122101",
+      "field_path": "name",
+      "jp": "12月深淵討伐戦ティタノタートル",
+      "source_sha256": "419d198d6af63fbd4475de650feebb1912d1e102ad2b868c87cf1842f6769d0e",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924122101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e74a09192f8537742886ab13c088a9ba36d912ad97f05a817eb03f696a76665",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924122102",
+      "record_group_key": "abyss_enemy_parameter|924122102",
+      "field_path": "name",
+      "jp": "ティタノタートルＡ",
+      "source_sha256": "771cef88b6222ed01b9fb29aac52b6038a72de01f0c6d73f424eb56ff5b03c1b",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924122102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47121f10eabfb4aa3eba2dc54ea3f7e2bb73f6f868ca310ad76eb1e69a21df2e",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924122103",
+      "record_group_key": "abyss_enemy_parameter|924122103",
+      "field_path": "name",
+      "jp": "ティタノタートルＢ",
+      "source_sha256": "eb1eeb877510eea40e7817fbe32699d33347861bc5ba0737da641d3e7e340deb",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924122103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b05b51636ae7d1b08e726746fd629921a1b9bbfa16b67ba50f153672de2eb614",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924122104",
+      "record_group_key": "abyss_enemy_parameter|924122104",
+      "field_path": "name",
+      "jp": "ティタノタートルＣ",
+      "source_sha256": "b104bfa6755f946b48ce0f2a7bb8ada0a6dd310c65c482e71d1615f5088558f3",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924122104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd3a47418671cb0435f15ad7b63125640161e462f0f70a1ea8fb7019f60c7650",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924142101",
+      "record_group_key": "enemy_m_parts|924142101",
+      "field_path": "name",
+      "jp": "2月深淵討伐戦ネプテリオン",
+      "source_sha256": "63774ee321e41f7680c585763fdee8fe31d0d85afaeb46b37ea0737f1a050f43",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924142101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c425707a8d22dcdfe18c6735b47c7008f8b5c4c41898c99f7365f02fd816d1cb",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924142102",
+      "record_group_key": "abyss_enemy_parameter|924142102",
+      "field_path": "name",
+      "jp": "ネプテリオンＡ",
+      "source_sha256": "91683ea3539748a99a357f3a243609ee5c73848cdbb62b4a2436f50ce21789b9",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924142102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b77c5b5ebebe3ccbcd876448ec3d0a8cd37f9e90297e3ebb10b4671b9dc6218",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924142103",
+      "record_group_key": "abyss_enemy_parameter|924142103",
+      "field_path": "name",
+      "jp": "ネプテリオンＢ",
+      "source_sha256": "b2e74d6d766217cdaa19ed1d1bd2508ab783a7519ef99529b2f69772cfbddb56",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924142103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8be0e6341ddaf858db5e16eac41bf87101d86c8d53070c04daf48ad40e508a11",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924142104",
+      "record_group_key": "abyss_enemy_parameter|924142104",
+      "field_path": "name",
+      "jp": "ネプテリオンC",
+      "source_sha256": "7af7136854e34a191aea7413ce268603aaeb7a5ac6c35262904f31e21ced5e59",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924142104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "704b31062993c24c07ff8056f960804a9303087092334e47115dc75e73346c0f",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924152101",
+      "record_group_key": "enemy_m_parts|924152101",
+      "field_path": "name",
+      "jp": "3月深淵討伐戦トライロッカー",
+      "source_sha256": "0bc16dbb270235bd16a2220e00ec033d83cce7fdc0a238f0da0a922c36790f25",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924152101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fb7165e49bac32d5ad7fd8524c9e4dccf0005b07843ea2aa19f6d4c862adae36",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924152102",
+      "record_group_key": "abyss_enemy_parameter|924152102",
+      "field_path": "name",
+      "jp": "トライロッカーＡ",
+      "source_sha256": "34031837b359d25b03117a96bc5829a01f037f00b5569967b6cbcd14b37552b3",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924152102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f89e2818ff9c7c82057ed0f9b8dd3e5ce47992d7fb1a13c87bb2026a10c85702",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924152103",
+      "record_group_key": "abyss_enemy_parameter|924152103",
+      "field_path": "name",
+      "jp": "トライロッカーＢ",
+      "source_sha256": "f5f1ce6708b2bfd0d2599f682a056d618d39449ff9ec37bfd24177413db443a8",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924152103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "790549e80663d42063e2151ce8db5176b7a2f0c84752c71f5d16dfc695b288e3",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924152104",
+      "record_group_key": "abyss_enemy_parameter|924152104",
+      "field_path": "name",
+      "jp": "トライロッカーC",
+      "source_sha256": "6ad3e68b505b2b6ac86994b6aad7844385a4dd2f5d93f4cd6961089e8a7b9b69",
+      "linked_entry_count": 20,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924152104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70ec021e792fb737098494e585965de1704ec5a95c3d69004287ad89163f5efe",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924153101",
+      "record_group_key": "abyss_enemy_parameter|924153101",
+      "field_path": "name",
+      "jp": "ストーム・ジズ",
+      "source_sha256": "e2cdfc7121ceab54fd46ee72111240cd18ad6d980300e4a573ec64397d2b0c24",
+      "linked_entry_count": 26,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924153101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "edcc0feed0a4b710af5fe0211bb532c485bc03e137196df52a1dd3d2d3414d5b",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924162101",
+      "record_group_key": "enemy_m_parts|924162101",
+      "field_path": "name",
+      "jp": "4月深淵討伐戦ティタノタートル",
+      "source_sha256": "a8e9160b28cbefc3a4cf847828de7a2fea4e29b03d49054cb35b6f5b3858e0ba",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924162101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da10ffa06dd94cc6fea26d6404305fa71045261476a6b2c621b35a433a7ee8c5",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924162102",
+      "record_group_key": "abyss_enemy_parameter|924162102",
+      "field_path": "name",
+      "jp": "ティタノタートルA",
+      "source_sha256": "a84913e73605df8e75929259fd79ffcb350eec54a029d92c802fa79caeefde31",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924162102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8351becfe2d3f514dad32a51dbed6245724a49cbda5d3afb2a0aa54ac97907f4",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924162103",
+      "record_group_key": "abyss_enemy_parameter|924162103",
+      "field_path": "name",
+      "jp": "ティタノタートルB",
+      "source_sha256": "09d483d09317dd6a2dc845d5e8ad08bd75e0c694fee4b47084c02bfa1d434d87",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924162103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c599663538fbd627125b55022c0323b5952d4f23db44150e5a7fbd6e6148f39",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924162104",
+      "record_group_key": "abyss_enemy_parameter|924162104",
+      "field_path": "name",
+      "jp": "ティタノタートルC",
+      "source_sha256": "f3de4f15654166adf6ce5b884740d28bb6b011a61a1ecb70008aa904e0313637",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924162104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f08edf617122730eb28abaf3946b2fe51d8da1334e9602acb89682f6d7ab9501",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924172101",
+      "record_group_key": "abyss_enemy_parameter|924172101",
+      "field_path": "name",
+      "jp": "タフガイスト",
+      "source_sha256": "fa9760ea20a68e729f2edec4053a047a6f8c405e55f061581004d9f745b58c11",
+      "linked_entry_count": 64,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924172101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ddbbb3948270221bb8cfb84fed5fabab733450beca87a47ae61c389e92e72cf6",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924172101",
+      "record_group_key": "enemy_m_parts|924172101",
+      "field_path": "name",
+      "jp": "5月深淵討伐戦タフガイスト",
+      "source_sha256": "0e4f628807bba1d8f442f834ef3ebb3d432d0ed63911df5b205e3ad997379f02",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924172101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab035160611eb7e64d2664bb2a0efea43bc7767c2b28cf3e8bfb0470532fb842",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924172102",
+      "record_group_key": "abyss_enemy_parameter|924172102",
+      "field_path": "name",
+      "jp": "タフガイストA",
+      "source_sha256": "bd67a9b8c145370384f58ed856e38c14efbdc04a63b00bfad254baf1a0b548c4",
+      "linked_entry_count": 52,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924172102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "38556cb05da1b2fc175a6c183c185834bcf72bbc926bda1265c9f90611aafc1a",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924172103",
+      "record_group_key": "abyss_enemy_parameter|924172103",
+      "field_path": "name",
+      "jp": "タフガイストB",
+      "source_sha256": "59b8655835ba9f7d28525d19add4b32712a52c8b4bdc9378cf7b009818cfa5ca",
+      "linked_entry_count": 52,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924172103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df60f65ffcd2a39ccc6dc37ca9f8abfc2fdc55299d222356550eb8c8504f37cc",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924172104",
+      "record_group_key": "abyss_enemy_parameter|924172104",
+      "field_path": "name",
+      "jp": "タフガイストC",
+      "source_sha256": "def6be9c8df2d5fcfd2d717ec6f250e8f8650c2ea869a466e9d78e5bb3dc69b5",
+      "linked_entry_count": 52,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924172104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a9a39c725332a34c450ed6b9f3355db6d8a3250c23051e9f9f8240710a4d760d",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924182101",
+      "record_group_key": "abyss_enemy_parameter|924182101",
+      "field_path": "name",
+      "jp": "バロン・ファンガス",
+      "source_sha256": "e371bf0bc09f8d796b3f3d5695519e98e18f0aaf4bbb396dba278a3c732b95e6",
+      "linked_entry_count": 18,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924182101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b750fe0dcb42131187c25ba00d4a0850b89c6d8311e1f25c90c1405c7fd32013",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924182102",
+      "record_group_key": "abyss_enemy_parameter|924182102",
+      "field_path": "name",
+      "jp": "子分",
+      "source_sha256": "0f78085e5b38d0df83d5ae6bb0dc9e145b79c5e2930eb834e38fc93d37a3b5f0",
+      "linked_entry_count": 72,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924182102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09c91931d19d1b44b0e968b205a0841476e1b245384a4b7b2104982d8b47f002",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924192101",
+      "record_group_key": "enemy_m_parts|924192101",
+      "field_path": "name",
+      "jp": "7月深淵討伐戦ライデン",
+      "source_sha256": "11b8abf1bcd13c1464eeec7eaa1c70c4867ad559f5b248dfbaeb9aaff75cf667",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924192101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef6bd4f22aa59171432cf64c43b381db227125682767b586b0a8a12e4e0e3f71",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924192102",
+      "record_group_key": "abyss_enemy_parameter|924192102",
+      "field_path": "name",
+      "jp": "ライデンA",
+      "source_sha256": "b144d6594cb1a2ebab5d7b0613b51281deb75fe022a0cf01d6fbfad0ea868a41",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924192102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47b80b2e23dd92ef657aad88ecb2712206cb07eff927557ac1a52e2d6a3e1322",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924192103",
+      "record_group_key": "abyss_enemy_parameter|924192103",
+      "field_path": "name",
+      "jp": "ライデンB",
+      "source_sha256": "8648fe3d2c898b3351d4bb69d32b99f9bd8815c713a100b4835462816be95c72",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924192103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0236635b86e9265c5ae8765b5f02812c883c84b6ef05bc4a9fe5d9403101cd4c",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924192104",
+      "record_group_key": "abyss_enemy_parameter|924192104",
+      "field_path": "name",
+      "jp": "ライデンC",
+      "source_sha256": "eac6332786f32ce5ac20f0662255e4c507586d7bb29589d85f5c9a7253ee1b7d",
+      "linked_entry_count": 30,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924192104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb1e74b707396667639b0d530791872b84f18a7c7c2f676acb3b8ddb85dfd34e",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924202101",
+      "record_group_key": "enemy_m_parts|924202101",
+      "field_path": "name",
+      "jp": "8月深淵討伐戦オブシダンワイバーン",
+      "source_sha256": "ab93a957d229ef8975203f63b3b6e6a796d3fbff3d46da6eac826aa23e6ea698",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924202101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c6386408f1ed10b4e415339287d51a2eb29770b861b684c422583a31c42eeec6",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924202102",
+      "record_group_key": "abyss_enemy_parameter|924202102",
+      "field_path": "name",
+      "jp": "オブシダンワイバーンA",
+      "source_sha256": "13ebe5728b77237ef079a7f48b1d774139c2320b0bcf854acb7128746504f61b",
+      "linked_entry_count": 33,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924202102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aaf1d7058d8d005e90c00703f93593f184a6032e308071eed733c4c18dc5679a",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924202103",
+      "record_group_key": "abyss_enemy_parameter|924202103",
+      "field_path": "name",
+      "jp": "オブシダンワイバーンB",
+      "source_sha256": "a78a569685dc6a9ecb540af0882eaff20d5196cdb7c8195d1a698004e139b637",
+      "linked_entry_count": 33,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924202103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63ec450bee2f10fe1518dbab7e81247b783c9648a846f56b175658f791d89675",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924202104",
+      "record_group_key": "abyss_enemy_parameter|924202104",
+      "field_path": "name",
+      "jp": "オブシダンワイバーンC",
+      "source_sha256": "2276bf801c8ece1510217c9f8de942e4be9f30a0d3fedeb6950da175de97d1eb",
+      "linked_entry_count": 33,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924202104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a877e1134dea38def33a8f7bb750f729000acd982f39809c60e13352444870c0",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924212101",
+      "record_group_key": "abyss_enemy_parameter|924212101",
+      "field_path": "name",
+      "jp": "トレントキャッスル",
+      "source_sha256": "c4a1044ac8a980f701820cb5fbc64e4cfaca3ff589b62d0561804723f069eb2c",
+      "linked_entry_count": 28,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924212101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f2c07754a57a65ef0e29f0ee09d3f7ede67ccedba2730b42720393adea66bc8f",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924212101",
+      "record_group_key": "enemy_m_parts|924212101",
+      "field_path": "name",
+      "jp": "9月深淵討伐戦トレントキャッスル",
+      "source_sha256": "7e985601bac06c3309e41cb4109b9a79b7f4d18970562036c130f47ca0b62f9b",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924212101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "377bf6c0c63965c4629d3118371376f86ecfb62b221dcd1d6941881adb96bb84",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924212102",
+      "record_group_key": "abyss_enemy_parameter|924212102",
+      "field_path": "name",
+      "jp": "トレントキャッスルA",
+      "source_sha256": "48ca736cf93431b07d9705751d7fe7c8cd67a4947b4248e1f9131f81802c4f48",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924212102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d03f3e9b676d3fd5984912b4965a3403e2a356d0c38ffa94f6cc1c97d044ad0c",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924212103",
+      "record_group_key": "abyss_enemy_parameter|924212103",
+      "field_path": "name",
+      "jp": "トレントキャッスルB",
+      "source_sha256": "3c5d108339aeb6758f61c611e05ba56932abdda4e0574a023d16fde6156400a6",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924212103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e60ff1bea55114057f98a24df4fd59f3134219c4c07b7a9f95858b5d4f59ff65",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924212104",
+      "record_group_key": "abyss_enemy_parameter|924212104",
+      "field_path": "name",
+      "jp": "トレントキャッスルC",
+      "source_sha256": "626c3f403c7957a368eb25c40bde465fd1dded5f1b73cef0cc3783bd1e1fa176",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924212104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ff93cebf7907eb75a7e09f9981ba416b2b2f8845c4d2b523679ff8071c81041b",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924213101",
+      "record_group_key": "abyss_enemy_parameter|924213101",
+      "field_path": "name",
+      "jp": "フラワーシュバリエ",
+      "source_sha256": "eb334394bb2f32dbb5178626da4c5f999ccbea332845c6323de2f2a36792c2c8",
+      "linked_entry_count": 57,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924213101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1355ba4756e757952e709101bc99f3ef8b306b59e54871b0f8fcecdca28cc37b",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924222101",
+      "record_group_key": "abyss_enemy_parameter|924222101",
+      "field_path": "name",
+      "jp": "カースドメイル・ロクス（複部位）",
+      "source_sha256": "69baee9b5be7a3bcf1d9f2466604c55983c24cf2bbaf3dcd26788f9e849ca06b",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924222101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "174c417f96e4e41bd59e55c75e943d12a5c7ecf42adb6161e46892202982f853",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924222101",
+      "record_group_key": "enemy_m_parts|924222101",
+      "field_path": "name",
+      "jp": "10月深淵討伐戦カースドメイル・ロクス（複部位）",
+      "source_sha256": "754d786a4a9eeb341bf29e1d9b81d1b805141997860ca4810cfc6833b9f85797",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924222101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Lyrael_(Christmas)_132801_p01_g0003_51fd8fa81f88",
+  "generation_id": "g0003",
+  "binding_sha256": "51fd8fa81f884b59de848c0374fcf79f1ce5e9324796fe33177bdddd8ae3b164",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 132801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "fdfc4358423fad171ceb1e7c0cb51a935f9b1767d21cc1b6cc8e7200167dd75e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1328001",
+      "record_group_key": "skill_data|skill_id=1328001",
+      "field_path": "name",
+      "jp": "寵雷夜天",
+      "source_sha256": "1a332c898c68a68a564484f763a597392a3dc5d84af99329677445b186c1f9f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1328001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ライラエル（クリスマス）",
+        "unit_name_en": "Lyrael (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2235217c1c5e4c57e669d6ef8efe5b5d62f863c43fccf457e26535b6a38c348b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1328001",
+      "record_group_key": "skill_data|skill_id=1328001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与える。自分がバリア展開中の場合、ダメージが増加し、さらに追加で魔法特大ダメージを与え、味方全体の魔法攻撃力を特大アップさせる。",
+      "source_sha256": "cf1a2be8dbd4b2666b4fdf1399de73901804e971f3ecc6a3069be4d4ddaca94c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1328001,
+        "name": "寵雷夜天",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル（クリスマス）",
+        "unit_name_en": "Lyrael (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e92b4b122488789417252734b5d349c14362d9de84f2728e1b66ab93b1d07873",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1328002",
+      "record_group_key": "skill_data|skill_id=1328002",
+      "field_path": "name",
+      "jp": "衝雷の投吻",
+      "source_sha256": "ce15daf0c71296479a33c9043ee5573086bd77e6ea8d9a1795618150b8a43837",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1328002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ライラエル（クリスマス）",
+        "unit_name_en": "Lyrael (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22cb0be6fb70d7fafe226ebcba94dfe0d3ed6952e6dd9cabdaa31534e1cc53e3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1328002",
+      "record_group_key": "skill_data|skill_id=1328002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与え、魔法防御力を小ダウンさせる。自分がバリア展開中の場合、ダメージが増加し、さらに追加で魔法大ダメージを与える。",
+      "source_sha256": "fe140cf4fcac53cc5248deb1d3f4697672c17ef85f979c72a76f2c04a97c91fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1328002,
+        "name": "衝雷の投吻",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル（クリスマス）",
+        "unit_name_en": "Lyrael (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a97af05ba53b3ad0488982eb0369b0c1d8842fbcb3e04fde17590c4236a05ac6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1328003",
+      "record_group_key": "skill_data|skill_id=1328003",
+      "field_path": "name",
+      "jp": "纏雷の障壁",
+      "source_sha256": "6ad2aa091b40ebd3ef555c4374c995e16aa69b5ec34d1b140504fb05ecaf51d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1328003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ライラエル（クリスマス）",
+        "unit_name_en": "Lyrael (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "199572a6d0dd2283cc61e3929e6b52d389dcec62b4042d44e7add6772b8184e1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1328003",
+      "record_group_key": "skill_data|skill_id=1328003",
+      "field_path": "description",
+      "jp": "自分と召喚体以外の味方のＨＰを25％消費するが、味方全体の魔法攻撃力を中アップさせ、味方全体に物理/魔法無効バリアを展開する。自分の魔法攻撃力を大アップ、ＴＰを小回復する。自分と召喚体以外の味方のＨＰが高いほど、効果量が最大５倍まで増加する。このスキルによる味方へのダメージでは味方のＴＰは回復しない。",
+      "source_sha256": "a5b816b660f63c262751f9680c1315bb383e2363a09f62ebe29d3615c5a5fea9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1328003,
+        "name": "纏雷の障壁",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル（クリスマス）",
+        "unit_name_en": "Lyrael (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57117c5abe6a8af1b7f00e958a48402a5ea63cb87243f8bd73347c02f200b77d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1328012",
+      "record_group_key": "skill_data|skill_id=1328012",
+      "field_path": "name",
+      "jp": "衝雷の投吻+",
+      "source_sha256": "607152e6cffc596516e52de38203dfb7c9bad02154425263e0a48bd17f9b04b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1328012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ライラエル（クリスマス）",
+        "unit_name_en": "Lyrael (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "92897cb152dd616d3565bdb96e32f99fdce2f1088054a1063d260afb2831235e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1328012",
+      "record_group_key": "skill_data|skill_id=1328012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与え、魔法防御力を小ダウンさせる。自分がバリア展開中の場合、ダメージが増加し、さらに追加で魔法大ダメージを与え、魔法防御力を小ダウンさせる。",
+      "source_sha256": "fe99a0541ffe86d351149e1c59ee71c01228597226959c05adccc06291ff8f17",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1328012,
+        "name": "衝雷の投吻+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ライラエル（クリスマス）",
+        "unit_name_en": "Lyrael (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a0d792a5fc9e9f4f1c0d469ddb5815e8b9323e380b417ca601c0328624a1dc04",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1328501",
+      "record_group_key": "skill_data|skill_id=1328501",
+      "field_path": "name",
+      "jp": "ラブ＆パニッシュメント",
+      "source_sha256": "d0bd9ec3269f198981f57d7d68fdb2a4ff21f823763e309b60521e6cbe50315f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1328501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ライラエル（クリスマス）",
+        "unit_name_en": "Lyrael (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "668169bdc7cdfa1d3e804ecdb5a10918bd25d7a348fceea987a65031ef8b0162",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1328511",
+      "record_group_key": "skill_data|skill_id=1328511",
+      "field_path": "name",
+      "jp": "ラブ＆パニッシュメント+",
+      "source_sha256": "8ede415c77d80e34c9db1bc4eefc357d842c6208544a82c8d2480e9423c845e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1328511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ライラエル（クリスマス）",
+        "unit_name_en": "Lyrael (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

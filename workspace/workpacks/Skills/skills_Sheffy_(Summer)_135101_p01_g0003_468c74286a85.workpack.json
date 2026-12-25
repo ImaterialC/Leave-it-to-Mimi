@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Sheffy_(Summer)_135101_p01_g0003_468c74286a85",
+  "generation_id": "g0003",
+  "binding_sha256": "468c74286a85dc3be500e0e74fd437727fff8a84230d7169eb542e82923de4de",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 135101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "f28fb38852ad3cbfc8b1e56bcc5c73f51e8b6ee458daeac2645a7439a5c87acb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1351001",
+      "record_group_key": "skill_data|skill_id=1351001",
+      "field_path": "name",
+      "jp": "夏舞・騎遊氷竜",
+      "source_sha256": "b1643da687e34bd96281c14f63ebd35391dde807037d2768ad54c2a3531c6f3d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1351001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シェフィ（サマー）",
+        "unit_name_en": "Sheffy (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "12117e19af5144aa38ec18eda95548f2293c7750f8181f0c5d7b58f9caa1160d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1351001",
+      "record_group_key": "skill_data|skill_id=1351001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの物理防御力を小ダウンさせ、物理大ダメージを与える。自分のＨＰを中回復する。【ぐずぐず】が４個以上の場合、【ぐずぐず】を４個消費し、さらに自分を中心とした範囲内の味方の物理攻撃力を特大アップさせ、ダメージが増加し、追加で目の前の敵１キャラに物理特大ダメージを与える。【ぐずぐず】を４個消費した場合、ダメージは物理防御力を一定値無視し、必ずクリティカルする。",
+      "source_sha256": "caea77c9ea78c71434a9a58b04572e4172dafa9c017b947d59227def019c8df0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1351001,
+        "name": "夏舞・騎遊氷竜",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ（サマー）",
+        "unit_name_en": "Sheffy (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73ac1cb7208949eaa270c98847a4822b167b2eab2488465379d9a01a2605ff61",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1351002",
+      "record_group_key": "skill_data|skill_id=1351002",
+      "field_path": "name",
+      "jp": "氷菓",
+      "source_sha256": "b90a2d1bf511acd79b510cd578e6f2ee8ca89411a6f664187ef596dd42f3a68b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1351002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "シェフィ（サマー）",
+        "unit_name_en": "Sheffy (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d361f56b66cd1de7cc152e4e75d943766dbedc1a54a43f46f6e1f73f9032336f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1351002",
+      "record_group_key": "skill_data|skill_id=1351002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理・魔法攻撃力を大ダウン、物理防御力を小ダウンさせる。自分を中心とした範囲内の味方の物理攻撃力を大アップさせる。",
+      "source_sha256": "0d669885796a42c548c0dcd450cbaf7b7a0e32ebc7177db03b2383cebd6d22fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1351002,
+        "name": "氷菓",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ（サマー）",
+        "unit_name_en": "Sheffy (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c2cd551f03c86fe780bc4f79360ce62b082f937df16bef9929e32b1f4e3bc6ee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1351003",
+      "record_group_key": "skill_data|skill_id=1351003",
+      "field_path": "name",
+      "jp": "汐沓",
+      "source_sha256": "0da416ba02edb55b362a3cb4b6c1e4ef800440774a1168c1b27fe353210f7341",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1351003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "シェフィ（サマー）",
+        "unit_name_en": "Sheffy (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d7afa5018901fd08f7d7c6cef4e8f42e38e1a4c06b7b278108f0f7e192737b9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1351003",
+      "record_group_key": "skill_data|skill_id=1351003",
+      "field_path": "description",
+      "jp": "【挑発】敵全体を挑発し、自分に物理・魔法ダメージカット効果を付与する。自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理・魔法防御力を中アップ、ＨＰとＴＰを小回復させるフィールドを展開する。",
+      "source_sha256": "1a04cecb8076dea04a2d02e4f8eb8eed511205c9831baa93bbb8ffaffae13e3f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1351003,
+        "name": "汐沓",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ（サマー）",
+        "unit_name_en": "Sheffy (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd9186708087ce9cef2c91cbfa345e848fd8e3de41d7ad9461e752ae14f7100f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1351012",
+      "record_group_key": "skill_data|skill_id=1351012",
+      "field_path": "name",
+      "jp": "氷菓+",
+      "source_sha256": "637b1ec9a2bda6d294c91f4d89273baa9a5d39f77226768e5b81b3b71d70d719",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1351012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "シェフィ（サマー）",
+        "unit_name_en": "Sheffy (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "663bee9d6ef074d152c3c35f528cb3398d5488b8a0e1faba136ce5606d978462",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1351012",
+      "record_group_key": "skill_data|skill_id=1351012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理・魔法攻撃力を大ダウン、物理防御力を小ダウン、受けるクリティカルダメージを小アップさせる。自分を中心とした範囲内の味方の物理攻撃力を特大アップさせる。",
+      "source_sha256": "05c36215d9bd0eab521d1bbd6dc7052367acf52edb7d9928dccb7c6a20285c89",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1351012,
+        "name": "氷菓+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ（サマー）",
+        "unit_name_en": "Sheffy (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f36b46a9e63ab88e2789ad1f5fe68be2a21d9e449a793304068e0ec6c24dd5d1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1351101",
+      "record_group_key": "skill_data|skill_id=1351101",
+      "field_path": "name",
+      "jp": "絶対に赤ちゃん化しない！",
+      "source_sha256": "adc55615e6e82d791f52ac3e840c0978f77b8f9db7481378c2bc549f95ae408c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1351101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "シェフィ（サマー）",
+        "unit_name_en": "Sheffy (Summer)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a21e07bb29503d4f841a051a9fed123eb0bf0b9d866d10523c1961749488fee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1351101",
+      "record_group_key": "skill_data|skill_id=1351101",
+      "field_path": "description",
+      "jp": "敵から攻撃を受けた時に発動し、自分に【ぐずぐず】（上限８）を１個付与する。",
+      "source_sha256": "d62a20a3b5458797bad1a4aeabb13a79a2aae9183a87d1654b28460ddfa94814",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1351101,
+        "name": "絶対に赤ちゃん化しない！",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ（サマー）",
+        "unit_name_en": "Sheffy (Summer)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a557dcc9c45527e16b9ef9f5e85970e5d05e4bd59e238713c6e09e766cf48fc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1351501",
+      "record_group_key": "skill_data|skill_id=1351501",
+      "field_path": "name",
+      "jp": "アイスクリームぐずり味",
+      "source_sha256": "1dbdeb9ef7afcd29ce72ed65f2e3fc069891e2188e0b360c30bc78379c19ac99",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1351501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シェフィ（サマー）",
+        "unit_name_en": "Sheffy (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73de9db1f6d6904834f88faacfe69477aa9edf44c38e161bec0ae538e5d9974d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1351511",
+      "record_group_key": "skill_data|skill_id=1351511",
+      "field_path": "name",
+      "jp": "アイスクリームぐずり味+",
+      "source_sha256": "511baee6983749e3dff8b082987ddbfdef8e733ee458cb2c41255cdc6aeafa4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1351511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シェフィ（サマー）",
+        "unit_name_en": "Sheffy (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

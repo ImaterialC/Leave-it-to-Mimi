@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p76_g0003_1b910e4d1a9d",
+  "generation_id": "g0003",
+  "binding_sha256": "1b910e4d1a9dc512a26443b6a1dc45260c1e358705ad5704ba8c7c07388fdad5",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "9d05a7d0ae7746504108edeb12e077acf4074866a73dd7108921faea9ec92fd3",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101010303",
+      "record_group_key": "enemy_parameter|101010303",
+      "field_path": "name_jp",
+      "jp": "コボルト",
+      "source_sha256": "4d4f0723171c1de27a56f9d8d7fd0dd593083c3d3fea7ed40203cc4940f3e736",
+      "linked_entry_count": 286,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101010303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f14e4f0c8183e1f8868e79ee9ccbebc9297fe5a54a3ae826b00d2e3d03ee54d8",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101020602",
+      "record_group_key": "enemy_parameter|101020602",
+      "field_path": "name_jp",
+      "jp": "ドリルモール",
+      "source_sha256": "c3b636ca6cdbeaef6588cf6306c32d3be9ba922ecf3f8ecf3261695ccce11205",
+      "linked_entry_count": 211,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101020602
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5560f32d6d884e603e16bfe7dd33f6f5ce2bfb07805eed80cd601343efaadbe0",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101030102",
+      "record_group_key": "enemy_parameter|101030102",
+      "field_path": "name_jp",
+      "jp": "ロックリザード",
+      "source_sha256": "a73a6a661d2b9103351635f397f59f9bf0a4fc035c647a4dfeee2e714088d374",
+      "linked_entry_count": 258,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101030102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "634064ce0c2487d6ab7c25cee211f5935f143758741e11466483adf9ccec66ce",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101040707",
+      "record_group_key": "enemy_parameter|101040707",
+      "field_path": "name_jp",
+      "jp": "エルダークラウド",
+      "source_sha256": "27f7c4183f241cc92fd2d98ed81414b0092b70694d5bc7f4c21ec8c9b3672c98",
+      "linked_entry_count": 363,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101040707
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "202aec23a1a2e08a26974b92ecd6fa0f6cda64bee418b6ab15842ca6b138b1b6",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101040901",
+      "record_group_key": "enemy_parameter|101040901",
+      "field_path": "name_jp",
+      "jp": "グラスリザード",
+      "source_sha256": "0ddadd1e5512aed89baca810cf705a4ff09d32c682d26aca64495d8de5de580f",
+      "linked_entry_count": 138,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101040901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ae70325e10bccd50dbe4e1c02fe3689375aef8436a6d300d257a3fa7c670ed5",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101050802",
+      "record_group_key": "enemy_parameter|101050802",
+      "field_path": "name_jp",
+      "jp": "タビガラス",
+      "source_sha256": "99c2fadf9e3ea5f9a8e2e20c91b5fa1f48deff77ae26e8e0ae3e0793b1918004",
+      "linked_entry_count": 251,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101050802
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7c10a2389dd95457bd48ff9f6fcc6a0eaeb2385d7187a0e24dbadfcf13927199",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101070904",
+      "record_group_key": "enemy_parameter|101070904",
+      "field_path": "name_jp",
+      "jp": "ロックソウル",
+      "source_sha256": "cf5915d8cfda78943de303dc4ddbc0c0479b5db2cb834d31c5d01623e4836015",
+      "linked_entry_count": 268,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101070904
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d6324e3cd15f4bdeb93aea1c0ccf18c31dd0c8e66d4c0fab6f7515d57b87b17",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101100206",
+      "record_group_key": "enemy_parameter|101100206",
+      "field_path": "name_jp",
+      "jp": "タツノコナイト",
+      "source_sha256": "952c8be69442d5bce4ac3a8bbe10ec88faa88df6b98dff0c4c79798e5cc20c56",
+      "linked_entry_count": 167,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101100206
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd190b6a627d6744442326b30294443f80c496b23996edf17cc26eca7be9a9ac",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101101704",
+      "record_group_key": "enemy_parameter|101101704",
+      "field_path": "name_jp",
+      "jp": "ウェアオルカ",
+      "source_sha256": "f091e5812d1f312e72956dd25c9d5093141a793fc96a19611499fbfd4ee54a62",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101101704
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c2c32bed0b8428cbcafd2a2890fcef464d727cb1c5d798d5a4e5471e67de1bfa",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101120503",
+      "record_group_key": "enemy_parameter|101120503",
+      "field_path": "name_jp",
+      "jp": "ランドスネーク",
+      "source_sha256": "40ae360a1e8ae2bfa1a36fb523754b6eae19e3a551ffd9427a71a52c4328bbaf",
+      "linked_entry_count": 185,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101120503
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7b7127df03993b300f1708b8f9e7b740614bd338d668315f1b04263247b9e1cc",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101151006",
+      "record_group_key": "enemy_parameter|101151006",
+      "field_path": "name_jp",
+      "jp": "マグマウパルパ",
+      "source_sha256": "55a9589ddb70ea2be32e21514d3ab8783b7dc94cd32c8fac3db3f0d7279d2c77",
+      "linked_entry_count": 63,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101151006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b0cd07230d8fb867b415ac982263795476bd7a2f67f8ae2242a6ee6e89e4b72",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101151101",
+      "record_group_key": "enemy_parameter|101151101",
+      "field_path": "name_jp",
+      "jp": "マグマフィッシュ",
+      "source_sha256": "e059b786225810572bf98137d21e2e9e38e447bdaac1197b41653f9087200260",
+      "linked_entry_count": 77,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101151101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc29cdc2ea64d66f174f9bc88a81881574d86b0a229fc91b5e9f33364dec8a7b",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101160205",
+      "record_group_key": "enemy_parameter|101160205",
+      "field_path": "name_jp",
+      "jp": "アイスフィッシュ",
+      "source_sha256": "e149d8735bc0956a2d576ec69f9484ae68852b6fb54931c4d7eb15c452e20581",
+      "linked_entry_count": 64,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101160205
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fed4efa4847ba86a6b67eeb59c21deee2185cd575e1f677fb506ba4fdf11639e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101160302",
+      "record_group_key": "enemy_parameter|101160302",
+      "field_path": "name_jp",
+      "jp": "アイスモール",
+      "source_sha256": "d4bf778736602e585915a18bb4da8bc887638532a3f4e7bdeabbbebc9c6cb761",
+      "linked_entry_count": 60,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101160302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "931ccf796af9ca4e96344b4a213829ac0cf8be8b5715c33591f51719cc15413e",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101170503",
+      "record_group_key": "enemy_parameter|101170503",
+      "field_path": "name_jp",
+      "jp": "ワイズワンド",
+      "source_sha256": "4dc69be11faef85fcfd2a5fe4e291ca61ca9e88f33bc47f3328b6cff1ac87c74",
+      "linked_entry_count": 152,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101170503
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c18b0acb1d1a3fd6606e617032560924560b3c60ec48c3a5098ceb2291e90b0",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101381410",
+      "record_group_key": "enemy_parameter|101381410",
+      "field_path": "name_jp",
+      "jp": "ブライトホーン",
+      "source_sha256": "7210c12baad529a0ddb31470240ff0ad16579304fe512da5257d4b082d07d3a5",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101381410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db4c139e816cdfd0eb6815368368ac304faec4dd931cd5e8edb267db579e24ba",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101390401",
+      "record_group_key": "enemy_parameter|101390401",
+      "field_path": "name_jp",
+      "jp": "アルトハーピィ",
+      "source_sha256": "70227784846de92b9358e18acde3c44a52402562736b41550295f7e9434a3fcb",
+      "linked_entry_count": 177,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101390401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "276192d69499cd3559efd0773bce070f241eebf24a624693fc300047e757d958",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101401410",
+      "record_group_key": "enemy_parameter|101401410",
+      "field_path": "name_jp",
+      "jp": "アイスグリフォン",
+      "source_sha256": "30e1f9b60e125e1a3e6e0c64ae456f54bf8c301b749c5995424f94219f39eaa1",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101401410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ea156e45fd3def48a5db8e1dc2748f8ea33ce12a3485cee2a836179dabddac7",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101421410",
+      "record_group_key": "enemy_parameter|101421410",
+      "field_path": "name_jp",
+      "jp": "アイスガルグ",
+      "source_sha256": "fe3f8afa06b48860c6f1e972694b87d7a92c53129e33178cf1396a3876634aa1",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101421410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "828477c0cff3d3516469f5d4cb8a2e2c9573b08254a6177473e4ce9bf20fc0ff",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101451410",
+      "record_group_key": "enemy_parameter|101451410",
+      "field_path": "name_jp",
+      "jp": "アイスゴーレム",
+      "source_sha256": "6d7ab2aa136dde017f16183f4c89a4685b5ac64d8a79f785c74bfa1406aa9ff2",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101451410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e548eb287e6721e36b7d3cdd59a35236295f6b0d895a6e57ae12a9284d443571",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101461410",
+      "record_group_key": "enemy_parameter|101461410",
+      "field_path": "name_jp",
+      "jp": "サンドワイバーン",
+      "source_sha256": "304e9280606c9018ede99d72fd8ea420a06878fc879a866594a30a2d19752fd8",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101461410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d10406fd381fd9e0e029b58c02080777a0d54cc31b7b17e072b903c2a28e8dbd",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101481410",
+      "record_group_key": "enemy_parameter|101481410",
+      "field_path": "name_jp",
+      "jp": "蛮族のリーダー",
+      "source_sha256": "e20d64bc2e953a49a1638638b792d0751c3e4490bbcbdde42d996b89ab53f0b6",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101481410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57d6d86425b5dafb9a7914f96c9da1069800d12273a6062996c1b4f719c0a6bf",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101500504",
+      "record_group_key": "enemy_parameter|101500504",
+      "field_path": "name_jp",
+      "jp": "サンドワーム",
+      "source_sha256": "6fe018d1bf3152c7c498ffa7060445e9269cbe4ee2b5af32d49f93438f3170ea",
+      "linked_entry_count": 53,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101500504
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d7480a88669f7721f09d7b283d7e775a4c9407ca28d358202751d92877ebe623",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101501410",
+      "record_group_key": "enemy_parameter|101501410",
+      "field_path": "name_jp",
+      "jp": "サンドクリーパー",
+      "source_sha256": "e338b4baa319835fd1488da48825a69f9681a09323d5c01ad73ff72cd54c2be1",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101501410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac0c0f53ba3b562947b10c3ab987f6f11e228ab041b8d2ec697411716a76f7bd",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101521410",
+      "record_group_key": "enemy_parameter|101521410",
+      "field_path": "name_jp",
+      "jp": "アウスグス",
+      "source_sha256": "7e8fbf6f3f773da54cbb1193365a5ca7720eac8548bf9a87b112d6db2bdcb7d0",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101521410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ded338486ece7ad5e6c9049bfa8b16ee663299acfa45ac8677062288037983e4",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101541410",
+      "record_group_key": "enemy_parameter|101541410",
+      "field_path": "name_jp",
+      "jp": "ヒトツメ巨人",
+      "source_sha256": "a87db7eff6daab94c3eba0315836dad618e43e274e2817925acdcaf1855b4638",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101541410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1194dbc6a782a050353c49b5b27dccbdda567bf092c6ee68e9ce1525d7a257d7",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101581410",
+      "record_group_key": "enemy_parameter|101581410",
+      "field_path": "name_jp",
+      "jp": "レイジーママル",
+      "source_sha256": "4f29acb72b263634d559f77c77cbe0b4955133e442555749a5e52972f1320f74",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101581410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be8f2d4cae6e9398ae32db4ea0c7e780f1731c053ce94effa79ec089b23b87e7",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101601410",
+      "record_group_key": "enemy_parameter|101601410",
+      "field_path": "name_jp",
+      "jp": "バシレウス",
+      "source_sha256": "b9ae9032ec53df6334b8a0a2d106a3436b5b16c3d0c7552de99460668b926fff",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101601410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a7936bae078dd78f8c75faa79d05fe8c2135ea4019eea8908f3291465dfa366f",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101621410",
+      "record_group_key": "enemy_parameter|101621410",
+      "field_path": "name_jp",
+      "jp": "暴風の鷲獅子",
+      "source_sha256": "dc654a41d9b8409ca3bbeb1dfbcee71a54d466d456427bfc62ca4f84cddf4c73",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101621410
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac719ce247c6d69fc752c67e3e9be7c7c5aaad11c2db39ab136497bcb09b76ef",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101630608",
+      "record_group_key": "enemy_parameter|101630608",
+      "field_path": "name_jp",
+      "jp": "フェアリー",
+      "source_sha256": "eca0196fa5265a9b2603da0b16821bac85fbe2a98918dff2dc438c3856e203c9",
+      "linked_entry_count": 52,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101630608
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "559fa9b83ca5e13884373d856a8d7af1b022e11a3fce64807e9ddf8f7642dac2",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101630708",
+      "record_group_key": "enemy_parameter|101630708",
+      "field_path": "name_jp",
+      "jp": "スズランムシ",
+      "source_sha256": "d46417e1b13e50f1523cb89096e33d9cf6575f7318de8941c3be3cebf3d3382c",
+      "linked_entry_count": 28,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101630708
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "663d18fd9d18d7a18ff477ee6946fabba6275b3d0ae6dc55b7de5ff32dd22885",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101630809",
+      "record_group_key": "enemy_parameter|101630809",
+      "field_path": "name_jp",
+      "jp": "ポーチカ",
+      "source_sha256": "de53b96a81f5c16f73460b934e2e02bc4d10295321e9f5090ab974ddaad04245",
+      "linked_entry_count": 42,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101630809
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c01b83ea2b7ee70d11d4804b09cb55c7e13d6464ee7e244b19039e6c884a0106",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101651010",
+      "record_group_key": "enemy_parameter|101651010",
+      "field_path": "name_jp",
+      "jp": "バニフォルテ",
+      "source_sha256": "688325bfa1099e5c8c6ef611838961abed54a4742a38369a6449ce37e5d39d36",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101651010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87385ea3dc4a7bbd6cc02905a84137fc4b618d6d9a66e37c7ad423673e75649d",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101671010",
+      "record_group_key": "enemy_parameter|101671010",
+      "field_path": "name_jp",
+      "jp": "エリマキレックス",
+      "source_sha256": "030fccd96810283c2ff628b578fb48fc259a92d6420982c6fde7bc7aeff2f48e",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101671010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a2d28cfeed6fedf9f5cc0fd08004614cb92b95b064edbd2172426503e0da5d1f",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101691010",
+      "record_group_key": "enemy_parameter|101691010",
+      "field_path": "name_jp",
+      "jp": "強獣ゲドン",
+      "source_sha256": "938c3cd099834f0179ae558a96d5bfd45bac2041717d41373d066a7b7dda112b",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101691010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2ab5df0ce5cdb90ddda8e980fb93f5efd34e6e4f0cde7c2efa3f94ad55f30b03",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101711010",
+      "record_group_key": "enemy_parameter|101711010",
+      "field_path": "name_jp",
+      "jp": "バジリスク・グランデ",
+      "source_sha256": "298dc51ee0f52535289a196646dec7cc24a6c917f9aa4383777154b2d6aea380",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101711010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40b54d48a22d2bc6802c055d0975677d3fe6e9795d9081facb3fbc82c834dc9d",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101730109",
+      "record_group_key": "enemy_parameter|101730109",
+      "field_path": "name_jp",
+      "jp": "ボーンキャノン",
+      "source_sha256": "0a85947360866586c2614931e7c48572c2e88fe09db9b5a5a04623d142d3f06a",
+      "linked_entry_count": 35,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101730109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7040844b08d4e614b180c51ab5eb50c5e3ea835c3e87148b28e47da26b87a6a",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101730509",
+      "record_group_key": "enemy_parameter|101730509",
+      "field_path": "name_jp",
+      "jp": "イビルキャノンズ",
+      "source_sha256": "874729fbb0910c79b12c03d05bbf5c579b1d1dad80eca78d33a64d68fe7c0473",
+      "linked_entry_count": 31,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101730509
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6686cc42b338541f38f447e5dfc730f60e9614be095f4b3a24caa73aa6f38fb",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101731010",
+      "record_group_key": "enemy_parameter|101731010",
+      "field_path": "name_jp",
+      "jp": "ダークスペクター",
+      "source_sha256": "71638e5a6b1fb0f3dd62af838f3a5c5d587a1227365c350c930294e6598772bb",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101731010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c07316bc74da9d15f5b13ea3b23f217ec72efd3d3757df9e64fd8cc45b1970f7",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101751010",
+      "record_group_key": "enemy_parameter|101751010",
+      "field_path": "name_jp",
+      "jp": "破角の幻馬",
+      "source_sha256": "cc7f0d9ff5cb687a4457d3855c1b0a59383045d7cf1424609cc59f5bd26ba200",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101751010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c83ad343d3bf8f44be3ca1f49c71eb305474e13329efc78f5c69b1dc7531d1a9",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101771010",
+      "record_group_key": "enemy_parameter|101771010",
+      "field_path": "name_jp",
+      "jp": "冥府の魔鎧",
+      "source_sha256": "5ea5f92671eca88735f1a948a1ce905da9c0ed05ed3f8ab28fc5ce5ed70901ba",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101771010
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d5c3cef2644f62485c3a2fff2d27d73a1867464b252e9a62f0102bc94cebdf4",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101790910",
+      "record_group_key": "enemy_parameter|101790910",
+      "field_path": "name_jp",
+      "jp": "霊王・エンデリッヒ",
+      "source_sha256": "663ae4050a4ef773b1f8afe997518766409dbfd1b49f6bbcf7055db027956bef",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101790910
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a03eadb11b2c8c768edcd02c7e70ef610f4fddde35766de1a31d3e6673a81539",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=101810910",
+      "record_group_key": "enemy_parameter|101810910",
+      "field_path": "name_jp",
+      "jp": "ミストヴェイル",
+      "source_sha256": "b658bbf7a2a93dba00ac1eeba9744d967451be2d64eb8783e0fb5e7bdc6f051f",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 101810910
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f06487804f1e4f57d5397092241944aee8bdbcbe4a17473d9c5cb246ac397c3",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105660302",
+      "record_group_key": "enemy_parameter|105660302",
+      "field_path": "name_jp",
+      "jp": "ダイナマイツ",
+      "source_sha256": "aebea31109e330d2ae25141cb8a691e60635c93d71e396e0f4bed9e9e2ffe4ea",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105660302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d957958f61ed718e01d5bce5ee13cc0db430dc29bcdc8568558c76d4c822ed92",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105670302",
+      "record_group_key": "enemy_parameter|105670302",
+      "field_path": "name_jp",
+      "jp": "スキッド",
+      "source_sha256": "7ab72caa029587cf4748a9a66570fa7b438070f11ebf748932069ff0c7fd4579",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105670302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6aa1d2868eb39cbdc6bde69a501a6bca49f67e10da74265f558895f601106519",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105670303",
+      "record_group_key": "enemy_parameter|105670303",
+      "field_path": "name_jp",
+      "jp": "カーカス",
+      "source_sha256": "cc8ba9a938cccc14872323dc77893b7e290286523fbd0a528b081b24c500e744",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105670303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c0ae2a13b876af2ae928d6a58bccf32ce6e8e3685587bd5f745466dacd6b7e6",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105670304",
+      "record_group_key": "enemy_parameter|105670304",
+      "field_path": "name_jp",
+      "jp": "パンク",
+      "source_sha256": "66abc4afaea76702fd2cceb5c41f214859c441d237ea3e99e8135076c5701cf2",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105670304
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6ce40037535ba3854ed946b181f8a962359400bcf996dac3483a42170daa001",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=105670305",
+      "record_group_key": "enemy_parameter|105670305",
+      "field_path": "name_jp",
+      "jp": "ワッカ",
+      "source_sha256": "3d9eb1e5c50eac2193b898fee7a08595895d18b24a83813659a5bae221949b5a",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105670305
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac13e6692d19bd5e75308dd8aa573c259cb959801c08fa287d45506e8c3f8938",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=105790401",
+      "record_group_key": "enemy_comment_override|105790401",
+      "field_path": "comment",
+      "jp": "【物理】特異な力で変質したクリーパー。\n無数のトゲを持つ蔓を巻き付け、動きを奪う。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ニードルクリーパーから受けるすべてのダメー\n　ジで発生する、パーティキャラのＴＰ回復量を\n　中ダウンさせる。\n・ユニオンバーストは、最も近い敵２キャラに物\n　理大ダメージを与え、拘束状態を付与し、ＴＰ\n　を大ダウンさせる。このスキルの状態異常はダ\n　メージを無効化しても付与される。\n・最も近い敵３キャラの物理防御力を大ダウンさ\n　せ、毒状態を付与する。このスキルにより付与\n　された毒のダメージでは、ＴＰが回復しない。",
+      "source_sha256": "56f39c1a57288041e5dc1b82825f19d94c6f2593c80e5a12e7cdb93efbfcc620",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105790401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d05624e64cb36d68da13805b3af6eb49a85cb7915195f1af5f25360aca8bb2e",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=105790601",
+      "record_group_key": "enemy_comment_override|105790601",
+      "field_path": "comment",
+      "jp": "【物理】大きな皮翼を使い、空を駆ける翼竜。\n巨大な火球を吐き、侵入者の行く手を阻む。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ワイバーンから受けるすべてのダメージで発生\n　する、パーティキャラのＴＰ回復量を中ダウン\n　させる。\n・ユニオンバーストは、最も近い敵を中心にした\n　広範囲の最大３キャラに物理大ダメージを与え、\n　物理防御力を中ダウンさせる。さらに自身の物\n　理防御力をバトル終了まで小アップさせる。こ\n　のスキルの状態異常はダメージを無効化しても\n　付与される。\n・最も近い敵３キャラをノックバックさせ、行動\n　速度を中ダウンさせる。",
+      "source_sha256": "303062c46b98843e94cfc89e718687e617ba0e826a8b24008ec86c71129df471",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 105790601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Akari_100601_p01_g0001_d8571e63c6d0",
+  "generation_id": "g0001",
+  "binding_sha256": "d8571e63c6d0296175d408f4ae4ed7f9846cedc826c84dc38809f488158c89a0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 100601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "28b042283068c26c68f85a2fac2e79da47bf5345cc4917f2c74257db01e41341",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1006001",
+      "record_group_key": "skill_data|skill_id=1006001",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を中アップ、ＨＰ吸収を小アップさせる。",
+      "source_sha256": "08763ffb9d5796def271d8ddf8f63a13010833c91a3cc1d306dd04d2f6818faa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1006001,
+        "name": "スイートデビルエール",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アカリ",
+        "unit_name_en": "Akari",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Little Devil's Cheer"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "09589857c01f92869e3fc3ade005f5102c23eb3428f44466945732240d34ce4b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1006003",
+      "record_group_key": "skill_data|skill_id=1006003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵の魔法防御力を大ダウン、受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "fa8f658c5f3b3f7615513494ec544177e5094a844b0e917a307ba1c2d7480e11",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1006003,
+        "name": "小悪魔のキス",
+        "skill_type": 1,
+        "skill_cast_time": 1.25,
+        "skill_area_width": 0,
+        "unit_name_jp": "アカリ",
+        "unit_name_en": "Akari",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Impish Kiss"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89ae0367f53898c6d87da320fd994b163ed1c6f5b632609e1a2037a1ea4e7c36",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1006011",
+      "record_group_key": "skill_data|skill_id=1006011",
+      "field_path": "name",
+      "jp": "メルティデビルチャーム",
+      "source_sha256": "45a50dda70efdbb65182b272763b5a0c614d60ec0feeb2b86b58504bb324fddc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1006011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アカリ",
+        "unit_name_en": "Akari",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91028d839d526361227c690368dde30d0e6aae5d4bb07fc6f9cbb391adcc6ff6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1006011",
+      "record_group_key": "skill_data|skill_id=1006011",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を特大アップ、魔法クリティカルを大アップ、ＨＰ吸収を小アップさせ、物理吸収バリアと魔法吸収バリアを展開する。敵全体の魔法防御力を小ダウンさせる。",
+      "source_sha256": "841f37aeef8c8872bf98f8a638d73eb7fab16f50aaf798a5eb73a4d67e6fc631",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1006011,
+        "name": "メルティデビルチャーム",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アカリ",
+        "unit_name_en": "Akari",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b6ea00a4141f57a4c93f41d4cb273deb2ea4770bf5edb62948d46904a4d979f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1006012",
+      "record_group_key": "skill_data|skill_id=1006012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、魔法防御力を小ダウンさせる。",
+      "source_sha256": "5f8e5d4cddcbf85740894b9afbbac235216ec708f244a4828dfd9fdda13f1ed9",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1006012,
+        "name": "シャドウボルト+",
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "skill_area_width": 0,
+        "unit_name_jp": "アカリ",
+        "unit_name_en": "Akari",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Shadow Bolt+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fdb2c2269afcf7ec1f8e1f3115925d68aad94783b65e815179543eb0f2edf1b2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1006022",
+      "record_group_key": "skill_data|skill_id=1006022",
+      "field_path": "name",
+      "jp": "シャドウボルト++",
+      "source_sha256": "3855260927be05c6a5f0f885ad40138a3599a8d2f2d3377a336a57c605c1b9e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1006022,
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "unit_name_jp": "アカリ",
+        "unit_name_en": "Akari",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Shadow Bolt+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "94b1d60eab28e99a0526f8f62e3ec9ecb769f2c2419cc7ce7f098add0b75ff58",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1006022",
+      "record_group_key": "skill_data|skill_id=1006022",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に魔法大ダメージを与え、魔法防御力を小ダウンさせ、呪い状態にする。初回発動時、自分以外の最も近くの味方のＨＰ割合が低いほど、ＵＢの効果量が最大２倍まで増加するようになる。",
+      "source_sha256": "ac14020b9aa8d248b5b1e9f6d903e3372711f5db6daed1cd01b950c9263ed15d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1006022,
+        "name": "シャドウボルト++",
+        "skill_type": 0,
+        "skill_cast_time": 1.18,
+        "skill_area_width": 0,
+        "unit_name_jp": "アカリ",
+        "unit_name_en": "Akari",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "868fd51c355563368a4637f9fb1659ccb999a9d49a78ae2f788989fb3659f878",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1006511",
+      "record_group_key": "skill_data|skill_id=1006511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の魔法攻撃力を大アップする。",
+      "source_sha256": "a8a3f774d7e59e8f863a1dca2118f7202670592a7dd011e9a58de29d84ede6c0",
+      "linked_entry_count": 108,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1006511,
+        "name": "スウィートイグニッション+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アカリ",
+        "unit_name_en": "Akari",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Sweet Ignition+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

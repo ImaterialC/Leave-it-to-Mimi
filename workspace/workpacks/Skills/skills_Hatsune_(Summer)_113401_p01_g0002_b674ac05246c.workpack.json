@@ -1,0 +1,366 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Hatsune_(Summer)_113401_p01_g0002_b674ac05246c",
+  "generation_id": "g0002",
+  "binding_sha256": "b674ac05246c18d0536a789124d3805bf1c0efb9fcfb087715ce67f732ae1984",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 113401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "768d79a9fb57495b5ede1a25f80035367790bba1b4029823ff236dab582f7a9a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134001",
+      "record_group_key": "skill_data|skill_id=1134001",
+      "field_path": "name",
+      "jp": "サマーチアリング☆スター",
+      "source_sha256": "3a844c5403045f5c6aa46e490c7ae0546d5d444a5da206c6b5c2849fb3b2fc7c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe2c58a69ec54f25a115d1323655b9765178d329418a0bba00cbf16c777ab15a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134001",
+      "record_group_key": "skill_data|skill_id=1134001",
+      "field_path": "description",
+      "jp": "敵全体に魔法大ダメージを与えるが、自分を睡眠状態にする。このスキルで付与された睡眠は、攻撃を受けたときにのみ解除される。",
+      "source_sha256": "44a77f9ca5d5c7a741ab693522b111c694807db372813c0e086c6adc3d58ee19",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134001,
+        "name": "サマーチアリング☆スター",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "039c157d64e26f135504545a967faa05b31bdd5c55c58b90c9b828a690b12e50",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134002",
+      "record_group_key": "skill_data|skill_id=1134002",
+      "field_path": "name",
+      "jp": "ポンポンエール☆シュート",
+      "source_sha256": "3140dea3e19f9bf489013c71a2d7cf84e8ab9218b71067c2424ad5add802cbdc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd580eb49ffd2351397cc84beea2f336678d7789dc9cca1417a1e329f39de45f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134002",
+      "record_group_key": "skill_data|skill_id=1134002",
+      "field_path": "description",
+      "jp": "敵全体に魔法小ダメージを与え、自分のＴＰを中回復する。敵の数に応じて、ＴＰの回復量が増加する。",
+      "source_sha256": "ab1e98c689cd5b9e4a7f06bc050116f3dee69e1bd903f29f5ad6ca85af661155",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134002,
+        "name": "ポンポンエール☆シュート",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e640b6057fb3094607c95bbf02033eb71f7318c8f6cafdf7d366b32f647f3c07",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134003",
+      "record_group_key": "skill_data|skill_id=1134003",
+      "field_path": "name",
+      "jp": "チアフル☆ハピネス",
+      "source_sha256": "65096b7a8499c25bbec14bb819698a0ff2675311941697bb36c676ce5b7bdcb8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134003,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00aa2042b6b93237df66954a82754e432d08830825ba7b97585eb8988f32f658",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134003",
+      "record_group_key": "skill_data|skill_id=1134003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力と魔法クリティカルを中アップさせる。",
+      "source_sha256": "c7cf91ede636ae7f6fe4730b9e4c88fd12a1dcaa01b7a10550bb298256d4ec41",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134003,
+        "name": "チアフル☆ハピネス",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6c0d6ce7ad34a1dd8d92069a0f3a94044f125bf081899657da36daa8b97d373c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134012",
+      "record_group_key": "skill_data|skill_id=1134012",
+      "field_path": "name",
+      "jp": "ポンポンエール☆シュート+",
+      "source_sha256": "7b588be3b9bae293c036fb24a426573313c4da828432cc031ea7cc1fddba45c3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "854cdf9f154cf09d1f2a6581916988ec112454e5ed0325398e44a50079d2eb79",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134012",
+      "record_group_key": "skill_data|skill_id=1134012",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与え、自分のＴＰを中回復する。敵の数に応じて、効果量が増加する。",
+      "source_sha256": "a363bade45cc960f711d1ca452323fa02483b0e2272dc0574f00a486ffe388da",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134012,
+        "name": "ポンポンエール☆シュート+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ba57f2bcfcb25f4fe48157b7962f91e1c06357c2be655bfdde2a0bbe43e3141",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134013",
+      "record_group_key": "skill_data|skill_id=1134013",
+      "field_path": "name",
+      "jp": "チアフル☆ハピネス+",
+      "source_sha256": "c8ccfe41dd437801e5c2d1f943db63c955ab044389b9bc170dd3671f49c0f6d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134013,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ff91a74becbe3b877e52f931e9c12da3080176de2519c8c826d2e46b57966e6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134013",
+      "record_group_key": "skill_data|skill_id=1134013",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力を特大アップ、魔法クリティカルを大アップさせる。初回発動時、さらにＴＰを特大回復させる。",
+      "source_sha256": "5df8bf67f0fefc5406c5de28ef9a4332b85167edf348f0d45f4fb850f4fdb7f4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134013,
+        "name": "チアフル☆ハピネス+",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d67f342427ec5e3c92572ab0a5679296aaf256fead2183fc5318ff62b69679c9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134202",
+      "record_group_key": "skill_data|skill_id=1134202",
+      "field_path": "description",
+      "jp": "敵全体に魔法中ダメージを与え、自分のＴＰを中回復する。敵の数に応じて、ＴＰの回復量が増加する。",
+      "source_sha256": "0482dd0460c868bd4fdadd5ebcf31bc1a29f9f1055a9adbb0dfef049245eb74c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134202,
+        "name": "ポンポンエール☆シュート",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fd17b3eed1e4bdd8391d482a2ed5a31e4400b4a866be96841e698d8eb55aca6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134501",
+      "record_group_key": "skill_data|skill_id=1134501",
+      "field_path": "name",
+      "jp": "ハッピー☆チアボイス",
+      "source_sha256": "2d8f2688cf6858fed404b4d7c7591503de7dfd0274b3efa02c3585510a8e5eb5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d79d4f256f7deaf88d3b0e33ffc659f4348874d2da0c3ec0e943beb029b6d263",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1134511",
+      "record_group_key": "skill_data|skill_id=1134511",
+      "field_path": "name",
+      "jp": "ハッピー☆チアボイス+",
+      "source_sha256": "dd94a6e3d9983641285dab89f318bdc40e85b4f8e154627253630ac597b086eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1134511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ハツネ（サマー）",
+        "unit_name_en": "Hatsune (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

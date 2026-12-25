@@ -1,0 +1,350 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p84_g0003_bd9285f9d725",
+  "generation_id": "g0003",
+  "binding_sha256": "bd9285f9d725610b7303b4ddce9714d3274d696c84ada0162afb903beaa0d910",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "4b999949254e84707ea3ff98edc69b722b3a8b7f39be1b6fb16c680615ba0be7",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410080201",
+      "record_group_key": "enemy_comment_override|410080201",
+      "field_path": "comment",
+      "jp": "【魔法】氷河地帯を支配する厳霜の魔狼。\n冷酷な仔らが標的を貫き、氷爪が獲物を引き裂く。\n \n【特殊効果】\n・全スキルダメージＴＰ回復不可 \n・自身への継続ダメージ量アップ\n【ユニオンバースト】\n・前から敵３体に魔法ダメージ（召喚体無視）\n・前から敵３体に凍結（召喚体無視・必中）\n・自身に物理／魔法防御力アップ\n【スキル１】\n・前から敵３体に魔法ダメージ（召喚体無視）\n・前から敵３体に魔法防御力ダウン（召喚体無視・\n　必中）",
+      "source_sha256": "af441ae8c0d04d2e7db7f7996ad937d011aa4594ce548e6f3c57ee3b8608e4c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410080201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c517255a0fd967762c2b7c4a696c85a7b08e601c4fc715a54508c0c92083bdd6",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410080301",
+      "record_group_key": "enemy_comment_override|410080301",
+      "field_path": "comment",
+      "jp": "【物理】薬品の力で際限なく強化される錬成生物。\n注入液は繊細で、高温や不純物に狂わされやすい。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可 \n・自身への継続ダメージ量アップ\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体にスタン（必中）\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に物理防御力ダウン（必中）\n・自身が継続ダメージ状態：ダウン量減少\n・自身にＴＰ回復\n・自身が継続ダメージ状態：ＴＰ回復量ダウン\n・自身に物理／魔法防御力アップ",
+      "source_sha256": "02755d8ea908471fbb0a39be1d74f78e91c83c5f9831bf58e54db70aeaec3bc3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410080301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0d3b7dad6ca774a885471a0cd524907287cd337261107c59cde05d98661dd29f",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410080401",
+      "record_group_key": "enemy_comment_override|410080401",
+      "field_path": "comment",
+      "jp": "【魔法】石化の呪剣を携えた怪鳥。尾蛇の毒牙で\n獲物を蝕み、呪剣の石化で冒険者の歩みを止める。\n \n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・石化状態でない敵全体に魔法ダメージ\n・石化状態でない敵全体に石化（必中）\n・石化状態の敵全体に魔法割合ダメージ\n・敵全体に物理／魔法クリダメダウン（必中）\n【スキル１】\n・前方範囲に魔法ダメージ\n・前方範囲に石化（必中）\n【スキル２】\n・敵全体に魔法ダメージ\n・敵全体に毒（必中）",
+      "source_sha256": "46d316721da786dc7bd4a2321ce442c805a25cdbaa5496938ad0f2026c245a61",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410080401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae4476f9717147c44f51d38a17ef81d1c0803c41e16b4c843ed32d55da129f61",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410080501",
+      "record_group_key": "enemy_comment_override|410080501",
+      "field_path": "comment",
+      "jp": "【魔法】魔力を帯びた霧が実体化した魔物。\n怨嗟を振りまいては、冒険者の生気を徐々に蝕む。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可 \n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に最大ＨＰダウン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・自身の魔法攻撃力が高いほど：ダウン量上昇\n・敵全体にＴＰダウン（必中）\n・自身の魔法攻撃力が高いほど：ダウン量上昇",
+      "source_sha256": "cccb7aad977b7e3fd3dd6b1583120138feceedc40ffbf7f3883b734a7f86f6a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410080501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "42ee142c1399e53b459ff1bc8aa41ae812db1fb6b57ff5cca4492bfd46e63e08",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410080601",
+      "record_group_key": "enemy_comment_override|410080601",
+      "field_path": "comment",
+      "jp": "【物理】捕食者として君臨する、凶悪な怪鳥獣。\n狩りを続ける膂力と剛爪が、侵入者をつけ狙う。\n \n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・自身の物理防御力が高いほど：ダメージアップ\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に麻痺（必中）\n・自身に物理防御力アップ",
+      "source_sha256": "1eee24312bc6237181cd7f586748a9b03f534f1079a194d1e91e064c76ff1dc9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410080601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "effe92e47e5cc207c458954e77e030d21ad71fbf8429795588b42f84495e835e",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410080801",
+      "record_group_key": "enemy_comment_override|410080801",
+      "field_path": "comment",
+      "jp": "【物理】深域の魔力で狂化した、海洋族の狂戦士。\n獰猛な雄叫びとともに、猛々しく拳撃を繰り出す。\n\n【特殊効果】\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・前から敵１体に物理ダメージ（召喚体無視）\n・敵全体に物理ダメージ（召喚体無視・ＴＰ回復\n　不可）\n・このスキルで与えたダメージが高いほど：\n　ダメージアップ\n【スキル１】\n・前から敵１体に物理ダメージ\n・前から敵１体に物理防御力ダウン（必中）",
+      "source_sha256": "495eca380a9713d76ea2261c8d5a585d478cb79031a364c70454d9df8415cd91",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410080801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b2b96d343642cd4db3b3b783a0e6654094effb6b523b083199fba67e62c593d",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410081001",
+      "record_group_key": "enemy_comment_override|410081001",
+      "field_path": "comment",
+      "jp": "【物理】果てのない愛憎に狂う乙女座の魔星獣。\n凄まじい嫉妬と拒絶が見るもの全てを石化させる。\n \n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に石化（必中）\n・対象のＨＰ70％未満：石化時間アップ\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体にＨＰ回復量ダウン（必中）\n・対象のＨＰ80％未満：対象に最大ＨＰダウン\n　（必中）\n【スキル２】\n・後ろから２番目の敵と周囲に魔法ダメージ\n・後ろから２番目の敵と周囲に毒（必中）\n・対象のＨＰ70％未満：毒ではなく猛毒（必中）\n【スキル３】\n・後ろから２番目の敵と周囲に魔法ダメージ\n・対象のＨＰ70％未満：対象に石化（必中）",
+      "source_sha256": "1972dfddd0c9a1de3924e2e917faaaa340ee206cd2d5e2a2382b8fddb672f919",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410081001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76e4db0e4ac0c8578d4bad414397677305300cfe1fabe43f0f7e7b01c82b3dce",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410090101",
+      "record_group_key": "enemy_comment_override|410090101",
+      "field_path": "comment",
+      "jp": "【魔法】雷雲を従え、無邪気に暴れるカミナリ娘。\n油断すると、加減知らずの雷撃を見舞われる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体にスタン（必中）\n【スキル１】\n・後ろから敵２体にＴＰダウン（必中）\n・後ろから敵２体に魔法ダメージ\n【スキル２】\n・後ろから敵２体に魔法ダメージ\n・後ろから敵２体に物理／魔法攻撃力ダウン\n　（必中）",
+      "source_sha256": "ee137bfe649989a5902589141878382bcaa97530afeb081a585f21f9238cca05",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410090101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3cdce780d91295666e85be6414eb3331297115376cd746fa7a8b708647c01f4",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410090201",
+      "record_group_key": "enemy_comment_override|410090201",
+      "field_path": "comment",
+      "jp": "【物理】夢うつつの狭間で惰眠を貪るナマケモノ。\n眠りを妨げると怒り狂い、超能力で暴れまわる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n【スキル１】\n・敵全体に魔法ダメージ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "2deb36ef640f7851f3aa53dff22e64484a30c41d228da4d242a8c9146e47c2a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410090201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f04d3ff0884fb5fd08604a01f4aa5d4e09942580f8e4a25fe40a7ad45fcf1530",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410090301",
+      "record_group_key": "enemy_comment_override|410090301",
+      "field_path": "comment",
+      "jp": "【物理】強靭な脚と鋭利なツメを操る獰猛な恐竜。\n滅びた大地でマグマを喰らい生きる孤高の存在。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・対象数が少ないほど：ダメージアップ\n・前から１番目の敵と周囲に物理／魔法攻撃力\n　ダウン（必中）\n・対象数が少ないほど：ダウン量上昇\n・自身に行動速度アップ\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に物理防御力ダウン\n　（必中）\n・対象数が少ないほど：ダウン量上昇\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "bd54f8d0da181e8e472ae0b77d077885b7ea62edcdfb239c13349e52d436886c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410090301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f45df604646b9a1a418fdb812cc136fcc812eeaa4f999c517ddf7642d2f95b5a",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410090401",
+      "record_group_key": "enemy_comment_override|410090401",
+      "field_path": "comment",
+      "jp": "【物理】尽き果てぬ動力で、命令を遂行する魔鎧。\n剛毅たる双肩は、領域を侵す者を拒み圧砕する。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から１番目の敵に物理ダメージ\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲にスタン（必中）\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "31cac5723bfc7bc5e64057c98e415f4d2cd30a69d3f085df6ce179f01dff5d01",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410090401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb685d2a43409b48d5dd6f2a3b3114ec8a21fe78a42039f4603209cc2eaf6fbb",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410090501",
+      "record_group_key": "enemy_comment_override|410090501",
+      "field_path": "comment",
+      "jp": "【物理】大河に棲む大ワニの魔物。マヌケな顔で、\n不思議な槍で大地を融解させ敵の動きを封じる。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に重複可能の行動速度ダウン（必中）\n・敵の数が少ないほど：ダウン量上昇\n・対象が行動速度ダウン状態：物理／魔法与ダメ\n　ダウン（必中）\n【スキル１】\n・前から３番目の敵と周囲に物理ダメージ\n・前から３番目の敵と周囲に束縛（必中）\n・敵の数が少ないほど：束縛時間アップ\n【スキル２】\n・前から敵１体に物理ダメージ\n・前から敵１体に行動速度ダウン（必中）",
+      "source_sha256": "d14ec7f2c10ceec17fbad67130aabfc331481022c90280ba50343d2ba5287f96",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410090501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e832acb2679138f9daaaed29308b3ca24e0a3d9c22c70d8b8ede9a4fdf34113f",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410090601",
+      "record_group_key": "enemy_comment_override|410090601",
+      "field_path": "comment",
+      "jp": "【物理】怪力が自慢の、凶暴な一つ目巨人。\n瞳に魔力をみなぎらせ、強力な怪光線を放つ。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・敵全体にＨＰ回復量ダウン（必中）\n・敵全体にＨＰ吸収ダウン（必中）\n・敵全体にＴＰダウン（必中）\n・自身にＴＰ上昇アップ\n【スキル１】\n・ランダムな敵１体に物理ダメージ×３回\n・このスキルの対象にスタン（必中）\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "bbb7c17caea87acf524b00fa7449f93344b7d0ad636378993d8dde986005fe23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410090601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e933e015d2421659b28bc0d148950cc946c66c84900aa3c7a3db39bf240177fc",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410090701",
+      "record_group_key": "enemy_comment_override|410090701",
+      "field_path": "comment",
+      "jp": "【物理】闇に紛れ、人里で盗みを働く魔物の頭目。\nくすねたエモノを器用に使って戦う、ならず者。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に麻痺（必中）\n・対象が毒状態：麻痺時間アップ\n・敵全体に物理／魔法クリダメダウン（必中）\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体に毒\n・敵全体にＨＰ回復量ダウン\n【スキル２】\n・前から敵１体に物理ダメージ\n・前から敵１体に猛毒（必中）\n・前から敵１体に行動速度ダウン（必中）",
+      "source_sha256": "9df2009a269fea350f5bc5b8ba3cafdffd311b3bfbd29b958cfba1319922e250",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410090701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ab10ed9a7a25974aa9e6d6b27eb5fb88f2bfaade0c5fbdff8a1997bdb49e7e4",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410090801",
+      "record_group_key": "enemy_comment_override|410090801",
+      "field_path": "comment",
+      "jp": "【物理】暴食の君主に仕える、近衛の黒鉄像。\n冥府を彷徨いし魂を巧みに操り、主に捧げる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・物理攻撃をする敵全体に火傷\n・自身の物理防御力が高いほど：ダメージアップ\n・魔法攻撃をする敵全体に火傷\n・自身の魔法防御力が高いほど：ダメージアップ\n・敵全体にＨＰ吸収ダウン\n【スキル１】\n・敵全体に魔法ダメージ（飛行効果無視）\n・敵全体をノックバック（飛行効果無視・必中）\n・周囲の敵全体に移動速度ダウン（飛行効果無視・\n　必中）\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "4538eb6adc841f5127f883a8bde2cd93302f94b0bdb1f4da56646c7ebdf8b44d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410090801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "50c269db844f5c8611dfb56cd4ae607d015d091fe3c2d764684bc1e55faa0c11",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410090901",
+      "record_group_key": "enemy_comment_override|410090901",
+      "field_path": "comment",
+      "jp": "【物理】毒瘴の闇稜の頂に棲まう、醜悪なる狂獣。\n猛毒の瘴気で生を奪い、屍を食み力の糧にする。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法ダメージ\n・敵全体に毒（必中）\n・敵全体をノックバック（必中）\n・敵全体にＨＰ吸収ダウン（必中）\n【スキル１】\n・前から敵２体に物理ダメージ\n・前から敵２体に物理攻撃力ダウン（必中）\n・前から敵２体にＴＰダウン（必中）\n【スキル２】\n・敵全体に猛毒\n・敵全体をノックバック\n・敵全体に継続ダメージアップ\n【スキル３】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "b21da16d62b4d247ac406e4be9270762e0475606d17bf97305861570cf7945fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410090901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3149aff35535e62fc66fe23c4d5f11775e4b2350db0a3a580b5cfbe856963e35",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=410091001",
+      "record_group_key": "enemy_comment_override|410091001",
+      "field_path": "comment",
+      "jp": "【物理】あらゆる魂を貪る、天秤座の魔星獣。\nその天秤は、厳正とは程遠く暴食獣の食欲に傾く。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n・敵全体に物理／魔法攻撃力ダウン（必中）\n・自身の魔法攻撃力が高いほど：ダウン量上昇\n・自身に物理／魔法攻撃力アップ\n【スキル１】\n・後ろから敵２体に物理ダメージ（召喚体無視）\n・後ろから敵２体にＴＰダウン（召喚体無視・\n　必中）\n・自身の魔法攻撃力が高いほど：ダウン量上昇\n【スキル２】\n・敵全体に魔法ダメージ\n・敵全体にＴＰダウン（必中）\n・自身の魔法攻撃力が高いほど：ダウン量上昇\n・自身にＴＰ回復\n・自身の魔法攻撃力が高いほど：回復量アップ\n【スキル３】\n・周囲の敵全体に束縛\n・周囲の敵全体に重複可能の行動速度ダウン\n・自身の魔法攻撃力が高いほど：ダウン量上昇\n【スキル４】\n・前から敵１体に物理ダメージ\n【スキル５】\n・敵全体に継続最大ＨＰダウン\n・自身の物理攻撃力が高いほど：ダウン量上昇\n・敵全体に継続ＴＰダウン\n・自身の魔法攻撃力が高いほど：ダウン量上昇\n・自身に調和状態\n【ターゲットブレイク時発動】\n・部位１ブレイク：物理攻撃力ダウン\n・部位２ブレイク：物理／魔法防御力ダウン\n・部位３ブレイク：魔法攻撃力ダウン",
+      "source_sha256": "800286a5e4699869a871dd9478baf41520ac5dda3d9ecd2a037d05c9d1e799af",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410091001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec344a4b1d6f100f1904a7a6327d4123ee56d4daf41fa00a7ac780bd10e8ee54",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=410091001",
+      "record_group_key": "enemy_m_parts|410091001",
+      "field_path": "name",
+      "jp": "グラットン_チャレンジクエスト",
+      "source_sha256": "b046469362bd3e51b6d3aff8e28cfab26f37406b20c1f89c0715ee1c1f79c281",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 410091001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

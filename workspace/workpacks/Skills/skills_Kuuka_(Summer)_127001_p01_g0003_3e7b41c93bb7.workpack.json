@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kuuka_(Summer)_127001_p01_g0003_3e7b41c93bb7",
+  "generation_id": "g0003",
+  "binding_sha256": "3e7b41c93bb767954366f8bb95cf01d9533499bd2e9166fd898fa883e75baba1",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 127001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "f3a577fcea25e2685e6401a9fe7b3da25770a6e304373be7d9f247942c35b6f5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1270001",
+      "record_group_key": "skill_data|skill_id=1270001",
+      "field_path": "name",
+      "jp": "エレクトリカルサマープレイ",
+      "source_sha256": "c002d571c50a6c72e320881251e9e9091055d58009c5dc75fe7a8f7db8066611",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1270001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クウカ（サマー）",
+        "unit_name_en": "Kuuka (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9d51d7612ba858dc62888c6aadd25c07fb21d2e0019b6972a378b207d85d8a1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1270001",
+      "record_group_key": "skill_data|skill_id=1270001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与える。自分のＨＰが低いほど、ダメージが増加する。自分のＨＰを小回復させる。",
+      "source_sha256": "9aa49f4f35d8adb973dc0763fa9e46ed8bf49faa733d05a0f3c19b9ffc46dbfe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1270001,
+        "name": "エレクトリカルサマープレイ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（サマー）",
+        "unit_name_en": "Kuuka (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1eadd782d8f2549c2415a85f5097a7ba6f2615abfe571a7b972950381100804a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1270002",
+      "record_group_key": "skill_data|skill_id=1270002",
+      "field_path": "name",
+      "jp": "アクアダンシング",
+      "source_sha256": "81a8ede6392fff5a0a83700ff235b7754a0f1cf8b2b9436891364a7a4005b9b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1270002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クウカ（サマー）",
+        "unit_name_en": "Kuuka (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e91662756f94ec8494e1d1d6445d3f7733be1e264edf4b995c2ee7215b5b0261",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1270002",
+      "record_group_key": "skill_data|skill_id=1270002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、物理・魔法攻撃力を大ダウンさせる。",
+      "source_sha256": "88dc00cce0b9f4934b052c0ca2871599a67a549385a13e736d5374103adc4c64",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1270002,
+        "name": "アクアダンシング",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（サマー）",
+        "unit_name_en": "Kuuka (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f22a4da411e274259b83f0eefa617aaf68171ad8b75daf488ea5086ca864581d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1270003",
+      "record_group_key": "skill_data|skill_id=1270003",
+      "field_path": "name",
+      "jp": "夏は体が熱くなります～！",
+      "source_sha256": "a9cc5a74874289b637d53f25dc5346f3fe39abc2a68bf3c40ee669c4e3666573",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1270003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クウカ（サマー）",
+        "unit_name_en": "Kuuka (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5be3801906eff63def1fa57ee9fa1509346ba11ca697d2888fa6b16a01c707fb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1270003",
+      "record_group_key": "skill_data|skill_id=1270003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理・魔法防御力を小アップ、ＴＰを中回復する。自分のＨＰが低いほど、物理攻撃力のアップ量が増加する。",
+      "source_sha256": "71ece0bd296a84e01f7d82be491b00007f99b6208722657137c7eff666ff8b24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1270003,
+        "name": "夏は体が熱くなります～！",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（サマー）",
+        "unit_name_en": "Kuuka (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3910e7312017dc1cc04a474bd9c27acff1983f86fef22e76c29b0d2532dfa35d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1270012",
+      "record_group_key": "skill_data|skill_id=1270012",
+      "field_path": "name",
+      "jp": "アクアダンシング+",
+      "source_sha256": "2e9cf2b8fe18d7e00e9445a4613d82b3da7ff86c4bf7078b3819afb1aefc6acd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1270012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "クウカ（サマー）",
+        "unit_name_en": "Kuuka (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "99b6ec4a5c6ea4e32f325e60e191e37c03b28ecdaca757e44deb646aa78be84e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1270012",
+      "record_group_key": "skill_data|skill_id=1270012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、スタンさせ、物理・魔法攻撃力を大ダウンさせる。自分のＨＰが低いほど、ダメージが増加する。",
+      "source_sha256": "2c6fb8abecee76c540ec7490b78685d425ca9436d9bdec8d2cc4a4a05586d08e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1270012,
+        "name": "アクアダンシング+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "クウカ（サマー）",
+        "unit_name_en": "Kuuka (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97cec7f84897090e1c1833372e4f4f0c1e872a6a87f818b05a7beeeb4ddedd44",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1270501",
+      "record_group_key": "skill_data|skill_id=1270501",
+      "field_path": "name",
+      "jp": "サマーエクスタシー",
+      "source_sha256": "149ecbdcb79defdfe173b32e53d4897cbce7647c3b2147d65efd6f9751cb1fa2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1270501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クウカ（サマー）",
+        "unit_name_en": "Kuuka (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "37bbadfd239bdfc3b6f28a60402a9b1be987cb2e1c6ca6e1c93494f21febb11b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1270511",
+      "record_group_key": "skill_data|skill_id=1270511",
+      "field_path": "name",
+      "jp": "サマーエクスタシー+",
+      "source_sha256": "c996bc37b3c927f93ae920f96e061f686ca9a9cf8c61e6352f7e16a2d2d6975c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1270511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クウカ（サマー）",
+        "unit_name_en": "Kuuka (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

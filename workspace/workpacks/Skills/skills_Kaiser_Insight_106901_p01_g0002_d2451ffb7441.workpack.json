@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kaiser_Insight_106901_p01_g0002_d2451ffb7441",
+  "generation_id": "g0002",
+  "binding_sha256": "d2451ffb74419eef56dedd5be46a5004ba9964131bd9fcb7bb9fecc495141de7",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 106901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "9929e6b6e45b860715820ea2733b68083dbb55fb9ed8c8aaf95f9610848f8785",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1069001",
+      "record_group_key": "skill_data|skill_id=1069001",
+      "field_path": "name",
+      "jp": "覇瞳天星・滅光",
+      "source_sha256": "b5d7a77f9bc0834b6063c796a5ea46d0073c67b1d01e05646f98130dad055b43",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1069001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e6a334cc215906129014c15e83c0f29fa19a618ec6dca927c6b019c240eafdc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1069001",
+      "record_group_key": "skill_data|skill_id=1069001",
+      "field_path": "description",
+      "jp": "敵全体のバリアとステータスアップ効果を解除し、物理大ダメージと魔法大ダメージを与える。このスキルのダメージは物理・魔法攻撃力の値を合わせ、クリティカルは物理・魔法クリティカルの値を合わせる。",
+      "source_sha256": "a422d3c8614d35724b981fe0b1258113a3b976388b67ff1e4f3a730574ca52f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1069001,
+        "name": "覇瞳天星・滅光",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b850c0a81977b7c81becdf471a4d964a9c62f820861cd09c00aacf3e7faa2f77",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1069002",
+      "record_group_key": "skill_data|skill_id=1069002",
+      "field_path": "name",
+      "jp": "天叢雲剣・偽翔",
+      "source_sha256": "739008e2a956400a54b2c1380001b3b738c3115fd840927eef42968fc37920f7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1069002,
+        "skill_type": 1,
+        "skill_cast_time": 1.1,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e9cba8fa59c31922b76670927e92a074816bedf49475f6afe3f49d6e4cfe519",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1069002",
+      "record_group_key": "skill_data|skill_id=1069002",
+      "field_path": "description",
+      "jp": "前方の敵に物理中ダメージを与え、ＴＰを小ダウンさせる。自分のＴＰを小回復する。",
+      "source_sha256": "106bac38213de6b4dd3eab3ae7523875a767992024534353f94e11ce6e08b415",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1069002,
+        "name": "天叢雲剣・偽翔",
+        "skill_type": 1,
+        "skill_cast_time": 1.1,
+        "skill_area_width": 0,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f126de1e1823facc9ea4f8b5f67304e9982b1689e0f7bb02c3385bf6fcbde6b0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1069003",
+      "record_group_key": "skill_data|skill_id=1069003",
+      "field_path": "name",
+      "jp": "八尺瓊勾玉・減葬",
+      "source_sha256": "12af409fb06df112612e407f9a70852c69baf4ff710d8ba2aa590111540c03c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1069003,
+        "skill_type": 1,
+        "skill_cast_time": 1.7,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e40bc87e0b003cfc610ff0e3df45931585fbfec4a51769f32611754e26331cc9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1069003",
+      "record_group_key": "skill_data|skill_id=1069003",
+      "field_path": "description",
+      "jp": "前方の敵の受ける物理・魔法ダメージを中アップさせ、物理・魔法防御力と物理・魔法クリティカルダメージを小ダウンさせる。自分を一定時間物理・魔法回避状態にする。敵の数に応じて、物理・魔法回避状態の効果時間が減少する。初回発動時、さらに味方全体を覇瞳神眼状態にする。覇瞳神眼状態は受けるダメージを１回無効化し、その後解除される。",
+      "source_sha256": "a2c44d5417f4e0ed451b1f198e5819b16ce776483f5bcc038fe2da863f53dcde",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1069003,
+        "name": "八尺瓊勾玉・減葬",
+        "skill_type": 1,
+        "skill_cast_time": 1.7,
+        "skill_area_width": 0,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64d334acd28706e4c8254ce4afae5e2b8af9e5e70a5a067b9ac3821c68518a03",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1069012",
+      "record_group_key": "skill_data|skill_id=1069012",
+      "field_path": "name",
+      "jp": "天叢雲剣・偽翔+",
+      "source_sha256": "3d5be987068c194ca6b3fca15f2e15c055b2e3b3be27e5f1640d6ad8c85d66c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1069012,
+        "skill_type": 1,
+        "skill_cast_time": 1.1,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a83983861ad1abff15fd941eeeba767c746dcd256cf9267c03d630c8a88e15f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1069012",
+      "record_group_key": "skill_data|skill_id=1069012",
+      "field_path": "description",
+      "jp": "前方の敵に物理中ダメージと魔法中ダメージを与え、物理・魔法攻撃力を大ダウン、ＴＰを小ダウンさせる。自分のＴＰを小回復する。このスキルのダメージは物理・魔法攻撃力の値を合わせ、クリティカルは物理・魔法クリティカルの値を合わせる。",
+      "source_sha256": "8249a9b4b7f2e64e7b82974fe09839ed03fc17f27b1b7a5e674b7dc474cc72c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1069012,
+        "name": "天叢雲剣・偽翔+",
+        "skill_type": 1,
+        "skill_cast_time": 1.1,
+        "skill_area_width": 0,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2553b23cafe1e96228f6a8ef8b045eb5753661a39fcf0cb160f7d1b2c7c1505a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1069101",
+      "record_group_key": "skill_data|skill_id=1069101",
+      "field_path": "name",
+      "jp": "天叢雲剣・草薙",
+      "source_sha256": "fb5ecd63e54da402d45dc21488e1797c563326d9fa6c2c2852adee3bb4c2bce0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1069101,
+        "skill_type": 1,
+        "skill_cast_time": 1.7,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "503aa415186ccc3c39f8c2c838f017dc59f5a451b1acbeb3a7264ecb1dca0629",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1069101",
+      "record_group_key": "skill_data|skill_id=1069101",
+      "field_path": "description",
+      "jp": "前方の敵に物理中ダメージと魔法中ダメージを与え、物理・魔法防御力を小ダウンさせる。このスキルのダメージは物理・魔法攻撃力の値を合わせ、クリティカルは物理・魔法クリティカルの値を合わせる。",
+      "source_sha256": "603a6c5684e2fd6d62f51c2d1be003c0544f57fbbbb0c8cab1c19c85ff730dfc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1069101,
+        "name": "天叢雲剣・草薙",
+        "skill_type": 1,
+        "skill_cast_time": 1.7,
+        "skill_area_width": 0,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "afb40be84efa6f2e1a2a797bc099b156da384d1cd9165c295e5f17a904107139",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1069501",
+      "record_group_key": "skill_data|skill_id=1069501",
+      "field_path": "name",
+      "jp": "八咫鏡・煌裁",
+      "source_sha256": "c5b484aee0b9d80cfbc5101ab7928f944e98560d321af69e7c43aafd1f86a7b7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1069501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2cbbfaf57e62bdd73be90de5e06c25b888aa8982084304de14ac9fee91ecbcf8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1069511",
+      "record_group_key": "skill_data|skill_id=1069511",
+      "field_path": "name",
+      "jp": "八咫鏡・煌裁+",
+      "source_sha256": "0c42b99cfba43a13332d6770adf1ab12534b4652c3aa26f56986e94dd0586821",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1069511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カイザーインサイト",
+        "unit_name_en": "Kaiser Insight",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

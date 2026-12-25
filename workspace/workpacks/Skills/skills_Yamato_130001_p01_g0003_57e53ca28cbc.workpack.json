@@ -1,0 +1,336 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Yamato_130001_p01_g0003_57e53ca28cbc",
+  "generation_id": "g0003",
+  "binding_sha256": "57e53ca28cbcde795187f9565dd9cf054087e28f34bc3925498f8ffdfa66d952",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 130001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "778195b8bdeb965f3321abda690ad241f2ae5f72c3fd65eb5de4b6cdb3ee5250",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1300001",
+      "record_group_key": "skill_data|skill_id=1300001",
+      "field_path": "name",
+      "jp": "ティース・ワインディング",
+      "source_sha256": "ea4b3a72c16bde1a1546a81dcfb599d9fa75922f149d52d48f7002b1da81fd74",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1300001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "068b036521c531cb22a2457339f17549aeb228a66692b0bfa59c1f35c5ba5c42",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1300001",
+      "record_group_key": "skill_data|skill_id=1300001",
+      "field_path": "description",
+      "jp": "敵全体の物理防御力を小ダウン、受けるクリティカルダメージを小アップさせ、前方範囲内の敵に物理大ダメージを与える。自分のＨＰを中回復する。このスキルのダメージは、１ヒットは必ずクリティカルする。",
+      "source_sha256": "4d33f960e4878acd9e79bc8cd82c1b4ea75ec0495349751c204a24dabba392bb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1300001,
+        "name": "ティース・ワインディング",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c1e4b854f6d1741fd74b8d16e498f041241e5f6b3dab973befd59300da9589f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1300002",
+      "record_group_key": "skill_data|skill_id=1300002",
+      "field_path": "name",
+      "jp": "チェーンエッジ",
+      "source_sha256": "fcf8182b87eebe5ec0e8ed7e9a02a744b4701a2a07aadb4adb6d7f2bb110f5d7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1300002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df651d349c60f7434ef158059b716678266e09bdd7e4d4c87135f492716e8e3b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1300002",
+      "record_group_key": "skill_data|skill_id=1300002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを２回与え、物理防御力を小ダウンさせる。自分のＨＰを中回復する。",
+      "source_sha256": "e5bf278ceeac90b4adc3d4634dc38862b29972e57fd2682e1908b5dff09425ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1300002,
+        "name": "チェーンエッジ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "126ec979a9ba43c891800137b8e2e04567f278bfb16d23f43ec0513c825c3951",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1300003",
+      "record_group_key": "skill_data|skill_id=1300003",
+      "field_path": "name",
+      "jp": "バンディットダイス",
+      "source_sha256": "7fff7d74637de813d065c200fa490551c72da346b71290b7e5c58e122d4e7789",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1300003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61670cff75dcf1aa649ac718dcb915bc9f8055cb67fceb141eba2dde3a452b18",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1300003",
+      "record_group_key": "skill_data|skill_id=1300003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップ、物理クリティカルダメージを小アップする。【バンディダイス】をすべて消費するが、消費した【バンディダイス】の数に応じて効果量が増加する。【バンディダイス】を８個消費した場合、さらに効果量と効果時間が増加する。",
+      "source_sha256": "9d160b2c4ee7c154218e66eda4836517bd576a18dc66fd6a1ac724a9de9a95e6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1300003,
+        "name": "バンディットダイス",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b04d9f23bfcfd53e926b0b37a6493d4fcc0d6076e37ef9d80de7d4ca7f352c11",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1300012",
+      "record_group_key": "skill_data|skill_id=1300012",
+      "field_path": "name",
+      "jp": "チェーンエッジ+",
+      "source_sha256": "edaf7272ad52cb7ee73fc54ebf4d9367a720f70b9929fe2d1fd5ef33ad89e270",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1300012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41c152f8293fd5b86e8d7db02255c01b4125711c898f940ee60371731358fc92",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1300012",
+      "record_group_key": "skill_data|skill_id=1300012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを２回与え、物理防御力を小ダウンさせる。自分のＨＰを大回復する。クリティカルした場合、さらに自分の物理攻撃力を中アップ、与える物理ダメージを小アップし、追加で前方範囲内の最も物理防御力が低い敵に物理中ダメージを与える。",
+      "source_sha256": "c1a957a427492ba2f09b52d650c6ba2a5236c20a20bc083cee6abcb59e37deef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1300012,
+        "name": "チェーンエッジ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7cd09474143079c25f97b11402b1a3b0654865dde98423c10abc83d373e45db",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1300101",
+      "record_group_key": "skill_data|skill_id=1300101",
+      "field_path": "name",
+      "jp": "水分補給だよ",
+      "source_sha256": "be7d912d6887f366211c29812a02edd9edf64d5b813958121d7f2d72fd113982",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1300101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4993daa740520f8e195dd02b8212c49814f7ed53566bc900d76448d71822d799",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1300101",
+      "record_group_key": "skill_data|skill_id=1300101",
+      "field_path": "description",
+      "jp": "自分の物理・魔法防御力を大アップする。自分が敵にクリティカルでダメージを与えるたびに【バンディダイス】（上限８）が１個付与される状態になる。自分に【バンディダイス】を３個付与する。",
+      "source_sha256": "541cb1a7a39d602981ac80ee580bd0ca30885097081eb9ac3baf799419dc38c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1300101,
+        "name": "水分補給だよ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "772b4de1d59d2e261f03ab537ad4be67478e30c57e9f6593988ca08ae29cf900",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1300501",
+      "record_group_key": "skill_data|skill_id=1300501",
+      "field_path": "name",
+      "jp": "品定めの時間",
+      "source_sha256": "a184391f6b696a8978778d193a420a8ff216cbe96afe0519570eca0483d920c4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1300501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "52354eee970191c13886421f33191448e8a645867c17ced10a592373d8aa8195",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1300511",
+      "record_group_key": "skill_data|skill_id=1300511",
+      "field_path": "name",
+      "jp": "品定めの時間+",
+      "source_sha256": "ab49bb176df96b110e4d77ed2756c11167cd43a2a57c5a58e112d04092cc8633",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1300511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヤマト",
+        "unit_name_en": "Yamato",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

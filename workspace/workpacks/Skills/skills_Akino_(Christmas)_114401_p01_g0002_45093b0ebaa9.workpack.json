@@ -1,0 +1,396 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Akino_(Christmas)_114401_p01_g0002_45093b0ebaa9",
+  "generation_id": "g0002",
+  "binding_sha256": "45093b0ebaa955cc3a16ecb2eb85fb1444c1955bfda66e5fb44712a49c6ce0b7",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 114401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "0f1875884e150ee75989bb2e53843c297cfa331ca246ecaa40def89801e209bb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144001",
+      "record_group_key": "skill_data|skill_id=1144001",
+      "field_path": "name",
+      "jp": "ノーブルイルミネーション",
+      "source_sha256": "d504b78d7e1b83eba0b8349c131903c85f7c338c7857699f11214ab5a729a917",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b3b0fbf3dd4ac3f0b89847fd6968504c31641d54da7f8207d8fdb03905aa0407",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144001",
+      "record_group_key": "skill_data|skill_id=1144001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与える。【聖夜の煌き】の数に応じて、ダメージが増加する。",
+      "source_sha256": "c8244f8ccedafe7f1297ca94bccec462f27a3f7edb0fd09b999a5ae30e220741",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144001,
+        "name": "ノーブルイルミネーション",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3902e28b92a771f3f8c3dc602924befa1edba380788e08e83dcdc8d827969dea",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144002",
+      "record_group_key": "skill_data|skill_id=1144002",
+      "field_path": "name",
+      "jp": "ホーリープライズ",
+      "source_sha256": "17ec208ee025cde3560707600e7e55d13a627af316266dfbc1cc184b1fd59f4c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144002,
+        "skill_type": 0,
+        "skill_cast_time": 0.4,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "38643e8455eef8949cab14188977656a2a91718a4388cf6bc1b4bc9ec7bd9285",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144002",
+      "record_group_key": "skill_data|skill_id=1144002",
+      "field_path": "description",
+      "jp": "自分がステータスアップ効果を受けるたびに、【聖夜の煌き】（上限25）が１個付与される状態になる。自分の物理攻撃力と物理クリティカルを大アップ、ＴＰ上昇を小アップする。",
+      "source_sha256": "d6ab660ddf9957dce7a77c7a4ca36e23178ff755ca4ab7f36d6dec8a9be9347c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144002,
+        "name": "ホーリープライズ",
+        "skill_type": 0,
+        "skill_cast_time": 0.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f81214287c973419111249ced08f2c3a9a795e17e2dd3bad7bfb6b8ac7a99849",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144003",
+      "record_group_key": "skill_data|skill_id=1144003",
+      "field_path": "name",
+      "jp": "ブリリアントスラッシュ",
+      "source_sha256": "3ac66d94b951c5954107e3c00d0b2575925bcf3317f46fdfebc67aa13acafc88",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144003,
+        "skill_type": 0,
+        "skill_cast_time": 0.4,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a0ea0c71c42eb667622f6c0cee9c6d215faa055eefd0c1ee168e222d5d5785a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144003",
+      "record_group_key": "skill_data|skill_id=1144003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理小ダメージを与える。【聖夜の煌き】の数に応じて、ダメージが増加する。",
+      "source_sha256": "d05a2a95d442df4063d454701e7d3369909912dafe5ab41ed76fbf9524857f02",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144003,
+        "name": "ブリリアントスラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54ae1eed7860e98a1d211368741db3316fe051265a37f0f9f682b2bdb119b050",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144012",
+      "record_group_key": "skill_data|skill_id=1144012",
+      "field_path": "name",
+      "jp": "ホーリープライズ+",
+      "source_sha256": "a90960edd2f86711201e837ae2608616c8df4ac43fc324171b281cd2589c1470",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144012,
+        "skill_type": 0,
+        "skill_cast_time": 0.4,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fd594f701826f8ccf55cc1a7844c484bc5b76625e1c217f69c27a2f1644105ac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144012",
+      "record_group_key": "skill_data|skill_id=1144012",
+      "field_path": "description",
+      "jp": "自分がステータスアップ効果を受けるたびに、【聖夜の煌き】（上限50）が１個付与される状態になる。自分の物理攻撃力と物理クリティカルを大アップ、ＴＰ上昇を小アップし、味方全体の物理攻撃力と物理クリティカルを大アップさせる。",
+      "source_sha256": "2ab774cc8b70daafbac6522d48d4ac9e5fb5182e7c0015207970415ca89f5ce3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144012,
+        "name": "ホーリープライズ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a2d492091fe5ad7ace49ba4c4a7c6f040d63865e51485f30bbcc71d771870c0b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144013",
+      "record_group_key": "skill_data|skill_id=1144013",
+      "field_path": "name",
+      "jp": "ブリリアントスラッシュ+",
+      "source_sha256": "64633e7e4752b5cef00b79f15407fed61c8739171132072e74e53b117d9ba4be",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144013,
+        "skill_type": 0,
+        "skill_cast_time": 0.4,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ee4ba18e1e42d10c5e5ee42b54ff28b3ee94ba97828353c2c423abe1bcc6193",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144013",
+      "record_group_key": "skill_data|skill_id=1144013",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理小ダメージを与える。【聖夜の煌き】の数に応じて、ダメージが増加する。【聖夜の煌き】が最大の場合、行動パターンが変化する。",
+      "source_sha256": "f2fa4dcee02370055ed26b943c34af2365c176f28bbf3919b8cfc6690a73c039",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144013,
+        "name": "ブリリアントスラッシュ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76c8d6983a9532aac020e77b881303ad7a79250fbbdb225421638549de30adad",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144101",
+      "record_group_key": "skill_data|skill_id=1144101",
+      "field_path": "description",
+      "jp": "専用装備２を装備すると、行動パターン変化が発生するようになります。",
+      "source_sha256": "58ad3e66f3a86bf1040532e6b518541ef72a9651b5376b4cd34c40de9b65878e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144101,
+        "name": "ブリリアントスラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "383f6d7ab6c05e57e7af61f957cabdca019c96503e1a824e147a08c1c44fbab0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144111",
+      "record_group_key": "skill_data|skill_id=1144111",
+      "field_path": "description",
+      "jp": "【聖夜の煌き】を10個消費するが、目の前の敵１キャラに物理特大ダメージを２回与え、自分の物理攻撃力を大アップし、ＴＰを特大回復する。発動後、【聖夜の煌き】が20個以下の場合、行動パターン変化を解除する。",
+      "source_sha256": "380d88aa6aba8573a2c57992055cd9a30a626d8d66a796ade8fdbe99f9d25f7a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144111,
+        "name": "ブリリアントスラッシュ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "79e6e1feb35ed176401db8ca2aa29673572d96da7d63e8c1e20519429dff2867",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144501",
+      "record_group_key": "skill_data|skill_id=1144501",
+      "field_path": "name",
+      "jp": "セイント・オブリージュ",
+      "source_sha256": "5fedc6633547853f1769d702348f0d2ac418bdc31c9ce57891c2b0e38be235f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e6f2a4f50460f5992e56aca99bbd1378f0bf9cb106c45157cdccbd5524bdcdc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1144511",
+      "record_group_key": "skill_data|skill_id=1144511",
+      "field_path": "name",
+      "jp": "セイント・オブリージュ+",
+      "source_sha256": "7a7a26623a9f3dc3128e53d76279e92782f1dcba4fb4de16319b3baf7cec51fb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1144511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アキノ（クリスマス）",
+        "unit_name_en": "Akino (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

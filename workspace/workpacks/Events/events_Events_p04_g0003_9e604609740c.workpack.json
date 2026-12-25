@@ -1,0 +1,986 @@
+{
+  "schema_version": 4,
+  "workpack_id": "events_Events_p04_g0003_9e604609740c",
+  "generation_id": "g0003",
+  "binding_sha256": "9e604609740cd7d7018a7fd12b5f0e298b93ef9752745ffc482c57d803d8adbf",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Events",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "39002fe1e547453897d91f927af76bfdf21b503f52cd922cdf7d91c928b66e0c",
+      "source_table": "dear_reward",
+      "record_key": "id=1001904",
+      "record_group_key": "dear_reward|1001904",
+      "field_path": "mission_detail",
+      "jp": "信頼度を800まで到達させよう",
+      "source_sha256": "68d380662bb37b23195a9f1689fc434f44a01a8540ad266d0d627ee588ab7177",
+      "linked_entry_count": 80,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1001904
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a703d35004f82d0ff600b63f852069457c6b91d64da3c2f253c7b3885815039b",
+      "source_table": "hatsune_relay_data",
+      "record_key": "relay_story_id=1002001",
+      "record_group_key": "hatsune_relay_data|1002001",
+      "field_path": "sub_title",
+      "jp": "クリスティーナ・アキノのインタビュー",
+      "source_sha256": "e4be78c711448384b6df8eacd65bba998e1b649d4606c514524571f126f1e17d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relay_story_id": 1002001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7551e4a33c2f8e70d22d86376d7b24a7c24d36f363e9dcbd0b57da6f0eb7b8f2",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1002001",
+      "record_group_key": "sd_navi_comment|1002001",
+      "field_path": "description",
+      "jp": "動くハートに合わせてタップ！\nシズルさんとエリコさんの\nチョコレートケーキ作りを\nお手伝いしましょう！",
+      "source_sha256": "e04575beb30fe125ea5ccece9eb0a9fdd739fe20b12be215b40dd329afa46f8f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1002001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b024542491134cd940d5e208f6f1d16d0cf2e3d91fc389b72c0d5c9c14888c49",
+      "source_table": "hatsune_relay_data",
+      "record_key": "relay_story_id=1002002",
+      "record_group_key": "hatsune_relay_data|1002002",
+      "field_path": "sub_title",
+      "jp": "シオリ・キョウカのインタビュー",
+      "source_sha256": "82a09c7acfe4e5a9bc3446760efc16e4ab0239db82cd0f48362b224624807628",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relay_story_id": 1002002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6dd37677f76cddb6e5a150a4c3f24ba333a7c227038ea8be976bb48fccd46473",
+      "source_table": "hatsune_relay_data",
+      "record_key": "relay_story_id=1002003",
+      "record_group_key": "hatsune_relay_data|1002003",
+      "field_path": "sub_title",
+      "jp": "ぺコリーヌのインタビュー",
+      "source_sha256": "95f92df56a0e40fcab69a713f49767f761086e59d0e3f6c1beb2e617f87b16c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relay_story_id": 1002003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8fd5fef13ac4ee7b210a3e890a284b0c156c1dab2e6fdd3fde88f99b70437434",
+      "source_table": "hatsune_relay_data",
+      "record_key": "relay_story_id=1002004",
+      "record_group_key": "hatsune_relay_data|1002004",
+      "field_path": "sub_title",
+      "jp": "モニカのインタビュー",
+      "source_sha256": "67b30751245cc5f02a8681d82bcc23178a43dc6696b258c2341872328ab85392",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relay_story_id": 1002004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e8cb0245074c345b24e95691d5a551a3279185388878da767a5babe72e1b8a7",
+      "source_table": "hatsune_relay_data",
+      "record_key": "relay_story_id=1003001",
+      "record_group_key": "hatsune_relay_data|1003001",
+      "field_path": "sub_title",
+      "jp": "アユミのインタビュー",
+      "source_sha256": "b2bab48d38dfb2a79bf743e30a03d69b817f022fb722c15cb691a159a8b993c7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relay_story_id": 1003001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7414d84e972a5f4fb871c537c3bf0abdce80392d620876ddc35230027f8277c0",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1003001",
+      "record_group_key": "sd_navi_comment|1003001",
+      "field_path": "description",
+      "jp": "クウカさんを引っ張ってより遠く\nへ飛ばしてあげましょう！\n色々なハプニングでクウカさんに\nエクスタシーを届けましょう！",
+      "source_sha256": "f1600e117d56b9fd5effefd823d6d12f26bbbf9e3b42ecc9cb9482320f5fe7c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1003001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d7a9222272a46bfcf1af227d35ac378d23d25ed4ac1e45c798febcae3532147",
+      "source_table": "hatsune_relay_data",
+      "record_key": "relay_story_id=1003002",
+      "record_group_key": "hatsune_relay_data|1003002",
+      "field_path": "sub_title",
+      "jp": "リンのインタビュー",
+      "source_sha256": "da8b3bb1d7c6ed4831c5b759d20b612cfc5307f7967476c40d20a3ace56f2d95",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relay_story_id": 1003002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e524add4740006acdcbb09034dfb0c13e3d3a3ec16b686d6ca6f25c8e7d5adc4",
+      "source_table": "hatsune_relay_data",
+      "record_key": "relay_story_id=1003003",
+      "record_group_key": "hatsune_relay_data|1003003",
+      "field_path": "sub_title",
+      "jp": "ミソギのインタビュー",
+      "source_sha256": "9e925c3541413b71106e1a7705bf948e9719353bfbf16d396bfe0d51e25c7c2a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relay_story_id": 1003003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90e7f9f8eb64166f6bbae9cb11da5a82238e1bfae40036d6c8c74460b1ebff09",
+      "source_table": "hatsune_relay_data",
+      "record_key": "relay_story_id=1003004",
+      "record_group_key": "hatsune_relay_data|1003004",
+      "field_path": "sub_title",
+      "jp": "ジュンのインタビュー",
+      "source_sha256": "abda4687cadb47af9efcb5a77961d66fef561ca9af84976049cb18275fca9c79",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relay_story_id": 1003004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e87beaef6de316520094895f08356ad356eec0322058e7dd77af10a4d2437a73",
+      "source_table": "hatsune_relay_data",
+      "record_key": "relay_story_id=1004001",
+      "record_group_key": "hatsune_relay_data|1004001",
+      "field_path": "sub_title",
+      "jp": "ミミのインタビュー",
+      "source_sha256": "70c65b90d3a9f49661472e1e84a175374b506559fea09fed0c68406bcd5f9600",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relay_story_id": 1004001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0ba0d42f8515398807e2fd840742c292314b7dcb8c76f75c06d172f81ad1500",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1004001",
+      "record_group_key": "sd_navi_comment|1004001",
+      "field_path": "description",
+      "jp": "左右をタップしてマジムンを倒し\nましょう！\n放て！\n琉球犬アラウンドシュート！",
+      "source_sha256": "869155b89f098a1266faead59928f3f93454c6e4f816d17e832bf06577a6a8f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1004001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61b808199b8e3f0710cd0337d070a1573611fe0c5fa09d9a2509794e34a34229",
+      "source_table": "hatsune_relay_data",
+      "record_key": "relay_story_id=1004002",
+      "record_group_key": "hatsune_relay_data|1004002",
+      "field_path": "sub_title",
+      "jp": "スズメのインタビュー",
+      "source_sha256": "22663869074e92c47c35b079aeed043e1063e39a20a0943b5cd8e92bc0702804",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relay_story_id": 1004002
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d2a5a9c08a99a62115b554b3d7ee79408a34b5af46d23e0f8791000ffacae3e",
+      "source_table": "hatsune_relay_data",
+      "record_key": "relay_story_id=1004003",
+      "record_group_key": "hatsune_relay_data|1004003",
+      "field_path": "sub_title",
+      "jp": "ユカリのインタビュー",
+      "source_sha256": "6e7063326415da0cb6783005a25050d8ebb314b084f9c88a45012dd723f9e132",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relay_story_id": 1004003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "49ce08b2424376b779e0de3f98470cd2de08ea463251b6b7244b490f3e423fc8",
+      "source_table": "hatsune_relay_data",
+      "record_key": "relay_story_id=1004004",
+      "record_group_key": "hatsune_relay_data|1004004",
+      "field_path": "sub_title",
+      "jp": "マツリのインタビュー",
+      "source_sha256": "9b08663f7846be2eecebcaf3edf238db8a7293bc5f45493ab292fd5387ba2947",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "relay_story_id": 1004004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb93d13176c563076829a3709e6790e34688845e59b14082c299815917e28a96",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1005001",
+      "record_group_key": "sd_navi_comment|1005001",
+      "field_path": "description",
+      "jp": "パネルをタップしてドラゴンズ\nネストのみなさんと一緒に\nしりとり対決をしませんか？\nおしりに「ん」はご法度です。",
+      "source_sha256": "4f7cdd36b7780c0737eb116a76a3a81049000d377ec836bfd6c8b91e6221792d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1005001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "500ba8522882e2a5fc6b13754cae9273e40700f1aafa8f8def23ceb2cac42fc7",
+      "source_table": "hatsune_description",
+      "record_key": "id=1005605",
+      "record_group_key": "hatsune_description|1005605",
+      "field_path": "description",
+      "jp": "VERY HARDとSPECIALでカズマサさまが援護してくれるようです。\n強力なスタン効果のユニオンバーストで、サポートしてくださいますよ。\nボスが身動きを取れなくなっている間に、一気に倒しましょう。",
+      "source_sha256": "44284feddd008305e33459acc220ae02456031e775b0fdb04f14715ec86f4e75",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1005605
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc75132470018d4fac5ba9435b58f6a1967bcd781d5299a339ec7ed19f354f7b",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1006001",
+      "record_group_key": "sd_navi_comment|1006001",
+      "field_path": "description",
+      "jp": "素早い動きのネズミに合わせ、\nタップで撃退！\nやる気のリンさんと一緒に\n大切なチーズを守りましょう！",
+      "source_sha256": "1e615b067b78011dae90cd2696ccff6c45fc456b8c2f04bb0cd73632b8537a82",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1006001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d971c4df642bbb632c3ca00c0ea8941f5cac26defdacab46722dbb64ffae05c",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1007001",
+      "record_group_key": "sd_navi_comment|1007001",
+      "field_path": "description",
+      "jp": "ミサトさんや部員のみなさんと\nバッティングの特訓ですよ！\nホームランを目指して、ボールを\nタイミングよく打ち返しましょう",
+      "source_sha256": "6cdfba59a4fe1288afb1293cb67d562ef084d5a1c5511c507cf6cf33cf0b1fcd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1007001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f0d5813ef44c656e04f06fe5d10913ad159609f16c84b92761368206b91386c",
+      "source_table": "hatsune_description",
+      "record_key": "id=1007003",
+      "record_group_key": "hatsune_description|1007003",
+      "field_path": "description",
+      "jp": "主さまが宿題に励んでおられるようです。\n宿題が終わるまでモンスターの攻撃を耐え抜けば勝利となりますよ。\n宿題がどこまで進んでいるかは画面のゲージを確認しましょう。\t",
+      "source_sha256": "fa8b734e112415f514cc3eb6c0d1337e979187da5e7362e63f66bcbb41c2d481",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1007003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5354a3612c4ed55b81ade1a18a2fbe11e3a65d2720a36b726fe53b5bff65a09",
+      "source_table": "hatsune_description",
+      "record_key": "id=1007004",
+      "record_group_key": "hatsune_description|1007004",
+      "field_path": "description",
+      "jp": "スペシャルバトルはバトルモードが３段階変化するバトルです。\nより豪華な報酬やミッション報酬をゲットしましょう。期間中１回しかクリアできないので編成を工夫して挑戦しましょう。",
+      "source_sha256": "1f316ef1ba8dbbf78ca2e6cfc6eb45b4928eff6de893ac2d96b11cf48b789554",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1007004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "75f399357a88408b2b6bbdb990ea56525092b3aeeb936650519b807745906b1c",
+      "source_table": "hatsune_description",
+      "record_key": "id=1007005",
+      "record_group_key": "hatsune_description|1007005",
+      "field_path": "description",
+      "jp": "エキシビションモードは、SPECIALのバトルに何度も挑戦できます。\nまた、バトルのログを保存して振り返ることができるので、\n独自の攻略法を見つけたり、様々な編成を試してみましょう。",
+      "source_sha256": "b0d234fe94bd9805ba86de840b243d6fae3302149072c5671f7b7738ea3c44ea",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1007005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55b7ea69f8e3cd5c12936ae776ddb110a0a4b8905d7bcb00b85b55eac038160e",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1008001",
+      "record_group_key": "sd_navi_comment|1008001",
+      "field_path": "description",
+      "jp": "カルミナメダルを使って、\n応援グッズをゲットしましょう！\nメダルはルピを使って\n交換できますよ。\n",
+      "source_sha256": "d716d0344acab71dea65a92fb8c5aa614f407173e1f7af20de5243880e5bc43c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1008001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6a897160465112acabe079a0df0ff3b3170e062fa8860c941fb894d130bd111a",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1009001",
+      "record_group_key": "sd_navi_comment|1009001",
+      "field_path": "description",
+      "jp": "食べたプリンはプリンノート\nで確認してみましょう！\nプリンの材料はルピを使って\n購入できますよ。",
+      "source_sha256": "b6fb2a23894af1bcedda7f35a82b9a99fa32d5f81c0dc53ed901692aa7e1f6cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1009001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1d612dda748ff2f86c5357601b6f8446defb14bf7f462b8cc5da572394b1dcb0",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1010001",
+      "record_group_key": "sd_navi_comment|1010001",
+      "field_path": "description",
+      "jp": "チームでクイズに挑みましょう！\nソロで自分の実力を試すか、マル\nチで仲間と一緒に遊ぶか、好きな\nモードを選んでくださいね♪",
+      "source_sha256": "852e3b4085ea81dc61c2f1a9ac2f811fcdb38e88c91385f324ad5d4f1389b23a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1010001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6acd5fb2562eff13bb6b3692f24d077076612ec182590357db4a6068c2659f9",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1011001",
+      "record_group_key": "sd_navi_comment|1011001",
+      "field_path": "description",
+      "jp": "３つのラウンドを駆け抜け、\n総合１位を目指しましょう！\n参加者の皆さんの特徴や、\nＧＰの特徴にも注目です♪",
+      "source_sha256": "8c0a10569ad65e2d32604510c5b494dc7271c2d4e9ed17ef1c3823ca5a23568d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1011001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b273231a53c4f212cc9a4c788456a0ccca804c56863a9ee776b3cd310513c629",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1012001",
+      "record_group_key": "sd_navi_comment|1012001",
+      "field_path": "description",
+      "jp": "キャルさん、スズナさんと一緒に\nクイズでお勉強しましょう！\n放課後の教室で二人きりって…\nなんだかドキドキしますね♪",
+      "source_sha256": "ab650c031a967f795a652ecb9e11a6ba0389215ad410517570d7e4e69277b82c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1012001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b05ccbdf94c149764daee7f800fce338c6a3dedfa72fbe17ebbae16f3f18baa",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1013001",
+      "record_group_key": "sd_navi_comment|1013001",
+      "field_path": "description",
+      "jp": "魔物の討伐任務にいざ行軍！\nエリコさん、マコトさんの\n頼もしい背中は、\n新兵さんたちの憧れですね♪",
+      "source_sha256": "d83d9c423f2801c60be7e599ee65901efa6c1e6d5013fd67011a3e8272fc5e84",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1013001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "675406305ff288bb1d1a90213869e2f494c831325c7bc4926446066f48f7468d",
+      "source_table": "hatsune_description",
+      "record_key": "id=1013204",
+      "record_group_key": "hatsune_description|1013204",
+      "field_path": "description",
+      "jp": "SPECIALはバトルモードが３段階変化するバトルです。\nより豪華な報酬やミッション報酬をゲットしましょう。期間中１体しか討伐できないので編成を工夫して挑戦しましょう。",
+      "source_sha256": "50df8c9befc0a47c6a6f4121c940c8b01549deba992cfbd71b67745e8c258a5b",
+      "linked_entry_count": 46,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1013204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0fa8e442f0bb1be1419c43d767f7c03d0522f0938dd3ef63b247b5ec342d4ccf",
+      "source_table": "hatsune_description",
+      "record_key": "id=1013205",
+      "record_group_key": "hatsune_description|1013205",
+      "field_path": "description",
+      "jp": "EXHIBITIONでは、SPECIALのボスと何度も戦えます。\nまた、バトルのログを保存して振り返ることができるので、\n独自の攻略法を見つけたり、様々な編成を試してみましょう。",
+      "source_sha256": "0b3a2d2bde28cbc985ab7680e4001f5175c29444f9e9c7fd3149c747c1a47cb9",
+      "linked_entry_count": 46,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1013205
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c80bb0ca34089732b31f69a24d4b948617ec56cf1b7cc92d90fcba05ce0ad597",
+      "source_table": "hatsune_description",
+      "record_key": "id=1013206",
+      "record_group_key": "hatsune_description|1013206",
+      "field_path": "description",
+      "jp": "EXHIBITION＋は、SPECIALがさらに強力になったボスバトルです。\nボスチケットは消費されませんが、討伐までの挑戦回数に制限がござい\nます。アドバンス効果で強化されたキャラと共に強敵に挑みましょう。",
+      "source_sha256": "d59b137a8362de67fcc5bac3eb94655c50b732ed52693d7f100a57a792f4f4a3",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1013206
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f6baecb4d9f4a9c1452720a5e190c88cbe674891241ec19f0f06e5e7d369810",
+      "source_table": "sd_navi_comment",
+      "record_key": "comment_id=1014001",
+      "record_group_key": "sd_navi_comment|1014001",
+      "field_path": "description",
+      "jp": "バンディ・シスターズのみなさん\nと戦車バトルに挑戦です！\nパーツやメンバーの組み合わせで\nマシンの特徴が変化しますよ♪",
+      "source_sha256": "c831bca35c7b3aebbda1fcd0f4712ccb066cb9e0122d395247c482088b30691a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1014001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c9c5dcb0423fe258e36daf47143e92ae30666dc8a731780439fc253e1931a4ef",
+      "source_table": "hatsune_description",
+      "record_key": "id=1014003",
+      "record_group_key": "hatsune_description|1014003",
+      "field_path": "description",
+      "jp": "討伐証交換は、報酬ゲットのチャンスです。\nメモリーピースやプリンセスナイト強化素材もございますので、\n主さまもお仲間の皆さまも、さらなる成長を目指せますね。",
+      "source_sha256": "eb04eb489061bd604b1340009cb26eca7e8c91c436f683090cc7fd279cf664ab",
+      "linked_entry_count": 28,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1014003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e1f865958178730a860f329ed289d3b65034b8875e071a4fbce89cd954571ba5",
+      "source_table": "hatsune_diary_script",
+      "record_key": "id=1020021",
+      "record_group_key": "hatsune_diary_script|1020021",
+      "field_path": "diary_text",
+      "jp": "聖テレサ女学院",
+      "source_sha256": "553aa335923728f99d7761243e33147f1480b77cb4c49538b42d03d076490612",
+      "linked_entry_count": 19,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1020021
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b55d543ad41338b392f391930df06156207de555a753683973969b415dadaea",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020101",
+      "record_group_key": "seven_navi_comment|1020101",
+      "field_path": "description",
+      "jp": "今度の敵は、アタシにとっても\n放ってはおけない存在だ\n少年、アタシも全力で行くからさ\n一緒に守ろう、この世界を",
+      "source_sha256": "6b8e771a03d11ffb6714eeb9d025f67d88763e22f8b7cf4d384c45459c6eb83a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020101,
+        "event_id": 10201,
+        "character_id": 133701,
+        "character_name": "ラビリスタ",
+        "voice_id": 101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d07324e71832863b9ebdc52a0caa8fb3b8ab1f968ecd5f35d1516a77c062360d",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020102",
+      "record_group_key": "seven_navi_comment|1020102",
+      "field_path": "description",
+      "jp": "退屈の吹き飛ぶような\n戦いの気配がするなぁ坊や\nさっさとワタシをそこへ連れてゆけ\n世界も守ってやるさ、ついでにな",
+      "source_sha256": "ffcd29438fe00ce34f14f91fc4c4b482b0b0df14fcc2266edc89dfa71620311a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020102,
+        "event_id": 10201,
+        "character_id": 133901,
+        "character_name": "クリスティーナ",
+        "voice_id": 201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2802ebb2395b0773cb0264b2a95c5c2a03e8e4f18fcff8bb78f06b33936974d4",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020103",
+      "record_group_key": "seven_navi_comment|1020103",
+      "field_path": "description",
+      "jp": "おや、私の力が必要……と？\nグレゴールが手伝うそうですよ\n私は戦わないのか、という顔ですね\n……考えておきます",
+      "source_sha256": "0bebc0b7d11abd21f03e77354f045c3f3c082f250fc7411f5fda2c06434c0a64",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020103,
+        "event_id": 10201,
+        "character_id": 133801,
+        "character_name": "ネネカ",
+        "voice_id": 301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "78dbbfae0cba5bfa22b943e5e105ccaa9e288a1bb55b7897c148d0b4e49832ab",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020201",
+      "record_group_key": "seven_navi_comment|1020201",
+      "field_path": "description",
+      "jp": "わたしだけの歌…\n一緒に、探してくれる…？\nあなたがいれば…\nもっとがんばれるから…",
+      "source_sha256": "4b66f82aa77a1ea6a8e811cf96f8a4dfb8664fbf5d7cd106bfce8d490404c5f2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020201,
+        "event_id": 10202,
+        "character_id": 134301,
+        "character_name": "ランファ",
+        "voice_id": 101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7e96f6bb4426b76e2c10bd2229a42ba1eb456f4ef0dd5109ce3bda35655a461",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020202",
+      "record_group_key": "seven_navi_comment|1020202",
+      "field_path": "description",
+      "jp": "同じ唱喚士として、仲間として\n私にできることをします\n…これも、あなたが\n背中を押してくれたおかげですよ",
+      "source_sha256": "46f0974908263bc31ced2ac563de43af2767a006bdfcbe68e94e44f9f4eeca5b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020202,
+        "event_id": 10202,
+        "character_id": 134401,
+        "character_name": "チカ",
+        "voice_id": 201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f6064c1e758153e046edcdca917db254446df9bb163a17db7906a2a34ec53fa",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020301",
+      "record_group_key": "seven_navi_comment|1020301",
+      "field_path": "description",
+      "jp": "世界の平和が私とクローチェさんに\nかかってるんですよね？\nぼっちには過大すぎる期待ですけど\nふ、二人でなら背負ってみせます！",
+      "source_sha256": "0870647f19b712f9354df977271697e683f5adb1de0f063631c6fe83897093b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020301,
+        "event_id": 10203,
+        "character_id": 134601,
+        "character_name": "アオイ",
+        "voice_id": 101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd01e52dff3aef7c2e663e9731284c556dfde8d66c338109ef7332be01b32793",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020302",
+      "record_group_key": "seven_navi_comment|1020302",
+      "field_path": "description",
+      "jp": "新しく手に入れたこの翼で…\nナイトさんがどこにいたって\nわたし、駆けつけちゃいますよっ！\nクローチェ・エアリアル発進ですっ",
+      "source_sha256": "da9001574e636c98544fe05ce924ce5c6d33318d7fb460a9ea9be8c1b04e5e33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020302,
+        "event_id": 10203,
+        "character_id": 134501,
+        "character_name": "クローチェ",
+        "voice_id": 201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "adaed195862543c59d327cb5ffb5322ccde6c9b836ae09d20783e8ba5ab1e316",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020401",
+      "record_group_key": "seven_navi_comment|1020401",
+      "field_path": "description",
+      "jp": "今日はダーリンとの初デート♪\n二人でショッピングして、その後は\n…って私、指名手配されてる！？\nちょ、た…助けてダーリン～！！",
+      "source_sha256": "cbd2f0ec6be51691eb5920d34983a0caa4cc54cb35103644ea170a3ebb3ce3f9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020401,
+        "event_id": 10204,
+        "character_id": 132302,
+        "character_name": "ルイズマリー",
+        "voice_id": 101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61be055d62be6b33a868e858298d8f9f03ab7d00aa1ac70ef6255164e2bd9a64",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020402",
+      "record_group_key": "seven_navi_comment|1020402",
+      "field_path": "description",
+      "jp": "ルイちゃんのおばあちゃん優しくて\nいつもにこにこで、イロハ大好き♪\nでも一番好きなのは、角がすっごく\n大きくてかっこいいとこなんだ～♪",
+      "source_sha256": "e47ae53068f1f72ce16a3e480a4b202af0d90704f3b1250ec6be0aa42c6ba14e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020402,
+        "event_id": 10204,
+        "character_id": 132402,
+        "character_name": "イロハ",
+        "voice_id": 201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "218217726a7280004aaf6bdb8a15b16b44a926b17d2ae6fe7cc777e298568ebd",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020403",
+      "record_group_key": "seven_navi_comment|1020403",
+      "field_path": "description",
+      "jp": "ノゾミちゃんのおかげで売上が安定\nしてきたのに、臨時休業、痛すぎる\n…ま、ルイちゃんのために\n一肌脱ぐか。行くよイロハ～",
+      "source_sha256": "50d4cdca22738967447427348c46a7973826f772ab5cc20000f838f655c171eb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020403,
+        "event_id": 10204,
+        "character_id": 132502,
+        "character_name": "ソノ",
+        "voice_id": 301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96244ce82b5e202a49df3a11613e87645b0a1819ea40fc79d4bfd4cf3c7776f5",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020502",
+      "record_group_key": "seven_navi_comment|1020502",
+      "field_path": "description",
+      "jp": "ヲ～ッホッホ♪\nあたくし様と同じお空気を吸える\nお幸運を噛みしめなさいですわ～♪\nヲ～ッホッホッホ～♪",
+      "source_sha256": "a29ae064a60b68e868e448d918f069aabf4633fa2b39da204558745d2372d827",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020502,
+        "event_id": 10205,
+        "character_id": 134901,
+        "character_name": "カノン",
+        "voice_id": 101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00e3de8eacc5ca4d62a7cb04c692649637a2ab5f954beeeeb552919e46913a68",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020503",
+      "record_group_key": "seven_navi_comment|1020503",
+      "field_path": "description",
+      "jp": "いきますよ騎士さん！\nカノンさんと力を合わせて…力を…\n…本当にあの人なんなんです？\nこれまでになく不安なんですけど！",
+      "source_sha256": "a39f448cb42c61626773e0dd20ae7a027d2d86f5df25b0ac9d23fdb7c52adec2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020503,
+        "event_id": 10205,
+        "character_id": 134801,
+        "character_name": "ツムギ",
+        "voice_id": 201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "050c8b067926f7f6df1ec2f0c840f8c02ddf839cbe0d4f6fb0cd7c9fa86a7c93",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020601",
+      "record_group_key": "seven_navi_comment|1020601",
+      "field_path": "description",
+      "jp": "『願いが叶う海岸』か…怪しい\nだというのに、阿賀斗紫布菜たちは\n呑気に戯れている…見ていられない\n騎士クンは、わたしが守ってみせる",
+      "source_sha256": "fa9f5384b59b59434f49fd3b19a2c10359a7d483139bcb644e846598a79717e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020601,
+        "event_id": 10206,
+        "character_id": 135001,
+        "character_name": "エリス",
+        "voice_id": 101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5edb9f54f532b2c6e5752a153a29cb0f1464b0ea5b616a6d69a576f9c11fdecc",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020602",
+      "record_group_key": "seven_navi_comment|1020602",
+      "field_path": "description",
+      "jp": "せっかくの夏休みなんだし\nたまにはビーチでゆっくりしましょ\n…え、もしかしてこの夏もあんまり\n休めなかったりする感じなの？",
+      "source_sha256": "cfdcc24abf3be94b89b467388bc64482b9cdb275eb49272e8e6bc98269bfee24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020602,
+        "event_id": 10206,
+        "character_id": 135101,
+        "character_name": "シェフィ",
+        "voice_id": 201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00d5d4ebca8e0792653e1ca99941925e75c7a01d60c6bc778d3cddc349d0bc38",
+      "source_table": "seven_navi_comment",
+      "record_key": "comment_id=1020603",
+      "record_group_key": "seven_navi_comment|1020603",
+      "field_path": "description",
+      "jp": "いっぱい。たべて\nおおきく。なると\nせーぎ。まもれる。はず\nお兄。いっしょに。スイカ。たべよ",
+      "source_sha256": "1dc9a5aa504210f06bc4c8b933a6f9acdbaebe00ee2b580700da49d9238d0421",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 1020603,
+        "event_id": 10206,
+        "character_id": 135201,
+        "character_name": "プレシア",
+        "voice_id": 301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

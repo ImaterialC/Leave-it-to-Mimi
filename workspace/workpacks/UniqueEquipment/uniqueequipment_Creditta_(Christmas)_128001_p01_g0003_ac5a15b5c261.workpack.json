@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Creditta_(Christmas)_128001_p01_g0003_ac5a15b5c261",
+  "generation_id": "g0003",
+  "binding_sha256": "ac5a15b5c261beef276b13edca8fe0e309f5f8efc0d0e7533b7be390797ad39c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 128001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "182ed8ec1f25f79bb6130aebddcc012429cce90ece05ed81a1e55d7a0514fed7",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132801",
+      "record_group_key": "unique_equipment_data|equipment_id=132801",
+      "field_path": "equipment_name",
+      "jp": "ノエル・リッチモンド",
+      "source_sha256": "89f7ccb5d9778ab47a5ab600bbea52ff84308552a35000b46091473c534a7a5c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132801,
+        "unit_name_jp": "クレジッタ（クリスマス）",
+        "unit_name_en": "Creditta (Christmas)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e58c2b1171f4cf65345a894c299a687694d8c6924cfcfc52f1b1e263dcddd1e5",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132801",
+      "record_group_key": "unique_equipment_data|equipment_id=132801",
+      "field_path": "description",
+      "jp": "クレジッタがクリスマス式典のため\n用意したドレス。王女に従う忠臣を\n象徴する落ち着いた衣装だが、価格\nを知ると周りの人は落ち着けない。",
+      "source_sha256": "5040d8c750b8b9700e161235049fbd5d2ebeebe25124b8ca914a587463140111",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132801,
+        "equipment_name": "ノエル・リッチモンド",
+        "unit_name_jp": "クレジッタ（クリスマス）",
+        "unit_name_en": "Creditta (Christmas)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

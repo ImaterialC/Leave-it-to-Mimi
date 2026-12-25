@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Wyrm_(Warmdrache)_140501_p01_g0003_9c6effb2120e",
+  "generation_id": "g0003",
+  "binding_sha256": "9c6effb2120e718444d8ba0d3c016685e1f0d4739279ac015f8f1417178891fd",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 140501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "f1ae61b575dc50b7d4b09b07fbf72c4c0bcbe03bd0d24b114f0949182cf520c2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1405001",
+      "record_group_key": "skill_data|skill_id=1405001",
+      "field_path": "name",
+      "jp": "バルムンク・ヴォーテクス",
+      "source_sha256": "176ece966f3428959e5de505c08f0c089bffed18f5efcceb7b22067caa3c3134",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1405001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴルム（ヴァルムドラッヘ）",
+        "unit_name_en": "Wyrm (Warmdrache)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "77ba541c2d6420ec70cfe61bd58f04123c27aaeebca95b226df86ade4ddd508d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1405001",
+      "record_group_key": "skill_data|skill_id=1405001",
+      "field_path": "description",
+      "jp": "敵全体に物理大ダメージを与え、物理防御力を小ダウンさせる。【渦竜覚醒】状態の場合、このスキルの効果がもう一度発動し、さらに味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップ、物理クリティカルダメージを小アップさせる。",
+      "source_sha256": "1ed1932dcf817649ebd7b152bad4c57d02b6ab9cefd8b8c0ced536019a5e3eac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1405001,
+        "name": "バルムンク・ヴォーテクス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴルム（ヴァルムドラッヘ）",
+        "unit_name_en": "Wyrm (Warmdrache)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86fa4246f9783da955c28bba374d968ea2d338116c30d1f4cba664171bee25bd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1405002",
+      "record_group_key": "skill_data|skill_id=1405002",
+      "field_path": "name",
+      "jp": "ブレイザー",
+      "source_sha256": "33058757514436706f8653b7a6d301ed12e8f0f785654a3a71e827115d5d15be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1405002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヴルム（ヴァルムドラッヘ）",
+        "unit_name_en": "Wyrm (Warmdrache)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d91b3c27de40f8d23c73effa34ddb6b335d110e4a6161611edbb1119df730a9d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1405002",
+      "record_group_key": "skill_data|skill_id=1405002",
+      "field_path": "description",
+      "jp": "敵全体に物理大ダメージを与え、物理防御力を小ダウンさせる。【渦竜覚醒】状態の場合、このスキルの効果がもう一度発動し、さらに味方全体の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。",
+      "source_sha256": "a894e697974a34b2e56866bef3e20bf6331aa777ca4813f3367debcc32a758f9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1405002,
+        "name": "ブレイザー",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴルム（ヴァルムドラッヘ）",
+        "unit_name_en": "Wyrm (Warmdrache)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3074475e81203fe982383761f87e99006e8ca77f31c3dcff9f25448202c15ad3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1405003",
+      "record_group_key": "skill_data|skill_id=1405003",
+      "field_path": "name",
+      "jp": "パイロクラズム",
+      "source_sha256": "e0b040c23007f0da4e79d793f9b947ee9a13b55d1cb70af92954f06db7758ea3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1405003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヴルム（ヴァルムドラッヘ）",
+        "unit_name_en": "Wyrm (Warmdrache)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e882e631ec85d27264a630909c05b5d735dc90ae83bb8133e01343ff756dff35",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1405003",
+      "record_group_key": "skill_data|skill_id=1405003",
+      "field_path": "description",
+      "jp": "自分に【決意の流星】（上限60）を５個付与する。味方全体の行動速度を大アップ、ＨＰとＴＰを小回復させる。【決意の流星】が最大の場合の初回発動時、さらに自分を【渦竜覚醒】状態にし、加算行動速度を大アップし、物理追撃状態になる。発動時既に【渦竜覚醒】状態だった場合、さらに味方全体の与える物理ダメージを小アップさせる。",
+      "source_sha256": "b7323893c1ae70b265d6429916fd44e34dc3fe5a48407cca0ab45917da8e13fb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1405003,
+        "name": "パイロクラズム",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴルム（ヴァルムドラッヘ）",
+        "unit_name_en": "Wyrm (Warmdrache)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d9c8801ba76eb034ddca7efee5058dbbed9b15baeaad6cd3a559bae3df01f95",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1405101",
+      "record_group_key": "skill_data|skill_id=1405101",
+      "field_path": "name",
+      "jp": "業火よ、渦巻け！",
+      "source_sha256": "14c38f56682685cba24f3e714e16c2f30a64dc89cd36a0796d2fe5fcb154e256",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1405101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヴルム（ヴァルムドラッヘ）",
+        "unit_name_en": "Wyrm (Warmdrache)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fef6150ba82adf8b49c3822b66eefff65cc6577ad8d3ac17cb424fa5ccb35615",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1405101",
+      "record_group_key": "skill_data|skill_id=1405101",
+      "field_path": "description",
+      "jp": "【飛行】自分を飛行状態にする。自分がステータスアップ効果を受けるたびに、【決意の流星】（上限60）が１個付与される状態になる。",
+      "source_sha256": "d8fb7e827cad8e71333c0e95cd23507e0fd7c85129a76b0d7b839b163c05895e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1405101,
+        "name": "業火よ、渦巻け！",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴルム（ヴァルムドラッヘ）",
+        "unit_name_en": "Wyrm (Warmdrache)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e58c439340f885bcfff744b04811adffa7f52cd33b5fc77390570bb64833def6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1405501",
+      "record_group_key": "skill_data|skill_id=1405501",
+      "field_path": "name",
+      "jp": "ヤキ入れてやりますよ",
+      "source_sha256": "5eb0dc8b0538d2effacba42d63897b6ea05f26cf98776809449e6dc3ef6ab6d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1405501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴルム（ヴァルムドラッヘ）",
+        "unit_name_en": "Wyrm (Warmdrache)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a4a286fbcf4ff4805a3df25282036b87f55b4c39c7d0789bfa17175050e5555",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1405511",
+      "record_group_key": "skill_data|skill_id=1405511",
+      "field_path": "name",
+      "jp": "ヤキ入れてやりますよ+",
+      "source_sha256": "218e95dc6cd2c4125b5f8e639306e16c01da8b955551635d2c89caac41aa9ec5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1405511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴルム（ヴァルムドラッヘ）",
+        "unit_name_en": "Wyrm (Warmdrache)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

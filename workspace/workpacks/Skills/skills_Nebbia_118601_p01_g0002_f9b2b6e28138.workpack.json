@@ -1,0 +1,263 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Nebbia_118601_p01_g0002_f9b2b6e28138",
+  "generation_id": "g0002",
+  "binding_sha256": "f9b2b6e281387c0f532cf0ede72089f453aa23237a0c49e0b5ad2f11da943a41",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 118601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "d9b8f11e3ad6f0bbae3952595f9b45b9570cddd3e35ccb4077fb43e1f54d99cb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1186001",
+      "record_group_key": "skill_data|skill_id=1186001",
+      "field_path": "name",
+      "jp": "ネビア・インフェリチータ",
+      "source_sha256": "f90286b4e0e09fba4af0ad600127bac25bad5a68f52e924aaf050da0f6f66d08",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1186001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネビア",
+        "unit_name_en": "Nebbia",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c146ff7603996cad240e212938fe514f6462291c56741d9acf92f5f576874b2b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1186001",
+      "record_group_key": "skill_data|skill_id=1186001",
+      "field_path": "description",
+      "jp": "敵全体を混乱状態、恐慌状態、暗闇状態、スタン状態のいずれかにし、自分を一定時間無敵状態にする。",
+      "source_sha256": "fc307318732baa2099e0c2b1087be5b61d18bc539b26e26150ae68acaa4a5e80",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1186001,
+        "name": "ネビア・インフェリチータ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネビア",
+        "unit_name_en": "Nebbia",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e95a23eccbbbedc064098795ccb56a4c56bfb704a94a3b88d69c869a5e93337",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1186002",
+      "record_group_key": "skill_data|skill_id=1186002",
+      "field_path": "name",
+      "jp": "スケルツォ",
+      "source_sha256": "fe226e51ad7fe78ea4ea46cc036446462d16ac10612e682baa187ebfc0432023",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1186002,
+        "skill_type": 1,
+        "skill_cast_time": 3.0,
+        "unit_name_jp": "ネビア",
+        "unit_name_en": "Nebbia",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ec19c249b356bcc416c8e83e0d0785f19710c9d159aac82b80dca2f048ad161",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1186002",
+      "record_group_key": "skill_data|skill_id=1186002",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い敵を執着状態にし、自分のＨＰを小回復し、一定時間物理回避状態にする。ランダムな敵の傍に移動する。",
+      "source_sha256": "5f90784234b8a92ddc277e11627f65cdddd714a7ff6de85af9a90f26725d4cf0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1186002,
+        "name": "スケルツォ",
+        "skill_type": 1,
+        "skill_cast_time": 3.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネビア",
+        "unit_name_en": "Nebbia",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51e04cc7c52a677a9b09f30cb66e848dc6bfb3a35392e2e2f38aca92467218ac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1186003",
+      "record_group_key": "skill_data|skill_id=1186003",
+      "field_path": "name",
+      "jp": "カプリッチョ",
+      "source_sha256": "ee67148d84fb258472b6252ed06683bb4b15bb7b2616caec5fe89ab429ad5ca2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1186003,
+        "skill_type": 1,
+        "skill_cast_time": 3.0,
+        "unit_name_jp": "ネビア",
+        "unit_name_en": "Nebbia",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "944ebe931bfc7e3304e7c70650690f349a3948328cd2c870a06371767cf0c152",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1186003",
+      "record_group_key": "skill_data|skill_id=1186003",
+      "field_path": "description",
+      "jp": "最も魔法攻撃力が高い敵を執着状態にし、自分のＨＰを小回復し、一定時間魔法回避状態にする。ランダムな敵の傍に移動する。",
+      "source_sha256": "19dd1bdd881bade116faa0393eeab56a9b0266d5a3744347185c15e91e21c46b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1186003,
+        "name": "カプリッチョ",
+        "skill_type": 1,
+        "skill_cast_time": 3.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ネビア",
+        "unit_name_en": "Nebbia",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9866cb474f44695800c80a97008a25be35f2beec2c9a058a04d08124b30660f3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1186101",
+      "record_group_key": "skill_data|skill_id=1186101",
+      "field_path": "name",
+      "jp": "ネルシエロ",
+      "source_sha256": "5610ddcf059c6dd02e1ba386319fb0acc31b4cd24cb4b8fce754138327514d08",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1186101,
+        "skill_type": 1,
+        "skill_cast_time": 2.1,
+        "unit_name_jp": "ネビア",
+        "unit_name_en": "Nebbia",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "64586fb2417a73f49dc66ce8b3768faa86e633cb2a223238cda35f82482934b8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1186501",
+      "record_group_key": "skill_data|skill_id=1186501",
+      "field_path": "name",
+      "jp": "ディスペットピウマ",
+      "source_sha256": "2d1b87e6eef1d471cc9b7df82f8d2a439bde51cd1a2a0cdd2be0fea868f6ae94",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1186501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネビア",
+        "unit_name_en": "Nebbia",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8f4498b125cb114114e2af77784d1ee6f23d5b2dd2bd5b808c45833d80425107",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1186511",
+      "record_group_key": "skill_data|skill_id=1186511",
+      "field_path": "name",
+      "jp": "ディスペットピウマ+",
+      "source_sha256": "3170ed3ba16aa6d5aeb851c7231c1d6436b3b7e35d80dbc0f198596eb0b94e51",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1186511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ネビア",
+        "unit_name_en": "Nebbia",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

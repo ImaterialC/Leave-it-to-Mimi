@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Ayumi_(Wonderland)_113001_p01_g0002_e42b8a4e3f76",
+  "generation_id": "g0002",
+  "binding_sha256": "e42b8a4e3f76fca73320203f99c656efd2e12b523c9e9126d7096062f37a1934",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 113001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "e264926524c3c90d4099521d02256261b6feaaf2a12ae462d1c6e8f14e33ba31",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1130001",
+      "record_group_key": "skill_data|skill_id=1130001",
+      "field_path": "name",
+      "jp": "クロック・オブ・ラビット",
+      "source_sha256": "70e94dc72a3cfa5a6ac09516b5cced857c6c0b5538c5f3749c865472d04ad8f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1130001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アユミ（ワンダー）",
+        "unit_name_en": "Ayumi (Wonderland)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b7087182150fa017ac6849d16f07d1e86f418fe3d30dabf187819df07a8d48a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1130001",
+      "record_group_key": "skill_data|skill_id=1130001",
+      "field_path": "description",
+      "jp": "味方全体の行動速度を大アップ、物理防御力を小アップさせる。",
+      "source_sha256": "e8d4870a36f6d505f2d7f554e586fc7fd12f868d5fd139f3e7a53944450985fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1130001,
+        "name": "クロック・オブ・ラビット",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アユミ（ワンダー）",
+        "unit_name_en": "Ayumi (Wonderland)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "afd9f0114adced72ba4fb58a5604894fa119622871c054b3e805b9475942b7e5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1130002",
+      "record_group_key": "skill_data|skill_id=1130002",
+      "field_path": "name",
+      "jp": "クロックダウン",
+      "source_sha256": "08f5d220905490de5c525b49cfd5555ee963c48f656e116e6b52774af143ee15",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1130002,
+        "skill_type": 0,
+        "skill_cast_time": 1.07,
+        "unit_name_jp": "アユミ（ワンダー）",
+        "unit_name_en": "Ayumi (Wonderland)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc7190f9c9f6bfd50addcbba362f5c62272895383d6c3502efef6799f52c0af7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1130002",
+      "record_group_key": "skill_data|skill_id=1130002",
+      "field_path": "description",
+      "jp": "敵全体の行動速度と命中を小ダウン、物理攻撃力を中ダウンさせる。",
+      "source_sha256": "98c6885378ab87137ba5466c3323db6a7cd14748c72ba583375a934a30692b83",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1130002,
+        "name": "クロックダウン",
+        "skill_type": 0,
+        "skill_cast_time": 1.07,
+        "skill_area_width": 0,
+        "unit_name_jp": "アユミ（ワンダー）",
+        "unit_name_en": "Ayumi (Wonderland)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b499696c3704bc3812ed3ac01bf507c4abbf8cd21e6d5cd89ab355dc5a87dbcf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1130003",
+      "record_group_key": "skill_data|skill_id=1130003",
+      "field_path": "name",
+      "jp": "クロックエンド",
+      "source_sha256": "0bdd04b4ae71ca0bff006a5dddf6f61927177f2876b5f804db314961f06965d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1130003,
+        "skill_type": 0,
+        "skill_cast_time": 0.83,
+        "unit_name_jp": "アユミ（ワンダー）",
+        "unit_name_en": "Ayumi (Wonderland)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7daf67b0b9920f219207e87fbeb5ea888f28f50f82337d917f8b4a9f98f95289",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1130003",
+      "record_group_key": "skill_data|skill_id=1130003",
+      "field_path": "description",
+      "jp": "最も物理攻撃力が高い敵の行動時間を停止させる。",
+      "source_sha256": "1be37c3c1fa94cacfba8c17529c49d6799786f0a5a3edd18836384ebcdd94195",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1130003,
+        "name": "クロックエンド",
+        "skill_type": 0,
+        "skill_cast_time": 0.83,
+        "skill_area_width": 0,
+        "unit_name_jp": "アユミ（ワンダー）",
+        "unit_name_en": "Ayumi (Wonderland)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "979d6088908bda1b8e0caecc7c47c7036dbfcdf8c84b1e3c5732260439f5c5a5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1130012",
+      "record_group_key": "skill_data|skill_id=1130012",
+      "field_path": "name",
+      "jp": "クロックダウン+",
+      "source_sha256": "a66bceae69d8b6b9367462c821cf103685dfee5500483f8fcae9e575759860f8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1130012,
+        "skill_type": 0,
+        "skill_cast_time": 1.07,
+        "unit_name_jp": "アユミ（ワンダー）",
+        "unit_name_en": "Ayumi (Wonderland)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "333853d10993b9d040e72f423b4b26696fa333242d0db8619da2fb2c8766e0da",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1130012",
+      "record_group_key": "skill_data|skill_id=1130012",
+      "field_path": "description",
+      "jp": "敵全体の行動速度、物理攻撃力、物理クリティカルを大ダウン、命中を中ダウンさせる。",
+      "source_sha256": "d260e8fff27290733e1a8c71983015db1318f703e1b94eeba4254623aebd86bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1130012,
+        "name": "クロックダウン+",
+        "skill_type": 0,
+        "skill_cast_time": 1.07,
+        "skill_area_width": 0,
+        "unit_name_jp": "アユミ（ワンダー）",
+        "unit_name_en": "Ayumi (Wonderland)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db81ca4d1466b1d628ed4d2950012e7a5c07aae518965f6f0dbd5a1dc1914da6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1130501",
+      "record_group_key": "skill_data|skill_id=1130501",
+      "field_path": "name",
+      "jp": "ラビットソウル",
+      "source_sha256": "fa9316013fd25131b3fd548368b292e41a0a24b0c1c41caee1e83ab25a65e546",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1130501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アユミ（ワンダー）",
+        "unit_name_en": "Ayumi (Wonderland)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a896f9e014514f74afec9d0037debf87eb59a7db9a9b86726691b89bddcfbf8e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1130511",
+      "record_group_key": "skill_data|skill_id=1130511",
+      "field_path": "name",
+      "jp": "ラビットソウル+",
+      "source_sha256": "e581518af7cf2061be9940bf5432b85a4e62c3898132c9feeef7d6e4597e90ff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1130511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アユミ（ワンダー）",
+        "unit_name_en": "Ayumi (Wonderland)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

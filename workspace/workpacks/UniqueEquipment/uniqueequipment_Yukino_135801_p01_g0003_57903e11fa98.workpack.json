@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Yukino_135801_p01_g0003_57903e11fa98",
+  "generation_id": "g0003",
+  "binding_sha256": "57903e11fa98493841528bfb35e2f1c2cb45019cb61515400c1261b1cbcce376",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 135801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "200a14a57b58c70e13021fcb9125edd4aefb9a0b2619317fa829bf2e969cbdd0",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133581",
+      "record_group_key": "unique_equipment_data|equipment_id=133581",
+      "field_path": "equipment_name",
+      "jp": "久遠三味線・雪椿",
+      "source_sha256": "78e3be08fa19ebb165446bfe3dd8a940a4ed9700c88771c0347caa881a40878d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133581,
+        "unit_name_jp": "ユキノ",
+        "unit_name_en": "Yukino"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3cd6bba14b927cb4397a6ad92030c520338d8f8f0e905fbb4a3c0e9637404dd8",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133581",
+      "record_group_key": "unique_equipment_data|equipment_id=133581",
+      "field_path": "description",
+      "jp": "ユキノが生前の母から贈られた、\n特注の三味線。凍りつくような\n音色の底から、恋に生きる雪女の\n熱く滾った情念がほとばしる。",
+      "source_sha256": "68a88f20de6b2692a3b0d69bc9b45b37bd133195144c7c2e13d3480205973d3f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133581,
+        "equipment_name": "久遠三味線・雪椿",
+        "unit_name_jp": "ユキノ",
+        "unit_name_en": "Yukino"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

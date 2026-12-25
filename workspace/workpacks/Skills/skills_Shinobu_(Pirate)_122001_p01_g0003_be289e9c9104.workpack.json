@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shinobu_(Pirate)_122001_p01_g0003_be289e9c9104",
+  "generation_id": "g0003",
+  "binding_sha256": "be289e9c91043ebbb7d3e040e83216d7c69cdb48ee12b221e1294c8cdabd1b90",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 122001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "f5abea9f2c944be923fda0f96955b7e456ea40dbb1d001abe58ffd9a2cce0bf5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1220001",
+      "record_group_key": "skill_data|skill_id=1220001",
+      "field_path": "name",
+      "jp": "ソウルリベレーション",
+      "source_sha256": "d4973a061303904fca1b0ade5e54e5009b189709e672332feddb8c03ae14e05d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1220001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シノブ（パイレーツ）",
+        "unit_name_en": "Shinobu (Pirate)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6fa0c2e086c2f00b0f16907f7e1c7623113405b7a98f628b6cf87c1f2b7b7201",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1220001",
+      "record_group_key": "skill_data|skill_id=1220001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を大ダウンさせる。対象に【霊錨の刻印】付与中の場合、【霊錨の刻印】の数に応じて最大８個分までダメージを増加させ、【霊錨の刻印】を８個消費する。",
+      "source_sha256": "1c9ec91b19626d49a453bc9a6b0251b1088b7cdc287d3cd47b71d7785d7e8d23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1220001,
+        "name": "ソウルリベレーション",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（パイレーツ）",
+        "unit_name_en": "Shinobu (Pirate)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c437895a779af1f0a2b041d20a347590282e3374c64a4b2c6985c59d37287350",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1220002",
+      "record_group_key": "skill_data|skill_id=1220002",
+      "field_path": "name",
+      "jp": "ソウルバインド",
+      "source_sha256": "46b7c3bf89d6c70aab9c1e93276f71ebb98ff5851ec13e2e212f3bd0555c65cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1220002,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "シノブ（パイレーツ）",
+        "unit_name_en": "Shinobu (Pirate)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ca90ee0d9148d29704fb62c832336184023389efbbbfed68b5355c77f259b05b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1220002",
+      "record_group_key": "skill_data|skill_id=1220002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせ、【霊錨の刻印】を２個付与する。",
+      "source_sha256": "d56d00b542394588f782600a4716ceb00461965cd4307b8a8270fa196cc4dd4f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1220002,
+        "name": "ソウルバインド",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（パイレーツ）",
+        "unit_name_en": "Shinobu (Pirate)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c1e8dcd626ea996f17172e6836f781e888b9ff5a632ec245dd9e16057e686e1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1220003",
+      "record_group_key": "skill_data|skill_id=1220003",
+      "field_path": "name",
+      "jp": "ボイドスラッシュ",
+      "source_sha256": "53cac77fa9a4a74d87c68de900e564e4c0d73f29a50600cbea7478c076082322",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1220003,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "シノブ（パイレーツ）",
+        "unit_name_en": "Shinobu (Pirate)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8aa88739ad2072d2f186e5c43686547b251fe6e98ba7712e97eee1ec7c47200e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1220003",
+      "record_group_key": "skill_data|skill_id=1220003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分の物理攻撃力を小アップ、ＴＰを小回復する。対象に【霊錨の刻印】付与中の場合、【霊錨の刻印】の数に応じて最大３個分まで物理攻撃力のアップ量とＴＰの回復量を増加させ、【霊錨の刻印】を３個消費する。",
+      "source_sha256": "270eae54b5ffde7594447104f53a624d4b5a1d94336b9555b707e1586cb8e17c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1220003,
+        "name": "ボイドスラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（パイレーツ）",
+        "unit_name_en": "Shinobu (Pirate)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e99e1f0fc4e88402a5d2893e42744ced59066e159da69baeeddc549f7f77c4a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1220012",
+      "record_group_key": "skill_data|skill_id=1220012",
+      "field_path": "name",
+      "jp": "ソウルバインド+",
+      "source_sha256": "ac2b09868372a067a2ec81c4362c8f46af28c886a51d989e81e17fce847e3003",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1220012,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "シノブ（パイレーツ）",
+        "unit_name_en": "Shinobu (Pirate)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af43cfbe8201b60dfae53e4d4f167845c68b9b5a5938cd997e91eb22895b463b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1220012",
+      "record_group_key": "skill_data|skill_id=1220012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を中ダウンさせ、【霊錨の刻印】を２個付与する。自分の物理攻撃力を小アップ、物理クリティカルを中アップする。",
+      "source_sha256": "20eb4584a28434b4992e3ecc738d575b989bc85168791be5174a157a0e99d1fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1220012,
+        "name": "ソウルバインド+",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（パイレーツ）",
+        "unit_name_en": "Shinobu (Pirate)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd4a423fc100309df993556932b4c929ff67f9bc80974b008ef3e3049af26ada",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1220101",
+      "record_group_key": "skill_data|skill_id=1220101",
+      "field_path": "name",
+      "jp": "アストラルシール",
+      "source_sha256": "270b016139b54cf3a4db56e79a8ac172355469c5b75c51bb74eb144411d3a063",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1220101,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シノブ（パイレーツ）",
+        "unit_name_en": "Shinobu (Pirate)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5572f59d8b7e7d13afdd26a55f60750d91ba9ace0733f6114a394e88658bb3a3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1220101",
+      "record_group_key": "skill_data|skill_id=1220101",
+      "field_path": "description",
+      "jp": "自分の攻撃が敵に当たるたびに、敵に【霊錨の刻印】（上限15）を１個付与する状態になる。",
+      "source_sha256": "4b3e34ce05d9357b0334fcbf8332dc4d6fa3914c6d44c9af3205107a674653fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1220101,
+        "name": "アストラルシール",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（パイレーツ）",
+        "unit_name_en": "Shinobu (Pirate)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d1cddf57c026c1d7a0d6148e5b20df1bf2f042cd27e0b0ae031ffbca9282352",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1220501",
+      "record_group_key": "skill_data|skill_id=1220501",
+      "field_path": "name",
+      "jp": "海星の小夜歌",
+      "source_sha256": "77633841dd31d84c2aed34409e54fa4082dac4038d151dde9707b9e9ae82368e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1220501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シノブ（パイレーツ）",
+        "unit_name_en": "Shinobu (Pirate)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9dcb056167376814e5e7a9e5d8d26b78de5739023d3e8224c3be420d08bc4ac5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1220511",
+      "record_group_key": "skill_data|skill_id=1220511",
+      "field_path": "name",
+      "jp": "海星の小夜歌+",
+      "source_sha256": "c24a721556447d3a9b5e12916397f42252d53ec6cdb9851cf5e0df0b9b3b9382",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1220511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シノブ（パイレーツ）",
+        "unit_name_en": "Shinobu (Pirate)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

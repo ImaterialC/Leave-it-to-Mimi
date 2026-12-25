@@ -1,0 +1,352 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Character_p01_g0003_6e154a0338ac",
+  "generation_id": "g0003",
+  "binding_sha256": "6e154a0338ac88aa77c551d177f41a653c8894da4b3c26fa1b3d59c02ca74beb",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": null,
+  "owner_scope": "SHARED",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "1ad2d39a9798e46a8cbd1dfba71fcaed0d552701583728d6ec48bed8df69cc80",
+      "source_table": "unit_data",
+      "record_key": "unit_id=192801",
+      "record_group_key": "unit_data|unit_id=192801",
+      "field_path": "unit_name",
+      "jp": "ユニットロール",
+      "source_sha256": "036a5f8d2180fbe7b50699e2c59ef66808a41edf00764e082d9e8a74067d81db",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 192801,
+        "kana": "ゆにっとろーる",
+        "rarity": 1,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89cacde0d1a029ce33ed9286ea98c33491e82c2c617ed66a07f48ebb9879596a",
+      "source_table": "unit_data",
+      "record_key": "unit_id=193001",
+      "record_group_key": "unit_data|unit_id=193001",
+      "field_path": "unit_name",
+      "jp": "宝箱",
+      "source_sha256": "63a9d95616f935907ea0b1f67e2dd85abf7fc4aefdbe53d9d15c3bb045497cf6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 193001,
+        "kana": "たからばこ",
+        "rarity": 1,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e561688298929f15e6ac20f287d923af4fcaeca9d1c3c500551f65cb8e075a53",
+      "source_table": "unit_data",
+      "record_key": "unit_id=404201",
+      "record_group_key": "unit_data|unit_id=404201",
+      "field_path": "unit_name",
+      "jp": "精霊",
+      "source_sha256": "dfec94157f30cd20642cc4f784a979ce3cca5247234a954b29e87f37c0ae8596",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 404201,
+        "kana": "せいれい",
+        "rarity": 1,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b012a8a260a2ea3bd670698c97c16a6980851a7266148c7ca637f67d9ab252f0",
+      "source_table": "unit_data",
+      "record_key": "unit_id=407701",
+      "record_group_key": "unit_data|unit_id=407701",
+      "field_path": "unit_name",
+      "jp": "ぷちゴーレム",
+      "source_sha256": "a9e83d81a03174739a350c9ef00983c622d5369fda4f5c64c08f8adcd772a2e5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 407701,
+        "kana": "ぷちごーれむ",
+        "rarity": 1,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71447eb0de966d483698d09eff15d253f033d828e2c55d23ecc5e6a30051157c",
+      "source_table": "unit_data",
+      "record_key": "unit_id=408101",
+      "record_group_key": "unit_data|unit_id=408101",
+      "field_path": "unit_name",
+      "jp": "命のロウソク",
+      "source_sha256": "7069fd695f0642ffc4cb7c3d5243df907bbe5c65e457a501d5a04f9edfd7bdb5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 408101,
+        "kana": "いのちのろうそく",
+        "rarity": 1,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8cb927bda1da6c41815dd7052399323a43876d9322110caf48bc796b4a5e3f81",
+      "source_table": "unit_data",
+      "record_key": "unit_id=418101",
+      "record_group_key": "unit_data|unit_id=418101",
+      "field_path": "unit_name",
+      "jp": "ネフライトワイバーン",
+      "source_sha256": "86a1e33b41ff1c2d3a9003c37d95beb00f43e9f3ba9d7221788a7db1c9d6a1d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 418101,
+        "kana": "ねふらいとわいばーん",
+        "rarity": 3,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33dc54ce713d0cd163c6a832fa63ec3e1e2a573cf845cc0edb3ab93a329fd5f3",
+      "source_table": "unit_data",
+      "record_key": "unit_id=423301",
+      "record_group_key": "unit_data|unit_id=423301",
+      "field_path": "unit_name",
+      "jp": "アカ",
+      "source_sha256": "7b070a29838625aa3c65af7a7725a330c674e1614dd1f9b192d25f9ab2ee2fbd",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 423301,
+        "kana": "あか",
+        "rarity": 3,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8a14108080e4061c9703e64d295c4d177bc23e83f3ae6510ef4702b597262fb",
+      "source_table": "unit_data",
+      "record_key": "unit_id=423302",
+      "record_group_key": "unit_data|unit_id=423302",
+      "field_path": "unit_name",
+      "jp": "アオ",
+      "source_sha256": "7c80a1a00f4f7346226045e764e63ba81e01eba1d61659b8ff10b8a66e24ef4e",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 423302,
+        "kana": "あお",
+        "rarity": 3,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9cec6937a741a3db2ebfe698cbeb82ef83a2b60d8d73a4393710421fabd84948",
+      "source_table": "unit_data",
+      "record_key": "unit_id=426201",
+      "record_group_key": "unit_data|unit_id=426201",
+      "field_path": "unit_name",
+      "jp": "眷属",
+      "source_sha256": "f6496b87cb7e1e95f21f2eb9288c8a28e0283547f30c0de07b301e55aeb12089",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 426201,
+        "kana": "けんぞく",
+        "rarity": 3,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62762b4a512667ab51939d9981ebfb5bb556a6642d657975488a65395317c981",
+      "source_table": "unit_data",
+      "record_key": "unit_id=430101",
+      "record_group_key": "unit_data|unit_id=430101",
+      "field_path": "unit_name",
+      "jp": "スパイクブラザーズ",
+      "source_sha256": "54e800b63f1b15057968625cab83ceec34b62a0de8e15d268c7660e29df05eea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 430101,
+        "kana": "すぱいくぶらざーず",
+        "rarity": 3,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3e82762cf34033220121b57bc3f6286200d3c98f10b7c560b0367971866437ea",
+      "source_table": "unit_data",
+      "record_key": "unit_id=431901",
+      "record_group_key": "unit_data|unit_id=431901",
+      "field_path": "unit_name",
+      "jp": "氷の壁",
+      "source_sha256": "fc9ca2ab226267ffd844d88a783032b68c4b83c25c96d2fa859b6e15770f6b0a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 431901,
+        "kana": "こおりのかべ",
+        "rarity": 1,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66c4d50ba53b19735487f03e5c4381d842e36901131fe07144c6bd09fb1bec05",
+      "source_table": "unit_data",
+      "record_key": "unit_id=433801",
+      "record_group_key": "unit_data|unit_id=433801",
+      "field_path": "unit_name",
+      "jp": "グレゴール",
+      "source_sha256": "bff5451be3d48dea7b4939257fb68256d14f5d1ff707646e970daa0f45657770",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 433801,
+        "kana": "ぐれごーる",
+        "rarity": 3,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89673275a623d8b0339cb71cca594a209cf52f94c5f4f374e1314e8fceb058aa",
+      "source_table": "unit_data",
+      "record_key": "unit_id=439201",
+      "record_group_key": "unit_data|unit_id=439201",
+      "field_path": "unit_name",
+      "jp": "ボコ",
+      "source_sha256": "8fc26d97aa5aa7772d12803be7947a78528e323b6b8b299cc104f11b70025279",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 439201,
+        "kana": "ぼこ",
+        "rarity": 3,
+        "guild_id": 0
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb339bae1c8d080399a38d96439285e343c4456b69737307eb04808c1fa1b928",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=928801",
+      "record_group_key": "unit_profile|unit_id=928801",
+      "field_path": "unit_name",
+      "jp": "レイ（アストラル）",
+      "source_sha256": "ce166c86189eb1db17b4dea3947c2111d2fcc671c429e8ed785171a902c22022",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 928801,
+        "guild": "トゥインクルウィッシュ",
+        "race": "魔族",
+        "sibling_en": {
+          "guild": "Twinkle Wish",
+          "favorite": "reading, riding horses, tea",
+          "catch_copy": "A cool-headed swordswoman who faces everything head-on",
+          "voice": "Saori Hayami",
+          "self_text": "I'd like to think we met each other for a reason.\nLet's work together to reach the top of this tower. I'm counting on you."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f3d4f043977c03cf393b40882afb926381334d55f1dcb84e3253971b26c97af",
+      "source_table": "unit_profile",
+      "record_key": "unit_id=928801",
+      "record_group_key": "unit_profile|unit_id=928801",
+      "field_path": "race",
+      "jp": "魔族",
+      "source_sha256": "71e090dd699872ec0b4cf84825dbb25c1212e711f7f201ef6f2c5878d0dc7de7",
+      "linked_entry_count": 53,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 928801,
+        "unit_name": "レイ（アストラル）",
+        "sibling_en": {
+          "guild": "Twinkle Wish",
+          "favorite": "reading, riding horses, tea",
+          "catch_copy": "A cool-headed swordswoman who faces everything head-on",
+          "voice": "Saori Hayami",
+          "self_text": "I'd like to think we met each other for a reason.\nLet's work together to reach the top of this tower. I'm counting on you."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

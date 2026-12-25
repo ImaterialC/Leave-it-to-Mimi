@@ -1,0 +1,240 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Christina_(Wild)_123801_p01_g0003_24de535a3b9a",
+  "generation_id": "g0003",
+  "binding_sha256": "24de535a3b9a48d39823c944b39ebf4209cfba34354e0d4d86516f095be6e9e2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 123801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "f4c9732f31c726289df435f0ff1022fbf37a2b932ab754909d559f3c372584d5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1238001",
+      "record_group_key": "skill_data|skill_id=1238001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理大ダメージを与える。この攻撃は必ず命中し、１ヒットは必ずクリティカルする。",
+      "source_sha256": "40e597422f27c075d02e7a3dad2d1554bfb7dbaa9182196a76f6d229ed25f66f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1238001,
+        "name": "ブルートゥスアヴァロン",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリスティーナ（ワイルド）",
+        "unit_name_en": "Christina (Wild)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45a54adda8fae9ac2a0d734f72ab93f5ac3d6116a1d4d66f4436f26c0269bfca",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1238002",
+      "record_group_key": "skill_data|skill_id=1238002",
+      "field_path": "name",
+      "jp": "ラピッドラビット",
+      "source_sha256": "c7253039563216a6589bd8a32bd792b21958339f9057ac7119993dbd3555d41f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1238002,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "クリスティーナ（ワイルド）",
+        "unit_name_en": "Christina (Wild)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ffeeac7665bbea0a28d4fe8c68d237c7833a72e07b71f6ef4e760a8bfb3daff2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1238002",
+      "record_group_key": "skill_data|skill_id=1238002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、大きく吹き飛ばす。自分を中心とした範囲内の敵に物理大ダメージを与える。この攻撃は必ずクリティカルする。",
+      "source_sha256": "fae2c2ca6d50c671c45a0b6cc174493306312e781fe78d5acd7e7bb877ef9432",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1238002,
+        "name": "ラピッドラビット",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリスティーナ（ワイルド）",
+        "unit_name_en": "Christina (Wild)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed065bbcc44ff2fe5c8d2b697ef81a27d099f8e1281cdaff18f8103a2d5544ad",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1238003",
+      "record_group_key": "skill_data|skill_id=1238003",
+      "field_path": "description",
+      "jp": "自分を一定時間物理回避状態にし、物理攻撃力を大アップする。",
+      "source_sha256": "8158d8750226aebb41b9b5f707e3e063b374fb2987e47e7438ffdfb1137dd7b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1238003,
+        "name": "エレベーション",
+        "skill_type": 0,
+        "skill_cast_time": 0.46,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリスティーナ（ワイルド）",
+        "unit_name_en": "Christina (Wild)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83a81cecff47da496d027587b5b0ba4fbd50bd13d7870b466b5febca6c0e89c6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1238012",
+      "record_group_key": "skill_data|skill_id=1238012",
+      "field_path": "name",
+      "jp": "ラピッドラビット+",
+      "source_sha256": "6bbf06507eb596f255e916aaab6fb695069ae1ab9351509d49557a2cbf995903",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1238012,
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "unit_name_jp": "クリスティーナ（ワイルド）",
+        "unit_name_en": "Christina (Wild)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a1b9b2c970c0d2d2d28baa08884d6aa767bb860cf823fead5cb574316bb4fb1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1238012",
+      "record_group_key": "skill_data|skill_id=1238012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、大きく吹き飛ばす。自分を中心とした範囲内の敵に物理大ダメージを与える。この攻撃は必ず命中し、クリティカルする。自分のＴＰを小回復する。",
+      "source_sha256": "bd65f8aa6ebf687c570d13b9897214db4583daf7a3ba86d218800daa03592598",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1238012,
+        "name": "ラピッドラビット+",
+        "skill_type": 0,
+        "skill_cast_time": 0.525,
+        "skill_area_width": 0,
+        "unit_name_jp": "クリスティーナ（ワイルド）",
+        "unit_name_en": "Christina (Wild)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af4a8ff215dab0db3c82cff0ccd2db0f18d509904b80fa40e82d4e44b9d852d1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1238501",
+      "record_group_key": "skill_data|skill_id=1238501",
+      "field_path": "name",
+      "jp": "グリーディカオス",
+      "source_sha256": "c75f9c800c4ce23e02c52fda435c9b77112f96dd45960d10247758018d913019",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1238501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリスティーナ（ワイルド）",
+        "unit_name_en": "Christina (Wild)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b7d9fb0bf2e6f20b824329affcbc5ccc6eb6e4f6d512cd78a22362c483f840a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1238511",
+      "record_group_key": "skill_data|skill_id=1238511",
+      "field_path": "name",
+      "jp": "グリーディカオス+",
+      "source_sha256": "6e3def64f1fabfee2e11d3f452aa9d106b6a6fab5ae48bcf05aa4619e4f371d4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1238511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "クリスティーナ（ワイルド）",
+        "unit_name_en": "Christina (Wild)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

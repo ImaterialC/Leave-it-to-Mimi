@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Homare_(Summer)_131801_p01_g0003_98805f9a3457",
+  "generation_id": "g0003",
+  "binding_sha256": "98805f9a3457e56915953a44c137518ebdfc583cab616c7a9d436ea68276c055",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 131801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "983281bed7203f1af949e07a2f1ba1f3a742fb6056f5c44c999dee7f474fab80",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1318001",
+      "record_group_key": "skill_data|skill_id=1318001",
+      "field_path": "name",
+      "jp": "ドラゴンズコール",
+      "source_sha256": "6c89b4529a4dae3d7020afed31fdc70e11898a43d9091edeff9dd8e629c1cb5e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1318001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ホマレ（サマー）",
+        "unit_name_en": "Homare (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc806779ffbf32747368288817670bba5de9af2047707c078e0c69bdde33be8f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1318001",
+      "record_group_key": "skill_data|skill_id=1318001",
+      "field_path": "description",
+      "jp": "最も魔法防御力が低い敵に魔法大ダメージを与え、魔法防御力を中ダウン、受けるクリティカルダメージを小アップさせる。対象の【日食】が25個以上の場合、さらに追加でその敵を中心とした範囲内の敵に魔法大ダメージを与える。最も魔法防御力が低い敵の【日食】の数に応じて、ダメージが増加する。",
+      "source_sha256": "ddcefa3ee58b386a397af65dcccd5ee5cb7b18b74106fcfe137249437b3db875",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1318001,
+        "name": "ドラゴンズコール",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホマレ（サマー）",
+        "unit_name_en": "Homare (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98a04f0bb0491f7a810d36c14b50f165d4cb7a88137933d355737df7ef75948a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1318002",
+      "record_group_key": "skill_data|skill_id=1318002",
+      "field_path": "name",
+      "jp": "アクアスプラッシュ",
+      "source_sha256": "aaed5a024435596f88233436d9df75571e0c243af23416c84ea9e3b393d05eef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1318002,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "ホマレ（サマー）",
+        "unit_name_en": "Homare (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51cb52c279939c2f94a1f5ec38ecd51fb328f89c8ade8bf62abeccca58612fd2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1318002",
+      "record_group_key": "skill_data|skill_id=1318002",
+      "field_path": "description",
+      "jp": "最も魔法防御力が低い敵に魔法大ダメージを与え、魔法防御力を小ダウンさせる。対象の【日食】が25個以上の場合、さらに追加でその敵を中心とした範囲内の敵に魔法中ダメージを与え、自分の魔法攻撃力を大アップ、ＴＰを小回復する。最も魔法防御力が低い敵の【日食】の数に応じて、ダメージが増加する。",
+      "source_sha256": "06b20c10cb79e69b39a1d80498d5f29f30a21f951f9e7e50679c1af9107c0577",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1318002,
+        "name": "アクアスプラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホマレ（サマー）",
+        "unit_name_en": "Homare (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60ce32dfa3b23b600a599040e508576ffa17eb0d9a21fcfad084891c959bf024",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1318003",
+      "record_group_key": "skill_data|skill_id=1318003",
+      "field_path": "name",
+      "jp": "サマーサンダーボルト",
+      "source_sha256": "0164ec3c0f408103dd985f589da4d52d570bacd1eec78163efa19855644966ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1318003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ホマレ（サマー）",
+        "unit_name_en": "Homare (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac8a4174fc0cbff6e9c6bd6cdcb8ec05babf6baddb09dc7faa88d8c87e9394bf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1318003",
+      "record_group_key": "skill_data|skill_id=1318003",
+      "field_path": "description",
+      "jp": "敵全体の魔法攻撃力を大ダウン、魔法防御力を小ダウンさせる。自分のＴＰを中回復する。最も魔法防御力が低い敵の【日食】が25個以上の場合、さらに追加で敵全体の受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "b19d0af53c598cdbeba14f396913e795197e7eb084842667bc8cfb6c8213b367",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1318003,
+        "name": "サマーサンダーボルト",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホマレ（サマー）",
+        "unit_name_en": "Homare (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fcf38646f93bf6f9d31f1997a975da6895f1ce0de789edf43d2ba34828b5959c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1318012",
+      "record_group_key": "skill_data|skill_id=1318012",
+      "field_path": "name",
+      "jp": "アクアスプラッシュ+",
+      "source_sha256": "bab87a20db8a82ff02b15135ccd42c048935a95cebd333664c4c02e3e1037095",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1318012,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "ホマレ（サマー）",
+        "unit_name_en": "Homare (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7c68666df3ab903771f1a05f58464476ffb4c91dbbbf9609f7212746400131b4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1318012",
+      "record_group_key": "skill_data|skill_id=1318012",
+      "field_path": "description",
+      "jp": "最も魔法防御力が低い敵に魔法大ダメージを与え、魔法防御力を小ダウンさせる。対象の【日食】が25個以上の場合、さらに追加でその敵を中心とした範囲内の敵に魔法大ダメージを与え、自分の魔法攻撃力を大アップ、ＴＰを小回復する。最も魔法防御力が低い敵の【日食】の数に応じて、ダメージが増加する。",
+      "source_sha256": "11b2fb463e890260c5cdcee5a3f8e32bf107c0f7b5d9c4e40da8a18a8b884ac4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1318012,
+        "name": "アクアスプラッシュ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホマレ（サマー）",
+        "unit_name_en": "Homare (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3f8f79b06c20c41f007958809af85da3d557fb719c03e920085d349599610fbc",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1318101",
+      "record_group_key": "skill_data|skill_id=1318101",
+      "field_path": "name",
+      "jp": "ダウンバースト",
+      "source_sha256": "6f411b8bbec938a2df74da6b7cf27731a0c733cef4669d7ad55cb9cde6df0a6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1318101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ホマレ（サマー）",
+        "unit_name_en": "Homare (Summer)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f4aa7b24409a6ebccf1c271c1d00101cd72d6fea008daf08d92feda6cd2da02a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1318101",
+      "record_group_key": "skill_data|skill_id=1318101",
+      "field_path": "description",
+      "jp": "敵がステータスダウンを受けるたびに、その敵に【日食】（上限50）が１個付与される状態にする。敵全体の魔法防御力を小ダウンさせる。",
+      "source_sha256": "5ae289dffeec15e65f1bd410553cdd05728d2f46e8bee4612fc91ddcc2aa6c0e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1318101,
+        "name": "ダウンバースト",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ホマレ（サマー）",
+        "unit_name_en": "Homare (Summer)",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e31ec3c9c11488c3ea543039ad804a76093358a7efd51ad37cf5017d437abad",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1318501",
+      "record_group_key": "skill_data|skill_id=1318501",
+      "field_path": "name",
+      "jp": "ホットサマーゲイズ",
+      "source_sha256": "4595f1013d15e12f4049306b2162a1bfe72989386da9495008876f0a3df0dd71",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1318501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ホマレ（サマー）",
+        "unit_name_en": "Homare (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31f01c3a5b1b8124122e1345b1bb902330f27b14acaaaa6baecaa1333dfa4527",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1318511",
+      "record_group_key": "skill_data|skill_id=1318511",
+      "field_path": "name",
+      "jp": "ホットサマーゲイズ+",
+      "source_sha256": "da59f943c9b46f4f9582cea37958ebd7e4c0676aea81a6c1cb94995502d2b646",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1318511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ホマレ（サマー）",
+        "unit_name_en": "Homare (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

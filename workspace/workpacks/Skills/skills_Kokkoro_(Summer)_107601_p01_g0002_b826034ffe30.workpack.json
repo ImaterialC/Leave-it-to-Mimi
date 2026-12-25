@@ -1,0 +1,221 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kokkoro_(Summer)_107601_p01_g0002_b826034ffe30",
+  "generation_id": "g0002",
+  "binding_sha256": "b826034ffe30b426160458f1bed7df172a3d453de22562d3d54a840221cf1785",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 107601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "74e01109f829a4bd6fbb73abfb0757e6ce2b7041f61245dfc47e5f98bada7f45",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1076001",
+      "record_group_key": "skill_data|skill_id=1076001",
+      "field_path": "description",
+      "jp": "最もＨＰの割合が低い味方のＨＰを特大回復させる。",
+      "source_sha256": "d6d2120ffe29d1c73d40e67183c7a726e7e637b190760f0a52e0e997dabde825",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1076001,
+        "name": "オーシャンヒール",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（サマー）",
+        "unit_name_en": "Kokkoro (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Ocean's Healing"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ace4a95b0ca71233d14de610a90749eee33bdab617137172c1e516169714a0a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1076003",
+      "record_group_key": "skill_data|skill_id=1076003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を中アップさせる。",
+      "source_sha256": "e59ca5f435f280ac340364fb14b8e9f2eff3a78ed202ad85c1ae37a2f32e927f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1076003,
+        "name": "ネーブルサポート",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（サマー）",
+        "unit_name_en": "Kokkoro (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Naval Support"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "255e92cb15b110f34de19a66906154acab58110a2bb6aabcf5232d0092d17277",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1076011",
+      "record_group_key": "skill_data|skill_id=1076011",
+      "field_path": "name",
+      "jp": "オーシャンサンクチュアリ",
+      "source_sha256": "6b902fd9b62e84d273b8bbf4f5fef50507e41c0bae293be0630fa8ff63c0e11a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1076011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "コッコロ（サマー）",
+        "unit_name_en": "Kokkoro (Summer)",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3fe7cce26a7ae6947117ee4a990e088d4104483493f697ca859abdfc85bc60ac",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1076011",
+      "record_group_key": "skill_data|skill_id=1076011",
+      "field_path": "description",
+      "jp": "最もＨＰの割合が低い味方のＨＰを特大回復させる。味方全体のＨＰを中回復、物理攻撃力を特大アップ、ＴＰ上昇を小アップ、物理クリティカルダメージを中アップさせる。敵全体の物理防御力を小ダウンさせる。",
+      "source_sha256": "39d7158f45de7188c1929d1bad99d58d5f2e0cb969e5750aeb6fb8bfd0e016d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1076011,
+        "name": "オーシャンサンクチュアリ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（サマー）",
+        "unit_name_en": "Kokkoro (Summer)",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63d32ad59cdf6a85f4cf7f73fed14ff96750e80ccfe32164f629350bf6c51e1e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1076012",
+      "record_group_key": "skill_data|skill_id=1076012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理小ダメージを与え、物理防御力を大ダウンさせる。",
+      "source_sha256": "cd1874c1bfc1d91b568472b9e59276a4caddf784b002395ea6b585f29d813c67",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1076012,
+        "name": "ネレイドスピア+",
+        "skill_type": 1,
+        "skill_cast_time": 0.69,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（サマー）",
+        "unit_name_en": "Kokkoro (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Nereid Spear+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "766701a7de161c0ee3e38a56a1752409a4d42635cf6dfea57fc72aa51ef7be1a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1076013",
+      "record_group_key": "skill_data|skill_id=1076013",
+      "field_path": "name",
+      "jp": "ネーブルサポート+",
+      "source_sha256": "02a11e317bff37d071ab9c021581a687768bc6d18d8f2c1fe2ff3ab0b9888ca2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1076013,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "コッコロ（サマー）",
+        "unit_name_en": "Kokkoro (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Naval Support"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5dc3b705687bbe02523221adce572632f7a01d8c3f736d3ef7ad2349dea27a7c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1076013",
+      "record_group_key": "skill_data|skill_id=1076013",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップ、物理・魔法防御力を中アップ、物理クリティカルダメージを小アップ、ＨＰを中回復させ、継続ＨＰ回復状態を付与し、物理/魔法無効バリアを展開する。初回発動時、行動パターンが変化する。",
+      "source_sha256": "28e0fcafe1121de79c371d104d8f1bf322b7c80732df1145ae99ee02512a12ee",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1076013,
+        "name": "ネーブルサポート+",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "コッコロ（サマー）",
+        "unit_name_en": "Kokkoro (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

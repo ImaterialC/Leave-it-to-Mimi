@@ -1,0 +1,221 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Emilia_109901_p01_g0002_09dd254169b2",
+  "generation_id": "g0002",
+  "binding_sha256": "09dd254169b2466ef92fb6f8cb9d1a8fcc278ca91869d3b409cbac0b490c07d3",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 109901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "da9956de17ec217b2570f0fb7cf78a3388bbb430d4b773e813cccdfc26a15c11",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1099001",
+      "record_group_key": "skill_data|skill_id=1099001",
+      "field_path": "description",
+      "jp": "最もＨＰが低い味方のＨＰを特大回復させ、味方全体の物理・魔法防御力を中アップさせる。",
+      "source_sha256": "00cb87a417955bc8d6aaca244b257ee43d85c654a677d3240d24a053379872dd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1099001,
+        "name": "約束の花園",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "エミリア",
+        "unit_name_en": "Emilia",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Promised Field"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6fe3d37fe6e9b0cc090599c7780f0e3137c9bb83c12ca4bbad5b0c2e1e47043",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1099002",
+      "record_group_key": "skill_data|skill_id=1099002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与え、自分の魔法攻撃力を中アップする。",
+      "source_sha256": "b20fac077b56817336342ac23808f68fa25c06b8f286841066ae20fb9da55741",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1099002,
+        "name": "お願い、パック！",
+        "skill_type": 0,
+        "skill_cast_time": 1.77,
+        "skill_area_width": 0,
+        "unit_name_jp": "エミリア",
+        "unit_name_en": "Emilia",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Help Me Out, Puck!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ebc7d1a725f88e968a3f075e35391a816cf70b3307258ad348722cfe7e02d46",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1099003",
+      "record_group_key": "skill_data|skill_id=1099003",
+      "field_path": "description",
+      "jp": "前方範囲内のランダムな敵に、魔法小ダメージを与える。これを４回行う。",
+      "source_sha256": "2e24d723cc3dce2a1ef26c787d6f0bfdf84080965be34c17b50281385bb6efef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1099003,
+        "name": "氷の飛礫",
+        "skill_type": 1,
+        "skill_cast_time": 0.75,
+        "skill_area_width": 0,
+        "unit_name_jp": "エミリア",
+        "unit_name_en": "Emilia",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Ice Needles"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2dec1724210e74d057499e2096ca780b3c15f36bd66e6b34f1464ad3e6f813f4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1099011",
+      "record_group_key": "skill_data|skill_id=1099011",
+      "field_path": "name",
+      "jp": "祝福の花園",
+      "source_sha256": "d883ab3eeefc143cff294d5ee27df0ae13ca6542a24e679624d32361ac773f46",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1099011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "エミリア",
+        "unit_name_en": "Emilia",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "90761c735c629f6a1daa6068d9ac7c147517a032496f120942932a1d0fc68d79",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1099011",
+      "record_group_key": "skill_data|skill_id=1099011",
+      "field_path": "description",
+      "jp": "最もＨＰが低い味方のＨＰを特大回復させ、味方全体の魔法攻撃力を特大アップ、物理・魔法防御力を大アップさせ、継続ＨＰ回復状態を付与し、物理/魔法無効バリアを展開する。初回発動時、自分に【情熱の花束】を付与し、行動パターンが変化し、通常攻撃が強化通常攻撃になる。",
+      "source_sha256": "3038d33c06d003a2bb4062726f011faaf9f9a40dd92b74505fddc20ae7c45316",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1099011,
+        "name": "祝福の花園",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "エミリア",
+        "unit_name_en": "Emilia",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29b78aa3a2abcf58e6572afaab6a208d763d237ec18cad3ed9a58c6e390da2c8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1099012",
+      "record_group_key": "skill_data|skill_id=1099012",
+      "field_path": "name",
+      "jp": "お願い、パック！+",
+      "source_sha256": "a74cc600c5dd1d98a572ec050ca4c165d1534f70b828f852005bad19e56131f7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1099012,
+        "skill_type": 0,
+        "skill_cast_time": 0.77,
+        "unit_name_jp": "エミリア",
+        "unit_name_en": "Emilia",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Help Me Out, Puck!"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55eb023b312b41edcd965c1e8927f1a7ca2a45bc6fd7a24c36576ea8aba3aacd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1099012",
+      "record_group_key": "skill_data|skill_id=1099012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、自分の魔法攻撃力を特大アップする。",
+      "source_sha256": "effdd1a0d46152b3726f1cf90bf30c5377c76394df1186f7049348007cfd8acd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1099012,
+        "name": "お願い、パック！+",
+        "skill_type": 0,
+        "skill_cast_time": 0.77,
+        "skill_area_width": 0,
+        "unit_name_jp": "エミリア",
+        "unit_name_en": "Emilia",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

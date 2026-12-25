@@ -1,0 +1,222 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rin_(Deremas)_112501_p01_g0002_569f941b8a4f",
+  "generation_id": "g0002",
+  "binding_sha256": "569f941b8a4fa5c1d991fbed53e4e594b9ce53b8a06b7acb43e043f2fca0654f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 112501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "1943567b60aa97b2a68af572a1b732c31ff2cc74ae5fbbf94f33d84f8781d81f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1125001",
+      "record_group_key": "skill_data|skill_id=1125001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、物理・魔法防御力を小ダウンさせ、凍結させる。自分のＨＰを小回復し、物理/魔法吸収バリアを展開する。",
+      "source_sha256": "59c26d3f842cdf2c352075d47b92d6c9373ddad344bdb4be2b4916affbae2422",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1125001,
+        "name": "アイオライト・ブルー",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "リン（デレマス）",
+        "unit_name_en": "Rin (Deremas)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Iolite Blue"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "736ba7163a8e5f67f32be9f73260c4193f049928ebe32264ba99908a0c6982d4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1125002",
+      "record_group_key": "skill_data|skill_id=1125002",
+      "field_path": "description",
+      "jp": "【挑発】前方範囲内の敵に物理中ダメージを与え、物理・魔法防御力を小ダウンさせ、敵全体を挑発する。",
+      "source_sha256": "96e0fdc523dfe62c8f75df63a6df0631febabee82dd6d6d796b960e9a589b210",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1125002,
+        "name": "ラズール・レオ",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "リン（デレマス）",
+        "unit_name_en": "Rin (Deremas)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Lazuli Leo"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db1cf1b0acab399cf6624bd416d7ae8a4f295574f05570fa16f658485c357e49",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1125003",
+      "record_group_key": "skill_data|skill_id=1125003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵を束縛し、物理中ダメージを与え、自分のＴＰを小回復する。",
+      "source_sha256": "bf8b0ca3885126d0cd03e4042ccd25a37d2a07b1b2efa9b89f975a2469c4aab2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1125003,
+        "name": "アウィン・ジャッジメント",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "リン（デレマス）",
+        "unit_name_en": "Rin (Deremas)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Hauyne Judgement"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "324dddd1da51f6e53da22177feb74ead4ffd645c6abd4c9f13d3ab8e7c676309",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1125012",
+      "record_group_key": "skill_data|skill_id=1125012",
+      "field_path": "name",
+      "jp": "ラズール・レオ+",
+      "source_sha256": "bf2aef23c61a16d485e69f4910d6b6bc9f6c1832296a365fe9d3c61e98dea8f6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1125012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "リン（デレマス）",
+        "unit_name_en": "Rin (Deremas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Lazuli Leo"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "496eda1fa31cdb99a54e53081ea94a145a7da52d6341f74c666c30bc1e5173b3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1125012",
+      "record_group_key": "skill_data|skill_id=1125012",
+      "field_path": "description",
+      "jp": "【挑発】前方範囲内の敵に物理大ダメージを与え、物理・魔法攻撃力を大ダウン、物理・魔法防御力を小ダウンさせる。敵全体を挑発し、自分の物理・魔法防御力を中アップする。",
+      "source_sha256": "3d4b404fb6f70b298aca7896cccbacda6a3c89497acace0c87ed154a9cce43c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1125012,
+        "name": "ラズール・レオ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "リン（デレマス）",
+        "unit_name_en": "Rin (Deremas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9f5237e02e855cab9cda2316e4e17dbba2412000c852292169189b76590990f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1125013",
+      "record_group_key": "skill_data|skill_id=1125013",
+      "field_path": "name",
+      "jp": "アウィン・ジャッジメント+",
+      "source_sha256": "6fa9cda964c13ed4fb79a51964d2d1ece68decbaf3d8bc8a6d33df3b5bdf8f54",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1125013,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "リン（デレマス）",
+        "unit_name_en": "Rin (Deremas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Hauyne Judgement"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b47e11c157a3ab0cfe55cc2c60275436ea5fae07ab68b7652257f38fa8503c9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1125013",
+      "record_group_key": "skill_data|skill_id=1125013",
+      "field_path": "description",
+      "jp": "前方範囲内の敵を束縛し、物理中ダメージを与え、自分のＴＰを小回復する。目の前の敵１キャラが蒼の鎖状態でない場合、さらに蒼の鎖状態にし、そうでない場合、受けるクリティカルダメージを小アップさせる。蒼の鎖状態は、その敵の弱体効果の種類の数に応じて被ダメージを最大24％まで増加させる。",
+      "source_sha256": "0a3641c63b3e3090def8d5c71f60ca1f01ab9b658b82a95dbe8888bfb55eddc4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1125013,
+        "name": "アウィン・ジャッジメント+",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "リン（デレマス）",
+        "unit_name_en": "Rin (Deremas)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

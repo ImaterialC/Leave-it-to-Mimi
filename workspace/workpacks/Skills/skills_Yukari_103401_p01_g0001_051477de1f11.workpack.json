@@ -1,0 +1,259 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Yukari_103401_p01_g0001_051477de1f11",
+  "generation_id": "g0001",
+  "binding_sha256": "051477de1f119b027f41740c2b69cd3850a0397e6bfaf8a6afa4715f7f115292",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 103401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "8464b3eb8e3f868c9264b6d7260309250c848b4639b0f35e8e4e9c009edb55b6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1034001",
+      "record_group_key": "skill_data|skill_id=1034001",
+      "field_path": "description",
+      "jp": "味方全体に魔法無効バリアを展開する。",
+      "source_sha256": "027490d1504d80e44af29a4bf7e247e81c94ce91675bf4ed6277ca8c874ca373",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1034001,
+        "name": "セブンベールズ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ",
+        "unit_name_en": "Yukari",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Seven Veils"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b603e205f8ad5883a03a93518a53af13da8a5359a3a1c38465da286db3f26e63",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1034002",
+      "record_group_key": "skill_data|skill_id=1034002",
+      "field_path": "description",
+      "jp": "最もＨＰの割合が低い味方のＨＰを中回復させる。【乾杯！】する。【乾杯！】は最大１回まで行う。",
+      "source_sha256": "35a4f741a37f426aff79423d910bd4816377df79b70a200089b687d5b1960570",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1034002,
+        "name": "アクアヴィット",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ",
+        "unit_name_en": "Yukari",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Aqua Vitae"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2ba7b46ed899587fb21d97ce4cea6f46c15901341d751489eaadf21c6119c46",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1034003",
+      "record_group_key": "skill_data|skill_id=1034003",
+      "field_path": "description",
+      "jp": "味方全体の物理・魔法攻撃力を特大アップさせ、最もＴＰが低い味方のＴＰを特大回復させる。【乾杯！】した回数と同じ人数、自分を中心とした範囲内の味方のＴＰを大回復させる。",
+      "source_sha256": "5645b54c9e12d95fde17caf762ced23ed67bbf4c7621968df926c17da68ee6cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1034003,
+        "name": "ムーンライト",
+        "skill_type": 1,
+        "skill_cast_time": 1.13,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ",
+        "unit_name_en": "Yukari",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Moonlight"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "056b63e5b996cd928e92fde1a364bb825ec2885c7d7c1facf9a17eb6f301f237",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1034011",
+      "record_group_key": "skill_data|skill_id=1034011",
+      "field_path": "description",
+      "jp": "味方全体に魔法無効バリアを展開し、物理・魔法攻撃力と魔法防御力を大アップさせ、ＨＰを小回復させる。【乾杯！】した回数に応じて、効果量が増加する。",
+      "source_sha256": "a5057e1f2c647183a8cd50a81124b8190f311a32af44c252d7f38551331b1394",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1034011,
+        "name": "セブンスヘブン",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ",
+        "unit_name_en": "Yukari",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "name": "Seventh Heaven"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "52e880df1ed8a886caa7937198691932784f4afeca4d5dfeb1382bc18f12ddc2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1034012",
+      "record_group_key": "skill_data|skill_id=1034012",
+      "field_path": "description",
+      "jp": "最もＨＰの割合が低い味方のＨＰを大回復、魔法防御力を中アップさせ、継続ＨＰ回復状態を付与する。【乾杯！】する。【乾杯！】は最大２回まで行う。",
+      "source_sha256": "28d9ec80414a27b75ea8116d9c36b8764165d669c204a5508aedcfa790b647bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1034012,
+        "name": "アクアヴィット+",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ",
+        "unit_name_en": "Yukari",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Aqua Vitae+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b5e43ec049d4530f12e1d37d2eb7c7ac6de2e4af11192864187ba6b17f91866",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1034022",
+      "record_group_key": "skill_data|skill_id=1034022",
+      "field_path": "name",
+      "jp": "アクアヴィット++",
+      "source_sha256": "d19233e24f11bae395d613c56a5edf042f35bf5331ebd873a0ce5bb45eb9f10a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1034022,
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "unit_name_jp": "ユカリ",
+        "unit_name_en": "Yukari",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Aqua Vitae+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9620d26748ba16dcdc36a6176863ecc7cb0cb4385a6921a988270fb80beacb10",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1034022",
+      "record_group_key": "skill_data|skill_id=1034022",
+      "field_path": "description",
+      "jp": "最もＨＰの割合が低い味方のＨＰを大回復、魔法防御力を中アップさせ、継続ＨＰ回復状態を付与する。【乾杯！】する。【乾杯！】は最大５回まで行う。",
+      "source_sha256": "33e9d5c0341b6254605507336de60530db4884c0f459cea63f4ec3db33c70488",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1034022,
+        "name": "アクアヴィット++",
+        "skill_type": 1,
+        "skill_cast_time": 1.4,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ",
+        "unit_name_en": "Yukari",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4832f398c6d647fe7297d17c3652f5b0e49aa5d34c0708ce683a0e17e64ab9bf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1034511",
+      "record_group_key": "skill_data|skill_id=1034511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の魔法防御力を中アップ、物理攻撃力を小アップする。",
+      "source_sha256": "a1740d4051bcf204ec59c42959f1036bb20b7b7851a9fef8928d17946f08dfaf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1034511,
+        "name": "プレリュードフィズ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ユカリ",
+        "unit_name_en": "Yukari",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Liquid Courage+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

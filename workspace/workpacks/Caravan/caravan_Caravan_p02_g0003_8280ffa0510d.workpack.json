@@ -1,0 +1,1007 @@
+{
+  "schema_version": 4,
+  "workpack_id": "caravan_Caravan_p02_g0003_8280ffa0510d",
+  "generation_id": "g0003",
+  "binding_sha256": "8280ffa0510d92ba09cb1e2158424d49cd710a8abff97b2e76ccb5198e684e6f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Caravan",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "967d0ff8143d6443730a288269f2f5ac1b509d471bd4c819f618d076ee7156cb",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1003",
+      "record_group_key": "caravan_buddy|1003",
+      "field_path": "name",
+      "jp": "クローチェ",
+      "source_sha256": "9b3de97211b3a00406c4b504f748b0ba0d622285c5beb576404cb36b95f83b08",
+      "linked_entry_count": 20,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1003,
+        "unit_id": 126401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ac7c9bb4f9e3cf84300fe74fccec2f6d6fcee8b414d0809e7a62128013c25df",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1003",
+      "record_group_key": "caravan_buddy|1003",
+      "field_path": "description",
+      "jp": "料理を{0}つ入手する",
+      "source_sha256": "a9b983d183960d2301452e3faa0f21104d6d1abfa96f50e440fb915b8b625f9a",
+      "linked_entry_count": 9,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "buddy_id": 1003,
+        "unit_id": 126401,
+        "name": "クローチェ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a61315e6307d636758bae579a3e55ac54ce315871e311fc5cbe0504047d2bc9b",
+      "source_table": "caravan_buff_disp",
+      "record_key": "id=1003",
+      "record_group_key": "caravan_buff_disp|1003",
+      "field_path": "description",
+      "jp": "ダイスを1回振りなおせる_有効ターン2",
+      "source_sha256": "19c95d5bd42db8cdb91329551a17fa8609bb878017387e4cb5697076e12eca92",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "144746cdd13ab720619fd75beff793a9636ef086b6e5164207b5bd51955c6502",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1004",
+      "record_group_key": "caravan_buddy|1004",
+      "field_path": "name",
+      "jp": "マツリ",
+      "source_sha256": "6ca309986d42bc558ce743eeb1712ab9375366984ff28383e611a6fd40080b29",
+      "linked_entry_count": 54,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1004,
+        "unit_id": 100501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e141dee5ddc7e4f15a8708f8273f1ccb5dd010cba49083cba010eabcd32dc7ff",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1004",
+      "record_group_key": "caravan_buddy|1004",
+      "field_path": "description",
+      "jp": "ダイスの目を{0}回振りなおせる",
+      "source_sha256": "eeada60f05827f631c7ae2a53c8b5c99ed6ae29cb480bccbd5f58b28e9e07c1e",
+      "linked_entry_count": 12,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "buddy_id": 1004,
+        "unit_id": 100501,
+        "name": "マツリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b9d7f29644fe3cea086c0c469bc91375249ae3ed9bd6d50572d1caf5b1be302",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1004",
+      "record_group_key": "caravan_buddy|1004",
+      "field_path": "effect_description1",
+      "jp": "ダイスの目を{0}回振りなおせる\n（あと{1}回）",
+      "source_sha256": "f213959bc9c4293ed74f9487e21e79459a733a7fc42543de39f8049702e12436",
+      "linked_entry_count": 14,
+      "placeholders": [
+        "{0}",
+        "{1}"
+      ],
+      "tags": [],
+      "context": {
+        "buddy_id": 1004,
+        "unit_id": 100501,
+        "name": "マツリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4ccb72ec6bd690e13b1483c329e023f90d1f0f1ab8c5737e61302b011c7789c",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1004",
+      "record_group_key": "caravan_buddy|1004",
+      "field_path": "effect_description2",
+      "jp": "ダイスの目を{0}回振りなおせる\n振りなおせない場合、マイルを入手する",
+      "source_sha256": "54fcb2f7b1082d0ee6777090e61b7bcc8e934e9b248c8558fdc3df3465aaf35e",
+      "linked_entry_count": 14,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "buddy_id": 1004,
+        "unit_id": 100501,
+        "name": "マツリ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6175f7140037f632ad08860581d57acf2e34a1480af06dc72f5c66f47f5be859",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1005",
+      "record_group_key": "caravan_buddy|1005",
+      "field_path": "name",
+      "jp": "ナナカ",
+      "source_sha256": "6ee49b574f1e6c9313ccf055ccb54270ed5285f1fa44663a0649c6a345c1b20d",
+      "linked_entry_count": 42,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1005,
+        "unit_id": 101301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa3d01c8e3ec36ed7f9d8187fd53b7d6b4d6a817fd7211a5945766bc3ebc1e9b",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1006",
+      "record_group_key": "caravan_buddy|1006",
+      "field_path": "name",
+      "jp": "マコト",
+      "source_sha256": "740c4e515a75869e1f7987c35cea2594fb2bb7d2c06f840be89424b2c985f151",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1006,
+        "unit_id": 104301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2adeee4bc2bd3dc1b050981850f2942fc068e023713ad298ccf929750515cc3a",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1006",
+      "record_group_key": "caravan_buddy|1006",
+      "field_path": "description",
+      "jp": "出目が{0}のダイスを同時に振って\nどちらか選択できる",
+      "source_sha256": "692ef6e46db98c97136a0968a12959e0ce08ea48a022f45e76b5c47bef08c372",
+      "linked_entry_count": 14,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "buddy_id": 1006,
+        "unit_id": 104301,
+        "name": "マコト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "026ce4bfb38be0fe39a79ddee8013abc54e9c7972ab2749bc1fdb5438fd9a2f9",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1007",
+      "record_group_key": "caravan_buddy|1007",
+      "field_path": "name",
+      "jp": "エリコ",
+      "source_sha256": "d8f4b24b2ef0b943a4b2d0c8dee0a332798cc13fc74489324e8efba4ccb70a2c",
+      "linked_entry_count": 46,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1007,
+        "unit_id": 102701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "915b50bac4f958ef07982a1289d198b16fbcd18869a8812a8b1afc319bb779d3",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1008",
+      "record_group_key": "caravan_buddy|1008",
+      "field_path": "name",
+      "jp": "アンナ",
+      "source_sha256": "b3bc34364fff1d8ccbd49e7024aebe13eff250d6d51b35422fedd820095ec8cf",
+      "linked_entry_count": 45,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1008,
+        "unit_id": 100901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c0dc6740a89232e249c67b36dceb61720838ba97a29c94842c0dc408e331082",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1008",
+      "record_group_key": "caravan_buddy|1008",
+      "field_path": "description",
+      "jp": "出目の合計が{0}以上になるまで\nダイスを追加で振れる",
+      "source_sha256": "d4808f75da6f64d1bbf1128886173c0da67f4d9d3d4b8441a4565e368e9d959e",
+      "linked_entry_count": 22,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "buddy_id": 1008,
+        "unit_id": 100901,
+        "name": "アンナ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ba5ff1c193d562da06c9dc7f686c4a7df7212bd8c21d6b79f033ecb8fab1485a",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1009",
+      "record_group_key": "caravan_buddy|1009",
+      "field_path": "name",
+      "jp": "ミツキ",
+      "source_sha256": "4eca867fedf57ba367e4b692e1e1a0f0e3917fb4cdc510fed925bf0742977241",
+      "linked_entry_count": 19,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1009,
+        "unit_id": 105101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "567144e398e33f07fa776b137b4963083bbdc7ea5bae1323b60e74964556f8bc",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1010",
+      "record_group_key": "caravan_buddy|1010",
+      "field_path": "name",
+      "jp": "イオ",
+      "source_sha256": "0e93576cdd5f5068ce1608939d49afe2d8e27bffc6d87898285fcbae995c5b34",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1010,
+        "unit_id": 101801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9eb295f1489069b9da749fa5e5e79da5fcd5c05058bc77cb5dc25839f150660a",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1011",
+      "record_group_key": "caravan_buddy|1011",
+      "field_path": "name",
+      "jp": "ネフィ＝ネラ",
+      "source_sha256": "0725b4fe47ff181cd4aecaf70399251fca7b7378546f0eff45caab1e314897d0",
+      "linked_entry_count": 19,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1011,
+        "unit_id": 129701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ef52c4791021ae4545038c14c1a99c8bd26590ee58da7542f1116c14450d624e",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1011",
+      "record_group_key": "caravan_buddy|1011",
+      "field_path": "description",
+      "jp": "ダイスの表と裏\nどちらを適用するか選択できる",
+      "source_sha256": "383d5a44f9011cae0fea1aef737ccb4e3d78fc43f2571fc14ba7c7ffdd6d0c27",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1011,
+        "unit_id": 129701,
+        "name": "ネフィ＝ネラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2c0e58798165c63c104d963ae8a20cdb06e273034a2a5cfb21011b5e15f9f017",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1012",
+      "record_group_key": "caravan_buddy|1012",
+      "field_path": "name",
+      "jp": "スズナ",
+      "source_sha256": "f55f58d509bd42aefac85bfb71ed54a84222093d5c60ee07c8e4903356cc385f",
+      "linked_entry_count": 19,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1012,
+        "unit_id": 101601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d306275c11988e2d96732468c450248fb3cd141e97e6d79f4d63ccf112ec0025",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1013",
+      "record_group_key": "caravan_buddy|1013",
+      "field_path": "name",
+      "jp": "ルカ",
+      "source_sha256": "f4c56edde4ad6890f9fa91c875481829ff0c2c95aecbf70c984274a992803cc7",
+      "linked_entry_count": 60,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1013,
+        "unit_id": 105601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "93188c64ea3a6144347ef27a0a3f8c6607b114ca3e3a02961a2a3a24a0d5c8eb",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1014",
+      "record_group_key": "caravan_buddy|1014",
+      "field_path": "name",
+      "jp": "ミミ",
+      "source_sha256": "46d9a16910557710836d458ad15d48309af9074a9336de5a259a85738c31a274",
+      "linked_entry_count": 16,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1014,
+        "unit_id": 102001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22193b4f4a26d38dc8cead4de64f1b835da94cbbb249bd6855da0cf0d8656c01",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1015",
+      "record_group_key": "caravan_buddy|1015",
+      "field_path": "name",
+      "jp": "アネモネ",
+      "source_sha256": "f8015b92c38330dcbe00c8a0ed1fac1323a36908deb9aa00e7a6f446ed09f5ab",
+      "linked_entry_count": 18,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1015,
+        "unit_id": 129601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8bd0dd8d8187f8ef01a452f296e60ab62c6e20ebfbf5b9bbad5bc7f58c6de3f",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1016",
+      "record_group_key": "caravan_buddy|1016",
+      "field_path": "name",
+      "jp": "ミソギ",
+      "source_sha256": "4923b1e566885145c67937d07e4fe0ebc1b1a545af85ab67d01affb50b512970",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1016,
+        "unit_id": 100401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4457175123a7cb9e5877303ca8782436bc033c40366c6a1decbd6dcd2ae5f788",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1016",
+      "record_group_key": "caravan_buddy|1016",
+      "field_path": "description",
+      "jp": "出たダイスの目が{0}だった場合、\nライバルを{1}ターン休みにできる",
+      "source_sha256": "cad003bde81f6e5fad92712993c4fa225bcc319413e02d2b136a517fd6aa094c",
+      "linked_entry_count": 4,
+      "placeholders": [
+        "{0}",
+        "{1}"
+      ],
+      "tags": [],
+      "context": {
+        "buddy_id": 1016,
+        "unit_id": 100401,
+        "name": "ミソギ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "346148197aa93b60a8238b699d3f7cd0fb99db4984942955db8bdbba504eb8c1",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1017",
+      "record_group_key": "caravan_buddy|1017",
+      "field_path": "name",
+      "jp": "リンド",
+      "source_sha256": "e43b488bb47b2bc0caf79dc32791f06c80c4a0202ea894049c8c44c4a9958c13",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1017,
+        "unit_id": 127701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11daf1f12e66ee67049710d82fe372e6dbf4ffb0c58d91cd1ac07b5140b4b44a",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1017",
+      "record_group_key": "caravan_buddy|1017",
+      "field_path": "description",
+      "jp": "出たダイスの目が{0}だった場合、\n+{1}進める",
+      "source_sha256": "5de9750e8b416302f9e528af6c5a7d451668275582e53db2e0490d37b8fab913",
+      "linked_entry_count": 14,
+      "placeholders": [
+        "{0}",
+        "{1}"
+      ],
+      "tags": [],
+      "context": {
+        "buddy_id": 1017,
+        "unit_id": 127701,
+        "name": "リンド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "800c28fd36cde0eb9419a7b04cc1423ecb7f55478c3a503e594e8161742d87ea",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1018",
+      "record_group_key": "caravan_buddy|1018",
+      "field_path": "name",
+      "jp": "ヴルム",
+      "source_sha256": "c027edf1c30de17b364d273b6f444fd97df37b9cff9e63f61005864cf0ef80f1",
+      "linked_entry_count": 22,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1018,
+        "unit_id": 127801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "731f79e2569a41cf3e016c2e49bbd447ad0b08e3be003353a54568722adb6538",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1019",
+      "record_group_key": "caravan_buddy|1019",
+      "field_path": "name",
+      "jp": "ミフユ",
+      "source_sha256": "37b31995566201e83baa86bd6fd130fefa48f8828274ef17fb00d056e33d7e22",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1019,
+        "unit_id": 104801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9627cc79168e08e996005e0c5c39187944d3509e4d40cd23a0960cbfc77c728",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1020",
+      "record_group_key": "caravan_buddy|1020",
+      "field_path": "name",
+      "jp": "ジュン",
+      "source_sha256": "5c43dbf27f6d1a621ec86f4e37ae2e7af29d29d6a373eeaf268364ae151f9d83",
+      "linked_entry_count": 35,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1020,
+        "unit_id": 104701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c9e3321ac10263c5fff0ecaf0db8a95a2b7ffc5bfd4965fe78af506ca1103e9",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1021",
+      "record_group_key": "caravan_buddy|1021",
+      "field_path": "name",
+      "jp": "ミサキ",
+      "source_sha256": "bdca9456966289aafe654b653e7e382522fa77bb9771f7e847508a53bdf98e3f",
+      "linked_entry_count": 19,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1021,
+        "unit_id": 105001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3ebddcb66504aba65e41efe7c7464b39ad88a2c2686152456a52667810d5552",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1022",
+      "record_group_key": "caravan_buddy|1022",
+      "field_path": "name",
+      "jp": "アキノ",
+      "source_sha256": "92a483ec0e75cb4d0f2375a1f3e95b770d037bedf37094cd731c4e50ff9abc47",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1022,
+        "unit_id": 103201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "10c51a1db392a5d381ec13530524de970838a2faffb3f92b1dddf5d41dcd9720",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1022",
+      "record_group_key": "caravan_buddy|1022",
+      "field_path": "description",
+      "jp": "最大2000マイルを入手する",
+      "source_sha256": "283396030ae95f609b38dc9fe1ec654b267da28a9ec800a7f9f8f5742d2a2707",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1022,
+        "unit_id": 103201,
+        "name": "アキノ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "72c3664d22bbab72a5fa855488855565ad30b597a29aebd355710bf06edc6326",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1023",
+      "record_group_key": "caravan_buddy|1023",
+      "field_path": "name",
+      "jp": "クルル",
+      "source_sha256": "50872b76971a1ee5e29b4ca4feba2aca86abefa96a2617ec1ca96485f0d0216c",
+      "linked_entry_count": 33,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1023,
+        "unit_id": 130901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f10f086ea436878d513ed477f8687672e6879b9739d8d428f4d67af1999986bf",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1023",
+      "record_group_key": "caravan_buddy|1023",
+      "field_path": "description",
+      "jp": "福引券を{0}枚入手する",
+      "source_sha256": "c0e9759d9cfdc58a20628ee9452582a90de767f2385f9f044b33c16ecf9f2a86",
+      "linked_entry_count": 8,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "buddy_id": 1023,
+        "unit_id": 130901,
+        "name": "クルル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "207c3b90127f164aa70f6ae89b7e6861e629669d0afdfbb1c017356247059b4f",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1024",
+      "record_group_key": "caravan_buddy|1024",
+      "field_path": "name",
+      "jp": "スズメ",
+      "source_sha256": "986c02e8b2b9709c0d2ba784dca21619b46b6d10dce597a09a8b2afe39dd15a8",
+      "linked_entry_count": 27,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1024,
+        "unit_id": 102501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2832c17423dcd5d9284b5d5d61811823826ab341fe623f317297cb1c9b5e0baa",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1025",
+      "record_group_key": "caravan_buddy|1025",
+      "field_path": "name",
+      "jp": "ユキ",
+      "source_sha256": "c157d50efe0bd504d21bf7c95a5f6438c2009190a09ceb83e1504219744b8c29",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1025,
+        "unit_id": 100801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89aaf695e4f2a5ed16e29c33482e905effb678426784b73239a6c4fc15bcf8f7",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1026",
+      "record_group_key": "caravan_buddy|1026",
+      "field_path": "name",
+      "jp": "ネア",
+      "source_sha256": "aec6651e6c0b447cc41f58db8475bf1cb302d77b9236166592f7b7c60bc88b2e",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1026,
+        "unit_id": 123301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "917bb38f2bf0ef2f2341ce9ac86fdbd87b010eae916aa01f26599322587cb151",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1027",
+      "record_group_key": "caravan_buddy|1027",
+      "field_path": "name",
+      "jp": "タマキ",
+      "source_sha256": "cbd6a96c01664784762cd59f18226682f4b99d1820a27daf9b093ee3cadf7f29",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1027,
+        "unit_id": 104601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "52066605c1a0f28ba5f3e0a1eba51e8652d575968c1ef8ae2579cf559af26f41",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1028",
+      "record_group_key": "caravan_buddy|1028",
+      "field_path": "name",
+      "jp": "ランファ",
+      "source_sha256": "a2a8bfd84d36d9c04ccea29696c67ab3eb6084be44fc031dd5630961349cf3ad",
+      "linked_entry_count": 24,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1028,
+        "unit_id": 118101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab2945affd9abaaf21a3667b07500c5ca24d99538da5bf37203c51a4c0428d69",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1029",
+      "record_group_key": "caravan_buddy|1029",
+      "field_path": "name",
+      "jp": "ユカリ",
+      "source_sha256": "6d8f0818f6bfcc31a4d0a7aa630d7a15852f2ec8b478c1ea5fc8cee6c360d9ce",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1029,
+        "unit_id": 103401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4f5690b740d477b8e405a785c7ce51a08a2b385daddd82b88f41b64254bb9a7b",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1030",
+      "record_group_key": "caravan_buddy|1030",
+      "field_path": "name",
+      "jp": "クレジッタ",
+      "source_sha256": "830525d0da380e6694f751b629d6ceb00aadefe9b2f102090931ae0ddc09da24",
+      "linked_entry_count": 20,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1030,
+        "unit_id": 118001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e99c1f1e7c5fd00289d42f99fe4204d8605b422db02cff27576233be97aede8",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1031",
+      "record_group_key": "caravan_buddy|1031",
+      "field_path": "name",
+      "jp": "サレン",
+      "source_sha256": "cf29e759ee1e0d1d7af077a695b31745c8899483985ff21d6a4c7f3745717b2c",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1031,
+        "unit_id": 102801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e76441a4ac5ce30fdbbf45d65d46af2e2e24bd6fceb8331f42c1216743d04e0a",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1032",
+      "record_group_key": "caravan_buddy|1032",
+      "field_path": "name",
+      "jp": "ユイ",
+      "source_sha256": "3b5af6ac910b7bc63a410fb9464804530d5b790531466ef475fbe25a5ad7dea4",
+      "linked_entry_count": 26,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1032,
+        "unit_id": 100201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b175176a4a027b2a06768cbfc49982609d0a44eb3885c42c1dedb490ef84c531",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1033",
+      "record_group_key": "caravan_buddy|1033",
+      "field_path": "name",
+      "jp": "ハツネ",
+      "source_sha256": "b910a166ae91bbef31f385ff36799fa5e59b9908e09e26009df7ed7fa43c98ff",
+      "linked_entry_count": 38,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1033,
+        "unit_id": 101201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "202c6e3942ee167e8a14aa938c433f01a5f3a366fe801b255e60474f148095b6",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1034",
+      "record_group_key": "caravan_buddy|1034",
+      "field_path": "name",
+      "jp": "ミソラ",
+      "source_sha256": "808c8eadb161b90e1196043e232639621c0f4941e98cc8bc910d617431bd6df5",
+      "linked_entry_count": 42,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1034,
+        "unit_id": 118201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e9d315e541b99cb6a11404fb20f7e9ab9c2fc92db89d8190f71dee08a7f9296a",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1035",
+      "record_group_key": "caravan_buddy|1035",
+      "field_path": "name",
+      "jp": "ムイミ",
+      "source_sha256": "1f31d84287109a358366b556ca94d2790e3455aa97353f7d8b9aff919ea6620a",
+      "linked_entry_count": 54,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1035,
+        "unit_id": 106101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "693fa5450ac3a9ecd5f4c954852258ac674903e7073706d7915f1b9d68c5325f",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1036",
+      "record_group_key": "caravan_buddy|1036",
+      "field_path": "name",
+      "jp": "シノブ",
+      "source_sha256": "c2a414b9147a0e9a998fcda4f5919b1be67c5aa6964bf5a98c156cd6fea8bd6d",
+      "linked_entry_count": 20,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1036,
+        "unit_id": 103101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bb987604c642b1eedc73efc57d17714670114ac03b36a683c42622ab6ab11729",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1037",
+      "record_group_key": "caravan_buddy|1037",
+      "field_path": "name",
+      "jp": "マヒル",
+      "source_sha256": "0cf4f87a528e2a85424465ba4d1363686b05a4aeb6d2ccec522599d5718cef75",
+      "linked_entry_count": 42,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1037,
+        "unit_id": 103301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "886b075150514a05c7e049952ddeb1fd3d29b040f41954364bfed527ac35a120",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1038",
+      "record_group_key": "caravan_buddy|1038",
+      "field_path": "name",
+      "jp": "キョウカ",
+      "source_sha256": "ca31955252ce3087f081e6e30c1b5f613d9523f88f3f1fdc4d82b5f663a5b787",
+      "linked_entry_count": 26,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1038,
+        "unit_id": 103601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc818ad007cc65a681aec02bc9683f4238b77d54094eb6150709773482f5d871",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1039",
+      "record_group_key": "caravan_buddy|1039",
+      "field_path": "name",
+      "jp": "グレイス",
+      "source_sha256": "f2d6abc6ae1a5d176bfc4b1c1ed59b361247a200c68de9f1f83824ff132f32b4",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1039,
+        "unit_id": 133001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ab7c970e7894c136533e81f2d860e8621886144edc4e8ccc7176c020435d673",
+      "source_table": "caravan_buddy",
+      "record_key": "buddy_id=1040",
+      "record_group_key": "caravan_buddy|1040",
+      "field_path": "name",
+      "jp": "ヴァイオレット",
+      "source_sha256": "385a58b6e9051d65da39c66e3839e601b5c0160b40eee9efb5a110ceac85c0f0",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "buddy_id": 1040,
+        "unit_id": 133101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

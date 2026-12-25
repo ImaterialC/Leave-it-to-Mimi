@@ -1,0 +1,949 @@
+{
+  "schema_version": 4,
+  "workpack_id": "minigames_Minigames_p01_g0003_71e93e7910b1",
+  "generation_id": "g0003",
+  "binding_sha256": "71e93e7910b1c465a191acb6c65e1f8349684c65bcb729aff4d43edf4bdc0fd4",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Minigames",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "118c2f4ed2bac5078adcd0c0815cd7a9110d9d9127732228739ec489e9beac63",
+      "source_table": "pkb_pitcher_ball_type",
+      "record_key": "pitcher_id=1, ball_type=1",
+      "record_group_key": "pkb_pitcher_ball_type|pitcher_id=1, ball_type=1",
+      "field_path": "ball_type_name",
+      "jp": "ストレート",
+      "source_sha256": "a605f028aecedbd5153b176676391a862d60eb63db7f1f57cdf5ffd0d8ce4bf4",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "pitcher_id": 1,
+        "ball_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96e01e7f0887fe929a65d7a16bf7c523bb8bfc9329829c55b0e87e0b2c2dbffc",
+      "source_table": "pkb_pitcher_ball_type",
+      "record_key": "pitcher_id=1, ball_type=2",
+      "record_group_key": "pkb_pitcher_ball_type|pitcher_id=1, ball_type=2",
+      "field_path": "ball_type_name",
+      "jp": "カーブ",
+      "source_sha256": "e48ee4f358d97347b8bfdd082dbbb51761706b945b8cb7d514e4d229858fa26a",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "pitcher_id": 1,
+        "ball_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "181d47a5b6ceac7f08edec70a75e147092a3a1cfac427c3cd73fd89fb8e27d7f",
+      "source_table": "pkb_pitcher_ball_type",
+      "record_key": "pitcher_id=2, ball_type=4",
+      "record_group_key": "pkb_pitcher_ball_type|pitcher_id=2, ball_type=4",
+      "field_path": "ball_type_name",
+      "jp": "シンカー",
+      "source_sha256": "dbc5104f599179fabf67cbce5287d6352b780745930e25465fffda7178a058ca",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "pitcher_id": 2,
+        "ball_type": 4
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2685eb736d77942b556c5f56ca0e3b4001f83fe431242e3915aeebfdbfa0ecb3",
+      "source_table": "pkb_pitcher_ball_type",
+      "record_key": "pitcher_id=2, ball_type=6",
+      "record_group_key": "pkb_pitcher_ball_type|pitcher_id=2, ball_type=6",
+      "field_path": "ball_type_name",
+      "jp": "Sカーブ",
+      "source_sha256": "f01a263e7b266f4dd708b400a9726c57feef6c3f4489f02ceb638556dd1e7c15",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "pitcher_id": 2,
+        "ball_type": 6
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "027a76940199a68b0b21ec14f0599e3a7f8a0a99905f2b916b4feb94a1f7bf80",
+      "source_table": "pkb_pitcher_ball_type",
+      "record_key": "pitcher_id=3, ball_type=10",
+      "record_group_key": "pkb_pitcher_ball_type|pitcher_id=3, ball_type=10",
+      "field_path": "ball_type_name",
+      "jp": "ハツネ☆イリュージョン",
+      "source_sha256": "a98e73e22280565c20e174e4302115c421ba7f3460d96d3d1b9ac2c0080d3a3d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "pitcher_id": 3,
+        "ball_type": 10
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3a14848fda04a31f83eff20dd156fbd2e9567e23b4d8b03e80fc1c1516783ef",
+      "source_table": "pkb_pitcher_ball_type",
+      "record_key": "pitcher_id=3, ball_type=11",
+      "record_group_key": "pkb_pitcher_ball_type|pitcher_id=3, ball_type=11",
+      "field_path": "ball_type_name",
+      "jp": "ハツネ☆バニッシュ",
+      "source_sha256": "7725e9f57ba934e35aa82add7204249c87c67f94895621586e2551a34d2eba6c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "pitcher_id": 3,
+        "ball_type": 11
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "16cc9cecb248e2bdf196232261b56e92cf211c16395926519ce9799cd932ed7d",
+      "source_table": "pkb_pitcher_ball_type",
+      "record_key": "pitcher_id=3, ball_type=16",
+      "record_group_key": "pkb_pitcher_ball_type|pitcher_id=3, ball_type=16",
+      "field_path": "ball_type_name",
+      "jp": "シュート",
+      "source_sha256": "eca8dcb2345b65744753174b4517ac020958ee09ce6a7c01703dd9ae70800405",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "pitcher_id": 3,
+        "ball_type": 16
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fb585f74282662d94fcce9da4b271da6d3ef2860738ff4850bea9d3d4de3da8",
+      "source_table": "pkb_pitcher_ball_type",
+      "record_key": "pitcher_id=3, ball_type=9",
+      "record_group_key": "pkb_pitcher_ball_type|pitcher_id=3, ball_type=9",
+      "field_path": "ball_type_name",
+      "jp": "スライダー",
+      "source_sha256": "66c48147f87ecfe4245ffcc26d74431976971af8b8e9e681b4875551b988dfe0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "pitcher_id": 3,
+        "ball_type": 9
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c1c25954c83f0ba1264bf6e4130510de47b8dc6a07559a829923eded85a4e56",
+      "source_table": "pkb_pitcher_ball_type",
+      "record_key": "pitcher_id=4, ball_type=17",
+      "record_group_key": "pkb_pitcher_ball_type|pitcher_id=4, ball_type=17",
+      "field_path": "ball_type_name",
+      "jp": "ドラゴンズエンドボール",
+      "source_sha256": "3c8cc7525f970736380f67bca4f1b42d6fa349867be2805710b5c84c64cbb14e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "pitcher_id": 4,
+        "ball_type": 17
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a35d7edff51eadb281705ae6a0d8dc82bc62e53031b4e179e31639349409dd2",
+      "source_table": "pkb_pitcher_ball_type",
+      "record_key": "pitcher_id=4, ball_type=18",
+      "record_group_key": "pkb_pitcher_ball_type|pitcher_id=4, ball_type=18",
+      "field_path": "ball_type_name",
+      "jp": "ドラゴンズテイル",
+      "source_sha256": "ae82e4873154c58528609064cc41a5fd804fad632b0c9d40306fd99bd535002b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "pitcher_id": 4,
+        "ball_type": 18
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "815053cb4bcb34d8b5c8f674491f31b42f4d20da3eee2222ad132b60d4fa6654",
+      "source_table": "srt_action",
+      "record_key": "action_name=FEVER_SELECT1",
+      "record_group_key": "srt_action|FEVER_SELECT1",
+      "field_path": "talk_text",
+      "jp": "「{0}」です！",
+      "source_sha256": "f06aa0022c94b46fee298b5422b883c9438fdea4b77f6299a49b580b4cb6717d",
+      "linked_entry_count": 2,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "action_name": "FEVER_SELECT1"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1650360df8c0f5365985c6e2f699bc715805a92ff97d69ce2086551420ff4165",
+      "source_table": "srt_action",
+      "record_key": "action_name=FEVER_SELECT2",
+      "record_group_key": "srt_action|FEVER_SELECT2",
+      "field_path": "talk_text",
+      "jp": "「{0}」ですね！",
+      "source_sha256": "b29ff45ecb5349b53924e713b2e601df3bab636670b636568ee4feea1647ff0d",
+      "linked_entry_count": 2,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "action_name": "FEVER_SELECT2"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bfb4e2b4dff245446b76bea3ad0f736874c07de50879927fb5ab7da8bd03a0b2",
+      "source_table": "apg_attraction_data",
+      "record_key": "attraction_id=1",
+      "record_group_key": "apg_attraction_data|1",
+      "field_path": "detail_description",
+      "jp": "縦横無尽に飛び回るハチさんに乗って\nパンケーキを焼いているかばばん君に\nハチミツを届けてあげましょう♪\nアトラクション最大の絶叫ポイントは、\nパーク名物・ハチミツ池への急降下！\n魔法の写真撮影サービスも\n大好評実施中ですます～♪",
+      "source_sha256": "394e57ed03889be150bbba24b90fa6adafe87af7858555e7615fe5eef6138881",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "attraction_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a45951acd1a34ad44452ceea0536abe2920d981b9fa55cf07201d685fe28d981",
+      "source_table": "arcade_description",
+      "record_key": "id=1",
+      "record_group_key": "arcade_description|1",
+      "field_path": "description",
+      "jp": "５文字の空欄が空けられたクイズに答えるクイズゲームでございます。\n５人チームで協力して、おひとり１文字ずつ答えましょう。\nクイズのジャンルには、さまざまなものがございますよ。",
+      "source_sha256": "2b7506b76bbb2b8592e77bb6cf3897c795f571ab6ed89d9ef89441a4ea7839ba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a6ce29c636fd37a0c38c68f351724a14586a8cefd31b861ac8e4462da9ecc7e",
+      "source_table": "bsm_background",
+      "record_key": "id=1",
+      "record_group_key": "bsm_background|1",
+      "field_path": "stage_name",
+      "jp": "石橋",
+      "source_sha256": "f78a1506a82bb803d919641b437a1c7ed334cd2f1548fc7dd7ec9e48ee3299c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a87a193d221b169e15939574a3dfb084340c91c889f94445ce2b62c44f6f9026",
+      "source_table": "bsm_default_machines",
+      "record_key": "machine_id=1",
+      "record_group_key": "bsm_default_machines|1",
+      "field_path": "machine_name",
+      "jp": "バンディタンク・プロト１",
+      "source_sha256": "382e12aabc1b92f25bf324191ebc177268ca028e7557a40470533b9abed2866c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "machine_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0882c3226b4c6c0ad263978614bbd84bb500652613515138f82ec05c275b5f23",
+      "source_table": "bsm_solo_mode",
+      "record_key": "solo_mode_id=1",
+      "record_group_key": "bsm_solo_mode|1",
+      "field_path": "machine_name",
+      "jp": "プリンセス・ストライカー１号",
+      "source_sha256": "c595facc4d771cac81037590621ee4ee8d658d78765884d35d6edfeb7e34f4a6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "solo_mode_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3ce5a4ff7a2f1a2e11cca8394387d990dc10be722ffb9fab30a4fc17cae0ab6",
+      "source_table": "cgg_gacha_info",
+      "record_key": "gacha_type=1",
+      "record_group_key": "cgg_gacha_info|1",
+      "field_path": "gacha_name",
+      "jp": "スタンダードコレクション",
+      "source_sha256": "086d7f0de9824018d71604edd87cdd49896fc19a3a92eda777bd80a704d9a339",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73829e92e72485be9b06e1a10aa4957e7b2674a57104b74b26a775418412a91a",
+      "source_table": "cgg_gacha_info",
+      "record_key": "gacha_type=1",
+      "record_group_key": "cgg_gacha_info|1",
+      "field_path": "gacha_description",
+      "jp": "スタンダードコレクションではポスターやペナントなど\n部屋に飾れる定番グッズが盛りだくさん！\nあなたの部屋をカルミナで彩ろう！",
+      "source_sha256": "625eaaf62b9629cfa29946fbc3d815c17c472b96a24d93a6abc8eda16eb577c2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_type": 1,
+        "gacha_name": "スタンダードコレクション"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "846da9763fb83f293be629e07bcabae3f494dfd00aaf2b7352c46bedc7660f8f",
+      "source_table": "cgg_gacha_info",
+      "record_key": "gacha_type=1",
+      "record_group_key": "cgg_gacha_info|1",
+      "field_path": "gacha_intro",
+      "jp": "1回メダル{0}枚！\n定番グッズであなたの部屋をカルミナで彩ろう！",
+      "source_sha256": "58295d7b85d1603aa03959f6b868a581c013b24cc334dfbaa1fd9aa8827d0ce9",
+      "linked_entry_count": 1,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "gacha_type": 1,
+        "gacha_name": "スタンダードコレクション"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f11c1ea94e4666031d4c9bc536c1ef7469b154e22d710f476141de93d4e9107",
+      "source_table": "nbb_face_icon_action_data",
+      "record_key": "id=1",
+      "record_group_key": "nbb_face_icon_action_data|1",
+      "field_path": "text_1",
+      "jp": "訓練はまだ\nここからですわ",
+      "source_sha256": "c0ac8440fe960a3079e252aa902cdc769f553bb60db4b11f55b5b545d36a5483",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30a9da46577cbd666a007ea0e336aa47e85834df37aacf0e657968a1319a565b",
+      "source_table": "nbb_face_icon_action_data",
+      "record_key": "id=1",
+      "record_group_key": "nbb_face_icon_action_data|1",
+      "field_path": "text_2",
+      "jp": "調子が上がって\nきたなっ",
+      "source_sha256": "83dadf9a8b42f22b68f038d728cc5c7e18a95f338b15bf32d07c456fbb54ff96",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe2f58d81fa246eb3147e4fb98fc21b7caf05bf3fe27d086af172ba3b9bedfb6",
+      "source_table": "psy_drama",
+      "record_key": "drama_id=1",
+      "record_group_key": "psy_drama|1",
+      "field_path": "title",
+      "jp": "ミヤコ’s キッチン",
+      "source_sha256": "4a1354db7a60ce9fbca384cf62921f57b90828019f6db12d19411a5a25c6a916",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "drama_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7bbabea6ee655f527cd715012f65a42f9f92a0d3b50d17c442a3ef9120ee9b09",
+      "source_table": "psy_reward",
+      "record_key": "id=1",
+      "record_group_key": "psy_reward|1",
+      "field_path": "description",
+      "jp": "プリンを15種類食べよう",
+      "source_sha256": "b96b660bb4c26016f7cc69f83a0618603543050116cf24749d9144aa65393f09",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53aeb335ec53f76f2fbb99f3033aa104aae2c0362b068a1c8e02b49865cdba5b",
+      "source_table": "sjr_chara",
+      "record_key": "sjr_chara_id=1",
+      "record_group_key": "sjr_chara|1",
+      "field_path": "description",
+      "jp": "仲間と夏を楽しむ、夏海の魔法士。自分を変えたいという固い決意で、障害物を無効化して走り続ける。",
+      "source_sha256": "20876f6bb7dbea687b337de39c4a7a55a0bf0306fcb67c402ff1c589d1dd46bd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sjr_chara_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "85e8bb3a1c71d2ec308454e5fbf1d1f755bda7eea727d3c80d12e44275744cd6",
+      "source_table": "sjr_name_former",
+      "record_key": "id=1",
+      "record_group_key": "sjr_name_former|1",
+      "field_path": "name",
+      "jp": "唯一無二の",
+      "source_sha256": "b72b25e7bd2c23d94c4d9b335852b4f1033994c26279500648bd0668c68c1321",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "334ebc1f661688bfcb2eb694ba1763d06188f81c13d5c7389ec4d9405f2fdbd3",
+      "source_table": "sjr_name_later",
+      "record_key": "id=1",
+      "record_group_key": "sjr_name_later|1",
+      "field_path": "name",
+      "jp": "ひよっこ",
+      "source_sha256": "c68a76f6d4dca15eaf6b265abb59e678aae56fb83abdd495b2b41b95fe028d05",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "449bb3d4481c96e92181a8adbea9db1dad0e873f1b37427c37e437db5ae0f372",
+      "source_table": "ttk_story",
+      "record_key": "ttk_story_id=1",
+      "record_group_key": "ttk_story|1",
+      "field_path": "title",
+      "jp": "観察開始！",
+      "source_sha256": "ddb2c3e7eea678201f9de8062b696fa5ec0b7c9f1e4df32dcee9d7c8d48fd296",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ttk_story_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35ff1d0a8e99869a27608ee7d7e8dab93cea30d59e08d4b4b1e34df41dad8f5b",
+      "source_table": "ttk_weapon",
+      "record_key": "ttk_weapon_id=1",
+      "record_group_key": "ttk_weapon|1",
+      "field_path": "name",
+      "jp": "木槌",
+      "source_sha256": "23678da63b54091007470616183ffd377d3bcfafef4798eae68e4829c7a4a969",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ttk_weapon_id": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8071dea9505f2697b94789ae476bc5a128baf382d599ac31646fc7282bd3381e",
+      "source_table": "apg_attraction_data",
+      "record_key": "attraction_id=2",
+      "record_group_key": "apg_attraction_data|2",
+      "field_path": "detail_description",
+      "jp": "遊園地デートの定番といえば観覧車♪\nでも二人っきりはちょっとドキドキ…\nそんな恥ずかしがり屋さんでも安心の\nとある秘密が隠されていますです♪\nその秘密とは、乗ってみてのお楽しみ♪\nお付き合いしたてのお二人も\nおひとり様にもオススメです♪",
+      "source_sha256": "e02a16bffca0b66c997d684fc4446a7527f9ed61ebc3d8b48a98fafcfb9e129d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "attraction_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6974fdc3caa8369e88fadcc45ebb18cc534d009360c66b0b585e4c0cd1069a0",
+      "source_table": "arcade_description",
+      "record_key": "id=2",
+      "record_group_key": "arcade_description|2",
+      "field_path": "description",
+      "jp": "楽しみ方に合わせた、２つのプレイモードがございます。\nご自身の実力に挑戦されたい場合はＣＰＵと遊ぶソロモードを、\nお仲間と協力して遊ばれる場合はマルチモードを選んでくださいまし。",
+      "source_sha256": "840fb86d2bc042cc7ff69c5760427624567efb3c04668fe9dae64118dbcbbfc7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61839ac1a00260f6120ed4356103813f19092874d26be75932255b30c9712046",
+      "source_table": "bsm_background",
+      "record_key": "id=2",
+      "record_group_key": "bsm_background|2",
+      "field_path": "stage_name",
+      "jp": "砂漠",
+      "source_sha256": "901bd66136d24269cd0972fe77986d1ed25c649f7d336bb4c3c12497891e828e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c24b3a2ca14b4d7d6773dd6aca81ddf385e854a9b51896f48eeb11dfc8938ccb",
+      "source_table": "bsm_default_machines",
+      "record_key": "machine_id=2",
+      "record_group_key": "bsm_default_machines|2",
+      "field_path": "machine_name",
+      "jp": "バンディタンク・プロト２",
+      "source_sha256": "0484e73e8199d1b9fc5ff636a883cd91bb38b4502084f4c31c6c77e5c10fd279",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "machine_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6ac490f3084f8e6ce0bb77c2535531e911a0ffc211a2a438cdd66cdba91b96dc",
+      "source_table": "bsm_solo_mode",
+      "record_key": "solo_mode_id=2",
+      "record_group_key": "bsm_solo_mode|2",
+      "field_path": "machine_name",
+      "jp": "アビス・パンツァーMk－１",
+      "source_sha256": "ec2e37ca4efc332ee99363b2a877452c648acca5a47bf32f0bdeb60d7aa68014",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "solo_mode_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a904406d86720161066e7fb5740259f2c8e6682250d86b5d57b85cdd7983702d",
+      "source_table": "cgg_gacha_info",
+      "record_key": "gacha_type=2",
+      "record_group_key": "cgg_gacha_info|2",
+      "field_path": "gacha_name",
+      "jp": "プレミアムコレクション",
+      "source_sha256": "038c3ce70937a23d74ddbe7f52a1758bc7eb9d3a355ddbefb013c7c3983b72cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_type": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9eacc4df0953b870667216e178aefc42bdb503d7205313508c2edcf42589990b",
+      "source_table": "cgg_gacha_info",
+      "record_key": "gacha_type=2",
+      "record_group_key": "cgg_gacha_info|2",
+      "field_path": "gacha_description",
+      "jp": "プレミアムコレクションではサイン色紙や\nブロマイドなど、★★以上のグッズが盛りだくさん！\nレアグッズをたくさんゲットしよう！",
+      "source_sha256": "99f66d903651221af6edbca733df0fd7d0ae99b3de88e916562d9e0c0bd33087",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "gacha_type": 2,
+        "gacha_name": "プレミアムコレクション"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1a869fff3ef1b719999ec54072f56cb90d6dfa580f1daa19ab4d1f3d7b40bead",
+      "source_table": "cgg_gacha_info",
+      "record_key": "gacha_type=2",
+      "record_group_key": "cgg_gacha_info|2",
+      "field_path": "gacha_intro",
+      "jp": "1回メダル{0}枚！\nメンバー直筆サイン色紙など、★★以上のグッズを確定でゲット！",
+      "source_sha256": "e90986e509c62546a63cbf15c2f07cd9a48b5760c033615c250a50a25cf00796",
+      "linked_entry_count": 1,
+      "placeholders": [
+        "{0}"
+      ],
+      "tags": [],
+      "context": {
+        "gacha_type": 2,
+        "gacha_name": "プレミアムコレクション"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d341d170454d8e64847eb93712e92ee08b534fcbf3b2e1e6ea699687b718c5a",
+      "source_table": "nbb_face_icon_action_data",
+      "record_key": "id=2",
+      "record_group_key": "nbb_face_icon_action_data|2",
+      "field_path": "text_1",
+      "jp": "クスクス、悪くない\n流れですわね",
+      "source_sha256": "140b8f03a0c710a2684591fbb1a3eb61140de31c4995a128c583dd18d7c55370",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "586587b914a324660553ead0512fda3848e970580f67ed73d2e21d2c340f825c",
+      "source_table": "nbb_face_icon_action_data",
+      "record_key": "id=2",
+      "record_group_key": "nbb_face_icon_action_data|2",
+      "field_path": "text_2",
+      "jp": "ほらほら、\nまだいけるだろ？",
+      "source_sha256": "a0b53d525d2f0188541ed20f591a601bdad1705e717f3334403525456c8eaa8d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e29c8b266aa86d7d7c650ef88d11a8b254e7286ff410229f8b2d85aca37b1af",
+      "source_table": "pkb_batter_condition",
+      "record_key": "batter_id=2",
+      "record_group_key": "pkb_batter_condition|2",
+      "field_path": "name",
+      "jp": "アサヒ",
+      "source_sha256": "09c2c079e47bfd6ffb23ce664244a25c22c4145a0d399c420c2d8814fc6cdca3",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "batter_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da55fa568f0c36b77c108b4811e90be64049293c07b6f472eea09af319ec8184",
+      "source_table": "pkb_batter_condition",
+      "record_key": "batter_id=2",
+      "record_group_key": "pkb_batter_condition|2",
+      "field_path": "detail",
+      "jp": "逆境に屈することなく、部員たちを引っ張る主将。ミート力を活かした安定感のある打撃が持ち味。",
+      "source_sha256": "1b7f6192de8eeff5d689890e2ee4a68d4ee2db5d01f612934ffc9fa65b558092",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "batter_id": 2,
+        "name": "アサヒ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d784cf79c7acdd181996e5017a9416ed1fe68788b12abf8ff2f691fcc1cf7603",
+      "source_table": "psy_reward",
+      "record_key": "id=2",
+      "record_group_key": "psy_reward|2",
+      "field_path": "description",
+      "jp": "プリンを30種類食べよう",
+      "source_sha256": "efe62ec33a2934372aea7be2d5fdfd1e2a8f2964fae4f49762b60f03b690e5e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dbdc02fbd9065f90177ec199ff6949524bef7c8c9250aac241ec61e1815bc961",
+      "source_table": "sjr_chara",
+      "record_key": "sjr_chara_id=2",
+      "record_group_key": "sjr_chara|2",
+      "field_path": "description",
+      "jp": "太陽よりも輝く、夏海の元気娘。　持ち前の身体能力で、どんなコースも柔軟に対応し、駆け抜ける。",
+      "source_sha256": "46a57e145f0aa12017e94585b1866a8b05451a638240e71226e9ae85b0b70d38",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "sjr_chara_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8f5d3ee6addcb38b67d9f4ef5193161ae4e193f7580f2e0a1f370595ceb781fc",
+      "source_table": "sjr_name_former",
+      "record_key": "id=2",
+      "record_group_key": "sjr_name_former|2",
+      "field_path": "name",
+      "jp": "完全無欠の",
+      "source_sha256": "6e856c6be2714d9c4b8ad09c9d310fe3414f13d066972b48da68778305df5a3b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "051a2b8b7e4e8bd1c308e89dc0a4a4283bfc9972a03f848f88aabc080182cac8",
+      "source_table": "sjr_name_later",
+      "record_key": "id=2",
+      "record_group_key": "sjr_name_later|2",
+      "field_path": "name",
+      "jp": "未熟者",
+      "source_sha256": "4a746c4eb49a2df0317affbad2697a8e6810cfc1609c4dfcc6bc005416ee1082",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac308c84ce5cfcc3b7d4cbfc1548156a8717bb649d2c9b881454baaba6cc322b",
+      "source_table": "ttk_story",
+      "record_key": "ttk_story_id=2",
+      "record_group_key": "ttk_story|2",
+      "field_path": "title",
+      "jp": "熟成",
+      "source_sha256": "958c80c69677f77d89f8f475f49cf8bfcba95fa235b7907428d46f2be40d353d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ttk_story_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "385b229ff1ef9e40faf43bf7f70f7e6237e53d18ef7677212818d6bbba7b2f8c",
+      "source_table": "ttk_weapon",
+      "record_key": "ttk_weapon_id=2",
+      "record_group_key": "ttk_weapon|2",
+      "field_path": "name",
+      "jp": "魔法の小槌",
+      "source_sha256": "81501be0945830c0248c7bf812ffe9dbee5c21a60f584e0f0335233038969f16",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ttk_weapon_id": 2
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2781d5494d7711bab5389e77ad2be6f7a59573a836978dfb1894a33cc0363d3a",
+      "source_table": "apg_attraction_data",
+      "record_key": "attraction_id=3",
+      "record_group_key": "apg_attraction_data|3",
+      "field_path": "detail_description",
+      "jp": "甘いお菓子の後はコーヒーブレイク♪\n回転するカップ、かわいいですよね～♪\n真ん中のハンドルを回すと、ぐんぐん\nスピードが上がりますので、回転数の\n競い合いも楽しめちゃいますです～♪\nハンドルのドーナツはおやつに\n召し上がってくださいませ～♪",
+      "source_sha256": "b16c35af57c2bbf8c1699aed611921caa4964b3636b72d660dff793bfba8493f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "attraction_id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61ecd246907645b8a120c07d666953143348ed6db6960da43904e19b5c085543",
+      "source_table": "arcade_description",
+      "record_key": "id=3",
+      "record_group_key": "arcade_description|3",
+      "field_path": "description",
+      "jp": "ランダムで、ヒントが明かされることがございます。\nさらにヒントが欲しい場合は、「ヒントボタン」を使いましょう。\n回数には限りがあるようですので、無駄遣いは『めっ』でございます。",
+      "source_sha256": "8ac995991ec6cf00ddf03a6188b0d75255ed6f14f3eb0e30c6837137866a531f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c8b6989713a72f5bfd29b5b64b4bb784c7f19b13fe06808e6b56fc5bd9624df",
+      "source_table": "bsm_background",
+      "record_key": "id=3",
+      "record_group_key": "bsm_background|3",
+      "field_path": "stage_name",
+      "jp": "平原",
+      "source_sha256": "a29f9749a4871c92e1a57833b5341f4ea451bf828ebd8d51c53b0cef6bad3fc2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 3
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

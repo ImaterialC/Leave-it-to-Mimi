@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Aoi_(Work)_116701_p01_g0002_0cc583b5a500",
+  "generation_id": "g0002",
+  "binding_sha256": "0cc583b5a50097f5b7dd8a6782b80f56a51f2a83ed976abd7a21190e92dcc8e0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 116701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "e21dac85b5f96446e491b4035311dcab173c9d35455438a8bf8659ccb5a360cb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1167001",
+      "record_group_key": "skill_data|skill_id=1167001",
+      "field_path": "name",
+      "jp": "フレンドリーコンボショット",
+      "source_sha256": "6b1ef3e701d936c593e36f98e1078ba46bab97665c9e290320c7c5652925c3fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1167001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アオイ（作業服）",
+        "unit_name_en": "Aoi (Work)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96573d07da02bbb2847bda39d0c1c761e24354f3abeb5e4e15ce890fc3f6cea4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1167001",
+      "record_group_key": "skill_data|skill_id=1167001",
+      "field_path": "description",
+      "jp": "前方の最も遠い敵を中心とした範囲内の敵を行動するたびにダメージを与える毒状態にし、行動速度を小ダウン、物理防御力を特大ダウンさせるフィールドを展開する。",
+      "source_sha256": "603281779d2c90af54d486e8bc04b1e1634153a5c0eb785f9636a44efd976fa3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1167001,
+        "name": "フレンドリーコンボショット",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（作業服）",
+        "unit_name_en": "Aoi (Work)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f90ef90c2e1bb93ce01bb3b290dbfbcae873d0f2655a2642131d51d61d068f9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1167002",
+      "record_group_key": "skill_data|skill_id=1167002",
+      "field_path": "name",
+      "jp": "ポイゾナスバレット",
+      "source_sha256": "8f4a8a5578c094ac5362d0c4747826a522fda709689cf4821b0286d31e432ff0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1167002,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "アオイ（作業服）",
+        "unit_name_en": "Aoi (Work)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0e664526ff03b0a9dcd149f17ff90c3fff5ab25e9d65252a4e6594663029a4c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1167002",
+      "record_group_key": "skill_data|skill_id=1167002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理小ダメージを与え、毒状態にし、物理防御力を小ダウンさせる。",
+      "source_sha256": "28b8afe1b52b308247ed6a5d44077bae13994136b8209130841dff3539533291",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1167002,
+        "name": "ポイゾナスバレット",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（作業服）",
+        "unit_name_en": "Aoi (Work)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c00bb01b46c5ef8848b64677137d576b718b8be11756673c5169041d9806cd8b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1167003",
+      "record_group_key": "skill_data|skill_id=1167003",
+      "field_path": "name",
+      "jp": "スタンバレット",
+      "source_sha256": "fcf78aee1eff27d5447af4defd1320b02d3f517ebfdfeb6a76e3dd7c3e7541f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1167003,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "アオイ（作業服）",
+        "unit_name_en": "Aoi (Work)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e02705b17031a1ba46bc0b241cef5746c25e6356d979fbec00dd3e2f71932049",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1167003",
+      "record_group_key": "skill_data|skill_id=1167003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理小ダメージを与え、麻痺状態にする。",
+      "source_sha256": "974dec7bcd2c5e7e83bdce6ab5746b723da10cfe983d6d9f3a235bb3a3c81aab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1167003,
+        "name": "スタンバレット",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（作業服）",
+        "unit_name_en": "Aoi (Work)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "235629d7dc13f2eee2d096c7cc9049886079b563bb8bb3a315a65f854d8a65ca",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1167012",
+      "record_group_key": "skill_data|skill_id=1167012",
+      "field_path": "name",
+      "jp": "ポイゾナスバレット+",
+      "source_sha256": "d679fab71906e00db65fe81de91d026c3567397732e20e66d868f1f204f3a859",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1167012,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "アオイ（作業服）",
+        "unit_name_en": "Aoi (Work)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2723c8252b4080316d293afc5f1273372cef88a221bb4bb26878906fcb508d24",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1167012",
+      "record_group_key": "skill_data|skill_id=1167012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理小ダメージを与え、毒状態にし、物理防御力を小ダウンさせる。発動時既に対象が毒状態だった場合、さらに追加で物理中ダメージを与える。",
+      "source_sha256": "77387cc1b76b69f3e6939824cd2ef0e21e314da153814e50110bb0284c329404",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1167012,
+        "name": "ポイゾナスバレット+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（作業服）",
+        "unit_name_en": "Aoi (Work)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d095e1ebee3f48552246281157783e138c30bcb272979d9643e21bb6ca8cb34",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1167013",
+      "record_group_key": "skill_data|skill_id=1167013",
+      "field_path": "name",
+      "jp": "スタンバレット+",
+      "source_sha256": "159d91e2906980e171dd4b1ecc7b4e42806451860c0db69342152bf6dce2677d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1167013,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "アオイ（作業服）",
+        "unit_name_en": "Aoi (Work)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "260ec9ef96c1496a94c7e47c44add7eb0fe84be2f2630c7c750e4b217fa7a7a3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1167013",
+      "record_group_key": "skill_data|skill_id=1167013",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理大ダメージを与え、物理防御力を小ダウン、受けるクリティカルダメージを小アップさせ、麻痺状態にする。",
+      "source_sha256": "b3fa5ab14e76ca5cc57cb3b362755ec1d49066a22fc7340fc17ae40609b5e983",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1167013,
+        "name": "スタンバレット+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "アオイ（作業服）",
+        "unit_name_en": "Aoi (Work)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "716fa4fff7a6c05bdf5201c8ee50eb662261edb57211e4a2ae46a266a066ffc0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1167501",
+      "record_group_key": "skill_data|skill_id=1167501",
+      "field_path": "name",
+      "jp": "ぼっち精神",
+      "source_sha256": "14a76259fda9d42ace89089e502f7dc3e570e21bbdbb73e3c9df2ab4b1ce2ef4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1167501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アオイ（作業服）",
+        "unit_name_en": "Aoi (Work)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a3d5bf1c2388b5bcabeb8b9aea0fdb5235a6aa9f41c0f11b8bde3f01a8a6ca97",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1167511",
+      "record_group_key": "skill_data|skill_id=1167511",
+      "field_path": "name",
+      "jp": "ぼっち精神+",
+      "source_sha256": "7234ed140cfede9949048c78aff8c245ab2c193f17a2630c048abd0fd5056570",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1167511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "アオイ（作業服）",
+        "unit_name_en": "Aoi (Work)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Hiyori_(New_Year)_108701_p01_g0002_d562f268f11c",
+  "generation_id": "g0002",
+  "binding_sha256": "d562f268f11c69741d4b048ffcc5d650add44a1de9ef44fb1bf3c41f683d35e2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 108701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "e2273880ebdb44739273fae8b9eb4be9743520a90afb629ef5f15aed43a72f58",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1087001",
+      "record_group_key": "skill_data|skill_id=1087001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、物理防御力とＴＰ上昇を小ダウンさせる。自分に【姫吉】を付与する。【姫吉】付与中、自分の攻撃は必ずクリティカルする。",
+      "source_sha256": "478f68fe3ed73120178f6ca3bf8990057713abb1870a2b6f9465042f61c170c3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1087001,
+        "name": "ヒヨリハッピースタンプ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（ニューイヤー）",
+        "unit_name_en": "Hiyori (New Year)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Hiyori Happy Stamp"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a189274d5c64f7238d5b5ec67ed96ba031a0176077fabed0ccb9be75b3cdb88",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1087002",
+      "record_group_key": "skill_data|skill_id=1087002",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を小アップし、さらに追加で物理攻撃を行う味方の物理攻撃力を中アップさせる。",
+      "source_sha256": "9addf0496fcb4fefd2ad2786bf71cba673cac5e17406801a6f210f494e42ec27",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1087002,
+        "name": "肉球チャージ",
+        "skill_type": 1,
+        "skill_cast_time": 0.8,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（ニューイヤー）",
+        "unit_name_en": "Hiyori (New Year)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Paw-Paw Charge"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f167d9c3e569e9086cce4e785a6c46c67d966fb8b15be72ff06759a5b2823bed",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1087003",
+      "record_group_key": "skill_data|skill_id=1087003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを２回与え、物理防御力を小ダウンさせる。",
+      "source_sha256": "afc3e3b05093c77ecfe42fa299c6ec1661069daf3a556fc2be30b536f295cb25",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1087003,
+        "name": "グッドラックパンチ",
+        "skill_type": 1,
+        "skill_cast_time": 0.94,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（ニューイヤー）",
+        "unit_name_en": "Hiyori (New Year)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Good Luck Punch"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d4a0ef0a4b4526b5dbea7dd5d4eebbd7c4ad0559850ade5ba47f9632dd990b19",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1087011",
+      "record_group_key": "skill_data|skill_id=1087011",
+      "field_path": "name",
+      "jp": "ヒヨリソーハッピースタンプ",
+      "source_sha256": "ca441ab282a2856464908ec9f558f5cde8b4daa972393018f296f261beadff58",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1087011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヒヨリ（ニューイヤー）",
+        "unit_name_en": "Hiyori (New Year)",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5afe246334c570fc0b06269a61df7e1d0899151f2183531c654ca677d53036f0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1087011",
+      "record_group_key": "skill_data|skill_id=1087011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを２回与え、物理防御力とＴＰ上昇を小ダウンさせる。物理攻撃を行う味方の物理防御力を中アップさせる。自分に【大姫吉】を付与する。【大姫吉】付与中、自分の攻撃は必ずクリティカルする。",
+      "source_sha256": "6899588cb7d340aa997ea642de4f8661bf93896b146dc3a2bd7433532fb6c1ff",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1087011,
+        "name": "ヒヨリソーハッピースタンプ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（ニューイヤー）",
+        "unit_name_en": "Hiyori (New Year)",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "23627b744c724dcaf93b0776f0acf7e7aaf833fbec46ce7ca015e7cba1205b48",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1087012",
+      "record_group_key": "skill_data|skill_id=1087012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を小アップし、さらに追加で物理攻撃を行う味方の物理攻撃力を特大アップ、物理クリティカルを中アップさせる。",
+      "source_sha256": "c48236d167c179d36d35fed060bcd2dc8b27874c677993c11bafee7593abd676",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1087012,
+        "name": "肉球チャージ+",
+        "skill_type": 1,
+        "skill_cast_time": 0.8,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（ニューイヤー）",
+        "unit_name_en": "Hiyori (New Year)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Paw-Paw Charge+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b52ab1be62cea66a93fed546133a64be09fdc8cf495f725df4aa2db865fecff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1087022",
+      "record_group_key": "skill_data|skill_id=1087022",
+      "field_path": "name",
+      "jp": "肉球チャージ++",
+      "source_sha256": "d96d9a5b27ca2a015557b8413f324c8014c38f25f67e97c454dc9038348d2353",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1087022,
+        "skill_type": 1,
+        "skill_cast_time": 0.8,
+        "unit_name_jp": "ヒヨリ（ニューイヤー）",
+        "unit_name_en": "Hiyori (New Year)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Paw-Paw Charge+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7887cc164007a1c0c285ddd7ef1c69a7fcce45000d8da193f701d8efdeb6a88",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1087022",
+      "record_group_key": "skill_data|skill_id=1087022",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップする。物理攻撃を行う味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。【姫吉】または【大姫吉】付与中、さらに物理攻撃を行う味方の物理クリティカルダメージを小アップさせる。初回発動時、ＵＢ、スキル発動時に短時間自分の物理クリティカルを特大ダウンするが、クリティカルした場合、さらに追加で物理大ダメージを与える状態になる。",
+      "source_sha256": "4e925a688d9d1a9b0f0d87dd650f56336d41bb131d972aa9e54d6aff9f3379b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1087022,
+        "name": "肉球チャージ++",
+        "skill_type": 1,
+        "skill_cast_time": 0.8,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヒヨリ（ニューイヤー）",
+        "unit_name_en": "Hiyori (New Year)",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

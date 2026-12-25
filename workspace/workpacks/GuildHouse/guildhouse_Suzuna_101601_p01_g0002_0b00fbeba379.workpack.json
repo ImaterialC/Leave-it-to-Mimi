@@ -1,0 +1,78 @@
+{
+  "schema_version": 4,
+  "workpack_id": "guildhouse_Suzuna_101601_p01_g0002_0b00fbeba379",
+  "generation_id": "g0002",
+  "binding_sha256": "0b00fbeba3794d2ce6183a957fe583fd533f80f541fd8d435a41f14a62875d9c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "GuildHouse",
+  "unit_id": 101601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "2d019ce1748352a8b5b82eac35291540d0012fe63e78f7afa46e4fd1e15a38a4",
+      "source_table": "room_unit_comments",
+      "record_key": "unit_id=101601, trigger=1, voice_id=103, time=0",
+      "record_group_key": "room_unit_comments|unit_id=101601, trigger=1, voice_id=103, time=0",
+      "field_path": "description",
+      "jp": "ヒデサイの視線\nずっと独り占め\nしてたいな～",
+      "source_sha256": "212a185fcab324fe50d98eced3e96f351e1cb4cb2f748fa95de1e2f5cbdbcd8c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101601,
+        "trigger": 1,
+        "voice_id": 103,
+        "time": 0,
+        "face_id": 1,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna"
+      },
+      "prior_en": "I wanna keep Hide-sai's eyes all to myself forever~",
+      "validation_errors": [
+        "2nd/3rd-person token drop for [[G_M_2008]]: input=1, output=0"
+      ],
+      "en": ""
+    },
+    {
+      "entry_id": "63bd78bdc640e3a3139674791ffc9bb7df774244eeee894d4900aca66249d032",
+      "source_table": "room_unit_comments",
+      "record_key": "unit_id=101601, trigger=2, voice_id=103, time=0",
+      "record_group_key": "room_unit_comments|unit_id=101601, trigger=2, voice_id=103, time=0",
+      "field_path": "description",
+      "jp": "ヒデサイといるだけで\nうち、おに楽しいし！\nヒデサイもっしょ～？",
+      "source_sha256": "cde773c24a7ddec6360b2d3330156172af8a95d1a4ebba33c2697f2b89cc148f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101601,
+        "trigger": 2,
+        "voice_id": 103,
+        "time": 0,
+        "face_id": 1,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna"
+      },
+      "prior_en": "Just being with Hide-sai is, like, crazy fun! You feel the same, right~?",
+      "validation_errors": [
+        "2nd/3rd-person token drop for [[G_M_2008]]: input=2, output=0"
+      ],
+      "en": ""
+    }
+  ]
+}

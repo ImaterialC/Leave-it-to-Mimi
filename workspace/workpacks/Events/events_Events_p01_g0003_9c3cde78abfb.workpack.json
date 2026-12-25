@@ -1,0 +1,976 @@
+{
+  "schema_version": 4,
+  "workpack_id": "events_Events_p01_g0003_9c3cde78abfb",
+  "generation_id": "g0003",
+  "binding_sha256": "9c3cde78abfb42aff603d80a28559b46fde42ec415467fed1cd3c6bda41ecb50",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Events",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a89e97d3f293a0638b09894f9eeef36ff869ad813fa016e6a2f733865dd6d430",
+      "source_table": "dear_chara",
+      "record_key": "chara_index=1, event_id=10153",
+      "record_group_key": "dear_chara|chara_index=1, event_id=10153",
+      "field_path": "chara_name",
+      "jp": "エミリア",
+      "source_sha256": "3573da464e834fc87506a7d21d5e8e5c26607a3c8343d14b184d4a72e74466bb",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "chara_index": 1,
+        "event_id": 10153
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d6122d90cf0fac4fc370e5e0f649764fdc3e09ca2f1f9f375b7c6fefbe043726",
+      "source_table": "dear_chara",
+      "record_key": "chara_index=1, event_id=20032",
+      "record_group_key": "dear_chara|chara_index=1, event_id=20032",
+      "field_path": "chara_name",
+      "jp": "ぺコリーヌ",
+      "source_sha256": "4e465800972e752308a8ddab0e6405bad814b22ba2badf8847c4339e3f799bf2",
+      "linked_entry_count": 91,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "chara_index": 1,
+        "event_id": 20032
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "587f21211f3a2b5ec78c98532b4a5556a24ce35641090dffc5a9cdad6e0e3063",
+      "source_table": "dear_chara",
+      "record_key": "chara_index=2, event_id=10153",
+      "record_group_key": "dear_chara|chara_index=2, event_id=10153",
+      "field_path": "chara_name",
+      "jp": "レム",
+      "source_sha256": "55b49004b5a356a9a625f04fc1fe4d53e0e8b344dac85d2d89037c527f787599",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "chara_index": 2,
+        "event_id": 10153
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe1506b908154c55b8b5359006894a36aad01411d54797d3351cb8ed37d5b0be",
+      "source_table": "dear_chara",
+      "record_key": "chara_index=2, event_id=20032",
+      "record_group_key": "dear_chara|chara_index=2, event_id=20032",
+      "field_path": "chara_name",
+      "jp": "コッコロ",
+      "source_sha256": "e9eb1e54d9b9636e575f9a214b1e7eaea51b8b86feacbb0964f189ff44e45e58",
+      "linked_entry_count": 245,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "chara_index": 2,
+        "event_id": 20032
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "711675d2e8631e5f997b9fe35e22d3bdbb344e01f2a038f27834b93ff34b01cc",
+      "source_table": "dear_chara",
+      "record_key": "chara_index=3, event_id=10153",
+      "record_group_key": "dear_chara|chara_index=3, event_id=10153",
+      "field_path": "chara_name",
+      "jp": "ラム",
+      "source_sha256": "092272df0510c6e10ed8a76cd38e38a537fc00d45abbd2000f26cd23e1d40c3a",
+      "linked_entry_count": 14,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "chara_index": 3,
+        "event_id": 10153
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9658b285ce161fa7be6e14812dbf51088773158a53fd611a6e3a2944316d1129",
+      "source_table": "dear_chara",
+      "record_key": "chara_index=3, event_id=20032",
+      "record_group_key": "dear_chara|chara_index=3, event_id=20032",
+      "field_path": "chara_name",
+      "jp": "キャル",
+      "source_sha256": "bd86e8256419e59c98e7199e0d16b9bb4dab703eb610d9cb2d44ada95cd64cb6",
+      "linked_entry_count": 260,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "chara_index": 3,
+        "event_id": 20032
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d5ea74f65d2e3964e16d52ec42ea81116b5e2c12477f34b9310f23101adf152",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=10101",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=10101",
+      "field_path": "description",
+      "jp": "イベントクエストを1回クリアしよう",
+      "source_sha256": "72a2a482f147832c2c6f1ae1e7c8203cf5452a300e1e84764466f90396653f19",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 10101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4e487d24cb20d06fa89ee9d9f1b773d882926b30d4556454fdd6c22e039505d",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20101",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20101",
+      "field_path": "description",
+      "jp": "イベントストーリー オープニングを閲覧しよう",
+      "source_sha256": "c5e322cc913426b1ac375f97c228a22b7ef3fefc543f451269d7831da77bff39",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "268fd0c4e4abbdd8ef6e688f12d4e949f586b8d83274e04fcf14c77841ee08be",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20102",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20102",
+      "field_path": "description",
+      "jp": "イベントストーリー 第1話（迷宮女王）を閲覧しよう",
+      "source_sha256": "99d92827f55f307667d6bde435be70dd0c27e95ba066194266b6c5fa2f1e86a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e036bfc6dbf6126150489789a16debab6b104e197643d778d7cb417aa3190281",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20103",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20103",
+      "field_path": "description",
+      "jp": "イベントストーリー 第1話（誓約女君）を閲覧しよう",
+      "source_sha256": "8f25f26c10582e61829c0d499cb84e010348e9fe8070b7ed77f7e79c8a32b87b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3d0159fcadec85f9443c79e269f26f5a07a38e051cb52a4ff83c88d9e297b40",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20104",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20104",
+      "field_path": "description",
+      "jp": "イベントストーリー 第1話（跳躍王）を閲覧しよう",
+      "source_sha256": "6301403d0e37ba1bfea39f1b058b11f59a9f211ada0088109a3266b5be671a47",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d70531accd123c64112336153119a248bcec8a68babfe77068a6c29805d13ab",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20105",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20105",
+      "field_path": "description",
+      "jp": "イベントストーリー 第2話を閲覧しよう",
+      "source_sha256": "63744e8962b04e4f5859c90e113fbc8821b840388b30ea05ceeff70e6cd4999e",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "144b464b6a67160ee3afe361a9a558aa58ca58a462d38cf9f6823d47d8872b63",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20106",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20106",
+      "field_path": "description",
+      "jp": "イベントストーリー 第3話を閲覧しよう",
+      "source_sha256": "3ba865995d9e82167cbdd9747a011aee35c61f9f9446bd3721adeab66dad4b73",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3191dad9c5fc4f87301647e4f76337509ebc449882478c204ccb6e8524a47c4",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20107",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20107",
+      "field_path": "description",
+      "jp": "イベントストーリー 第4話（覇瞳皇帝）を閲覧しよう",
+      "source_sha256": "150916a83ac084a30599097cd742010f6a840bb5fb5abebae31441965ffd979b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c5855b2c38b967167b542f8e7b71aa0258686aea23686bf978c3e688d05dc7c6",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20108",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20108",
+      "field_path": "description",
+      "jp": "イベントストーリー 第4話（変貌大妃）を閲覧しよう",
+      "source_sha256": "9b9f1423c6a3ccace5b44e07f193a067b1930665c7ed32d5983a2d6a34da6b34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cc0edda8c0bfa35fd7a4cb28c3303606f753a335f2c993a069be1b2ad1d288f4",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20109",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20109",
+      "field_path": "description",
+      "jp": "イベントストーリー 第4話（嚮導老君）を閲覧しよう",
+      "source_sha256": "b80735bd1d62478cbd83729893e2620af499c5b9c0c5bbbeeb605c1fb117f928",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f7650f1d77a93506f660163819840c79879121df8a193502948f7bdbcd558282",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20110",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20110",
+      "field_path": "description",
+      "jp": "イベントストーリー 第5話を閲覧しよう",
+      "source_sha256": "8e63d2eaba63f85d344eb52b63b8aa0e5f6a48b3003bcff41fc2db22a2d4233b",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a682bbeca09a2dad490db1d14ffe2104af57df935563e82feac2a4e770cf7f1",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20111",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20111",
+      "field_path": "description",
+      "jp": "イベントストーリー エンディングを閲覧しよう",
+      "source_sha256": "32a8b41557f333e2971a8b2b4b60f309daea3f3eb53fbd454c677a9adf989fe3",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "024eb0a741f562d91fc44bc636c0976a02302c6aeb1ad9bafb69e53b6fd11f8d",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20112",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20112",
+      "field_path": "description",
+      "jp": "イベントストーリー エピローグを閲覧しよう",
+      "source_sha256": "e4956429d8f744aba0fd63023593c91c8eeb109e343b71a5c485dc944d69bc0d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20112
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c8c803064efd4427174c2193295b8fa3debabe1a1b537df88c14d8f88f38e37",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20211",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20211",
+      "field_path": "description",
+      "jp": "イベント前編クエスト H-1をクリアしよう",
+      "source_sha256": "64714082837aae150a4960c971826f93b590557e3b45bc09dc3d5c24217fa256",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20211
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27abdf9cb338a2bd8b2a1b92ffd5d2d962bc1b569eab4ea60229746c11c7d572",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20212",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20212",
+      "field_path": "description",
+      "jp": "イベント前編クエスト H-2をクリアしよう",
+      "source_sha256": "0bd3ad3dad84eef912a334ac935204e407eb60410f63fa034be2e27d4fad10f8",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20212
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eea4f2b2bd7f6c0317f4a76f0199e11e7c2d3b88e7db439ef557584066bd7278",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20213",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20213",
+      "field_path": "description",
+      "jp": "イベント前編クエスト H-3をクリアしよう",
+      "source_sha256": "3f2a73cef4c07304009748341e3ccb1db5386406fc77450860808317e2a72250",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20213
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45c2419e03db7e7b0610b4fc9c7aec097f04f762817afa9a77cee46d9c6d88e6",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20224",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20224",
+      "field_path": "description",
+      "jp": "イベント後編クエスト H-1をクリアしよう",
+      "source_sha256": "5fe1c0cddae6ff9dc811be01c74c1cc1117d25322f03a501b19e535d81fe1b8f",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20224
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d795c6ef3a714d26d61482c68d53c4bac312b1b290b3102a9d0a6bdd759709d3",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20225",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20225",
+      "field_path": "description",
+      "jp": "イベント後編クエスト H-2をクリアしよう",
+      "source_sha256": "d8fe1c732be0689dd684a9db4551e2094e63585cfdde8d5eba50ddaad8acbcd4",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20225
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "439e4ccebcab88881f40a53da6a56f82a0d5237c9edc90a7b3a660550a8b7917",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20226",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20226",
+      "field_path": "description",
+      "jp": "イベント後編クエスト H-3をクリアしよう",
+      "source_sha256": "dbbac198bfa5ba298ff19eaa5d49a6390a28f34f3ddf825c30b9feb9c13cc13a",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20226
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "13717ab6effa1eaf0c6f621216fd39e6056a4e2f983f4349831ce5d7749aca78",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20301",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20301",
+      "field_path": "description",
+      "jp": "前編ボスバトル（SCENARIO）をクリアしよう",
+      "source_sha256": "91008e4e7c3b430fbeb6f9e2f89564a14a042814cc4a6efbfa542a3b13698687",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8903351b6dd8030d87b6963bd1bc5b2c28c838ba586a47b55c6a013e3dd0c44f",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=20401",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=20401",
+      "field_path": "description",
+      "jp": "後編ボスバトル（SCENARIO）をクリアしよう",
+      "source_sha256": "a85ca6483823b1a75107dc97d9ffc8771d8fc9b96c559fb237a98f44cfa0712f",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 20401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f8fee35b7d6fdf1b6fa01a849894c9273d07dda8e4b3bf5857ff953e1c126290",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=30101",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=30101",
+      "field_path": "description",
+      "jp": "前編ボスバトル（SPECIAL）のMODE1をクリアしよう",
+      "source_sha256": "0c45cfceccb9faf94025863ad494fe5b22c30b99c8b6af356afa3b14acc6fef9",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 30101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce7cb90f4dd41b283cd8f7ec150359336d5952a2c624f265242e7fd9fc9e2683",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=30201",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=30201",
+      "field_path": "description",
+      "jp": "前編ボスバトル（SPECIAL）のMODE2をクリアしよう",
+      "source_sha256": "dbff070481f7ac9aa9e800d8b0c0c9a3c227b1d303d01d0e29ba36aeb9066a02",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 30201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd12853b00328992baa61812e94612bfde4ed04f494a48a8fc63aa24ca82e4b8",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=30301",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=30301",
+      "field_path": "description",
+      "jp": "前編ボスバトル（SPECIAL）をクリアしよう",
+      "source_sha256": "1b5b6b0f9c40a7e5c253ecfb5a01dc939089d7430369f7c6a2f9cb6879e6f57b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 30301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19d95a16aefcd24471754ed2cb6bf9223d7596a5bf184623393763d6adfc8222",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=30401",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=30401",
+      "field_path": "description",
+      "jp": "前編ボスバトル（SPECIAL）を挑戦回数5回以内でクリアしよう",
+      "source_sha256": "3d61da0bed94777d025c1b011a2bbd2c07729e9a5a084aa9ed5d61d6a2318b4e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 30401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df18474ec9a68cb2167d59cae6efcd6f4a59b8bacd7bdaed96d7d3dcbc544e45",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=30501",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=30501",
+      "field_path": "description",
+      "jp": "前編ボスバトル（SPECIAL＋）のMODE1をクリアしよう",
+      "source_sha256": "50e5cdb2448d7759679c81e9f259c3d99b5df82bfc2d22c15eac6d51507c0605",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 30501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f717e8361016d9743ed94e9519305dd8b6766f7ab247fbaeb711fb4fd63a193f",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=30601",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=30601",
+      "field_path": "description",
+      "jp": "前編ボスバトル（SPECIAL＋）のMODE2をクリアしよう",
+      "source_sha256": "974a08e81cf37e108c933bcbda2cf329360e4bbc60da9d3a1f86da71c25b7af7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 30601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91639d88a2032098cb407b35326c522ca4f8997e6ce702d617728d2396bf0f4a",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=30701",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=30701",
+      "field_path": "description",
+      "jp": "前編ボスバトル（SPECIAL＋）を挑戦回数5回以内でクリアしよう",
+      "source_sha256": "a91336d10ca3410d797a1a145f8714f6b1cd0f546ed8645ce3031d5f674f82f5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 30701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "06a9b1650311c616c9c3f4bf4e45a05ae17c9a0c3c5b29801c936db4a8bd18e4",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=30801",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=30801",
+      "field_path": "description",
+      "jp": "後編ボスバトル（SPECIAL）のMODE1をクリアしよう",
+      "source_sha256": "a8181a0c4416eb89e72712662826a778048960f0439bebaa93a7f433a551ba32",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 30801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a0c82ec3aaf866251202d6c4b5647064c7c421d028673c2aa89d33425e40e7b6",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=30901",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=30901",
+      "field_path": "description",
+      "jp": "後編ボスバトル（SPECIAL）のMODE2をクリアしよう",
+      "source_sha256": "d02fad8c610ea58cc799a68c35fc5c744b93cc77f2a5958a92b0b8a62ee24c3b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 30901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6bb0139ac4d31e52213ee05cb595018c1064a5d09e83adf8a1c93b8191d7b72e",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=31001",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=31001",
+      "field_path": "description",
+      "jp": "後編ボスバトル（SPECIAL）をクリアしよう",
+      "source_sha256": "02a7492b584380284c83f59252c14d106b5e8d6cb967cf975c04d38832fdf07d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 31001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db5c51f2744dd500cce220bcdc6e362cabb26de941aba19d6ddb2ca029098e51",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=31101",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=31101",
+      "field_path": "description",
+      "jp": "後編ボスバトル（SPECIAL）を挑戦回数5回以内でクリアしよう",
+      "source_sha256": "1fbd7871a96c0651eec21a3cc0259de029df69f530e8f607d642a0a90f9118be",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 31101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "14f871c591f0a7b0eb26d8035fc3027177f9fcb9d7f4150a7e5a3e60ded288ee",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=31201",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=31201",
+      "field_path": "description",
+      "jp": "後編ボスバトル（SPECIAL＋）のMODE1をクリアしよう",
+      "source_sha256": "43443734949332b9ad70e57b7591a183999a42c64699c308c7370553f5174f14",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 31201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9415046f5452d1f9829da5a7151fc83037e1ad7311e20a2c65cf27ab57a087b7",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=31301",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=31301",
+      "field_path": "description",
+      "jp": "後編ボスバトル（SPECIAL＋）のMODE2をクリアしよう",
+      "source_sha256": "eb61566c34e7587affa49cdae3bf8552cf657c9d192b3deaa57ab389b04dc40b",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 31301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ce430e8e5a04b8cae823d836e7ddf61618c75371a700e388b2caf30d25573e1",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=101, mission_id=31401",
+      "record_group_key": "seven_common_mission_data|mission_group_id=101, mission_id=31401",
+      "field_path": "description",
+      "jp": "後編ボスバトル（SPECIAL＋）を挑戦回数5回以内でクリアしよう",
+      "source_sha256": "0b3c4702e20e4121c38a7e674760758d267990976233c8b86e423a028cea6e4e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 101,
+        "mission_id": 31401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de7d1a9c91d77155bdb61cfc7e5f25182e42d33cf3acfc6ce7471599fb954bd6",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=20102",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=20102",
+      "field_path": "description",
+      "jp": "イベントストーリー 第1話を閲覧しよう",
+      "source_sha256": "9c5ea4dcb92570e78045723208f0240b7dd33ef443ec7c3121b25318f0a970df",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 20102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5afcdedd8c77c19e7c7d7461b32d202cd9b3a2987cafd6348119449f508d275f",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=20105",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=20105",
+      "field_path": "description",
+      "jp": "イベントストーリー 第4話を閲覧しよう",
+      "source_sha256": "c652e3df57a82277a9d2450f634e5b9a32222d5084d752cfbb47a7c2c4315650",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 20105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ffe53aecdff0e82e0c021f35fbf454a80969b711f050f24bbdc7761c6400284f",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=20107",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=20107",
+      "field_path": "description",
+      "jp": "イベントストーリー 第6話を閲覧しよう",
+      "source_sha256": "18713b34cecbc8101a5cceb80391b8570a491993c06fdf91b10e1e72b891e53a",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 20107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae58e0ac1746a8f0918d90ba7dd4de1299926971e8ec587f2f7f86e400d02a9f",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=20211",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=20211",
+      "field_path": "description",
+      "jp": "イベントクエスト H-1をクリアしよう",
+      "source_sha256": "d515141715caadb10f6f81bfddb29f92e96abd58ecc75fe8e3a970391a2d761d",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 20211
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81bad82e700caf7e9ba62bb871221a3e7256df035cc5e1db5aa0180e8d61238d",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=20212",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=20212",
+      "field_path": "description",
+      "jp": "イベントクエスト H-2をクリアしよう",
+      "source_sha256": "a1b5b02e7301856a79e7e9ded9c730060396effd0fbfe17c4fe27cc31f5d18aa",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 20212
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "862707a7ab9332e00d82c30c43deb4e552afb70f28b59707a9970ef036e77bf6",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=20213",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=20213",
+      "field_path": "description",
+      "jp": "イベントクエスト H-3をクリアしよう",
+      "source_sha256": "3e073768aaaf3dab16fdcdc6ad2daf769ede5c0a7fbbf259cd7a84d3e4cb59bf",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 20213
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f7f3d44391a9a918ee221c9331d97f20120235f6a8ddd868b7c3b02e1227dd5",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=20301",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=20301",
+      "field_path": "description",
+      "jp": "ボスバトル（SCENARIO）をクリアしよう",
+      "source_sha256": "b9cd87898c2e073b93cee9f9e76eef5beaad38b8ff83c1de2e828267fc7e6ed3",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 20301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87d64de83ae0f0c2340799df7fdabf20b72876870f25d7e1cc61ffe8762cde72",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=30101",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=30101",
+      "field_path": "description",
+      "jp": "ボスバトル（SPECIAL）のMODE1をクリアしよう",
+      "source_sha256": "208bdda147d41d17055d9c3578596f0c2b283f3889dc251d624e12ce3ca887dc",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 30101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "681e5bfd5e306a64dc769d214a2518ca1399ab43b2ec66a1a5b6455ed5162068",
+      "source_table": "seven_common_mission_data",
+      "record_key": "mission_group_id=102, mission_id=30201",
+      "record_group_key": "seven_common_mission_data|mission_group_id=102, mission_id=30201",
+      "field_path": "description",
+      "jp": "ボスバトル（SPECIAL）のMODE2をクリアしよう",
+      "source_sha256": "1b9acf2c339027e400b8f89ac3698ea7996f8ebc586eb1c4749cfeec508f88c8",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "mission_group_id": 102,
+        "mission_id": 30201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

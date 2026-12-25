@@ -1,0 +1,235 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p49_g0003_9dcdeec3942b",
+  "generation_id": "g0003",
+  "binding_sha256": "9dcdeec3942be894c17b044407a26560339b4515e9da75d0e0f957ed0cdb5aaf",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "46ae93e2b8719785b540c190234a7bcb6743e3ed347da91e681052486da96f13",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=318402",
+      "record_group_key": "unit_enemy_data|318402",
+      "field_path": "comment",
+      "jp": "【物理】深き大海の底にて挑戦者を待ち受ける\n雄々しき海の化身。その槍の乱撃は荒々しく渦\nを巻き、万有万物をも水底へと引きずり込む。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ポセイドンから受けるすべてのダメージで発生\n　する、パーティキャラのＴＰ回復量を中ダウン\n　させる。\n・ユニオンバーストは、前から３番目の敵１キャ\n　ラを中心にした小範囲の敵３キャラまでに物理\n　防御力中ダウンと魔法防御力中ダウンを付与し、\n　その後物理特大ダメージを与える。このスキル\n　の状態異常はダメージを無効化しても付与され\n　る。このスキルによるダメージでは、敵のＴＰ\n　が回復しない。\n・最も近い敵１キャラに物理大ダメージを与え、\n　ノックバックさせる。このスキルの状態異常は\n　ダメージを無効化しても付与される。\n・前から３番目の敵１キャラを中心にした小範囲\n　に魔法特大ダメージを与える。\n・最も近い敵１キャラに物理特大ダメージを与え\n　る。\n・残り時間が45秒を切ると、攻撃が激しく凶暴\n　になり、さらに防御力が上がり頑強になる。\n・向かって左側のターゲットのブレイク時、自身\n　の物理防御力と魔法防御力が中ダウン。\n・中央のターゲットのブレイク時、自身の物理防\n　御力と魔法防御力が中ダウン。\n・向かって右側のターゲットのブレイク時、自身\n　の物理防御力と魔法防御力が中ダウン。",
+      "source_sha256": "d24fa93a85dd3c956aed8dc1cba138146c77535a84fd0f155ffff732ba464de2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 318402,
+        "unit_name": "ポセイドン・嵐撃の槍"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "298c2cf01755ea402b908e7b8f360cd973a1c89859c566763716d8f83350efae",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=318403",
+      "record_group_key": "unit_enemy_data|318403",
+      "field_path": "comment",
+      "jp": "【物理】深き大海の底にて挑戦者を待ち受ける\n雄々しき海の化身。その拳が放つ一撃は、広大\n無辺たる海原すらも二つに分かつ必殺の神技。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ポセイドンから受けるすべてのダメージで発生\n　する、パーティキャラのＴＰ回復量を中ダウン\n　させる。\n・敵全体に物理小ダメージを与え、ＴＰを小ダ\n　ウンさせる。このスキルはダメージを無効化\n　してもＴＰをダウンさせる。このスキルによ\n　るダメージでは、敵のＴＰが回復しない。\n・最も近い敵１キャラに物理小ダメージを与える。",
+      "source_sha256": "da4c2e203a05bfd888b54f783677011d353c4b70ed8cf6eec60c7bd7c75261be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 318403,
+        "unit_name": "ポセイドン・激波の拳"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1e6a9382e6c7fc8256add1c64ae42e0449e14ff5c199d9bc50dd8a13973a57b",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=318404",
+      "record_group_key": "unit_enemy_data|318404",
+      "field_path": "comment",
+      "jp": "【魔法】身命を賭す奮戦の末、海神はその比類な\nき真の力を示す。海の怒りを象るが如き雷槍の一\n撃でこの戦いに終局をもたらさんとする。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ポセイドンから受けるすべてのダメージで発生\n　する、パーティキャラのＴＰ回復量を中ダウン\n　させる。\n・ユニオンバーストは、敵全体に物理防御力中ダ\n　ウンと魔法防御力中ダウンを付与し、その後物\n　理特大ダメージと魔法特大ダメージを与える。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。このスキルによるダメージでは、\n　敵のＴＰが回復しない。\n・最も近い敵１キャラに物理大ダメージを与え、\n　ノックバックさせる。さらにスタン状態を付与\n　する。このスキルの状態異常はダメージを無効\n　化しても付与される。\n・敵全体に魔法大ダメージを与える。\n・最も近い敵１キャラに物理大ダメージと魔法大\n　ダメージを与える。\n・残り時間が30秒を切ると、さらに攻撃が激し\n　く凶暴になる。",
+      "source_sha256": "ecf560ba2bbf6187ba200ef8a688e97fdeee6ee115c5e8f1102ee371c905d4ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 318404,
+        "unit_name": "ポセイドン・雷撃の槍"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "08048d32856556aaf3cbbe4b2ea27f8c84b5a23705aa04b20cbf18ba87b38029",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=318405",
+      "record_group_key": "unit_enemy_data|318405",
+      "field_path": "unit_name",
+      "jp": "ポセイドン",
+      "source_sha256": "714fda9b89873fff68f18a04fe97b093450680b140a0461faaa4025a57a4535a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 318405,
+        "atk_type": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9ef477e0f5316c32b164e2dd93bd9aa74d2f5b3e327340911c7f3ce8e539f301",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=318501",
+      "record_group_key": "unit_enemy_data|318501",
+      "field_path": "comment",
+      "jp": "【魔法】思い出の中へ囚われゆくランドソルに\n突如として現れた異質な魔物。楽園を護らんと\n冷たく硬い両槍で解放者たちを拒絶する。\n\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、さらに行動速度を中ダウン、魔法防御\n　力を小ダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・自身の魔法攻撃力を小アップ、行動速度を大\n　アップさせる。\n・前から１番目のキャラに魔法中ダメージ。\n・向かって左側のターゲットのブレイク時、\n　物理/魔法防御力が中ダウン。\n・中央下部のターゲットのブレイク時、\n　物理/魔法防御力が大ダウン。\n・中央上部のターゲットのブレイク時、\n　物理/魔法防御力が大ダウン。\n・向かって右側のターゲットのブレイク時、\n　物理/魔法防御力が特大ダウン。",
+      "source_sha256": "09612eb5586996bc5284866273504b2827c1c69b1960affddb7b4f2e9200acdc",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 318501,
+        "unit_name": "楽園の守護者"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5ca4b5b3fa378ef3cc95ab34a5449ab80cda47beafe87c6c79e9c0b5d30ad9f",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=318503",
+      "record_group_key": "unit_enemy_data|318503",
+      "field_path": "comment",
+      "jp": "【魔法】思い出の中へ囚われゆくランドソルに\n突如として現れた異質な魔物。楽園を護らんと\n冷たく硬い両槍で解放者たちを拒絶する。\n\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、さらに行動速度を中ダウン、魔法防御\n　力を小ダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・自身の魔法攻撃力を小アップ、行動速度を大\n　アップさせる。\n・前から１番目のキャラに魔法中ダメージ。\n・残り時間が25秒を切ると、自身の魔法攻撃力\n　を小アップ、自身のＴＰを大アップさせる。\n・向かって左側のターゲットのブレイク時、\n　物理/魔法防御力が中ダウン。\n・中央下部のターゲットのブレイク時、\n　物理/魔法防御力が大ダウン。\n・中央上部のターゲットのブレイク時、\n　物理/魔法防御力が大ダウン。\n・向かって右側のターゲットのブレイク時、\n　物理/魔法防御力が特大ダウン。",
+      "source_sha256": "259244fcc18acac3e40f6c281d2b82df0f5e7e0d6afa0e0f834796e051cfbdba",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 318503,
+        "unit_name": "楽園の守護者"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "86e4b7745cce65f0c5c8045716cf1f329402fdfdfbe7b1a973dce8a9872009c2",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=318504",
+      "record_group_key": "unit_enemy_data|318504",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】堅牢な障壁が幾層にも重なり行く\n手を阻む。必死に己を守る姿は、歪んだこの園に\nすがるかのごとく、どこか虚しさと儚さが滲む。\n\n・このバトルでは、全てのターゲットがブレイク\n　無効。\n・バリアを張り、敵の攻撃を受け付けなくなる。\n　バリアはダメージを与えるたびに徐々に耐久性\n　を失っていき、一定量のダメージを与えるとバ\n　リアは破壊される。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、さらに行動速度を中ダウン、魔法防御\n　力を小ダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・自身の魔法攻撃力を小アップ、行動速度を大\n　アップさせる。\n・前から１番目のキャラに魔法中ダメージ。この\n　スキルによるダメージでは、ＴＰ回復量は減少\n　する。",
+      "source_sha256": "8c944128de4571f1626aded6b9366345e33784ac2624bd82544ab01e7176e339",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 318504,
+        "unit_name": "楽園の守護者"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9073f3d1e2c90e2400dc3e5cb6fda6bb8421999a04dadd56e5782d56b3f8ae77",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=318505",
+      "record_group_key": "unit_enemy_data|318505",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】思い出の一端から、大切な二人の\n虚像が立ち浮かぶ。かけがえのない宝物をこれ以\n上汚させまいと、少女は自身を奮い立たせる。\n\n・このバトルでは、全てのターゲットがブレイク\n　無効。\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・楽園の守護者とお供のモンスターから受けるす\n　べてのダメージで発生する、パーティキャラの\n　ＴＰ回復量を大ダウンさせる。\n・自身の魔法攻撃力を小アップ、行動速度を大\n　アップさせる。\n・前から１番目のキャラに魔法中ダメージ。",
+      "source_sha256": "6241265b185c9c02b9438c4043ccd19595b9de2490d7739d1fe084340c5565b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 318505,
+        "unit_name": "楽園の守護者"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d52b8c6d0fc697d66ee79e31588a8d7744057b90af424a3df4a610790bf0760a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=318506",
+      "record_group_key": "unit_enemy_data|318506",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】暗く淀んだ不気味な魔物は、最期\nの時まで足掻くように戦い続ける。不屈なる想い\nと目覚めし力を手に、未来への道を切り拓け。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。　\n・楽園の守護者から受けるすべてのダメージで発\n　生する、パーティキャラのＴＰ回復量を大ダウ\n　ンさせる。\n・ユニオンバーストは、敵全体に魔法大ダメージ\n　を与え、さらに行動速度を中ダウン、魔法防御\n　力を小ダウンさせる。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・自身の魔法攻撃力を中アップ、行動速度を大\n　アップさせる。\n・前から１番目のキャラに魔法中ダメージ。\n・残り体力が25％を切ると自身の魔法攻撃力を\n　大アップ、自身のＴＰを大アップさせる。\n・向かって左側のターゲットのブレイク時、\n　物理/魔法防御力が中ダウン。\n・中央下部のターゲットのブレイク時、\n　物理/魔法防御力が大ダウン。\n・中央上部のターゲットのブレイク時、\n　物理/魔法防御力が大ダウン。\n・向かって右側のターゲットのブレイク時、\n　物理/魔法防御力が特大ダウン。",
+      "source_sha256": "9b453bf65b5a79eb8764b2077a954ec7325705e7fc5bc5d27f5be1bc488dd03e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 318506,
+        "unit_name": "楽園の守護者"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1a630246746e1bcb51840833273181a3e1a50637fe571d366c0b5b36e620b0a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=318601",
+      "record_group_key": "unit_enemy_data|318601",
+      "field_path": "comment",
+      "jp": "【魔法】永遠の幸福に満ちた楽園の創造主。未来\nを拒み、己が姿を変え、明日を望む者たちの行く\n手を阻む。\n\n・ユニオンバーストは、敵全体のバリアを解除し、\n　敵全体に自身の魔法攻撃力とキャラの最大ＨＰ\n　に応じた魔法割合ダメージを与える。敵のＨＰ\n　が50％未満の場合、束縛状態にする。このス\n　キルの状態異常はダメージを無効化しても付与\n　される。\n・敵全体のステータスアップ効果を解除した後、\n　敵全体に魔法小ダメージを与え、沈黙状態を付\n　与する。さらに、自身の物理防御力と魔法防御\n　力を中ダウンさせる。このスキルの状態異常は\n　ダメージを無効化しても付与される。\n・最も近い敵１キャラに魔法小ダメージを与える。",
+      "source_sha256": "d5f026dacfb68b9e8e56cbbb05b193d42a4bfb7827d36ce561de64954c26125f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 318601,
+        "unit_name": "久遠の園を象る者"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f47a7f2ee871c45ec61676b93a512d25ce7e7cbcb93752d7ccaf5e9c2b965bb4",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=318603",
+      "record_group_key": "unit_enemy_data|318603",
+      "field_path": "comment",
+      "jp": "【魔法】永遠の幸福に満ちた楽園の創造主。未来\nを拒み、己が姿を変え、明日を望む者たちの行く\n手を阻む。\n\n・ユニオンバーストは、敵全体のバリアを解除し、\n　敵全体に自身の魔法攻撃力とキャラの最大ＨＰ\n　に応じた魔法割合ダメージを与える。敵のＨＰ\n　が50％未満の場合、束縛状態にする。このス\n　キルの状態異常はダメージを無効化しても付与\n　される。\n・敵全体のステータスアップ効果を解除した後、\n　敵全体に魔法小ダメージを与え、沈黙状態を付\n　与する。さらに、自身の物理防御力と魔法防御\n　力を中ダウンさせる。このスキルの状態異常は\n　ダメージを無効化しても付与される。\n・最も近い敵１キャラに魔法大ダメージを与える。\n・自身のＨＰが50％を切ると、行動パターンが\n　変化し、さらに攻撃が激しく凶暴になる。",
+      "source_sha256": "c56e65517f06333dc237556d5d6f9a718819bc4922c05970584ddba415716dfb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 318603,
+        "unit_name": "久遠の園を象る者"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

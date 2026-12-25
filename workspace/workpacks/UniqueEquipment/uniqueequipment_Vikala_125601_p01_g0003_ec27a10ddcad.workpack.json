@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Vikala_125601_p01_g0003_ec27a10ddcad",
+  "generation_id": "g0003",
+  "binding_sha256": "ec27a10ddcad1e46fdd28b87075c823c55fc0f0cf539990003a7e6e0c5b2c90c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 125601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "af6f8e96c37c1aba9a442bdd71f332d5e9ea37998146be8eb857f58e6c0e0864",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132561",
+      "record_group_key": "unique_equipment_data|equipment_id=132561",
+      "field_path": "equipment_name",
+      "jp": "ドーマウス",
+      "source_sha256": "6ea2c33ae868d917fd6fc226455c5301d33e406c49dc05bbe2e667c4cfd72a29",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132561,
+        "unit_name_jp": "ビカラ",
+        "unit_name_en": "Vikala"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a78b195f9a3d1feb2fb2779f989ebe8276198e5c32ba1d70dc3d8d7b73b9211e",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132561",
+      "record_group_key": "unique_equipment_data|equipment_id=132561",
+      "field_path": "description",
+      "jp": "ビカラに付き従う鼠神宮の式神。\n歴代の子神に仕えビカラを見出し、\n平時は保護者として、戦いの場では\n武器としてビカラを支えている。",
+      "source_sha256": "93dee589d3d23ebf75f06cf434e2e01b4c0621de8b2d8bf9586178a912f14de1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132561,
+        "equipment_name": "ドーマウス",
+        "unit_name_jp": "ビカラ",
+        "unit_name_en": "Vikala"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

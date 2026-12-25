@@ -1,0 +1,198 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Misato_101501_p01_g0001_1592e649107b",
+  "generation_id": "g0001",
+  "binding_sha256": "1592e649107bcb20e4d5deee18a7aa1cd121dc69a1e1a1e30c05e5464847f4dd",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 101501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "6b9a0296aaefaf201e7155604745e43e346064783fa7943cfc0dce06aa3f179c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1015001",
+      "record_group_key": "skill_data|skill_id=1015001",
+      "field_path": "description",
+      "jp": "味方全体のＨＰを中回復、魔法防御力を小アップさせる。",
+      "source_sha256": "9ccfbed4f3c2ee8c3dbb57decbb02e5c5f28da498afed114d9e19ad265009f94",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1015001,
+        "name": "シスターフェイバー",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサト",
+        "unit_name_en": "Misato",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Sister's Blessing"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "abb652a34135ef52494ad7091b96b88e201adfcb5cfeafbdc547e3d402d581ad",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1015002",
+      "record_group_key": "skill_data|skill_id=1015002",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力を小アップさせる。",
+      "source_sha256": "28bc0fc4ad87b2449cde516dfac9fa439a689277f22fc70d8a3dc2c5e4fa79e1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1015002,
+        "name": "ディバインフォース",
+        "skill_type": 1,
+        "skill_cast_time": 1.17,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサト",
+        "unit_name_en": "Misato",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Divine Force"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6833eee94997b65349fe8729dcf4b847aa5a2ce7c8803d91afbac6ab2782befa",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1015003",
+      "record_group_key": "skill_data|skill_id=1015003",
+      "field_path": "description",
+      "jp": "最も前の味方に継続ＨＰ回復状態を付与する。",
+      "source_sha256": "d1cadce32fb00b9272b68ee6a54c9c6ccd9d0aff5a7a80607e3680563fa1a79c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1015003,
+        "name": "アフェクションキュア",
+        "skill_type": 1,
+        "skill_cast_time": 1.6,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサト",
+        "unit_name_en": "Misato",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Caring Cure"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "390dcf35d1c0fedfe22d9a56855204cc97b7972b7727a7acf6d805d5169b40ae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1015011",
+      "record_group_key": "skill_data|skill_id=1015011",
+      "field_path": "name",
+      "jp": "ホーリーエンブレイス",
+      "source_sha256": "7557ec60066ec7c7280738cc3531c0fa1057d593e0005ffc076cd5775edaed17",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1015011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミサト",
+        "unit_name_en": "Misato",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e31bd094e7f693000af655ea7045f88f6109df232a1f0d6b79d17a191c28bf3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1015011",
+      "record_group_key": "skill_data|skill_id=1015011",
+      "field_path": "description",
+      "jp": "味方全体のＨＰを中回復、魔法防御力を小アップ、魔法攻撃力を特大アップ、魔法クリティカルと魔法クリティカルダメージを中アップさせ、継続ＨＰ回復状態を付与する。",
+      "source_sha256": "3e075fe99b8dcaf3b4f954ac41a3e4acbc31f521c2524bff02652b28f927458e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1015011,
+        "name": "ホーリーエンブレイス",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサト",
+        "unit_name_en": "Misato",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c3d5d88d4f184a27b5484e498bd68a364a3432a5e464e7d03b217b122223132",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1015012",
+      "record_group_key": "skill_data|skill_id=1015012",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の魔法攻撃力を大アップ、魔法クリティカルを中アップさせる。",
+      "source_sha256": "d2fdc14709f0109dcaac11fd7beeae8b7682167df024940b9ba9117007d97d66",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1015012,
+        "name": "ディバインフォース+",
+        "skill_type": 1,
+        "skill_cast_time": 1.17,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミサト",
+        "unit_name_en": "Misato",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Divine Force+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

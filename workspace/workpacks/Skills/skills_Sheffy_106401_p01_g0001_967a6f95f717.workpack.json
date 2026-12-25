@@ -1,0 +1,415 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Sheffy_106401_p01_g0001_967a6f95f717",
+  "generation_id": "g0001",
+  "binding_sha256": "967a6f95f7170daa47b476e23b2a499eee1f20d950a746d2b0da143c07e34bee",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 106401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "26ee108c88417b1c996f43399b9a15d7ffdc3b2e5cca846603769a35fce3ded5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064001",
+      "record_group_key": "skill_data|skill_id=1064001",
+      "field_path": "name",
+      "jp": "舞斬・月下氷竜",
+      "source_sha256": "7c985beccab6c11bbafbfb80f2d47c92296acdb336ba50816943dfa3dbdc87af",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "757442cd384f81ae343608819a08d905960ec045d72084271761692d0486a05d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064001",
+      "record_group_key": "skill_data|skill_id=1064001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分に【氷竜の印】（上限10）を５個付与する。自分がＵＢを発動するたびに、付与する印の数が１個増える。",
+      "source_sha256": "4fe13297b2c976091df72ff0a7ca76260ec5eceb81675db9fc8fb175b15ee2f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064001,
+        "name": "舞斬・月下氷竜",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "879133aada52c4881397188aa81bfb55621145081fa76a834f07fd61149dffa7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064002",
+      "record_group_key": "skill_data|skill_id=1064002",
+      "field_path": "name",
+      "jp": "雪沓",
+      "source_sha256": "5e0395358c1d0453487063a6a1924d471d70f5850cf4bbc49a44f8f913e01fd2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064002,
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83eaded47f14cc4972364c67f56fb23e38ed42758e8fe72c97805eced2b51342",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064002",
+      "record_group_key": "skill_data|skill_id=1064002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理小ダメージを与え、物理防御力を小ダウンさせる。【氷竜の印】の数に応じて、ダメージが増加する。【氷竜の印】を１個消費する。",
+      "source_sha256": "8570db59b10b0bbe20f69978e7b13db217d31ed882f21ae0ef565c84da3246ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064002,
+        "name": "雪沓",
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5dc6d533c3784549c36bcef3e469d6f36deee543ead20f0913406ff42cb3f42",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064003",
+      "record_group_key": "skill_data|skill_id=1064003",
+      "field_path": "name",
+      "jp": "凍る湖",
+      "source_sha256": "a7464ff12b0c71e45f2eaf0f6f32b571f5baf3749bfbad855e6808ff5babb78b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064003,
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e6b8ba33dbf6e8aa6ed254212ad0cccbc25c9a037cca3eb291cc032391dea30",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064003",
+      "record_group_key": "skill_data|skill_id=1064003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力を小アップさせるフィールドを展開する。【氷竜の印】の数に応じて、物理攻撃力のアップ量が増加する。【氷竜の印】を１個消費する。",
+      "source_sha256": "5829311dbd82c14623c244a9c2ac74ee8e75fa9e0538329c212892aaf9e2b27d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064003,
+        "name": "凍る湖",
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7add638e8dc09cb64da336ee6d45cd222510af80f9fbf277be4c604fc9519862",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064011",
+      "record_group_key": "skill_data|skill_id=1064011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分に【氷竜の印】（上限20）を７個付与し、ＴＰを固定量で小回復する。自分がＵＢを発動するたびに、付与する印の数が１個増える。【氷竜の印】が10個以上の場合、さらに追加で目の前の敵１キャラに物理特大ダメージを与える。【フィールド展開中】スキル発動時の【氷竜の印】の数に応じてＴＰの回復量が増加する。",
+      "source_sha256": "38251d5445486d5ad2b055885f74a64fc426788c8d75c0593af1b448466f4b0f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064011,
+        "name": "フロストファング",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7807467d2429fc041f826df230405c290da8c6c9c814633b22eb168d815dd148",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064012",
+      "record_group_key": "skill_data|skill_id=1064012",
+      "field_path": "name",
+      "jp": "雪沓+",
+      "source_sha256": "cad3c70889157a4b97cde43e86c164c1fcf6caff0127568f6db3bb8341dc781d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064012,
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a6b21cbbadfbf44553e9f0fea3cc86c3be0d84c0c61c7aeca0fc5307da38594",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064012",
+      "record_group_key": "skill_data|skill_id=1064012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理小ダメージを与え、物理防御力を中ダウンさせ、さらに自分の物理攻撃力を小アップする。【氷竜の印】の数に応じて、ダメージと物理攻撃力のアップ量が増加する。【氷竜の印】を１個消費する。",
+      "source_sha256": "10f97e766a1eeb916e146f06cb43f20cccf2048971d75150a11fe2daf1164eb1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064012,
+        "name": "雪沓+",
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc1eb7b6d87c94cc7493ed67f284ad497037f9c3fca8adf375457393e1506dd7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064022",
+      "record_group_key": "skill_data|skill_id=1064022",
+      "field_path": "name",
+      "jp": "雪沓++",
+      "source_sha256": "6e012e77e9501ce24a9b887d563653d4034cb9015590be5a689fda34edc28132",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064022,
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d7368f39ebee63f69b0b7308f0b65c20cc1608d8428d0213400bbd7a0740c409",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064022",
+      "record_group_key": "skill_data|skill_id=1064022",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理小ダメージを与え、魔法攻撃力を大ダウン、物理防御力を中ダウンさせる。自分の物理攻撃力を小アップ、ＴＰを小回復する。【氷竜の印】の数に応じて、ダメージと物理攻撃力のアップ量が増加する。【氷竜の印】を１個消費する。スキル発動時、【氷竜の印】が10個以上の場合、【氷竜の印】を１個消費してさらに追加で目の前の敵１キャラに追加の物理特大ダメージを与える。",
+      "source_sha256": "dccd34f2262ab2c345b1d6a8e9669cf0eb63b0237610a806253257f60baf0ed3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064022,
+        "name": "雪沓++",
+        "skill_type": 1,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5bd2e6b25d3227d4983ba5bf658ab0efa4eb148726ecd8177e0e1c50e971b6a7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064101",
+      "record_group_key": "skill_data|skill_id=1064101",
+      "field_path": "name",
+      "jp": "氷竜の印",
+      "source_sha256": "39cb1bdd31ee7f06ab625d9169098736be9df6357771e0bf85ae864aaa8f46c3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064101,
+        "skill_type": 1,
+        "skill_cast_time": 0.5,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be58036bfdb1ccd55f0d0935b147ff8dce39f84b5cbd562ffeb1ec8d65e1f263",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064101",
+      "record_group_key": "skill_data|skill_id=1064101",
+      "field_path": "description",
+      "jp": "自分に【氷竜の印】を４個付与する。",
+      "source_sha256": "b4b2084316f45ac8c5ddedfd51c2b33283fc297c590ea0abe732b8566dc6b344",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064101,
+        "name": "氷竜の印",
+        "skill_type": 1,
+        "skill_cast_time": 0.5,
+        "skill_area_width": 0,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25f4756cd589d8256cba16e87811d4b4eb17d61a8e116b8eb5824926c6463f37",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064501",
+      "record_group_key": "skill_data|skill_id=1064501",
+      "field_path": "name",
+      "jp": "アクセルロンド",
+      "source_sha256": "6c2679aaa3410965240c2548a866995070ebb9b9622b18a4beb7b20eb8acf4a9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "ex_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "acf3c4f601325f936cad64017410e8097f780c13b513f1c8bcadff4cb8de7fa7",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1064511",
+      "record_group_key": "skill_data|skill_id=1064511",
+      "field_path": "name",
+      "jp": "アクセルロンド+",
+      "source_sha256": "7507ae166888763fc8072e8402e6b015b6ec011021da2361380442a7f7900580",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1064511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シェフィ",
+        "unit_name_en": "Sheffy",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rei_100301_p01_g0001_15dd741663ec",
+  "generation_id": "g0001",
+  "binding_sha256": "15dd741663ec7afbc34f03bd9bc49db54b69bf122b6464ae4c9c780fced87dbe",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 100301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "14994fa825349a29e71e7b2f88e055c88e27b43dfaaf25bfc0da36f9175a03d4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1003001",
+      "record_group_key": "skill_data|skill_id=1003001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。",
+      "source_sha256": "0d04f1f1b3e02e54abd8d91db48a9c9ba212eb1f1ecfc246db2d1c102bef6b00",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1003001,
+        "name": "スラッシュストーム",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ",
+        "unit_name_en": "Rei",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Hurricane Slash"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec0e58b347123fd0174acc3c70e7d72740caa7c33f0e07b6b05579da2a2a96df",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1003003",
+      "record_group_key": "skill_data|skill_id=1003003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。攻撃前の構え中に自分が受けたダメージに応じて、ダメージが増加する。",
+      "source_sha256": "89acc426f7a26630a029462b1201afd1e411370a08118ab3461319ffb9e97778",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1003003,
+        "name": "カウンタースラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 1.3275,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ",
+        "unit_name_en": "Rei",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Counter Slash"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "07fd8eaa5637caa9b39fdef8bd012ce02577b765fb70b4e10bf61657e5e5d0c5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1003011",
+      "record_group_key": "skill_data|skill_id=1003011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与え、自分が【風の刃】を纏う。纏っている間、スキルの効果値が２倍になる。",
+      "source_sha256": "0f664260edba6a28ba09a2da2adac3c1a3056d7d0b4a1e92969c19f0fde58d21",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1003011,
+        "name": "スラッシュテンペスト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ",
+        "unit_name_en": "Rei",
+        "skill_slots": [
+          "union_burst_evolution"
+        ],
+        "sibling_en": {
+          "name": "Tempest Slash"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a746574b8f3d77fd6519036249cd3a9d9885241058a075692eac1c4bced12f4c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1003012",
+      "record_group_key": "skill_data|skill_id=1003012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、物理防御力を小ダウンさせる。",
+      "source_sha256": "9989a7190fe587f98d77d0686558137404d25963899644e2d0bf95c943d54ae8",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1003012,
+        "name": "ウィンドスラスト+",
+        "skill_type": 0,
+        "skill_cast_time": 0.955,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ",
+        "unit_name_en": "Rei",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Wind Thrust+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f99416f669d380efab53c6a31952f90276c1180e59b50ecf70e6d912ca921c0f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1003013",
+      "record_group_key": "skill_data|skill_id=1003013",
+      "field_path": "name",
+      "jp": "カウンタースラッシュ+",
+      "source_sha256": "c3cce5784cdfcb03896916cc800818c56296d7fcfc3e98e30fa627752987846c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1003013,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ",
+        "unit_name_en": "Rei",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Counter Slash"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "385767c305966eecf28911bcb50f04b58446a1f2ac627bb2e5cb378cc74ed2c6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1003013",
+      "record_group_key": "skill_data|skill_id=1003013",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを２回与え、自分が敵から受ける行動不能を１回まで無効にし、行動パターンが変化する。",
+      "source_sha256": "5918e53a54fd4fad537e7f945afc00d65d0794657277215b993fbb74b2804b24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1003013,
+        "name": "カウンタースラッシュ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ",
+        "unit_name_en": "Rei",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f5260791d75af666cbd558c6646e38597c3681467d0bb2a6116b0a1c0a01702",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1003511",
+      "record_group_key": "skill_data|skill_id=1003511",
+      "field_path": "description",
+      "jp": "バトル開始時に自分の物理攻撃力を中アップ、最大ＨＰを小アップする。",
+      "source_sha256": "b6fd80c516b338f098b8e69fe68ee6338548916035747e19a7e2d9b4d4b4dd68",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1003511,
+        "name": "ラピッドフェンサー+",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ",
+        "unit_name_en": "Rei",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Rapid Riposte+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

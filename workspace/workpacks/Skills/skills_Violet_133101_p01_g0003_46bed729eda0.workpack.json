@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Violet_133101_p01_g0003_46bed729eda0",
+  "generation_id": "g0003",
+  "binding_sha256": "46bed729eda0ad8700986fc81121ac148a53c3c8676cf2ff1de6b314493def68",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 133101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a5128153c7ec7bf01c6031a8b765f7e53ee1104d17954e22caf6a5ffaaa1549f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1331001",
+      "record_group_key": "skill_data|skill_id=1331001",
+      "field_path": "name",
+      "jp": "アブソルト・アケディア",
+      "source_sha256": "4eec9803c92849f5833fcdc4941f81edcf103aecff6e4f0c5850057fcf762cc0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1331001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァイオレット",
+        "unit_name_en": "Violet",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fdbc0ec557e218893cfabeee085478e40a2651477371b1b2958d39585f43dd77",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1331001",
+      "record_group_key": "skill_data|skill_id=1331001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラの物理・魔法防御力を小ダウンさせる。【忌火】中、物理・魔法防御力のダウン量が増加し、さらに目の前の敵１キャラを絶怠霊度状態にし、自分のＨＰを中回復する。絶怠霊度状態は、その敵の最大ＨＰに応じて最大444444の割合ダメージを継続して発生させる。",
+      "source_sha256": "5c8db40c3de3ae55ca16457a8ff4ca678cea50cfad7559a114b3b732198a568a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1331001,
+        "name": "アブソルト・アケディア",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァイオレット",
+        "unit_name_en": "Violet",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9347bb293acb66b2e913379ad282a42ef119c10dba6ccd9df89efd302aca7ce2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1331002",
+      "record_group_key": "skill_data|skill_id=1331002",
+      "field_path": "name",
+      "jp": "ソウルストリーム",
+      "source_sha256": "647239772500fd3302764f29070d338fdf61ffe1a6128ec682fda3e75bd4a2ed",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1331002,
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "unit_name_jp": "ヴァイオレット",
+        "unit_name_en": "Violet",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9b02b5b7acd34b27e1458cdd8d10c169df9813f5e4a62c0c5afbc0d3d2f02651",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1331002",
+      "record_group_key": "skill_data|skill_id=1331002",
+      "field_path": "description",
+      "jp": "味方全体に物理/魔法無効バリアを展開し、物理・魔法防御力を大アップさせる。目の前の敵１キャラの物理・魔法攻撃力を大ダウンさせる。【忌火】中、さらに味方全体のＨＰを中回復、ＴＰを小回復させ、目の前の敵１キャラにその敵の最大ＨＰに応じて最大444444の物理割合ダメージを与える。",
+      "source_sha256": "ade55584b47bac05d02c53e02a5ee393aee7a1c786b29ea1ee918d1ecdce334c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1331002,
+        "name": "ソウルストリーム",
+        "skill_type": 0,
+        "skill_cast_time": 0.74,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァイオレット",
+        "unit_name_en": "Violet",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "07239ee27250b593560ad499ab5b611d334a5cfe278511e6edfc2ffea8ffe289",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1331003",
+      "record_group_key": "skill_data|skill_id=1331003",
+      "field_path": "name",
+      "jp": "イモータル・ステップ",
+      "source_sha256": "fbaee339acf791da7a4e8d79747ee4f7b91f92c1619adb7f8e798e7fa1429b9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1331003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヴァイオレット",
+        "unit_name_en": "Violet",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9e5cf46a6d4c6440feee6fc4844ea7ea3622e3de91d343ea0b7b82d0228031ef",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1331003",
+      "record_group_key": "skill_data|skill_id=1331003",
+      "field_path": "description",
+      "jp": "自分に【穢レ】を付与し、物理・魔法防御力を小アップする。【穢レ】付与中は受ける特定のダメージの30％を継続ダメージに変換する。【忌火】中でない場合、このスキルの効果は発動しない。【穢レ】によって変換される継続ダメージでは味方のＴＰは回復しない。",
+      "source_sha256": "d4b7f25b4816fe88d452d64a6f1d2297d3301dea329dead5413d2239b2c1b088",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1331003,
+        "name": "イモータル・ステップ",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァイオレット",
+        "unit_name_en": "Violet",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d78dd5ee1f252a5a6da6c06109a7c8cf3e2e2cbd041d9f21c366f4831079f286",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1331101",
+      "record_group_key": "skill_data|skill_id=1331101",
+      "field_path": "name",
+      "jp": "忌火の境界",
+      "source_sha256": "9b99e98ce059b64c2cf5e110f4a013b79d53743e672728369c582e626dad7ebc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1331101,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ヴァイオレット",
+        "unit_name_en": "Violet",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "390074924eb6c2e82c9c616df800b1020967e52b9372510fce7ea0212356b72c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1331101",
+      "record_group_key": "skill_data|skill_id=1331101",
+      "field_path": "description",
+      "jp": "環境効果【忌火】を発動する。このスキルの効果は敵、味方に適用される。継続ダメージを与える状態異常のダメージの発生間隔と効果時間を延長させる。",
+      "source_sha256": "ec78ca96980e299f97b39ac089e937684ebea8f2fa5bf25a39a33b69e9d014a2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1331101,
+        "name": "忌火の境界",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァイオレット",
+        "unit_name_en": "Violet",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "42e8754fe630010859f1b388e8d37681dfa2534391c51c9d1d013ec99ed7c855",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1331501",
+      "record_group_key": "skill_data|skill_id=1331501",
+      "field_path": "name",
+      "jp": "死なずの玉体",
+      "source_sha256": "495cc072834d102afb6b5ac51c39a1fb90f92958276aed6c9330fff454874605",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1331501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァイオレット",
+        "unit_name_en": "Violet",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d28a33e6548d24535e2c01ee0e4244566ead6abdc05e28779cad1651a37be752",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1331511",
+      "record_group_key": "skill_data|skill_id=1331511",
+      "field_path": "name",
+      "jp": "死なずの玉体+",
+      "source_sha256": "0c0b81fdf5ad0a8e08bf5a5add5e5bc4117491dcab1b7a59b18521b84f9f8131",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1331511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァイオレット",
+        "unit_name_en": "Violet",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own max HP."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

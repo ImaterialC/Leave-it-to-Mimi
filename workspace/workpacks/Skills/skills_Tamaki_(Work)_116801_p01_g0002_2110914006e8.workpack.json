@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Tamaki_(Work)_116801_p01_g0002_2110914006e8",
+  "generation_id": "g0002",
+  "binding_sha256": "2110914006e8983bea6ffa3ce8ff41a396328c3dce31e99bdf657e898c6d9576",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 116801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "8b9c2dc52ba1d75370f253cc59b4adc9a1ffb9ae43553bb4ef1eea54499b1dd9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1168001",
+      "record_group_key": "skill_data|skill_id=1168001",
+      "field_path": "name",
+      "jp": "ねこねこたい焼きラッシュ",
+      "source_sha256": "90245ed147230beb00cb816adca2a6c45be0b432db90a57d1f786769bc70f66b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1168001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "タマキ（作業服）",
+        "unit_name_en": "Tamaki (Work)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3da5c7fa4db4cae98aec4b59e44ef3eb7713716b357ceb6b5df213813233c60",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1168001",
+      "record_group_key": "skill_data|skill_id=1168001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分の物理攻撃力を特大アップする。",
+      "source_sha256": "57646664e46f136deb9e57f3b1d848b25c8aa0697dd523f5723b234cd5bbd4c8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1168001,
+        "name": "ねこねこたい焼きラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（作業服）",
+        "unit_name_en": "Tamaki (Work)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e8ba00971ed2ed94c66eceba99f55d740af14116fcee6930439af2d30a82b4a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1168002",
+      "record_group_key": "skill_data|skill_id=1168002",
+      "field_path": "name",
+      "jp": "フィッシュエッジ",
+      "source_sha256": "5bf369bc35a03a3a4d514ca3b7a41717ef743290569853d1aea90ce4d0f91147",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1168002,
+        "skill_type": 0,
+        "skill_cast_time": 1.365,
+        "unit_name_jp": "タマキ（作業服）",
+        "unit_name_en": "Tamaki (Work)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "description": "Deals medium physical damage to 1 enemy in front."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45e92bb48371a9e9e90a097d57438040dd0f01f8c6002d381f2514a4bc60ab23",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1168003",
+      "record_group_key": "skill_data|skill_id=1168003",
+      "field_path": "name",
+      "jp": "猫のおもてなし",
+      "source_sha256": "791458dfe4e6f20abe3612578a8f8553da9c485a59d779d1440ef67b0c4785a5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1168003,
+        "skill_type": 0,
+        "skill_cast_time": 0.495,
+        "unit_name_jp": "タマキ（作業服）",
+        "unit_name_en": "Tamaki (Work)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "49e957204e663da12080cc6360272378c1ec1589f43dabc02ac38aba2f9811a6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1168003",
+      "record_group_key": "skill_data|skill_id=1168003",
+      "field_path": "description",
+      "jp": "味方全体のＴＰを小回復、物理攻撃力を中アップさせる。",
+      "source_sha256": "e5638d850a28bb1232d3f529cbab078bd79cb75172e199d719d26362b314d8e3",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1168003,
+        "name": "猫のおもてなし",
+        "skill_type": 0,
+        "skill_cast_time": 0.495,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（作業服）",
+        "unit_name_en": "Tamaki (Work)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3da4d5b02194121ec50d156b9a618a05d4921c90e14a8817ff54b0994f403d9b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1168012",
+      "record_group_key": "skill_data|skill_id=1168012",
+      "field_path": "name",
+      "jp": "フィッシュエッジ+",
+      "source_sha256": "60852cecc4d64fcac191669f21467b49b2e04d1e045f316463543a59d3059536",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1168012,
+        "skill_type": 0,
+        "skill_cast_time": 1.365,
+        "unit_name_jp": "タマキ（作業服）",
+        "unit_name_en": "Tamaki (Work)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aaccd7299b68c0f1752e41b4200acc1a2c030b298439b4ef40b83eb861da4f1e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1168012",
+      "record_group_key": "skill_data|skill_id=1168012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、味方全体の物理攻撃力を特大アップさせる。自分のＴＰ上昇を小アップ、ＴＰを中回復する。",
+      "source_sha256": "eed7cb8a0c868b88270b4476607dde1f6ab6587c7c82a70d6590484f33b13f93",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1168012,
+        "name": "フィッシュエッジ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.365,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（作業服）",
+        "unit_name_en": "Tamaki (Work)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "612bbc7f80597a2a6e0e57a4697de4d135c9f6119bbad87ae68b0056151aacfb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1168203",
+      "record_group_key": "skill_data|skill_id=1168203",
+      "field_path": "description",
+      "jp": "味方全体のＴＰを小回復、物理攻撃力を大アップさせる。",
+      "source_sha256": "564e7b31c7c2de2547148eb6dc11cfc0a4258c6c299d0c54a203af7670cf325d",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1168203,
+        "name": "猫のおもてなし",
+        "skill_type": 0,
+        "skill_cast_time": 0.495,
+        "skill_area_width": 0,
+        "unit_name_jp": "タマキ（作業服）",
+        "unit_name_en": "Tamaki (Work)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "427eac0cac296eed8e5845d4fd0f0d169ff84a20e562255c8277009f3009fa52",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1168501",
+      "record_group_key": "skill_data|skill_id=1168501",
+      "field_path": "name",
+      "jp": "キャッツショータイム",
+      "source_sha256": "9816c870480fe9a6d71ab7b87b2795e1b37d6a3d9537b71222ea6ed009c1b7d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1168501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "タマキ（作業服）",
+        "unit_name_en": "Tamaki (Work)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "343d08df374fa851da02412fe505242ecc5f9f0a03d034570d7b4bab24c4a54c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1168511",
+      "record_group_key": "skill_data|skill_id=1168511",
+      "field_path": "name",
+      "jp": "キャッツショータイム+",
+      "source_sha256": "661aeeb08be768271bd6b8b4b8f37be60c591aa5950bdfc760c46a6cdb1c2bfa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1168511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "タマキ（作業服）",
+        "unit_name_en": "Tamaki (Work)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

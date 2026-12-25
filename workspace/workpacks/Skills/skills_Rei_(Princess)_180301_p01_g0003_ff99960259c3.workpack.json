@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Rei_(Princess)_180301_p01_g0003_ff99960259c3",
+  "generation_id": "g0003",
+  "binding_sha256": "ff99960259c3631388346bff75d66847d0853bf1285cd149bd2c893db75dca32",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 180301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "36d32af413fb8711fbf7b5daa616aaa6cc686ef67dfe82098e6e137c9e2170c0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1803001",
+      "record_group_key": "skill_data|skill_id=1803001",
+      "field_path": "name",
+      "jp": "グロリアステンペスト",
+      "source_sha256": "6d8e1d8c592fae0aca7efc6853feeed962a0571d9d64eb12e053a87846ac0ddd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1803001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（プリンセス）",
+        "unit_name_en": "Rei (Princess)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "74ebb94039f30550f60fa817648a5b6a8e97d6c29ddafd4e3c9c095263b423d5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1803001",
+      "record_group_key": "skill_data|skill_id=1803001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与える。対象の敵の数に応じて、このスキルのクリティカルダメージが増加する。",
+      "source_sha256": "c6d5208a81054f497f80e3611ec95babf304e6e1ba7a139a6920ca4ca967f6b1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1803001,
+        "name": "グロリアステンペスト",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（プリンセス）",
+        "unit_name_en": "Rei (Princess)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03aad7ef6141a48389dc6d7a0aa88996232c7989820fe298db8e187d2b285673",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1803002",
+      "record_group_key": "skill_data|skill_id=1803002",
+      "field_path": "name",
+      "jp": "トゥインクルエッジ",
+      "source_sha256": "df3e88909d32d149b27bff1db8b383a1784d5371bffa16292e6f6776b42cb37c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1803002,
+        "skill_type": 0,
+        "skill_cast_time": 0.415,
+        "unit_name_jp": "レイ（プリンセス）",
+        "unit_name_en": "Rei (Princess)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d342d8cc3a363d74e1b440a6c72f758542bd9860d513e6b4535913af345c3392",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1803002",
+      "record_group_key": "skill_data|skill_id=1803002",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを大アップ、物理クリティカルダメージを小アップする。敵の数に応じて、効果量が増加する。",
+      "source_sha256": "eeeab2e4dcc22444b580ff17323268ccd40163840ec3f95845d51134d6c9b8be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1803002,
+        "name": "トゥインクルエッジ",
+        "skill_type": 0,
+        "skill_cast_time": 0.415,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（プリンセス）",
+        "unit_name_en": "Rei (Princess)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33b00ba20ad9cefd5be144c8c01137863f790077af21b95b6a24bbe557d607bd",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1803003",
+      "record_group_key": "skill_data|skill_id=1803003",
+      "field_path": "name",
+      "jp": "ランペイジスラッシュ",
+      "source_sha256": "7c2f950ef6652d816fbc035a8f13c37be2d7fb471e1c81293528a05b4bbd553d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1803003,
+        "skill_type": 0,
+        "skill_cast_time": 0.915,
+        "unit_name_jp": "レイ（プリンセス）",
+        "unit_name_en": "Rei (Princess)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d1d28840a70fcae2e2f0d7750273e30b0997d35300978c15632e47918fd8bb3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1803003",
+      "record_group_key": "skill_data|skill_id=1803003",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理中ダメージを与え、自分の物理攻撃力を中アップする。対象の敵の数に応じて、物理攻撃力のアップ量が増加する。",
+      "source_sha256": "f05d4eca6a18dee53c3a59af5bc04cdf1bdac52bdb80f881906e4b8a824dcf9e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1803003,
+        "name": "ランペイジスラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.915,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（プリンセス）",
+        "unit_name_en": "Rei (Princess)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de36c184ec814a9c1b76a41ad15080777c57140e39364609f897694f3362581c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1803012",
+      "record_group_key": "skill_data|skill_id=1803012",
+      "field_path": "name",
+      "jp": "トゥインクルエッジ+",
+      "source_sha256": "019053df0a5eba500577f7009631cfd6830ae291f442ba1179a0d42f375120c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1803012,
+        "skill_type": 0,
+        "skill_cast_time": 0.415,
+        "unit_name_jp": "レイ（プリンセス）",
+        "unit_name_en": "Rei (Princess)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4b5559bf4675761b486f680b2cf1d52d329b8d34f116aca428e0e1afe929fbe",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1803012",
+      "record_group_key": "skill_data|skill_id=1803012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを大アップ、物理クリティカルダメージを小アップする。敵の数に応じて、効果量が増加する。自分のＴＰを小回復する。",
+      "source_sha256": "b7dcc4ae8fb6a6c4f3a2e27ede5c0aa83112faae047cbe9462013316705e84b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1803012,
+        "name": "トゥインクルエッジ+",
+        "skill_type": 0,
+        "skill_cast_time": 0.415,
+        "skill_area_width": 0,
+        "unit_name_jp": "レイ（プリンセス）",
+        "unit_name_en": "Rei (Princess)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c398ddabeb30b1b46c639255a16184af13ce9c4f1c98ac5cad2958214c14e00",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1803501",
+      "record_group_key": "skill_data|skill_id=1803501",
+      "field_path": "name",
+      "jp": "ブロウアップハート",
+      "source_sha256": "00dd4785fe4e476d3606be7fd2f85c15d336d1a821e6c676d29f63aaa4b2f7c0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1803501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（プリンセス）",
+        "unit_name_en": "Rei (Princess)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d9fbd1e88aae6477115cd31abb96a55e115b35d5fdbfadb87fa60a5777e8cab9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1803511",
+      "record_group_key": "skill_data|skill_id=1803511",
+      "field_path": "name",
+      "jp": "ブロウアップハート+",
+      "source_sha256": "953b00f50933bf831bbaba823af13102dae6a5fc055f91ae59929518008703e0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1803511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "レイ（プリンセス）",
+        "unit_name_en": "Rei (Princess)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

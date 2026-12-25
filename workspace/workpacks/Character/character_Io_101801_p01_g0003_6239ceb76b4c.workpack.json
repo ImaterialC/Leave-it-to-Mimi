@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Io_101801_p01_g0003_6239ceb76b4c",
+  "generation_id": "g0003",
+  "binding_sha256": "6239ceb76b4c0126164eca5f4a7c1d5d632a0ab8f1f413e5ee3de7fda88ac9eb",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 101801,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "0ae57b6e09368930ae4f3a84031dc31c8bc2ea2427fd6240b5d85e19e1738fe3",
+      "source_table": "unit_background",
+      "record_key": "unit_id=101801",
+      "record_group_key": "unit_background|unit_id=101801",
+      "field_path": "unit_name",
+      "jp": "支倉 伊緒",
+      "source_sha256": "2ecefe71305b5550eb332b022b2203d1855c22cb21abe8e4669b5e5176dcc687",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101801,
+        "bg_id": 500080,
+        "unit_name_jp": "イオ",
+        "unit_name_en": "Io",
+        "sibling_en": {
+          "bg_name": "Lucent Academy"
+        }
+      },
+      "prior_en": "Io Hasekura",
+      "validation_errors": [
+        "fix_name: ambiguous or unknown name"
+      ],
+      "en": ""
+    }
+  ]
+}

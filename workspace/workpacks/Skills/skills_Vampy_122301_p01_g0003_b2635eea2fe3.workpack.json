@@ -1,0 +1,501 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Vampy_122301_p01_g0003_b2635eea2fe3",
+  "generation_id": "g0003",
+  "binding_sha256": "b2635eea2fe33ee28262419a250cde0646dbd1344b9b233e6697fe94a80fa273",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 122301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "37eb7c459c2fa20dca0f4d7667960d4092ff0206586a5b2d5e86ff19ade2e8df",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223001",
+      "record_group_key": "skill_data|skill_id=1223001",
+      "field_path": "name",
+      "jp": "エターナル・フレンドシップ",
+      "source_sha256": "76368fbeac32ebb386ca344aad4124024bf1f9e59b078f30f616ba2d194426d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9303d0f0ee768dab69411a74275aee95b81f5715867ea706a52790e0ab903ca5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223001",
+      "record_group_key": "skill_data|skill_id=1223001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、自分の魔法攻撃力を大アップし、ベスと共闘状態になる。共闘中はＴＰが減少し続け、ＴＰが無くなると共闘状態が解除される。",
+      "source_sha256": "19763f2c2d614dd209f5d9abf462a9b1d624f804e69db1aee29870459f575e70",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223001,
+        "name": "エターナル・フレンドシップ",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b2ef15a14a969f2eb28f971191c280fa417a495e09961b7c6efe2779b8e9e11",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223002",
+      "record_group_key": "skill_data|skill_id=1223002",
+      "field_path": "name",
+      "jp": "ブラッド・ドレイン",
+      "source_sha256": "4825e8ce79a928d57d79b8007d93f7638b36d79ca87e77fc79fbe465c6a9fad6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223002,
+        "skill_type": 0,
+        "skill_cast_time": 0.17,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c6f408b95c1ff572504f0016d3ff2a22833208290615b0d1383f953362d3d30",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223002",
+      "record_group_key": "skill_data|skill_id=1223002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、ＴＰを小ダウンさせ、自分のＴＰを小回復する。",
+      "source_sha256": "00be7b59cad72a8718cd24d33f48c896da0f69da9e77ab9ecf7c9f72aa29b5ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223002,
+        "name": "ブラッド・ドレイン",
+        "skill_type": 0,
+        "skill_cast_time": 0.17,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fcccbb7b1735c23dd35b606828a85ec28917083431d4a1a92532ededdc1f2513",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223003",
+      "record_group_key": "skill_data|skill_id=1223003",
+      "field_path": "name",
+      "jp": "クリムゾンギフト",
+      "source_sha256": "f76d9a8389bbe9934d1b0a37eff6929ee0f5866cd8664870af32ea3c37a91271",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223003,
+        "skill_type": 0,
+        "skill_cast_time": 0.17,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "565d9179371d47542ed5ec83decbe454ca2165c23f97964dfa7ff81e33bacf87",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223003",
+      "record_group_key": "skill_data|skill_id=1223003",
+      "field_path": "description",
+      "jp": "味方全体の魔法攻撃力を大アップさせる。",
+      "source_sha256": "6be7ee031024208f9878956b54269312a2ee3a911a3f2778e510cdd5fbbd8f2c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223003,
+        "name": "クリムゾンギフト",
+        "skill_type": 0,
+        "skill_cast_time": 0.17,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47af8e9169a4a042fa41645332639e598525ccf36ce4294a0199baf4a132a545",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223011",
+      "record_group_key": "skill_data|skill_id=1223011",
+      "field_path": "name",
+      "jp": "クリムゾン・フレンドシップ！",
+      "source_sha256": "aa76d84acc7d67a55978ff8a78837dcd2fa09b9847ef06091c16db9b193192ae",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223011,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bbb82b3d4f52144bef0cd0bf2b49767983da799aa5fa722d54ef0f24f416331d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223011",
+      "record_group_key": "skill_data|skill_id=1223011",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、自分の魔法攻撃力を大アップし、与えたダメージに応じて味方全体のＨＰを回復させる。自分に【竜の実】（上限５）を初回発動時は５個、２回目以降は２個付与し、バトル終了時までベスと共闘状態になる。共闘中のスキル発動時に【竜の実】を１個消費し、目の前の敵１キャラのＴＰを小ダウンさせ、自分のＴＰを小回復する。",
+      "source_sha256": "f10e51ff7bce1a137f0c15f3707ae2f056165327d8c4f4c5f9b497b06ed7baf8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223011,
+        "name": "クリムゾン・フレンドシップ！",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3db7c90ff4caa95aefa8c40dabaff9e93bc51cd4804cac04f0ddd19e42b77a89",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223012",
+      "record_group_key": "skill_data|skill_id=1223012",
+      "field_path": "name",
+      "jp": "ブラッド・ドレイン+",
+      "source_sha256": "f8ee38ed5000fde16358802b2f0f8c5942b3234ed81d0265bbbdd2508b1dacd0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223012,
+        "skill_type": 0,
+        "skill_cast_time": 0.17,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1910d5a0b9ee825cf69be9719ac2c0a497b355c20d46a30617e1ef7f83600e8c",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223012",
+      "record_group_key": "skill_data|skill_id=1223012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、ＴＰを小ダウンさせ、味方全体の魔法攻撃力を大アップさせ、自分のＴＰを小回復する。",
+      "source_sha256": "e01b879b60c6fc7bd2f22c4ab81f4c26b834d7c138484a349432e05ec834278a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223012,
+        "name": "ブラッド・ドレイン+",
+        "skill_type": 0,
+        "skill_cast_time": 0.17,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ac746a60ac1de5f5554e295ee62c89ea60801b0ae25a8f7856b79c9c82b5cb9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223101",
+      "record_group_key": "skill_data|skill_id=1223101",
+      "field_path": "name",
+      "jp": "スカーレット・リンク",
+      "source_sha256": "baf67b0e9822518835d47b2c3ce497f73ecfc40baab7cec318bafc205bd7a546",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223101,
+        "skill_type": 0,
+        "skill_cast_time": 0.51,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "sp_skill_1"
+        ],
+        "sibling_en": {
+          "description": "Deals major magic damage to the enemy directly in front and greatly reduces their Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7759278d65049e3c14bfc0b4c19b5e2aacecc69e142d09a7ecb767491d8b3391",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223102",
+      "record_group_key": "skill_data|skill_id=1223102",
+      "field_path": "name",
+      "jp": "リトルブレス",
+      "source_sha256": "a66b4b2f89a7c1736515028f93cf6375b884b5de1c6ba730a6b1bd4b6afe4928",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223102,
+        "skill_type": 0,
+        "skill_cast_time": 0.51,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9603da72f14e5a052e9807021fcb3a51ccb1fa097fecc17c6c11b91db41d5fee",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223102",
+      "record_group_key": "skill_data|skill_id=1223102",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与え、自分の魔法攻撃力を大アップする。",
+      "source_sha256": "806712d3a505b1e322e17255db88206c22b0797b32b340ddcf4fe722099ea9fa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223102,
+        "name": "リトルブレス",
+        "skill_type": 0,
+        "skill_cast_time": 0.51,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "sp_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e7bb37a25967324c2615752a0a7263f981de55f0909d2b87960b2bb471658401",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223110",
+      "record_group_key": "skill_data|skill_id=1223110",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、自分の魔法攻撃力を大アップし、与えたダメージに応じて味方全体のＨＰを回復させる。自分に【竜の実】（上限５）を２個付与する。共闘中のスキル発動時に【竜の実】を１個消費し、目の前の敵１キャラのＴＰを小ダウンさせ、自分のＴＰを小回復する。",
+      "source_sha256": "5e3c84ac4a18b976cd42b2a70525d0b6c65146ce67ff934572f8bdca098a4c0f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223110,
+        "name": "クリムゾン・フレンドシップ！",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "sp_union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63df41b70b7035647cfaff5a4d1257a2b93f852baa096187cc669451ed4e08bf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223111",
+      "record_group_key": "skill_data|skill_id=1223111",
+      "field_path": "name",
+      "jp": "スカーレット・リンク+",
+      "source_sha256": "d7b93bccaf3028f106c1c76329d4100069ae556e6ff0ad14b0d6ccd248c3b487",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223111,
+        "skill_type": 0,
+        "skill_cast_time": 0.51,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a6f186fd8ca422f43869bd1fc3777eba394e4bdd99ab325a9ec1216b80b8b01",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223111",
+      "record_group_key": "skill_data|skill_id=1223111",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を大ダウンさせる。",
+      "source_sha256": "4d89aa4fe7ea83655f86da75dbd6dc89891e5e5dfe33cef6566edfde38f01e65",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223111,
+        "name": "スカーレット・リンク+",
+        "skill_type": 0,
+        "skill_cast_time": 0.51,
+        "skill_area_width": 0,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "sp_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c8f766597069cd99ccfaf32ccf5e212e01faa428b23297319645641c33d75de",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223501",
+      "record_group_key": "skill_data|skill_id=1223501",
+      "field_path": "name",
+      "jp": "おしおきしちゃうよっ！",
+      "source_sha256": "06540fd8c7beeedd71e73aca5c3d5ff6e682883b5353997fcb96e1f8ff984323",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "11398fcdf21d346feef54be38b9f5cb6f267fe5ab0775c19d5247cb4077f6551",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1223511",
+      "record_group_key": "skill_data|skill_id=1223511",
+      "field_path": "name",
+      "jp": "おしおきしちゃうよっ！+",
+      "source_sha256": "30a50d462639f177893e85bba70e3a07d5507abea141bfba1f4f94723fd2996d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1223511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ヴァンピィ",
+        "unit_name_en": "Vampy",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

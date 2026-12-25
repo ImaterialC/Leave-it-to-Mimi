@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Rei_(Princess)_180301_p01_g0003_c38128fb415c",
+  "generation_id": "g0003",
+  "binding_sha256": "c38128fb415cbca086603dadeb8047b01fd6066c0c577f2e5fa819303067cc19",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 180301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "e3f30ccc3e270ac9933201c3c635f1e1238576a80b569f18b90e9dce6f3cb885",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=138031",
+      "record_group_key": "unique_equipment_data|equipment_id=138031",
+      "field_path": "equipment_name",
+      "jp": "グロリアスプリンセスドレス",
+      "source_sha256": "94d267dc0afe89dc4e1363323b8a97bc037a38480b7897607c3a47628bd22917",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 138031,
+        "unit_name_jp": "レイ（プリンセス）",
+        "unit_name_en": "Rei (Princess)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1b365700d13486bfacf13f12630b148f441f42e19f2923ec802211ad3d441cf3",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=138031",
+      "record_group_key": "unique_equipment_data|equipment_id=138031",
+      "field_path": "description",
+      "jp": "プリンセスフォームにチェンジした\nレイのドレス。プリンセスナイトの\n権能がレイの意志と呼応し、目にも\n止まらぬ神速の剣撃を生み出す。",
+      "source_sha256": "8338d15a44decd6f141878cec5ce59b0c5fbc86631c5feb584f9689cd99a8849",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 138031,
+        "equipment_name": "グロリアスプリンセスドレス",
+        "unit_name_jp": "レイ（プリンセス）",
+        "unit_name_en": "Rei (Princess)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

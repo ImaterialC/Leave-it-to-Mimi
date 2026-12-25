@@ -1,0 +1,221 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Mimi_102001_p01_g0001_874a6634404a",
+  "generation_id": "g0001",
+  "binding_sha256": "874a6634404a242c732bca94a389f74ccbff91fc273dee3d87272616b7bcbc0d",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 102001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "f3ea6bc36291cbb2311d60750afb37da1ef7f2352984f7705668d80a9be35f6d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1020001",
+      "record_group_key": "skill_data|skill_id=1020001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、２番目に近い敵に物理大ダメージを与える。",
+      "source_sha256": "731fc53f07b797bd59a8d2e21b681ee1cd4a9fac5d3826f880530e1e3cfaa04e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1020001,
+        "name": "うさぎさんスラッシュ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミミ",
+        "unit_name_en": "Mimi",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Bunny Blade"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "95874b7cfbc0d14c89496078b5fbaf324ecd03b6b9ad14e08569ea2746f6e96b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1020003",
+      "record_group_key": "skill_data|skill_id=1020003",
+      "field_path": "description",
+      "jp": "味方全体の物理攻撃力を特大アップさせる。目の前の敵がマルチターゲットの場合、さらに追加で自分の物理攻撃力を大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。",
+      "source_sha256": "15c7ad725cf374a4d30b3a4e3c9c6788bc9cad47152d157fc259292ef561da63",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1020003,
+        "name": "うさぎさんエール",
+        "skill_type": 0,
+        "skill_cast_time": 0.42,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミミ",
+        "unit_name_en": "Mimi",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Bunny Boost"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21cef966f1e921d38d8f6bc61a7c1e5cba41494737ec854a1664b175e85c394f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1020011",
+      "record_group_key": "skill_data|skill_id=1020011",
+      "field_path": "name",
+      "jp": "うさぎさんレボリューション",
+      "source_sha256": "ea4c4d7b3386af64d62f2a964f7f13e79a6fcc8526817c21152163b34c65996e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1020011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ミミ",
+        "unit_name_en": "Mimi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4c98bc82379bff2a0d358cf1319a94e7675fc0dee3a14aade503a0c7efdc2be0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1020011",
+      "record_group_key": "skill_data|skill_id=1020011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与え、２番目に近い敵を中心とした範囲内の敵に物理特大ダメージを与える。",
+      "source_sha256": "01a619d7a31327dfc500be5f246140932b8d093b973eb7d3d3d2f11f343c36cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1020011,
+        "name": "うさぎさんレボリューション",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミミ",
+        "unit_name_en": "Mimi",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ef922c012612575a59a6aab5c0ca15fd571e129d6ee4b2a6bbf030795181592",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1020012",
+      "record_group_key": "skill_data|skill_id=1020012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に物理大ダメージを与える。",
+      "source_sha256": "729f7922dce2f1b396b8da4a03b4dd4e9fc91e96956652441f5696ceed7c4fc5",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1020012,
+        "name": "ぴょんぴょんアタック+",
+        "skill_type": 1,
+        "skill_cast_time": 0.85,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミミ",
+        "unit_name_en": "Mimi",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Hippety Hackety+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c542fc6990c4a86f584f1740cbd4e45d891cdd96a08b2e8d2871246d96abf770",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1020022",
+      "record_group_key": "skill_data|skill_id=1020022",
+      "field_path": "name",
+      "jp": "ぴょんぴょんアタック++",
+      "source_sha256": "1a07ec4fa5b6eae7883c219b2c9d5b2dcdedea440ddd1c6822f5ea2d48e90839",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1020022,
+        "skill_type": 1,
+        "skill_cast_time": 0.85,
+        "unit_name_jp": "ミミ",
+        "unit_name_en": "Mimi",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ],
+        "base_en": "Hippety Hackety+"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "30f265c429e62f191bbe24da956337fc01211d3b44b91f8e16f5fcf41814e13d",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1020022",
+      "record_group_key": "skill_data|skill_id=1020022",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラを中心とした範囲内の敵に物理大ダメージを与える。目の前の敵がマルチターゲットの場合、さらに物理・魔法攻撃力を大ダウンさせ、自分のＴＰを特大回復する。",
+      "source_sha256": "592f21391fc4dae955e3ef2106f86504c1feed1b08c284184320aa7e375e5672",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1020022,
+        "name": "ぴょんぴょんアタック++",
+        "skill_type": 1,
+        "skill_cast_time": 0.85,
+        "skill_area_width": 0,
+        "unit_name_jp": "ミミ",
+        "unit_name_en": "Mimi",
+        "skill_slots": [
+          "main_skill_revolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

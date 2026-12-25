@@ -1,0 +1,935 @@
+{
+  "schema_version": 4,
+  "workpack_id": "furniture_Furniture_p01_g0003_3924f0c67c0c",
+  "generation_id": "g0003",
+  "binding_sha256": "3924f0c67c0c2c53f645b9b4765ac16ed99dbe5434093ac70be0811878fd8d8b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Furniture",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "8404ea22af73e9f2399d2e2cb890dbc080bf6a3323d73c2fd3b166e783b053ec",
+      "source_table": "room_item",
+      "record_key": "id=608",
+      "record_group_key": "room_item|608",
+      "field_path": "name",
+      "jp": "海中の背景",
+      "source_sha256": "3f27cd4027a83acf8631ffa33f5f5c1a842dcc068b66644533084bf4efa26b0d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 608,
+        "sibling_en": {
+          "item_detail": "An enchanting ocean backdrop. Have you wandered into a kingdom beneath the waves?! Call your friends and watch their jaws drop in amazement!"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5866c07ba7aa7a3776f6e3fe6a06541a82db281cca97d21c5c0ca5f9b19e9da5",
+      "source_table": "room_item",
+      "record_key": "id=2701",
+      "record_group_key": "room_item|2701",
+      "field_path": "name",
+      "jp": "プチコのツリーネスト",
+      "source_sha256": "da4f0352a521ceda071b1c2cd1062d7f9f219a6bd6b0a48b5498ba06d6e09812",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eb1c634db8093988d2609d13e50f835d554522b274bd215734e74feb5e9c31e7",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2701, level=1",
+      "record_group_key": "room_item|2701",
+      "field_path": "item_detail",
+      "jp": "プチコの住処をイメージしたインテリアで、自然の香りや、くり抜かれた倒木など、細部まで完璧に作り込まれた職人自慢の逸品。その完璧な出来栄えから、「まるでキノコが生きているかのようだ」、「この丁度いいサイズのキノコ、生でもいけてやばいですね☆」など、称賛の声が後を絶たないという。",
+      "source_sha256": "2ae0deaa6623ece12deffd529f0f407be171121da9829f48816f59d8c640c058",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2701,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d1f51f5fde0e69b776f4f49363c0509efef1a17f655239229e6bc1a2cb86a861",
+      "source_table": "room_item",
+      "record_key": "id=2702",
+      "record_group_key": "room_item|2702",
+      "field_path": "name",
+      "jp": "ペコリーヌの手作りウッドテーブル",
+      "source_sha256": "57d28dfcb2e94c355942187e6ba5aa9495dc50f0d8684eda3d71040d8986f8ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2702
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a619dad50febbfe63b389f9365887d391d9fcb29031b6f573b418ed6c9706209",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2702, level=1",
+      "record_group_key": "room_item|2702",
+      "field_path": "item_detail",
+      "jp": "ペコリーヌお手製の木製テーブル。自ら斧で大木を切り倒すところから始まり、幅が大きすぎてギルドハウスの入口から搬入できないといった苦心の末に完成した力作。製作者の汗とあたたかな想いが込められているせいか、このテーブルでの食事は特別おいしく感じられ、特にビーフシチューは絶品と評判。",
+      "source_sha256": "d49b2f16791dcdc65cbf9f8d83c151028dc8a7b7ab61d80f3f48439d8e1b73a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2702,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a671f0099a139ff7a5bc1117fc2fe37290440478d1827bc274138b4b0b5f657f",
+      "source_table": "room_item",
+      "record_key": "id=2703",
+      "record_group_key": "room_item|2703",
+      "field_path": "name",
+      "jp": "ペコリーヌの手作りログスツール①",
+      "source_sha256": "3e772f92651f3d6a276678c190eed316864532d84c5a0185161613bed171025c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2703
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "55886fbf24583202a6736cf90f6c9ed68eb615ffac11121daad435ea02b675af",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2703, level=1",
+      "record_group_key": "room_item|2703",
+      "field_path": "item_detail",
+      "jp": "ペコリーヌが作った素朴なデザインの椅子。座るのに程よいサイズの木を選んで作られた逸品。そのためか仲間との食事や談笑が弾み、不思議といつまでも座ってしまうと評判らしい。",
+      "source_sha256": "9238a0f73b2ce337cf59478653e3d937cc9465e67718d00b4ecb49d3beaf3c36",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2703,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e468ac5e6dfc3f5d3f9ec97aa051a58640ab37a934799064a4cca80555d8218c",
+      "source_table": "room_item",
+      "record_key": "id=2704",
+      "record_group_key": "room_item|2704",
+      "field_path": "name",
+      "jp": "ペコリーヌの手作りログスツール②",
+      "source_sha256": "707955b0f2c78ee413ee320bc855fcb4ede3e73f5d4a4328046835bd063bb010",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2704
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ea840231754d358f2fe341b136a3090ac481e602ca8f0b3772041829c9456bf",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2704, level=1",
+      "record_group_key": "room_item|2704",
+      "field_path": "item_detail",
+      "jp": "ペコリーヌが作った素朴なデザインの椅子。座るのに程よいサイズの木を選んで作られた逸品。そのためかのんびり仲間と過ごすのにちょうどよく、不思議といつまでも座ってしまうと評判らしい。",
+      "source_sha256": "775ba8bc8b957d50efb9b043db519b2f04650fc8735aa27a122909cc3f6007ef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2704,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b46921c8159db1f4cdfa4d211218aa0f8b3bd8de179d36cd4dae926e2888569",
+      "source_table": "room_item",
+      "record_key": "id=2705",
+      "record_group_key": "room_item|2705",
+      "field_path": "name",
+      "jp": "怪鳥の雛ちゃん",
+      "source_sha256": "3b0364d1a30660a7e110fccd08949ef137323d480d7ab102bf483358ff43bfa3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2705
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "29ff8d2d09de0b8be76fdb5c3794e8ad7772e33ef8fecac42b783c978906176d",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2705, level=1",
+      "record_group_key": "room_item|2705",
+      "field_path": "item_detail",
+      "jp": "【リトルリリカル】の３人が大冒険の末、手に入れたお宝、怪鳥の卵から生まれた巨大な雛。【リトルリリカル】の３人にすっかり懐いており、ご飯も兼ねたアイガモ農法でお手伝いもバッチリこなす。",
+      "source_sha256": "88f56e0813edc7b0e4c454805eae39eac3a157a6ceaae3c7955cbab0a3cea214",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2705,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d313ef646c52bcd8fd8b59075f95637e9d4b8b489b38017c80408a443bc6f5b",
+      "source_table": "room_item",
+      "record_key": "id=2706",
+      "record_group_key": "room_item|2706",
+      "field_path": "name",
+      "jp": "プリンセスシアター",
+      "source_sha256": "16569337366beeea9f72010096c43a31e72261a4472d19fa06325c48f57172b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2706
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee0773e1d1edf32dc8be6490f5b33978e9b06da9bab147e69805858d0b115ac6",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2706, level=1",
+      "record_group_key": "room_item|2706",
+      "field_path": "item_detail",
+      "jp": "女の子たちとの思い出を記録した魔法の映写機。輝く円盤を入れるといつでも懐かしいあの日の記憶が鮮明によみがえる。",
+      "source_sha256": "072c220491485aa9d5d93e0d7415a407aa39d668b13a8bb86ee370c71fa79d18",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2706,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c05cf470aa29d62deb6b2d11cb29458473b8984eacb9a7f5c91cc481415045f6",
+      "source_table": "room_item",
+      "record_key": "id=2801",
+      "record_group_key": "room_item|2801",
+      "field_path": "name",
+      "jp": "マジカルラブリーソード",
+      "source_sha256": "d058b239dca117f3a9212c23d255bc373372b9092433bacace931c960010bce5",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "072bf5040cdf0c916b678c0f99d439a373ef67a533a6f4d3e3184f38d87b4b1a",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2801, level=1",
+      "record_group_key": "room_item|2801",
+      "field_path": "item_detail",
+      "jp": "魔法の言葉とともに現れる、愛と希望が宿りし剣。大切なものを守り抜くというモニカの想いに共鳴し、魔法提督ラブリー★モニカへと変身させる。決め台詞は「空に代わって指揮を執る！」",
+      "source_sha256": "8e36a517dab4d106de5aac83b17333faf7bff1bb6d3ae0a1247f5004e6f1cb29",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2801,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61fe847a5db7e98d0cc1e44d9f23d91ece9465c2db03e00e9395421f3bccdc43",
+      "source_table": "room_item",
+      "record_key": "id=2802",
+      "record_group_key": "room_item|2802",
+      "field_path": "name",
+      "jp": "マジカルシャイニーレイピア",
+      "source_sha256": "05189c41ba30b1e1d15fc93c97c56a0d4ff264649310110cf5fb07ea7599a934",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2802
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2fae14b6b3433964ad0438bd1559f251042a61196517acf0986c795a00ca5608",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2802, level=1",
+      "record_group_key": "room_item|2802",
+      "field_path": "item_detail",
+      "jp": "魔法の言葉とともに現れる、愛と希望が宿りし突剣。正義を貫くトモの想いに共鳴し、魔法剣士シャイニー★トモへと変身させる。決め台詞は「煌めく剣技で悪を断つ！」",
+      "source_sha256": "d7c1de55c265b1cfa9fce075cd34aac65292a0161c4ad3b1e2bae111636949e6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2802,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2c300abc5df8241e9d1950cf235e4d6cfab85cec08f92313952702f567ee47c6",
+      "source_table": "room_item",
+      "record_key": "id=2803",
+      "record_group_key": "room_item|2803",
+      "field_path": "name",
+      "jp": "ピップルのおうち",
+      "source_sha256": "5ce2f5b2619ac6215e64b4e500a301abfd47b19fab3456905645c5719e83365f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2803
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ea97c2fcc18a4b858d528d08d47576cbf68ce80aa166a4fd0363c78873cb9f8",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2803, level=1",
+      "record_group_key": "room_item|2803",
+      "field_path": "item_detail",
+      "jp": "不思議なおやさい、ピップルたちのおうち。マナのあふれる生命の森で育った古木で、無数のピップルたちがおいしいおやさいになるべくのんびり日向ぼっこしている。",
+      "source_sha256": "8fc2a68dcffcf7e2a83980b30666362b5c4e5a61ef1598a3b578eaa1c45ff814",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2803,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "54d9b460cd878b52010276c1844941d48b8da5e83f98cbb47b62ac40b24871b5",
+      "source_table": "room_item",
+      "record_key": "id=2804",
+      "record_group_key": "room_item|2804",
+      "field_path": "name",
+      "jp": "オーマ地域振興ポスター『新春トゥンヌス釣上図柄』",
+      "source_sha256": "05e28dd73533802ac69650a2d246993ce43312e8ef5590ea4a033cb731ad2dd1",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2804
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "134f6a8ebf139bba0df3ef928b93510c35e5d5726574b355d51c4fe17776e259",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2804, level=1",
+      "record_group_key": "room_item|2804",
+      "field_path": "item_detail",
+      "jp": "ギルド管理協会が製作したオーマ地域振興ポスター。初競りで最高価格を叩き出したグレートトゥンヌスと、それを漁師として釣り上げたギルド【美食殿】のメンバーがあしらわれている。",
+      "source_sha256": "065428b6cc17fdab7f1f8db0b79b895a3ab62b576c79bf0da307ddd009c01530",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2804,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "808092be8aa4c8afc61f5fef6691883c99ff9ce1b37c3d694700fa23dcac1717",
+      "source_table": "room_item",
+      "record_key": "id=2805",
+      "record_group_key": "room_item|2805",
+      "field_path": "name",
+      "jp": "３rdアニバーサリーフォトブック",
+      "source_sha256": "a45791b5785712093e3cc79066f9f0dd4b6094c86182ab238421e295e9cdb622",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2805
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "679175537abf786d1ff1d75895eedf26a76d63ef12b88c455bd4125b10f9c803",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2805, level=1",
+      "record_group_key": "room_item|2805",
+      "field_path": "item_detail",
+      "jp": "３周年の感謝の気持ちが詰まったフォトブック。女の子たちがあなたとの思い出を振り返りながら手作りしてくれた世界に一つだけの宝物。ページをめくれば、これまでの冒険やみんなとの熱い想いが鮮明によみがえる！",
+      "source_sha256": "76bede534c65a022793e98b876aff16e4e67c3d015e3900c734b335da95b0209",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2805,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "58a0d81cb5631de851e0c79ce7153045a6e1e561d2ee24d17152885c04e04b4e",
+      "source_table": "room_item",
+      "record_key": "id=2806",
+      "record_group_key": "room_item|2806",
+      "field_path": "name",
+      "jp": "精霊石のミニモノリス",
+      "source_sha256": "ca9626f988b141eebf1041fee1277737ab84c926681fc19ad6d426faef27f18d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2806
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1777dc4ab2386308e6cecfa6c8adf37f1cdbf93d43280ec71e928453fc08e87a",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2806, level=1",
+      "record_group_key": "room_item|2806",
+      "field_path": "item_detail",
+      "jp": "エルフの里を見守り続けるモノリスを模した精霊石。里のモノリスと同様の石で作られており、豊かなマナを周囲にたたえる。その加護により精霊の揺り籠にもなる。",
+      "source_sha256": "f2893578d87dd10550932f781992537af67bb4d00fc2097873e56a94fd3716d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2806,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a575df130682a998398e8274cfcd59cf296ab1902f572ba5fd99f5c920b7d672",
+      "source_table": "room_item",
+      "record_key": "id=2807",
+      "record_group_key": "room_item|2807",
+      "field_path": "name",
+      "jp": "天露の金甘水",
+      "source_sha256": "b4703f6725d8c8d08a503cf764685911e18ff37a2e6adbf7757343e0fb0aff20",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2807
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d337f12c9b5ee976aacce5d40cf9c3206e6ac9d0fa54f6addc7010e629e283c",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2807, level=1",
+      "record_group_key": "room_item|2807",
+      "field_path": "item_detail",
+      "jp": "『天上の浮城』を制覇した証。城の最奥に佇む泉から湧き出す奇跡の水。生命力を高める成分が含まれており、金色に輝いて見える。天にのぼるような甘さが全身を駆け巡り、どんなに疲れていても活力がみなぎってくる。",
+      "source_sha256": "13d6bb2a434cd8a10ed9eaaf88e6106e4c0d2e1b7bf51a6f2cc829cb96824658",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2807,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "397224a298b8d7078fc28a2e97be0a12113e87338e54b14bb1b221c06c7bafc9",
+      "source_table": "room_item",
+      "record_key": "id=2808",
+      "record_group_key": "room_item|2808",
+      "field_path": "name",
+      "jp": "淑女の五箇条覚え書き",
+      "source_sha256": "6a34702dd62f308e2241c177c4ed729bd00ac76f4cb0f63c9987af59d00a93a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2808
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b418278c78a4d9665cafddf203ff2731977d2c33edc089dbbbeb52681ed035cd",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2808, level=1",
+      "record_group_key": "room_item|2808",
+      "field_path": "item_detail",
+      "jp": "リマが素敵なレディを目指すうえで学んだ五つの教えを記した覚え書き。いつでも目に見える場所に張り、真の淑女を目指そう。",
+      "source_sha256": "6347fa0839dbdd9600a0a09ff669a3aa755c10d47762ad447244aae421eea8d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2808,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eae6ecdc85797f3b579589610cc001973b1d299874e2799e4eed0b9fb3f8c333",
+      "source_table": "room_item",
+      "record_key": "id=2809",
+      "record_group_key": "room_item|2809",
+      "field_path": "name",
+      "jp": "みんなのトイフレンドくん",
+      "source_sha256": "df5a7fb6cbb6054b4037b8dc8c504d308d609b826b85787d97183eea21fe9e68",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2809
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7dd989737c2acf6d01e70cfc61d9a73734ed9d6c28699cb4cd6bb359301fba46",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2809, level=1",
+      "record_group_key": "room_item|2809",
+      "field_path": "item_detail",
+      "jp": "ランドソルのとあるおもちゃ工場が製造したおもちゃ。そこでアルバイトをしていたアオイ・ミフユ・タマキの働きによって、合計で100体が作られた。即完売したほどの人気っぷりで、遊んでくれる子どもたちと友情を育んでいる。",
+      "source_sha256": "04a59c2ee1ee530c078e92b33c0ffed9b15087b316fb90a8fbb28ff2409f6cb8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2809,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2dae97af2125b60919caac6ab94baa6b9def5c0103320320c6845a1e3ea7e2e1",
+      "source_table": "room_item",
+      "record_key": "id=2811",
+      "record_group_key": "room_item|2811",
+      "field_path": "name",
+      "jp": "ラジオブーステーブル",
+      "source_sha256": "65000cabbb69d2096210e051a723ef94ebb99ecd16f8ca5e8fc7ddc7dfdff7a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2811
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e96bca48105c19ab628bca0ebba378321fdeeed6eb77902be8323fdd7e96f03",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2811, level=1",
+      "record_group_key": "room_item|2811",
+      "field_path": "item_detail",
+      "jp": "ラジオ番組を収録するためのブースセット。美味しいお茶とお菓子も必須アイテム。専用の椅子二点とセットにすることで特別なアクションが見れますよ。ギルドハウスから番組をお届け。おいっす～☆",
+      "source_sha256": "1033ecb76247848eac077aef000c17a5ec538fcb5a6f5670df8bba80e116a6fc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2811,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80172a8aef7079c50c0974ce565030b8bbbd3bd5b0e32f44a1747380099c0aa2",
+      "source_table": "room_item",
+      "record_key": "id=2812",
+      "record_group_key": "room_item|2812",
+      "field_path": "name",
+      "jp": "ラジオブースチェア（パープル）",
+      "source_sha256": "757221ea4f7fff21211e5ee1203ef7f8f4b10823d612f5519e0494b5aeabf8a3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2812
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e63901c58afe1fd9c48a3e23267bbeafdb8028f46b35e5d517fdf450b0e9f70",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2812, level=1",
+      "record_group_key": "room_item|2812",
+      "field_path": "item_detail",
+      "jp": "ラジオ収録のために作られた紫の椅子。普通に椅子としても使えますがラジオブーステーブルともう一つの専用の椅子とセットにすることで特別なアクションが見れますよ。ギルドハウスから番組をお届け。おいっす～☆",
+      "source_sha256": "6d290dc056be45884faf11f95b2e421d6272e1663003c6783e4ea13750fabd34",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2812,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4af6454aa97c5809e80f7d868e862b26fd7ab302a5eec2f7e46f381afed90a9c",
+      "source_table": "room_item",
+      "record_key": "id=2813",
+      "record_group_key": "room_item|2813",
+      "field_path": "name",
+      "jp": "ラジオブースチェア（グリーン）",
+      "source_sha256": "6943a3ef119dd53519ac33a0a50a823033e152a37cb36b63d5effc1679b9240a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2813
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "93be0cffed1e2204d64b43de9a1a9bb2ce17ea5f237e6089db9a91b17a88ce44",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2813, level=1",
+      "record_group_key": "room_item|2813",
+      "field_path": "item_detail",
+      "jp": "ラジオ収録のために作られた緑の椅子。普通に椅子としても使えますがラジオブーステーブルともう一つの専用の椅子とセットにすることで特別なアクションが見れますよ。ギルドハウスから番組をお届け。おいっす～☆",
+      "source_sha256": "fe5d608a1f04fcea681b0deb7f5692644c6ad244f23d526890d4cd8e04d81b33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2813,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4013b5be76f5bdc49c8c339f308cc2519e7ce2b0980b1c24a0e1744c0a7d0a3f",
+      "source_table": "room_item",
+      "record_key": "id=2814",
+      "record_group_key": "room_item|2814",
+      "field_path": "name",
+      "jp": "カルミナメモリアルコレクションシェルフ",
+      "source_sha256": "afe106e24cde6689f865981e788e05aa108a79db9c039f83cfda58c90f23c5a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2814
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40d4c5df7ccd3d0c6f38700f02ca58d158d9634b6ee846d883693c968088cf67",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2814, level=1",
+      "record_group_key": "room_item|2814",
+      "field_path": "item_detail",
+      "jp": "カルミナのサマーライブグッズが飾られた、思い出いっぱいのコレクション棚。集めたグッズがずらりと並ぶ光景は、ライブの興奮と感動をいつでも思い出させてくれる。",
+      "source_sha256": "caefdea5b02e51a0fbd1db6804b681ecb5b1c77c568adcaa131da2a056bb6cec",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2814,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7abee048e9b027759eff1d46febb917ea1ded04ded4f87a24d9b7ae2f5ad3728",
+      "source_table": "room_item",
+      "record_key": "id=2815",
+      "record_group_key": "room_item|2815",
+      "field_path": "name",
+      "jp": "コッコロのおさいふ",
+      "source_sha256": "2c7e157f400db677f859a5f7fc2522b53848b96211b885cf6870231026af8fa9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2815
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3bc1f27bb0e0eabb0051033094bd3309f00e19a105cbdea5c24e520acffdeec1",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2815, level=1",
+      "record_group_key": "room_item|2815",
+      "field_path": "item_detail",
+      "jp": "コッコロがギルドのみんなのために手作りした、マナを貯めるためのとても大きなガマ口。所持数を超えたマナを自動的に貯めておいてくれる。見た目よりもずっとたくさん貯蔵可能。コツコツ貯めたヘソクリは無駄遣い厳禁。",
+      "source_sha256": "43de3dcef8d7d486369d0bd2966c20fce9c87be0e17cb976147f71d82ef704bc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2815,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e0e7509e11caa1d199d889140cdfdbe08ff123af57ddf65092445782ce606e1",
+      "source_table": "room_item",
+      "record_key": "id=2816",
+      "record_group_key": "room_item|2816",
+      "field_path": "name",
+      "jp": "みんなのカレンダー",
+      "source_sha256": "7fc1e854848e95333719f2e97fa621ff574c15255ffce144b89abca5137d456c",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2816
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "85b4c5a9bc1e53b3269d3993e13035fb29e28744c010bf87ce8d7954874389e5",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2816, level=1",
+      "record_group_key": "room_item|2816",
+      "field_path": "item_detail",
+      "jp": "特別な記念日のためにみんなで心を込めて作った日めくりのカレンダー。大切な思い出の数々が記録されており、いつでも見返すことが出来る。",
+      "source_sha256": "54a9f3f6935c134f3de61e7d799e527e8a8e128f42be5bf8f0f4acdfc8020d3e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2816,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f49258c429c5de0b83892f66c12f274ead67811ae72e5220c1f03de8f6d3a860",
+      "source_table": "room_item",
+      "record_key": "id=2817",
+      "record_group_key": "room_item|2817",
+      "field_path": "name",
+      "jp": "アースサボテンのハニーパンケーキ",
+      "source_sha256": "c7914dece7f79b20a3478fbe06ff8f2134df17aa872f59126a02ad4894f5d205",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2817
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9885d43880d96775f9871b81ef52924a6a78ce7c3fee7d3a3548efa1e0eac134",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2817, level=1",
+      "record_group_key": "room_item|2817",
+      "field_path": "item_detail",
+      "jp": "『砂瀑の底都』を制覇した証。砂瀑の最深部に自生する伝説のサボテンの蜜を、贅沢に用いた特製のパンケーキ。大地の栄養を多くに含んでおり、抜群の美肌効果で食べるほど美しくなれるという女子熱望の夢のようなスイーツ。",
+      "source_sha256": "b18e7e13e168cabce89c117d92f224702e8074f0b1b377a07c2f08ea5cf6e7b0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2817,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5110ee08bc6ba2ceea1efd5f4f271417803cb82385d6a5698d9a1461ac476362",
+      "source_table": "room_item",
+      "record_key": "id=2818",
+      "record_group_key": "room_item|2818",
+      "field_path": "name",
+      "jp": "「チーズお守り大作戦！」追加公演ポスター",
+      "source_sha256": "939d7a6aaa5facd83215a285bdebad3c700303d2ab4339996ea0f6516e1ddfc3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2818
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4e4031f6a2939288621609606aa9ad20e1a67e2430fc9f04c4250bdf3848217",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2818, level=1",
+      "record_group_key": "room_item|2818",
+      "field_path": "item_detail",
+      "jp": "エリザベスパークで人気を博した舞台「チーズお守り大作戦！」の追加公演告知ポスター。主演のクルミ、ミサキたちの姿が鮮やかに描かれている他、マヒルのお笑いショーや土産物の紹介もされている。おいでませ牧場温泉！",
+      "source_sha256": "de73d6ae9c5a10954fcb3a4c919fc89ddc0dcb3cbe9cc568c184bbf3164c240a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2818,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e94259bfdeb59e6d7928bd0b9b3e5778f6a9f51a05378208ae2d5c054356cd22",
+      "source_table": "room_item",
+      "record_key": "id=2819",
+      "record_group_key": "room_item|2819",
+      "field_path": "name",
+      "jp": "ワフト",
+      "source_sha256": "25c0bde85ef9e14b6ec3c7be1c4537e8851ca5bd0a923417d82eba1134414b23",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "id": 2819
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e70c01d9596f2af5b092f37d711c8dca5d8d3d6d7fcdb7a83822248d1304d42",
+      "source_table": "room_item_detail",
+      "record_key": "room_item_id=2819, level=1",
+      "record_group_key": "room_item|2819",
+      "field_path": "item_detail",
+      "jp": "秘境探索用グライダー『ワフト』を模したミニチュア。本物と同じ特別な木の葉を用いて作成されている。エルフの秘術であるエレメンタルエンジンこそ搭載されていないが、精霊の加護を受けることで飛行も可能となっている。",
+      "source_sha256": "a02339a0cbf9c1efc33beed82849f40557eba89518c966fe9c537fd40e258279",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "room_item_id": 2819,
+        "level": 1
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

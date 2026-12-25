@@ -1,0 +1,215 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shinatsu_135601_p01_g0003_5bc1b563a6b7",
+  "generation_id": "g0003",
+  "binding_sha256": "5bc1b563a6b7ba6960312fb2f0129de2ea7ef09447b644b4fec2fc23d8134a7f",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 135601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "7a2c9517dc4c169a2db3511ab5fcb8b6ac37c020befbf2f61cdb7cb748a5150b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1356001",
+      "record_group_key": "skill_data|skill_id=1356001",
+      "field_path": "name",
+      "jp": "神業・大祓科戸風",
+      "source_sha256": "4f713b882ad066d4ad9716448f994d9c002f2a226a0e9805ac2cc45d13e4930c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1356001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シナツ",
+        "unit_name_en": "Shinatsu",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2a29a17d0aa0446fc8243bfca21cc121bc35bb95f4e428bc8b1f23fa516e3793",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1356001",
+      "record_group_key": "skill_data|skill_id=1356001",
+      "field_path": "description",
+      "jp": "【召喚】目の前の敵１キャラに物理特大ダメージを与える。自分が生成した分身が味方にいる場合、さらに追加で物理特大ダメージを与え、受ける物理ダメージを小アップさせる。初回発動時、さらに味方全体の行動速度を大アップさせ、ＵＢを発動しない自分の分身を生成する。",
+      "source_sha256": "d24befd6ce7139a170f62f4c991e392b138cafe1fed80bc5888447183d1e713b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1356001,
+        "name": "神業・大祓科戸風",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シナツ",
+        "unit_name_en": "Shinatsu",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0dae3b089d2eccb36ad0817a8cb1d140c76bbf1ccd866df0757f0e6d5983b9a1",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1356002",
+      "record_group_key": "skill_data|skill_id=1356002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせる。自分に物理無効バリアを展開し、ＨＰを中回復する。",
+      "source_sha256": "a902d8b0699fd34f5922832e5d092745e3b5f667d0fb46a3a2a55d9c7aa5a4f3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1356002,
+        "name": "秘剣・十迅風",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シナツ",
+        "unit_name_en": "Shinatsu",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "009d8917fca4230e15b1c225ea7b5c36a65e67997ba3861734d04bd615d28fe5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1356003",
+      "record_group_key": "skill_data|skill_id=1356003",
+      "field_path": "description",
+      "jp": "自分が受けるダメージを50％軽減する状態になる。自分より前に味方がいない場合、ダメージ軽減状態は解除される。自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップする。",
+      "source_sha256": "7c86999e06e5e74ed0300d8b000842f412a673d09deb4db85ec586332274ed10",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1356003,
+        "name": "祓ノ剣舞",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シナツ",
+        "unit_name_en": "Shinatsu",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3075f24f2af309ea66a421606f37337471f96d3252fc3d2b6466cb5e1cade423",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1356101",
+      "record_group_key": "skill_data|skill_id=1356101",
+      "field_path": "description",
+      "jp": "敵から攻撃を受けた時に発動し、その敵に物理中ダメージを与える。",
+      "source_sha256": "2c81eed54b687a05928cae0ecf23f672c2793b0da412dc443f55c11949a71c54",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1356101,
+        "name": "不死ノ空刃",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シナツ",
+        "unit_name_en": "Shinatsu",
+        "skill_slots": [
+          "sp_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6184b45a417a7a876d6963f82356b1033cda332a54ae3b26c7047af6bbd5720",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1356501",
+      "record_group_key": "skill_data|skill_id=1356501",
+      "field_path": "name",
+      "jp": "天ツ風",
+      "source_sha256": "e2f3c4770fb4ceffceef9260f70a5d20202c4c2a94bd9d51d7522c06c1f1e88c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1356501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シナツ",
+        "unit_name_en": "Shinatsu",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a7a9a9dc07cd6d688e6b35db39d3a90a050c5ff11d0b6b1c2553567f0d6438a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1356511",
+      "record_group_key": "skill_data|skill_id=1356511",
+      "field_path": "name",
+      "jp": "天ツ風+",
+      "source_sha256": "0fc0e29c217bf5770184dc7f77c43ca1c76b31004b64ea7439e659a0764f0a00",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1356511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シナツ",
+        "unit_name_en": "Shinatsu",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

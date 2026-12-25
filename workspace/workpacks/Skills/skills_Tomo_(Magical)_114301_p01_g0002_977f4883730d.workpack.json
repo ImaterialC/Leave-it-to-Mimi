@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Tomo_(Magical)_114301_p01_g0002_977f4883730d",
+  "generation_id": "g0002",
+  "binding_sha256": "977f4883730ddba44541ee9e20dabc8db84159ab0903fa4f78c07ba94994cc57",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 114301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "f47ba202b6418aa4d83a96d12991d0f81fe9ad40fbc75c152e66be4d8e2d7538",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1143001",
+      "record_group_key": "skill_data|skill_id=1143001",
+      "field_path": "name",
+      "jp": "シャイニーアクアストリーム",
+      "source_sha256": "9da1e34762d429af6e59185dac71e6476ef26689254dc687a831077a9e436cb8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1143001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "トモ（マジカル）",
+        "unit_name_en": "Tomo (Magical)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1beb60b59642eae0946cebe39981cf7178bdbdf780cb25a807c7c5598dc65cd0",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1143001",
+      "record_group_key": "skill_data|skill_id=1143001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与える。このスキルのダメージは物理・魔法攻撃力の値を合わせる。",
+      "source_sha256": "60773e840bea7d5693e1ce3bfb9cab55038671ee7d086c998ad9d5a81d2330a0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1143001,
+        "name": "シャイニーアクアストリーム",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "トモ（マジカル）",
+        "unit_name_en": "Tomo (Magical)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed76a8511a22b457ce8dc4663464a24c7892bfccd570e2a300e4791cb879b6ae",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1143002",
+      "record_group_key": "skill_data|skill_id=1143002",
+      "field_path": "name",
+      "jp": "シャイニーブレード",
+      "source_sha256": "0ae6dd9fbf74151ca37cd225f37484b5d5f812f5b8c8b50a9e1fede2ac7bedf8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1143002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "トモ（マジカル）",
+        "unit_name_en": "Tomo (Magical)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7bf54ad3716160ff4202bfacae5ab2a2694e69966917fa26f7799dbf09998ce6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1143002",
+      "record_group_key": "skill_data|skill_id=1143002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与える。このスキルのダメージは物理・魔法攻撃力の値を合わせる。",
+      "source_sha256": "b91808dac58b998fbc394ed2a3988fbfcb77b9424c76142f4ac7a77f6e905e33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1143002,
+        "name": "シャイニーブレード",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "トモ（マジカル）",
+        "unit_name_en": "Tomo (Magical)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "69f9e0c3e80d0ef38c2eab697bad79fd12b9639602f9adafb39d00ddcde236ab",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1143003",
+      "record_group_key": "skill_data|skill_id=1143003",
+      "field_path": "name",
+      "jp": "シャイニーアクア",
+      "source_sha256": "ffc71d9585d838a2d8204528fbda993cd76eb35886a3f0ed1ca7d4e1d1583590",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1143003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "トモ（マジカル）",
+        "unit_name_en": "Tomo (Magical)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "06637f1fbd3429ef4b019b45555808dd10a7a83e614dc23df99946dbae8661ff",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1143003",
+      "record_group_key": "skill_data|skill_id=1143003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を中アップ、魔法クリティカルと行動速度を大アップする。",
+      "source_sha256": "1af0db628f5f0c8fc8a8803a82fa95b625d86e87e81187bf28659abce8124673",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1143003,
+        "name": "シャイニーアクア",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "トモ（マジカル）",
+        "unit_name_en": "Tomo (Magical)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1bfa68fae6d7389499486e2d8f24572afb99942e69ac5dde9630173db7b6a197",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1143012",
+      "record_group_key": "skill_data|skill_id=1143012",
+      "field_path": "name",
+      "jp": "シャイニーブレード+",
+      "source_sha256": "dd6711aa0ed42d7d2cfa60f9eb541f6547708c3822713f4cf10b1922d7dc4329",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1143012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "トモ（マジカル）",
+        "unit_name_en": "Tomo (Magical)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2de822fc9ac4aae18471ada92f5f667f46a0eda14080462e2202fb0755a4bf62",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1143012",
+      "record_group_key": "skill_data|skill_id=1143012",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を短時間大アップ、魔法クリティカルを短時間特大アップし、目の前の敵１キャラに魔法特大ダメージを与える。このスキルのダメージは物理・魔法攻撃力の値を合わせる。",
+      "source_sha256": "554c95e0e8ebe151276f2e384ac8481186c4be5fcc084fd2a479056511ad0fcb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1143012,
+        "name": "シャイニーブレード+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "トモ（マジカル）",
+        "unit_name_en": "Tomo (Magical)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cde3bf61d822e06757296ecddb4a66c81ea53e3da9b92e423a6cd7aa6670a1cb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1143501",
+      "record_group_key": "skill_data|skill_id=1143501",
+      "field_path": "name",
+      "jp": "シャイニーアティチュード",
+      "source_sha256": "8e23786e48bd353a4d2285b72032931a5a83fa4f608d9d35ad6e9fb6c244d574",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1143501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "トモ（マジカル）",
+        "unit_name_en": "Tomo (Magical)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8e454989447491318f8a03fd03a54dd8776d3fda86ceece5e6d9fd87a722e77",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1143511",
+      "record_group_key": "skill_data|skill_id=1143511",
+      "field_path": "name",
+      "jp": "シャイニーアティチュード+",
+      "source_sha256": "801c47e16e45e2b7348ea497df8d41a9aa0fea0e4763db7ed7f7b8f5603ae1cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1143511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "トモ（マジカル）",
+        "unit_name_en": "Tomo (Magical)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

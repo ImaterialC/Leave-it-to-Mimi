@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Suzuna_(Student)_127301_p01_g0003_fa42a551ac2d",
+  "generation_id": "g0003",
+  "binding_sha256": "fa42a551ac2d8bf1c7fe6e732f1157f598063084733f90a8f87d61a060268af0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 127301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "5c5bae2941eca4041c5fee4b9608076141bd88b19f6af738d9eaff74f4040635",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1273001",
+      "record_group_key": "skill_data|skill_id=1273001",
+      "field_path": "name",
+      "jp": "アオハルストリーミング",
+      "source_sha256": "9c33e8d69b6893b92dac8627295104924543bbe4ac881ea684748f8abd1ca59b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1273001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "スズナ（編入生）",
+        "unit_name_en": "Suzuna (Student)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63f236c1d3a846ea1301279ea6cb3a946c25d7580ed957170296c727d3bfe8d2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1273001",
+      "record_group_key": "skill_data|skill_id=1273001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理特大ダメージを与える。自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルダメージを小アップさせる。クリティカルした場合、さらに追加で物理大ダメージを与える。",
+      "source_sha256": "7d715269e6c10b6ddde555585c2150c18ef444cff5b2fb78313a1dc2c6b53336",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1273001,
+        "name": "アオハルストリーミング",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（編入生）",
+        "unit_name_en": "Suzuna (Student)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5889b88b39b03d653e115c70fef1417d915f29874155cad0a815d67d2c2cf0e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1273002",
+      "record_group_key": "skill_data|skill_id=1273002",
+      "field_path": "name",
+      "jp": "ユースフルショット",
+      "source_sha256": "8296aad5418ca562ada2c17d4c5ddb5e69afa09cabf74784c8731dc85e5c4971",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1273002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "スズナ（編入生）",
+        "unit_name_en": "Suzuna (Student)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc56c113a7f99cf486242e71259d74dad343e2e2250feb79428cddca63d0b65b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1273002",
+      "record_group_key": "skill_data|skill_id=1273002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与え、自分のＴＰを中回復する。クリティカルした場合、さらに自分を中心とした範囲内の味方の物理攻撃力を大アップ、物理クリティカルを中アップさせる。",
+      "source_sha256": "0e1376339d1563a85d79a34de4cc28deb616ef8d3b068a0ab746969d5ee6afc6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1273002,
+        "name": "ユースフルショット",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（編入生）",
+        "unit_name_en": "Suzuna (Student)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19231376154c5af25fe6ad7c54731e483c80fe50358e0abf498049975e752c2f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1273003",
+      "record_group_key": "skill_data|skill_id=1273003",
+      "field_path": "name",
+      "jp": "もにカワユニフォーム♪",
+      "source_sha256": "3f1a9456ce8193d5f3b9321e03fd6e237e0bcf73cab33b8c274f8f20aceb6345",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1273003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "スズナ（編入生）",
+        "unit_name_en": "Suzuna (Student)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "88c07b293e1e8444701598e1968c8484f71378b2c7da69023ce2222554936e5a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1273003",
+      "record_group_key": "skill_data|skill_id=1273003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを中アップ、ＴＰ上昇を小アップする。自分のＴＰを小回復する。",
+      "source_sha256": "2af832f2d6c58092f8f4388097fcd2276dcd144f1f79dfa3ab9507bb1c0e8f4d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1273003,
+        "name": "もにカワユニフォーム♪",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（編入生）",
+        "unit_name_en": "Suzuna (Student)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7793f6288ae8aaa9d324470bc2394dcecccb979735946da502ab19ded6c9d971",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1273012",
+      "record_group_key": "skill_data|skill_id=1273012",
+      "field_path": "name",
+      "jp": "ユースフルショット+",
+      "source_sha256": "d377ce32e8498beaf9099f9d5c55699af06cfec88d5e0a7e5153303637dc37f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1273012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "スズナ（編入生）",
+        "unit_name_en": "Suzuna (Student)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b719c5c2149dc6acfdbbbd041353dd3770ffc252f65fb3fce0a7cab55d058de2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1273012",
+      "record_group_key": "skill_data|skill_id=1273012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、自分のＴＰを中回復する。クリティカルした場合、さらに自分を中心とした範囲内の味方の物理攻撃力を特大アップ、物理クリティカルを大アップさせる。",
+      "source_sha256": "977f084ad125b09bdd7c2b8739b1fe986907e82f6e4dc49fbe2643ab391f0b15",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1273012,
+        "name": "ユースフルショット+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズナ（編入生）",
+        "unit_name_en": "Suzuna (Student)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d1ba5beefaf917b317445100ca431318c1efc2b385f0fb5abece7633d3420609",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1273501",
+      "record_group_key": "skill_data|skill_id=1273501",
+      "field_path": "name",
+      "jp": "アオハルアブロード",
+      "source_sha256": "496452e8368546ed9841176927dc001788fabb52ea5e5934990d14176fd589e3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1273501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "スズナ（編入生）",
+        "unit_name_en": "Suzuna (Student)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f8e11d06efa8065ae6c9331a1932b48767cc43dd40af3d00f48f261dc300d18",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1273511",
+      "record_group_key": "skill_data|skill_id=1273511",
+      "field_path": "name",
+      "jp": "アオハルアブロード+",
+      "source_sha256": "4aa0b8b17210b448956ec0f694577f0f14c1f7fc6ff81260c1d2be6e5f4f2399",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1273511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "スズナ（編入生）",
+        "unit_name_en": "Suzuna (Student)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Pecorine_(Christmas)_127901_p01_g0003_bf6dd0c290c1",
+  "generation_id": "g0003",
+  "binding_sha256": "bf6dd0c290c1325a49ba51503c16d51577ecd077ac03b6d2830069878b7cad5d",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 127901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "549ce3afc5f384818784f1445529325f87c0dcfb1c2d15b22f2bbd145d29a2f3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1279001",
+      "record_group_key": "skill_data|skill_id=1279001",
+      "field_path": "name",
+      "jp": "プレシャスストライク",
+      "source_sha256": "6658100519a6ff04fc65cb890917b1ba7f1d10a70aae2a68c18fff4cf1a07cbd",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1279001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（クリスマス）",
+        "unit_name_en": "Pecorine (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2dbee9d00bcde58ba67a67bf8d5ba452fe2e4f090e900d3db0f62410dc6640f5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1279001",
+      "record_group_key": "skill_data|skill_id=1279001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法特大ダメージを与え、魔法防御力を小ダウンさせる。自分に物理・魔法ダメージカット効果を付与し、ＨＰを中回復する。",
+      "source_sha256": "3c2f51fd81384fa9d7bbe125ea29a5b4da36171d3f4febd0e09dedb6f1a7ae25",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1279001,
+        "name": "プレシャスストライク",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（クリスマス）",
+        "unit_name_en": "Pecorine (Christmas)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c40e5a0922e206bc0a21cb45816e5d8fe110d8bd724d58cd2c10aed6d373054",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1279002",
+      "record_group_key": "skill_data|skill_id=1279002",
+      "field_path": "name",
+      "jp": "ロイヤルアフェクション",
+      "source_sha256": "d03da2422692081620a03386c3a70f5492d4d3c1b14926b13602863662bbd03e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1279002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ペコリーヌ（クリスマス）",
+        "unit_name_en": "Pecorine (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "901394d0cfee52f6baf7c4cf01e2221789f5c7cd3edb81f5da2bcad7e011ca08",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1279002",
+      "record_group_key": "skill_data|skill_id=1279002",
+      "field_path": "description",
+      "jp": "最もＨＰが低い味方のＨＰを中回復させる。その味方を中心とした範囲内の味方の物理・魔法防御力を中アップさせる。",
+      "source_sha256": "0fb05f8d77d22a40992cbaca8e45cfa97cd3e98e0ec956fc45f6b0c1da8b916e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1279002,
+        "name": "ロイヤルアフェクション",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（クリスマス）",
+        "unit_name_en": "Pecorine (Christmas)",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "87e683648359390c95fd4cdc38dc3a1c97008ecf609e4f284e02976c97ee0db2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1279003",
+      "record_group_key": "skill_data|skill_id=1279003",
+      "field_path": "name",
+      "jp": "フローズンスラッシュ",
+      "source_sha256": "8330a821ab8dda60dbb037d12b8bd60f65473249072f9d4623db451c2f585560",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1279003,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ペコリーヌ（クリスマス）",
+        "unit_name_en": "Pecorine (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "18e4ed566490474037a6cd1f3b1f76f77d578805445aa3b1098ff97f645e5ebf",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1279003",
+      "record_group_key": "skill_data|skill_id=1279003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法大ダメージを与える。自分を中心とした範囲内の味方に物理/魔法無効バリアを展開し、ＴＰを小回復させる。",
+      "source_sha256": "27ab9d6e63494ca33c5133d70687e2cdc79fafcc42623f45cabd328942fb9bcf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1279003,
+        "name": "フローズンスラッシュ",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（クリスマス）",
+        "unit_name_en": "Pecorine (Christmas)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "37f9e7632b0e59fa2a669802e6fe6dda6d7f4ff02c0b9e20af49d4cb203b81ca",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1279012",
+      "record_group_key": "skill_data|skill_id=1279012",
+      "field_path": "name",
+      "jp": "ロイヤルアフェクション+",
+      "source_sha256": "0b35c146839060b030f5df0f26bef81ab7c9ba009899d85fc1efe1c7355c6408",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1279012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "ペコリーヌ（クリスマス）",
+        "unit_name_en": "Pecorine (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dc970118c99ea757e0d9288b5d3ac7b2ded482e20b8073cb31bca956161f6d49",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1279012",
+      "record_group_key": "skill_data|skill_id=1279012",
+      "field_path": "description",
+      "jp": "最もＨＰが低い味方のＨＰを中回復させる。その味方を中心とした範囲内の味方の物理・魔法防御力を大アップさせ、自分のＴＰを中回復する。",
+      "source_sha256": "9dc086481333771aa7cdd93261bcc323bf8760423d24f850be1b25b68d11dbe0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1279012,
+        "name": "ロイヤルアフェクション+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "ペコリーヌ（クリスマス）",
+        "unit_name_en": "Pecorine (Christmas)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9dc9ca6baa4ef3869a3c4634c2b02c145164fd5d4f01d37cadc24db9be1e7e67",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1279501",
+      "record_group_key": "skill_data|skill_id=1279501",
+      "field_path": "name",
+      "jp": "聖夜の晩餐パワー",
+      "source_sha256": "a90ea02477d66e2907cdd9b984862c500df8ab08162eca6cc30d48b66200d946",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1279501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（クリスマス）",
+        "unit_name_en": "Pecorine (Christmas)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "77e66fcc3a4737c18f0b1fda4cc8237c25018873645471c8eee1413d20a002e5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1279511",
+      "record_group_key": "skill_data|skill_id=1279511",
+      "field_path": "name",
+      "jp": "聖夜の晩餐パワー+",
+      "source_sha256": "5444958efcf6cb43246f024bdbb24c8256c7694f3eaf26d45463565fa79f1dad",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1279511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ペコリーヌ（クリスマス）",
+        "unit_name_en": "Pecorine (Christmas)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Defense and slightly increases own Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

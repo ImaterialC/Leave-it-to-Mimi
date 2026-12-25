@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Kururu_130901_p01_g0003_88bc1949815b",
+  "generation_id": "g0003",
+  "binding_sha256": "88bc1949815b37239bf48f086a8f348f6daa4e689f680f3377fcad19f2d1f413",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 130901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a6bfe970bfb9712aceef54dd2d7d11e5118a848037c26d6f89da7cc308705441",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133091",
+      "record_group_key": "unique_equipment_data|equipment_id=133091",
+      "field_path": "equipment_name",
+      "jp": "かばばん君",
+      "source_sha256": "2e0aa3f1920b0f16887652128e0b3f29f683a2db70d40d4932cbac8e7b05b17c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133091,
+        "unit_name_jp": "クルル",
+        "unit_name_en": "Kururu"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4ea581ef6cf3f225d18ffd4861128142b3b4fe2454f36ca4385bc6097aa3f798",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=133091",
+      "record_group_key": "unique_equipment_data|equipment_id=133091",
+      "field_path": "description",
+      "jp": "マスコット兼従業員として24時間\n休まず働く、遊園地の仲間たち。\n最近は別世界の人々との交流を通じ\n福利厚生の概念を学んでいるとか。",
+      "source_sha256": "ef831110cbf0ad11ac2b6e642f68744de13855bc780ebb7d3941d08acfb09d3a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 133091,
+        "equipment_name": "かばばん君",
+        "unit_name_jp": "クルル",
+        "unit_name_en": "Kururu"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

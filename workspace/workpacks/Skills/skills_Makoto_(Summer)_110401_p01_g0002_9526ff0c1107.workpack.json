@@ -1,0 +1,222 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Makoto_(Summer)_110401_p01_g0002_9526ff0c1107",
+  "generation_id": "g0002",
+  "binding_sha256": "9526ff0c110711099b57ff9c60de04f15105c27bb084a40869e3ed1f928e4c5a",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 110401,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T14:25:35Z",
+  "entries": [
+    {
+      "entry_id": "01bfddba998c990843968b95e02c06010a9d7ad7706144d351c52af64af66d1e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1104001",
+      "record_group_key": "skill_data|skill_id=1104001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与える。敵の数が１キャラの場合、代わりに物理特大ダメージを与え、物理防御力を大ダウンさせる。",
+      "source_sha256": "7ca8fb38be5f08538bf327f0faf75ae8b8655d4586b325a71cb6d36fef1c395e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1104001,
+        "name": "サマーウルフェンブリッツ",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（サマー）",
+        "unit_name_en": "Makoto (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Summer Wolven Blitz"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5559b4012b7e6b4e086a63b665236b9ab30e3cec09416bc7164bf561e330f2d6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1104002",
+      "record_group_key": "skill_data|skill_id=1104002",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。敵の数が１キャラの場合、さらに追加で物理小ダメージを与え、物理防御力を小ダウンさせる。",
+      "source_sha256": "c5adae49e0d8e4836c448631e6740d45a394b2eb5b09e4f77fad726a0c94940b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1104002,
+        "name": "アクアクロッシング",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（サマー）",
+        "unit_name_en": "Makoto (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Aqua Crossing"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a69c6c2d8dacd7e7309c00e4f5ef101933d8994e9434265053a6d782ded2b45",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1104003",
+      "record_group_key": "skill_data|skill_id=1104003",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を中アップする。敵の数が１キャラの場合、この効果はバトル終了まで継続する。",
+      "source_sha256": "5422946bd0878c9ebfe70e73873ec04909e31f3f9aa8ed368f75c3eb17617fa9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1104003,
+        "name": "ブルーハウリング",
+        "skill_type": 1,
+        "skill_cast_time": 0.765,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（サマー）",
+        "unit_name_en": "Makoto (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Blue Howling"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b796e82b91351277b0bc5e88adfe606fab150b2cab851ee4e8fdc66fb275e395",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1104012",
+      "record_group_key": "skill_data|skill_id=1104012",
+      "field_path": "name",
+      "jp": "アクアクロッシング+",
+      "source_sha256": "857d045188028504cf2a1dbaf0be6ab4b50f25f6eaeb03d7ace8b954f6a4ba45",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1104012,
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "unit_name_jp": "マコト（サマー）",
+        "unit_name_en": "Makoto (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "base_en": "Aqua Crossing"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d2f122f774e62a7786c518cab93f88a88da52f515cb365301f03152a6319d0cb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1104012",
+      "record_group_key": "skill_data|skill_id=1104012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理中ダメージを与える。敵の数が１キャラの場合、さらに追加で物理中ダメージを与え、物理防御力を小ダウンさせ、自分の物理攻撃力を小アップする。",
+      "source_sha256": "510627361466fb94893dea743d17533af085c117c603dc481f7f76ef1b400dce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1104012,
+        "name": "アクアクロッシング+",
+        "skill_type": 0,
+        "skill_cast_time": 0.465,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（サマー）",
+        "unit_name_en": "Makoto (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f554d9912e48148ebed8f940b826a1334594bd492ab43091072a2021aa9f5ae4",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1104013",
+      "record_group_key": "skill_data|skill_id=1104013",
+      "field_path": "name",
+      "jp": "ブルーハウリング+",
+      "source_sha256": "0d6ba9c4d9da86dc7e41f8cefa5510971c390c60cdbad617feeaa08d839e1986",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1104013,
+        "skill_type": 1,
+        "skill_cast_time": 0.765,
+        "unit_name_jp": "マコト（サマー）",
+        "unit_name_en": "Makoto (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Blue Howling"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a52d66a548d0fd4a7be62ae7c33d10bf5e844094ae39d95ddc1a8f8a5015bdb9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1104013",
+      "record_group_key": "skill_data|skill_id=1104013",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を特大アップ、物理クリティカルダメージを小アップ、ＴＰを中回復する。敵の数が１キャラの場合、この物理攻撃力アップと物理クリティカルダメージアップはバトル終了まで継続する。",
+      "source_sha256": "a33ac102fb6a166776778d9ea53f5b4ff5c9aa6cae239e3821118c9d8f89b908",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1104013,
+        "name": "ブルーハウリング+",
+        "skill_type": 1,
+        "skill_cast_time": 0.765,
+        "skill_area_width": 0,
+        "unit_name_jp": "マコト（サマー）",
+        "unit_name_en": "Makoto (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

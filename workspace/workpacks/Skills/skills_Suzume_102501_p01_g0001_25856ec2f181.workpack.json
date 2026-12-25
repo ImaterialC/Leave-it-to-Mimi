@@ -1,0 +1,251 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Suzume_102501_p01_g0001_25856ec2f181",
+  "generation_id": "g0001",
+  "binding_sha256": "25856ec2f1812d27f79e614fd6d5e5897874e1f670ddf302f0934229eb1c123b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 102501,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "43e96c9d104a7bee411001194bd0ac0a1c2173c55b7c64cf7953f6995c553d74",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1025001",
+      "record_group_key": "skill_data|skill_id=1025001",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法中ダメージを与え、物理防御力を小～中ダウンさせる。",
+      "source_sha256": "5502faf5ff9d390820e8b6739c656e714d933eae269abbbf7dbe16ed0453eb47",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1025001,
+        "name": "ウィンドストリーム",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ",
+        "unit_name_en": "Suzume",
+        "skill_slots": [
+          "union_burst"
+        ],
+        "sibling_en": {
+          "name": "Whirlwind"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "51ddd65f03abc557565f9c9b7d8daf8e1b96285623b8bcc2eb4cf0069ce98cc5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1025002",
+      "record_group_key": "skill_data|skill_id=1025002",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法小ダメージを与える。",
+      "source_sha256": "7445ec4c6facd5a1fcd49cb49ef4b5dde29554f727f2f9321f6e0539c40bcc09",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1025002,
+        "name": "ウィンドブラスト",
+        "skill_type": 1,
+        "skill_cast_time": 1.6,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ",
+        "unit_name_en": "Suzume",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "name": "Wind Blast"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ee625b5dfcf223b05508609579f955b434b8e6420cbb6a8cefec51ae86d3a75a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1025003",
+      "record_group_key": "skill_data|skill_id=1025003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のＨＰを小回復、物理攻撃力を小アップさせる。",
+      "source_sha256": "6ef6d855173db8646c42e0f52328ed4c5214ff6f23771aa49a4658e7d4737393",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1025003,
+        "name": "メイドエール",
+        "skill_type": 1,
+        "skill_cast_time": 1.46,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ",
+        "unit_name_en": "Suzume",
+        "skill_slots": [
+          "main_skill_2"
+        ],
+        "sibling_en": {
+          "name": "Maid's Comfort"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4039f66da1944d7790d26186b29f7db41f74900a35d7d3621e4ebfe50f956d35",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1025011",
+      "record_group_key": "skill_data|skill_id=1025011",
+      "field_path": "name",
+      "jp": "スウィープサイクロン",
+      "source_sha256": "8c87729004790665b490418b7417682be6209afb0ee75e0461417bb78fadbabb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1025011,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "スズメ",
+        "unit_name_en": "Suzume",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe89f78f259b6c7dab29a0f0401634584bd5525e76d1e5c1e4bc217d629eec2f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1025011",
+      "record_group_key": "skill_data|skill_id=1025011",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法大ダメージを与え、物理・魔法防御力を大ダウンさせる。",
+      "source_sha256": "2dadcc413289aa5dbd39bcbf8853d746d8393e88c8f0d5bf671c2a265ebea095",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1025011,
+        "name": "スウィープサイクロン",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ",
+        "unit_name_en": "Suzume",
+        "skill_slots": [
+          "union_burst_evolution"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6258643b83cfea93b5e1ea0e9b82ed5d8951b87138f61cb406fab0736b3a085a",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1025012",
+      "record_group_key": "skill_data|skill_id=1025012",
+      "field_path": "description",
+      "jp": "前方範囲内の敵に魔法中ダメージを与え、物理・魔法防御力を小ダウンさせる。",
+      "source_sha256": "5337b75f22c30d75bd4f3d7ca5733ec62a0745184d1ceb997f235799b41e9c4e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1025012,
+        "name": "ウィンドブラスト+",
+        "skill_type": 1,
+        "skill_cast_time": 1.6,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ",
+        "unit_name_en": "Suzume",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "name": "Wind Blast+"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d8f9ead4d12a4acc54fe42b1af3f44aadcf0103e23843c7d3943ea38c9bf1744",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1025013",
+      "record_group_key": "skill_data|skill_id=1025013",
+      "field_path": "name",
+      "jp": "メイドエール+",
+      "source_sha256": "dbb1adfc2e8255dce6867ffaf867bc7be437f46258d9b443c19c04787491d878",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1025013,
+        "skill_type": 1,
+        "skill_cast_time": 1.46,
+        "unit_name_jp": "スズメ",
+        "unit_name_en": "Suzume",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ],
+        "base_en": "Maid's Comfort"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "21b0b09e7a330c5586593414ff2d6072ab6ce71adc6bc22b0063c02c574a7e85",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1025013",
+      "record_group_key": "skill_data|skill_id=1025013",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方のＨＰを小回復、物理攻撃力と物理クリティカルを特大アップさせる。自分に【ティーポット】を付与し、魔法攻撃力を特大アップ、ＴＰを大回復する。【ティーポット】付与中、スウィープサイクロンとウィンドブラスト+で与えるダメージと物理・魔法防御力のダウン量が増加する。",
+      "source_sha256": "a30165c8155af9866043e789afa604b0fc5a1404be356984acd23b1d3e8010ac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1025013,
+        "name": "メイドエール+",
+        "skill_type": 1,
+        "skill_cast_time": 1.46,
+        "skill_area_width": 0,
+        "unit_name_jp": "スズメ",
+        "unit_name_en": "Suzume",
+        "skill_slots": [
+          "main_skill_evolution_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Hatsune&Shiori_180701_p01_g0003_f52c3e063a3b",
+  "generation_id": "g0003",
+  "binding_sha256": "f52c3e063a3b23fb34d6a0deab74454f6fb2cb60d36fa805d4b775664e509817",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 180701,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "09a8b569e62604c8bb96a87cffbfc76d41328b51dd6266757ad343ad989d6120",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1807001",
+      "record_group_key": "skill_data|skill_id=1807001",
+      "field_path": "name",
+      "jp": "マイディアスター",
+      "source_sha256": "9297775ca7f4ffe8cb5c111ab03915a1bf71a477f9850999061a721ee4c53bdc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1807001,
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ハツネ＆シオリ",
+        "unit_name_en": "Hatsune&Shiori",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be9380c6bb92a05cfbe241fe12665f99ad0859a8c5d4808fc4ca9250ec065f82",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1807001",
+      "record_group_key": "skill_data|skill_id=1807001",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力を大アップし、前方の敵に物理大ダメージを与える。",
+      "source_sha256": "1f073a433d042a1a5faef410e7f71ed8dd54c912dec9c92648b554666526cfc5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1807001,
+        "name": "マイディアスター",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ＆シオリ",
+        "unit_name_en": "Hatsune&Shiori",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d87e065ccd7de4feef0331bd81e9cee863a0172a184ab24c9905954dc22c2458",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1807002",
+      "record_group_key": "skill_data|skill_id=1807002",
+      "field_path": "name",
+      "jp": "スターライトシュート",
+      "source_sha256": "05fc2d75103feba8ce73a695306d3271e8dae26e1734aa8ff86f9881ef386844",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1807002,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ハツネ＆シオリ",
+        "unit_name_en": "Hatsune&Shiori",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0d44470c78be8d8a8991aa878bac72e7b8c0ad62e8f9fe7975231a013160d31",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1807002",
+      "record_group_key": "skill_data|skill_id=1807002",
+      "field_path": "description",
+      "jp": "前方の敵に物理中ダメージを与え、自分のＴＰを中回復する。範囲内の敵の数に応じて、効果量が増加する。",
+      "source_sha256": "22926d8fb7a4ead0938ae85cbe86ae1db20e4e490fa980d4caecce3a3bd09fad",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1807002,
+        "name": "スターライトシュート",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ＆シオリ",
+        "unit_name_en": "Hatsune&Shiori",
+        "skill_slots": [
+          "main_skill_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a85f7a9e020ad0a1db676840abc24a8cb47df8d35f81097b9698036d2ad33f09",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1807003",
+      "record_group_key": "skill_data|skill_id=1807003",
+      "field_path": "name",
+      "jp": "シスターズリンク",
+      "source_sha256": "4988e20025b11a5ef7ca66648958c2bc2ae1988035ab8e38be2d3c7260aaafac",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1807003,
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ハツネ＆シオリ",
+        "unit_name_en": "Hatsune&Shiori",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d05425b62a8309b270f8fe2c14822d61af838b173d61f4c03b7b66290b025d12",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1807003",
+      "record_group_key": "skill_data|skill_id=1807003",
+      "field_path": "description",
+      "jp": "自分を中心とした範囲内の味方の物理攻撃力と物理クリティカルと物理クリティカルダメージを小アップさせる。自分の物理攻撃力に応じて、効果量が最大４倍まで増加する。",
+      "source_sha256": "a8dc8ddc68aace5d1e1c95521fffc0d42f2c00432c8cd89a1697532d1a64fed2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1807003,
+        "name": "シスターズリンク",
+        "skill_type": 1,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ＆シオリ",
+        "unit_name_en": "Hatsune&Shiori",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6e069dab948da28b16fee7faa69ed94590a45a12fbb5262a2b6b36a511386a0b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1807012",
+      "record_group_key": "skill_data|skill_id=1807012",
+      "field_path": "name",
+      "jp": "スターライトシュート+",
+      "source_sha256": "24f5827b4cbf5775b8047363acc6c4b07479f54029d7db0b2f4d018990b3cd5f",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1807012,
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "unit_name_jp": "ハツネ＆シオリ",
+        "unit_name_en": "Hatsune&Shiori",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76e1db8c58dd23901db008a0722b2ebb9c6ca9d1c4bb93ac42e9825ed11d1ac3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1807012",
+      "record_group_key": "skill_data|skill_id=1807012",
+      "field_path": "description",
+      "jp": "前方の敵に物理中ダメージと物理小ダメージを与え、自分のＴＰを中回復する。範囲内の敵の数に応じて、効果量が増加する。",
+      "source_sha256": "ec24a7b932f6ecd5c314b31b93e9894dabf47feb9fbf24553c1d2cdf9892f6e6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1807012,
+        "name": "スターライトシュート+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ＆シオリ",
+        "unit_name_en": "Hatsune&Shiori",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1083e23e37cb6d4aa2b7f9feb163025e091bcd543b47fa74e9abc8fb88060ba9",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1807212",
+      "record_group_key": "skill_data|skill_id=1807212",
+      "field_path": "description",
+      "jp": "前方の敵に物理中ダメージを２回与え、自分のＴＰを中回復する。範囲内の敵の数に応じて、効果量が増加する。",
+      "source_sha256": "51700611c5447f870af79b2d489c4abda6d5942719c37f0a16ca7b638ba96f2f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1807212,
+        "name": "スターライトシュート+",
+        "skill_type": 0,
+        "skill_cast_time": 0.59,
+        "skill_area_width": 0,
+        "unit_name_jp": "ハツネ＆シオリ",
+        "unit_name_en": "Hatsune&Shiori"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c269c2aa662b146eabd689a6e03ea159289777385e42c75e749752e504900496",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1807501",
+      "record_group_key": "skill_data|skill_id=1807501",
+      "field_path": "name",
+      "jp": "全開☆絆パワー",
+      "source_sha256": "ba8b86ae0d72681ec4ce2060b57670e42cac36a348951d7ac924da1f74e1c2d5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1807501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ハツネ＆シオリ",
+        "unit_name_en": "Hatsune&Shiori",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c89ef00b18d31583e9d55e9458e9dc500a743296d6cb272ead650e2961ed1ded",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1807511",
+      "record_group_key": "skill_data|skill_id=1807511",
+      "field_path": "name",
+      "jp": "全開☆絆パワー+",
+      "source_sha256": "c2e7adad13901b72aab3267bcad27b820ae2d9132d5b1e5bb3eb8e311df49553",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1807511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "ハツネ＆シオリ",
+        "unit_name_en": "Hatsune&Shiori",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

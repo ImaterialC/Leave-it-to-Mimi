@@ -1,0 +1,766 @@
+{
+  "schema_version": 4,
+  "workpack_id": "equipment_Equipment_p11_g0003_4ebc1b7fccc6",
+  "generation_id": "g0003",
+  "binding_sha256": "4ebc1b7fccc6f7d6e2a422d5c3a5d700f176a97fa6e61d6c5129d85b87805f00",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Equipment",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "72ef3887353f4ff2b53660fb5c399ca65070451d69a180e02a62ad29dcd8f930",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109432",
+      "record_group_key": "equipment_data|109432",
+      "field_path": "equipment_name",
+      "jp": "ウォーターラインランナー",
+      "source_sha256": "ea52d7101b733902c8ac889faf3987b4c7f7cb941821f7b5767eb89f957e3e51",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109432
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "43b017e8e779bef30f6f5351b2e0bb6d225a1d283f914721fef45bbb5cc5fb29",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109432",
+      "record_group_key": "equipment_data|109432",
+      "field_path": "description",
+      "jp": "未知の大陸を目指す調査船団で支給\nされている甲板用の靴。装備者に\n揺れや濡れをものともしない、平地\n以上の安定性を与えてくれる。",
+      "source_sha256": "6d4e8d3af5ce22b7b01e133fe21f7a617575ff78466c5d9d47f1b0886fc3fa61",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109432,
+        "equipment_name": "ウォーターラインランナー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "71208dac6cfa5dc1917d65c15b35444cd3d6c9fd8e5382cd0de741c85092044a",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109434",
+      "record_group_key": "equipment_data|109434",
+      "field_path": "equipment_name",
+      "jp": "ヒールオブプリンシパリティ",
+      "source_sha256": "b2ef6fb59ce2570fd873cec5d0ca649bf5ec7797597a00f64f9146e7bbd1ebef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109434
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "26dead989acfa568c225cf979d3893bfc61d7aae6b63823df9796d49bcc3d72d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109434",
+      "record_group_key": "equipment_data|109434",
+      "field_path": "description",
+      "jp": "天界より遣わされた戦士たちが身に\nまとっていた靴。神々の祝福が付与\nされており、装備者は自らの重さ\nを感じずに飛ぶように舞い踊る。",
+      "source_sha256": "e3e39651395524272cd2980ae99675fa91bf74d260adfaa79fd13ea0ac8ac97f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109434,
+        "equipment_name": "ヒールオブプリンシパリティ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "954358b5b9c7cef3efc515e2ec81921e3a096dc62e929e53aa3e70e8e468d902",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109461",
+      "record_group_key": "equipment_data|109461",
+      "field_path": "equipment_name",
+      "jp": "タッサ・タロン",
+      "source_sha256": "2fb660c5be4596f7b2b8fbe8a6dfa491ccb7b272b917cb881062115d80f25190",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109461
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8cbf99186344f4b48a369ba885574a5925c4dbe3e9192c7c04c192809ab493cd",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109461",
+      "record_group_key": "equipment_data|109461",
+      "field_path": "description",
+      "jp": "伝説と謳われた調理師旅団の制式\n魔法靴。匂い立つ紅茶の香りが精神\nを落ち着かせ何時いかなる場所でも\n安定した魔力供給を可能とする。",
+      "source_sha256": "07037b3f389892def693b8d86098f7930751170891a0a4762868f7143b7cc6bf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109461,
+        "equipment_name": "タッサ・タロン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a930607314018661a72a674ff856adf429c24df0940f0ae40f238bf6f53ee638",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109463",
+      "record_group_key": "equipment_data|109463",
+      "field_path": "equipment_name",
+      "jp": "鳴降遊靴アキヨナガ",
+      "source_sha256": "836889c3566e8da80e5efb11463b7df21f77493496872c1a0559663960d7f466",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109463
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "efcf7fcc46c4df353883e9d64696b78cb00188319a1ea7af80827610172c3a19",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109463",
+      "record_group_key": "equipment_data|109463",
+      "field_path": "description",
+      "jp": "ランドソルの文化に触れたトーゴク\nの職人が作成した履物。ヒール内に\n紅葉に似た魔術紋様が描かれており\n美観と魔力双方を高く底上げする。",
+      "source_sha256": "f92efaedbb9f6c444dde0d5d39dab69b90bc7413c75f0a47abc4510003f76d35",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109463,
+        "equipment_name": "鳴降遊靴アキヨナガ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fdea9e688bcb70764058f2ac88935130041ad38a9f184128cfc9a7df5076cf6c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109493",
+      "record_group_key": "equipment_data|109493",
+      "field_path": "equipment_name",
+      "jp": "秋天紅兜アキシグレ",
+      "source_sha256": "7a802da846bacacbc34c79d6c3b1f23358fc3fed2f1e71523c2dd5ccd18b6421",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109493
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "051b66872f8943e8528e051580312785bda635d7ac7f844135cdd8eff10d53ff",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109493",
+      "record_group_key": "equipment_data|109493",
+      "field_path": "description",
+      "jp": "ランドソルの文化に触れたトーゴク\nの職人が作成した笠。竹笠に大兜の\n意匠と性能を組み込んだ意欲作。\n紅葉も魔物も気軽に狩れると人気。",
+      "source_sha256": "3f44ff8b7537429b5cd5724836e0cdce4def350f5da2a038df3f6484d4236cfa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109493,
+        "equipment_name": "秋天紅兜アキシグレ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bea048bff148ea90d349086a6953996093751d3631465a9656f473e4241b73bd",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109494",
+      "record_group_key": "equipment_data|109494",
+      "field_path": "equipment_name",
+      "jp": "ティアラオブソロネ",
+      "source_sha256": "dd96fbd70243d0e06e654d12b838121b111169ba87e968ba48f8c84b77c24c42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109494
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "894cbc8c444851db75920bff4d586ba4a555320dcfa3068ef2be2ba594440361",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109494",
+      "record_group_key": "equipment_data|109494",
+      "field_path": "description",
+      "jp": "天界より遣わされた戦士たちが身に\nまとっていた額冠。羽に込められた\n上級天使の加護が装備者を一時的に\n半霊的存在と化し、厄災から護る。",
+      "source_sha256": "e0b802d028ee0cabd0e36da49866f99081fed510be8d6e0f1ad38c8e8df90a5e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109494,
+        "equipment_name": "ティアラオブソロネ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4fa06bd4eaf85bf09a6787b4f5e053f85bc5620da9e4b78e971da8e6e04de37c",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109522",
+      "record_group_key": "equipment_data|109522",
+      "field_path": "equipment_name",
+      "jp": "ホライゾンウォッチャー",
+      "source_sha256": "7a30664033c3d1e4b840063a3c30216b335568a86c16c86b53dd378e67d72759",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109522
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fe096567b7068180d3c87e4bb2a4d4766227429e7934cd694a04d837cbfc9762",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109522",
+      "record_group_key": "equipment_data|109522",
+      "field_path": "description",
+      "jp": "未知の大陸を目指す調査船団の目で\nある見張り番の帽子。装備するだけ\nで感覚が研ぎ澄まされ危険の兆候や\n敵の隙も逃すことなく捉えられる。",
+      "source_sha256": "92b805d0a53adf8876d3b27f8cd0ed46abf6975a22220ef15e666710a3dc1c52",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109522,
+        "equipment_name": "ホライゾンウォッチャー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7946b4509d67d80a859c38cfa5de5e7fe8e62ecd927156fad16e31c4f34b1ebb",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109524",
+      "record_group_key": "equipment_data|109524",
+      "field_path": "equipment_name",
+      "jp": "ハットオブケルビム",
+      "source_sha256": "4dd467a69fd81d80bfc94548afc2e19e89679497ade751400bdb6ba78c99360e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109524
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "276fb91779520fa1961da462c49d731c2bfb9295b51be3d337a14445cd21ec72",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109524",
+      "record_group_key": "equipment_data|109524",
+      "field_path": "description",
+      "jp": "天界より遣わされた戦士たちが身に\nまとっていた魔導帽。地上と異なる\n魔法体系での強化付与によりまさに\n異次元の魔力上昇が体感できる。",
+      "source_sha256": "4c6b24d83ca1bbdaf3076358ad5fc24d310d3642c448bc6fcdcf72d5f8f3e4cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109524,
+        "equipment_name": "ハットオブケルビム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "79a12d6e019f97020d52127701e9a066eb4d02962f77123e5add35324153c19f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109551",
+      "record_group_key": "equipment_data|109551",
+      "field_path": "equipment_name",
+      "jp": "双角魔の首飾り",
+      "source_sha256": "9f12124e2c20ca3db074939364734f8a5d56b91337525d2c0c998728623cd49b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109551
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d50fac90055c4d56d9c3cfa29098360414125537683e74f222b418d80fd9bf91",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109551",
+      "record_group_key": "equipment_data|109551",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n角の首飾り。得体の知れぬ豪角を\n自らの喉元に突きつける蛮勇を持つ\n者のみが破壊の力を得られる。",
+      "source_sha256": "7286895adef5f3ab1e25b3b718d13cad941d714acf867d3495f8f969db2fc417",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109551,
+        "equipment_name": "双角魔の首飾り"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48db24b44174db826abe20df7e050280d4b4b2706bdda8c2c2e840d2faf74112",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109552",
+      "record_group_key": "equipment_data|109552",
+      "field_path": "equipment_name",
+      "jp": "紅色花飾菓子切包丁",
+      "source_sha256": "1f859aecb06ec8819e44ebd239acc8c5e165697de45da7e28630dabab8f7f854",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109552
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7780a0c512729f52b969a99ab3b94eade19253841e251dc62023df92006ff2c9",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109552",
+      "record_group_key": "equipment_data|109552",
+      "field_path": "description",
+      "jp": "伝説と謳われた調理師旅団内で流行\nした菓子切の髪飾り。他の装備を\n失う極限状況であっても最後の武器\nとなり装備者を奮い立たせる。",
+      "source_sha256": "9c86501fdcc2f700028dfe472063025b598bf5f3c0b0cc49ad083a54447834a4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109552,
+        "equipment_name": "紅色花飾菓子切包丁"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7bd27a7a2849bbb78a18aa68ceab062c7cc8569083e7a9448a9e3b7ef3691d27",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109553",
+      "record_group_key": "equipment_data|109553",
+      "field_path": "equipment_name",
+      "jp": "紅海のホイールブローチ",
+      "source_sha256": "43f0f0e881856f4a4c10af1abdd7c40959bb4af34d7f6fab23bf207de86f7e80",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109553
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a9c74cd1458affb1cb31fd9882428270c96e076902e9372f06f2653846272113",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109553",
+      "record_group_key": "equipment_data|109553",
+      "field_path": "description",
+      "jp": "未知の大陸を目指す調査船団の特別\nな功労者に与えられるブローチ。\n胸元で紅色に輝く栄誉を得た者は\n船上で八臂のごとき活躍を見せた。",
+      "source_sha256": "3b1ebcd0528bc6c4670296f761116a3ae26150a224b336414c58defbfe2ba686",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109553,
+        "equipment_name": "紅海のホイールブローチ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9a6cb36aed2fc6c6b0fde1d6472fb58aad91dad795c8b037b4a4fba528557321",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109554",
+      "record_group_key": "equipment_data|109554",
+      "field_path": "equipment_name",
+      "jp": "紅葉扇コチョウモミジ",
+      "source_sha256": "fced14180a9ad6d24e7c0a1adf5045fef9066fcc1c6a23ebc46ddc1eb5b51ba8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109554
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e1b97a050fb1caf3bcb215e724bc66d8942e794cbd51a9a767a4e9b900488bf",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109554",
+      "record_group_key": "equipment_data|109554",
+      "field_path": "description",
+      "jp": "ランドソルの文化に触れたトーゴク\nの職人が作成した扇子。懐より取り\n出し扇ぐことで紅に染まる秋の風が\n吹き、落葉は胡蝶の如く舞い踊る。",
+      "source_sha256": "5c43f8c2c0114c907f9a421f09a1ab1e3256013bd7af6ee325e3841ff7d26d73",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109554,
+        "equipment_name": "紅葉扇コチョウモミジ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d58392f069b4b7eaf96a7ea0f7c0a2c29021ea2e9238d6fdd24530b38606ff4d",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109581",
+      "record_group_key": "equipment_data|109581",
+      "field_path": "equipment_name",
+      "jp": "ディアブロメンブランス",
+      "source_sha256": "15e35d68a3442f8bb1fed9f1f4def0784afa9cae7403734c7b389e4bbfc10a1b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109581
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e7e27ea61d5279abe3320ceb705586356f2add659249d8aaebbfe343b8e49bc",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109581",
+      "record_group_key": "equipment_data|109581",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n翼の首飾り。第二の皮膚の如く密着\nし装備者の首を護るが、使いすぎる\nと癒着し取り外し不可能となる。",
+      "source_sha256": "3b8725019987b2fc2ed38b93b25d1b6cb2850919058f634ff6fd11dd6a767119",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109581,
+        "equipment_name": "ディアブロメンブランス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25efff1b25ed28fb74fdb929fe3a904099a080825f871a6ac4b79497cb464b50",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109582",
+      "record_group_key": "equipment_data|109582",
+      "field_path": "equipment_name",
+      "jp": "翡翠花飾箸",
+      "source_sha256": "d15818a83f4048e196caeffd3d7f4e6284cb883ef37ca6c73c4c15af156f15cc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109582
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc06ec75db68ad343b280471f826a6b4c946b528f94d18a20234ee3d5405a8a7",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109582",
+      "record_group_key": "equipment_data|109582",
+      "field_path": "description",
+      "jp": "伝説と謳われた調理師旅団内で常用\nされた箸の髪飾り。あらゆる料理に\n対応可能という安心感が装備者の\n生存能力を大幅に底上げする。",
+      "source_sha256": "deff2058adc6fab677eb21de7629af51f4eece1bf223f8268fa9743c643bb244",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109582,
+        "equipment_name": "翡翠花飾箸"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d25f72bbe3af612f3ac9b0fcd68684d58e3b99df53532d7c067336578ba0ef5",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109583",
+      "record_group_key": "equipment_data|109583",
+      "field_path": "equipment_name",
+      "jp": "碧海のアンカーブローチ",
+      "source_sha256": "b7d34237ec2cd72a2f2961e8f24ac5fd1861586d987cb0367162f234a320feb1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109583
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dbba2276fd3fceae184363bfd5a30d138650fc7345d09bc11489b3a61600d187",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109583",
+      "record_group_key": "equipment_data|109583",
+      "field_path": "description",
+      "jp": "未知の大陸を目指す調査船団の特別\nな功労者に与えられるブローチ。\n貝のごとき沈思と忍耐を誇る勇者は\n船団を守る盾と呼ばれ称えられた。",
+      "source_sha256": "089de91f5f6468385c0f04783a4977f2fcba5c85fe86b315df15c5dd468d4797",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109583,
+        "equipment_name": "碧海のアンカーブローチ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7c25fee04754211e4616ea06170a4d6f257faa6f02b2266e572fc69879066f1f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109584",
+      "record_group_key": "equipment_data|109584",
+      "field_path": "equipment_name",
+      "jp": "翠風扇カノコイチョウ",
+      "source_sha256": "c756e3a5490de86c74ff0358a9b9ba9d2ad4e2194cb12a1200e40343529a81b8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109584
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b883d249525a5823e3d3add0181799aac1b15fb584aff4cf7d270b78bb880f6",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109584",
+      "record_group_key": "equipment_data|109584",
+      "field_path": "description",
+      "jp": "ランドソルの文化に触れたトーゴク\nの職人が作成した扇。銀杏を食む鹿\nは緑黄に染まる秋山の恵みを表し、\n扇ぎ出る爽風は生命力をもたらす。",
+      "source_sha256": "65832d56d8347d78e2116f823ac1f224dd76b4a6c858698efe3d3b32d7e8a330",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109584,
+        "equipment_name": "翠風扇カノコイチョウ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b6f37a5292279ae176974242c548f7de80fdaf257087eb7120bdea3647ee18f4",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109611",
+      "record_group_key": "equipment_data|109611",
+      "field_path": "equipment_name",
+      "jp": "デモニックテールタイ",
+      "source_sha256": "0c1175daaf2114e044166dc20d79e29f9f542b3077893617a47248dd4428dad8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109611
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "735e4235c47fe37c1582d69caef8f9ee4da082419bbcae40efeb625232b6112f",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109611",
+      "record_group_key": "equipment_data|109611",
+      "field_path": "description",
+      "jp": "魔界と呼ばれる別世界から漂着した\n尻尾の首飾り。蠢く尻尾が装備者の\n声帯に干渉し魔法威力を増加させる\nがその影響は詠唱時以外にも及ぶ。",
+      "source_sha256": "3d32fb21f86439a69280b7564e05af888a304087dfec2744d537ede07afd23fb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109611,
+        "equipment_name": "デモニックテールタイ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57d8fa03913611416764af7ec182d1f983f50dfc037bf32d88c7db1adf3eb720",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109612",
+      "record_group_key": "equipment_data|109612",
+      "field_path": "equipment_name",
+      "jp": "サファイアフォークヘアピン",
+      "source_sha256": "6532069d6ed9b00a4e5d8d3f1c217c9fdfa93be60f64afe0a34a96b8f320305f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109612
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76e72e12e39c26905378ccddfe4912d989586955be08929a91e3d2705895e463",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109612",
+      "record_group_key": "equipment_data|109612",
+      "field_path": "description",
+      "jp": "伝説と謳われた調理師旅団内で愛用\nされた菓子楊枝の髪飾り。東方菓子\nの繊細な甘みと香りを常に感じる\nことで、魔力が研ぎ澄まされる。",
+      "source_sha256": "fcc2b41b3bf43ec117a4066e1f411ba07885cf3a6082be8908e752c4816dcb10",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109612,
+        "equipment_name": "サファイアフォークヘアピン"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a768bf1b1a397a2ee5d4dbd3f44e18332a4fa9051c664a0eb514ec875ad3ba5a",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109613",
+      "record_group_key": "equipment_data|109613",
+      "field_path": "equipment_name",
+      "jp": "蒼海のフローターブローチ",
+      "source_sha256": "3153fd1f96a0623a2e57167a054ccfb087b3c711a4d045af5865b1d05c800ca2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109613
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9bc096fa6403a8cdf499d2efe95b6e5ec336c1488ff4589e4ee9f9626f5264c2",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109613",
+      "record_group_key": "equipment_data|109613",
+      "field_path": "description",
+      "jp": "未知の大陸を目指す調査船団の特別\nな功労者に与えられるブローチ。\nこの栄誉を得た者は蒼海を飛び交う\n海鳥のように自在に魔力を操る。",
+      "source_sha256": "8507df25b3b8b46d413d245feec9b223ebd1c344214b26eb68dac1e2dca94a69",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109613,
+        "equipment_name": "蒼海のフローターブローチ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "535c4c81323cb101805953dd94ce9ac37280a21a85c93a7f324bb90dea94e9f1",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109614",
+      "record_group_key": "equipment_data|109614",
+      "field_path": "equipment_name",
+      "jp": "碧夜扇イノコカエデ",
+      "source_sha256": "ae451c05e27a69bf5b1af762cf08a42c0e4cea1597d284f8d893eb57c47067cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109614
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "22d30767e28b054efa380f0d3681d4820f832640ae1db02f2b79c47470fe2b79",
+      "source_table": "equipment_data",
+      "record_key": "equipment_id=109614",
+      "record_group_key": "equipment_data|109614",
+      "field_path": "description",
+      "jp": "ランドソルの文化に触れたトーゴク\nの職人が作成した団扇。秋の夜長の\n静謐な空気に研ぎ澄まされた魔力が\n一転、猛猪の突進の如く敵を襲う。",
+      "source_sha256": "228d5106f93c3efe2acaca9ed9861cc85480db873bbc19ee32d4502833b0a5e4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 109614,
+        "equipment_name": "碧夜扇イノコカエデ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

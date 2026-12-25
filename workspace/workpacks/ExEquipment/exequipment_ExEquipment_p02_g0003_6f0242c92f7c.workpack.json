@@ -1,0 +1,951 @@
+{
+  "schema_version": 4,
+  "workpack_id": "exequipment_ExEquipment_p02_g0003_6f0242c92f7c",
+  "generation_id": "g0003",
+  "binding_sha256": "6f0242c92f7c33a038936e3919b5947a55d7a83a55eb7805be1b943b1157cd14",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "ExEquipment",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "23d2605992e626e4839872af82eb508ce561255b60d4096255d7dda5cc73cc77",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102101",
+      "record_group_key": "ex_equipment_data|4102101",
+      "field_path": "name",
+      "jp": "ストーンソード",
+      "source_sha256": "5fca12a91c6cccf1eb6caa57ba2df3df5ccdb4688b1afbc70a0bc2c848c95bcf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e4787348ae9ac44ba6a1f7c1fc7cba47c6b0f112d1c45357be99d19f8ca10914",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102101",
+      "record_group_key": "ex_equipment_data|4102101",
+      "field_path": "description",
+      "jp": "一般的な石材で制作された大剣。切\nれ味が鈍くほぼ鈍器に近いが、手入\nれが簡単で荒くれ者に好まれる。",
+      "source_sha256": "5704ba6de8b4f910b701d70ffb53dc3a6cfb69d84bce1f22046d93b2ff8d1c72",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102101,
+        "name": "ストーンソード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c24c86ec874bdc41c31550d4abeec05183f6a387d083759fb503764ec96238fc",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102201",
+      "record_group_key": "ex_equipment_data|4102201",
+      "field_path": "name",
+      "jp": "ソルジャーソード",
+      "source_sha256": "8a64eec4d146ed504de0ba4d0077a7642bdbae8e92dce42164276798356f1b0f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "329309cab16dd16bd7f0a02b622a2cbbf8c6f696cdd126ed054166eb30f9b5a9",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102201",
+      "record_group_key": "ex_equipment_data|4102201",
+      "field_path": "description",
+      "jp": "軍隊で採用されている両刃の大剣。\n安価で大量に揃えることができ、素\n直な性能で使い手を選ばない。",
+      "source_sha256": "a5f723e9e4eeb189b841ae1d7c2e0490171654d54b5e928da9c98fb5886c0088",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102201,
+        "name": "ソルジャーソード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89f5f4d63d0f7ad4ac8da326dc236e52260f743fa0e91eb30874de0ef8cf422c",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102202",
+      "record_group_key": "ex_equipment_data|4102202",
+      "field_path": "name",
+      "jp": "ヘビーブレード",
+      "source_sha256": "b4ddb5322d97b406a26d138f22c82ebc244790cc29522267a7b2cf7d20dc6dc3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ca2b298612d3b94afc8bb07c219c4e943492b4322acbf5795cc25b7dd1dd25c",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102202",
+      "record_group_key": "ex_equipment_data|4102202",
+      "field_path": "description",
+      "jp": "扱いやすく、あらゆる場面に対応で\nきる大剣。重さと切れ味が両立され\nており、鎧に有効であるため兵士か\nら人気が高い。",
+      "source_sha256": "687cd1c9bb99408182c2499603f190c630f8d6610bc53efbc7820b2be46012de",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102202,
+        "name": "ヘビーブレード"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1839d82e307ca91bfda8771bd10c94df84ac271cd6e323c1f542a22a8f4a6e41",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102203",
+      "record_group_key": "ex_equipment_data|4102203",
+      "field_path": "name",
+      "jp": "銀の儀礼剣",
+      "source_sha256": "e61176e2efd1a2bc9fae8353fece6a4e5643bda2d98af8da88d582917e57fcc1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c9cae45044f0d27af53b4ba7765045e955d52ccca1b184ef508cb7d205c3396c",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102203",
+      "record_group_key": "ex_equipment_data|4102203",
+      "field_path": "description",
+      "jp": "式典の際に用いる銀製の直剣。実戦\n向けではないが、その厳かな雰囲気\nは携える者の気を引き締める。",
+      "source_sha256": "1ccf609427c3774cd03c70ad2e87751f403cadc2fc64e8ff88d5edf028f48461",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102203,
+        "name": "銀の儀礼剣"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8dacf449f442f6d5dbba37a42e5aecb4524a1fc72bb88bd372f20e30182af2f5",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102251",
+      "record_group_key": "ex_equipment_data|4102251",
+      "field_path": "name",
+      "jp": "【クラン】ウィルオブホプライト",
+      "source_sha256": "a4aece86f1704ac11b48417a963ffdeee103edb15883bde252469b0f17cb45e1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102251
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "074b5a0fbe1b3f67b378371e835c75a8d56818fac8a4f848548bc962d0cc1c7d",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102251",
+      "record_group_key": "ex_equipment_data|4102251",
+      "field_path": "description",
+      "jp": "虹色に輝く鉱石を、職人が丁寧に加\n工した大剣。強く他者を想うほど鉱\n石に力が宿り、斬撃の重みが増す性\n質を持つ。",
+      "source_sha256": "eb0a080d98c2c9d60802c54dfa14525d584993faed7e2b9baa08e5b29a9253fe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102251,
+        "name": "【クラン】ウィルオブホプライト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aed67c908d8d1a2c2ff04d53d62e5d2f3ac76654d46d152f9286e621a48da7bc",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102301",
+      "record_group_key": "ex_equipment_data|4102301",
+      "field_path": "name",
+      "jp": "アイスバウンド",
+      "source_sha256": "045a131c0d95add289a9635404fbe0f51cae642ff7c0eab7909128899d18e7ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4cf56ea9234aef247c87aebd3059a9f9381fa696f88be756072c9128ecf17eb5",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102301",
+      "record_group_key": "ex_equipment_data|4102301",
+      "field_path": "description",
+      "jp": "氷のように冷たい鋼材を用いた剣。\n寒冷地を守護する騎士が用いたとさ\nれ、氷点下で打ち合っても刃こぼれ\nひとつしないという。",
+      "source_sha256": "65a68b08d69d7de3492f30e4596e2e27ceb3ec058d460bddae237a4722b5a2cf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102301,
+        "name": "アイスバウンド"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4445a8d4305a9096a68013c3737629e637d8b6263b27444c9baf60d38a306927",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102302",
+      "record_group_key": "ex_equipment_data|4102302",
+      "field_path": "name",
+      "jp": "ドラゴンネイル",
+      "source_sha256": "5fce297e7bf252cf2bb51cf7b508f4f770659c0ec0d32f311397ffacfd60a3c7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d1e4238be3bfc0a6dbdcb662c6a27e790a44799970013776abbfafcf53304a9b",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102302",
+      "record_group_key": "ex_equipment_data|4102302",
+      "field_path": "description",
+      "jp": "竜を崇める傭兵団が使っていたとさ\nれる大剣。その刀身自体が黒い竜の\n爪先を模しているとされ、頑強な鎧\nでもたやすく切り裂いてしまう。",
+      "source_sha256": "1f430e05a5ac2d5df202c761ebf18ec12f1e45b525174cbe516d9dfe1ae3e858",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102302,
+        "name": "ドラゴンネイル"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2c7b8f8e79ae68fbee5cfcf91671e1efb7f74e0d5d2b1bb5bd03b475a44fb709",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102303",
+      "record_group_key": "ex_equipment_data|4102303",
+      "field_path": "name",
+      "jp": "カシコミノツルギ",
+      "source_sha256": "0d80f12ac2e1dd8b2652d577fe6640e2b3e8233b2f376c48f83d90b27137c2f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bbfe0886ad5c7a63e658d82598b0dbf9303e2d6e9b5b61d7614c2da7b2e2b819",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102303",
+      "record_group_key": "ex_equipment_data|4102303",
+      "field_path": "description",
+      "jp": "神霊への畏敬の念を込めて打たれた\n霊剣。怒り猛る神々を鎮めるための\n剣であり、使い手の霊感を大きく高\nめる効果があるという。",
+      "source_sha256": "f0bceffcb24bc405b7ccda0360dd6d48de8017369bbc6318fec8388cfafad64a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102303,
+        "name": "カシコミノツルギ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31a6ebdc0129c0ffa14101846c7500b65878e98c4b29633011b70b61d1ebb6d0",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102351",
+      "record_group_key": "ex_equipment_data|4102351",
+      "field_path": "name",
+      "jp": "【クラン】ブレイブオブホプライト",
+      "source_sha256": "a1f6c03bd51edc08d5f4ec61926fe5aa8457e2ec2fecfe0e7111dc9a93cac956",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102351
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ec798623cb0d231f347f03e2fd41d3ad76877a7c6273f0a99d7fed2e038ba92",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102351",
+      "record_group_key": "ex_equipment_data|4102351",
+      "field_path": "description",
+      "jp": "虹色に輝く鉱石を、一流の職人が心\n血を注いで加工した大剣。人々の絆\nの力を刀身にまとい、悪意ある者を\n一刀で斬り伏せる。",
+      "source_sha256": "57cfeaaf53c65606ea2f1d44c529d3c400049fede7647aa9d17e9c7b7c4be420",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102351,
+        "name": "【クラン】ブレイブオブホプライト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a78a6e904a3e00eeadfbb38d181a414418779c8c6bbfe5c59ef6f8f45a1aaa80",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102401",
+      "record_group_key": "ex_equipment_data|4102401",
+      "field_path": "name",
+      "jp": "暗夜剣アルプトラオム",
+      "source_sha256": "b7c47245b17c405ea9d7a95a926688ae27a1d5d868e17abcfac0168ec0b2b196",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "106c3022fec65bebfa7f4534773517060be352e3c4103d7acadd0ae9fc5ab0e3",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102401",
+      "record_group_key": "ex_equipment_data|4102401",
+      "field_path": "description",
+      "jp": "ただ一人で戦を勝利に導いた、ある\n戦士の大剣。一振りで数百人は薙ぎ\n払えたとされ、敵対国が次の夜明け\nを迎えることはなかったという。",
+      "source_sha256": "378bc5ad2ced266b4f9115a9c2a326456c0ffd7ee3c0e365bcea5ea061d41148",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102401,
+        "name": "暗夜剣アルプトラオム"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ec8a8aa5916c7d52189bc4abc5670e6ec98756b0d3f79f03f5fff363490bee0d",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102402",
+      "record_group_key": "ex_equipment_data|4102402",
+      "field_path": "name",
+      "jp": "量産型フブキちゃんレンチ",
+      "source_sha256": "0e7dba48831dc4dcb4168ff267861bc05c900c6fa51e99e751be4b579ed2f1d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102402
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c939490a62d42699e57b5cef74b670b479126bfa8e32e9e192dc0d4cfb97ec3c",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102402",
+      "record_group_key": "ex_equipment_data|4102402",
+      "field_path": "description",
+      "jp": "フブキ特製万能レンチ…の複製品。\n本来の変形機構を削除し、剣モード\nに固定されているが、動くギザ刃は\n切れ味が良く工作などにも使える。",
+      "source_sha256": "008920d848c0a05ee59efb93cff39294859bcb0a0fdd38fa0cacdaa8dfe16d99",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102402,
+        "name": "量産型フブキちゃんレンチ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7fe7bf542a3da82c44a75e0f6f9e8e3dd2ee695a3dcfff2c75bbb7c8971f30f7",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102501",
+      "record_group_key": "ex_equipment_data|4102501",
+      "field_path": "name",
+      "jp": "残懐の大剣ブラウ・イデア",
+      "source_sha256": "c242cacb4c93af48aa298fc8e56184b4d5e0c35ee1f3875ec6700570558e43ef",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2b0c2f18a65cb3a27ed7ddc12255bb645a51bd1cb1ed3d49d131bb987e5843a1",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102501",
+      "record_group_key": "ex_equipment_data|4102501",
+      "field_path": "description",
+      "jp": "気高き竜戦士の残火を越えた勇者に\n託された大剣。戦士の信念は咆哮の\nごとき一撃となり、碧き紅蓮を纏う\n新たな勇者の証となるだろう。",
+      "source_sha256": "986523ecc5416a8bafdfc1c073d796e31a08ebab16ee1cd91a94e4b531345db1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102501,
+        "name": "残懐の大剣ブラウ・イデア"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "232e680010dc96ec771755f438d823e6d10e7e3fd62b2ca1f0ed8199f107201e",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102511",
+      "record_group_key": "ex_equipment_data|4102511",
+      "field_path": "name",
+      "jp": "ブラン・プルナマ",
+      "source_sha256": "97bf7f30facb7b65c1190413dc9bc7fa3894d1141aef6c92229515063ec8683f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102511
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e7b2a6fac476e86feb8f6fc3cfa7e65f413aa784ff254c4f21cc67c67a2b25d7",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4102511",
+      "record_group_key": "ex_equipment_data|4102511",
+      "field_path": "description",
+      "jp": "摩天に達する嶺をも打開した真の英\n雄に相応しき大剣。超負荷の剛毅を\n宿した斬撃は仲間の前途を阻む万象\nを駆逐し、闘志を奮い立たせる。",
+      "source_sha256": "8eb500059c2bf9c74aa9938e4fb017738d850c046ae034dfd0e574b325b4263f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4102511,
+        "name": "ブラン・プルナマ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "01b0fc278bcae65985aa5bbddd804f63108a50ceeb8f04b179f0197371c8f9d2",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103101",
+      "record_group_key": "ex_equipment_data|4103101",
+      "field_path": "name",
+      "jp": "アイアンナイフ",
+      "source_sha256": "7cb91f5bc05ee68830650876f6889f97990ffe2b3eb5176f84c31ca4543bd65a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "238a3f550e69d27d44523418fba28c68cf1fd5f0834240d7a2190f04825ddda4",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103101",
+      "record_group_key": "ex_equipment_data|4103101",
+      "field_path": "description",
+      "jp": "標準的な鉄を用いて作られた短剣。\n安価ゆえに性能は控えめだが、一般\n市民の護身用としては十分な強度が\nある。",
+      "source_sha256": "c6e2be7a3192cc2418f8c623ee4b8fac1a31dfa46071a1ed0e56379740205572",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103101,
+        "name": "アイアンナイフ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e130bf395b7d32212c9aa084ebad8b04c3dcabe3c18f0212be286c172ea786f1",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103201",
+      "record_group_key": "ex_equipment_data|4103201",
+      "field_path": "name",
+      "jp": "スチールスティレット",
+      "source_sha256": "5d74cd7932b716384199c9d8ffacb603a6742fedbe339e479754420d32426298",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aea31410b398a1e80434512c68cb53e56c08b5142e8708a313eedc46da5c6fd6",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103201",
+      "record_group_key": "ex_equipment_data|4103201",
+      "field_path": "description",
+      "jp": "戦場で兵士たちが用いる、鋼鉄製の\n短剣。鎖帷子を貫くことを目的とし\nており、鋭い刺突は十分致命傷にな\nりうる。",
+      "source_sha256": "f94d8cd0f3b3c6a32a8b59c1c2e499fecac27b8ab2b8fd2c6ebcd8d675ee0548",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103201,
+        "name": "スチールスティレット"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15510a22f4c779354327356840cbc232d643760a18dc8918ecf101b5e9e606e8",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103202",
+      "record_group_key": "ex_equipment_data|4103202",
+      "field_path": "name",
+      "jp": "シルバーナイフ",
+      "source_sha256": "1c0fec8b13d9a4ea9477fd184af7245ba06f4ec9fe42b9442ee82e1842e2bda1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7950d66839649dd4ce54d1df566f02bb0fefec98b8f436c9d7a91dd05bc05ff2",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103202",
+      "record_group_key": "ex_equipment_data|4103202",
+      "field_path": "description",
+      "jp": "銀を用いて作られた小剣。強度は高\nくないが、錆には非常に強いため、\n長旅の際はこれを携える旅人も少な\nくない。",
+      "source_sha256": "56ee01567c0a0cc66336e079d04ab7f2e076a65862c57b240b278187ed94f1d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103202,
+        "name": "シルバーナイフ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "744e98275eeed70d471633166451c9ed893b302c367e9cb97401911fc73a8a4a",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103203",
+      "record_group_key": "ex_equipment_data|4103203",
+      "field_path": "name",
+      "jp": "バンディッドナイフ",
+      "source_sha256": "a4ac87ea3b4048d9117450b6f8dc8528fe9bbef2ece6d2e2fd11c74d1d628891",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45541d485c252c357a69c103410fe10703e2d264472f7227ff624ab302505819",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103203",
+      "record_group_key": "ex_equipment_data|4103203",
+      "field_path": "description",
+      "jp": "裏社会で大量に流通している小剣。\n安価でありながら品質は悪くなく、\n新興の盗賊団などが数を揃える際に\n多く採用している。",
+      "source_sha256": "153d6a69a2158e2c475554bc8e7ecee5ef2155f59890f1e8ec6db614e0e2dfd0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103203,
+        "name": "バンディッドナイフ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "40b5771b1766af0a4a70a5632b79e543876829351731be7214cec1dccc10bddf",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103251",
+      "record_group_key": "ex_equipment_data|4103251",
+      "field_path": "name",
+      "jp": "【クラン】ウィッシュオブレンジャー",
+      "source_sha256": "e2b0757c78c7bbc5d8ec1b625f867da82b1ecf92c971851c748d23508cab4ecb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103251
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b2ef0e19929e26e6967a9cfd3d5fe4c688976955b56df97e1afcf5642b7d3b0",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103251",
+      "record_group_key": "ex_equipment_data|4103251",
+      "field_path": "description",
+      "jp": "虹色に輝く鉱石を、職人が丁寧に鍛\nえ上げた短剣。強く他者を想うほど\n鉱石に力が宿り、切っ先が鋭さを増\nしていく性質を持つ。",
+      "source_sha256": "0c1cf39fdc418cf3ec21d24e84bf375b3969a0fd5f3180aa497c6b6ebe1ae278",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103251,
+        "name": "【クラン】ウィッシュオブレンジャー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8760892a59b97930e59f299a0a1840ec690567d95de242065d9954f86391e9fc",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103301",
+      "record_group_key": "ex_equipment_data|4103301",
+      "field_path": "name",
+      "jp": "ウナーデシュヴァリエ",
+      "source_sha256": "0d6261d8073570d06709e4fa1c267e87db27862ca26ba1bde9751da5aeb22c88",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb0701fe7af4a046e484e889c0e38190e340eac0ec0bf961d94674d7c0d13f63",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103301",
+      "record_group_key": "ex_equipment_data|4103301",
+      "field_path": "description",
+      "jp": "主君に命懸けの誓いを立てた、ある\n騎士の短剣。誓いは剣に力を与え、\n細身の刀身から想像もできないほど\n強烈な刺突を放つことができる。",
+      "source_sha256": "142f7a3fed8da61ee74041fae4f4f82ae47dafeb9b99363d660704eb5c1800b4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103301,
+        "name": "ウナーデシュヴァリエ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed12fe18d0013c0f04b023035f2132064e34cbab4ee66b6b88ca52b8f5ef6411",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103302",
+      "record_group_key": "ex_equipment_data|4103302",
+      "field_path": "name",
+      "jp": "祈りの小剣",
+      "source_sha256": "51882a8671b12f6da6361f0794c1d37ccf5b71ef7d1d47f39b8e65eb922398e7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103302
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c2f35f4c75bd9d4e18793e6061ca481d25f3d004c6cf93398d72b7b7d7926aec",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103302",
+      "record_group_key": "ex_equipment_data|4103302",
+      "field_path": "description",
+      "jp": "信仰にその身を捧げる人々が携えて\nいる小剣。信心の高い持ち主には神\n聖な加護が与えられ、邪悪な存在か\nら身を守るという。",
+      "source_sha256": "4d687c2ddeec6e9c697c24ae47a6c6fa88e6abc147337ae607a146791d0a5111",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103302,
+        "name": "祈りの小剣"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97d585cfd330b2c9efb022a9ed59559b63ee4a7b098e64655692475263149d4f",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103303",
+      "record_group_key": "ex_equipment_data|4103303",
+      "field_path": "name",
+      "jp": "ヒドゥンエッジ",
+      "source_sha256": "a3c13719c85641e26286b1d633fcdd1282865c264324510497abf9bcc9e4da56",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "040cdce3c15a5607cf457081d81eab478a83b7f4a40388e15dfea274380aae1a",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103303",
+      "record_group_key": "ex_equipment_data|4103303",
+      "field_path": "description",
+      "jp": "謎多き暗殺者が任務の際に用いてい\nたナイフ。他人の命を奪うたびに鋭\nさが増すが、その刃はやがて持ち主\nにも向けられると伝わっている。",
+      "source_sha256": "2c8449eb2424215d88e53cec5fdd0c8c9ab19cef78b9e19ef969009cfec3a3be",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103303,
+        "name": "ヒドゥンエッジ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91887693a3d0fd111baeaef8791051583d9df26b881cff830e44cd1160d28d68",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103351",
+      "record_group_key": "ex_equipment_data|4103351",
+      "field_path": "name",
+      "jp": "【クラン】ホープオブレンジャー",
+      "source_sha256": "fc127c199bc445d3cd254cf04c0bebbd4c46fe17c669afd8f8a780b9e0e1b19f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103351
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b0e39b882e9333b3bb324b39e7dcff5a0e80f811e9df3d55097b342465c5e728",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103351",
+      "record_group_key": "ex_equipment_data|4103351",
+      "field_path": "description",
+      "jp": "虹色に輝く鉱石を、一流の職人が心\n血を注いで鍛え上げた剣。絆の力を\n刃に帯びることで全ての障害を切り\n払い、進路を拓くことができる。",
+      "source_sha256": "f0ee97463151e5838e5e633bd997dde9e49b84d0279af01fd249b48826518197",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103351,
+        "name": "【クラン】ホープオブレンジャー"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "25c7b2085177d47b369e963d98bbe1b943aacfcc6acae7580ee70b9f8998cd81",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103401",
+      "record_group_key": "ex_equipment_data|4103401",
+      "field_path": "name",
+      "jp": "雷鳴剣ユニコーンヴォルト",
+      "source_sha256": "0b42a27da5fd3986382f71aa9adec71d621187f38ec55eb0f353b5440490346e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d3176469ea8d3559c22283a6ff7e1110cc13fb764d848a83acd4e9c2833401f6",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103401",
+      "record_group_key": "ex_equipment_data|4103401",
+      "field_path": "description",
+      "jp": "雷の化身である幻獣の角を用いた\n短剣。使い手は天を味方につけると\nされ、掲げれば嵐が起き、振りぬけ\nば雷を放ち、敵対者をうち滅ぼす。",
+      "source_sha256": "a5ac1c3ec9d28caa138528495a902122825b2822f1479ceca7442a624a3c51a7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103401,
+        "name": "雷鳴剣ユニコーンヴォルト"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3110bd8f4f7a62c946047f3473c41664398f3943d9fdb1621e65e91a8cfc11ca",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103501",
+      "record_group_key": "ex_equipment_data|4103501",
+      "field_path": "name",
+      "jp": "覇瞳霊刃フツノミタマ",
+      "source_sha256": "050aada30c8b850fd50d06d9e6c97291a2c66ec8f550e2fb0444b6a4aab92ede",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dd1c61f90bde6f2a70dd9712372e2adfe433bf6395062c8c01864ed9204e4504",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103501",
+      "record_group_key": "ex_equipment_data|4103501",
+      "field_path": "description",
+      "jp": "覇瞳皇帝の残響を撃ち破りし勇者に\n与えられる短刀。地を統べた神狐は\n天命に抗い王を僭するも勇者たちに\n下され暗い地の底へと幽閉される。",
+      "source_sha256": "bc286dd6c0a33500d5a3687f9c054fe9500f0bf53aabf68af9024f4114aa1e57",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103501,
+        "name": "覇瞳霊刃フツノミタマ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8c4c5dc543bee4956a9357e3160a26a15c919961af088f407346634bc24ae489",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103511",
+      "record_group_key": "ex_equipment_data|4103511",
+      "field_path": "name",
+      "jp": "ペディル・ラ・ルナ",
+      "source_sha256": "f8ef59c5a4cd35ff261bdd84e7db73f0dfadd2f6f3bf3caaa5a0c700accb47af",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103511
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81142ce183480a69d589029dbe070c57ca9cd251896326e0ebee16ae292dc68e",
+      "source_table": "ex_equipment_data",
+      "record_key": "ex_equipment_id=4103511",
+      "record_group_key": "ex_equipment_data|4103511",
+      "field_path": "description",
+      "jp": "試練に打ち克ち栄光をつかみ取った\n真の英雄に相応しき短剣。超負荷の\n技量を宿した瞬撃は仲間の信頼を燦\n然たる閃光に映し晦冥を打ち払う。",
+      "source_sha256": "37ca42d4b00784593e07bd7e081225786dff0966cd844b66662918a79958ddfa",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "ex_equipment_id": 4103511,
+        "name": "ペディル・ラ・ルナ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

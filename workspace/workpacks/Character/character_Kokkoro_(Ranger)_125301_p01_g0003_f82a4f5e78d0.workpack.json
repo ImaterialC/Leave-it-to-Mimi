@@ -1,0 +1,77 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Kokkoro_(Ranger)_125301_p01_g0003_f82a4f5e78d0",
+  "generation_id": "g0003",
+  "binding_sha256": "f82a4f5e78d041772ecb6e0f018d1513fdd3b114606badd826fa1b55c9a237d8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 125301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "7609a5cd6696c39a91e022a522106344bef9e2711d2c5390e3a433c324893718",
+      "source_table": "unit_background",
+      "record_key": "unit_id=125301",
+      "record_group_key": "unit_background|unit_id=125301",
+      "field_path": "bg_name",
+      "jp": "平原_競技場_昼",
+      "source_sha256": "8a84271ef3b1ed0b14da8d9d2049d71f89783242c49d03afad96abce0698a938",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 125301,
+        "bg_id": 501690,
+        "unit_name": "コッコロ（レンジャー）",
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)",
+        "sibling_en": {
+          "unit_name": "Kokkoro (Ranger)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a0b0d476b87aaab4bfc6cb3a16b8ea02d05ec854a2a8cc06fb9b70b088cc2382",
+      "source_table": "unit_data",
+      "record_key": "unit_id=125301",
+      "record_group_key": "unit_data|unit_id=125301",
+      "field_path": "comment",
+      "jp": "【物理】後衛で、わんわんと一緒の新緑レンジャー少女。\n自分の攻撃力に応じて強化される物理攻撃支援スキルや\nＨＰ継続回復、バリアで周囲を支え、絆の勝利へと導く。",
+      "source_sha256": "f14865d51966d0bbc5921f657954be577445a50764f14c98299a10cbbdc974e8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 125301,
+        "unit_name": "コッコロ（レンジャー）",
+        "atk_type": 1,
+        "rarity": 3,
+        "unit_name_jp": "コッコロ（レンジャー）",
+        "unit_name_en": "Kokkoro (Ranger)",
+        "sibling_en": {
+          "unit_name": "Kokkoro (Ranger)"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

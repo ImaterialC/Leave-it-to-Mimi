@@ -1,0 +1,235 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p52_g0003_3a61936581dd",
+  "generation_id": "g0003",
+  "binding_sha256": "3a61936581dddb53d0b9090e67d4bef84cc486143ead29866bae3b6d7bb07193",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "a2daa26047167cf8c11ac514b00267771508a06ef7691a4e691e27e2537e5d9a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=319005",
+      "record_group_key": "unit_enemy_data|319005",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】凄まじい勢いで秘密ブツを噴射\nする巨鯨。オーマの海を、人々の尊厳を守る\n為、蘇りし白き巨鯨を打ち倒せ！\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・復活の白き島クジラから受けるすべてのダメー\n　ジで発生する、パーティキャラのＴＰ回復量を\n　中ダウンさせる。\n・ユニオンバーストは、敵全体にキャラの最大\n　ＨＰに応じた物理割合ダメージを与える。さら\n　に、物理攻撃力と魔法攻撃力を大ダウンさせ\n　る。このスキルの状態異常はダメージを無効化\n　しても付与される。\n・敵全体にキャラの最大ＨＰに応じた魔法割合ダ\n　メージを与える。このスキルの割合ダメージ\n　は、秘密ブツの数に応じて、与えられるダメー\n　ジ量が大きく上昇する。\n・最も近い敵３キャラに魔法中ダメージを与え、\n　ノックバックさせると同時にスタンさせる。こ\n　のスキルの状態異常はダメージを無効化しても\n　付与される。\n・最も近い敵１キャラに物理大ダメージを与え\n　る。\n・自身のＨＰが50％を切ると、自身の行動速度\n　を小アップさせる。\n・秘密ブツを３体召喚する。召喚する際は敵全体\n　をノックバックさせる。秘密ブツは敵全体の物\n　理攻撃力と魔法攻撃力を小ダウンさせる。秘密\n　ブツのＨＰが一定値以下になった時、敵全体の\n　物理攻撃力と魔法攻撃力を大アップさせ、消滅\n　する。",
+      "source_sha256": "a76a1ea684a440fad19411afc82c4004ee4d7aeb87ee5d28684ebc8699b14455",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 319005,
+        "unit_name": "復活の白き島クジラ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8ec9d072f2c7b006c2e332bce1a90758ae56c4c03d38095966be53e395d2414c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=319101",
+      "record_group_key": "unit_enemy_data|319101",
+      "field_path": "comment",
+      "jp": "【物理】知識こそが力と信じ、叡智の研鑽を重ね\nる錬金術師。あらゆる学問の粋を集めたグレート\nアームを身に纏い、冒険者たちの行く手を阻む。\n\n・ユニオンバーストは、敵全体に自身の物理攻撃\n　力に応じた物理割合ダメージを与え、短時間麻\n　痺状態にする。キャラのＨＰが50％未満の場\n　合は長時間麻痺状態にする。このスキルの状態\n　異常はダメージを無効化しても付与される。\n・最も近い敵３キャラに自身の物理攻撃力に応じ\n　た物理割合ダメージを与える。\n・自身の物理攻撃力を中アップさせる。\n・最も近い敵１キャラに物理特大ダメージを与え\n　る。",
+      "source_sha256": "3e66eb0bcf0f4defb4fdd88f68ad41b3ff9a15eb772e9498a34b71a6bd087b22",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 319101,
+        "unit_name": "叡智の錬金術師・モーヴ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "19fef48f0c38b9982fc7ae53e421f7a3867221ecc777a26facf1cf7f103a35c3",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=319103",
+      "record_group_key": "unit_enemy_data|319103",
+      "field_path": "comment",
+      "jp": "【物理】知識こそが力と信じ、叡智の研鑽を重ね\nる錬金術師。あらゆる学問の粋を集めたグレート\nアームを身に纏い、冒険者たちの行く手を阻む。\n\n・ユニオンバーストは、敵全体に自身の物理攻撃\n　力に応じた物理割合ダメージを与え、短時間麻\n　痺状態にする。キャラのＨＰが50％未満の場\n　合は長時間麻痺状態にする。このスキルの状態\n　異常はダメージを無効化しても付与される。\n・最も近い敵３キャラに自身の物理攻撃力に応じ\n　た物理割合ダメージを与える。\n・自身の物理攻撃力を中アップさせる。\n・自身のＨＰが50％を切ると、物理攻撃力を大\n　アップさせる。\n・最も近い敵１キャラに物理特大ダメージを与え\n　る。",
+      "source_sha256": "5a760f9d545c7ac12b4135b63ebda4eea03b5fb7245a813a1c36edb58d5da1ab",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 319103,
+        "unit_name": "叡智の錬金術師・モーヴ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2806320a14b62b8e4b2123a03c4bcfc94c0aa53c63f69061a96a95ae18a585ff",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=319104",
+      "record_group_key": "unit_enemy_data|319104",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】錬金術師は、研究の結晶たる鋼の\n剛腕に力を溜め渾身の一撃を繰り出す。巨岩をも\n打ち砕くその衝撃が、容赦なく冒険者たちを襲う。\n\n・バトル開始直後、自身の物理防御力と魔法防御\n　力を小アップさせる。この防御力アップ効果で\n　上昇した防御力は、バトル中に受ける防御力ダ\n　ウンスキルの影響を受けない。\n・ＣＴが最大まで溜まると、最も近い敵１キャラ\n　に9999999の物理ダメージを与える。",
+      "source_sha256": "9cea62fec38cfb73db84af1dde1156ac9888915bcd224178309132aac54331a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 319104,
+        "unit_name": "叡智の錬金術師・モーヴ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "855fa1c81daa9de476b43ed5194671ac445154c4b3360c41b6635640ee4404fe",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=319105",
+      "record_group_key": "unit_enemy_data|319105",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】縦横無尽に動き回る両の腕は、対\n敵がどこにいようとも捕らえ逃がさない。執拗に\n追駆するその手腕から、思考を巡らせ切り抜けろ。\n\n・バトル開始直後、自身の物理防御力と魔法防御\n　力を小アップさせる。この防御力アップ効果で\n　上昇した防御力は、バトル中に受ける防御力ダ\n　ウンスキルの影響を受けない。\n・叡智の錬金術師・モーヴから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・ユニオンバーストは、敵全体に自身の物理攻撃\n　力に応じた物理割合ダメージを与え、短時間麻\n　痺状態にする。キャラのＨＰが50％未満の場\n　合は長時間麻痺状態にする。このスキルの状態\n　異常はダメージを無効化しても付与される。\n・最も近い敵１キャラに物理特大ダメージを与え\n　る。\n・敵全体に物理大ダメージを与える。さらに最も\n　遠い敵２キャラを大きく引き寄せ、スタンさせ\n　る。このスキルの状態異常はダメージを無効化\n　しても付与される。\n・自身を中心とした範囲内の敵に物理大ダメージ\n　を与え、物理攻撃力と魔法攻撃力を中ダウンさ\n　せる。さらにノックバックさせる。このスキル\n　の状態異常はダメージを無効化しても付与され\n　る。",
+      "source_sha256": "17b087bd85b3fe2f70bdbcf4ce2827319533f999a8ada6278678b0a1ae692e9a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 319105,
+        "unit_name": "叡智の錬金術師・モーヴ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "89e1dc2f4e9539894337fb4ea44b3ed2f5c076d5946ff7d290c1c05d0e4e6a88",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=319106",
+      "record_group_key": "unit_enemy_data|319106",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】失敗の経験さえも己の知恵とし、\nさらなる進化を遂げた錬金術師。独りよがりな野\n望を叶えんとする傲慢な賢者を、力を合わせて打\nち破れ。\n\n・バトル開始直後、自身の物理防御力と魔法防御\n　力を中アップさせる。この防御力アップ効果で\n　上昇した防御力は、バトル中に受ける防御力ダ\n　ウンスキルの影響を受けない。\n・叡智の錬金術師・モーヴから受けるすべてのダ\n　メージで発生する、パーティキャラのＴＰ回復\n　量を中ダウンさせる。\n・ユニオンバーストは、敵全体に自身の物理攻撃\n　力に応じた物理割合ダメージを与え、短時間麻\n　痺状態にする。キャラのＨＰが50％未満の場\n　合は長時間麻痺状態にする。このスキルの状態\n　異常はダメージを無効化しても付与される。\n・最も近い敵３キャラに自身の物理攻撃力に応じ\n　た物理割合ダメージを与える。\n・自身の物理攻撃力を中アップさせる。\n・自身のＨＰが50％を切ると、物理攻撃力を大\n　アップさせる。\n・最も近い敵１キャラに物理特大ダメージを与え\n　る。",
+      "source_sha256": "d14cbe8ff78529b5def046cfc1d1e23f54425df72cd2b933a601cf87eea042d3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 319106,
+        "unit_name": "叡智の錬金術師・モーヴ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a691664ebab977dfe91f3a97d67d5aa50ace418b80c324f66778e9f925d87d8d",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=319200",
+      "record_group_key": "unit_enemy_data|319200",
+      "field_path": "comment",
+      "jp": "【魔法】大輪の蓮花を模した魔物。\n絢爛なる装いから放たれる花吹雪は\n美しくも烈々と獲物に襲い掛かる。\n\n・ユニオンバーストは、\n　前方２キャラに魔法大ダメージを\n　与え、さらに敵全体に麻痺を\n　与える。このスキルの状態異常\n　はダメージを無効化しても\n　付与される。\n\n・前方２キャラに魔法中ダメージ\n　を与え、ノックバックさせる。\n\n・前方２キャラに魔法中\n　ダメージを与え、魔法防御力を\n　中ダウンさせる。",
+      "source_sha256": "1ebdcd94c73491cb6dff4aff9a6fdd968259730cc18116ef9bc877211b4e5e03",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 319200,
+        "unit_name": "フラワーマドンナ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e8ce828b35e4d1322222153a00e8f8b8c5edbe01299f395d7f06c0434852c80",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=319201",
+      "record_group_key": "unit_enemy_data|319201",
+      "field_path": "comment",
+      "jp": "【魔法】大輪の蓮花を模した魔物。その絢爛なる\n花吹雪は美しくも烈々と獲物に襲い掛かる。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を小アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・フラワーマドンナから受けるすべてのダメージ\n　で発生する、パーティキャラのＴＰ回復量を中\n　ダウンさせる。\n・ユニオンバーストは、敵全体に魔法特大ダメー\n　ジを与え、さらに麻痺状態を付与する。このス\n　キルによるダメージでは、ＴＰが回復しない。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・召喚体、分身を除いた最も近い敵２キャラに魔\n　法小ダメージを与え、ノックバックさせる。\n・通常攻撃は、召喚体、分身を除いた最も近い敵\n　２キャラに魔法大ダメージを与え、魔法防御力\n　を小ダウンさせる。このスキルの効果はダメー\n　ジを無効化しても付与される。",
+      "source_sha256": "5b478815155d87f34a3e7c1922d3556d58f9f8164004572b9314ccd6ec8f7cdc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 319201,
+        "unit_name": "フラワーマドンナ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "114cc97eaaaf29fd84a2f78947f13ad50ea4f6fbfd0790e3b9ae661b3bfa239c",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=319202",
+      "record_group_key": "unit_enemy_data|319202",
+      "field_path": "comment",
+      "jp": "【魔法】大輪の蓮花を模した魔物。その絢爛なる\n花吹雪は美しくも烈々と獲物に襲い掛かる。\n\n・バトル開始時、自身の物理防御力と魔法防御力\n　を中アップさせる。この防御力アップ効果で上\n　昇した防御力は、バトル中に受ける防御力ダウ\n　ンスキルの影響を受けない。\n・バトル開始時、敵全体のＨＰ吸収を特大ダウン\n　させ、ＴＰ上昇を小ダウンさせる。\n・バトル開始時、自身にＴＰダウン50％カット\n　効果を付与する。\n・フラワーマドンナから受けるすべてのダメージ\n　で発生する、パーティキャラのＴＰ回復量を特\n　大ダウンさせる。\n・ユニオンバーストは、敵全体に魔法特大ダメー\n　ジを与え、さらに麻痺状態を付与する。このス\n　キルによるダメージでは、ＴＰが回復しない。\n　このスキルの状態異常はダメージを無効化して\n　も付与される。\n・召喚体、分身を除いた最も近い敵２キャラに魔\n　法小ダメージを与え、ノックバックさせ、さら\n　に魔法大ダメージを与える。\n・通常攻撃は、召喚体、分身を除いた最も近い敵\n　２キャラに魔法大ダメージを与え、魔法防御力\n　を小ダウンさせる。このスキルの効果はダメー\n　ジを無効化しても付与される。",
+      "source_sha256": "f299cfe6756647efaa58ccaefbe2c7e8556063d3b2f94cf872931b54f310e38b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 319202,
+        "unit_name": "フラワーマドンナ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d0d0a72011dd051e8848731fba5f8557f9fb2d756973c7a3cfb9457d1c00bebd",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=319203",
+      "record_group_key": "unit_enemy_data|319203",
+      "field_path": "comment",
+      "jp": "【魔法】大輪の蓮花を模した魔物。その絢爛なる\n花吹雪は美しくも烈々と獲物に襲い掛かる。\n\n【特殊効果】\n・召喚体無視\n・全スキルダメージＴＰ回復減少\n【ユニオンバースト】\n・敵全体に魔法ダメージ（飛行効果無視・ＴＰ回\n　復不可）\n・敵全体に麻痺（飛行効果無視・必中）\n【スキル１】\n・前から敵２体に魔法ダメージ\n・前から敵２体をノックバック\n・前から敵２体に魔法追加ダメージ\n【スキル２】\n・前から敵２体に魔法ダメージ\n・前から敵２体に魔法防御力ダウン（必中）",
+      "source_sha256": "0f2c0b21d0bf0e336e8ced080e8413f7367907d1e0c88b5910c4f0bdf9a0cb59",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 319203,
+        "unit_name": "フラワーマドンナ"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "385b06829accf19a86c6f96479362da6f761fec2d65fda99458a7819a6574e8a",
+      "source_table": "unit_enemy_data",
+      "record_key": "unit_id=319300",
+      "record_group_key": "unit_enemy_data|319300",
+      "field_path": "comment",
+      "jp": "【魔法】リゾートに訪れた人々を襲う悪霊。幾度\nも呪殺を阻まれ、蔑ろにされた怒りと怨念で海岸\nを恐怖に染める。\n\n・ユニオンバーストは、敵全体に魔法特大ダメー\n　ジを与える。さらに、物理攻撃力と魔法攻撃力\n　を小ダウンさせ、一定時間ＨＰ回復量を大ダウ\n　ンさせる。このスキルの状態異常はダメージを\n　無効化しても付与される。\n・自身を中心とした範囲内の敵すべてに魔法大ダ\n　メージを与え、さらに呪い状態を付与する。敵\n　のＨＰが60％未満の場合、スタン状態を付与\n　する。このスキルの状態異常はダメージを無効\n　化しても付与される。\n・敵全体に魔法中ダメージを与える。敵のＨＰが\n　60％未満の場合、混乱状態を付与する。この\n　スキルの状態異常はダメージを無効化しても付\n　与される。\n・最も近い敵１キャラに魔法大ダメージを与え\n　る。",
+      "source_sha256": "0f56ea278164a4dee8fde40074305f9a86596a4958c30a9a9ae94ba5eecab7aa",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 319300,
+        "unit_name": "グラッジレイス"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

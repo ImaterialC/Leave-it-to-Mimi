@@ -1,0 +1,266 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Shinobu_(Summer)_127101_p01_g0003_b981aca8d4b7",
+  "generation_id": "g0003",
+  "binding_sha256": "b981aca8d4b733e753574541ed769585f35b1364811c693d968a546a8771be89",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 127101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "52e4a85f9a003aace99341c34343d9fe7f324b6c5886764ea5535a3662e7f44b",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1271001",
+      "record_group_key": "skill_data|skill_id=1271001",
+      "field_path": "name",
+      "jp": "ディープブルーメナス",
+      "source_sha256": "6ef14311f4eb64a36f08110a665af8ac476a1329e4e0fceadd0a62f0763379b9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1271001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シノブ（サマー）",
+        "unit_name_en": "Shinobu (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e5d32d38041c0c69b831bcb3a19a2f05f3fb356fc0953acf3ef3a2e4b6e68c3",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1271001",
+      "record_group_key": "skill_data|skill_id=1271001",
+      "field_path": "description",
+      "jp": "自分の物理攻撃力と物理クリティカルを大アップする。目の前の敵１キャラに物理特大ダメージを与え、受けるクリティカルダメージを小アップさせる。",
+      "source_sha256": "cfd85681eabe4940b338b30b695a9b5103c05cba74a6e0558bae7ddeb28ad563",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1271001,
+        "name": "ディープブルーメナス",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（サマー）",
+        "unit_name_en": "Shinobu (Summer)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "08bcef00ab9ee5ceccb21364be801514b830ec1c7d704717c1d632c945bce03f",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1271002",
+      "record_group_key": "skill_data|skill_id=1271002",
+      "field_path": "name",
+      "jp": "スペクターズエッジ",
+      "source_sha256": "5929ed7ae8eead977f6fd902328017810e6e2e2aa722581af2b9de892a699808",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1271002,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "シノブ（サマー）",
+        "unit_name_en": "Shinobu (Summer)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "description": "Deals large physical damage to 1 enemy in front and slightly reduces their Physical Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31101f6864db79017120ec179154a23d8b6abca58e0a64cbec6f3b8f872cf906",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1271003",
+      "record_group_key": "skill_data|skill_id=1271003",
+      "field_path": "name",
+      "jp": "ノイジーバカンス",
+      "source_sha256": "64703bb334dcd0b98e0408b64b3fa385098c651e1d69997bbda9be8b7ecd9ca3",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1271003,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "シノブ（サマー）",
+        "unit_name_en": "Shinobu (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f1eb713075dcbf61245f13389e3c841e751c191664bd66209fabbf9dcc761bcb",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1271003",
+      "record_group_key": "skill_data|skill_id=1271003",
+      "field_path": "description",
+      "jp": "【召喚】自分の物理攻撃力と物理クリティカルを中アップする。自分が召喚したドクロ親父が味方にいる場合、さらにドクロ親父のＨＰを大回復し、そうでない場合、ドクロ親父を召喚する。",
+      "source_sha256": "5bc7c1d07289e8e1ad6ba9a2e7e2bb623ef07112312f8eb5c37606deca1cb714",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1271003,
+        "name": "ノイジーバカンス",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（サマー）",
+        "unit_name_en": "Shinobu (Summer)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "654f6a010e9c5da4f718a13999a57e24c55fca0fb3baf5e9affdd4e44dc31c78",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1271012",
+      "record_group_key": "skill_data|skill_id=1271012",
+      "field_path": "name",
+      "jp": "スペクターズエッジ+",
+      "source_sha256": "921cb0cc8b065a502ba81b3cd71238d21c73480f71ffa7555544d55209a11104",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1271012,
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "unit_name_jp": "シノブ（サマー）",
+        "unit_name_en": "Shinobu (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c329f7934bebdc00c5e9c618778e6bd54cb01c5d606e2b5a81916595ba8e515e",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1271012",
+      "record_group_key": "skill_data|skill_id=1271012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに物理大ダメージを与え、物理防御力を小ダウンさせる。自分が召喚したドクロ親父が味方にいる場合、さらにドクロ親父に物理・魔法ダメージカット効果を付与する。",
+      "source_sha256": "b43b235638828c46804a34c1e17f376341a54c40d5bd7a3658763bedf4d93119",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1271012,
+        "name": "スペクターズエッジ+",
+        "skill_type": 0,
+        "skill_cast_time": 1.05,
+        "skill_area_width": 0,
+        "unit_name_jp": "シノブ（サマー）",
+        "unit_name_en": "Shinobu (Summer)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "67e23a1cfa5ae277d214af68efa6b80a148474674ea7389a3cc235a9f7a2fa93",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1271501",
+      "record_group_key": "skill_data|skill_id=1271501",
+      "field_path": "name",
+      "jp": "深淵の狂騒歌",
+      "source_sha256": "4d2203ba314ef2b37f0205149cd635ce0c190c23a4baa34a706d9b5c981d6fa6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1271501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シノブ（サマー）",
+        "unit_name_en": "Shinobu (Summer)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a5606c6c4ebd762816d69b89cb2db1bee33e628379d8e007d3e63d5c79ed0614",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1271511",
+      "record_group_key": "skill_data|skill_id=1271511",
+      "field_path": "name",
+      "jp": "深淵の狂騒歌+",
+      "source_sha256": "e3a7f1644601247842caa5fe669d87abcf339a7acd58c51ee02452699aac578c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1271511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "シノブ（サマー）",
+        "unit_name_en": "Shinobu (Summer)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Physical Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

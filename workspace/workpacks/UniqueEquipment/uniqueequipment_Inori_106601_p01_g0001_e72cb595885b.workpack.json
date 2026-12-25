@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Inori_106601_p01_g0001_e72cb595885b",
+  "generation_id": "g0001",
+  "binding_sha256": "e72cb595885b4d731975765c464b5719cc28723f57a74f799089814c855a2d4d",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 106601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T03:50:41Z",
+  "entries": [
+    {
+      "entry_id": "6c8cf4519d79b73de102178f5e4bb1af6084a7b0d7a8432ef9b633ca054749ad",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130661",
+      "record_group_key": "unique_equipment_data|equipment_id=130661",
+      "field_path": "equipment_name",
+      "jp": "イノリのピコハン",
+      "source_sha256": "dd28a272c2fcfa7fb665df67fcb030d204f0bc5dc58a020154d4e7b8c7785f7b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130661,
+        "unit_name_jp": "イノリ",
+        "unit_name_en": "Inori"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f430c2a5838b19d0a9b9e842c2eb65cca319f2775e9eae9f0505cc919046a797",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130661",
+      "record_group_key": "unique_equipment_data|equipment_id=130661",
+      "field_path": "description",
+      "jp": "イノリの愛用するハンマー。ホマレ\nによって改造されており、見た目と\nは裏腹に、ドラゴン族の覚醒にも耐\nえられる強度となっている。",
+      "source_sha256": "ecac44330660d77f88675702730665f991397f4b86ec476d5efb66fdd8ae4476",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130661,
+        "equipment_name": "イノリのピコハン",
+        "unit_name_jp": "イノリ",
+        "unit_name_en": "Inori"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

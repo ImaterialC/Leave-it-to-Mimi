@@ -1,0 +1,191 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kyaru_(Princess)_180601_p01_g0003_d262dcb7b21f",
+  "generation_id": "g0003",
+  "binding_sha256": "d262dcb7b21f2128f4f3ee71ac170494a9589942632501d92a68d994873a27a7",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "fb229410cb1abf4204fc140ec8a8bd5037cc03d1a5e7269388d736f63238e143",
+    "resolved_units_sha256": "493b01388f17d8f0c449cae52bdeafe4b488eae6fec45512d3fc5676a973909b",
+    "matcher_version": "v4-assignment-1",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 180601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-25T22:25:02Z",
+  "entries": [
+    {
+      "entry_id": "590bd8a8da8a5079421c6663d3d94a2a8faf22b93af8f7bbe5d99f385c1cc5a6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1806001",
+      "record_group_key": "skill_data|skill_id=1806001",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法極大ダメージを与える。",
+      "source_sha256": "229917ae7771e1c5d8f3db162f54a207ba5833e10cd1cc5232490be40ef73ed9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1806001,
+        "name": "アビスエンドバースト",
+        "skill_type": 1,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（プリンセス）",
+        "unit_name_en": "Kyaru (Princess)",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bdba9472b81a01d431cfe1053f6b03887fbf846a509d48c0301e0abdc596eca2",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1806002",
+      "record_group_key": "skill_data|skill_id=1806002",
+      "field_path": "name",
+      "jp": "カラミティサンダー",
+      "source_sha256": "365014abac3a6494ea0d3d390b7b856e2b7d355711bbbea86e769001f9f99020",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1806002,
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "unit_name_jp": "キャル（プリンセス）",
+        "unit_name_en": "Kyaru (Princess)",
+        "skill_slots": [
+          "main_skill_1"
+        ],
+        "sibling_en": {
+          "description": "Deals small magic damage to 1 enemy in front and moderately reduces their Magic Defense."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e89ee3c49fa21e2996952bb7f6dea811631d9da6e51997b3bc03cc76468ebc5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1806003",
+      "record_group_key": "skill_data|skill_id=1806003",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与え、最もＨＰが低い味方のＨＰを小回復させる。与えたダメージに応じて、ＨＰの回復量が増加する。",
+      "source_sha256": "d2f337e5615e5c7b65702a40228875bb6adc41fd55f1fa9eb5700bcd30f832f1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1806003,
+        "name": "アビスコールエイド",
+        "skill_type": 1,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（プリンセス）",
+        "unit_name_en": "Kyaru (Princess)",
+        "skill_slots": [
+          "main_skill_2"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "216da546f349b095b1370c0dcff81b03943922bf550a2c4337e033e97beb6eb8",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1806012",
+      "record_group_key": "skill_data|skill_id=1806012",
+      "field_path": "description",
+      "jp": "目の前の敵１キャラに魔法中ダメージを与え、魔法防御力を大ダウン、受けるクリティカルダメージを小アップさせる。自分の魔法攻撃力を小アップ、ＴＰを大回復する。与えたダメージに応じて、魔法攻撃力のアップ量が増加する。",
+      "source_sha256": "db1e5d26a25f7b2737aa2737a77f1972373aec4b4b85221a555932f9b013e878",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1806012,
+        "name": "カラミティサンダー+",
+        "skill_type": 0,
+        "skill_cast_time": 0.66,
+        "skill_area_width": 0,
+        "unit_name_jp": "キャル（プリンセス）",
+        "unit_name_en": "Kyaru (Princess)",
+        "skill_slots": [
+          "main_skill_evolution_1"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "00230fb12d0eb102c2054d01bfc0c6023d6c6c161e0fe50570ca2768864a3ea5",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1806501",
+      "record_group_key": "skill_data|skill_id=1806501",
+      "field_path": "name",
+      "jp": "ダークフルムーン",
+      "source_sha256": "3965e7edcfb1fd0e5bbe7ba6c5be545c46651a1f34a6530820d1a2bae3f621b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1806501,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キャル（プリンセス）",
+        "unit_name_en": "Kyaru (Princess)",
+        "skill_slots": [
+          "ex_skill_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, moderately increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03c068847cd3868957c371f06b60de9decd00f6a36664b56b64e173a0c66c7f6",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1806511",
+      "record_group_key": "skill_data|skill_id=1806511",
+      "field_path": "name",
+      "jp": "ダークフルムーン+",
+      "source_sha256": "9133314143213bec89aac807c98d7f1f83293c6c9ed532d17b99879c89901a62",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1806511,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "キャル（プリンセス）",
+        "unit_name_en": "Kyaru (Princess)",
+        "skill_slots": [
+          "ex_skill_evolution_1"
+        ],
+        "sibling_en": {
+          "description": "At the start of battle, greatly increases own Magic Attack."
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}
