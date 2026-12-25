@@ -1,13 +1,13 @@
-"""Render a self-contained, local-only dispatch dashboard with static health snapshot."""
+"""Render a self-contained dashboard with static snapshot and optional live loopback health."""
 
 from . import agent_job, github, zip_bundle
-from .manifest import agent_jobs_run_dir, root, timestamp
+from .manifest import agent_jobs_run_dir, get_pointer, load_run, root, timestamp
 from .protocol import atomic, encode, packet_type
 
 HTML = """<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Mimi worker dashboard</title>
 <style>
@@ -19,19 +19,28 @@ article,aside,.seg-card{background:white;border:1px solid #ccd2c8;border-radius:
 .attention-card{border-color:#b45309;background:#fffbf2}
 .error-card{border-color:#b91c1c;background:#fef2f2}
 .running-card{border-color:#1d4ed8;background:#f0f6ff}
-button{background:#204e3b;color:white;border:0;border-radius:.35rem;padding:.45rem .75rem;margin:.25rem .35rem .25rem 0;cursor:pointer;font-size:.9rem}
+button{background:#204e3b;color:white;border:0;border-radius:.35rem;padding:.45rem .75rem;margin:.25rem .35rem .25rem 0;cursor:pointer;font-size:.9rem;min-height:36px}
 button.primary{background:#186646;font-weight:600;padding:.55rem .95rem}
 button.secondary{background:#3d5a4f}
 button.github-btn{background:#24292f}
 button.filter-btn{background:#e4ede8;color:#1b4332;font-weight:600;padding:.35rem .7rem}
 button.filter-btn.active{background:#186646;color:white}
 button:disabled{background:#9aa5a0;cursor:not-allowed}
+:where(button,a,input,summary):focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
 .badge{display:inline-block;background:#e4ede8;color:#1b4332;border-radius:.3rem;padding:.15rem .5rem;font-size:.8rem;margin:0 .35rem .2rem 0;font-weight:600}
 .badge.healthy,.badge.collected{background:#d8f3dc;color:#1b4332}
 .badge.running{background:#dbeafe;color:#1e40af}
 .badge.attention{background:#fef3c7;color:#92400e}
 .badge.error{background:#fee2e2;color:#991b1b}
 .badge.tier{background:#ede9fe;color:#5b21b6}
+.badge.live{background:#d8f3dc;color:#1b4332}
+.badge.offline{background:#fef3c7;color:#92400e}
+.badge.overlap{background:#fef3c7;color:#92400e}
+.health-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem;margin:.6rem 0}
+.inline-check{display:inline-flex;align-items:center;gap:.3rem;font-size:.9rem;color:#2b3a30;cursor:pointer}
+.inline-check input{margin:0}
+.global-issues{background:#fef2f2;border:1px solid #fca5a5;border-radius:.45rem;padding:.6rem .85rem;margin:.5rem 0;color:#7f1d1d}
+.global-issues.warn{background:#fffbf2;border-color:#fcd34d;color:#78350f}
 .prompt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem;margin:.4rem 0}
 .filters{margin:.8rem 0}
 .seg-list{margin-top:.6rem;padding-left:.6rem;border-left:3px solid #cbd5ce}
@@ -42,47 +51,124 @@ a{color:#204e3b}ul{padding-left:1.3rem;margin:.3rem 0}label{display:block}input{
 .hidden{display:none!important}
 </style>
 <header>
-  <h1>Mimi worker dashboard</h1>
+  <h1>Mimi worker dashboard <span id="mode-pill" class="badge offline">Offline Snapshot (file://)</span></h1>
   <p id="run"></p>
   <p id="totals"></p>
-  <p id="health-banner"></p>
+  <div class="health-toolbar">
+    <button id="btn-check-health" type="button" class="primary">Check Batch Health</button>
+    <label class="inline-check"><input id="toggle-autorefresh" type="checkbox"> Auto-refresh (30s)</label>
+    <label id="wrap-github" class="inline-check hidden"><input id="toggle-github" type="checkbox"> Include GitHub PRs</label>
+    <button id="btn-copy-serve" type="button" class="secondary hidden">Copy Serve Command</button>
+    <span id="copy-serve-status" class="meta" role="status"></span>
+  </div>
+  <p id="health-banner" class="meta" aria-live="polite"></p>
+  <div id="global-issues" class="global-issues hidden" role="alert"></div>
   <div id="filters" class="filters"></div>
 </header>
 <main id="workers"></main>
 <script id="snapshot" type="application/json">SNAPSHOT</script>
+<script id="mimi-live" type="application/json">LIVE_CONFIG</script>
 <script>
 "use strict";
 const view=JSON.parse(document.querySelector("#snapshot").textContent);
+const liveCfg=JSON.parse(document.querySelector("#mimi-live").textContent);
 const el=(tag,label,parent,cls)=>{const n=document.createElement(tag); if(label)n.textContent=label; if(cls)n.className=cls; parent.append(n); return n;};
 const button=(label,fn,parent,cls,disabled)=>{const b=el("button",label,parent,cls); b.type="button"; if(disabled)b.disabled=true; b.onclick=fn; return b;};
+const copyText=async(value,statusEl,parent)=>{
+  try{await navigator.clipboard.writeText(value); if(statusEl)statusEl.textContent="Copied ";}
+  catch{
+    const field=el("textarea","",parent||document.body);
+    field.value=value; field.readOnly=true; field.focus(); field.select();
+    if(statusEl)statusEl.textContent="Select and copy manually ";
+  }
+};
 const copy=(label,value,parent,cls)=>{
   const status=el("span","",parent,"meta");
   status.setAttribute("role","status");
-  button(label,async()=>{
-    try{await navigator.clipboard.writeText(value); status.textContent="Copied ";}
-    catch{const field=el("textarea","",parent); field.value=value; field.readOnly=true;
-      field.focus(); field.select(); status.textContent="Select and copy manually ";}
-  },parent,cls);
+  button(label,()=>copyText(value,status,parent),parent,cls);
 };
-const healthLabel=s=>s==="collected"?"Collected":s==="running"?"Running":s==="attention"?"Attention":s==="error"?"Error":"Healthy";
-document.querySelector("#run").textContent=
-  [view.run,view.mode,view.profile,view.state,"Last checked "+view.checked].concat(view.lanes&&view.lanes.length?["Lanes: "+view.lanes.join(", ")]:[]).join(" · ");
-const review=view.review;
-document.querySelector("#totals").textContent=
-  view.received+"/"+view.total+" packs collected · "+review.drafts+" drafts · "+
+const healthLabel=s=>s==="collected"?"Collected":s==="running"?"Running":s==="attention"?"Attention":s==="error"?"Error":s==="idle"?"Idle":"Healthy";
+const cardCls=h=>h==="collected"?"collected-card":h==="running"?"running-card":h==="attention"?"attention-card":h==="error"?"error-card":"";
+const serveCmd="mimi dashboard --serve --open";
+const runEl=document.querySelector("#run");
+const totalsEl=document.querySelector("#totals");
+const bannerEl=document.querySelector("#health-banner");
+const globalIssuesEl=document.querySelector("#global-issues");
+const modePillEl=document.querySelector("#mode-pill");
+const checkBtn=document.querySelector("#btn-check-health");
+const autoToggle=document.querySelector("#toggle-autorefresh");
+const ghWrap=document.querySelector("#wrap-github");
+const ghToggle=document.querySelector("#toggle-github");
+const copyServeBtn=document.querySelector("#btn-copy-serve");
+const copyServeStatus=document.querySelector("#copy-serve-status");
+copyServeBtn.onclick=()=>copyText(serveCmd,copyServeStatus,copyServeBtn.parentElement);
+
+const formatRunLine=(runId,mode,profile,state,checked,lanes)=>{
+  if(!runId)return "No active dispatch · Last checked "+(checked||"");
+  return [runId,mode,profile,state,"Last checked "+checked].concat(lanes&&lanes.length?["Lanes: "+lanes.join(", ")]:[]).join(" · ");
+};
+const formatTotalsLine=(received,total,review)=>
+  received+"/"+total+" packs collected · "+review.drafts+" drafts · "+
   review.soft_flags+" soft warnings · "+review.hard_flags+" hard flags · "+review.approved+" reviewed or approved";
+const formatHealthBanner=(checked,hs,elapsedMs,suffix)=>
+  "Health ("+checked+(typeof elapsedMs==="number"?" · "+elapsedMs+"ms":"")+"): "+
+  hs.healthy+" healthy · "+hs.running+" running · "+hs.attention+" attention · "+
+  hs.error+" error · "+hs.collected+" collected"+(suffix?" "+suffix:"");
+
+runEl.textContent=formatRunLine(view.run,view.mode,view.profile,view.state,view.checked,view.lanes);
+totalsEl.textContent=formatTotalsLine(view.received,view.total,view.review||{drafts:0,soft_flags:0,hard_flags:0,approved:0});
+
+const renderGlobalIssues=(items,opts)=>{
+  const list=(items||[]).filter(Boolean);
+  if(!list.length&&!(opts&&opts.reload)){
+    globalIssuesEl.classList.add("hidden");
+    globalIssuesEl.classList.remove("warn");
+    globalIssuesEl.replaceChildren();
+    return;
+  }
+  globalIssuesEl.classList.remove("hidden");
+  globalIssuesEl.classList.toggle("warn",Boolean(opts&&opts.warn));
+  const nodes=[];
+  if(opts&&opts.reload){
+    const p=document.createElement("p");
+    p.textContent=opts.reload+" ";
+    const b=document.createElement("button");
+    b.type="button"; b.textContent="Reload Dashboard";
+    b.onclick=()=>window.location.reload();
+    p.append(b);
+    nodes.push(p);
+  }
+  if(list.length){
+    const ul=document.createElement("ul");
+    for(const msg of list){
+      const li=document.createElement("li"); li.textContent=msg; ul.append(li);
+    }
+    nodes.push(ul);
+  }
+  globalIssuesEl.replaceChildren(...nodes);
+};
+
 if(view.healthSummary){
-  const hs=view.healthSummary;
-  document.querySelector("#health-banner").textContent=
-    "Health snapshot ("+view.checked+"): "+hs.healthy+" healthy · "+hs.running+" running · "+
-    hs.attention+" attention · "+hs.error+" error · "+hs.collected+" collected"+
-    (view.mode==="hybrid"?" (refresh via mimi auto-status or Option 2)":"");
+  bannerEl.textContent=formatHealthBanner(
+    view.checked,view.healthSummary,view.elapsedMs,
+    liveCfg.live?"":"(offline snapshot)"
+  );
+}else if(!view.run){
+  bannerEl.textContent="No dispatch found yet. Start a job via mimi.bat or click Check Batch Health after starting one.";
 }
+renderGlobalIssues(view.globalIssues||[],{warn:false});
+
 const parent=document.querySelector("#workers");
 if(view.stale)el("p","Transport observation unavailable. Local receipts remain visible.",parent,"issues");
+
 const cards={};
+const batchRefs={};
+const workerRefs={};
 const filterable=[];
+let activeFilter="all";
+
 const setFilter=mode=>{
+  activeFilter=mode;
   for(const btn of document.querySelectorAll(".filter-btn"))btn.classList.toggle("active",btn.dataset.f===mode);
   for(const item of filterable){
     let show=true;
@@ -108,27 +194,37 @@ const renderPromptDetails=(items,host)=>{
     const t=el("textarea","",d); t.readOnly=true; t.value=item.text;
   }
 };
-const cardCls=h=>h==="collected"?"collected-card":h==="running"?"running-card":h==="attention"?"attention-card":h==="error"?"error-card":"";
-if(view.mode==="hybrid"&&Array.isArray(view.batches)&&view.batches.length){
+const renderIssuesList=(host,items)=>{
+  const list=(items||[]).filter(Boolean);
+  if(!list.length){host.classList.add("hidden"); host.replaceChildren(); return;}
+  host.classList.remove("hidden");
+  const nodes=list.map(msg=>{const li=document.createElement("li"); li.textContent=msg; return li;});
+  host.replaceChildren(...nodes);
+};
+
+if(!view.run){
+  const empty=el("article","",parent);
+  el("h2","Idle",empty);
+  el("p","No active or previous dispatch is recorded in this workspace yet.",empty,"meta");
+}else if(view.mode==="hybrid"&&Array.isArray(view.batches)&&view.batches.length){
   const byId=Object.fromEntries(view.workers.map(w=>[w.id,w]));
   for(const batch of view.batches){
     const bCard=el("article","",parent,cardCls(batch.health));
     el("h2",batch.id+" (Agent Batch · "+batch.workerIds.length+" segments)",bCard);
     const badges=el("p","",bCard);
     el("span","Agent Batch",badges,"badge tier");
-    el("span",healthLabel(batch.health),badges,"badge "+(batch.health||"healthy"));
+    const bHealthBadge=el("span",healthLabel(batch.health),badges,"badge "+(batch.health||"healthy"));
     el("span",batch.scopeLabel||"Unified",badges,"badge");
-    el("p",batch.status,bCard,"meta");
-    if(batch.issues&&batch.issues.length){
-      const ul=el("ul","",bCard,"issues");
-      for(const msg of batch.issues)el("li",msg,ul);
-    }
+    const bOverlapBadge=el("span","Overlap",badges,"badge overlap"+(batch.overlap?"":" hidden"));
+    const bStatusEl=el("p",batch.status,bCard,"meta");
+    const bIssuesEl=el("ul","",bCard,"issues"+(batch.issues&&batch.issues.length?"":" hidden"));
+    renderIssuesList(bIssuesEl,batch.issues);
     if(batch.prompt||batch.path){
       const bar=el("div","",bCard,"prompt-bar");
       if(batch.prompt)copy("Copy Full Batch Agent Prompt ("+batch.id+")",batch.prompt,bar,"primary");
-      if(batch.path){copy("Copy batch path",batch.path,bar,"secondary");el("span","codex --cd \""+batch.path+"\"",bar,"meta");}
+      if(batch.path){copy("Copy batch path",batch.path,bar,"secondary");el("span",'codex --cd "'+batch.path+'"',bar,"meta");}
     }
-    el("p",batch.entries+" entries · "+batch.jp+" JP chars · "+batch.bytes+" bytes · "+batch.received+"/"+batch.packCount+" packs collected",bCard,"meta");
+    const bCountsEl=el("p",batch.entries+" entries · "+batch.jp+" JP chars · "+batch.bytes+" bytes · "+batch.received+"/"+batch.packCount+" packs collected",bCard,"meta");
     renderPromptDetails([{label:"Full Batch Agent Prompt ("+batch.id+")",text:batch.prompt}],bCard);
     const segWrap=el("details","",bCard);
     if(batch.health!=="collected")segWrap.open=true;
@@ -140,14 +236,13 @@ if(view.mode==="hybrid"&&Array.isArray(view.batches)&&view.batches.length){
       const sCard=el("div","",segHost,"seg-card "+cardCls(seg.health));
       el("h3",seg.id+" (Segment "+seg.segmentIndex+"/"+seg.segmentTotal+")",sCard);
       const sb=el("p","",sCard);
-      el("span",healthLabel(seg.health),sb,"badge "+(seg.health||"healthy"));
+      const sHealthBadge=el("span",healthLabel(seg.health),sb,"badge "+(seg.health||"healthy"));
       el("span",seg.scopeLabel||"Ordinary Text",sb,"badge");
-      if(seg.activeInAgent)el("span","Active in "+batch.id+" Agent",sb,"badge running");
+      const sActiveBadge=el("span","Active in "+batch.id+" Agent",sb,"badge running"+(seg.activeInAgent?"":" hidden"));
+      const sOverlapBadge=el("span","Overlap",sb,"badge overlap"+(seg.overlap?"":" hidden"));
       const ev=el("p",seg.status,sCard,"meta"); cards[seg.id]=ev;
-      if(seg.issues&&seg.issues.length){
-        const ul=el("ul","",sCard,"issues");
-        for(const msg of seg.issues)el("li",msg,ul);
-      }
+      const sIssuesEl=el("ul","",sCard,"issues"+(seg.issues&&seg.issues.length?"":" hidden"));
+      renderIssuesList(sIssuesEl,seg.issues);
       if(seg.health!=="collected"){
         const bar=el("div","",sCard,"prompt-bar");
         if(seg.agentPrompt)copy("Copy Agent Prompt",seg.agentPrompt,bar,"primary");
@@ -159,7 +254,7 @@ if(view.mode==="hybrid"&&Array.isArray(view.batches)&&view.batches.length){
       }
       if(seg.zipPath)el("p","ZIP: "+seg.zipPath,sCard,"meta");
       if(seg.returnLabel)el("p",seg.returnLabel,sCard,"meta");
-      el("p",seg.entries+" entries · "+seg.jp+" JP chars · "+seg.packs.length+" packs · "+seg.received+" collected",sCard,"meta");
+      const sCountsEl=el("p",seg.entries+" entries · "+seg.jp+" JP chars · "+seg.packs.length+" packs · "+seg.received+" collected",sCard,"meta");
       if(seg.held&&seg.held.length)el("p","Held IDs: "+seg.held.join(", "),sCard,"issues");
       if(seg.githubEnabled){
         const b=el("a","Worker branch",sCard);
@@ -176,8 +271,11 @@ if(view.mode==="hybrid"&&Array.isArray(view.batches)&&view.batches.length){
           {label:"GitHub MCP Prompt ("+seg.id+")",text:seg.githubPrompt},
         ],sCard);
       }
+      workerRefs[seg.id]={card:sCard,baseCls:"seg-card",healthBadge:sHealthBadge,activeBadge:sActiveBadge,overlapBadge:sOverlapBadge,statusEl:ev,issuesEl:sIssuesEl,countsEl:sCountsEl,meta:seg};
     }
-    filterable.push({node:bCard,status:batch.health||"healthy"});
+    const fItem={node:bCard,status:batch.health||"healthy"};
+    filterable.push(fItem);
+    batchRefs[batch.id]={card:bCard,baseCls:"",healthBadge:bHealthBadge,overlapBadge:bOverlapBadge,statusEl:bStatusEl,issuesEl:bIssuesEl,countsEl:bCountsEl,meta:batch,filterItem:fItem};
   }
 }else{
   for(const worker of view.workers){
@@ -185,19 +283,18 @@ if(view.mode==="hybrid"&&Array.isArray(view.batches)&&view.batches.length){
     el("h2",worker.id,card);
     const badges=el("p","",card);
     el("span",worker.scopeLabel||"Ordinary Text",badges,"badge");
-    el("span",healthLabel(worker.health),badges,"badge "+(worker.health||"healthy"));
+    const wHealthBadge=el("span",healthLabel(worker.health),badges,"badge "+(worker.health||"healthy"));
     el("span","Built-In Self-Audit",badges,"badge");
+    const wOverlapBadge=el("span","Overlap",badges,"badge overlap"+(worker.overlap?"":" hidden"));
     const evidence=el("p",worker.status,card,"meta"); cards[worker.id]=evidence;
-    if(worker.issues&&worker.issues.length){
-      const ul=el("ul","",card,"issues");
-      for(const msg of worker.issues)el("li",msg,ul);
-    }
+    const wIssuesEl=el("ul","",card,"issues"+(worker.issues&&worker.issues.length?"":" hidden"));
+    renderIssuesList(wIssuesEl,worker.issues);
     if(worker.prompt){
       copy(view.mode==="agent"?"Copy Agent Prompt":"Copy Prompt",worker.prompt,card,"primary");
     }
     if(worker.path){copy(worker.pathLabel,worker.path,card,"secondary");el("p",worker.path,card,"meta");}
     if(worker.returnLabel)el("p",worker.returnLabel,card,"meta");
-    el("p",worker.entries+" entries · "+worker.jp+" JP characters · "+worker.bytes+
+    const wCountsEl=el("p",worker.entries+" entries · "+worker.jp+" JP characters · "+worker.bytes+
       " packet bytes · "+worker.targets+" linked targets · "+worker.received+" collected",card,"meta");
     const packHost=worker.packs.length>10?el("details","",card):card;
     if(worker.packs.length>10)el("summary","Packs ("+worker.packs.length+")",packHost);
@@ -214,9 +311,162 @@ if(view.mode==="hybrid"&&Array.isArray(view.batches)&&view.batches.length){
     }
     renderPromptDetails([{label:"Prompt",text:worker.prompt}],card);
     el("small",view.mode==="agent"?"Next: finished workers auto-run Collect & Apply incrementally (or click Option 2 in mimi.bat if stopped early/with holds).":"Next: when the worker finishes, click Option 2 (Collect & Apply to Game) in mimi.bat.",card);
-    filterable.push({node:card,status:worker.health||"healthy"});
+    const fItem={node:card,status:worker.health||"healthy"};
+    filterable.push(fItem);
+    workerRefs[worker.id]={card,baseCls:"",healthBadge:wHealthBadge,overlapBadge:wOverlapBadge,statusEl:evidence,issuesEl:wIssuesEl,countsEl:wCountsEl,meta:worker,filterItem:fItem};
   }
 }
+
+let isLive=Boolean(liveCfg&&liveCfg.live&&liveCfg.apiUrl&&liveCfg.token);
+let pollTimer=null;
+let activeCtrl=null;
+
+const stopAutoRefresh=()=>{
+  if(pollTimer!==null){clearInterval(pollTimer); pollTimer=null;}
+  autoToggle.checked=false;
+};
+const setOfflineMode=reason=>{
+  isLive=false;
+  stopAutoRefresh();
+  autoToggle.disabled=true;
+  checkBtn.disabled=true;
+  ghToggle.disabled=true;
+  modePillEl.textContent=reason==="stopped"?"Offline (Server stopped)":"Offline Snapshot (file://)";
+  modePillEl.className="badge offline";
+  copyServeBtn.classList.remove("hidden");
+};
+const applyHealth=report=>{
+  if(report.run_id&&view.run&&report.run_id!==view.run){
+    renderGlobalIssues(
+      ["The active dispatch changed from "+view.run+" to "+report.run_id+"."],
+      {warn:true,reload:"Dispatch changed."}
+    );
+    bannerEl.textContent="New dispatch detected ("+report.run_id+"). Reload to view its prompts.";
+    return;
+  }
+  if(report.run_id&&!view.run){
+    window.location.reload();
+    return;
+  }
+  runEl.textContent=formatRunLine(report.run_id,report.mode,report.profile,report.status,report.checked_at,report.lanes);
+  if(report.packs&&report.review){
+    totalsEl.textContent=formatTotalsLine(report.packs.received,report.packs.total,report.review);
+  }
+  const extra=[];
+  if(Array.isArray(report.global_issues))extra.push(...report.global_issues);
+  if(report.inbox&&Array.isArray(report.inbox.broken_archives)){
+    for(const msg of report.inbox.broken_archives)extra.push("Inbox ZIP error: "+msg);
+  }
+  if(report.inbox&&Array.isArray(report.inbox.diagnostics)){
+    for(const msg of report.inbox.diagnostics)extra.push("Inbox: "+msg);
+  }
+  if(report.github_error)extra.push("GitHub check unavailable: "+report.github_error);
+  renderGlobalIssues(extra,{warn:report.overall==="attention"&&!(report.global_issues&&report.global_issues.length)});
+  if(report.summary){
+    bannerEl.textContent=formatHealthBanner(
+      report.checked_at,report.summary,report.elapsed_ms,
+      report.github_checked?"(incl. GitHub)":"(local)"
+    );
+  }
+  if(report.batches){
+    for(const [bid,bdata] of Object.entries(report.batches)){
+      const ref=batchRefs[bid];
+      if(!ref)continue;
+      const cls=cardCls(bdata.health);
+      ref.card.className=(ref.baseCls+" "+cls).trim();
+      ref.healthBadge.textContent=healthLabel(bdata.health);
+      ref.healthBadge.className="badge "+(bdata.health||"healthy");
+      ref.overlapBadge.classList.toggle("hidden",!bdata.overlap);
+      ref.statusEl.textContent=bdata.status;
+      renderIssuesList(ref.issuesEl,bdata.issues);
+      ref.countsEl.textContent=ref.meta.entries+" entries · "+ref.meta.jp+" JP chars · "+ref.meta.bytes+" bytes · "+bdata.received+"/"+bdata.pack_count+" packs collected";
+      if(ref.filterItem)ref.filterItem.status=bdata.health||"healthy";
+    }
+  }
+  if(report.workers){
+    for(const [wid,wdata] of Object.entries(report.workers)){
+      const ref=workerRefs[wid];
+      if(!ref)continue;
+      const cls=cardCls(wdata.health);
+      ref.card.className=(ref.baseCls+" "+cls).trim();
+      ref.healthBadge.textContent=healthLabel(wdata.health);
+      ref.healthBadge.className="badge "+(wdata.health||"healthy");
+      if(ref.activeBadge)ref.activeBadge.classList.toggle("hidden",!wdata.active_in_agent);
+      ref.overlapBadge.classList.toggle("hidden",!wdata.overlap);
+      ref.statusEl.textContent=wdata.status;
+      renderIssuesList(ref.issuesEl,wdata.issues);
+      if(view.mode==="hybrid"){
+        ref.countsEl.textContent=ref.meta.entries+" entries · "+ref.meta.jp+" JP chars · "+ref.meta.packs.length+" packs · "+wdata.received+" collected";
+      }else{
+        ref.countsEl.textContent=ref.meta.entries+" entries · "+ref.meta.jp+" JP characters · "+ref.meta.bytes+" packet bytes · "+ref.meta.targets+" linked targets · "+wdata.received+" collected";
+      }
+      if(ref.filterItem)ref.filterItem.status=wdata.health||"healthy";
+    }
+  }
+  setFilter(activeFilter);
+};
+
+const runHealthCheck=async()=>{
+  if(!isLive)return;
+  if(activeCtrl)activeCtrl.abort();
+  const ctrl=new AbortController();
+  activeCtrl=ctrl;
+  checkBtn.disabled=true;
+  const origLabel=checkBtn.textContent;
+  checkBtn.textContent="Checking...";
+  try{
+    const qs=ghToggle.checked?"?github=1":"";
+    const signal=typeof AbortSignal.any==="function"&&typeof AbortSignal.timeout==="function"
+      ?AbortSignal.any([ctrl.signal,AbortSignal.timeout(15000)])
+      :ctrl.signal;
+    const res=await fetch(liveCfg.apiUrl+qs,{
+      method:"GET",
+      headers:{"X-Mimi-Token":liveCfg.token,"Accept":"application/json"},
+      credentials:"same-origin",
+      redirect:"error",
+      cache:"no-store",
+      signal,
+    });
+    if(res.status===401||res.status===403){
+      throw new Error("auth");
+    }
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    const data=await res.json();
+    if(activeCtrl===ctrl)applyHealth(data);
+  }catch(err){
+    if(err&&err.name==="AbortError")return;
+    setOfflineMode("stopped");
+    bannerEl.textContent=
+      "Server stopped or unreachable — showing last known snapshot. Restart mimi.bat or run: "+serveCmd;
+  }finally{
+    if(activeCtrl===ctrl){
+      activeCtrl=null;
+      checkBtn.textContent=origLabel;
+      if(isLive)checkBtn.disabled=false;
+    }
+  }
+};
+
+if(isLive){
+  modePillEl.textContent="Live (127.0.0.1)";
+  modePillEl.className="badge live";
+  if((view.mode==="github"||view.mode==="hybrid")&&view.board&&view.state!=="CLOSED"){
+    ghWrap.classList.remove("hidden");
+  }
+  checkBtn.onclick=()=>runHealthCheck();
+  autoToggle.onchange=()=>{
+    if(pollTimer!==null){clearInterval(pollTimer); pollTimer=null;}
+    if(autoToggle.checked&&isLive){
+      pollTimer=setInterval(()=>{
+        if(document.visibilityState==="visible"&&!activeCtrl&&isLive)runHealthCheck();
+      },30000);
+    }
+  };
+}else{
+  setOfflineMode("file");
+  checkBtn.title="Start mimi.bat or run mimi dashboard --serve --open to enable live checks.";
+}
+
 if((view.mode==="github"||view.mode==="hybrid")&&view.board&&view.state!=="CLOSED"){
   const panel=el("aside","",parent);
   const label=el("label","Board-only GitHub read token",panel), input=el("input","",label);
@@ -334,83 +584,149 @@ def _static_health(pack_count, received_count, observed, hold_list, *, stale=Fal
 
 
 def _collected_via_label(packs, receipts):
-    lanes = sorted({str(receipts[p["workpack_id"]].get("mode") or "") for p in packs if p["workpack_id"] in receipts})
+    lanes = sorted(
+        {str(receipts[p["workpack_id"]].get("mode") or "") for p in packs if p["workpack_id"] in receipts}
+    )
     lanes = [ln for ln in lanes if ln]
     return ", ".join(lanes)
 
 
-def render(cfg, directory, manifest, state, progress, receipts, review, *, stale=False):
+def _json_script_payload(obj):
+    return encode(obj).decode("utf-8").replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+
+
+def build_view(
+    cfg,
+    directory,
+    manifest,
+    state,
+    progress,
+    receipts,
+    review,
+    *,
+    stale=False,
+    health_report=None,
+):
     run, mode = manifest["run_id"], manifest["mode"]
     is_hybrid = mode == "hybrid"
     pub_lanes = list(state.get("published_lanes") or manifest.get("lanes") or (mode,))
     has_agent = mode == "agent" or (is_hybrid and "agent" in pub_lanes)
     has_zip = mode == "zip" or (is_hybrid and "zip" in pub_lanes)
-    has_github = (mode == "github" or (is_hybrid and "github" in pub_lanes)) and bool(state.get("publication_sha"))
+    has_github = (mode == "github" or (is_hybrid and "github" in pub_lanes)) and bool(
+        state.get("publication_sha")
+    )
     jobs_root = agent_jobs_run_dir(cfg, directory, manifest) if has_agent else None
     total_batches = len(manifest.get("batches") or ()) if is_hybrid else len(manifest["workers"])
     can_prompt = bool(state.get("published")) and state["status"] != "CLOSED" and not stale
     inbox_dir = root(cfg) / "inbox"
 
+    hr_workers = (health_report or {}).get("workers") or {}
+    hr_batches = (health_report or {}).get("batches") or {}
+    checked_at = (health_report or {}).get("checked_at") or timestamp()
+    effective_review = (health_report or {}).get("review") or review
+
+    global_issues = []
+    if health_report:
+        global_issues.extend(health_report.get("global_issues") or ())
+        for msg in (health_report.get("inbox") or {}).get("broken_archives") or ():
+            global_issues.append(f"Inbox ZIP error: {msg}")
+        for msg in (health_report.get("inbox") or {}).get("diagnostics") or ():
+            global_issues.append(f"Inbox: {msg}")
+        if health_report.get("github_error"):
+            global_issues.append(f"GitHub check unavailable: {health_report['github_error']}")
+
     view = {
-        "run": run, "mode": mode, "profile": manifest["profile"], "state": state["status"],
+        "run": run,
+        "mode": mode,
+        "profile": manifest["profile"],
+        "state": state["status"],
         "lanes": pub_lanes if is_hybrid else [mode],
-        "checked": timestamp(), "received": len(receipts), "review": review, "workers": [],
+        "checked": checked_at,
+        "elapsedMs": (health_report or {}).get("elapsed_ms"),
+        "received": len(receipts),
+        "review": effective_review,
+        "workers": [],
         "batches": [],
         "total": sum(len(worker["packs"]) for worker in manifest["workers"]),
-        "board": manifest["board"]["repo_id"] if manifest["board"] else None, "stale": stale,
+        "board": manifest["board"]["repo_id"] if manifest["board"] else None,
+        "stale": stale,
+        "globalIssues": global_issues,
     }
 
-    worker_by_id = {w["worker_id"]: w for w in manifest["workers"]}
     health_counts = {"healthy": 0, "running": 0, "attention": 0, "error": 0, "collected": 0}
 
     for worker in manifest["workers"]:
         wid, packs = worker["worker_id"], worker["packs"]
         observed = progress.get(wid, {})
+        hr_w = hr_workers.get(wid)
         held = observed.get("held", {})
-        hold_list = [f"{pid}/{eid}" for pid, entries in held.items() for eid in entries]
+        hold_list = (
+            list(hr_w.get("held") or ())
+            if hr_w is not None
+            else [f"{pid}/{eid}" for pid, entries in held.items() for eid in entries]
+        )
         scope_label, ptypes = _scope_label(packs)
         received_n = sum(pack["workpack_id"] in receipts for pack in packs)
-        health, issues = _static_health(len(packs), received_n, observed, hold_list, stale=stale)
+        if hr_w is not None:
+            health = hr_w["health"]
+            issues = list(hr_w.get("issues") or ())
+            overlap = bool(hr_w.get("overlap"))
+            active_in_agent = bool(hr_w.get("active_in_agent"))
+            status_text = hr_w["status"]
+            pr_num = hr_w.get("pr")
+        else:
+            health, issues = _static_health(len(packs), received_n, observed, hold_list, stale=stale)
+            overlap = False
+            active_in_agent = bool(observed.get("active_in_agent"))
+            status_text = observed.get("delivery", state["status"])
+            pr_num = observed.get("pr")
         if not is_hybrid:
             health_counts[health] += 1
         via = _collected_via_label(packs, receipts)
         info = {
-            "id": wid, "scopeLabel": scope_label,
+            "id": wid,
+            "scopeLabel": scope_label,
             "packs": [{"id": pack["workpack_id"], "category": pack["category"]} for pack in packs],
             "entries": sum(len(pack["entry_ids"]) for pack in packs),
-            "jp": sum(pack["jp_chars"] for pack in packs), "bytes": sum(pack["bytes"] for pack in packs),
+            "jp": sum(pack["jp_chars"] for pack in packs),
+            "bytes": sum(pack["bytes"] for pack in packs),
             "targets": sum(len(pack["target_ids"]) for pack in packs),
             "received": received_n,
-            "held": hold_list, "status": observed.get("delivery", state["status"]),
-            "pr": observed.get("pr"),
-            "health": health, "issues": issues,
+            "held": hold_list,
+            "status": status_text,
+            "pr": pr_num,
+            "health": health,
+            "issues": issues,
+            "overlap": overlap,
             "githubEnabled": has_github,
         }
-        if received_n == len(packs) and packs:
-            info["status"] = f"Collected (via {via})" if via else "Collected"
-        elif mode == "agent" and "saved" in observed:
-            info["status"] = (
-                f"{observed['saved']}/{info['entries']} saved · {len(hold_list)} held · "
-                f"{observed['pending']} unprocessed · {observed['complete_packs']}/{len(packs)} packs complete"
-            )
-            if not observed["pending"]:
-                info["status"] += " · Needs clarification" if hold_list else " · Ready for collection"
-        elif is_hybrid:
-            parts = []
-            if "saved" in observed:
-                parts.append(
-                    f"Agent: {observed['saved']}/{info['entries']} saved · "
-                    f"{len(hold_list)} held · {observed['pending']} pending"
+        if hr_w is None:
+            if received_n == len(packs) and packs:
+                info["status"] = f"Collected (via {via})" if via else "Collected"
+            elif mode == "agent" and "saved" in observed:
+                info["status"] = (
+                    f"{observed['saved']}/{info['entries']} saved · {len(hold_list)} held · "
+                    f"{observed['pending']} unprocessed · {observed['complete_packs']}/{len(packs)} packs complete"
                 )
-            if observed.get("zip_delivery"):
-                parts.append(f"ZIP: {observed['zip_delivery']}")
-            if observed.get("github_delivery"):
-                parts.append(f"GitHub: {observed['github_delivery']}")
-            info["status"] = " · ".join(parts) if parts else state["status"]
+                if not observed["pending"]:
+                    info["status"] += " · Needs clarification" if hold_list else " · Ready for collection"
+            elif is_hybrid:
+                parts = []
+                if "saved" in observed:
+                    parts.append(
+                        f"Agent: {observed['saved']}/{info['entries']} saved · "
+                        f"{len(hold_list)} held · {observed['pending']} pending"
+                    )
+                if observed.get("zip_delivery"):
+                    parts.append(f"ZIP: {observed['zip_delivery']}")
+                if observed.get("github_delivery"):
+                    parts.append(f"GitHub: {observed['github_delivery']}")
+                info["status"] = " · ".join(parts) if parts else state["status"]
+        if is_hybrid:
             info["batchId"] = worker.get("batch_id")
             info["segmentIndex"] = worker.get("segment_index")
             info["segmentTotal"] = worker.get("segment_total")
-            info["activeInAgent"] = bool(observed.get("active_in_agent"))
+            info["activeInAgent"] = active_in_agent
 
         if can_prompt:
             if is_hybrid:
@@ -479,30 +795,41 @@ def render(cfg, directory, manifest, state, progress, receipts, review, *, stale
             b_packs = batch["packs"]
             wids = list(batch["worker_ids"])
             b_obs = progress.get(bid, {})
+            hr_b = hr_batches.get(bid)
             b_held = b_obs.get("held", {})
             b_hold_list = [f"{pid}/{eid}" for pid, entries in b_held.items() for eid in entries]
             b_scope, b_ptypes = _scope_label(b_packs)
             b_rec = sum(p["workpack_id"] in receipts for p in b_packs)
-            b_health, b_issues = _static_health(len(b_packs), b_rec, b_obs, b_hold_list, stale=stale)
-            health_counts[b_health] += 1
             b_entries = sum(len(p["entry_ids"]) for p in b_packs)
-            b_status = (
-                "Collected" if (b_rec == len(b_packs) and b_packs) else
-                (
-                    f"{b_obs['saved']}/{b_entries} saved · {len(b_hold_list)} held · "
-                    f"{b_obs['pending']} pending · {b_rec}/{len(b_packs)} packs collected"
-                    if "saved" in b_obs
-                    else f"{b_rec}/{len(b_packs)} packs collected"
+            if hr_b is not None:
+                b_health = hr_b["health"]
+                b_issues = list(hr_b.get("issues") or ())
+                b_overlap = bool(hr_b.get("overlap"))
+                b_status = hr_b["status"]
+            else:
+                b_health, b_issues = _static_health(len(b_packs), b_rec, b_obs, b_hold_list, stale=stale)
+                b_overlap = False
+                b_status = (
+                    "Collected" if (b_rec == len(b_packs) and b_packs) else
+                    (
+                        f"{b_obs['saved']}/{b_entries} saved · {len(b_hold_list)} held · "
+                        f"{b_obs['pending']} pending · {b_rec}/{len(b_packs)} packs collected"
+                        if "saved" in b_obs
+                        else f"{b_rec}/{len(b_packs)} packs collected"
+                    )
                 )
-            )
+            health_counts[b_health] += 1
             b_info = {
-                "id": bid, "workerIds": wids, "scopeLabel": b_scope,
+                "id": bid,
+                "workerIds": wids,
+                "scopeLabel": b_scope,
                 "packCount": len(b_packs),
                 "entries": b_entries,
                 "jp": sum(p["jp_chars"] for p in b_packs),
                 "bytes": sum(p["bytes"] for p in b_packs),
                 "received": b_rec,
                 "health": b_health,
+                "overlap": b_overlap,
                 "issues": b_issues,
                 "status": b_status,
             }
@@ -515,11 +842,110 @@ def render(cfg, directory, manifest, state, progress, receipts, review, *, stale
                     hybrid_mode=True,
                 )
             view["batches"].append(b_info)
-        del worker_by_id
 
-    view["healthSummary"] = health_counts
-    serialized = encode(view).decode("utf-8").replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-    raw = HTML.replace("SNAPSHOT", serialized).encode("utf-8")
+    view["healthSummary"] = (health_report or {}).get("summary") or health_counts
+    return view
+
+
+def render_html(view, *, live_config=None):
+    """Serialize a dashboard view dict to standalone UTF-8 HTML bytes (zero disk writes)."""
+    live_obj = live_config if isinstance(live_config, dict) else {"live": False}
+    return (
+        HTML.replace("SNAPSHOT", _json_script_payload(view))
+        .replace("LIVE_CONFIG", _json_script_payload(live_obj))
+        .encode("utf-8")
+    )
+
+
+def _minimal_view(report):
+    return {
+        "run": report.get("run_id"),
+        "mode": report.get("mode") or "idle",
+        "profile": report.get("profile") or "",
+        "state": report.get("status") or "IDLE",
+        "lanes": list(report.get("lanes") or ()),
+        "checked": report.get("checked_at") or timestamp(),
+        "elapsedMs": report.get("elapsed_ms"),
+        "received": (report.get("packs") or {}).get("received", 0),
+        "total": (report.get("packs") or {}).get("total", 0),
+        "review": report.get("review") or {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0},
+        "workers": [],
+        "batches": [],
+        "board": None,
+        "stale": False,
+        "globalIssues": list(report.get("global_issues") or ()),
+        "healthSummary": report.get("summary") or {
+            "healthy": 0, "running": 0, "attention": 0, "error": 0, "collected": 0,
+        },
+    }
+
+
+def render_live_html(cfg, *, live_config=None):
+    """Render live dashboard HTML strictly in memory (zero disk writes)."""
+    from . import health
+
+    report = health.inspect_dispatch_health(cfg, check_github=False)
+    if not report.get("run_id"):
+        return render_html(_minimal_view(report), live_config=live_config)
+    try:
+        pointer = get_pointer(cfg)
+        if not pointer.get("run_id"):
+            return render_html(_minimal_view(report), live_config=live_config)
+        directory, run, _sha, state = load_run(cfg)
+    except (OSError, ValueError, KeyError):
+        return render_html(_minimal_view(report), live_config=live_config)
+
+    # Reconstruct receipt map keyed by workpack_id for prompt suppression & collected counts.
+    receipts = {}
+    if cfg.workspace_db_path.is_file():
+        try:
+            from mimi.db.readonly_snapshot import open_workspace_readonly
+
+            with open_workspace_readonly(cfg.workspace_db_path) as conn:
+                prefix = f"ops_receipt:v1:{run['run_id']}:"
+                like = prefix.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+                for row in conn.execute(
+                    "SELECT key, value FROM meta WHERE key LIKE ? ESCAPE '\\'",
+                    (like,),
+                ).fetchall():
+                    key = str(row["key"])
+                    if key.startswith(prefix):
+                        from .protocol import decode
+
+                        try:
+                            receipts[key[len(prefix) :]] = decode(str(row["value"]).encode("utf-8"))
+                        except (OSError, ValueError):
+                            pass
+        except (OSError, ValueError):
+            pass
+
+    view = build_view(
+        cfg,
+        directory,
+        run,
+        state,
+        {},
+        receipts,
+        report.get("review") or {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0},
+        stale=False,
+        health_report=report,
+    )
+    return render_html(view, live_config=live_config)
+
+
+def render(cfg, directory, manifest, state, progress, receipts, review, *, stale=False, health_report=None):
+    view = build_view(
+        cfg,
+        directory,
+        manifest,
+        state,
+        progress,
+        receipts,
+        review,
+        stale=stale,
+        health_report=health_report,
+    )
+    raw = render_html(view, live_config={"live": False})
     atomic(directory / "worker_dashboard.html", raw)
     path = root(cfg) / "worker_dashboard.html"
     atomic(path, raw)
