@@ -97,6 +97,36 @@ class _ReadyPack:
     complete: bool
     targets: list[_PreparedTarget]
     target_entry_ids: set[str]
+    prior_partial_receipt: dict[str, Any] | None = None
+
+
+def _validate_prior_partial_receipt(raw_value: str, *, context: dict[str, Any]) -> dict[str, Any]:
+    """Validate an existing partial ops receipt before allowing incremental or final import."""
+    doc = parse_json_unique_object(raw_value, context="ops_partial_receipt")
+    if (
+        doc.get("partial") is not True
+        or doc.get("manifest_sha256") != context.get("manifest_sha256")
+        or doc.get("binding_sha256") != context.get("binding_sha256")
+        or doc.get("linked_sha256") != context.get("linked_sha256")
+        or doc.get("worker_id") != context.get("worker_id")
+        or not isinstance(doc.get("targets"), dict)
+        or not isinstance(doc.get("target_states"), dict)
+    ):
+        raise ValueError("Committed partial receipt disagrees with frozen dispatch contract")
+    for tid, st in doc["target_states"].items():
+        if (
+            type(tid) is not str
+            or not tid
+            or not isinstance(st, dict)
+            or type(st.get("status")) is not str
+            or not st["status"]
+            or type(st.get("origin")) is not str
+            or not st["origin"]
+            or type(st.get("en_sha256")) is not str
+            or not st["en_sha256"]
+        ):
+            raise ValueError("Committed partial receipt has malformed target_states")
+    return doc
 
 
 def _check_utf8_encodable(text: str, *, label: str) -> None:
@@ -266,16 +296,25 @@ def import_responses(
     expected_packs: AbstractSet[str] | None = None,
     require_complete_packs: bool = False,
     ops_receipts: dict[str, dict[str, Any]] | None = None,
+    ops_partial_receipts: dict[str, dict[str, Any]] | None = None,
     allow_ops_promote: bool = False,
     assignments_dir: Path | None = None,
     reports_dir: Path | None = None,
 ) -> ImportResult:
     """Import .json/.md responses with strict pre-write anti-drift, local Assignment.finish(), and fix_name()."""
+    if ops_receipts is not None and ops_partial_receipts is not None:
+        raise ValueError("ops_receipts and ops_partial_receipts are mutually exclusive")
     if ops_receipts is not None and (
         expected_packs is None or set(ops_receipts) != expected_packs
         or not require_complete_packs or (promote_clean and not allow_ops_promote)
     ):
         raise ValueError("Dispatch receipts require exact pack membership and draft-only strict import")
+    if ops_partial_receipts is not None and (
+        expected_packs is None or set(ops_partial_receipts) != expected_packs
+        or require_complete_packs or (promote_clean and not allow_ops_promote)
+    ):
+        raise ValueError("Partial dispatch receipts require exact pack membership and require_complete_packs=False")
+    active_ops_receipts = ops_receipts if ops_receipts is not None else ops_partial_receipts
     if not isinstance(glossary, ActiveGlossaryV4):
         raise TypeError(f"glossary must be ActiveGlossaryV4, got {type(glossary).__name__}")
     active_profile = glossary.profile
@@ -337,13 +376,13 @@ def import_responses(
         try:
             if resp_file.stat().st_size > MAX_RESPONSE_BYTES:
                 raise ValueError(f"Response file exceeds maximum size ({MAX_RESPONSE_BYTES} bytes)")
-            if ops_receipts is None:
+            if active_ops_receipts is None:
                 raw_text = resp_file.read_text(encoding="utf-8-sig")
             else:
                 raw_bytes = resp_file.read_bytes()
                 raw_text = raw_bytes.decode("utf-8")
                 strict_obj = parse_json_unique_object(raw_text)
-                context = ops_receipts[strict_obj["workpack_id"]]
+                context = active_ops_receipts[strict_obj["workpack_id"]]
                 canonical = dict(strict_obj, translations=sorted(
                     strict_obj["translations"], key=lambda item: item["entry_id"]
                 ))
@@ -386,13 +425,47 @@ def import_responses(
                 if wp_row is None:
                     _reject(f"{resp_file.name}: Unknown workpack_id {wp_id!r}", is_drift=True)
                     continue
+                prior_partial_receipt: dict[str, Any] | None = None
                 if ops_receipts is not None:
                     context = ops_receipts[wp_id]
                     receipt_exists = conn.execute(
                         "SELECT 1 FROM meta WHERE key = ?", (context["key"],)
                     ).fetchone()
-                    if wp_row["status"] != "OPEN" or receipt_exists is not None:
+                    if receipt_exists is not None:
+                        _reject(f"{wp_id}: dispatch receipt already exists", is_drift=True)
+                        continue
+                    p_key = context.get("partial_key")
+                    if p_key:
+                        p_row = conn.execute("SELECT value FROM meta WHERE key = ?", (p_key,)).fetchone()
+                        if p_row is not None:
+                            prior_partial_receipt = _validate_prior_partial_receipt(
+                                str(p_row["value"]), context=context
+                            )
+                    allowed_statuses = {"OPEN", "IMPORTED"} if prior_partial_receipt is not None else {"OPEN"}
+                    if str(wp_row["status"]) not in allowed_statuses:
                         _reject(f"{wp_id}: dispatch receipt or external import already exists", is_drift=True)
+                        continue
+                    if resp_binding_sha != context["binding_sha256"]:
+                        _reject(f"{wp_id}: dispatch binding changed", is_drift=True)
+                        continue
+                elif ops_partial_receipts is not None:
+                    context = ops_partial_receipts[wp_id]
+                    full_key = context.get("full_key")
+                    if full_key:
+                        full_exists = conn.execute(
+                            "SELECT 1 FROM meta WHERE key = ?", (full_key,)
+                        ).fetchone()
+                        if full_exists is not None:
+                            _reject(f"{wp_id}: full dispatch receipt already exists", is_drift=True)
+                            continue
+                    p_row = conn.execute("SELECT value FROM meta WHERE key = ?", (context["key"],)).fetchone()
+                    if p_row is not None:
+                        prior_partial_receipt = _validate_prior_partial_receipt(
+                            str(p_row["value"]), context=context
+                        )
+                    allowed_statuses = {"OPEN", "IMPORTED"} if prior_partial_receipt is not None else {"OPEN"}
+                    if str(wp_row["status"]) not in allowed_statuses:
+                        _reject(f"{wp_id}: workpack was imported externally", is_drift=True)
                         continue
                     if resp_binding_sha != context["binding_sha256"]:
                         _reject(f"{wp_id}: dispatch binding changed", is_drift=True)
@@ -514,9 +587,9 @@ def import_responses(
                         )
                         continue
 
-                if ops_receipts is not None and compute_binding_sha256(
+                if active_ops_receipts is not None and compute_binding_sha256(
                     {eid: links for eid, (_, links) in wp_items_meta.items()}
-                ) != ops_receipts[wp_id]["linked_sha256"]:
+                ) != active_ops_receipts[wp_id]["linked_sha256"]:
                     _reject(f"{resp_file.name}: Frozen linked metadata changed", is_drift=True)
                     continue
 
@@ -625,7 +698,27 @@ def import_responses(
                             break
 
                         live_en = str(live_row["tl_en_text"] or "")
-                        if "prior_en_sha256" in lk:
+                        partial_t_states = (
+                            prior_partial_receipt["target_states"]
+                            if prior_partial_receipt is not None
+                            else {}
+                        )
+                        if t_eid in partial_t_states:
+                            p_st = partial_t_states[t_eid]
+                            live_prior_en_sha = compute_prior_en_sha256(live_row["tl_en_text"])
+                            if (
+                                p_st["en_sha256"] != live_prior_en_sha
+                                or p_st["status"] != live_status
+                                or p_st["origin"] != live_origin
+                            ):
+                                pack_fail_reason = (
+                                    f"{resp_file.name}: Partial translation baseline drift for entry_id={t_eid!r} "
+                                    f"(partial status={p_st['status']!r}/origin={p_st['origin']!r}, "
+                                    f"live status={live_status!r}/origin={live_origin!r})",
+                                    True,
+                                )
+                                break
+                        elif "prior_en_sha256" in lk:
                             exp_prior_en_sha = lk.get("prior_en_sha256")
                             exp_prior_status = lk.get("prior_status")
                             exp_prior_origin = lk.get("prior_origin")
@@ -711,6 +804,7 @@ def import_responses(
                         complete=complete,
                         targets=prepared_targets,
                         target_entry_ids=seen_targets_in_pack,
+                        prior_partial_receipt=prior_partial_receipt,
                     )
                 )
             except GlossaryV4Error as exc:
@@ -797,6 +891,7 @@ def import_responses(
                 partial_packs += 1
             all_clean = True
             outcomes: dict[str, str] = {}
+            target_states: dict[str, dict[str, str]] = {}
 
             # Load immutable private Assignment session if dispatched via ops/manifest.py.
             local_assignment: Assignment | None = None
@@ -949,17 +1044,30 @@ def import_responses(
                     allow_overwrite_protected=False,
                 )
                 entries_imported += 1
-                if ops_receipts is not None:
+                if active_ops_receipts is not None:
                     outcomes[target_eid] = "SOFT" if vres.ok and vres.soft_flags else status
+                    if ops_partial_receipts is not None:
+                        target_states[target_eid] = {
+                            "status": status,
+                            "origin": clean_origin,
+                            "en_sha256": compute_prior_en_sha256(candidate_en),
+                        }
 
-            wp_status = "VALIDATED" if all_clean and pack.complete else "IMPORTED"
+            if ops_partial_receipts is not None and not pack.complete:
+                wp_status = "OPEN"
+            else:
+                wp_status = "VALIDATED" if all_clean and pack.complete else "IMPORTED"
             conn.execute(
                 "UPDATE workpacks SET status = ?, imported_at = ? WHERE workpack_id = ?",
                 (wp_status, now, pack.wp_id),
             )
             if ops_receipts is not None:
                 context = ops_receipts[pack.wp_id]
-                receipt = {key: value for key, value in context.items() if key != "key"}
+                receipt = {
+                    key: value
+                    for key, value in context.items()
+                    if key not in {"key", "partial_key"}
+                }
                 linked_groups: dict[str, list[str]] = defaultdict(list)
                 for target in pack.targets:
                     linked_groups[target.rep_eid].append(target.entry_dict["entry_id"])
@@ -968,6 +1076,41 @@ def import_responses(
                 conn.execute(
                     "INSERT INTO meta(key, value) VALUES (?, ?)",
                     (context["key"], json.dumps(receipt, ensure_ascii=False, sort_keys=True)),
+                )
+                if context.get("partial_key"):
+                    conn.execute("DELETE FROM meta WHERE key = ?", (context["partial_key"],))
+            elif ops_partial_receipts is not None:
+                context = ops_partial_receipts[pack.wp_id]
+                merged_outcomes: dict[str, str] = {}
+                merged_states: dict[str, dict[str, str]] = {}
+                merged_groups: dict[str, list[str]] = defaultdict(list)
+                if pack.prior_partial_receipt is not None:
+                    merged_outcomes.update(pack.prior_partial_receipt.get("targets") or {})
+                    merged_states.update(pack.prior_partial_receipt.get("target_states") or {})
+                    for rep_k, grp_v in (pack.prior_partial_receipt.get("linked_groups") or {}).items():
+                        merged_groups[str(rep_k)] = list(grp_v)
+                merged_outcomes.update(outcomes)
+                merged_states.update(target_states)
+                for target in pack.targets:
+                    t_id = str(target.entry_dict["entry_id"])
+                    if t_id not in merged_groups[target.rep_eid]:
+                        merged_groups[target.rep_eid].append(t_id)
+                partial_rec = {
+                    key: value
+                    for key, value in context.items()
+                    if key not in {"key", "full_key"}
+                }
+                partial_rec.update(
+                    partial=True,
+                    collected_at=now,
+                    pack_status=wp_status,
+                    targets=merged_outcomes,
+                    target_states=merged_states,
+                    linked_groups=dict(merged_groups),
+                )
+                conn.execute(
+                    "INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)",
+                    (context["key"], json.dumps(partial_rec, ensure_ascii=False, sort_keys=True)),
                 )
 
         if reports_dir is not None and (review_queue_items or fix_name_logs):

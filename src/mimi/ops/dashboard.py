@@ -1,5 +1,7 @@
 """Render a self-contained dashboard with static snapshot and optional live loopback health."""
 
+import re
+
 from . import agent_job, github, zip_bundle
 from .manifest import agent_jobs_run_dir, get_pointer, load_run, root, timestamp
 from .protocol import atomic, encode, packet_type
@@ -847,14 +849,17 @@ def build_view(
     return view
 
 
+_TEMPLATE_SENTINEL_RE = re.compile(r"SNAPSHOT|LIVE_CONFIG")
+
+
 def render_html(view, *, live_config=None):
     """Serialize a dashboard view dict to standalone UTF-8 HTML bytes (zero disk writes)."""
     live_obj = live_config if isinstance(live_config, dict) else {"live": False}
-    return (
-        HTML.replace("SNAPSHOT", _json_script_payload(view))
-        .replace("LIVE_CONFIG", _json_script_payload(live_obj))
-        .encode("utf-8")
-    )
+    replacements = {
+        "SNAPSHOT": _json_script_payload(view),
+        "LIVE_CONFIG": _json_script_payload(live_obj),
+    }
+    return _TEMPLATE_SENTINEL_RE.sub(lambda m: replacements[m.group(0)], HTML).encode("utf-8")
 
 
 def _minimal_view(report):

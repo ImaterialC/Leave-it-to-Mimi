@@ -123,10 +123,14 @@ _STAR_DIGIT_RE = re.compile(r"(?:[\d０-９]\s*★|★\s*[\d０-９])")
 _PROTECTED_NORM_SPLIT_RE = re.compile(
     r"("
     r"\[\[(?:[^\[\]]|\[(?!\[)|\](?!\]))*\]\]"
-    r"|</?(?:color|b|i|size|material|quad)(?:(?:=|%3D)[^<>]+)?>"
-    r"|\[(?:[0-9a-fA-F]{6}(?:,[0-9a-fA-F]{6})?|[0-9a-fA-F]{8}(?:,[0-9a-fA-F]{8})?|-|/?(?:b|i|u|s|sub|sup|c))\]"
-    r"|\{(?:\d+|playername)\}"
+    r"|</?(?:color|b|i|size|rub|material|quad)(?:[^<>]*)?>"
+    r"|\[(?:[0-9a-fA-F]{6,8}(?:[,-][0-9a-fA-F]{6,8})?|-|/|/?(?:b|i|u|s|sub|sup|c))\]"
+    r"|\[rub:[^\]\r\n]*\]|\[/rub\]"
+    r"|\[/?size(?:=[^\]\r\n]*)?\]"
+    r"|\[url=[^\]\r\n]*\]|\[/url\]"
+    r"|\{[A-Za-z0-9_]+\}"
     r"|%%|(?<![0-9%])%(?:[+-0#]?\d*(?:\.\d+)?)?[sdifuxX]"
+    r"|\\n|%3D"
     r")",
     re.IGNORECASE,
 )
@@ -685,7 +689,10 @@ def _apply_glossary_auto_swap(jp, text, glossary, *, context=""):
 
     def _sub_match(m):
         matched = m.group(0)
-        bad, en_val, cs = active[matched.casefold()]
+        entry = active.get(matched.casefold())
+        if entry is None:
+            return matched
+        bad, en_val, cs = entry
         if cs and matched != bad:
             return matched
         return en_val
@@ -1351,17 +1358,33 @@ def scan_job(root, job, packets):
     return completed, pending
 
 
-def _read_collected_pack_ids(root):
+def read_collected_pack_ids(root, *, valid_pack_ids=None):
     path = safe_path(root, COLLECTED_PACKS_FILE)
-    if not path.is_file():
+    if not path.exists():
         return set()
     doc = decode(read(path, MAX_RESPONSE))
     if type(doc) is not dict:
         raise ValueError(f"Invalid {COLLECTED_PACKS_FILE}: expected JSON object")
-    raw_ids = doc.get("collected_pack_ids", [])
+    if not set(doc) <= {"version", "collected_pack_ids"} or "collected_pack_ids" not in doc:
+        raise ValueError(f"Invalid {COLLECTED_PACKS_FILE}: unexpected or missing fields")
+    if "version" in doc and (type(doc["version"]) is not int or doc["version"] != 1):
+        raise ValueError(f"Invalid {COLLECTED_PACKS_FILE}: unsupported version {doc['version']!r}")
+    raw_ids = doc["collected_pack_ids"]
     if type(raw_ids) is not list or any(type(item) is not str or not item for item in raw_ids):
         raise ValueError(f"Invalid {COLLECTED_PACKS_FILE}: 'collected_pack_ids' must be a list of strings")
-    return set(raw_ids)
+    ids = set(raw_ids)
+    if len(ids) != len(raw_ids):
+        raise ValueError(f"Invalid {COLLECTED_PACKS_FILE}: duplicate pack IDs")
+    if valid_pack_ids is not None:
+        unknown_ids = sorted(ids - set(valid_pack_ids))
+        if unknown_ids:
+            raise ValueError(
+                f"Invalid {COLLECTED_PACKS_FILE}: unknown pack ID(s) not in assignment: {', '.join(unknown_ids[:5])}"
+            )
+    return ids
+
+
+_read_collected_pack_ids = read_collected_pack_ids
 
 
 def _resolve_segment_packs(job, segment):
@@ -1411,16 +1434,18 @@ def _scan_agent_index(root, job, *, segment=None, collected_pack_ids=None):
                 pending_count += 1
             else:
                 saved_items.append((spec, eid, name))
-                saved_by_eid[eid] = (spec, name)
+                saved_by_eid[(pid, eid)] = (spec, name)
     return results, saved_by_eid, saved_items, first_pending, pending_count, seg, active_packs, collected_count
 
 
-def _results_dir_fingerprint(results):
+def _results_dir_fingerprint(results, *, allowed_names=None):
     if not results.exists():
         return digest(b"[]")
     rows = []
     with os.scandir(results) as entries:
         for item in entries:
+            if allowed_names is not None and item.name not in allowed_names:
+                continue
             info = item.stat(follow_symlinks=False)
             rows.append([item.name, info.st_size, info.st_mtime_ns])
     rows.sort()
@@ -1499,11 +1524,11 @@ def _valid_active_window(rec):
     return True
 
 
-def _read_cache_doc(root, results, total_saved, *, segment=None):
+def _read_cache_doc(root, results, total_saved, *, segment=None, allowed_names=None):
     cached = _read_raw_cache_doc(root, segment=segment)
     if cached is None:
         return None
-    fp = _results_dir_fingerprint(results)
+    fp = _results_dir_fingerprint(results, allowed_names=allowed_names)
     if not (
         cached.get("names_sha") == fp
         and cached.get("total") == total_saved
@@ -1533,12 +1558,13 @@ def _write_cache_doc(
     holds,
     *,
     segment=None,
+    allowed_names=None,
     last_batch=None,
     pending_batch=None,
     active_window=None,
     wire_bytes=None,
 ):
-    fp = _results_dir_fingerprint(results)
+    fp = _results_dir_fingerprint(results, allowed_names=allowed_names)
     doc = {"names_sha": fp, "total": total_saved, "held": holds}
     if last_batch is not None:
         doc["last_batch"] = last_batch
@@ -1551,13 +1577,13 @@ def _write_cache_doc(
     atomic(safe_path(root, _counts_cache_file(segment)), encode(doc))
 
 
-def _read_counts_cache(root, results, total_saved, *, segment=None):
-    doc = _read_cache_doc(root, results, total_saved, segment=segment)
+def _read_counts_cache(root, results, total_saved, *, segment=None, allowed_names=None):
+    doc = _read_cache_doc(root, results, total_saved, segment=segment, allowed_names=allowed_names)
     return doc["held"] if doc is not None else None
 
 
-def _write_counts_cache(root, results, total_saved, holds, *, segment=None):
-    _write_cache_doc(root, results, total_saved, holds, segment=segment)
+def _write_counts_cache(root, results, total_saved, holds, *, segment=None, allowed_names=None):
+    _write_cache_doc(root, results, total_saved, holds, segment=segment, allowed_names=allowed_names)
 
 
 def _jsonl_dumps(obj):
@@ -1983,9 +2009,10 @@ def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, co
     collected = set(collected_pack_ids or ())
     pending_specs = []
     for spec in pack_list:
-        if spec["workpack_id"] in collected:
+        pid = spec["workpack_id"]
+        if pid in collected:
             continue
-        if any(eid not in saved_by_eid for eid in spec["entry_ids"]):
+        if any((pid, eid) not in saved_by_eid for eid in spec["entry_ids"]):
             pending_specs.append(spec)
     if not pending_specs:
         return None
@@ -1999,8 +2026,9 @@ def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, co
     def _jp_len(entry):
         return len(str(entry.get("jp_popup") or "")) if ptype == "skill_effects" else len(str(entry["jp"]))
 
+    first_pid = first_spec["workpack_id"]
     first_pending_entries = [
-        e for e in first_packet["entries"] if item_id_of(e, ptype) not in saved_by_eid
+        e for e in first_packet["entries"] if (first_pid, item_id_of(e, ptype)) not in saved_by_eid
     ]
     admitted_first = [first_pending_entries[0]]
     cur_chars = _jp_len(first_pending_entries[0])
@@ -2039,8 +2067,9 @@ def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, co
             if packet_type(next_spec) != ptype:
                 break
             next_packet = _load_packet(root, next_spec)
+            next_pid = next_spec["workpack_id"]
             next_pending = [
-                e for e in next_packet["entries"] if item_id_of(e, ptype) not in saved_by_eid
+                e for e in next_packet["entries"] if (next_pid, item_id_of(e, ptype)) not in saved_by_eid
             ]
             if not next_pending:
                 continue
@@ -2119,10 +2148,11 @@ def _resolve_counts(
     collected_count=0,
     force_scan=False,
 ):
+    saved_names = {name for _, _, name in saved_items}
     holds = (
         None
         if (force_scan or first_pending is None)
-        else _read_counts_cache(root, results, len(saved_items), segment=segment)
+        else _read_counts_cache(root, results, len(saved_items), segment=segment, allowed_names=saved_names)
     )
     if holds is None:
         holds = 0
@@ -2144,6 +2174,7 @@ def _resolve_counts(
         _write_cache_doc(
             root, results, len(saved_items), holds,
             segment=segment,
+            allowed_names=saved_names,
             last_batch=valid_lb,
             active_window=valid_aw,
             wire_bytes=wb,
@@ -2187,7 +2218,8 @@ def _render_batch_view(
             wb = existing.get("wire_bytes") if existing and type(existing.get("wire_bytes")) is int and existing["wire_bytes"] >= 0 else None
             _write_cache_doc(
                 root, results, len(saved_items), counts["held"],
-                segment=segment, last_batch=valid_lb, active_window=None, wire_bytes=wb,
+                segment=segment, allowed_names={name for _, _, name in saved_items},
+                last_batch=valid_lb, active_window=None, wire_bytes=wb,
             )
         return {"lines": [line], "json": dict(counts, status=status)}
     window = _build_turn_window(
@@ -2213,7 +2245,8 @@ def _render_batch_view(
         wb = existing.get("wire_bytes") if existing and type(existing.get("wire_bytes")) is int and existing["wire_bytes"] >= 0 else None
         _write_cache_doc(
             root, results, len(saved_items), counts["held"],
-            segment=segment, last_batch=valid_lb, active_window=active_rec, wire_bytes=wb,
+            segment=segment, allowed_names={name for _, _, name in saved_items},
+            last_batch=valid_lb, active_window=active_rec, wire_bytes=wb,
         )
     return {"lines": window["lines"], "json": window["json"]}
 
@@ -2455,12 +2488,17 @@ def _merge_skill_clause_replies(raw_t, raw_c, raw_hold, slots, ptype, *, is_bloc
                 )
                 slot_failed = True
                 continue
-            norm_c, _changed = _mechanical_normalize(
-                c_jp,
-                raw_c_en,
-                is_skill=True,
-                glossary=glossary,
-            )
+            try:
+                norm_c, _changed = _mechanical_normalize(
+                    c_jp,
+                    raw_c_en,
+                    is_skill=True,
+                    glossary=glossary,
+                )
+            except (ValueError, KeyError, TypeError) as exc:
+                errors.append(f"item #{slot_idx}.{c_idx} ({short_id}): Normalization error: {exc}")
+                slot_failed = True
+                continue
             norm_c = _PRIOR_CAST_LINE_RE.sub("", norm_c).strip()
             norm_c = _PRIOR_BULLET_PREFIX_RE.sub("", norm_c).strip()
             if not norm_c or len(norm_c) > 16384:
@@ -2627,9 +2665,11 @@ def _step_agent(
         sha_obj["c"] = raw_c
     payload_sha = digest(encode(sha_obj))
 
-    # Idempotent replay check (works even on the final batch when first_pending is None).
-    cache_doc = _read_cache_doc(root, results, len(saved_items), segment=segment)
-    last_batch = cache_doc.get("last_batch") if cache_doc else None
+    # Idempotent replay check (decoupled from counts-cache validity so mid-window host collection
+    # shrinking total_saved or concurrent sibling segment writes never break identical replay).
+    raw_cache = _read_raw_cache_doc(root, segment=segment)
+    raw_lb = raw_cache.get("last_batch") if raw_cache else None
+    last_batch = raw_lb if _valid_batch_receipt(raw_lb) else None
     if last_batch is not None and batch_tok == last_batch["token"]:
         if payload_sha != last_batch["payload_sha"]:
             raise ValueError(f"Conflicting saved result for already-committed batch {batch_tok}")
@@ -2647,7 +2687,6 @@ def _step_agent(
 
     # Crash-recovery replay for an interrupted batch whose pending_batch intent was recorded
     # before writing checkpoints (handles crash after checkpoint 0, 1..k, or N before last_batch).
-    raw_cache = _read_raw_cache_doc(root, segment=segment)
     pending_intent = raw_cache.get("pending_batch") if raw_cache else None
     resuming_intent = (
         _valid_batch_receipt(pending_intent, require_slots=True)
@@ -2693,7 +2732,7 @@ def _step_agent(
             if digest(encode(aw_seed))[:8] != batch_tok:
                 raise ValueError(f"Corrupted active window receipt for {batch_tok}")
             changed_away = any(
-                wp_id in collected or eid in saved_by_eid
+                wp_id in collected or (wp_id, eid) in saved_by_eid
                 for wp_id, eid in active_window["slots"]
             )
             if not changed_away:
@@ -2726,8 +2765,8 @@ def _step_agent(
     }
     already_saved_slot_idxs = (
         {
-            idx for idx, (_spec, _, _, eid) in enumerate(slots, 1)
-            if idx not in collected_slot_idxs and eid in saved_by_eid
+            idx for idx, (spec, _, _, eid) in enumerate(slots, 1)
+            if idx not in collected_slot_idxs and (spec["workpack_id"], eid) in saved_by_eid
         }
         if resuming_active_window
         else set()
@@ -2806,16 +2845,20 @@ def _step_agent(
             expected_entry_aliases = {
                 canon_to_alias[tok] for tok in expected_canon_set if tok in canon_to_alias
             }
-            norm_en, changed = _mechanical_normalize(
-                jp_src,
-                raw_answer,
-                context=str(entry.get("ctx") or ""),
-                source_table=str(entry.get("source_table") or ""),
-                field_path=str(entry.get("field_path") or ""),
-                is_skill=(ptype == "skill_effects"),
-                expected_aliases=expected_entry_aliases if expected_entry_aliases else None,
-                glossary=glossary,
-            )
+            try:
+                norm_en, changed = _mechanical_normalize(
+                    jp_src,
+                    raw_answer,
+                    context=str(entry.get("ctx") or ""),
+                    source_table=str(entry.get("source_table") or ""),
+                    field_path=str(entry.get("field_path") or ""),
+                    is_skill=(ptype == "skill_effects"),
+                    expected_aliases=expected_entry_aliases if expected_entry_aliases else None,
+                    glossary=glossary,
+                )
+            except (ValueError, KeyError, TypeError) as exc:
+                errors.append(f"item #{slot_idx} ({short_id}): Normalization error: {exc}")
+                continue
             if changed:
                 norm_count += 1
             try:
@@ -2891,6 +2934,7 @@ def _step_agent(
         _write_cache_doc(
             root, results, len(saved_items), base_holds,
             segment=segment,
+            allowed_names={name for _, _, name in saved_items},
             last_batch=last_batch,
             pending_batch=pending_rec,
             wire_bytes=prior_wire_bytes,
@@ -2900,14 +2944,15 @@ def _step_agent(
     newly_written = 0
     for name, record, spec, eid in writes:
         rec_bytes = encode(record)
-        if eid in saved_by_eid:
+        key = (spec["workpack_id"], eid)
+        if key in saved_by_eid:
             existing_bytes = _read_child(results, name, 512 * 1024)
             if existing_bytes != rec_bytes:
                 raise ValueError(f"Conflicting saved result for {eid[:12]} during batch recovery")
             already_written += 1
             continue
         atomic(results / name, rec_bytes)
-        saved_by_eid[eid] = (spec, name)
+        saved_by_eid[key] = (spec, name)
         saved_items.append((spec, eid, name))
         newly_written += 1
 
@@ -2930,7 +2975,7 @@ def _step_agent(
                 if pid in collected:
                     continue
                 for eid in spec["entry_ids"]:
-                    if eid not in saved_by_eid:
+                    if (pid, eid) not in saved_by_eid:
                         next_first_pending = (spec, eid, checkpoint_name_for(pid, eid))
                         break
                 if next_first_pending is not None:
@@ -2940,6 +2985,7 @@ def _step_agent(
     _write_cache_doc(
         root, results, len(saved_items), new_holds,
         segment=segment,
+        allowed_names={name for _, _, name in saved_items},
         last_batch={
             "token": batch_tok,
             "payload_sha": payload_sha,
@@ -2993,7 +3039,7 @@ def _read_save_payload(root, file_arg, limit):
     return read(target, limit)
 
 
-def _save_agent(root, job, results, saved_by_eid, saved_items, first_pending, *, batch, file_arg=None):
+def _save_agent(root, job, results, saved_by_eid, saved_items, first_pending, *, batch, file_arg=None, segment=None):
     check_job_hygiene(root)
     limit = MAX_RESPONSE if batch else 512 * 1024
     raw = _read_save_payload(root, file_arg, limit)
@@ -3012,16 +3058,22 @@ def _save_agent(root, job, results, saved_by_eid, saved_items, first_pending, *,
     identifier(first, label="entry_id")
 
     # A retry can start in a completed pack, even after the job has advanced.
-    if first in saved_by_eid:
-        spec, _ = saved_by_eid[first]
-    elif first_pending is not None and first == first_pending[1]:
+    matched_saved_specs = [
+        spec for (_wp_id, e), (spec, _) in saved_by_eid.items() if e == first
+    ]
+    if first_pending is not None and first == first_pending[1]:
         spec = first_pending[0]
+    elif len(matched_saved_specs) == 1:
+        spec = matched_saved_specs[0]
+    elif len(matched_saved_specs) > 1:
+        raise ValueError(f"item[0] ({first[:12]}): Ambiguous saved entry_id across multiple packs")
     else:
         raise ValueError(
             f"item[0] ({first[:12]}): Save accepts only the current pending representative ID"
             + (f" ({first_pending[1]})" if first_pending is not None else "")
         )
     packet = _load_packet(root, spec)
+    spec_pid = spec["workpack_id"]
     ptype = packet_type(packet)
     id_key = id_field_for(ptype)
     cmeta = packet.get("compile_meta") or {}
@@ -3037,8 +3089,9 @@ def _save_agent(root, job, results, saved_by_eid, saved_items, first_pending, *,
         identifier(item[id_key], label=id_key)
 
     entries = {item_id_of(entry, ptype): entry for entry in packet["entries"]}
+    current_pid = first_pending[0]["workpack_id"] if first_pending else None
     current_ids = first_pending[0]["entry_ids"] if first_pending else ()
-    pending = (eid for eid in current_ids if eid not in saved_by_eid)
+    pending = (eid for eid in current_ids if (current_pid, eid) not in saved_by_eid)
     writes = []
     errors = []
     translated_pairs = []
@@ -3065,7 +3118,7 @@ def _save_agent(root, job, results, saved_by_eid, saved_items, first_pending, *,
             errors.append(f"item[{idx}] ({short_id}): {exc}")
             continue
         name = checkpoint_name_for(packet["workpack_id"], eid)
-        if eid in saved_by_eid:
+        if (spec_pid, eid) in saved_by_eid:
             saved = decode(_read_child(results, name, 512 * 1024))
             check_checkpoint(
                 saved, bound, entry, adaptive_newlines=True,
@@ -3105,14 +3158,32 @@ def _save_agent(root, job, results, saved_by_eid, saved_items, first_pending, *,
             detail += f" (+{len(errors) - 5} more)"
         raise ValueError(detail)
 
-    prior_holds = _read_counts_cache(root, results, len(saved_items)) if writes else None
+    prior_names = {name for _, _, name in saved_items}
+    prior_holds = (
+        _read_counts_cache(root, results, len(saved_items), segment=segment, allowed_names=prior_names)
+        if writes
+        else None
+    )
 
     # Validate the entire request first. Each write remains independently resumable.
     for name, record in writes:
         atomic(results / name, encode(record))
     if writes and prior_holds is not None:
         new_holds = prior_holds + sum("hold" in record for _, record in writes)
-        _write_counts_cache(root, results, len(saved_items) + len(writes), new_holds)
+        new_names = prior_names | {name for name, _ in writes}
+        existing_cache = _read_raw_cache_doc(root, segment=segment)
+        valid_lb = existing_cache.get("last_batch") if existing_cache and _valid_batch_receipt(existing_cache.get("last_batch")) else None
+        wb = existing_cache.get("wire_bytes") if existing_cache and type(existing_cache.get("wire_bytes")) is int and existing_cache["wire_bytes"] >= 0 else None
+        _write_cache_doc(
+            root,
+            results,
+            len(saved_items) + len(writes),
+            new_holds,
+            segment=segment,
+            allowed_names=new_names,
+            last_batch=valid_lb,
+            wire_bytes=wb,
+        )
     if batch:
         return {
             "confirmed": len(items), "already_saved": len(items) - len(writes),
@@ -3127,7 +3198,8 @@ def agent(root, args):
     seg_arg = getattr(args, "segment", None)
     with lock(root / ".worker.lock", wait_seconds=10.0):
         job = _load_assignment(root)
-        collected_pack_ids = _read_collected_pack_ids(root)
+        valid_pack_ids = {spec["workpack_id"] for spec in job["packs"]}
+        collected_pack_ids = read_collected_pack_ids(root, valid_pack_ids=valid_pack_ids)
         results, saved_by_eid, saved_items, first_pending, pending_count, segment, active_packs, collected_count = (
             _scan_agent_index(root, job, segment=seg_arg, collected_pack_ids=collected_pack_ids)
         )
@@ -3174,6 +3246,7 @@ def agent(root, args):
             return _save_agent(
                 root, job, results, saved_by_eid, saved_items, first_pending,
                 batch=args.command == "save-pack", file_arg=getattr(args, "file", None),
+                segment=segment,
             )
 
         counts = _resolve_counts(
@@ -3192,11 +3265,12 @@ def agent(root, args):
         if glossary:
             reply["glossary"] = glossary
         if args.command == "next-pack":
-            reply["workpack_id"] = spec["workpack_id"]
+            pid = spec["workpack_id"]
+            reply["workpack_id"] = pid
             if ptype == "skill_effects":
-                reply["entries"] = [e for e in packet["entries"] if e["id"] not in saved_by_eid]
+                reply["entries"] = [e for e in packet["entries"] if (pid, e["id"]) not in saved_by_eid]
             else:
-                reply["entries"] = [_lean_entry(e) for e in packet["entries"] if e["entry_id"] not in saved_by_eid]
+                reply["entries"] = [_lean_entry(e) for e in packet["entries"] if (pid, e["entry_id"]) not in saved_by_eid]
         else:
             current_item = next(e for e in packet["entries"] if item_id_of(e, ptype) == eid)
             reply["current"] = current_item if ptype == "skill_effects" else _lean_entry(current_item)
@@ -3241,10 +3315,12 @@ def main():
     next_parser.add_argument("--segment", default=None)
     save_parser = subs.add_parser("save")
     save_parser.add_argument("--file", type=Path)
+    save_parser.add_argument("--segment", default=None)
     next_pack_parser = subs.add_parser("next-pack")
     next_pack_parser.add_argument("--segment", default=None)
     save_pack_parser = subs.add_parser("save-pack")
     save_pack_parser.add_argument("--file", type=Path)
+    save_pack_parser.add_argument("--segment", default=None)
     bundle = subs.add_parser("responses")
     bundle.add_argument("directory", nargs="?", default="responses")
     bundle.add_argument("--out", type=Path, required=True)

@@ -445,6 +445,32 @@ def _inspect_db_readonly(
                             rev["approved"] += 1
                 out["worker_flags"] = w_flags
 
+            # Load committed partial ops receipts for pending ordinary packs (if any).
+            partial_prefix = f"{manifest.PARTIAL_RECEIPT_PREFIX}{run_id}:"
+            p_rows = conn.execute(
+                "SELECT key, value FROM meta WHERE key LIKE ? ESCAPE '\\'",
+                (_escape_like_prefix(partial_prefix),),
+            ).fetchall()
+            partial_receipts: dict[str, dict[str, Any]] = {}
+            for p_row in p_rows:
+                p_key = str(p_row["key"])
+                if not p_key.startswith(partial_prefix):
+                    continue
+                pid = p_key[len(partial_prefix) :]
+                if pid not in packs_by_id or pid in receipts:
+                    continue
+                wid, spec = packs_by_id[pid]
+                try:
+                    partial_receipts[pid] = manifest.validate_partial_receipt(
+                        p_row["value"],
+                        manifest_sha=manifest_sha,
+                        spec=spec,
+                        worker_id=wid,
+                    )
+                except ValueError as exc:
+                    out["pack_drift_reasons"][pid] = f"Partial receipt error: {exc}"
+                    out["ok"] = False
+
             # Batched pending ordinary pack DB drift check (skipped once dispatch is RECEIVED/CLOSED).
             if identity is not None:
                 pending_ordinary = [
@@ -503,7 +529,8 @@ def _inspect_db_readonly(
                     for pid, spec in pending_ordinary:
                         if pid in out["pack_drift_reasons"]:
                             continue
-                        if wp_status.get(pid) != "OPEN":
+                        allowed_statuses = {"OPEN", "IMPORTED"} if pid in partial_receipts else {"OPEN"}
+                        if wp_status.get(pid) not in allowed_statuses:
                             out["pack_drift_reasons"][pid] = (
                                 f"Workpack status is {wp_status.get(pid, 'MISSING')} (expected OPEN)."
                             )
@@ -575,19 +602,28 @@ def _inspect_db_readonly(
 
                     for pid, linked_map in valid_linked.items():
                         reason = None
+                        p_target_states = (
+                            partial_receipts[pid]["target_states"]
+                            if pid in partial_receipts
+                            else {}
+                        )
                         for linked_list in linked_map.values():
                             for item in linked_list:
                                 tid = str(item["entry_id"])
                                 live = live_rows.get(tid)
+                                p_st = p_target_states.get(tid)
+                                expected_status = p_st["status"] if p_st is not None else item["prior_status"]
+                                expected_origin = p_st["origin"] if p_st is not None else item["prior_origin"]
+                                expected_en_sha = p_st["en_sha256"] if p_st is not None else item["prior_en_sha256"]
                                 if (
                                     live is None
                                     or live["presence_status"] != "ACTIVE"
                                     or live["source_sha256"] != item["source_sha256"]
                                     or live["last_snapshot_id"] != item["last_snapshot_id"]
                                     or sha256_text(live["context_json"]) != item["context_sha256"]
-                                    or live["status"] != item["prior_status"]
-                                    or live["origin"] != item["prior_origin"]
-                                    or compute_prior_en_sha256(live["en_text"]) != item["prior_en_sha256"]
+                                    or live["status"] != expected_status
+                                    or live["origin"] != expected_origin
+                                    or compute_prior_en_sha256(live["en_text"]) != expected_en_sha
                                     or is_protected_translation(
                                         live["status"],
                                         live["origin"],
@@ -642,7 +678,9 @@ def _inspect_db_readonly(
     return out
 
 
-def _inspect_collected_file(folder: Path) -> tuple[set[str], str | None]:
+def _inspect_collected_file(
+    folder: Path, *, valid_pack_ids: set[str] | None = None
+) -> tuple[set[str], str | None]:
     path = safe_path(folder, COLLECTED_PACKS_FILE)
     if not path.exists():
         return set(), None
@@ -652,10 +690,22 @@ def _inspect_collected_file(folder: Path) -> tuple[set[str], str | None]:
         return set(), f"Corrupt {COLLECTED_PACKS_FILE}: {exc}"
     if type(doc) is not dict:
         return set(), f"Invalid {COLLECTED_PACKS_FILE}: expected JSON object."
-    raw_ids = doc.get("collected_pack_ids", [])
+    if not set(doc) <= {"version", "collected_pack_ids"} or "collected_pack_ids" not in doc:
+        return set(), f"Invalid {COLLECTED_PACKS_FILE}: unexpected or missing fields."
+    if "version" in doc and (type(doc["version"]) is not int or doc["version"] != 1):
+        return set(), f"Invalid {COLLECTED_PACKS_FILE}: unsupported version {doc['version']!r}."
+    raw_ids = doc["collected_pack_ids"]
     if type(raw_ids) is not list or any(type(x) is not str or not x for x in raw_ids):
         return set(), f"Invalid {COLLECTED_PACKS_FILE}: collected_pack_ids must be list[str]."
-    return set(raw_ids), None
+    ids = set(raw_ids)
+    if len(ids) != len(raw_ids):
+        return set(), f"Invalid {COLLECTED_PACKS_FILE}: duplicate pack IDs."
+    if valid_pack_ids is not None:
+        unknown_ids = sorted(ids - valid_pack_ids)
+        if unknown_ids:
+            sample = ", ".join(unknown_ids[:5])
+            return set(), f"Invalid {COLLECTED_PACKS_FILE}: unknown pack ID(s) not in assignment ({sample})."
+    return ids, None
 
 
 def _validate_checkpoint_light(
@@ -903,7 +953,7 @@ def _inspect_agent_unit(
     # 6. Hybrid .collected_packs.json validation.
     collected_elsewhere: set[str] = set()
     if is_hybrid_batch:
-        collected_elsewhere, c_err = _inspect_collected_file(folder)
+        collected_elsewhere, c_err = _inspect_collected_file(folder, valid_pack_ids=set(spec_by_pid))
         if c_err:
             info["integrity_errors"].append(c_err)
         info["collected_elsewhere"] = collected_elsewhere

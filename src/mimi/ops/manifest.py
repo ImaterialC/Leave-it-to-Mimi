@@ -157,9 +157,53 @@ def binding(conn, pid, identity, generation):
     return record
 
 
-def target_state(conn, pid, record, *, check_live):
+PARTIAL_RECEIPT_PREFIX = "ops_partial_receipt:v1:"
+
+
+def partial_receipt_key(run_id, pid):
+    return f"{PARTIAL_RECEIPT_PREFIX}{run_id}:{pid}"
+
+
+def validate_partial_receipt(raw_value, *, manifest_sha, spec, worker_id):
+    """Parse and strictly validate a committed partial ops receipt against the frozen manifest."""
+    try:
+        rec = decode(str(raw_value).encode("utf-8"))
+    except (ValueError, TypeError) as exc:
+        raise ValueError(f"committed partial receipt is corrupt ({exc})") from exc
+    if (
+        not isinstance(rec, dict)
+        or rec.get("partial") is not True
+        or (manifest_sha is not None and rec.get("manifest_sha256") != manifest_sha)
+        or rec.get("binding_sha256") != spec["binding_sha256"]
+        or rec.get("linked_sha256") != spec["linked_sha256"]
+        or rec.get("worker_id") != worker_id
+        or not isinstance(rec.get("canonical_sha256"), str)
+        or not isinstance(rec.get("targets"), dict)
+        or not isinstance(rec.get("target_states"), dict)
+    ):
+        raise ValueError("committed partial receipt disagrees with frozen manifest")
+    allowed_targets = set(spec["target_ids"])
+    target_states = rec["target_states"]
+    for tid, st in target_states.items():
+        if (
+            type(tid) is not str
+            or tid not in allowed_targets
+            or not isinstance(st, dict)
+            or type(st.get("status")) is not str
+            or not st["status"]
+            or type(st.get("origin")) is not str
+            or not st["origin"]
+            or type(st.get("en_sha256")) is not str
+            or not st["en_sha256"]
+        ):
+            raise ValueError("committed partial receipt has invalid target_states")
+    return rec
+
+
+def target_state(conn, pid, record, *, check_live, partial_target_states=None):
     items = {}
     targets = set()
+    partial_map = partial_target_states or {}
     for row in conn.execute("SELECT * FROM workpack_items WHERE workpack_id = ?", (pid,)):
         linked = decode(row["linked_entries_json"].encode("utf-8"))
         eid = row["entry_id"]
@@ -185,13 +229,17 @@ def target_state(conn, pid, record, *, check_live):
                 """,
                 (target,),
             ).fetchone()
+            partial_st = partial_map.get(target)
+            expected_status = partial_st["status"] if partial_st is not None else item["prior_status"]
+            expected_origin = partial_st["origin"] if partial_st is not None else item["prior_origin"]
+            expected_en_sha = partial_st["en_sha256"] if partial_st is not None else item["prior_en_sha256"]
             if (
                 live is None or live["presence_status"] != "ACTIVE"
                 or live["source_sha256"] != item["source_sha256"]
                 or live["last_snapshot_id"] != item["last_snapshot_id"]
                 or sha256_text(live["context_json"]) != item["context_sha256"]
-                or live["status"] != item["prior_status"] or live["origin"] != item["prior_origin"]
-                or compute_prior_en_sha256(live["en_text"]) != item["prior_en_sha256"]
+                or live["status"] != expected_status or live["origin"] != expected_origin
+                or compute_prior_en_sha256(live["en_text"]) != expected_en_sha
                 or is_protected_translation(
                     live["status"],
                     live["origin"],
