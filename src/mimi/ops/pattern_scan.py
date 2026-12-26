@@ -6,8 +6,9 @@ import unicodedata
 from collections import Counter, defaultdict
 from itertools import combinations
 
+from mimi.config import load_lexicon
 from mimi.extract.text_utils import NGUI_TAG_RE, PLACEHOLDER_RE
-from mimi.workpack.deterministic_rules import _ROLES, _STATS, match_literal
+from mimi.workpack.deterministic_rules import match_literal
 
 _SHIELD = re.compile(
     NGUI_TAG_RE.pattern + "|" + PLACEHOLDER_RE.pattern + "|"
@@ -23,8 +24,8 @@ _TYPES = {
     "role": "ROLE", "stat": "STAT", "element": "ELEM",
 }
 _ATOMS = {
-    "ROLE": (*_ROLES, "アタッカー", "タンク", "サポーター", "ヒーラー"),
-    "STAT": (*_STATS, "物理攻撃力", "魔法攻撃力", "物理防御力", "魔法防御力", "最大HP"),
+    "ROLE": ("アタッカー", "タンク", "サポーター", "ヒーラー"),
+    "STAT": ("物理攻撃力", "魔法攻撃力", "物理防御力", "魔法防御力", "最大HP"),
     "ELEM": ("火属性", "水属性", "風属性", "光属性", "闇属性"),
 }
 
@@ -57,7 +58,7 @@ def _base_type(field):
     return None
 
 
-def _dictionary(entries, sources, preserved):
+def _dictionary(entries, sources, preserved, lexicon):
     terms = defaultdict(set)
     for entry in entries:
         if entry.get("status", "active") != "active":
@@ -75,6 +76,9 @@ def _dictionary(entries, sources, preserved):
             atom = _view(atom)[0]
             if atom not in terms:
                 terms[atom].add((kind, ""))
+    for _, kind, jp in lexicon.forms:
+        if kind != "heading" and jp not in terms:
+            terms[jp].add(("ROLE" if kind == "role" else "STAT", ""))
     trie = {}
     for term, options in terms.items():
         node = trie
@@ -189,7 +193,9 @@ def _coverage(intervals):
 
 
 def scan(sources, reps, entries, preserved, excluded=frozenset()):
-    trie, collisions = _dictionary(entries, sources, preserved)
+    lexicon = load_lexicon().scoped(entries)
+    headings = Counter()
+    trie, collisions = _dictionary(entries, sources, preserved, lexicon)
     by_text = defaultdict(list)
     for eid in sorted(sources):
         by_text[sources[eid].jp].append(eid)
@@ -200,7 +206,13 @@ def scan(sources, reps, entries, preserved, excluded=frozenset()):
         tokens = list(_tokens(text, trie))
         known = {surface for _, _, kind, surface in tokens if kind not in {"collision", "shield", "N"}}
         for eid in owners:
-            rule = match_literal(sources[eid].field, text.strip())
+            field = sources[eid].field
+            if field not in preserved and not sources[eid].raw_only and "【" in text:
+                for heading in re.finditer(r"(?m)^【([^】\n]+)】", text):
+                    label = lexicon.lookup(field, "heading", heading[1])
+                    if label:
+                        headings[field, label] += 1
+            rule = match_literal(field, text.strip(), lexicon=lexicon)
             if rule:
                 missing = [v for v in (rule.base, *rule.units) if v and _view(v)[0] not in known]
                 dependencies[eid] = {"grammar": rule.family, "missing": missing}
@@ -274,6 +286,8 @@ def scan(sources, reps, entries, preserved, excluded=frozenset()):
                   "key": s.collapsed, "raw_only": s.raw_only}
             for eid in sorted(retained) for s in [sources[eid]]
         },
+        "observed_headings": [{"field": f, "heading": h, "count": n}
+                              for (f, h), n in sorted(headings.items())],
         "existing_grammars": dependencies,
         "pending_grammar_hits": len(reps.keys() & dependencies.keys()),
         "families": families, "collisions": collisions, "unknown_quoted": dict(unknown),

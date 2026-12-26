@@ -47,7 +47,7 @@ def live_cfg(synthetic_env, tmp_path, monkeypatch):
         "units": {}, "comment_sources": {}, "comment_members": {}, "unknown_suffixes": {},
         "unresolved_sources": [], "unresolved_dialogue": [], "unresolved_targets": [], "missing_guidance": [],
     })
-    glossary = ActiveGlossaryV4(tmp_path, tmp_path, "a" * 64, {}, "", {"schema_version": 3}, resolved_units=units)
+    glossary = ActiveGlossaryV4(tmp_path, tmp_path, "a" * 64, {}, "", {"schema_version": 3, "entries": []}, resolved_units=units)
     monkeypatch.setattr(auto_flow, "_load_active_glossary", lambda _: glossary)
     monkeypatch.setattr(auto_flow.wizard, "open_dashboard", lambda *args, **kwargs: {"opened": False})
     monkeypatch.setattr(auto_flow.github, "Board", Mock(side_effect=AssertionError("Unexpected GitHub access")))

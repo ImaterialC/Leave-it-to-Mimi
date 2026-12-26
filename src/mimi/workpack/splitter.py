@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from mimi.config import SplitConfig
+from mimi.config import NewlineStripConfig, SplitConfig
 from mimi.db.readonly_snapshot import WorkspaceSnapshotInfo, require_workspace_snapshot_profile
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.text_utils import sanitize_filename, sha256_text
@@ -19,7 +19,7 @@ from mimi.glossary.catalog import CONTRACT_REVISION_V4, GLOSSARY_PROFILE_V4, Glo
 from mimi.glossary.contexts import resolve_entry_context
 from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.progress import ProgressReporter, get_progress
-from mimi.xuat.lookup_forms import compute_four_forms
+from mimi.xuat.lookup_forms import effective_ksha
 from mimi.xuat.patterns import (
     compute_pattern_known_literal_shas,
     load_pattern_rules,
@@ -28,18 +28,18 @@ from mimi.xuat.patterns import (
 
 from .binding import (
     BINDING_SCHEMA_VERSION,
-    MATCHER_VERSION_V4,
     LinkedTargetBinding,
     WorkpackBindingRecord,
     allocate_generation_id,
     compute_binding_sha256,
     compute_prior_en_sha256,
+    current_matcher_version,
     format_workpack_id,
     is_protected_translation,
     save_latest_generation_meta,
     save_workpack_binding,
 )
-from .materialize import parse_v4_name_entry_meta
+from .materialize import MaterializationContext, _intact, parse_v4_name_entry_meta, rejected_generated
 
 _BACKTICK_RUN_RE = re.compile(r"`+")
 _UNIT_CATEGORY_PRIORITY: dict[str, int] = {
@@ -319,7 +319,9 @@ def _render_v4_prompt_md(workpack: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def _defer_derivatives(batches: list[dict[str, Any]], eligible_rows: list[dict[str, Any]]) -> int:
+def _defer_derivatives(
+    batches: list[dict[str, Any]], eligible_rows: list[dict[str, Any]], owners: MaterializationContext | None = None,
+) -> int:
     from .deterministic_rules import match_literal
 
     # Only selected, direct bases can unlock a derivative. A deduplicated
@@ -332,7 +334,18 @@ def _defer_derivatives(batches: list[dict[str, Any]], eligible_rows: list[dict[s
             eid = item["entry_id"]
             jp = item["jp"].strip()
             field = f"{item['source_table']}.{item['field_path']}"
-            rule = match_literal(field, jp)
+            if owners is not None:
+                # Only defer a fresh whole group. A failed base, retry, excluded owner
+                # or different field dependency goes through ordinary translation.
+                linked = {link["entry_id"] for link in item["_linked_entries"]}
+                row = owners.by_id[eid]
+                if (row["export_key"] in owners.expanded or any(
+                    peer["entry_id"] not in linked or peer["tl_status"] is not None
+                    or peer["decoded_jp"].strip() != jp or owners.meta[peer["entry_id"]]
+                    for peer in owners.siblings(row)
+                )):
+                    continue
+            rule = match_literal(field, jp, lexicon=owners.lexicon if owners else None)
             if rule is None:
                 direct[jp, None].add(eid)
                 direct[jp, field].add(eid)
@@ -348,6 +361,12 @@ def _defer_derivatives(batches: list[dict[str, Any]], eligible_rows: list[dict[s
                     elif source == "quest_area_data.area_name":
                         direct[jp, row["record_key"]].add(eid)
             elif rule.base and not rule.unit:
+                if owners and any(
+                    (peer["source_table"], peer["field_path"]) != (item["source_table"], item["field_path"])
+                    or (item["source_table"] == "quest_data" and peer["record_key"] != item["record_key"])
+                    for peer in owners.siblings(owners.by_id[eid])
+                ):
+                    continue
                 if item["source_table"] == "quest_data":
                     key = re.fullmatch(r"quest_id=([0-9]+)", item["record_key"])
                     stage = re.fullmatch(r"(.+) ([0-9]+)-[0-9]+", jp)
@@ -373,6 +392,7 @@ class WorkpackPlan:
     skipped_reserved_name_entries: int
     skipped_protected_entries: int
     deferred: int
+    matcher_version: str
 
 
 def plan_workpacks(
@@ -380,6 +400,7 @@ def plan_workpacks(
     store: WorkspaceStore,
     glossary: ActiveGlossaryV4,
     split_config: SplitConfig,
+    newline_strip: NewlineStripConfig | None = None,
     statuses: list[str] | None = None,
     categories: list[str] | None = None,
     unit_ids: list[int] | None = None,
@@ -421,7 +442,14 @@ def plan_workpacks(
     resolved_raw = glossary.resolved_units.to_raw_dict()
 
     target_statuses = [s.upper() for s in (statuses or ["UNTRANSLATED", "STALE", "FLAGGED"])]
-    st_ph = ",".join("?" for _ in target_statuses)
+    nl = newline_strip or NewlineStripConfig()
+    owners = MaterializationContext(store, newline_strip=nl, glossary=glossary)
+    rejected = rejected_generated(owners)
+    retry = {eid for eid in rejected if _intact(owners.by_id[eid])}
+    query_statuses = list(target_statuses)
+    if retry and "STALE" in target_statuses and "REVIEWED" not in target_statuses:
+        query_statuses.append("REVIEWED")
+    st_ph = ",".join("?" for _ in query_statuses)
     sa_lit_filter = (
         ""
         if include_skill_action_literals
@@ -449,7 +477,7 @@ def plan_workpacks(
           AND COALESCE(t.status, 'UNTRANSLATED') IN ({st_ph})
           {sa_lit_filter}
     """
-    params: list[Any] = list(target_statuses)
+    params: list[Any] = list(query_statuses)
     if categories:
         cat_ph = ",".join("?" for _ in categories)
         sql += f" AND e.category IN ({cat_ph})"
@@ -460,7 +488,8 @@ def plan_workpacks(
         params.extend(unit_ids)
     sql += " ORDER BY e.category, e.primary_unit_id, e.record_group_key, e.field_order, e.entry_id"
 
-    rows = [dict(r) for r in store.conn.execute(sql, params).fetchall()]
+    rows = [dict(r) for r in store.conn.execute(sql, params)
+            if r["tl_status"] in target_statuses or r["entry_id"] in retry]
     from mimi.ops.isolation import isolated_entries
 
     excluded = set() if include_isolated else isolated_entries(store.conn)
@@ -488,6 +517,9 @@ def plan_workpacks(
     rows = fresh_rows
 
     warnings: list[str] = []
+    if rejected:
+        warnings.append(f"Unverified deterministic translations: {len(rejected)}. "
+                        f"{len(retry)} unchanged machine outputs eligible for stale retry.")
     if skipped_preserved_entries > 0:
         if preserved_optional and preserved_optional_fields:
             preserved_desc = (
@@ -528,6 +560,7 @@ def plan_workpacks(
             continue
         if (
             exclude_mimi_done
+            and r["entry_id"] not in retry
             and tl_st in ("REVIEWED", "APPROVED")
             and tl_or not in ("seed", "")
             and prior_src_sha == live_src_sha
@@ -543,35 +576,17 @@ def plan_workpacks(
     if skipped_protected_entries > 0:
         warnings.append(f"Skipped {skipped_protected_entries} protected (APPROVED/human) entry/entries.")
 
-    already_translated_kshas: set[str] = set()
-    if exclude_mimi_done:
-        for r in store.conn.execute(
-            """
-            SELECT e.key_collapsed_sha, e.decoded_jp
-            FROM entries e
-            JOIN translations t ON t.entry_id = e.entry_id
-            WHERE e.presence_status = 'ACTIVE'
-              AND e.export_mode = 'literal'
-              AND t.status IN ('REVIEWED', 'APPROVED')
-              AND COALESCE(t.origin, '') NOT IN ('seed', '')
-              AND t.source_sha256 = e.source_sha256
-              AND TRIM(COALESCE(t.en_text, '')) != ''
-            """
-        ).fetchall():
-            ksha = (
-                str(r["key_collapsed_sha"] or "")
-                or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
-            )
-            already_translated_kshas.add(ksha)
-
+    # A reviewed sibling alone never covers an unresolved owner. Keep JP and
+    # source bindings individual even when their delivered lookup keys coincide.
     covered_ids: set[str] = set()
     rules = load_pattern_rules(pattern_rules_path)
     if rules:
         known_shas = compute_pattern_known_literal_shas(
             store.conn,
-            allowed_statuses=("REVIEWED", "APPROVED"),
+            allowed_statuses=("REVIEWED", "APPROVED"), newline_strip=nl,
         )
-        pf = preflight_pattern_rules(store=store, rules=rules, known_literal_shas=known_shas)
+        pf = preflight_pattern_rules(store=store, rules=rules, known_literal_shas=known_shas, newline_strip=nl)
+        warnings.extend(pf.warnings)
         covered_ids = set(pf.covered_entry_ids.keys())
 
     unit_rows = {int(r["unit_id"]): dict(r) for r in store.conn.execute("SELECT * FROM units").fetchall()}
@@ -581,10 +596,7 @@ def plan_workpacks(
     for r in eligible_rows:
         if str(r["entry_id"]) in covered_ids:
             continue
-        ksha = (
-            str(r.get("key_collapsed_sha") or "")
-            or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
-        )
+        ksha = effective_ksha(r, nl)
         spk = _resolved_dialogue_speaker(r, resolved_raw)
         if spk is not None:
             speakers_by_ksha[ksha].add(spk)
@@ -603,12 +615,7 @@ def plan_workpacks(
                 continue
             canon = ("skill_action_regex", str(r["decoded_jp"]))
         else:
-            ksha = (
-                str(r.get("key_collapsed_sha") or "")
-                or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
-            )
-            if exclude_mimi_done and exp_mode == "literal" and ksha in already_translated_kshas:
-                continue
+            ksha = effective_ksha(r, nl)
             canon = ("literal", ksha)
         gctx = resolve_entry_context(str(r["source_table"]), str(r["field_path"]), str(r["category"]))
         link_obj = _build_linked_binding(r, glossary_context=gctx, reserved_from_llm_workpack=False)
@@ -842,11 +849,12 @@ def plan_workpacks(
     if dispatch_limit is not None:
         if dispatch_limit > 0:
             planned_batches = planned_batches[:dispatch_limit]
-        deferred = _defer_derivatives(planned_batches, eligible_rows)
+        deferred = _defer_derivatives(planned_batches, eligible_rows, owners)
 
     return WorkpackPlan(
         batches=planned_batches,
         snapshot=snap_info,
+        matcher_version=current_matcher_version(owners.lexicon.digest),
         statuses=target_statuses,
         warnings=warnings,
         skipped_skill_action_regex=skipped_skill_action_regex,
@@ -862,6 +870,7 @@ def split_workpacks(
     workpack_dir: Path,
     glossary: ActiveGlossaryV4,
     split_config: SplitConfig,
+    newline_strip: NewlineStripConfig | None = None,
     statuses: list[str] | None = None,
     categories: list[str] | None = None,
     unit_ids: list[int] | None = None,
@@ -887,6 +896,7 @@ def split_workpacks(
         store=store,
         glossary=glossary,
         split_config=split_config,
+        newline_strip=newline_strip,
         statuses=statuses,
         categories=categories,
         unit_ids=unit_ids,
@@ -913,7 +923,9 @@ def split_workpacks(
     deferred = plan.deferred
     active_profile = GLOSSARY_PROFILE_V4
     contract_revision = CONTRACT_REVISION_V4
-    matcher_version = MATCHER_VERSION_V4
+    matcher_version = plan.matcher_version
+    if matcher_version != current_matcher_version():
+        raise ValueError("Deterministic dependencies changed during planning")
     active_glossary_sha256 = glossary.tree_sha256
     resolved_units_sha256 = glossary.resolved_units.snapshot_sha256
 

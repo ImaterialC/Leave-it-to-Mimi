@@ -1093,7 +1093,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if snap is None:
                     raise RuntimeError("No snapshot found in workspace DB (run 'extract' first)")
                 sid = int(snap["snapshot_id"])
-                ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
+                ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=preloaded_v4)
                 mat_res = materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
                 shadow_res = materialize_v4_shadow_names(store, snapshot_id=sid, ctx=ctx)
                 payload = mat_res.to_dict()
@@ -1111,7 +1111,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                         allowed_statuses=("REVIEWED", "APPROVED"),
                         newline_strip=cfg.newline_strip,
                     )
-                    pf = preflight_pattern_rules(store=store, rules=rules, known_literal_shas=known_shas)
+                    pf = preflight_pattern_rules(store=store, rules=rules, known_literal_shas=known_shas,
+                                                 newline_strip=cfg.newline_strip)
                     covered_ids = set(pf.covered_entry_ids.keys())
                 _emit(store.get_status_summary(covered_entry_ids=covered_ids), as_json=args.as_json)
                 return 0
@@ -1122,7 +1123,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     store=store,
                     workpack_dir=cfg.workpack_dir,
                     glossary=preloaded_v4,
-                    split_config=cfg.split,
+                    split_config=cfg.split, newline_strip=cfg.newline_strip,
                     statuses=_parse_csv(args.status),
                     categories=_parse_csv(args.category),
                     unit_ids=_parse_int_csv(args.unit),

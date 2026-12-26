@@ -101,3 +101,17 @@ def compute_four_forms(text: str) -> FourForms:
         collapsed_sha=_sha(collapsed),
         trimmed_collapsed_sha=_sha(trimmed_collapsed),
     )
+
+
+def effective_lhs(row, policy) -> str:
+    from mimi.config import strip_lhs_newlines
+
+    jp = row["decoded_jp"]
+    return strip_lhs_newlines(jp) if policy.should_strip_lhs(row["source_table"], row["field_path"]) else jp
+
+
+def effective_ksha(row, policy) -> str:
+    lhs = effective_lhs(row, policy)
+    if lhs == row["decoded_jp"] and row["key_collapsed_sha"]:
+        return row["key_collapsed_sha"]
+    return compute_four_forms(lhs).trimmed_collapsed_sha

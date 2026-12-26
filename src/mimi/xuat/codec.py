@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import json
 import re
 import shutil
 import subprocess
@@ -434,7 +435,9 @@ def format_xuat_regex_line(kind: str, pattern: str, replacement: str) -> str:
     return line
 
 
-def verify_dotnet_regex(pattern: str, *, use_powershell: bool = False) -> tuple[bool, str]:
+def verify_dotnet_regex(
+    pattern: str, *, use_powershell: bool = False, probe: tuple[str, str, str] | None = None,
+) -> tuple[bool, str]:
     """Verify regex compiles (Python baseline, plus optional .NET Regex compile check via PowerShell)."""
     try:
         re.compile(pattern)
@@ -452,9 +455,20 @@ def verify_dotnet_regex(pattern: str, *, use_powershell: bool = False) -> tuple[
                 "-NoProfile",
                 "-NonInteractive",
                 "-Command",
-                "$p = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String([Console]::In.ReadToEnd().Trim())); [void][regex]::new($p)",
+                """
+                $ErrorActionPreference = 'Stop'
+                $bytes = [Convert]::FromBase64String([Console]::In.ReadToEnd().Trim())
+                $data = [Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json
+                $rx = [regex]::new($data.pattern, [Text.RegularExpressions.RegexOptions]::None,
+                                    [TimeSpan]::FromMilliseconds(200))
+                if ($null -ne $data.probe) {
+                    $sample, $replacement, $expected = $data.probe
+                    if (!$rx.IsMatch($sample) -or $rx.Replace($sample, $replacement) -cne $expected -or
+                        $rx.IsMatch($sample + '!') -or $rx.IsMatch(('9' * 65536) + $sample)) { exit 1 }
+                }
+                """,
             ],
-            input=base64.b64encode(pattern.encode("utf-8")).decode("ascii"),
+            input=base64.b64encode(json.dumps({"pattern": pattern, "probe": probe}).encode()).decode("ascii"),
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -465,7 +479,7 @@ def verify_dotnet_regex(pattern: str, *, use_powershell: bool = False) -> tuple[
             err = (proc.stderr or proc.stdout).strip().splitlines()[0] if (proc.stderr or proc.stdout).strip() else "exit != 0"
             return False, f".NET regex error: {err}"
         return True, ""
-    except (OSError, subprocess.SubprocessError) as exc:
+    except (OSError, subprocess.SubprocessError, UnicodeError) as exc:
         return False, f".NET regex verification unavailable: {exc}"
 
 

@@ -85,7 +85,7 @@ def _skill(cfg, glossary, master_sha, workers):
 def baseline(cfg, store, glossary, master_sha, workers, limit):
     preset = PRESETS[cfg.ops.agent_preset]
     plan = plan_workpacks(
-        store=store, glossary=glossary, split_config=preset.split,
+        store=store, glossary=glossary, split_config=preset.split, newline_strip=cfg.newline_strip,
         statuses=AUTO_ORDINARY_STATUSES, pattern_rules_path=cfg.pattern_rules_path,
         include_skill_action_literals=cfg.include_skill_action_literals,
         exclude_mimi_done=True, dispatch_limit=0, limit=limit, unit_first=True,

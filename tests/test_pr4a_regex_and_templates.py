@@ -78,34 +78,63 @@ def rule(name, pattern, tables, fields=(), **kwargs):
     return PatternRule(name, "r", pattern, "Value", tables, fields, **kwargs)
 
 
-def test_preflight_scope_and_known_dictionary(store):
+def test_preflight_scope_and_known_dictionary(store, monkeypatch):
+    import mimi.xuat.patterns as patterns_mod
+
+    # Keep the suite deterministic off-Windows; the real .NET probe is covered
+    # separately in test_slice3_five_class_safety_and_lexicon.py.
+    monkeypatch.setattr(patterns_mod, "verify_dotnet_regex", lambda *a, **k: (True, ""))
     entry(store, "a", "item_data", "name", "対象")
     entry(store, "b", "item_data", "description", "別文")
     entry(store, "c", "unit_enemy_data", "comment", "敵専用")
-    entry(store, "d", "skill_data", "description", "敵技", ctx='{"is_enemy_only_skill": true}')
+    entry(store, "d", "skill_data", "description", "敵軍Lv2", ctx='{"is_enemy_only_skill": true}')
+    entry(store, "e", "item_data", "name", "獲得経験値100")
+    entry(store, "f", "item_data", "description", "別文Lv9")
+    entry(store, "r", "item_data", "name", "熟練度Lv7")
     translate(store, "a", "対象", "Target")
     translate(store, "b", "古い文", "Old")
+    translate(store, "r", "熟練度Lv7", "Proficiency Lv.7", origin="worker_test")
     known = compute_pattern_known_literal_shas(store.conn)
     from mimi.xuat.lookup_forms import compute_four_forms
 
     assert compute_four_forms("対象").trimmed_collapsed_sha in known
     assert compute_four_forms("別文").trimmed_collapsed_sha not in known
     rules = [
+        # Fixed/static regexes are denied under the Slice 3 dynamic-only policy.
         rule("target", "^対象$", ("item_data",), ("item_data.name",)),
         rule("forbidden", "^敵専用$", ("unit_enemy_data",)),
-        rule("enemy_match", "^敵技$", ("skill_data",)),
-        rule("outside", "^別文$", ("item_data",), ("item_data.name",)),
+        rule("enemy_static", "^敵軍Lv2$", ("skill_data",)),
+        rule("outside_static", "^別文Lv9$", ("item_data",), ("item_data.name",)),
+        # Dynamic-shaped but unsafe: enemy-protected owner, out-of-scope field,
+        # non-r kind, unscoped, and a reviewed/known literal key.
+        PatternRule("enemy_dyn", "r", "^敵軍Lv([0-9]{1,3})$", "Enemy Lv $1",
+                    ("skill_data",), ("skill_data.description",)),
+        PatternRule("outside_dyn", "r", "^別文Lv([0-9]{1,3})$", "Else $1",
+                    ("item_data",), ("item_data.name",)),
+        PatternRule("sr_dyn", "sr", "^獲得経験値([0-9]{1,6})$", "SR $1",
+                    ("item_data",), ("item_data.name",)),
+        PatternRule("unscoped", "r", "^獲得経験値([0-9]{1,6})$", "U $1", (), ()),
+        PatternRule("reviewed_dyn", "r", "^熟練度Lv([0-9]{1,3})$", "Prof Lv $1",
+                    ("item_data",), ("item_data.name",)),
+        # One genuinely dynamic anchored r: rule with a single bounded ASCII
+        # numeric capture and one mapped replacement covering untranslated "e".
+        PatternRule("dynamic", "r", "^獲得経験値([0-9]{1,6})$", "Gained EXP $1",
+                    ("item_data",), ("item_data.name",)),
     ]
     result = preflight_pattern_rules(conn=store.conn, rules=rules, known_literal_shas=known)
-    assert result.covered_entry_ids == {"a": "target"}
-    assert {name for name, _ in result.disabled_rules} == {"forbidden", "enemy_match", "outside"}
+    assert result.covered_entry_ids == {"e": "dynamic"}
+    assert {name for name, _ in result.disabled_rules} == {
+        "target", "forbidden", "enemy_static", "outside_static",
+        "enemy_dyn", "outside_dyn", "sr_dyn", "unscoped", "reviewed_dyn",
+    }
+    assert [r.rule_id for r in result.active_rules] == ["dynamic"]
     assert (
         preflight_pattern_rules(store=store, rules=rules, known_literal_shas=known).covered_entry_ids
         == result.covered_entry_ids
     )
-    delta = compute_ordinary_mimi_delta(store.conn, covered_entry_ids={"b"})
-    assert delta["pattern_covered"] == 1 and delta["pending"] == 2
-    assert compute_ordinary_mimi_delta(store.conn)["pending"] == 3
+    delta = compute_ordinary_mimi_delta(store.conn, covered_entry_ids={"e": "dynamic"})
+    assert delta["pattern_covered"] == 1 and delta["pending"] == 4
+    assert compute_ordinary_mimi_delta(store.conn)["pending"] == 5
 
 
 @pytest.mark.parametrize(
@@ -212,7 +241,7 @@ def test_template_bootstrap_and_effective_diff(store, tmp_path):
             "staging_dir": str(tmp_path / "stage"),
         }
     )
-    glossary = ActiveGlossaryV4(tmp_path, tmp_path, "a" * 64, {}, "", {"schema_version": 3})
+    glossary = ActiveGlossaryV4(tmp_path, tmp_path, "a" * 64, {}, "", {"schema_version": 3, "entries": []})
     for eid, jp, en, origin, ref in [
         (sha("a"), "贈り物{0}個", "Gift {0}", "global_masterdb", "global_master.db_20230330:ref"),
         (sha("b"), "箱{1}個", "Box {1}", "test", ""),

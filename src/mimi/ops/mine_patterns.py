@@ -4,6 +4,7 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
+from mimi.config import load_lexicon
 from mimi.db.store import SCHEMA_VERSION
 from mimi.extract.readonly import sha256_file
 from mimi.glossary.catalog import compute_tree_sha256, detect_git_revision
@@ -32,6 +33,7 @@ def _glossary(cfg, conn, master_sha):
 
 def _inputs(cfg):
     return {
+        "lexicon": load_lexicon().digest,
         "schema": sha256_file(cfg.extraction_schema_path),
         "rules": sha256_file(cfg.pattern_rules_path) if cfg.pattern_rules_path.is_file() else None,
         "glossary": compute_tree_sha256(cfg.resolved_glossary_dir)[0],

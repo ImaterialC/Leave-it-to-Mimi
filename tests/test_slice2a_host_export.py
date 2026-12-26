@@ -33,7 +33,7 @@ def _glossary(tmp_path: Path) -> ActiveGlossaryV4:
         "unresolved_sources": [], "unresolved_dialogue": [], "unresolved_targets": [],
         "missing_guidance": [],
     })
-    return ActiveGlossaryV4(tmp_path, tmp_path, "a" * 64, {}, "", {"schema_version": 3},
+    return ActiveGlossaryV4(tmp_path, tmp_path, "a" * 64, {}, "", {"schema_version": 3, "entries": []},
                             resolved_units=units)
 
 

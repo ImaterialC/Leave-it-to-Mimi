@@ -30,16 +30,16 @@ from mimi.workpack.validator import detect_wire_echo_leak
 from mimi.workpack.warning_review import delete_warning_ack
 from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_group
 from mimi.xuat.codec import escape_xuat_field, unescape_xuat_field
-from mimi.xuat.lookup_forms import compute_four_forms
+from mimi.xuat.lookup_forms import compute_four_forms, effective_ksha
 
 from .binding import (
     BINDING_SCHEMA_VERSION,
-    MATCHER_VERSION_V4,
     compute_binding_sha256,
     compute_prior_en_sha256,
     is_sha256_hex,
     load_workpack_binding,
     parse_json_unique_object,
+    supported_matcher_version,
 )
 from .validator import ValidationFinding, validate_translation
 
@@ -550,7 +550,7 @@ def import_responses(
                     binding.binding_schema_version != BINDING_SCHEMA_VERSION
                     or binding.profile != glossary.profile
                     or binding.contract_revision != glossary.contract_revision
-                    or binding.matcher_version != MATCHER_VERSION_V4
+                    or not supported_matcher_version(binding.matcher_version)
                 ):
                     _reject(
                         f"{resp_file.name}: Workpack {wp_id!r} binding profile/revision/matcher mismatch",
@@ -1037,7 +1037,7 @@ def import_responses(
                 rank = effective_key_rank(live)
                 protected = rank <= 4
                 evidence = defects.get((pack.wp_id, tgt.rep_eid), {})
-                key_sha = tgt.entry_dict.get("key_collapsed_sha") or compute_four_forms(decoded_jp).trimmed_collapsed_sha
+                key_sha = effective_ksha(tgt.entry_dict, nl_cfg)
 
                 def isolate(code, detail, *, conflict=False, _rank=rank, _protected=protected,
                             _ctx=ctx, _pack=pack, _target_eid=target_eid, _tgt=tgt,

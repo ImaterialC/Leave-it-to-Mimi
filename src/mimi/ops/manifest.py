@@ -17,6 +17,7 @@ from mimi.workpack.binding import (
     compute_prior_en_sha256,
     load_latest_generation_meta,
     load_workpack_binding,
+    supported_matcher_version,
 )
 from mimi.workpack.splitter import build_pack_binding_payload
 from mimi.xuat.codec import escape_xuat_field, unescape_xuat_field
@@ -150,6 +151,8 @@ def binding(conn, pid, identity, generation):
     record = load_workpack_binding(conn, pid)
     if record is None:
         raise ValueError(f"{pid}: generate fresh bound workpacks")
+    if not supported_matcher_version(record.matcher_version):
+        raise ValueError(f"{pid}: stale deterministic rules or lexicon")
     if record.generation_id != generation or record.include_skill_action_regex or any(
         getattr(record, key) != value for key, value in identity.items()
     ):

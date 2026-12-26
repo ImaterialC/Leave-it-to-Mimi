@@ -2,9 +2,17 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import cache
+from pathlib import Path
+
+from mimi.config import Lexicon, load_lexicon
+
+RULE_VERSION = "literal:v2"
+RULE_DIGEST = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
 
 @dataclass(frozen=True, slots=True)
@@ -15,15 +23,25 @@ class Literal:
     unit: bool = False
     units: tuple[str, ...] = ()
 
+    chain: str = ""
+    atom: bool = False
+
+    @property
+    def rule_class(self) -> int:
+        return 4 if self.units else 3 if self.atom else 2 if self.base else 1
+
     def resolve(self, names: dict[str, str], bases: dict[str, str]) -> str | None:
+        if self.chain:
+            parsed = _shadow_effect(self.chain, names)
+            return parsed.resolve(names, bases) if parsed else None
         if self.units:
-            if not all(name in names for name in self.units):
+            if not all(names.get(name) for name in self.units):
                 return None
             return self.text.format(*(names[name] for name in self.units))
         if not self.base:
             return self.text
         value = (names if self.unit else bases).get(self.base)
-        return self.text.replace("@", value) if value else None
+        return self.text.replace("@", value) if value and self.text.count("@") == 1 else None
 
 
 # The first capture of a base/unit rule is a lookup key, never copied to English.
@@ -32,7 +50,7 @@ _RULES = defaultdict(list)
 
 def _rule(family, fields, pattern, text, source=""):
     for field in fields.split():
-        _RULES[field].append((family, re.compile(pattern), text, source))
+        _RULES[field].append((family, re.compile(pattern, re.ASCII), text, source))
 
 
 _rule("chara_story_episode", "chara_story_status.unlock_story_name",
@@ -210,7 +228,7 @@ _rule("unit_level", _unit_missions, r"(.+)をLv([0-9]+)にしよう", "Raise @ t
 _rule("unit_rank", _unit_missions, r"([^0-9]+)をRANK([0-9]+)にしよう", "Raise @ to Rank {1}", "unit")
 _rule("unit_bond", _unit_missions, r"(.+)の絆ランクを([0-9]+)にしよう", "Raise @'s Bond Rank to {1}", "unit")
 _event = "hatsune_stationary_mission_data.description shiori_stationary_mission_data.description"
-_rule("event_hard", _event, r"イベントクエスト([0-9]+)-([0-9]+) [（(]HARD[）)]をクリアしよう",
+_rule("event_hard", _event, r"イベントクエスト([0-9]+)-([0-9]+) (?:（HARD）|\(HARD\))をクリアしよう",
       "Clear Event Quest {0}-{1} (HARD)")
 _rule("event_reset", _event, r"討伐証交換の報酬ラインナップを([0-9]+)回リセットしよう",
       "Reset the Victory Medal reward lineup {0} times")
@@ -221,7 +239,7 @@ for _jp, _en in (
     ("EXを除く", "excluding EX"), ("EX・EX＋を除く", "excluding EX and EX+"),
     ("VERY HARD限定", "VERY HARD only"), ("NORMAL限定", "NORMAL only"), ("HARD限定", "HARD only"),
 ):
-    _rule("boss_kills", _event, r"(.+)を([0-9]+)体倒そう *[（(]" + _jp + r"[）)]",
+    _rule("boss_kills", _event, r"(.+)を([0-9]+)体倒そう *(?:（" + _jp + r"）|\(" + _jp + r"\))",
           "Defeat @ {1} times (" + _en + ")", "base")
 _rule("boss_hp", "hatsune_special_mission_data.description", r"(.+)のHPを([0-9]+)まで減らそう",
       "Reduce @'s HP to {1}", "base")
@@ -244,15 +262,6 @@ _rule("tdf_add_monster", _tdf_name, r"モンスター([0-9０-９]+)体追加", 
 _rule("tdf_shadow_star", _tdf_name, r"シャドウ★([0-9０-９]+)化", "Shadow {0}★")
 _rule("tdf_shadow_boost", _tdf_name, r"シャドウ強化", "Shadow Strengthening")
 
-_ROLES = dict(zip("アタッカー ブレイカー バッファー デバッファー ブースター ヒーラー タンク ジャマー".split(),
-                  "Attacker Breaker Buffer Debuffer Booster Healer Tank Jammer".split(), strict=True))
-_STATS = {
-    "攻撃力アップ": "ATK Up", "クリティカルアップ": "Critical Up", "与ダメージアップ": "Damage Dealt Up",
-    "通常攻撃強化": "Normal Attack Boost", "クリダメアップ": "Critical Damage Up", "ＨＰアップ": "HP Up",
-    "物理防御力アップ": "Physical DEF Up", "魔法防御力アップ": "Magic DEF Up", "バフ強化": "Buff Boost",
-    "デバフ強化": "Debuff Boost", "ＴＰチャージ": "TP Charge", "回復強化": "Healing Boost",
-    "状態異常抵抗": "Status Ailment Resistance", "状態異常命中": "Status Ailment Accuracy",
-}
 _rule("mastery_slot", "unit_role_mastery_slot_data.name", r"【(.+)】(.+)Lv(\d+)", "[{0}] {1} Lv. {2}", "role")
 _rule("mastery_item", _item, r"【(.+)】(.+)マスタリーLv(\d+)", "[{0}] {1} Mastery Lv. {2}", "role")
 _rule("mastery_desc", _desc, r"(.+)ロールのマスタリー強化用素材。(.+)の強化に使用できる。",
@@ -276,70 +285,132 @@ TARGET_FIELDS = frozenset(_RULES) | _RAID | {"tdf_battle_effect.description"}
 _DIGITS = str.maketrans("０１２３４５６７８９", "0123456789")
 
 
-def _shadow_effect(jp: str) -> Literal | None:
+_SHADOW = "のシャドウ"
+_ACTION = re.compile(r"([^\n。]+)のシャドウ(が追加される|が★[6６]にな\n?る|に専用装備([12１２]?)が追加される)")
+
+
+def _subjects(text: str, names: dict[str, str] | None) -> tuple[str, ...] | None:
+    # A suffix can be shared or repeated on every name. Never discard empty tokens.
+    repeated = _SHADOW in text
+    if re.search(r"^[、と]|[、と]$|[、と]{2}|[\r\n\t]", text):
+        return None
+    ends = [i for i, ch in enumerate(text) if ch in "、と"] + [len(text)]
+
+    @cache
+    def parse(start, remaining):
+        if not remaining:
+            return ()
+        results = []
+        for end in reversed(ends):
+            if end <= start:
+                continue
+            part = text[start:end]
+            if repeated and end != len(text):
+                if not part.endswith(_SHADOW):
+                    continue
+                part = part.removesuffix(_SHADOW)
+            if not part or part != part.strip() or _SHADOW in part or "、" in part:
+                continue
+            if names is None:
+                if "と" in part:
+                    continue
+            elif not names.get(part):
+                continue
+            tails = ((),) if end == len(text) else parse(end + 1, remaining - 1)
+            for tail in tails:
+                results.append((part, *tail))
+                if len(results) == 2:
+                    return tuple(results)
+        return tuple(results)
+
+    parses = parse(0, 6)
+    return parses[0] if len(parses) == 1 else None
+
+
+def _shadow_effect(jp: str, names: dict[str, str] | None = None) -> Literal | None:
+    if len(jp) > 2048 or "\r" in jp:
+        return None
     sentences = []
     units = []
-    cleaned = jp.replace("\n", "").strip()
-    if not cleaned:
-        return None
-    parts = [p for p in cleaned.rstrip("。").split("。") if p]
-    if not parts:
-        return None
-    for sentence in parts:
-        match = re.fullmatch(
-            r"([^。]+)のシャドウ(が追加される|が★[6６]になる|に専用装備が追加される)",
-            sentence,
-        )
-        if not match:
+    for index, sentence in enumerate(jp.removesuffix("。").split("。")):
+        lf = index and sentence.startswith("\n")
+        match = _ACTION.fullmatch(sentence[1:] if lf else sentence)
+        if not match or len(match[1]) > 256:
             return None
-        names = [n.strip() for n in re.split("[、と]", match[1]) if n.strip()]
-        if not 1 <= len(names) <= 6:
+        group = _subjects(match[1], names)
+        if not group:
             return None
-        slots = ["{" + str(len(units) + i) + "}" for i in range(len(names))]
-        units.extend(names)
+        slots = ["{" + str(len(units) + i) + "}" for i in range(len(group))]
+        units.extend(group)
         who = ", ".join(slots[:-1]) + " and " + slots[-1] if len(slots) > 1 else slots[0]
-        act_key = match[2].translate(_DIGITS)
-        action = {
-            "が追加される": "Add",
-            "が★6になる": "Raise",
-            "に専用装備が追加される": "Give Unique Equipment to",
-        }[act_key]
-        noun = "Shadow" if len(names) == 1 else "Shadows"
-        suffix = " to 6★" if act_key == "が★6になる" else ""
-        sentences.append(f"{action} the {noun} of {who}{suffix}.")
-    return Literal("shadow_effect", " ".join(sentences), units=tuple(units))
+        noun = "Shadow" if len(group) == 1 else "Shadows"
+        if match[3] is not None:
+            number = (" " + match[3].translate(_DIGITS)) if match[3] else ""
+            line = f"Give Unique Equipment{number} to the {noun} of {who}."
+        elif "★" in match[2]:
+            line = f"Raise the {noun} of {who} to 6★."
+        else:
+            line = f"Add the {noun} of {who}."
+        sentences.append(("\n" if lf else " " if index else "") + line)
+    return Literal("shadow_effect", "".join(sentences), units=tuple(units), chain=jp if names is None else "")
 
 
-def match_literal(field: str, jp: str) -> Literal | None:
+# Count slot and its two permitted noun forms, never an English post-pass.
+_COUNTS = {
+    "event_reset": (0, "time", "times"), "boss_kills": (1, "time", "times"),
+    "arena": (0, "battle", "battles"), "labyrinth_guild": (2, "time", "times"),
+    "mastery_mission": (1, "slot", "slots"), "tdf_add_shadow": (0, "Shadow", "Shadows"),
+    "tdf_add_monster": (0, "Monster", "Monsters"),
+}
+
+
+def match_literal(field: str, jp: str, *, names: dict[str, str] | None = None,
+                  lexicon: Lexicon | None = None) -> Literal | None:
+    jp = jp.strip()
     if field == "tdf_battle_effect.description":
-        return _shadow_effect(jp)
+        return _shadow_effect(jp, names)
+    if field not in TARGET_FIELDS:
+        return None
+    view = jp.translate(_DIGITS)
     if field in _RAID:
-        hit = re.fullmatch(r"(.+)に(累積|累計|[１1]度のバトルで)(?:(\d+)億)?(?:(\d+)万)?ダメージ与えよう", jp)
+        hit = re.fullmatch(r"(.+)に(累積|累計|1度のバトルで)(?:([0-9]{1,12})億)?(?:([0-9]{1,12})万)?ダメージ与えよう", view)
         if hit and (hit[3] or hit[4]):
+            if hit[3] and hit[4] and int(hit[4]) >= 10_000:
+                return None
             amount = int(hit[3] or 0) * 100_000_000 + int(hit[4] or 0) * 10_000
             when = "in one battle" if "バトル" in hit[2] else "in total"
-            return Literal("raid_damage", f"Deal {amount:,} damage to @ {when}", hit[1])
+            return Literal("raid_damage", f"Deal {amount:,} damage to @ {when}", jp[:hit.end(1)])
     for family, pattern, template, source in _RULES.get(field, ()):
-        match = pattern.fullmatch(jp)
+        match = pattern.fullmatch(view)
         if not match:
             continue
         args = list(match.groups())
         base = ""
         if source in ("unit", "base", "banner"):
-            base = args[-1] if source == "banner" else args[0]
-        if source == "role":
-            if args[0] not in _ROLES:
+            start, end = match.span(len(args) if source == "banner" else 1)
+            base = jp[start:end]
+            if not base or base.strip() != base:
                 return None
-            args[0] = _ROLES[args[0]]
-            if family in ("mastery_item", "mastery_desc", "mastery_slot"):
-                if args[1] not in _STATS:
+        if source == "role":
+            lexicon = lexicon or load_lexicon()
+            kinds = ("role", "effect") if family in ("mastery_item", "mastery_desc", "mastery_slot") else ("role",)
+            for i, kind in enumerate(kinds):
+                value = lexicon.lookup(field, kind, args[i])
+                if not isinstance(value, str) or args[i].strip() != args[i]:
                     return None
-                args[1] = _STATS[args[1]]
-        text = template.format(*(s.translate(_DIGITS) for s in args))
-        text = re.sub(
-            r"\b1 (star|node|character|player|question|Battle Point|time|battle|slot|Shadow|Monster)s\b",
-            r"1 \1",
-            text,
-        )
-        return Literal(family, text, base, source in ("unit", "banner"))
+                args[i] = value
+        if family.startswith("story_date"):
+            month, day = (int(x.lstrip("0")[:3] or 0) for x in args[:2])
+            if not 1 <= month <= 12 or not 1 <= day <= (31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)[month - 1]:
+                return None
+        if family == "story_anniv_ordinal":
+            n = int(args[0][-2:])
+            suffix = "th" if 11 <= n <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+            if args[1] != suffix:
+                return None
+        if family in _COUNTS:
+            slot, singular, plural = _COUNTS[family]
+            if args[slot].lstrip("0") == "1":
+                template = template.replace(" " + plural, " " + singular, 1)
+        return Literal(family, template.format(*args), base, source in ("unit", "banner"), atom=source == "role")
     return None

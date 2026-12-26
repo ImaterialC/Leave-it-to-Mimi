@@ -83,7 +83,7 @@ def test_validator_rejects_wire_echo_arrays(tmp_path: Path) -> None:
     assert any(e.code == "WIRE_ECHO_LEAK" and e.gate == 4 for e in gf_errs)
 
 
-def test_splitter_skips_shared_key_already_translated_elsewhere(tmp_path: Path) -> None:
+def test_splitter_packs_untranslated_shared_key_despite_reviewed_sibling(tmp_path: Path) -> None:
     gl = _make_v4_glossary(tmp_path)
     with WorkspaceStore(tmp_path / "data" / "mimi.db") as store:
         _seed_snapshot(store, tree_sha=gl.tree_sha256)
@@ -116,17 +116,18 @@ def test_splitter_skips_shared_key_already_translated_elsewhere(tmp_path: Path) 
             exclude_mimi_done=True,
             write_prompts=False,
         )
-        assert res.entries_packed == 1
-        packed_ids = [
+        assert res.entries_packed == 2
+        packed_ids = {
             r["entry_id"]
             for r in store.conn.execute("SELECT entry_id FROM workpack_items").fetchall()
-        ]
-        assert packed_ids == ["e_new"]
+        }
+        assert packed_ids == {"e_quiz", "e_new"}
 
 
 def test_run_rescue_cleans_wire_echo_aligns_conflicts_materializes_and_censuses(
-    tmp_path: Path,
+    tmp_path: Path, monkeypatch
 ) -> None:
+    monkeypatch.setattr("mimi.workpack.materialize._catalog", lambda snapshot, glossary: [])
     gl = _make_v4_glossary(tmp_path)
     cfg = load_config(project_root=tmp_path)
     cfg = replace(
@@ -195,8 +196,8 @@ def test_run_rescue_cleans_wire_echo_aligns_conflicts_materializes_and_censuses(
             source_sha256=_sha("キャル"),
             en_text="Kyaru",
             status="REVIEWED",
-            origin="glossary_v4_deterministic",
-            origin_ref="snapshot:1",
+            origin="worker_agent",
+            origin_ref="run1",
         )
         store.upsert_translation(
             entry_id="e_kyaru_bad",
