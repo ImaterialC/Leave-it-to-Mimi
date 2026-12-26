@@ -1,0 +1,483 @@
+def auto_status(
+    cfg: MimiConfig,
+    *,
+    open_browser: bool = False,
+    check_github: bool = False,
+    dashboard_url: str | None = None,
+) -> dict[str, Any]:
+    """Refresh static worker_dashboard.html with full read-only health snapshot."""
+    pointer = manifest.get_pointer(cfg)
+    if not pointer.get("active") and not pointer.get("run_id"):
+        return {"active": False, "status": "No active dispatch"}
+    report = health.inspect_dispatch_health(cfg, check_github=check_github)
+    directory, run, sha, state = manifest.load_run(cfg)
+    diagnostics: list[str] = list(report.get("global_issues") or ())
+    inventory_failed = False
+    try:
+        with open_workspace_readonly(cfg.workspace_db_path) as conn:
+            _, receipts, _ = collector.inventory(conn, run, sha, {})
+    except (OSError, SQLiteError, ValueError, KeyError) as exc:
+        receipts = {}
+        inventory_failed = True
+        diagnostics.append(f"Receipt inventory error: {exc}")
+    dash_path = dashboard.render(
+        cfg,
+        directory,
+        run,
+        state,
+        {},
+        receipts,
+        report["review"],
+        stale=bool(report["db"].get("snapshot_drift")) or inventory_failed,
+        health_report=report,
+    )
+    opened = wizard.open_dashboard(dash_path, open_browser, url=dashboard_url)
+    return {
+        "active": bool(report["active"]),
+        "dispatch_id": run["run_id"],
+        "mode": run["mode"],
+        "status": state["status"],
+        "collected_packs": len(receipts),
+        "total_packs": sum(len(w["packs"]) for w in run["workers"]),
+        "dashboard": str(dash_path),
+        "diagnostics": diagnostics,
+        "health": report,
+        **opened,
+    }
+
+
+def auto_collect_apply(
+    cfg: MimiConfig,
+    *,
+    dispatch_id: str | None = None,
+    worker_id: str | None = None,
+    lane: str | None = None,
+    finalize_partial: bool = False,
+    reconcile_missing: bool = False,
+    progress: ProgressReporter | None = None,
+) -> dict[str, Any]:
+    """Collect verified worker outputs incrementally, auto-promote, and apply to 0_MasterDB/."""
+    prog = get_progress(progress)
+    manifest.root(cfg)
+    glossary = _load_active_glossary(cfg)
+    pointer = manifest.get_pointer(cfg)
+
+    collect_summary: dict[str, Any] | None = None
+    dispatch_closed = False
+
+    if dispatch_id is not None or pointer.get("active"):
+        with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+            pointer = manifest.get_pointer(cfg)
+            if dispatch_id is not None and not pointer.get("active"):
+                raise ValueError(f"No active dispatch matching --dispatch-id {dispatch_id!r}")
+            if pointer.get("active"):
+                directory, run, sha, state = manifest.load_run(cfg, dispatch_id)
+                wizard.record_event(directory, "auto_collect_apply", worker=worker_id, lane=lane)
+                want_partial = finalize_partial
+                with prog.stage(f"Collecting {run['mode']} worker outputs"):
+                    code, col_res, receipts = collector.collect(
+                        cfg, glossary, directory, run, sha, state,
+                        dry_run=False, require_all=False,
+                        promote_clean=True,
+                        include_partial=want_partial,
+                        reconcile_missing=reconcile_missing,
+                        worker_ids=[worker_id] if worker_id else None,
+                        lanes=[lane] if lane else None,
+                        tolerate_live_writes=(worker_id is None and not finalize_partial),
+                        progress=progress,
+                    )
+                has_parse_errors = bool(col_res.get("errors"))
+                total_packs = sum(len(w["packs"]) for w in run["workers"])
+                all_done = len(receipts) == total_packs and not col_res["cleanup_pending"] and not has_parse_errors
+                # Keep dispatch open (PARTIAL) until all packs collect or explicit --finalize-partial.
+                should_close = all_done or (
+                    want_partial
+                    and not has_parse_errors
+                    and not col_res["cleanup_pending"]
+                    and (
+                        bool(receipts)
+                        or col_res["committed"]
+                        or col_res["partial_ordinary_committed"]
+                        or col_res["skill_verified"]
+                        or col_res["skill_held"]
+                    )
+                )
+                if all_done:
+                    state = wizard.save_state(directory, state, "RECEIVED")
+                    wizard.release(cfg)
+                    dispatch_closed = True
+                elif should_close:
+                    state = wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp(), partial_recovered=True)
+                    wizard.release(cfg)
+                    dispatch_closed = True
+                elif receipts:
+                    state = wizard.save_state(directory, state, "PARTIAL")
+                # Refresh full-dispatch dashboard without re-decoding every worker pack on scoped collect.
+                dash_health = None
+                dash_progress = col_res["workers"]
+                if worker_id is not None or lane is not None:
+                    try:
+                        dash_health = health.inspect_dispatch_health(cfg, check_github=False)
+                        dash_progress = {}
+                    except (OSError, ValueError, KeyError):
+                        pass
+                dashboard.render(
+                    cfg, directory, run, state, dash_progress, receipts, col_res,
+                    health_report=dash_health,
+                )
+                collect_summary = {
+                    "dispatch_id": run["run_id"],
+                    "mode": run["mode"],
+                    "exit_code": code,
+                    "committed": col_res["committed"],
+                    "new_packs": col_res["new_packs"],
+                    "partial_ordinary_committed": col_res["partial_ordinary_committed"],
+                    "skill_verified": col_res["skill_verified"],
+                    "skill_held": col_res["skill_held"],
+                    "skill_errors": col_res["skill_errors"],
+                    "hard_flags": col_res["hard_flags"],
+                    "soft_flags": col_res["soft_flags"],
+                    "pending_packs": col_res["pending"],
+                    "diagnostics": col_res.get("diagnostics", []),
+                    "dispatch_closed": dispatch_closed,
+                    "errors": col_res.get("errors", []),
+                }
+
+    # Fail closed before exporting if strict import/parse errors blocked collection.
+    if collect_summary is not None and collect_summary.get("errors"):
+        return {
+            "collected": collect_summary,
+            "applied": None,
+        }
+
+    # Apply unified 0_MasterDB/ tree (ordinary literals + pattern rules + compiled skill effects)
+    # Zero unmanaged file reads or retirement (retire_duplicates="none", skip_unmanaged_scan=True)
+    sk_path = skill_state_path(cfg)
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0), WorkspaceStore(cfg.workspace_db_path) as store:
+        literal_summary = None
+        if dispatch_closed and not manifest.get_pointer(cfg).get("active"):
+            ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
+            literal_summary = materialize_literals(
+                store, snapshot_id=int(store.latest_snapshot()["snapshot_id"]), ctx=ctx,
+            ).to_dict()
+            del ctx
+        exp_res = export_translations(
+            store=store,
+            tl_root=cfg.priconne_tl_root,
+            tl_text_dir=cfg.tl_text_dir,
+            staging_dir=cfg.staging_dir,
+            archive_dir=cfg.archive_dir,
+            pattern_rules_path=cfg.pattern_rules_path,
+            min_status="REVIEWED",
+            apply_to_tl=True,
+            retire_duplicates="none",
+            include_skill_action_literals=cfg.include_skill_action_literals,
+            newline_strip=cfg.newline_strip,
+            defer_manual_review_names=True,
+            skill_state_path=sk_path if sk_path.is_file() else None,
+            extraction_schema_path=cfg.extraction_schema_path,
+            skip_unmanaged_scan=True,
+            reconcile_missing=reconcile_missing,
+            progress=progress,
+        )
+
+    return {
+        "collected": collect_summary,
+        "applied": exp_res.to_dict(),
+        "literals": literal_summary,
+    }
+
+
+def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None) -> None:
+    ver = sync_info["game_version"] or "unknown"
+    sha = sync_info["db_short_sha"]
+    ord_info = sync_info["ordinary"]
+    sk_info = sync_info["skills"]
+    total_done = sync_info["total_done_by_mimi"]
+    total_pending = sync_info["total_pending"]
+    active = sync_info["active_dispatch"]
+
+    print("")
+    print("=" * 68)
+    print(f"  Leave-it-to-Mimi  |  MasterDB v{ver} ({sha})  [SYNCED]")
+    print("=" * 68)
+    pat_cov = int(ord_info.get("pattern_covered") or 0)
+    pat_suffix = f" (+{pat_cov:,} via pattern rules)" if pat_cov else ""
+    print(
+        f"  Mimi Progress :  {total_done:,} done{pat_suffix}  |  {total_pending:,} pending  "
+        f"({ord_info['pending']:,} text + {int(sk_info.get('pending', 0)):,} skills)"
+    )
+    literals = sync_info.get("materialization", {}).get("literals")
+    if literals:
+        print(f"  Literals      :  {literals['materialized']:,} written, {literals['waiting_for_base']:,} waiting for a base")
+    if ord_info.get("flagged") or sk_info.get("held"):
+        print(f"  Needs Retry   :  {ord_info.get('flagged', 0):,} flagged text, {int(sk_info.get('held', 0)):,} held skills")
+    if ord_info.get("manual_review_deferred"):
+        print(f"  Deferred Info :  {ord_info['manual_review_deferred']:,} v4 names need manual review (won't block export)")
+    if sync_info.get("bootstrap"):
+        b = sync_info["bootstrap"]
+        if b["ordinary_restored"] or b["skills_verified"] or b["skills_stale"]:
+            print(
+                f"  Bootstrapped  :  {b['ordinary_restored']:,} text, {b['skills_verified']:,} skills verified, "
+                f"{b['skills_stale']:,} stale (from 0_MasterDB/)"
+            )
+    if sync_info.get("global_import"):
+        gm = sync_info["global_import"]
+        print(
+            f"  Global Import :  {gm['imported_pk']:,} PK + {gm['propagated_siblings']:,} sibling(s) "
+            f"[{gm['source_tag']}]"
+        )
+    if active:
+        if active.get("error"):
+            print(
+                f"  Active Job    :  {active['run_id']} ({active['mode']}, "
+                f"status degraded: {active['error']})"
+            )
+        else:
+            print(
+                f"  Active Job    :  {active['run_id']} ({active['mode']}, "
+                f"{active['collected_packs']}/{active['total_packs']} packs collected)"
+            )
+    else:
+        print("  Active Job    :  None")
+    if dashboard_url:
+        print(f"  Live Dashboard:  {dashboard_url}")
+    for w in sync_info.get("warnings", ()):
+        print(f"  [!] {w}")
+    print("-" * 68)
+    print("  1. Start / Resume Translation   (pick worker mode -> opens HTML)")
+    print("  2. Collect & Apply to Game      (validate + write to 0_MasterDB/)")
+    print("  3. Undo Last Apply              (safe LIFO rollback)")
+    print("  4. Hard Delete / Reset          (reset DB, jobs, 0_MasterDB, or all)")
+    print("  0. Exit")
+    print("=" * 68)
+
+
+def _handle_active_resume(
+    cfg: MimiConfig,
+    active: dict[str, Any],
+    *,
+    dashboard_url: str | None = None,
+) -> None:
+    dash = Path(active["dashboard"])
+    if dashboard_url or dash.is_file():
+        wizard.open_dashboard(dash, True, url=dashboard_url)
+    print(f"\nActive job: {active['run_id']} ({active['mode']})")
+    if active.get("error"):
+        print(f"  [!] Active job issue: {active['error']}")
+    if dashboard_url:
+        print(f"Live Dashboard: {dashboard_url}")
+    print(f"Static Fallback: {dash}")
+    print("  [Enter] Back   [C] Collect & Apply now   [X] Close/Discard job")
+    choice = input("Select action: ").strip().lower()
+    if choice == "c":
+        _run_collect_ui(cfg)
+    elif choice == "x":
+        confirm = input(f"Close active job {active['run_id']}? [y/N]: ").strip().lower()
+        if confirm == "y":
+            with lock(manifest.operation_lock(cfg)):
+                try:
+                    directory, _run, _sha, state = manifest.load_run(cfg)
+                    wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp())
+                except (OSError, ValueError, KeyError) as exc:
+                    print(f"  [!] Could not update run state ({exc}); releasing active pointer.")
+                wizard.release(cfg)
+            print("Active job closed.")
+
+
+def _run_collect_ui(cfg: MimiConfig) -> None:
+    prog = ProgressReporter()
+    res = auto_collect_apply(cfg, progress=prog)
+    col = res.get("collected")
+    app = res["applied"]
+    print("")
+    if col:
+        print(
+            f"Collected job {col['dispatch_id']}: "
+            f"{len(col['new_packs'])} complete pack(s), "
+            f"{col['skill_verified']} verified skill(s), "
+            f"{col['hard_flags']} flagged, {col['soft_flags']} soft-warning, "
+            f"{col['skill_held']} held."
+        )
+        if col.get("skill_errors"):
+            for gid, msg in list(col["skill_errors"].items())[:5]:
+                print(f"  Skill rejected ({gid}): {msg}")
+        if col.get("errors"):
+            for err in col["errors"][:5]:
+                print(f"  Import error: {err}")
+        if col.get("diagnostics"):
+            for diag in col["diagnostics"][:5]:
+                print(f"  [!] {diag}")
+        if not col.get("dispatch_closed") and col.get("pending_packs"):
+            print(
+                f"  Active wave stays open ({len(col['pending_packs'])} pack(s) remaining). "
+                "Use 'mimi auto-collect-apply --finalize-partial' or Option 1 -> X to close early."
+            )
+    if app is not None:
+        print(
+            f"Applied to {app['output_root']}: "
+            f"{app['files_planned']:,} file(s), {app['entries_exported']:,} entries/rules "
+            f"(Run ID: {app['run_id']}; use Option 3 to Undo)."
+        )
+    else:
+        print("Apply skipped due to collection errors. Resolve errors and retry.")
+
+
+def run_launcher(cfg: MimiConfig) -> int:
+    """Interactive launcher invoked by double-clicking mimi.bat."""
+    prog = ProgressReporter()
+    try:
+        sync_info = auto_sync(cfg, progress=prog)
+    except Exception as exc:
+        print(f"\n[ERROR] Startup sync failed: {exc}")
+        return 1
+
+    server: health.DashboardHealthServer | None = None
+    dashboard_url: str | None = None
+    try:
+        server = health.DashboardHealthServer(cfg)
+        dashboard_url = server.start()
+    except OSError as exc:
+        print(f"\n[WARN] Live dashboard server unavailable (offline fallback active): {exc}")
+        server = None
+        dashboard_url = None
+
+    try:
+        if sync_info["pending_interrupted_runs"]:
+            pending = sync_info["pending_interrupted_runs"]
+            print(f"\n[!] Detected {len(pending)} interrupted apply manifest(s) (latest: {pending[0].get('run_id')}).")
+            ans = input("Recover interrupted apply now (`mimi undo --recover`)? [Y/n]: ").strip().lower()
+            if ans in ("", "y"):
+                with WorkspaceStore(cfg.workspace_db_path) as store:
+                    rec = recover_interrupted_apply(
+                        store=store, archive_dir=cfg.archive_dir, tl_text_dir=cfg.tl_text_dir,
+                    )
+                print(f"Recovered run {rec.get('run_id', '?')}.")
+
+        while True:
+            _print_banner(sync_info, dashboard_url=dashboard_url)
+            try:
+                choice = input("Select [0-4]: ").strip()
+            except EOFError:
+                return 0
+
+            if choice == "0":
+                return 0
+
+            try:
+                if choice == "1":
+                    active = _active_dispatch_summary(cfg)
+                    if active is not None:
+                        _handle_active_resume(cfg, active, dashboard_url=dashboard_url)
+                    else:
+                        print("\nSelect worker mode:")
+                        print("  1. Agent   (1 unbounded autonomous job covering 100% of backlog)")
+                        print("  2. GitHub  (Web AI via private board PR / GitHub MCP)")
+                        print("  3. ZIP     (Web AI upload/download bundles for 100% of backlog)")
+                        print("  4. Hybrid  (parallel Agent batches + nested Web AI segments, 100% backlog)")
+                        print("  0. Cancel")
+                        m_choice = input("Worker mode [1-4]: ").strip()
+                        mode_map = {"1": "agent", "2": "github", "3": "zip", "4": "hybrid"}
+                        if m_choice not in mode_map:
+                            continue
+                        mode = mode_map[m_choice]
+                        start_res = auto_start(
+                            cfg,
+                            mode=mode,
+                            open_browser=True,
+                            dashboard_url=dashboard_url,
+                            progress=prog,
+                        )
+                        if start_res.get("packs", 0) == 0:
+                            print(f"\n{start_res['status']}")
+                        else:
+                            batch_ids = start_res.get("batches") or []
+                            seg_ids = start_res.get("segments") or []
+                            if batch_ids:
+                                shape_label = (
+                                    f"{batch_ids[0]}..{batch_ids[-1]} ({len(batch_ids)} batches, "
+                                    f"{len(seg_ids)} segments)"
+                                )
+                            else:
+                                shape_label = f"{start_res.get('worker_count', 1)} worker(s)"
+                            print(
+                                f"\nJob ready: {start_res['dispatch_id']} "
+                                f"({start_res['packs']} pack(s), {start_res['entries']:,} items, {shape_label})"
+                            )
+                            if dashboard_url:
+                                print(f"Live Dashboard: {dashboard_url}")
+                            print(f"HTML Dashboard: {start_res['dashboard']}")
+                            if start_res.get("job_dir"):
+                                print(f"Agent Job Dir : {start_res['job_dir']}")
+                            if start_res.get("job_dirs"):
+                                jdirs = start_res["job_dirs"]
+                                if len(jdirs) <= 4:
+                                    print(f"Agent Folders : {', '.join(jdirs)}")
+                                else:
+                                    parent_dir = Path(jdirs[0]).parent
+                                    print(
+                                        f"Agent Folders : {Path(jdirs[0]).name}..{Path(jdirs[-1]).name} "
+                                        f"({len(jdirs)} folders under {parent_dir})"
+                                    )
+                            if start_res.get("clipboard_copied"):
+                                print("Clipboard     : Prompt copied! Paste Ctrl+V directly into your Agent.")
+                            if start_res.get("zip_files"):
+                                print(f"ZIP Bundle(s) : {len(start_res['zip_files'])} archive(s)")
+                                print(f"Return Inbox  : {start_res['inbox_dir']}")
+                            for w in start_res.get("warnings", ()):
+                                print(f"  [!] {w}")
+                elif choice == "2":
+                    _run_collect_ui(cfg)
+                elif choice == "3":
+                    with WorkspaceStore(cfg.workspace_db_path) as store:
+                        runs = [r for r in list_archive_runs(store) if r.get("status") == "ACTIVE"]
+                        if not runs:
+                            print("\nNo active apply runs to undo.")
+                        else:
+                            latest = runs[0]
+                            print(
+                                f"\nLatest active run: {latest['run_id']} "
+                                f"({latest['files_written']} files written, {latest['created_at']})"
+                            )
+                            ans = input("Undo this apply run? [y/N]: ").strip().lower()
+                            if ans == "y":
+                                u_res = undo_run(
+                                    store=store,
+                                    tl_text_dir=cfg.tl_text_dir,
+                                    run_id=None,
+                                    archive_dir=cfg.archive_dir,
+                                )
+                                print(f"Undone run {u_res.get('run_id', latest['run_id'])}.")
+                elif choice == "4":
+                    reset_res = reset.run_reset_menu(cfg)
+                    if (
+                        reset_res is not None
+                        and not reset_res.cancelled
+                        and reset_res.ok
+                        and reset_res.scope in ("db", "all")
+                    ):
+                        try:
+                            resync_ans = input(
+                                "\nRe-sync now and return to main menu? [y/N] (Enter exits cleanly): "
+                            ).strip().lower()
+                        except EOFError:
+                            return 0
+                        if resync_ans != "y":
+                            return 0
+                else:
+                    print("Invalid choice. Enter 0, 1, 2, 3, or 4.")
+                    continue
+            except Exception as exc:
+                print(f"\n[ERROR] {exc}")
+
+            # Refresh fast cached summary before redrawing menu
+            try:
+                sync_info = auto_sync(cfg, progress=prog)
+            except Exception as exc:
+                print(f"\n[WARN] Status refresh failed: {exc}")
+    except KeyboardInterrupt:
+        print("\nExiting Mimi launcher.")
+        return 0
+    finally:
+        if server is not None:
+            server.stop()

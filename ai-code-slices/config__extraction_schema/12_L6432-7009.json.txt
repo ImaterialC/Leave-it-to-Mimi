@@ -1,0 +1,578 @@
+      }
+    },
+    "pkb_pitcher_ball_type": {
+      "required": false,
+      "pk_columns": ["pitcher_id", "ball_type"],
+      "table_order": 470,
+      "fields": {
+        "ball_type_name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["pitcher_id", "ball_type"]
+        }
+      }
+    },
+    "pkb_reward": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 480,
+      "fields": {
+        "mission_detail": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "psy_drama": {
+      "required": false,
+      "pk_columns": ["drama_id"],
+      "record_group_column": "drama_id",
+      "table_order": 490,
+      "fields": {
+        "title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["drama_id"]
+        }
+      }
+    },
+    "psy_note": {
+      "required": false,
+      "pk_columns": ["psy_product_id"],
+      "record_group_column": "psy_product_id",
+      "table_order": 500,
+      "fields": {
+        "psy_product_name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["psy_product_id"]
+        },
+        "flavor_1": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["psy_product_id", "psy_product_name"]
+        },
+        "flavor_2": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["psy_product_id", "psy_product_name"]
+        },
+        "flavor_3": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 40,
+          "context_columns": ["psy_product_id", "psy_product_name"]
+        }
+      }
+    },
+    "psy_reward": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 510,
+      "fields": {
+        "description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "sjr_chara": {
+      "required": false,
+      "pk_columns": ["sjr_chara_id"],
+      "record_group_column": "sjr_chara_id",
+      "table_order": 520,
+      "fields": {
+        "description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sjr_chara_id"]
+        }
+      }
+    },
+    "sjr_emblem": {
+      "required": false,
+      "pk_columns": ["emblem_id"],
+      "record_group_column": "emblem_id",
+      "table_order": 530,
+      "fields": {
+        "description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["emblem_id"]
+        }
+      }
+    },
+    "sjr_name_former": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 540,
+      "fields": {
+        "name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "sjr_name_later": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 550,
+      "fields": {
+        "name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "sjr_reward": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 560,
+      "fields": {
+        "mission_detail": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "sjr_ub_data": {
+      "required": false,
+      "pk_columns": ["ub_id"],
+      "record_group_column": "ub_id",
+      "table_order": 570,
+      "fields": {
+        "top_description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["ub_id"]
+        },
+        "in_game_description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["ub_id", "top_description"]
+        }
+      }
+    },
+    "ttk_navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "record_group_column": "comment_id",
+      "table_order": 580,
+      "fields": {
+        "character_name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["comment_id"]
+        },
+        "description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["comment_id", "character_name"]
+        }
+      }
+    },
+    "ttk_reward": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 590,
+      "fields": {
+        "mission_detail": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "ttk_story": {
+      "required": false,
+      "pk_columns": ["ttk_story_id"],
+      "record_group_column": "ttk_story_id",
+      "table_order": 600,
+      "fields": {
+        "title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["ttk_story_id"]
+        }
+      }
+    },
+    "ttk_weapon": {
+      "required": false,
+      "pk_columns": ["ttk_weapon_id"],
+      "record_group_column": "ttk_weapon_id",
+      "table_order": 610,
+      "fields": {
+        "name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["ttk_weapon_id"]
+        }
+      }
+    },
+    "uek_boss": {
+      "required": false,
+      "pk_columns": ["area"],
+      "record_group_column": "area",
+      "table_order": 620,
+      "fields": {
+        "quest_name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["area"]
+        }
+      }
+    },
+    "uek_mission": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 630,
+      "fields": {
+        "description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "abd_story_data": {
+      "required": false,
+      "pk_columns": ["sub_story_id"],
+      "record_group_column": "sub_story_id",
+      "table_order": 640,
+      "fields": {
+        "title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sub_story_id"]
+        }
+      }
+    },
+    "ais_story_data": {
+      "required": false,
+      "pk_columns": ["sub_story_id"],
+      "record_group_column": "sub_story_id",
+      "table_order": 650,
+      "fields": {
+        "title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sub_story_id"]
+        }
+      }
+    },
+    "alces_story": {
+      "required": false,
+      "pk_columns": ["story_id"],
+      "record_group_column": "story_id",
+      "table_order": 660,
+      "fields": {
+        "title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["story_id"]
+        }
+      }
+    },
+    "asb_story_data": {
+      "required": false,
+      "pk_columns": ["sub_story_id"],
+      "record_group_column": "sub_story_id",
+      "table_order": 670,
+      "fields": {
+        "title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sub_story_id"]
+        }
+      }
+    },
+    "bmy_story_data": {
+      "required": false,
+      "pk_columns": ["sub_story_id"],
+      "record_group_column": "sub_story_id",
+      "table_order": 680,
+      "fields": {
+        "title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sub_story_id"]
+        }
+      }
+    },
+    "dsb_story_data": {
+      "required": false,
+      "pk_columns": ["sub_story_id"],
+      "record_group_column": "sub_story_id",
+      "table_order": 690,
+      "fields": {
+        "title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sub_story_id"]
+        },
+        "material_text": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["sub_story_id", "title"]
+        },
+        "effect_text": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["sub_story_id", "title"]
+        },
+        "article_text": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 40,
+          "context_columns": ["sub_story_id", "title"]
+        }
+      }
+    },
+    "dvs_story_data": {
+      "required": false,
+      "pk_columns": ["sub_story_id"],
+      "record_group_column": "sub_story_id",
+      "table_order": 700,
+      "fields": {
+        "title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sub_story_id"]
+        },
+        "sub_title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["sub_story_id", "title"]
+        },
+        "detail_title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["sub_story_id", "title"]
+        },
+        "detail_description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 40,
+          "context_columns": ["sub_story_id", "title"]
+        }
+      }
+    },
+    "fpc_story_data": {
+      "required": false,
+      "pk_columns": ["sub_story_id"],
+      "record_group_column": "sub_story_id",
+      "table_order": 710,
+      "fields": {
+        "title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sub_story_id"]
+        }
+      }
+    },
+    "lss_story_data": {
+      "required": false,
+      "pk_columns": ["sub_story_id"],
+      "record_group_column": "sub_story_id",
+      "table_order": 720,
+      "fields": {
+        "title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sub_story_id"]
+        }
+      }

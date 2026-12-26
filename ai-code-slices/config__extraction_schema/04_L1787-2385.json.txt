@@ -1,0 +1,599 @@
+        }
+      }
+    },
+    "labyrinth_event": {
+      "required": false,
+      "pk_columns": ["event_id"],
+      "record_group_column": "event_id",
+      "table_order": 60,
+      "fields": {
+        "event_text": {
+          "category": "DawnLabyrinth",
+          "folder": "DawnLabyrinth",
+          "file_stem": "DawnLabyrinth",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["event_id"]
+        }
+      }
+    },
+    "labyrinth_event_choice": {
+      "required": false,
+      "pk_columns": ["choice_id"],
+      "record_group_column": "choice_id",
+      "table_order": 70,
+      "fields": {
+        "description": {
+          "category": "DawnLabyrinth",
+          "folder": "DawnLabyrinth",
+          "file_stem": "DawnLabyrinth",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["choice_id"]
+        },
+        "unit_comment": {
+          "category": "DawnLabyrinth",
+          "folder": "DawnLabyrinth",
+          "file_stem": "DawnLabyrinth",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["choice_id"]
+        }
+      }
+    },
+    "labyrinth_event_effect_reward_empty": {
+      "required": false,
+      "pk_columns": ["effect_type", "effect_value"],
+      "table_order": 80,
+      "fields": {
+        "description": {
+          "category": "DawnLabyrinth",
+          "folder": "DawnLabyrinth",
+          "file_stem": "DawnLabyrinth",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["effect_type", "effect_value"]
+        }
+      }
+    },
+    "labyrinth_relic": {
+      "required": false,
+      "pk_columns": ["relic_id"],
+      "record_group_column": "relic_id",
+      "table_order": 90,
+      "fields": {
+        "name": {
+          "category": "DawnLabyrinth",
+          "folder": "DawnLabyrinth",
+          "file_stem": "DawnLabyrinth",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["relic_id"]
+        },
+        "description": {
+          "category": "DawnLabyrinth",
+          "folder": "DawnLabyrinth",
+          "file_stem": "DawnLabyrinth",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["relic_id", "name"]
+        },
+        "effect_description": {
+          "category": "DawnLabyrinth",
+          "folder": "DawnLabyrinth",
+          "file_stem": "DawnLabyrinth",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["relic_id", "name"]
+        }
+      }
+    },
+    "labyrinth_relic_mark_effect": {
+      "required": false,
+      "pk_columns": ["relic_mark_id", "trigger_count"],
+      "table_order": 100,
+      "fields": {
+        "description": {
+          "category": "DawnLabyrinth",
+          "folder": "DawnLabyrinth",
+          "file_stem": "DawnLabyrinth",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["relic_mark_id", "trigger_count"]
+        }
+      }
+    },
+    "labyrinth_summon_unit": {
+      "required": false,
+      "pk_columns": ["item_id"],
+      "record_group_column": "item_id",
+      "table_order": 110,
+      "fields": {
+        "name": {
+          "category": "DawnLabyrinth",
+          "folder": "DawnLabyrinth",
+          "file_stem": "DawnLabyrinth",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["item_id"]
+        },
+        "description": {
+          "category": "DawnLabyrinth",
+          "folder": "DawnLabyrinth",
+          "file_stem": "DawnLabyrinth",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["item_id", "name"]
+        }
+      }
+    },
+    "labyrinth_mission": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 120,
+      "fields": {
+        "description": {
+          "category": "DawnLabyrinth",
+          "folder": "DawnLabyrinth",
+          "file_stem": "DawnLabyrinth",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "invasion_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 10,
+      "fields": {
+        "quest_name": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "invasion_difficulty_effect": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 20,
+      "fields": {
+        "effect_name": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "effect_name"]
+        }
+      }
+    },
+    "invasion_relic": {
+      "required": false,
+      "pk_columns": ["relic_id"],
+      "record_group_column": "relic_id",
+      "table_order": 30,
+      "fields": {
+        "name": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["relic_id"]
+        },
+        "description": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["relic_id", "name"]
+        },
+        "effect_description": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["relic_id", "name"]
+        }
+      }
+    },
+    "invasion_relic_mark_effect": {
+      "required": false,
+      "pk_columns": ["relic_mark_id", "trigger_count"],
+      "table_order": 40,
+      "fields": {
+        "description": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["relic_mark_id", "trigger_count"]
+        }
+      }
+    },
+    "invasion_mission_data": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 50,
+      "fields": {
+        "description": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "mirage_floor_quest_display": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 60,
+      "fields": {
+        "quest_name": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "mirage_nemesis_area": {
+      "required": false,
+      "pk_columns": ["nemesis_id"],
+      "record_group_column": "nemesis_id",
+      "table_order": 70,
+      "fields": {
+        "nemesis_area_name": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["nemesis_id"]
+        }
+      }
+    },
+    "mirage_nemesis_quest_display": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 80,
+      "fields": {
+        "quest_name": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "mirage_battle_effect": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 90,
+      "fields": {
+        "effect_name": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "effect_name"]
+        }
+      }
+    },
+    "hunt_schedule": {
+      "required": false,
+      "pk_columns": ["schedule_id"],
+      "record_group_column": "schedule_id",
+      "table_order": 100,
+      "fields": {
+        "achievement_title": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["schedule_id"]
+        }
+      }
+    },
+    "hunt_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 110,
+      "fields": {
+        "quest_name": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "hunt_battle_effect": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 120,
+      "fields": {
+        "effect_name": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "effect_name"]
+        }
+      }
+    },
+    "hunt_mission_data": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 130,
+      "fields": {
+        "description": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "zodiac_area_setting": {
+      "required": false,
+      "pk_columns": ["area_id"],
+      "record_group_column": "area_id",
+      "table_order": 140,
+      "fields": {
+        "chapter_name": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["area_id"]
+        }
+      }
+    },
+    "zodiac_quest": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 150,
+      "fields": {
+        "quest_name": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "zodiac_quest_battle_effect": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 160,
+      "fields": {
+        "effect_name": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "effect_name"]
+        }
+      }
+    },
+    "zodiac_mission": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 170,
+      "fields": {
+        "description": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "zodiac_banner": {
+      "required": false,
+      "pk_columns": ["banner_id"],
+      "record_group_column": "banner_id",
+      "table_order": 180,
+      "fields": {
+        "button_text": {
+          "category": "Dimension",
+          "folder": "Dimension",
+          "file_stem": "Dimension",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["banner_id"]
+        }
+      }
+    },
+    "dome_battle_effect": {
+      "required": false,
+      "pk_columns": ["battle_effect_id"],
+      "record_group_column": "battle_effect_id",
+      "table_order": 10,
+      "fields": {
+        "effect_name": {
+          "category": "Dome",
+          "folder": "Dome",
+          "file_stem": "Dome",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["battle_effect_id"]
+        },
+        "description": {
+          "category": "Dome",
+          "folder": "Dome",
+          "file_stem": "Dome",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["battle_effect_id", "effect_name"]
+        }
+      }
+    },
+    "dome_quest_challenge_data": {
+      "required": false,
+      "pk_columns": ["challenge_id"],
+      "record_group_column": "challenge_id",
+      "table_order": 20,
+      "fields": {
+        "description": {
+          "category": "Dome",
+          "folder": "Dome",
+          "file_stem": "Dome",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["challenge_id"]
+        }
+      }
+    },
+    "dome_mission_data": {
+      "required": false,
+      "pk_columns": ["mission_id"],

@@ -1,0 +1,483 @@
+def _apply_undo_db_updates(
+    conn: Any,
+    *,
+    rid: str,
+    manifest: Mapping[str, Any],
+    now: str,
+) -> None:
+    """Atomically revert archive_runs, archived_lines, and managed_files rows for an ACTIVE run."""
+    conn.execute(
+        "UPDATE archive_runs SET status = 'UNDONE', undone_at = ? WHERE run_id = ?",
+        (now, rid),
+    )
+    # Full-run rollback uses 'UNDONE' (NOT 'RESTORED') so lines remain re-eligible later
+    conn.execute(
+        "UPDATE archived_lines SET status = 'UNDONE' WHERE run_id = ? AND status = 'ARCHIVED'",
+        (rid,),
+    )
+    for entry in manifest.get("created_managed_files", []):
+        rel = entry["rel_path"] if isinstance(entry, dict) else str(entry)
+        conn.execute("DELETE FROM managed_files WHERE rel_path = ?", (rel,))
+    for item in manifest.get("recreated_managed_files", []):
+        prev_sha = str(item.get("prev_sha256", ""))
+        if prev_sha:
+            conn.execute(
+                """
+                INSERT INTO managed_files(
+                    rel_path, category, unit_id, file_sha256, entry_count, last_run_id, updated_at, min_status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(rel_path) DO UPDATE SET
+                    category = excluded.category,
+                    unit_id = excluded.unit_id,
+                    file_sha256 = excluded.file_sha256,
+                    entry_count = excluded.entry_count,
+                    last_run_id = excluded.last_run_id,
+                    updated_at = excluded.updated_at,
+                    min_status = excluded.min_status
+                """,
+                (
+                    str(item["rel_path"]),
+                    str(item.get("category", "")),
+                    item.get("unit_id"),
+                    prev_sha,
+                    int(item.get("prev_entry_count", 0)),
+                    str(item.get("prev_last_run_id", rid)),
+                    str(item.get("prev_updated_at") or now),
+                    str(item.get("prev_min_status", "REVIEWED")),
+                ),
+            )
+    for item in manifest.get("updated_managed_files", []):
+        if item.get("was_managed", True) is False:
+            conn.execute("DELETE FROM managed_files WHERE rel_path = ?", (str(item["rel_path"]),))
+            continue
+        prev_sha = str(item.get("prev_sha256", ""))
+        if prev_sha:
+            conn.execute(
+                """
+                UPDATE managed_files
+                SET file_sha256 = ?,
+                    entry_count = COALESCE(?, entry_count),
+                    min_status = COALESCE(?, min_status),
+                    last_run_id = COALESCE(?, last_run_id),
+                    updated_at = ?
+                WHERE rel_path = ?
+                """,
+                (
+                    prev_sha,
+                    item.get("prev_entry_count"),
+                    item.get("prev_min_status"),
+                    item.get("prev_last_run_id"),
+                    now,
+                    str(item["rel_path"]),
+                ),
+            )
+    for item in manifest.get("removed_managed_files", []):
+        prev_sha = str(item.get("prev_sha256", ""))
+        if prev_sha:
+            conn.execute(
+                """
+                INSERT INTO managed_files(
+                    rel_path, category, unit_id, file_sha256, entry_count, last_run_id, updated_at, min_status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(rel_path) DO UPDATE SET
+                    file_sha256 = excluded.file_sha256,
+                    entry_count = excluded.entry_count,
+                    last_run_id = excluded.last_run_id,
+                    updated_at = excluded.updated_at,
+                    min_status = excluded.min_status
+                """,
+                (
+                    str(item["rel_path"]),
+                    str(item.get("category", "")),
+                    item.get("unit_id"),
+                    prev_sha,
+                    int(item.get("prev_entry_count", 0)),
+                    str(item.get("prev_last_run_id", rid)),
+                    now,
+                    str(item.get("prev_min_status", "REVIEWED")),
+                ),
+            )
+
+
+def recover_interrupted_apply(
+    *,
+    store: WorkspaceStore,
+    archive_dir: Path,
+    tl_text_dir: Path,
+    run_id: str | None = None,
+    dry_run: bool = False,
+    force: bool = False,
+) -> dict[str, Any]:
+    """Deterministically roll back an interrupted export/archive/undo run using strict 3-state verification.
+
+    Completely glossary- and profile-independent. Idempotent if a prior recovery or undo crashed
+    between its SQLite commit and flipping the terminal manifest state.
+    """
+    pending = scan_pending_apply_manifests(archive_dir=archive_dir, store=store)
+    if not pending:
+        raise FileNotFoundError("No pending interrupted apply manifests found.")
+
+    if run_id is None:
+        target = pending[0]
+    else:
+        matches = [p for p in pending if p.get("run_id") == run_id]
+        if not matches:
+            raise FileNotFoundError(f"Pending interrupted apply manifest not found for run_id={run_id!r}")
+        target = matches[0]
+
+    if target["state"] == "CORRUPT":
+        raise RuntimeError(
+            f"Cannot auto-recover corrupt manifest {target['manifest_path']}: {target.get('error', '')}"
+        )
+
+    rid = str(target["run_id"])
+    run_dir = Path(str(target["run_dir"]))
+    manifest_path = Path(str(target["manifest_path"]))
+    manifest = parse_json_unique_object(manifest_path.read_text(encoding="utf-8"), context=str(manifest_path))
+    if not isinstance(manifest, dict):
+        raise RuntimeError(f"Manifest is not a JSON object: {manifest_path}")
+
+    tl_text_resolved = tl_text_dir.resolve()
+    manifest_tl_root = manifest.get("tl_root")
+    manifest_tl_text = manifest.get("tl_text_dir")
+    if manifest_tl_text:
+        if Path(str(manifest_tl_text)).resolve() != tl_text_resolved:
+            raise RuntimeError(f"Recovery tl_text_dir differs from recorded manifest directory for run {rid}.")
+    elif not manifest_tl_root or not tl_text_resolved.is_relative_to(Path(str(manifest_tl_root)).resolve()):
+        raise RuntimeError(f"Recovery root differs from recorded archive root for run {rid}.")
+
+    is_undo_resume = target["state"] == "UNDO_IN_PROGRESS"
+    actions, drifted = _plan_undo_actions(
+        manifest,
+        run_dir=run_dir,
+        tl_text_dir=tl_text_dir,
+        allow_already_restored=True,
+        full_undo=is_undo_resume,
+        force=force,
+    )
+
+    if dry_run:
+        return {
+            "run_id": rid,
+            "state": target["state"],
+            "dry_run": True,
+            "external_drift": drifted,
+            "actions": [
+                {k: v for k, v in a.items() if k not in ("backup_path", "entry")} for a in actions
+            ],
+        }
+
+    if drifted and not force:
+        raise RuntimeError(
+            f"Recovery blocked due to external post-crash edits in {len(drifted)} file(s): "
+            f"{', '.join(drifted[:5])}. Inspect changes or pass --force to overwrite."
+        )
+
+    exec_res = _execute_undo_actions(actions, tl_text_dir=tl_text_dir, force=force)
+
+    now = utc_now_iso()
+    with store.transaction() as conn:
+        existing_run = conn.execute(
+            "SELECT status FROM archive_runs WHERE run_id = ?", (rid,)
+        ).fetchone()
+        if existing_run is None:
+            # Window A/B: DB transaction never committed; managed_files stayed at pre-image.
+            conn.execute(
+                """
+                INSERT INTO archive_runs(
+                    run_id, action, tl_root, archive_path, status,
+                    folders_renamed, files_written, lines_archived, empty_files_archived, created_at, undone_at
+                ) VALUES (?, 'recover', ?, ?, 'UNDONE', 0, 0, 0, 0, ?, ?)
+                """,
+                (rid, str(manifest.get("tl_root") or tl_text_dir.parent), str(run_dir), str(manifest.get("created_at") or now), now),
+            )
+        elif existing_run["status"] == "ACTIVE":
+            _apply_undo_db_updates(conn, rid=rid, manifest=manifest, now=now)
+        # If existing_run['status'] == 'UNDONE': idempotent retry completing manifest flip only.
+
+    final_state = "UNDONE" if is_undo_resume else "ROLLED_BACK"
+    manifest["state"] = final_state
+    if is_undo_resume:
+        manifest["undone_at"] = now
+    else:
+        manifest["recovered_at"] = now
+    _atomic_write_json(manifest_path, manifest)
+
+    return {
+        "run_id": rid,
+        "state": final_state,
+        "dry_run": False,
+        "files_restored": exec_res["files_restored"],
+        "files_removed": exec_res["files_removed"],
+        "external_drift": drifted,
+    }
+
+
+def undo_run(
+    *,
+    store: WorkspaceStore,
+    tl_text_dir: Path,
+    run_id: str | None = None,
+    target_file: str | None = None,
+    force: bool = False,
+    archive_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Revert an export/archive run (write-ahead, LIFO + hash verified) or selectively restore one file.
+
+    - Selective file restore marks archived_lines.status = 'RESTORED' (intentional opt-out).
+    - Full-run undo writes UNDO_IN_PROGRESS before mutating disk, supports crash-resumable retry,
+      and marks archived_lines.status = 'UNDONE' (re-eligible for future runs).
+    - Refuses to proceed whenever an unrecovered IN_PROGRESS / uncommitted COMMITTED / CORRUPT
+      manifest (or an UNDO_IN_PROGRESS manifest for a different run) exists under archive_dir.
+    """
+    norm_target = target_file.replace("\\", "/") if target_file else None
+    latest_active = store.conn.execute(
+        "SELECT * FROM archive_runs WHERE status = 'ACTIVE' ORDER BY created_at DESC, run_id DESC LIMIT 1"
+    ).fetchone()
+
+    if run_id is None:
+        row = latest_active
+    else:
+        row = store.conn.execute(
+            "SELECT * FROM archive_runs WHERE run_id = ?", (run_id,)
+        ).fetchone()
+
+    scan_dir = archive_dir if archive_dir is not None else (Path(str(row["archive_path"])).parent if row is not None else None)
+    if scan_dir is not None:
+        pending = scan_pending_apply_manifests(
+            archive_dir=scan_dir,
+            store=store,
+            tl_text_dir=tl_text_dir,
+        )
+        if pending:
+            if (
+                not norm_target
+                and run_id is None
+                and len(pending) == 1
+                and pending[0].get("state") == "UNDO_IN_PROGRESS"
+            ):
+                pending_rid = str(pending[0]["run_id"])
+                pending_row = store.conn.execute(
+                    "SELECT * FROM archive_runs WHERE run_id = ?", (pending_rid,)
+                ).fetchone()
+                if pending_row is not None:
+                    row = pending_row
+            target_rid = str(row["run_id"]) if row is not None else None
+            can_resume_self = (
+                not norm_target
+                and target_rid is not None
+                and len(pending) == 1
+                and pending[0].get("state") == "UNDO_IN_PROGRESS"
+                and pending[0].get("run_id") == target_rid
+            )
+            if not can_resume_self:
+                raise InterruptedApplyError(pending)
+
+    if row is None:
+        raise FileNotFoundError(
+            "No active archive/export run found to undo."
+            if run_id is None
+            else f"Archive run not found: {run_id}"
+        )
+
+    rid = str(row["run_id"])
+    run_dir = Path(str(row["archive_path"]))
+    manifest_path = run_dir / "manifest.json"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"Archive manifest missing for run {rid}: {manifest_path}")
+    manifest = parse_json_unique_object(manifest_path.read_text(encoding="utf-8"), context=str(manifest_path))
+    if not isinstance(manifest, dict):
+        raise RuntimeError(f"Archive manifest is not a JSON object: {manifest_path}")
+
+    is_resuming_undo = (not norm_target) and manifest.get("state") == "UNDO_IN_PROGRESS"
+
+    # Enforce LIFO ordering on fresh full-run undo unless --force
+    if (
+        not norm_target
+        and not force
+        and not is_resuming_undo
+        and latest_active is not None
+        and str(latest_active["run_id"]) != rid
+    ):
+        raise RuntimeError(
+            f"LIFO undo guard: run {rid} is not the latest active run "
+            f"(latest is {latest_active['run_id']}). Undo latest first or pass --force."
+        )
+
+    # Validate run state and target Text root containment before any write
+    if is_resuming_undo:
+        if row["status"] not in ("ACTIVE", "UNDONE") or manifest.get("run_id") != rid:
+            raise RuntimeError(f"Archive run {rid} cannot resume interrupted undo (status={row['status']!r}).")
+    elif row["status"] != "ACTIVE" or manifest.get("run_id") != rid or manifest.get("state") != "COMMITTED":
+        raise RuntimeError(f"Archive run {rid} is not active and committed.")
+
+    root = Path(str(row["tl_root"])).resolve()
+    manifest_tl_root = manifest.get("tl_root")
+    tl_text_resolved = tl_text_dir.resolve()
+    if (
+        not manifest_tl_root
+        or Path(str(manifest_tl_root)).resolve() != root
+        or not tl_text_resolved.is_relative_to(root)
+    ):
+        raise RuntimeError(f"Restore root differs from recorded archive root for run {rid}.")
+    manifest_tl_text = manifest.get("tl_text_dir")
+    if manifest_tl_text and Path(str(manifest_tl_text)).resolve() != tl_text_resolved:
+        raise RuntimeError(f"Restore Text directory differs from recorded manifest directory for run {rid}.")
+
+    if norm_target:
+        run_dir_resolved = run_dir.resolve()
+        for section, subdir in (
+            ("created_managed_files", None),
+            ("recreated_managed_files", None),
+            ("updated_managed_files", "prev_managed"),
+            ("removed_managed_files", "removed_managed"),
+            ("archived_files", "originals"),
+            ("archived_empty_files", "empty_files"),
+        ):
+            for item in manifest.get(section, []):
+                rel = item["rel_path"] if isinstance(item, dict) else str(item)
+                if norm_target != rel:
+                    continue
+                dest = tl_text_dir / rel
+                if dest.is_symlink() or not dest.resolve().is_relative_to(tl_text_resolved):
+                    raise RuntimeError(f"Unsafe restore destination: {rel}")
+                if subdir:
+                    backup = run_dir / subdir / rel
+                    digest = (
+                        (item.get("prev_sha256") or item.get("pre_sha256"))
+                        if isinstance(item, dict)
+                        else ""
+                    )
+                    if (
+                        backup.is_symlink()
+                        or not backup.resolve().is_relative_to(run_dir_resolved)
+                        or not backup.is_file()
+                        or not digest
+                        or _sha256_bytes(backup.read_bytes()) != digest
+                    ):
+                        raise RuntimeError(f"Missing or altered undo backup: {rel}")
+                if section == "removed_managed_files" and dest.exists() and not force:
+                    raise RuntimeError(f"Removed destination has been recreated: {rel}")
+
+        restored_files = 0
+        restored_empty_files = 0
+        warnings: list[str] = []
+
+        for entry in manifest.get("archived_empty_files", []):
+            rel = str(entry["rel_path"])
+            if rel != norm_target:
+                continue
+            backup = run_dir / "empty_files" / rel
+            dest = tl_text_dir / rel
+            if backup.is_file():
+                if dest.exists() and not force:
+                    warnings.append(f"Skipped restoring empty file (destination recreated): {rel}")
+                    continue
+                _atomic_write_bytes(dest, backup.read_bytes())
+                restored_empty_files += 1
+            else:
+                warnings.append(f"Empty-file backup missing: {rel}")
+
+        for entry in manifest.get("archived_files", []):
+            rel = str(entry["rel_path"])
+            if rel != norm_target:
+                continue
+            dest = tl_text_dir / rel
+            orig_backup = run_dir / "originals" / rel
+            if (
+                dest.is_file()
+                and orig_backup.is_file()
+                and _sha256_bytes(dest.read_bytes()) == entry.get("post_sha256")
+            ):
+                _atomic_write_bytes(dest, orig_backup.read_bytes())
+                restored_files += 1
+            elif orig_backup.is_file() and not dest.exists():
+                _atomic_write_bytes(dest, orig_backup.read_bytes())
+                restored_files += 1
+            else:
+                raw_existing = dest.read_bytes() if dest.is_file() else b""
+                has_bom = raw_existing.startswith(b"\xef\xbb\xbf") or bool(entry.get("has_bom", False))
+                try:
+                    existing = raw_existing.decode("utf-8-sig")
+                except UnicodeDecodeError as exc:
+                    raise RuntimeError(
+                        f"Cannot append archived lines to post-modified non-UTF-8 file {rel}: {exc}"
+                    ) from exc
+                existing_set = {ln.strip() for ln in existing.splitlines() if ln.strip()}
+                append_lines = [
+                    str(item["raw_line"])
+                    for item in entry.get("removed_lines", [])
+                    if str(item["raw_line"]).strip() not in existing_set
+                ]
+                if append_lines:
+                    if existing and not existing.endswith(("\n", "\r")):
+                        existing += "\n"
+                    combined = existing + "".join(
+                        ln if ln.endswith(("\n", "\r")) else f"{ln}\n" for ln in append_lines
+                    )
+                    out_bytes = (b"\xef\xbb\xbf" if has_bom else b"") + combined.encode("utf-8")
+                    _atomic_write_bytes(dest, out_bytes)
+                    warnings.append(f"Appended {len(append_lines)} archived line(s) to post-modified file: {rel}")
+                restored_files += 1
+
+        with store.transaction() as conn:
+            conn.execute(
+                "UPDATE archived_lines SET status = 'RESTORED' "
+                "WHERE run_id = ? AND original_rel_path = ?",
+                (rid, norm_target),
+            )
+        return {
+            "run_id": rid,
+            "mode": "selective_file",
+            "target_file": norm_target,
+            "restored_files": restored_files,
+            "restored_empty_files": restored_empty_files,
+            "warnings": warnings,
+        }
+
+    # Full-run undo: preflight all files before mutating manifest or disk
+    actions, drifted = _plan_undo_actions(
+        manifest,
+        run_dir=run_dir,
+        tl_text_dir=tl_text_dir,
+        allow_already_restored=is_resuming_undo,
+        full_undo=True,
+        force=force,
+    )
+    if drifted and not force:
+        raise RuntimeError(
+            f"Destination hash mismatch in file(s) modified after run {rid}: "
+            f"{', '.join(drifted[:5])}. Sync edits or pass --force to undo."
+        )
+
+    now = utc_now_iso()
+    # Step A: Write-ahead UNDO_IN_PROGRESS flush BEFORE any file mutation
+    if manifest.get("state") != "UNDO_IN_PROGRESS":
+        manifest["state"] = "UNDO_IN_PROGRESS"
+        manifest["undo_started_at"] = now
+        _atomic_write_json(manifest_path, manifest)
+
+    # Step B: Execute idempotent file mutations
+    exec_res = _execute_undo_actions(actions, tl_text_dir=tl_text_dir, force=force)
+
+    # Step C: Idempotent atomic DB commit (only mutates if archive_runs.status == 'ACTIVE')
+    with store.transaction() as conn:
+        cur_run = conn.execute(
+            "SELECT status FROM archive_runs WHERE run_id = ?", (rid,)
+        ).fetchone()
+        if cur_run is not None and cur_run["status"] == "ACTIVE":
+            _apply_undo_db_updates(conn, rid=rid, manifest=manifest, now=now)
+
+    # Step D: Finalize manifest state to UNDONE
+    manifest["state"] = "UNDONE"
+    manifest["undone_at"] = now
+    _atomic_write_json(manifest_path, manifest)
+
+    return {
+        "run_id": rid,
+        "mode": "full_run",
+        "restored_files": exec_res["restored_files"],
+        "restored_empty_files": exec_res["restored_empty_files"],
+        "reverted_managed_files": exec_res["reverted_managed_files"],
+        "warnings": exec_res["warnings"],
+    }

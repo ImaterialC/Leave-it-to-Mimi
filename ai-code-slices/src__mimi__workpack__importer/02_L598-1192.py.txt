@@ -1,0 +1,595 @@
+                unknown_eids = [eid for eid, _ in pairs if eid not in wp_items_meta]
+                if unknown_eids:
+                    entries_skipped_unknown += len(unknown_eids)
+                    _reject(
+                        f"{resp_file.name}: Response contains {len(unknown_eids)} out-of-pack/unknown entry_id(s): "
+                        f"{unknown_eids[:5]}"
+                    )
+                    continue
+
+                complete = len(pairs) == len(wp_items_meta)
+                if require_complete_packs and not complete:
+                    partial_packs += 1
+                    _reject(
+                        f"{resp_file.name}: Partial response rejected (require_complete_packs=True; "
+                        f"got {len(pairs)}/{len(wp_items_meta)} entries)"
+                    )
+                    continue
+
+                # Per-item & per-linked-occurrence verification (unconditional incl. token-free replies).
+                seen_targets_in_pack: set[str] = set()
+                prepared_targets: list[_PreparedTarget] = []
+                pack_fail_reason: tuple[str, bool] | None = None
+
+                for rep_eid, en_text in pairs:
+                    rep_sha, linked_list = wp_items_meta[rep_eid]
+                    has_rep = any(
+                        str(lk.get("entry_id") or "") == rep_eid
+                        and str(lk.get("source_sha256") or "") == rep_sha
+                        for lk in linked_list
+                    )
+                    if not has_rep:
+                        pack_fail_reason = (
+                            f"{resp_file.name}: Representative ({rep_eid}) missing from linked_entries_json",
+                            True,
+                        )
+                        break
+
+                    for lk in linked_list:
+                        t_eid = lk.get("entry_id")
+                        t_expected_sha = lk.get("source_sha256")
+                        if type(t_eid) is not str or not t_eid or type(t_expected_sha) is not str or not t_expected_sha:
+                            pack_fail_reason = (
+                                f"{resp_file.name}: Malformed linked entry in {wp_id}:{rep_eid}",
+                                True,
+                            )
+                            break
+                        if t_eid in seen_targets_in_pack:
+                            pack_fail_reason = (
+                                f"{resp_file.name}: Duplicate linked target entry_id {t_eid!r} in workpack {wp_id!r}",
+                                False,
+                            )
+                            break
+                        seen_targets_in_pack.add(t_eid)
+
+                        live_row_raw = conn.execute(
+                            """
+                            SELECT
+                                e.*,
+                                COALESCE(t.status, 'UNTRANSLATED') AS tl_status,
+                                t.en_text AS tl_en_text,
+                                COALESCE(t.origin, '') AS tl_origin,
+                                COALESCE(t.source_sha256, '') AS tl_source_sha256
+                            FROM entries e
+                            LEFT JOIN translations t ON t.entry_id = e.entry_id
+                            WHERE e.entry_id = ?
+                            """,
+                            (t_eid,),
+                        ).fetchone()
+                        if live_row_raw is None:
+                            pack_fail_reason = (
+                                f"{resp_file.name}: Target entry_id {t_eid!r} no longer exists in DB",
+                                True,
+                            )
+                            break
+                        live_row = dict(live_row_raw)
+                        if str(live_row["presence_status"]) != "ACTIVE":
+                            pack_fail_reason = (
+                                f"{resp_file.name}: Target entry_id {t_eid!r} is not ACTIVE "
+                                f"(presence_status={live_row['presence_status']!r})",
+                                True,
+                            )
+                            break
+                        if str(live_row["source_sha256"]) != t_expected_sha:
+                            pack_fail_reason = (
+                                f"{resp_file.name}: Source drift detected for entry_id={t_eid!r}",
+                                True,
+                            )
+                            break
+                        live_status = str(live_row["tl_status"])
+                        live_origin = str(live_row["tl_origin"])
+                        if is_protected_translation(
+                            live_status,
+                            live_origin,
+                            source_sha256=str(live_row["tl_source_sha256"]),
+                            entry_source_sha256=str(live_row["source_sha256"]),
+                        ):
+                            pack_fail_reason = (
+                                f"{resp_file.name}: Approved or human translation is protected "
+                                f"for entry_id={t_eid!r} (status={live_status!r}, origin={live_origin!r})",
+                                False,
+                            )
+                            break
+
+                        live_en = str(live_row["tl_en_text"] or "")
+                        partial_t_states = (
+                            prior_partial_receipt["target_states"]
+                            if prior_partial_receipt is not None
+                            else {}
+                        )
+                        if t_eid in partial_t_states:
+                            p_st = partial_t_states[t_eid]
+                            live_prior_en_sha = compute_prior_en_sha256(live_row["tl_en_text"])
+                            if (
+                                p_st["en_sha256"] != live_prior_en_sha
+                                or p_st["status"] != live_status
+                                or p_st["origin"] != live_origin
+                            ):
+                                pack_fail_reason = (
+                                    f"{resp_file.name}: Partial translation baseline drift for entry_id={t_eid!r} "
+                                    f"(partial status={p_st['status']!r}/origin={p_st['origin']!r}, "
+                                    f"live status={live_status!r}/origin={live_origin!r})",
+                                    True,
+                                )
+                                break
+                        elif "prior_en_sha256" in lk:
+                            exp_prior_en_sha = lk.get("prior_en_sha256")
+                            exp_prior_status = lk.get("prior_status")
+                            exp_prior_origin = lk.get("prior_origin")
+                            live_prior_en_sha = compute_prior_en_sha256(live_row["tl_en_text"])
+                            if (
+                                exp_prior_en_sha != live_prior_en_sha
+                                or exp_prior_status != live_status
+                                or exp_prior_origin != live_origin
+                            ):
+                                pack_fail_reason = (
+                                    f"{resp_file.name}: Prior translation baseline drift for entry_id={t_eid!r} "
+                                    f"(bound status={exp_prior_status!r}/origin={exp_prior_origin!r}, "
+                                    f"live status={live_status!r}/origin={live_origin!r})",
+                                    True,
+                                )
+                                break
+                        else:
+                            # Legacy pre-RT-05 v2 pack: only permit empty slot or identical repeat text.
+                            if live_en and live_en != en_text.strip():
+                                pack_fail_reason = (
+                                    f"{resp_file.name}: Legacy workpack cannot overwrite differing "
+                                    f"existing translation for entry_id={t_eid!r}",
+                                    True,
+                                )
+                                break
+
+                        if "context_sha256" in lk:
+                            live_ctx_sha = sha256_text(str(live_row["context_json"]))
+                            if lk.get("context_sha256") != live_ctx_sha:
+                                pack_fail_reason = (
+                                    f"{resp_file.name}: Context drift detected for entry_id={t_eid!r}",
+                                    True,
+                                )
+                                break
+
+                        if "last_snapshot_id" in lk and lk["last_snapshot_id"] is not None:
+                            if type(lk["last_snapshot_id"]) is not int or live_row.get("last_snapshot_id") != lk["last_snapshot_id"]:
+                                pack_fail_reason = (
+                                    f"{resp_file.name}: Snapshot ID drift on entry_id={t_eid!r}",
+                                    True,
+                                )
+                                break
+
+                        v4_name_meta = parse_v4_name_entry_meta(live_row)
+                        if v4_name_meta is not None and v4_name_meta.reserved_from_llm_workpack:
+                            pack_fail_reason = (
+                                f"{resp_file.name}: Target entry_id={t_eid!r} is reserved from v4 LLM workpacks",
+                                True,
+                            )
+                            break
+                        live_gctx = resolve_entry_context(
+                            str(live_row["source_table"]),
+                            str(live_row["field_path"]),
+                            str(live_row["category"]),
+                        )
+                        if lk.get("glossary_context") != live_gctx:
+                            pack_fail_reason = (
+                                f"{resp_file.name}: Glossary context drift on entry_id={t_eid!r}",
+                                True,
+                            )
+                            break
+
+                        prepared_targets.append(
+                            _PreparedTarget(
+                                rep_eid=rep_eid,
+                                entry_dict=live_row,
+                                expected_source_sha=t_expected_sha,
+                                en_text=en_text,
+                            )
+                        )
+
+                    if pack_fail_reason is not None:
+                        break
+
+                if pack_fail_reason is not None:
+                    _reject(pack_fail_reason[0], is_drift=pack_fail_reason[1])
+                    continue
+
+                # Fail-closed local Assignment verification when dispatched with assignments_dir.
+                local_assignment: Assignment | None = None
+                if assignments_dir is not None:
+                    assn_root = assignments_dir.resolve()
+                    assn_path = assignments_dir / f"{wp_id}.assignment.json"
+                    if (
+                        assn_path.is_symlink()
+                        or not assn_path.resolve().is_relative_to(assn_root)
+                        or not assn_path.is_file()
+                    ):
+                        _reject(
+                            f"{resp_file.name}: Missing or unsafe local Assignment ledger for workpack {wp_id!r}",
+                            is_drift=True,
+                        )
+                        continue
+                    assn_bytes = assn_path.read_bytes()
+                    expected_assn_sha = (
+                        active_ops_receipts[wp_id].get("assignment_sha256")
+                        if active_ops_receipts is not None
+                        else None
+                    )
+                    if expected_assn_sha and sha256(assn_bytes).hexdigest() != expected_assn_sha:
+                        _reject(
+                            f"{resp_file.name}: Local Assignment digest mismatch for workpack {wp_id!r}",
+                            is_drift=True,
+                        )
+                        continue
+                    try:
+                        assn_state = parse_json_unique_object(
+                            assn_bytes.decode("utf-8"), context=f"assignment[{wp_id}]"
+                        )
+                        local_assignment = Assignment.from_local_state(
+                            assn_state,
+                            root=glossary.active_dir,
+                            rule_view_data=glossary.rule_view_data,
+                            expected_glossary_sha256=glossary.tree_sha256,
+                            expected_db_sha256=binding.db_sha256,
+                            expected_resolved_units_sha256=binding.resolved_units_sha256,
+                            expected_binding_sha256=binding.binding_sha256,
+                            verify_canonical=True,
+                        )
+                    except (UnicodeDecodeError, ValueError, GlossaryV4Error) as exc:
+                        _reject(
+                            f"{resp_file.name}: Invalid or tampered local Assignment for {wp_id!r}: {exc}",
+                            is_drift=True,
+                        )
+                        continue
+
+                    assn_mismatch: str | None = None
+                    for tgt in prepared_targets:
+                        if tgt.rep_eid != str(tgt.entry_dict["entry_id"]):
+                            continue
+                        expected_xuat_key = escape_xuat_field(str(tgt.entry_dict["decoded_jp"]), is_key=True)
+                        if expected_xuat_key.startswith(("r:", "sr:")):
+                            continue
+                        orig = local_assignment.original.get(tgt.rep_eid)
+                        if orig is None or orig[0] != expected_xuat_key:
+                            assn_mismatch = (
+                                f"{resp_file.name}: Local Assignment missing or mismatched source for "
+                                f"entry_id={tgt.rep_eid!r} in workpack {wp_id!r}"
+                            )
+                            break
+                    if assn_mismatch is not None:
+                        _reject(assn_mismatch, is_drift=True)
+                        continue
+
+                ready_packs.append(
+                    _ReadyPack(
+                        resp_file=resp_file,
+                        wp_id=wp_id,
+                        complete=complete,
+                        targets=prepared_targets,
+                        target_entry_ids=seen_targets_in_pack,
+                        prior_partial_receipt=prior_partial_receipt,
+                        local_assignment=local_assignment,
+                    )
+                )
+            except GlossaryV4Error as exc:
+                _reject(f"{resp_file.name}: {exc}", is_drift=True)
+            except ValueError as exc:
+                _reject(f"{resp_file.name}: {exc}")
+
+        # Cross-pack target entry_id collision pass: reject ALL packs touching any overlapping target.
+        target_owners: dict[str, list[str]] = defaultdict(list)
+        for pack in ready_packs:
+            for t_eid in pack.target_entry_ids:
+                target_owners[t_eid].append(pack.wp_id)
+        colliding_wp_ids: set[str] = set()
+        for _t_eid, owners in target_owners.items():
+            if len(owners) > 1:
+                colliding_wp_ids.update(owners)
+        if colliding_wp_ids:
+            filtered_packs: list[_ReadyPack] = []
+            for pack in ready_packs:
+                if pack.wp_id in colliding_wp_ids:
+                    _reject(
+                        f"{pack.resp_file.name}: Cross-pack target entry_id collision for workpack {pack.wp_id!r}"
+                    )
+                else:
+                    filtered_packs.append(pack)
+            ready_packs = filtered_packs
+
+        # Missing expected_packs check.
+        if expected_packs is not None:
+            ready_ids = {p.wp_id for p in ready_packs}
+            missing = sorted(expected_packs - ready_ids)
+            if missing:
+                parse_errors.append(
+                    f"Missing or rejected responses for {len(missing)} expected workpack(s): {missing}"
+                )
+
+        # Whole-batch all-or-nothing gate for require_complete_packs=True (ZERO DB writes on any error).
+        if require_complete_packs and (parse_errors or partial_packs > 0):
+            return ImportResult(
+                files_processed=0,
+                entries_imported=0,
+                entries_passed=0,
+                entries_flagged=0,
+                entries_skipped_unknown=entries_skipped_unknown,
+                parse_errors=parse_errors,
+                partial_packs=partial_packs,
+                rejected_packs=rejected_packs,
+                drift_rejections=drift_rejections,
+            )
+
+        # Phase 3: Apply ready packs using local Assignment.finish() + standalone literal fix_name().
+        v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
+        nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
+        review_queue_items: list[dict[str, Any]] = []
+        fix_name_logs: list[dict[str, Any]] = []
+
+        # Precompute group-atomic boss-description eligibility across ALL active DB siblings
+        # sharing each touched key_collapsed_sha so mixed boss+non-boss keys never diverge.
+        touched_kshas = sorted(
+            {
+                str(tgt.entry_dict.get("key_collapsed_sha") or "")
+                or compute_four_forms(str(tgt.entry_dict["decoded_jp"])).trimmed_collapsed_sha
+                for pack in ready_packs
+                for tgt in pack.targets
+            }
+        )
+        active_siblings_by_ksha: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for start in range(0, len(touched_kshas), 500):
+            chunk = touched_kshas[start : start + 500]
+            ph = ",".join("?" for _ in chunk)
+            for srow in conn.execute(
+                f"SELECT source_table, field_path, context_json, key_collapsed_sha "
+                f"FROM entries WHERE presence_status = 'ACTIVE' AND key_collapsed_sha IN ({ph})",
+                chunk,
+            ).fetchall():
+                active_siblings_by_ksha[str(srow["key_collapsed_sha"])].append(dict(srow))
+        boss_group_by_ksha: dict[str, bool] = {
+            ksha: is_boss_description_group(rows_for_k, newline_strip=nl_cfg)
+            for ksha, rows_for_k in active_siblings_by_ksha.items()
+        }
+        for pack in ready_packs:
+            files_processed += 1
+            if not pack.complete:
+                partial_packs += 1
+            all_clean = True
+            outcomes: dict[str, str] = {}
+            target_states: dict[str, dict[str, str]] = {}
+
+            # Local Assignment was verified fail-closed in Phase 2 when assignments_dir is provided.
+            local_assignment = pack.local_assignment
+
+            collapsed_reps = detect_batch_collapse(
+                [
+                    (tgt.rep_eid, str(tgt.entry_dict["decoded_jp"]), tgt.en_text)
+                    for tgt in pack.targets
+                    if tgt.rep_eid == str(tgt.entry_dict["entry_id"])
+                ]
+            )
+            for tgt in pack.targets:
+                target_eid = str(tgt.entry_dict["entry_id"])
+                tbl = str(tgt.entry_dict["source_table"])
+                fld = str(tgt.entry_dict["field_path"])
+                decoded_jp = str(tgt.entry_dict["decoded_jp"])
+                candidate_en = tgt.en_text.strip()
+                v4_finish_flags: list[str] = []
+                fix_name_before: str | None = None
+
+                # 1. Local Assignment.finish() restoration & hold/flag enforcement
+                if local_assignment is not None and tgt.rep_eid in local_assignment.original:
+                    xuat_key = escape_xuat_field(decoded_jp, is_key=True)
+                    xuat_val = escape_xuat_field(candidate_en, is_key=False)
+                    nl_mode = "strip_rhs" if nl_cfg.should_strip_rhs(tbl, fld) else "adaptive"
+                    fres = local_assignment.finish(tgt.rep_eid, xuat_key, xuat_val, newline_mode=nl_mode)
+                    if fres.status == "hold":
+                        # On hold: keep original record unchanged in mimi.db (never overwrite prior good TL).
+                        entries_flagged += 1
+                        all_clean = False
+                        outcomes[target_eid] = "HOLD"
+                        review_queue_items.append(
+                            {
+                                "workpack_id": pack.wp_id,
+                                "entry_id": target_eid,
+                                "kind": "assignment_hold",
+                                "reason": fres.hold_reason,
+                            }
+                        )
+                        continue
+                    assert fres.value is not None
+                    candidate_en, _ = unescape_xuat_field(fres.value)
+                    v4_finish_flags = list(fres.flags)
+
+                # 2. Standalone literal character-name fix_name() (NEVER prose; zero AI retries)
+                if is_literal_name_field(tbl, fld):
+                    fixer = local_assignment or Assignment(
+                        glossary.active_dir, rule_view_data=glossary.rule_view_data
+                    )
+                    fn_res = fixer.fix_name(target_eid, decoded_jp, candidate_en)
+                    if fn_res.before is not None:
+                        fix_name_before = fn_res.before
+                        candidate_en = fn_res.value
+                        fix_name_logs.append(
+                            {
+                                "entry_id": target_eid,
+                                "source": decoded_jp,
+                                "before": fn_res.before,
+                                "after": fn_res.value,
+                                "glossary_sha256": glossary.tree_sha256,
+                                "at": now,
+                            }
+                        )
+                    elif fn_res.flag is not None:
+                        v4_finish_flags.append(f"fix_name: {fn_res.flag}")
+
+                # 2b. Group-atomic host-side Boss Description formatting (Rev 4 alignment)
+                tgt_ksha = (
+                    str(tgt.entry_dict.get("key_collapsed_sha") or "")
+                    or compute_four_forms(decoded_jp).trimmed_collapsed_sha
+                )
+                if boss_group_by_ksha.get(tgt_ksha, False):
+                    candidate_en = format_boss_description_en(candidate_en)
+
+                # 3. 7-gate validation on restored candidate (external AI may never ack warnings)
+                vres = validate_translation(
+                    entry=tgt.entry_dict,
+                    en_text=candidate_en,
+                    glossary=glossary,
+                    val_config=val_config,
+                    newline_strip=newline_strip,
+                    store=store,
+                    expected_source_sha=tgt.expected_source_sha,
+                    engine=v4_engine,
+                    ack_warnings=False,
+                    v4_flags=v4_finish_flags or None,
+                )
+                if tgt.rep_eid in collapsed_reps:
+                    vres.errors.append(
+                        ValidationFinding(
+                            4,
+                            "SUSPECT_DUPLICATE_COLLAPSE",
+                            "ERROR",
+                            f"Suspected mass-duplicate translation across {len(collapsed_reps)} distinct entries in pack",
+                        )
+                    )
+                    vres.ok = False
+                if not vres.ok:
+                    status = "FLAGGED"
+                    entries_flagged += 1
+                    all_clean = False
+                elif vres.soft_flags:
+                    status = "DRAFT"
+                    entries_soft_flagged += 1
+                    all_clean = False
+                    review_queue_items.append(
+                        {
+                            "workpack_id": pack.wp_id,
+                            "entry_id": target_eid,
+                            "kind": "v4_flags",
+                            "flags": [s.message for s in vres.soft_flags],
+                        }
+                    )
+                else:
+                    status = "REVIEWED" if promote_clean else "DRAFT"
+                    entries_passed += 1
+                    if vres.warning_review is None:
+                        delete_warning_ack(conn, target_eid)
+
+                val_doc = vres.to_dict()
+                if v4_finish_flags:
+                    val_doc["v4_flags"] = v4_finish_flags
+                if fix_name_before is not None:
+                    val_doc["fix_name_before"] = fix_name_before
+
+                store.upsert_translation(
+                    entry_id=target_eid,
+                    source_sha256=str(tgt.entry_dict["source_sha256"]),
+                    en_text=candidate_en,
+                    status=status,
+                    origin=clean_origin,
+                    origin_ref=pack.resp_file.name,
+                    validation=val_doc,
+                    now_iso=now,
+                    allow_overwrite_protected=False,
+                )
+                entries_imported += 1
+                if active_ops_receipts is not None:
+                    outcomes[target_eid] = "SOFT" if vres.ok and vres.soft_flags else status
+                    if ops_partial_receipts is not None:
+                        target_states[target_eid] = {
+                            "status": status,
+                            "origin": clean_origin,
+                            "en_sha256": compute_prior_en_sha256(candidate_en),
+                        }
+
+            if ops_partial_receipts is not None and not pack.complete:
+                wp_status = "OPEN"
+            else:
+                wp_status = "VALIDATED" if all_clean and pack.complete else "IMPORTED"
+            conn.execute(
+                "UPDATE workpacks SET status = ?, imported_at = ? WHERE workpack_id = ?",
+                (wp_status, now, pack.wp_id),
+            )
+            if ops_receipts is not None:
+                context = ops_receipts[pack.wp_id]
+                receipt = {
+                    key: value
+                    for key, value in context.items()
+                    if key not in {"key", "partial_key"}
+                }
+                linked_groups: dict[str, list[str]] = defaultdict(list)
+                for target in pack.targets:
+                    linked_groups[target.rep_eid].append(target.entry_dict["entry_id"])
+                receipt.update(collected_at=now, pack_status=wp_status, targets=outcomes,
+                               linked_groups=dict(linked_groups))
+                conn.execute(
+                    "INSERT INTO meta(key, value) VALUES (?, ?)",
+                    (context["key"], json.dumps(receipt, ensure_ascii=False, sort_keys=True)),
+                )
+                if context.get("partial_key"):
+                    conn.execute("DELETE FROM meta WHERE key = ?", (context["partial_key"],))
+            elif ops_partial_receipts is not None:
+                context = ops_partial_receipts[pack.wp_id]
+                merged_outcomes: dict[str, str] = {}
+                merged_states: dict[str, dict[str, str]] = {}
+                merged_groups: dict[str, list[str]] = defaultdict(list)
+                if pack.prior_partial_receipt is not None:
+                    merged_outcomes.update(pack.prior_partial_receipt.get("targets") or {})
+                    merged_states.update(pack.prior_partial_receipt.get("target_states") or {})
+                    for rep_k, grp_v in (pack.prior_partial_receipt.get("linked_groups") or {}).items():
+                        merged_groups[str(rep_k)] = list(grp_v)
+                merged_outcomes.update(outcomes)
+                merged_states.update(target_states)
+                for target in pack.targets:
+                    t_id = str(target.entry_dict["entry_id"])
+                    if t_id not in merged_groups[target.rep_eid]:
+                        merged_groups[target.rep_eid].append(t_id)
+                partial_rec = {
+                    key: value
+                    for key, value in context.items()
+                    if key not in {"key", "full_key"}
+                }
+                partial_rec.update(
+                    partial=True,
+                    collected_at=now,
+                    pack_status=wp_status,
+                    targets=merged_outcomes,
+                    target_states=merged_states,
+                    linked_groups=dict(merged_groups),
+                )
+                conn.execute(
+                    "INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)",
+                    (context["key"], json.dumps(partial_rec, ensure_ascii=False, sort_keys=True)),
+                )
+
+        if reports_dir is not None and (review_queue_items or fix_name_logs):
+            gv4_rep = reports_dir / "glossary_v4"
+            gv4_rep.mkdir(parents=True, exist_ok=True)
+            if review_queue_items:
+                (gv4_rep / "review_queue_latest.json").write_text(
+                    json.dumps(review_queue_items, ensure_ascii=False, indent=2), encoding="utf-8"
+                )
+            if fix_name_logs:
+                with (gv4_rep / "fix_name_log.jsonl").open("a", encoding="utf-8") as fh:
+                    for rec in fix_name_logs:
+                        fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    return ImportResult(
+        files_processed=files_processed,
+        entries_imported=entries_imported,
+        entries_passed=entries_passed,
+        entries_flagged=entries_flagged,
+        entries_skipped_unknown=entries_skipped_unknown,
+        parse_errors=parse_errors,
+        partial_packs=partial_packs,
+        rejected_packs=rejected_packs,
+        drift_rejections=drift_rejections,
+        entries_soft_flagged=entries_soft_flagged,
+    )

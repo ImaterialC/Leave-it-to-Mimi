@@ -1,0 +1,595 @@
+def build_export_plans(
+    *,
+    store: WorkspaceStore,
+    min_status: str = "REVIEWED",
+    categories: list[str] | None = None,
+    unit_ids: list[int] | None = None,
+    pattern_rules: list[PatternRule] | None = None,
+    allow_vertical_wrap: bool = False,
+    verify_dotnet: bool = False,
+    include_skill_action_regex: bool = False,
+    include_skill_action_literals: bool = False,
+    newline_strip: NewlineStripConfig | None = None,
+    defer_manual_review_names: bool = False,
+    skill_state_path: Path | None = None,
+    extraction_schema_path: Path | None = None,
+) -> tuple[list[ExportFilePlan], int, list[str], OwnershipPlan]:
+    """Compile eligible translations from mimi.db into deterministic Text/0_MasterDB/ plans.
+
+    Always resolves key-level ownership corpus-wide FIRST; optional categories/unit_ids filter
+    selects complete target files (for staging/dry-run inspection only).
+    Hard-fails via ExportConflictError on divergent EN translations for identical keys/templates.
+    """
+    min_rank = STATUS_RANK.get(min_status.upper(), STATUS_RANK["REVIEWED"])
+    allowed_statuses = [st for st, rk in STATUS_RANK.items() if rk >= min_rank and rk > 0]
+
+    skill_state: dict[str, Any] | None = None
+    populated_skill_units: set[int] = set()
+    if skill_state_path is not None and skill_state_path.is_file():
+        import json as _json
+
+        try:
+            loaded_sk = _json.loads(skill_state_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            loaded_sk = None
+        if isinstance(loaded_sk, dict) and isinstance(loaded_sk.get("groups"), dict):
+            skill_state = loaded_sk
+            for g in skill_state["groups"].values():
+                if g.get("removed") or g.get("status") != "VERIFIED":
+                    continue
+                owners = [int(u) for u in (g.get("owner_units") or ())]
+                if len(owners) == 1 and (
+                    g.get("compiled_rules") or (g.get("en_text") and g.get("compile_patterns"))
+                ):
+                    populated_skill_units.add(owners[0])
+
+    nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
+    lhs_strip_fields = set(nl_cfg.lhs_fields) if nl_cfg.enabled else set()
+    rhs_strip_fields = set(nl_cfg.rhs_fields) if nl_cfg.enabled else set()
+    template_regex_specs = load_template_regex_field_specs(extraction_schema_path)
+
+    ownership_plan = resolve_corpus_ownership(
+        store=store,
+        allowed_statuses=allowed_statuses,
+        pattern_rules=pattern_rules,
+        verify_dotnet=verify_dotnet,
+        include_skill_action_regex=include_skill_action_regex,
+        include_skill_action_literals=include_skill_action_literals,
+        newline_strip=nl_cfg,
+        defer_manual_review_names=defer_manual_review_names,
+        populated_skill_units=populated_skill_units,
+    )
+
+    cat_filter = set(categories) if categories else None
+    uid_filter = set(unit_ids) if unit_ids else None
+
+    plans: list[ExportFilePlan] = []
+    skipped_codec = 0
+    warnings = list(ownership_plan.warnings)
+    violations: list[ExportValidationViolation] = []
+
+    # Independent SOURCE_DRIFT check across ownership_plan.drifted_entries (catches all-drifted files!)
+    for d in ownership_plan.drifted_entries:
+        if cat_filter is not None and d.category not in cat_filter:
+            continue
+        if uid_filter is not None and d.unit_id not in uid_filter:
+            continue
+        violations.append(
+            ExportValidationViolation(
+                code="SOURCE_DRIFT",
+                rel_path=d.rel_path,
+                entry_ids=(d.entry_id,),
+                message=d.reason,
+            )
+        )
+
+    # Collect entry_ids ONLY from literal and skill_action_regex items (never pattern_rule.entry_ids,
+    # which represent covered untranslated/unexported rows).
+    selected_entry_ids: set[str] = set()
+    for rel_path in sorted(ownership_plan.items_by_file.keys()):
+        items = ownership_plan.items_by_file[rel_path]
+        category, uid = ownership_plan.file_meta[rel_path]
+        if cat_filter is not None and category not in cat_filter:
+            if not any(i.category in cat_filter or bool(i.source_categories & cat_filter) for i in items):
+                continue
+        if uid_filter is not None and uid not in uid_filter:
+            continue
+        for item in items:
+            if item.kind in ("literal", "skill_action_regex", "template_regex"):
+                selected_entry_ids.update(item.entry_ids)
+
+    # Chunk IN (...) queries to stay safely below SQLite's bind-parameter limit on full exports.
+    validation_json_by_eid: dict[str, str] = {}
+    ordered_eids = sorted(selected_entry_ids)
+    for start in range(0, len(ordered_eids), _SQLITE_IN_CHUNK_SIZE):
+        chunk = ordered_eids[start : start + _SQLITE_IN_CHUNK_SIZE]
+        ph = ",".join("?" for _ in chunk)
+        for vrow in store.conn.execute(
+            f"SELECT entry_id, validation_json FROM translations WHERE entry_id IN ({ph})",
+            chunk,
+        ).fetchall():
+            validation_json_by_eid[str(vrow["entry_id"])] = str(vrow["validation_json"] or "")
+
+    def _check_item_validation_json(rel_path: str, item_eids: list[str]) -> None:
+        for eid in item_eids:
+            raw_vj = validation_json_by_eid.get(eid, "").strip()
+            if not raw_vj or raw_vj == "{}":
+                continue
+            try:
+                parsed_vj = parse_json_unique_object(raw_vj, context=f"validation_json[{eid}]")
+            except ValueError as exc:
+                violations.append(
+                    ExportValidationViolation(
+                        code="MALFORMED_VALIDATION_JSON",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message=str(exc),
+                    )
+                )
+                continue
+            if not isinstance(parsed_vj, dict):
+                violations.append(
+                    ExportValidationViolation(
+                        code="MALFORMED_VALIDATION_JSON",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message="validation_json must be a JSON object",
+                    )
+                )
+                continue
+            wr = parsed_vj.get("warning_review")
+            if wr is None:
+                continue
+            if not isinstance(wr, dict):
+                violations.append(
+                    ExportValidationViolation(
+                        code="MALFORMED_VALIDATION_JSON",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message="validation_json.warning_review must be a JSON object",
+                    )
+                )
+                continue
+            req = wr.get("required")
+            ack = wr.get("acknowledged")
+            if type(req) is not bool or type(ack) is not bool:
+                violations.append(
+                    ExportValidationViolation(
+                        code="MALFORMED_VALIDATION_JSON",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message="validation_json.warning_review.required/acknowledged must be booleans",
+                    )
+                )
+                continue
+            if req and not ack:
+                violations.append(
+                    ExportValidationViolation(
+                        code="UNACKNOWLEDGED_WARNING_REVIEW",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message="Translation has unacknowledged v3 Gate 5 warning review",
+                    )
+                )
+
+    def _check_output_guards(
+        rel_path: str,
+        item_eids: tuple[str, ...],
+        *,
+        en_text: str,
+        rule_line: str,
+        source_text: str | None,
+    ) -> None:
+        raw_scan = scan_raw_xuat_line_rhs(rule_line)
+        dec_scan = scan_translation_rhs(en_text)
+        if raw_scan.has_tl_note or dec_scan.has_tl_note:
+            violations.append(
+                ExportValidationViolation(
+                    code="TL_NOTE_LEAK",
+                    rel_path=rel_path,
+                    entry_ids=item_eids,
+                    message="Translator note ('TL Note:') detected in planned export output",
+                )
+            )
+        if raw_scan.has_xu003 or dec_scan.has_xu003:
+            violations.append(
+                ExportValidationViolation(
+                    code="XU003_TOKEN_LEAK",
+                    rel_path=rel_path,
+                    entry_ids=item_eids,
+                    message="Forbidden placeholder/token leak (XU003) detected in planned export output",
+                )
+            )
+        nest_res = validate_rich_tag_nesting(en_text, source_text=source_text)
+        if not nest_res.ok:
+            violations.append(
+                ExportValidationViolation(
+                    code="TAG_NESTING_ERROR",
+                    rel_path=rel_path,
+                    entry_ids=item_eids,
+                    message=nest_res.reason,
+                )
+            )
+
+    for rel_path in sorted(ownership_plan.items_by_file.keys()):
+        items = ownership_plan.items_by_file[rel_path]
+        category, uid = ownership_plan.file_meta[rel_path]
+        if cat_filter is not None and category not in cat_filter:
+            if not any(i.category in cat_filter or bool(i.source_categories & cat_filter) for i in items):
+                continue
+        if uid_filter is not None and uid not in uid_filter:
+            continue
+
+        tables = sorted({i.source_table for i in items if i.source_table})
+        header = format_mimi_header(category=category, tables=tables, unit_id=uid)
+
+        lines: list[str] = [header, ""]
+        seen_rules: set[str] = set()
+        seen_literal_shas: set[str] = set()
+        current_section = ""
+        is_catalog_file = not is_field_sectioned_path(rel_path)
+        exported_in_file = 0
+        literal_buf_section = ""
+        literal_buf: list[tuple[Any, str]] = []
+
+        def _flush_literal_section(lines: list[str] = lines, is_catalog_file: bool = is_catalog_file) -> None:
+            nonlocal current_section, literal_buf_section, literal_buf
+            if not literal_buf:
+                literal_buf_section = ""
+                return
+            sec = literal_buf_section
+            if current_section:
+                lines.append("")
+            lines.append(f"// --- {sec} ---")
+            current_section = sec
+
+            non_global: list[tuple[Any, str]] = []
+            global_by_tag: dict[str, list[tuple[Any, str]]] = {}
+            for buf_item, buf_line in literal_buf:
+                gtag = buf_item.global_source_tag
+                if gtag:
+                    global_by_tag.setdefault(gtag, []).append((buf_item, buf_line))
+                else:
+                    non_global.append((buf_item, buf_line))
+
+            emitted_any = False
+            prev_gk = ""
+            for buf_item, buf_line in non_global:
+                if is_catalog_file and prev_gk and buf_item.record_group_key != prev_gk:
+                    lines.append("")
+                lines.append(buf_line)
+                prev_gk = buf_item.record_group_key
+                emitted_any = True
+
+            for tag in sorted(global_by_tag):
+                if emitted_any:
+                    lines.append("")
+                lines.append(f"// ({tag})")
+                prev_gk = ""
+                for buf_item, buf_line in global_by_tag[tag]:
+                    if is_catalog_file and prev_gk and buf_item.record_group_key != prev_gk:
+                        lines.append("")
+                    lines.append(buf_line)
+                    prev_gk = buf_item.record_group_key
+                    emitted_any = True
+
+            literal_buf = []
+            literal_buf_section = ""
+
+        for item in items:
+            if item.kind == "pattern_rule" and item.pattern_rule is not None:
+                _flush_literal_section()
+                try:
+                    rule_line = item.pattern_rule.format_xuat_line()
+                except XuatCodecError as exc:
+                    skipped_codec += 1
+                    warnings.append(f"Pattern codec skip ({item.pattern_rule.rule_id}): {exc}")
+                    continue
+                if rule_line in seen_rules:
+                    continue
+                seen_rules.add(rule_line)
+                # Pattern rules have regex LHS (never pass regex pattern as source_text to tag nesting)
+                # and are not bound to individual translation validation_json rows.
+                _check_output_guards(
+                    rel_path,
+                    (item.pattern_rule.rule_id,),
+                    en_text=item.pattern_rule.replacement,
+                    rule_line=rule_line,
+                    source_text=None,
+                )
+                section = "Pattern Rules (Curated)"
+                if section != current_section:
+                    if current_section:
+                        lines.append("")
+                    lines.append(f"// --- {section} ---")
+                    current_section = section
+                lines.append(rule_line)
+                exported_in_file += 1
+                continue
+
+            if item.kind == "template_regex":
+                _flush_literal_section()
+                tr_kind, tr_cap = template_regex_specs.get(
+                    (item.source_table, item.field_path), ("r", "auto")
+                )
+                rule_line = build_template_regex(
+                    item.decoded_jp,
+                    item.en_text,
+                    kind=tr_kind,
+                    capture_mode=tr_cap,
+                    verify_dotnet=verify_dotnet,
+                )
+                if not rule_line:
+                    skipped_codec += 1
+                    warnings.append(f"Template regex skip: {item.decoded_jp[:40]!r}")
+                    continue
+                if rule_line in seen_rules:
+                    continue
+                seen_rules.add(rule_line)
+                _check_item_validation_json(rel_path, item.entry_ids)
+                _check_output_guards(
+                    rel_path,
+                    tuple(item.entry_ids),
+                    en_text=item.en_text,
+                    rule_line=rule_line,
+                    source_text=item.decoded_jp,
+                )
+                section = f"{item.source_table}.{item.field_path} (template regex)"
+                if section != current_section:
+                    if current_section:
+                        lines.append("")
+                    lines.append(f"// --- {section} ---")
+                    current_section = section
+                if item.global_source_tag:
+                    lines.append(f"// ({item.global_source_tag})")
+                if item.entry_ids and item.source_sha256:
+                    lines.append(f"// mimi:tr={item.entry_ids[0][:16]}:{item.source_sha256[:16]}")
+                lines.append(rule_line)
+                exported_in_file += 1
+                continue
+
+            if item.kind == "skill_action_regex":
+                _flush_literal_section()
+                if not include_skill_action_regex:
+                    continue
+                rule_line = build_skill_action_regex(
+                    item.decoded_jp,
+                    item.en_text,
+                    allow_vertical_wrap=allow_vertical_wrap,
+                    verify_dotnet=verify_dotnet,
+                )
+                if not rule_line:
+                    skipped_codec += 1
+                    warnings.append(f"Skill action regex skip: {item.decoded_jp[:40]!r}")
+                    continue
+                if rule_line in seen_rules:
+                    continue
+                seen_rules.add(rule_line)
+                _check_item_validation_json(rel_path, item.entry_ids)
+                _check_output_guards(
+                    rel_path,
+                    tuple(item.entry_ids),
+                    en_text=item.en_text,
+                    rule_line=rule_line,
+                    source_text=item.decoded_jp,
+                )
+                section = f"{item.source_table}.{item.field_path} (regex)"
+                if section != current_section:
+                    if current_section:
+                        lines.append("")
+                    lines.append(f"// --- {section} ---")
+                    current_section = section
+                lines.append(rule_line)
+                exported_in_file += 1
+                continue
+
+            # Standard literal entry (with deterministic {0} slot expansion for enemy skill_data.description)
+            item_fields = item.source_fields or frozenset({f"{item.source_table}.{item.field_path}"})
+            base_jp = (
+                strip_lhs_newlines(item.decoded_jp)
+                if lhs_strip_fields and item_fields <= lhs_strip_fields
+                else item.decoded_jp
+            )
+            base_en = (
+                collapse_rhs_newlines(item.en_text)
+                if rhs_strip_fields and item_fields <= rhs_strip_fields
+                else item.en_text
+            )
+            if (
+                rel_path == ENEMIES_REL_PATH
+                and item_fields <= BOSS_DESC_FIELD_SPECS
+                and not (rhs_strip_fields and item_fields & rhs_strip_fields)
+            ):
+                base_en = format_boss_description_en(base_en)
+            if (
+                item.source_table == "skill_data"
+                and item.field_path == "description"
+                and "{0}" in base_jp
+                and item.enemy_skill_slots
+            ):
+                pairs, exp_warnings = expand_enemy_skill_slot_placeholders(
+                    base_jp, base_en, item.enemy_skill_slots
+                )
+                warnings.extend(exp_warnings)
+            else:
+                pairs = [(base_jp, base_en)]
+
+            section = item.source_table if is_catalog_file else f"{item.source_table}.{item.field_path}"
+            for export_jp, export_en in pairs:
+                try:
+                    ek = escape_xuat_field(export_jp, is_key=True)
+                    ev = escape_xuat_field(export_en, is_key=False)
+                except XuatCodecError as exc:
+                    skipped_codec += 1
+                    warnings.append(f"Codec skip ({export_jp[:30]!r}): {exc}")
+                    continue
+                forms = compute_four_forms(export_jp)
+                if forms.trimmed_collapsed_sha in seen_literal_shas:
+                    continue
+                seen_literal_shas.add(forms.trimmed_collapsed_sha)
+
+                literal_line = f"{ek}={ev}"
+                rt = parse_xuat_line(literal_line, 1)
+                expected_key = strip_dotnet_whitespace(export_jp)
+                if rt.kind != "entry" or rt.decoded_key != expected_key or rt.decoded_value != export_en:
+                    violations.append(
+                        ExportValidationViolation(
+                            code="CODEC_ROUNDTRIP_FAIL",
+                            rel_path=rel_path,
+                            entry_ids=tuple(item.entry_ids),
+                            message="Emitted literal XUAT line failed exact round-trip verification",
+                        )
+                    )
+                    continue
+                _check_item_validation_json(rel_path, item.entry_ids)
+                _check_output_guards(
+                    rel_path,
+                    tuple(item.entry_ids),
+                    en_text=export_en,
+                    rule_line=literal_line,
+                    source_text=export_jp,
+                )
+
+                if literal_buf and section != literal_buf_section:
+                    _flush_literal_section()
+                literal_buf_section = section
+                literal_buf.append((item, literal_line))
+                exported_in_file += 1
+
+        _flush_literal_section()
+
+        if exported_in_file == 0:
+            continue
+        _assert_unique_section_headers(rel_path, lines)
+        content = "\n".join(lines) + "\n"
+        plans.append(
+            ExportFilePlan(
+                rel_path=rel_path,
+                category=category,
+                unit_id=uid,
+                tables=tables,
+                lines=lines,
+                entry_count=exported_in_file,
+                content=content,
+                content_sha256=hashlib.sha256(content.encode("utf-8")).hexdigest(),
+            )
+        )
+
+    # Merge verified Mimi skill-effect rules into Units/<Unit>.txt & Skills_Shared.txt
+    if skill_state is not None:
+        from mimi.skill.workflow import compile_group_en_from_state_record
+
+        unit_stems: dict[int, str] = {
+            int(r["unit_id"]): str(r["file_stem"])
+            for r in store.conn.execute("SELECT unit_id, file_stem FROM units").fetchall()
+        }
+        skills_by_file: dict[str, tuple[str, int | None, list[tuple[str, str, list[str]]]]] = {}
+        for g in sorted(
+            skill_state["groups"].values(),
+            key=lambda x: (
+                int((x.get("skill_ids") or [0])[0]),
+                str(x.get("group_id") or ""),
+            ),
+        ):
+            if g.get("removed") or g.get("status") != "VERIFIED":
+                continue
+            compiled_rules: list[str] = []
+            if g.get("en_text") and g.get("compile_patterns"):
+                try:
+                    compiled_rules = [
+                        str(r)
+                        for r in compile_group_en_from_state_record(g, str(g["en_text"]))["compiled_rules"]
+                        if str(r).strip()
+                    ]
+                except ValueError:
+                    compiled_rules = []
+            if not compiled_rules:
+                compiled_rules = [str(r) for r in (g.get("compiled_rules") or ()) if str(r).strip()]
+            if not compiled_rules:
+                continue
+            owners = [int(u) for u in (g.get("owner_units") or ())]
+            if len(owners) == 1:
+                suid = owners[0]
+                stem = unit_stems.get(suid, f"Unit_{suid}")
+                srel = f"{UNITS_SUBDIR}/{stem}.txt"
+                scat = "Units"
+            else:
+                suid = None
+                srel = SKILLS_SHARED_REL_PATH
+                scat = "Skills_Shared"
+            ownership_plan.all_active_target_files.add(srel)
+            if cat_filter is not None and scat not in cat_filter and "Skills" not in cat_filter and "SkillEffects" not in cat_filter:
+                continue
+            if uid_filter is not None and suid not in uid_filter:
+                continue
+            gid = str(g["group_id"])
+            sha16 = str(g.get("group_content_sha256") or "")[:16]
+            bucket = skills_by_file.setdefault(srel, (scat, suid, []))
+            bucket[2].append((gid, sha16, compiled_rules))
+
+        plans_by_rel = {p.rel_path: p for p in plans}
+        for srel in sorted(skills_by_file):
+            scat, suid, entries_list = skills_by_file[srel]
+            existing_plan = plans_by_rel.get(srel)
+            if existing_plan is None:
+                hdr = format_mimi_header(category=scat, tables=["skill_effects"], unit_id=suid)
+                lines_buf: list[str] = [hdr, ""]
+                tables_buf = ["skill_effects"]
+                entry_cnt = 0
+            else:
+                lines_buf = list(existing_plan.lines)
+                tables_buf = sorted(set(existing_plan.tables) | {"skill_effects"})
+                entry_cnt = existing_plan.entry_count
+                if lines_buf and lines_buf[-1] != "":
+                    lines_buf.append("")
+
+            lines_buf.append("// --- Skill Effects (Whole-Popup Regex) ---")
+            seen_srules: set[str] = set()
+            added = 0
+            for gid, sha16, rule_lines in entries_list:
+                for rline in rule_lines:
+                    if rline in seen_srules:
+                        continue
+                    seen_srules.add(rline)
+                    parsed_rule = parse_xuat_line(rline, 1)
+                    rule_rhs = (
+                        parsed_rule.decoded_value
+                        if parsed_rule.kind == "regex"
+                        else (rline.split("=", 1)[1] if "=" in rline else "")
+                    )
+                    _check_output_guards(
+                        srel,
+                        (gid,),
+                        en_text=rule_rhs,
+                        rule_line=rline,
+                        source_text=None,
+                    )
+                    if sha16:
+                        lines_buf.append(f"// mimi:sk={gid}:{sha16}")
+                    lines_buf.append(rline)
+                    added += 1
+
+            if added == 0:
+                continue
+            _assert_unique_section_headers(srel, lines_buf)
+            content = "\n".join(lines_buf) + "\n"
+            updated_plan = ExportFilePlan(
+                rel_path=srel,
+                category=scat,
+                unit_id=suid,
+                tables=tables_buf,
+                lines=lines_buf,
+                entry_count=entry_cnt + added,
+                content=content,
+                content_sha256=hashlib.sha256(content.encode("utf-8")).hexdigest(),
+            )
+            plans_by_rel[srel] = updated_plan
+
+        plans = [plans_by_rel[k] for k in sorted(plans_by_rel)]
+
+    if violations:
+        raise ExportValidationError(violations)
+
+    return plans, skipped_codec, warnings, ownership_plan
+
+

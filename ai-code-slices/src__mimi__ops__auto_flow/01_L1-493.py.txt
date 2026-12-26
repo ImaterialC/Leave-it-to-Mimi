@@ -1,0 +1,493 @@
+"""Unified Click-and-Apply auto-flow and mimi.bat launcher."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from sqlite3 import Error as SQLiteError
+from typing import Any
+
+from mimi.config import MimiConfig
+from mimi.db.readonly_snapshot import open_workspace_readonly
+from mimi.db.store import WorkspaceStore, compute_ordinary_mimi_delta
+from mimi.extract.extractor import extract_derived_db
+from mimi.extract.global_masterdb import (
+    compute_global_import_fingerprint,
+    derive_global_source_tag,
+    import_global_masterdb,
+    is_global_import_current,
+)
+from mimi.extract.readonly import load_kyouka_provenance, sha256_file
+from mimi.glossary.staged import ActiveGlossaryV4, load_active_glossary
+from mimi.progress import ProgressReporter, get_progress
+from mimi.skill.state import (
+    bootstrap_from_managed_tree,
+    load_skill_state,
+    skill_state_path,
+    sync_skill_state,
+)
+from mimi.skill.workflow import (
+    AGENT_SKILL_PACK_SIZE,
+    SKILL_PACK_DEFAULT_SIZE,
+    build_skill_workpacks,
+)
+from mimi.workpack.materialize import (
+    ALL_DETERMINISTIC_ORIGINS,
+    MaterializationContext,
+    materialize_literals,
+    materialize_v4_shadow_names,
+    materialize_v4_unit_names,
+)
+from mimi.workpack.splitter import split_workpacks
+from mimi.xuat.archiver import (
+    list_archive_runs,
+    recover_interrupted_apply,
+    scan_pending_apply_manifests,
+    undo_run,
+)
+from mimi.xuat.exporter import export_translations
+from mimi.xuat.patterns import (
+    compute_pattern_known_literal_shas,
+    load_pattern_rules,
+    preflight_pattern_rules,
+)
+
+from . import agent_job, collector, dashboard, github, health, manifest, reset, wizard
+from .capacity import (
+    PRESETS,
+    agent_capacity,
+    partition_bounded_workers,
+    partition_even_workers,
+    partition_nested_hybrid,
+)
+from .protocol import lock
+
+GITHUB_SAFE_MAX_PACKS = 1800
+GITHUB_MAX_PUBLISH_FILES = 3000
+GITHUB_MAX_WALK_FILES = 4000
+AUTO_ORDINARY_STATUSES: list[str] = ["UNTRANSLATED", "STALE", "FLAGGED", "SEEDED", "DRAFT"]
+
+
+def _exceeds_github_board_limit(pack_count: int, worker_count: int) -> bool:
+    """Return True if a run would exceed github.py's publish (3,000) or walk (4,000) file ceilings."""
+    return (
+        pack_count > GITHUB_SAFE_MAX_PACKS
+        or (1 + worker_count + pack_count) > GITHUB_MAX_PUBLISH_FILES
+        or (1 + worker_count + 2 * pack_count) > GITHUB_MAX_WALK_FILES
+    )
+
+
+def _select_bounded_skill_state(
+    skill_state: dict[str, Any],
+    *,
+    unit_ids: list[int] | None,
+    chosen_ord_units: list[int],
+    priority_units: list[int],
+    max_groups: int,
+) -> dict[str, Any]:
+    """Select up to max_groups pending skill groups, pairing chosen ordinary units first."""
+    groups = skill_state.get("groups") or {}
+    allowed = set(unit_ids or ())
+    chosen_set = set(chosen_ord_units)
+    prio_set = set(priority_units)
+    candidates: list[tuple[tuple[Any, ...], str, dict[str, Any]]] = []
+    for gid, g in groups.items():
+        if g.get("removed") or g.get("status") not in ("PENDING", "STALE"):
+            continue
+        owners = [int(u) for u in (g.get("owner_units") or ())]
+        if allowed and allowed.isdisjoint(owners):
+            continue
+        is_shared = len(owners) > 1
+        p_uid = int(g.get("primary_unit_id") or 0)
+        in_chosen = 0 if (chosen_set and any(u in chosen_set for u in owners)) else 1
+        in_prio = 0 if (not is_shared and p_uid in prio_set) else 1
+        sort_key = (in_chosen, is_shared, in_prio, p_uid, int((g.get("skill_ids") or [0])[0]), str(gid))
+        candidates.append((sort_key, str(gid), g))
+    candidates.sort(key=lambda item: item[0])
+    selected = {gid: g for _, gid, g in candidates[:max_groups]}
+    return {**skill_state, "groups": selected}
+
+
+def _interleave_agent_skills(
+    ordinary: list[dict[str, Any]],
+    skill_state: dict[str, Any],
+    *,
+    glossary: ActiveGlossaryV4,
+    unit_ids: list[int] | None,
+    priority_units: list[int],
+    generation: str,
+    pack_size: int = AGENT_SKILL_PACK_SIZE,
+    absorb_tail: bool = True,
+) -> tuple[list[dict[str, Any]], dict[str, bytes]]:
+    """Group nearby owners and emit their ordinary work before their skills."""
+    ordinary_by_unit: dict[int | None, list[dict[str, Any]]] = {}
+    for pack in ordinary:
+        ordinary_by_unit.setdefault(pack.get("unit_id"), []).append(pack)
+
+    # Partition before packing. A finished skill packet can span several owners
+    # and its binding covers every group in it.
+    allowed = set(unit_ids or ())
+    skills_by_unit: dict[int | None, dict[str, Any]] = {}
+    for gid, group in skill_state["groups"].items():
+        if group.get("removed") or group.get("status") not in ("PENDING", "STALE"):
+            continue
+        owners = group.get("owner_units") or ()
+        if allowed and allowed.isdisjoint(owners):
+            continue
+        uid = int(owners[0]) if len(owners) == 1 else None
+        skills_by_unit.setdefault(uid, {})[gid] = group
+
+    # Match the splitter's priority order, including units with only skills left.
+    priority = set(priority_units)
+    units = ordinary_by_unit.keys() | skills_by_unit.keys()
+    ordered = sorted(units - {None}, key=lambda uid: (uid not in priority, uid))
+    packs: list[dict[str, Any]] = []
+    packets: dict[str, bytes] = {}
+    cohort_skills: dict[str, Any] = {}
+
+    def flush_skills() -> None:
+        if not cohort_skills:
+            return
+        specs, raw = build_skill_workpacks(
+            {**skill_state, "groups": cohort_skills},
+            priority_unit_ids=priority_units,
+            glossary=glossary,
+            pack_size=pack_size,
+            absorb_tail=absorb_tail,
+            generation_tag=generation,
+        )
+        packs.extend(specs)
+        packets.update(raw)
+        cohort_skills.clear()
+
+    cohort_size = 0
+    for uid in ordered:
+        owner_skills = skills_by_unit.get(uid, {})
+        # The builder can absorb at most two extra skills. Avoid forcing a
+        # second short pack when the current cohort is already nearly full.
+        if (
+            len(cohort_skills) >= max(1, pack_size - 2)
+            and len(owner_skills) > 2
+            and len(cohort_skills) + len(owner_skills) > pack_size
+        ):
+            flush_skills()
+            cohort_size = 0
+        packs.extend(ordinary_by_unit.get(uid, ()))
+        cohort_skills.update(owner_skills)
+        cohort_size += 1
+        if len(cohort_skills) >= pack_size or cohort_size >= 6:
+            flush_skills()
+            cohort_size = 0
+    flush_skills()
+
+    packs.extend(ordinary_by_unit.get(None, ()))
+    cohort_skills.update(skills_by_unit.get(None, {}))
+    flush_skills()
+    return packs, packets
+
+
+def _load_active_glossary(cfg: MimiConfig) -> ActiveGlossaryV4:
+    return load_active_glossary(
+        source_dir=cfg.resolved_glossary_dir,
+        cache_dir=cfg.glossary_v4.cache_dir,
+        db_path=cfg.derived_db_path,
+        pinned_tree_sha256=cfg.glossary_v4.pinned_tree_sha256,
+        pinned_revision=cfg.glossary_v4.pinned_revision,
+        reports_dir=cfg.reports_dir,
+    )
+
+
+def _active_dispatch_summary(cfg: MimiConfig) -> dict[str, Any] | None:
+    pointer = manifest.get_pointer(cfg)
+    if not pointer.get("active"):
+        return None
+    dashboard_path = str(manifest.root(cfg) / "worker_dashboard.html")
+    try:
+        directory, run, sha, state = manifest.load_run(cfg)
+    except (OSError, ValueError, KeyError) as exc:
+        return {
+            "run_id": str(pointer.get("run_id") or "unknown"),
+            "mode": "unknown",
+            "status": "ERROR",
+            "collected_packs": 0,
+            "total_packs": 0,
+            "pack_types": [],
+            "dashboard": dashboard_path,
+            "error": str(exc),
+        }
+    total_packs = sum(len(worker["packs"]) for worker in run["workers"])
+    collected_packs = 0
+    error_msg: str | None = None
+    try:
+        with open_workspace_readonly(cfg.workspace_db_path) as conn:
+            packs, receipts, _ = collector.inventory(conn, run, sha, {})
+        total_packs = len(packs)
+        collected_packs = len(receipts)
+    except (OSError, SQLiteError, ValueError, KeyError) as exc:
+        error_msg = str(exc)
+    out: dict[str, Any] = {
+        "run_id": run["run_id"],
+        "mode": run["mode"],
+        "status": state["status"],
+        "collected_packs": collected_packs,
+        "total_packs": total_packs,
+        "pack_types": run.get("pack_types", ["ordinary"]),
+        "dashboard": dashboard_path,
+    }
+    if error_msg is not None:
+        out["error"] = error_msg
+    return out
+
+
+def auto_sync(
+    cfg: MimiConfig,
+    *,
+    copy_snapshot: bool = False,
+    progress: ProgressReporter | None = None,
+) -> dict[str, Any]:
+    """Automatically sync MasterDB delta (ordinary + skill effects) with zero unmanaged file reads.
+
+    - Never runs index_priconnere_tl() or seed.
+    - Protects in-flight active dispatches from snapshot mutation if MasterDB changed mid-job.
+    - On cold reset (empty mimi.db or newly created skill state.json), bootstraps strictly
+      from verified Mimi-header files inside 0_MasterDB/ only.
+    """
+    prog = get_progress(progress)
+    glossary = _load_active_glossary(cfg)
+
+    pending_interrupted = scan_pending_apply_manifests(
+        archive_dir=cfg.archive_dir,
+        tl_root=cfg.priconne_tl_root,
+        tl_text_dir=cfg.tl_text_dir,
+    )
+
+    with prog.stage("Checking MasterDB version"):
+        db_sha = sha256_file(cfg.derived_db_path)
+        game_version, _prov = load_kyouka_provenance(cfg.derived_db_path)
+
+    pointer = manifest.get_pointer(cfg)
+    has_active = bool(pointer.get("active"))
+
+    db_existed = cfg.workspace_db_path.is_file()
+    needs_extract = not db_existed
+    last_db_sha = ""
+    last_glossary_sha = ""
+    last_units_sha = ""
+    last_schema_sha = ""
+    current_schema_sha = (
+        sha256_file(cfg.extraction_schema_path)
+        if cfg.extraction_schema_path.is_file()
+        else ""
+    )
+    expected_units_sha = glossary.resolved_units.snapshot_sha256 if glossary.resolved_units else ""
+    if db_existed:
+        with open_workspace_readonly(cfg.workspace_db_path) as ro:
+            snap = ro.execute("SELECT * FROM snapshots ORDER BY snapshot_id DESC LIMIT 1").fetchone()
+            if snap is None:
+                needs_extract = True
+            else:
+                last_db_sha = str(snap["db_sha256"] or "")
+                if last_db_sha != db_sha:
+                    needs_extract = True
+                import json as _json
+                try:
+                    prov_j = _json.loads(str(snap["provenance_json"] or "{}"))
+                    gv4 = prov_j.get("glossary_v4") or {}
+                    last_glossary_sha = str(gv4.get("tree_sha256") or "")
+                    last_units_sha = str(gv4.get("resolved_units_sha256") or "")
+                    last_schema_sha = str(prov_j.get("extraction_schema_sha256") or "")
+                except ValueError:
+                    last_glossary_sha = ""
+                    last_units_sha = ""
+                    last_schema_sha = ""
+                if (
+                    last_glossary_sha != glossary.tree_sha256
+                    or (expected_units_sha and last_units_sha != expected_units_sha)
+                    or (current_schema_sha and last_schema_sha != current_schema_sha)
+                ):
+                    needs_extract = True
+
+    warnings: list[str] = []
+    extracted_now = False
+    materialized_count = 0
+    bootstrap_counts: dict[str, int] | None = None
+
+    if needs_extract and has_active:
+        warnings.append(
+            "MasterDB, extraction schema, or glossary changed while an active job is open. "
+            "Collect/apply or close the active job before syncing the new database."
+        )
+    elif needs_extract:
+        with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
+            ext_res = extract_derived_db(
+                store=store,
+                derived_db_path=cfg.derived_db_path,
+                schema_path=cfg.extraction_schema_path,
+                glossary=glossary,
+                ref_master_db_path=cfg.ref_master_db_path,
+                reports_dir=cfg.reports_dir,
+                copy_snapshot=copy_snapshot,
+                glossary_path=cfg.resolved_glossary_dir,
+                progress=progress,
+            )
+            extracted_now = True
+            warnings.extend(ext_res.warnings)
+
+    # Sync skill-effects state.json (skipped if active dispatch + DB changed)
+    sk_path = skill_state_path(cfg)
+    sk_existed = sk_path.is_file()
+    if has_active and needs_extract and sk_existed:
+        skill_state = load_skill_state(sk_path) or {"groups": {}, "summary": {}}
+    else:
+        skill_state, _sk_updated = sync_skill_state(
+            cfg,
+            copy_snapshot=copy_snapshot,
+            progress=progress,
+        )
+
+    # Cold-reset continuity: if mimi.db or state.json was freshly created while 0_MasterDB/ exists,
+    # bootstrap strictly from verified Mimi-header files inside 0_MasterDB/ only.
+    if not has_active and (not db_existed or not sk_existed) and (cfg.tl_text_dir / "0_MasterDB").is_dir():
+        with WorkspaceStore(cfg.workspace_db_path) as store:
+            bootstrap_counts = bootstrap_from_managed_tree(
+                cfg=cfg,
+                store=store,
+                glossary=glossary,
+                skill_state=skill_state,
+                bootstrap_ordinary=not db_existed,
+                bootstrap_skills=not sk_existed,
+                progress=progress,
+            )
+
+    # Optional fingerprint-cached Global MasterDB auto-import on sync.
+    global_import_summary: dict[str, Any] | None = None
+    gm_cfg = cfg.global_masterdb
+    materialization = {}
+    if not has_active:
+        with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
+            snap_row = store.latest_snapshot()
+            if snap_row is None:
+                raise RuntimeError("No workspace snapshot after extraction")
+            sid = int(snap_row["snapshot_id"])
+            ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
+            with prog.stage("Materializing canonical v4 names"):
+                mat = materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
+                shadow = materialize_v4_shadow_names(store, snapshot_id=sid, ctx=ctx)
+                materialized_count = mat.materialized + shadow.materialized
+            if gm_cfg.auto_import_on_sync and gm_cfg.en_db_path and gm_cfg.en_db_path.is_file():
+                gm_tag = derive_global_source_tag(gm_cfg.en_db_path, gm_cfg.source_tag)
+                fp = compute_global_import_fingerprint(
+                    en_db_path=gm_cfg.en_db_path,
+                    jp_ref_db_path=gm_cfg.jp_ref_db_path,
+                    source_tag=gm_tag,
+                    snapshot_id=int(snap_row["snapshot_id"]),
+                    glossary=glossary,
+                    exclude_fields=gm_cfg.exclude_fields,
+                    exclude_entries=gm_cfg.exclude_entries,
+                    propagate_shared_keys=gm_cfg.propagate_shared_keys,
+                    skip_semantic_drift=gm_cfg.skip_semantic_drift,
+                    newline_strip=cfg.newline_strip,
+                )
+                if not is_global_import_current(store.conn, fp):
+                    with prog.stage(f"Auto-importing Global MasterDB ({gm_tag})"):
+                        gm_res = import_global_masterdb(
+                            store=store,
+                            ctx=ctx,
+                            en_db_path=gm_cfg.en_db_path,
+                            schema_path=cfg.extraction_schema_path,
+                            glossary=glossary,
+                            jp_ref_db_path=gm_cfg.jp_ref_db_path,
+                            source_tag=gm_tag,
+                            exclude_fields=gm_cfg.exclude_fields,
+                            exclude_entries=gm_cfg.exclude_entries,
+                            propagate_shared_keys=gm_cfg.propagate_shared_keys,
+                            skip_semantic_drift=gm_cfg.skip_semantic_drift,
+                            newline_strip=cfg.newline_strip,
+                            reports_dir=cfg.reports_dir,
+                            dry_run=False,
+                            copy_snapshot=copy_snapshot,
+                        )
+                    global_import_summary = gm_res.to_dict()
+            literals = materialize_literals(store, snapshot_id=sid, ctx=ctx)
+            materialization = {"names": mat.to_dict(), "shadows": shadow.to_dict(), "literals": literals.to_dict()}
+            del ctx
+
+    rules = load_pattern_rules(cfg.pattern_rules_path)
+    with open_workspace_readonly(cfg.workspace_db_path) as ro:
+        covered_ids: set[str] = set()
+        if rules:
+            known_shas = compute_pattern_known_literal_shas(
+                ro,
+                allowed_statuses=("REVIEWED", "APPROVED"),
+                newline_strip=cfg.newline_strip,
+            )
+            pf = preflight_pattern_rules(conn=ro, rules=rules, known_literal_shas=known_shas)
+            covered_ids = set(pf.covered_entry_ids.keys())
+        ordinary_delta = compute_ordinary_mimi_delta(
+            ro,
+            is_v3=True,
+            include_skill_action_literals=cfg.include_skill_action_literals,
+            covered_entry_ids=covered_ids,
+        )
+
+    sk_summary = dict(skill_state.get("summary") or {})
+    sk_done = int(sk_summary.get("done_by_mimi", 0))
+    sk_pending = int(sk_summary.get("pending", 0))
+    active = _active_dispatch_summary(cfg)
+
+    return {
+        "game_version": game_version,
+        "db_sha256": db_sha,
+        "db_short_sha": db_sha[:8],
+        "glossary_tree_sha256": glossary.tree_sha256,
+        "extracted_now": extracted_now,
+        "materialized_v4_names": materialized_count,
+        "materialization": materialization,
+        "bootstrap": bootstrap_counts,
+        "global_import": global_import_summary,
+        "pending_interrupted_runs": pending_interrupted,
+        "ordinary": ordinary_delta,
+        "skills": sk_summary,
+        "total_done_by_mimi": int(ordinary_delta["done_by_mimi"]) + sk_done,
+        "total_pending": int(ordinary_delta["pending"]) + sk_pending,
+        "active_dispatch": active,
+        "warnings": warnings,
+    }
+
+
+def _resolve_hybrid_lanes(
+    cfg: MimiConfig,
+    explicit_lanes: list[str] | None,
+    *,
+    verify_board: bool = True,
+) -> tuple[list[str], Any, list[str]]:
+    """Resolve active Hybrid lanes and optionally verify GitHub board enrollment."""
+    warnings: list[str] = []
+    if explicit_lanes:
+        dedup = list(dict.fromkeys(str(item).strip().lower() for item in explicit_lanes if str(item).strip()))
+        invalid = [item for item in dedup if item not in ("agent", "zip", "github")]
+        if not dedup or invalid:
+            raise ValueError(f"Unsupported hybrid lane(s): {invalid or dedup}. Use agent, zip, github.")
+        lanes = dedup
+    else:
+        lanes = list(cfg.ops.hybrid.lanes)
+
+    board = None
+    if "github" in lanes:
+        try:
+            board = wizard.selected_board(cfg)
+            if verify_board:
+                github.Board(cfg.ops.credential_name).verify(board)
+        except (ValueError, OSError) as exc:
+            if cfg.ops.hybrid.require_github_board:
+                raise
+            warnings.append(
+                f"GitHub lane disabled for this run (board unavailable: {exc}). "
+                "Continuing with remaining lanes."
+            )
+            lanes = [item for item in lanes if item != "github"]
+            board = None
+            if not lanes:
+                raise ValueError("No usable Hybrid lanes remain after skipping GitHub.") from exc
+    return lanes, board, warnings
+
+

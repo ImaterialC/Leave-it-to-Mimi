@@ -1,0 +1,423 @@
+"""Strictly read-only live batch health checker and loopback dashboard server."""
+
+from __future__ import annotations
+
+import errno
+import io
+import json
+import os
+import secrets
+import sqlite3
+import stat
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
+from hashlib import sha256
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs, urlsplit
+from zipfile import BadZipFile, ZipFile
+
+from mimi.config import MimiConfig
+from mimi.db.readonly_snapshot import (
+    GlossaryProfileError,
+    _parse_snapshot_row,
+    open_workspace_readonly,
+)
+from mimi.extract.text_utils import sha256_text
+from mimi.skill.state import load_skill_state, skill_state_path
+from mimi.workpack.binding import (
+    WORKPACK_BINDING_META_PREFIX,
+    compute_binding_sha256,
+    compute_prior_en_sha256,
+    is_protected_translation,
+)
+
+from . import github, manifest, zip_bundle
+from .protocol import (
+    _PROTECTED_SCRIPTS,
+    COLLECTED_PACKS_FILE,
+    FORBIDDEN_SCRIPT_EXTS,
+    MAX_MEMBERS,
+    MAX_RESPONSE,
+    MAX_TOTAL,
+    checkpoint_name_for,
+    encode,
+    id_field_for,
+    packet_type,
+    response_digest,
+    safe_path,
+)
+
+HEALTH_SCHEMA_VERSION = 1
+ACTIVE_MTIME_SECONDS = 300
+_SQL_CHUNK = 500
+_MAX_LISTED_ERRORS = 20
+_HASH_WORKERS = 8
+_HASH_PARALLEL_THRESHOLD = 16
+_SKILL_CACHE_LOCK = threading.Lock()
+_SKILL_STATE_CACHE: dict[str, tuple[tuple[int, int, int], dict[str, tuple[bool, str]]]] = {}
+_INPUT_HASH_LOCK = threading.Lock()
+_INPUT_HASH_CACHE: dict[str, tuple[tuple[int, int, int], str]] = {}
+_CHECKPOINT_CACHE_LOCK = threading.Lock()
+_CHECKPOINT_CACHE: dict[str, tuple[tuple[Any, ...], tuple[str, Any, Any]]] = {}
+_MANIFEST_CACHE_LOCK = threading.Lock()
+_MANIFEST_CACHE: dict[str, tuple[tuple[Any, ...], tuple[Path, dict[str, Any], str, dict[str, Any]]]] = {}
+_DB_HEALTH_CACHE_LOCK = threading.Lock()
+_DB_HEALTH_CACHE: dict[tuple[Any, ...], dict[str, Any]] = {}
+_CSP_HEADER = (
+    "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
+    "connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; "
+    "frame-ancestors 'none'"
+)
+_CHECKPOINT_BOUND_KEYS = frozenset(
+    {"assignment_id", "workpack_id", "binding_sha256", "packet_sha256", "entry_id"}
+)
+_HEALTH_RANK = {"healthy": 0, "collected": 0, "running": 1, "attention": 2, "error": 3}
+
+
+def _utc_now_iso() -> str:
+    return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def _unique_json_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(f"Duplicate JSON key: {key!r}")
+        out[key] = value
+    return out
+
+
+def _reject_nonfinite(token: str) -> Any:
+    raise ValueError(f"Non-finite JSON token: {token!r}")
+
+
+def _loads_strict(raw: bytes) -> Any:
+    return json.loads(
+        raw.decode("utf-8"),
+        object_pairs_hook=_unique_json_pairs,
+        parse_constant=_reject_nonfinite,
+    )
+
+
+def _is_reparse_or_symlink(info: os.stat_result) -> bool:
+    return bool(
+        stat.S_ISLNK(info.st_mode) or (getattr(info, "st_file_attributes", 0) & 0x400)
+    )
+
+
+def _sha256_file_readonly(path: Path, limit: int = MAX_RESPONSE, *, deep: bool = False) -> str:
+    info = path.lstat()
+    if _is_reparse_or_symlink(info):
+        raise ValueError(f"Linked path is forbidden: {path.name}")
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ValueError(f"Unsafe file type or link count: {path.name}")
+    if info.st_size > limit:
+        raise ValueError(f"Oversized file: {path.name}")
+    sig = (info.st_size, info.st_mtime_ns, info.st_ino)
+    cache_key = os.path.abspath(path)
+    if not deep:
+        with _INPUT_HASH_LOCK:
+            cached = _INPUT_HASH_CACHE.get(cache_key)
+            if cached is not None and cached[0] == sig:
+                return cached[1]
+    with path.open("rb") as handle:
+        raw = handle.read(info.st_size + 1)
+    if len(raw) > limit:
+        raise ValueError(f"Oversized file: {path.name}")
+    digest_hex = sha256(raw).hexdigest()
+    with _INPUT_HASH_LOCK:
+        if len(_INPUT_HASH_CACHE) >= 16384:
+            _INPUT_HASH_CACHE.clear()
+        _INPUT_HASH_CACHE[cache_key] = (sig, digest_hex)
+    return digest_hex
+
+
+def _file_header_sig(path: Path, header_slice: slice | None = None) -> tuple[Any, ...] | None:
+    """Return a fast (size, mtime_ns, ino, header_bytes) signature without opening SQLite."""
+    try:
+        info = path.lstat()
+    except OSError:
+        return None
+    if _is_reparse_or_symlink(info) or not stat.S_ISREG(info.st_mode):
+        return None
+    hdr = b""
+    if header_slice is not None and info.st_size >= (header_slice.stop or 0):
+        try:
+            with path.open("rb") as handle:
+                hdr = handle.read(header_slice.stop)[header_slice]
+        except OSError:
+            return None
+    return (info.st_size, info.st_mtime_ns, info.st_ino, hdr)
+
+
+def _load_run_cached(
+    cfg: MimiConfig,
+    pointer: dict[str, Any],
+    *,
+    deep: bool = False,
+) -> tuple[Path, dict[str, Any], str, dict[str, Any]]:
+    """Load frozen dispatch manifest/state using a stat-keyed cache unless deep=True."""
+    run_id = str(pointer.get("run_id") or "")
+    expected_sha = str(pointer.get("manifest_sha256") or "")
+    if not deep and run_id:
+        try:
+            directory = safe_path(manifest.root(cfg), "dispatch", run_id)
+            m_st = (directory / "manifest.json").lstat()
+            s_st = (directory / "state.json").lstat()
+            if (
+                not _is_reparse_or_symlink(m_st)
+                and not _is_reparse_or_symlink(s_st)
+                and stat.S_ISREG(m_st.st_mode)
+                and stat.S_ISREG(s_st.st_mode)
+            ):
+                cache_key = os.path.abspath(directory)
+                sig = (
+                    expected_sha,
+                    m_st.st_size,
+                    m_st.st_mtime_ns,
+                    m_st.st_ino,
+                    s_st.st_size,
+                    s_st.st_mtime_ns,
+                    s_st.st_ino,
+                )
+                with _MANIFEST_CACHE_LOCK:
+                    cached = _MANIFEST_CACHE.get(cache_key)
+                    if cached is not None and cached[0] == sig:
+                        return cached[1]
+                loaded = manifest.load_run(cfg)
+                with _MANIFEST_CACHE_LOCK:
+                    if len(_MANIFEST_CACHE) >= 8:
+                        _MANIFEST_CACHE.clear()
+                    _MANIFEST_CACHE[cache_key] = (sig, loaded)
+                return loaded
+        except (OSError, ValueError):
+            pass
+    return manifest.load_run(cfg)
+
+
+def _inspect_db_readonly_cached(
+    cfg: MimiConfig,
+    run: dict[str, Any],
+    manifest_sha: str,
+    state: dict[str, Any],
+    *,
+    is_active: bool = True,
+    deep: bool = False,
+) -> dict[str, Any]:
+    """Stat + SQLite-header-keyed wrapper around _inspect_db_readonly (bypassed when deep=True)."""
+    if deep:
+        return _inspect_db_readonly(cfg, run, manifest_sha, state, is_active=is_active)
+    db_path = cfg.workspace_db_path
+    wal_path = Path(str(db_path) + "-wal")
+    sk_path = skill_state_path(cfg)
+    cache_key = (
+        os.path.abspath(db_path),
+        _file_header_sig(db_path, slice(24, 28)),  # SQLite file change counter
+        _file_header_sig(wal_path, slice(8, 16)),  # SQLite WAL salt1/salt2
+        _file_header_sig(sk_path),
+        manifest_sha,
+        str(state.get("status") or ""),
+        bool(is_active),
+    )
+    with _DB_HEALTH_CACHE_LOCK:
+        cached = _DB_HEALTH_CACHE.get(cache_key)
+        if cached is not None:
+            return cached
+    result = _inspect_db_readonly(cfg, run, manifest_sha, state, is_active=is_active)
+    with _DB_HEALTH_CACHE_LOCK:
+        if len(_DB_HEALTH_CACHE) >= 8:
+            _DB_HEALTH_CACHE.clear()
+        _DB_HEALTH_CACHE[cache_key] = result
+    return result
+
+
+def _load_skill_status_index_cached(sk_path: Path) -> dict[str, tuple[bool, str]] | None:
+    """Load slim {gid: (removed, status)} map, cached strictly by (size, mtime_ns, ino)."""
+    try:
+        st = sk_path.lstat()
+    except OSError:
+        return None
+    if _is_reparse_or_symlink(st) or not stat.S_ISREG(st.st_mode):
+        return None
+    key = str(sk_path.resolve())
+    sig = (st.st_size, st.st_mtime_ns, st.st_ino)
+    with _SKILL_CACHE_LOCK:
+        cached = _SKILL_STATE_CACHE.get(key)
+        if cached is not None and cached[0] == sig:
+            return cached[1]
+    sk_state = load_skill_state(sk_path)
+    if sk_state is None:
+        return None
+    raw_groups = sk_state.get("groups") or {}
+    slim: dict[str, tuple[bool, str]] = {
+        str(gid): (bool(grp.get("removed")), str(grp.get("status") or ""))
+        for gid, grp in raw_groups.items()
+        if isinstance(grp, dict)
+    }
+    with _SKILL_CACHE_LOCK:
+        if len(_SKILL_STATE_CACHE) >= 16:
+            _SKILL_STATE_CACHE.clear()
+        _SKILL_STATE_CACHE[key] = (sig, slim)
+    return slim
+
+
+def _read_bytes_readonly(path: Path, limit: int = MAX_RESPONSE) -> bytes:
+    info = path.lstat()
+    if _is_reparse_or_symlink(info):
+        raise ValueError(f"Linked path is forbidden: {path.name}")
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ValueError(f"Unsafe file type or link count: {path.name}")
+    if info.st_size > limit:
+        raise ValueError(f"Oversized file: {path.name}")
+    with path.open("rb") as handle:
+        raw = handle.read(info.st_size + 1)
+    if len(raw) > limit:
+        raise ValueError(f"Oversized file: {path.name}")
+    return raw
+
+
+def _is_lock_contention(exc: OSError) -> bool:
+    if isinstance(exc, BlockingIOError):
+        return True
+    if getattr(exc, "winerror", None) == 33:
+        return True
+    return exc.errno in (errno.EACCES, errno.EAGAIN, errno.EDEADLK)
+
+
+def _probe_lock_readonly(folder: Path) -> bool:
+    """Probe .worker.lock without ever creating or modifying it."""
+    try:
+        lock_path = safe_path(folder, ".worker.lock")
+    except ValueError:
+        return False
+    if not lock_path.exists():
+        return False
+    try:
+        info = lock_path.lstat()
+        if _is_reparse_or_symlink(info) or not stat.S_ISREG(info.st_mode):
+            return False
+        with lock_path.open("r+b") as handle:
+            if os.name == "nt":
+                import msvcrt
+
+                handle.seek(0)
+                try:
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                except OSError as exc:
+                    return _is_lock_contention(exc)
+                try:
+                    handle.seek(0)
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+                except OSError:
+                    pass
+                return False
+
+            import fcntl
+
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError as exc:
+                return _is_lock_contention(exc)
+            try:
+                fcntl.flock(handle, fcntl.LOCK_UN)
+            except OSError:
+                pass
+            return False
+    except FileNotFoundError:
+        return False
+    except OSError as exc:
+        return _is_lock_contention(exc)
+
+
+def _scan_job_hygiene_all(folder: Path) -> list[str]:
+    """Collect stray script paths and symlink violations via scandir without aborting early."""
+    errors: list[str] = []
+    root_abs = os.path.abspath(folder)
+    stack: list[tuple[str, str]] = [(root_abs, "")]
+    while stack:
+        cur_path, rel_prefix = stack.pop()
+        is_root = cur_path == root_abs
+        try:
+            with os.scandir(cur_path) as it:
+                entries = sorted(it, key=lambda e: e.name)
+        except OSError:
+            continue
+        subdirs: list[tuple[str, str]] = []
+        for entry in entries:
+            name = entry.name
+            rel = f"{rel_prefix}/{name}" if rel_prefix else name
+            try:
+                info = entry.stat(follow_symlinks=False)
+            except OSError:
+                continue
+            if _is_reparse_or_symlink(info):
+                kind = "directory" if stat.S_ISDIR(info.st_mode) else "file"
+                errors.append(f"Linked {kind} forbidden: {rel}")
+                if len(errors) >= _MAX_LISTED_ERRORS:
+                    return errors
+                continue
+            if stat.S_ISDIR(info.st_mode):
+                subdirs.append((entry.path, rel))
+                continue
+            ext = os.path.splitext(name)[1].lower()
+            if ext in FORBIDDEN_SCRIPT_EXTS and not (is_root and name in _PROTECTED_SCRIPTS):
+                errors.append(f"Forbidden script file: {rel}")
+                if len(errors) >= _MAX_LISTED_ERRORS:
+                    return errors
+        stack.extend(reversed(subdirs))
+    return errors
+
+
+def _latest_activity_mtime(folder: Path) -> float | None:
+    latest: float | None = None
+    results = folder / "results"
+    if results.is_dir():
+        try:
+            with os.scandir(results) as it:
+                for entry in it:
+                    try:
+                        mt = entry.stat(follow_symlinks=False).st_mtime
+                    except OSError:
+                        continue
+                    if latest is None or mt > latest:
+                        latest = mt
+        except OSError:
+            pass
+    try:
+        with os.scandir(folder) as it:
+            for entry in it:
+                name = entry.name
+                if name.startswith("_out") and (name.endswith(".txt") or name.endswith(".json")):
+                    try:
+                        mt = entry.stat(follow_symlinks=False).st_mtime
+                    except OSError:
+                        continue
+                    if latest is None or mt > latest:
+                        latest = mt
+    except OSError:
+        pass
+    return latest
+
+
+def _format_age(age_seconds: int | None) -> str:
+    if age_seconds is None:
+        return ""
+    if age_seconds < 60:
+        return f"{age_seconds}s ago"
+    if age_seconds < 3600:
+        return f"{age_seconds // 60}m ago"
+    return f"{age_seconds // 3600}h ago"
+
+
+def _escape_like_prefix(prefix: str) -> str:
+    return prefix.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+
+
+def _chunks(items: list[str], size: int = _SQL_CHUNK) -> list[list[str]]:
+    return [items[i : i + size] for i in range(0, len(items), size)]
+
+

@@ -1,0 +1,420 @@
+"""Lean unit and integration tests for Mimi Worker Protocol v2 (batch/step, sizing, scheduling)."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from mimi.config import load_config
+from mimi.ops import agent_job, auto_flow, protocol
+from mimi.skill.state import STATE_SCHEMA_VERSION
+from mimi.skill.workflow import AGENT_SKILL_PACK_SIZE, SKILL_PACK_DEFAULT_SIZE, build_skill_workpacks
+
+
+def _write_v2_job(
+    job_dir: Path,
+    packets: list[dict[str, Any]],
+    *,
+    rules_text: str | None = None,
+    unit_ids_by_pid: dict[str, int | None] | None = None,
+) -> Path:
+    job_dir.mkdir(parents=True, exist_ok=True)
+    (job_dir / "packs").mkdir(exist_ok=True)
+    worker_py = job_dir / "worker.py"
+    worker_py.write_bytes(Path(protocol.__file__).read_bytes())
+    rules_bytes = (rules_text if rules_text is not None else protocol.MIXED_AGENT_RULES).encode("utf-8")
+    (job_dir / "README_WORKER.md").write_bytes(rules_bytes)
+    specs: list[dict[str, Any]] = []
+    for pkt in packets:
+        pid = pkt["workpack_id"]
+        ptype = protocol.packet_type(pkt)
+        id_key = protocol.id_field_for(ptype)
+        raw = protocol.encode(pkt)
+        rel = f"packs/{pid}.workpack.json"
+        (job_dir / rel).write_bytes(raw)
+        spec: dict[str, Any] = {
+            "workpack_id": pid,
+            "binding_sha256": pkt["binding_sha256"],
+            "category": pkt.get("category", "General"),
+            "entry_ids": [e[id_key] for e in pkt["entries"]],
+            "jp_chars": sum(len(e.get("jp_popup", e.get("jp", ""))) for e in pkt["entries"]),
+            "bytes": len(raw),
+            "packet_sha256": protocol.digest(raw),
+            "input_path": rel,
+            "output_path": f"responses/{pid}.response.json",
+        }
+        if ptype != "ordinary":
+            spec["pack_type"] = ptype
+        if unit_ids_by_pid and pid in unit_ids_by_pid and unit_ids_by_pid[pid] is not None:
+            spec["unit_id"] = unit_ids_by_pid[pid]
+        specs.append(spec)
+    assignment = {
+        "version": protocol.VERSION,
+        "run_id": "v2_test_run",
+        "worker_id": "w01",
+        "assignment_id": "a_v2",
+        "profile": "v2",
+        "rules_path": "README_WORKER.md",
+        "rules_sha256": protocol.digest(rules_bytes),
+        "return": {"version": protocol.VERSION, "run_id": "v2_test_run", "worker_id": "w01", "assignment_id": "a_v2"},
+        "packs": specs,
+    }
+    (job_dir / "ASSIGNMENT.json").write_bytes(protocol.encode(assignment))
+    return worker_py
+
+
+def _ord_packet(
+    pid: str,
+    entries: list[dict[str, Any]],
+    *,
+    category: str = "HomeScreen",
+    glossary: list[dict[str, Any]] | None = None,
+    speaker: dict[str, Any] | None = None,
+    rhs_strip_fields: list[str] | None = None,
+) -> dict[str, Any]:
+    pkt: dict[str, Any] = {
+        "workpack_id": pid,
+        "binding_sha256": protocol.digest(pid.encode("utf-8")),
+        "category": category,
+        "glossary": glossary or [],
+        "entries": entries,
+    }
+    if speaker is not None:
+        pkt["speaker_guidance"] = speaker
+    if rhs_strip_fields is not None:
+        pkt["rhs_newline_strip_fields"] = rhs_strip_fields
+    return pkt
+
+
+def _ord_entry(
+    eid: str,
+    jp: str,
+    *,
+    field_path: str = "description",
+    source_table: str = "unit_comments",
+    placeholders: list[str] | None = None,
+    tags: list[str] | None = None,
+    strip_rhs_newlines: bool = False,
+    context_only: list[dict[str, str]] | None = None,
+) -> dict[str, Any]:
+    e: dict[str, Any] = {
+        "entry_id": eid,
+        "jp": jp,
+        "field_path": field_path,
+        "source_table": source_table,
+        "placeholders": placeholders or [],
+        "tags": tags or [],
+    }
+    if strip_rhs_newlines:
+        e["strip_rhs_newlines"] = True
+    if context_only:
+        e["context_only"] = context_only
+    return e
+
+
+def _run_worker(worker: Path, *args: str, stdin_text: str | None = None) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(worker), *args],
+        cwd=str(worker.parent),
+        input=stdin_text,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+
+
+def _fake_skill_group(gid: str, uid: int, jp_popup: str, *, shared_with: list[int] | None = None) -> dict[str, Any]:
+    owners = [uid, *(shared_with or [])]
+    return {
+        "group_id": gid,
+        "status": "PENDING",
+        "removed": False,
+        "primary_unit_id": uid,
+        "owner_units": owners,
+        "unit_names": {str(u): f"Unit_{u}" for u in owners},
+        "skill_ids": [uid * 10 + 1],
+        "slot_name": "main_skill_1",
+        "jp_popup": jp_popup,
+        "skill_name_jp": "テストスキル",
+        "skill_desc_jp": "テスト説明。",
+        "cast_time": 1.0,
+        "placeholders": ["{1}"],
+        "capture_count": 1,
+        "actions": [{"slot": 1, "type": 1, "duration": 12, "jp": jp_popup}],
+        "group_content_sha256": protocol.digest(gid.encode("utf-8")),
+        "compile_patterns": [{"form": "base", "literals": ["敵単体に", "ダメージ"], "groups": [1]}],
+    }
+
+
+def test_agent_preset_and_safety_defaults() -> None:
+    cfg = load_config()
+    raw = json.loads((cfg.project_root / "config" / "default_config.json").read_text(encoding="utf-8"))
+    assert raw["ops"]["agent_preset"] == "standard"
+    assert raw["glossary_profile"] == "v4-safe-external-1"
+    assert raw["ops"]["pilot_verified_modes"] == []
+    assert raw["ops"]["agent_jobs_dir"] is None
+    assert raw["ops"]["github_preset"] == "standard"
+    assert raw["ops"]["zip_preset"] == "bulk-zip"
+    assert SKILL_PACK_DEFAULT_SIZE == 8
+    assert AGENT_SKILL_PACK_SIZE == 12
+
+
+def test_windowing_unit_isolation_hoisting_escaping_and_glossary_dedup(tmp_path: Path) -> None:
+    # Two packs of unit 100101 (should merge in one window), followed by unit 100201 (must NOT merge)
+    p1 = _ord_packet(
+        "character_Hiyori_100101_p01_g0001_aaaaaaaaaaaa",
+        [
+            _ord_entry("e" * 63 + "1", "春咲\nひより\u2028「おはよう」\\test", field_path="unit_name", context_only=[{"field_path": "comment", "jp": "元気がいっぱい"}]),
+            _ord_entry("e" * 63 + "2", "元気がいっぱい", field_path="comment", strip_rhs_newlines=True),
+        ],
+        category="Character",
+        glossary=[{"jp": "騎士くん", "en": "Kishi-kun", "avoid": ["Knight-kun"], "enforce": True}],
+    )
+    p2 = _ord_packet(
+        "homescreen_Hiyori_100101_p01_g0001_bbbbbbbbbbbb",
+        [
+            _ord_entry("e" * 63 + "3", "おはよう！"),
+            _ord_entry("e" * 63 + "4", "こんにちは！"),
+        ],
+        category="HomeScreen",
+        glossary=[
+            {"jp": "騎士くん", "en": "Kishi-kun", "avoid": ["Sir Knight"], "enforce": True},
+            {"jp": "ヒヨリ", "en": "Hiyori", "avoid": []},
+        ],
+    )
+    p3 = _ord_packet(
+        "homescreen_Yui_100201_p01_g0001_cccccccccccc",
+        [_ord_entry("e" * 63 + "5", "よろしくお願いします。")],
+        category="HomeScreen",
+    )
+    worker = _write_v2_job(tmp_path / "job", [p1, p2, p3])
+
+    proc = _run_worker(worker, "batch")
+    assert proc.returncode == 0, proc.stderr
+    assert "\u2028" not in proc.stdout
+    rows = [json.loads(line) for line in proc.stdout.splitlines()]
+    assert rows[0][0] == "batch"
+    assert rows[0][2] == "ordinary"
+    assert rows[0][3] == 5  # multi-unit cohesive packing: p1 (2) + p2 (2) + p3 (1) <= 4 speakers
+    token = rows[0][1]
+    assert len(token) == 8
+
+    # Glossary deduplicated and avoids merged
+    g_rows = [r for r in rows if r[0] == "glossary"]
+    assert len(g_rows) == 1
+    terms = {t[0]: t for t in g_rows[0][1:]}
+    assert set(terms["騎士くん"][2]) == {"Knight-kun", "Sir Knight"}
+    assert "ヒヨリ" in terms
+
+    # Intra-window context_only suppressed for e1 because e2 is in the same window
+    item1 = next(r for r in rows if isinstance(r[0], int) and r[0] == 1)
+    assert len(item1) == 2 or "ctx" not in item1[2]
+
+    # Section-level field/table hoisting on p2 (no per-entry metadata dicts)
+    item3 = next(r for r in rows if isinstance(r[0], int) and r[0] == 3)
+    item4 = next(r for r in rows if isinstance(r[0], int) and r[0] == 4)
+    assert len(item3) == 2 and len(item4) == 2
+    sec2 = [r for r in rows if r[0] == "section"][1]
+    assert sec2[1] == "homescreen_Hiyori_100101_p01"
+    assert sec2[2]["field"] == "description"
+
+    # Reject non-canonical slot key, overlap, missing slot, stale token, duplicate JSON keys (all zero-write)
+    bad_payloads = [
+        '{"batch":"00000000","t":{"1":"a","2":"b","3":"c","4":"d","5":"e"}}',
+        f'{{"batch":"{token}","t":{{"01":"a","2":"b","3":"c","4":"d","5":"e"}}}}',
+        f'{{"batch":"{token}","t":{{"1":"a","2":"b","3":"c","5":"e"}},"hold":{{"3":"dup","4":"x"}}}}',
+        f'{{"batch":"{token}","t":{{"1":"a","2":"b","3":"c"}}}}',
+        f'{{"batch":"{token}","t":{{"1":"a","1":"dup","2":"b","3":"c","4":"d","5":"e"}}}}',
+    ]
+    for idx, body in enumerate(bad_payloads):
+        f = tmp_path / "job" / f"_bad_{idx}.json"
+        f.write_text(body, encoding="utf-8")
+        r = _run_worker(worker, "step", str(f))
+        assert r.returncode == 5, f"Case {idx} should fail: {r.stdout}"
+        f.unlink()
+    assert not (tmp_path / "job" / "results").exists()
+
+    # Valid step commits window 1 (all 5 entries packed cohesively) -> Needs clarification
+    good1 = tmp_path / "job" / "_out.json"
+    good1.write_text(
+        json.dumps({
+            "batch": token,
+            "t": {
+                "1": "Harusaki\nHiyori \"Morning\" \\test",
+                "2": "Full of energy",
+                "3": "Good morning!",
+                "5": "Nice to meet you.",
+            },
+            "hold": {"4": "Check tone"},
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    res1 = _run_worker(worker, "step", "_out.json")
+    assert res1.returncode == 0, res1.stderr
+    lines1 = [json.loads(line) for line in res1.stdout.splitlines()]
+    assert lines1[0] == ["ok", {"confirmed": 5, "held": 1, "already_saved": 0}]
+    assert lines1[1][0] == "status" and lines1[1][1] == "Needs clarification"
+
+    # Idempotent replay of FINAL batch succeeds without rewriting; conflicting replay fails
+    good1.write_text(
+        json.dumps({
+            "batch": token,
+            "t": {"1": "Harusaki\nHiyori \"Morning\" \\test", "2": "Full of energy",
+                  "3": "Good morning!", "5": "Nice to meet you."},
+            "hold": {"4": "Check tone"},
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    replay1 = _run_worker(worker, "step", "_out.json")
+    assert replay1.returncode == 0, replay1.stderr
+    assert json.loads(replay1.stdout.splitlines()[0]) == ["ok", {"confirmed": 5, "held": 1, "already_saved": 5}]
+
+    conflict1 = tmp_path / "job" / "_conflict.json"
+    conflict1.write_text(
+        json.dumps({
+            "batch": token,
+            "t": {"1": "DIFFERENT", "2": "Full of energy", "3": "Good morning!", "5": "Nice to meet you."},
+            "hold": {"4": "Check tone"},
+        }),
+        encoding="utf-8",
+    )
+    assert _run_worker(worker, "step", str(conflict1)).returncode == 5
+    conflict1.unlink()
+
+    # Reopen hold (delete one checkpoint file) -> cache invalidates and reopened entry re-enters batch
+    held_name = protocol.checkpoint_name_for(p2["workpack_id"], "e" * 63 + "4")
+    (tmp_path / "job" / "results" / held_name).unlink()
+    after_reopen = _run_worker(worker, "batch", "--json")
+    assert after_reopen.returncode == 0, after_reopen.stderr
+    ao = json.loads(after_reopen.stdout)
+    assert ao["status"] == "Pending" and ao["count"] == 1 and ao["held"] == 0
+
+
+def test_speaker_isolation_and_window_collapse_guard(tmp_path: Path) -> None:
+    # Different speaker_guidance must split windows
+    p1 = _ord_packet(
+        "guildhouse_Hiyori_100101_p01_g0001_111111111111",
+        [
+            _ord_entry("a" * 63 + "1", "今日はいい天気だね！"),
+            _ord_entry("a" * 63 + "2", "みんなで遊びに行こうよ！"),
+            _ord_entry("a" * 63 + "3", "おいしいご飯を食べよう！"),
+        ],
+        speaker={"name": "Hiyori", "calls_yuuki": "Kishi-kun"},
+    )
+    p2 = _ord_packet(
+        "guildhouse_Hiyori_100101_p02_g0001_222222222222",
+        [_ord_entry("a" * 63 + "4", "別のスピーカーです。")],
+        speaker={"name": "Alt", "calls_yuuki": "You"},
+    )
+    worker = _write_v2_job(tmp_path / "job", [p1, p2])
+    out = json.loads(_run_worker(worker, "batch", "--json").stdout)
+    assert out["count"] == 4  # multi-unit cohesive packing: p1 (3) + p2 (1) <= 4 speakers
+
+    bad = tmp_path / "job" / "_out.json"
+    bad.write_text(
+        json.dumps({"batch": out["batch"], "t": {"1": "Exact same line.", "2": "Exact same line.", "3": "Exact same line.", "4": "Another line."}}),
+        encoding="utf-8",
+    )
+    proc = _run_worker(worker, "step", "_out.json")
+    assert proc.returncode == 5
+    assert "Suspected duplicate collapse" in proc.stderr
+
+
+@pytest.mark.parametrize("voiced_first", [True, False])
+def test_comment_voice_marker_is_scoped_across_mixed_pack_order(tmp_path: Path, voiced_first: bool) -> None:
+    voice = {"name": "Maho", "calls_yuuki": "Ouji-han", "tone": "Kansai-ben",
+             "tl_guidance": "Keep Kansai dialect."}
+    voiced = _ord_packet("voiced", [_ord_entry("v" * 64, "ほんまやで")])
+    voiced["speakers"] = {"1009": voice}
+    voiced["entries"][0]["spk"] = "1009"
+    voiced["entries"][0]["voice"] = True
+    neutral = _ord_packet("neutral", [_ord_entry("n" * 64, "スキル説明")], category="Skills")
+    packets = [voiced, neutral] if voiced_first else [neutral, voiced]
+    worker = _write_v2_job(tmp_path / str(voiced_first), packets)
+    result = _run_worker(worker, "batch")
+    assert result.returncode == 0, result.stderr
+    rows = [json.loads(line) for line in result.stdout.splitlines()]
+    speakers_rows = [row[1] for row in rows if row[0] == "speakers"]
+    assert speakers_rows == [{"1009": voice}]
+    sections = [row for row in rows if row[0] == "section"]
+    assert sum(row[2].get("spk") == "1009" for row in sections) == 1
+    assert len(result.stdout.encode("utf-8")) <= 12_000
+
+
+def test_comment_voice_long_guidance_respects_window_byte_boundary(tmp_path: Path) -> None:
+    guidance = {"name": "Maho", "calls_yuuki": "Ouji-han", "tone": "Kansai-ben",
+                "tl_guidance": "x" * 8000}
+    packet = _ord_packet("long_voice", [_ord_entry("l" * 64, "ほんまやで")])
+    packet["speakers"] = {"1009": guidance}
+    packet["entries"][0]["spk"] = "1009"
+    packet["entries"][0]["voice"] = True
+    worker = _write_v2_job(tmp_path / "job", [packet])
+    result = _run_worker(worker, "batch")
+    assert result.returncode == 0, result.stderr
+    assert len(result.stdout.encode("utf-8")) <= 12_000
+    assert json.loads(next(line for line in result.stdout.splitlines()
+                           if json.loads(line)[0] == "speakers"))[1] == {"1009": guidance}
+
+
+def test_worker_step_rejects_error_glossary_avoid(tmp_path: Path) -> None:
+    glossary = [{"jp": "騎士くん", "en": "Kishi-kun", "avoid": ["Knight-kun"], "enforce": "error"}]
+    packet = _ord_packet("glossary", [_ord_entry("e" * 64, "騎士くん")], glossary=glossary)
+    worker = _write_v2_job(tmp_path / "job", [packet])
+    batch = json.loads(_run_worker(worker, "batch", "--json").stdout)
+    response = tmp_path / "job" / "answer.json"
+    response.write_text(json.dumps({"batch": batch["batch"], "t": {"1": "Knight-kun"}}), encoding="utf-8")
+    failed = _run_worker(worker, "step", "answer.json")
+    assert failed.returncode == 5
+    assert "Avoid term 'Knight-kun' used" in failed.stderr
+
+
+def test_sliced_window_filters_glossary_from_excluded_entries(tmp_path: Path) -> None:
+    entries = [_ord_entry(f"e{i:063d}", f"JP term{i}") for i in range(protocol.WINDOW_ORD_MAX_ENTRIES + 1)]
+    glossary = [
+        {"jp": "term0", "en": "First"},
+        {"jp": f"term{protocol.WINDOW_ORD_MAX_ENTRIES}", "en": "Tail"},
+    ]
+    packet = _ord_packet("sliced", entries, glossary=glossary)
+    worker = _write_v2_job(tmp_path / "job", [packet])
+    run = _run_worker(worker, "batch")
+    assert run.returncode == 0, run.stderr
+    glossary_rows = [json.loads(line) for line in run.stdout.splitlines() if json.loads(line)[0] == "glossary"]
+    serialized = json.dumps(glossary_rows)
+    assert "First" in serialized
+    assert "Tail" not in serialized
+
+
+def test_mid_batch_crash_recovers_and_rejects_conflict(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    entries = [_ord_entry(f"e{i:063d}", f"JP line {i}") for i in range(3)]
+    worker = _write_v2_job(tmp_path / "job", [_ord_packet("crash", entries)])
+    batch = json.loads(_run_worker(worker, "batch", "--json").stdout)
+    payload = {"batch": batch["batch"], "t": {"1": "Line one", "2": "Line two", "3": "Line three"}}
+    (worker.parent / "answer.json").write_text(json.dumps(payload), encoding="utf-8")
+    original_atomic = protocol.atomic
+    checkpoint_writes = [0]
+
+    def crash_after_middle(path: Path, data: bytes) -> None:
+        original_atomic(path, data)
+        if path.parent.name == "results":
+            checkpoint_writes[0] += 1
+            if checkpoint_writes[0] == 2:
+                raise RuntimeError("injected crash")
+
+    monkeypatch.setattr(protocol, "atomic", crash_after_middle)
+    args = type("Args", (), {"command": "step", "file_pos": worker.parent / "answer.json", "file": None})()
+    with pytest.raises(RuntimeError, match="injected crash"):
+        protocol.agent(worker.parent, args)
+    monkeypatch.setattr(protocol, "atomic", original_atomic)
+    resumed = protocol.agent(worker.parent, args)
+    assert resumed["ok"] == {"confirmed": 3, "held": 0, "already_saved": 2}
+    payload["t"]["2"] = "Different"
+    (worker.parent / "answer.json").write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(ValueError, match="Conflicting saved result for already-committed batch"):
+        protocol.agent(worker.parent, args)
+
+

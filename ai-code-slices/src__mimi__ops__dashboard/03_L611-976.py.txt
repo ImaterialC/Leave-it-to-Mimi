@@ -1,0 +1,366 @@
+def _scope_label(packs):
+    ptypes = sorted({packet_type(pack) for pack in packs})
+    if ptypes == ["skill_effects"]:
+        return "Skill Effects", ptypes
+    if "skill_effects" in ptypes:
+        return "Unified: Ordinary Text + Skill Effects", ptypes
+    return "Ordinary Text", ptypes
+
+
+def _static_health(pack_count, received_count, observed, hold_list, *, stale=False):
+    issues = []
+    if stale:
+        issues.append("Observation unavailable or stale; run auto-status or Collect.")
+    if hold_list:
+        issues.append(f"{len(hold_list)} held item(s) require clarification.")
+    if received_count == pack_count and pack_count > 0:
+        return "collected", issues
+    if observed.get("busy") or observed.get("running"):
+        return "running", issues
+    if observed.get("missing_folder"):
+        issues.append("Agent job folder is missing on disk.")
+        return "error", issues
+    if hold_list or stale:
+        return "attention", issues
+    return "healthy", issues
+
+
+def _collected_via_label(packs, receipts):
+    lanes = sorted(
+        {str(receipts[p["workpack_id"]].get("mode") or "") for p in packs if p["workpack_id"] in receipts}
+    )
+    lanes = [ln for ln in lanes if ln]
+    return ", ".join(lanes)
+
+
+def _json_script_payload(obj):
+    return encode(obj).decode("utf-8").replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+
+
+def build_view(
+    cfg,
+    directory,
+    manifest,
+    state,
+    progress,
+    receipts,
+    review,
+    *,
+    stale=False,
+    health_report=None,
+):
+    run, mode = manifest["run_id"], manifest["mode"]
+    is_hybrid = mode == "hybrid"
+    pub_lanes = list(state.get("published_lanes") or manifest.get("lanes") or (mode,))
+    has_agent = mode == "agent" or (is_hybrid and "agent" in pub_lanes)
+    has_zip = mode == "zip" or (is_hybrid and "zip" in pub_lanes)
+    has_github = (mode == "github" or (is_hybrid and "github" in pub_lanes)) and bool(
+        state.get("publication_sha")
+    )
+    jobs_root = agent_jobs_run_dir(cfg, directory, manifest) if has_agent else None
+    total_batches = len(manifest.get("batches") or ()) if is_hybrid else len(manifest["workers"])
+    can_prompt = bool(state.get("published")) and state["status"] != "CLOSED" and not stale
+    inbox_dir = root(cfg) / "inbox"
+
+    hr_workers = (health_report or {}).get("workers") or {}
+    hr_batches = (health_report or {}).get("batches") or {}
+    checked_at = (health_report or {}).get("checked_at") or timestamp()
+    effective_review = (health_report or {}).get("review") or review
+
+    global_issues = []
+    if health_report:
+        global_issues.extend(health_report.get("global_issues") or ())
+        for msg in (health_report.get("inbox") or {}).get("broken_archives") or ():
+            global_issues.append(f"Inbox ZIP error: {msg}")
+        for msg in (health_report.get("inbox") or {}).get("diagnostics") or ():
+            global_issues.append(f"Inbox: {msg}")
+        if health_report.get("github_error"):
+            global_issues.append(f"GitHub check unavailable: {health_report['github_error']}")
+
+    view = {
+        "run": run,
+        "mode": mode,
+        "profile": manifest["profile"],
+        "state": state["status"],
+        "lanes": pub_lanes if is_hybrid else [mode],
+        "checked": checked_at,
+        "elapsedMs": (health_report or {}).get("elapsed_ms"),
+        "received": len(receipts),
+        "review": effective_review,
+        "workers": [],
+        "batches": [],
+        "total": sum(len(worker["packs"]) for worker in manifest["workers"]),
+        "board": manifest["board"]["repo_id"] if manifest["board"] else None,
+        "stale": stale,
+        "globalIssues": global_issues,
+    }
+
+    health_counts = {"healthy": 0, "running": 0, "attention": 0, "error": 0, "collected": 0}
+
+    for worker in manifest["workers"]:
+        wid, packs = worker["worker_id"], worker["packs"]
+        observed = progress.get(wid, {})
+        hr_w = hr_workers.get(wid)
+        held = observed.get("held", {})
+        hold_list = (
+            list(hr_w.get("held") or ())
+            if hr_w is not None
+            else [f"{pid}/{eid}" for pid, entries in held.items() for eid in entries]
+        )
+        scope_label, ptypes = _scope_label(packs)
+        received_n = sum(pack["workpack_id"] in receipts for pack in packs)
+        if hr_w is not None:
+            health = hr_w["health"]
+            issues = list(hr_w.get("issues") or ())
+            overlap = bool(hr_w.get("overlap"))
+            active_in_agent = bool(hr_w.get("active_in_agent"))
+            status_text = hr_w["status"]
+            pr_num = hr_w.get("pr")
+        else:
+            health, issues = _static_health(len(packs), received_n, observed, hold_list, stale=stale)
+            overlap = False
+            active_in_agent = bool(observed.get("active_in_agent"))
+            status_text = observed.get("delivery", state["status"])
+            pr_num = observed.get("pr")
+        if not is_hybrid:
+            health_counts[health] += 1
+        via = _collected_via_label(packs, receipts)
+        info = {
+            "id": wid,
+            "scopeLabel": scope_label,
+            "packs": [{"id": pack["workpack_id"], "category": pack["category"]} for pack in packs],
+            "entries": sum(len(pack["entry_ids"]) for pack in packs),
+            "jp": sum(pack["jp_chars"] for pack in packs),
+            "bytes": sum(pack["bytes"] for pack in packs),
+            "targets": sum(len(pack["target_ids"]) for pack in packs),
+            "received": received_n,
+            "held": hold_list,
+            "status": status_text,
+            "pr": pr_num,
+            "health": health,
+            "issues": issues,
+            "overlap": overlap,
+            "githubEnabled": has_github,
+        }
+        if hr_w is None:
+            if received_n == len(packs) and packs:
+                info["status"] = f"Collected (via {via})" if via else "Collected"
+            elif mode == "agent" and "saved" in observed:
+                info["status"] = (
+                    f"{observed['saved']}/{info['entries']} saved · {len(hold_list)} held · "
+                    f"{observed['pending']} unprocessed · {observed['complete_packs']}/{len(packs)} packs complete"
+                )
+                if not observed["pending"]:
+                    info["status"] += " · Needs clarification" if hold_list else " · Ready for collection"
+            elif is_hybrid:
+                parts = []
+                if "saved" in observed:
+                    parts.append(
+                        f"Agent: {observed['saved']}/{info['entries']} saved · "
+                        f"{len(hold_list)} held · {observed['pending']} pending"
+                    )
+                if observed.get("zip_delivery"):
+                    parts.append(f"ZIP: {observed['zip_delivery']}")
+                if observed.get("github_delivery"):
+                    parts.append(f"GitHub: {observed['github_delivery']}")
+                info["status"] = " · ".join(parts) if parts else state["status"]
+        if is_hybrid:
+            info["batchId"] = worker.get("batch_id")
+            info["segmentIndex"] = worker.get("segment_index")
+            info["segmentTotal"] = worker.get("segment_total")
+            info["activeInAgent"] = active_in_agent
+
+        if can_prompt:
+            if is_hybrid:
+                bid = worker.get("batch_id")
+                has_skills = "skill_effects" in ptypes
+                rules_name = "WORKER_RULES.md"
+                if has_agent and bid:
+                    info["agentPrompt"] = agent_job.prompt(
+                        run, bid, job_dir=jobs_root / bid, pack_types=ptypes,
+                        project_root=cfg.project_root, total_workers=total_batches,
+                        hybrid_mode=True, segment_id=wid,
+                    )
+                zip_name = (state.get("artifacts") or {}).get(wid) if has_zip else None
+                if has_zip and zip_name:
+                    info["zipPath"] = str(directory / "out" / zip_name)
+                    info["returnLabel"] = f"Expected return {run}_{wid}_responses.zip in {inbox_dir}"
+                    info["zipPrompt"] = zip_bundle.prompt(
+                        run, wid, zip_name, inbox_dir,
+                        rules_name=rules_name,
+                        has_github_lane=has_github,
+                        publication_sha=state.get("publication_sha"),
+                        pack_count=len(packs),
+                        has_skills=has_skills,
+                    )
+                if has_github:
+                    info["githubPrompt"] = github.prompt(
+                        run, wid, state["publication_sha"], len(packs),
+                        has_skills=has_skills, zip_name=zip_name,
+                    )
+                elif "github" in (manifest.get("lanes") or ()):
+                    info["githubDisabledLabel"] = "GitHub (Board not enrolled)"
+                else:
+                    info["githubDisabledLabel"] = "GitHub (Lane disabled)"
+            elif mode == "agent":
+                job_dir = jobs_root / wid
+                if observed.get("pending", 1):
+                    info["prompt"] = agent_job.prompt(
+                        run, wid, job_dir=job_dir, pack_types=ptypes,
+                        project_root=cfg.project_root, total_workers=len(manifest["workers"]),
+                    )
+                info.update(path=str(job_dir), pathLabel="Copy job path")
+            elif mode == "zip":
+                zip_name = state["artifacts"][wid]
+                path = directory / "out" / zip_name
+                returned = f"{run}_{wid}_responses.zip"
+                info.update(
+                    path=str(path), pathLabel="Copy ZIP path",
+                    returnLabel=f"Expected return {returned} in {inbox_dir}",
+                    prompt=zip_bundle.prompt(
+                        run, wid, zip_name, inbox_dir,
+                        rules_name="README_WORKER.md",
+                        pack_count=len(packs),
+                        has_skills=("skill_effects" in ptypes),
+                    ),
+                )
+            else:
+                info["prompt"] = github.prompt(
+                    run, wid, state["publication_sha"], len(packs),
+                    has_skills=("skill_effects" in ptypes),
+                )
+        view["workers"].append(info)
+
+    if is_hybrid:
+        for batch in manifest.get("batches") or ():
+            bid = batch["batch_id"]
+            b_packs = batch["packs"]
+            wids = list(batch["worker_ids"])
+            b_obs = progress.get(bid, {})
+            hr_b = hr_batches.get(bid)
+            b_held = b_obs.get("held", {})
+            b_hold_list = [f"{pid}/{eid}" for pid, entries in b_held.items() for eid in entries]
+            b_scope, b_ptypes = _scope_label(b_packs)
+            b_rec = sum(p["workpack_id"] in receipts for p in b_packs)
+            b_entries = sum(len(p["entry_ids"]) for p in b_packs)
+            if hr_b is not None:
+                b_health = hr_b["health"]
+                b_issues = list(hr_b.get("issues") or ())
+                b_overlap = bool(hr_b.get("overlap"))
+                b_status = hr_b["status"]
+            else:
+                b_health, b_issues = _static_health(len(b_packs), b_rec, b_obs, b_hold_list, stale=stale)
+                b_overlap = False
+                b_status = (
+                    "Collected" if (b_rec == len(b_packs) and b_packs) else
+                    (
+                        f"{b_obs['saved']}/{b_entries} saved · {len(b_hold_list)} held · "
+                        f"{b_obs['pending']} pending · {b_rec}/{len(b_packs)} packs collected"
+                        if "saved" in b_obs
+                        else f"{b_rec}/{len(b_packs)} packs collected"
+                    )
+                )
+            health_counts[b_health] += 1
+            b_info = {
+                "id": bid,
+                "workerIds": wids,
+                "scopeLabel": b_scope,
+                "packCount": len(b_packs),
+                "entries": b_entries,
+                "jp": sum(p["jp_chars"] for p in b_packs),
+                "bytes": sum(p["bytes"] for p in b_packs),
+                "received": b_rec,
+                "health": b_health,
+                "overlap": b_overlap,
+                "issues": b_issues,
+                "status": b_status,
+            }
+            if can_prompt and has_agent and b_rec < len(b_packs):
+                job_dir = jobs_root / bid
+                b_info["path"] = str(job_dir)
+                b_info["prompt"] = agent_job.prompt(
+                    run, bid, job_dir=job_dir, pack_types=b_ptypes,
+                    project_root=cfg.project_root, total_workers=total_batches,
+                    hybrid_mode=True,
+                )
+            view["batches"].append(b_info)
+
+    view["healthSummary"] = (health_report or {}).get("summary") or health_counts
+    return view
+
+
+_TEMPLATE_SENTINEL_RE = re.compile(r"SNAPSHOT|LIVE_CONFIG")
+
+
+def render_html(view, *, live_config=None):
+    """Serialize a dashboard view dict to standalone UTF-8 HTML bytes (zero disk writes)."""
+    live_obj = live_config if isinstance(live_config, dict) else {"live": False}
+    replacements = {
+        "SNAPSHOT": _json_script_payload(view),
+        "LIVE_CONFIG": _json_script_payload(live_obj),
+    }
+    return _TEMPLATE_SENTINEL_RE.sub(lambda m: replacements[m.group(0)], HTML).encode("utf-8")
+
+
+def _minimal_view(report):
+    return {
+        "run": report.get("run_id"),
+        "mode": report.get("mode") or "idle",
+        "profile": report.get("profile") or "",
+        "state": report.get("status") or "IDLE",
+        "lanes": list(report.get("lanes") or ()),
+        "checked": report.get("checked_at") or timestamp(),
+        "elapsedMs": report.get("elapsed_ms"),
+        "received": (report.get("packs") or {}).get("received", 0),
+        "total": (report.get("packs") or {}).get("total", 0),
+        "review": report.get("review") or {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0},
+        "workers": [],
+        "batches": [],
+        "board": None,
+        "stale": False,
+        "globalIssues": list(report.get("global_issues") or ()),
+        "healthSummary": report.get("summary") or {
+            "healthy": 0, "running": 0, "attention": 0, "error": 0, "collected": 0,
+        },
+    }
+
+
+def render_live_html(cfg, *, live_config=None):
+    """Render live dashboard HTML strictly in memory (zero disk writes)."""
+    from . import health
+
+    report, ctx = health.inspect_dispatch_health_with_context(cfg, check_github=False)
+    if not report.get("run_id") or ctx is None:
+        return render_html(_minimal_view(report), live_config=live_config)
+
+    view = build_view(
+        cfg,
+        ctx["directory"],
+        ctx["run"],
+        ctx["state"],
+        {},
+        ctx["receipts"],
+        report.get("review") or {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0},
+        stale=False,
+        health_report=report,
+    )
+    return render_html(view, live_config=live_config)
+
+
+def render(cfg, directory, manifest, state, progress, receipts, review, *, stale=False, health_report=None):
+    view = build_view(
+        cfg,
+        directory,
+        manifest,
+        state,
+        progress,
+        receipts,
+        review,
+        stale=stale,
+        health_report=health_report,
+    )
+    raw = render_html(view, live_config={"live": False})
+    atomic(directory / "worker_dashboard.html", raw)
+    path = root(cfg) / "worker_dashboard.html"
+    atomic(path, raw)
+    return path

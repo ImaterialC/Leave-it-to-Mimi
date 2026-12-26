@@ -1,0 +1,482 @@
+"""Archive-first opt-in duplicate retirement and hash-verified LIFO undo engine."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from collections import defaultdict
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.workpack.binding import parse_json_unique_object
+
+from .codec import parse_mimi_header, parse_xuat_line, split_xuat_lines_with_eol
+from .indexer import should_skip_text_file
+from .lookup_forms import compute_four_forms
+from .ownership import MANAGED_ROOT
+
+
+class InterruptedApplyError(RuntimeError):
+    """Raised when an unrecovered IN_PROGRESS, uncommitted COMMITTED, or CORRUPT manifest exists."""
+
+    def __init__(self, pending_runs: list[dict[str, Any]], message: str | None = None) -> None:
+        self.pending_runs = pending_runs
+        first = pending_runs[0] if pending_runs else {}
+        default_msg = (
+            f"Pending interrupted/corrupt apply manifest(s) detected ({len(pending_runs)}): "
+            f"latest={first.get('run_id', '?')} state={first.get('state', '?')}. "
+            "Run 'mimi undo --list' to inspect or 'mimi undo --recover' to roll back before proceeding."
+        )
+        super().__init__(message or default_msg)
+
+
+@dataclass(slots=True)
+class PlannedRetirementItem:
+    rel_path: str
+    pre_bytes: bytes
+    pre_sha256: str
+    new_bytes: bytes
+    post_sha256: str
+    has_bom: bool
+    is_empty: bool
+    candidates: list[DuplicateCandidate]
+
+
+@dataclass(slots=True)
+class PlannedRetirement:
+    retire_mode: str
+    items: list[PlannedRetirementItem] = field(default_factory=list)
+    conflicting_skipped: int = 0
+    skipped_restored: int = 0
+    warnings: list[str] = field(default_factory=list)
+
+    @property
+    def has_mutations(self) -> bool:
+        return bool(self.items)
+
+
+@dataclass(slots=True)
+class DuplicateCandidate:
+    rel_path: str
+    line_no: int
+    raw_line: str
+    raw_line_sha256: str
+    decoded_key: str
+    form_collapsed_sha: str
+    en_value: str
+    superseded_by_rel_path: str
+    managed_en_value: str = ""
+    is_identical: bool = True
+
+
+@dataclass(slots=True)
+class ArchiveSummary:
+    run_id: str
+    archive_path: str
+    retire_mode: str
+    files_modified: int
+    lines_archived: int
+    identical_archived: int
+    conflicting_archived: int
+    conflicting_skipped: int
+    empty_files_archived: int
+    skipped_restored: int
+    warnings: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "run_id": self.run_id,
+            "archive_path": self.archive_path,
+            "retire_mode": self.retire_mode,
+            "files_modified": self.files_modified,
+            "lines_archived": self.lines_archived,
+            "identical_archived": self.identical_archived,
+            "conflicting_archived": self.conflicting_archived,
+            "conflicting_skipped": self.conflicting_skipped,
+            "empty_files_archived": self.empty_files_archived,
+            "skipped_restored": self.skipped_restored,
+            "warnings": self.warnings,
+        }
+
+
+def assert_archive_outside_tl_root(archive_root: Path, tl_root: Path) -> None:
+    """Hard safety guard: archive_dir MUST resolve strictly outside priconne_tl_root."""
+    arch_res = archive_root.resolve()
+    tl_res = tl_root.resolve()
+    if arch_res == tl_res or tl_res in arch_res.parents:
+        raise ValueError(
+            f"Unsafe archive_dir {arch_res}: archives must be stored strictly outside "
+            f"priconne_tl_root ({tl_res})."
+        )
+
+
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _atomic_write_bytes(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.mimi.tmp")
+    try:
+        tmp.write_bytes(data)
+        os.replace(tmp, path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
+def _atomic_write_json(path: Path, payload: Mapping[str, Any]) -> None:
+    _atomic_write_bytes(path, json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8"))
+
+
+_BACKUP_SUBDIRS = ("prev_managed", "removed_managed", "originals", "empty_files")
+
+
+def scan_pending_apply_manifests(
+    *,
+    archive_dir: Path,
+    store: WorkspaceStore | None = None,
+    tl_root: Path | None = None,
+    tl_text_dir: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Scan archive_dir for unrecovered IN_PROGRESS, uncommitted COMMITTED, or CORRUPT manifests."""
+    if not archive_dir.is_dir():
+        return []
+
+    pending: list[dict[str, Any]] = []
+    children = sorted((p for p in archive_dir.iterdir() if p.is_dir()), key=lambda p: p.name, reverse=True)
+    for child in children:
+        mp = child / "manifest.json"
+        if mp.is_file():
+            try:
+                data = parse_json_unique_object(mp.read_text(encoding="utf-8"), context=str(mp))
+            except (OSError, UnicodeDecodeError, ValueError) as exc:
+                pending.append(
+                    {
+                        "run_id": child.name,
+                        "state": "CORRUPT",
+                        "manifest_path": str(mp),
+                        "run_dir": str(child),
+                        "error": (
+                            f"Unreadable/corrupt manifest.json: {exc}. "
+                            f"Inspect {child} manually before removing."
+                        ),
+                    }
+                )
+                continue
+            if not isinstance(data, dict) or type(data.get("state")) is not str or not data["state"].strip():
+                pending.append(
+                    {
+                        "run_id": child.name,
+                        "state": "CORRUPT",
+                        "manifest_path": str(mp),
+                        "run_dir": str(child),
+                        "error": (
+                            f"Manifest missing valid string 'state' field. "
+                            f"Inspect {child} manually before removing."
+                        ),
+                    }
+                )
+                continue
+
+            state = str(data["state"])
+            if state in ("ROLLED_BACK", "UNDONE"):
+                continue
+            if state == "COMMITTED":
+                if store is None:
+                    continue
+                exists = store.conn.execute(
+                    "SELECT 1 FROM archive_runs WHERE run_id = ?", (str(data.get("run_id") or child.name),)
+                ).fetchone()
+                if exists is not None:
+                    continue
+                reason = "COMMITTED manifest missing archive_runs DB row (crashed before SQLite commit)"
+            elif state == "IN_PROGRESS":
+                reason = "IN_PROGRESS manifest left by interrupted apply"
+            elif state == "UNDO_IN_PROGRESS":
+                reason = "UNDO_IN_PROGRESS manifest left by interrupted full undo"
+            else:
+                pending.append(
+                    {
+                        "run_id": str(data.get("run_id") or child.name),
+                        "state": "CORRUPT",
+                        "manifest_path": str(mp),
+                        "run_dir": str(child),
+                        "error": f"Unknown manifest state {state!r}. Inspect {child} manually.",
+                    }
+                )
+                continue
+
+            # Filter non-corrupt pending entries to matching tl_root / tl_text_dir when requested
+            rec_root = data.get("tl_root")
+            rec_text = data.get("tl_text_dir")
+            if tl_root is not None and rec_root:
+                if Path(str(rec_root)).resolve() != tl_root.resolve():
+                    continue
+            if tl_text_dir is not None:
+                tl_text_res = tl_text_dir.resolve()
+                if rec_text:
+                    if Path(str(rec_text)).resolve() != tl_text_res:
+                        continue
+                elif rec_root:
+                    if not tl_text_res.is_relative_to(Path(str(rec_root)).resolve()):
+                        continue
+
+            pending.append(
+                {
+                    "run_id": str(data.get("run_id") or child.name),
+                    "state": state,
+                    "manifest_path": str(mp),
+                    "run_dir": str(child),
+                    "tl_root": str(rec_root or ""),
+                    "tl_text_dir": str(rec_text or ""),
+                    "created_at": str(data.get("created_at") or ""),
+                    "reason": reason,
+                }
+            )
+        elif any((child / sub).is_dir() for sub in _BACKUP_SUBDIRS):
+            pending.append(
+                {
+                    "run_id": child.name,
+                    "state": "CORRUPT",
+                    "manifest_path": str(mp),
+                    "run_dir": str(child),
+                    "error": (
+                        f"Missing manifest.json in archive directory {child} containing backup subdirs. "
+                        "If interrupted before manifest flush, tl_text_dir was not mutated; verify before removing."
+                    ),
+                }
+            )
+
+    return pending
+
+
+def _collect_managed_key_map(tl_text_dir: Path) -> dict[str, tuple[str, str]]:
+    """Return {trimmed_collapsed_sha: (managed_rel_path, en_value)} for all managed files."""
+    managed_keys: dict[str, tuple[str, str]] = {}
+    for root, dirs, files in os.walk(tl_text_dir):
+        dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+        for fname in sorted(files):
+            full = Path(root) / fname
+            rel = full.relative_to(tl_text_dir).as_posix()
+            if should_skip_text_file(rel):
+                continue
+            text = full.read_bytes().decode("utf-8-sig", errors="replace")
+            lines = split_xuat_lines_with_eol(text)
+            is_managed = rel.startswith(f"{MANAGED_ROOT}/") or (
+                bool(lines) and parse_mimi_header(lines[0][0]) is not None
+            )
+            if not is_managed:
+                continue
+            for idx, (line_str, _) in enumerate(lines, start=1):
+                parsed = parse_xuat_line(line_str, idx)
+                if parsed.kind == "entry":
+                    forms = compute_four_forms(parsed.decoded_key)
+                    managed_keys.setdefault(
+                        forms.trimmed_collapsed_sha, (rel, parsed.decoded_value)
+                    )
+    return managed_keys
+
+
+def find_duplicate_lines(
+    *,
+    store: WorkspaceStore,
+    tl_text_dir: Path,
+    managed_keys: dict[str, tuple[str, str]] | None = None,
+    rearchive_restored: bool = False,
+    skipped_invalid: list[str] | None = None,
+) -> tuple[list[DuplicateCandidate], int]:
+    """Scan all unmanaged .txt files under tl_text_dir for lines superseded by 0_MasterDB/.
+
+    Only skips lines selectively opted-out via status='RESTORED' (never skips 'UNDONE').
+    Classifies each duplicate as identical vs conflicting against the managed EN value.
+    """
+    key_map = managed_keys if managed_keys is not None else _collect_managed_key_map(tl_text_dir)
+    if not key_map:
+        return [], 0
+
+    restored_set: set[tuple[str, str]] = set()
+    if not rearchive_restored:
+        for r in store.conn.execute(
+            "SELECT original_rel_path, form_collapsed_sha FROM archived_lines WHERE status = 'RESTORED'"
+        ).fetchall():
+            restored_set.add((str(r["original_rel_path"]), str(r["form_collapsed_sha"])))
+
+    candidates: list[DuplicateCandidate] = []
+    skipped_restored = 0
+
+    for root, dirs, files in os.walk(tl_text_dir):
+        dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+        for fname in sorted(files):
+            full = Path(root) / fname
+            rel = full.relative_to(tl_text_dir).as_posix()
+            if should_skip_text_file(rel):
+                continue
+            if rel.startswith(f"{MANAGED_ROOT}/"):
+                continue
+            raw_bytes = full.read_bytes()
+            # Never select a file that cannot be decoded losslessly as UTF-8.
+            try:
+                text = raw_bytes.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                if skipped_invalid is None:
+                    raise
+                skipped_invalid.append(rel)
+                continue
+            lines = split_xuat_lines_with_eol(text)
+            if lines and parse_mimi_header(lines[0][0]) is not None:
+                continue
+
+            active_scopes: list[str] = []
+            for idx, (line_str, eol) in enumerate(lines, start=1):
+                parsed = parse_xuat_line(line_str, idx)
+                if parsed.kind == "directive":
+                    if parsed.directive_name == "set":
+                        active_scopes.append(parsed.directive_arg)
+                    elif parsed.directive_name == "unset":
+                        if parsed.directive_arg in active_scopes:
+                            active_scopes.remove(parsed.directive_arg)
+                        elif not parsed.directive_arg:
+                            active_scopes.clear()
+                    continue
+                if parsed.kind != "entry" or active_scopes:
+                    continue
+                forms = compute_four_forms(parsed.decoded_key)
+                superseded = key_map.get(forms.trimmed_collapsed_sha)
+                if not superseded:
+                    continue
+                if (rel, forms.trimmed_collapsed_sha) in restored_set:
+                    skipped_restored += 1
+                    continue
+                sup_rel, managed_en = superseded
+                raw_with_eol = line_str + eol
+                is_ident = parsed.decoded_value.strip() == managed_en.strip()
+                candidates.append(
+                    DuplicateCandidate(
+                        rel_path=rel,
+                        line_no=idx,
+                        raw_line=raw_with_eol,
+                        raw_line_sha256=hashlib.sha256(raw_with_eol.encode("utf-8")).hexdigest(),
+                        decoded_key=parsed.decoded_key,
+                        form_collapsed_sha=forms.trimmed_collapsed_sha,
+                        en_value=parsed.decoded_value,
+                        superseded_by_rel_path=sup_rel,
+                        managed_en_value=managed_en,
+                        is_identical=is_ident,
+                    )
+                )
+
+    return candidates, skipped_restored
+
+
+def plan_duplicate_retirement(
+    *,
+    tl_text_dir: Path,
+    candidates: list[DuplicateCandidate],
+    retire_mode: str = "identical",
+    skipped_restored: int = 0,
+) -> PlannedRetirement:
+    """Validate and pre-compute duplicate retirement bytes/hashes purely in memory (zero disk writes)."""
+    mode = retire_mode.lower()
+    if mode not in ("identical", "all"):
+        raise ValueError(f"Unsupported retire_mode: {retire_mode!r}")
+
+    selected: list[DuplicateCandidate] = []
+    conflicting_skipped = 0
+    for c in candidates:
+        if c.is_identical or mode == "all":
+            selected.append(c)
+        else:
+            conflicting_skipped += 1
+
+    if not selected:
+        return PlannedRetirement(
+            retire_mode=mode,
+            conflicting_skipped=conflicting_skipped,
+            skipped_restored=skipped_restored,
+        )
+
+    tl_text_resolved = tl_text_dir.resolve()
+    by_file: dict[str, list[DuplicateCandidate]] = defaultdict(list)
+    for cand in selected:
+        by_file[cand.rel_path].append(cand)
+
+    items: list[PlannedRetirementItem] = []
+    warnings: list[str] = []
+
+    for rel, file_cands in sorted(by_file.items()):
+        full = tl_text_dir / rel
+        if full.is_symlink() or not full.resolve().is_relative_to(tl_text_resolved):
+            raise RuntimeError(f"Unsafe retirement target: {rel}")
+        if not full.is_file():
+            warnings.append(f"Skipped missing file during archive: {rel}")
+            continue
+        raw_bytes = full.read_bytes()
+        has_bom = raw_bytes.startswith(b"\xef\xbb\xbf")
+        pre_sha = _sha256_bytes(raw_bytes)
+        try:
+            text = raw_bytes.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            warnings.append(f"Invalid UTF-8, skipped during archive: {rel}")
+            continue
+        lines_with_eol = split_xuat_lines_with_eol(text)
+        for cand in file_cands:
+            if (
+                not 1 <= cand.line_no <= len(lines_with_eol)
+                or "".join(lines_with_eol[cand.line_no - 1]) != cand.raw_line
+            ):
+                raise RuntimeError(f"Retirement candidate changed: {rel}")
+
+        remove_line_nos = {c.line_no for c in file_cands}
+        kept_parts: list[tuple[str, str]] = []
+        remaining_active = 0
+        for idx, (line_str, eol) in enumerate(lines_with_eol, start=1):
+            if idx in remove_line_nos:
+                continue
+            kept_parts.append((line_str, eol))
+            parsed = parse_xuat_line(line_str, idx)
+            if parsed.kind in ("entry", "regex"):
+                remaining_active += 1
+
+        if remaining_active == 0:
+            items.append(
+                PlannedRetirementItem(
+                    rel_path=rel,
+                    pre_bytes=raw_bytes,
+                    pre_sha256=pre_sha,
+                    new_bytes=b"",
+                    post_sha256="",
+                    has_bom=has_bom,
+                    is_empty=True,
+                    candidates=file_cands,
+                )
+            )
+        else:
+            new_text = "".join(s + e for s, e in kept_parts)
+            new_bytes = (b"\xef\xbb\xbf" if has_bom else b"") + new_text.encode("utf-8")
+            items.append(
+                PlannedRetirementItem(
+                    rel_path=rel,
+                    pre_bytes=raw_bytes,
+                    pre_sha256=pre_sha,
+                    new_bytes=new_bytes,
+                    post_sha256=_sha256_bytes(new_bytes),
+                    has_bom=has_bom,
+                    is_empty=False,
+                    candidates=file_cands,
+                )
+            )
+
+    return PlannedRetirement(
+        retire_mode=mode,
+        items=items,
+        conflicting_skipped=conflicting_skipped,
+        skipped_restored=skipped_restored,
+        warnings=warnings,
+    )
+
+

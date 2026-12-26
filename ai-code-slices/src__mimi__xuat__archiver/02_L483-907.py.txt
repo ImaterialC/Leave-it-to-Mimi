@@ -1,0 +1,425 @@
+def write_retirement_backups(
+    *,
+    planned: PlannedRetirement,
+    run_dir: Path,
+    manifest: dict[str, Any],
+) -> None:
+    """Persist verified retirement backups and populate manifest entries BEFORE mutating tl_text_dir."""
+    originals_dir = run_dir / "originals"
+    empty_dir = run_dir / "empty_files"
+    for item in planned.items:
+        if item.is_empty:
+            _atomic_write_bytes(empty_dir / item.rel_path, item.pre_bytes)
+            manifest["archived_empty_files"].append(
+                {
+                    "rel_path": item.rel_path,
+                    "pre_sha256": item.pre_sha256,
+                    "line_count": len(item.candidates),
+                }
+            )
+        else:
+            _atomic_write_bytes(originals_dir / item.rel_path, item.pre_bytes)
+            manifest["archived_files"].append(
+                {
+                    "rel_path": item.rel_path,
+                    "pre_sha256": item.pre_sha256,
+                    "post_sha256": item.post_sha256,
+                    "has_bom": item.has_bom,
+                    "removed_lines": [
+                        {
+                            "line_no": c.line_no,
+                            "raw_line": c.raw_line,
+                            "decoded_key": c.decoded_key,
+                            "superseded_by": c.superseded_by_rel_path,
+                            "is_identical": c.is_identical,
+                        }
+                        for c in item.candidates
+                    ],
+                }
+            )
+
+
+def execute_planned_retirement(
+    *,
+    planned: PlannedRetirement,
+    tl_text_dir: Path,
+    run_id: str,
+) -> tuple[int, int, int, int, int, list[tuple[Any, ...]]]:
+    """Execute pre-planned retirement mutations with immediate pre-image SHA-256 verification."""
+    files_modified = 0
+    lines_archived = 0
+    identical_archived = 0
+    conflicting_archived = 0
+    empty_files_archived = 0
+    db_archived_rows: list[tuple[Any, ...]] = []
+
+    for item in planned.items:
+        full = tl_text_dir / item.rel_path
+        if not full.is_file() or _sha256_bytes(full.read_bytes()) != item.pre_sha256:
+            raise RuntimeError(f"Retirement target changed before write: {item.rel_path}")
+        if item.is_empty:
+            full.unlink()
+            empty_files_archived += 1
+        else:
+            _atomic_write_bytes(full, item.new_bytes)
+        files_modified += 1
+        lines_archived += len(item.candidates)
+        for c in item.candidates:
+            if c.is_identical:
+                identical_archived += 1
+            else:
+                conflicting_archived += 1
+            db_archived_rows.append(
+                (
+                    run_id,
+                    c.rel_path,
+                    c.line_no,
+                    c.raw_line,
+                    c.raw_line_sha256,
+                    c.decoded_key,
+                    c.form_collapsed_sha,
+                    c.en_value,
+                    c.superseded_by_rel_path,
+                    "ARCHIVED",
+                )
+            )
+
+    return (
+        files_modified,
+        lines_archived,
+        identical_archived,
+        conflicting_archived,
+        empty_files_archived,
+        db_archived_rows,
+    )
+
+
+def archive_duplicates(
+    *,
+    store: WorkspaceStore,
+    tl_root: Path,
+    tl_text_dir: Path,
+    archive_root: Path,
+    run_id: str,
+    candidates: list[DuplicateCandidate],
+    retire_mode: str = "identical",  # "identical" | "all"
+    skipped_restored: int = 0,
+) -> ArchiveSummary:
+    """Archive selected duplicate lines out of unmanaged files into archive_root/<run_id>/."""
+    assert_archive_outside_tl_root(archive_root, tl_root)
+    planned = plan_duplicate_retirement(
+        tl_text_dir=tl_text_dir,
+        candidates=candidates,
+        retire_mode=retire_mode,
+        skipped_restored=skipped_restored,
+    )
+
+    run_dir = archive_root / run_id
+    if not planned.has_mutations:
+        # Never leave a dangling IN_PROGRESS manifest or empty run_dir on zero-mutation runs.
+        return ArchiveSummary(
+            run_id=run_id,
+            archive_path=str(run_dir),
+            retire_mode=planned.retire_mode,
+            files_modified=0,
+            lines_archived=0,
+            identical_archived=0,
+            conflicting_archived=0,
+            conflicting_skipped=planned.conflicting_skipped,
+            empty_files_archived=0,
+            skipped_restored=planned.skipped_restored,
+            warnings=planned.warnings,
+        )
+
+    manifest_path = run_dir / "manifest.json"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    manifest: dict[str, Any] = {
+        "schema_version": 2,
+        "state": "IN_PROGRESS",
+        "run_id": run_id,
+        "tl_root": str(tl_root),
+        "tl_text_dir": str(tl_text_dir.resolve()),
+        "retire_mode": planned.retire_mode,
+        "created_at": utc_now_iso(),
+        "created_managed_files": [],
+        "recreated_managed_files": [],
+        "updated_managed_files": [],
+        "removed_managed_files": [],
+        "archived_files": [],
+        "archived_empty_files": [],
+    }
+    write_retirement_backups(planned=planned, run_dir=run_dir, manifest=manifest)
+    _atomic_write_json(manifest_path, manifest)
+
+    (
+        files_modified,
+        lines_archived,
+        identical_archived,
+        conflicting_archived,
+        empty_files_archived,
+        db_archived_rows,
+    ) = execute_planned_retirement(
+        planned=planned,
+        tl_text_dir=tl_text_dir,
+        run_id=run_id,
+    )
+
+    now = utc_now_iso()
+    with store.transaction() as conn:
+        conn.execute(
+            """
+            INSERT INTO archive_runs(
+                run_id, action, tl_root, archive_path, status,
+                folders_renamed, files_written, lines_archived, empty_files_archived, created_at
+            ) VALUES (?, 'archive', ?, ?, 'ACTIVE', 0, 0, ?, ?, ?)
+            ON CONFLICT(run_id) DO UPDATE SET
+                lines_archived = lines_archived + excluded.lines_archived,
+                empty_files_archived = empty_files_archived + excluded.empty_files_archived
+            """,
+            (run_id, str(tl_root), str(run_dir), lines_archived, empty_files_archived, now),
+        )
+        if db_archived_rows:
+            conn.executemany(
+                """
+                INSERT INTO archived_lines(
+                    run_id, original_rel_path, original_line_no, raw_line, raw_line_sha256,
+                    decoded_key, form_collapsed_sha, en_value, superseded_by_rel_path, status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                db_archived_rows,
+            )
+
+    manifest["state"] = "COMMITTED"
+    _atomic_write_json(manifest_path, manifest)
+
+    return ArchiveSummary(
+        run_id=run_id,
+        archive_path=str(run_dir),
+        retire_mode=planned.retire_mode,
+        files_modified=files_modified,
+        lines_archived=lines_archived,
+        identical_archived=identical_archived,
+        conflicting_archived=conflicting_archived,
+        conflicting_skipped=planned.conflicting_skipped,
+        empty_files_archived=empty_files_archived,
+        skipped_restored=planned.skipped_restored,
+        warnings=planned.warnings,
+    )
+
+
+def list_archive_runs(store: WorkspaceStore) -> list[dict[str, Any]]:
+    rows = store.conn.execute(
+        "SELECT * FROM archive_runs ORDER BY created_at DESC, run_id DESC"
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def _prune_empty_managed_dirs(start_dir: Path, tl_text_dir: Path) -> None:
+    """Prune empty directories strictly inside Text/0_MasterDB/."""
+    managed_root_dir = tl_text_dir / MANAGED_ROOT
+    parent = start_dir
+    while parent != tl_text_dir and (
+        parent == managed_root_dir or managed_root_dir in parent.parents
+    ):
+        try:
+            parent.rmdir()
+            parent = parent.parent
+        except OSError:
+            break
+
+
+def _plan_undo_actions(
+    manifest: Mapping[str, Any],
+    *,
+    run_dir: Path,
+    tl_text_dir: Path,
+    allow_already_restored: bool,
+    full_undo: bool,
+    force: bool,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Classify every manifest file into idempotent 3-state undo/recovery actions without mutating disk."""
+    tl_text_resolved = tl_text_dir.resolve()
+    run_dir_resolved = run_dir.resolve()
+    actions: list[dict[str, Any]] = []
+    drifted: list[str] = []
+
+    for section, subdir in (
+        ("archived_empty_files", "empty_files"),
+        ("archived_files", "originals"),
+        ("created_managed_files", None),
+        ("recreated_managed_files", None),
+        ("updated_managed_files", "prev_managed"),
+        ("removed_managed_files", "removed_managed"),
+    ):
+        for item in manifest.get(section, []):
+            rel = str(item["rel_path"]) if isinstance(item, dict) else str(item)
+            dest = tl_text_dir / rel
+            if dest.is_symlink() or not dest.resolve().is_relative_to(tl_text_resolved):
+                raise RuntimeError(f"Unsafe restore destination: {rel}")
+
+            backup_path: Path | None = None
+            pre_sha = ""
+            post_sha = ""
+            if isinstance(item, dict):
+                pre_sha = str(item.get("prev_sha256") or item.get("pre_sha256") or "")
+                post_sha = str(item.get("post_sha256") or "")
+            if subdir:
+                backup_path = run_dir / subdir / rel
+                if (
+                    backup_path.is_symlink()
+                    or not backup_path.resolve().is_relative_to(run_dir_resolved)
+                    or not backup_path.is_file()
+                    or not pre_sha
+                    or _sha256_bytes(backup_path.read_bytes()) != pre_sha
+                ):
+                    raise RuntimeError(f"Missing or altered undo backup: {rel}")
+
+            exists = dest.is_file()
+            cur_sha = _sha256_bytes(dest.read_bytes()) if exists else ""
+            if section in ("created_managed_files", "recreated_managed_files"):
+                if not exists:
+                    action = "noop"
+                elif (full_undo and not post_sha) or (post_sha and cur_sha == post_sha):
+                    action = "unlink"
+                else:
+                    action = "external_drift"
+            elif section == "updated_managed_files":
+                if exists and pre_sha and cur_sha == pre_sha and allow_already_restored:
+                    action = "noop"
+                elif exists and ((full_undo and not post_sha) or (post_sha and cur_sha == post_sha)):
+                    action = "restore"
+                elif not exists and full_undo and not allow_already_restored:
+                    action = "restore"
+                else:
+                    action = "external_drift"
+            elif section == "removed_managed_files":
+                if exists and pre_sha and cur_sha == pre_sha and allow_already_restored:
+                    action = "noop"
+                elif not exists:
+                    action = "restore"
+                else:
+                    action = "external_drift"
+            elif section == "archived_empty_files":
+                if exists and pre_sha and cur_sha == pre_sha and allow_already_restored:
+                    action = "noop"
+                elif not exists:
+                    action = "restore"
+                elif full_undo and not force:
+                    action = "skip_recreated"
+                else:
+                    action = "external_drift"
+            else:  # archived_files
+                if exists and pre_sha and cur_sha == pre_sha and allow_already_restored:
+                    action = "noop"
+                elif (not exists) or (exists and post_sha and cur_sha == post_sha):
+                    action = "restore"
+                elif full_undo:
+                    action = "append"
+                else:
+                    action = "external_drift"
+
+            if action == "external_drift":
+                drifted.append(rel)
+            actions.append(
+                {
+                    "section": section,
+                    "rel_path": rel,
+                    "action": action,
+                    "backup_path": str(backup_path) if backup_path else None,
+                    "current_sha256": cur_sha,
+                    "pre_sha256": pre_sha,
+                    "post_sha256": post_sha,
+                    "entry": item if isinstance(item, dict) else {"rel_path": rel},
+                }
+            )
+    return actions, drifted
+
+
+def _execute_undo_actions(
+    actions: list[dict[str, Any]],
+    *,
+    tl_text_dir: Path,
+    force: bool,
+) -> dict[str, Any]:
+    """Execute planned 3-state undo/recovery file mutations."""
+    for a in actions:
+        dest = tl_text_dir / a["rel_path"]
+        tmp = dest.with_name(f".{dest.name}.mimi.tmp")
+        if tmp.is_file():
+            tmp.unlink(missing_ok=True)
+
+    restored_files = 0
+    restored_empty_files = 0
+    reverted_managed = 0
+    files_restored = 0
+    files_removed = 0
+    warnings: list[str] = []
+
+    for a in actions:
+        dest = tl_text_dir / a["rel_path"]
+        act = a["action"]
+        sec = a["section"]
+        if act == "noop":
+            continue
+        if act == "skip_recreated":
+            warnings.append(f"Skipped restoring empty file (destination recreated): {a['rel_path']}")
+            continue
+        if act == "external_drift" and not force:
+            continue
+
+        if sec in ("created_managed_files", "recreated_managed_files"):
+            if dest.is_file():
+                dest.unlink()
+                files_removed += 1
+                reverted_managed += 1
+                _prune_empty_managed_dirs(dest.parent, tl_text_dir)
+        elif act == "append":
+            entry = a["entry"]
+            raw_existing = dest.read_bytes() if dest.is_file() else b""
+            has_bom = raw_existing.startswith(b"\xef\xbb\xbf") or bool(entry.get("has_bom", False))
+            try:
+                existing = raw_existing.decode("utf-8-sig")
+            except UnicodeDecodeError as exc:
+                raise RuntimeError(
+                    f"Cannot append archived lines to post-modified non-UTF-8 file {a['rel_path']}: {exc}"
+                ) from exc
+            existing_set = {ln.strip() for ln in existing.splitlines() if ln.strip()}
+            append_lines = [
+                str(item["raw_line"])
+                for item in entry.get("removed_lines", [])
+                if str(item["raw_line"]).strip() not in existing_set
+            ]
+            if append_lines:
+                if existing and not existing.endswith(("\n", "\r")):
+                    existing += "\n"
+                combined = existing + "".join(
+                    ln if ln.endswith(("\n", "\r")) else f"{ln}\n" for ln in append_lines
+                )
+                out_bytes = (b"\xef\xbb\xbf" if has_bom else b"") + combined.encode("utf-8")
+                _atomic_write_bytes(dest, out_bytes)
+                warnings.append(
+                    f"Appended {len(append_lines)} archived line(s) to post-modified file: {a['rel_path']}"
+                )
+                files_restored += 1
+            restored_files += 1
+        else:
+            bp = Path(str(a["backup_path"]))
+            _atomic_write_bytes(dest, bp.read_bytes())
+            files_restored += 1
+            if sec == "archived_empty_files":
+                restored_empty_files += 1
+            elif sec == "archived_files":
+                restored_files += 1
+            else:
+                reverted_managed += 1
+
+    return {
+        "restored_files": restored_files,
+        "restored_empty_files": restored_empty_files,
+        "reverted_managed_files": reverted_managed,
+        "files_restored": files_restored,
+        "files_removed": files_removed,
+        "warnings": warnings,
+    }
+
+
