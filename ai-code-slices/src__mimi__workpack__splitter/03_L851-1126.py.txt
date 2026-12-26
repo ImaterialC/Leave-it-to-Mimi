@@ -1,0 +1,276 @@
+def split_workpacks(
+    *,
+    store: WorkspaceStore,
+    workpack_dir: Path,
+    glossary: ActiveGlossaryV4,
+    split_config: SplitConfig,
+    statuses: list[str] | None = None,
+    categories: list[str] | None = None,
+    unit_ids: list[int] | None = None,
+    limit: int | None = None,
+    pattern_rules_path: Path | None = None,
+    clean_stale: bool = False,
+    include_skill_action_regex: bool = False,
+    include_skill_action_literals: bool = False,
+    parent_workpack_ids: Sequence[str] | None = None,
+    fail_on_v2_term_overflow: bool = False,
+    exclude_mimi_done: bool = False,
+    unit_first: bool = False,
+    priority_unit_ids: Sequence[int] | None = None,
+    soft_entry_limit: int | None = None,
+    dispatch_limit: int | None = None,
+    write_prompts: bool = True,
+    progress: ProgressReporter | None = None,
+) -> SplitResult:
+    """Split target DB entries into immutable, v4-snapshot-bound workpacks."""
+    plan = plan_workpacks(
+        store=store,
+        glossary=glossary,
+        split_config=split_config,
+        statuses=statuses,
+        categories=categories,
+        unit_ids=unit_ids,
+        limit=limit,
+        pattern_rules_path=pattern_rules_path,
+        include_skill_action_regex=include_skill_action_regex,
+        include_skill_action_literals=include_skill_action_literals,
+        fail_on_v2_term_overflow=fail_on_v2_term_overflow,
+        exclude_mimi_done=exclude_mimi_done,
+        unit_first=unit_first,
+        priority_unit_ids=priority_unit_ids,
+        soft_entry_limit=soft_entry_limit,
+        dispatch_limit=dispatch_limit,
+    )
+    planned_batches = plan.batches
+    snap_info = plan.snapshot
+    target_statuses = plan.statuses
+    warnings = plan.warnings
+    skipped_skill_action_regex = plan.skipped_skill_action_regex
+    skipped_reserved_name_entries = plan.skipped_reserved_name_entries
+    skipped_protected_entries = plan.skipped_protected_entries
+    deferred = plan.deferred
+    active_profile = GLOSSARY_PROFILE_V4
+    contract_revision = CONTRACT_REVISION_V4
+    matcher_version = MATCHER_VERSION_V4
+    active_glossary_sha256 = glossary.tree_sha256
+    resolved_units_sha256 = glossary.resolved_units.snapshot_sha256
+
+    wp_root = workpack_dir / "workpacks"
+    generations_dir = wp_root / "generations"
+    now = utc_now_iso()
+    snap_id = snap_info.snapshot_id
+    snap_db_sha = snap_info.db_sha256
+    parents_tuple = tuple(str(p) for p in (parent_workpack_ids or ()) if str(p))
+
+    manifest_items: list[dict[str, Any]] = []
+    wp_ids: list[str] = []
+    files_to_write: list[tuple[Path, str]] = []
+    total_packed = 0
+
+    prog = get_progress(progress)
+    with store.transaction() as conn, prog.bar("Building ordinary packs", len(planned_batches), unit="packs") as bar:
+        generation_id = allocate_generation_id(conn)
+
+        for batch in planned_batches:
+            bar.update(1)
+            cat = batch["category"]
+            uid = batch["unit_id"]
+            grp_label = batch["grp_label"]
+            batch_idx = batch["batch_index"]
+            owner_scope = batch["owner_scope"]
+            speaker_profile = batch["speaker_profile"]
+            relevant_glossary = batch["relevant_glossary"]
+            packed_entries = batch["packed_entries"]
+
+            snapshot_binding = {
+                "binding_schema_version": BINDING_SCHEMA_VERSION,
+                "profile": active_profile,
+                "contract_revision": contract_revision,
+                "snapshot_id": snap_id,
+                "db_sha256": snap_db_sha,
+                "glossary_sha256": active_glossary_sha256,
+                "resolved_units_sha256": resolved_units_sha256,
+                "matcher_version": matcher_version,
+                "include_skill_action_regex": include_skill_action_regex,
+            }
+            binding_payload = build_pack_binding_payload(
+                snapshot_binding,
+                category=cat,
+                unit_id=uid,
+                owner_scope=owner_scope,
+                batch_index=batch_idx,
+                speaker_profile=speaker_profile,
+                relevant_glossary=relevant_glossary,
+                packed_entries=packed_entries,
+            )
+            binding_sha256 = compute_binding_sha256(binding_payload)
+            wp_id = format_workpack_id(
+                cat,
+                grp_label,
+                uid,
+                batch_index=batch_idx,
+                generation_id=generation_id,
+                binding_sha256=binding_sha256,
+            )
+
+            cat_dir = wp_root / sanitize_filename(cat, "General")
+            json_path = cat_dir / f"{wp_id}.workpack.json"
+            prompt_path = cat_dir / f"{wp_id}.prompt.md"
+
+            public_entries = [{k: v for k, v in e.items() if k != "_linked_entries"} for e in packed_entries]
+            workpack_obj = {
+                "schema_version": 4,
+                "workpack_id": wp_id,
+                "generation_id": generation_id,
+                "binding_sha256": binding_sha256,
+                "snapshot_binding": snapshot_binding,
+                "parent_workpack_ids": list(parents_tuple),
+                "category": cat,
+                "unit_id": uid,
+                "owner_scope": owner_scope,
+                "speaker_profile": speaker_profile,
+                "relevant_glossary": relevant_glossary,
+                "created_at": now,
+                "entries": public_entries,
+            }
+            json_text = json.dumps(workpack_obj, ensure_ascii=False, indent=2)
+            prompt_text: str | None = _render_v4_prompt_md(workpack_obj) if write_prompts else None
+            prompt_sha256 = sha256_text(prompt_text) if prompt_text is not None else sha256_text("")
+
+            linked_total = sum(len(e["_linked_entries"]) for e in packed_entries)
+            binding_record = WorkpackBindingRecord(
+                binding_schema_version=BINDING_SCHEMA_VERSION,
+                workpack_id=wp_id,
+                generation_id=generation_id,
+                binding_sha256=binding_sha256,
+                prompt_sha256=prompt_sha256,
+                profile=active_profile,
+                contract_revision=contract_revision,
+                snapshot_id=snap_id,
+                db_sha256=snap_db_sha,
+                glossary_sha256=active_glossary_sha256,
+                resolved_units_sha256=resolved_units_sha256,
+                matcher_version=matcher_version,
+                include_skill_action_regex=include_skill_action_regex,
+                category=cat,
+                unit_id=uid,
+                owner_scope=owner_scope,
+                batch_index=batch_idx,
+                representative_entry_ids=tuple(e["entry_id"] for e in packed_entries),
+                linked_entry_count=linked_total,
+                parent_workpack_ids=parents_tuple,
+                created_at=now,
+            )
+
+            conn.execute(
+                """
+                INSERT INTO workpacks(
+                    workpack_id, category, unit_id, batch_index,
+                    json_path, prompt_path, entry_count, status, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, 'OPEN', ?)
+                """,
+                (wp_id, cat, uid, batch_idx, str(json_path), str(prompt_path), len(packed_entries), now),
+            )
+            conn.executemany(
+                "INSERT INTO workpack_items(workpack_id, entry_id, source_sha256, linked_entries_json) "
+                "VALUES (?, ?, ?, ?)",
+                [
+                    (
+                        wp_id,
+                        e["entry_id"],
+                        e["source_sha256"],
+                        json.dumps(e["_linked_entries"], ensure_ascii=False),
+                    )
+                    for e in packed_entries
+                ],
+            )
+            save_workpack_binding(conn, binding_record)
+
+            files_to_write.append((json_path, json_text))
+            if prompt_text is not None:
+                files_to_write.append((prompt_path, prompt_text))
+            manifest_items.append(
+                {
+                    "workpack_id": wp_id,
+                    "generation_id": generation_id,
+                    "binding_sha256": binding_sha256,
+                    "category": cat,
+                    "unit_id": uid,
+                    "entry_count": len(packed_entries),
+                    "json_path": json_path.relative_to(workpack_dir).as_posix(),
+                    "prompt_path": prompt_path.relative_to(workpack_dir).as_posix(),
+                    "response_path": f"responses/{wp_id}.json",
+                    "status": "OPEN",
+                }
+            )
+            wp_ids.append(wp_id)
+            total_packed += len(packed_entries)
+
+        save_latest_generation_meta(
+            conn,
+            {
+                "generation_id": generation_id,
+                "profile": active_profile,
+                "snapshot_id": snap_id,
+                "glossary_sha256": active_glossary_sha256,
+                "resolved_units_sha256": resolved_units_sha256,
+                "workpack_ids": wp_ids,
+                "generated_at": now,
+            },
+        )
+
+    wp_root.mkdir(parents=True, exist_ok=True)
+    generations_dir.mkdir(parents=True, exist_ok=True)
+    (workpack_dir / "responses").mkdir(parents=True, exist_ok=True)
+
+    current_paths: set[Path] = set()
+    for target_path, content in files_to_write:
+        target_path.parent.mkdir(parents=True, exist_ok=True)
+        _atomic_write_text(target_path, content)
+        current_paths.add(target_path.resolve())
+
+    manifest_payload = {
+        "generated_at": now,
+        "generation_id": generation_id,
+        "glossary_profile": active_profile,
+        "snapshot_id": snap_id,
+        "glossary_sha256": active_glossary_sha256,
+        "resolved_units_sha256": resolved_units_sha256,
+        "parent_workpack_ids": list(parents_tuple),
+        "statuses_included": target_statuses,
+        "include_skill_action_regex": include_skill_action_regex,
+        "skipped_skill_action_regex": skipped_skill_action_regex,
+        "skipped_reserved_name_entries": skipped_reserved_name_entries,
+        "skipped_protected_entries": skipped_protected_entries,
+        "warnings": warnings,
+        "workpack_count": len(manifest_items),
+        "total_entries": total_packed,
+        "workpacks": manifest_items,
+    }
+    manifest_text = json.dumps(manifest_payload, ensure_ascii=False, indent=2)
+    _atomic_write_text(generations_dir / f"MANIFEST_{generation_id}.json", manifest_text)
+    manifest_path = wp_root / "MANIFEST.json"
+    _atomic_write_text(manifest_path, manifest_text)
+
+    if clean_stale:
+        for r in store.conn.execute("SELECT json_path, prompt_path FROM workpacks WHERE status = 'VALIDATED'").fetchall():
+            for p_str in (r["json_path"], r["prompt_path"]):
+                p = Path(str(p_str))
+                if p.is_file() and p.resolve() not in current_paths:
+                    p.unlink(missing_ok=True)
+
+    return SplitResult(
+        workpacks_created=len(manifest_items),
+        entries_packed=total_packed,
+        manifest_path=str(manifest_path),
+        workpack_ids=wp_ids,
+        skipped_skill_action_regex=skipped_skill_action_regex,
+        warnings=warnings,
+        generation_id=generation_id,
+        glossary_profile=active_profile,
+        snapshot_id=snap_id,
+        glossary_sha256=active_glossary_sha256,
+        skipped_reserved_name_entries=skipped_reserved_name_entries,
+        skipped_protected_entries=skipped_protected_entries,
+        deferred=deferred,
+    )

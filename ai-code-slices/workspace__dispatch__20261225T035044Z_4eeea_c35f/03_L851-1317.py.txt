@@ -1,0 +1,467 @@
+def _insert_metric_tags(en_clause, tag_str):
+    """Insert '(18s)' etc. cleanly before trailing sentence punctuation with idempotency guard."""
+    if not tag_str:
+        return en_clause
+    if tag_str in en_clause:
+        return en_clause
+    if len(en_clause) >= 1 and en_clause[-1] in ".!?" and not en_clause.endswith("..."):
+        return f"{en_clause[:-1]} {tag_str}{en_clause[-1]}"
+    return f"{en_clause} {tag_str}"
+
+
+def assemble_popup_v2(cast_time, clauses_meta, clause_en_list):
+    """Deterministically assemble ordered translated skill clauses + MasterDB metadata into XUAT EN."""
+    if not isinstance(clauses_meta, list) or not clauses_meta:
+        raise ValueError("Missing clause metadata for clauses_v2 assembly")
+    if not isinstance(clause_en_list, list) or len(clause_en_list) != len(clauses_meta):
+        raise ValueError(
+            f"Clause count mismatch (expected {len(clauses_meta)}, "
+            f"got {len(clause_en_list) if isinstance(clause_en_list, list) else 'invalid'})"
+        )
+    lines = []
+    if (
+        cast_time is not None
+        and not isinstance(cast_time, bool)
+        and isinstance(cast_time, (int, float))
+        and float(cast_time) > 0
+    ):
+        lines.append(f"Cast time: {format_skill_number(cast_time)}s.")
+
+    prev_was_bullet = False
+    for idx, (meta, raw_en) in enumerate(zip(clauses_meta, clause_en_list, strict=True), 1):
+        if type(raw_en) is not str:
+            raise ValueError(f"Clause #{idx}: Expected string translation")
+        en = _PRIOR_CAST_LINE_RE.sub("", raw_en).strip()
+        en = _PRIOR_BULLET_PREFIX_RE.sub("", en).strip()
+        if not en:
+            raise ValueError(f"Clause #{idx}: Empty skill clause translation")
+        kind = str(meta.get("kind") or "effect")
+        if kind == "header":
+            if not en.endswith(":"):
+                en = en.rstrip(".") + ":"
+            if prev_was_bullet:
+                lines.append("")
+            lines.append(en)
+            prev_was_bullet = False
+        else:
+            tag_str = format_clause_metric_tags(meta)
+            en_tagged = _insert_metric_tags(en, tag_str)
+            lines.append(f"► {en_tagged}")
+            prev_was_bullet = True
+    return "\n".join(lines)
+
+
+def sanitize_prior_en(prior_en):
+    """Strip legacy Cast time, ► bullets, and datamine metric/enum fragments from prior_en."""
+    if not isinstance(prior_en, str) or not prior_en.strip():
+        return ""
+    text = _PRIOR_CAST_LINE_RE.sub("", prior_en)
+    text = _PRIOR_BULLET_PREFIX_RE.sub("", text)
+    text = _PRIOR_METRIC_PAREN_RE.sub("", text)
+    text = _PRIOR_FOR_TIME_RE.sub("", text)
+    text = _PRIOR_ENUM_LEAK_RE.sub("", text)
+    cleaned_lines = []
+    for ln in text.splitlines():
+        compact = _MULTI_HSPACE_RE.sub(" ", ln).strip()
+        compact = re.sub(r"\s+([.,!?;:])", r"\1", compact)
+        if compact:
+            cleaned_lines.append(compact)
+    return "\n".join(cleaned_lines)
+
+
+def check_skill_answer(entry, answer, meta, *, protected=False, glossary=None):
+    if type(answer) is not str or not answer.strip() or answer.strip() != answer or len(answer) > 65536:
+        raise ValueError("Provide nonblank English without outer whitespace")
+    if has_unexpected_brackets(entry.get("jp_popup", ""), answer):
+        raise ValueError("Unexpected double brackets in skill translation")
+    if not protected:
+        return None
+    if JP_CHAR.search(answer):
+        raise ValueError("Japanese characters remain in English skill translation")
+    if RAW_DOTNET_CAPTURE_RE.search(answer):
+        raise ValueError("Use {1}, {2} placeholders instead of raw $1/${1} syntax")
+    if TL_NOTE_RE.search(answer):
+        raise ValueError("Translator note ('TL Note:') is forbidden")
+    if XU003_RE.search(answer):
+        raise ValueError("Forbidden XU003/template token leak detected")
+    dummy_reason = detect_dummy_translation(entry.get("jp_popup", ""), answer)
+    if dummy_reason is not None:
+        raise ValueError(dummy_reason)
+    if glossary:
+        _check_glossary_avoid(answer, glossary, jp=entry.get("jp_popup", ""))
+
+    cap_count = int(meta["capture_count"]) if meta else len(entry.get("placeholders") or ())
+    found = [int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(answer)]
+    expected = set(range(1, cap_count + 1))
+    invalid = sorted({i for i in found if i not in expected})
+    missing = sorted(expected - set(found))
+    if missing or invalid:
+        details = []
+        if missing:
+            details.append(f"missing: {', '.join(f'{{{i}}}' for i in missing)}")
+        if invalid:
+            details.append(f"unexpected: {', '.join(f'{{{i}}}' for i in invalid)}")
+        exp_list = ", ".join(f"{{{i}}}" for i in range(1, cap_count + 1)) if cap_count > 0 else "none"
+        details.append(f"expected: {exp_list}")
+        raise ValueError("Skill placeholders mismatch (" + "; ".join(details) + ")")
+
+    # Build .NET replacement & check Python re + generate .NET cases
+    escaped_answer = answer.replace("$", "$$")
+    replacement = SKILL_CAPTURE_RE.sub(
+        lambda m: (
+            f"${{{m.group(1)}}}"
+            if escaped_answer[m.end() : m.end() + 1].isascii()
+            and escaped_answer[m.end() : m.end() + 1].isdigit()
+            else f"${m.group(1)}"
+        ),
+        escaped_answer,
+    )
+    cases = []
+    if meta:
+        for pinfo in meta.get("patterns", ()):
+            pat = pinfo["pattern"]
+            sample_text = pinfo["sample_text"]
+            sample_groups = list(pinfo["sample_groups"])
+            m = re.search(pat, sample_text)
+            if m is None or m.span() != (0, len(sample_text)) or list(m.groups()) != sample_groups:
+                raise ValueError("Compiled regex failed sample match")
+            expected_out = SKILL_CAPTURE_RE.sub(
+                lambda mm, v=sample_groups: v[int(mm.group(1)) - 1],
+                answer,
+            )
+            cases.append({
+                "id": f"{entry['id']}/{pinfo['form']}",
+                "item_id": entry["id"],
+                "pattern": pat,
+                "replacement": replacement,
+                "text": sample_text,
+                "groups": sample_groups,
+                "expected": expected_out,
+            })
+    return cases
+
+
+def _verify_skill_dotnet_cases(cases, *, slot_by_id=None):
+    """Run .NET regex batch verification if pwsh/powershell is available locally."""
+    if not cases:
+        return []
+    host = shutil.which("pwsh") or shutil.which("powershell")
+    if not host:
+        return []
+    payload = {"cases": cases}
+    cmd = base64.b64encode(_DOTNET_SCRIPT.encode("utf-16le")).decode("ascii")
+    try:
+        proc = subprocess.run(
+            [host, "-NoProfile", "-NonInteractive", "-EncodedCommand", cmd],
+            input=base64.b64encode(json.dumps(payload, ensure_ascii=False).encode("utf-8")),
+            capture_output=True, check=True, timeout=60,
+        )
+        out = json.loads(base64.b64decode(proc.stdout.strip(), validate=True).decode("utf-8"))
+        rows = out.get("rows", [])
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError):
+        return ["Skill .NET regex verifier failed to execute"]
+    if len(rows) != len(cases):
+        return ["Skill .NET regex verifier returned incomplete results"]
+    errs = []
+    for c, row in zip(cases, rows, strict=True):
+        ok = (
+            row.get("success") is True
+            and row.get("index") == 0
+            and row.get("length") == len(c["text"].encode("utf-16le")) // 2
+            and row.get("groups") == c["groups"]
+            and row.get("value") == c["expected"]
+        )
+        if not ok:
+            iid = c["item_id"]
+            if slot_by_id and iid in slot_by_id:
+                errs.append(f"item #{slot_by_id[iid]} ({iid[:12]}): .NET regex match/replacement failed")
+            else:
+                errs.append(f"({iid[:12]}): .NET regex match/replacement failed")
+    return errs
+
+
+def check_response(raw, packet, *, protected=False, verify_dotnet=False):
+    obj = decode(raw)
+    exact(obj, "workpack_id", "binding_sha256", "translations")
+    if (obj["workpack_id"], obj["binding_sha256"]) != (
+        packet["workpack_id"], packet["binding_sha256"]
+    ) or type(obj["translations"]) is not list:
+        raise ValueError("Response pack ID or binding does not match")
+    ptype = packet_type(packet)
+    id_key = id_field_for(ptype)
+    entries = {item_id_of(entry, ptype): entry for entry in packet["entries"]}
+    cmeta = packet.get("compile_meta") or {}
+    glossary = packet.get("glossary") or []
+    rhs_strip_fields = packet.get("rhs_newline_strip_fields") or ()
+    dotnet_cases = []
+    pairs = []
+    for item in obj["translations"]:
+        if ptype == "skill_effects" and type(item) is dict and set(item) == {id_key, "en", "clause_en"}:
+            clause_en = item["clause_en"]
+            if type(clause_en) is not list or not all(type(c) is str for c in clause_en):
+                raise ValueError("Expected list of strings for 'clause_en'")
+        else:
+            exact(item, id_key, "en")
+            clause_en = None
+        iid = identifier(item[id_key], label=id_key)
+        entry = entries.pop(iid, None)
+        if entry is None:
+            raise ValueError("Duplicate or unknown representative ID")
+        if ptype == "skill_effects":
+            item_meta = cmeta.get(iid)
+            if clause_en is not None and item_meta and item_meta.get("clauses"):
+                assembled = assemble_popup_v2(item_meta.get("cast_time"), item_meta["clauses"], clause_en)
+                if assembled != item["en"]:
+                    raise ValueError("Skill clause_en assembly mismatch with 'en'")
+            cases = check_skill_answer(entry, item["en"], item_meta, protected=protected, glossary=glossary)
+            if cases:
+                dotnet_cases.extend(cases)
+            pairs.append((iid, entry.get("jp_popup", ""), item["en"]))
+        else:
+            check_answer(
+                entry,
+                item["en"],
+                protected=protected,
+                glossary=glossary,
+                rhs_newline_strip_fields=rhs_strip_fields,
+            )
+            pairs.append((iid, entry["jp"], item["en"]))
+    if entries:
+        raise ValueError("Missing representative IDs")
+    if protected and len(pairs) >= 3:
+        collapsed = detect_batch_collapse(pairs)
+        if collapsed:
+            raise ValueError(f"Suspected duplicate collapse across {len(collapsed)} distinct entries")
+    if protected and verify_dotnet and dotnet_cases:
+        dn_errs = _verify_skill_dotnet_cases(dotnet_cases)
+        if dn_errs:
+            raise ValueError("; ".join(dn_errs[:5]))
+    return obj
+
+
+def _read_child(parent, name, limit=MAX_RESPONSE):
+    path = parent / name
+    before = path.lstat()
+    if stat.S_ISLNK(before.st_mode) or getattr(before, "st_file_attributes", 0) & 0x400:
+        raise ValueError(f"Linked path is forbidden: {path.name}")
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > limit:
+        raise ValueError(f"Unsafe or oversized file: {path.name}")
+    with path.open("rb") as source:
+        raw = source.read(limit + 1)
+    after = path.lstat()
+    if len(raw) > limit or (before.st_size, before.st_mtime_ns, before.st_ino) != (
+        after.st_size, after.st_mtime_ns, after.st_ino
+    ):
+        raise ValueError(f"File changed while reading: {path.name}")
+    return raw
+
+
+def _load_assignment(root):
+    job = decode(read(root / "ASSIGNMENT.json", MAX_TOTAL))
+    rules_name = job["rules_path"]
+    if (
+        job["version"] != VERSION or rules_name not in {"README_WORKER.md", "WORKER_RULES.md"}
+        or digest(read(safe_path(root, rules_name))) != job["rules_sha256"]
+    ):
+        raise ValueError("Job rules or version changed")
+    return job
+
+
+def _load_packet(root, spec):
+    raw = read(safe_path(root, packet_name(spec)))
+    packet = decode(raw)
+    ptype = packet_type(packet)
+    if (digest(raw), packet["workpack_id"], packet["binding_sha256"],
+        [item_id_of(item, ptype) for item in packet["entries"]]) != (
+        spec["packet_sha256"], spec["workpack_id"], spec["binding_sha256"], spec["entry_ids"]
+    ):
+        raise ValueError("Packet changed")
+    return packet
+
+
+def load_job(root):
+    job = _load_assignment(root)
+    return job, [_load_packet(root, spec) for spec in job["packs"]]
+
+
+def checkpoint_name_for(workpack_id, entry_id):
+    return digest(encode([workpack_id, entry_id])) + ".json"
+
+
+def checkpoint_name(packet, entry):
+    return checkpoint_name_for(packet["workpack_id"], item_id_of(entry, packet_type(packet)))
+
+
+def checkpoint_binding_for(job, spec, entry_id):
+    return {
+        "assignment_id": job["assignment_id"], "workpack_id": spec["workpack_id"],
+        "binding_sha256": spec["binding_sha256"], "packet_sha256": spec["packet_sha256"],
+        "entry_id": entry_id,
+    }
+
+
+def checkpoint_binding(job, spec, entry):
+    return checkpoint_binding_for(job, spec, item_id_of(entry, packet_type(spec)))
+
+
+def check_checkpoint(
+    record,
+    bound,
+    entry,
+    *,
+    adaptive_newlines=False,
+    pack_type="ordinary",
+    compile_meta=None,
+    glossary=None,
+    rhs_newline_strip_fields=None,
+):
+    if type(record) is not dict or any(record.get(key) != value for key, value in bound.items()):
+        raise ValueError("Checkpoint binding changed")
+    if set(record) == set(bound) | {"en"} or (
+        pack_type == "skill_effects" and set(record) == set(bound) | {"en", "clause_en"}
+    ):
+        if pack_type == "skill_effects":
+            if "clause_en" in record:
+                clause_en = record["clause_en"]
+                if type(clause_en) is not list or not all(type(c) is str for c in clause_en):
+                    raise ValueError("Invalid clause_en in skill checkpoint")
+                if compile_meta and compile_meta.get("clauses"):
+                    assembled = assemble_popup_v2(
+                        compile_meta.get("cast_time"), compile_meta["clauses"], clause_en,
+                    )
+                    if assembled != record["en"]:
+                        raise ValueError("Skill checkpoint clause_en does not match assembled 'en'")
+            return check_skill_answer(entry, record["en"], compile_meta, protected=True, glossary=glossary)
+        check_answer(
+            entry,
+            record["en"],
+            protected=True,
+            adaptive_newlines=adaptive_newlines,
+            glossary=glossary,
+            rhs_newline_strip_fields=rhs_newline_strip_fields,
+        )
+        return None
+    elif set(record) == set(bound) | {"hold"}:
+        reason = record["hold"]
+        if type(reason) is not str or not reason.strip() or len(reason) > 500:
+            raise ValueError("Invalid hold reason")
+        return None
+    else:
+        raise ValueError("Unexpected checkpoint fields")
+
+
+def scan_job(root, job, packets):
+    results = safe_path(root, "results")
+    files = {item.name for item in results.iterdir()} if results.exists() else set()
+    completed = {}
+    pending = []
+    for spec, packet in zip(job["packs"], packets, strict=True):
+        ptype = packet_type(packet)
+        cmeta = packet.get("compile_meta") or {}
+        glossary = packet.get("glossary") or []
+        rhs_strip_fields = packet.get("rhs_newline_strip_fields") or ()
+        for entry in packet["entries"]:
+            iid = item_id_of(entry, ptype)
+            name = checkpoint_name_for(packet["workpack_id"], iid)
+            bound = checkpoint_binding_for(job, spec, iid)
+            if name not in files:
+                pending.append((packet, entry, name, bound))
+                continue
+            files.remove(name)
+            record = decode(_read_child(results, name, 512 * 1024))
+            check_checkpoint(
+                record, bound, entry, adaptive_newlines=True,
+                pack_type=ptype, compile_meta=cmeta.get(iid), glossary=glossary,
+                rhs_newline_strip_fields=rhs_strip_fields,
+            )
+            completed[name] = record
+    if files:
+        raise ValueError("Unknown result files")
+    return completed, pending
+
+
+def _scan_agent_index(root, job):
+    results = safe_path(root, "results")
+    files = {item.name for item in results.iterdir()} if results.exists() else set()
+    expected_by_eid = {}
+    saved_items = []
+    saved_by_eid = {}
+    first_pending = None
+    pending_count = 0
+    for spec in job["packs"]:
+        pid = spec["workpack_id"]
+        for eid in spec["entry_ids"]:
+            if eid in expected_by_eid:
+                raise ValueError("Duplicate representative ID in assignment")
+            name = checkpoint_name_for(pid, eid)
+            expected_by_eid[eid] = (spec, name)
+            if name not in files:
+                if first_pending is None:
+                    first_pending = (spec, eid, name)
+                pending_count += 1
+            else:
+                files.remove(name)
+                saved_items.append((spec, eid, name))
+                saved_by_eid[eid] = (spec, name)
+    if files:
+        raise ValueError("Unknown result files")
+    return results, saved_by_eid, saved_items, first_pending, pending_count
+
+
+def _results_dir_fingerprint(results):
+    if not results.exists():
+        return digest(b"[]")
+    rows = []
+    with os.scandir(results) as entries:
+        for item in entries:
+            info = item.stat(follow_symlinks=False)
+            rows.append([item.name, info.st_size, info.st_mtime_ns])
+    rows.sort()
+    return digest(encode(rows))
+
+
+def _read_raw_cache_doc(root):
+    path = safe_path(root, _COUNTS_CACHE_FILE)
+    if not path.is_file():
+        return None
+    try:
+        cached = decode(read(path, 256 * 1024))
+    except (OSError, ValueError):
+        return None
+    return cached if type(cached) is dict else None
+
+
+def _valid_batch_receipt(rec, *, require_slots=False):
+    if not (
+        type(rec) is dict
+        and type(rec.get("token")) is str
+        and type(rec.get("payload_sha")) is str
+        and type(rec.get("confirmed")) is int
+        and type(rec.get("held")) is int
+        and rec["confirmed"] >= 0
+        and 0 <= rec["held"] <= rec["confirmed"]
+    ):
+        return False
+    if require_slots:
+        slots = rec.get("slots")
+        if (
+            type(slots) is not list
+            or len(slots) != rec["confirmed"]
+            or any(
+                type(pair) is not list
+                or len(pair) != 2
+                or type(pair[0]) is not str
+                or type(pair[1]) is not str
+                for pair in slots
+            )
+        ):
+            return False
+        aliases = rec.get("aliases")
+        if aliases is not None and (
+            type(aliases) is not dict
+            or any(type(k) is not str or type(v) is not str for k, v in aliases.items())
+        ):
+            return False
+    return True
+
+

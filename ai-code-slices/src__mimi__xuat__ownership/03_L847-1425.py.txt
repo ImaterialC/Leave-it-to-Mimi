@@ -1,0 +1,579 @@
+def resolve_corpus_ownership(
+    *,
+    store: WorkspaceStore,
+    allowed_statuses: list[str],
+    pattern_rules: list[PatternRule] | None = None,
+    verify_dotnet: bool = False,
+    include_skill_action_regex: bool = False,
+    include_skill_action_literals: bool = False,
+    newline_strip: NewlineStripConfig | None = None,
+    snapshot_info: WorkspaceSnapshotInfo | None = None,
+    defer_manual_review_names: bool = False,
+    populated_skill_units: set[int] | None = None,
+) -> OwnershipPlan:
+    """Compute corpus-wide key-level routing over ALL active DB entries + hard-fail conflict gate."""
+    nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
+    active_snap = snapshot_info if snapshot_info is not None else inspect_latest_workspace_snapshot(store)
+    is_v4 = active_snap is not None and active_snap.profile == GLOSSARY_PROFILE_V4
+
+    unit_stems: dict[int, str] = {}
+    playable_units: set[int] = set()
+    for r in store.conn.execute("SELECT unit_id, file_stem FROM units").fetchall():
+        uid = int(r["unit_id"])
+        unit_stems[uid] = str(r["file_stem"])
+    # Determine playable units from active SINGLE_UNIT entries + units table
+    for r in store.conn.execute(
+        "SELECT DISTINCT primary_unit_id FROM entries WHERE presence_status = 'ACTIVE' AND owner_scope = 'SINGLE_UNIT' AND primary_unit_id IS NOT NULL"
+    ).fetchall():
+        playable_units.add(int(r["primary_unit_id"]))
+
+    entry_links: dict[str, set[int]] = defaultdict(set)
+    for r in store.conn.execute("SELECT entry_id, unit_id FROM entry_unit_links").fetchall():
+        entry_links[str(r["entry_id"])].add(int(r["unit_id"]))
+
+    # Load ALL active entries (with optional translation) so key sharing is ALWAYS computed corpus-wide
+    sa_lit_filter = (
+        ""
+        if include_skill_action_literals
+        else "AND NOT (e.source_table = 'skill_action' AND e.field_path IN ('description', 'level_up_disp') AND e.export_mode != 'skill_action_regex')"
+    )
+    all_rows = [
+        dict(r)
+        for r in store.conn.execute(
+            f"""
+            SELECT
+                e.entry_id, e.source_table, e.record_key, e.field_path, e.category,
+                e.folder_name, e.file_stem_hint, e.export_mode, e.owner_scope,
+                e.primary_unit_id, e.decoded_jp, e.record_group_key, e.field_order,
+                e.key_collapsed_sha, e.source_sha256, e.context_json, e.last_snapshot_id,
+                t.en_text, t.status AS tl_status, t.source_sha256 AS tl_source_sha256,
+                t.origin AS tl_origin, t.origin_ref AS tl_origin_ref
+            FROM entries e
+            LEFT JOIN translations t ON t.entry_id = e.entry_id
+            WHERE e.presence_status = 'ACTIVE'
+              {sa_lit_filter}
+            ORDER BY e.source_table, e.record_group_key, e.field_order, e.entry_id
+            """
+        ).fetchall()
+    ]
+
+    v4_meta_by_eid: dict[str, V4NameEntryMeta | None] = {}
+    if is_v4:
+        for r in all_rows:
+            v4_meta_by_eid[str(r["entry_id"])] = parse_v4_name_entry_meta(r)
+
+    allowed_set = set(allowed_statuses)
+    approved_only_mode = allowed_set == {"APPROVED"}
+
+    def _is_drifted(row: dict[str, Any]) -> bool:
+        return str(row.get("tl_source_sha256") or "") != str(row["source_sha256"])
+
+    def _effective_lhs_jp(row: dict[str, Any]) -> str:
+        jp = str(row["decoded_jp"])
+        if nl_cfg.should_strip_lhs(str(row["source_table"]), str(row["field_path"])):
+            return strip_lhs_newlines(jp)
+        return jp
+
+    def _effective_ksha(row: dict[str, Any]) -> str:
+        jp = str(row["decoded_jp"])
+        if nl_cfg.should_strip_lhs(str(row["source_table"]), str(row["field_path"])):
+            stripped = strip_lhs_newlines(jp)
+            if stripped != jp:
+                return compute_four_forms(stripped).trimmed_collapsed_sha
+        return str(row["key_collapsed_sha"]) or compute_four_forms(jp).trimmed_collapsed_sha
+
+    # Known translated literal shas (non-drifted eligible DB translations + indexed unmanaged corpus)
+    known_literal_shas = compute_pattern_known_literal_shas(
+        store.conn,
+        allowed_statuses=allowed_statuses,
+        newline_strip=nl_cfg,
+    )
+
+    pf: PatternPreflightResult = preflight_pattern_rules(
+        store=store,
+        rules=pattern_rules or [],
+        known_literal_shas=known_literal_shas,
+        verify_dotnet=verify_dotnet,
+    )
+
+    plan = OwnershipPlan(
+        covered_entry_ids=dict(pf.covered_entry_ids),
+        warnings=list(pf.warnings),
+    )
+
+    # Build FULL active literal groups BEFORE pattern-rule or status filtering so siblings remain visible
+    all_literal_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    template_regex_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    regex_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    skipped_sa_total = 0
+    skipped_sa_eligible = 0
+
+    for r in all_rows:
+        if r["export_mode"] == "skill_action_regex":
+            if str(r["entry_id"]) in pf.covered_entry_ids:
+                continue
+            if not include_skill_action_regex:
+                skipped_sa_total += 1
+                if r["tl_status"] in allowed_set and str(r["en_text"] or "").strip():
+                    skipped_sa_eligible += 1
+                continue
+            regex_groups[str(r["decoded_jp"])].append(r)
+        elif r["export_mode"] == "template_regex":
+            template_regex_groups[str(r["decoded_jp"])].append(r)
+        else:
+            ksha = _effective_ksha(r)
+            all_literal_groups[ksha].append(r)
+
+    if not include_skill_action_regex and skipped_sa_total > 0:
+        plan.warnings.append(
+            f"Skipped {skipped_sa_total} skill_action_regex entry/entries "
+            f"({skipped_sa_eligible} eligible at current min_status): "
+            "skill_action regex export is disabled by default until multi-action "
+            "_detailTextList assembly parity is verified; pass --include-skill-action-regex "
+            "to opt in (see docs/ledger/PLUGINS_AND_SKILL_HOOKS.md)."
+        )
+
+    conflicts: list[ExportConflict] = []
+    items_by_file: dict[str, list[RoutedItem]] = defaultdict(list)
+    file_meta: dict[str, tuple[str, int | None]] = {}
+
+    # Emit active curated pattern rules into Z_Shared.txt
+    if pf.active_rules:
+        plan.all_active_target_files.add(SHARED_REL_PATH)
+        file_meta[SHARED_REL_PATH] = ("Shared", None)
+        for rule in pf.active_rules:
+            items_by_file[SHARED_REL_PATH].append(
+                RoutedItem(
+                    rel_path=SHARED_REL_PATH,
+                    category="Shared",
+                    unit_id=None,
+                    kind="pattern_rule",
+                    source_table=",".join(rule.target_tables),
+                    field_path=rule.rule_id,
+                    record_group_key=f"pattern|{rule.rule_id}",
+                    field_order=999999,
+                    decoded_jp=rule.pattern,
+                    en_text=rule.replacement,
+                    entry_ids=[eid for eid, rid in pf.covered_entry_ids.items() if rid == rule.rule_id],
+                    pattern_rule=rule,
+                )
+            )
+
+    def _is_protected_human(row: dict[str, Any]) -> bool:
+        en_val = str(row.get("en_text") or "").strip()
+        if not en_val or _is_drifted(row):
+            return False
+        st = str(row.get("tl_status") or "")
+        if st == "APPROVED":
+            return True
+        if str(row.get("tl_origin") or "") == "human":
+            if st == "REVIEWED":
+                return True
+            if st == "DRAFT" and not approved_only_mode:
+                return True
+        return False
+
+    # Resolve literal groups against FULL active membership
+    for _ksha, full_grp in all_literal_groups.items():
+        uncovered_grp = [r for r in full_grp if str(r["entry_id"]) not in pf.covered_entry_ids]
+        if not uncovered_grp:
+            continue
+        rel_path, cat, uid = _determine_key_destination(uncovered_grp, unit_stems, playable_units, entry_links)
+        plan.all_active_target_files.add(rel_path)
+
+        eligible: list[dict[str, Any]] = []
+        for r in uncovered_grp:
+            if r["tl_status"] not in allowed_set or not str(r["en_text"] or "").strip():
+                continue
+            if _is_drifted(r):
+                plan.drifted_entries.append(
+                    DriftedEntry(
+                        entry_id=str(r["entry_id"]),
+                        rel_path=rel_path,
+                        category=cat,
+                        unit_id=uid,
+                        reason="Translation source_sha256 differs from active entry source_sha256",
+                    )
+                )
+                continue
+            eligible.append(r)
+
+        if not eligible:
+            continue
+
+        is_boss_grp = is_boss_description_group(full_grp, newline_strip=nl_cfg)
+        if is_boss_grp:
+            distinct_ens = sorted(
+                {format_boss_description_en(str(r["en_text"]).strip()) for r in eligible}
+            )
+        else:
+            distinct_ens = sorted({str(r["en_text"]).strip() for r in eligible})
+        if len(distinct_ens) > 1:
+            conflicts.append(
+                ExportConflict(
+                    kind="literal",
+                    key_preview=str(eligible[0]["decoded_jp"])[:80],
+                    distinct_en=distinct_ens,
+                    entry_ids=[str(r["entry_id"]) for r in eligible],
+                    tables=sorted({f"{r['source_table']}.{r['field_path']}" for r in eligible}),
+                    resolution_hint="Align all eligible translations for this shared key to a single EN value.",
+                )
+            )
+            continue
+
+        chosen_en = distinct_ens[0]
+        full_tables = sorted({f"{r['source_table']}.{r['field_path']}" for r in full_grp})
+        key_preview = str(eligible[0]["decoded_jp"])[:80]
+
+        # Protected human divergence check across full_grp (incl. pattern-covered rows)
+        divergent_protected = [
+            r
+            for r in full_grp
+            if _is_protected_human(r)
+            and (
+                format_boss_description_en(str(r["en_text"]).strip())
+                if is_boss_grp
+                else str(r["en_text"]).strip()
+            )
+            != chosen_en
+        ]
+        if divergent_protected:
+            prot_vals = sorted({str(r["en_text"]).strip() for r in divergent_protected})
+            conflicts.append(
+                ExportConflict(
+                    kind="protected_human_conflict",
+                    key_preview=key_preview,
+                    distinct_en=sorted({chosen_en, *prot_vals}),
+                    entry_ids=sorted({str(r["entry_id"]) for r in (*eligible, *divergent_protected)}),
+                    tables=full_tables,
+                    resolution_hint="Reconcile sibling translation with protected APPROVED/human row(s).",
+                )
+            )
+            continue
+
+        # v4 deterministic-name & manual-review constraints across full_grp
+        if is_v4:
+            nc = summarize_v4_key_name_constraints(full_grp, v4_meta_by_eid)
+            if nc.reserved_candidates and (
+                len(nc.reserved_candidates) > 1 or nc.reserved_candidates[0] != chosen_en
+            ):
+                hint = (
+                    f"Align shared key translation to reserved candidate_en {nc.reserved_candidates[0]!r}."
+                    if len(nc.reserved_candidates) == 1
+                    else f"Conflicting reserved candidate_en values: {list(nc.reserved_candidates)}."
+                )
+                conflicts.append(
+                    ExportConflict(
+                        kind="v4_reserved_name_conflict",
+                        key_preview=key_preview,
+                        distinct_en=sorted({chosen_en, *nc.reserved_candidates}),
+                        entry_ids=sorted({str(r["entry_id"]) for r in eligible} | set(nc.reserved_entry_ids)),
+                        tables=full_tables,
+                        resolution_hint=hint,
+                    )
+                )
+                continue
+
+            if nc.manual_review_entry_ids:
+                by_eid = {str(r["entry_id"]): r for r in full_grp}
+                unresolved_rev_ids = [
+                    eid
+                    for eid in nc.manual_review_entry_ids
+                    if not (
+                        eid in by_eid
+                        and by_eid[eid]["tl_status"] == "APPROVED"
+                        and not _is_drifted(by_eid[eid])
+                        and str(by_eid[eid]["en_text"] or "").strip() == chosen_en
+                    )
+                ]
+                if unresolved_rev_ids:
+                    if defer_manual_review_names:
+                        plan.warnings.append(
+                            f"Deferred manual-review name key {key_preview!r} ({len(unresolved_rev_ids)} entry/entries)"
+                        )
+                        continue
+                    sample_ids = ", ".join(unresolved_rev_ids[:5])
+                    conflicts.append(
+                        ExportConflict(
+                            kind="v4_manual_review_name_conflict",
+                            key_preview=key_preview,
+                            distinct_en=[chosen_en],
+                            entry_ids=sorted({str(r["entry_id"]) for r in eligible} | set(unresolved_rev_ids)),
+                            tables=full_tables,
+                            resolution_hint=f"Review and approve manual-review entry_id(s): {sample_ids} with matching EN {chosen_en!r}.",
+                        )
+                    )
+                    continue
+
+        rep = _select_authoritative_rep(
+            uncovered_grp,
+            playable_units=playable_units,
+            entry_links=entry_links,
+            canonical_uid=uid,
+            rel_path=rel_path,
+        )
+        global_tag = ""
+        if all(str(r.get("tl_origin") or "") == GLOBAL_MASTERDB_ORIGIN for r in eligible):
+            tags = {
+                str(r.get("tl_origin_ref") or "").split(":", 1)[0].strip()
+                for r in eligible
+            }
+            if len(tags) == 1:
+                candidate_tag = next(iter(tags))
+                if GLOBAL_SOURCE_TAG_RE.fullmatch(candidate_tag):
+                    global_tag = candidate_tag
+        file_meta[rel_path] = (cat, uid)
+        items_by_file[rel_path].append(
+            RoutedItem(
+                rel_path=rel_path,
+                category=cat,
+                unit_id=uid,
+                kind="literal",
+                source_table=str(rep["source_table"]),
+                field_path=str(rep["field_path"]),
+                record_group_key=str(rep["record_group_key"] or f"{rep['source_table']}|{rep['record_key']}"),
+                field_order=int(rep["field_order"] or 0),
+                decoded_jp=_effective_lhs_jp(rep),
+                en_text=chosen_en,
+                entry_ids=[str(r["entry_id"]) for r in eligible],
+                source_categories=frozenset(str(r["category"]) for r in eligible),
+                source_fields=frozenset(f"{r['source_table']}.{r['field_path']}" for r in eligible),
+                is_deterministic_only=all(
+                    str(r.get("tl_origin") or "") in ALL_DETERMINISTIC_ORIGINS for r in eligible
+                ),
+                global_source_tag=global_tag,
+                enemy_skill_slots=(
+                    _collect_enemy_skill_slots(uncovered_grp)
+                    if str(rep["source_table"]) == "skill_data"
+                    and all(_is_enemy_only_skill_row(r) for r in uncovered_grp if str(r["source_table"]) == "skill_data")
+                    else ()
+                ),
+            )
+        )
+
+    # Resolve non-skill template_regex groups (runtime {0}/{1}/... templates)
+    for tpl_jp, full_grp in template_regex_groups.items():
+        uncovered_grp = [r for r in full_grp if str(r["entry_id"]) not in pf.covered_entry_ids]
+        if not uncovered_grp:
+            continue
+        rel_path, cat, uid = _determine_key_destination(uncovered_grp, unit_stems, playable_units, entry_links)
+        if rel_path == ENEMIES_REL_PATH:
+            raise ValueError(
+                f"template_regex is forbidden on literal-only {ENEMIES_REL_PATH}: {tpl_jp[:60]!r}"
+            )
+        plan.all_active_target_files.add(rel_path)
+
+        eligible = []
+        for r in uncovered_grp:
+            if r["tl_status"] not in allowed_set or not str(r["en_text"] or "").strip():
+                continue
+            if _is_drifted(r):
+                plan.drifted_entries.append(
+                    DriftedEntry(
+                        entry_id=str(r["entry_id"]),
+                        rel_path=rel_path,
+                        category=cat,
+                        unit_id=uid,
+                        reason="Translation source_sha256 differs from active entry source_sha256",
+                    )
+                )
+                continue
+            eligible.append(r)
+
+        if not eligible:
+            continue
+        distinct_ens = sorted({str(r["en_text"]).strip() for r in eligible})
+        if len(distinct_ens) > 1:
+            conflicts.append(
+                ExportConflict(
+                    kind="template_regex",
+                    key_preview=tpl_jp[:80],
+                    distinct_en=distinct_ens,
+                    entry_ids=[str(r["entry_id"]) for r in eligible],
+                    tables=sorted({f"{r['source_table']}.{r['field_path']}" for r in eligible}),
+                    resolution_hint="Align all eligible translations for this shared template_regex key to a single EN value.",
+                )
+            )
+            continue
+
+        chosen_en = distinct_ens[0]
+        divergent_protected = [
+            r for r in full_grp if _is_protected_human(r) and str(r["en_text"]).strip() != chosen_en
+        ]
+        if divergent_protected:
+            prot_vals = sorted({str(r["en_text"]).strip() for r in divergent_protected})
+            conflicts.append(
+                ExportConflict(
+                    kind="protected_human_conflict",
+                    key_preview=tpl_jp[:80],
+                    distinct_en=sorted({chosen_en, *prot_vals}),
+                    entry_ids=sorted({str(r["entry_id"]) for r in (*eligible, *divergent_protected)}),
+                    tables=sorted({f"{r['source_table']}.{r['field_path']}" for r in full_grp}),
+                    resolution_hint="Reconcile sibling translation with protected APPROVED/human row(s).",
+                )
+            )
+            continue
+
+        rep = _select_authoritative_rep(
+            uncovered_grp,
+            playable_units=playable_units,
+            entry_links=entry_links,
+            canonical_uid=uid,
+            rel_path=rel_path,
+        )
+        global_tag = ""
+        if all(str(r.get("tl_origin") or "") == GLOBAL_MASTERDB_ORIGIN for r in eligible):
+            tags = {
+                str(r.get("tl_origin_ref") or "").split(":", 1)[0].strip()
+                for r in eligible
+            }
+            if len(tags) == 1:
+                candidate_tag = next(iter(tags))
+                if GLOBAL_SOURCE_TAG_RE.fullmatch(candidate_tag):
+                    global_tag = candidate_tag
+        file_meta[rel_path] = (cat, uid)
+        items_by_file[rel_path].append(
+            RoutedItem(
+                rel_path=rel_path,
+                category=cat,
+                unit_id=uid,
+                kind="template_regex",
+                source_table=str(rep["source_table"]),
+                field_path=str(rep["field_path"]),
+                record_group_key=str(rep["record_group_key"] or f"{rep['source_table']}|{rep['record_key']}"),
+                field_order=int(rep["field_order"] or 0),
+                decoded_jp=tpl_jp,
+                en_text=chosen_en,
+                entry_ids=[str(r["entry_id"]) for r in eligible],
+                source_categories=frozenset(str(r["category"]) for r in eligible),
+                source_fields=frozenset(f"{r['source_table']}.{r['field_path']}" for r in eligible),
+                is_deterministic_only=all(
+                    str(r.get("tl_origin") or "") in ALL_DETERMINISTIC_ORIGINS for r in eligible
+                ),
+                global_source_tag=global_tag,
+                source_sha256=str(rep["source_sha256"]),
+            )
+        )
+
+    # Resolve skill_action regex template groups
+    for tpl_jp, grp in regex_groups.items():
+        rel_path, cat, uid = _determine_key_destination(grp, unit_stems, playable_units, entry_links)
+        plan.all_active_target_files.add(rel_path)
+
+        eligible = []
+        for r in grp:
+            if r["tl_status"] not in allowed_set or not str(r["en_text"] or "").strip():
+                continue
+            if _is_drifted(r):
+                plan.drifted_entries.append(
+                    DriftedEntry(
+                        entry_id=str(r["entry_id"]),
+                        rel_path=rel_path,
+                        category=cat,
+                        unit_id=uid,
+                        reason="Translation source_sha256 differs from active entry source_sha256",
+                    )
+                )
+                continue
+            eligible.append(r)
+
+        if not eligible:
+            continue
+        distinct_ens = sorted({str(r["en_text"]).strip() for r in eligible})
+        if len(distinct_ens) > 1:
+            conflicts.append(
+                ExportConflict(
+                    kind="skill_action_regex",
+                    key_preview=tpl_jp[:80],
+                    distinct_en=distinct_ens,
+                    entry_ids=[str(r["entry_id"]) for r in eligible],
+                    tables=sorted({f"{r['source_table']}.{r['field_path']}" for r in eligible}),
+                )
+            )
+            continue
+
+        rep = _select_authoritative_rep(
+            grp,
+            playable_units=playable_units,
+            entry_links=entry_links,
+            canonical_uid=uid,
+            rel_path=rel_path,
+        )
+        file_meta[rel_path] = (cat, uid)
+        items_by_file[rel_path].append(
+            RoutedItem(
+                rel_path=rel_path,
+                category=cat,
+                unit_id=uid,
+                kind="skill_action_regex",
+                source_table=str(rep["source_table"]),
+                field_path=str(rep["field_path"]),
+                record_group_key=str(rep["record_group_key"] or f"{rep['source_table']}|{rep['record_key']}"),
+                field_order=int(rep["field_order"] or 0),
+                decoded_jp=tpl_jp,
+                en_text=distinct_ens[0],
+                entry_ids=[str(r["entry_id"]) for r in eligible],
+                source_categories=frozenset(str(r["category"]) for r in eligible),
+                is_deterministic_only=all(
+                    str(r.get("tl_origin") or "") in ALL_DETERMINISTIC_ORIGINS for r in eligible
+                ),
+            )
+        )
+
+    if conflicts:
+        raise ExportConflictError(conflicts)
+
+    # Canonical playable units permanently retain their own Units/<Unit>_<ID>.txt file
+    # (sparse-unit folding into Z_Shared.txt is intentionally disabled).
+    _ = populated_skill_units
+
+    # Deterministic per-file ordering guaranteeing zero repeated '// --- ... ---' headers:
+    # - Field-sectioned files (Units/, VoiceActors, Profiles, Locations, Skills_Shared,
+    #   GuildHouse_Shared, Z_Shared): group strictly by (kind, table_order, field_order,
+    #   source_table, field_path) before record_group_key; regexes specific->general
+    #   (first-match-wins XUAT order).
+    # - Table-sectioned catalogs: group literals strictly by (table_order, source_table)
+    #   before record_group_key so each table header appears once while keeping sibling
+    #   fields paired per record; template_regex items group by (source_table, field_path)
+    #   ordered specific->general.
+    _kind_rank = {
+        "literal": 0,
+        "pattern_rule": 1,
+        "template_regex": 2,
+        "skill_action_regex": 3,
+    }
+    for rel_path, items in items_by_file.items():
+        if is_field_sectioned_path(rel_path):
+            items.sort(
+                key=lambda x: (
+                    _kind_rank.get(x.kind, 9),
+                    0 if x.kind == "pattern_rule" else (x.field_order // 1000),
+                    0 if x.kind == "pattern_rule" else x.field_order,
+                    "" if x.kind == "pattern_rule" else x.source_table,
+                    "" if x.kind == "pattern_rule" else x.field_path,
+                    pattern_specificity_key(x.decoded_jp)
+                    if x.kind != "literal"
+                    else (0, 0, 0, ""),
+                    _group_sort_key(x.record_group_key),
+                    x.decoded_jp,
+                )
+            )
+        else:
+            items.sort(
+                key=lambda x: (
+                    _kind_rank.get(x.kind, 9),
+                    0 if x.kind == "pattern_rule" else (x.field_order // 1000),
+                    "" if x.kind == "pattern_rule" else x.source_table,
+                    x.field_path if x.kind in ("template_regex", "skill_action_regex") else "",
+                    pattern_specificity_key(x.decoded_jp)
+                    if x.kind != "literal"
+                    else (0, 0, 0, ""),
+                    _group_sort_key(x.record_group_key),
+                    x.field_order,
+                    x.decoded_jp,
+                )
+            )
+
+    plan.items_by_file = dict(items_by_file)
+    plan.file_meta = file_meta
+    return plan

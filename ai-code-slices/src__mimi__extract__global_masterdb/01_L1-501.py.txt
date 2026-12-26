@@ -1,0 +1,501 @@
+"""Lean canonical Global MasterDB translation importer and technical validator."""
+
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+import unicodedata
+from collections import Counter
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Literal
+
+from mimi.config import (
+    DEFAULT_GLOBAL_EXCLUDE_FIELDS,
+    GLOSSARY_PROFILE_V4,
+    NewlineStripConfig,
+    collapse_rhs_newlines,
+)
+from mimi.db.readonly_snapshot import require_workspace_snapshot_profile
+from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.glossary.catalog import GlossaryV4Error
+from mimi.glossary.contexts import resolve_entry_context
+from mimi.glossary.placeholder import GlossaryPlaceholderEngine, avoid_pattern_for_entry
+from mimi.glossary.staged import ActiveGlossaryV4
+from mimi.ops.protocol import detect_dummy_translation
+from mimi.workpack.binding import (
+    parse_json_unique_object,
+)
+from mimi.workpack.materialize import (
+    MaterializationContext,
+    summarize_v4_key_name_constraints,
+)
+from mimi.workpack.warning_review import delete_warning_ack
+from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_group
+from mimi.xuat.codec import XuatCodecError, escape_xuat_field, parse_xuat_line
+from mimi.xuat.rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
+
+from .readonly import open_readonly_sqlite, sha256_file
+from .text_utils import (
+    contains_japanese,
+    decode_db_text,
+    extract_placeholders,
+    extract_rich_tags,
+    format_record_key,
+    is_extractable_text,
+    sanitize_filename,
+)
+
+GLOBAL_MASTERDB_ORIGIN = "global_masterdb"
+GLOBAL_IMPORT_META_KEY = "global_masterdb_last_import"
+GLOBAL_QUALITY_FILTER_VERSION = 8
+GLOBAL_SOURCE_TAG_RE = re.compile(r"^global_master\.db_[A-Za-z0-9._-]+$")
+_YYYYMMDD_RE = re.compile(r"^\d{8}$")
+_WS_RUN_RE = re.compile(r"\s+")
+_ELLIPSIS_RUN_RE = re.compile(r"(?:\u2026+|\.{3,})")
+_GLOBAL_VARIANTS = (
+    ("デレマス", "(IM@S CG)", "(Deremas)"),
+    ("クリスマス", "(Holiday)", "(Christmas)"),
+)
+
+# Confirmed Global MasterDB quality exclusions (never blindly import defective Global rows):
+# 1. American 12-hour clock (a.m./p.m.) or UTC/US timezone-shifted schedules (must use 24h JST).
+_GLOBAL_AMERICAN_TIME_RE = re.compile(
+    r"(?:\b\d{1,2}(?::\d{2})?\s*(?:a\.m\.|p\.m\.|am|pm)\b"
+    r"|\b(?:UTC|GMT|PST|PDT|EST|EDT|CST|CDT|MST|MDT)\b)",
+    re.IGNORECASE,
+)
+# 2. Popup/navi message windows where Global stripped all \n breaks needed by JP popup boxes.
+_GLOBAL_POPUP_NEWLINE_REQUIRED_FIELDS: frozenset[tuple[str, str]] = frozenset(
+    {
+        ("event_navi_comment", "description"),
+        ("seven_navi_comment", "description"),
+        ("caravan_navi_comment", "description"),
+        ("navi_comment", "description"),
+        ("login_bonus_detail", "description"),
+        ("login_bonus_message_data", "message"),
+        ("sd_navi_comment", "description"),
+        ("mre_navi_comment", "description"),
+        ("empress_sfc_navi_comment", "description"),
+        ("sfc_navi_comment", "description"),
+        ("sre_announce_data", "comment"),
+        ("arcade_list", "description"),
+        ("bsm_navi_comment", "description"),
+        ("kmk_navi_comment", "description"),
+        ("nbb_navi_comment", "description"),
+        ("pkb_navi_comment", "description"),
+        ("ttk_navi_comment", "description"),
+        ("srt_action", "talk_text"),
+        ("asm_reaction_data", "message"),
+    }
+)
+# 3. Extended dramatic JP ellipses (4+ … chars) crushed by Global down to a single 3-dot ellipsis.
+_JP_EXTENDED_ELLIPSIS_RE = re.compile(r"\u2026{4,}")
+_EN_EXTENDED_ELLIPSIS_RE = re.compile(r"(?:\.{4,}|\u2026{2,})")
+# 4. Missing Global copy represented only by question marks.
+_QUESTION_MARKS_RE = re.compile(r"[?？][?？\s]*")
+
+
+def check_global_quality_exclusion(
+    source_table: str,
+    field_path: str,
+    live_jp: str,
+    global_en: str,
+    *,
+    newline_strip: NewlineStripConfig | None = None,
+) -> str | None:
+    """Return a confirmed exclusion reason when a Global row must be skipped for AI translation."""
+    if _QUESTION_MARKS_RE.fullmatch(global_en.strip()) and not _QUESTION_MARKS_RE.fullmatch(live_jp.strip()):
+        return "question_mark_placeholder"
+    if _GLOBAL_AMERICAN_TIME_RE.search(global_en):
+        return "american_time_or_timezone"
+    nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
+    if (
+        (source_table, field_path) in _GLOBAL_POPUP_NEWLINE_REQUIRED_FIELDS
+        and not nl_cfg.should_strip_rhs(source_table, field_path)
+        and "\n" in live_jp
+        and "\n" not in global_en
+    ):
+        return "missing_popup_newlines"
+    if _JP_EXTENDED_ELLIPSIS_RE.search(live_jp) and not _EN_EXTENDED_ELLIPSIS_RE.search(global_en):
+        return "crushed_extended_ellipsis"
+    return None
+
+
+@dataclass(slots=True)
+class GlobalImportResult:
+    source_tag: str
+    dry_run: bool
+    en_db_path: str
+    jp_ref_db_path: str
+    snapshot_id: int
+    pk_candidates: int = 0
+    imported_pk: int = 0
+    propagated_siblings: int = 0
+    overridden_existing: int = 0
+    already_current: int = 0
+    swapped_entries: int = 0
+    swap_replacements: int = 0
+    fallback_kept_global: int = 0
+    cosmetic_drift_allowed: int = 0
+    skipped_semantic_drift: int = 0
+    skipped_quality_exclusion: int = 0
+    reverted_stale_global: int = 0
+    skipped_shared_key_conflict: int = 0
+    skipped_protected: int = 0
+    skipped_v3_name_constraint: int = 0
+    skipped_technical_error: int = 0
+    report_json_path: str = ""
+    report_md_path: str = ""
+    by_field: dict[str, int] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "source_tag": self.source_tag,
+            "dry_run": self.dry_run,
+            "en_db_path": self.en_db_path,
+            "jp_ref_db_path": self.jp_ref_db_path,
+            "snapshot_id": self.snapshot_id,
+            "pk_candidates": self.pk_candidates,
+            "imported_pk": self.imported_pk,
+            "propagated_siblings": self.propagated_siblings,
+            "overridden_existing": self.overridden_existing,
+            "already_current": self.already_current,
+            "swapped_entries": self.swapped_entries,
+            "swap_replacements": self.swap_replacements,
+            "fallback_kept_global": self.fallback_kept_global,
+            "cosmetic_drift_allowed": self.cosmetic_drift_allowed,
+            "skipped_semantic_drift": self.skipped_semantic_drift,
+            "skipped_quality_exclusion": self.skipped_quality_exclusion,
+            "reverted_stale_global": self.reverted_stale_global,
+            "skipped_shared_key_conflict": self.skipped_shared_key_conflict,
+            "skipped_protected": self.skipped_protected,
+            "skipped_v3_name_constraint": self.skipped_v3_name_constraint,
+            "skipped_technical_error": self.skipped_technical_error,
+            "report_json_path": self.report_json_path,
+            "report_md_path": self.report_md_path,
+            "by_field": dict(sorted(self.by_field.items())),
+        }
+
+
+def derive_global_source_tag(en_db_path: Path, explicit_tag: str = "") -> str:
+    """Derive and validate the Global MasterDB attribution tag (e.g. global_master.db_20230330)."""
+    cleaned = explicit_tag.strip()
+    if cleaned:
+        if not GLOBAL_SOURCE_TAG_RE.fullmatch(cleaned):
+            raise ValueError(
+                f"Invalid Global source tag {cleaned!r}: must match {GLOBAL_SOURCE_TAG_RE.pattern}"
+            )
+        return cleaned
+    parent_name = en_db_path.parent.name.strip()
+    if _YYYYMMDD_RE.fullmatch(parent_name):
+        return f"global_master.db_{parent_name}"
+    stem = sanitize_filename(en_db_path.stem, "snapshot").replace(" ", "_")
+    tag = f"global_master.db_{stem}"
+    if not GLOBAL_SOURCE_TAG_RE.fullmatch(tag):
+        return "global_master.db_snapshot"
+    return tag
+
+
+def _norm_cosmetic(text: str) -> str:
+    s = unicodedata.normalize("NFKC", text)
+    s = _WS_RUN_RE.sub("", s)
+    return _ELLIPSIS_RUN_RE.sub("...", s)
+
+
+def classify_jp_drift(archive_jp: str, live_jp: str) -> Literal["EXACT", "COSMETIC", "SEMANTIC"]:
+    """Classify JP text drift between archive JP snapshot and live master_cdb_derived.db."""
+    if archive_jp == live_jp:
+        return "EXACT"
+    if _norm_cosmetic(archive_jp) == _norm_cosmetic(live_jp):
+        return "COSMETIC"
+    return "SEMANTIC"
+
+
+def _compile_v3_swap_pattern(literal: str, *, en: str, plural_en: str) -> re.Pattern[str]:
+    """Mirror validator._compile_v3_avoid_pattern without circular import."""
+    body = rf"(?<![A-Za-z0-9'\u2019]){re.escape(literal)}(?![A-Za-z0-9])"
+    icase_pat = re.compile(body, re.IGNORECASE)
+    if (en and icase_pat.search(en)) or (plural_en and icase_pat.search(plural_en)):
+        return re.compile(body)
+    return icase_pat
+
+
+def validate_global_translation(
+    entry: Mapping[str, Any],
+    en_text: str,
+    *,
+    expected_source_sha: str | None = None,
+) -> tuple[bool, list[str]]:
+    """Shared technical-only validator for Global MasterDB translations (Gates 1-4 + RHS/nesting).
+
+    Deliberately omits Gate 5 glossary rejection and warning_review so Global fallback wording
+    remains exportable, validatable, and cold-reset bootstrappable.
+    """
+    errors: list[str] = []
+    jp = str(entry["decoded_jp"])
+    source_sha = str(entry["source_sha256"])
+    cleaned = en_text.strip()
+
+    if expected_source_sha is not None and expected_source_sha != source_sha:
+        errors.append("SOURCE_DRIFT: JP source hash changed since import")
+    if not cleaned:
+        errors.append("EMPTY_TRANSLATION: Translation text is empty")
+        return False, errors
+
+    escaped_rhs: str | None = None
+    try:
+        ek = escape_xuat_field(jp, is_key=True)
+        ev = escape_xuat_field(cleaned, is_key=False)
+        parsed = parse_xuat_line(f"{ek}={ev}", 1)
+        if parsed.kind != "entry" or parsed.decoded_value != cleaned:
+            errors.append("CODEC_ROUNDTRIP_FAIL: XUAT round-trip mismatch")
+        else:
+            escaped_rhs = ev
+            raw_scan = scan_raw_xuat_line_rhs(f"{ek}={ev}")
+            if raw_scan.has_tl_note:
+                errors.append("TL_NOTE_LEAK: Translator note detected in raw RHS")
+            if raw_scan.has_xu003:
+                errors.append("XU003_TOKEN_LEAK: Forbidden placeholder token detected in raw RHS")
+    except XuatCodecError as exc:
+        errors.append(f"CODEC_ERROR: {exc}")
+
+    expected_ph = Counter(json.loads(str(entry.get("placeholders_json", "[]"))))
+    actual_ph = Counter(extract_placeholders(cleaned))
+    if expected_ph != actual_ph:
+        errors.append(
+            f"PLACEHOLDER_MISMATCH: expected {dict(expected_ph)}, got {dict(actual_ph)}"
+        )
+
+    expected_tags = Counter(json.loads(str(entry.get("tags_json", "[]"))))
+    actual_tags = Counter(extract_rich_tags(cleaned))
+    if expected_tags != actual_tags:
+        errors.append(
+            f"TAG_MISMATCH: expected {dict(expected_tags)}, got {dict(actual_tags)}"
+        )
+
+    nest_res = validate_rich_tag_nesting(cleaned, source_text=jp)
+    if not nest_res.ok:
+        errors.append(f"TAG_NESTING_ERROR: {nest_res.reason}")
+
+    if contains_japanese(cleaned):
+        errors.append("JP_LEAK: Japanese kana/kanji characters remain in English translation")
+
+    dummy_reason = detect_dummy_translation(jp, cleaned)
+    if dummy_reason is not None:
+        errors.append(f"SUSPECT_DUMMY_TRANSLATION: {dummy_reason}")
+
+    rhs_res = scan_translation_rhs(cleaned, raw_rhs=escaped_rhs)
+    if rhs_res.has_tl_note and not any(e.startswith("TL_NOTE_LEAK:") for e in errors):
+        errors.append("TL_NOTE_LEAK: Translator note detected in translation value")
+    if rhs_res.has_xu003 and not any(e.startswith("XU003_TOKEN_LEAK:") for e in errors):
+        errors.append("XU003_TOKEN_LEAK: Forbidden placeholder token detected in translation value")
+
+    return len(errors) == 0, errors
+
+
+def _normalize_global_en(entry: Mapping[str, Any], en_text: str) -> str:
+    en_text = en_text.replace("\u00a0", " ")
+    jp = str(entry["decoded_jp"])
+    if "オーエド" in jp:
+        en_text = re.sub(r"\bOedo\b", "Ooedo", en_text)
+    for trigger, old, new in _GLOBAL_VARIANTS:
+        if trigger in jp:
+            en_text = en_text.replace(old, new)
+    if (
+        str(entry.get("source_table") or "") == "unit_profile"
+        and str(entry.get("field_path") or "") == "voice"
+        and "\u30fb" in en_text
+    ):
+        return en_text.replace("\u30fb", ".")
+    return en_text
+
+
+def apply_best_effort_glossary_swap(
+    jp: str,
+    en_text: str,
+    *,
+    entry: Mapping[str, Any],
+    glossary: ActiveGlossaryV4,
+    engine: GlossaryPlaceholderEngine | None = None,
+) -> tuple[str, list[dict[str, str]], bool]:
+    """Run logged longest-first v4 avoid swap (enforce='error') strictly inside Global MasterDB import.
+
+    Preserves 100% Global 20230330 coverage with Global fallback on technical failure; isolated from
+    Assignment and AI worker pipelines (Owner Decision Q1).
+    """
+    candidates: list[tuple[str, str, re.Pattern[str], str]] = []
+    occ_ctx = resolve_entry_context(
+        str(entry.get("source_table") or ""),
+        str(entry.get("field_path") or ""),
+        str(entry.get("category") or ""),
+    )
+    active_engine = engine if engine is not None else GlossaryPlaceholderEngine(glossary.rule_view_data)
+    try:
+        sub = active_engine.substitute(jp, context=occ_ctx, is_regex_line=False)
+    except (ValueError, GlossaryV4Error):
+        return en_text, [], False
+
+    audit_ids: set[int] = set()
+    for item in sub.ledger:
+        audit_ids.add(item.source_entry_id)
+        audit_ids.add(item.token_id)
+    for term in sub.active_unmasked_terms:
+        audit_ids.add(int(term["id"]))
+
+    for eid in sorted(audit_ids):
+        row = active_engine.entries_by_id.get(eid)
+        if not row or row.get("enforce", "advisory") != "error":
+            continue
+        pref_en = str(row.get("en") or "")
+        if not pref_en:
+            continue
+        for bad in row.get("avoid", ()):
+            if not bad:
+                continue
+            pat = avoid_pattern_for_entry(bad, row)
+            candidates.append((bad, pref_en, pat, str(row.get("jp") or "")))
+
+    if not candidates:
+        return en_text, [], False
+
+    # Longest avoid literal first so e.g. "Big Bro" precedes "Bro".
+    candidates.sort(key=lambda item: (-len(item[0]), item[0], item[3]))
+    dedup_seen: set[tuple[str, str]] = set()
+    swapped = en_text
+    applied: list[dict[str, str]] = []
+    for bad, preferred_en, pat, trigger_jp in candidates:
+        dk = (bad.casefold(), preferred_en)
+        if dk in dedup_seen:
+            continue
+        dedup_seen.add(dk)
+        new_text, count = pat.subn(preferred_en, swapped)
+        if count > 0 and new_text != swapped:
+            swapped = new_text
+            applied.append(
+                {
+                    "jp": trigger_jp,
+                    "from": bad,
+                    "to": preferred_en,
+                    "count": str(count),
+                }
+            )
+
+    if not applied:
+        return en_text, [], False
+
+    ok, _errs = validate_global_translation(entry, swapped)
+    if ok:
+        return swapped, applied, False
+    return en_text, [], True
+
+
+def _existing_tables(conn: sqlite3.Connection) -> set[str]:
+    return {
+        str(r[0])
+        for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall()
+    }
+
+
+def _table_columns(conn: sqlite3.Connection, table: str) -> set[str]:
+    return {str(r[1]) for r in conn.execute(f'PRAGMA table_info("{table}")').fetchall()}
+
+
+def _load_source_table_map(
+    conn: sqlite3.Connection,
+    present_tables: set[str],
+    table_specs: Mapping[str, Any],
+    *,
+    exclude_set: set[tuple[str, str]],
+) -> dict[str, dict[str, dict[str, Any]]]:
+    cache: dict[str, dict[str, dict[str, Any]]] = {}
+    for tname, tspec in table_specs.items():
+        if tspec.get("relation_only") or not tspec.get("fields") or tname not in present_tables:
+            continue
+        pks: list[str] = list(tspec["pk_columns"])
+        cols = _table_columns(conn, tname)
+        if not all(c in cols for c in pks):
+            continue
+        # Resolve canonical derived field -> source column (supports global_column aliasing).
+        field_to_src: dict[str, str] = {}
+        for fname, fspec in tspec["fields"].items():
+            if (tname, fname) in exclude_set:
+                continue
+            if fname in cols:
+                field_to_src[fname] = fname
+            else:
+                alias = str(fspec.get("global_column") or "").strip() if isinstance(fspec, Mapping) else ""
+                if alias and alias in cols:
+                    field_to_src[fname] = alias
+        if not field_to_src:
+            continue
+        select_cols = sorted(set(pks) | set(field_to_src.values()))
+        select_list = ", ".join(f'"{c}"' for c in select_cols)
+        table_map: dict[str, dict[str, Any]] = {}
+        for row in conn.execute(f'SELECT {select_list} FROM "{tname}"'):
+            raw_rd = dict(row)
+            rk = format_record_key(pks, [raw_rd[c] for c in pks])
+            mapped: dict[str, Any] = {c: raw_rd[c] for c in pks}
+            for fname, src_col in field_to_src.items():
+                mapped[fname] = raw_rd[src_col]
+            table_map[rk] = mapped
+        cache[tname] = table_map
+    return cache
+
+
+def compute_global_import_fingerprint(
+    *,
+    en_db_path: Path,
+    jp_ref_db_path: Path | None,
+    source_tag: str,
+    snapshot_id: int,
+    glossary: ActiveGlossaryV4,
+    exclude_fields: Sequence[str],
+    exclude_entries: Sequence[str] = (),
+    propagate_shared_keys: bool,
+    skip_semantic_drift: bool,
+    newline_strip: NewlineStripConfig,
+    schema_path: Path | None = None,
+) -> dict[str, Any]:
+    """Compute a deterministic fingerprint used by auto_sync() to skip redundant imports."""
+    en_sha = sha256_file(en_db_path)
+    jp_sha = sha256_file(jp_ref_db_path) if jp_ref_db_path is not None and jp_ref_db_path.is_file() else ""
+    schema_sha = sha256_file(schema_path) if schema_path is not None and schema_path.is_file() else ""
+    glossary_sha = glossary.tree_sha256
+    return {
+        "en_db_sha256": en_sha,
+        "jp_ref_db_sha256": jp_sha,
+        "extraction_schema_sha256": schema_sha,
+        "source_tag": source_tag,
+        "snapshot_id": snapshot_id,
+        "glossary_sha256": glossary_sha,
+        "exclude_entries": sorted({spec.strip() for spec in exclude_entries}),
+        "exclude_fields": sorted({f.strip() for f in exclude_fields if f.strip()}),
+        "propagate_shared_keys": bool(propagate_shared_keys),
+        "skip_semantic_drift": bool(skip_semantic_drift),
+        "rhs_strip_fields": sorted(newline_strip.rhs_fields) if newline_strip.enabled else [],
+        "global_quality_filter_version": GLOBAL_QUALITY_FILTER_VERSION,
+    }
+
+
+def is_global_import_current(conn: sqlite3.Connection, fingerprint: Mapping[str, Any]) -> bool:
+    """Return True if meta['global_masterdb_last_import'] matches the live fingerprint."""
+    row = conn.execute(
+        "SELECT value FROM meta WHERE key = ?", (GLOBAL_IMPORT_META_KEY,)
+    ).fetchone()
+    if row is None:
+        return False
+    try:
+        saved = parse_json_unique_object(str(row["value"]), context=f"meta[{GLOBAL_IMPORT_META_KEY}]")
+    except ValueError:
+        return False
+    if not isinstance(saved, dict):
+        return False
+    saved_fp = saved.get("fingerprint")
+    if not isinstance(saved_fp, dict):
+        return False
+    return saved_fp == dict(fingerprint)
+
+

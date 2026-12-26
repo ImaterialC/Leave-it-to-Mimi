@@ -1,0 +1,143 @@
+  - character_name:rows=13,u=2,skel=2,ph=0,\n=0/lf=0 | フブキ
+  - description:rows=13,u=13,skel=13,ph=0,\n=13/lf=0 | あのさーザコお兄さん、\nな～んか調子乗ってない？\nぼくのこと、なんでもくれる\nチョロ
+ttk_navi_comment | pk=['comment_id'](['INTEGER']) global=True | jp_rows=26 uniq=14 num_skel=14 (save=0) ph=0
+  - character_name:rows=13,u=1,skel=1,ph=0,\n=0/lf=0 | リン
+  - description:rows=13,u=13,skel=13,ph=0,\n=13/lf=0 | あたしだって\nやるときはやるよ！
+wtm_story_data | pk=['sub_story_id'](['INTEGER']) global=False | jp_rows=13 uniq=13 num_skel=13 (save=0) ph=0
+  - title:rows=13,u=13,skel=13,ph=0,\n=2/lf=0 | トーゴクの\n家族文化
+taq_rewards | pk=['id'](['INTEGER']) global=False | jp_rows=13 uniq=13 num_skel=1 (save=12) ph=0
+  - mission_detail:rows=13,u=13,skel=1,ph=0,\n=0/lf=0 | 累計スコアを100000pt 獲得しよう
+nyx_drama_data | pk=['drama_id'](['INTEGER']) global=True | jp_rows=20 uniq=13 num_skel=13 (save=0) ph=0
+  - sub_title:rows=10,u=10,skel=10,ph=0,\n=0/lf=0 | ちぇるるんインパクト
+  - title:rows=10,u=3,skel=3,ph=0,\n=0/lf=0 | メルクリウス財団活動日誌
+ske_story_data | pk=['sub_story_id'](['INTEGER']) global=False | jp_rows=12 uniq=12 num_skel=2 (save=10) ph=0
+  - title:rows=12,u=12,skel=2,ph=0,\n=0/lf=0 | エクストラページ
+pkb_batter_condition | pk=['batter_id'](['INTEGER']) global=True | jp_rows=16 uniq=12 num_skel=12 (save=0) ph=0
+  - ability_detail:rows=2,u=2,skel=2,ph=0,\n=0/lf=0 | ホームランを連発すると、連発数に応じてパワーアップする
+  - ability_name:rows=2,u=2,skel=2,ph=0,\n=0/lf=0 | アドレナリン
+  - detail:rows=4,u=4,skel=4,ph=0,\n=0/lf=0 | みんなからの厚い信頼を集める期待の助っ人部員。実力は未知数だが幸運なハプニングを呼び込む。
+  - name:rows=8,u=4,skel=4,ph=0,\n=0/lf=0 | アサヒ
+nbb_score_reward | pk=['id', 'nbb_chara_type'](['INTEGER', 'INTEGER']) global=False | jp_rows=24 uniq=12 num_skel=1 (save=11) ph=0
+  - detail:rows=24,u=12,skel=1,ph=0,\n=0/lf=0 | 累計スコアを10000pt 獲得しよう
+kmk_navi_comment | pk=['comment_id'](['INTEGER']) global=True | jp_rows=22 uniq=12 num_skel=12 (save=0) ph=0
+  - character_name:rows=11,u=1,skel=1,ph=0,\n=0/lf=0 | カオリ（サマー）
+  - description:rows=11,u=11,skel=11,ph=0,\n=11/lf=0 | あうぅ～残念さ～\nマジムンに魂を\n奪われちゃったかな～？
+asm_memory_gauge | pk=['trigger_score', 'gauge_id'](['INTEGER', 'INTEGER']) global=False | jp_rows=24 uniq=12 num_skel=1 (save=11) ph=0
+  - completion_detail:rows=24,u=12,skel=1,ph=0,\n=0/lf=0 | 累計スコアを10000pt 獲得しよう
+psy_reward | pk=['id'](['INTEGER']) global=False | jp_rows=11 uniq=11 num_skel=3 (save=8) ph=0
+  - description:rows=11,u=11,skel=3,ph=0,\n=0/lf=0 | プリンを15種類食べよう
+psy_drama | pk=['drama_id'](['INTEGER']) global=False | jp_rows=11 uniq=11 num_skel=11 (save=0) ph=0
+  - title:rows=11,u=11,skel=11,ph=0,\n=0/lf=0 | ちょびっと成長？
+xeh_story_data | pk=['sub_story_id'](['INTEGER']) global=False | jp_rows=10 uniq=10 num_skel=10 (save=0) ph=0
+  - title:rows=10,u=10,skel=10,ph=0,\n=0/lf=0 | お姉ちゃんの愛さえあれば
+ssp_story_data | pk=['sub_story_id'](['INTEGER']) global=False | jp_rows=22 uniq=10 num_skel=10 (save=0) ph=0
+  - title:rows=22,u=10,skel=10,ph=0,\n=0/lf=0 | コンプリート演出
+pkb_pitcher_ball_type | pk=['pitcher_id', 'ball_type'](['INTEGER', 'INTEGER']) global=True | jp_rows=17 uniq=10 num_skel=10 (save=0) ph=0
+  - ball_type_name:rows=17,u=10,skel=10,ph=0,\n=0/lf=0 | Sカーブ
+lss_story_data | pk=['sub_story_id'](['INTEGER']) global=False | jp_rows=10 uniq=10 num_skel=10 (save=0) ph=0
+  - title:rows=10,u=10,skel=10,ph=0,\n=0/lf=0 | あいず・おん・ゆ～
+cgg_completion_data | pk=['completion_id'](['INTEGER']) global=False | jp_rows=10 uniq=10 num_skel=10 (save=0) ph=0
+  - description:rows=5,u=5,skel=5,ph=0,\n=0/lf=0 | 「スタンダードコレクション」のグッズを全種類獲得しよう
+  - receive_description:rows=5,u=5,skel=5,ph=0,\n=2/lf=0 | グッズ全体の50％を集めたため\n称号「[FFBB00,CE4F00]カルミナ箱推し[-]
+nyd_story_data | pk=['sub_story_id'](['INTEGER']) global=False | jp_rows=9 uniq=9 num_skel=9 (save=0) ph=0
+  - title:rows=9,u=9,skel=9,ph=0,\n=0/lf=0 | イノリの初夢
+cgg_gacha_info | pk=['gacha_type'](['INTEGER']) global=False | jp_rows=9 uniq=9 num_skel=9 (save=0) ph=3
+  - gacha_description:rows=3,u=3,skel=3,ph=0,\n=3/lf=0 | スタンダードコレクションではポスターやペナントなど\n部屋に飾れる定番グッズが盛りだくさん
+  - gacha_intro:rows=3,u=3,skel=3,ph=3,\n=3/lf=0 | 1回メダル{0}枚！\nカルミナライブに参加する際のマストアイテムをゲットしよう！
+  - gacha_name:rows=3,u=3,skel=3,ph=0,\n=0/lf=0 | スタンダードコレクション
+rag_story_data | pk=['sub_story_id'](['INTEGER']) global=False | jp_rows=8 uniq=8 num_skel=8 (save=0) ph=0
+  - title:rows=8,u=8,skel=8,ph=0,\n=0/lf=0 | アイドルタイソー
+wts_story_data | pk=['sub_story_id'](['INTEGER']) global=False | jp_rows=7 uniq=7 num_skel=7 (save=0) ph=0
+  - title:rows=7,u=7,skel=7,ph=0,\n=0/lf=0 | アオイの秘密
+taq_genre | pk=['genre_id'](['INTEGER']) global=False | jp_rows=6 uniq=6 num_skel=6 (save=0) ph=0
+  - genre_name:rows=6,u=6,skel=6,ph=0,\n=0/lf=0 | ことば・物語
+omp_story_data | pk=['omp_story_id'](['INTEGER']) global=True | jp_rows=14 uniq=6 num_skel=6 (save=0) ph=0
+  - sub_title:rows=14,u=6,skel=6,ph=0,\n=0/lf=0 | ウヅキとミオのメモリー
+ttk_story | pk=['ttk_story_id'](['INTEGER']) global=True | jp_rows=5 uniq=5 num_skel=5 (save=0) ph=0
+  - title:rows=5,u=5,skel=5,ph=0,\n=0/lf=0 | 熟成
+abd_story_data | pk=['sub_story_id'](['INTEGER']) global=False | jp_rows=5 uniq=5 num_skel=5 (save=0) ph=0
+  - title:rows=5,u=5,skel=5,ph=0,\n=0/lf=0 | ハイになれるミルク？ あるよ
+ttk_weapon | pk=['ttk_weapon_id'](['INTEGER']) global=True | jp_rows=4 uniq=4 num_skel=4 (save=0) ph=0
+  - name:rows=4,u=4,skel=4,ph=0,\n=0/lf=0 | マヒルお手製ハリセン
+apg_attraction_data | pk=['attraction_id'](['INTEGER']) global=False | jp_rows=4 uniq=4 num_skel=4 (save=0) ph=0
+  - detail_description:rows=4,u=4,skel=4,ph=0,\n=4/lf=0 | マジックアイテム、３Dメガネが見せる\n立体映像の新感覚アトラクションです♪\n誰でも座れ
+uek_boss | pk=['area'](['INTEGER']) global=True | jp_rows=3 uniq=3 num_skel=3 (save=0) ph=0
+  - quest_name:rows=3,u=3,skel=3,ph=0,\n=0/lf=0 | ジズ
+taq_completion_rewards | pk=['id'](['INTEGER']) global=False | jp_rows=3 uniq=3 num_skel=1 (save=2) ph=0
+  - mission_detail:rows=3,u=3,skel=1,ph=0,\n=0/lf=0 | アーカイブを100%（1229問）解放しよう
+obtent_tutorial | pk=['id'](['INTEGER']) global=False | jp_rows=3 uniq=3 num_skel=3 (save=0) ph=0
+  - description:rows=3,u=3,skel=3,ph=0,\n=3/lf=0 | 『出張ビストロ』オープンの噂は瞬く間に広まり、早くも来訪のご予約が\n殺到しているのだとか
+nyx_phase_data | pk=['story_phase'](['INTEGER']) global=True | jp_rows=3 uniq=3 num_skel=3 (save=0) ph=0
+  - phase_title:rows=3,u=3,skel=3,ph=0,\n=0/lf=0 | メルクリウス財団活動日誌
+nbb_emblem | pk=['emblem_id'](['INTEGER']) global=False | jp_rows=3 uniq=3 num_skel=3 (save=0) ph=0
+  - description:rows=3,u=3,skel=3,ph=0,\n=0/lf=0 | CHALLENGEモードで1度にスコアを50000以上獲得しよう
+bsm_default_machines | pk=['machine_id'](['INTEGER']) global=False | jp_rows=3 uniq=3 num_skel=1 (save=2) ph=0
+  - machine_name:rows=3,u=3,skel=1,ph=0,\n=0/lf=0 | バンディタンク・プロト１
+bsm_background | pk=['id'](['INTEGER']) global=False | jp_rows=3 uniq=3 num_skel=3 (save=0) ph=0
+  - stage_name:rows=3,u=3,skel=3,ph=0,\n=0/lf=0 | 平原
+asm_archive_completion_reward | pk=['archive_num'](['INTEGER']) global=False | jp_rows=3 uniq=3 num_skel=1 (save=2) ph=0
+  - completion_detail:rows=3,u=3,skel=1,ph=0,\n=0/lf=0 | アーカイブを100%（2050問）解放しよう
+ttk_reward | pk=['id'](['INTEGER']) global=True | jp_rows=2 uniq=2 num_skel=1 (save=1) ph=0
+  - mission_detail:rows=2,u=2,skel=1,ph=0,\n=0/lf=0 | スコアを累計で192000獲得しよう
+sjr_emblem | pk=['emblem_id'](['INTEGER']) global=False | jp_rows=2 uniq=2 num_skel=2 (save=0) ph=0
+  - description:rows=2,u=2,skel=2,ph=0,\n=0/lf=0 | 難易度EXTRAで1度にスコアを115000以上獲得しよう
+obtent_navi_comment | pk=['comment_id'](['INTEGER']) global=False | jp_rows=4 uniq=2 num_skel=2 (save=0) ph=0
+  - character_name:rows=4,u=2,skel=2,ph=0,\n=0/lf=0 | アイラ
+srt_reward | pk=['id'](['INTEGER']) global=True | jp_rows=1 uniq=1 num_skel=1 (save=0) ph=0
+  - mission_detail:rows=1,u=1,skel=1,ph=0,\n=0/lf=0 | スコアを累計で300000獲得しよう
+pkb_reward | pk=['id'](['INTEGER']) global=True | jp_rows=1 uniq=1 num_skel=1 (save=0) ph=0
+  - mission_detail:rows=1,u=1,skel=1,ph=0,\n=0/lf=0 | スコアを累計で50000獲得しよう
+pct_reward | pk=['id'](['INTEGER']) global=True | jp_rows=1 uniq=1 num_skel=1 (save=0) ph=0
+  - mission_detail:rows=1,u=1,skel=1,ph=0,\n=0/lf=0 | 二人のお手伝いの合計で200000pt獲得しよう
+lto_story_data | pk=['sub_story_id'](['INTEGER']) global=True | jp_rows=1 uniq=1 num_skel=1 (save=0) ph=0
+  - title:rows=1,u=1,skel=1,ph=0,\n=0/lf=0 | ラフィからのおてがみ
+kmk_reward | pk=['id'](['INTEGER']) global=True | jp_rows=1 uniq=1 num_skel=1 (save=0) ph=0
+  - mission_detail:rows=1,u=1,skel=1,ph=0,\n=0/lf=0 | スコアを累計で300000獲得しよう
+fke_reward | pk=['id'](['INTEGER']) global=True | jp_rows=1 uniq=1 num_skel=1 (save=0) ph=0
+  - mission_detail:rows=1,u=1,skel=1,ph=0,\n=0/lf=0 | クウカ大回転で合計30000m飛ばそう
+
+=== BY FAMILY (sorted by unique strings desc) ===
+  asm          tables= 6 jp_rows=  6941 uniq=  6731 num_skel=  6604 (regex_save=  127) ph_uniq=   0
+  taq          tables= 4 jp_rows=  4853 uniq=  3588 num_skel=  3570 (regex_save=   18) ph_uniq=   0
+  bsm          tables= 8 jp_rows=  2011 uniq=  1788 num_skel=   167 (regex_save= 1621) ph_uniq=   0
+  srt          tables= 4 jp_rows=  1586 uniq=  1536 num_skel=  1536 (regex_save=    0) ph_uniq=  19
+  sjr          tables= 6 jp_rows=   333 uniq=   322 num_skel=   308 (regex_save=   14) ph_uniq=   0
+  psy          tables= 3 jp_rows=   286 uniq=   286 num_skel=   278 (regex_save=    8) ph_uniq=   0
+  obtent       tables= 4 jp_rows=   159 uniq=   155 num_skel=   106 (regex_save=   49) ph_uniq=   0
+  cgg          tables= 3 jp_rows=   145 uniq=   141 num_skel=   141 (regex_save=    0) ph_uniq=   3
+  ysn          tables= 1 jp_rows=   135 uniq=   135 num_skel=   135 (regex_save=    0) ph_uniq=   0
+  fpc          tables= 1 jp_rows=   362 uniq=   121 num_skel=   121 (regex_save=    0) ph_uniq=   0
+  arcade       tables= 3 jp_rows=    82 uniq=    82 num_skel=    82 (regex_save=    0) ph_uniq=   1
+  nbb          tables= 4 jp_rows=   117 uniq=    77 num_skel=    66 (regex_save=   11) ph_uniq=   0
+  pkb          tables= 4 jp_rows=    96 uniq=    63 num_skel=    63 (regex_save=    0) ph_uniq=   0
+  dvs          tables= 1 jp_rows=    50 uniq=    41 num_skel=    41 (regex_save=    0) ph_uniq=   0
+  nyx          tables= 3 jp_rows=    45 uniq=    38 num_skel=    38 (regex_save=    0) ph_uniq=   0
+  dsb          tables= 1 jp_rows=    36 uniq=    36 num_skel=    36 (regex_save=    0) ph_uniq=   0
+  mhp          tables= 1 jp_rows=    34 uniq=    34 num_skel=    23 (regex_save=   11) ph_uniq=   0
+  mme          tables= 1 jp_rows=    34 uniq=    34 num_skel=    26 (regex_save=    8) ph_uniq=   0
+  alces        tables= 1 jp_rows=    32 uniq=    32 num_skel=    32 (regex_save=    0) ph_uniq=   0
+  won          tables= 1 jp_rows=    30 uniq=    30 num_skel=    30 (regex_save=    0) ph_uniq=   0
+  ttk          tables= 4 jp_rows=    37 uniq=    25 num_skel=    24 (regex_save=    1) ph_uniq=   0
+  asb          tables= 1 jp_rows=    22 uniq=    22 num_skel=     3 (regex_save=   19) ph_uniq=   0
+  fke          tables= 2 jp_rows=    21 uniq=    21 num_skel=    21 (regex_save=    0) ph_uniq=   0
+  bmy          tables= 1 jp_rows=    20 uniq=    20 num_skel=    18 (regex_save=    2) ph_uniq=   0
+  svd          tables= 1 jp_rows=    20 uniq=    20 num_skel=     6 (regex_save=   14) ph_uniq=   0
+  uek          tables= 2 jp_rows=    19 uniq=    19 num_skel=    16 (regex_save=    3) ph_uniq=   0
+  ais          tables= 1 jp_rows=    18 uniq=    18 num_skel=    18 (regex_save=    0) ph_uniq=   0
+  xac          tables= 1 jp_rows=    18 uniq=    18 num_skel=    10 (regex_save=    8) ph_uniq=   0
+  tpr          tables= 1 jp_rows=    17 uniq=    17 num_skel=    17 (regex_save=    0) ph_uniq=   0
+  lsv          tables= 1 jp_rows=    15 uniq=    15 num_skel=     1 (regex_save=   14) ph_uniq=   0
+  kmk          tables= 2 jp_rows=    23 uniq=    13 num_skel=    13 (regex_save=    0) ph_uniq=   0
+  wtm          tables= 1 jp_rows=    13 uniq=    13 num_skel=    13 (regex_save=    0) ph_uniq=   0
+  ske          tables= 1 jp_rows=    12 uniq=    12 num_skel=     2 (regex_save=   10) ph_uniq=   0
+  lss          tables= 1 jp_rows=    10 uniq=    10 num_skel=    10 (regex_save=    0) ph_uniq=   0
+  ssp          tables= 1 jp_rows=    22 uniq=    10 num_skel=    10 (regex_save=    0) ph_uniq=   0
+  xeh          tables= 1 jp_rows=    10 uniq=    10 num_skel=    10 (regex_save=    0) ph_uniq=   0
+  nyd          tables= 1 jp_rows=     9 uniq=     9 num_skel=     9 (regex_save=    0) ph_uniq=   0
+  rag          tables= 1 jp_rows=     8 uniq=     8 num_skel=     8 (regex_save=    0) ph_uniq=   0
+  wts          tables= 1 jp_rows=     7 uniq=     7 num_skel=     7 (regex_save=    0) ph_uniq=   0
+  omp          tables= 1 jp_rows=    14 uniq=     6 num_skel=     6 (regex_save=    0) ph_uniq=   0
+  abd          tables= 1 jp_rows=     5 uniq=     5 num_skel=     5 (regex_save=    0) ph_uniq=   0
+  apg          tables= 1 jp_rows=     4 uniq=     4 num_skel=     4 (regex_save=    0) ph_uniq=   0
+  lto          tables= 1 jp_rows=     1 uniq=     1 num_skel=     1 (regex_save=    0) ph_uniq=   0
+  pct          tables= 1 jp_rows=     1 uniq=     1 num_skel=     1 (regex_save=    0) ph_uniq=   0

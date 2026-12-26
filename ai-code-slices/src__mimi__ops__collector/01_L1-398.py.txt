@@ -1,0 +1,398 @@
+"""Observe deliveries, reconcile receipt history, and import only complete packs."""
+
+import json
+from pathlib import Path
+from sqlite3 import Error as SQLiteError
+from tempfile import TemporaryDirectory
+from typing import Any
+
+from mimi.db.readonly_snapshot import open_workspace_readonly
+from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.progress import ProgressReporter
+from mimi.skill.assembly import assemble_popup_v2
+from mimi.skill.state import load_skill_state, skill_state_path
+from mimi.skill.workflow import commit_skill_answers
+from mimi.workpack.binding import compute_binding_sha256
+from mimi.workpack.importer import import_responses
+
+from . import agent_job, github, zip_bundle
+from .manifest import (
+    agent_jobs_run_dir,
+    binding,
+    current,
+    frozen_batch,
+    frozen_worker,
+    partial_receipt_key,
+    root,
+    target_state,
+    validate_partial_receipt,
+)
+from .protocol import COLLECTED_PACKS_FILE, VERSION, decode, digest, packet_type, response_digest
+
+
+def assignments(directory, manifest, *, worker_ids=None):
+    target = set(worker_ids) if worker_ids is not None else None
+    return [
+        frozen_worker(directory, worker)
+        for worker in manifest["workers"]
+        if target is None or worker["worker_id"] in target
+    ]
+
+
+def batch_assignments(directory, manifest, *, batch_ids=None):
+    target = set(batch_ids) if batch_ids is not None else None
+    return [
+        frozen_batch(directory, batch)
+        for batch in (manifest.get("batches") or ())
+        if target is None or batch["batch_id"] in target
+    ]
+
+
+def expand_worker_filter(manifest, requested_ids):
+    """Expand parent batch IDs (b01) to their child segment IDs (w01..w04)."""
+    if not requested_ids:
+        return None, None
+    batches = {b["batch_id"]: list(b["worker_ids"]) for b in (manifest.get("batches") or ())}
+    known_workers = {w["worker_id"] for w in manifest["workers"]}
+    seg_ids = set()
+    batch_ids = set()
+    for raw in requested_ids:
+        tid = str(raw).strip()
+        if tid in batches:
+            batch_ids.add(tid)
+            seg_ids.update(batches[tid])
+        elif tid in known_workers:
+            seg_ids.add(tid)
+            for bid, wids in batches.items():
+                if tid in wids:
+                    batch_ids.add(bid)
+        else:
+            raise ValueError(f"Unknown worker or batch ID: {tid!r}")
+    return seg_ids, (batch_ids or None)
+
+
+def _merge_hybrid_progress(manifest, target_segs, agent_prog, zip_prog, gh_prog, busy_batches):
+    merged = {}
+    batch_by_seg = {w["worker_id"]: w.get("batch_id") for w in manifest["workers"]}
+    for bid, info in agent_prog.items():
+        if bid.startswith("b"):
+            merged[bid] = dict(info)
+    for worker in manifest["workers"]:
+        wid = worker["worker_id"]
+        if target_segs is not None and wid not in target_segs:
+            continue
+        lanes_status = {}
+        ap = agent_prog.get(wid)
+        zp = zip_prog.get(wid)
+        gp = gh_prog.get(wid)
+        if ap:
+            lanes_status["agent"] = ap
+        if zp:
+            lanes_status["zip"] = zp
+        if gp:
+            lanes_status["github"] = gp
+        info = dict(ap) if ap else {}
+        info["batch_id"] = batch_by_seg.get(wid)
+        info["lanes_status"] = lanes_status
+        info["complete_packs"] = max(
+            int(ap.get("complete_packs", 0)) if ap else 0,
+            int(zp.get("complete_packs", 0)) if zp else 0,
+            int(gp.get("complete_packs", 0)) if gp else 0,
+        )
+        if gp and gp.get("pr"):
+            info["pr"] = gp["pr"]
+        if gp and gp.get("delivery"):
+            info["github_delivery"] = gp["delivery"]
+        if zp and zp.get("delivery"):
+            info["zip_delivery"] = zp["delivery"]
+        if ap and (ap.get("running") or ap.get("busy")):
+            info["active_in_agent"] = True
+        if batch_by_seg.get(wid) in busy_batches:
+            info["busy"] = True
+            info["active_in_agent"] = True
+        merged[wid] = info
+    return merged
+
+
+def observe(
+    cfg,
+    directory,
+    manifest,
+    state,
+    workers,
+    *,
+    details=False,
+    include_partial=False,
+    reconcile_missing=False,
+    worker_ids=None,
+    lanes=None,
+    tolerate_live_writes=False,
+):
+    mode = manifest["mode"]
+    if state["status"] in {"PREPARED", "CLOSED"} or not state.get("published"):
+        if include_partial:
+            return {}, {}, [], 0, [], {}
+        return {}, {}, [], 0, []
+
+    if mode == "hybrid":
+        target_segs, target_batches = expand_worker_filter(manifest, worker_ids)
+        pub_lanes = set(state.get("published_lanes") or manifest.get("lanes") or ())
+        requested_lanes = set(lanes) if lanes else pub_lanes
+        active_lanes = pub_lanes & requested_lanes
+        if not active_lanes:
+            raise ValueError(f"Requested lane(s) {sorted(requested_lanes)} not published in this run")
+
+        candidates = {}
+        partials = {}
+        archives = []
+        ignored = 0
+        diagnostics = []
+        agent_prog, zip_prog, gh_prog = {}, {}, {}
+        busy_batches = set()
+
+        if "agent" in active_lanes:
+            jobs_dir = agent_jobs_run_dir(cfg, directory, manifest)
+            b_assigns = batch_assignments(directory, manifest, batch_ids=target_batches)
+            agent_filter = (
+                (target_batches or set()) | (target_segs or set())
+                if (target_batches or target_segs)
+                else None
+            )
+            try:
+                if include_partial:
+                    a_cands, agent_prog, a_partials = agent_job.observe(
+                        directory,
+                        b_assigns,
+                        details=details,
+                        jobs_dir=jobs_dir,
+                        include_partial=True,
+                        reconcile_missing=reconcile_missing,
+                        worker_ids=agent_filter,
+                        tolerate_live_writes=tolerate_live_writes,
+                        is_hybrid_batches=True,
+                    )
+                    partials.update(a_partials)
+                else:
+                    a_cands, agent_prog = agent_job.observe(
+                        directory,
+                        b_assigns,
+                        details=details,
+                        jobs_dir=jobs_dir,
+                        reconcile_missing=reconcile_missing,
+                        worker_ids=agent_filter,
+                        tolerate_live_writes=tolerate_live_writes,
+                        is_hybrid_batches=True,
+                    )
+                for bid, binfo in agent_prog.items():
+                    if binfo.get("busy"):
+                        busy_batches.add(bid)
+                for pid, items in a_cands.items():
+                    candidates.setdefault(pid, []).extend(items)
+            except (OSError, ValueError) as exc:
+                if active_lanes == {"agent"}:
+                    raise
+                diagnostics.append(f"Agent observation skipped: {exc}")
+
+        filtered_workers = [
+            w for w in workers if target_segs is None or w[1]["worker_id"] in target_segs
+        ]
+
+        if "zip" in active_lanes:
+            z_cands, archives, ignored, z_diags = zip_bundle.observe(
+                root(cfg), manifest["run_id"], filtered_workers,
+            )
+            diagnostics.extend(z_diags)
+            for pid, items in z_cands.items():
+                tagged = [(raw, reply, {**prov, "lane": "zip"}) for raw, reply, prov in items]
+                candidates.setdefault(pid, []).extend(tagged)
+            for _, job, _ in filtered_workers:
+                wid = job["worker_id"]
+                count = sum(spec["workpack_id"] in z_cands for spec in job["packs"])
+                zip_prog[wid] = {
+                    "complete_packs": count,
+                    "delivery": "ZIP ready in inbox" if count else "Awaiting ZIP",
+                }
+
+        if "github" in active_lanes and state.get("publication_sha"):
+            try:
+                g_cands, gh_prog = github.Board(cfg.ops.credential_name).observe(
+                    manifest, state, workers, target_worker_ids=target_segs,
+                )
+                for pid, items in g_cands.items():
+                    tagged = [(raw, reply, {**prov, "lane": "github"}) for raw, reply, prov in items]
+                    candidates.setdefault(pid, []).extend(tagged)
+            except (OSError, ValueError) as exc:
+                if active_lanes == {"github"}:
+                    raise
+                diagnostics.append(f"GitHub observation unavailable: {exc}")
+
+        progress = _merge_hybrid_progress(
+            manifest, target_segs, agent_prog, zip_prog, gh_prog, busy_batches,
+        )
+        if include_partial:
+            return candidates, progress, archives, ignored, diagnostics, partials
+        return candidates, progress, archives, ignored, diagnostics
+
+    if mode == "agent":
+        jobs_dir = agent_jobs_run_dir(cfg, directory, manifest)
+        target_segs = set(worker_ids) if worker_ids else None
+        if include_partial:
+            candidates, progress, partials = agent_job.observe(
+                directory,
+                workers,
+                details=details,
+                jobs_dir=jobs_dir,
+                include_partial=True,
+                reconcile_missing=reconcile_missing,
+                worker_ids=target_segs,
+                tolerate_live_writes=tolerate_live_writes,
+            )
+            return candidates, progress, [], 0, [], partials
+        candidates, progress = agent_job.observe(
+            directory,
+            workers,
+            details=details,
+            jobs_dir=jobs_dir,
+            reconcile_missing=reconcile_missing,
+            worker_ids=target_segs,
+            tolerate_live_writes=tolerate_live_writes,
+        )
+        return candidates, progress, [], 0, []
+    if mode == "zip":
+        target_segs = set(worker_ids) if worker_ids else None
+        filtered_workers = [
+            w for w in workers if target_segs is None or w[1]["worker_id"] in target_segs
+        ]
+        candidates, archives, ignored, diagnostics = zip_bundle.observe(
+            root(cfg), manifest["run_id"], filtered_workers,
+        )
+        progress = {}
+        for _, job, _ in filtered_workers:
+            count = sum(spec["workpack_id"] in candidates for spec in job["packs"])
+            progress[job["worker_id"]] = {
+                "complete_packs": count, "delivery": "Returned and checked" if count else "Awaiting ZIP",
+            }
+        if include_partial:
+            return candidates, progress, archives, ignored, diagnostics, {}
+        return candidates, progress, archives, ignored, diagnostics
+    target_segs = set(worker_ids) if worker_ids else None
+    candidates, progress = github.Board(cfg.ops.credential_name).observe(
+        manifest, state, workers, target_worker_ids=target_segs,
+    )
+    if include_partial:
+        return candidates, progress, [], 0, [], {}
+    return candidates, progress, [], 0, []
+
+
+def inventory(conn, manifest, manifest_sha, candidates):
+    receipts, ready = {}, {}
+    packs = {
+        spec["workpack_id"]: (worker["worker_id"], spec)
+        for worker in manifest["workers"] for spec in worker["packs"]
+    }
+    for pid, (worker, pack) in packs.items():
+        key = f"ops_receipt:v1:{manifest['run_id']}:{pid}"
+        saved = conn.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
+        replies = candidates.get(pid, [])
+        canonical = {response_digest(reply) for _, reply, _ in replies}
+        if len(canonical) > 1:
+            raise ValueError(f"{pid}: conflicting versions were delivered")
+        if saved is not None:
+            try:
+                receipt = decode(saved["value"].encode("utf-8"))
+            except (ValueError, TypeError) as exc:
+                raise ValueError(f"{pid}: committed receipt is corrupt ({exc})") from exc
+            if (
+                not isinstance(receipt, dict)
+                or receipt.get("manifest_sha256") != manifest_sha
+                or receipt.get("binding_sha256") != pack["binding_sha256"]
+                or receipt.get("worker_id") != worker
+                or not isinstance(receipt.get("targets"), (dict, list))
+                or sorted(receipt["targets"]) != sorted(pack["target_ids"])
+                or not isinstance(receipt.get("canonical_sha256"), str)
+            ):
+                raise ValueError(f"{pid}: committed receipt disagrees with frozen manifest")
+            if (
+                canonical and canonical != {receipt["canonical_sha256"]}
+                or any(
+                    origin.get("correction") and origin["pr"] != receipt.get("pr")
+                    for _, _, origin in replies
+                )
+            ):
+                raise ValueError(f"{pid}: delivered response conflicts with its committed receipt")
+            receipts[pid] = receipt
+            continue
+        if replies:
+            raw, reply, provenance = replies[0]
+            if provenance["worker_id"] != worker:
+                raise ValueError(f"{pid}: wrong worker")
+            lane = provenance.get("lane") or manifest["mode"]
+            ready[pid] = (raw, {
+                "key": key, "version": VERSION, "manifest_sha256": manifest_sha,
+                "binding_sha256": pack["binding_sha256"], "linked_sha256": pack["linked_sha256"],
+                "raw_sha256": digest(raw),
+                "canonical_sha256": response_digest(reply),
+                "mode": lane, **provenance,
+            })
+    return packs, receipts, ready
+
+
+def review(conn, receipts, *, details=False):
+    counts = {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0}
+    rows = []
+    for pid, receipt in receipts.items():
+        groups = {
+            eid: (representative, sorted(ids))
+            for representative, ids in receipt.get("linked_groups", {}).items() for eid in ids
+        } if details else {}
+        for eid in receipt["targets"]:
+            row = conn.execute(
+                """
+                SELECT e.entry_id, e.decoded_jp, e.field_path, t.en_text, t.status, t.validation_json
+                FROM entries e LEFT JOIN translations t USING(entry_id) WHERE e.entry_id = ?
+                """,
+                (eid,),
+            ).fetchone()
+            if row is None:
+                continue
+            status = row["status"]
+            validation = decode((row["validation_json"] or "{}").encode("utf-8"))
+            if status == "FLAGGED":
+                counts["hard_flags"] += 1
+            elif status == "DRAFT":
+                counts["drafts"] += 1
+                counts["soft_flags"] += bool(validation.get("soft_flags")) and not (
+                    validation.get("warning_review") or {}
+                ).get("acknowledged", False)
+            elif status in {"APPROVED", "REVIEWED"}:
+                counts["approved"] += 1
+            if details:
+                representative, siblings = groups.get(eid, (eid, [eid]))
+                source = row["decoded_jp"]
+                rows.append({
+                    "workpack_id": pid, "representative_id": representative, "linked_entry_ids": siblings,
+                    "source_boundary_whitespace": source.strip() != source, **dict(row),
+                })
+    return counts, rows
+
+
+def load_partial_receipts(conn, manifest, manifest_sha, packs, receipts):
+    """Load and strictly validate committed partial ops receipts for unreceipted ordinary packs."""
+    partial_receipts = {}
+    run_id = manifest["run_id"]
+    for pid, (wid, spec) in packs.items():
+        if pid in receipts or packet_type(spec) == "skill_effects":
+            continue
+        p_key = partial_receipt_key(run_id, pid)
+        saved = conn.execute("SELECT value FROM meta WHERE key = ?", (p_key,)).fetchone()
+        if saved is None:
+            continue
+        try:
+            partial_receipts[pid] = validate_partial_receipt(
+                saved["value"], manifest_sha=manifest_sha, spec=spec, worker_id=wid,
+            )
+        except ValueError as exc:
+            raise ValueError(f"{pid}: {exc}") from exc
+    return partial_receipts
+
+

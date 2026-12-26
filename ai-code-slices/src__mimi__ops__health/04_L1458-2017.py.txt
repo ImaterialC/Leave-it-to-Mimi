@@ -1,0 +1,560 @@
+def _classify_health(
+    *,
+    pack_count: int,
+    received: int,
+    error_issues: list[str],
+    attention_issues: list[str],
+    running: bool,
+) -> tuple[str, list[str]]:
+    issues = [*error_issues, *attention_issues]
+    if error_issues:
+        return "error", issues
+    if pack_count > 0 and received == pack_count:
+        return "collected", issues
+    if attention_issues:
+        return "attention", issues
+    if running:
+        return "running", issues
+    return "healthy", issues
+
+
+def inspect_dispatch_health_with_context(
+    cfg: MimiConfig,
+    *,
+    check_github: bool = False,
+    deep: bool = False,
+) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """Inspect current (or latest) dispatch health strictly read-only, returning (report, context)."""
+    t0 = time.perf_counter()
+
+    try:
+        pointer = manifest.get_pointer(cfg)
+    except (OSError, ValueError) as exc:
+        rep = _build_idle_report(int((time.perf_counter() - t0) * 1000), deep=deep)
+        rep["overall"] = "error"
+        rep["global_issues"] = [f"Unreadable dispatch pointer: {exc}"]
+        return rep, None
+
+    if not pointer.get("run_id"):
+        return _build_idle_report(int((time.perf_counter() - t0) * 1000), deep=deep), None
+
+    try:
+        directory, run, manifest_sha, state = _load_run_cached(cfg, pointer, deep=deep)
+    except (OSError, ValueError, KeyError) as exc:
+        rep = _build_idle_report(int((time.perf_counter() - t0) * 1000), deep=deep)
+        rep["run_id"] = str(pointer.get("run_id"))
+        rep["overall"] = "error"
+        rep["global_issues"] = [f"Frozen dispatch manifest or state unreadable: {exc}"]
+        return rep, None
+
+    run_id = str(run["run_id"])
+    mode = str(run["mode"])
+    is_hybrid = mode == "hybrid"
+    is_active = bool(pointer.get("active")) and state.get("status") != "CLOSED"
+    pub_lanes = list(state.get("published_lanes") or run.get("lanes") or (mode,))
+    has_agent = mode == "agent" or (is_hybrid and "agent" in pub_lanes)
+    has_zip = mode == "zip" or (is_hybrid and "zip" in pub_lanes)
+    has_github = (mode == "github" or (is_hybrid and "github" in pub_lanes)) and bool(
+        state.get("publication_sha")
+    )
+    is_published = bool(state.get("published")) and state.get("status") != "CLOSED"
+
+    global_issues: list[str] = []
+    db_info = _inspect_db_readonly_cached(
+        cfg, run, manifest_sha, state, is_active=is_active, deep=deep,
+    )
+    global_issues.extend(db_info["global_issues"])
+    receipts: dict[str, dict[str, Any]] = db_info["receipts"]
+
+    # Inspect Agent folders (single-folder bXX for Hybrid, wXX for Agent mode).
+    agent_units: dict[str, dict[str, Any]] = {}
+    agent_seg_view: dict[str, dict[str, Any]] = {}
+    agent_digests: dict[str, list[tuple[str, str]]] = {}
+    if has_agent and is_published:
+        try:
+            jobs_root = manifest.agent_jobs_run_dir(cfg, directory, run)
+        except ValueError as exc:
+            global_issues.append(f"Invalid agent_jobs_dir: {exc}")
+            jobs_root = None
+        if jobs_root is not None:
+            now_epoch = time.time()
+            source_units = list(run.get("batches") or ()) if is_hybrid else list(run["workers"])
+            if len(source_units) > 1:
+                with ThreadPoolExecutor(max_workers=min(4, len(source_units))) as pool:
+                    inspected_units = list(
+                        pool.map(
+                            lambda urec: _inspect_agent_unit(
+                                directory,
+                                jobs_root,
+                                urec,
+                                is_hybrid_batch=is_hybrid,
+                                receipts=receipts,
+                                now_epoch=now_epoch,
+                                deep=deep,
+                            ),
+                            source_units,
+                        )
+                    )
+            else:
+                inspected_units = [
+                    _inspect_agent_unit(
+                        directory,
+                        jobs_root,
+                        urec,
+                        is_hybrid_batch=is_hybrid,
+                        receipts=receipts,
+                        now_epoch=now_epoch,
+                        deep=deep,
+                    )
+                    for urec in source_units
+                ]
+            for uinfo in inspected_units:
+                uid = uinfo["id"]
+                agent_units[uid] = uinfo
+                for pid, dig in uinfo["agent_digests"].items():
+                    agent_digests.setdefault(pid, []).append(("agent", dig))
+                if is_hybrid:
+                    for sid, st in uinfo["segments"].items():
+                        agent_seg_view[sid] = {
+                            **st,
+                            "batch_id": uid,
+                            "running": uinfo["running"],
+                            "lock_active": uinfo["lock_active"],
+                            "last_checkpoint_mtime": uinfo["last_checkpoint_mtime"],
+                            "last_activity_age_seconds": uinfo["last_activity_age_seconds"],
+                            "missing_folder": uinfo["missing_folder"],
+                        }
+
+    # Inspect inbox/ ZIP returns lazily.
+    inbox_info: dict[str, Any] = {
+        "valid_archives": 0,
+        "broken_archives": [],
+        "ignored_other_run": 0,
+        "diagnostics": [],
+        "zip_digests": {},
+        "zip_ready_by_worker": {},
+        "worker_errors": {},
+        "worker_delivery": {},
+    }
+    if has_zip and is_published:
+        try:
+            inbox_info = _inspect_inbox_readonly(cfg, directory, run)
+        except (OSError, ValueError) as exc:
+            inbox_info["diagnostics"].append(f"Inbox inspection error: {exc}")
+        if inbox_info["broken_archives"]:
+            global_issues.append(
+                f"{len(inbox_info['broken_archives'])} broken/invalid ZIP archive(s) in inbox."
+            )
+
+    # Optional GitHub PR check (zero network calls unless check_github=True).
+    github_error: str | None = None
+    gh_status: dict[str, dict[str, Any]] = {}
+    gh_digests: dict[str, list[str]] = {}
+    if check_github and has_github and is_published:
+        try:
+            workers_assign = [manifest.frozen_worker(directory, w) for w in run["workers"]]
+            g_cands, gh_status = github.Board(cfg.ops.credential_name).observe(
+                run, state, workers_assign,
+            )
+            for pid, items in g_cands.items():
+                for _raw, reply, _prov in items:
+                    gh_digests.setdefault(pid, []).append(response_digest(reply))
+        except (OSError, ValueError) as exc:
+            github_error = str(exc)
+
+    # Cross-lane digest conflict detection (including against committed DB receipts).
+    pack_conflicts: dict[str, list[str]] = {}
+    for worker in run["workers"]:
+        for spec in worker["packs"]:
+            pid = spec["workpack_id"]
+            by_lane: list[tuple[str, str]] = []
+            for lane, dig in agent_digests.get(pid, ()):
+                by_lane.append((lane, dig))
+            for dig in inbox_info["zip_digests"].get(pid, ()):
+                by_lane.append(("zip", dig))
+            for dig in gh_digests.get(pid, ()):
+                by_lane.append(("github", dig))
+            if not by_lane:
+                continue
+            unique_digs = {dig for _lane, dig in by_lane}
+            if pid in receipts:
+                expected_dig = receipts[pid].get("canonical_sha256")
+                bad_lanes = sorted({ln for ln, dig in by_lane if dig != expected_dig})
+                if bad_lanes:
+                    pack_conflicts.setdefault(pid, []).append(
+                        f"Conflict on {pid}: {', '.join(bad_lanes)} disagrees with committed receipt."
+                    )
+            elif len(unique_digs) > 1:
+                lanes_present = sorted({ln for ln, _dig in by_lane})
+                pack_conflicts.setdefault(pid, []).append(
+                    f"Cross-lane conflict on {pid}: {', '.join(lanes_present)} disagree."
+                )
+
+    # Build worker / segment health entries.
+    workers_out: dict[str, dict[str, Any]] = {}
+    for worker in run["workers"]:
+        wid = str(worker["worker_id"])
+        packs = list(worker["packs"])
+        pids = [spec["workpack_id"] for spec in packs]
+        received_n = sum(1 for pid in pids if pid in receipts)
+        via_lanes = sorted(
+            {
+                str(receipts[pid].get("mode") or "")
+                for pid in pids
+                if pid in receipts and receipts[pid].get("mode")
+            }
+        )
+        collected_via = ", ".join(via_lanes)
+        bid = str(worker.get("batch_id")) if is_hybrid and worker.get("batch_id") else None
+        entries_n = sum(len(spec["entry_ids"]) for spec in packs)
+
+        err_issues: list[str] = []
+        attn_issues: list[str] = []
+        for pid in pids:
+            if pid in db_info["receipt_errors"]:
+                err_issues.append(f"{pid}: {db_info['receipt_errors'][pid]}")
+            if pid in db_info["pack_drift_reasons"]:
+                err_issues.append(f"DB drift ({pid}): {db_info['pack_drift_reasons'][pid]}")
+            if pid in db_info["pack_skill_drift"]:
+                err_issues.append(
+                    f"Skill drift ({pid}): {', '.join(db_info['pack_skill_drift'][pid][:4])}"
+                )
+            err_issues.extend(pack_conflicts.get(pid, ()))
+        for msg in inbox_info["worker_errors"].get(wid, ()):
+            err_issues.append(msg)
+
+        w_flags = db_info["worker_flags"].get(wid, {})
+        if w_flags.get("hard"):
+            attn_issues.append(f"{w_flags['hard']} hard-flagged entry/entries in DB.")
+        if w_flags.get("soft"):
+            attn_issues.append(f"{w_flags['soft']} unacknowledged soft warning(s) in DB.")
+
+        running = False
+        active_in_agent = False
+        saved = 0
+        pending = max(
+            0,
+            entries_n - sum(len(p["entry_ids"]) for p in packs if p["workpack_id"] in receipts),
+        )
+        held: list[str] = []
+        complete_packs = 0
+        lock_active = False
+        age_s: int | None = None
+        last_mtime_iso: str | None = None
+
+        if is_hybrid and wid in agent_seg_view:
+            st = agent_seg_view[wid]
+            saved = int(st["saved"])
+            pending = int(st["pending"])
+            held = list(st["held"])
+            complete_packs = int(st["complete_packs"])
+            running = bool(st["running"])
+            lock_active = bool(st["lock_active"])
+            age_s = st["last_activity_age_seconds"]
+            last_mtime_iso = st["last_checkpoint_mtime"]
+            active_in_agent = running and received_n < len(packs)
+            if st["missing_folder"]:
+                err_issues.append(f"Agent batch folder {bid}/ is missing on disk.")
+            err_issues.extend(st["corrupt_checkpoints"])
+        elif not is_hybrid and wid in agent_units:
+            u = agent_units[wid]
+            saved = int(u["saved"])
+            pending = int(u["pending"])
+            held = list(u["held"])
+            complete_packs = int(u["complete_packs"])
+            running = bool(u["running"])
+            lock_active = bool(u["lock_active"])
+            age_s = u["last_activity_age_seconds"]
+            last_mtime_iso = u["last_checkpoint_mtime"]
+            err_issues.extend(u["hygiene_errors"])
+            err_issues.extend(u["integrity_errors"])
+            err_issues.extend(u["corrupt_checkpoints"])
+
+        if held:
+            attn_issues.append(f"{len(held)} held item(s) require clarification.")
+
+        zip_ready = len(inbox_info["zip_ready_by_worker"].get(wid, ()))
+        zip_delivery = inbox_info["worker_delivery"].get(wid)
+        if has_zip and received_n < len(packs) and not zip_delivery:
+            zip_delivery = "Awaiting ZIP"
+        gp = gh_status.get(wid) or {}
+        gh_delivery = gp.get("delivery")
+        gh_pr = gp.get("pr")
+
+        # Cross-lane overlap detection for uncollected Hybrid segments.
+        overlap = False
+        if is_hybrid and received_n < len(packs):
+            has_agent_activity = (saved > 0) or active_in_agent
+            has_other_delivery = (zip_ready > 0) or bool(
+                gh_pr or (gh_delivery and gh_delivery != "Awaiting verified delivery")
+            )
+            if has_agent_activity and has_other_delivery:
+                overlap = True
+                other_labels = []
+                if zip_ready > 0:
+                    other_labels.append("ZIP")
+                if gh_pr or (gh_delivery and gh_delivery != "Awaiting verified delivery"):
+                    other_labels.append("GitHub")
+                attn_issues.append(
+                    f"Overlap: active/progress in {bid} Agent and also present in {'/'.join(other_labels)}."
+                )
+            elif len(
+                [
+                    ln
+                    for ln in (
+                        "agent" if any(pid in agent_digests for pid in pids) else None,
+                        "zip" if zip_ready > 0 else None,
+                        "github" if any(pid in gh_digests for pid in pids) else None,
+                    )
+                    if ln
+                ]
+            ) >= 2 and not any(pid in pack_conflicts for pid in pids):
+                overlap = True
+                attn_issues.append("Duplicate identical delivery available across multiple lanes.")
+
+        health, issues = _classify_health(
+            pack_count=len(packs),
+            received=received_n,
+            error_issues=err_issues,
+            attention_issues=attn_issues,
+            running=running,
+        )
+
+        # Build human-readable status line.
+        if received_n == len(packs) and packs:
+            status_text = f"Collected (via {collected_via})" if collected_via else "Collected"
+        elif is_hybrid:
+            parts: list[str] = []
+            if wid in agent_seg_view:
+                parts.append(f"Agent: {saved}/{entries_n} saved · {len(held)} held · {pending} pending")
+            if has_zip and zip_delivery:
+                parts.append(f"ZIP: {zip_delivery}")
+            if gh_delivery:
+                parts.append(f"GitHub: {gh_delivery}")
+            if lock_active:
+                parts.append("Lock active")
+            elif running and age_s is not None:
+                parts.append(f"Running (last activity {_format_age(age_s)})")
+            status_text = " · ".join(parts) if parts else str(state.get("status") or "PUBLISHED")
+        elif mode == "agent" and wid in agent_units:
+            status_text = (
+                f"{saved}/{entries_n} saved · {len(held)} held · {pending} unprocessed · "
+                f"{complete_packs}/{len(packs)} packs complete"
+            )
+            if lock_active:
+                status_text += " · Running (lock active)"
+            elif running and age_s is not None:
+                status_text += f" · Running (last activity {_format_age(age_s)})"
+            elif not pending:
+                status_text += " · Needs clarification" if held else " · Ready for collection"
+        elif mode == "zip":
+            status_text = zip_delivery or "Awaiting ZIP"
+        else:
+            status_text = gh_delivery or str(state.get("status") or "PUBLISHED")
+
+        workers_out[wid] = {
+            "id": wid,
+            "batch_id": bid,
+            "health": health,
+            "status": status_text,
+            "running": running,
+            "lock_active": lock_active,
+            "last_checkpoint_mtime": last_mtime_iso,
+            "last_activity_age_seconds": age_s,
+            "active_in_agent": active_in_agent,
+            "overlap": overlap,
+            "collected_via": collected_via,
+            "saved": saved,
+            "pending": pending,
+            "held": held,
+            "complete_packs": max(complete_packs, zip_ready, int(gp.get("complete_packs") or 0)),
+            "received": received_n,
+            "pack_count": len(packs),
+            "pr": gh_pr,
+            "issues": issues,
+        }
+
+    # Build parent batch health entries for Hybrid mode.
+    batches_out: dict[str, dict[str, Any]] = {}
+    if is_hybrid:
+        for batch in run.get("batches") or ():
+            bid = str(batch["batch_id"])
+            b_packs = list(batch["packs"])
+            b_pids = [spec["workpack_id"] for spec in b_packs]
+            b_rec = sum(1 for pid in b_pids if pid in receipts)
+            b_wids = list(batch["worker_ids"])
+            b_unit = agent_units.get(bid)
+
+            b_err: list[str] = []
+            b_attn: list[str] = []
+            b_drift = [pid for pid in b_pids if pid in db_info["pack_drift_reasons"]]
+            b_skill_drift = [pid for pid in b_pids if pid in db_info["pack_skill_drift"]]
+
+            hygiene_errors: list[str] = []
+            integrity_errors: list[str] = []
+            saved = 0
+            pending = 0
+            held: list[str] = []
+            complete_packs = 0
+            running = False
+            lock_active = False
+            age_s = None
+            last_mtime_iso = None
+
+            if b_unit is not None:
+                hygiene_errors = list(b_unit["hygiene_errors"])
+                integrity_errors = list(b_unit["integrity_errors"])
+                b_err.extend(hygiene_errors)
+                b_err.extend(integrity_errors)
+                b_err.extend(b_unit["corrupt_checkpoints"])
+                b_attn.extend(b_unit["collected_sync_issues"])
+                saved = int(b_unit["saved"])
+                pending = int(b_unit["pending"])
+                held = list(b_unit["held"])
+                complete_packs = int(b_unit["complete_packs"])
+                running = bool(b_unit["running"])
+                lock_active = bool(b_unit["lock_active"])
+                age_s = b_unit["last_activity_age_seconds"]
+                last_mtime_iso = b_unit["last_checkpoint_mtime"]
+
+            for pid in b_pids:
+                if pid in db_info["receipt_errors"]:
+                    b_err.append(f"{pid}: {db_info['receipt_errors'][pid]}")
+                if pid in db_info["pack_drift_reasons"]:
+                    b_err.append(f"DB drift ({pid}): {db_info['pack_drift_reasons'][pid]}")
+                if pid in db_info["pack_skill_drift"]:
+                    b_err.append(
+                        f"Skill drift ({pid}): {', '.join(db_info['pack_skill_drift'][pid][:4])}"
+                    )
+                b_err.extend(pack_conflicts.get(pid, ()))
+
+            # Surface child segment errors/overlaps on the parent card without duplicating batch errors.
+            child_overlap = any(workers_out[sw]["overlap"] for sw in b_wids if sw in workers_out)
+            child_zip_errs = [
+                msg for sw in b_wids for msg in inbox_info["worker_errors"].get(sw, ())
+            ]
+            b_err.extend(child_zip_errs)
+            if held:
+                b_attn.append(f"{len(held)} held item(s) require clarification.")
+            if child_overlap:
+                b_attn.append("One or more segments have cross-lane overlap.")
+
+            # Include child flag notices.
+            hard_n = sum(db_info["worker_flags"].get(sw, {}).get("hard", 0) for sw in b_wids)
+            soft_n = sum(db_info["worker_flags"].get(sw, {}).get("soft", 0) for sw in b_wids)
+            if hard_n:
+                b_attn.append(f"{hard_n} hard-flagged entry/entries in DB.")
+            if soft_n:
+                b_attn.append(f"{soft_n} unacknowledged soft warning(s) in DB.")
+
+            b_health, b_issues = _classify_health(
+                pack_count=len(b_packs),
+                received=b_rec,
+                error_issues=b_err,
+                attention_issues=b_attn,
+                running=running,
+            )
+            b_entries = sum(len(spec["entry_ids"]) for spec in b_packs)
+            if b_rec == len(b_packs) and b_packs:
+                b_status = "Collected"
+            elif b_unit is not None:
+                b_status = (
+                    f"{saved}/{b_entries} saved · {len(held)} held · {pending} pending · "
+                    f"{complete_packs}/{len(b_packs)} packs complete · {b_rec}/{len(b_packs)} collected"
+                )
+                if lock_active:
+                    b_status += " · Running (lock active)"
+                elif running and age_s is not None:
+                    b_status += f" · Running (last activity {_format_age(age_s)})"
+            else:
+                b_status = f"{b_rec}/{len(b_packs)} packs collected"
+
+            batches_out[bid] = {
+                "id": bid,
+                "worker_ids": b_wids,
+                "health": b_health,
+                "status": b_status,
+                "running": running,
+                "lock_active": lock_active,
+                "last_checkpoint_mtime": last_mtime_iso,
+                "last_activity_age_seconds": age_s,
+                "saved": saved,
+                "pending": pending,
+                "held": held,
+                "complete_packs": complete_packs,
+                "received": b_rec,
+                "pack_count": len(b_packs),
+                "hygiene_errors": hygiene_errors,
+                "integrity_errors": integrity_errors,
+                "db_drift_packs": b_drift + [p for p in b_skill_drift if p not in b_drift],
+                "overlap": child_overlap,
+                "issues": b_issues,
+            }
+
+    # Summary counts (parent batches in Hybrid, workers otherwise — matches dashboard.py).
+    summary = {"healthy": 0, "running": 0, "attention": 0, "error": 0, "collected": 0}
+    summary_source = batches_out.values() if is_hybrid and batches_out else workers_out.values()
+    for item in summary_source:
+        summary[item["health"]] += 1
+
+    total_packs = sum(len(w["packs"]) for w in run["workers"])
+    if global_issues or summary["error"] > 0:
+        overall = "error"
+    elif (
+        total_packs > 0
+        and len(receipts) == total_packs
+        and summary["attention"] == 0
+        and summary["running"] == 0
+    ):
+        overall = "collected"
+    elif summary["running"] > 0:
+        overall = "running"
+    elif summary["attention"] > 0 or github_error or inbox_info["diagnostics"]:
+        overall = "attention"
+    else:
+        overall = "healthy"
+
+    elapsed_ms = int((time.perf_counter() - t0) * 1000)
+    report = {
+        "schema_version": HEALTH_SCHEMA_VERSION,
+        "deep": bool(deep),
+        "cache_mode": "verified" if deep else "cached",
+        "active": is_active,
+        "run_id": run_id,
+        "mode": mode,
+        "profile": run.get("profile"),
+        "status": state.get("status"),
+        "lanes": pub_lanes,
+        "checked_at": _utc_now_iso(),
+        "elapsed_ms": elapsed_ms,
+        "github_checked": bool(check_github and has_github and is_published),
+        "github_error": github_error,
+        "overall": overall,
+        "summary": summary,
+        "packs": {"received": len(receipts), "total": total_packs},
+        "review": db_info["review"],
+        "db": {
+            "ok": bool(db_info["ok"]),
+            "snapshot_drift": bool(db_info["snapshot_drift"]),
+            "drifted_packs": db_info["drifted_packs"],
+            "skill_drift_groups": db_info["skill_drift_groups"],
+        },
+        "inbox": {
+            "valid_archives": inbox_info["valid_archives"],
+            "broken_archives": inbox_info["broken_archives"],
+            "ignored_other_run": inbox_info["ignored_other_run"],
+            "diagnostics": inbox_info["diagnostics"],
+        },
+        "global_issues": global_issues,
+        "batches": batches_out,
+        "workers": workers_out,
+    }
+    ctx = {
+        "directory": directory,
+        "run": run,
+        "state": state,
+        "receipts": receipts,
+    }
+    return report, ctx
+
+

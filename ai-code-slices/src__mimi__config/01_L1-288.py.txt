@@ -1,0 +1,288 @@
+"""Configuration loader for Leave-it-to-Mimi."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from mimi.glossary.catalog import GLOSSARY_PROFILE_V4
+
+
+def repo_root() -> Path:
+    """Return the Leave-it-to-Mimi project root directory."""
+    return Path(__file__).resolve().parents[2]
+
+
+SUPPORTED_GLOSSARY_PROFILES: tuple[str, ...] = (GLOSSARY_PROFILE_V4,)
+
+DEFAULT_LHS_NEWLINE_STRIP_FIELDS: tuple[str, ...] = (
+    "equipment_data.description",
+    "unique_equipment_data.description",
+    "ex_equipment_data.description",
+)
+DEFAULT_RHS_NEWLINE_STRIP_FIELDS: tuple[str, ...] = (
+    "unit_data.comment",
+    "room_unit_comments.description",
+    "unit_comments.description",
+)
+DEFAULT_GLOBAL_EXCLUDE_FIELDS: tuple[str, ...] = (
+    "unit_data.unit_name",
+    "unit_profile.unit_name",
+    "unit_background.unit_name",
+    "event_navi_comment.character_name",
+    "seven_navi_comment.character_name",
+    "caravan_navi_comment.character_name",
+    "caravan_buddy.name",
+    "skill_data.description",
+    "skill_action.description",
+    "skill_action.level_up_disp",
+    "event_story_detail.title",
+    "actual_unit_background.unit_name_jp",
+    "unlock_unit_condition.unit_name",
+    "character_love_rankup_text.name",
+    "gacha_pickup.name",
+    "login_bonus_detail.character_name",
+    "login_bonus_message_data.character_name",
+    "navi_comment.character_name",
+    "dear_chara.chara_name",
+    "sre_announce_data.character_name",
+    "mre_navi_comment.character_name",
+    "empress_sfc_navi_comment.character_name",
+    "sfc_navi_comment.character_name",
+    "bsm_chara.name",
+    "bsm_navi_comment.character_name",
+    "kmk_navi_comment.character_name",
+    "nbb_navi_comment.character_name",
+    "obtent_navi_comment.character_name",
+    "pkb_batter_condition.name",
+    "pkb_navi_comment.character_name",
+    "ttk_navi_comment.character_name",
+    "srt_panel.detail_text",
+)
+# Fields whose embedded \n / \n\n breaks must never be stripped (PriconneBossDescFixup Rev 4 invariant).
+BOSS_DESC_NEWLINE_PROTECTED_FIELDS: frozenset[str] = frozenset(
+    {
+        "unit_enemy_data.comment",
+        "enemy_comment_override.comment",
+        "skill_data.description",
+    }
+)
+SKILL_ACTION_LITERAL_FIELDS: frozenset[tuple[str, str]] = frozenset(
+    {
+        ("skill_action", "description"),
+        ("skill_action", "level_up_disp"),
+    }
+)
+SUPPORTED_KYOUKA_SYNC_ON_ERROR: tuple[str, ...] = ("warn_and_continue", "fail")
+
+_RHS_NEWLINE_RE = re.compile(r"[ \t]*\r?\n[ \t\r\n]*")
+_LHS_NEWLINE_RE = re.compile(r"\r?\n")
+
+
+def collapse_rhs_newlines(text: str) -> str:
+    """Collapse embedded newlines (and adjacent spaces) in English RHS into single spaces."""
+    if "\n" not in text and "\r" not in text:
+        return text
+    return _RHS_NEWLINE_RE.sub(" ", text).strip()
+
+
+def strip_lhs_newlines(text: str) -> str:
+    """Remove embedded newlines in Japanese LHS with no added space."""
+    if "\n" not in text and "\r" not in text:
+        return text
+    return _LHS_NEWLINE_RE.sub("", text)
+
+
+@dataclass(slots=True)
+class NewlineStripConfig:
+    enabled: bool = True
+    lhs_fields: tuple[str, ...] = DEFAULT_LHS_NEWLINE_STRIP_FIELDS
+    rhs_fields: tuple[str, ...] = DEFAULT_RHS_NEWLINE_STRIP_FIELDS
+
+    def __post_init__(self) -> None:
+        if not self.enabled:
+            return
+        bad_lhs = sorted(BOSS_DESC_NEWLINE_PROTECTED_FIELDS & set(self.lhs_fields))
+        bad_rhs = sorted(BOSS_DESC_NEWLINE_PROTECTED_FIELDS & set(self.rhs_fields))
+        if bad_lhs or bad_rhs:
+            raise ValueError(
+                "BossDescFixup newline-preservation invariant violated: "
+                f"protected fields cannot be stripped (lhs={bad_lhs}, rhs={bad_rhs})"
+            )
+
+    def should_strip_lhs(self, source_table: str, field_path: str) -> bool:
+        if not self.enabled or not self.lhs_fields or not source_table or not field_path:
+            return False
+        return f"{source_table}.{field_path}" in self.lhs_fields
+
+    def should_strip_rhs(self, source_table: str, field_path: str) -> bool:
+        if not self.enabled or not self.rhs_fields or not source_table or not field_path:
+            return False
+        return f"{source_table}.{field_path}" in self.rhs_fields
+
+
+@dataclass(slots=True)
+class GlobalMasterDbConfig:
+    en_db_path: Path | None = None
+    jp_ref_db_path: Path | None = None
+    source_tag: str = ""
+    exclude_fields: tuple[str, ...] = DEFAULT_GLOBAL_EXCLUDE_FIELDS
+    propagate_shared_keys: bool = True
+    skip_semantic_drift: bool = True
+    auto_import_on_sync: bool = False
+    exclude_entries: tuple[str, ...] = ()
+
+
+@dataclass(slots=True)
+class KyoukaSyncConfig:
+    enabled: bool = False
+    kyouka_root: Path | None = None
+    python_executable: str = ""
+    timeout_seconds: int = 180
+    on_error: str = "warn_and_continue"
+
+
+@dataclass(slots=True)
+class SplitConfig:
+    max_entries_per_batch: int = 80
+    max_jp_chars_per_batch: int = 6000
+    max_terms_per_batch: int = 60
+
+
+@dataclass(slots=True)
+class ValidationConfig:
+    max_dialogue_line_chars: int = 65
+    max_dialogue_lines: int = 3
+    max_ui_label_chars: int = 80
+
+
+@dataclass(slots=True)
+class RunnerConfig:
+    timeout_seconds: int = 120
+    max_repair_rounds: int = 1
+    agent_cli_cmd: str = ""
+
+
+SUPPORTED_OPS_MODES: tuple[str, ...] = ("github", "zip", "agent", "hybrid")
+SUPPORTED_HYBRID_LANES: tuple[str, ...] = ("agent", "zip", "github")
+
+
+@dataclass(slots=True)
+class AgentWaveConfig:
+    workers_per_wave: int | None = None
+    soft_ordinary_entries: int = 2000
+    hard_ordinary_entries: int = 2400
+    max_skill_groups: int = 300
+    skill_only_max_groups: int = 320
+    max_jp_chars: int | None = None
+    max_packet_bytes: int | None = None
+
+
+@dataclass(slots=True)
+class WebSegmentConfig:
+    soft_ordinary_entries: int = 250
+    hard_ordinary_entries: int = 320
+    max_skill_groups: int = 45
+    max_jp_chars: int | None = 60_000
+    max_packet_bytes: int | None = None
+    max_packs: int = 40
+
+
+@dataclass(slots=True)
+class HybridConfig:
+    lanes: tuple[str, ...] = ("agent", "zip", "github")
+    batches_per_wave: int | None = None
+    web_segment: WebSegmentConfig = field(default_factory=WebSegmentConfig)
+    require_github_board: bool = False
+    auto_open_dashboard: bool = True
+
+
+@dataclass(slots=True)
+class OpsConfig:
+    github_preset: str = "standard"
+    zip_preset: str = "bulk-zip"
+    agent_preset: str = "standard"
+    agent_jobs_dir: Path | None = None
+    board_id: int | None = None
+    credential_name: str = "Mimi.PrivateWorkerBoard"
+    pilot_verified_modes: tuple[str, ...] = ()
+    auto_batch_packs: dict[str, int] | None = None
+    agent_wave: AgentWaveConfig = field(default_factory=AgentWaveConfig)
+    hybrid: HybridConfig = field(default_factory=HybridConfig)
+
+
+@dataclass(slots=True)
+class GlossaryV4Config:
+    cache_dir: Path = field(default_factory=lambda: repo_root() / "data" / "glossary_v4")
+    pinned_revision: str = ""
+    pinned_tree_sha256: str = ""
+    require_clean_staged_validation: bool = True
+
+
+@dataclass(slots=True)
+class MimiConfig:
+    project_root: Path
+    derived_db_path: Path
+    ref_master_db_path: Path | None
+    priconne_tl_root: Path
+    workspace_db_path: Path
+    archive_dir: Path
+    workpack_dir: Path
+    staging_dir: Path
+    reports_dir: Path
+    extraction_schema_path: Path
+    pattern_rules_path: Path = field(default_factory=lambda: repo_root() / "config" / "pattern_rules.json")
+    glossary_dir: Path | None = None
+    glossary_profile: str = GLOSSARY_PROFILE_V4
+    glossary_v4: GlossaryV4Config = field(default_factory=GlossaryV4Config)
+    include_skill_action_literals: bool = False
+    newline_strip: NewlineStripConfig = field(default_factory=NewlineStripConfig)
+    global_masterdb: GlobalMasterDbConfig = field(default_factory=GlobalMasterDbConfig)
+    kyouka_sync: KyoukaSyncConfig = field(default_factory=KyoukaSyncConfig)
+    split: SplitConfig = field(default_factory=SplitConfig)
+    validation: ValidationConfig = field(default_factory=ValidationConfig)
+    runner: RunnerConfig = field(default_factory=RunnerConfig)
+    ops: OpsConfig = field(default_factory=OpsConfig)
+
+    @property
+    def tl_text_dir(self) -> Path:
+        return self.priconne_tl_root / "src" / "BepInEx" / "Translation" / "en" / "Text"
+
+    @property
+    def tl_config_ini(self) -> Path:
+        return self.priconne_tl_root / "src" / "BepInEx" / "config" / "AutoTranslatorConfig.ini"
+
+    @property
+    def resolved_glossary_dir(self) -> Path:
+        if self.glossary_dir is not None:
+            return self.glossary_dir
+        return self.priconne_tl_root / "docs" / "glossary"
+
+    @property
+    def resolved_glossary_path(self) -> Path:
+        return self.resolved_glossary_dir
+
+
+def _resolve_path(root: Path, raw: str | None) -> Path | None:
+    if not raw:
+        return None
+    p = Path(raw)
+    if p.is_absolute():
+        return p
+    return (root / p).resolve()
+
+
+def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
+    out = dict(base)
+    for k, v in override.items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _deep_merge(out[k], v)
+        else:
+            out[k] = v
+    return out
+
+

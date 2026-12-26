@@ -1,0 +1,401 @@
+def verify_pending(conn, manifest, identity, packs, receipts, *, worker_ids=None, partial_receipts=None):
+    target_set = set(worker_ids) if worker_ids is not None else None
+    partials = (
+        partial_receipts
+        if partial_receipts is not None
+        else load_partial_receipts(conn, manifest, None, packs, receipts)
+    )
+    for pid, (wid, spec) in packs.items():
+        if pid in receipts:
+            continue
+        if target_set is not None and wid not in target_set:
+            continue
+        if packet_type(spec) == "skill_effects":
+            continue
+        record = binding(conn, pid, identity, manifest["generation"])
+        partial_rec = partials.get(pid)
+        linked, targets = target_state(
+            conn,
+            pid,
+            record,
+            check_live=True,
+            partial_target_states=(partial_rec["target_states"] if partial_rec is not None else None),
+        )
+        row = conn.execute("SELECT status FROM workpacks WHERE workpack_id = ?", (pid,)).fetchone()
+        allowed_statuses = {"OPEN", "IMPORTED"} if partial_rec is not None else {"OPEN"}
+        if (
+            not row or row["status"] not in allowed_statuses or record.binding_sha256 != spec["binding_sha256"]
+            or list(record.representative_entry_ids) != spec["entry_ids"] or sorted(targets) != sorted(spec["target_ids"])
+            or compute_binding_sha256(linked) != spec["linked_sha256"]
+        ):
+            raise ValueError(f"{pid}: local binding changed or workpack was imported externally")
+
+
+def _resolve_skill_item_en(item, skill_state):
+    """Resolve 'en' from a skill_effects reply item, assembling clause_en-only payloads."""
+    if "en" in item:
+        return item["en"], item.get("clause_en")
+    clause_en = item.get("clause_en")
+    if clause_en is None:
+        raise ValueError(f"Skill item {item.get('id')!r} missing both 'en' and 'clause_en'")
+    group = (skill_state.get("groups") or {}).get(str(item["id"]))
+    if not group or not group.get("clauses"):
+        raise ValueError(f"Skill group {item['id']!r} lacks clauses metadata for clause_en assembly")
+    assembled = assemble_popup_v2(group.get("cast_time"), list(group["clauses"]), list(clause_en))
+    return assembled, list(clause_en)
+
+
+def collect(
+    cfg,
+    glossary,
+    directory,
+    manifest,
+    manifest_sha,
+    state,
+    *,
+    dry_run,
+    require_all,
+    promote_clean=False,
+    include_partial=False,
+    reconcile_missing=False,
+    worker_ids=None,
+    lanes=None,
+    tolerate_live_writes=False,
+    progress: ProgressReporter | None = None,
+):
+    if not state.get("published") or state["status"] == "CLOSED":
+        raise ValueError("Only a published dispatch can be collected")
+    identity = current(cfg, glossary)
+    if any(manifest[key] != value for key, value in identity.items()):
+        raise ValueError("Dispatch snapshot, profile or glossary changed. Close and dispatch again.")
+    target_segs, target_batches = (
+        expand_worker_filter(manifest, worker_ids)
+        if manifest["mode"] == "hybrid" and worker_ids
+        else (set(worker_ids) if worker_ids else None, None)
+    )
+    if manifest["mode"] == "hybrid":
+        pub_lanes = set(state.get("published_lanes") or manifest.get("lanes") or ())
+        eff_lanes = pub_lanes & (set(lanes) if lanes else pub_lanes)
+        need_workers = bool(eff_lanes & {"zip", "github"})
+        workers = (
+            assignments(directory, manifest, worker_ids=target_segs if "github" not in eff_lanes else None)
+            if need_workers
+            else []
+        )
+    else:
+        workers = assignments(
+            directory,
+            manifest,
+            worker_ids=target_segs if manifest["mode"] != "github" else None,
+        )
+    if include_partial:
+        candidates, progress_map, archives, ignored, diagnostics, partials = observe(
+            cfg,
+            directory,
+            manifest,
+            state,
+            workers,
+            details=True,
+            include_partial=True,
+            reconcile_missing=reconcile_missing,
+            worker_ids=worker_ids,
+            lanes=lanes,
+            tolerate_live_writes=tolerate_live_writes,
+        )
+    else:
+        candidates, progress_map, archives, ignored, diagnostics = observe(
+            cfg,
+            directory,
+            manifest,
+            state,
+            workers,
+            reconcile_missing=reconcile_missing,
+            worker_ids=worker_ids,
+            lanes=lanes,
+            tolerate_live_writes=tolerate_live_writes,
+        )
+        partials = {}
+    with open_workspace_readonly(cfg.workspace_db_path) as conn:
+        conn.execute("BEGIN")
+        packs, receipts, ready = inventory(conn, manifest, manifest_sha, candidates)
+        partial_receipts = load_partial_receipts(conn, manifest, manifest_sha, packs, receipts)
+        verify_pending(
+            conn, manifest, identity, packs, receipts,
+            worker_ids=target_segs, partial_receipts=partial_receipts,
+        )
+        counts, _ = review(conn, receipts)
+    missing = sorted(packs.keys() - receipts.keys() - ready.keys())
+    result = {
+        "committed": False, "ready": sorted(ready), "new_packs": [], "already_received": sorted(receipts),
+        "pending": missing, "cleanup_pending": [], "workers": progress_map, "ignored_archives": ignored,
+        "diagnostics": diagnostics, "skill_verified": 0, "skill_held": 0, "skill_errors": {},
+        "partial_ordinary_committed": False, **counts,
+    }
+    if require_all and missing:
+        return 5, dict(result, next_action="Wait for or repair missing deliveries"), receipts
+    if dry_run:
+        return 0, dict(result, validation="pending", next_action="Run collect to apply ready packs"), receipts
+
+    ready_ordinary = {pid: val for pid, val in ready.items() if packet_type(packs[pid][1]) != "skill_effects"}
+    ready_skill = {pid: val for pid, val in ready.items() if packet_type(packs[pid][1]) == "skill_effects"}
+    partial_ordinary = {
+        pid: info for pid, info in partials.items()
+        if pid not in receipts and pid not in ready and info["pack_type"] != "skill_effects" and info["reply"]["translations"]
+    }
+    partial_skill = {
+        pid: info for pid, info in partials.items()
+        if pid not in receipts and pid not in ready and info["pack_type"] == "skill_effects"
+    }
+
+    committed_packs = []
+
+    if ready_ordinary:
+        by_lane: dict[str, dict[str, Any]] = {}
+        for pid, val in ready_ordinary.items():
+            lane = val[1].get("lane") or manifest["mode"]
+            by_lane.setdefault(str(lane), {})[pid] = val
+        for lane, lane_ready in sorted(by_lane.items()):
+            lane_origin = f"worker_{lane}"
+            with TemporaryDirectory(prefix="stage-", dir=directory) as stage:
+                staged = Path(stage)
+                for pid, (raw, _) in lane_ready.items():
+                    (staged / f"{pid}.response.json").write_bytes(raw)
+                with WorkspaceStore(cfg.workspace_db_path) as store:
+                    imported = import_responses(
+                        store=store, responses_dir=staged, glossary=glossary, val_config=cfg.validation,
+                        newline_strip=cfg.newline_strip,
+                        origin=lane_origin, promote_clean=promote_clean, expected_packs=set(lane_ready),
+                        require_complete_packs=True,
+                        ops_receipts={
+                            pid: {
+                                **ctx,
+                                "partial_key": partial_receipt_key(manifest["run_id"], pid),
+                                **(
+                                    {"assignment_sha256": packs[pid][1]["assignment_sha256"]}
+                                    if packs[pid][1].get("assignment_sha256")
+                                    else {}
+                                ),
+                            }
+                            for pid, (_, ctx) in lane_ready.items()
+                        },
+                        allow_ops_promote=promote_clean,
+                        assignments_dir=directory / "assignments",
+                        reports_dir=cfg.reports_dir,
+                    )
+                if imported.parse_errors:
+                    return 5, dict(result, errors=imported.parse_errors,
+                                   next_action="Resolve strict import errors"), receipts
+            committed_packs.extend(sorted(lane_ready))
+
+    if partial_ordinary:
+        partial_lane = "agent" if manifest["mode"] == "hybrid" else manifest["mode"]
+        partial_origin = f"worker_{partial_lane}"
+        to_import_partial = {}
+        already_committed_partial = []
+        for pid, info in partial_ordinary.items():
+            p_canonical = response_digest(info["reply"])
+            existing_p = partial_receipts.get(pid)
+            if existing_p is not None and existing_p.get("canonical_sha256") == p_canonical:
+                already_committed_partial.append(pid)
+            else:
+                to_import_partial[pid] = (info, p_canonical)
+        if already_committed_partial:
+            result["partial_ordinary_committed"] = True
+            result["committed"] = True
+        if to_import_partial:
+            partial_contexts = {}
+            for pid, (info, p_canonical) in to_import_partial.items():
+                wid, spec = packs[pid]
+                partial_contexts[pid] = {
+                    "key": partial_receipt_key(manifest["run_id"], pid),
+                    "full_key": f"ops_receipt:v1:{manifest['run_id']}:{pid}",
+                    "version": VERSION,
+                    "manifest_sha256": manifest_sha,
+                    "binding_sha256": spec["binding_sha256"],
+                    "linked_sha256": spec["linked_sha256"],
+                    "worker_id": wid,
+                    "raw_sha256": digest(info["raw"]),
+                    "canonical_sha256": p_canonical,
+                    "mode": partial_lane,
+                    **(
+                        {"assignment_sha256": spec["assignment_sha256"]}
+                        if spec.get("assignment_sha256")
+                        else {}
+                    ),
+                }
+            with TemporaryDirectory(prefix="stage-partial-", dir=directory) as stage:
+                staged = Path(stage)
+                for pid, (info, _p_canonical) in to_import_partial.items():
+                    (staged / f"{pid}.response.json").write_bytes(info["raw"])
+                with WorkspaceStore(cfg.workspace_db_path) as store:
+                    imported_p = import_responses(
+                        store=store, responses_dir=staged, glossary=glossary, val_config=cfg.validation,
+                        newline_strip=cfg.newline_strip,
+                        origin=partial_origin, promote_clean=promote_clean,
+                        expected_packs=set(to_import_partial),
+                        require_complete_packs=False,
+                        ops_receipts=None,
+                        ops_partial_receipts=partial_contexts,
+                        allow_ops_promote=promote_clean,
+                        assignments_dir=directory / "assignments",
+                        reports_dir=cfg.reports_dir,
+                    )
+                if imported_p.parse_errors:
+                    return 5, dict(result, errors=imported_p.parse_errors,
+                                   next_action="Resolve strict partial import errors"), receipts
+                if imported_p.entries_imported > 0:
+                    result["partial_ordinary_committed"] = True
+                    result["committed"] = True
+
+    if ready_skill or partial_skill:
+        s_path = skill_state_path(cfg)
+        s_state = load_skill_state(s_path)
+        if s_state is None:
+            return 5, dict(result, errors=["Missing data/skill_effects/state.json"],
+                           next_action="Run auto-sync before collecting skill effects"), receipts
+
+        def _commit_skill_batch(batch_ready, batch_partial, lane_origin):
+            skill_answers = {}
+            skill_clause_answers = {}
+            skill_holds = {}
+            pack_item_ids = {}
+            for pid, (raw, _) in batch_ready.items():
+                obj = decode(raw)
+                ids = []
+                for item in obj["translations"]:
+                    en_val, c_val = _resolve_skill_item_en(item, s_state)
+                    skill_answers[item["id"]] = en_val
+                    if c_val is not None:
+                        skill_clause_answers[item["id"]] = c_val
+                    ids.append(item["id"])
+                pack_item_ids[pid] = ids
+            for _pid, info in batch_partial.items():
+                for item in info["reply"]["translations"]:
+                    en_val, c_val = _resolve_skill_item_en(item, s_state)
+                    skill_answers[item["id"]] = en_val
+                    if c_val is not None:
+                        skill_clause_answers[item["id"]] = c_val
+                for gid, reason in info["holds"].items():
+                    skill_holds[gid] = reason or "Held by worker"
+            sk_res = commit_skill_answers(
+                state_path=s_path,
+                skill_state=s_state,
+                answers=skill_answers,
+                clause_answers=skill_clause_answers or None,
+                holds=skill_holds,
+                origin=lane_origin,
+                progress=progress,
+            )
+            return sk_res, pack_item_ids
+
+        skill_errors = {}
+        total_verified = 0
+        total_held = 0
+        skill_receipts_to_write = []
+        now = utc_now_iso()
+
+        skill_by_lane: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+        for pid, val in ready_skill.items():
+            lane = str(val[1].get("lane") or manifest["mode"])
+            r_map, p_map = skill_by_lane.setdefault(lane, ({}, {}))
+            r_map[pid] = val
+        if partial_skill:
+            p_lane = "agent" if manifest["mode"] == "hybrid" else manifest["mode"]
+            r_map, p_map = skill_by_lane.setdefault(p_lane, ({}, {}))
+            p_map.update(partial_skill)
+
+        for lane, (r_map, p_map) in sorted(skill_by_lane.items()):
+            sk_res, pack_item_ids = _commit_skill_batch(r_map, p_map, f"worker_{lane}")
+            verified_set = set(sk_res["verified"])
+            total_verified += len(verified_set)
+            total_held += len(sk_res["held"])
+            skill_errors.update(sk_res["errors"])
+            for pid, (_, ctx) in r_map.items():
+                ids = pack_item_ids.get(pid, [])
+                if ids and all(iid in verified_set for iid in ids):
+                    rec = {k: v for k, v in ctx.items() if k != "key"}
+                    rec.update(
+                        collected_at=now,
+                        pack_status="VALIDATED",
+                        pack_type="skill_effects",
+                        targets={iid: "VERIFIED" for iid in ids},
+                    )
+                    skill_receipts_to_write.append(
+                        (ctx["key"], json.dumps(rec, ensure_ascii=False, sort_keys=True))
+                    )
+                    committed_packs.append(pid)
+
+        result["skill_verified"] = total_verified
+        result["skill_held"] = total_held
+        result["skill_errors"] = skill_errors
+        if total_verified or total_held:
+            result["committed"] = True
+
+        if skill_receipts_to_write:
+            with WorkspaceStore(cfg.workspace_db_path) as store:
+                with store.transaction() as conn:
+                    conn.executemany(
+                        "INSERT OR IGNORE INTO meta(key, value) VALUES (?, ?)",
+                        skill_receipts_to_write,
+                    )
+
+    if committed_packs:
+        result.update(committed=True, new_packs=sorted(set(committed_packs)))
+        try:
+            with open_workspace_readonly(cfg.workspace_db_path) as conn:
+                _, receipts, _ = inventory(conn, manifest, manifest_sha, candidates)
+                counts, _ = review(conn, receipts)
+        except (OSError, SQLiteError, ValueError, KeyError) as exc:
+            return 5, dict(result, cleanup_pending=["Receipt refresh failed"],
+                           diagnostics=[*diagnostics, str(exc)], next_action="Retry collection bookkeeping"), receipts
+    elif result["partial_ordinary_committed"]:
+        with open_workspace_readonly(cfg.workspace_db_path) as conn:
+            counts, _ = review(conn, receipts)
+
+    # Sync .collected_packs.json into affected Hybrid Agent batch folders so live Agents auto-skip them.
+    sync_cleanup = []
+    if (
+        manifest["mode"] == "hybrid"
+        and "agent" in (state.get("published_lanes") or manifest.get("lanes") or ())
+        and receipts
+    ):
+        jobs_dir = agent_jobs_run_dir(cfg, directory, manifest)
+        batch_by_pid = {
+            pack["workpack_id"]: batch["batch_id"]
+            for batch in (manifest.get("batches") or ())
+            for pack in batch["packs"]
+        }
+        valid_by_batch = {
+            batch["batch_id"]: {pack["workpack_id"] for pack in batch["packs"]}
+            for batch in (manifest.get("batches") or ())
+        }
+        collected_by_batch: dict[str, set[str]] = {}
+        for pid in receipts:
+            bid = batch_by_pid.get(pid)
+            if bid:
+                collected_by_batch.setdefault(bid, set()).add(pid)
+        for bid, pids in sorted(collected_by_batch.items()):
+            try:
+                agent_job.sync_collected_packs(
+                    jobs_dir,
+                    [bid],
+                    pids,
+                    valid_pack_ids_by_target={bid: valid_by_batch.get(bid, set())},
+                )
+            except (OSError, ValueError) as exc:
+                msg = f"Could not sync {bid}/{COLLECTED_PACKS_FILE}: {exc}"
+                diagnostics.append(msg)
+                sync_cleanup.append(msg)
+
+    cleanup = [*sync_cleanup, *zip_bundle.archive_consumed(root(cfg), manifest["run_id"], archives, receipts)]
+    result.update(counts, cleanup_pending=cleanup)
+    if cleanup:
+        return 5, dict(result, next_action="Retry collection bookkeeping"), receipts
+    unresolved = counts["hard_flags"] or counts["soft_flags"] or bool(result["skill_errors"]) or any(
+        details.get("held") for details in progress_map.values()
+    )
+    action = "Review flagged or held entries" if unresolved else (
+        "Review imported drafts locally" if counts["drafts"] else
+        "Wait for pending deliveries" if missing else "All deliveries accounted for"
+    )
+    return (5 if unresolved else 0), dict(result, next_action=action), receipts

@@ -1,0 +1,327 @@
+        if(seg.githubPrompt)copy("Copy GitHub Prompt",seg.githubPrompt,bar,"github-btn");
+        else button(seg.githubDisabledLabel||"GitHub (Not enrolled)",()=>{},bar,"github-btn",true);
+        sPromptNodes.push(bar);
+      }
+      if(seg.zipPath)el("p","ZIP: "+seg.zipPath,sCard,"meta");
+      if(seg.returnLabel)el("p",seg.returnLabel,sCard,"meta");
+      const sCountsEl=el("p",seg.entries+" entries · "+seg.jp+" JP chars · "+seg.packs.length+" packs · "+seg.received+" collected",sCard,"meta");
+      if(seg.held&&seg.held.length)el("p","Held IDs: "+seg.held.join(", "),sCard,"issues");
+      if(seg.githubEnabled){
+        const b=el("a","Worker branch",sCard);
+        b.href="https://github.com/ImaterialC/Mimi/tree/worker/"+encodeURIComponent(view.run)+"/"+encodeURIComponent(seg.id);
+        if(Number.isInteger(seg.pr)){
+          const p=el("p","",sCard), a=el("a","Pull request #"+seg.pr,p);
+          a.href="https://github.com/ImaterialC/Mimi/pull/"+seg.pr;
+        }
+      }
+      const sDet=renderPromptDetails([
+        {label:"Agent Prompt (--segment "+seg.id+" inside "+batch.id+")",text:seg.agentPrompt},
+        {label:"ZIP Prompt ("+seg.id+")",text:seg.zipPrompt},
+        {label:"GitHub MCP Prompt ("+seg.id+")",text:seg.githubPrompt},
+      ],sCard);
+      if(sDet)sPromptNodes.push(sDet);
+      if(seg.health==="collected"){for(const pn of sPromptNodes)pn.classList.add("hidden");}
+      workerRefs[seg.id]={card:sCard,baseCls:"seg-card",healthBadge:sHealthBadge,activeBadge:sActiveBadge,overlapBadge:sOverlapBadge,statusEl:ev,issuesEl:sIssuesEl,countsEl:sCountsEl,promptNodes:sPromptNodes,meta:seg};
+    }
+    const fItem={node:bCard,status:batch.health||"healthy",searchText:searchParts.join(" ").toLowerCase()};
+    filterable.push(fItem);
+    batchRefs[batch.id]={card:bCard,baseCls:"",healthBadge:bHealthBadge,overlapBadge:bOverlapBadge,statusEl:bStatusEl,issuesEl:bIssuesEl,countsEl:bCountsEl,promptNodes:bPromptNodes,meta:batch,filterItem:fItem};
+  }
+}else{
+  for(const worker of view.workers){
+    const card=el("article","",parent,cardCls(worker.health));
+    el("h2",worker.id,card);
+    const badges=el("p","",card);
+    el("span",worker.scopeLabel||"Ordinary Text",badges,"badge");
+    const wHealthBadge=el("span",healthLabel(worker.health),badges,"badge "+(worker.health||"healthy"));
+    el("span","Built-In Self-Audit",badges,"badge");
+    const wOverlapBadge=el("span","Overlap",badges,"badge overlap"+(worker.overlap?"":" hidden"));
+    const evidence=el("p",worker.status,card,"meta"); cards[worker.id]=evidence;
+    const wIssuesEl=el("ul","",card,"issues"+(worker.issues&&worker.issues.length?"":" hidden"));
+    renderIssuesList(wIssuesEl,worker.issues);
+    const wPromptNodes=[];
+    if(worker.prompt||worker.path){
+      const bar=el("div","",card,"prompt-bar");
+      if(worker.prompt)copy(view.mode==="agent"?"Copy Agent Prompt":"Copy Prompt",worker.prompt,bar,"primary");
+      if(worker.path)copy(worker.pathLabel,worker.path,bar,"secondary");
+      wPromptNodes.push(bar);
+    }
+    if(worker.path)el("p",worker.path,card,"meta");
+    if(worker.returnLabel)el("p",worker.returnLabel,card,"meta");
+    const wCountsEl=el("p",worker.entries+" entries · "+worker.jp+" JP characters · "+worker.bytes+
+      " packet bytes · "+worker.targets+" linked targets · "+worker.received+" collected",card,"meta");
+    const packHost=worker.packs.length>10?el("details","",card):card;
+    if(worker.packs.length>10)el("summary","Packs ("+worker.packs.length+")",packHost);
+    const list=el("ul","",packHost);
+    const searchParts=[worker.id,worker.scopeLabel||""];
+    for(const pack of worker.packs){el("li",pack.id+" · "+pack.category,list); searchParts.push(pack.id,pack.category);}
+    if(worker.held.length)el("p","Held IDs (see local dispatch --review): "+worker.held.join(", "),card,"issues");
+    if(view.mode==="github"){
+      const b=el("a","Worker branch",card);
+      b.href="https://github.com/ImaterialC/Mimi/tree/worker/"+encodeURIComponent(view.run)+"/"+encodeURIComponent(worker.id);
+      if(Number.isInteger(worker.pr)){
+        const p=el("p","",card), a=el("a","Pull request #"+worker.pr,p);
+        a.href="https://github.com/ImaterialC/Mimi/pull/"+worker.pr;
+      }
+    }
+    const wDet=renderPromptDetails([{label:"Prompt",text:worker.prompt}],card);
+    if(wDet)wPromptNodes.push(wDet);
+    if(worker.health==="collected"){for(const pn of wPromptNodes)pn.classList.add("hidden");}
+    el("small",view.mode==="agent"?"Next: finished workers auto-run Collect & Apply incrementally (or click Option 2 in mimi.bat anytime to apply completed packs while keeping w01 open).":"Next: when the worker finishes, click Option 2 (Collect & Apply to Game) in mimi.bat.",card);
+    const fItem={node:card,status:worker.health||"healthy",searchText:searchParts.join(" ").toLowerCase()};
+    filterable.push(fItem);
+    workerRefs[worker.id]={card,baseCls:"",healthBadge:wHealthBadge,overlapBadge:wOverlapBadge,statusEl:evidence,issuesEl:wIssuesEl,countsEl:wCountsEl,promptNodes:wPromptNodes,meta:worker,filterItem:fItem};
+  }
+}
+
+let isLive=Boolean(liveCfg&&liveCfg.live&&liveCfg.apiUrl&&liveCfg.token);
+let pollTimer=null;
+let activeCtrl=null;
+
+const stopAutoRefresh=()=>{
+  if(pollTimer!==null){clearInterval(pollTimer); pollTimer=null;}
+  autoToggle.checked=false;
+};
+const setOfflineMode=reason=>{
+  isLive=false;
+  stopAutoRefresh();
+  autoToggle.disabled=true;
+  checkBtn.disabled=true;
+  ghToggle.disabled=true;
+  modePillEl.textContent=reason==="stopped"?"Offline (Server stopped)":"Offline Snapshot (file://)";
+  modePillEl.className="badge offline";
+  copyServeBtn.classList.remove("hidden");
+};
+const applyHealth=report=>{
+  if(report.run_id&&view.run&&report.run_id!==view.run){
+    renderGlobalIssues(
+      ["The active dispatch changed from "+view.run+" to "+report.run_id+"."],
+      {warn:true,reload:"Dispatch changed."}
+    );
+    bannerEl.textContent="New dispatch detected ("+report.run_id+"). Reload to view its prompts.";
+    return;
+  }
+  if(report.run_id&&!view.run){
+    window.location.reload();
+    return;
+  }
+  runEl.textContent=formatRunLine(report.run_id,report.mode,report.profile,report.status,report.checked_at,report.lanes);
+  if(report.packs&&report.review){
+    totalsEl.textContent=formatTotalsLine(report.packs.received,report.packs.total,report.review);
+  }
+  const extra=[];
+  if(Array.isArray(report.global_issues))extra.push(...report.global_issues);
+  if(report.inbox&&Array.isArray(report.inbox.broken_archives)){
+    for(const msg of report.inbox.broken_archives)extra.push("Inbox ZIP error: "+msg);
+  }
+  if(report.inbox&&Array.isArray(report.inbox.diagnostics)){
+    for(const msg of report.inbox.diagnostics)extra.push("Inbox: "+msg);
+  }
+  if(report.github_error)extra.push("GitHub check unavailable: "+report.github_error);
+  renderGlobalIssues(extra,{warn:report.overall==="attention"&&!(report.global_issues&&report.global_issues.length)});
+  if(report.summary){
+    bannerEl.textContent=formatHealthBanner(
+      report.checked_at,report.summary,report.elapsed_ms,
+      report.github_checked?"(incl. GitHub)":"(local)"
+    );
+  }
+  if(report.batches){
+    for(const [bid,bdata] of Object.entries(report.batches)){
+      const ref=batchRefs[bid];
+      if(!ref)continue;
+      const cls=cardCls(bdata.health);
+      ref.card.className=(ref.baseCls+" "+cls).trim();
+      ref.healthBadge.textContent=healthLabel(bdata.health);
+      ref.healthBadge.className="badge "+(bdata.health||"healthy");
+      ref.overlapBadge.classList.toggle("hidden",!bdata.overlap);
+      ref.statusEl.textContent=bdata.status;
+      renderIssuesList(ref.issuesEl,bdata.issues);
+      ref.countsEl.textContent=ref.meta.entries+" entries · "+ref.meta.jp+" JP chars · "+ref.meta.bytes+" bytes · "+bdata.received+"/"+bdata.pack_count+" packs collected";
+      if(Array.isArray(ref.promptNodes)){
+        const hide=bdata.health==="collected";
+        for(const pn of ref.promptNodes)pn.classList.toggle("hidden",hide);
+      }
+      if(ref.filterItem)ref.filterItem.status=bdata.health||"healthy";
+    }
+  }
+  if(report.workers){
+    for(const [wid,wdata] of Object.entries(report.workers)){
+      const ref=workerRefs[wid];
+      if(!ref)continue;
+      const cls=cardCls(wdata.health);
+      ref.card.className=(ref.baseCls+" "+cls).trim();
+      ref.healthBadge.textContent=healthLabel(wdata.health);
+      ref.healthBadge.className="badge "+(wdata.health||"healthy");
+      if(ref.activeBadge)ref.activeBadge.classList.toggle("hidden",!wdata.active_in_agent);
+      ref.overlapBadge.classList.toggle("hidden",!wdata.overlap);
+      ref.statusEl.textContent=wdata.status;
+      renderIssuesList(ref.issuesEl,wdata.issues);
+      if(view.mode==="hybrid"){
+        ref.countsEl.textContent=ref.meta.entries+" entries · "+ref.meta.jp+" JP chars · "+ref.meta.packs.length+" packs · "+wdata.received+" collected";
+      }else{
+        ref.countsEl.textContent=ref.meta.entries+" entries · "+ref.meta.jp+" JP characters · "+ref.meta.bytes+" packet bytes · "+ref.meta.targets+" linked targets · "+wdata.received+" collected";
+      }
+      if(Array.isArray(ref.promptNodes)){
+        const hide=wdata.health==="collected";
+        for(const pn of ref.promptNodes)pn.classList.toggle("hidden",hide);
+      }
+      if(ref.filterItem)ref.filterItem.status=wdata.health||"healthy";
+    }
+  }
+  setFilter(activeFilter);
+};
+
+const runHealthCheck=async(deep=false)=>{
+  if(!isLive)return;
+  if(activeCtrl)activeCtrl.abort();
+  const ctrl=new AbortController();
+  activeCtrl=ctrl;
+  checkBtn.disabled=true;
+  const origLabel=checkBtn.textContent;
+  checkBtn.textContent=deep?"Deep Checking...":"Checking...";
+  try{
+    const params=[];
+    if(ghToggle.checked)params.push("github=1");
+    if(deep)params.push("deep=1");
+    const qs=params.length?"?"+params.join("&"):"";
+    const signal=typeof AbortSignal.any==="function"&&typeof AbortSignal.timeout==="function"
+      ?AbortSignal.any([ctrl.signal,AbortSignal.timeout(15000)])
+      :ctrl.signal;
+    const res=await fetch(liveCfg.apiUrl+qs,{
+      method:"GET",
+      headers:{"X-Mimi-Token":liveCfg.token,"Accept":"application/json"},
+      credentials:"same-origin",
+      redirect:"error",
+      cache:"no-store",
+      signal,
+    });
+    if(res.status===401||res.status===403){
+      throw new Error("auth");
+    }
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    const data=await res.json();
+    if(activeCtrl===ctrl)applyHealth(data);
+  }catch(err){
+    if(err&&err.name==="AbortError")return;
+    setOfflineMode("stopped");
+    bannerEl.textContent=
+      "Server stopped or unreachable — showing last known snapshot. Restart mimi.bat or run: "+serveCmd;
+  }finally{
+    if(activeCtrl===ctrl){
+      activeCtrl=null;
+      checkBtn.textContent=origLabel;
+      if(isLive)checkBtn.disabled=false;
+    }
+  }
+};
+
+if(isLive){
+  modePillEl.textContent="Live (127.0.0.1)";
+  modePillEl.className="badge live";
+  if((view.mode==="github"||view.mode==="hybrid")&&view.board&&view.state!=="CLOSED"){
+    ghWrap.classList.remove("hidden");
+  }
+  checkBtn.title="Click for fast health check; Shift+Click for full cold SHA-256 and DB re-scan.";
+  checkBtn.onclick=ev=>runHealthCheck(Boolean(ev&&ev.shiftKey));
+  autoToggle.onchange=()=>{
+    if(pollTimer!==null){clearInterval(pollTimer); pollTimer=null;}
+    if(autoToggle.checked&&isLive){
+      pollTimer=setInterval(()=>{
+        if(document.visibilityState==="visible"&&!activeCtrl&&isLive)runHealthCheck();
+      },30000);
+    }
+  };
+}else{
+  setOfflineMode("file");
+  checkBtn.title="Start mimi.bat or run mimi dashboard --serve --open to enable live checks.";
+}
+
+if((view.mode==="github"||view.mode==="hybrid")&&view.board&&view.state!=="CLOSED"){
+  const panel=el("aside","",parent);
+  const label=el("label","Board-only GitHub read token",panel), input=el("input","",label);
+  input.type="password"; input.autocomplete="off";
+  let token="", session=0, retryAt=0;
+  const cached=new Map();
+  const feedback=el("p","",panel);feedback.setAttribute("role","status");
+  button("Connect read-only",()=>{token=input.value;input.value="";session++;retryAt=0;cached.clear();feedback.textContent=token?"Connected in this tab":"Enter a token";},panel);
+  button("Disconnect",()=>{token="";input.value="";session++;retryAt=0;cached.clear();feedback.textContent="Disconnected";},panel);
+  const api="https://api.github.com/repos/ImaterialC/Mimi";
+  const sha=x=>{if(!/^[a-f0-9]{40}$/.test(x))throw Error("Invalid Git object");return x;};
+  const get=async(path,epoch)=>{
+    if(!token||epoch!==session)throw Error("Disconnected");
+    const headers={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
+    const previous=cached.get(path);
+    if(previous)headers["If-None-Match"]=previous.etag;
+    const r=await fetch(api+path,{method:"GET",headers,
+      credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",cache:"no-store",signal:AbortSignal.timeout(12000)});
+    if(epoch!==session)throw Error("Disconnected");
+    if(r.status===304&&previous)return previous.body;
+    if(r.status===429||r.status===403&&r.headers.get("x-ratelimit-remaining")==="0"){
+      const delay=Number(r.headers.get("retry-after"))*1000;
+      const reset=Number(r.headers.get("x-ratelimit-reset"))*1000;
+      retryAt=Math.max(Date.now()+Math.max(60000,delay),reset);
+    }
+    if(!r.ok)throw Error("GitHub status "+r.status);
+    const body=await r.json();
+    const etag=r.headers.get("etag");
+    if(etag&&epoch===session){
+      if(cached.size>=1000)cached.clear();
+      cached.set(path,{etag,body});
+    }
+    return body;
+  };
+  const tree=async(id,epoch)=>{
+    const result=await get("/git/trees/"+sha(id),epoch);
+    if(result.truncated)throw Error("Tree listing incomplete");
+    return result.tree;
+  };
+  const sub=async(items,name,epoch)=>{
+    const row=items.find(item=>item.path===name);
+    if(!row)return [];
+    if(row.type!=="tree"||row.mode!=="040000")throw Error("Unexpected tree type");
+    return tree(row.sha,epoch);
+  };
+  button("Refresh Status",async()=>{
+    if(Date.now()<retryAt){
+      feedback.textContent="GitHub rate limit · retry after "+new Date(retryAt).toLocaleTimeString();
+      return;
+    }
+    const epoch=++session;
+    try{
+      const repo=await get("",epoch);
+      if(repo.id!==view.board||repo.full_name!=="ImaterialC/Mimi"||repo.private!==true||
+         repo.visibility!=="private"||repo.archived||repo.default_branch!=="main")throw Error("Board identity changed");
+      const ref=await get("/git/ref/heads/main",epoch);
+      const commit=await get("/git/commits/"+sha(ref.object.sha),epoch);
+      const main=await tree(commit.tree.sha,epoch);
+      const runs=await sub(main,"runs",epoch);
+      const run=await sub(runs,view.run,epoch);
+      const responses=await sub(run,"responses",epoch);
+      const updated={};
+      for(const worker of view.workers){
+        if(view.mode==="hybrid"&&!worker.githubEnabled)continue;
+        const branch="worker/"+view.run+"/"+worker.id;
+        const list=await get("/pulls?state=all&base=main&per_page=100&head="+encodeURIComponent("ImaterialC:"+branch),epoch);
+        if(!Array.isArray(list)||list.length>=100)throw Error("PR listing incomplete");
+        const prs=list.filter(p=>p.head.ref===branch&&p.head.repo?.id===view.board&&p.base.repo?.id===view.board);
+        const files=await sub(responses,worker.id,epoch);
+        const names=new Set(files.filter(f=>f.type==="blob"&&f.mode==="100644").map(f=>f.path));
+        const n=worker.packs.filter(pack=>names.has(pack.id+".response.json")).length;
+        updated[worker.id]=(n===worker.packs.length?"Landed · awaiting local verification":
+          prs.some(p=>p.merged_at)?"Merged · incomplete":prs.some(p=>p.state==="open")?"PR open":"Awaiting verified delivery")+
+          " · "+n+"/"+worker.packs.length+" expected paths";
+      }
+      if(epoch!==session)return;
+      for(const id of Object.keys(updated))if(cards[id])cards[id].textContent=updated[id];
+      feedback.textContent="GitHub last checked "+new Date().toISOString();
+    }catch{
+      if(epoch===session)feedback.textContent=Date.now()<retryAt?
+        "GitHub rate limit · retry after "+new Date(retryAt).toLocaleTimeString():
+        "GitHub status unknown or stale. Use Option 2 / status for local verification.";
+    }
+  },panel);
+}
+</script></html>
+"""
+
+

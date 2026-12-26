@@ -1,0 +1,597 @@
+"""Strict, anti-drift response importer for JSON and Markdown Web AI / Agent translation outputs."""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import defaultdict
+from collections.abc import Set as AbstractSet
+from dataclasses import dataclass, field
+from hashlib import sha256
+from pathlib import Path
+from typing import Any
+
+from mimi.config import NewlineStripConfig, ValidationConfig
+from mimi.db.readonly_snapshot import (
+    inspect_latest_workspace_snapshot,
+    require_workspace_snapshot_profile,
+)
+from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.extract.text_utils import sha256_text
+from mimi.glossary.assignment import Assignment
+from mimi.glossary.catalog import GlossaryV4Error
+from mimi.glossary.contexts import is_literal_name_field, resolve_entry_context
+from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+from mimi.glossary.staged import ActiveGlossaryV4
+from mimi.ops.protocol import detect_batch_collapse
+from mimi.workpack.materialize import parse_v4_name_entry_meta
+from mimi.workpack.warning_review import delete_warning_ack
+from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_group
+from mimi.xuat.codec import escape_xuat_field, unescape_xuat_field
+from mimi.xuat.lookup_forms import compute_four_forms
+
+from .binding import (
+    BINDING_SCHEMA_VERSION,
+    MATCHER_VERSION_V4,
+    canonical_json_bytes,
+    compute_binding_sha256,
+    compute_prior_en_sha256,
+    is_protected_translation,
+    is_sha256_hex,
+    load_workpack_binding,
+    parse_json_unique_object,
+)
+from .validator import ValidationFinding, validate_translation
+
+MAX_RESPONSE_BYTES = 16 * 1024 * 1024  # 16 MiB
+_FENCED_JSON_RE = re.compile(
+    r"^[ \t]*```(?:json)?[ \t]*\r?\n([\s\S]*?)^[ \t]*```[ \t]*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+_ANY_FENCED_BLOCK_RE = re.compile(
+    r"^[ \t]*```[^\r\n]*\r?\n[\s\S]*?^[ \t]*```[ \t]*$",
+    re.MULTILINE,
+)
+
+
+@dataclass(slots=True)
+class ImportResult:
+    files_processed: int
+    entries_imported: int
+    entries_passed: int
+    entries_flagged: int
+    entries_skipped_unknown: int
+    parse_errors: list[str] = field(default_factory=list)
+    partial_packs: int = 0
+    rejected_packs: int = 0
+    drift_rejections: list[str] = field(default_factory=list)
+    entries_soft_flagged: int = 0
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "files_processed": self.files_processed,
+            "entries_imported": self.entries_imported,
+            "entries_passed": self.entries_passed,
+            "entries_flagged": self.entries_flagged,
+            "entries_soft_flagged": self.entries_soft_flagged,
+            "entries_skipped_unknown": self.entries_skipped_unknown,
+            "parse_errors": self.parse_errors,
+            "partial_packs": self.partial_packs,
+            "rejected_packs": self.rejected_packs,
+            "drift_rejections": self.drift_rejections,
+        }
+
+
+@dataclass(slots=True)
+class _PreparedTarget:
+    rep_eid: str
+    entry_dict: dict[str, Any]
+    expected_source_sha: str
+    en_text: str
+
+
+@dataclass(slots=True)
+class _ReadyPack:
+    resp_file: Path
+    wp_id: str
+    complete: bool
+    targets: list[_PreparedTarget]
+    target_entry_ids: set[str]
+    prior_partial_receipt: dict[str, Any] | None = None
+    local_assignment: Assignment | None = None
+
+
+def _validate_prior_partial_receipt(raw_value: str, *, context: dict[str, Any]) -> dict[str, Any]:
+    """Validate an existing partial ops receipt before allowing incremental or final import."""
+    doc = parse_json_unique_object(raw_value, context="ops_partial_receipt")
+    if (
+        doc.get("partial") is not True
+        or doc.get("manifest_sha256") != context.get("manifest_sha256")
+        or doc.get("binding_sha256") != context.get("binding_sha256")
+        or doc.get("linked_sha256") != context.get("linked_sha256")
+        or doc.get("worker_id") != context.get("worker_id")
+        or not isinstance(doc.get("targets"), dict)
+        or not isinstance(doc.get("target_states"), dict)
+    ):
+        raise ValueError("Committed partial receipt disagrees with frozen dispatch contract")
+    for tid, st in doc["target_states"].items():
+        if (
+            type(tid) is not str
+            or not tid
+            or not isinstance(st, dict)
+            or type(st.get("status")) is not str
+            or not st["status"]
+            or type(st.get("origin")) is not str
+            or not st["origin"]
+            or type(st.get("en_sha256")) is not str
+            or not st["en_sha256"]
+        ):
+            raise ValueError("Committed partial receipt has malformed target_states")
+    return doc
+
+
+def _check_utf8_encodable(text: str, *, label: str) -> None:
+    try:
+        text.encode("utf-8", errors="strict")
+    except UnicodeEncodeError as exc:
+        raise ValueError(f"{label} contains unpaired surrogates or non-UTF-8 characters") from exc
+
+
+def extract_json_payload(raw_text: str) -> dict[str, Any] | list[Any]:
+    """Parse raw JSON or a single fenced JSON Markdown block (rejects loose prose & multi-fence)."""
+    raw_bytes = raw_text.encode("utf-8", errors="surrogatepass")
+    if len(raw_bytes) > MAX_RESPONSE_BYTES:
+        raise ValueError(f"Response exceeds maximum size ({MAX_RESPONSE_BYTES} bytes)")
+    _check_utf8_encodable(raw_text, label="Response text")
+
+    stripped = raw_text.strip()
+    if not stripped:
+        raise ValueError("Empty response file")
+
+    # 1. Try direct raw JSON first (strict unique keys).
+    try:
+        parsed = parse_json_unique_object(stripped, context="response JSON")
+    except ValueError as direct_exc:
+        if stripped.startswith(("{", "[")) and "Duplicate JSON object key" in str(direct_exc):
+            raise
+        parsed = None
+
+    if parsed is not None:
+        if not isinstance(parsed, (dict, list)):
+            raise ValueError("Unsupported JSON payload root type (expected object or array)")
+        return parsed
+
+    # 2. Require strictly ONE fenced Markdown block (no loose outer {}/[] prose slicing).
+    all_blocks = _ANY_FENCED_BLOCK_RE.findall(raw_text)
+    json_blocks = _FENCED_JSON_RE.findall(raw_text)
+    if len(all_blocks) != 1 or len(json_blocks) != 1:
+        raise ValueError(
+            f"Expected raw JSON or exactly one fenced JSON code block (found {len(all_blocks)} fenced block(s))"
+        )
+    parsed = parse_json_unique_object(json_blocks[0].strip(), context="fenced response JSON")
+    if not isinstance(parsed, (dict, list)):
+        raise ValueError("Unsupported JSON payload root type (expected object or array)")
+    return parsed
+
+
+def _normalize_response_items(
+    payload: dict[str, Any] | list[Any],
+    default_workpack_id: str,
+    *,
+    is_v3: bool = False,
+) -> tuple[str, str | None, list[tuple[str, str]]]:
+    """Validate response structure strictly and return (workpack_id, binding_sha256, [(entry_id, en)])."""
+    binding_sha: str | None = None
+    wp_id = default_workpack_id
+
+    if isinstance(payload, dict):
+        if "binding_sha256" in payload and payload["binding_sha256"] is not None:
+            raw_bsha = payload["binding_sha256"]
+            if not is_sha256_hex(raw_bsha):
+                raise ValueError(f"Invalid binding_sha256 (expected 64-hex lowercase string): {raw_bsha!r}")
+            binding_sha = raw_bsha
+
+        if is_v3:
+            raw_wp = payload.get("workpack_id")
+            if type(raw_wp) is not str or not raw_wp.strip():
+                raise ValueError("v3 response requires non-empty string 'workpack_id'")
+            wp_id = raw_wp.strip()
+            if binding_sha is None:
+                raise ValueError("v3 response requires exact 64-hex 'binding_sha256'")
+            if "entries" in payload:
+                raise ValueError("v3 response must use 'translations' list, not 'entries'")
+            if "translations" not in payload or not isinstance(payload["translations"], list):
+                raise ValueError("v3 response requires a 'translations' list")
+            items: list[Any] = payload["translations"]
+        else:
+            if "workpack_id" in payload and payload["workpack_id"] is not None:
+                raw_wp = payload["workpack_id"]
+                if type(raw_wp) is not str or not raw_wp.strip():
+                    raise ValueError("'workpack_id' must be a non-empty string")
+                wp_id = raw_wp.strip()
+            has_tl = "translations" in payload
+            has_ent = "entries" in payload
+            if has_tl and has_ent:
+                raise ValueError("Ambiguous response container: both 'translations' and 'entries' present")
+            if has_tl:
+                if not isinstance(payload["translations"], list):
+                    raise ValueError("'translations' must be a JSON list")
+                items = payload["translations"]
+            elif has_ent:
+                if not isinstance(payload["entries"], list):
+                    raise ValueError("'entries' must be a JSON list")
+                items = payload["entries"]
+            else:
+                # Shorthand {entry_id: en_text} mapping for v2 only — strict string typing.
+                pairs_map: list[tuple[str, str]] = []
+                seen_ids: set[str] = set()
+                for k, v in payload.items():
+                    if k in ("workpack_id", "binding_sha256"):
+                        continue
+                    if type(k) is not str or not k.strip():
+                        raise ValueError(f"Invalid entry_id key in shorthand mapping: {k!r}")
+                    if type(v) is not str:
+                        raise ValueError(
+                            f"Translation value for entry_id={k!r} must be a string, got {type(v).__name__}"
+                        )
+                    _check_utf8_encodable(v, label=f"translation[{k}]")
+                    eid = k.strip()
+                    if eid in seen_ids:
+                        raise ValueError(f"Duplicate entry_id in response: {eid!r}")
+                    seen_ids.add(eid)
+                    pairs_map.append((eid, v))
+                if not pairs_map:
+                    raise ValueError("Response contains zero translations")
+                return wp_id, binding_sha, pairs_map
+    elif isinstance(payload, list):
+        if is_v3:
+            raise ValueError("v3 response root must be a JSON object with 'workpack_id', 'binding_sha256', and 'translations'")
+        items = payload
+    else:
+        raise ValueError("Unsupported JSON payload root type")
+
+    pairs: list[tuple[str, str]] = []
+    seen_eids: set[str] = set()
+    for idx, obj in enumerate(items):
+        if not isinstance(obj, dict):
+            raise ValueError(f"Translation item at index {idx} must be a JSON object, got {type(obj).__name__}")
+        raw_eid = obj.get("entry_id")
+        if type(raw_eid) is not str or not raw_eid.strip():
+            raise ValueError(f"Translation item at index {idx} missing non-empty string 'entry_id'")
+        eid = raw_eid.strip()
+        if eid in seen_eids:
+            raise ValueError(f"Duplicate entry_id in response: {eid!r}")
+        seen_eids.add(eid)
+
+        has_en = "en" in obj
+        has_tr = "translation" in obj
+        if has_en and has_tr:
+            raise ValueError(f"Ambiguous fields for entry_id={eid!r}: both 'en' and 'translation' present")
+        if has_en:
+            en_val = obj["en"]
+        elif has_tr:
+            en_val = obj["translation"]
+        else:
+            raise ValueError(f"Translation item for entry_id={eid!r} missing string 'en'")
+        if type(en_val) is not str:
+            raise ValueError(
+                f"Translation value for entry_id={eid!r} must be a string, got {type(en_val).__name__}"
+            )
+        _check_utf8_encodable(en_val, label=f"translation[{eid}]")
+        pairs.append((eid, en_val))
+
+    if not pairs:
+        raise ValueError("Response contains zero translations")
+    return wp_id, binding_sha, pairs
+
+
+def import_responses(
+    *,
+    store: WorkspaceStore,
+    responses_dir: Path,
+    glossary: ActiveGlossaryV4,
+    val_config: ValidationConfig,
+    newline_strip: NewlineStripConfig | None = None,
+    origin: str = "web_ai",
+    promote_clean: bool = False,
+    expected_packs: AbstractSet[str] | None = None,
+    require_complete_packs: bool = False,
+    ops_receipts: dict[str, dict[str, Any]] | None = None,
+    ops_partial_receipts: dict[str, dict[str, Any]] | None = None,
+    allow_ops_promote: bool = False,
+    assignments_dir: Path | None = None,
+    reports_dir: Path | None = None,
+) -> ImportResult:
+    """Import .json/.md responses with strict pre-write anti-drift, local Assignment.finish(), and fix_name()."""
+    if ops_receipts is not None and ops_partial_receipts is not None:
+        raise ValueError("ops_receipts and ops_partial_receipts are mutually exclusive")
+    if ops_receipts is not None and (
+        expected_packs is None or set(ops_receipts) != expected_packs
+        or not require_complete_packs or (promote_clean and not allow_ops_promote)
+    ):
+        raise ValueError("Dispatch receipts require exact pack membership and draft-only strict import")
+    if ops_partial_receipts is not None and (
+        expected_packs is None or set(ops_partial_receipts) != expected_packs
+        or require_complete_packs or (promote_clean and not allow_ops_promote)
+    ):
+        raise ValueError("Partial dispatch receipts require exact pack membership and require_complete_packs=False")
+    active_ops_receipts = ops_receipts if ops_receipts is not None else ops_partial_receipts
+    if not isinstance(glossary, ActiveGlossaryV4):
+        raise TypeError(f"glossary must be ActiveGlossaryV4, got {type(glossary).__name__}")
+    active_profile = glossary.profile
+
+    if type(origin) is not str or not origin.strip() or origin.strip().lower() == "human":
+        raise ValueError(
+            f"Invalid import origin={origin!r}: external response imports must use a non-empty non-'human' origin"
+        )
+    clean_origin = origin.strip()
+
+    require_workspace_snapshot_profile(
+        store,
+        expected_profile=active_profile,
+        operation="import_responses",
+        expected_glossary_sha256=glossary.tree_sha256,
+        require_snapshot=True,
+    )
+
+    if not responses_dir.is_dir():
+        return ImportResult(0, 0, 0, 0, 0, [f"Responses directory not found: {responses_dir}"])
+
+    files = sorted(
+        p for p in responses_dir.rglob("*") if p.is_file() and p.suffix.lower() in (".json", ".md")
+    )
+    if not files:
+        if expected_packs:
+            return ImportResult(
+                0,
+                0,
+                0,
+                0,
+                0,
+                [f"Missing responses for {len(expected_packs)} expected workpack(s): {sorted(expected_packs)}"],
+            )
+        return ImportResult(0, 0, 0, 0, 0, [])
+
+    now = utc_now_iso()
+    files_processed = 0
+    entries_imported = 0
+    entries_passed = 0
+    entries_flagged = 0
+    entries_soft_flagged = 0
+    entries_skipped_unknown = 0
+    parse_errors: list[str] = []
+    drift_rejections: list[str] = []
+    partial_packs = 0
+    rejected_packs = 0
+
+    def _reject(msg: str, *, is_drift: bool = False) -> None:
+        nonlocal rejected_packs
+        parse_errors.append(msg)
+        if is_drift:
+            drift_rejections.append(msg)
+        rejected_packs += 1
+
+    # Phase 1: Parse & group ALL response files BEFORE any DB writes.
+    parsed_by_wp: dict[str, list[tuple[Path, str | None, list[tuple[str, str]]]]] = defaultdict(list)
+    for resp_file in files:
+        try:
+            if resp_file.stat().st_size > MAX_RESPONSE_BYTES:
+                raise ValueError(f"Response file exceeds maximum size ({MAX_RESPONSE_BYTES} bytes)")
+            if active_ops_receipts is None:
+                raw_text = resp_file.read_text(encoding="utf-8-sig")
+            else:
+                raw_bytes = resp_file.read_bytes()
+                raw_text = raw_bytes.decode("utf-8")
+                strict_obj = parse_json_unique_object(raw_text)
+                context = active_ops_receipts[strict_obj["workpack_id"]]
+                canonical = dict(strict_obj, translations=sorted(
+                    strict_obj["translations"], key=lambda item: item["entry_id"]
+                ))
+                if (sha256(raw_bytes).hexdigest() != context["raw_sha256"]
+                    or sha256(canonical_json_bytes(canonical)).hexdigest() != context["canonical_sha256"]):
+                    raise ValueError("Dispatch response digest changed before import")
+            payload = extract_json_payload(raw_text)
+            wp_id, resp_binding_sha, pairs = _normalize_response_items(
+                payload, resp_file.stem, is_v3=True
+            )
+        except Exception as exc:
+            _reject(f"{resp_file.name}: {exc}")
+            continue
+
+        if expected_packs is not None and wp_id not in expected_packs:
+            continue
+        parsed_by_wp[wp_id].append((resp_file, resp_binding_sha, pairs))
+
+    candidates: list[tuple[Path, str, str | None, list[tuple[str, str]]]] = []
+    for wp_id, entries_list in sorted(parsed_by_wp.items()):
+        if len(entries_list) > 1:
+            names = ", ".join(p.name for p, _, _ in entries_list)
+            for resp_file, _, _ in entries_list:
+                _reject(f"{resp_file.name}: Multiple responses for one workpack {wp_id!r} ({names})")
+            continue
+        resp_file, resp_binding_sha, pairs = entries_list[0]
+        candidates.append((resp_file, wp_id, resp_binding_sha, pairs))
+
+    # Phase 2 & 3 inside single BEGIN IMMEDIATE transaction.
+    with store.transaction() as conn:
+        latest_snap = inspect_latest_workspace_snapshot(store)
+        ready_packs: list[_ReadyPack] = []
+
+        for resp_file, wp_id, resp_binding_sha, pairs in candidates:
+            try:
+                wp_row = conn.execute(
+                    "SELECT workpack_id, status FROM workpacks WHERE workpack_id = ?",
+                    (wp_id,),
+                ).fetchone()
+                if wp_row is None:
+                    _reject(f"{resp_file.name}: Unknown workpack_id {wp_id!r}", is_drift=True)
+                    continue
+                prior_partial_receipt: dict[str, Any] | None = None
+                if ops_receipts is not None:
+                    context = ops_receipts[wp_id]
+                    receipt_exists = conn.execute(
+                        "SELECT 1 FROM meta WHERE key = ?", (context["key"],)
+                    ).fetchone()
+                    if receipt_exists is not None:
+                        _reject(f"{wp_id}: dispatch receipt already exists", is_drift=True)
+                        continue
+                    p_key = context.get("partial_key")
+                    if p_key:
+                        p_row = conn.execute("SELECT value FROM meta WHERE key = ?", (p_key,)).fetchone()
+                        if p_row is not None:
+                            prior_partial_receipt = _validate_prior_partial_receipt(
+                                str(p_row["value"]), context=context
+                            )
+                    allowed_statuses = {"OPEN", "IMPORTED"} if prior_partial_receipt is not None else {"OPEN"}
+                    if str(wp_row["status"]) not in allowed_statuses:
+                        _reject(f"{wp_id}: dispatch receipt or external import already exists", is_drift=True)
+                        continue
+                    if resp_binding_sha != context["binding_sha256"]:
+                        _reject(f"{wp_id}: dispatch binding changed", is_drift=True)
+                        continue
+                elif ops_partial_receipts is not None:
+                    context = ops_partial_receipts[wp_id]
+                    full_key = context.get("full_key")
+                    if full_key:
+                        full_exists = conn.execute(
+                            "SELECT 1 FROM meta WHERE key = ?", (full_key,)
+                        ).fetchone()
+                        if full_exists is not None:
+                            _reject(f"{wp_id}: full dispatch receipt already exists", is_drift=True)
+                            continue
+                    p_row = conn.execute("SELECT value FROM meta WHERE key = ?", (context["key"],)).fetchone()
+                    if p_row is not None:
+                        prior_partial_receipt = _validate_prior_partial_receipt(
+                            str(p_row["value"]), context=context
+                        )
+                    allowed_statuses = {"OPEN", "IMPORTED"} if prior_partial_receipt is not None else {"OPEN"}
+                    if str(wp_row["status"]) not in allowed_statuses:
+                        _reject(f"{wp_id}: workpack was imported externally", is_drift=True)
+                        continue
+                    if resp_binding_sha != context["binding_sha256"]:
+                        _reject(f"{wp_id}: dispatch binding changed", is_drift=True)
+                        continue
+                if str(wp_row["status"]) == "VALIDATED":
+                    _reject(
+                        f"{resp_file.name}: Workpack {wp_id!r} is already VALIDATED (re-import blocked)",
+                        is_drift=True,
+                    )
+                    continue
+
+                item_rows = conn.execute(
+                    "SELECT entry_id, source_sha256, linked_entries_json FROM workpack_items WHERE workpack_id = ?",
+                    (wp_id,),
+                ).fetchall()
+                if not item_rows:
+                    _reject(f"{resp_file.name}: Workpack {wp_id!r} has no workpack_items", is_drift=True)
+                    continue
+
+                binding = load_workpack_binding(conn, wp_id)
+
+                # Validate immutable v4 binding metadata against live snapshot & glossary.
+                if binding is None:
+                    _reject(
+                        f"{resp_file.name}: v4 workpack {wp_id!r} is missing immutable binding record",
+                        is_drift=True,
+                    )
+                    continue
+                if (
+                    binding.binding_schema_version != BINDING_SCHEMA_VERSION
+                    or binding.profile != glossary.profile
+                    or binding.contract_revision != glossary.contract_revision
+                    or binding.matcher_version != MATCHER_VERSION_V4
+                ):
+                    _reject(
+                        f"{resp_file.name}: Workpack {wp_id!r} binding profile/revision/matcher mismatch",
+                        is_drift=True,
+                    )
+                    continue
+                if binding.glossary_sha256 != glossary.tree_sha256:
+                    _reject(
+                        f"{resp_file.name}: Workpack {wp_id!r} glossary digest drift "
+                        f"(bound={binding.glossary_sha256}, active={glossary.tree_sha256})",
+                        is_drift=True,
+                    )
+                    continue
+                if resp_binding_sha != binding.binding_sha256:
+                    _reject(
+                        f"{resp_file.name}: Workpack {wp_id!r} binding_sha256 mismatch "
+                        f"(response={resp_binding_sha!r}, expected={binding.binding_sha256!r})",
+                        is_drift=True,
+                    )
+                    continue
+                if latest_snap is None or (
+                    latest_snap.profile,
+                    latest_snap.snapshot_id,
+                    latest_snap.db_sha256,
+                    latest_snap.glossary_sha256,
+                ) != (
+                    binding.profile,
+                    binding.snapshot_id,
+                    binding.db_sha256,
+                    binding.glossary_sha256,
+                ):
+                    _reject(
+                        f"{resp_file.name}: Workpack {wp_id!r} snapshot drift against active workspace snapshot",
+                        is_drift=True,
+                    )
+                    continue
+
+                # Parse workpack_items and validate linked_entries_json strictly.
+                wp_items_meta: dict[str, tuple[str, list[dict[str, Any]]]] = {}
+                pack_corrupt_msg: str | None = None
+                total_linked_count = 0
+                for r in item_rows:
+                    rep_eid = str(r["entry_id"])
+                    rep_sha = str(r["source_sha256"])
+                    raw_linked = str(r["linked_entries_json"] or "")
+                    try:
+                        parsed_linked = parse_json_unique_object(
+                            raw_linked, context=f"workpack_items[{wp_id}:{rep_eid}].linked_entries_json"
+                        )
+                    except ValueError as exc:
+                        pack_corrupt_msg = f"{resp_file.name}: {exc}"
+                        break
+                    if not isinstance(parsed_linked, list) or not all(
+                        isinstance(x, dict) for x in parsed_linked
+                    ):
+                        pack_corrupt_msg = (
+                            f"{resp_file.name}: Malformed linked_entries_json for {wp_id}:{rep_eid}"
+                        )
+                        break
+                    if binding is not None and not parsed_linked:
+                        pack_corrupt_msg = (
+                            f"{resp_file.name}: Bound workpack {wp_id}:{rep_eid} has empty linked_entries_json"
+                        )
+                        break
+                    if not parsed_linked:
+                        # Legacy pre-RT-05 workpack without linked_entries_json populated.
+                        parsed_linked = [{"entry_id": rep_eid, "source_sha256": rep_sha}]
+                    total_linked_count += len(parsed_linked)
+                    wp_items_meta[rep_eid] = (rep_sha, parsed_linked)
+
+                if pack_corrupt_msg is not None:
+                    _reject(pack_corrupt_msg, is_drift=True)
+                    continue
+
+                if binding is not None:
+                    if set(binding.representative_entry_ids) != set(wp_items_meta.keys()):
+                        _reject(
+                            f"{resp_file.name}: Workpack {wp_id!r} representative membership mismatch against binding",
+                            is_drift=True,
+                        )
+                        continue
+                    if binding.linked_entry_count != total_linked_count:
+                        _reject(
+                            f"{resp_file.name}: Workpack {wp_id!r} linked_entry_count mismatch against binding",
+                            is_drift=True,
+                        )
+                        continue
+
+                if active_ops_receipts is not None and compute_binding_sha256(
+                    {eid: links for eid, (_, links) in wp_items_meta.items()}
+                ) != active_ops_receipts[wp_id]["linked_sha256"]:
+                    _reject(f"{resp_file.name}: Frozen linked metadata changed", is_drift=True)
+                    continue
+
+                # Strict response membership check (unknown or out-of-pack entry_ids rejected).
