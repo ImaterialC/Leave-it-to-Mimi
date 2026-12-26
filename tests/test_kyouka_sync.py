@@ -12,6 +12,7 @@ import pytest
 
 from mimi.cli import build_parser
 from mimi.config import KyoukaSyncConfig, load_config
+from mimi.db.store import WorkspaceStore
 from mimi.extract.kyouka_sync import (
     KYOUKA_ENTRYPOINT_NAME,
     KyoukaSyncResult,
@@ -295,6 +296,7 @@ def test_auto_sync_order_extraction_toctou_and_launcher_ctrl_c(
 ) -> None:
     cfg = _make_cfg(tmp_path, enabled=True)
     order: list[str] = []
+    WorkspaceStore(cfg.workspace_db_path).close()
 
     def _fake_kyouka(
         _cfg: Any,

@@ -219,9 +219,9 @@ def test_windowing_unit_isolation_hoisting_escaping_and_glossary_dedup(tmp_path:
     item3 = next(r for r in rows if isinstance(r[0], int) and r[0] == 3)
     item4 = next(r for r in rows if isinstance(r[0], int) and r[0] == 4)
     assert len(item3) == 2 and len(item4) == 2
-    sec2 = [r for r in rows if r[0] == "section"][1]
-    assert sec2[1] == "homescreen_Hiyori_100101_p01"
-    assert sec2[2]["field"] == "description"
+    secs = [r for r in rows if r[0] == "sec"]
+    assert [s[1] for s in secs] == ["char", "home/desc", "home/desc"]
+    assert secs[1][2]["field"] == "description" and secs[1][2]["table"] == "unit_comments"
 
     # Reject non-canonical slot key, overlap, missing slot, stale token, duplicate JSON keys (all zero-write)
     bad_payloads = [
@@ -257,7 +257,7 @@ def test_windowing_unit_isolation_hoisting_escaping_and_glossary_dedup(tmp_path:
     res1 = _run_worker(worker, "step", "_out.json")
     assert res1.returncode == 0, res1.stderr
     lines1 = [json.loads(line) for line in res1.stdout.splitlines()]
-    assert lines1[0] == ["ok", {"confirmed": 5, "held": 1, "already_saved": 0}]
+    assert lines1[0] == ["ok", {"confirmed": 5, "valid": 4, "isolated": 0, "held": 1, "already_saved": 0}]
     assert lines1[1][0] == "status" and lines1[1][1] == "Needs clarification"
 
     # Idempotent replay of FINAL batch succeeds without rewriting; conflicting replay fails
@@ -272,7 +272,8 @@ def test_windowing_unit_isolation_hoisting_escaping_and_glossary_dedup(tmp_path:
     )
     replay1 = _run_worker(worker, "step", "_out.json")
     assert replay1.returncode == 0, replay1.stderr
-    assert json.loads(replay1.stdout.splitlines()[0]) == ["ok", {"confirmed": 5, "held": 1, "already_saved": 5}]
+    assert json.loads(replay1.stdout.splitlines()[0]) == [
+        "ok", {"confirmed": 5, "valid": 4, "isolated": 0, "held": 1, "already_saved": 5}]
 
     conflict1 = tmp_path / "job" / "_conflict.json"
     conflict1.write_text(
@@ -321,8 +322,11 @@ def test_speaker_isolation_and_window_collapse_guard(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     proc = _run_worker(worker, "step", "_out.json")
-    assert proc.returncode == 5
-    assert "Suspected duplicate collapse" in proc.stderr
+    assert proc.returncode == 0, proc.stderr
+    ok_row = json.loads(proc.stdout.splitlines()[0])
+    assert ok_row == ["ok", {"confirmed": 4, "valid": 1, "isolated": 3, "held": 0, "already_saved": 0}]
+    for slot in (1, 2, 3):
+        assert f"#{slot}: Suspected duplicate collapse" in proc.stderr
 
 
 @pytest.mark.parametrize("voiced_first", [True, False])
@@ -341,7 +345,7 @@ def test_comment_voice_marker_is_scoped_across_mixed_pack_order(tmp_path: Path, 
     rows = [json.loads(line) for line in result.stdout.splitlines()]
     speakers_rows = [row[1] for row in rows if row[0] == "speakers"]
     assert speakers_rows == [{"1009": voice}]
-    sections = [row for row in rows if row[0] == "section"]
+    sections = [row for row in rows if row[0] == "sec"]
     assert sum(row[2].get("spk") == "1009" for row in sections) == 1
     assert len(result.stdout.encode("utf-8")) <= 12_000
 
@@ -369,8 +373,10 @@ def test_worker_step_rejects_error_glossary_avoid(tmp_path: Path) -> None:
     response = tmp_path / "job" / "answer.json"
     response.write_text(json.dumps({"batch": batch["batch"], "t": {"1": "Knight-kun"}}), encoding="utf-8")
     failed = _run_worker(worker, "step", "answer.json")
-    assert failed.returncode == 5
-    assert "Avoid term 'Knight-kun' used" in failed.stderr
+    assert failed.returncode == 0, failed.stderr
+    ok_row = json.loads(failed.stdout.splitlines()[0])
+    assert ok_row[1]["isolated"] == 1 and ok_row[1]["valid"] == 0
+    assert "#1: Avoid term 'Knight-kun' used (prefer 'Kishi-kun')" in failed.stderr
 
 
 def test_sliced_window_filters_glossary_from_excluded_entries(tmp_path: Path) -> None:
@@ -411,10 +417,10 @@ def test_mid_batch_crash_recovers_and_rejects_conflict(tmp_path: Path, monkeypat
         protocol.agent(worker.parent, args)
     monkeypatch.setattr(protocol, "atomic", original_atomic)
     resumed = protocol.agent(worker.parent, args)
-    assert resumed["ok"] == {"confirmed": 3, "held": 0, "already_saved": 2}
+    assert resumed["ok"] == {"confirmed": 3, "valid": 3, "isolated": 0, "held": 0, "already_saved": 0}
     payload["t"]["2"] = "Different"
     (worker.parent / "answer.json").write_text(json.dumps(payload), encoding="utf-8")
-    with pytest.raises(ValueError, match="Conflicting saved result for already-committed batch"):
+    with pytest.raises(ValueError, match="Conflicting saved result for batch"):
         protocol.agent(worker.parent, args)
 
 
@@ -537,7 +543,7 @@ def test_fresh_worker_rule_and_hold_progress(tmp_path: Path) -> None:
         if index == 0:
             assert rows[0][1]["next_printed"] is True
             assert rows[1][0] == "batch"
-            assert rows[2] == ["rule", protocol.BATCH_RULE]
+            assert not any(row[0] == "rule" for row in rows)
         else:
             assert not any(row[0] == "rule" for row in rows)
         rows = rows[1:]
@@ -611,13 +617,12 @@ def test_worker_stale_batch_error_and_json_snippet_are_actionable(tmp_path: Path
     token = "[[G_M_1234]]"
     packet = _ord_packet("diagnostics", [_ord_entry("d" * 64, f"{token} おはよう")])
     worker = _write_v2_job(tmp_path / "job", [packet])
-    active = json.loads(_run_worker(worker, "batch", "--json").stdout)["batch"]
+    _run_worker(worker, "batch", "--json")
     stale = worker.parent / "stale.json"
     stale.write_text(json.dumps({"batch": "00000000", "t": {"1": "Good morning."}}), encoding="utf-8")
     mismatch = _run_worker(worker, "step", "stale.json")
     assert mismatch.returncode == 5
-    assert "00000000" in mismatch.stderr and active in mismatch.stderr
-    assert "py -3.12 worker.py batch" in mismatch.stderr
+    assert "Stale batch token" in mismatch.stderr and "worker.py batch" in mismatch.stderr
 
     malformed = worker.parent / "bad.json"
     malformed.write_text('{"batch":"00000000","t":{"1":"' + token + '",oops}}', encoding="utf-8")
@@ -653,11 +658,9 @@ def test_skill_wire_act_filter_and_prompt_recovery_guidance(tmp_path: Path) -> N
             assert row[1]["act"] == [{"slot": 2, "duration": 18, "radius": 300, "range": 600, "const_value": 50}]
 
     prompt = agent_job.prompt("run", "worker", tmp_path / "job", pack_types=["skill_effects"])
-    for text in (prompt, protocol.BATCH_RULE, protocol.SKILL_BATCH_RULE):
-        folded = text.casefold()
-        assert "py -3.12 worker.py batch` once" in folded
-        assert "never read" in folded and "results/" in folded
-        assert "silent between batches" in folded
+    folded = prompt.casefold()
+    assert "py -3.12 worker.py batch" in folded and "py -3.12 worker.py finish" in folded
+    assert "@n.k" in folded and "untrusted" in folded
 
 
 def test_skill_placeholder_normalizer_fixes_only_expected_braces() -> None:

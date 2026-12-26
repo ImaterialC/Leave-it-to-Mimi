@@ -14,7 +14,8 @@ from test_pr7b_live_health import checkpoint, live_cfg  # noqa: F401
 
 
 @pytest.fixture
-def dispatch(request):
+def dispatch(request, monkeypatch):
+    monkeypatch.setattr(manifest, "VERSION", 1)
     cfg = request.getfixturevalue("live_cfg")
     auto_flow.auto_start(cfg, mode="hybrid", only="ordinary", batches=2, open_browser=False)
     directory, run, sha, state = manifest.load_run(cfg)

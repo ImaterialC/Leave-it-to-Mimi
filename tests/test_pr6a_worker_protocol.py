@@ -37,9 +37,9 @@ def _job(root: Path, packet: dict[str, Any]) -> Path:
             "jp_chars": sum(len(e["jp"]) for e in packet["entries"]), "bytes": len(raw),
             "packet_sha256": protocol.digest(raw), "input_path": rel,
             "output_path": f"responses/{packet['workpack_id']}.response.json"}
-    assignment = {"version": protocol.VERSION, "run_id": "pr6a", "worker_id": "w01", "assignment_id": "a1",
+    assignment = {"version": 1, "run_id": "pr6a", "worker_id": "w01", "assignment_id": "a1",
                   "profile": "v2", "rules_path": "README_WORKER.md", "rules_sha256": protocol.digest(rules),
-                  "return": {"version": protocol.VERSION, "run_id": "pr6a", "worker_id": "w01", "assignment_id": "a1"},
+                  "return": {"version": 1, "run_id": "pr6a", "worker_id": "w01", "assignment_id": "a1"},
                   "packs": [spec]}
     (root / "ASSIGNMENT.json").write_bytes(protocol.encode(assignment))
     return worker
@@ -156,7 +156,7 @@ def test_protected_agents_and_bounded_jobs(tmp_path: Path) -> None:
     (source / "AGENTS.md").write_bytes(agents)
     packed = _packet("p1", [_entry("e1", "こんにちは")])
     raw_packet = (source / "packs/p1.workpack.json").read_bytes()
-    job = {"run_id": "r1", "worker_id": "w01", "assignment_id": "a1",
+    job = {"version": 1, "run_id": "r1", "worker_id": "w01", "assignment_id": "a1",
            "rules_path": "README_WORKER.md",
            "rules_sha256": protocol.digest((source / "README_WORKER.md").read_bytes()),
            "packs": [{"workpack_id": "p1", "binding_sha256": packed["binding_sha256"],

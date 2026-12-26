@@ -692,6 +692,13 @@ def _rules_for(mode, group):
     return RULES
 
 
+def _bind_agent_helper(helper, assignment):
+    marker = b"FROZEN_ASSIGNMENT_SHA256 = None"
+    if helper.count(marker) != 1:
+        raise ValueError("Missing worker assignment binding")
+    return helper.replace(marker, f'FROZEN_ASSIGNMENT_SHA256 = "{digest(assignment)}"'.encode())
+
+
 def freeze(
     cfg,
     identity,
@@ -810,6 +817,9 @@ def freeze(
                 {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256", "assignment_sha256"}}
                 for pack in b_packs_with_seg
             ]
+            if has_agent_lane:
+                b_job["finish"] = dict(project_root=str(cfg.project_root), run_id=run,
+                                       worker_id=batch_id, mode=mode, lane="agent")
             b_raw = encode(b_job)
             agents_raw = None
             if has_agent_lane:
@@ -829,19 +839,20 @@ def freeze(
                     hybrid_mode=True,
                     segments=seg_worker_ids,
                 ).encode("utf-8")
+            batch_helper = _bind_agent_helper(helper, b_raw) if has_agent_lane else helper
             batch_rec = {
                 "batch_id": batch_id,
                 "worker_ids": seg_worker_ids,
                 "packs": b_packs_with_seg,
                 "assignment_sha256": digest(b_raw),
-                "helper_sha256": digest(helper) if helper is not None else None,
+                "helper_sha256": digest(batch_helper),
             }
             if agents_raw is not None:
                 batch_rec["agents_md_sha256"] = digest(agents_raw)
             batches.append(batch_rec)
             b_out = directory / "out" / batch_id
             if helper is not None:
-                atomic(b_out / "helper.py", helper, sync=False)
+                atomic(b_out / "helper.py", batch_helper, sync=False)
             if agents_raw is not None:
                 atomic(b_out / "AGENTS.md", agents_raw, sync=False)
             atomic(b_out / "ASSIGNMENT.json", b_raw)
@@ -861,6 +872,10 @@ def freeze(
                 {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256", "assignment_sha256"}}
                 for pack in group
             ]
+            if mode == "agent":
+                job["total_workers"] = len(groups)
+                job["finish"] = dict(project_root=str(cfg.project_root), run_id=run,
+                                     worker_id=worker, mode=mode, lane="agent")
             raw = encode(job)
             agents_raw = None
             if mode == "agent":
@@ -878,16 +893,17 @@ def freeze(
                     project_root=cfg.project_root,
                     total_workers=len(groups),
                 ).encode("utf-8")
+            worker_helper = _bind_agent_helper(helper, raw) if mode == "agent" else helper
             worker_rec = {
                 "worker_id": worker, "packs": group, "assignment_sha256": digest(raw),
-                "helper_sha256": digest(helper) if helper is not None else None,
+                "helper_sha256": digest(worker_helper) if worker_helper is not None else None,
             }
             if agents_raw is not None:
                 worker_rec["agents_md_sha256"] = digest(agents_raw)
             workers.append(worker_rec)
             output = directory / "out" / worker
-            if helper is not None:
-                atomic(output / "helper.py", helper, sync=False)
+            if worker_helper is not None:
+                atomic(output / "helper.py", worker_helper, sync=False)
             if agents_raw is not None:
                 atomic(output / "AGENTS.md", agents_raw, sync=False)
             atomic(output / "ASSIGNMENT.json", raw)

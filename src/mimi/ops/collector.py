@@ -827,6 +827,14 @@ def collect(
                         if digest(s_path.read_bytes()) != before_sha:
                             raise ValueError("Skill state changed during verification")
                         for pid, cases in skill_cases.items():
+                            for gid in packs[pid][1]["entry_ids"]:
+                                if gid not in cases and s_state["groups"][gid]["status"] == "VERIFIED":
+                                    conn.execute("""
+                                        UPDATE isolation_ledger SET state='RESOLVED', resolved_at=?, updated_at=?,
+                                            reserved_dispatch_id=NULL, resolution_note='Validated skill import'
+                                        WHERE target_type='skill_group' AND target_id=? AND source_sha256=?
+                                          AND state IN ('OPEN','RESERVED')
+                                    """, (now, now, gid, s_state["groups"][gid]["group_content_sha256"]))
                             for gid, evidence in cases.items():
                                 record_isolation_case(
                                     conn, dispatch_id=manifest["run_id"], workpack_id=pid,
