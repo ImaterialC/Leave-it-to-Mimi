@@ -1,0 +1,463 @@
+def _read_cache_doc(root, results, total_saved):
+    cached = _read_raw_cache_doc(root)
+    if cached is None:
+        return None
+    fp = _results_dir_fingerprint(results)
+    if not (
+        cached.get("names_sha") == fp
+        and cached.get("total") == total_saved
+        and type(cached.get("held")) is int
+        and 0 <= cached["held"] <= total_saved
+    ):
+        return None
+    lb = cached.get("last_batch")
+    if lb is not None and not _valid_batch_receipt(lb):
+        return None
+    pb = cached.get("pending_batch")
+    if pb is not None and not _valid_batch_receipt(pb, require_slots=True):
+        return None
+    wb = cached.get("wire_bytes")
+    if wb is not None and (type(wb) is not int or wb < 0):
+        return None
+    return cached
+
+
+def _write_cache_doc(root, results, total_saved, holds, *, last_batch=None, pending_batch=None, wire_bytes=None):
+    fp = _results_dir_fingerprint(results)
+    doc = {"names_sha": fp, "total": total_saved, "held": holds}
+    if last_batch is not None:
+        doc["last_batch"] = last_batch
+    if pending_batch is not None:
+        doc["pending_batch"] = pending_batch
+    if wire_bytes is not None and wire_bytes > 0:
+        doc["wire_bytes"] = wire_bytes
+    atomic(safe_path(root, _COUNTS_CACHE_FILE), encode(doc))
+
+
+def _read_counts_cache(root, results, total_saved):
+    doc = _read_cache_doc(root, results, total_saved)
+    return doc["held"] if doc is not None else None
+
+
+def _write_counts_cache(root, results, total_saved, holds):
+    _write_cache_doc(root, results, total_saved, holds)
+
+
+def _jsonl_dumps(obj):
+    return (
+        json.dumps(obj, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
+def _jsonl_line_bytes(obj):
+    return (_jsonl_dumps(obj) + "\n").encode("utf-8")
+
+
+def _pack_unit_key(spec):
+    uid = spec.get("unit_id")
+    if uid is not None:
+        return str(uid)
+    m = _UNIT_ID_FROM_WP_RE.search(str(spec.get("workpack_id") or ""))
+    return m.group(1) if m else None
+
+
+def _short_pack_label(workpack_id):
+    return _SHORT_WP_SUFFIX_RE.sub("", str(workpack_id))
+
+
+def _compact_glossary_tuple(term):
+    jp = str(term.get("jp") or "")
+    en = str(term.get("en") or term.get("preferred_en") or "")
+    swap_avoids = term.get("swap_avoids") or ()
+    swapped_ci = {
+        str(s.get("bad") or "").strip().casefold()
+        for s in swap_avoids
+        if isinstance(s, dict) and not s.get("case_sensitive") and str(s.get("bad") or "").strip()
+    }
+    swapped_cs = {
+        str(s.get("bad") or "").strip()
+        for s in swap_avoids
+        if isinstance(s, dict) and s.get("case_sensitive") and str(s.get("bad") or "").strip()
+    }
+    avoid = [
+        str(a) for a in (term.get("avoid") or ())
+        if str(a) and str(a).strip().casefold() not in swapped_ci and str(a).strip() not in swapped_cs
+    ]
+    extra = {}
+    if term.get("plural_en"):
+        extra["plural"] = term["plural_en"]
+    if term.get("notes"):
+        extra["note"] = term["notes"]
+    if term.get("matched_surfaces") and term["matched_surfaces"] != [jp]:
+        extra["surfaces"] = term["matched_surfaces"]
+    if term.get("observed_forms"):
+        extra["forms"] = term["observed_forms"]
+    if extra:
+        return [jp, en, avoid, extra]
+    if avoid:
+        return [jp, en, avoid]
+    return [jp, en]
+
+
+def _entry_jp_text(entry, ptype):
+    if ptype == "skill_effects":
+        parts = [str(entry.get("jp_popup") or "")]
+        if entry.get("skill_name_jp"):
+            parts.append(str(entry["skill_name_jp"]))
+        if entry.get("skill_desc_jp"):
+            parts.append(str(entry["skill_desc_jp"]))
+        return "\n".join(parts)
+    return str(entry.get("jp") or "")
+
+
+def _glossary_term_matches_text(term, text):
+    surfaces = [str(s) for s in (term.get("matched_surfaces") or ()) if str(s)]
+    jp = str(term.get("jp") or "")
+    if jp and jp not in surfaces:
+        surfaces.append(jp)
+    return any(s in text for s in surfaces)
+
+
+def _filter_sliced_packet_glossary(packet, included_entries, ptype):
+    terms = packet.get("glossary") or ()
+    if not terms or len(included_entries) >= len(packet.get("entries") or ()):
+        return terms
+    included_ids = {item_id_of(e, ptype) for e in included_entries}
+    included_text = "\n".join(_entry_jp_text(e, ptype) for e in included_entries)
+    excluded_text = "\n".join(
+        _entry_jp_text(e, ptype)
+        for e in (packet.get("entries") or ())
+        if item_id_of(e, ptype) not in included_ids
+    )
+    if not excluded_text:
+        return terms
+    kept = []
+    for term in terms:
+        if _glossary_term_matches_text(term, included_text) or not _glossary_term_matches_text(term, excluded_text):
+            kept.append(term)
+    return kept
+
+
+def _merge_window_glossary(packets, *, sections=None, ptype="ordinary"):
+    merged = {}
+    order = []
+    sources = (
+        [_filter_sliced_packet_glossary(pkt, entries, ptype) for _, pkt, entries in sections]
+        if sections is not None
+        else [pkt.get("glossary") or () for pkt in packets]
+    )
+    for raw_terms in sources:
+        for item in _lean_glossary(raw_terms):
+            jp = str(item.get("jp") or "")
+            en = str(item.get("en") or item.get("preferred_en") or "")
+            key = (jp, en)
+            if key not in merged:
+                merged[key] = dict(item)
+                if "avoid" in item:
+                    merged[key]["avoid"] = list(item["avoid"])
+                if "swap_avoids" in item:
+                    merged[key]["swap_avoids"] = list(item["swap_avoids"])
+                if "matched_surfaces" in item:
+                    merged[key]["matched_surfaces"] = list(item["matched_surfaces"])
+                if "observed_forms" in item:
+                    merged[key]["observed_forms"] = list(item["observed_forms"])
+                order.append(key)
+            else:
+                cur = merged[key]
+                for a in item.get("avoid") or ():
+                    if a not in cur.setdefault("avoid", []):
+                        cur["avoid"].append(a)
+                for sa in item.get("swap_avoids") or ():
+                    if sa not in cur.setdefault("swap_avoids", []):
+                        cur["swap_avoids"].append(sa)
+                if not cur.get("notes") and item.get("notes"):
+                    cur["notes"] = item["notes"]
+                if not cur.get("plural_en") and item.get("plural_en"):
+                    cur["plural_en"] = item["plural_en"]
+                for s in item.get("matched_surfaces") or ():
+                    if s not in cur.setdefault("matched_surfaces", []):
+                        cur["matched_surfaces"].append(s)
+                for f in item.get("observed_forms") or ():
+                    if f not in cur.setdefault("observed_forms", []):
+                        cur["observed_forms"].append(f)
+    return [merged[k] for k in order]
+
+
+def _collect_window_speakers(sections):
+    """Collect full active speaker profiles for the current window (Q4: always full per turn)."""
+    speakers = {}
+    for _, packet, entries in sections:
+        pkt_speakers = packet.get("speakers") or {}
+        for e in entries:
+            spk = e.get("spk")
+            if spk is not None:
+                key = str(spk)
+                if key not in speakers and key in pkt_speakers:
+                    speakers[key] = pkt_speakers[key]
+    return speakers
+
+
+def _format_tok_label(tok, label):
+    m = CANONICAL_TOKEN_RE.fullmatch(tok)
+    if m:
+        tag = m.group(1)
+        if tag in {"M", "F", "PL", "IT"} and not label.endswith(f" ({tag})"):
+            return f"{label} ({tag})"
+    return label
+
+
+def _build_window_aliases(sections, ptype):
+    """Assign deterministic window-local [[1]]..[[K]] aliases for canonical [[G_...]] tokens."""
+    if ptype != "ordinary":
+        return {}, {}, {}
+    unique_tokens = []
+    seen = set()
+    labels = {}
+    raw_texts = []
+    for _, packet, entries in sections:
+        pkt_tokens = packet.get("tokens") or {}
+        for tok, lbl in pkt_tokens.items():
+            if tok not in labels:
+                labels[tok] = lbl
+        for e in entries:
+            jp = str(e.get("jp") or "")
+            raw_texts.append(jp)
+            for m in CANONICAL_TOKEN_RE.finditer(jp):
+                tok = m.group(0)
+                if tok not in seen:
+                    seen.add(tok)
+                    unique_tokens.append(tok)
+    if not unique_tokens:
+        return {}, {}, {}
+    combined_raw = "\n".join(raw_texts)
+    # Fail safe: if any candidate [[i]] already exists literally in raw JP, keep canonical tokens verbatim.
+    if any(f"[[{i}]]" in combined_raw for i in range(1, len(unique_tokens) + 1)):
+        legend = {tok: _format_tok_label(tok, labels.get(tok, tok)) for tok in unique_tokens}
+        return {}, {}, legend
+    canon_to_alias = {}
+    alias_to_canon = {}
+    legend = {}
+    for idx, tok in enumerate(unique_tokens, 1):
+        alias = f"[[{idx}]]"
+        canon_to_alias[tok] = alias
+        alias_to_canon[alias] = tok
+        legend[alias] = _format_tok_label(tok, labels.get(tok, tok))
+    return canon_to_alias, alias_to_canon, legend
+
+
+def _apply_aliases(text, canon_to_alias):
+    if not canon_to_alias or not text:
+        return text
+    return CANONICAL_TOKEN_RE.sub(lambda m: canon_to_alias.get(m.group(0), m.group(0)), text)
+
+
+def _expand_aliases(answer, alias_to_canon, expected_canon_set, jp=""):
+    if not alias_to_canon:
+        return answer
+    canon_to_alias = {v: k for k, v in alias_to_canon.items()}
+    expected_aliases = sorted(
+        (canon_to_alias[tok] for tok in expected_canon_set if tok in canon_to_alias),
+        key=lambda a: int(a[2:-2]),
+    )
+    expected_hint = (
+        f"expected ONLY {', '.join(expected_aliases)} for this slot"
+        if expected_aliases
+        else "source has NO tokens; remove it"
+    )
+    def _rep(m):
+        alias = m.group(0)
+        if alias not in alias_to_canon:
+            if alias in jp:
+                return alias
+            raise ValueError(f"Unknown token alias {alias!r} ({expected_hint})")
+        canon = alias_to_canon[alias]
+        if canon not in expected_canon_set:
+            raise ValueError(f"Unexpected token alias {alias!r} ({expected_hint})")
+        return canon
+    return ALIAS_TOKEN_RE.sub(_rep, answer)
+
+
+def _section_defaults(packet, entries, rhs_strip_fields):
+    tables = Counter(str(e.get("source_table") or "") for e in entries)
+    fields = Counter(str(e.get("field_path") or "") for e in entries)
+    strips = Counter(_is_rhs_newline_strip_entry(e, rhs_strip_fields) for e in entries)
+    ctxs = Counter(str(e.get("ctx") or "") for e in entries if e.get("ctx"))
+    spks = Counter(e.get("spk") for e in entries if e.get("spk") is not None)
+    scenes = Counter(str(e.get("scene") or "") for e in entries if e.get("scene"))
+    times = Counter(str(e.get("time") or "") for e in entries if e.get("time"))
+    defaults = {}
+    if packet.get("card"):
+        defaults["card"] = packet["card"]
+    dom_ctx = ctxs.most_common(1)[0][0] if ctxs else ""
+    if dom_ctx:
+        defaults["ctx"] = dom_ctx
+    if spks and len(entries) > 0 and spks.most_common(1)[0][1] == len(entries):
+        defaults["spk"] = spks.most_common(1)[0][0]
+    if scenes and len(entries) > 0 and scenes.most_common(1)[0][1] == len(entries):
+        defaults["scene"] = scenes.most_common(1)[0][0]
+    if times and len(entries) > 0 and times.most_common(1)[0][1] == len(entries):
+        defaults["time"] = times.most_common(1)[0][0]
+    dom_table = tables.most_common(1)[0][0] if tables else ""
+    dom_field = fields.most_common(1)[0][0] if fields else ""
+    dom_strip = strips.most_common(1)[0][0] if strips else False
+    if dom_table:
+        defaults["table"] = dom_table
+    if dom_field:
+        defaults["field"] = dom_field
+    if dom_strip:
+        defaults["strip_nl"] = True
+    return defaults
+
+
+def _compact_ordinary_row(slot_idx, entry, defaults, window_siblings, rhs_strip_fields, canon_to_alias=None):
+    extra = {}
+    if entry.get("spk") is not None and entry.get("spk") != defaults.get("spk"):
+        extra["spk"] = entry["spk"]
+    ctx = str(entry.get("ctx") or "")
+    if ctx and ctx != defaults.get("ctx", ""):
+        extra["ctx"] = ctx
+    scene = str(entry.get("scene") or "")
+    if scene and scene != defaults.get("scene", ""):
+        extra["scene"] = scene
+    tm = str(entry.get("time") or "")
+    if tm and tm != defaults.get("time", ""):
+        extra["time"] = tm
+    if entry.get("unc"):
+        extra["unc"] = entry["unc"]
+    tbl = str(entry.get("source_table") or "")
+    fld = str(entry.get("field_path") or "")
+    snl = _is_rhs_newline_strip_entry(entry, rhs_strip_fields)
+    if tbl != defaults.get("table", ""):
+        extra["table"] = tbl
+    if fld != defaults.get("field", ""):
+        extra["field"] = fld
+    if snl != bool(defaults.get("strip_nl", False)):
+        extra["strip_nl"] = snl
+    if entry.get("placeholders"):
+        extra["ph"] = entry["placeholders"]
+    if entry.get("tags"):
+        extra["tags"] = entry["tags"]
+    if entry.get("repair"):
+        extra["repair"] = entry["repair"]
+    if entry.get("sib_en"):
+        card_val = defaults.get("card")
+        filtered_sib = {
+            k: v for k, v in entry["sib_en"].items()
+            if not (card_val is not None and v == card_val)
+        }
+        if filtered_sib:
+            extra["sib_en"] = filtered_sib
+    if entry.get("base_en"):
+        extra["base_en"] = entry["base_en"]
+    if entry.get("context_only"):
+        kept_ctx = [
+            sib for sib in entry["context_only"]
+            if (str(sib.get("field_path") or ""), str(sib.get("jp") or "")) not in window_siblings
+        ]
+        if kept_ctx:
+            extra["sib"] = [
+                {"field_path": sib["field_path"], "jp": _apply_aliases(sib["jp"], canon_to_alias)}
+                for sib in kept_ctx
+            ]
+    jp_wire = _apply_aliases(entry["jp"], canon_to_alias)
+    if extra:
+        return [slot_idx, jp_wire, extra]
+    return [slot_idx, jp_wire]
+
+
+def _compact_skill_row(slot_idx, entry):
+    if entry.get("clauses"):
+        obj = {}
+        if entry.get("unit"):
+            obj["unit"] = entry["unit"]
+        if entry.get("slot"):
+            obj["slot"] = entry["slot"]
+        if entry.get("shared_units"):
+            obj["shared_units"] = entry["shared_units"]
+        if entry.get("skill_name_jp"):
+            obj["name"] = entry["skill_name_jp"]
+        obj["clauses"] = list(entry["clauses"])
+        if entry.get("hdr"):
+            obj["hdr"] = list(entry["hdr"])
+        if entry.get("placeholders"):
+            obj["ph"] = entry["placeholders"]
+        if entry.get("prior_en"):
+            obj["prior_en"] = entry["prior_en"]
+        return [slot_idx, obj]
+
+    jp_popup = str(entry.get("jp_popup") or "")
+    obj = {}
+    if entry.get("unit"):
+        obj["unit"] = entry["unit"]
+    if entry.get("slot"):
+        obj["slot"] = entry["slot"]
+    if entry.get("shared_units"):
+        obj["shared_units"] = entry["shared_units"]
+    if entry.get("skill_name_jp"):
+        obj["name"] = entry["skill_name_jp"]
+    if entry.get("skill_desc_jp"):
+        obj["desc"] = entry["skill_desc_jp"]
+    obj["jp"] = jp_popup
+    if entry.get("cast_time") is not None:
+        obj["cast"] = entry["cast_time"]
+    if entry.get("placeholders"):
+        obj["ph"] = entry["placeholders"]
+    if entry.get("omitted_disputed"):
+        obj["omitted_disputed"] = entry["omitted_disputed"]
+    if entry.get("prior_en"):
+        obj["prior_en"] = entry["prior_en"]
+    if entry.get("actions"):
+        compact_acts = []
+        for a in entry["actions"]:
+            ca = {}
+            for k in ("slot", "duration", "radius", "range", "const_value"):
+                v = a.get(k)
+                if v is None or v is False or v == [] or v == {}:
+                    continue
+                ca[k] = v
+            if any(ca.get(k) is not None for k in ("duration", "radius", "range", "const_value")):
+                compact_acts.append(ca)
+        if compact_acts:
+            obj["act"] = compact_acts
+    return [slot_idx, obj]
+
+
+def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections, counts, canon_to_alias=None):
+    total_items = sum(len(entries) for _, _, entries in sections)
+    lines = [[
+        "batch", token, ptype, total_items,
+        {"saved": counts["saved"], "held": counts["held"], "rem": counts["remaining"]},
+    ]]
+    lines.append(["rule", SKILL_BATCH_RULE if ptype == "skill_effects" else BATCH_RULE])
+    if speakers:
+        lines.append(["speakers", speakers])
+    if tok_legend:
+        lines.append(["tok", tok_legend])
+    if glossary:
+        tuples = [_compact_glossary_tuple(t) for t in glossary]
+        for start in range(0, len(tuples), 10):
+            lines.append(["glossary", *tuples[start : start + 10]])
+    slot_idx = 0
+    for spec, packet, entries in sections:
+        if ptype == "ordinary":
+            rhs_strip = packet.get("rhs_newline_strip_fields") or ()
+            defaults = _section_defaults(packet, entries, rhs_strip)
+            label = _short_pack_label(spec["workpack_id"])
+            lines.append(["section", label, defaults] if defaults else ["section", label])
+            win_sibs = {
+                (str(e.get("field_path") or ""), str(e["jp"])[:240])
+                for e in entries
+            }
+            for e in entries:
+                slot_idx += 1
+                lines.append(_compact_ordinary_row(slot_idx, e, defaults, win_sibs, rhs_strip, canon_to_alias))
+        else:
+            for e in entries:
+                slot_idx += 1
+                lines.append(_compact_skill_row(slot_idx, e))
+    wire_bytes = sum(len(_jsonl_line_bytes(line)) for line in lines)
+    return lines, wire_bytes
+
+

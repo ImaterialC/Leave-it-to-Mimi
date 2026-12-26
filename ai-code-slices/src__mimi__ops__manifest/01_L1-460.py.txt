@@ -1,0 +1,460 @@
+"""Verify local workpacks and freeze the dispatch contract."""
+
+from dataclasses import asdict
+from datetime import UTC, datetime
+from pathlib import Path
+from uuid import uuid4
+
+from mimi.config import GLOSSARY_PROFILE_V4
+from mimi.db.readonly_snapshot import require_workspace_snapshot_profile_readonly
+from mimi.extract.text_utils import sha256_text
+from mimi.glossary.assignment import Assignment
+from mimi.glossary.auto_swap import AutoSwapIndex, compute_safe_swap_avoids
+from mimi.glossary.contexts import resolve_entry_context
+from mimi.workpack.binding import (
+    compute_binding_sha256,
+    compute_prior_en_sha256,
+    is_protected_translation,
+    load_latest_generation_meta,
+    load_workpack_binding,
+)
+from mimi.workpack.splitter import build_pack_binding_payload
+from mimi.xuat.codec import escape_xuat_field, unescape_xuat_field
+
+from .capacity import assign
+from .protocol import (
+    AGENT_RULES,
+    HYBRID_MIXED_RULES,
+    HYBRID_RULES,
+    HYBRID_SKILL_RULES,
+    MAX_TOTAL,
+    MIXED_AGENT_RULES,
+    MIXED_RULES,
+    RULES,
+    SKILL_AGENT_RULES,
+    SKILL_RULES,
+    VERSION,
+    atomic,
+    decode,
+    digest,
+    encode,
+    exact,
+    identifier,
+    packet_name,
+    packet_type,
+    read,
+    response_name,
+    safe_path,
+)
+
+
+def timestamp():
+    return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def _assert_no_overlap(base, protected_paths, label):
+    resolved_base = base.resolve()
+    for path in protected_paths:
+        if path is None:
+            continue
+        protected = path.resolve()
+        if protected.is_relative_to(resolved_base) or resolved_base.is_relative_to(protected):
+            raise ValueError(f"{label} overlaps protected inputs or outputs")
+
+
+def _protected_paths(cfg):
+    return (
+        cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir,
+        cfg.global_masterdb.en_db_path, cfg.global_masterdb.jp_ref_db_path,
+        cfg.workspace_db_path, cfg.priconne_tl_root, cfg.archive_dir, cfg.staging_dir,
+    )
+
+
+def agent_jobs_root(cfg, raw_path=None):
+    target = cfg.ops.agent_jobs_dir if raw_path is None else Path(raw_path)
+    if target is None:
+        return None
+    base = safe_path(target)
+    if base.exists() and not base.is_dir():
+        raise ValueError("Agent jobs directory must be a directory")
+    workpack_base = cfg.workpack_dir.resolve()
+    _assert_no_overlap(
+        base,
+        (
+            *_protected_paths(cfg),
+            cfg.project_root / "src",
+            workpack_base / "dispatch",
+            workpack_base / "workpacks",
+            workpack_base / "inbox",
+            workpack_base / "responses",
+        ),
+        "Agent jobs directory",
+    )
+    return base
+
+
+def agent_jobs_run_dir(cfg, directory, run):
+    raw = run.get("agent_jobs_dir") if isinstance(run, dict) else None
+    if raw:
+        return safe_path(agent_jobs_root(cfg, raw), identifier(run["run_id"], label="run_id"))
+    return safe_path(directory, "jobs")
+
+
+def root(cfg):
+    base = safe_path(cfg.workpack_dir)
+    _assert_no_overlap(base, _protected_paths(cfg), "Dispatch workspace")
+    for name in ("dispatch", "inbox", "workpacks", "responses", "worker_dashboard.html"):
+        safe_path(base, name)
+    workpacks = base / "workpacks"
+    if workpacks.exists():
+        for item in workpacks.iterdir():
+            safe_path(workpacks, item.name)
+    agent_jobs_root(cfg)
+    return base
+
+
+def pointer(cfg):
+    db = cfg.workspace_db_path.resolve()
+    return safe_path(db.parent, f".{db.name}.ops.json")
+
+
+def operation_lock(cfg):
+    db = cfg.workspace_db_path.resolve()
+    return safe_path(db.parent, f".{db.name}.ops.lock")
+
+
+def get_pointer(cfg):
+    path = pointer(cfg)
+    return decode(read(path)) if path.exists() else {}
+
+
+def current(cfg, glossary):
+    sha = glossary.tree_sha256
+    snap = require_workspace_snapshot_profile_readonly(
+        cfg.workspace_db_path,
+        expected_profile=GLOSSARY_PROFILE_V4,
+        operation="dispatch/collect",
+        expected_glossary_sha256=sha,
+        require_snapshot=True,
+    )
+    return {
+        "profile": snap.profile,
+        "snapshot_id": snap.snapshot_id,
+        "db_sha256": snap.db_sha256,
+        "glossary_sha256": sha,
+        "resolved_units_sha256": snap.resolved_units_sha256,
+    }
+
+
+def binding(conn, pid, identity, generation):
+    record = load_workpack_binding(conn, pid)
+    if record is None:
+        raise ValueError(f"{pid}: generate fresh bound workpacks")
+    if record.generation_id != generation or record.include_skill_action_regex or any(
+        getattr(record, key) != value for key, value in identity.items()
+    ):
+        raise ValueError(f"{pid}: stale binding or unsupported skill-action scope")
+    return record
+
+
+PARTIAL_RECEIPT_PREFIX = "ops_partial_receipt:v1:"
+
+
+def partial_receipt_key(run_id, pid):
+    return f"{PARTIAL_RECEIPT_PREFIX}{run_id}:{pid}"
+
+
+def validate_partial_receipt(raw_value, *, manifest_sha, spec, worker_id):
+    """Parse and strictly validate a committed partial ops receipt against the frozen manifest."""
+    try:
+        rec = decode(str(raw_value).encode("utf-8"))
+    except (ValueError, TypeError) as exc:
+        raise ValueError(f"committed partial receipt is corrupt ({exc})") from exc
+    if (
+        not isinstance(rec, dict)
+        or rec.get("partial") is not True
+        or (manifest_sha is not None and rec.get("manifest_sha256") != manifest_sha)
+        or rec.get("binding_sha256") != spec["binding_sha256"]
+        or rec.get("linked_sha256") != spec["linked_sha256"]
+        or rec.get("worker_id") != worker_id
+        or not isinstance(rec.get("canonical_sha256"), str)
+        or not isinstance(rec.get("targets"), dict)
+        or not isinstance(rec.get("target_states"), dict)
+    ):
+        raise ValueError("committed partial receipt disagrees with frozen manifest")
+    allowed_targets = set(spec["target_ids"])
+    target_states = rec["target_states"]
+    for tid, st in target_states.items():
+        if (
+            type(tid) is not str
+            or tid not in allowed_targets
+            or not isinstance(st, dict)
+            or type(st.get("status")) is not str
+            or not st["status"]
+            or type(st.get("origin")) is not str
+            or not st["origin"]
+            or type(st.get("en_sha256")) is not str
+            or not st["en_sha256"]
+        ):
+            raise ValueError("committed partial receipt has invalid target_states")
+    return rec
+
+
+def target_state(conn, pid, record, *, check_live, partial_target_states=None):
+    items = {}
+    targets = set()
+    partial_map = partial_target_states or {}
+    for row in conn.execute("SELECT * FROM workpack_items WHERE workpack_id = ?", (pid,)):
+        linked = decode(row["linked_entries_json"].encode("utf-8"))
+        eid = row["entry_id"]
+        if not isinstance(linked, list) or not any(
+            item["entry_id"] == eid and item["source_sha256"] == row["source_sha256"]
+            for item in linked
+        ):
+            raise ValueError(f"{pid}: missing linked representative")
+        items[eid] = linked
+        for item in linked:
+            target = identifier(item["entry_id"], label="entry_id")
+            if target in targets:
+                raise ValueError(f"{pid}: duplicate linked target {target}")
+            targets.add(target)
+            if not check_live:
+                continue
+            live = conn.execute(
+                """
+                SELECT e.*, t.en_text, COALESCE(t.status, 'UNTRANSLATED') AS status,
+                       COALESCE(t.origin, '') AS origin,
+                       COALESCE(t.source_sha256, '') AS tl_source_sha256
+                FROM entries e LEFT JOIN translations t USING(entry_id) WHERE e.entry_id = ?
+                """,
+                (target,),
+            ).fetchone()
+            partial_st = partial_map.get(target)
+            expected_status = partial_st["status"] if partial_st is not None else item["prior_status"]
+            expected_origin = partial_st["origin"] if partial_st is not None else item["prior_origin"]
+            expected_en_sha = partial_st["en_sha256"] if partial_st is not None else item["prior_en_sha256"]
+            if (
+                live is None or live["presence_status"] != "ACTIVE"
+                or live["source_sha256"] != item["source_sha256"]
+                or live["last_snapshot_id"] != item["last_snapshot_id"]
+                or sha256_text(live["context_json"]) != item["context_sha256"]
+                or live["status"] != expected_status or live["origin"] != expected_origin
+                or compute_prior_en_sha256(live["en_text"]) != expected_en_sha
+                or is_protected_translation(
+                    live["status"],
+                    live["origin"],
+                    source_sha256=live["tl_source_sha256"],
+                    entry_source_sha256=live["source_sha256"],
+                )
+            ):
+                raise ValueError(f"{pid}: linked target drift for {target}")
+    if set(items) != set(record.representative_entry_ids) or len(targets) != record.linked_entry_count:
+        raise ValueError(f"{pid}: linked membership differs from the binding")
+    return items, targets
+
+
+def project_glossary(terms):
+    result = []
+    for item in terms:
+        projection = {
+            key: item[key] for key in ("jp", "en", "preferred_en", "plural_en", "category", "subtype")
+            if type(item.get(key)) is str and item[key]
+        }
+        if type(item.get("id")) is int:
+            projection["id"] = item["id"]
+        if type(item.get("avoid")) is list and all(type(word) is str for word in item["avoid"]):
+            projection["avoid"] = item["avoid"]
+        if type(item.get("swap_avoids")) is list and all(
+            isinstance(spec, dict) and type(spec.get("bad")) is str for spec in item["swap_avoids"]
+        ):
+            projection["swap_avoids"] = [
+                {"bad": spec["bad"], "case_sensitive": bool(spec.get("case_sensitive", False))}
+                for spec in item["swap_avoids"]
+            ]
+        if type(item.get("notes")) is str and item["notes"]:
+            projection["notes"] = item["notes"][:240]
+        if type(item.get("matched_surfaces")) is list:
+            projection["matched_surfaces"] = [
+                surface for surface in item["matched_surfaces"] if type(surface) is str
+            ]
+        raw_enforce = item.get("enforce")
+        if raw_enforce is True or raw_enforce == "error":
+            projection["enforce"] = True
+        elif raw_enforce == "warning":
+            projection["enforce"] = "warning"
+        elif raw_enforce is False or raw_enforce in ("advisory", "none"):
+            projection["enforce"] = False
+        if "observed_forms" in item:
+            projection["observed_forms"] = [
+                {key: form[key] for key in ("matched_jp", "rendered_en") if type(form.get(key)) is str}
+                for form in item["observed_forms"]
+            ]
+        result.append(projection)
+    return result
+
+
+_USE_TYPE_LABELS = {1: "home", 2: "birthday", 3: "detail", 4: "gacha", 5: "battle"}
+_TRIGGER_LABELS = {
+    1: "guildhouse_idle", 2: "guildhouse_tap", 3: "guildhouse_furniture",
+    4: "guildhouse_gift", 5: "guildhouse_enter",
+}
+_TIME_LABELS = {1: "morning", 2: "day", 3: "night"}
+
+
+def _load_confirmed_mentions(cfg):
+    path = cfg.glossary_v4.cache_dir / "confirmed_mentions.json"
+    if not path.is_file():
+        return {}
+    raw = decode(read(path))
+    if type(raw) is not dict:
+        raise ValueError(f"Invalid confirmed_mentions.json: expected object ({path})")
+    out = {}
+    for k, v in raw.items():
+        if type(k) is str and isinstance(v, list) and all(type(x) is int and x > 0 for x in v):
+            out[k] = list(v)
+    return out
+
+
+def project_packet(doc, linked, *, batch, resolved_units=None, rhs_newline_strip_fields=(), swap_index=None):
+    rhs_strip_set = set(rhs_newline_strip_fields or ())
+    payload = batch.payload_dict()
+    lines_map = payload.get("lines") or {}
+    decoded_by_eid = {}
+    for eid, info in lines_map.items():
+        decoded_text, _ = unescape_xuat_field(str(info["text"]))
+        decoded_by_eid[str(eid)] = decoded_text
+
+    entries = []
+    all_masked_text_parts = []
+    for item in doc["entries"]:
+        eid = item["entry_id"]
+        line_info = lines_map.get(eid) or {}
+        masked_jp = decoded_by_eid.get(eid, item["jp"])
+        all_masked_text_parts.append(masked_jp)
+        entry = {
+            "entry_id": eid,
+            "jp": masked_jp,
+            "field_path": item["field_path"],
+            "tags": item["tags"],
+            "placeholders": item["placeholders"],
+            "ctx": resolve_entry_context(item["source_table"], item["field_path"], doc.get("category")),
+        }
+        if "speaker" in line_info:
+            entry["spk"] = int(line_info["speaker"])
+        if line_info.get("unconfirmed"):
+            entry["unc"] = list(line_info["unconfirmed"])
+        src_table = item.get("source_table")
+        if type(src_table) is str and src_table:
+            entry["source_table"] = src_table
+            if rhs_strip_set and f"{src_table}.{item['field_path']}" in rhs_strip_set:
+                entry["strip_rhs_newlines"] = True
+        ctx_obj = item.get("context") if isinstance(item.get("context"), dict) else {}
+        if isinstance(ctx_obj.get("sibling_en"), dict) and ctx_obj["sibling_en"]:
+            entry["sib_en"] = ctx_obj["sibling_en"]
+        if src_table == "skill_data" and item["field_path"] == "name" and ctx_obj.get("base_en"):
+            entry["base_en"] = ctx_obj["base_en"]
+        elif src_table == "unit_comments":
+            ut = ctx_obj.get("use_type")
+            if type(ut) is int and ut > 0:
+                entry["scene"] = _USE_TYPE_LABELS.get(ut, f"use_type={ut}")
+        elif src_table == "room_unit_comments":
+            tr = ctx_obj.get("trigger")
+            if type(tr) is int and tr > 0:
+                entry["scene"] = _TRIGGER_LABELS.get(tr, f"trigger={tr}")
+            tm = ctx_obj.get("time")
+            if type(tm) is int and tm > 0:
+                entry["time"] = _TIME_LABELS.get(tm, f"time={tm}")
+        siblings = [
+            {"field_path": sibling["field_path"], "jp": decoded_by_eid.get(sibling["entry_id"], sibling["jp"])[:240]}
+            for sibling in doc["entries"]
+            if item["record_group_key"] and sibling["record_group_key"] == item["record_group_key"]
+            and sibling["entry_id"] != eid
+        ]
+        if siblings:
+            entry["context_only"] = siblings[:3]
+        live = next(row for row in linked[eid] if row["entry_id"] == eid)
+        if live["prior_status"] == "FLAGGED":
+            entry["repair"] = {"prior_english_hint": item["prior_en"][:500]} if item["prior_en"] else {}
+        elif live["prior_status"] == "STALE" and item["prior_en"]:
+            entry["repair"] = {"prior_english_hint": item["prior_en"][:500]}
+        entries.append(entry)
+
+    combined_masked = "\n".join(all_masked_text_parts)
+    by_pair = {}
+    for term in project_glossary(doc["relevant_glossary"]):
+        surfaces = list(term.get("matched_surfaces") or ())
+        if term.get("jp") and term["jp"] not in surfaces:
+            surfaces.append(term["jp"])
+        if surfaces and not any(s in combined_masked for s in surfaces):
+            continue
+        key = (term.get("jp", ""), term.get("en", term.get("preferred_en", "")))
+        by_pair.setdefault(key, term)
+    rules = payload.get("term_rules") or {}
+    for term_id, pair in (payload.get("terms") or {}).items():
+        if isinstance(pair, (list, tuple)) and len(pair) == 2:
+            key = (str(pair[0]), str(pair[1]))
+            term = by_pair.setdefault(key, {"jp": key[0], "en": key[1]})
+            if term_id in rules:
+                rule = project_glossary([rules[term_id]])[0]
+                term.update(rule)
+    projected_glossary = list(by_pair.values())
+    if swap_index is not None:
+        for term in projected_glossary:
+            if term.get("avoid") and not term.get("swap_avoids"):
+                swap_avoids = compute_safe_swap_avoids(term, swap_index)
+                if swap_avoids:
+                    term["swap_avoids"] = swap_avoids
+            term.pop("id", None)
+
+    packet = {
+        "workpack_id": doc["workpack_id"],
+        "binding_sha256": doc["binding_sha256"],
+        "category": doc["category"],
+        "glossary": projected_glossary,
+        "entries": entries,
+    }
+    if rhs_strip_set and any(e.get("strip_rhs_newlines") for e in entries):
+        packet["rhs_newline_strip_fields"] = sorted(rhs_strip_set)
+    if payload.get("tokens"):
+        packet["tokens"] = dict(payload["tokens"])
+    if payload.get("speakers"):
+        packet["speakers"] = {str(k): dict(v) for k, v in payload["speakers"].items()}
+    if doc.get("unit_id") is not None and resolved_units is not None:
+        uinfo = resolved_units.units.get(str(doc["unit_id"]))
+        if isinstance(uinfo, dict) and uinfo.get("display"):
+            packet["card"] = str(uinfo["display"])
+    return packet
+
+
+def abandoned_for_generation(cfg, generation):
+    selected = get_pointer(cfg)
+    by_gen = selected.get("abandoned_pack_ids")
+    if isinstance(by_gen, dict):
+        return set(by_gen.get(generation) or ())
+    return set()
+
+
+def list_open_categories(conn, cfg):
+    base = root(cfg)
+    manifest_path = base / "workpacks" / "MANIFEST.json"
+    if not manifest_path.is_file():
+        return None, {}, 0
+    doc = decode(read(manifest_path))
+    generation = doc.get("generation_id")
+    if not generation:
+        return None, {}, 0
+    abandoned = abandoned_for_generation(cfg, generation)
+    listed_ids = {str(row["workpack_id"]) for row in doc.get("workpacks", ())}
+    rows = conn.execute(
+        "SELECT workpack_id, category, status FROM workpacks"
+    ).fetchall()
+    counts = {}
+    for row in rows:
+        wid = str(row["workpack_id"])
+        if wid not in listed_ids or row["status"] != "OPEN" or wid in abandoned:
+            continue
+        cat = str(row["category"])
+        counts[cat] = counts.get(cat, 0) + 1
+    return generation, dict(sorted(counts.items())), sum(counts.values())
+
+

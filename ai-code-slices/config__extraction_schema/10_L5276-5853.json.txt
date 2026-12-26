@@ -1,0 +1,578 @@
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "mre_tutorial_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 160,
+      "fields": {
+        "tutorial_text": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "mre_navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "record_group_column": "comment_id",
+      "table_order": 170,
+      "fields": {
+        "character_name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["comment_id"]
+        },
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["comment_id", "character_name"]
+        }
+      }
+    },
+    "kaiser_quest_data": {
+      "required": false,
+      "pk_columns": ["kaiser_boss_id"],
+      "record_group_column": "kaiser_boss_id",
+      "table_order": 180,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["kaiser_boss_id"]
+        }
+      }
+    },
+    "space_top_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 190,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "space_battle_data": {
+      "required": false,
+      "pk_columns": ["space_battle_id"],
+      "record_group_column": "space_battle_id",
+      "table_order": 200,
+      "fields": {
+        "quest_name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["space_battle_id"]
+        }
+      }
+    },
+    "sekai_top_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 210,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "name"]
+        }
+      }
+    },
+    "acn_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 220,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "acn_mission_data": {
+      "required": false,
+      "pk_columns": ["acn_mission_id"],
+      "record_group_column": "acn_mission_id",
+      "table_order": 230,
+      "fields": {
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["acn_mission_id"]
+        }
+      }
+    },
+    "empress_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 240,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "empress_sfc_navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "record_group_column": "comment_id",
+      "table_order": 250,
+      "fields": {
+        "character_name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["comment_id"]
+        },
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["comment_id", "character_name"]
+        }
+      }
+    },
+    "miroku_boss_data": {
+      "required": false,
+      "pk_columns": ["sre_boss_id"],
+      "record_group_column": "sre_boss_id",
+      "table_order": 260,
+      "fields": {
+        "name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["sre_boss_id"]
+        }
+      }
+    },
+    "sfc_schedule": {
+      "required": false,
+      "pk_columns": ["schedule_id"],
+      "record_group_column": "schedule_id",
+      "table_order": 270,
+      "fields": {
+        "title": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["schedule_id"]
+        }
+      }
+    },
+    "sfc_group_name": {
+      "required": false,
+      "pk_columns": ["group_id"],
+      "record_group_column": "group_id",
+      "table_order": 280,
+      "fields": {
+        "group_name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["group_id"]
+        }
+      }
+    },
+    "sfc_navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "record_group_column": "comment_id",
+      "table_order": 290,
+      "fields": {
+        "character_name": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["comment_id"]
+        },
+        "description": {
+          "category": "Raids",
+          "folder": "Raids",
+          "file_stem": "Raids",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["comment_id", "character_name"]
+        }
+      }
+    },
+    "arcade_list": {
+      "required": false,
+      "pk_columns": ["arcade_id"],
+      "record_group_column": "arcade_id",
+      "table_order": 100,
+      "fields": {
+        "title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["arcade_id"]
+        },
+        "description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["arcade_id", "title"]
+        },
+        "clan_chat_title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "template_regex",
+          "template_regex_kind": "sr",
+          "template_regex_capture": "text",
+          "field_order": 30,
+          "context_columns": ["arcade_id", "title"]
+        }
+      }
+    },
+    "arcade_description": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 110,
+      "fields": {
+        "description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "arcade_story_list": {
+      "required": false,
+      "pk_columns": ["story_id"],
+      "record_group_column": "story_id",
+      "table_order": 120,
+      "fields": {
+        "sub_title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["story_id"]
+        }
+      }
+    },
+    "bsm_background": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 130,
+      "fields": {
+        "stage_name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "bsm_chara": {
+      "required": false,
+      "pk_columns": ["bsm_chara_id"],
+      "record_group_column": "bsm_chara_id",
+      "table_order": 140,
+      "fields": {
+        "name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["bsm_chara_id"]
+        },
+        "effect_title": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["bsm_chara_id", "name"]
+        },
+        "effect_description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["bsm_chara_id", "name", "effect_title"]
+        }
+      }
+    },
+    "bsm_default_machines": {
+      "required": false,
+      "pk_columns": ["machine_id"],
+      "record_group_column": "machine_id",
+      "table_order": 150,
+      "fields": {
+        "machine_name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["machine_id"]
+        }
+      }
+    },
+    "bsm_mission": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 160,
+      "fields": {
+        "description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "bsm_navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "record_group_column": "comment_id",
+      "table_order": 170,
+      "fields": {
+        "character_name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["comment_id"]
+        },
+        "description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["comment_id", "character_name"]
+        }
+      }
+    },
+    "bsm_parts": {
+      "required": false,
+      "pk_columns": ["parts_id"],
+      "record_group_column": "parts_id",
+      "table_order": 180,
+      "fields": {
+        "name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["parts_id"]
+        }
+      }
+    },
+    "bsm_parts_bonus": {
+      "required": false,
+      "pk_columns": ["bonus_id"],
+      "record_group_column": "bonus_id",
+      "table_order": 190,
+      "fields": {
+        "description": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["bonus_id"]
+        }
+      }
+    },
+    "bsm_solo_mode": {
+      "required": false,
+      "pk_columns": ["solo_mode_id"],
+      "record_group_column": "solo_mode_id",
+      "table_order": 200,
+      "fields": {
+        "machine_name": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["solo_mode_id"]
+        }
+      }
+    },
+    "srt_action": {
+      "required": false,
+      "pk_columns": ["action_name"],
+      "record_group_column": "action_name",
+      "table_order": 210,
+      "fields": {
+        "talk_text": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "template_regex",
+          "template_regex_kind": "r",
+          "template_regex_capture": "text",
+          "field_order": 10,
+          "context_columns": ["action_name"]
+        }
+      }
+    },
+    "srt_panel": {
+      "required": false,
+      "pk_columns": ["reading_id"],
+      "record_group_column": "reading_id",
+      "table_order": 220,
+      "fields": {
+        "detail_text": {
+          "category": "Minigames",
+          "folder": "Minigames",
+          "file_stem": "Minigames",
+          "context": "ui",

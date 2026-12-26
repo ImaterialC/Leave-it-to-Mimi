@@ -1,0 +1,578 @@
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["frame_id"]
+        },
+        "description": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["frame_id", "frame_name"]
+        }
+      }
+    },
+    "album_production_list": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 150,
+      "fields": {
+        "title": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "album_voice_list": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 160,
+      "fields": {
+        "title": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "music_list": {
+      "required": false,
+      "pk_columns": ["music_id"],
+      "record_group_column": "music_id",
+      "table_order": 10,
+      "fields": {
+        "list_name": {
+          "category": "Music",
+          "folder": "Music",
+          "file_stem": "Music",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["music_id"]
+        }
+      }
+    },
+    "music_content": {
+      "required": false,
+      "pk_columns": ["music_id"],
+      "record_group_column": "music_id",
+      "table_order": 20,
+      "fields": {
+        "name": {
+          "category": "Music",
+          "folder": "Music",
+          "file_stem": "Music",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["music_id"]
+        },
+        "detail": {
+          "category": "Music",
+          "folder": "Music",
+          "file_stem": "Music",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["music_id", "name"]
+        }
+      }
+    },
+    "content_release_data": {
+      "required": false,
+      "pk_columns": ["system_id"],
+      "record_group_column": "system_id",
+      "table_order": 10,
+      "fields": {
+        "dialog": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["system_id"]
+        }
+      }
+    },
+    "item_source_system_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 20,
+      "fields": {
+        "plate_text": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "preset_party_inactive_reason": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 30,
+      "fields": {
+        "message": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "glossary_detail": {
+      "required": false,
+      "pk_columns": ["glossary_id"],
+      "record_group_column": "glossary_id",
+      "table_order": 40,
+      "fields": {
+        "title": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["glossary_id"]
+        },
+        "description": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["glossary_id", "title"]
+        }
+      }
+    },
+    "stamp": {
+      "required": false,
+      "pk_columns": ["stamp_id"],
+      "record_group_column": "stamp_id",
+      "table_order": 50,
+      "fields": {
+        "description": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["stamp_id"]
+        }
+      }
+    },
+    "vote_info": {
+      "required": false,
+      "pk_columns": ["vote_id", "vote_help_index"],
+      "table_order": 60,
+      "fields": {
+        "vote_title": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["vote_id", "vote_help_index"]
+        },
+        "vote_help": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["vote_id", "vote_help_index", "vote_title"]
+        }
+      }
+    },
+    "shop_item_description": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 70,
+      "fields": {
+        "title": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "template_regex",
+          "template_regex_kind": "r",
+          "template_regex_capture": "number",
+          "field_order": 20,
+          "context_columns": ["id", "title"]
+        }
+      }
+    },
+    "gift_message": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 80,
+      "fields": {
+        "discription": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "template_regex",
+          "template_regex_kind": "sr",
+          "template_regex_capture": "auto",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "serial_group_data": {
+      "required": false,
+      "pk_columns": ["serial_group_id"],
+      "record_group_column": "serial_group_id",
+      "table_order": 90,
+      "fields": {
+        "campaign_name": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["serial_group_id"]
+        }
+      }
+    },
+    "serial_code_data": {
+      "required": false,
+      "pk_columns": ["serial_campaign_id"],
+      "record_group_column": "serial_campaign_id",
+      "table_order": 100,
+      "fields": {
+        "campaign_name": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["serial_campaign_id"]
+        }
+      }
+    },
+    "room_exclusive_condition": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 110,
+      "fields": {
+        "notification": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "room_item_announcement": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 120,
+      "fields": {
+        "announcement_text": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "room_item_get_announcement": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 130,
+      "fields": {
+        "room_announcement_name": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "login_bonus_data": {
+      "required": false,
+      "pk_columns": ["login_bonus_id"],
+      "record_group_column": "login_bonus_id",
+      "table_order": 140,
+      "fields": {
+        "name": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["login_bonus_id"]
+        }
+      }
+    },
+    "birthday_login_bonus_data": {
+      "required": false,
+      "pk_columns": ["login_bonus_id"],
+      "record_group_column": "login_bonus_id",
+      "table_order": 150,
+      "fields": {
+        "name": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["login_bonus_id"]
+        }
+      }
+    },
+    "chara_fortune_schedule": {
+      "required": false,
+      "pk_columns": ["fortune_id"],
+      "record_group_column": "fortune_id",
+      "table_order": 160,
+      "fields": {
+        "name": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["fortune_id"]
+        }
+      }
+    },
+    "login_bonus_detail": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 170,
+      "fields": {
+        "character_name": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "character_name"]
+        }
+      }
+    },
+    "login_bonus_message_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 180,
+      "fields": {
+        "character_name": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "message": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "character_name"]
+        }
+      }
+    },
+    "navi_comment": {
+      "required": false,
+      "pk_columns": ["comment_id"],
+      "record_group_column": "comment_id",
+      "table_order": 190,
+      "fields": {
+        "character_name": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["comment_id"]
+        },
+        "description": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["comment_id", "character_name"]
+        }
+      }
+    },
+    "notif_data": {
+      "required": false,
+      "pk_columns": ["unit_id", "notif_type"],
+      "table_order": 200,
+      "fields": {
+        "comment": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "dialogue",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["unit_id", "notif_type"]
+        }
+      }
+    },
+    "broadcast_schedule": {
+      "required": false,
+      "pk_columns": ["broadcast_id"],
+      "record_group_column": "broadcast_id",
+      "table_order": 210,
+      "fields": {
+        "dialog_title": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["broadcast_id"]
+        },
+        "button_text": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["broadcast_id", "dialog_title"]
+        }
+      }
+    },
+    "event_reminder": {
+      "required": false,
+      "pk_columns": ["reminder_id"],
+      "record_group_column": "reminder_id",
+      "table_order": 220,
+      "fields": {
+        "title_text": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["reminder_id"]
+        },
+        "description_text": {
+          "category": "SystemUI",
+          "folder": "SystemUI",
+          "file_stem": "SystemUI",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["reminder_id", "title_text"]
+        },
+        "notice_text": {
+          "category": "SystemUI",
+          "folder": "SystemUI",

@@ -1,0 +1,528 @@
+        if v4_name_meta is not None and v4_name_meta.reserved_from_llm_workpack:
+            skipped_reserved_name_entries += 1
+            continue
+        eligible_rows.append(r)
+
+    if skipped_protected_entries > 0:
+        warnings.append(f"Skipped {skipped_protected_entries} protected (APPROVED/human) entry/entries.")
+
+    already_translated_kshas: set[str] = set()
+    if exclude_mimi_done:
+        for r in store.conn.execute(
+            """
+            SELECT e.key_collapsed_sha, e.decoded_jp
+            FROM entries e
+            JOIN translations t ON t.entry_id = e.entry_id
+            WHERE e.presence_status = 'ACTIVE'
+              AND e.export_mode = 'literal'
+              AND t.status IN ('REVIEWED', 'APPROVED')
+              AND COALESCE(t.origin, '') NOT IN ('seed', '')
+              AND t.source_sha256 = e.source_sha256
+              AND TRIM(COALESCE(t.en_text, '')) != ''
+            """
+        ).fetchall():
+            ksha = (
+                str(r["key_collapsed_sha"] or "")
+                or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+            )
+            already_translated_kshas.add(ksha)
+
+    covered_ids: set[str] = set()
+    rules = load_pattern_rules(pattern_rules_path)
+    if rules:
+        known_shas = compute_pattern_known_literal_shas(
+            store.conn,
+            allowed_statuses=("REVIEWED", "APPROVED"),
+        )
+        pf = preflight_pattern_rules(store=store, rules=rules, known_literal_shas=known_shas)
+        covered_ids = set(pf.covered_entry_ids.keys())
+
+    unit_rows = {int(r["unit_id"]): dict(r) for r in store.conn.execute("SELECT * FROM units").fetchall()}
+
+    # Speaker-safe deduplication: detect any ksha spanning >= 2 distinct resolved speakers.
+    speakers_by_ksha: dict[str, set[int]] = defaultdict(set)
+    for r in eligible_rows:
+        if str(r["entry_id"]) in covered_ids:
+            continue
+        ksha = (
+            str(r.get("key_collapsed_sha") or "")
+            or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+        )
+        spk = _resolved_dialogue_speaker(r, resolved_raw)
+        if spk is not None:
+            speakers_by_ksha[ksha].add(spk)
+
+    skipped_skill_action_regex = 0
+    dedup_map: dict[tuple[str, str], dict[str, Any]] = {}
+    dedup_rows: list[dict[str, Any]] = []
+    for r in eligible_rows:
+        if str(r["entry_id"]) in covered_ids:
+            continue
+        exp_mode = str(r.get("export_mode", "literal"))
+        is_sa_rx = exp_mode == "skill_action_regex"
+        if is_sa_rx:
+            if not include_skill_action_regex:
+                skipped_skill_action_regex += 1
+                continue
+            canon = ("skill_action_regex", str(r["decoded_jp"]))
+        else:
+            ksha = (
+                str(r.get("key_collapsed_sha") or "")
+                or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
+            )
+            if exclude_mimi_done and exp_mode == "literal" and ksha in already_translated_kshas:
+                continue
+            canon = ("literal", ksha)
+        gctx = resolve_entry_context(str(r["source_table"]), str(r["field_path"]), str(r["category"]))
+        link_obj = _build_linked_binding(r, glossary_context=gctx, reserved_from_llm_workpack=False)
+        if canon in dedup_map:
+            dedup_map[canon]["_linked_entries"].append(link_obj)
+        else:
+            r["_linked_entries"] = [link_obj]
+            r["_multi_speaker_shared"] = len(speakers_by_ksha.get(canon[1], ())) > 1
+            dedup_map[canon] = r
+            dedup_rows.append(r)
+
+    if not include_skill_action_regex and skipped_skill_action_regex > 0:
+        warnings.append(
+            f"Skipped {skipped_skill_action_regex} skill_action_regex entry/entries (disabled by default)."
+        )
+
+    skill_hints = _skill_name_hints(store, dedup_rows)
+    rg_keys = {str(r["record_group_key"]) for r in dedup_rows if r.get("record_group_key")}
+    sibling_en_by_group: dict[str, dict[str, str]] = defaultdict(dict)
+    if rg_keys:
+        for r in store.conn.execute(
+            """
+            SELECT e.record_group_key, e.field_path, t.en_text
+            FROM entries e
+            JOIN translations t ON t.entry_id = e.entry_id
+            WHERE e.presence_status = 'ACTIVE'
+              AND t.status IN ('SEEDED', 'DRAFT', 'REVIEWED', 'APPROVED')
+              AND e.record_group_key != ''
+            """
+        ).fetchall():
+            rgk = str(r["record_group_key"])
+            if rgk in rg_keys and str(r["en_text"]).strip():
+                sibling_en_by_group[rgk][str(r["field_path"])] = str(r["en_text"]).strip()
+
+    bundles_by_group: dict[tuple[str, int | None, str], dict[str, list[dict[str, Any]]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
+    for r in dedup_rows:
+        uid = int(r["primary_unit_id"]) if r["primary_unit_id"] is not None else None
+        grp_label = unit_rows[uid]["file_stem"] if uid is not None and uid in unit_rows else str(r["category"])
+        rgk = str(r.get("record_group_key") or f"{r['source_table']}|{r['record_key']}")
+        bundles_by_group[(str(r["category"]), uid, grp_label)][rgk].append(r)
+
+    prio_units = set(priority_unit_ids or ())
+
+    def _group_bucket_sort_key(grp_key: tuple[str, int | None, str]) -> tuple[Any, ...]:
+        cat, uid, grp_label = grp_key
+        low_prio = 1 if cat in _LOW_PRIORITY_CATEGORIES else 0
+        if not unit_first:
+            return (low_prio, cat, grp_label)
+        if uid is not None:
+            return (
+                0,
+                0 if uid in prio_units else 1,
+                uid,
+                _UNIT_CATEGORY_PRIORITY.get(cat, 50),
+                cat,
+                grp_label,
+            )
+        return (2 if low_prio else 1, 0, 0, 0, cat, grp_label)
+
+    all_groups: list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]] = []
+    for grp_key in sorted(bundles_by_group.keys(), key=_group_bucket_sort_key):
+        rg_dict = bundles_by_group[grp_key]
+        sorted_bundles = [
+            sorted(rg_dict[rgk], key=_scene_sort_key)
+            for rgk in sorted(rg_dict.keys(), key=_group_sort_key)
+        ]
+        if sorted_bundles:
+            # For unit_comments / room_unit_comments, order bundles by scene cue for clean hoisting.
+            if grp_key[0] in ("HomeScreen", "GuildHouse"):
+                sorted_bundles.sort(key=lambda b: _scene_sort_key(b[0]))
+            all_groups.append((grp_key, sorted_bundles))
+
+    ordered_groups: list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]] = []
+    if soft_entry_limit is not None and unit_first:
+        blocks: list[
+            tuple[
+                int | None,
+                list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]],
+                int,
+            ]
+        ] = []
+        for grp_key, sorted_bundles in all_groups:
+            uid = grp_key[1]
+            grp_total = sum(len(b) for b in sorted_bundles)
+            if uid is not None and blocks and blocks[-1][0] == uid:
+                prev_uid, prev_list, prev_tot = blocks[-1]
+                blocks[-1] = (prev_uid, [*prev_list, (grp_key, sorted_bundles)], prev_tot + grp_total)
+            else:
+                blocks.append((uid, [(grp_key, sorted_bundles)], grp_total))
+        picked = 0
+        for uid, block_groups, block_total in blocks:
+            if uid is not None:
+                if picked == 0:
+                    if limit is None or block_total <= limit:
+                        ordered_groups.extend(block_groups)
+                        picked += block_total
+                    else:
+                        rem = limit
+                        for grp_key, sorted_bundles in block_groups:
+                            chosen_b: list[list[dict[str, Any]]] = []
+                            for bundle in sorted_bundles:
+                                if rem <= 0:
+                                    break
+                                if len(bundle) > rem and (chosen_b or ordered_groups):
+                                    rem = 0
+                                    break
+                                rem -= len(bundle)
+                                picked += len(bundle)
+                                chosen_b.append(bundle)
+                            if chosen_b:
+                                ordered_groups.append((grp_key, chosen_b))
+                            if rem <= 0:
+                                break
+                        break
+                elif picked >= soft_entry_limit:
+                    break
+                elif limit is None or picked + block_total <= limit:
+                    ordered_groups.extend(block_groups)
+                    picked += block_total
+                else:
+                    break
+            else:
+                stopped = False
+                for grp_key, sorted_bundles in block_groups:
+                    chosen_b = []
+                    for bundle in sorted_bundles:
+                        if picked > 0 and picked >= soft_entry_limit:
+                            stopped = True
+                            break
+                        if limit is not None and picked + len(bundle) > limit and (chosen_b or ordered_groups):
+                            stopped = True
+                            break
+                        chosen_b.append(bundle)
+                        picked += len(bundle)
+                    if chosen_b:
+                        ordered_groups.append((grp_key, chosen_b))
+                    if stopped:
+                        break
+                if stopped:
+                    break
+    else:
+        remaining: int | None = limit
+        for grp_key, sorted_bundles in all_groups:
+            chosen_b = []
+            for bundle in sorted_bundles:
+                if remaining is not None:
+                    if remaining <= 0:
+                        break
+                    if len(bundle) > remaining and (chosen_b or ordered_groups):
+                        remaining = 0
+                        break
+                    remaining -= len(bundle)
+                chosen_b.append(bundle)
+            if chosen_b:
+                ordered_groups.append((grp_key, chosen_b))
+            if remaining is not None and remaining <= 0:
+                break
+
+    planned_batches: list[dict[str, Any]] = []
+    for (cat, uid, grp_label), bundles in ordered_groups:
+        chunks: list[list[dict[str, Any]]] = []
+        cur_chunk: list[dict[str, Any]] = []
+        cur_chars = 0
+        for bundle in bundles:
+            b_len = len(bundle)
+            b_chars = sum(len(str(it["decoded_jp"])) for it in bundle)
+            if cur_chunk and (
+                len(cur_chunk) + b_len > split_config.max_entries_per_batch
+                or cur_chars + b_chars > split_config.max_jp_chars_per_batch
+            ):
+                chunks.append(cur_chunk)
+                cur_chunk = []
+                cur_chars = 0
+            cur_chunk.extend(bundle)
+            cur_chars += b_chars
+        if cur_chunk:
+            chunks.append(cur_chunk)
+
+        for batch_idx, chunk in enumerate(chunks, start=1):
+            packed_entries: list[dict[str, Any]] = []
+            for item in chunk:
+                raw_ctx = json.loads(str(item["context_json"]))
+                ctx = _sanitize_v4_entry_context(raw_ctx if isinstance(raw_ctx, dict) else {})
+                if item.get("_multi_speaker_shared"):
+                    ctx["_multi_speaker_shared"] = True
+                if item["source_table"] == "skill_data" and item["field_path"] == "name":
+                    hint = skill_hints.get(item["decoded_jp"])
+                    if hint:
+                        ctx["base_en"] = hint
+                rgk = str(item.get("record_group_key") or "")
+                sib_map = sibling_en_by_group.get(rgk)
+                if sib_map:
+                    other_sibs = {k: v for k, v in sib_map.items() if k != str(item["field_path"])}
+                    if other_sibs:
+                        ctx["sibling_en"] = other_sibs
+                packed_entries.append(
+                    {
+                        "entry_id": str(item["entry_id"]),
+                        "source_table": str(item["source_table"]),
+                        "record_key": str(item["record_key"]),
+                        "record_group_key": rgk,
+                        "field_path": str(item["field_path"]),
+                        "jp": str(item["decoded_jp"]),
+                        "source_sha256": str(item["source_sha256"]),
+                        "linked_entry_count": len(item.get("_linked_entries", [])),
+                        "placeholders": json.loads(str(item["placeholders_json"])),
+                        "tags": json.loads(str(item["tags_json"])),
+                        "context": ctx,
+                        "prior_en": str(item["prior_en"] or ""),
+                        "validation_errors": _extract_prior_validation_errors(item),
+                        "en": "",
+                        "_linked_entries": item.get("_linked_entries", []),
+                    }
+                )
+            planned_batches.append(
+                {
+                    "category": cat,
+                    "unit_id": uid,
+                    "grp_label": grp_label,
+                    "batch_index": batch_idx,
+                    "owner_scope": "SINGLE_UNIT" if uid is not None else str(chunk[0]["owner_scope"]),
+                    "speaker_profile": None,
+                    "relevant_glossary": [],
+                    "packed_entries": packed_entries,
+                }
+            )
+
+    deferred = 0
+    if dispatch_limit is not None:
+        if dispatch_limit > 0:
+            planned_batches = planned_batches[:dispatch_limit]
+        deferred = _defer_derivatives(planned_batches, eligible_rows)
+
+    wp_root = workpack_dir / "workpacks"
+    generations_dir = wp_root / "generations"
+    now = utc_now_iso()
+    snap_id = snap_info.snapshot_id
+    snap_db_sha = snap_info.db_sha256
+    parents_tuple = tuple(str(p) for p in (parent_workpack_ids or ()) if str(p))
+
+    manifest_items: list[dict[str, Any]] = []
+    wp_ids: list[str] = []
+    files_to_write: list[tuple[Path, str]] = []
+    total_packed = 0
+
+    prog = get_progress(progress)
+    with store.transaction() as conn, prog.bar("Building ordinary packs", len(planned_batches), unit="packs") as bar:
+        generation_id = allocate_generation_id(conn)
+
+        for batch in planned_batches:
+            bar.update(1)
+            cat = batch["category"]
+            uid = batch["unit_id"]
+            grp_label = batch["grp_label"]
+            batch_idx = batch["batch_index"]
+            owner_scope = batch["owner_scope"]
+            speaker_profile = batch["speaker_profile"]
+            relevant_glossary = batch["relevant_glossary"]
+            packed_entries = batch["packed_entries"]
+
+            snapshot_binding = {
+                "binding_schema_version": BINDING_SCHEMA_VERSION,
+                "profile": active_profile,
+                "contract_revision": contract_revision,
+                "snapshot_id": snap_id,
+                "db_sha256": snap_db_sha,
+                "glossary_sha256": active_glossary_sha256,
+                "resolved_units_sha256": resolved_units_sha256,
+                "matcher_version": matcher_version,
+                "include_skill_action_regex": include_skill_action_regex,
+            }
+            binding_payload = build_pack_binding_payload(
+                snapshot_binding,
+                category=cat,
+                unit_id=uid,
+                owner_scope=owner_scope,
+                batch_index=batch_idx,
+                speaker_profile=speaker_profile,
+                relevant_glossary=relevant_glossary,
+                packed_entries=packed_entries,
+            )
+            binding_sha256 = compute_binding_sha256(binding_payload)
+            wp_id = format_workpack_id(
+                cat,
+                grp_label,
+                uid,
+                batch_index=batch_idx,
+                generation_id=generation_id,
+                binding_sha256=binding_sha256,
+            )
+
+            cat_dir = wp_root / sanitize_filename(cat, "General")
+            json_path = cat_dir / f"{wp_id}.workpack.json"
+            prompt_path = cat_dir / f"{wp_id}.prompt.md"
+
+            public_entries = [{k: v for k, v in e.items() if k != "_linked_entries"} for e in packed_entries]
+            workpack_obj = {
+                "schema_version": 4,
+                "workpack_id": wp_id,
+                "generation_id": generation_id,
+                "binding_sha256": binding_sha256,
+                "snapshot_binding": snapshot_binding,
+                "parent_workpack_ids": list(parents_tuple),
+                "category": cat,
+                "unit_id": uid,
+                "owner_scope": owner_scope,
+                "speaker_profile": speaker_profile,
+                "relevant_glossary": relevant_glossary,
+                "created_at": now,
+                "entries": public_entries,
+            }
+            json_text = json.dumps(workpack_obj, ensure_ascii=False, indent=2)
+            prompt_text: str | None = _render_v4_prompt_md(workpack_obj) if write_prompts else None
+            prompt_sha256 = sha256_text(prompt_text) if prompt_text is not None else sha256_text("")
+
+            linked_total = sum(len(e["_linked_entries"]) for e in packed_entries)
+            binding_record = WorkpackBindingRecord(
+                binding_schema_version=BINDING_SCHEMA_VERSION,
+                workpack_id=wp_id,
+                generation_id=generation_id,
+                binding_sha256=binding_sha256,
+                prompt_sha256=prompt_sha256,
+                profile=active_profile,
+                contract_revision=contract_revision,
+                snapshot_id=snap_id,
+                db_sha256=snap_db_sha,
+                glossary_sha256=active_glossary_sha256,
+                resolved_units_sha256=resolved_units_sha256,
+                matcher_version=matcher_version,
+                include_skill_action_regex=include_skill_action_regex,
+                category=cat,
+                unit_id=uid,
+                owner_scope=owner_scope,
+                batch_index=batch_idx,
+                representative_entry_ids=tuple(e["entry_id"] for e in packed_entries),
+                linked_entry_count=linked_total,
+                parent_workpack_ids=parents_tuple,
+                created_at=now,
+            )
+
+            conn.execute(
+                """
+                INSERT INTO workpacks(
+                    workpack_id, category, unit_id, batch_index,
+                    json_path, prompt_path, entry_count, status, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, 'OPEN', ?)
+                """,
+                (wp_id, cat, uid, batch_idx, str(json_path), str(prompt_path), len(packed_entries), now),
+            )
+            conn.executemany(
+                "INSERT INTO workpack_items(workpack_id, entry_id, source_sha256, linked_entries_json) "
+                "VALUES (?, ?, ?, ?)",
+                [
+                    (
+                        wp_id,
+                        e["entry_id"],
+                        e["source_sha256"],
+                        json.dumps(e["_linked_entries"], ensure_ascii=False),
+                    )
+                    for e in packed_entries
+                ],
+            )
+            save_workpack_binding(conn, binding_record)
+
+            files_to_write.append((json_path, json_text))
+            if prompt_text is not None:
+                files_to_write.append((prompt_path, prompt_text))
+            manifest_items.append(
+                {
+                    "workpack_id": wp_id,
+                    "generation_id": generation_id,
+                    "binding_sha256": binding_sha256,
+                    "category": cat,
+                    "unit_id": uid,
+                    "entry_count": len(packed_entries),
+                    "json_path": json_path.relative_to(workpack_dir).as_posix(),
+                    "prompt_path": prompt_path.relative_to(workpack_dir).as_posix(),
+                    "response_path": f"responses/{wp_id}.json",
+                    "status": "OPEN",
+                }
+            )
+            wp_ids.append(wp_id)
+            total_packed += len(packed_entries)
+
+        save_latest_generation_meta(
+            conn,
+            {
+                "generation_id": generation_id,
+                "profile": active_profile,
+                "snapshot_id": snap_id,
+                "glossary_sha256": active_glossary_sha256,
+                "resolved_units_sha256": resolved_units_sha256,
+                "workpack_ids": wp_ids,
+                "generated_at": now,
+            },
+        )
+
+    wp_root.mkdir(parents=True, exist_ok=True)
+    generations_dir.mkdir(parents=True, exist_ok=True)
+    (workpack_dir / "responses").mkdir(parents=True, exist_ok=True)
+
+    current_paths: set[Path] = set()
+    for target_path, content in files_to_write:
+        target_path.parent.mkdir(parents=True, exist_ok=True)
+        _atomic_write_text(target_path, content)
+        current_paths.add(target_path.resolve())
+
+    manifest_payload = {
+        "generated_at": now,
+        "generation_id": generation_id,
+        "glossary_profile": active_profile,
+        "snapshot_id": snap_id,
+        "glossary_sha256": active_glossary_sha256,
+        "resolved_units_sha256": resolved_units_sha256,
+        "parent_workpack_ids": list(parents_tuple),
+        "statuses_included": target_statuses,
+        "include_skill_action_regex": include_skill_action_regex,
+        "skipped_skill_action_regex": skipped_skill_action_regex,
+        "skipped_reserved_name_entries": skipped_reserved_name_entries,
+        "skipped_protected_entries": skipped_protected_entries,
+        "warnings": warnings,
+        "workpack_count": len(manifest_items),
+        "total_entries": total_packed,
+        "workpacks": manifest_items,
+    }
+    manifest_text = json.dumps(manifest_payload, ensure_ascii=False, indent=2)
+    _atomic_write_text(generations_dir / f"MANIFEST_{generation_id}.json", manifest_text)
+    manifest_path = wp_root / "MANIFEST.json"
+    _atomic_write_text(manifest_path, manifest_text)
+
+    if clean_stale:
+        for r in store.conn.execute("SELECT json_path, prompt_path FROM workpacks WHERE status = 'VALIDATED'").fetchall():
+            for p_str in (r["json_path"], r["prompt_path"]):
+                p = Path(str(p_str))
+                if p.is_file() and p.resolve() not in current_paths:
+                    p.unlink(missing_ok=True)
+
+    return SplitResult(
+        workpacks_created=len(manifest_items),
+        entries_packed=total_packed,
+        manifest_path=str(manifest_path),
+        workpack_ids=wp_ids,
+        skipped_skill_action_regex=skipped_skill_action_regex,
+        warnings=warnings,
+        generation_id=generation_id,
+        glossary_profile=active_profile,
+        snapshot_id=snap_id,
+        glossary_sha256=active_glossary_sha256,
+        skipped_reserved_name_entries=skipped_reserved_name_entries,
+        skipped_protected_entries=skipped_protected_entries,
+        deferred=deferred,
+    )

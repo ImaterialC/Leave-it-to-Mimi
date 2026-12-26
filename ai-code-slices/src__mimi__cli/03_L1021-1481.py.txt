@@ -1,0 +1,461 @@
+                res = import_global_masterdb(
+                    store=store,
+                    en_db_path=en_db_path,
+                    schema_path=cfg.extraction_schema_path,
+                    glossary=preloaded_v4,
+                    jp_ref_db_path=cfg.global_masterdb.jp_ref_db_path,
+                    source_tag=cfg.global_masterdb.source_tag,
+                    exclude_fields=excl,
+                    exclude_entries=cfg.global_masterdb.exclude_entries,
+                    propagate_shared_keys=cfg.global_masterdb.propagate_shared_keys and not args.no_propagate_shared_keys,
+                    skip_semantic_drift=cfg.global_masterdb.skip_semantic_drift and not args.allow_semantic_drift,
+                    force_overwrite_protected=args.force_overwrite_protected,
+                    newline_strip=cfg.newline_strip,
+                    reports_dir=cfg.reports_dir,
+                    dry_run=args.dry_run,
+                    copy_snapshot=args.copy_snapshot,
+                )
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "materialize-names":
+                snap = store.latest_snapshot()
+                if snap is None:
+                    raise RuntimeError("No snapshot found in workspace DB (run 'extract' first)")
+                sid = int(snap["snapshot_id"])
+                ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
+                mat_res = materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
+                shadow_res = materialize_v4_shadow_names(store, snapshot_id=sid, ctx=ctx)
+                payload = mat_res.to_dict()
+                payload["shadow_names"] = shadow_res.to_dict()
+                payload["literals"] = materialize_literals(store, snapshot_id=sid, ctx=ctx).to_dict()
+                _emit(payload, as_json=args.as_json)
+                return 0
+
+            if cmd == "status":
+                rules = load_pattern_rules(cfg.pattern_rules_path)
+                covered_ids: set[str] = set()
+                if rules:
+                    known_shas = compute_pattern_known_literal_shas(
+                        store.conn,
+                        allowed_statuses=("REVIEWED", "APPROVED"),
+                        newline_strip=cfg.newline_strip,
+                    )
+                    pf = preflight_pattern_rules(store=store, rules=rules, known_literal_shas=known_shas)
+                    covered_ids = set(pf.covered_entry_ids.keys())
+                _emit(store.get_status_summary(covered_entry_ids=covered_ids), as_json=args.as_json)
+                return 0
+
+            if cmd == "split":
+                assert preloaded_v4 is not None
+                res = split_workpacks(
+                    store=store,
+                    workpack_dir=cfg.workpack_dir,
+                    glossary=preloaded_v4,
+                    split_config=cfg.split,
+                    statuses=_parse_csv(args.status),
+                    categories=_parse_csv(args.category),
+                    unit_ids=_parse_int_csv(args.unit),
+                    limit=args.limit,
+                    pattern_rules_path=cfg.pattern_rules_path,
+                    clean_stale=args.clean_stale,
+                    include_skill_action_regex=args.include_skill_action_regex,
+                    include_skill_action_literals=cfg.include_skill_action_literals,
+                )
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "import":
+                assert preloaded_v4 is not None
+                expected_packs: set[str] | None = None
+                if args.latest_generation:
+                    latest_gen = load_latest_generation_meta(store.conn)
+                    if latest_gen is None or not latest_gen["workpack_ids"]:
+                        raise RuntimeError("No workpacks recorded in meta['workpack_latest_generation']")
+                    expected_packs = set(latest_gen["workpack_ids"])
+                res = import_responses(
+                    store=store,
+                    responses_dir=args.responses_dir or (cfg.workpack_dir / "responses"),
+                    glossary=preloaded_v4,
+                    val_config=cfg.validation,
+                    newline_strip=cfg.newline_strip,
+                    origin=args.origin,
+                    promote_clean=args.promote_clean,
+                    expected_packs=expected_packs,
+                    require_complete_packs=args.require_complete,
+                    reports_dir=cfg.reports_dir,
+                )
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0 if not res.parse_errors and not (args.require_complete and res.partial_packs) else 5
+
+            if cmd == "validate":
+                assert preloaded_v4 is not None
+                v4_engine = GlossaryPlaceholderEngine(preloaded_v4.rule_view_data)
+                statuses = [s.upper() for s in (_parse_csv(args.status) or ["DRAFT", "REVIEWED", "FLAGGED"])]
+                ph = ",".join("?" for _ in statuses)
+                passed = 0
+                soft_flagged = 0
+                flagged = 0
+                advisory_count = 0
+                now = utc_now_iso()
+                with store.transaction() as conn:
+                    rows = [
+                        dict(r)
+                        for r in conn.execute(
+                            f"""
+                            SELECT
+                                e.*,
+                                t.source_sha256 AS tl_source_sha256,
+                                t.en_text,
+                                t.status AS tl_status,
+                                t.origin,
+                                t.origin_ref
+                            FROM entries e
+                            JOIN translations t ON t.entry_id = e.entry_id
+                            WHERE e.presence_status = 'ACTIVE' AND t.status IN ({ph})
+                            """,
+                            statuses,
+                        ).fetchall()
+                    ]
+                    for r in rows:
+                        eid = str(r["entry_id"])
+                        tl_sha = str(r["tl_source_sha256"])
+                        drifted = tl_sha != str(r["source_sha256"])
+                        tl_status = str(r["tl_status"])
+                        tl_origin = str(r["origin"])
+                        if tl_origin == GLOBAL_MASTERDB_ORIGIN or tl_origin in ALL_DETERMINISTIC_ORIGINS:
+                            g_ok, g_errs = validate_global_translation(
+                                r,
+                                str(r["en_text"]),
+                                expected_source_sha=tl_sha,
+                            )
+                            val_payload: dict[str, Any] = {
+                                "ok": g_ok,
+                                "gate5_status": "skipped_global" if tl_origin == GLOBAL_MASTERDB_ORIGIN else "deterministic",
+                                "source": tl_origin,
+                                "errors": [
+                                    {
+                                        "gate": 0,
+                                        "code": e.split(":", 1)[0],
+                                        "severity": "ERROR",
+                                        "message": e.split(":", 1)[1].strip() if ":" in e else e,
+                                    }
+                                    for e in g_errs
+                                ],
+                                "warnings": [],
+                                "soft_flags": [],
+                                "advisories": [],
+                            }
+                            if tl_status == "APPROVED":
+                                if g_ok:
+                                    passed += 1
+                                else:
+                                    flagged += 1
+                                new_status = "APPROVED"
+                                allow_protected = True
+                            elif tl_status == "STALE" and drifted:
+                                flagged += 1
+                                new_status = "STALE"
+                                allow_protected = False
+                            elif not g_ok:
+                                flagged += 1
+                                new_status = "FLAGGED"
+                                allow_protected = False
+                            else:
+                                passed += 1
+                                new_status = "REVIEWED" if tl_status == "FLAGGED" else tl_status
+                                allow_protected = False
+                            delete_warning_ack(conn, eid)
+                            store.upsert_translation(
+                                entry_id=eid,
+                                source_sha256=tl_sha,
+                                en_text=str(r["en_text"]),
+                                status=new_status,
+                                origin=tl_origin,
+                                origin_ref=str(r["origin_ref"]),
+                                validation=val_payload,
+                                now_iso=now,
+                                commit=False,
+                                allow_overwrite_protected=allow_protected,
+                            )
+                            continue
+                        vres = validate_translation(
+                            entry=r,
+                            en_text=str(r["en_text"]),
+                            glossary=preloaded_v4,
+                            val_config=cfg.validation,
+                            newline_strip=cfg.newline_strip,
+                            store=store,
+                            expected_source_sha=tl_sha,
+                            engine=v4_engine,
+                        )
+                        advisory_count += len(vres.advisories)
+                        allow_protected = False
+                        if tl_status == "APPROVED":
+                            if not vres.ok:
+                                flagged += 1
+                            elif vres.soft_flags:
+                                soft_flagged += 1
+                            else:
+                                passed += 1
+                            new_status = "APPROVED"
+                            allow_protected = True
+                        elif tl_status == "STALE" and drifted:
+                            flagged += 1
+                            new_status = "STALE"
+                        elif not vres.ok:
+                            flagged += 1
+                            new_status = "FLAGGED"
+                        elif vres.soft_flags:
+                            soft_flagged += 1
+                            new_status = "DRAFT"
+                        else:
+                            passed += 1
+                            new_status = "REVIEWED" if tl_status == "FLAGGED" else tl_status
+                        if vres.warning_review is None:
+                            delete_warning_ack(conn, eid)
+                        store.upsert_translation(
+                            entry_id=eid,
+                            source_sha256=tl_sha,
+                            en_text=str(r["en_text"]),
+                            status=new_status,
+                            origin=str(r["origin"]),
+                            origin_ref=str(r["origin_ref"]),
+                            validation=vres.to_dict(),
+                            now_iso=now,
+                            commit=False,
+                            allow_overwrite_protected=allow_protected,
+                        )
+                _emit(
+                    {
+                        "checked": len(rows),
+                        "passed": passed,
+                        "soft_flagged": soft_flagged,
+                        "flagged": flagged,
+                        "advisories": advisory_count,
+                    },
+                    as_json=args.as_json,
+                )
+                return 0 if flagged == 0 and soft_flagged == 0 else 5
+
+            if cmd == "approve":
+                assert preloaded_v4 is not None
+                entry_id_list: list[str] = []
+                for raw in args.entry_ids or ():
+                    entry_id_list.extend(_parse_csv(raw) or [])
+                res = approve_translations(
+                    store=store,
+                    categories=_parse_csv(args.category),
+                    entry_ids=entry_id_list or None,
+                    include_draft=args.include_draft,
+                    ack_warnings=args.ack_warnings,
+                    ack_reason=args.ack_reason,
+                    glossary=preloaded_v4,
+                    val_config=cfg.validation,
+                    newline_strip=cfg.newline_strip,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0 if res["blocked"] == 0 else 5
+
+            if cmd == "export":
+                sk_path = skill_state_path(cfg)
+                res = export_translations(
+                    store=store,
+                    tl_root=cfg.priconne_tl_root,
+                    tl_text_dir=cfg.tl_text_dir,
+                    staging_dir=cfg.staging_dir,
+                    archive_dir=cfg.archive_dir,
+                    pattern_rules_path=cfg.pattern_rules_path,
+                    min_status=args.min_status,
+                    categories=_parse_csv(args.category),
+                    unit_ids=_parse_int_csv(args.unit),
+                    apply_to_tl=args.apply,
+                    dry_run=args.dry_run,
+                    stage=args.stage,
+                    force_overwrite_manual=args.force,
+                    reconcile_missing=args.reconcile_missing,
+                    retire_duplicates=args.retire_duplicates,
+                    allow_vertical_wrap=args.allow_vertical_wrap,
+                    verify_dotnet=args.verify_dotnet,
+                    include_skill_action_regex=args.include_skill_action_regex,
+                    include_skill_action_literals=cfg.include_skill_action_literals,
+                    newline_strip=cfg.newline_strip,
+                    skill_state_path=sk_path if sk_path.is_file() else None,
+                )
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "effective-map":
+                before = simulate_xuat_load(cfg.tl_text_dir)
+                overlay: dict[str, str] = {}
+                rules = load_pattern_rules(cfg.pattern_rules_path)
+                plans, _sk, exp_warnings, ownership_plan = build_export_plans(
+                    store=store,
+                    min_status=args.min_status,
+                    pattern_rules=rules,
+                    include_skill_action_regex=args.include_skill_action_regex,
+                    include_skill_action_literals=cfg.include_skill_action_literals,
+                    newline_strip=cfg.newline_strip,
+                )
+                for p in plans:
+                    overlay[p.rel_path] = p.content
+                orphans, orphan_warnings = compute_managed_orphans(
+                    store=store,
+                    planned_paths={p.rel_path for p in plans},
+                    all_active_target_files=ownership_plan.all_active_target_files,
+                    min_status=args.min_status,
+                )
+                remove_rel_paths = {str(m["rel_path"]) for m in orphans}
+                after = simulate_xuat_load(
+                    cfg.tl_text_dir,
+                    overlay_files=overlay,
+                    remove_rel_paths=remove_rel_paths,
+                )
+                diff = diff_effective_maps(before, after, managed_prefix=f"{MANAGED_ROOT}/")
+                diff["warnings"] = [*exp_warnings, *orphan_warnings]
+                diff["staged_removals_applied"] = sorted(remove_rel_paths)
+                _emit(diff, as_json=args.as_json)
+                return 0
+
+            if cmd == "undo":
+                if args.list_runs:
+                    _emit(
+                        {
+                            "runs": list_archive_runs(store),
+                            "pending_interrupted_runs": scan_pending_apply_manifests(
+                                archive_dir=cfg.archive_dir,
+                                store=store,
+                            ),
+                        },
+                        as_json=args.as_json,
+                    )
+                    return 0
+                if args.recover:
+                    res = recover_interrupted_apply(
+                        store=store,
+                        archive_dir=cfg.archive_dir,
+                        tl_text_dir=cfg.tl_text_dir,
+                        run_id=args.run_id,
+                        dry_run=args.dry_run,
+                        force=args.force,
+                    )
+                    _emit(res, as_json=args.as_json)
+                    return 0
+                if not args.latest and not args.run_id:
+                    parser.error("Specify --list, --recover, --latest, or --run-id <id>")
+                res = undo_run(
+                    store=store,
+                    tl_text_dir=cfg.tl_text_dir,
+                    run_id=None if args.latest else args.run_id,
+                    target_file=args.target_file,
+                    force=args.force,
+                    archive_dir=cfg.archive_dir,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0
+
+            if cmd == "run":
+                res = run_full_pipeline(
+                    cfg=cfg,
+                    store=store,
+                    backend_name=args.backend,
+                    categories=_parse_csv(args.category),
+                    unit_ids=_parse_int_csv(args.unit),
+                    limit=args.limit,
+                    apply_to_tl=args.apply,
+                    retire_duplicates=args.retire_duplicates,
+                    copy_snapshot=args.copy_snapshot,
+                    include_skill_action_regex=args.include_skill_action_regex,
+                    preloaded_glossary=preloaded_v4,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0
+
+            if cmd == "finish":
+                res = run_finish_pipeline(
+                    cfg=cfg,
+                    store=store,
+                    responses_dir=args.responses_dir,
+                    categories=_parse_csv(args.category),
+                    apply_to_tl=args.apply,
+                    retire_duplicates=args.retire_duplicates,
+                    include_skill_action_regex=args.include_skill_action_regex,
+                    preloaded_glossary=preloaded_v4,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0
+
+            return 2
+    except (ResetSafetyError, ResetConfirmationError) as exc:
+        err_code = "RESET_CONFIRMATION_REQUIRED" if isinstance(exc, ResetConfirmationError) else "RESET_SAFETY_ERROR"
+        _emit({"error": err_code, "message": str(exc)}, as_json=args.as_json)
+        return 5
+    except InterruptedApplyError as exc:
+        _emit(
+            {
+                "error": "INTERRUPTED_APPLY",
+                "message": str(exc),
+                "pending_runs": exc.pending_runs,
+            },
+            as_json=args.as_json,
+        )
+        return 5
+    except ExportConflictError as exc:
+        _emit(
+            {
+                "error": "EXPORT_CONFLICT",
+                "message": str(exc),
+                "conflicts": [c.to_dict() for c in exc.conflicts],
+            },
+            as_json=args.as_json,
+        )
+        return 5
+    except ExportValidationError as exc:
+        _emit(
+            {
+                "error": "EXPORT_VALIDATION_ERROR",
+                "message": str(exc),
+                "violations": [v.to_dict() for v in exc.violations],
+            },
+            as_json=args.as_json,
+        )
+        return 5
+    except WarningAckError as exc:
+        _emit({"error": "WARNING_ACK_ERROR", "message": str(exc)}, as_json=args.as_json)
+        return 5
+    except SkillProvenanceError as exc:
+        _emit(
+            {
+                "error": "SKILL_PROVENANCE_ERROR",
+                "reason_code": exc.reason_code,
+                "message": str(exc),
+            },
+            as_json=args.as_json,
+        )
+        return 3
+    except DatabaseSafetyError as exc:
+        _emit({"error": "DATABASE_SAFETY_ERROR", "message": str(exc)}, as_json=args.as_json)
+        return 3
+    except GlossaryProfileError as exc:
+        _emit({"error": "GLOSSARY_PROFILE_ERROR", "message": str(exc)}, as_json=args.as_json)
+        return 4
+    except GlossaryV4Error as exc:
+        _emit(
+            {
+                "error": "GLOSSARY_V4_ERROR",
+                "code": exc.code,
+                "path": exc.path,
+                "message": str(exc),
+            },
+            as_json=args.as_json,
+        )
+        return 4
+    except SchemaDriftError as exc:
+        _emit({"error": "SCHEMA_DRIFT", "message": str(exc)}, as_json=args.as_json)
+        return 4
+    except FileNotFoundError as exc:
+        _emit({"error": "NOT_FOUND", "message": str(exc)}, as_json=args.as_json)
+        return 3
+    except Exception as exc:
+        _emit({"error": type(exc).__name__, "message": str(exc)}, as_json=args.as_json)
+        return 1

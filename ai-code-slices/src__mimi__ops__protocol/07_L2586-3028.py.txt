@@ -1,0 +1,443 @@
+def _hydrate_slots_from_pairs(root, job, pairs, *, allowed_pack_ids=None):
+    specs_by_wp = {spec["workpack_id"]: spec for spec in job["packs"]}
+    loaded_packets = {}
+    slots = []
+    ptype = None
+    for wp_id, eid in pairs:
+        if allowed_pack_ids is not None and wp_id not in allowed_pack_ids:
+            raise ValueError(f"Workpack {wp_id} is outside the active segment")
+        spec = specs_by_wp.get(wp_id)
+        if spec is None:
+            raise ValueError(f"Unknown workpack in batch state: {wp_id}")
+        pkt = loaded_packets.get(wp_id)
+        if pkt is None:
+            pkt = _load_packet(root, spec)
+            loaded_packets[wp_id] = pkt
+        pkt_type = packet_type(pkt)
+        if ptype is None:
+            ptype = pkt_type
+        elif pkt_type != ptype:
+            raise ValueError("Mixed pack types in batch state")
+        entry = next((e for e in pkt["entries"] if item_id_of(e, ptype) == eid), None)
+        if entry is None:
+            raise ValueError(f"Unknown entry {eid[:12]} in batch state")
+        slots.append((spec, pkt, entry, eid))
+    return slots, ptype
+
+
+def _step_agent(
+    root,
+    job,
+    results,
+    saved_by_eid,
+    saved_items,
+    first_pending,
+    pending_count,
+    *,
+    file_arg=None,
+    segment=None,
+    active_packs=None,
+    collected_pack_ids=None,
+    collected_count=0,
+):
+    check_job_hygiene(root)
+    collected = set(collected_pack_ids or ())
+    pack_list = list(job["packs"]) if active_packs is None else list(active_packs)
+    allowed_wp_ids = {spec["workpack_id"] for spec in pack_list}
+    raw = _read_save_payload(root, file_arg, MAX_RESPONSE)
+    try:
+        decoded_text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"Invalid UTF-8 in step payload: {exc}") from exc
+    first_nonempty = next(
+        (ln for ln in decoded_text.replace("\r\n", "\n").replace("\r", "\n").split("\n") if ln.strip()),
+        "",
+    )
+    is_block_format = first_nonempty.startswith("@")
+    if is_block_format:
+        payload = _parse_block_payload(decoded_text)
+    else:
+        try:
+            payload = decode(decoded_text.encode("utf-8"))
+        except json.JSONDecodeError as exc:
+            start = max(0, exc.pos - 40)
+            end = min(len(decoded_text), exc.pos + 40)
+            snippet = decoded_text[start:end]
+            raise ValueError(f"Malformed JSON at {exc.lineno}:{exc.colno}: {snippet!r}") from exc
+    if type(payload) is not dict:
+        raise ValueError("Expected a JSON object or '@batch <8-hex> ... @end' block reply")
+    keys = set(payload)
+    if "batch" not in keys or not keys <= {"batch", "t", "c", "hold"} or not (keys & {"t", "c", "hold"}):
+        raise ValueError("Expected 'batch' plus 't', 'c', and/or 'hold' only")
+    batch_tok = payload["batch"]
+    if type(batch_tok) is not str or not batch_tok:
+        raise ValueError("Expected non-empty string 'batch' token")
+    raw_t = payload.get("t", {})
+    raw_c = payload.get("c", {})
+    raw_hold = payload.get("hold", {})
+    if type(raw_t) is not dict or type(raw_c) is not dict or type(raw_hold) is not dict:
+        raise ValueError("Expected JSON objects for 't', 'c', and 'hold'")
+    if any(type(v) is not str for v in raw_t.values()) or any(type(v) is not str for v in raw_hold.values()):
+        raise ValueError("All translation and hold values must be strings")
+    sha_obj = {"batch": batch_tok, "t": raw_t, "hold": raw_hold}
+    if raw_c:
+        sha_obj["c"] = raw_c
+    payload_sha = digest(encode(sha_obj))
+
+    # Idempotent replay check (decoupled from counts-cache validity so mid-window host collection
+    # shrinking total_saved or concurrent sibling segment writes never break identical replay).
+    raw_cache = _read_raw_cache_doc(root, segment=segment)
+    raw_lb = raw_cache.get("last_batch") if raw_cache else None
+    last_batch = raw_lb if _valid_batch_receipt(raw_lb) else None
+    if last_batch is not None and batch_tok == last_batch["token"]:
+        if payload_sha != last_batch["payload_sha"]:
+            raise ValueError(f"Conflicting saved result for already-committed batch {batch_tok}")
+        ok = {
+            "confirmed": last_batch["confirmed"],
+            "held": last_batch["held"],
+            "already_saved": last_batch["confirmed"],
+        }
+        nxt = _render_batch_view(
+            root, job, results, saved_by_eid, saved_items, first_pending, pending_count,
+            segment=segment, active_packs=pack_list, collected_pack_ids=collected,
+            collected_count=collected_count,
+        )
+        return {"ok": ok, "next": nxt}
+
+    # Crash-recovery replay for an interrupted batch whose pending_batch intent was recorded
+    # before writing checkpoints (handles crash after checkpoint 0, 1..k, or N before last_batch).
+    pending_intent = raw_cache.get("pending_batch") if raw_cache else None
+    resuming_intent = (
+        _valid_batch_receipt(pending_intent, require_slots=True)
+        and pending_intent["token"] == batch_tok
+    )
+    resuming_active_window = False
+    active_window = raw_cache.get("active_window") if raw_cache else None
+    window_wire_bytes = 0
+    counts = None
+
+    if resuming_intent:
+        if payload_sha != pending_intent["payload_sha"]:
+            raise ValueError(f"Conflicting saved result for in-progress batch {batch_tok}")
+        alias_to_canon = dict(pending_intent.get("aliases") or {})
+        token_seed = [pending_intent["slots"], alias_to_canon] if alias_to_canon else pending_intent["slots"]
+        if digest(encode(token_seed))[:8] != batch_tok:
+            raise ValueError(f"Corrupted pending batch intent for {batch_tok}")
+        slots, ptype = _hydrate_slots_from_pairs(
+            root, job, pending_intent["slots"], allowed_pack_ids=allowed_wp_ids,
+        )
+    else:
+        fresh_window = None
+        if first_pending is not None:
+            counts = _resolve_counts(
+                root, job, results, saved_items, first_pending, pending_count,
+                segment=segment, collected_count=collected_count,
+            )
+            fresh_window = _build_turn_window(
+                root, job, saved_by_eid, counts,
+                active_packs=pack_list, collected_pack_ids=collected,
+            )
+        if fresh_window is not None and batch_tok == fresh_window["token"]:
+            slots = fresh_window["slots"]
+            ptype = fresh_window["pack_type"]
+            alias_to_canon = dict(fresh_window.get("aliases") or {})
+            window_wire_bytes = int(fresh_window.get("wire_bytes") or 0)
+        elif (
+            _valid_active_window(active_window)
+            and active_window["token"] == batch_tok
+        ):
+            aw_aliases = dict(active_window.get("aliases") or {})
+            aw_seed = [active_window["slots"], aw_aliases] if aw_aliases else active_window["slots"]
+            if digest(encode(aw_seed))[:8] != batch_tok:
+                raise ValueError(f"Corrupted active window receipt for {batch_tok}")
+            changed_away = any(
+                wp_id in collected or (wp_id, eid) in saved_by_eid
+                for wp_id, eid in active_window["slots"]
+            )
+            if not changed_away:
+                if first_pending is None:
+                    raise ValueError(f"No pending entries remaining (received batch {batch_tok!r})")
+                active_tok = fresh_window["token"] if fresh_window else ""
+                raise ValueError(
+                    f"Stale batch token {batch_tok}; active batch is {active_tok}. "
+                    "Run 'py -3.12 worker.py batch' once to fetch the active batch."
+                )
+            resuming_active_window = True
+            alias_to_canon = aw_aliases
+            window_wire_bytes = int(active_window.get("wire_bytes") or 0)
+            slots, ptype = _hydrate_slots_from_pairs(
+                root, job, active_window["slots"], allowed_pack_ids=allowed_wp_ids,
+            )
+        elif first_pending is None:
+            raise ValueError(f"No pending entries remaining (received batch {batch_tok!r})")
+        else:
+            active_tok = fresh_window["token"] if fresh_window else ""
+            raise ValueError(
+                f"Stale batch token {batch_tok}; active batch is {active_tok}. "
+                "Run 'py -3.12 worker.py batch' once to fetch the active batch."
+            )
+
+    n_slots = len(slots)
+    collected_slot_idxs = {
+        idx for idx, (spec, _, _, _) in enumerate(slots, 1)
+        if spec["workpack_id"] in collected
+    }
+    already_saved_slot_idxs = (
+        {
+            idx for idx, (spec, _, _, eid) in enumerate(slots, 1)
+            if idx not in collected_slot_idxs and (spec["workpack_id"], eid) in saved_by_eid
+        }
+        if resuming_active_window
+        else set()
+    )
+    skip_validation_idxs = collected_slot_idxs | already_saved_slot_idxs
+
+    merged_raw_t, clause_en_by_slot, clause_errors = _merge_skill_clause_replies(
+        raw_t, raw_c, raw_hold, slots, ptype,
+        is_block_format=is_block_format,
+        skip_slot_idxs=skip_validation_idxs,
+    )
+    if clause_errors:
+        detail = "; ".join(clause_errors[:15])
+        if len(clause_errors) > 15:
+            detail += f" (+{len(clause_errors) - 15} more)"
+        raise ValueError(detail)
+
+    t_map = _validate_slot_map(merged_raw_t, n_slots, "t")
+    hold_map = _validate_slot_map(raw_hold, n_slots, "hold")
+    overlap = sorted(set(t_map) & set(hold_map))
+    if overlap:
+        raise ValueError(f"Slot(s) cannot appear in both 't' and 'hold': {', '.join(f'#{i}' for i in overlap[:5])}")
+    raw_c_idxs = {int(k) for k in raw_c if type(k) is str and k.isascii() and k.isdigit()}
+    covered_idxs = set(t_map) | set(hold_map) | (raw_c_idxs & skip_validation_idxs)
+    expected_idxs = set(range(1, n_slots + 1))
+    missing = sorted(expected_idxs - covered_idxs)
+    if missing:
+        raise ValueError(f"Missing slot(s): {', '.join(f'#{i}' for i in missing[:5])}")
+
+    writes = []
+    errors = []
+    pairs_by_pack = {}
+    all_pairs = []
+    slot_by_id = {}
+    dotnet_cases = []
+    norm_count = 0
+    canon_to_alias = {v: k for k, v in alias_to_canon.items()}
+    skipped_collected = len(collected_slot_idxs)
+    skipped_concurrent_saved = len(already_saved_slot_idxs)
+
+    for slot_idx, (spec, packet, entry, eid) in enumerate(slots, 1):
+        if slot_idx in skip_validation_idxs:
+            continue
+        slot_by_id[eid] = slot_idx
+        short_id = eid[:12]
+        bound = checkpoint_binding_for(job, spec, eid)
+        cmeta = packet.get("compile_meta") or {}
+        glossary = packet.get("glossary") or []
+        rhs_strip = packet.get("rhs_newline_strip_fields") or ()
+        if slot_idx in hold_map:
+            record = {**bound, "hold": hold_map[slot_idx]}
+            final_en = None
+        elif slot_idx in clause_en_by_slot:
+            final_en = t_map[slot_idx]
+            record = {**bound, "en": final_en, "clause_en": clause_en_by_slot[slot_idx]}
+        else:
+            if ptype == "skill_effects" and (cmeta.get(eid) or {}).get("assembly_mode") == "clause_v1":
+                m_cnt = len((cmeta.get(eid) or {}).get("clauses") or ())
+                errors.append(
+                    f"item #{slot_idx} ({short_id}): Use clause markers '@{slot_idx}.1'..'@ {slot_idx}.{m_cnt}' "
+                    f"(flat '@{slot_idx}' is not accepted for clauses_v2 skill slots)".replace("'@ ", "'@")
+                )
+                continue
+            jp_src = entry.get("jp_popup", "") if ptype == "skill_effects" else entry["jp"]
+            raw_answer = t_map[slot_idx]
+            if is_block_format and "\\n" in raw_answer and "\\n" not in jp_src:
+                errors.append(
+                    f"item #{slot_idx} ({short_id}): Literal '\\n' found in block reply — use actual line breaks"
+                )
+                continue
+            expected_canon_set = (
+                {m.group(0) for m in CANONICAL_TOKEN_RE.finditer(jp_src)}
+                if ptype == "ordinary"
+                else set()
+            )
+            expected_entry_aliases = {
+                canon_to_alias[tok] for tok in expected_canon_set if tok in canon_to_alias
+            }
+            try:
+                norm_en, changed = _mechanical_normalize(
+                    jp_src,
+                    raw_answer,
+                    context=str(entry.get("ctx") or ""),
+                    source_table=str(entry.get("source_table") or ""),
+                    field_path=str(entry.get("field_path") or ""),
+                    is_skill=(ptype == "skill_effects"),
+                    expected_aliases=expected_entry_aliases if expected_entry_aliases else None,
+                    glossary=glossary,
+                )
+            except (ValueError, KeyError, TypeError) as exc:
+                errors.append(f"item #{slot_idx} ({short_id}): Normalization error: {exc}")
+                continue
+            if changed:
+                norm_count += 1
+            try:
+                final_en = (
+                    _expand_aliases(norm_en, alias_to_canon, expected_canon_set, jp_src)
+                    if ptype == "ordinary" and alias_to_canon
+                    else norm_en
+                )
+            except ValueError as exc:
+                errors.append(f"item #{slot_idx} ({short_id}): {exc}")
+                continue
+            record = {**bound, "en": final_en}
+        try:
+            cases = check_checkpoint(
+                record, bound, entry, adaptive_newlines=True,
+                pack_type=ptype, compile_meta=cmeta.get(eid), glossary=glossary,
+                rhs_newline_strip_fields=rhs_strip,
+            )
+            if cases:
+                dotnet_cases.extend(cases)
+        except ValueError as exc:
+            errors.append(f"item #{slot_idx} ({short_id}): {exc}")
+            continue
+        name = checkpoint_name_for(packet["workpack_id"], eid)
+        writes.append((name, record, spec, eid))
+        if final_en is not None:
+            jp_src = entry.get("jp_popup", "") if ptype == "skill_effects" else entry["jp"]
+            pair = (eid, jp_src, final_en)
+            pairs_by_pack.setdefault(packet["workpack_id"], []).append(pair)
+            all_pairs.append(pair)
+
+    if not errors:
+        collapsed_eids = set()
+        for pack_pairs in pairs_by_pack.values():
+            if len(pack_pairs) >= 3:
+                collapsed_eids.update(detect_batch_collapse(pack_pairs))
+        if len(all_pairs) >= 3:
+            collapsed_eids.update(detect_batch_collapse(all_pairs))
+        if collapsed_eids:
+            sample = next(eid for eid, _, _ in all_pairs if eid in collapsed_eids)
+            errors.append(
+                f"item #{slot_by_id[sample]} ({sample[:12]}): "
+                f"Suspected duplicate collapse across {len(collapsed_eids)} distinct entries"
+            )
+
+    if not errors and dotnet_cases:
+        errors.extend(_verify_skill_dotnet_cases(dotnet_cases, slot_by_id=slot_by_id))
+
+    if errors:
+        detail = "; ".join(errors[:15])
+        if len(errors) > 15:
+            detail += f" (+{len(errors) - 15} more)"
+        # Validate canonical checkpoint text, but report errors in the worker's wire vocabulary.
+        raise ValueError(_apply_aliases(detail, canon_to_alias))
+
+    prior_wire_bytes = (
+        int(raw_cache.get("wire_bytes") or 0)
+        if raw_cache and type(raw_cache.get("wire_bytes")) is int and raw_cache["wire_bytes"] >= 0
+        else 0
+    )
+    batch_holds = sum(1 for _name, record, _spec, _eid in writes if "hold" in record)
+    if not resuming_intent and writes:
+        base_holds = counts["held"] if counts is not None else 0
+        pending_rec = {
+            "token": batch_tok,
+            "payload_sha": payload_sha,
+            "confirmed": n_slots,
+            "held": batch_holds,
+            "slots": [[spec["workpack_id"], eid] for spec, _, _, eid in slots],
+        }
+        if alias_to_canon:
+            pending_rec["aliases"] = alias_to_canon
+        _write_cache_doc(
+            root, results, len(saved_items), base_holds,
+            segment=segment,
+            allowed_names={name for _, _, name in saved_items},
+            last_batch=last_batch,
+            pending_batch=pending_rec,
+            wire_bytes=prior_wire_bytes,
+        )
+
+    already_written = skipped_concurrent_saved
+    newly_written = 0
+    for name, record, spec, eid in writes:
+        rec_bytes = encode(record)
+        key = (spec["workpack_id"], eid)
+        if key in saved_by_eid:
+            existing_bytes = _read_child(results, name, 512 * 1024)
+            if existing_bytes != rec_bytes:
+                raise ValueError(f"Conflicting saved result for {eid[:12]} during batch recovery")
+            already_written += 1
+            continue
+        atomic(results / name, rec_bytes)
+        saved_by_eid[key] = (spec, name)
+        saved_items.append((spec, eid, name))
+        newly_written += 1
+
+    if resuming_intent or resuming_active_window or skipped_collected > 0:
+        results, saved_by_eid, saved_items, next_first_pending, new_pending_count, seg, pack_list, collected_count = (
+            _scan_agent_index(root, job, segment=segment, collected_pack_ids=collected)
+        )
+        recomputed = _resolve_counts(
+            root, job, results, saved_items, next_first_pending, new_pending_count,
+            segment=segment, collected_count=collected_count, force_scan=True,
+        )
+        new_holds = recomputed["held"]
+    else:
+        new_pending_count = pending_count - newly_written
+        new_holds = (counts["held"] if counts is not None else 0) + batch_holds
+        next_first_pending = None
+        if new_pending_count > 0:
+            for spec in pack_list:
+                pid = spec["workpack_id"]
+                if pid in collected:
+                    continue
+                for eid in spec["entry_ids"]:
+                    if (pid, eid) not in saved_by_eid:
+                        next_first_pending = (spec, eid, checkpoint_name_for(pid, eid))
+                        break
+                if next_first_pending is not None:
+                    break
+
+    new_wire_bytes = prior_wire_bytes + window_wire_bytes
+    _write_cache_doc(
+        root, results, len(saved_items), new_holds,
+        segment=segment,
+        allowed_names={name for _, _, name in saved_items},
+        last_batch={
+            "token": batch_tok,
+            "payload_sha": payload_sha,
+            "confirmed": n_slots,
+            "held": batch_holds,
+        },
+        wire_bytes=new_wire_bytes,
+    )
+    final_counts = {
+        "saved": len(saved_items) - new_holds,
+        "held": new_holds,
+        "remaining": new_pending_count,
+    }
+    if collected_count:
+        final_counts["collected"] = collected_count
+    nxt = _render_batch_view(
+        root, job, results, saved_by_eid, saved_items, next_first_pending, new_pending_count,
+        counts=final_counts, segment=segment, active_packs=pack_list,
+        collected_pack_ids=collected, collected_count=collected_count,
+    )
+    ok_out = {"confirmed": n_slots, "held": batch_holds, "already_saved": already_written}
+    if skipped_collected > 0:
+        ok_out["skipped_collected"] = skipped_collected
+    if norm_count > 0:
+        ok_out["norm"] = norm_count
+    if new_wire_bytes >= AGENT_WIRE_ADVISORY_BYTES:
+        ok_out["wire_kb"] = round(new_wire_bytes / 1024)
+        ok_out["advisory"] = (
+            "High cumulative wire volume; safe to pause at any batch boundary and run auto-collect-apply."
+        )
+    return {
+        "ok": ok_out,
+        "next": nxt,
+    }
+
+

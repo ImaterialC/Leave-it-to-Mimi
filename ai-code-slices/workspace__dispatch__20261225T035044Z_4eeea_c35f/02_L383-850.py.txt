@@ -1,0 +1,468 @@
+def id_field_for(pack_type):
+    return "id" if pack_type == "skill_effects" else "entry_id"
+
+
+def item_id_of(entry, pack_type="ordinary"):
+    key = id_field_for(pack_type)
+    return entry[key] if key in entry else entry["entry_id"]
+
+
+def check_job_hygiene(root):
+    """Reject stray script/executable files anywhere inside an agent job directory."""
+    root_path = Path(os.path.abspath(root))
+    if not root_path.is_dir():
+        return
+    for dirpath, _dirnames, filenames in os.walk(root_path):
+        cur = Path(dirpath)
+        for fname in filenames:
+            ext = Path(fname).suffix.lower()
+            if ext not in FORBIDDEN_SCRIPT_EXTS:
+                continue
+            if cur == root_path and fname in _PROTECTED_SCRIPTS:
+                continue
+            rel = (cur / fname).relative_to(root_path).as_posix()
+            raise ValueError(
+                f"Forbidden script file in job folder: {rel}. Delete all scripts; TRANSLATION ONLY."
+            )
+
+
+def response_digest(obj):
+    items = obj["translations"]
+    key = "id" if items and "id" in items[0] else "entry_id"
+    ordered = dict(obj, translations=sorted(items, key=lambda item: item[key]))
+    return digest(encode(ordered))
+
+
+def _strip_markup(text):
+    return NGUI.sub("", UNITY.sub("", text)).strip()
+
+
+def detect_dummy_translation(jp, answer):
+    """Return a concise error reason if answer looks like dummy/placeholder/sabotage text."""
+    plain = _strip_markup(answer)
+    folded = re.sub(r"\s+", " ", plain).casefold().strip()
+    if not folded:
+        return None
+    if folded in DUMMY_PROBES or any(folded.startswith(prefix) for prefix in DUMMY_PREFIXES):
+        return "Placeholder or test translation rejected"
+    en_lines = [line.strip().casefold() for line in plain.splitlines() if line.strip()]
+    jp_lines = [line.strip() for line in _strip_markup(jp or "").splitlines() if line.strip()]
+    if len(en_lines) >= 2 and len(set(en_lines)) == 1 and len(set(jp_lines)) > 1:
+        return "Repeated identical lines do not match varied source lines"
+    return None
+
+
+def detect_batch_collapse(pairs):
+    """Return entry_ids exhibiting mass-duplicate collapse across distinct JP sources."""
+    groups = {}
+    eligible = 0
+    for eid, jp, en in pairs:
+        plain_jp = _strip_markup(jp or "")
+        if len(plain_jp) < 6:
+            continue
+        eligible += 1
+        norm_en = re.sub(r"\s+", " ", _strip_markup(en)).casefold().strip()
+        if norm_en:
+            groups.setdefault(norm_en, []).append((eid, plain_jp))
+    flagged = set()
+    for members in groups.values():
+        distinct_jp = {jp for _, jp in members}
+        if len(distinct_jp) >= 5 or (len(distinct_jp) >= 3 and eligible > 0 and len(distinct_jp) * 2 >= eligible):
+            flagged.update(eid for eid, _ in members)
+    return flagged
+
+
+def _lean_entry(entry):
+    return {
+        key: value for key, value in entry.items()
+        if not (key in {"placeholders", "tags"} and not value)
+    }
+
+
+def _lean_glossary(terms):
+    out = []
+    for item in terms:
+        lean = {key: value for key, value in item.items() if value not in ([], "", None)}
+        if lean.get("matched_surfaces") == [lean.get("jp")]:
+            lean.pop("matched_surfaces", None)
+        if lean:
+            out.append(lean)
+    return out
+
+
+def _check_glossary_avoid(answer, glossary_terms, *, jp=None):
+    if not glossary_terms:
+        return
+    for term in glossary_terms:
+        if term.get("enforce") not in (True, "error"):
+            continue
+        if isinstance(jp, str) and jp:
+            has_surface = bool(term.get("jp") or term.get("matched_surfaces"))
+            if has_surface and not _glossary_term_matches_text(term, jp):
+                continue
+        preferred = term.get("en") or term.get("preferred_en") or ""
+        for bad in term.get("avoid") or ():
+            bad_s = str(bad).strip()
+            if not bad_s:
+                continue
+            # Match v4's boundaries and case-only corrections in the standalone worker.
+            pat = r"(?<![A-Za-z0-9'\u2019])" + re.escape(bad_s) + r"(?![A-Za-z0-9])"
+            flags = re.IGNORECASE
+            if any(re.search(pat, form, flags) for form in (preferred, term.get("plural_en") or "")):
+                flags = 0
+            if re.search(pat, answer, flags):
+                raise ValueError(f"Avoid term {bad_s!r} used (prefer {preferred!r})")
+
+
+def _is_rhs_newline_strip_entry(entry, rhs_newline_strip_fields=None):
+    if entry.get("strip_rhs_newlines"):
+        return True
+    if rhs_newline_strip_fields:
+        tbl = str(entry.get("source_table") or "")
+        fld = str(entry.get("field_path") or "")
+        if tbl and fld and f"{tbl}.{fld}" in rhs_newline_strip_fields:
+            return True
+    return False
+
+
+def _unexpected_brackets(jp, answer):
+    """Return double-bracket spans in answer that do not occur verbatim in JP."""
+    bad = []
+    start = answer.find("[[")
+    while start >= 0:
+        end = answer.find("]]", start + 2)
+        if end < 0:
+            break
+        span = answer[start:end + 2]
+        if span not in jp:
+            bad.append(span)
+        start = answer.find("[[", end + 2)
+    return bad
+
+
+def has_unexpected_brackets(jp, answer):
+    """Expected glossary tokens and source literals both occur verbatim in JP."""
+    return bool(_unexpected_brackets(jp, answer))
+
+
+def _format_expected_tokens_hint(expected_tokens):
+    uniq = sorted(set(expected_tokens))
+    if uniq:
+        return f"expected ONLY {', '.join(uniq)} for this slot"
+    return "source has NO tokens; remove it"
+
+
+def _check_v4_tokens(entry, answer, *, protected=True):
+    expected_tokens = [m.group(0) for m in CANONICAL_TOKEN_RE.finditer(entry["jp"])]
+    expected_hint = _format_expected_tokens_hint(expected_tokens)
+    bad_brackets = _unexpected_brackets(entry["jp"], answer)
+    if bad_brackets:
+        raise ValueError(
+            f"Unexpected double brackets {sorted(set(bad_brackets))} ({expected_hint}). "
+            "Copy only source tokens and leave ordinary words unwrapped."
+        )
+    if not protected:
+        return
+    if LEGACY_TOKEN_LEAK_RE.search(answer):
+        raise ValueError("Forbidden legacy/template token leak detected")
+    expected_set = set(expected_tokens)
+    for m in ANY_GLOSSARY_BRACKET_RE.finditer(answer):
+        tok = m.group(0)
+        if not CANONICAL_TOKEN_RE.fullmatch(tok) or tok not in expected_set:
+            raise ValueError(
+                f"Corrupted or unexpected glossary token {tok!r} ({expected_hint}). "
+                "Copy the source token verbatim."
+            )
+    found_tokens = [m.group(0) for m in CANONICAL_TOKEN_RE.finditer(answer)]
+    ctx = str(entry.get("ctx") or "")
+    if ctx in _STRUCTURED_CONTEXTS and Counter(found_tokens) != Counter(expected_tokens):
+        raise ValueError(
+            f"Preserve exact glossary tokens in {ctx} entry "
+            f"(expected {sorted(expected_tokens)}, got {sorted(found_tokens)})"
+        )
+
+
+def _rupie_spelling(match):
+    word = match.group()
+    return word[:3] + ("I" if word[3].isupper() else "i") + word[4:]
+
+
+def _apply_glossary_auto_swap(jp, text, glossary, *, context=""):
+    """Single-pass, entry-JP-gated, protected-span-safe glossary avoid->en post-swap."""
+    if not glossary or not isinstance(jp, str) or not jp or not text:
+        return text
+    by_bad_cf = {}
+    ambiguous_cf = set()
+    for term in glossary:
+        swap_avoids = term.get("swap_avoids")
+        if not swap_avoids or not isinstance(swap_avoids, list):
+            continue
+        if context == "dialogue" and str(term.get("subtype") or "") in _SWAP_EXCLUDED_SUBTYPES:
+            continue
+        en_val = str(term.get("en") or term.get("preferred_en") or "").strip()
+        if not en_val:
+            continue
+        if not _glossary_term_matches_text(term, jp):
+            continue
+        for spec in swap_avoids:
+            if not isinstance(spec, dict):
+                continue
+            bad = str(spec.get("bad") or "").strip()
+            if not bad:
+                continue
+            bad_cf = bad.casefold()
+            cs = bool(spec.get("case_sensitive", False))
+            prev = by_bad_cf.get(bad_cf)
+            if prev is None:
+                by_bad_cf[bad_cf] = (bad, en_val, cs)
+            elif prev[1] != en_val:
+                ambiguous_cf.add(bad_cf)
+
+    active = {k: v for k, v in by_bad_cf.items() if k not in ambiguous_cf}
+    if not active:
+        return text
+
+    ordered = sorted(active.values(), key=lambda item: (-len(item[0]), item[0]))
+    alt = "|".join(re.escape(bad) for bad, _, _ in ordered)
+    combined = re.compile(r"(?<![A-Za-z0-9'\u2019])(?:" + alt + r")(?![A-Za-z0-9])", re.IGNORECASE)
+
+    def _sub_match(m):
+        matched = m.group(0)
+        bad, en_val, cs = active[matched.casefold()]
+        if cs and matched != bad:
+            return matched
+        return en_val
+
+    parts = _PROTECTED_NORM_SPLIT_RE.split(text)
+    changed = False
+    for idx in range(0, len(parts), 2):
+        seg = parts[idx]
+        if not seg:
+            continue
+        new_seg = combined.sub(_sub_match, seg)
+        if new_seg != seg:
+            parts[idx] = new_seg
+            changed = True
+    if not changed:
+        return text
+
+    swapped = "".join(parts)
+    # Fail-safe regression guard: never alter placeholders, tags, tokens, or JP-char presence.
+    if (
+        Counter(PLACEHOLDER.findall(swapped)) != Counter(PLACEHOLDER.findall(text))
+        or UNITY.findall(swapped) != UNITY.findall(text)
+        or NGUI.findall(swapped) != NGUI.findall(text)
+        or CANONICAL_TOKEN_RE.findall(swapped) != CANONICAL_TOKEN_RE.findall(text)
+        or ALIAS_TOKEN_RE.findall(swapped) != ALIAS_TOKEN_RE.findall(text)
+        or bool(JP_CHAR.search(swapped)) != bool(JP_CHAR.search(text))
+    ):
+        return text
+    return swapped
+
+
+def _mechanical_normalize(
+    jp,
+    answer,
+    *,
+    context="",
+    source_table="",
+    field_path="",
+    is_skill=False,
+    expected_aliases=None,
+    glossary=None,
+):
+    """Bounded deterministic mechanical normalizer (non-protected segments only)."""
+    if type(answer) is not str or not answer:
+        return answer, False
+    original = answer
+    text = answer
+
+    # 1. Agent Protocol v2.1 ONLY: trim horizontal whitespace inside active expected alias brackets.
+    if expected_aliases:
+        def _fix_alias_space(m):
+            cand = f"[[{m.group(1)}]]"
+            return cand if cand in expected_aliases else m.group(0)
+        text = ALIAS_SPACED_RE.sub(_fix_alias_space, text)
+
+    # 2. Segment-safe punctuation, scoped formatting, & spacing normalization (never mutates tags/placeholders/tokens).
+    is_bg_name = not is_skill and field_path == "bg_name" and type(jp) is str and "_" in jp
+    is_skill_prose = is_skill or (source_table == "skill_data" and field_path == "description")
+    parts = _PROTECTED_NORM_SPLIT_RE.split(text)
+    for idx in range(0, len(parts), 2):
+        seg = parts[idx]
+        if not seg:
+            continue
+        seg = _JP_ELLIPSIS_RE.sub(
+            lambda m: "..." if len(m.group(0)) <= 2 else "..." * ((len(m.group(0)) + 1) // 2),
+            seg,
+        )
+        seg = seg.translate(_ASCII_MAP)
+        seg = _FULLWIDTH_PCT_RE.sub("%", seg)
+        if type(jp) is str and "ルピ" in jp:
+            seg = _RUPEE_RE.sub(_rupie_spelling, seg)
+        if is_bg_name:
+            seg = _BG_UNDERSCORE_RE.sub(" - ", seg)
+        if is_skill_prose:
+            seg = _SKILL_SELFS_RE.sub(lambda m: "Own" if m.group(0)[0].isupper() else "own", seg)
+        if is_skill:
+            seg = _SKILL_SECONDS_RE.sub(r"\1s", seg)
+        if not is_skill:
+            seg = _JP_DASH_RUN_RE.sub("\u2014", seg)
+        seg = _FLAIR_SPACE_RE.sub(r"\1", seg)
+        seg = _MULTI_HSPACE_RE.sub(" ", seg)
+        parts[idx] = seg
+    text = "".join(parts).strip()
+
+    # 2b. Single-pass entry-JP-gated glossary avoid->en post-swap (host-verified swap_avoids only).
+    if glossary:
+        text = _apply_glossary_auto_swap(jp, text, glossary, context=context)
+
+    if is_skill:
+        if isinstance(jp, str):
+            expected = {int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(jp)}
+            source_raw = {int(m.group(1) or m.group(2)) for m in re.finditer(r"\$\{(\d+)\}|\$(\d+)", jp)}
+            if expected:
+                text = re.sub(
+                    r"\$\{(\d+)\}|\$(\d+)",
+                    lambda m: "{" + (m.group(1) or m.group(2)) + "}"
+                    if int(m.group(1) or m.group(2)) in expected
+                    and int(m.group(1) or m.group(2)) not in source_raw
+                    else m.group(0),
+                    text,
+                )
+        text = re.sub(r"^►[ \t]*((?:If|On|While)\b[^\n]*:)[ \t]*$", r"\1", text, flags=re.MULTILINE)
+        text = re.sub(r"^►[ \t]*(?=\S)", "► ", text, flags=re.MULTILINE)
+        text = re.sub(r"^(Cast time:[ \t]*[0-9.]+s)\.?[ \t]*\n+", r"\1.\n", text, flags=re.MULTILINE)
+
+    # 3. Conservative dialogue-only trailing flair restoration (♪, ☆, ♡, and digit-free ★).
+    if not is_skill and context == "dialogue" and type(jp) is str and jp.strip():
+        jp_stripped = jp.rstrip()
+        tail = jp_stripped[-1]
+        if tail in {"\u266a", "\u2606", "\u2661", "\u2605"}:
+            allow = True
+            if tail == "\u2605" and _STAR_DIGIT_RE.search(jp_stripped):
+                allow = False
+            if allow and tail not in text and not _CLOSING_TAG_END_RE.search(text):
+                if text.endswith(".") and not text.endswith("..."):
+                    text = text[:-1] + tail
+                else:
+                    text = text + tail
+
+    return text, (text != original)
+
+
+def check_answer(
+    entry,
+    answer,
+    *,
+    protected=False,
+    adaptive_newlines=False,
+    glossary=None,
+    rhs_newline_strip_fields=None,
+):
+    if type(answer) is not str or not answer.strip() or answer.strip() != answer or len(answer) > 65536:
+        raise ValueError("Provide nonblank English without outer whitespace")
+    _check_v4_tokens(entry, answer, protected=protected)
+    if protected:
+        placeholders = [item for item in PLACEHOLDER.findall(answer) if item != "%%"]
+        tags = [item.replace("%3D", "=") for item in UNITY.findall(answer)] + NGUI.findall(answer)
+        if Counter(placeholders) != Counter(entry["placeholders"]):
+            raise ValueError(
+                f"Preserve placeholders (expected {sorted(entry['placeholders'])}, got {sorted(placeholders)})"
+            )
+        if tags != entry["tags"]:
+            raise ValueError(
+                f"Preserve ordered tags (expected {entry['tags']}, got {tags})"
+            )
+        if not _is_rhs_newline_strip_entry(entry, rhs_newline_strip_fields):
+            jp_nl = entry["jp"].count("\n")
+            en_nl = answer.count("\n")
+            if adaptive_newlines:
+                if jp_nl == 0 and en_nl != 0:
+                    raise ValueError(f"Line break not allowed in single-line entry (expected 0, got {en_nl})")
+                if jp_nl > 0 and (en_nl > jp_nl + 1 or "\n\n\n" in answer):
+                    raise ValueError(f"Too many line breaks (source has {jp_nl}, got {en_nl})")
+            elif en_nl != jp_nl:
+                raise ValueError(f"Preserve explicit line breaks (expected {jp_nl}, got {en_nl})")
+        if JP_CHAR.search(entry["jp"]) and JP_CHAR.search(answer):
+            raise ValueError("Japanese characters remain in English translation")
+        if TL_NOTE_RE.search(answer):
+            raise ValueError("Translator note ('TL Note:') is forbidden")
+        dummy_reason = detect_dummy_translation(entry["jp"], answer)
+        if dummy_reason is not None:
+            raise ValueError(dummy_reason)
+        if glossary:
+            _check_glossary_avoid(answer, glossary, jp=entry["jp"])
+
+
+def format_skill_number(val):
+    """Format numeric skill metadata cleanly (18.0 -> '18', 18.5 -> '18.5', 1.05 -> '1.05')."""
+    if val is None or isinstance(val, bool) or not isinstance(val, (int, float)):
+        raise ValueError(f"Invalid numeric skill metadata value: {val!r}")
+    fval = float(val)
+    if fval.is_integer():
+        return str(int(fval))
+    return f"{round(fval, 4):g}"
+
+
+def classify_skill_clause_kind(jp, action_type=None):
+    """Structurally classify a visible skill clause as 'header' or 'effect'."""
+    text = (jp or "").strip()
+    if not text:
+        return "effect"
+    if _CLAUSE_HEADER_END_RE.search(text):
+        return "header"
+    if action_type in _CLAUSE_HEADER_ACTION_TYPES and _CLAUSE_BARE_HEADER_RE.search(text):
+        return "header"
+    return "effect"
+
+
+def inspect_jp_duration(jp, db_duration):
+    """Parse explicit JP effect-duration spans (X秒間 / X秒の間 / {k}秒間) vs DB duration.
+
+    Deliberately ignores '毎秒' (per second), 'X秒後' (delay), 'X秒ごと' (interval),
+    and battle-clock conditions ('残り時間30秒未満'/'以上').
+    """
+    db_f = (
+        float(db_duration)
+        if isinstance(db_duration, (int, float))
+        and not isinstance(db_duration, bool)
+        and float(db_duration) > 0
+        else None
+    )
+    norm = (jp or "").translate(_FW_DIGIT_MAP)
+    matches = list(_JP_EXPLICIT_DURATION_RE.finditer(norm))
+    if not matches:
+        return {"status": "none", "jp_seconds": None, "db_seconds": db_f}
+    raw_tokens = [m.group(1) for m in matches]
+    if any(tok.startswith("{") for tok in raw_tokens):
+        return {"status": "dynamic", "jp_seconds": None, "db_seconds": db_f}
+    jp_vals = [float(tok) for tok in raw_tokens]
+    if db_f is None:
+        return {"status": "matched", "jp_seconds": jp_vals[0], "db_seconds": None}
+    if any(abs(v - db_f) <= 1e-3 for v in jp_vals):
+        return {"status": "matched", "jp_seconds": db_f, "db_seconds": db_f}
+    return {"status": "contradiction", "jp_seconds": jp_vals[0], "db_seconds": db_f}
+
+
+def format_clause_metric_tags(clause_meta):
+    """Build deterministic parenthetical metric suffix in fixed order (duration, radius, range)."""
+    if not isinstance(clause_meta, dict) or clause_meta.get("kind") == "header":
+        return ""
+    parts = []
+    dur = clause_meta.get("duration")
+    if isinstance(dur, (int, float)) and not isinstance(dur, bool) and float(dur) > 0:
+        status = clause_meta.get("jp_dur_status")
+        if status is None:
+            status = inspect_jp_duration(str(clause_meta.get("jp") or ""), dur)["status"]
+        if status == "none":
+            parts.append(f"{format_skill_number(dur)}s")
+    rad = clause_meta.get("radius")
+    if isinstance(rad, (int, float)) and not isinstance(rad, bool) and float(rad) > 0:
+        parts.append(f"{format_skill_number(rad)} radius")
+    rng = clause_meta.get("range")
+    if isinstance(rng, (int, float)) and not isinstance(rng, bool) and float(rng) > 0:
+        parts.append(f"{format_skill_number(rng)} range")
+    return f"({', '.join(parts)})" if parts else ""
+
+

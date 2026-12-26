@@ -1,0 +1,450 @@
+    def substitute(
+        self,
+        jp_text: str,
+        *,
+        context: str = "dialogue",
+        active_entity_ids: set[int] | None = None,
+        active_entry_ids: set[int] | None = None,
+        is_regex_line: bool = False,
+    ) -> SubstituteOutput:
+        if context not in ALLOWED_CONTEXTS:
+            raise ValueError(f"Invalid context {context!r}; expected one of {ALLOWED_CONTEXTS}")
+        if len(jp_text) > MAX_INPUT_CHARS:
+            raise GlossaryV4Error(
+                f"Input length exceeds MAX_INPUT_CHARS ({len(jp_text)} > {MAX_INPUT_CHARS})",
+                code="input_too_large",
+            )
+        if RAW_SENTINEL.lower() in jp_text.lower():
+            raise ValueError(f"Raw JP input contains forbidden placeholder sentinel {RAW_SENTINEL!r}")
+
+        protected: list[tuple[int, int]] = [(m.start(), m.end()) for m in PROTECTED_SPAN_RE.finditer(jp_text)]
+        if is_regex_line:
+            for m in re.finditer(r"\([^)]*\)|\[[^\]]*\]|\\.", jp_text):
+                protected.append((m.start(), m.end()))
+
+        shadow_text, shadow_to_raw = _build_shadow_view(jp_text)
+
+        candidates: list[tuple[int, int, str, dict[str, Any], str | None, bool]] = []
+        stutter_skips: list[tuple[str, str]] = []
+        active_unmasked: list[dict[str, str]] = []
+        seen_unmasked: set[int] = set()
+        gated: list[tuple[int, int, str]] = []
+
+        for surface, entry in self.maskable_surfaces:
+            if surface not in jp_text:
+                continue
+            if not self._context_allows(entry, context):
+                continue
+            mode = entry.get("mode", "prompt_only")
+            entity_id = int(entry.get("entity_id", entry["id"]))
+            needs_context = mode == "context_gated" and (
+                entity_id not in (active_entity_ids or ()) and entry["id"] not in (active_entry_ids or ())
+            )
+            excl_intervals = _shadow_exclude_intervals(
+                jp_text, shadow_text, shadow_to_raw, entry.get("jp_exclude", [])
+            )
+            boundary = self._effective_boundary(entry, surface)
+            for start, end in _find_all_intervals(jp_text, surface):
+                if _overlaps_any(start, end, protected):
+                    continue
+                if excl_intervals and _overlaps_any(start, end, excl_intervals):
+                    continue
+                elong: str | None = None
+                if boundary == "katakana_word":
+                    ok, elong = self._check_katakana_boundary(jp_text, start, end)
+                    if not ok:
+                        continue
+                if needs_context:
+                    gated.append((start, end, entry["en"]))
+                    continue
+                is_stuttered = self._is_stuttered(jp_text, start, surface)
+                candidates.append((start, end, surface, entry, elong, is_stuttered))
+
+        candidates.sort(
+            key=lambda c: (
+                -(c[1] - c[0]),
+                0 if c[3]["category"] == "nickname" else 1,
+                c[0],
+            )
+        )
+
+        winning: list[tuple[int, int, str, dict[str, Any], str | None, bool]] = []
+        occupied: list[tuple[int, int]] = []
+        for cand in candidates:
+            if _overlaps_any(cand[0], cand[1], occupied):
+                continue
+            winning.append(cand)
+            occupied.append((cand[0], cand[1]))
+        winning.sort(key=lambda c: c[0])
+
+        accepted: list[tuple[int, int, str, dict[str, Any], str | None]] = []
+        for start, end, surface, entry, elong, is_stuttered in winning:
+            if is_stuttered:
+                snippet = jp_text[max(0, start - 6) : min(len(jp_text), end + 4)]
+                stutter_skips.append((snippet, surface))
+                eid = int(entry["id"])
+                if eid not in seen_unmasked:
+                    seen_unmasked.add(eid)
+                    active_unmasked.append(
+                        {
+                            "id": str(eid),
+                            "category": entry["category"],
+                            "jp": entry["jp"],
+                            "en": entry["en"],
+                        }
+                    )
+            else:
+                accepted.append((start, end, surface, entry, elong))
+
+        if len(accepted) > MAX_LEDGER_ITEMS:
+            raise GlossaryV4Error(
+                f"Matched placeholder count exceeds MAX_LEDGER_ITEMS ({len(accepted)} > {MAX_LEDGER_ITEMS})",
+                code="max_ledger_exceeded",
+            )
+
+        out_parts: list[str] = []
+        ledger: list[LedgerItem] = []
+        cursor = 0
+
+        for idx_i, (start, end, _surface, entry, elong) in enumerate(accepted):
+            next_start = accepted[idx_i + 1][0] if idx_i + 1 < len(accepted) else len(jp_text)
+            out_parts.append(jp_text[cursor:start])
+
+            tag = self.derive_tag(entry)
+            token_id = self.token_id_for(entry)
+            entity_id = int(entry.get("entity_id", entry["id"]))
+            restore_en = self.entries_by_id[token_id]["en"]
+
+            slot: str | None = None
+            slot_en: str | None = None
+            consume_end = end
+
+            if self._allow_honorific_slot(entry) and elong is None and end < next_start:
+                tail = jp_text[end:next_start]
+                if not ELONGATED_HONORIFIC_RE.match(tail):
+                    blocked = any(tail.startswith(lex) for lex in self.suffix_lexeme_excludes)
+                    if not blocked:
+                        for suf_jp, suf_slot, suf_en in self.suffixes:
+                            if tail.startswith(suf_jp) and not _overlaps_any(
+                                end, end + len(suf_jp), protected
+                            ):
+                                slot = suf_slot
+                                slot_en = suf_en
+                                consume_end = end + len(suf_jp)
+                                break
+
+            token = f"[[G_{tag}_{token_id:04d}:{slot}]]" if slot else f"[[G_{tag}_{token_id:04d}]]"
+            out_parts.append(token)
+            ledger.append(
+                LedgerItem(
+                    token=token,
+                    tag=tag,
+                    token_id=token_id,
+                    entity_id=entity_id,
+                    source_entry_id=int(entry["id"]),
+                    en=restore_en,
+                    slot=slot,
+                    slot_en=slot_en,
+                    matched_jp=jp_text[start:consume_end],
+                )
+            )
+            cursor = consume_end
+
+        out_parts.append(jp_text[cursor:])
+        masked_jp = "".join(out_parts)
+
+        for surface, entry in self.unmasked_surfaces:
+            if not self._context_allows(entry, context):
+                continue
+            eid = int(entry["id"])
+            if eid in seen_unmasked or surface not in jp_text:
+                continue
+            excl_intervals = _shadow_exclude_intervals(
+                jp_text, shadow_text, shadow_to_raw, entry.get("jp_exclude", [])
+            )
+            boundary = self._effective_boundary(entry, surface)
+            matched = False
+            for s, e in _find_all_intervals(jp_text, surface):
+                if _overlaps_any(s, e, protected):
+                    continue
+                if excl_intervals and _overlaps_any(s, e, excl_intervals):
+                    continue
+                if boundary == "katakana_word":
+                    ok, _ = self._check_katakana_boundary(jp_text, s, e)
+                    if not ok:
+                        continue
+                matched = True
+                break
+            if matched:
+                seen_unmasked.add(eid)
+                active_unmasked.append(
+                    {
+                        "id": str(eid),
+                        "category": entry["category"],
+                        "jp": entry["jp"],
+                        "en": entry["en"],
+                    }
+                )
+
+        return SubstituteOutput(
+            masked_jp=masked_jp,
+            unconfirmed=sorted({name for start, end, name in gated if not _overlaps_any(start, end, occupied)}),
+            ledger=ledger,
+            active_unmasked_terms=active_unmasked,
+            stutter_skips=stutter_skips,
+        )
+
+    def verify_and_restore(
+        self,
+        en_text: str,
+        ledger: Sequence[LedgerItem],
+        *,
+        context: str = "dialogue",
+        speaker_id: int | None = None,
+        active_unmasked_terms: Sequence[dict[str, str]] | None = None,
+        stutter_skips: Sequence[tuple[str, str]] | None = None,
+    ) -> IntegrityReport:
+        if context not in ALLOWED_CONTEXTS:
+            raise ValueError(f"Invalid context {context!r}; expected one of {ALLOWED_CONTEXTS}")
+        if len(en_text) > MAX_INPUT_CHARS:
+            return IntegrityReport(
+                status="hard_reject",
+                restored_en=None,
+                hard_errors=[f"Output exceeds MAX_INPUT_CHARS ({MAX_INPUT_CHARS})"],
+            )
+
+        hard_errors: list[str] = []
+        soft_flags: list[str] = []
+        avoid_warnings: list[str] = []
+
+        norm_en = re.sub(r"\\n|\r\n|\r|\n", " ", en_text)
+
+        expected_counts = Counter(item.token for item in ledger)
+        expected_by_id: dict[int, set[str]] = {}
+        item_by_token: dict[str, LedgerItem] = {}
+        for item in ledger:
+            expected_by_id.setdefault(item.token_id, set()).add(item.token)
+            item_by_token[item.token] = item
+
+        found_tokens: list[str] = []
+        for m in ANY_BRACKET_TOKEN_RE.finditer(norm_en):
+            raw_tok = m.group(0)
+            tm = TOKEN_RE.fullmatch(raw_tok)
+            if not tm:
+                hard_errors.append(f"Malformed placeholder token syntax: {raw_tok!r}")
+                continue
+            tid = int(tm.group(2))
+            if raw_tok not in expected_counts:
+                if tid in expected_by_id:
+                    hard_errors.append(
+                        f"Mutated tag/slot on token {raw_tok!r}; expected one of {sorted(expected_by_id[tid])}"
+                    )
+                else:
+                    hard_errors.append(f"Unknown placeholder ID not in ledger: {raw_tok!r}")
+                continue
+            found_tokens.append(raw_tok)
+
+        stripped_valid = TOKEN_RE.sub("", norm_en)
+        for lm in LEAK_RE.finditer(stripped_valid):
+            hard_errors.append(f"Leaked or malformed placeholder remnant: {lm.group(0)!r}")
+
+        output_counts = Counter(found_tokens)
+        has_first_person_en = bool(FIRST_PERSON_EN_RE.search(norm_en))
+
+        for tok, in_count in expected_counts.items():
+            out_count = output_counts.get(tok, 0)
+            item = item_by_token[tok]
+            canon = self.entries_by_id[item.entity_id]
+            raw_self_ref = canon.get("self_ref_style")
+            members = canon.get("members", [])
+
+            if out_count == in_count:
+                continue
+            if out_count > in_count:
+                soft_flags.append(
+                    f"In-ledger token duplication for {tok}: input={in_count}, output={out_count}"
+                )
+                continue
+            if out_count >= 1 and in_count >= 2:
+                continue
+
+            if context in ("ui", "unit_name", "profile"):
+                hard_errors.append(f"Required UI/structured token dropped (output==0): {tok}")
+                continue
+
+            if speaker_id is not None and item.entity_id == speaker_id:
+                if raw_self_ref == "first_person":
+                    continue
+                if raw_self_ref == "mixed" and has_first_person_en:
+                    continue
+                if raw_self_ref is None and not self.safe_external:
+                    continue
+                soft_flags.append(
+                    f"Self-reference drop for {tok} (self_ref_style={raw_self_ref!r}): input={in_count}, output=0"
+                )
+                continue
+
+            if speaker_id is not None and speaker_id in members:
+                continue
+
+            soft_flags.append(f"2nd/3rd-person token drop for {tok}: input={in_count}, output=0")
+
+        if hard_errors:
+            return IntegrityReport(
+                status="hard_reject",
+                restored_en=None,
+                hard_errors=hard_errors,
+                soft_flags=soft_flags,
+            )
+
+        def _replace(match: re.Match[str]) -> str:
+            item = item_by_token[match.group(0)]
+            if item.slot_en is not None:
+                return f"{item.en}{item.slot_en}"
+            if item.slot:
+                return f"{item.en}{self.slot_to_en[item.slot]}"
+            return item.en
+
+        pieces: list[str] = []
+        cursor = 0
+        for match in TOKEN_RE.finditer(en_text):
+            pieces.extend((en_text[cursor : match.start()], _replace(match)))
+            cursor = match.end()
+            suffix = item_by_token[match.group()].slot_en
+            if suffix:
+                repeat = re.compile(rf"(?:[ \t]*{re.escape(suffix)}(?!\w))+", re.I)
+                duplicate = repeat.match(en_text, cursor)
+                if duplicate:
+                    cursor = duplicate.end()
+        pieces.append(en_text[cursor:])
+        restored = "".join(pieces)
+
+        if LEAK_RE.search(restored):
+            return IntegrityReport(
+                status="hard_reject",
+                restored_en=None,
+                hard_errors=["Post-restoration placeholder leak detected."],
+                soft_flags=soft_flags,
+            )
+
+        norm_restored = re.sub(r"\\n|\r\n|\r|\n", " ", restored)
+        for pat_id, pat_re, reason in self.forbidden_rhs:
+            if pat_re.search(norm_restored):
+                hard_errors.append(f"[{pat_id}] {reason}")
+
+        audit_ids: list[int] = []
+        seen_audit: set[int] = set()
+
+        def _add_audit_id(eid: int) -> None:
+            if eid not in seen_audit:
+                seen_audit.add(eid)
+                audit_ids.append(eid)
+
+        for item in ledger:
+            if output_counts.get(item.token, 0) < expected_counts[item.token]:
+                _add_audit_id(item.source_entry_id)
+                _add_audit_id(item.token_id)
+
+        if active_unmasked_terms:
+            for term in active_unmasked_terms:
+                eid = int(term["id"])
+                _add_audit_id(eid)
+                entry = self.entries_by_id.get(eid)
+                if entry is not None:
+                    _add_audit_id(self.token_id_for(entry))
+
+        if stutter_skips:
+            for _, surface in stutter_skips:
+                for entry in self.maskable_entries_by_surface.get(surface, []):
+                    if self._context_allows(entry, context):
+                        _add_audit_id(int(entry["id"]))
+                        _add_audit_id(self.token_id_for(entry))
+
+        for eid in audit_ids:
+            entry = self.entries_by_id.get(eid)
+            if not entry:
+                continue
+            enforce = entry.get("enforce", "advisory")
+            if enforce == "none":
+                continue
+            for bad in entry.get("avoid", []):
+                if avoid_pattern_for_entry(bad, entry).search(norm_restored):
+                    msg = f"Found forbidden '{bad}' for '{entry['jp']}' (expected '{entry['en']}')"
+                    if enforce == "error":
+                        hard_errors.append(msg)
+                    elif enforce == "warning":
+                        avoid_warnings.append(msg)
+                        soft_flags.append(msg)
+                    elif enforce == "advisory":
+                        avoid_warnings.append(msg)
+
+        if hard_errors:
+            return IntegrityReport(
+                status="hard_reject",
+                restored_en=None,
+                hard_errors=hard_errors,
+                soft_flags=soft_flags,
+                avoid_warnings=avoid_warnings,
+            )
+
+        status = "soft_flag" if soft_flags else "pass"
+        return IntegrityReport(
+            status=status,
+            restored_en=restored,
+            hard_errors=[],
+            soft_flags=soft_flags,
+            avoid_warnings=avoid_warnings,
+        )
+
+    def audit_unmasked_avoid(
+        self,
+        jp_text: str,
+        en_text: str,
+        *,
+        context: str = "ui",
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+        """Audit an unmasked translation (skills/corpus/Global) against active v4 avoid rules."""
+        sub = self.substitute(jp_text, context=context)
+        norm_en = re.sub(r"\\n|\r\n|\r|\n", " ", en_text)
+        audit_ids: list[int] = []
+        seen: set[int] = set()
+        for item in sub.ledger:
+            for eid in (item.source_entry_id, item.token_id):
+                if eid not in seen:
+                    seen.add(eid)
+                    audit_ids.append(eid)
+        for term in sub.active_unmasked_terms:
+            eid = int(term["id"])
+            if eid not in seen:
+                seen.add(eid)
+                audit_ids.append(eid)
+        errors: list[dict[str, Any]] = []
+        warnings: list[dict[str, Any]] = []
+        advisories: list[dict[str, Any]] = []
+        for eid in audit_ids:
+            entry = self.entries_by_id.get(eid)
+            if not entry:
+                continue
+            enforce = entry.get("enforce", "advisory")
+            if enforce == "none":
+                continue
+            for bad in entry.get("avoid", []):
+                if not bad:
+                    continue
+                for m in avoid_pattern_for_entry(bad, entry).finditer(norm_en):
+                    rec = {
+                        "glossary_entry_id": eid,
+                        "enforce": enforce,
+                        "jp": entry["jp"],
+                        "recommended_en": entry["en"],
+                        "avoid_literal": bad,
+                        "matched_text": m.group(0),
+                        "en_span": [m.start(), m.end()],
+                    }
+                    if enforce == "error":
+                        errors.append(rec)
+                    elif enforce == "warning":
+                        warnings.append(rec)
+                    else:
+                        advisories.append(rec)
+        return errors, warnings, advisories

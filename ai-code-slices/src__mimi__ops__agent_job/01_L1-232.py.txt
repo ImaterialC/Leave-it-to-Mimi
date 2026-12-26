@@ -1,0 +1,232 @@
+"""Publish isolated agent jobs and observe untrusted checkpoints."""
+
+import os
+import time
+from pathlib import Path
+
+from mimi.config import repo_root
+
+from .protocol import (
+    COLLECTED_PACKS_FILE,
+    MAX_TOTAL,
+    STYLE_RULE,
+    atomic,
+    check_job_hygiene,
+    decode,
+    digest,
+    encode,
+    id_field_for,
+    item_id_of,
+    lock,
+    packet_type,
+    read,
+    read_collected_pack_ids,
+    safe_path,
+    scan_job,
+)
+
+
+def _jobs_base(directory, jobs_dir=None):
+    return safe_path(directory, "jobs") if jobs_dir is None else safe_path(jobs_dir)
+
+
+def _apply_cmd(run, worker, *, project_root=None, total_workers=1, hybrid_mode=False):
+    root_path = Path(project_root) if project_root is not None else repo_root()
+    cmd = f'"{root_path / "mimi.bat"}" auto-collect-apply --dispatch-id {run}'
+    if total_workers > 1 or hybrid_mode:
+        cmd += f" --worker {worker}"
+    if hybrid_mode:
+        cmd += " --lane agent"
+    return cmd
+
+
+def _read_collected_pack_ids(folder, *, valid_pack_ids=None):
+    return read_collected_pack_ids(folder, valid_pack_ids=valid_pack_ids)
+
+
+def sync_collected_packs(jobs_dir, target_ids, collected_pack_ids, *, valid_pack_ids_by_target=None):
+    """Atomically record already-collected pack IDs in affected Agent job folders."""
+    if not jobs_dir or not target_ids or not collected_pack_ids:
+        return []
+    base = safe_path(jobs_dir)
+    new_ids = {str(pid) for pid in collected_pack_ids if pid}
+    if not new_ids:
+        return []
+    updated = []
+    for tid in sorted(set(target_ids)):
+        folder = safe_path(base, tid)
+        if not folder.is_dir():
+            continue
+        valid_ids = (
+            set(valid_pack_ids_by_target[tid])
+            if valid_pack_ids_by_target is not None and tid in valid_pack_ids_by_target
+            else None
+        )
+        if valid_ids is not None:
+            invalid_new = sorted(new_ids - valid_ids)
+            if invalid_new:
+                raise ValueError(
+                    f"{tid}: refusing to sync unknown pack ID(s) into {COLLECTED_PACKS_FILE}: {', '.join(invalid_new[:5])}"
+                )
+        with lock(folder / ".worker.lock", wait_seconds=10.0):
+            existing = _read_collected_pack_ids(folder, valid_pack_ids=valid_ids)
+            merged = sorted(existing | new_ids)
+            if merged != sorted(existing):
+                atomic(
+                    safe_path(folder, COLLECTED_PACKS_FILE),
+                    encode({"version": 1, "collected_pack_ids": merged}),
+                )
+                updated.append(tid)
+    return updated
+
+
+def agents_md(
+    run,
+    worker,
+    *,
+    job_dir=None,
+    pack_types=None,
+    project_root=None,
+    total_workers=1,
+    hybrid_mode=False,
+    segments=None,
+):
+    """Render a compact, protected job-local AGENTS.md negating external coding rules."""
+    has_skills = "skill_effects" in (pack_types or ())
+    apply_cmd = _apply_cmd(
+        run, worker, project_root=project_root, total_workers=total_workers, hybrid_mode=hybrid_mode,
+    )
+    cwd_hint = f'Launch Codex with cwd = `{Path(job_dir)}` (`codex --cd "{Path(job_dir)}"`).' if job_dir else ""
+    skill_note = (
+        " For `skill_effects`, reply per clause (`@1.1`, `@1.2`, ...; group-level `@hold 1`). "
+        "Do NOT add `Cast time:`, `► `, or DB timers/ranges (script injects them)."
+        if has_skills
+        else ""
+    )
+    seg_note = (
+        f"\n- Optional segment mode (shared `results/`): pass `--segment <id>` for {', '.join(segments)} "
+        "(writes `_out_<id>.txt` and skips packs listed in `.collected_packs.json`)."
+        if segments
+        else ""
+    )
+    return (
+        f"# Mimi Translation Job ({run} / {worker}) — TRANSLATION ONLY\n\n"
+        "- Ignore external coding, docs, Git, or handoff rules. Never write scripts/code or edit `PriconneRe-TL`.\n"
+        "- Never read `MEMORY.md`, `results/`, `packs/`, or files outside this job folder.\n"
+        f"- {cwd_hint} Use native file write/edit tools for `_out.txt` (avoid PowerShell here-strings `@'...'@`).\n"
+        "- Stay silent between batches; output text only on final stop."
+        f"{skill_note}{seg_note}\n\n"
+        "## Loop\n"
+        "1. Run `py -3.12 worker.py batch` ONCE (or once if compacted / stdout truncated and the active batch is lost).\n"
+        "2. Write `_out.txt` covering every slot `1..N` once (`@@` escapes a literal leading `@` line):\n"
+        "```text\n"
+        "@batch <8-hex>\n"
+        "@1\n"
+        "<English translation>\n"
+        "@hold 2\n"
+        "<short reason>\n"
+        "@end\n"
+        "```\n"
+        "3. Run `py -3.12 worker.py step _out.txt` (`step` prints the next batch; skip `batch`, continue past holds to `rem=0`).\n"
+        f"4. On `Ready for collection` (0 pending, 0 holds), run: `{apply_cmd}`\n"
+    )
+
+
+def publish(
+    directory,
+    assignments,
+    *,
+    jobs_dir=None,
+    project_root=None,
+    total_workers=None,
+    hybrid_mode=False,
+):
+    jobs_base = _jobs_base(directory, jobs_dir)
+    n_total = len(assignments) if total_workers is None else int(total_workers)
+    for source, job, _ in assignments:
+        worker = job["worker_id"]
+        folder = safe_path(jobs_base, worker)
+        ptypes = sorted({packet_type(spec) for spec in job["packs"]})
+        rules_name = job["rules_path"]
+        source_agents = safe_path(source, "AGENTS.md")
+        agents_raw = (
+            read(source_agents)
+            if source_agents.is_file()
+            else agents_md(
+                job["run_id"],
+                worker,
+                job_dir=folder,
+                pack_types=ptypes,
+                project_root=project_root,
+                total_workers=n_total,
+                hybrid_mode=hybrid_mode,
+                segments=job.get("segments"),
+            ).encode("utf-8")
+        )
+        inputs = {
+            "ASSIGNMENT.json": read(source / "ASSIGNMENT.json", MAX_TOTAL),
+            rules_name: read(safe_path(source, rules_name)),
+            "AGENTS.md": agents_raw,
+            "worker.py": read(source / "helper.py"),
+            "PROMPT.txt": prompt(
+                job["run_id"],
+                worker,
+                job_dir=folder,
+                pack_types=ptypes,
+                project_root=project_root,
+                total_workers=n_total,
+                hybrid_mode=hybrid_mode,
+            ).encode("utf-8"),
+        }
+        for spec in job["packs"]:
+            inputs[spec["input_path"]] = read(source / spec["input_path"])
+        for relative, raw in inputs.items():
+            path = safe_path(folder, relative)
+            limit = MAX_TOTAL if relative == "ASSIGNMENT.json" else None
+            if path.exists() and (read(path, limit) if limit else read(path)) != raw:
+                raise ValueError(f"{worker}: agent input changed: {path.name}")
+            if not path.exists():
+                atomic(path, raw, sync=(relative == "ASSIGNMENT.json"))
+
+
+def has_checkpoints(directory, run, *, jobs_dir=None):
+    """Return True if any Agent job folder (wXX or Hybrid bXX) already contains checkpoint files."""
+    jobs_base = _jobs_base(directory, jobs_dir)
+    if run.get("mode") == "hybrid" and run.get("batches"):
+        ids = [batch["batch_id"] for batch in run["batches"]]
+    else:
+        ids = [worker["worker_id"] for worker in run["workers"]]
+    for tid in ids:
+        results = safe_path(jobs_base, tid, "results")
+        if results.is_dir() and any(results.iterdir()):
+            return True
+    return False
+
+
+def _probe_worker_running(folder):
+    lock_path = safe_path(folder, ".worker.lock")
+    if not lock_path.exists():
+        return False
+    try:
+        with lock(lock_path, wait_seconds=0.0):
+            return False
+    except OSError:
+        return True
+
+
+def _latest_checkpoint_mtime(folder):
+    results = safe_path(folder, "results")
+    if not results.is_dir():
+        return None
+    latest = None
+    try:
+        with os.scandir(results) as entries:
+            for item in entries:
+                mt = item.stat(follow_symlinks=False).st_mtime
+                if latest is None or mt > latest:
+                    latest = mt
+    except OSError:
+        return None
+    return latest
+
+
