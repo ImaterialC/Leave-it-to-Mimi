@@ -77,6 +77,7 @@ SKILL_ACTION_LITERAL_FIELDS: frozenset[tuple[str, str]] = frozenset(
         ("skill_action", "level_up_disp"),
     }
 )
+SUPPORTED_KYOUKA_SYNC_ON_ERROR: tuple[str, ...] = ("warn_and_continue", "fail")
 
 _RHS_NEWLINE_RE = re.compile(r"[ \t]*\r?\n[ \t\r\n]*")
 _LHS_NEWLINE_RE = re.compile(r"\r?\n")
@@ -134,6 +135,15 @@ class GlobalMasterDbConfig:
     skip_semantic_drift: bool = True
     auto_import_on_sync: bool = False
     exclude_entries: tuple[str, ...] = ()
+
+
+@dataclass(slots=True)
+class KyoukaSyncConfig:
+    enabled: bool = False
+    kyouka_root: Path | None = None
+    python_executable: str = ""
+    timeout_seconds: int = 180
+    on_error: str = "warn_and_continue"
 
 
 @dataclass(slots=True)
@@ -232,6 +242,7 @@ class MimiConfig:
     include_skill_action_literals: bool = False
     newline_strip: NewlineStripConfig = field(default_factory=NewlineStripConfig)
     global_masterdb: GlobalMasterDbConfig = field(default_factory=GlobalMasterDbConfig)
+    kyouka_sync: KyoukaSyncConfig = field(default_factory=KyoukaSyncConfig)
     split: SplitConfig = field(default_factory=SplitConfig)
     validation: ValidationConfig = field(default_factory=ValidationConfig)
     runner: RunnerConfig = field(default_factory=RunnerConfig)
@@ -313,6 +324,8 @@ def load_config(
         "MIMI_GLOBAL_EN_DB": ("global_masterdb", "en_db_path"),
         "MIMI_GLOBAL_JP_REF_DB": ("global_masterdb", "jp_ref_db_path"),
         "MIMI_GLOBAL_SOURCE_TAG": ("global_masterdb", "source_tag"),
+        "MIMI_KYOUKA_ROOT": ("kyouka_sync", "kyouka_root"),
+        "MIMI_KYOUKA_PYTHON": ("kyouka_sync", "python_executable"),
         "MIMI_AGENT_JOBS_DIR": ("ops", "agent_jobs_dir"),
         "MIMI_AGENT_CLI_CMD": ("runner", "agent_cli_cmd"),
     }
@@ -332,6 +345,7 @@ def load_config(
     split_raw = data.get("split", {})
     val_raw = data.get("validation", {})
     run_raw = data.get("runner", {})
+
     def _require_int_setting(raw: Any, name: str, *, minimum: int = 1) -> int:
         if type(raw) is bool or not isinstance(raw, int) or raw < minimum:
             raise ValueError(f"{name} must be an integer >= {minimum}")
@@ -572,6 +586,43 @@ def load_config(
             auto_import_on_sync=gm_auto,
         )
 
+    ks_raw = data.get("kyouka_sync")
+    if ks_raw is None:
+        kyouka_sync = KyoukaSyncConfig()
+    else:
+        if type(ks_raw) is not dict:
+            raise ValueError("kyouka_sync must be a JSON object")
+        ks_enabled = _require_bool_setting(ks_raw.get("enabled", False), "kyouka_sync.enabled")
+        ks_root_raw = ks_raw.get("kyouka_root")
+        if ks_root_raw is not None and not isinstance(ks_root_raw, str):
+            raise ValueError("kyouka_sync.kyouka_root must be a string path or null")
+        ks_py_raw = ks_raw.get("python_executable", "")
+        if ks_py_raw is None:
+            ks_py = ""
+        elif isinstance(ks_py_raw, str):
+            ks_py = ks_py_raw.strip()
+            if "\x00" in ks_py or "\n" in ks_py or "\r" in ks_py:
+                raise ValueError("kyouka_sync.python_executable contains invalid control characters")
+        else:
+            raise ValueError("kyouka_sync.python_executable must be a string or null")
+        ks_timeout = _require_int_setting(
+            ks_raw.get("timeout_seconds", 180), "kyouka_sync.timeout_seconds", minimum=5,
+        )
+        if ks_timeout > 1800:
+            raise ValueError("kyouka_sync.timeout_seconds must be <= 1800")
+        ks_on_error = ks_raw.get("on_error", "warn_and_continue")
+        if type(ks_on_error) is not str or ks_on_error not in SUPPORTED_KYOUKA_SYNC_ON_ERROR:
+            raise ValueError(
+                f"kyouka_sync.on_error must be one of {SUPPORTED_KYOUKA_SYNC_ON_ERROR!r}"
+            )
+        kyouka_sync = KyoukaSyncConfig(
+            enabled=ks_enabled,
+            kyouka_root=_resolve_path(root, ks_root_raw.strip() if ks_root_raw else None),
+            python_executable=ks_py,
+            timeout_seconds=ks_timeout,
+            on_error=ks_on_error,
+        )
+
     return MimiConfig(
         project_root=root,
         derived_db_path=_resolve_path(root, data.get("derived_db_path", "master_cdb_derived.db"))
@@ -603,6 +654,7 @@ def load_config(
         include_skill_action_literals=raw_inc_sa_literals,
         newline_strip=newline_strip,
         global_masterdb=global_masterdb,
+        kyouka_sync=kyouka_sync,
         split=SplitConfig(
             max_entries_per_batch=_require_int_setting(
                 split_raw.get("max_entries_per_batch", 80), "split.max_entries_per_batch",

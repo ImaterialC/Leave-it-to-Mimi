@@ -437,7 +437,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Opt in to exporting skill_action_regex rules (disabled by default)",
     )
 
-    sub.add_parser("launcher", help="Streamlined mimi.bat auto-sync, Click-and-Apply & Reset launcher")
+    p_launch = sub.add_parser("launcher", help="Streamlined mimi.bat auto-sync, Click-and-Apply & Reset launcher")
+    p_launch.add_argument(
+        "--no-kyouka-update",
+        action="store_true",
+        help="Skip optional Kyouka headless MasterDB update check on launcher startup",
+    )
 
     p_reset = sub.add_parser(
         "reset",
@@ -467,6 +472,17 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_async = sub.add_parser("auto-sync", help="Auto-sync MasterDB delta (ordinary + skills) with zero unmanaged reads")
     p_async.add_argument("--copy-snapshot", action="store_true")
+    p_async_k = p_async.add_mutually_exclusive_group()
+    p_async_k.add_argument(
+        "--no-kyouka-update",
+        action="store_true",
+        help="Skip optional Kyouka headless MasterDB update check",
+    )
+    p_async_k.add_argument(
+        "--force-kyouka-update",
+        action="store_true",
+        help="Force Kyouka headless MasterDB update (--force) unless an active dispatch is open",
+    )
 
     p_astart = sub.add_parser("auto-start", help="Pack remaining unified delta (full backlog by default) and open HTML dashboard")
     p_astart.add_argument("--mode", required=True, choices=["agent", "zip", "github", "hybrid"])
@@ -582,7 +598,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 cfg.workspace_db_path,
                 (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
             )
-            return run_launcher(cfg)
+            return run_launcher(cfg, check_kyouka=not bool(args.no_kyouka_update))
 
         if cmd == "reset":
             if args.scope is None:
@@ -621,7 +637,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
             )
             prog = ProgressReporter(enabled=False) if args.as_json else ProgressReporter()
-            res = auto_sync(cfg, copy_snapshot=args.copy_snapshot, progress=prog)
+            res = auto_sync(
+                cfg,
+                copy_snapshot=args.copy_snapshot,
+                check_kyouka=not bool(args.no_kyouka_update),
+                force_kyouka=bool(args.force_kyouka_update),
+                progress=prog,
+            )
             _emit(res, as_json=args.as_json)
             return 0
 
