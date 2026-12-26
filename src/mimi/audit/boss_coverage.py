@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
+from mimi.xuat.boss_desc import boss_lengths, format_boss_description_en, parse_boss_context
 from mimi.xuat.codec import parse_xuat_line, split_xuat_lines
 from mimi.xuat.exporter import expand_enemy_skill_slot_placeholders
 from mimi.xuat.lookup_forms import compute_four_forms
@@ -107,16 +108,6 @@ def _parse_xuat_file_inventory(path: Path) -> dict[str, Any]:
     }
 
 
-def _safe_context(raw_ctx: Any) -> dict[str, Any]:
-    if not raw_ctx:
-        return {}
-    try:
-        parsed = json.loads(str(raw_ctx))
-    except (TypeError, ValueError):
-        return {}
-    return parsed if isinstance(parsed, dict) else {}
-
-
 def audit_boss_coverage(
     *,
     ro_conn: sqlite3.Connection | None,
@@ -137,6 +128,8 @@ def audit_boss_coverage(
     max_en_len = 0
     over_limit_jp: list[dict[str, Any]] = []
     over_limit_en: list[dict[str, Any]] = []
+    measurements = []
+    expanded_keys = set()
 
     if ro_conn is not None:
         rows = ro_conn.execute(
@@ -163,24 +156,27 @@ def audit_boss_coverage(
                 and str(r["tl_source_sha256"] or "") == str(r["source_sha256"])
                 and bool(en)
             )
-            ctx = _safe_context(r["context_json"])
+            ctx = parse_boss_context(r["context_json"])
 
             bucket_name = ""
+            pairs = [(jp, en)]
             if tbl == "unit_enemy_data" and fld == "comment":
                 bucket_name = "unit_enemy_data.comment"
             elif tbl == "enemy_comment_override" and fld == "comment":
                 bucket_name = "enemy_comment_override.comment"
-            elif tbl == "skill_data" and fld == "description" and ctx.get("is_enemy_only_skill"):
+            elif tbl == "skill_data" and fld == "description" and ctx.get("is_enemy_only_skill") is True:
                 bucket_name = "enemy_only.skill_data.description"
                 if "{0}" in jp:
                     raw_slots = ctx.get("enemy_skill_slots") or []
                     pairs, warns = expand_enemy_skill_slot_placeholders(
-                        jp, en if en else "{0}", [str(s) for s in raw_slots]
+                        jp, en if is_tl else jp, raw_slots if isinstance(raw_slots, list) else []
                     )
                     if warns:
                         enemy_skill_unmapped_templates.append(str(r["record_key"]))
+                        pairs = []
                     else:
                         enemy_skill_expanded_keys += len(pairs)
+                        expanded_keys.update(compute_four_forms(k).trimmed_collapsed_sha for k, _ in pairs)
             elif tbl in target_enemy_tables and fld in ("unit_name", "name", "name_jp", "enemy_name"):
                 bucket_name = "enemy_names"
                 if "シャドウ" in jp:
@@ -198,20 +194,21 @@ def audit_boss_coverage(
             if is_tl:
                 b["translated"].add(ksha)
 
-            if bucket_name in ("unit_enemy_data.comment", "enemy_comment_override.comment"):
-                if len(jp) > max_jp_len:
-                    max_jp_len = len(jp)
-                if len(jp) > max_chars:
-                    over_limit_jp.append(
-                        {"table": tbl, "record_key": str(r["record_key"]), "length": len(jp)}
-                    )
-                if is_tl:
-                    if len(en) > max_en_len:
-                        max_en_len = len(en)
-                    if len(en) > max_chars:
-                        over_limit_en.append(
-                            {"table": tbl, "record_key": str(r["record_key"]), "length": len(en)}
-                        )
+            if bucket_name in ("unit_enemy_data.comment", "enemy_comment_override.comment",
+                               "enemy_only.skill_data.description"):
+                for source, target in pairs:
+                    size = boss_lengths(source, format_boss_description_en(target) if is_tl else "", max_chars)
+                    if fld == "comment":
+                        max_jp_len = max(max_jp_len, size.jp_utf16)
+                        max_en_len = max(max_en_len, size.en_utf16)
+                    detail = dict(table=tbl, record_key=str(r["record_key"]),
+                                  key=compute_four_forms(source).trimmed_collapsed_sha,
+                                  jp_utf16=size.jp_utf16, en_utf16=size.en_utf16 if is_tl else None)
+                    measurements.append(dict(detail, verify_lookup=size.source_over_limit))
+                    if size.source_over_limit:
+                        over_limit_jp.append(dict(detail, length=size.jp_utf16))
+                    if size.en_utf16 > max_chars:
+                        over_limit_en.append(dict(detail, length=size.en_utf16))
 
     # Managed Enemies.txt vs unmanaged legacy BossDesc / MobsRegex / ShadowRegex
     managed_enemies_inv = _parse_xuat_file_inventory(tl_text_dir / ENEMIES_REL_PATH)
@@ -274,6 +271,7 @@ def audit_boss_coverage(
     return {
         "workspace_db_loaded": ro_conn is not None,
         "max_chars_per_translation": max_chars,
+        "lengths_utf16": measurements,
         "max_boss_comment_jp_chars": max_jp_len,
         "max_boss_comment_en_chars": max_en_len,
         "over_limit_jp": over_limit_jp[:50],
@@ -282,6 +280,7 @@ def audit_boss_coverage(
         "shadow_status_counts": dict(shadow_status_counts),
         "untranslated_shadows_sample": sorted(untranslated_shadows)[:50],
         "enemy_skill_expanded_literal_count": enemy_skill_expanded_keys,
+        "enemy_skill_distinct_expanded_keys": len(expanded_keys),
         "enemy_skill_unmapped_templates": sorted(set(enemy_skill_unmapped_templates)),
         "legacy_files": legacy_files_summary,
         "enemies_vs_bossdesc_shared_keys": len(shared_keys),
@@ -294,7 +293,7 @@ def audit_boss_coverage(
             and coverage_summary.get("enemy_only.skill_data.description", {}).get("unique_pending", 0) == 0
             and not untranslated_shadows
             and not enemy_skill_unmapped_templates
-            and not over_limit_en
+            and not over_limit_jp
         ),
     }
 
@@ -311,7 +310,7 @@ def write_boss_coverage_reports(report: dict[str, Any], reports_dir: Path) -> tu
         f"- **Workspace DB loaded:** `{report['workspace_db_loaded']}`",
         f"- **Regex retirement ready (literal gate only; live Observe still required):** `{report['regex_retirement_ready']}`",
         f"- **MaxCharactersPerTranslation:** `{report['max_chars_per_translation']}` "
-        f"(max JP={report['max_boss_comment_jp_chars']}, max EN={report['max_boss_comment_en_chars']})",
+        f"(comment UTF-16 max JP={report['max_boss_comment_jp_chars']}, EN={report['max_boss_comment_en_chars']})",
         f"- **Enemy `{{0}}` expanded literal count:** `{report['enemy_skill_expanded_literal_count']}` "
         f"(unmapped templates: `{len(report['enemy_skill_unmapped_templates'])}`)",
         "",
@@ -360,9 +359,10 @@ def write_boss_coverage_reports(report: dict[str, Any], reports_dir: Path) -> tu
         for nm in report["untranslated_shadows_sample"][:25]:
             lines.append(f"- `{nm}`")
     if report["over_limit_jp"] or report["over_limit_en"]:
-        lines.extend(["", "### Over `MaxCharactersPerTranslation` Ceiling", ""])
+        lines.extend(["", "### UTF-16 lengths above the configured threshold", "",
+                      "Verify literal lookup for long sources. English length is informational.", ""])
         for item in (*report["over_limit_jp"][:10], *report["over_limit_en"][:10]):
-            lines.append(f"- `{item['table']}` `{item['record_key']}`: {item['length']} chars")
+            lines.append(f"- `{item['table']}` `{item['record_key']}` JP={item['jp_utf16']} EN={item['en_utf16']}")
 
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return json_path, md_path

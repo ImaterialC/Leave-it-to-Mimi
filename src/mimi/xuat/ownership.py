@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any
@@ -24,7 +23,7 @@ from mimi.workpack.materialize import (
     summarize_v4_key_name_constraints,
 )
 
-from .boss_desc import format_boss_description_en, is_boss_description_group
+from .boss_desc import format_boss_description_en, is_boss_description_group, parse_boss_context
 from .lookup_forms import effective_ksha, effective_lhs
 from .patterns import (
     ENEMY_LITERAL_ONLY_TABLES,
@@ -584,6 +583,7 @@ class RoutedItem:
     global_source_tag: str = ""
     enemy_skill_slots: tuple[str, ...] = ()
     source_sha256: str = ""
+    boss_description: bool = False
 
 
 @dataclass(slots=True)
@@ -670,21 +670,10 @@ def _resolve_canonical_owner(owner_units: set[int]) -> int | None:
     return None
 
 
-def _parse_entry_context(row: dict[str, Any]) -> dict[str, Any]:
-    raw_ctx = row.get("context_json")
-    if not raw_ctx:
-        return {}
-    try:
-        ctx = json.loads(str(raw_ctx)) if isinstance(raw_ctx, str) else raw_ctx
-    except (TypeError, ValueError):
-        return {}
-    return ctx if isinstance(ctx, dict) else {}
-
-
 def _is_enemy_only_skill_row(row: dict[str, Any]) -> bool:
     if str(row["source_table"]) != "skill_data":
         return False
-    return bool(_parse_entry_context(row).get("is_enemy_only_skill"))
+    return parse_boss_context(row.get("context_json")).get("is_enemy_only_skill") is True
 
 
 def _collect_enemy_skill_slots(rows: list[dict[str, Any]]) -> tuple[str, ...]:
@@ -692,11 +681,12 @@ def _collect_enemy_skill_slots(rows: list[dict[str, Any]]) -> tuple[str, ...]:
     for r in rows:
         if str(r["source_table"]) != "skill_data":
             continue
-        raw_slots = _parse_entry_context(r).get("enemy_skill_slots")
-        if isinstance(raw_slots, list):
-            for s in raw_slots:
-                if isinstance(s, str) and s.strip():
-                    slots.add(s.strip())
+        raw_slots = parse_boss_context(r.get("context_json")).get("enemy_skill_slots")
+        if not isinstance(raw_slots, list) or not raw_slots or not all(
+            isinstance(s, str) and s.strip() for s in raw_slots
+        ):
+            return ()
+        slots.update(raw_slots)
     return tuple(sorted(slots))
 
 
@@ -1247,10 +1237,11 @@ def resolve_corpus_ownership(
                     str(r.get("tl_origin") or "") in ALL_DETERMINISTIC_ORIGINS for r in eligible
                 ),
                 global_source_tag=global_tag,
+                boss_description=is_boss_grp,
                 enemy_skill_slots=(
-                    _collect_enemy_skill_slots(uncovered_grp)
-                    if str(rep["source_table"]) == "skill_data"
-                    and all(_is_enemy_only_skill_row(r) for r in uncovered_grp if str(r["source_table"]) == "skill_data")
+                    _collect_enemy_skill_slots(full_grp)
+                    if rel_path == ENEMIES_REL_PATH
+                    and all(_is_enemy_only_skill_row(r) for r in full_grp if r["source_table"] == "skill_data")
                     else ()
                 ),
             )

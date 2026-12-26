@@ -250,14 +250,10 @@ def _is_enemy_protected_entry(entry: dict[str, Any]) -> bool:
     if tbl in ENEMY_LITERAL_ONLY_TABLES:
         return True
     if tbl == "skill_data":
-        raw_ctx = str(entry.get("context_json") or "")
-        if '"is_enemy_only_skill": true' in raw_ctx or '"is_enemy_only_skill":true' in raw_ctx:
-            try:
-                ctx = json.loads(raw_ctx)
-                if isinstance(ctx, dict) and bool(ctx.get("is_enemy_only_skill")):
-                    return True
-            except (TypeError, ValueError):
-                pass
+        # Lazy: boss_desc -> mimi.extract -> extractor -> patterns would cycle at import time.
+        from .boss_desc import parse_boss_context
+
+        return parse_boss_context(entry.get("context_json")).get("is_enemy_only_skill") is True
     return False
 
 

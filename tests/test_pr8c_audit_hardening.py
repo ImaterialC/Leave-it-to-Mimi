@@ -36,7 +36,7 @@ from mimi.xuat.codec import (
     format_xuat_regex_line,
     parse_xuat_line,
 )
-from mimi.xuat.exporter import export_translations
+from mimi.xuat.exporter import ExportValidationError, export_translations
 from mimi.xuat.patterns import pattern_specificity_key
 from test_pr5a_bossdesc_formatter import _insert_entry, _make_glossary, _seed_snapshot, _sha
 
@@ -587,6 +587,18 @@ def test_xuat_percent3d_rejection_and_hazard_semantics(tmp_path: Path) -> None:
             origin_ref="seed",
             allow_overwrite_protected=True,
         )
+        # Slice 4: an unencodable literal in the managed Enemies file is a hard
+        # violation under strict export and an isolated defect under --isolate-defects.
+        with pytest.raises(ExportValidationError):
+            export_translations(
+                store=store,
+                tl_root=tl_root,
+                tl_text_dir=tl_text,
+                staging_dir=staging,
+                archive_dir=archive,
+                stage=True,
+            )
+        assert not (staging / "0_MasterDB" / "Enemies.txt").exists()
         res = export_translations(
             store=store,
             tl_root=tl_root,
@@ -594,8 +606,10 @@ def test_xuat_percent3d_rejection_and_hazard_semantics(tmp_path: Path) -> None:
             staging_dir=staging,
             archive_dir=archive,
             stage=True,
+            isolate_defects=True,
         )
-        assert res.entries_skipped_codec >= 1
+        assert res.isolated_count >= 1
+        assert any(i["rel_path"] == "0_MasterDB/Enemies.txt" for i in res.isolated_items)
         assert not (staging / "0_MasterDB" / "Enemies.txt").exists()
     finally:
         store.close()
